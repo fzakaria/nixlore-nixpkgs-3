@@ -1,50 +1,50 @@
 From: "Leroy Hopson" <git@leroy.geek.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] jdcal: init at 1.0
-Date: Sat, 20 Jun 2015 01:01:15 +0000
-Message-ID: <8425.patch.9b623def113f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] openpyxl: init at 2.2.4
+Date: Sat, 20 Jun 2015 01:01:16 +0000
+Message-ID: <8425.patch.108dbfba9a9a@nixpkgs.nixlore.dev>
 In-Reply-To: <8425@nixpkgs.nixlore.dev>
 References: <8425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8425/commits/9b623def113f757b330cdf7fa4e555356f14bd12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8425/commits/108dbfba9a9aae8a3b5ebaab5425e7d08f021ca4
 X-GitHub-Login: lihop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a dependency of openpyxl
 ---
- pkgs/top-level/python-packages.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ pkgs/top-level/python-packages.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 45148de8ac3e..ec15c4540a72 100644
+index ec15c4540a72..6e6e9d4ddc24 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3446,6 +3446,26 @@ let
-     };
+@@ -8099,6 +8099,27 @@ let
+     doCheck = false;
    };
  
-+  jdcal = buildPythonPackage rec {
-+    version = "1.0";
-+    name = "jdcal-${version}";
++  openpyxl = buildPythonPackage rec {
++    version = "2.2.4";
++    name = "openpyxl-${version}";
 +
-+    src = pkgs.fetchFromGitHub {
-+      owner = "phn";
-+      repo = "jdcal";
-+      rev = "v${version}";
-+      sha256 = "0jjgrrylraqzk3n97hay4gj00ky6vlvkfaapfgqlbcxyq30j24vq";
++    src = pkgs.fetchhg {
++      url = "https://bitbucket.org/openpyxl/openpyxl";
++      rev = "${version}";
++      sha256 = "1g9imbg4sjfyv5sqg2s7h4svhdmbnvq16hvc1a8jpaqq8nc2vjj2";
 +    };
 +
++    propagatedBuildInputs = with self; [ jdcal ];
++
 +    meta = {
-+      description = "A module containing functions for converting between Julian dates and calendar dates";
-+      homepage = "https://github.com/phn/jdcal";
-+      license = licenses.bsd2;
++      description = "A Python library to read/write Excel 2007 xlsx/xlsm files";
++      homepage = "https://openpyxl.readthedocs.org";
++      license = licenses.mit;
 +      maintainers = with maintainers; [ lihop ];
 +      platforms = platforms.all;
 +    };
 +  };
 +
-   jsonwatch = buildPythonPackage rec {
-     name = "jsonwatch-0.2.0";
- 
+   # optfunc = buildPythonPackage ( rec {
+   #   name = "optfunc-git";
+   #
