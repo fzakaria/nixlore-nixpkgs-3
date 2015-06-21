@@ -1,15 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtv: update from 1.2.2 to 1.4
-Date: Sun, 21 Jun 2015 11:52:44 +0000
-Message-ID: <8413.c113889892@nixpkgs.nixlore.dev>
-In-Reply-To: <8413@nixpkgs.nixlore.dev>
-References: <8413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add package: tasknc
+Date: Sun, 21 Jun 2015 12:08:44 +0000
+Message-ID: <8443.c113890380@nixpkgs.nixlore.dev>
+In-Reply-To: <8443@nixpkgs.nixlore.dev>
+References: <8443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8413#issuecomment-113889892
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8443#issuecomment-113890380
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-but [commit author](https://github.com/NixOS/nixpkgs/commit/de76ce46e68c4d0a3d1b52530de6c1ded4b825bd) is still the same ;-)
+I hope I got the commit message accordingly to the new guidelines. I'm not sure whether it should be `tasknc-pkg: init at 0.8` or `tasknc: init at 0.8` - the guide is not clear on this. (I'll submit an issue for this)
