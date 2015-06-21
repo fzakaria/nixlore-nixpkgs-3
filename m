@@ -1,19 +1,40 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] added popcorntime package
-Date: Sun, 21 Jun 2015 17:09:44 +0000
-Message-ID: <8423.c113932167@nixpkgs.nixlore.dev>
-In-Reply-To: <8423@nixpkgs.nixlore.dev>
-References: <8423@nixpkgs.nixlore.dev>
+Subject: Re: nix-channel --update fails, tries to bunzip a HTML document (nixos-14.12 to nixos-unstable)
+Date: Sun, 21 Jun 2015 17:10:20 +0000
+Message-ID: <8447.c113932203@nixpkgs.nixlore.dev>
+In-Reply-To: <8447@nixpkgs.nixlore.dev>
+References: <8447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8423#issuecomment-113932167
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8447#issuecomment-113932203
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar @offlinehacker Thank you both. I've reworked the non-binary package to generate and fetch the css/js files. This was part of the problem, I've added 2 workarounds, one for grunt and one for bower. I found that @offlinehacker already submitted an issue for the bower problem (https://github.com/bower/bower/issues/1192).
+looking at my .histfile, I actually didn't follow the man page:
 
-Additionally, there was a problem with playing videos. It seems the `libffmpegsumo.so` that node-webkit comes with doesn't play the videos (missing codecs?). The library (from node-webkit) is not build from source in node-webkit, so I couldn't add the required codecs. Instead I have added the library from PopcornTime's distribution package. To circumvent this we need to build node-webkit and libffmpegsumo.so from source, but this seems like a challenge for a different PR.
+```
+nix-channel --add  http://nixos.org/channels/nixos-unstable nixos
+nix-channel --update
+```
 
-Lastly, if this is alright, I can squash the commits into one for a cleaner history.
+I did notice that i didn't have https in my roots ~/.nix-channel, i edited it by hand (before issuing the bug report) so it says:
+
+```
+# nix-channel --list
+nixos https://nixos.org/channels/nixos-unstable
+
+#
+```
+
+I didn't stop at nix-channel --update, i did a nixos-rebuild switch, so my system is partially updated, i guess.
+
+```
+nix-channel --version
+nix-channel (Nix) 1.9pre4153_b64988b
+```
+
+Adding nixpkgs-unstable exhibits the same bug, the downloaded index.html is different, of course.
+I shouldn't have both nixos-unstable and nixpkgs-unstable in my ~root/.nix-channels, I guess?
+Is it enough to just delete the nixpkgs line?
