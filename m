@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add package: tasknc
-Date: Sun, 21 Jun 2015 12:31:18 +0000
-Message-ID: <8443.merged.1434889878@nixpkgs.nixlore.dev>
-In-Reply-To: <8443@nixpkgs.nixlore.dev>
-References: <8443@nixpkgs.nixlore.dev>
+Subject: Re: s3cmd: ERROR: [SSL: CERTIFICATE_VERIFY_FAILED]
+Date: Sun, 21 Jun 2015 12:44:59 +0000
+Message-ID: <8431.c113894908@nixpkgs.nixlore.dev>
+In-Reply-To: <8431@nixpkgs.nixlore.dev>
+References: <8431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8443
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8431#issuecomment-113894908
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ed48bff724d01e38e5e77a9c48d122f4386b892.
+Hmm https://www.ssllabs.com/ssltest/analyze.html?d=s3.amazonaws.com&s=54.231.244.1&latest looks good
