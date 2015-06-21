@@ -1,30 +1,23 @@
-From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bastet: Add platforms
-Date: Sun, 21 Jun 2015 20:02:31 +0000
-Message-ID: <8449.patch.2caa1513542e@nixpkgs.nixlore.dev>
-In-Reply-To: <8449@nixpkgs.nixlore.dev>
-References: <8449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eagle 6.5.0 -> 6.6.0
+Date: Sun, 21 Jun 2015 21:35:11 +0000
+Message-ID: <8450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8449/commits/2caa1513542e0e404ffdc64c2d5dd90440289737
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8450
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had initially forgotten to add this.
----
- pkgs/games/bastet/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+CC @bjornfor:
 
-diff --git a/pkgs/games/bastet/default.nix b/pkgs/games/bastet/default.nix
-index a729a5b014f3..682756c77871 100644
---- a/pkgs/games/bastet/default.nix
-+++ b/pkgs/games/bastet/default.nix
-@@ -24,5 +24,6 @@ stdenv.mkDerivation rec {
-     homepage = http://fph.altervista.org/prog/bastet.html;
-     license = licenses.gpl3;
-     maintainers = [ maintainers.dezgeg ];
-+    platforms = platforms.linux;
-   };
- }
+Version 6.5.0 has disappeared from Cadsoft's FTP site. This is the
+closest version that's still available. Not extensively tested, but
+works fine here.
+
+Current version is 7.3.0. I leave that to someone more interested.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8450
+base-commit: 30bda340f5ce1f07c2272d1eb190ec5beab0297c
