@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libarchive (cpio) directory traversal vulnerability
-Date: Tue, 16 Jun 2015 16:44:59 +0000
-Message-ID: <6799.c112494017@nixpkgs.nixlore.dev>
-In-Reply-To: <6799@nixpkgs.nixlore.dev>
-References: <6799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add service: mpdscribble
+Date: Sun, 21 Jun 2015 11:02:09 +0000
+Message-ID: <6806.c113885217@nixpkgs.nixlore.dev>
+In-Reply-To: <6806@nixpkgs.nixlore.dev>
+References: <6806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6799#issuecomment-112494017
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6806#issuecomment-113885217
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it was rather easy.
+I guess I'll stop working on this. I can't get it working. I'll update my branch with a squash, but then I'll close this PR. starting mpdscribble as user works, so this isn't a major drawback.
