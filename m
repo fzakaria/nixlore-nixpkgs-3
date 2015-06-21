@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: contributing guide: Commit message name not clear
-Date: Sun, 21 Jun 2015 12:31:00 +0000
-Message-ID: <8444.c113894426@nixpkgs.nixlore.dev>
-In-Reply-To: <8444@nixpkgs.nixlore.dev>
-References: <8444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add package: tasknc
+Date: Sun, 21 Jun 2015 12:31:18 +0000
+Message-ID: <8443.merged.1434889878@nixpkgs.nixlore.dev>
+In-Reply-To: <8443@nixpkgs.nixlore.dev>
+References: <8443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8444#issuecomment-113894426
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8443
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
+Merged into master as 7ed48bff724d01e38e5e77a9c48d122f4386b892.
