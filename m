@@ -1,15 +1,16 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rucksack: init at 3.1.0
-Date: Sun, 21 Jun 2015 17:12:26 +0000
-Message-ID: <8432.merged.1434906746@nixpkgs.nixlore.dev>
-In-Reply-To: <8432@nixpkgs.nixlore.dev>
-References: <8432@nixpkgs.nixlore.dev>
+Subject: Re: nix-channel --update fails, tries to bunzip a HTML document (nixos-14.12 to nixos-unstable)
+Date: Sun, 21 Jun 2015 19:38:40 +0000
+Message-ID: <8447.c113947694@nixpkgs.nixlore.dev>
+In-Reply-To: <8447@nixpkgs.nixlore.dev>
+References: <8447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8432
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8447#issuecomment-113947694
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 311d55315d2aed259a5f4731b7ab893b24519f75.
+Sorry for the noise.
+After actually reading the commit in context, I conclude this issue is a duplicate of #7669.
