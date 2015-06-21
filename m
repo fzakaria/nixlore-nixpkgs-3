@@ -1,26 +1,46 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add package: tasknc
-Date: Sun, 21 Jun 2015 12:10:01 +0000
-Message-ID: <8443.c113890756@nixpkgs.nixlore.dev>
-In-Reply-To: <8443@nixpkgs.nixlore.dev>
-References: <8443@nixpkgs.nixlore.dev>
+Subject: contributing guide: Commit message name not clear
+Date: Sun, 21 Jun 2015 12:11:18 +0000
+Message-ID: <8444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8443#issuecomment-113890756
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8444
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The second is right.
+The `CONTRIBUTING.md` states:
 
-On 21 June 2015 15:08:51 Matthias Beyer notifications@github.com wrote:
+> - Format the commit in a following way:
+> 
+> ```
+> (pkg-name | service-name): (update from -> to | init at version | refactor | etc)
+> 
+> Additional information.
+> ```
 
-> I hope I got the commit message accordingly to the new guidelines. I'm not 
-> sure whether it should be `tasknc-pkg: init at 0.8` or `tasknc: init at 
-> 0.8` - the guide is not clear on this. (I'll submit an issue for this)
-> 
-> ---
-> 
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/8443#issuecomment-113890380
+but also:
+
+> - Examples:
+>   - foo-pkg: init at 2.0.1
+>   - bar-pkg: update 3.0 -> 3.1.1
+>   - lala-service: add bazBaz option
+>   - tata-service: refactor config generation
+
+So I'm not sure whether I should name my commit now
+
+```
+systemd: init at 123
+```
+
+or 
+
+```
+systemd-pkg: init at 123
+```
+
+Can someone clearify this please?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8444
