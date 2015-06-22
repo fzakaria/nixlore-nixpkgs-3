@@ -1,44 +1,43 @@
 From: "Jude Taylor" <me@jude.bio>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] fix input propagation on security-tool
-Date: Mon, 22 Jun 2015 03:38:21 +0000
-Message-ID: <8453.patch.7851df445415@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] use security_tool in x509-system
+Date: Mon, 22 Jun 2015 03:38:22 +0000
+Message-ID: <8453.patch.ac3acae7a5a2@nixpkgs.nixlore.dev>
 In-Reply-To: <8453@nixpkgs.nixlore.dev>
 References: <8453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8453/commits/7851df44541588c8b089b863b6cd1239ed41e2aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8453/commits/ac3acae7a5a2884fda5751fbd62a8a56580de4b8
 X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/security-tool/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../haskell-modules/configuration-common.nix       | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/security-tool/default.nix b/pkgs/os-specific/darwin/security-tool/default.nix
-index ac495b63c0af..e1e51e6a7c9e 100644
---- a/pkgs/os-specific/darwin/security-tool/default.nix
-+++ b/pkgs/os-specific/darwin/security-tool/default.nix
-@@ -9,8 +9,6 @@ stdenv.mkDerivation rec {
-     sha256 = "0apcz4vy2z5645jhrs60wj3w27mncjjqv42h5lln36g6qs2n9113";
-   };
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index c70fb5c0bc77..ad9f0b2c54af 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -209,12 +209,14 @@ self: super: {
+   # Prevents needing to add security_tool as a build tool to all of x509-system's
+   # dependencies.
+   # TODO: use pkgs.darwin.security_tool once we can build it
+-  x509-system = let security_tool = "/usr";
+-  in overrideCabal super.x509-system (drv: {
+-    patchPhase = (drv.patchPhase or "") + pkgs.stdenv.lib.optionalString pkgs.stdenv.isDarwin ''
+-      substituteInPlace System/X509/MacOS.hs --replace security ${security_tool}/bin/security
+-    '';
+-  });
++  x509-system = if pkgs.stdenv.isDarwin && !pkgs.stdenv.cc.nativeLibc
++    then let inherit (pkgs.darwin) security_tool;
++      in pkgs.lib.overrideDerivation (addBuildDepend super.x509-system security_tool) (drv: {
++        patchPhase = (drv.patchPhase or "") + ''
++          substituteInPlace System/X509/MacOS.hs --replace security ${security_tool}/bin/security
++        '';
++      })
++    else super.x509-system;
  
--  __propagatedImpureHostDeps = import ./impure-deps.nix;
--
-   patchPhase = ''
-     # copied from libsecurity_generic
-     ln -s ${osx_private_sdk}/System/Library/Frameworks/Security.framework/Versions/A/PrivateHeaders Security
-@@ -41,10 +39,10 @@ stdenv.mkDerivation rec {
-     "security_INSTALL_DIR=\$(out)/bin"
-   ];
- 
-+  propagatedBuildInputs = [ Security PCSC Foundation ];
-+
-   buildInputs = [
-     gnustep-make
--    Security
--    Foundation
-     libsecurity_asn1
-     libsecurity_utilities
-     libsecurity_cdsa_utilities
+   double-conversion = if !pkgs.stdenv.isDarwin
+     then super.double-conversion
