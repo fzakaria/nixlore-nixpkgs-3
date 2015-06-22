@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ppl: build error
-Date: Mon, 22 Jun 2015 08:57:16 +0000
-Message-ID: <8455.c114044593@nixpkgs.nixlore.dev>
-In-Reply-To: <8455@nixpkgs.nixlore.dev>
-References: <8455@nixpkgs.nixlore.dev>
+Subject: Re: Leksah in NixOS 14.12 - fails to install
+Date: Mon, 22 Jun 2015 09:53:35 +0000
+Message-ID: <8442.c114054394@nixpkgs.nixlore.dev>
+In-Reply-To: <8442@nixpkgs.nixlore.dev>
+References: <8442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8455#issuecomment-114044593
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8442#issuecomment-114054394
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#8081 seems to do lots of cross-bootstrapping changes.
+Please see the responses on that very page. That build failure did not occur on the release-14.12 branch. I don't believe a package for Leksah even exists in that branch.
