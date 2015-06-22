@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot connect with updated wpa_supplicant
-Date: Mon, 22 Jun 2015 15:34:42 +0000
-Message-ID: <8332.closed.1434987282@nixpkgs.nixlore.dev>
-In-Reply-To: <8332@nixpkgs.nixlore.dev>
-References: <8332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add pkg: asciinema
+Date: Mon, 22 Jun 2015 15:44:52 +0000
+Message-ID: <8459.c114158226@nixpkgs.nixlore.dev>
+In-Reply-To: <8459@nixpkgs.nixlore.dev>
+References: <8459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8332
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8459#issuecomment-114158226
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Rename commit as it said in `CONTRIBUTING.md`
