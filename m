@@ -1,15 +1,17 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] package Citrix Receiver 13.1
-Date: Mon, 22 Jun 2015 17:55:08 +0000
-Message-ID: <8458.c114198920@nixpkgs.nixlore.dev>
-In-Reply-To: <8458@nixpkgs.nixlore.dev>
-References: <8458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findutils: disable test_canonicalize as it fails when user doesn't have permission to list all TMPDIR's parent directories
+Date: Mon, 22 Jun 2015 17:59:09 +0000
+Message-ID: <8324.c114199889@nixpkgs.nixlore.dev>
+In-Reply-To: <8324@nixpkgs.nixlore.dev>
+References: <8324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8458#issuecomment-114198920
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8324#issuecomment-114199889
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-based on the comment at the top of the citrix-receiver expression . is this PR work in progress?
+"IMHO read permissions aren't needed to find whether a file is symlink, and my quick tests confirm that (including readlink -f)"
+
+They're not doing things a standard way I think. Take it up with them if you like.
