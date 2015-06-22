@@ -1,23 +1,18 @@
-From: "berdario" <berdario@users.noreply.github.com>
+From: "mikesperber" <mikesperber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update redis to 3.0.2 (now that 3 is stable, squash it into default)
-Date: Mon, 22 Jun 2015 11:24:32 +0000
-Message-ID: <8176.c114072483@nixpkgs.nixlore.dev>
-In-Reply-To: <8176@nixpkgs.nixlore.dev>
-References: <8176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Unbreak Mac OS X build of OpenSSL 1.0.2.
+Date: Mon, 22 Jun 2015 11:29:36 +0000
+Message-ID: <8456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8176#issuecomment-114072483
-X-GitHub-Login: berdario
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8456
+X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar Done
+The darwin-arch.patch that was needed for previous releases doesn't
+apply, and also doesn't work anymore.  It builds fine without.
 
-The conflict was due to another commit that updated redis:
-
-https://github.com/NixOS/nixpkgs/commits/master/pkgs/servers/nosql/redis/3.0.nix
-
-it was done 7 days after I opened this pull request
-
-I think we need a better way to tackle security issues.... I opened this PR the very same day that redis-3.0.2 has been released, but since I'm not a committer I couldn't label this as `update-package` and `security`... otherwise just labelling them, and then keeping track of the label would be enough
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8456
+base-commit: 88f4b75a00855c878624e465e1a83930aaa92858
