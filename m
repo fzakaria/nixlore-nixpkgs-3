@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fontconfig ignoring fonts installed with nix-env
-Date: Mon, 22 Jun 2015 10:23:02 +0000
-Message-ID: <8318.c114059287@nixpkgs.nixlore.dev>
-In-Reply-To: <8318@nixpkgs.nixlore.dev>
-References: <8318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9copy: init at 3.0.3
+Date: Mon, 22 Jun 2015 10:23:54 +0000
+Message-ID: <8435.c114059381@nixpkgs.nixlore.dev>
+In-Reply-To: <8435@nixpkgs.nixlore.dev>
+References: <8435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8318#issuecomment-114059287
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8435#issuecomment-114059381
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra yes that should be sufficient. We use absolute paths in our fonts.conf so it won't be a problem.
+Please rename commit as it said in `CONTIBUTING.md`.
