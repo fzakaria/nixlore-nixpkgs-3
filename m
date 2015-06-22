@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update core Perl DateTime packages
-Date: Mon, 22 Jun 2015 10:03:43 +0000
-Message-ID: <8452.merged.1434967423@nixpkgs.nixlore.dev>
-In-Reply-To: <8452@nixpkgs.nixlore.dev>
-References: <8452@nixpkgs.nixlore.dev>
+Subject: Re: fontconfig ignoring fonts installed with nix-env
+Date: Mon, 22 Jun 2015 10:23:02 +0000
+Message-ID: <8318.c114059287@nixpkgs.nixlore.dev>
+In-Reply-To: <8318@nixpkgs.nixlore.dev>
+References: <8318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8452
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8318#issuecomment-114059287
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47868d85b2030a8c5216aa8c3d9d053a250b220f.
+@edolstra yes that should be sufficient. We use absolute paths in our fonts.conf so it won't be a problem.
