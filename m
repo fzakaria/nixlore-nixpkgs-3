@@ -1,15 +1,19 @@
-From: "maurer" <maurer@users.noreply.github.com>
+From: "benmont" <benmont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add miscellaneous OCaml Packages
-Date: Mon, 22 Jun 2015 22:49:00 +0000
-Message-ID: <8291.c114292292@nixpkgs.nixlore.dev>
-In-Reply-To: <8291@nixpkgs.nixlore.dev>
-References: <8291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] powerline: 2.1->2.1.4
+Date: Mon, 22 Jun 2015 23:26:56 +0000
+Message-ID: <8466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8291#issuecomment-114292292
-X-GitHub-Login: maurer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8466
+X-GitHub-Login: benmont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl: Anything else I need to do to get this merged?
+Also required me to fix cflags on gyp. Together, these commits make powerline work with tmux 2.0.
+
+Tested on darwin.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8466
+base-commit: 5cd1fd8012f045177fe030a0e3b1313bec44973d
