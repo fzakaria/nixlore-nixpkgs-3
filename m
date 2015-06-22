@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ckbcomp: New package at version 1.129
-Date: Mon, 22 Jun 2015 10:29:52 +0000
-Message-ID: <8448.c114060362@nixpkgs.nixlore.dev>
-In-Reply-To: <8448@nixpkgs.nixlore.dev>
-References: <8448@nixpkgs.nixlore.dev>
+Subject: Re: nix.daemonNiceLevel has no effect on nix-daemon
+Date: Mon, 22 Jun 2015 11:02:13 +0000
+Message-ID: <8303.c114066786@nixpkgs.nixlore.dev>
+In-Reply-To: <8303@nixpkgs.nixlore.dev>
+References: <8303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8448#issuecomment-114060362
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8303#issuecomment-114066786
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice pkg, everything is ok. But please rename commit as it said in `CONTIBUTING.md`.
+I screwed up: I assigned niceness "20", which is invalid. Changing that value to "19" remedied the issue.
