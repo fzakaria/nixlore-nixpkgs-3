@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Unbreak Mac OS X build of OpenSSL 1.0.2.
-Date: Mon, 22 Jun 2015 18:00:17 +0000
-Message-ID: <8456.closed.1434996017@nixpkgs.nixlore.dev>
-In-Reply-To: <8456@nixpkgs.nixlore.dev>
-References: <8456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: added gitit service
+Date: Mon, 22 Jun 2015 18:15:57 +0000
+Message-ID: <8238.c114205362@nixpkgs.nixlore.dev>
+In-Reply-To: <8238@nixpkgs.nixlore.dev>
+References: <8238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8456
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8238#issuecomment-114205362
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@bjornfor thank you for the review! I consider this done. I will let it rest until the weekend at which time I'll cherry-pick if there are no objections.
