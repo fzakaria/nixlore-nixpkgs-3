@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add packages: qutebrowser + dependency pypeg2
-Date: Tue, 23 Jun 2015 14:22:26 +0000
-Message-ID: <8469.merged.1435069346@nixpkgs.nixlore.dev>
-In-Reply-To: <8469@nixpkgs.nixlore.dev>
-References: <8469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] racket: 6.1.1 -> 6.2
+Date: Tue, 23 Jun 2015 14:26:21 +0000
+Message-ID: <8467.merged.1435069581@nixpkgs.nixlore.dev>
+In-Reply-To: <8467@nixpkgs.nixlore.dev>
+References: <8467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8469
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8467
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2aac4c301c61fc9b019e2a76008fd2d2feda9c8e.
+Merged into master as efb3fa7021d307facb227b256d3154c2339c8e83.
