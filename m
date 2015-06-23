@@ -1,16 +1,19 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "laMudri" <laMudri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Document wine's builder-wow.sh
-Date: Tue, 23 Jun 2015 22:16:36 +0000
-Message-ID: <8476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hol: k.8 -> k.10
+Date: Tue, 23 Jun 2015 22:42:54 +0000
+Message-ID: <8477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8476
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8477
+X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bendlas can you explain the purpose of `build-wow.sh` and `wineWow` and whatnot? A comment somewhere would be great. Does `wine64` not work? I remember back in the day when wine was 32-bit only there were some problems but maybe now that changed?
+This also fixes HOL to work with new versions of Poly/ML, which require the `--enable-shared` configuration option.
+
+Rather against its own spirit, I have run the `hol` interpreter, but not proven it correct. ;-)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/8476
+GitHub: https://github.com/NixOS/nixpkgs/pull/8477
+base-commit: c8e66bb9acaa3b70a02cdd043b6f2bc8a39c41a0
