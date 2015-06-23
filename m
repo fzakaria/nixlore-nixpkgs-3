@@ -1,15 +1,18 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jruby: 1.7.12 -> 1.7.20.1 (update package for CVE patch)
-Date: Tue, 23 Jun 2015 17:04:32 +0000
-Message-ID: <8463.merged.1435079072@nixpkgs.nixlore.dev>
-In-Reply-To: <8463@nixpkgs.nixlore.dev>
-References: <8463@nixpkgs.nixlore.dev>
+Subject: Chromium downloads binary blob - should we patch this?
+Date: Tue, 23 Jun 2015 18:06:13 +0000
+Message-ID: <8471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8463
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8471
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22b89f2fcda132adb3258eff8cf12e059989f265.
+As some of you might have heard, [chromium downloads binary blobs](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=786909).
+
+Should we patch this in nixos? Maybe a opt-out/opt-in patch? Or is this already patched?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8471
