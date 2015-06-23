@@ -1,39 +1,63 @@
 From: "obadz" <dav-github@odav.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] monodevelop: 5.9.0.431 -> 5.9.4.5
-Date: Tue, 23 Jun 2015 22:04:40 +0000
-Message-ID: <8474.patch.3f762e27ec9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] dotnet: Paket 1.6.2 -> 1.18.2
+Date: Tue, 23 Jun 2015 22:04:41 +0000
+Message-ID: <8474.patch.24bb5d1a944f@nixpkgs.nixlore.dev>
 In-Reply-To: <8474@nixpkgs.nixlore.dev>
 References: <8474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8474/commits/3f762e27ec9a28f680eb0dc5f2987f53b528daab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8474/commits/24bb5d1a944f4aa4e14790e107c6fd9cada7b932
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/monodevelop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/dotnet-packages.nix | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/editors/monodevelop/default.nix b/pkgs/applications/editors/monodevelop/default.nix
-index b27bc75ed59e..69d6a3b2789d 100644
---- a/pkgs/applications/editors/monodevelop/default.nix
-+++ b/pkgs/applications/editors/monodevelop/default.nix
-@@ -5,13 +5,13 @@
- }:
+diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
+index e08af379da8d..fb9988eac925 100644
+--- a/pkgs/top-level/dotnet-packages.nix
++++ b/pkgs/top-level/dotnet-packages.nix
+@@ -426,12 +426,13 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
  
- stdenv.mkDerivation rec {
--  version = "5.9.0.431";
--  revision = "7560726734fc7267de2fa9abed2509968deefaa8";
-+  version = "5.9.4.5";
-+  revision = "8010a90f6e246b32364e3fb46ef2c9d1be9c9a2b";
-   name = "monodevelop-${version}";
+   Paket = buildDotnetPackage rec {
+     baseName = "Paket";
+-    version = "1.6.2";
++    version = "1.18.2";
  
-   src = fetchurl {
-     url = "http://download.mono-project.com/sources/monodevelop/${name}.tar.bz2";
--    sha256 = "1bgqvlfi6pilj2zxsviqilh63qq98wsijqdiqwpkqchcw741zlyn";
-+    sha256 = "0bim4bfv3zwijafl9g0cx3159zq43dlcv74mnyrda41j4p52w5ji";
-   };
+-    src = fetchurl {
+-      name = "${baseName}-${version}.tar.gz";
+-      url = "https://github.com/fsprojects/Paket/archive/${version}.tar.gz";
+-      sha256 = "1ryslxdgc3r7kcn1gq4bqcyrqdi8z6364aj3lr7yjz71wi22fca8";
++    src = fetchFromGitHub {
++      owner = "fsprojects";
++      repo = "Paket";
++      rev = version;
++      sha256 = "04iwy3mggz7xn36lhzyrwqzlw451a16jblwx131qjm6fnac6rq1m";
+     };
  
-   nunit2510 = fetchurl {
+     buildInputs = [
+@@ -447,12 +448,6 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+       sha256 = "1zxigqgb2s2v755622jbbzibvf91990x2dijhbdgg646vsybkpdp";
+     };
+ 
+-    # fileOctokit = fetchurl {
+-    #   name = "Octokit.fsx";
+-    #   url = https://raw.githubusercontent.com/fsharp/FAKE/8e65e2fc1406f326b44f3f87ec9ca9b3127a6e78/modules/Octokit/Octokit.fsx;
+-    #   sha256 = "16qxwmgyg3fn3z9a8hppv1m579828x7lvfj8qflcgs2g6ciagsir";
+-    # };
+-
+     fileGlobbing = fetchurl {
+       name = "Globbing.fs";
+       url = https://raw.githubusercontent.com/fsharp/FAKE/8e65e2fc1406f326b44f3f87ec9ca9b3127a6e78/src/app/FakeLib/Globbing/Globbing.fs;
+@@ -477,7 +472,7 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+        cp -v "${fileErrorHandling}" "paket-files/fsprojects/Chessie/src/Chessie/ErrorHandling.fs"
+     '';
+ 
+-    xBuildFiles = [ ];
++    xBuildFiles = [ "Paket.sln" ];
+ 
+     outputFiles = [ "bin/*" ];
+     exeFiles = [ "paket.exe" ];
