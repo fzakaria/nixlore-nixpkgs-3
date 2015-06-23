@@ -1,19 +1,21 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "shunxing" <shunxing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] added popcorntime package
-Date: Tue, 23 Jun 2015 20:02:05 +0000
-Message-ID: <8423.c114624694@nixpkgs.nixlore.dev>
-In-Reply-To: <8423@nixpkgs.nixlore.dev>
-References: <8423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Upgrade pandas, remove unnecessary tests.
+Date: Tue, 23 Jun 2015 21:42:11 +0000
+Message-ID: <8411.c114649710@nixpkgs.nixlore.dev>
+In-Reply-To: <8411@nixpkgs.nixlore.dev>
+References: <8411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8423#issuecomment-114624694
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8411#issuecomment-114649710
+X-GitHub-Login: shunxing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar Good catch. I've fixed the comment in the popcorntime-source branch, but have reset this PR to the popcorn-binary branch. There are 3 votes for using the binary package. What is your opinion?
+@teh @domenkozar sorry but I forgot to add some dependencies in the nix file, like html5lib and some others.
 
-@offlinehacker Running npm install on dynamic versions goes against the philosophy of Nix to make things reproducible I guess. What would be really nice is if npm could export all of its to-be-installed packages and versions and we can use that export, combined with package.json to install all the static versions. One hash for the whole node_modules is enough in that case..... still though, that's only for npm, bower would need a similar feature... are there more package managers like these?
+I correctly installed the new version of pandas on my personal machine, adding the right dependencies but I haven't done it on the machine from where I pushed.
 
-Anyway, this is exactly what we've talked about before, so I'll reference https://github.com/NixOS/npm2nix/issues/25 for completeness' sake ;)
+I will ask a new merge in few days.
+
+Thanks for your support.
