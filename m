@@ -1,39 +1,62 @@
 From: "obadz" <dav-github@odav.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] dotnet: FSharp.Compiler.Service 0.0.89 -> 0.0.90
-Date: Tue, 23 Jun 2015 22:04:47 +0000
-Message-ID: <8474.patch.e45788993b5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] dotnet: package Projekt
+Date: Tue, 23 Jun 2015 22:04:48 +0000
+Message-ID: <8474.patch.33e0dbbc4ba2@nixpkgs.nixlore.dev>
 In-Reply-To: <8474@nixpkgs.nixlore.dev>
 References: <8474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8474/commits/e45788993b5bbf26df97b0d39360feadab1724ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8474/commits/33e0dbbc4ba2eb4f3566dff2029ff45bf5e8938f
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/dotnet-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/dotnet-packages.nix | 33 ++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
 
 diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
-index b08d5d5f90bf..97e0f62cf8be 100644
+index 97e0f62cf8be..21b42d1273ba 100644
 --- a/pkgs/top-level/dotnet-packages.nix
 +++ b/pkgs/top-level/dotnet-packages.nix
-@@ -290,13 +290,13 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
- 
-   FSharpCompilerService = buildDotnetPackage rec {
-     baseName = "FSharp.Compiler.Service";
--    version = "0.0.89";
-+    version = "0.0.90";
- 
-     src = fetchFromGitHub {
-       owner = "fsharp";
-       repo = "FSharp.Compiler.Service";
--      rev = "55a8143a82bb31c3e8c1ad2af64eb64162fed0d7";
--      sha256 = "1f5f97382h8v9p0j7c2gksrps12d869m752n692b3g0k8h4zpial";
-+      rev = "a87939ab3f3c571cad79bc3b5f298aa3e180e6b3";
-+      sha256 = "0axr38q8m0h11hhbxg5myd1wwfgysadriln8c7bqsv5sf9djihvd";
+@@ -624,6 +624,39 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
      };
+   };
  
-     buildInputs = [
++  Projekt = buildDotnetPackage rec {
++    baseName = "projekt";
++    version = "git-" + (builtins.substring 0 10 rev);
++    rev = "715a21e5cd3c86310387562618b04e979d0ec9c4";
++
++    src = fetchFromGitHub {
++      inherit rev;
++      owner = "kjnilsson";
++      repo = "projekt";
++      sha256 = "1ph3af07wmia6qkiq1qlywaj2xh6zn5drdx19dwb1g3237h5fnz0";
++    };
++
++    buildInputs = [
++      fsharp
++      dotnetPackages.UnionArgParser
++      dotnetPackages.FsUnit
++    ];
++
++    preConfigure = ''
++      sed -i -e "s/FSharp.Core, Version=\$(TargetFSharpCoreVersion), Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a/FSharp.Core/" src/Projekt/Projekt.fsproj
++    '';
++
++    outputFiles = [ "src/Projekt/bin/Release/*" ];
++
++    meta = {
++      description = "A command-line tool for manipulating F# project files";
++      homepage = "https://github.com/kjnilsson/projekt";
++      license = stdenv.lib.licenses.mit;
++      maintainers = with stdenv.lib.maintainers; [ obadz ];
++      platforms = with stdenv.lib.platforms; linux;
++    };
++  };
++
+   UnionArgParser = buildDotnetPackage rec {
+     baseName = "UnionArgParser";
+     version = "0.8.7";
