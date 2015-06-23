@@ -1,15 +1,15 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jruby: 1.7.12 -> 1.7.20.1 (update package for CVE patch)
-Date: Tue, 23 Jun 2015 13:07:33 +0000
-Message-ID: <8463.c114494354@nixpkgs.nixlore.dev>
-In-Reply-To: <8463@nixpkgs.nixlore.dev>
-References: <8463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hoogle files are generated correctly with ghc 7.10.1, hipbot builds correctly
+Date: Tue, 23 Jun 2015 14:13:01 +0000
+Message-ID: <8441.c114519155@nixpkgs.nixlore.dev>
+In-Reply-To: <8441@nixpkgs.nixlore.dev>
+References: <8441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8463#issuecomment-114494354
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8441#issuecomment-114519155
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, it would be great if you could rename `jruby17` to `jruby` in `all-packages.nix`. Thanks!
+Merged into `staging` in https://github.com/NixOS/nixpkgs/commit/3dd96b1a2ca5c7ac8ce9e1613852aa9ded43e6c1.
