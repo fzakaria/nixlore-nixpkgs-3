@@ -1,17 +1,15 @@
-From: "joelmo" <joelmo@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Nixos virtualbox module, additional options
-Date: Tue, 23 Jun 2015 11:17:29 +0000
-Message-ID: <8462.c114447544@nixpkgs.nixlore.dev>
-In-Reply-To: <8462@nixpkgs.nixlore.dev>
-References: <8462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add ipcalc and sipcalc
+Date: Tue, 23 Jun 2015 11:33:25 +0000
+Message-ID: <8395.merged.1435059205@nixpkgs.nixlore.dev>
+In-Reply-To: <8395@nixpkgs.nixlore.dev>
+References: <8395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8462#issuecomment-114447544
-X-GitHub-Login: joelmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8395
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to use this to make some parts of /home available in the final image. But I have trouble to get this to work, I suspect the build-user can't see it. I have passed this additional option to QEMU `-virtfs local,path=/home/,security_model=none,mount_tag=home`. Any ideas how I can make this work?
-
-edit: I forgot to mount it... added a new commit that also documents how one can provide additional files to the image.
+Merged into master as 0f1abcc78db7ea492e9cd6a7c7d631d06c22fe72.
