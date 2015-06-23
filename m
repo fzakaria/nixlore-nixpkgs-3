@@ -1,15 +1,19 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "mbbx6spp" <mbbx6spp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atom-shell: renamed to electron and updated 0.19.1 -> 0.28.2
-Date: Tue, 23 Jun 2015 15:54:22 +0000
-Message-ID: <8422.merged.1435074862@nixpkgs.nixlore.dev>
-In-Reply-To: <8422@nixpkgs.nixlore.dev>
-References: <8422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jruby: 1.7.12 -> 1.7.20.1 (update package for CVE patch)
+Date: Tue, 23 Jun 2015 17:02:05 +0000
+Message-ID: <8463.c114573050@nixpkgs.nixlore.dev>
+In-Reply-To: <8463@nixpkgs.nixlore.dev>
+References: <8463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8422
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8463#issuecomment-114573050
+X-GitHub-Login: mbbx6spp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 266531b5b0a20f55d6618438b313311268a926a0.
+@jagajaga updated commit message to conform to a straight version update since that is now the change (it wasn't originally).
+
+@wizeman `jruby17` -> `jruby`: done.
+
+Thanks.
