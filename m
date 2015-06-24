@@ -1,15 +1,19 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: fix license
-Date: Wed, 24 Jun 2015 11:39:22 +0000
-Message-ID: <8475.merged.1435145962@nixpkgs.nixlore.dev>
-In-Reply-To: <8475@nixpkgs.nixlore.dev>
-References: <8475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Don't block the system after starting stumpwm
+Date: Wed, 24 Jun 2015 12:01:11 +0000
+Message-ID: <8484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8475
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8484
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec222230a5281cd857a715f38063b80bc09523e1.
+This is important to let nixos configure everything, e.g., a desktop manager.
+
+cc @the-kenny @hiberno
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8484
+base-commit: d51a81690ca014d97153b688aa6ec89ace4ce321
