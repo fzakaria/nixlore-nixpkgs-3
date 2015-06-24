@@ -1,38 +1,19 @@
-From: "Damien Cassou" <damien@cassou.me>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stumpwm: don't block after starting stumpwm
-Date: Wed, 24 Jun 2015 12:01:12 +0000
-Message-ID: <8484.patch.0bd3737bd05d@nixpkgs.nixlore.dev>
-In-Reply-To: <8484@nixpkgs.nixlore.dev>
-References: <8484@nixpkgs.nixlore.dev>
+Subject: Re: The setup-hook of Qt5 add unwanted dependencies to packages.
+Date: Wed, 24 Jun 2015 12:27:43 +0000
+Message-ID: <8483.c114849771@nixpkgs.nixlore.dev>
+In-Reply-To: <8483@nixpkgs.nixlore.dev>
+References: <8483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8484/commits/0bd3737bd05d75697e5103322f52d880882241ab
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8483#issuecomment-114849771
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is important to let nixos configure everything, e.g., a desktop
-manager.
----
- nixos/modules/services/x11/window-managers/stumpwm.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+As I indicated on your pull request, we should not remove those lines. That the dependencies are unwanted does not mean they are unneeded. In particular:
+- Removing `propagatedBuildInputs` will break every library that depends on Qt because qmake always wants all transitive dependencies to be available.
+- Removing `propagatedUserEnvPkgs` will break packages at runtime if they use Qt plugins or anything they transitively depend on uses Qt plugins.
 
-diff --git a/nixos/modules/services/x11/window-managers/stumpwm.nix b/nixos/modules/services/x11/window-managers/stumpwm.nix
-index a876f13fd214..eb7b8665f23c 100644
---- a/nixos/modules/services/x11/window-managers/stumpwm.nix
-+++ b/nixos/modules/services/x11/window-managers/stumpwm.nix
-@@ -21,9 +21,10 @@ in
-   config = mkIf cfg.enable {
-     services.xserver.windowManager.session = singleton {
-       name = "stumpwm";
--      start = "
--        ${pkgs.stumpwm}/bin/stumpwm
--      ";
-+      start = ''
-+        ${pkgs.stumpwm}/bin/stumpwm &
-+        waitPID=$!
-+      '';
-     };
-     environment.systemPackages = [ pkgs.stumpwm ];
-   };
+I think this is too burdensome to put on package maintainers. Instead, I will add a flag `qt5DontPropagate` which you can set to turn off `propagatedBuildInputs` and `propagatedUserEnvPkgs` on a per-package basis.
