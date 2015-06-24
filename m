@@ -1,15 +1,22 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hotfixes for nixos-unstable
-Date: Wed, 24 Jun 2015 10:14:31 +0000
-Message-ID: <8480.c114815189@nixpkgs.nixlore.dev>
-In-Reply-To: <8480@nixpkgs.nixlore.dev>
-References: <8480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tiled: update to 0.12.3 and build with qt5
+Date: Wed, 24 Jun 2015 10:18:16 +0000
+Message-ID: <8481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8480#issuecomment-114815189
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8481
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on how unstable is represented. If it’s a tag it could simple be moved manually to cherry-picked hotfixes and automatically to master once the tests pass.
+Hi, @ttuegel 
+the setup-hook of qtbase add a lot of unwanted depends to tiled by
+writting `propagated-build-inputs` and `propagated-user-env-packages`.
+when using `qt5.tools`, it will add qtwebkit, qtsvg, etc.
+
+does the propagation really needed?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8481
+base-commit: 4ad434e521fb27ecf9f3667a43307ee7a4346115
