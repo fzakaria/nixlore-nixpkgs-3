@@ -1,28 +1,23 @@
 From: "tmmcguire" <tmmcguire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: es-git: failure while installing from source
-Date: Wed, 24 Jun 2015 16:34:29 +0000
-Message-ID: <8487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] es: bugfix for man page install
+Date: Wed, 24 Jun 2015 16:56:27 +0000
+Message-ID: <8488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8488
 X-GitHub-Login: tmmcguire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to install es-git, I get:
+Installing es results in an error if the man/man1 directory does not exist. This patch explicitly creates that directory.
 
-```
-$ nix-env -i es-git
-installing ‘es-git-2015-04-11’
-building path(s) ‘/home/mcguire/soft/nix/nix/store/8wxi38yv1rzn7q9g77jnvg2x4k92w7lj-user-environment’
-Wide character in die at /home/mcguire/soft/nix/nix/store/lzwp5qxj464a0w0j5s135d9x2mq7rc58-buildenv.pl line 57.
-collision between directory ‘/home/mcguire/soft/nix/nix/store/p3qbm7ggz152jqgxa8c97dblcgw4xh8s-hello-2.10/share/man/man1’ and non-directory ‘/home/mcguire/soft/nix/nix/store/1aw072yinb2vjg6408m9qhwggp3dpz8x-es-git-2015-04-11/share/man/man1’ at /home/mcguire/soft/nix/nix/store/lzwp5qxj464a0w0j5s135d9x2mq7rc58-buildenv.pl line 57.
-builder for ‘/home/mcguire/soft/nix/nix/store/xykkhwsl4j4vckscn9599s5rqv58ckgi-user-environment.drv’ failed with exit code 255
-error: build of ‘/home/mcguire/soft/nix/nix/store/xykkhwsl4j4vckscn9599s5rqv58ckgi-user-environment.drv’ failed
-```
+See Issue #8487.
 
-It appears there is a bug in the upstream package when installing the man page without an existing man/man1 directory. I'll try getting a fix for that together as soon as I remember my `install` voodoo. In the mean time, a fix in `default.nix` is pretty simple; I'll have a pull request shortly. (I'm new here, BTW. Geeze, all these new-fangled hula-hoops and transistor radios....)
+I've tested it with nix-build.
+
+cc @sjmackenzie
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/8487
+GitHub: https://github.com/NixOS/nixpkgs/pull/8488
+base-commit: df92d1c711434ab864115597edd00bd4fa0d805c
