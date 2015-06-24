@@ -1,39 +1,36 @@
-From: "Ryan Scheel (Havvy)" <ryan.havvy@gmail.com>
+From: "travisbhartwell" <travisbhartwell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update io.js (2.2.1->2.3.1)
-Date: Wed, 24 Jun 2015 00:08:14 +0000
-Message-ID: <8478.patch.1c71cc5d65d4@nixpkgs.nixlore.dev>
-In-Reply-To: <8478@nixpkgs.nixlore.dev>
-References: <8478@nixpkgs.nixlore.dev>
+Subject: Chromium doesn't see WideVine component needed by Netflix, even if enabled
+Date: Wed, 24 Jun 2015 08:01:27 +0000
+Message-ID: <8479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8478/commits/1c71cc5d65d497d8ace6025becc6c680e20b3efa
-X-GitHub-Login: Havvy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8479
+X-GitHub-Login: travisbhartwell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/iojs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I attempted to watch Netflix with Chromium and got this error:
 
-diff --git a/pkgs/development/web/iojs/default.nix b/pkgs/development/web/iojs/default.nix
-index 2ed6e1adade8..8c90e421944f 100644
---- a/pkgs/development/web/iojs/default.nix
-+++ b/pkgs/development/web/iojs/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchurl, python, utillinux, openssl_1_0_2, http-parser, zlib, libuv }:
- 
- let
--  version = "2.2.1";
-+  version = "2.3.1";
-   inherit (stdenv.lib) optional maintainers licenses platforms;
- in stdenv.mkDerivation {
-   name = "iojs-${version}";
- 
-   src = fetchurl {
-     url = "https://iojs.org/dist/v${version}/iojs-v${version}.tar.gz";
--    sha256 = "1ylmj69nwhqqwn1grphlrzny9dp4bspx4172q41izr6dyk29rrsm";
-+    sha256 = "1vkahs7ky551gl52l8j8f2w8ajasjblqqmhird5ll87wccx8w6f2";
-   };
- 
-   prePatch = ''
+![netflix](https://cloud.githubusercontent.com/assets/10110/8325007/fd5cb276-1a12-11e5-9a15-e7cdf08eb942.png)
+
+I saw in pkgs/applications/networking/browsers/chromium/plugins.nix an option `enableWideVine` exists, which I did like this in my configuration.nix:
+
+```
+  nixpkgs.config = {
+    chromium = {
+      enablePepperFlash = true;
+      enablePepperPDF = true;
+      enableWideVine = true;
+    };
+  };
+```
+
+After doing `nixos-rebuild switch` I see that a directory ending in `chromium-binary-plugins-widevine` exists.  Even after restarting the browser, this same error still shows up.  I was running chromiumBeta and I even downgraded to the regular stable chromium package and still no luck.
+
+I'm running an up-to-date NixOS unstable channel.
+
+How can I help debug this?  I'm Nafai on #nixos.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8479
