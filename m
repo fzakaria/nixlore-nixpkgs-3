@@ -1,44 +1,28 @@
 From: "Brian Gebala" <brian@pancake-labs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] Renamed NodeJS package.
-Date: Thu, 25 Jun 2015 03:50:46 +0000
-Message-ID: <8495.patch.f346378a2b18@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] Formatting.
+Date: Thu, 25 Jun 2015 03:50:47 +0000
+Message-ID: <8495.patch.5947bbdf4d17@nixpkgs.nixlore.dev>
 In-Reply-To: <8495@nixpkgs.nixlore.dev>
 References: <8495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8495/commits/f346378a2b184fc3f8456041809613cb805006c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8495/commits/5947bbdf4d172c2c7fe0f44be98c57bc121ac2af
 X-GitHub-Login: severian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/ai2/nodejs/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 711ad91c1cdd..db0d9edb262a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -243,11 +243,6 @@ let
-     else
-       stdenv);
+diff --git a/pkgs/ai2/nodejs/default.nix b/pkgs/ai2/nodejs/default.nix
+index 23ed8ba26bd3..a755019a2103 100644
+--- a/pkgs/ai2/nodejs/default.nix
++++ b/pkgs/ai2/nodejs/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, openssl, python, zlib, v8, utillinux, http-parser, pkgconfig, runCommand, which, ...}:
++{ stdenv, fetchurl, openssl, python, zlib, v8, utillinux, http-parser, pkgconfig, runCommand, which, ... }:
  
--  ### AI2
--
--  ai2NodeJs = callPackage ../ai2/nodejs {};
--
--
-   ### BUILD SUPPORT
- 
-   attrSetToDir = arg: import ../build-support/upstream-updater/attrset-to-dir.nix {
-@@ -13014,4 +13009,9 @@ let
- 
-   hbase = callPackage ../servers/hbase {};
- 
-+
-+  ### Custom packages.
-+
-+  nodejs12 = callPackage ../ai2/nodejs {};
-+
- }; in self; in pkgs
+ let
+   dtrace = runCommand "dtrace-native" {} ''
