@@ -1,15 +1,15 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "calvinchengx" <calvinchengx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot connect with updated wpa_supplicant
-Date: Thu, 25 Jun 2015 08:56:22 +0000
-Message-ID: <8332.c115169997@nixpkgs.nixlore.dev>
-In-Reply-To: <8332@nixpkgs.nixlore.dev>
-References: <8332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] temporary directory for `$HOME` is required for stack to compile
+Date: Thu, 25 Jun 2015 08:59:03 +0000
+Message-ID: <8497.c115171361@nixpkgs.nixlore.dev>
+In-Reply-To: <8497@nixpkgs.nixlore.dev>
+References: <8497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8332#issuecomment-115169997
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8497#issuecomment-115171361
+X-GitHub-Login: calvinchengx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wkennington Well, it seems that at least our version of Eduroam requires it. This is a major issue now. :-(
+Ah, I see. So, I have to declare `stack` in `haskell-modules/configuration-common` and apply my preconfigure. Got it. Will make a new pull request.
