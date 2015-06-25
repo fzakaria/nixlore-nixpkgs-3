@@ -1,19 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "calvinchengx" <calvinchengx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Make mariadb conform to multiple-outputs
-Date: Thu, 25 Jun 2015 10:42:46 +0000
-Message-ID: <8494.c115207468@nixpkgs.nixlore.dev>
-In-Reply-To: <8494@nixpkgs.nixlore.dev>
-References: <8494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] temporary directory for `$HOME` is required for stack to compile
+Date: Thu, 25 Jun 2015 11:13:57 +0000
+Message-ID: <8497.c115212632@nixpkgs.nixlore.dev>
+In-Reply-To: <8497@nixpkgs.nixlore.dev>
+References: <8497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8494#issuecomment-115207468
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8497#issuecomment-115212632
+X-GitHub-Login: calvinchengx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Though probably it's more effective to specify the few references that you want to guard against, e.g.
-
-```
-disallowedReferences.bin = ["dev"];
-```
+@peti build failed with a strange out of memory error and it says "Please disregard the result of this Travis build."  How can we run this build again?
