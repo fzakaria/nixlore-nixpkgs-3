@@ -1,28 +1,15 @@
-From: "Brian Gebala" <brian@pancake-labs.com>
+From: "severian" <severian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/19] Formatting.
-Date: Thu, 25 Jun 2015 03:50:47 +0000
-Message-ID: <8495.patch.5947bbdf4d17@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/19] Merge pull request #1 from briangebala/release-14.12
+Date: Thu, 25 Jun 2015 03:50:48 +0000
+Message-ID: <8495.patch.fa6da30a91b8@nixpkgs.nixlore.dev>
 In-Reply-To: <8495@nixpkgs.nixlore.dev>
 References: <8495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8495/commits/5947bbdf4d172c2c7fe0f44be98c57bc121ac2af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8495/commits/fa6da30a91b81e862843a93ff5adde1f294e259f
 X-GitHub-Login: severian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/ai2/nodejs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/ai2/nodejs/default.nix b/pkgs/ai2/nodejs/default.nix
-index 23ed8ba26bd3..a755019a2103 100644
---- a/pkgs/ai2/nodejs/default.nix
-+++ b/pkgs/ai2/nodejs/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, openssl, python, zlib, v8, utillinux, http-parser, pkgconfig, runCommand, which, ...}:
-+{ stdenv, fetchurl, openssl, python, zlib, v8, utillinux, http-parser, pkgconfig, runCommand, which, ... }:
- 
- let
-   dtrace = runCommand "dtrace-native" {} ''
+[nixlore: commit fa6da30a91b81e862843a93ff5adde1f294e259f is a merge and has no patch of its own.]
