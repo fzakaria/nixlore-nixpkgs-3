@@ -1,15 +1,24 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add packages: qutebrowser + dependency pypeg2
-Date: Wed, 24 Jun 2015 23:09:00 +0000
-Message-ID: <8469.c115042018@nixpkgs.nixlore.dev>
-In-Reply-To: <8469@nixpkgs.nixlore.dev>
-References: <8469@nixpkgs.nixlore.dev>
+Subject: Could we have fetchurl save files which do not match the checksum?
+Date: Thu, 25 Jun 2015 00:17:10 +0000
+Message-ID: <8493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8469#issuecomment-115042018
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8493
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, that’s probably due to older PyQt. There are reports of qutebrowser crashing with PyQt < 5.4.2.
+It should still definitely fail as it does now if the checksum is wrong as well as print both checksums, but it would be good if we could avoid re-downloading the file after correcting the checksum.
+
+I'm not implement this feature but I do find myself downloading the same (large) files two, sometimes three times.
+
+nix-prefetch-url is good but not convenient when used in conjunction with fetchFromGitHub and not exactly practical when changing a large number of files.
+
+One downside is genuinely corrupted files would end up in the store but they would eventually get garbage collected so I don't think that's a big deal.
+
+Thoughts?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8493
