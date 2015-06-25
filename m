@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Too slow downloads from cache
-Date: Thu, 25 Jun 2015 16:07:47 +0000
-Message-ID: <8502.c115305700@nixpkgs.nixlore.dev>
-In-Reply-To: <8502@nixpkgs.nixlore.dev>
-References: <8502@nixpkgs.nixlore.dev>
+Subject: Re: Cannot connect with updated wpa_supplicant
+Date: Thu, 25 Jun 2015 16:11:48 +0000
+Message-ID: <8332.c115306534@nixpkgs.nixlore.dev>
+In-Reply-To: <8332@nixpkgs.nixlore.dev>
+References: <8332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8502#issuecomment-115305700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8332#issuecomment-115306534
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I now tried ~8 attempts total from ~4 URLs above from CZ and I'm getting ~8 MB/s, but I must admit the university connection is [very good](http://www.cesnet.cz/services/ip-connectivity-ip/cesnet2-network-topology/?lang=en), IMHO.
+@devhell: the point is that before 2.4 there was no support for TLS 1.2 enabled by default, although it technically could be enabled IIRC (it's just we didn't have it in nixpkgs).
