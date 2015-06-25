@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mirror for file-5.22 tool behaving strangely
-Date: Thu, 25 Jun 2015 14:15:15 +0000
-Message-ID: <8500.closed.1435241715@nixpkgs.nixlore.dev>
-In-Reply-To: <8500@nixpkgs.nixlore.dev>
-References: <8500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add j2cli package, a shell script templating helper
+Date: Thu, 25 Jun 2015 14:36:52 +0000
+Message-ID: <8501.merged.1435243012@nixpkgs.nixlore.dev>
+In-Reply-To: <8501@nixpkgs.nixlore.dev>
+References: <8501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8500
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8501
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as ddade52f0ea0ab8e44f3400036a4044a084c27d4.
