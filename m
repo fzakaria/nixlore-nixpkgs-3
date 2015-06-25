@@ -1,17 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Make mariadb conform to multiple-outputs
-Date: Thu, 25 Jun 2015 08:53:38 +0000
-Message-ID: <8494.c115168612@nixpkgs.nixlore.dev>
-In-Reply-To: <8494@nixpkgs.nixlore.dev>
-References: <8494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] temporary directory for `$HOME` is required for stack to compile
+Date: Thu, 25 Jun 2015 08:56:20 +0000
+Message-ID: <8497.c115169975@nixpkgs.nixlore.dev>
+In-Reply-To: <8497@nixpkgs.nixlore.dev>
+References: <8497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8494#issuecomment-115168612
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8497#issuecomment-115169975
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe this should be done on the multiple-outputs branch?
+If you'll read the first line of the file you've edited, then you'll find that this patch is not going to have any lasting effects.
 
-Also, why `libmysql` instead of `mysql.lib`?
+Instead, the proper way to apply this patch is the same approach as https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/haskell-modules/configuration-common.nix#L855.
