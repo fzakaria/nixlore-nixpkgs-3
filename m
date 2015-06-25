@@ -1,66 +1,64 @@
 From: "Sven Keidel" <svenkeidel@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] isabelle: 2014 -> 2015
-Date: Thu, 25 Jun 2015 21:46:01 +0000
-Message-ID: <8510.patch.9ce9b177d290@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] isabelle: add texlive dependency
+Date: Thu, 25 Jun 2015 21:46:02 +0000
+Message-ID: <8510.patch.d376ea7e4277@nixpkgs.nixlore.dev>
 In-Reply-To: <8510@nixpkgs.nixlore.dev>
 References: <8510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8510/commits/9ce9b177d290bc2947f4683f95dac63dd794a6eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8510/commits/d376ea7e42774662e3ac0d206406ca4de12387c3
 X-GitHub-Login: svenkeidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/logic/isabelle/default.nix            | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/applications/science/logic/isabelle/default.nix | 10 +++++++++-
+ pkgs/top-level/all-packages.nix                      |  2 +-
+ 2 files changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/science/logic/isabelle/default.nix b/pkgs/applications/science/logic/isabelle/default.nix
-index 97534b0ddd36..98b71b7f5007 100644
+index 98b71b7f5007..dc137423ae28 100644
 --- a/pkgs/applications/science/logic/isabelle/default.nix
 +++ b/pkgs/applications/science/logic/isabelle/default.nix
-@@ -2,22 +2,22 @@
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, perl, nettools, java, polyml, proofgeneral }:
++{ stdenv, fetchurl, perl, nettools, java, polyml, proofgeneral, texLive }:
  # nettools needed for hostname
  
  let
--  dirname = "Isabelle2014";
-+  dirname = "Isabelle2015";
-   theories = ["HOL" "FOL" "ZF"];
- in
- 
- stdenv.mkDerivation {
--  name = "isabelle-2014";
-+  name = "isabelle-2015";
-   inherit dirname theories;
- 
-   src = if stdenv.isDarwin
-     then fetchurl {
--      url = http://isabelle.in.tum.de/website-Isabelle2014/dist/Isabelle2014_macos.tar.gz;
--      sha256 = "1aa3vz2nnkkyd4mlsqbs69jqfxlll5h0k5fj9m1j9wqiddqwvwcf";
-+      url = http://isabelle.in.tum.de/dist/Isabelle2015.dmg;
-+      sha256 = "1vhm10qc1rn3wy9r12clrl33p64h3q1aj41mcnxkbnsyg2bx03im";
-     }
-     else fetchurl {
--      url = http://isabelle.in.tum.de/website-Isabelle2014/dist/Isabelle2014_linux.tar.gz;
--      sha256 = "0z81pwwllavka4r57fx6yi9kbpbb9xbanp8dsjix49qpyj2a72jy";
-+      url = http://isabelle.in.tum.de/dist/Isabelle2015_linux.tar.gz;
-+      sha256 = "13kqm458d8mw7il1zg5bdb1nfbb869p331d75xzlm2v9xgjxx862";
-     };
- 
-   buildInputs = [ perl polyml ]
-@@ -32,12 +32,13 @@ stdenv.mkDerivation {
+@@ -32,6 +32,11 @@ stdenv.mkDerivation {
        --replace /usr/bin/env $ENV
      substituteInPlace lib/Tools/install \
        --replace /usr/bin/env $ENV
-+    sed -i 's|isabelle_java java|${java}/bin/java|g' lib/Tools/java
++    substituteInPlace lib/Tools/latex \
++      --replace '$ISABELLE_LATEX' ${texLive}/bin/latex \
++      --replace '$ISABELLE_PDFLATEX' ${texLive}/bin/pdflatex \
++      --replace '$ISABELLE_BIBTEX' ${texLive}/bin/bibtex \
++      --replace '$ISABELLE_MAKEINDEX' ${texLive}/bin/mkindex
+     sed -i 's|isabelle_java java|${java}/bin/java|g' lib/Tools/java
      substituteInPlace etc/settings \
        --subst-var-by ML_HOME "${polyml}/bin" \
-       --subst-var-by PROOFGENERAL_HOME "${proofgeneral}/share/emacs/site-lisp/ProofGeneral"
-     substituteInPlace contrib/jdk/etc/settings \
-       --replace ISABELLE_JDK_HOME= '#ISABELLE_JDK_HOME='
--    substituteInPlace contrib/polyml-5.5.2-1/etc/settings \
-+    substituteInPlace contrib/polyml-*/etc/settings \
-       --replace 'ML_HOME="$POLYML_HOME/$ML_PLATFORM"' \
-                 "ML_HOME=\"${polyml}/bin\""
+@@ -44,6 +49,9 @@ stdenv.mkDerivation {
    '';
+ 
+   buildPhase = ''
++    pushd contrib/exec_process*/
++    ./build x86_64-linux
++    popd
+     ISABELLE_JDK_HOME=${java} ./bin/isabelle build -s $theories
+   '';
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3f7e25d6314f..22316f898241 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14434,7 +14434,7 @@ let
+   };
+ 
+   isabelle = import ../applications/science/logic/isabelle {
+-    inherit (pkgs) stdenv fetchurl nettools perl polyml;
++    inherit (pkgs) stdenv fetchurl nettools perl polyml texLive;
+     inherit (pkgs.emacs24Packages) proofgeneral;
+     java = if stdenv.isLinux then jre else jdk;
+   };
