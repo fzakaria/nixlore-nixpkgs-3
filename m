@@ -1,15 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "svenkeidel" <svenkeidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] E prover: do not build the manual
-Date: Thu, 25 Jun 2015 21:41:11 +0000
-Message-ID: <8509.c115406242@nixpkgs.nixlore.dev>
-In-Reply-To: <8509@nixpkgs.nixlore.dev>
-References: <8509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] isabelle: 2014 -> 2015
+Date: Thu, 25 Jun 2015 21:46:00 +0000
+Message-ID: <8510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8509#issuecomment-115406242
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8510
+X-GitHub-Login: svenkeidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If there is a consistent desire to remove TeXLive dependencies where they are not critical, I don't have anything against.
+Hi,
+
+I updated to the 2015 version. @jwiegley can you take a look?
+
+Best,
+Sven
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8510
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
