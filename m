@@ -1,15 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "severian" <severian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Make mariadb conform to multiple-outputs
-Date: Thu, 25 Jun 2015 01:03:36 +0000
-Message-ID: <8494.c115059141@nixpkgs.nixlore.dev>
-In-Reply-To: <8494@nixpkgs.nixlore.dev>
-References: <8494@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] Grafana 2
+Date: Thu, 25 Jun 2015 03:50:44 +0000
+Message-ID: <8495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8494#issuecomment-115059141
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8495
+X-GitHub-Login: severian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Let me know if this makes sense with your multiple outputs changes.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8495
+base-commit: 891701ed253f16e49ade3258cb562d3316e4a9ba
