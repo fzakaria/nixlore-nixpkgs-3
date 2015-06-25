@@ -1,70 +1,20 @@
-From: "Christoph Hrdinka" <c.github@hrdinka.at>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vigra: 0.9.0 -> 0.10.0
-Date: Thu, 25 Jun 2015 21:08:34 +0000
-Message-ID: <8507.patch.94d79cc9bea2@nixpkgs.nixlore.dev>
-In-Reply-To: <8507@nixpkgs.nixlore.dev>
-References: <8507@nixpkgs.nixlore.dev>
+Subject: postfix: removed recipient_delimiter support
+Date: Thu, 25 Jun 2015 21:33:10 +0000
+Message-ID: <8508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8507/commits/94d79cc9bea20d11746f7c30c25ab53dae7299cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8508
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/vigra/default.nix | 35 +++++++++++---------
- 1 file changed, 19 insertions(+), 16 deletions(-)
+The recipient_delimiter option got removed from the postfix service recently in [1](https://github.com/NixOS/nixpkgs/commit/88f4b75a00855c878624e465e1a83930aaa92858) by @peti . My setup depends on this feature and as far as I can tell it never got removed from postfix nor stopped working (at least for me).
 
-diff --git a/pkgs/development/libraries/vigra/default.nix b/pkgs/development/libraries/vigra/default.nix
-index 04bef5ef41c3..28852fd97d66 100644
---- a/pkgs/development/libraries/vigra/default.nix
-+++ b/pkgs/development/libraries/vigra/default.nix
-@@ -1,28 +1,31 @@
--{ stdenv, fetchurl, cmake, libtiff, libpng, libjpeg, doxygen, python,
--  fftw, fftwSinglePrec, hdf5, boost, numpy }:
-+{ stdenv, fetchurl, boost, cmake, doxygen, fftw, fftwSinglePrec, hdf5, ilmbase
-+, libjpeg, libpng, libtiff, numpy, openexr, python }:
-+
- stdenv.mkDerivation rec {
--  name = "vigra-1.9.0";
-+  name = "vigra-${version}";
-+  version = "1.10.0";
- 
-   src = fetchurl {
--    urls = [
--      "${meta.homepage}/${name}-src.tar.gz"
--      "${meta.homepage}-old-versions/${name}-src.tar.gz"
--      ];
--    sha256 = "00fg64da6dj9k42d90dz6y7x91xw1xqppcla14im74m4afswrgcg";
-+    url = "https://github.com/ukoethe/vigra/archive/Version-${stdenv.lib.replaceChars ["."] ["-"] version}.tar.gz";
-+    sha256 = "1y3yii8wnyz68n0mzcmjylwd6jchqa3l913v39l2zsd2rv5nyvs0";
-   };
- 
--  buildInputs = [ cmake fftw fftwSinglePrec libtiff libpng libjpeg python boost
--    numpy hdf5 ];
-+  NIX_CFLAGS_COMPILE = "-I${ilmbase}/include/OpenEXR";
-+
-+  buildInputs = [ boost cmake fftw fftwSinglePrec hdf5 ilmbase libjpeg libpng
-+                  libtiff numpy openexr python ];
- 
-   preConfigure = "cmakeFlags+=\" -DVIGRANUMPY_INSTALL_DIR=$out/lib/${python.libPrefix}/site-packages\"";
--  cmakeFlags = stdenv.lib.optionals (stdenv.system == "x86_64-linux")
--      [ "-DCMAKE_CXX_FLAGS=-fPIC" "-DCMAKE_C_FLAGS=-fPIC" ];
- 
--  meta = {
-+  cmakeFlags = [ "-DWITH_OPENEXR=1" ]
-+            ++ stdenv.lib.optionals (stdenv.system == "x86_64-linux")
-+                  [ "-DCMAKE_CXX_FLAGS=-fPIC" "-DCMAKE_C_FLAGS=-fPIC" ];
-+
-+  meta = with stdenv.lib; {
-     description = "Novel computer vision C++ library with customizable algorithms and data structures";
-     homepage = http://hci.iwr.uni-heidelberg.de/vigra;
--    license = stdenv.lib.licenses.mit;
--    maintainers = with stdenv.lib.maintainers; [viric];
--    platforms = with stdenv.lib.platforms; linux;
-+    license = licenses.mit;
-+    maintainers = [ maintainers.viric ];
-+    platforms = platforms.linux;
-   };
- }
+From the diff I can see that the camel case variant recipientDelimiter was used in the old service file which is wrong. All names in postfix use an underscore—therefor recipient_delimiter should be valid as described in [2](http://www.postfix.org/postconf.5.html#recipient_delimiter). Postfix even widened its support this feature in 2.11.\* as reported in [3](http://www.postfix.org/announcements/postfix-2.11.0.html).
+
+I am asking for some clearance—maybe I have missed some news on the postfix side. If just the camel case was was the issue I am happy to submit a new patch to fix this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8508
