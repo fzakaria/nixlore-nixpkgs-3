@@ -1,23 +1,17 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] New package: vault
-Date: Thu, 25 Jun 2015 23:16:40 +0000
-Message-ID: <8511.c115427725@nixpkgs.nixlore.dev>
-In-Reply-To: <8511@nixpkgs.nixlore.dev>
-References: <8511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stow: patch that removes warning for 2.2.0
+Date: Fri, 26 Jun 2015 02:30:52 +0000
+Message-ID: <8513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8511#issuecomment-115427725
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8513
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Thu, Jun 25, 2015 at 04:00:03PM -0700, William A. Kennington III wrote:
+This removes an annoying warning that is only going to be patched with the next release, which could be quite a while. See http://git.savannah.gnu.org/cgit/stow.git/commit/?id=d788ce0c1c59b3158270143659f7a4363da73056
 
-I am a bit worrying about build against random versions of dependencies.
-Also I am curious, do we have some tool to detect build inputs, which already
-packaged?
-
-> This also isn't using buildGoPackage so I recommend reverting.
-> 
-> > Oooooops.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8513
+base-commit: d51a81690ca014d97153b688aa6ec89ace4ce321
