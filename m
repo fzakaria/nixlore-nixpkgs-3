@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: Emacs now can access all NixOS info files
-Date: Fri, 26 Jun 2015 13:59:34 +0000
-Message-ID: <8519.c115699070@nixpkgs.nixlore.dev>
-In-Reply-To: <8519@nixpkgs.nixlore.dev>
-References: <8519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] New package: vault
+Date: Fri, 26 Jun 2015 14:01:22 +0000
+Message-ID: <8511.c115699413@nixpkgs.nixlore.dev>
+In-Reply-To: <8511@nixpkgs.nixlore.dev>
+References: <8511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8519#issuecomment-115699070
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8511#issuecomment-115699413
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti If you are talking about the OS `info` binary file, then yes, nothing will change. If you are talking about the Emacs `info` command, then, this is exactly what this patch is about :-). With this patch, the `info` Emacs command will display a list of all info files registered in NixOS.
+@avnik if you look at my `hologram` package, I think you'll find that it produces more than one binary in the `goPackages` framework.
