@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stumpwm: use full-path of xdpyinfo
-Date: Fri, 26 Jun 2015 14:24:28 +0000
-Message-ID: <8518.closed.1435328668@nixpkgs.nixlore.dev>
-In-Reply-To: <8518@nixpkgs.nixlore.dev>
-References: <8518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeville: delete expression
+Date: Fri, 26 Jun 2015 15:09:42 +0000
+Message-ID: <8505.merged.1435331382@nixpkgs.nixlore.dev>
+In-Reply-To: <8505@nixpkgs.nixlore.dev>
+References: <8505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8518
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8505
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as dd73d2af87580ef53df5f97750a432e81dbd1edf.
