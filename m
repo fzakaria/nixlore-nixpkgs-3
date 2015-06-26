@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing libtiff : Network is unreachable
-Date: Fri, 26 Jun 2015 16:37:51 +0000
-Message-ID: <8516.c115748684@nixpkgs.nixlore.dev>
-In-Reply-To: <8516@nixpkgs.nixlore.dev>
-References: <8516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtpass: init at 0.8.4
+Date: Fri, 26 Jun 2015 17:19:06 +0000
+Message-ID: <8506.merged.1435339146@nixpkgs.nixlore.dev>
+In-Reply-To: <8506@nixpkgs.nixlore.dev>
+References: <8506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8516#issuecomment-115748684
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8506
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Information from `~/*`  wouldn't be used during nix builds.
-- Since f40c885a34c on staging, libtiff won't be using svn to fetch patches. You can pick that commit to work around your problems.
+Merged into master as 43636bc83caf2f21f6a88c08d14fe235ba7c4e78.
