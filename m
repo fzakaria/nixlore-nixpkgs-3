@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9copy: init at 3.0.3
-Date: Fri, 26 Jun 2015 10:57:18 +0000
-Message-ID: <8435.c115646418@nixpkgs.nixlore.dev>
-In-Reply-To: <8435@nixpkgs.nixlore.dev>
-References: <8435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Merge pure-darwin stdenv
+Date: Fri, 26 Jun 2015 11:21:21 +0000
+Message-ID: <8363.c115650582@nixpkgs.nixlore.dev>
+In-Reply-To: <8363@nixpkgs.nixlore.dev>
+References: <8363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8435#issuecomment-115646418
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8363#issuecomment-115650582
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the KDE Frameworks expressions no longer export implementation details; it is safe to just to add whatever packages you need to the `buildInputs`.
+Hmmm... Works fine on my 10.9.4 (without sandbox)...
