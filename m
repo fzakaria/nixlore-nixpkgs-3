@@ -1,35 +1,19 @@
-From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
+From: "maurer" <maurer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfig: Fix build failure now visible due to #7524
-Date: Sat, 27 Jun 2015 16:36:06 +0000
-Message-ID: <8527.patch.3dafe7a46645@nixpkgs.nixlore.dev>
-In-Reply-To: <8527@nixpkgs.nixlore.dev>
-References: <8527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add miscellaneous OCaml Packages
+Date: Sat, 27 Jun 2015 16:38:52 +0000
+Message-ID: <8291.c116098189@nixpkgs.nixlore.dev>
+In-Reply-To: <8291@nixpkgs.nixlore.dev>
+References: <8291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8527/commits/3dafe7a46645ecf5e6a09e7cda0e00b112c26533
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8291#issuecomment-116098189
+X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The first 'find' command in postUnpack that attempts to add +x
-permissions fails, because the +x permission is needed by the find
-itself, and with the xargs method it's added too late.
----
- pkgs/applications/graphics/xfig/builder.sh | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Reading the `nix-prefetch-git` script, it appears that what is going on here is:
+1.) If you specify an incomplete revision, it has to clone the repo normally first, no --depth trickery, so the gcode bug isn't hit.
+2.) If you do a deep clone of the repo, it assumes you wants the history, and so doesn't gc it, resulting in a changed hash.
 
-diff --git a/pkgs/applications/graphics/xfig/builder.sh b/pkgs/applications/graphics/xfig/builder.sh
-index bb1cd7f49c48..9d95eca01226 100644
---- a/pkgs/applications/graphics/xfig/builder.sh
-+++ b/pkgs/applications/graphics/xfig/builder.sh
-@@ -5,8 +5,7 @@ makeFlags="XAWLIB=-lXaw3d BINDIR=$out/bin XAPPLOADDIR=$out/etc/X11/app-defaults
- # We need chmod +wx on dirs, not just chmod +w
- dontMakeSourcesWritable=1
- postUnpack() {
--	find . -type d | xargs -n1 chmod +x
--	find . -type d | xargs -n1 chmod +x
-+    find . -type d -exec chmod +x '{}' \;
- }
- 
- preBuild() {
+I changed it to your version and have pushed. Hopefully there aren't too many hosts that don't support shallow cloning, or we may need to talk to the prefetch-git people about yet another option (e.g. deep clone, but still gc the repo before hashing).
