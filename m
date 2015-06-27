@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mdp: 0.93 -> 1.0.0
-Date: Sat, 27 Jun 2015 18:55:33 +0000
-Message-ID: <8529.c116119187@nixpkgs.nixlore.dev>
-In-Reply-To: <8529@nixpkgs.nixlore.dev>
-References: <8529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xquartz: 1.14.6 -> 1.16.4
+Date: Sat, 27 Jun 2015 19:20:14 +0000
+Message-ID: <8514.c116121536@nixpkgs.nixlore.dev>
+In-Reply-To: <8514@nixpkgs.nixlore.dev>
+References: <8514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8529#issuecomment-116119187
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8514#issuecomment-116121536
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
+FYI staging has 1.17.2
