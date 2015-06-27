@@ -1,15 +1,19 @@
-From: "Havvy" <Havvy@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atom: 0.187.0 -> 1.0.0
-Date: Sat, 27 Jun 2015 20:21:47 +0000
-Message-ID: <8421.c116133678@nixpkgs.nixlore.dev>
-In-Reply-To: <8421@nixpkgs.nixlore.dev>
-References: <8421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crackxls: Fix build on staging
+Date: Sat, 27 Jun 2015 20:39:19 +0000
+Message-ID: <8530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8421#issuecomment-116133678
-X-GitHub-Login: Havvy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8530
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CI build failed because the console output was longer than 10,000 lines. Basically, NixOS hits one of the fundamental limits of using TravisCI with almost every package.
+$out doesn't exist by default, so need to use 'mkdir -p'. More #7524.
+
+While at it, patch out some evil optimization flags.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8530
+base-commit: f9046a1878f63864e0b52b94b955adade1df541b
