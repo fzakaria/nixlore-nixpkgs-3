@@ -1,29 +1,18 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "itcowed" <itcowed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Merge pure-darwin stdenv
-Date: Sat, 27 Jun 2015 04:25:16 +0000
-Message-ID: <8363.c115956497@nixpkgs.nixlore.dev>
-In-Reply-To: <8363@nixpkgs.nixlore.dev>
-References: <8363@nixpkgs.nixlore.dev>
+Subject: haskell: lens doctests take forever
+Date: Sat, 27 Jun 2015 04:38:58 +0000
+Message-ID: <8522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8363#issuecomment-115956497
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8522
+X-GitHub-Login: itcowed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should pass in `lib` and redefine `fetch` as follows:
-```
-  fetch = { file, sha256 }:
-    let drv = import <nix/fetchurl.nix> {
-      url = "https://dl.dropboxusercontent.com/u/2857322/${file}";
-      inherit sha256;
-      executable = true;
-    };
-    in lib.overrideDerivation drv (oldAttrs: {
-      __noChroot = true;
-    });
-```
-When first building the stdenv, one could then use `build-use-chroot = relaxed`, instead of `build-use-chroot = true`.
+The lens library provides the `-f-test-doctests` flag for disabling doctests. These take a really really really long time to run. If they have not, the code is still good.
 
-Still investigating the other issues.
+Lens comes with a broad array of tests to verify it's functionality. These doctests are more to make sure no one gets an exception or type error when they copy a code snippet from the haddock.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8522
