@@ -1,15 +1,21 @@
-From: "itcowed" <itcowed@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell: lens doctests take forever
-Date: Sat, 27 Jun 2015 15:03:53 +0000
-Message-ID: <8522.closed.1435417433@nixpkgs.nixlore.dev>
-In-Reply-To: <8522@nixpkgs.nixlore.dev>
-References: <8522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Package: klaus + dependencies
+Date: Sat, 27 Jun 2015 15:15:05 +0000
+Message-ID: <8526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8522
-X-GitHub-Login: itcowed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8526
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+**This is WIP!**
+
+This PR adds `klaus`, the git viewer that just works, plus its dependencies.
+
+While the package is already building, I cannot start it by now, as there are runtime errors. So please do not merge yet!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8526
+base-commit: 6dca09d36f828d7c50c51983e5b33d3b1a9e1ae5
