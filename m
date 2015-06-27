@@ -1,17 +1,15 @@
-From: "gitfoxi" <gitfoxi@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS cross-compile support
-Date: Sat, 27 Jun 2015 22:02:17 +0000
-Message-ID: <4963.c116157430@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jun 2015 22:15:55 +0000
+Message-ID: <4963.c116162695@nixpkgs.nixlore.dev>
 In-Reply-To: <4963@nixpkgs.nixlore.dev>
 References: <4963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4963#issuecomment-116157430
-X-GitHub-Login: gitfoxi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4963#issuecomment-116162695
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you ever come up with a way to cross-compile Nix?
-
-If only Nix could be stripped of its many dependencies for the porting use-case. One idea I'm thinking about is to use Buildroot to build Nix's dependencies and Nix and then off to the races in the Qemu or maybe even compile on a development board with lots of RAM. If you had enough of them to use as build slaves it could go pretty quick to build a full NixOS.
+I just installed ArchLinuxArm on my ARM boards (RPi, RPi2, BBB) and "manually" compiled Nix natively (with the AUR package really). Note, Nix depends on Perl so I think this (cross-compiling Nix) is too much effort to be worth pursuing.
