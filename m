@@ -1,15 +1,16 @@
-From: "travisbhartwell" <travisbhartwell@users.noreply.github.com>
+From: "gitfoxi" <gitfoxi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atom: 0.187.0 -> 1.0.0
-Date: Sat, 27 Jun 2015 22:05:59 +0000
-Message-ID: <8421.c116159537@nixpkgs.nixlore.dev>
-In-Reply-To: <8421@nixpkgs.nixlore.dev>
-References: <8421@nixpkgs.nixlore.dev>
+Subject: Using Nix to install Nix does the wrong thing in a prefix environment
+Date: Sat, 27 Jun 2015 22:45:22 +0000
+Message-ID: <8533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8421#issuecomment-116159537
-X-GitHub-Login: travisbhartwell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8533
+X-GitHub-Login: gitfoxi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should I do a new PR request, changing this from `atom: 0.187.0 -> 0.210.0` to `atom: 0.187.0 -> 1.0.0` with the newly released version?
+To build a prefix environment you have to go build `nix` with `--prefix` and some other configurations described in the manual. After the environment is up, you might think, why not start by using Nix to build Nix? It does the wrong thing. Rather than inheriting the configuration it builds a Nix that thinks there's a `/nix`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8533
