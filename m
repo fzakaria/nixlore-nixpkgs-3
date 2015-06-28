@@ -1,40 +1,21 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `~/.profile` never gets called
-Date: Sun, 28 Jun 2015 11:11:36 +0000
-Message-ID: <5200.c116258977@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jun 2015 11:47:29 +0000
+Message-ID: <5200.c116262903@nixpkgs.nixlore.dev>
 In-Reply-To: <5200@nixpkgs.nixlore.dev>
 References: <5200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5200#issuecomment-116258977
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5200#issuecomment-116262903
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: for sourcing .profile on X login, there is no way the shell can detect
-that otherwise.
+> what about instead executing the window manager from a login
+> shell? I suppose that's up to the session manager? Perhaps this is a bug in
+> there?
 
-(or is there? what about instead executing the window manager from a login
-shell? I suppose that's up to the session manager? Perhaps this is a bug in
-there?)
+This might be considered a bug in NixOS indeed, as the slim module executes shell without the `-login` flag. On the other hand, NixOS’s xsession sources `/etc/profile` itself and _that_ might be the reason, why `-login` is ommited. See my comment in #8538 for details.
 
-On Sun, Jun 28, 2015, 10:03 AM Kirill Elagin notifications@github.com
-wrote:
-
-> Arguable the distribution (that is, NixOS in our case) is responsible for
-> maintaining this kind of consistensy of user experience.
-> 
-> For example, Gentoo ensures that ~/.profile (and ~/.xprofile) are sourced
-> by placing this
-> https://github.com/gentoo/gentoo-portage-rsync-mirror/blob/master/x11-misc/slim/files/Xsession-r3#L12
-> in /usr/share/slim/Xsession
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/5200#issuecomment-116218562.
-> 
-> ## 
-
-Wout.
-(typed on mobile, excuse terseness)
+I believe this part of NixOS is somewhat old (2009/2010). The `. /etc/profile` line was added in 2012 to make gpg-agent work, as the commit message claims. So I’d say all this stuff is a little bit random and can be improved considerably.
