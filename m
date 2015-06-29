@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "Havvy" <Havvy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Package: klaus + dependencies
-Date: Mon, 29 Jun 2015 16:08:38 +0000
-Message-ID: <8526.merged.1435594118@nixpkgs.nixlore.dev>
-In-Reply-To: <8526@nixpkgs.nixlore.dev>
-References: <8526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Node.js (0.12.0 -> 0.12.4)
+Date: Mon, 29 Jun 2015 19:57:37 +0000
+Message-ID: <8428.c116818342@nixpkgs.nixlore.dev>
+In-Reply-To: <8428@nixpkgs.nixlore.dev>
+References: <8428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8526
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8428#issuecomment-116818342
+X-GitHub-Login: Havvy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3862fd57fecb710255f897be1b090d844adcffc7.
+Somebody mentioned your name on IRC when I asked about somebody merging this in.
