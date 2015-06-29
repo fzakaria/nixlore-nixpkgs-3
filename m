@@ -1,15 +1,16 @@
-From: "maurer" <maurer@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Adds BAP Package
-Date: Sun, 28 Jun 2015 21:33:22 +0000
-Message-ID: <8293.closed.1435527202@nixpkgs.nixlore.dev>
-In-Reply-To: <8293@nixpkgs.nixlore.dev>
-References: <8293@nixpkgs.nixlore.dev>
+Subject: pencil-2.0.11 (nixos.pkgs.pencil) does not start due to "You need to install firefox or xulrunner and have it in your PATH."
+Date: Mon, 29 Jun 2015 01:04:24 +0000
+Message-ID: <8551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8293
-X-GitHub-Login: maurer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8551
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`firefox` is in PATH and even if it wasn't, pencil should be wrapped correctly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8551
