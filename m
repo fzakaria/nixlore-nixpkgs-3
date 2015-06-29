@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "marcinfalkiewicz" <marcinfalkiewicz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: psi doesn't build due to broken psimedia in master
-Date: Mon, 29 Jun 2015 15:31:37 +0000
-Message-ID: <8410.c116733009@nixpkgs.nixlore.dev>
-In-Reply-To: <8410@nixpkgs.nixlore.dev>
-References: <8410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allow for using LUKS devices with detached header
+Date: Mon, 29 Jun 2015 15:40:35 +0000
+Message-ID: <8554.c116736528@nixpkgs.nixlore.dev>
+In-Reply-To: <8554@nixpkgs.nixlore.dev>
+References: <8554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8410#issuecomment-116733009
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8554#issuecomment-116736528
+X-GitHub-Login: marcinfalkiewicz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot reproduce your problem, psi also builds on hydra http://hydra.nixos.org/job/nixpkgs/trunk/kde4.psi.x86_64-linux.
+Removed timeout for header file (it indeed didn't make sense) and changed commit message to be more informative.
