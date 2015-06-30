@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "akaWolf" <akaWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python-gevent broken on Darwin
-Date: Tue, 30 Jun 2015 11:47:45 +0000
-Message-ID: <8569.c117143625@nixpkgs.nixlore.dev>
-In-Reply-To: <8569@nixpkgs.nixlore.dev>
-References: <8569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Updated qtox to the last version
+Date: Tue, 30 Jun 2015 11:50:03 +0000
+Message-ID: <8563.c117144196@nixpkgs.nixlore.dev>
+In-Reply-To: <8563@nixpkgs.nixlore.dev>
+References: <8563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8569#issuecomment-117143625
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8563#issuecomment-117144196
+X-GitHub-Login: akaWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed by staging merge, 616ed6ee152ac16dd617fbbab2ee275e2e36d401
+Will we need two versions of libtoxcore?
