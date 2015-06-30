@@ -1,31 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cargo build yields a sha256 mismatch
-Date: Tue, 30 Jun 2015 00:34:43 +0000
-Message-ID: <8566@nixpkgs.nixlore.dev>
+Subject: `fetchgit` with `leaveDotGit = true` is still not completely deterministic
+Date: Tue, 30 Jun 2015 00:50:50 +0000
+Message-ID: <8567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8566
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8567
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using:
+The hash of the `cargo` git repository returned by `fetchgit` has changed twice already, even though the git revision didn't change (see de322b48b7006cf72d6adc37a833f2e045950536 and now #8566).
 
-```
-$ nix-shell -p cargo
-```
+See also: #4752 and #4767
 
-I get the following:
-
-```
-output path ‘/nix/store/qmp7gabngcaqvndl5andafpvispi90mb-cargo-d814fcb’ should have r:sha256 hash ‘0sppd3x2cacmbnypcjip44amnh66lrrbwwzsbz8rqf3nq2ah496x’, instead has ‘1c9h5qiwfq0f7z9rpfkl23il4qlfm6bk97c78gk7ish6gsy9c1d7’
-cannot build derivation ‘/nix/store/bcin2sfxmgjm3f8j9jxkcpykihcclj18-cargo-2015-05-13.drv’: 1 dependencies couldn't be built
-```
-
-Nix 1.9 on Ubuntu.
-
-CC maintainer @wizeman
+cc @bjornfor and @madjar (due to #4767).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/8566
+GitHub: https://github.com/NixOS/nixpkgs/issues/8567
