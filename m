@@ -1,15 +1,15 @@
-From: "cpages" <cpages@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] abcde: update to 2.7 and fix mp3 tagging
-Date: Tue, 30 Jun 2015 13:04:47 +0000
-Message-ID: <8524.merged.1435669487@nixpkgs.nixlore.dev>
-In-Reply-To: <8524@nixpkgs.nixlore.dev>
-References: <8524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atom: 0.187.0 -> 1.0.0
+Date: Tue, 30 Jun 2015 16:49:46 +0000
+Message-ID: <8421.c117252683@nixpkgs.nixlore.dev>
+In-Reply-To: <8421@nixpkgs.nixlore.dev>
+References: <8421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8524
-X-GitHub-Login: cpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8421#issuecomment-117252683
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3dd09ed0696cc9823b398ce64a7a7440b6661278.
+@travisbhartwell you can also reuse this PR by force pushing to the corresponding branch. An update to 1.0.0 would be really nice.
