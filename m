@@ -1,52 +1,31 @@
-From: "Russell O'Connor" <oconnorr@google.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cassandra-driver: init at 2.6.0c2
-Date: Mon, 29 Jun 2015 22:50:31 +0000
-Message-ID: <8565.patch.90b4054aa003@nixpkgs.nixlore.dev>
-In-Reply-To: <8565@nixpkgs.nixlore.dev>
-References: <8565@nixpkgs.nixlore.dev>
+Subject: Cargo build yields a sha256 mismatch
+Date: Tue, 30 Jun 2015 00:34:43 +0000
+Message-ID: <8566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8565/commits/90b4054aa00353f06011e85719edc1c9eff23b04
-X-GitHub-Login: oconnorr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8566
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+Using:
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d89b40dfa9a3..417e1beaa89d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1689,6 +1689,29 @@ let
-     };
-   };
- 
-+  cassandraDriver = buildPythonPackage rec {
-+    name = "cassandra-driver-2.6.0c2";
-+
-+    src = pkgs.fetchurl {
-+      url = "http://pypi.python.org/packages/source/c/cassandra-driver/${name}.tar.gz";
-+      sha256 = "00cc2rkvkxaxn7sf2qzy29s6h394fla73rbdh9krxbswp5nvp27r";
-+    };
-+
-+    propagatedBuildInputs = with self; [
-+      futures
-+      nose
-+      six
-+      sure
-+      pytz
-+      pyyaml
-+    ];
-+
-+    meta = {
-+      homepage = http://datastax.github.io/python-driver/;
-+      description = "A Python client driver for Apache Cassandra";
-+    };
-+  };
-+
- 
-   celery = buildPythonPackage rec {
-     name = "celery-${version}";
+```
+$ nix-shell -p cargo
+```
+
+I get the following:
+
+```
+output path ‘/nix/store/qmp7gabngcaqvndl5andafpvispi90mb-cargo-d814fcb’ should have r:sha256 hash ‘0sppd3x2cacmbnypcjip44amnh66lrrbwwzsbz8rqf3nq2ah496x’, instead has ‘1c9h5qiwfq0f7z9rpfkl23il4qlfm6bk97c78gk7ish6gsy9c1d7’
+cannot build derivation ‘/nix/store/bcin2sfxmgjm3f8j9jxkcpykihcclj18-cargo-2015-05-13.drv’: 1 dependencies couldn't be built
+```
+
+Nix 1.9 on Ubuntu.
+
+CC maintainer @wizeman
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8566
