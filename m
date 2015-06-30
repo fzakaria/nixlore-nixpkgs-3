@@ -1,15 +1,22 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [grub] "set gfxmode=640x480" should become "set gfxmode=auto"
-Date: Mon, 22 Jun 2015 16:38:27 +0000
-Message-ID: <5514.c114173725@nixpkgs.nixlore.dev>
-In-Reply-To: <5514@nixpkgs.nixlore.dev>
-References: <5514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchgit: give output a nicer name
+Date: Tue, 30 Jun 2015 14:03:05 +0000
+Message-ID: <5521.c117196403@nixpkgs.nixlore.dev>
+In-Reply-To: <5521@nixpkgs.nixlore.dev>
+References: <5521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5514#issuecomment-114173725
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5521#issuecomment-117196403
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nevermind, looks like it came in a later commit c891134b77c05b98d1fc89f2bac394dbe4382fe8
+It fails on typical fetchgitPrivate use:
+
+```
+error: while evaluating the attribute 'src' of the derivation "mypackage" at ...
+while evaluating the derivation attribute 'name' at .../build-support/fetchgit/default.nix:46:10:
+while evaluating 'urlToName' at .../build-support/fetchgit/default.nix:2:20, called from .../build-support/fetchgit/default.nix:17:10:
+invalid file name 'git@server:repo.git'
+```
