@@ -1,15 +1,15 @@
-From: "robbinch" <robbinch@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-packages: Add atomiclong.
-Date: Wed, 01 Jul 2015 11:31:41 +0000
-Message-ID: <8584.reopened.1435750301@nixpkgs.nixlore.dev>
-In-Reply-To: <8584@nixpkgs.nixlore.dev>
-References: <8584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add support for libspotify on `i686-linux`.
+Date: Wed, 01 Jul 2015 11:31:58 +0000
+Message-ID: <8579.c117620380@nixpkgs.nixlore.dev>
+In-Reply-To: <8579@nixpkgs.nixlore.dev>
+References: <8579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8584
-X-GitHub-Login: robbinch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8579#issuecomment-117620380
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Tested?
