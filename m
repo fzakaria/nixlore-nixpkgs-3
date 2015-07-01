@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add package: khard
-Date: Wed, 01 Jul 2015 18:05:36 +0000
-Message-ID: <6314.c117773248@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jul 2015 18:30:34 +0000
+Message-ID: <6314.merged.1435775434@nixpkgs.nixlore.dev>
 In-Reply-To: <6314@nixpkgs.nixlore.dev>
 References: <6314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6314#issuecomment-117773248
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6314
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated this, works for me now. Also this adds `0.4.0` now, not `0.3.3` anymore...
+Merged into master as 87836a2a21f04cd7bcfcd243edbf912845bdf382.
