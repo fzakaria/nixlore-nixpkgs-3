@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-packages: Add atomiclong.
-Date: Wed, 01 Jul 2015 11:33:06 +0000
-Message-ID: <8584.c117620545@nixpkgs.nixlore.dev>
-In-Reply-To: <8584@nixpkgs.nixlore.dev>
-References: <8584@nixpkgs.nixlore.dev>
+Subject: Re: `fetchgit` with `leaveDotGit = true` is still not completely deterministic
+Date: Wed, 01 Jul 2015 11:41:52 +0000
+Message-ID: <8567.c117625156@nixpkgs.nixlore.dev>
+In-Reply-To: <8567@nixpkgs.nixlore.dev>
+References: <8567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8584#issuecomment-117620545
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8567#issuecomment-117625156
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rename as it said in `CONTRIBUTING.md`.
+I grabbed this diff from two repositories at work, cloned at different times (and probably with different git versions):
+
+https://gist.github.com/bjornfor/5e5ad0a03a52cbc6f70b
