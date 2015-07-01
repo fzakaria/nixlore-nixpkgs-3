@@ -1,16 +1,19 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "maurer" <maurer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt54: fix setup-hook.sh, lib/ was not populated in some cases
-Date: Wed, 01 Jul 2015 19:03:03 +0000
-Message-ID: <8590.c117796522@nixpkgs.nixlore.dev>
-In-Reply-To: <8590@nixpkgs.nixlore.dev>
-References: <8590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ulex: enable mac building
+Date: Wed, 01 Jul 2015 19:03:56 +0000
+Message-ID: <8591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8590#issuecomment-117796522
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8591
+X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One more thing I almost forgot:
-This _was_ an intentional design choice. If some build tool does not follow the symlinks, the build will fail because the output will retain references to the temporary build directory. This is by design! C++ compilers do not resolve symlinks, but they also reference the original packages through `NIX_CFLAGS_LINK`. If qmake or CMake puts the symlink farm ahead of the original packages in the library search path, the build will probably fail.
+I've tested that ulex builds (and works) on OSX, and see no reason
+it would not do so on other platforms, so I'm lifting the linux
+restriction in platforms.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8591
+base-commit: 87836a2a21f04cd7bcfcd243edbf912845bdf382
