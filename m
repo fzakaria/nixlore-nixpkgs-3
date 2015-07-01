@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "marcinfalkiewicz" <marcinfalkiewicz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Updated qtox to the last version
-Date: Wed, 01 Jul 2015 14:16:16 +0000
-Message-ID: <8563.merged.1435760176@nixpkgs.nixlore.dev>
-In-Reply-To: <8563@nixpkgs.nixlore.dev>
-References: <8563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virt-manager: 1.1.0 -> 1.2.1
+Date: Wed, 01 Jul 2015 15:30:00 +0000
+Message-ID: <8582.c117715851@nixpkgs.nixlore.dev>
+In-Reply-To: <8582@nixpkgs.nixlore.dev>
+References: <8582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8563
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8582#issuecomment-117715851
+X-GitHub-Login: marcinfalkiewicz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9661e477bcabb8c097250c2e334d89445e02db15.
+Builds fine. As far as I've tested, works fine too (except firmware selector, but it's broken everywhere except RH/Fedora; requires custom paths for OVMF).
