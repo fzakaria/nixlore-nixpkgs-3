@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "simonvandel" <simonvandel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Ocaml package updates
-Date: Thu, 02 Jul 2015 00:17:38 +0000
-Message-ID: <8586.c117859371@nixpkgs.nixlore.dev>
-In-Reply-To: <8586@nixpkgs.nixlore.dev>
-References: <8586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sundtek: init at 30-06-2015
+Date: Thu, 02 Jul 2015 01:24:09 +0000
+Message-ID: <8594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8586#issuecomment-117859371
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8594
+X-GitHub-Login: simonvandel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested?
+Have only tested the 64bit version, but the file structure is the same in the downloaded archive, so I guess it works the same as 64 bit.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8594
+base-commit: 41cf8be4123bbbec5701bf16d0f444e645eb4479
