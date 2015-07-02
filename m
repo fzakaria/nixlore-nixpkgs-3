@@ -1,23 +1,15 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to add a new package for texLiveAggregationFun
-Date: Thu, 02 Jul 2015 16:40:33 +0000
-Message-ID: <8604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpgme: 1.5.4 -> 1.5.5
+Date: Thu, 02 Jul 2015 16:44:55 +0000
+Message-ID: <8587.merged.1435855495@nixpkgs.nixlore.dev>
+In-Reply-To: <8587@nixpkgs.nixlore.dev>
+References: <8587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8604
-X-GitHub-Login: datakurre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8587
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to have latex-preview in my texLive environment.
-1. I have an auctex-build, which creates proper looking
-   
-   /nix/store/csijwf01grvjndbwciclkbwvml1qvlv3-auctex-11.88/share/texmf-dist/tex/latex/preview/preview.sty
-2. I add that derivation into texLiveAggregationFun paths
-3. Yet, contents of texmf-dist from auctex is not linked into resulting TeXLive-linkdir.
-
-How should one make an extension package compatible with texLiveAggregationFun?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/8604
+Merged into master as c5245300e214188cf072594f8f3fe64d69da07ba.
