@@ -1,15 +1,27 @@
-From: "shen390s" <shen390s@users.noreply.github.com>
+From: "odi" <odi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] merge from master
-Date: Thu, 02 Jul 2015 09:23:18 +0000
-Message-ID: <8599.patch.4ac5e7cd9ec1@nixpkgs.nixlore.dev>
-In-Reply-To: <8599@nixpkgs.nixlore.dev>
-References: <8599@nixpkgs.nixlore.dev>
+Subject: Problem with grub after nixos-install
+Date: Thu, 02 Jul 2015 10:28:29 +0000
+Message-ID: <8600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8599/commits/4ac5e7cd9ec197ae78d20492a5efa4516af31cc6
-X-GitHub-Login: shen390s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8600
+X-GitHub-Login: odi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4ac5e7cd9ec197ae78d20492a5efa4516af31cc6 is a merge and has no patch of its own.]
+I have a problem with installing NixOS on my Thinkpad X1 Carbon. After generating my nixos-config file with 
+
+$ nixos-generate-config --root /mnt
+
+and changing the boot.loader to grub. I get following error after `nixos-install`:  
+
+grub-install: error: /nix/store/../lib/grub/x86_64-efi/modinfo.sh doesn't exist. Please specify --target or --directory
+/nix/store/..-install-grub.pl: installation of GRUB on /dev/sda failed
+
+My `nixos-version` is: 14.12.496.5f7d374 (Caterpillar)
+
+My config could be found here: https://gist.github.com/odi/fe00ece89b9f79c85f22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8600
