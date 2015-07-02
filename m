@@ -1,15 +1,15 @@
 From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: help2man seems to be broken
-Date: Thu, 02 Jul 2015 14:26:15 +0000
-Message-ID: <5988.closed.1435847175@nixpkgs.nixlore.dev>
-In-Reply-To: <5988@nixpkgs.nixlore.dev>
-References: <5988@nixpkgs.nixlore.dev>
+Subject: Re: [groovy 2.3.9] cannot build, bad sha256 hash
+Date: Thu, 02 Jul 2015 14:42:37 +0000
+Message-ID: <5997.c118054809@nixpkgs.nixlore.dev>
+In-Reply-To: <5997@nixpkgs.nixlore.dev>
+References: <5997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5997#issuecomment-118054809
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@dcapwell ping
