@@ -1,16 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `~/.profile` never gets called
-Date: Mon, 29 Jun 2015 18:39:46 +0000
-Message-ID: <5200.c116792422@nixpkgs.nixlore.dev>
-In-Reply-To: <5200@nixpkgs.nixlore.dev>
-References: <5200@nixpkgs.nixlore.dev>
+Subject: Re: Missing bluetooth firmware
+Date: Thu, 02 Jul 2015 13:41:26 +0000
+Message-ID: <5427.c118037021@nixpkgs.nixlore.dev>
+In-Reply-To: <5427@nixpkgs.nixlore.dev>
+References: <5427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5200#issuecomment-116792422
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5427#issuecomment-118037021
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t think there is something like a definition of `.profile` and how it should to be used.
-Basically, I think, it is safe to assume that the shell spawned by whatever desktop manager we use is a non-interactive login one, so that the rest is left to bash.
+@geerds Can we close this issue?
