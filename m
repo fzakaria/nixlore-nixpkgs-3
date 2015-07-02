@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Havvy" <Havvy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Ocaml package updates
-Date: Thu, 02 Jul 2015 05:28:39 +0000
-Message-ID: <8586.c117910954@nixpkgs.nixlore.dev>
-In-Reply-To: <8586@nixpkgs.nixlore.dev>
-References: <8586@nixpkgs.nixlore.dev>
+Subject: Re: nodejs broken on darwin
+Date: Thu, 02 Jul 2015 05:32:03 +0000
+Message-ID: <8562.c117911624@nixpkgs.nixlore.dev>
+In-Reply-To: <8562@nixpkgs.nixlore.dev>
+References: <8562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8586#issuecomment-117910954
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8562#issuecomment-117911624
+X-GitHub-Login: Havvy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on linux-x86_64.
+Why not send this in as a Pull Request?
