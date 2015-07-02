@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd journal is no longer readable by users in "systemd-journal" group
-Date: Fri, 19 Jun 2015 19:02:48 +0000
-Message-ID: <2865.closed.1434740568@nixpkgs.nixlore.dev>
-In-Reply-To: <2865@nixpkgs.nixlore.dev>
-References: <2865@nixpkgs.nixlore.dev>
+Subject: Re: ati_unfree fails to compile with newer kernel versions
+Date: Thu, 02 Jul 2015 13:03:16 +0000
+Message-ID: <2912.c118025134@nixpkgs.nixlore.dev>
+In-Reply-To: <2912@nixpkgs.nixlore.dev>
+References: <2912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2865
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2912#issuecomment-118025134
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@nathanielbaxter Do you had any success?
