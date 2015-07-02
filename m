@@ -1,20 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "akaWolf" <akaWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchgit: give output a nicer name
-Date: Thu, 02 Jul 2015 06:36:39 +0000
-Message-ID: <5521.c117924148@nixpkgs.nixlore.dev>
-In-Reply-To: <5521@nixpkgs.nixlore.dev>
-References: <5521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: qtcreator 3.3
+Date: Thu, 02 Jul 2015 06:49:26 +0000
+Message-ID: <5524.c117933367@nixpkgs.nixlore.dev>
+In-Reply-To: <5524@nixpkgs.nixlore.dev>
+References: <5524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5521#issuecomment-117924148
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5524#issuecomment-117933367
+X-GitHub-Login: akaWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, it's the baseNameOf primop that doesn't like paths without a "/" in them:
-
-```
-nix-repl> baseNameOf "foo"
-error: invalid file name ‘foo’
-```
+#8596 -- all is ok.
