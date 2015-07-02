@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python: setuptools namespaces are broken (give collisions)
-Date: Sat, 27 Jun 2015 21:14:19 +0000
-Message-ID: <2412.c116144176@nixpkgs.nixlore.dev>
-In-Reply-To: <2412@nixpkgs.nixlore.dev>
-References: <2412@nixpkgs.nixlore.dev>
+Subject: Re: Pass username and password to nix-prefetch-git
+Date: Thu, 02 Jul 2015 12:56:00 +0000
+Message-ID: <2427.c118023284@nixpkgs.nixlore.dev>
+In-Reply-To: <2427@nixpkgs.nixlore.dev>
+References: <2427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2412#issuecomment-116144176
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2427#issuecomment-118023284
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nah, I still haven't found time to tackle this one. Maybe during my July vacations :-)
+@linquize does fetchgitPrivate suits your needs?
