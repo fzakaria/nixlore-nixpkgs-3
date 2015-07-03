@@ -1,17 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document wine's builder-wow.sh
-Date: Thu, 02 Jul 2015 18:30:18 +0000
-Message-ID: <8476.c118117326@nixpkgs.nixlore.dev>
-In-Reply-To: <8476@nixpkgs.nixlore.dev>
-References: <8476@nixpkgs.nixlore.dev>
+Subject: Re: Too slow downloads from cache
+Date: Fri, 03 Jul 2015 12:28:12 +0000
+Message-ID: <8502.c118334372@nixpkgs.nixlore.dev>
+In-Reply-To: <8502@nixpkgs.nixlore.dev>
+References: <8502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8476#issuecomment-118117326
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8502#issuecomment-118334372
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wineWow is a mixed 32/64 build, that can run programs of either architecture. See here http://wiki.winehq.org/Wine64
+There is only one URL. In the "normal" cases we get 7MB/s, but we fall for most attempts into some network trap.
 
-I'll add a comment, the next time I touch the wine package
+I just tested the same URL, a single attempt.... ~20KB/s.
