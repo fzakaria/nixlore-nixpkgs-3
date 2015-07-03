@@ -1,12 +1,12 @@
 From: "Leroy Hopson" <git@leroy.geek.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vimPlugins: add CSApprox
-Date: Fri, 03 Jul 2015 08:22:55 +0000
-Message-ID: <8616.patch.a28f0340e192@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vimPlugins: add vim-sleuth
+Date: Fri, 03 Jul 2015 08:22:56 +0000
+Message-ID: <8616.patch.b0e6cedf6eda@nixpkgs.nixlore.dev>
 In-Reply-To: <8616@nixpkgs.nixlore.dev>
 References: <8616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8616/commits/a28f0340e192f790ba2d05fba31b32a71bcd0ee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8616/commits/b0e6cedf6eda39380aa6f532970e0b66fc972780
 X-GitHub-Login: lihop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,33 +18,36 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index 6f6c8fd6e7b0..383a4c4f3bd9 100644
+index 383a4c4f3bd9..b91a1a2ae106 100644
 --- a/pkgs/misc/vim-plugins/default.nix
 +++ b/pkgs/misc/vim-plugins/default.nix
-@@ -82,6 +82,17 @@ rec {
-   webapi-vim          = WebAPI;
-   yankring            = YankRing;
+@@ -887,6 +887,17 @@ rec {
  
-+  CSApprox = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "CSApprox-2013-07-26";
+   };
+ 
++  sleuth = buildVimPluginFrom2Nix { # created by nix#NixDerivation
++    name = "sleuth-2015-06-07";
 +    src = fetchgit {
-+      url = "git://github.com/godlygeek/csapprox";
-+      rev = "7981dac51d8b6776985aa08cb7b5ee98ea7f2ddd";
-+      sha256 = "8ccb47eb79c7ab63109d32158388812bdca340985527af4f2a5489ff8683389f";
++      url = "git://github.com/tpope/vim-sleuth";
++      rev = "a17462708aa40a7fc0afd4effa559087d8a2c908";
++      sha256 = "72f4b7c5e60c942592e624806960736e71b9f109fbbfa3a5a2a37970b90f6025";
 +    };
 +    dependencies = [];
 +
 +  };
 +
-   Gist = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-     name = "Gist-2015-06-24";
+   snipmate = buildVimPluginFrom2Nix { # created by nix#NixDerivation
+     name = "snipmate-2015-04-04";
      src = fetchgit {
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index c095237bc9a9..e6e8e8d04d00 100644
+index e6e8e8d04d00..972754ec2baf 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -1,3 +1,4 @@
-+"CSApprox"
- "Gist"
- "Gundo"
- "Hoogle"
+@@ -64,6 +64,7 @@
+ "quickfixstatus"
+ "rainbow_parentheses"
+ "rust"
++"sleuth"
+ "sensible"
+ "snipmate"
+ "sourcemap"
