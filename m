@@ -1,15 +1,20 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add support for libspotify on `i686-linux`.
-Date: Fri, 03 Jul 2015 13:28:04 +0000
-Message-ID: <8579.c118350911@nixpkgs.nixlore.dev>
-In-Reply-To: <8579@nixpkgs.nixlore.dev>
-References: <8579@nixpkgs.nixlore.dev>
+Subject: ruby: bundle != bundler
+Date: Fri, 03 Jul 2015 13:56:10 +0000
+Message-ID: <8619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8579#issuecomment-118350911
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8619
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also forgot to mention that Clementine work well on my other x64_86 laptop.
+I guess this is not expected behaviour:
+
+When I exec `bundle` I get install issues as a package in my rails application needs `ruby 2.2.0`, when I use `bundler` (mind the additional R), it works.
+
+Seems like these two are not the same, but I guess they should be.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8619
