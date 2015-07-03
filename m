@@ -1,48 +1,60 @@
 From: "Benjamin Staffin" <ben@folsomlabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prometheus-node-exporter: 0.8.1 -> 0.10.0
-Date: Fri, 03 Jul 2015 03:10:44 +0000
-Message-ID: <8613.patch.a9c403d38bb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] prometheus-alertmanager: 0.0.1 -> 0.0.4
+Date: Fri, 03 Jul 2015 03:10:45 +0000
+Message-ID: <8613.patch.bcf990c7fdc9@nixpkgs.nixlore.dev>
 In-Reply-To: <8613@nixpkgs.nixlore.dev>
 References: <8613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8613/commits/a9c403d38bb0087549cadec6d7151295ba1585d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8613/commits/bcf990c7fdc9b13ee71356edc0e4bfe5a124953a
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../servers/monitoring/prometheus/node_exporter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../monitoring/prometheus/alertmanager/default.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/node_exporter/default.nix b/pkgs/servers/monitoring/prometheus/node_exporter/default.nix
-index c60985d3aa73..922c958b3f52 100644
---- a/pkgs/servers/monitoring/prometheus/node_exporter/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/node_exporter/default.nix
-@@ -4,22 +4,22 @@ with goPackages;
+diff --git a/pkgs/servers/monitoring/prometheus/alertmanager/default.nix b/pkgs/servers/monitoring/prometheus/alertmanager/default.nix
+index 56fcee762786..f2f5eaa6f183 100644
+--- a/pkgs/servers/monitoring/prometheus/alertmanager/default.nix
++++ b/pkgs/servers/monitoring/prometheus/alertmanager/default.nix
+@@ -1,23 +1,23 @@
+ { stdenv, lib, goPackages, fetchFromGitHub, protobuf, vim }:
  
- buildGoPackage rec {
-   name = "prometheus-node-exporter-${rev}";
--  rev = "0.8.1";
-+  rev = "0.10.0";
-   goPackagePath = "github.com/prometheus/node_exporter";
+ goPackages.buildGoPackage rec {
+-  name = "prometheus-alertmanager-${version}";
+-  version = "0.0.1";
++  name = "prometheus-alertmanager-${rev}";
++  rev = "0.0.4";
+   goPackagePath = "github.com/prometheus/alertmanager";
  
    src = fetchFromGitHub {
      owner = "prometheus";
-     repo = "node_exporter";
-     inherit rev;
--    sha256 = "15vp88w0b7h6sryy61qk369yjr3p4qvpch1nbxd9rm51bdgsqyys";
-+    sha256 = "0dmczav52v9vi0kxl8gd2s7x7c94g0vzazhyvlq1h3729is2nf0p";
+     repo = "alertmanager";
+-    rev = "2b6c5caf89a492b013204e8d7db99fbb78c5dcd4";
+-    sha256 = "13rdqnvmx11ks305dlnzv9gwf8c4zjyi5fkwcd69xgjfars2m4f3";
++    inherit rev;
++    sha256 = "0g656rzal7m284mihqdrw23vhs7yr65ax19nvi70jl51wdallv15";
    };
  
    buildInputs = [
--    glog
-     go-runit
-     ntp
-     prometheus.client_golang
-     prometheus.client_model
-+    prometheus.log
+-    goPackages.glog
+     goPackages.protobuf
+     goPackages.fsnotify.v0
+     goPackages.httprouter
+     goPackages.prometheus.client_golang
++    goPackages.prometheus.log
+     goPackages.pushover
      protobuf
-   ];
+     vim
+@@ -25,7 +25,7 @@ goPackages.buildGoPackage rec {
  
+   buildFlagsArray = ''
+     -ldflags=
+-        -X main.buildVersion ${version}
++        -X main.buildVersion ${rev}
+         -X main.buildBranch master
+         -X main.buildUser nix@nixpkgs
+         -X main.buildDate 20150101-00:00:00
