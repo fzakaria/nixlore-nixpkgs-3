@@ -1,75 +1,218 @@
 From: "Robert Irelan" <rirelan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] subsonic: init at 5.2.1
-Date: Sat, 04 Jul 2015 06:48:30 +0000
-Message-ID: <8629.patch.3e61595a3ead@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] subsonic service: init
+Date: Sat, 04 Jul 2015 06:48:31 +0000
+Message-ID: <8629.patch.f64a5dd3f365@nixpkgs.nixlore.dev>
 In-Reply-To: <8629@nixpkgs.nixlore.dev>
 References: <8629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8629/commits/3e61595a3ead55491e0eddbdc16b7c8d09dbe406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8629/commits/f64a5dd3f365d640cf80e49c4c875cf766ce9aeb
 X-GitHub-Login: telotortium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add package for the Subsonic personal media streamer server
-(<http://subsonic.org>).
+Add a systemd service and UID/GID for the Subsonic personal media
+streamer server (<http://subsonic.org>).
 ---
- pkgs/servers/misc/subsonic/default.nix | 34 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/servers/misc/subsonic/default.nix
+ nixos/modules/misc/ids.nix               |   2 +
+ nixos/modules/module-list.nix            |   1 +
+ nixos/modules/services/misc/subsonic.nix | 157 +++++++++++++++++++++++
+ 3 files changed, 160 insertions(+)
+ create mode 100644 nixos/modules/services/misc/subsonic.nix
 
-diff --git a/pkgs/servers/misc/subsonic/default.nix b/pkgs/servers/misc/subsonic/default.nix
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index 80d6ff20f9b4..88c860110179 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -225,6 +225,7 @@
+       uwsgi = 201;
+       gitit = 202;
+       riemanntools = 203;
++      subsonic = 204;
+ 
+       # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
+ 
+@@ -428,6 +429,7 @@
+       uwsgi = 201;
+       gitit = 202;
+       riemanntools = 203;
++      subsonic = 204;
+ 
+       # When adding a gid, make sure it doesn't match an existing
+       # uid. Users and groups with the same name should have equal
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index c1014bdff2e2..d580e269df96 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -218,6 +218,7 @@
+   ./services/misc/ripple-data-api.nix
+   ./services/misc/rogue.nix
+   ./services/misc/siproxd.nix
++  ./services/misc/subsonic.nix
+   ./services/misc/svnserve.nix
+   ./services/misc/synergy.nix
+   ./services/misc/uhub.nix
+diff --git a/nixos/modules/services/misc/subsonic.nix b/nixos/modules/services/misc/subsonic.nix
 new file mode 100644
-index 000000000000..dad32139cbee
+index 000000000000..3e1a2e8fbb51
 --- /dev/null
-+++ b/pkgs/servers/misc/subsonic/default.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, fetchurl, jre }:
++++ b/nixos/modules/services/misc/subsonic.nix
+@@ -0,0 +1,157 @@
++{ config, lib, pkgs, ... }:
 +
-+let version = "5.2.1"; in
++with lib;
 +
-+stdenv.mkDerivation rec {
-+  name = "subsonic-${version}";
-+  inherit version;
++let
++  cfg = config.services.subsonic;
++  homeDir = "/var/subsonic";
 +
-+  src = fetchurl {
-+    url = "mirror://sourceforge/subsonic/subsonic-${version}-standalone.tar.gz";
-+    sha256 = "523fa8357c961c1ae742a15f0ceaabdd41fcba9137c29d244957922af90ee791";
++in
++{
++  options = {
++    services.subsonic = {
++      enable = mkEnableOption "Subsonic daemon";
++
++      home = mkOption {
++        type = types.path;
++        default = "${homeDir}";
++        description = ''
++          The directory where Subsonic will create files.
++          Make sure it is writable.
++        '';
++      };
++
++      host = mkOption {
++        type = types.string;
++        default = "0.0.0.0";
++        description = ''
++          The host name or IP address on which to bind Subsonic.
++          Only relevant if you have multiple network interfaces and want
++          to make Subsonic available on only one of them. The default value
++          will bind Subsonic to all available network interfaces.
++        '';
++      };
++
++      port = mkOption {
++        type = types.int;
++        default = 4040;
++        description = ''
++          The port on which Subsonic will listen for
++          incoming HTTP traffic. Set to 0 to disable.
++        '';
++      };
++
++      httpsPort = mkOption {
++        type = types.int;
++        default = 0;
++        description = ''
++          The port on which Subsonic will listen for
++          incoming HTTPS traffic. Set to 0 to disable.
++        '';
++      };
++
++      contextPath = mkOption {
++        type = types.path;
++        default = "/";
++        description = ''
++          The context path, i.e., the last part of the Subsonic
++          URL. Typically '/' or '/subsonic'. Default '/'
++        '';
++      };
++
++      maxMemory = mkOption {
++        type = types.int;
++        default = 100;
++        description = ''
++          The memory limit (max Java heap size) in megabytes.
++          Default: 100
++        '';
++      };
++
++      defaultMusicFolder = mkOption {
++        type = types.path;
++        default = "/var/music";
++        description = ''
++          Configure Subsonic to use this folder for music.  This option
++          only has effect the first time Subsonic is started.
++        '';
++      };
++
++      defaultPodcastFolder = mkOption {
++        type = types.path;
++        default = "/var/music/Podcast";
++        description = ''
++          Configure Subsonic to use this folder for Podcasts.  This option
++          only has effect the first time Subsonic is started.
++        '';
++      };
++
++      defaultPlaylistFolder = mkOption {
++        type = types.path;
++        default = "/var/playlists";
++        description = ''
++          Configure Subsonic to use this folder for playlists.  This option
++          only has effect the first time Subsonic is started.
++        '';
++      };
++
++      transcoders = mkOption {
++        type = types.listOf types.path;
++        default = [ "${pkgs.ffmpeg}/bin/ffmpeg" ];
++        description = ''
++          List of paths to transcoder executables that should be accessible
++          from Subsonic. Symlinks will be created to each executable inside
++          ${cfg.home}/transcoders.
++        '';
++      };
++    };
 +  };
 +
-+  inherit jre;
++  config = mkIf cfg.enable {
++    systemd.services.subsonic = {
++      description = "Personal media streamer";
++      after = [ "local-fs.target" "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        ExecStart = ''
++          ${pkgs.jre}/bin/java -Xmx${toString cfg.maxMemory}m \
++            -Dsubsonic.home=${cfg.home} \
++            -Dsubsonic.host=${cfg.host} \
++            -Dsubsonic.port=${toString cfg.port} \
++            -Dsubsonic.httpsPort=${toString cfg.httpsPort} \
++            -Dsubsonic.contextPath=${cfg.contextPath} \
++            -Dsubsonic.defaultMusicFolder=${cfg.defaultMusicFolder} \
++            -Dsubsonic.defaultPodcastFolder=${cfg.defaultPodcastFolder} \
++            -Dsubsonic.defaultPlaylistFolder=${cfg.defaultPlaylistFolder} \
++            -Djava.awt.headless=true \
++            -verbose:gc \
++            -jar ${pkgs.subsonic}/subsonic-booter-jar-with-dependencies.jar
++        '';
++        # Install transcoders.
++        ExecStartPre = ''
++          ${pkgs.coreutils}/bin/rm -rf ${cfg.home}/transcode ; \
++          ${pkgs.coreutils}/bin/mkdir -p ${cfg.home}/transcode ; \
++          ${pkgs.bash}/bin/bash -c ' \
++            for exe in "$@"; do \
++              ${pkgs.coreutils}/bin/ln -sf "$exe" ${cfg.home}/transcode; \
++            done' IGNORED_FIRST_ARG ${toString cfg.transcoders}
++        '';
++        # Needed for Subsonic to find subsonic.war.
++        WorkingDirectory = "${pkgs.subsonic}";
++        Restart = "always";
++        User = "subsonic";
++        UMask = "0022";
++      };
++    };
 +
-+  # Create temporary directory to extract tarball into to satisfy Nix's need
-+  # for a directory to be created in the unpack phase.
-+  unpackPhase = ''
-+    mkdir ${name}
-+    tar -C ${name} -xzf $src
-+  '';
-+  installPhase = ''
-+    mkdir $out
-+    cp -r ${name}/* $out
-+  '';
++    users.extraUsers.subsonic = {
++      description = "Subsonic daemon user";
++      home = homeDir;
++      createHome = true;
++      group = "subsonic";
++      uid = config.ids.uids.subsonic;
++    };
 +
-+  meta = {
-+    homepage = http://subsonic.org;
-+    description = "Personal media streamer";
-+    license = stdenv.lib.licenses.gpl3;
++    users.extraGroups.subsonic.gid = config.ids.gids.subsonic;
 +  };
-+
-+  phases = ["unpackPhase" "installPhase"];
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0126504a330c..e360aec89eb9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3002,6 +3002,8 @@ let
- 
-   su = shadow.su;
- 
-+  subsonic = callPackage ../servers/misc/subsonic { };
-+
-   surfraw = callPackage ../tools/networking/surfraw { };
- 
-   swec = callPackage ../tools/networking/swec {
