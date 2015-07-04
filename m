@@ -1,15 +1,17 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dot2tex: init at 2.9.0
-Date: Sat, 04 Jul 2015 09:58:38 +0000
-Message-ID: <8608.c118496500@nixpkgs.nixlore.dev>
-In-Reply-To: <8608@nixpkgs.nixlore.dev>
-References: <8608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmp-luks: init at version 0.9pre
+Date: Sat, 04 Jul 2015 10:52:12 +0000
+Message-ID: <8631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8608#issuecomment-118496500
-X-GitHub-Login: datakurre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8631
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga Dot at the end of package description removed.
+builds successfully on local machine
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8631
+base-commit: 0f2f98fbfe85e01618acf25c628d128cb9750b52
