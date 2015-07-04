@@ -1,46 +1,54 @@
 From: "Leroy Hopson" <git@leroy.geek.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] xserver service: fix formatting of example
-Date: Sat, 04 Jul 2015 08:37:12 +0000
-Message-ID: <8630.patch.c1e674c4ca28@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] nixos/activation-script: fix formatting of example
+Date: Sat, 04 Jul 2015 08:37:13 +0000
+Message-ID: <8630.patch.392ca77d4c0c@nixpkgs.nixlore.dev>
 In-Reply-To: <8630@nixpkgs.nixlore.dev>
 References: <8630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8630/commits/c1e674c4ca28a4f8871a57efa0dde36852e51cbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8630/commits/392ca77d4c0c5e05ad23378de370ea964c29848f
 X-GitHub-Login: lihop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/xserver.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ .../system/activation/activation-script.nix   | 25 ++++++++++---------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-index 653c97d7e6fa..cfe5e7f960c7 100644
---- a/nixos/modules/services/x11/xserver.nix
-+++ b/nixos/modules/services/x11/xserver.nix
-@@ -156,13 +156,16 @@ in
-       inputClassSections = mkOption {
-         type = types.listOf types.lines;
-         default = [];
--        example = [ ''
--           Identifier      "Trackpoint Wheel Emulation"
--           MatchProduct    "ThinkPad USB Keyboard with TrackPoint"
--           Option          "EmulateWheel"          "true
--           Option          "EmulateWheelButton"    "2"
--           Option          "Emulate3Buttons"       "false"
--          '' ];
-+        example = literalExample ''
-+          [ '''
-+              Identifier      "Trackpoint Wheel Emulation"
-+              MatchProduct    "ThinkPad USB Keyboard with TrackPoint"
-+              Option          "EmulateWheel"          "true
-+              Option          "EmulateWheelButton"    "2"
-+              Option          "Emulate3Buttons"       "false"
-+            '''
-+          ]
-+        '';
-         description = "Content of additional InputClass sections of the X server configuration file.";
-       };
+diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
+index d78ec0d7bf3d..854fa2f40b69 100644
+--- a/nixos/modules/system/activation/activation-script.nix
++++ b/nixos/modules/system/activation/activation-script.nix
+@@ -30,18 +30,19 @@ in
+     system.activationScripts = mkOption {
+       default = {};
  
+-      example = {
+-        stdio = {
+-          text = ''
+-            # Needed by some programs.
+-            ln -sfn /proc/self/fd /dev/fd
+-            ln -sfn /proc/self/fd/0 /dev/stdin
+-            ln -sfn /proc/self/fd/1 /dev/stdout
+-            ln -sfn /proc/self/fd/2 /dev/stderr
+-          '';
+-          deps = [];
+-        };
+-      };
++      example = literalExample ''
++        { stdio = {
++            text = '''
++              # Needed by some programs.
++              ln -sfn /proc/self/fd /dev/fd
++              ln -sfn /proc/self/fd/0 /dev/stdin
++              ln -sfn /proc/self/fd/1 /dev/stdout
++              ln -sfn /proc/self/fd/2 /dev/stderr
++            ''';
++            deps = [];
++          };
++        }
++      '';
+ 
+       description = ''
+         A set of shell script fragments that are executed when a NixOS
