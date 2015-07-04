@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document wine's builder-wow.sh
-Date: Fri, 03 Jul 2015 22:40:15 +0000
-Message-ID: <8476.closed.1435963215@nixpkgs.nixlore.dev>
-In-Reply-To: <8476@nixpkgs.nixlore.dev>
-References: <8476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allow for using LUKS devices with detached header
+Date: Sat, 04 Jul 2015 11:17:54 +0000
+Message-ID: <8554.merged.1436008674@nixpkgs.nixlore.dev>
+In-Reply-To: <8554@nixpkgs.nixlore.dev>
+References: <8554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8476
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8554
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 07bdaa97da99d395b295ad506b27bb962552e49e.
