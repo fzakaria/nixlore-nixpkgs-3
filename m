@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redshift: 1.9.1 -> 1.10
-Date: Sat, 04 Jul 2015 11:11:03 +0000
-Message-ID: <8611.c118500874@nixpkgs.nixlore.dev>
-In-Reply-To: <8611@nixpkgs.nixlore.dev>
-References: <8611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Security: integrate pam_mount into PAM of NixOS
+Date: Sat, 04 Jul 2015 11:14:32 +0000
+Message-ID: <8602.c118500955@nixpkgs.nixlore.dev>
+In-Reply-To: <8602@nixpkgs.nixlore.dev>
+References: <8602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8611#issuecomment-118500874
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8602#issuecomment-118500955
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @oxij
+I'm wondering, how does the user specify the password during login?
