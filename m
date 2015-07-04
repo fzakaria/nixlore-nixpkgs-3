@@ -1,15 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cabal-install needs ghc
-Date: Sat, 04 Jul 2015 12:07:22 +0000
-Message-ID: <8558.c118504913@nixpkgs.nixlore.dev>
-In-Reply-To: <8558@nixpkgs.nixlore.dev>
-References: <8558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lmdb: lightning memory-mapped database
+Date: Sat, 04 Jul 2015 12:11:30 +0000
+Message-ID: <8634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8558#issuecomment-118504913
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8634
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti It doesn’t work _at all_ without a compiler. So at least a default shoud be set.
+This is the only dependency for the caffe deep learning framework which doesn't seem to be in nixpkgs, which I plan on packaging next.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8634
+base-commit: 7446fb80c298adeb4745481cb4df3ef7252cd539
