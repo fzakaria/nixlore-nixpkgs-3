@@ -1,45 +1,48 @@
 From: "Leroy Hopson" <git@leroy.geek.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] nixos/freetds: fix formatting of example
-Date: Sat, 04 Jul 2015 08:37:07 +0000
-Message-ID: <8630.patch.3fc647051590@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] cacert: fix formatting of example
+Date: Sat, 04 Jul 2015 08:37:08 +0000
+Message-ID: <8630.patch.24d5d28820d3@nixpkgs.nixlore.dev>
 In-Reply-To: <8630@nixpkgs.nixlore.dev>
 References: <8630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8630/commits/3fc6470515902a60f7f0684e2106a203c3478653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8630/commits/24d5d28820d3d85a393dea61bb362ca0e6a2c849
 X-GitHub-Login: lihop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/freetds.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ nixos/modules/security/ca.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/programs/freetds.nix b/nixos/modules/programs/freetds.nix
-index 398fd104363b..e0860a242b74 100644
---- a/nixos/modules/programs/freetds.nix
-+++ b/nixos/modules/programs/freetds.nix
-@@ -17,14 +17,14 @@ in
-     environment.freetds = mkOption {
-       type = types.attrsOf types.str;
-       default = {};
--      example = {
--        MYDATABASE = 
--          ''
--          host = 10.0.2.100
--          port = 1433
--          tds version = 7.2
--          '';
--      };
+diff --git a/nixos/modules/security/ca.nix b/nixos/modules/security/ca.nix
+index 8bd634b10a51..849530238e7e 100644
+--- a/nixos/modules/security/ca.nix
++++ b/nixos/modules/security/ca.nix
+@@ -35,14 +35,17 @@ in
+     security.pki.certificates = mkOption {
+       type = types.listOf types.str;
+       default = [];
+-      example = singleton ''
+-        NixOS.org
+-        =========
+-        -----BEGIN CERTIFICATE-----
+-        MIIGUDCCBTigAwIBAgIDD8KWMA0GCSqGSIb3DQEBBQUAMIGMMQswCQYDVQQGEwJJ
+-        TDEWMBQGA1UEChMNU3RhcnRDb20gTHRkLjErMCkGA1UECxMiU2VjdXJlIERpZ2l0
+-        ...
+-        -----END CERTIFICATE-----
 +      example = literalExample ''
-+        { MYDATABASE = '''
-+            host = 10.0.2.100
-+            port = 1433
-+            tds version = 7.2
-+          ''';
-+        }
-+      '';
-       description = 
-         ''
-         Configure freetds database entries. Each attribute denotes
++        [ '''
++            NixOS.org
++            =========
++            -----BEGIN CERTIFICATE-----
++            MIIGUDCCBTigAwIBAgIDD8KWMA0GCSqGSIb3DQEBBQUAMIGMMQswCQYDVQQGEwJJ
++            TDEWMBQGA1UEChMNU3RhcnRDb20gTHRkLjErMCkGA1UECxMiU2VjdXJlIERpZ2l0
++            ...
++            -----END CERTIFICATE-----
++          '''
++        ]
+       '';
+       description = ''
+         A list of trusted root certificates in PEM format.
