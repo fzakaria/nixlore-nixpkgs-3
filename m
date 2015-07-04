@@ -1,15 +1,15 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "telotortium" <telotortium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerotier-one: service add
-Date: Sat, 04 Jul 2015 16:46:32 +0000
-Message-ID: <8639.c118533302@nixpkgs.nixlore.dev>
-In-Reply-To: <8639@nixpkgs.nixlore.dev>
-References: <8639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] subsonic: init at 5.2.1
+Date: Sat, 04 Jul 2015 17:25:37 +0000
+Message-ID: <8629.c118536101@nixpkgs.nixlore.dev>
+In-Reply-To: <8629@nixpkgs.nixlore.dev>
+References: <8629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8639#issuecomment-118533302
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8629#issuecomment-118536101
+X-GitHub-Login: telotortium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti @7c6f434c :-) thanks
+Do you want me to squash everything down to one commit?
