@@ -1,57 +1,54 @@
 From: "Leroy Hopson" <git@leroy.geek.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] fail2ban service: fix formatting of example
-Date: Sat, 04 Jul 2015 08:37:10 +0000
-Message-ID: <8630.patch.eb90705d456d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] phpfpm service: fix formatting of example
+Date: Sat, 04 Jul 2015 08:37:11 +0000
+Message-ID: <8630.patch.25fd9e31a2bb@nixpkgs.nixlore.dev>
 In-Reply-To: <8630@nixpkgs.nixlore.dev>
 References: <8630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8630/commits/eb90705d456d1bdd64f8e35f07e4acc34d153f5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8630/commits/25fd9e31a2bbbc2f907e1cae466fec347fce0f34
 X-GitHub-Login: lihop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/fail2ban.nix | 28 ++++++++++----------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+ nixos/modules/services/web-servers/phpfpm.nix | 25 ++++++++++---------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-index 1d3e18dcab25..afbd81be91f2 100644
---- a/nixos/modules/services/security/fail2ban.nix
-+++ b/nixos/modules/services/security/fail2ban.nix
-@@ -50,20 +50,20 @@ in
- 
-       jails = mkOption {
-         default = { };
--        example =
--          { "apache-nohome-iptables" =
--              ''
--                # Block an IP address if it accesses a non-existent
--                # home directory more than 5 times in 10 minutes,
--                # since that indicates that it's scanning.
--                filter   = apache-nohome
--                action   = iptables-multiport[name=HTTP, port="http,https"]
--                logpath  = /var/log/httpd/error_log*
--                findtime = 600
--                bantime  = 600
--                maxretry = 5
--              '';
--          };
+diff --git a/nixos/modules/services/web-servers/phpfpm.nix b/nixos/modules/services/web-servers/phpfpm.nix
+index bdd41ed702b5..1b1f3b8d5d0e 100644
+--- a/nixos/modules/services/web-servers/phpfpm.nix
++++ b/nixos/modules/services/web-servers/phpfpm.nix
+@@ -52,18 +52,19 @@ in {
+       poolConfigs = mkOption {
+         type = types.attrsOf types.lines;
+         default = {};
+-        example = {
+-          mypool = ''
+-            listen = /run/phpfpm/mypool
+-            user = nobody
+-            pm = dynamic
+-            pm.max_children = 75
+-            pm.start_servers = 10
+-            pm.min_spare_servers = 5
+-            pm.max_spare_servers = 20
+-            pm.max_requests = 500
+-          '';
+-        };
 +        example = literalExample ''
-+          { apache-nohome-iptables = '''
-+              # Block an IP address if it accesses a non-existent
-+              # home directory more than 5 times in 10 minutes,
-+              # since that indicates that it's scanning.
-+              filter   = apache-nohome
-+              action   = iptables-multiport[name=HTTP, port="http,https"]
-+              logpath  = /var/log/httpd/error_log*
-+              findtime = 600
-+              bantime  = 600
-+              maxretry = 5
++          { mypool = '''
++              listen = /run/phpfpm/mypool
++              user = nobody
++              pm = dynamic
++              pm.max_children = 75
++              pm.start_servers = 10
++              pm.min_spare_servers = 5
++              pm.max_spare_servers = 20
++              pm.max_requests = 500
 +            ''';
 +          }
 +        '';
-         type = types.attrsOf types.lines;
-         description =
-           ''
+         description = ''
+           A mapping between PHP FPM pool names and their configurations.
+           See the documentation on <literal>php-fpm.conf</literal> for
