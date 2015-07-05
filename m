@@ -1,39 +1,19 @@
-From: "Thomas Strobel" <ts468@cam.ac.uk>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grub installation: fix: simplify code
-Date: Sun, 05 Jul 2015 18:57:32 +0000
-Message-ID: <8655.patch.4ee2d39fbf60@nixpkgs.nixlore.dev>
-In-Reply-To: <8655@nixpkgs.nixlore.dev>
-References: <8655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] udisks2 service: Fix ExecStart path
+Date: Sun, 05 Jul 2015 18:59:06 +0000
+Message-ID: <8656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8655/commits/4ee2d39fbf60e4414d27961e7e0ddf4805719500
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8656
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/loader/grub/install-grub.pl | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+It seems that with the latest update to `udisks2`, the ExecStart path
+for the daemon changed from `/lib/udisks2/` to `/libexec/udisks2/`. This
+commit reflects that change for our purposes.
 
-diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-index de0a4c7f0567..e8cd45e82215 100644
---- a/nixos/modules/system/boot/loader/grub/install-grub.pl
-+++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
-@@ -499,11 +499,11 @@ my $efiTarget = getEfiTarget();
- my $prevGrubState = readGrubState();
- my @prevDeviceTargets = split/:/, $prevGrubState->devices;
- 
--my $devicesDiffer = scalar (List::Compare->new( '-u', '-a', \@deviceTargets, \@prevDeviceTargets)->get_symmetric_difference() );
--my $nameDiffer = !(get("fullName") eq $prevGrubState->name);
--my $versionDiffer = !(get("fullVersion") eq $prevGrubState->version);
--my $efiDiffer = !($efiTarget eq $prevGrubState->efi);
--my $efiMountPointDiffer = !($efiSysMountPoint eq $prevGrubState->efiMountPoint);
-+my $devicesDiffer = scalar (List::Compare->new( '-u', '-a', \@deviceTargets, \@prevDeviceTargets)->get_symmetric_difference());
-+my $nameDiffer = get("fullName") ne $prevGrubState->name;
-+my $versionDiffer = get("fullVersion") ne $prevGrubState->version;
-+my $efiDiffer = $efiTarget ne $prevGrubState->efi;
-+my $efiMountPointDiffer = $efiSysMountPoint ne $prevGrubState->efiMountPoint;
- my $requireNewInstall = $devicesDiffer || $nameDiffer || $versionDiffer || $efiDiffer || $efiMountPointDiffer || (($ENV{'NIXOS_INSTALL_GRUB'} // "") eq "1");
- 
- # install a symlink so that grub can detect the boot drive when set
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8656
+base-commit: df4fb819beea9d3cf431ec6f12cbb8ec04c8bd37
