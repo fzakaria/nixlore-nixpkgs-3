@@ -1,15 +1,20 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: suggest 'bump' in version bump commit messages
-Date: Sun, 05 Jul 2015 09:04:24 +0000
-Message-ID: <8640.c118596981@nixpkgs.nixlore.dev>
-In-Reply-To: <8640@nixpkgs.nixlore.dev>
-References: <8640@nixpkgs.nixlore.dev>
+Subject: CONTRIBUTING.md: add some advice about testing (including tarball evaluation)
+Date: Sun, 05 Jul 2015 09:24:17 +0000
+Message-ID: <8645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8640#issuecomment-118596981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8645
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, you can filter by `->` if this gets rejected. I would prefer `update` to `bump` and to nothing, but oh well.
+As we know, adding a package that builds fine on NixOS may still break tarball evaluation. There are a few ways to check: building `tarball` job from `release.nix`, running `./maintainers/scripts/test-eval-release.sh` etc. I think we may want to mention one of this checks in `CONTRIBUTING.md`. I am not sure which one is the best recommendation. 
+
+Also, in the `Write in comment if you have tested your patch.` part it might be useful to ask specifically to mention dependent packages tested after the update (if any). Such a question could encourage some people to go and test a few reverse dependencies if they have a fast build machine available.
+
+I am not sure about details in either case, so I am not doing a PR (yet?) but asking for opinions in an issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8645
