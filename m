@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dont test i3
-Date: Mon, 06 Jul 2015 09:13:56 +0000
-Message-ID: <8399.c118781867@nixpkgs.nixlore.dev>
-In-Reply-To: <8399@nixpkgs.nixlore.dev>
-References: <8399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mono: 4.0.1 -> 4.0.2.5 + add ability to build mono from git using
+Date: Mon, 06 Jul 2015 10:03:56 +0000
+Message-ID: <8499.c118792542@nixpkgs.nixlore.dev>
+In-Reply-To: <8499@nixpkgs.nixlore.dev>
+References: <8499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8399#issuecomment-118781867
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8499#issuecomment-118792542
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The travis build failed because of the timeout, right? If yes, this could be merged (though I'm not having problems with i3), IMO.
+I don't ever _need_ something to be in nixpkgs but it seems common practice to include various version of the same package in nixpkgs when that's useful.  Seems like it could be useful to other to be able to build both stable and unstable versions of Mono.  That's especially true now given that stable version contains a nasty bug: https://github.com/fsharp/fsharp/issues/426#issuecomment-114983418
