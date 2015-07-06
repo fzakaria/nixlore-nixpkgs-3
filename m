@@ -1,15 +1,15 @@
-From: "aycanirican" <aycanirican@users.noreply.github.com>
+From: "michelk" <michelk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Introduce emacsPackagesNg.multiple-cursors
-Date: Mon, 06 Jul 2015 05:55:08 +0000
-Message-ID: <8620.c118734125@nixpkgs.nixlore.dev>
-In-Reply-To: <8620@nixpkgs.nixlore.dev>
-References: <8620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] saga: update from 2.1.4 to 2.2.0
+Date: Mon, 06 Jul 2015 06:06:28 +0000
+Message-ID: <8661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8620#issuecomment-118734125
-X-GitHub-Login: aycanirican
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8661
+X-GitHub-Login: michelk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga hope that it is ok now.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8661
+base-commit: 4b836fb680116ad5fa85ea2bb43ffeff3be4ec53
