@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saga: update from 2.1.4 to 2.2.0
-Date: Mon, 06 Jul 2015 19:40:12 +0000
-Message-ID: <8661.merged.1436211612@nixpkgs.nixlore.dev>
-In-Reply-To: <8661@nixpkgs.nixlore.dev>
-References: <8661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Better Ruby/Bundler infrastructure
+Date: Mon, 06 Jul 2015 19:47:39 +0000
+Message-ID: <8612.c118976297@nixpkgs.nixlore.dev>
+In-Reply-To: <8612@nixpkgs.nixlore.dev>
+References: <8612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8661
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8612#issuecomment-118976297
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3195ff9c947e5df0e868630580556fc0abc26d47.
+I think the commit message should now be solid.
