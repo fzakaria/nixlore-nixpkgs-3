@@ -1,15 +1,15 @@
-From: "telotortium" <telotortium@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rustc: 1.0.0 -> 1.1.0
-Date: Mon, 06 Jul 2015 21:32:41 +0000
-Message-ID: <8668.c119003735@nixpkgs.nixlore.dev>
-In-Reply-To: <8668@nixpkgs.nixlore.dev>
-References: <8668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] subsonic: init at 5.2.1
+Date: Mon, 06 Jul 2015 22:09:19 +0000
+Message-ID: <8629.merged.1436220559@nixpkgs.nixlore.dev>
+In-Reply-To: <8629@nixpkgs.nixlore.dev>
+References: <8629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8668#issuecomment-119003735
-X-GitHub-Login: telotortium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8629
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@madjar @cstrahan @wizeman @globin
+Merged into master as 4f2b22aff05a11b014a59dbf4505e49c6baa0271.
