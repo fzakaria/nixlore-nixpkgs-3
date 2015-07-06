@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vultr: init at 0.1.2
-Date: Mon, 06 Jul 2015 08:16:52 +0000
-Message-ID: <8532.c118769329@nixpkgs.nixlore.dev>
-In-Reply-To: <8532@nixpkgs.nixlore.dev>
-References: <8532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] init fzf at 0.9.13
+Date: Mon, 06 Jul 2015 09:07:49 +0000
+Message-ID: <8248.c118780351@nixpkgs.nixlore.dev>
+In-Reply-To: <8248@nixpkgs.nixlore.dev>
+References: <8248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8532#issuecomment-118769329
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8248#issuecomment-118780351
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok thanks
+Nice to have fzf finally in the nixos packages, but _please_ split up the commit, so you have one commit for each package you add.
+
+With several commits, you could also follow the new contributing styleguide and name them "<package>: init at X.Y"!
