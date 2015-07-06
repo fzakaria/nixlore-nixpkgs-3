@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "telotortium" <telotortium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Cannot_download_.narinfos,_Access_Denied_on_hydra.nixos.org?= =?utf-8?q?_=E2=80=93_hydra_down=3F!?=
-Date: Sun, 05 Jul 2015 23:57:53 +0000
-Message-ID: <8643.closed.1436140673@nixpkgs.nixlore.dev>
-In-Reply-To: <8643@nixpkgs.nixlore.dev>
-References: <8643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] subsonic: init at 5.2.1
+Date: Mon, 06 Jul 2015 00:29:31 +0000
+Message-ID: <8629.c118682560@nixpkgs.nixlore.dev>
+In-Reply-To: <8629@nixpkgs.nixlore.dev>
+References: <8629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8643
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8629#issuecomment-118682560
+X-GitHub-Login: telotortium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I believe I've made all the changes you requested.
