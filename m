@@ -1,41 +1,49 @@
 From: "Robert Irelan" <rirelan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] rustRegistry: 2015-06-12-020d1f3 -> 2015-07-07-fd9e3e4
-Date: Mon, 06 Jul 2015 21:30:50 +0000
-Message-ID: <8668.patch.322edf09e072@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] cargo: 2015-05-13 -> 0.3.0
+Date: Mon, 06 Jul 2015 21:30:51 +0000
+Message-ID: <8668.patch.51972d427e33@nixpkgs.nixlore.dev>
 In-Reply-To: <8668@nixpkgs.nixlore.dev>
 References: <8668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8668/commits/322edf09e0727b51f0b7f2bfced9fed716eb1163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8668/commits/51972d427e332b92b928183fc9a25624dfd18075
 X-GitHub-Login: telotortium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Rename cargo to use a version number rather than a date because Cargo
+has started releasing packages using version numbers.
 ---
- pkgs/top-level/rust-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/build-managers/cargo/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
-index fe723a038e27..9d74ab88fc01 100644
---- a/pkgs/top-level/rust-packages.nix
-+++ b/pkgs/top-level/rust-packages.nix
-@@ -7,15 +7,15 @@
- { runCommand, fetchFromGitHub, git }:
+diff --git a/pkgs/development/tools/build-managers/cargo/default.nix b/pkgs/development/tools/build-managers/cargo/default.nix
+index e7a45f1c3484..d849ad5de944 100644
+--- a/pkgs/development/tools/build-managers/cargo/default.nix
++++ b/pkgs/development/tools/build-managers/cargo/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchgit, rustPlatform, file, curl, python, pkgconfig, openssl
+ , cmake, zlib }:
  
- let
--  version = "2015-06-12";
--  rev = "020d1f3344ed8e7bd8fa740372bb7f03675fa708";
-+  version = "2015-07-07";
-+  rev = "fd9e3e4a350f5df0d975913bcc29d2051a509199";
+-with ((import ./common.nix) { inherit stdenv; version = "2015-05-13"; });
++with ((import ./common.nix) { inherit stdenv; version = "0.3.0"; });
  
-   src = fetchFromGitHub {
-       inherit rev;
+ with rustPlatform;
  
-       owner = "rust-lang";
-       repo = "crates.io-index";
--      sha256 = "0vkr0k1ga0jskvl8ss7m5m66b4wwi7ibjj5qw0x0khcg1b5skkq6";
-+      sha256 = "1vm28gfq4fmialz5ab8cxk5q1kdf6hlg3ni41qpy9k61pp9bqdwr";
+@@ -10,12 +10,12 @@ buildRustPackage rec {
+ 
+   src = fetchgit {
+     url = "https://github.com/rust-lang/cargo.git";
+-    rev = "d814fcbf8efda3027d54c09e11aa7eaf0006a83c";
+-    sha256 = "0sppd3x2cacmbnypcjip44amnh66lrrbwwzsbz8rqf3nq2ah496x";
++    rev = "refs/tags/0.3.0";
++    sha256 = "1ckb2xd7nm8357imw6b1ci2ar8grnihzan94kvmjrijq6sz8yv9i";
+     leaveDotGit = true;
    };
  
- in
+-  depsSha256 = "1b0mpdxmp7inkg59n2phjwzpz5gx22wqg9rfd1s01a5ylara37jw";
++  depsSha256 = "1sgdr2akd9xrfmf5g0lbf842b2pdj1ymxk37my0cf2x349rjsf0w";
+ 
+   buildInputs = [ file curl pkgconfig python openssl cmake zlib ];
+ 
