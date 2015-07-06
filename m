@@ -1,15 +1,15 @@
-From: "spl" <spl@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghcjs broken?
-Date: Mon, 06 Jul 2015 12:54:16 +0000
-Message-ID: <8663.c118845953@nixpkgs.nixlore.dev>
-In-Reply-To: <8663@nixpkgs.nixlore.dev>
-References: <8663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add vit
+Date: Mon, 06 Jul 2015 13:49:49 +0000
+Message-ID: <8653.closed.1436190589@nixpkgs.nixlore.dev>
+In-Reply-To: <8653@nixpkgs.nixlore.dev>
+References: <8653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8663#issuecomment-118845953
-X-GitHub-Login: spl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8653
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm. I realized I might have not used the nixpkgs I thought I did. I'll try again just to be sure.
+Closed without merging.
