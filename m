@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "spl" <spl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml modules needed for XAPI (XenServer)
-Date: Tue, 07 Jul 2015 04:24:14 +0000
-Message-ID: <8672.c119069659@nixpkgs.nixlore.dev>
-In-Reply-To: <8672@nixpkgs.nixlore.dev>
-References: <8672@nixpkgs.nixlore.dev>
+Subject: Re: ghcjs broken?
+Date: Tue, 07 Jul 2015 05:15:55 +0000
+Message-ID: <8663.c119075208@nixpkgs.nixlore.dev>
+In-Reply-To: <8663@nixpkgs.nixlore.dev>
+References: <8663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8672#issuecomment-119069659
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8663#issuecomment-119075208
+X-GitHub-Login: spl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most of [the comment to PR5529](https://github.com/NixOS/nixpkgs/pull/5529#issuecomment-80113221) still applies: thank you; there are evaluation error; attribute paths are redundant (`ocamlPackage.ocaml_omd`); several packages are already there.
+Yes, it appears to be a false alarm. ghcjs did build with the latest nixpkgs on Linux. I was unintentionally using the one that came with Nix 1.9.
