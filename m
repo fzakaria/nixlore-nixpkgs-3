@@ -1,25 +1,34 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "Charles Strahan" <charles.c.strahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update and fix ruby
-Date: Tue, 07 Jul 2015 06:09:54 +0000
-Message-ID: <8678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ruby: fix version 2.2.0
+Date: Tue, 07 Jul 2015 06:09:55 +0000
+Message-ID: <8678.patch.23d8563d918a@nixpkgs.nixlore.dev>
+In-Reply-To: <8678@nixpkgs.nixlore.dev>
+References: <8678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8678/commits/23d8563d918aebc6ccd29240c1a89df10383f444
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fixes Ruby 2.2.0
-- Adds Ruby 2.2.2
-- Uses latest RVM patchset
-- 1.9.3-p547 -> 1.9.3-p551
-- 2.0.0-p481 -> 2.0.0-p645
-
-Here you go, @wkennington :)
-
-If we're going to bump our default version or Ruby, I would suggest going with 2.2.2 - it's going to be the required minimum version for Rails 5, which is coming out this fall, and I'm not aware of any big backwards comparability concerns.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/8678
-base-commit: 81396388e59b83f1a663cf4789c08f8574d66171
+ pkgs/development/interpreters/ruby/ruby-2.2.0.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/ruby/ruby-2.2.0.nix b/pkgs/development/interpreters/ruby/ruby-2.2.0.nix
+index 0fb01a5a5350..b6375aa687d7 100644
+--- a/pkgs/development/interpreters/ruby/ruby-2.2.0.nix
++++ b/pkgs/development/interpreters/ruby/ruby-2.2.0.nix
+@@ -59,9 +59,8 @@ stdenv.mkDerivation rec {
+     "${patchSet}/patches/ruby/2.2.0/railsexpress/05-fix-packed-bitfield-compat-warning-for-older-gccs.patch"
+   ];
+ 
+-  # Ruby >= 2.1.0 tries to download config.{guess,sub}
+-  postPatch = ''
+-    rm tool/config_files.rb
++  postPatch = ops useRailsExpress ''
++    sed -i configure.in -e '/config.guess/d'
+     cp ${config}/config.guess tool/
+     cp ${config}/config.sub tool/
+   '';
