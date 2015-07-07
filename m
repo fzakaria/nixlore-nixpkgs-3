@@ -1,15 +1,15 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ounit: fix: http -> https
-Date: Tue, 07 Jul 2015 07:47:44 +0000
-Message-ID: <8670.closed.1436255264@nixpkgs.nixlore.dev>
-In-Reply-To: <8670@nixpkgs.nixlore.dev>
-References: <8670@nixpkgs.nixlore.dev>
+Subject: Re: documentation nix.daemonNiceLevel
+Date: Tue, 07 Jul 2015 07:49:43 +0000
+Message-ID: <8675.closed.1436255383@nixpkgs.nixlore.dev>
+In-Reply-To: <8675@nixpkgs.nixlore.dev>
+References: <8675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8670
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8675
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
