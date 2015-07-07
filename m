@@ -1,17 +1,15 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rustc: 1.0.0 -> 1.1.0
-Date: Tue, 07 Jul 2015 06:19:40 +0000
-Message-ID: <8668.c119084255@nixpkgs.nixlore.dev>
-In-Reply-To: <8668@nixpkgs.nixlore.dev>
-References: <8668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ounit: fix: http -> https
+Date: Tue, 07 Jul 2015 06:39:59 +0000
+Message-ID: <8670.c119089755@nixpkgs.nixlore.dev>
+In-Reply-To: <8670@nixpkgs.nixlore.dev>
+References: <8670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8668#issuecomment-119084255
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8670#issuecomment-119089755
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me.
-
-@telotortium Did you build it locally ? If not, I guess we could just send it to hydra.
+Sanity check --- are you just doing this for efficiency?  The existing https URL works fine for me.
