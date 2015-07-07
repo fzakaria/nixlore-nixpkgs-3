@@ -1,33 +1,28 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "co-dan" <co-dan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] network-uri: re-enable tests
-Date: Tue, 07 Jul 2015 19:07:19 +0000
-Message-ID: <8688.patch.6c2e7725081a@nixpkgs.nixlore.dev>
-In-Reply-To: <8688@nixpkgs.nixlore.dev>
-References: <8688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [darwin] Fix libiconv41 hash
+Date: Tue, 07 Jul 2015 19:37:30 +0000
+Message-ID: <8689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8688/commits/6c2e7725081a432aa7e7f1d7b22f6c0d1cd2eb03
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8689
+X-GitHub-Login: co-dan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue causing compilation failure seems to have been resolved.
----
- pkgs/development/haskell-modules/configuration-common.nix | 3 ---
- 1 file changed, 3 deletions(-)
+The libiconv41 sha256sum seemed to be incorrect. I guess the upstream archive was changed recently?
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index f4f64d97e55b..8c8ca70ca80d 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -112,9 +112,6 @@ self: super: {
-   # https://github.com/haskell/time/issues/23
-   time_1_5_0_1 = dontCheck super.time_1_5_0_1;
- 
--  # Cannot compile its own test suite: https://github.com/haskell/network-uri/issues/10.
--  network-uri = dontCheck super.network-uri;
--
-   # Help libconfig find it's C language counterpart.
-   libconfig = (dontCheck super.libconfig).override { config = pkgs.libconfig; };
- 
+patching script interpreter paths in /nix/store/xmivkll9gpswgy4s0kl8qpq8p5x4zsg5-patch-2.7.5
+building path(s) ‘/nix/store/5p2cv430dlag356ryjawxvflizjhn1qm-libiconv-41.tar.gz’
+
+```
+trying http://www.opensource.apple.com/tarballs/libiconv/libiconv-41.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 4532k  100 4532k    0     0   261k      0  0:00:17  0:00:17 --:--:--  265k
+output path ‘/nix/store/5p2cv430dlag356ryjawxvflizjhn1qm-libiconv-41.tar.gz’ should have sha256 hash ‘10q7yd35flr893nysn9i04njgks4m3gis7jivb9ra9dcb77gqdcn’, instead has ‘0sni1gx6i2h7r4r4hhwbxdir45cp039m4wi74izh4l0pfw7gywad’
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8689
+base-commit: 08ff83eab3ade9c923e36f03bc09d297bbe5e9f3
