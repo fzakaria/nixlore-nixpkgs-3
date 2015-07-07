@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "novahahn" <novahahn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: Fix parsing 'btrfs subvolume show' of btrfs-progs 4.1
-Date: Tue, 07 Jul 2015 18:38:25 +0000
-Message-ID: <8685.closed.1436294305@nixpkgs.nixlore.dev>
-In-Reply-To: <8685@nixpkgs.nixlore.dev>
-References: <8685@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser ":help" does not work
+Date: Tue, 07 Jul 2015 18:49:00 +0000
+Message-ID: <8568.c119301276@nixpkgs.nixlore.dev>
+In-Reply-To: <8568@nixpkgs.nixlore.dev>
+References: <8568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8685
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8568#issuecomment-119301276
+X-GitHub-Login: novahahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Works fine on 0.3.0 (built from [this branch](https://github.com/ehahn/nixpkgs/tree/qutebrowser) which is based on nixpkgs-unstable.
