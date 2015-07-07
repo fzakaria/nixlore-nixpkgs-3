@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell: Should we should run tests for `hspec`
-Date: Tue, 07 Jul 2015 20:44:45 +0000
-Message-ID: <8664.closed.1436301885@nixpkgs.nixlore.dev>
-In-Reply-To: <8664@nixpkgs.nixlore.dev>
-References: <8664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diffpdf: init at 2.1.3
+Date: Tue, 07 Jul 2015 21:33:34 +0000
+Message-ID: <8692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8664
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8692
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8692
+base-commit: 08ff83eab3ade9c923e36f03bc09d297bbe5e9f3
