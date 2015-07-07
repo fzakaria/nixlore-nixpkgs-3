@@ -1,15 +1,15 @@
 From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] rustc: 1.0.0 -> 1.1.0
-Date: Tue, 07 Jul 2015 14:38:29 +0000
-Message-ID: <8668.c119224038@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jul 2015 14:42:37 +0000
+Message-ID: <8668.c119224963@nixpkgs.nixlore.dev>
 In-Reply-To: <8668@nixpkgs.nixlore.dev>
 References: <8668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8668#issuecomment-119224038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8668#issuecomment-119224963
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me too.
+@flosse I'm in the process of updating nightly rust, cargo and racerRust.
