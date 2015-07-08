@@ -1,41 +1,72 @@
-From: "Ricardo M. Correia" <rcorreia@wizy.org>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] rustRegistry: 2015-07-07 -> 2015-08-03
-Date: Wed, 08 Jul 2015 16:15:54 +0000
-Message-ID: <8708.patch.45bdde550537@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] Spelling etc
+Date: Wed, 08 Jul 2015 16:15:55 +0000
+Message-ID: <8708.patch.ff4e92f2cc96@nixpkgs.nixlore.dev>
 In-Reply-To: <8708@nixpkgs.nixlore.dev>
 References: <8708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/45bdde550537e7cf212e70d34e94afd4d5942aec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/ff4e92f2cc96ce4b776fe5de21b54f9c2f897e52
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/rust-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/doc/manual/release-notes/rl-unstable.xml |  6 +++---
+ nixos/modules/misc/locate.nix                  | 10 +++++-----
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
-index 9d74ab88fc01..0454288eb014 100644
---- a/pkgs/top-level/rust-packages.nix
-+++ b/pkgs/top-level/rust-packages.nix
-@@ -7,15 +7,15 @@
- { runCommand, fetchFromGitHub, git }:
+diff --git a/nixos/doc/manual/release-notes/rl-unstable.xml b/nixos/doc/manual/release-notes/rl-unstable.xml
+index 7106690b82b0..aedc85f30699 100644
+--- a/nixos/doc/manual/release-notes/rl-unstable.xml
++++ b/nixos/doc/manual/release-notes/rl-unstable.xml
+@@ -181,10 +181,10 @@ nix-env -f &quot;&lt;nixpkgs&gt;&quot; -iA haskellPackages.cabal-install
  
- let
--  version = "2015-07-07";
--  rev = "fd9e3e4a350f5df0d975913bcc29d2051a509199";
-+  version = "2015-08-03";
-+  rev = "dd3e0cecc30d0efbb50dfe76c83900568502af45";
+ <listitem>
+   <para>
+-    The <literal>locate</literal> service no longer indexes the nix store
++    The <literal>locate</literal> service no longer indexes the Nix store
+     by default, preventing packages with potentially numerous versions from
+-    cluttering the output. Indexing the store can be activated with
+-    <literal>services.locate.includeStore = true;</literal>.
++    cluttering the output. Indexing the store can be activated by setting
++    <literal>services.locate.includeStore = true</literal>.
+   </para>
+ </listitem>
  
-   src = fetchFromGitHub {
-       inherit rev;
+diff --git a/nixos/modules/misc/locate.nix b/nixos/modules/misc/locate.nix
+index bf05c4607295..e85e390acb6e 100644
+--- a/nixos/modules/misc/locate.nix
++++ b/nixos/modules/misc/locate.nix
+@@ -35,7 +35,7 @@ in {
+         type = types.listOf types.str;
+         default = [ ];
+         description = ''
+-          Extra flags to append to <command>updatedb</command>.
++          Extra flags to pass to <command>updatedb</command>.
+         '';
+       };
  
-       owner = "rust-lang";
-       repo = "crates.io-index";
--      sha256 = "1vm28gfq4fmialz5ab8cxk5q1kdf6hlg3ni41qpy9k61pp9bqdwr";
-+      sha256 = "0wlbaspa0mvljhkjjnglxwpp9b4mzcxpkdzrciljxwdsr8jvlz30";
-   };
+@@ -60,7 +60,7 @@ in {
+         type = types.bool;
+         default = false;
+         description = ''
+-          Whether to include /nix/store in the locate database.
++          Whether to include <filename>/nix/store<filename> in the locate database.
+         '';
+       };
  
- in
+@@ -78,9 +78,9 @@ in {
+           ''
+             mkdir -m 0755 -p $(dirname ${toString cfg.output})
+             exec updatedb \
+-            --localuser=${cfg.localuser} \
+-	    ${optionalString (!cfg.includeStore) "--prunepaths='/nix/store'"} \
+-            --output=${toString cfg.output} ${concatStringsSep " " cfg.extraFlags}
++              --localuser=${cfg.localuser} \
++              ${optionalString (!cfg.includeStore) "--prunepaths='/nix/store'"} \
++              --output=${toString cfg.output} ${concatStringsSep " " cfg.extraFlags}
+           '';
+         serviceConfig.Nice = 19;
+         serviceConfig.IOSchedulingClass = "idle";
