@@ -1,72 +1,44 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] Spelling etc
-Date: Wed, 08 Jul 2015 16:15:55 +0000
-Message-ID: <8708.patch.ff4e92f2cc96@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] geolite-legacy: 2015-07-30 -> 2015-08-03
+Date: Wed, 08 Jul 2015 16:15:56 +0000
+Message-ID: <8708.patch.bae1e6a0e9f8@nixpkgs.nixlore.dev>
 In-Reply-To: <8708@nixpkgs.nixlore.dev>
 References: <8708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/ff4e92f2cc96ce4b776fe5de21b54f9c2f897e52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/bae1e6a0e9f8ac0f52cd4d5aa028ab1d33c28711
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-unstable.xml |  6 +++---
- nixos/modules/misc/locate.nix                  | 10 +++++-----
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ pkgs/data/misc/geolite-legacy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-unstable.xml b/nixos/doc/manual/release-notes/rl-unstable.xml
-index 7106690b82b0..aedc85f30699 100644
---- a/nixos/doc/manual/release-notes/rl-unstable.xml
-+++ b/nixos/doc/manual/release-notes/rl-unstable.xml
-@@ -181,10 +181,10 @@ nix-env -f &quot;&lt;nixpkgs&gt;&quot; -iA haskellPackages.cabal-install
+diff --git a/pkgs/data/misc/geolite-legacy/default.nix b/pkgs/data/misc/geolite-legacy/default.nix
+index fd940fd3b4fa..6f1dfae0e21a 100644
+--- a/pkgs/data/misc/geolite-legacy/default.nix
++++ b/pkgs/data/misc/geolite-legacy/default.nix
+@@ -8,7 +8,7 @@ let
  
- <listitem>
-   <para>
--    The <literal>locate</literal> service no longer indexes the nix store
-+    The <literal>locate</literal> service no longer indexes the Nix store
-     by default, preventing packages with potentially numerous versions from
--    cluttering the output. Indexing the store can be activated with
--    <literal>services.locate.includeStore = true;</literal>.
-+    cluttering the output. Indexing the store can be activated by setting
-+    <literal>services.locate.includeStore = true</literal>.
-   </para>
- </listitem>
+   # Annoyingly, these files are updated without a change in URL. This means that
+   # builds will start failing every month or so, until the hashes are updated.
+-  version = "2015-07-30";
++  version = "2015-08-03";
+ in
+ stdenv.mkDerivation {
+   name = "geolite-legacy-${version}";
+@@ -27,10 +27,10 @@ stdenv.mkDerivation {
+     "0j5dq06pjrh6d94wczsg6qdys4v164nvp2a7qqrg8w4knh94qp6n";
+   srcGeoIPASNum = fetchDB
+     "asnum/GeoIPASNum.dat.gz" "GeoIPASNum.dat.gz"
+-    "16lfazhyhwmh8fyd7pxzwxp5sxszbqw4xdx3avv78hglhyb2ijkw";
++    "04qlh6zr8m5qxl2gcysb721bqlnqrxhngh128zj1w8rhqckjndgj";
+   srcGeoIPASNumv6 = fetchDB
+     "asnum/GeoIPASNumv6.dat.gz" "GeoIPASNumv6.dat.gz"
+-    "16jd6f2pwy8616jb78x8j6zda7h0p1bp786y86rq3ipgcw6g0jgn";
++    "06p9wnypnffsmqg5bszwygb73in4gc0h5l26wk0s43pdaldrdrx0";
  
-diff --git a/nixos/modules/misc/locate.nix b/nixos/modules/misc/locate.nix
-index bf05c4607295..e85e390acb6e 100644
---- a/nixos/modules/misc/locate.nix
-+++ b/nixos/modules/misc/locate.nix
-@@ -35,7 +35,7 @@ in {
-         type = types.listOf types.str;
-         default = [ ];
-         description = ''
--          Extra flags to append to <command>updatedb</command>.
-+          Extra flags to pass to <command>updatedb</command>.
-         '';
-       };
- 
-@@ -60,7 +60,7 @@ in {
-         type = types.bool;
-         default = false;
-         description = ''
--          Whether to include /nix/store in the locate database.
-+          Whether to include <filename>/nix/store<filename> in the locate database.
-         '';
-       };
- 
-@@ -78,9 +78,9 @@ in {
-           ''
-             mkdir -m 0755 -p $(dirname ${toString cfg.output})
-             exec updatedb \
--            --localuser=${cfg.localuser} \
--	    ${optionalString (!cfg.includeStore) "--prunepaths='/nix/store'"} \
--            --output=${toString cfg.output} ${concatStringsSep " " cfg.extraFlags}
-+              --localuser=${cfg.localuser} \
-+              ${optionalString (!cfg.includeStore) "--prunepaths='/nix/store'"} \
-+              --output=${toString cfg.output} ${concatStringsSep " " cfg.extraFlags}
-           '';
-         serviceConfig.Nice = 19;
-         serviceConfig.IOSchedulingClass = "idle";
+   meta = with stdenv.lib; {
+     inherit version;
