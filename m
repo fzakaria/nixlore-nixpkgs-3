@@ -1,15 +1,15 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caffe: init at git-rev 77d66dfc
-Date: Wed, 08 Jul 2015 17:08:41 +0000
-Message-ID: <8644.c119666080@nixpkgs.nixlore.dev>
-In-Reply-To: <8644@nixpkgs.nixlore.dev>
-References: <8644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] HOTFIX: Do not allow GRUB re-installs at the moment!
+Date: Wed, 08 Jul 2015 17:19:42 +0000
+Message-ID: <8710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8644#issuecomment-119666080
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8710
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated with `fetchFromGitHub` :+1:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8710
+base-commit: 1f2388044930c05c61584bf7a4bdec7a63ef02f4
