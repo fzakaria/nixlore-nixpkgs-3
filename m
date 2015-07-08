@@ -1,63 +1,52 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Cray Elliott" <MP2E@archlinux.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] ghostscript: add patch fixing CVE-2015-3228 (from debian)
-Date: Wed, 08 Jul 2015 16:15:23 +0000
-Message-ID: <8708.patch.179cdbc62cff@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] bump dolphinEmuMaster, remove no longer needed SDL dep
+Date: Wed, 08 Jul 2015 16:15:24 +0000
+Message-ID: <8708.patch.84dc71ebe4d8@nixpkgs.nixlore.dev>
 In-Reply-To: <8708@nixpkgs.nixlore.dev>
 References: <8708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/179cdbc62cff2ca316b3dd4f64b55f3a4c1f7906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/84dc71ebe4d84ed3edece37a81c2aa7debbb2c46
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+also add libevdev as a dep, read about all the changes at
+https://dolphin-emu.org/blog/2015/08/01/dolphin-progress-report-july-2015/
 ---
- pkgs/misc/ghostscript/CVE-2015-3228.patch | 20 ++++++++++++++++++++
- pkgs/misc/ghostscript/default.nix         |  6 +++++-
- 2 files changed, 25 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/misc/ghostscript/CVE-2015-3228.patch
+ pkgs/misc/emulators/dolphin-emu/master.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/misc/ghostscript/CVE-2015-3228.patch b/pkgs/misc/ghostscript/CVE-2015-3228.patch
-new file mode 100644
-index 000000000000..7be18b0a7302
---- /dev/null
-+++ b/pkgs/misc/ghostscript/CVE-2015-3228.patch
-@@ -0,0 +1,20 @@
-+Description: Sanity check for memory allocation.
-+ In gs_heap_alloc_bytes(), add a sanity check to ensure we don't overflow the
-+ variable holding the actual number of bytes we allocate.
-+Origin: upstream, http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=0c0b085
-+Author: Chris Liddell <chris.liddell@artifex.com>
-+Forwarded: yes
-+Bug-Debian: http://bugs.debian.org/793489
-+Last-Update: 2015-07-26
-+
-+--- a/base/gsmalloc.c
-++++ b/base/gsmalloc.c
-+@@ -178,7 +178,7 @@
-+     } else {
-+         uint added = size + sizeof(gs_malloc_block_t);
-+ 
-+-        if (mmem->limit - added < mmem->used)
-++        if (added <= size || mmem->limit - added < mmem->used)
-+             set_msg("exceeded limit");
-+         else if ((ptr = (byte *) Memento_label(malloc(added), cname)) == 0)
-+             set_msg("failed");
-diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-index 11f816dbb972..820e5f3cffe6 100644
---- a/pkgs/misc/ghostscript/default.nix
-+++ b/pkgs/misc/ghostscript/default.nix
-@@ -40,7 +40,11 @@ stdenv.mkDerivation rec {
-     # [] # maybe sometimes jpeg2000 support
-     ;
+diff --git a/pkgs/misc/emulators/dolphin-emu/master.nix b/pkgs/misc/emulators/dolphin-emu/master.nix
+index f742973c08d4..06734d24c8a6 100644
+--- a/pkgs/misc/emulators/dolphin-emu/master.nix
++++ b/pkgs/misc/emulators/dolphin-emu/master.nix
+@@ -1,14 +1,14 @@
+ { stdenv, gcc5, pkgconfig, cmake, bluez, ffmpeg, libao, mesa, gtk2, glib
+ , gettext, git, libpthreadstubs, libXrandr, libXext, readline
+-, openal, libXdmcp, portaudio, SDL, fetchgit, libusb
++, openal, libXdmcp, portaudio, fetchgit, libusb, libevdev
+ , libpulseaudio ? null }:
  
--  patches = [ ./urw-font-files.patch ];
-+  patches = [
-+    ./urw-font-files.patch
-+    # fetched from debian's ghostscript 9.15_dfsg-1 (called 020150707~0c0b085.patch there)
-+    ./CVE-2015-3228.patch
-+  ];
+ stdenv.mkDerivation rec {
+-  name = "dolphin-emu-20150609";
++  name = "dolphin-emu-20150802";
+   src = fetchgit {
+     url = git://github.com/dolphin-emu/dolphin.git;
+-    rev = "e47e4c677ad22895f8c8bc78676dd295e36f2695";
+-    sha256 = "0g176x0rw9lssw68alr83cakldq1q38mzjwxdaf524bkvnn7fl3r";
++    rev = "5097a22844b850b429872f4de390bd958b11a616";
++    sha256 = "1qizkahbimpmgjs51av1cdmnnyvbz0j0gknmi5vdc38vrzxvwkrf";
+     fetchSubmodules = false;
+   };
  
-   makeFlags = [ "cups_serverroot=$(out)" "cups_serverbin=$(out)/lib/cups" ];
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
  
+   buildInputs = [ gcc5 pkgconfig cmake bluez ffmpeg libao mesa gtk2 glib
+                   gettext libpthreadstubs libXrandr libXext readline openal
+-                  git libXdmcp portaudio SDL libusb libpulseaudio ];
++                  libevdev git libXdmcp portaudio libusb libpulseaudio ];
+ 
+   meta = {
+     homepage = http://dolphin-emu.org/;
