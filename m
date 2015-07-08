@@ -1,42 +1,63 @@
-From: "William A. Kennington III" <william@wkennington.com>
+From: "Thomas Strobel" <ts468@cam.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] grub2: 2015-07-05 -> 2015-07-27
-Date: Wed, 08 Jul 2015 16:16:21 +0000
-Message-ID: <8708.patch.f2d3b5ead934@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] ima-evm-utils: init at 1.0.0
+Date: Wed, 08 Jul 2015 16:16:22 +0000
+Message-ID: <8708.patch.c31dc22aa218@nixpkgs.nixlore.dev>
 In-Reply-To: <8708@nixpkgs.nixlore.dev>
 References: <8708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/f2d3b5ead934a3334f67405cddc705273e736ef1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/c31dc22aa2188592d5e0da2ef949f7d865aaff27
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/grub/2.0x.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../linux/ima-evm-utils/default.nix           | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/ima-evm-utils/default.nix
 
-diff --git a/pkgs/tools/misc/grub/2.0x.nix b/pkgs/tools/misc/grub/2.0x.nix
-index f8f0f0880792..2880666e8db2 100644
---- a/pkgs/tools/misc/grub/2.0x.nix
-+++ b/pkgs/tools/misc/grub/2.0x.nix
-@@ -20,7 +20,7 @@ let
-   canEfi = any (system: stdenv.system == system) (mapAttrsToList (name: _: name) efiSystems);
-   inPCSystems = any (system: stdenv.system == system) (mapAttrsToList (name: _: name) pcSystems);
+diff --git a/pkgs/os-specific/linux/ima-evm-utils/default.nix b/pkgs/os-specific/linux/ima-evm-utils/default.nix
+new file mode 100644
+index 000000000000..ad3df25df585
+--- /dev/null
++++ b/pkgs/os-specific/linux/ima-evm-utils/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchgit, autoreconfHook, pkgconfig, openssl, attr, keyutils, asciidoc, libxslt, docbook_xsl }:
++
++stdenv.mkDerivation rec {
++  name = "ima-evm-utils-${version}";
++  version = "1.0.0";
++
++  src = fetchgit {
++    url = "git://git.code.sf.net/p/linux-ima/ima-evm-utils";
++    rev = "4b56112c095cb5cc34dc35abac37ebfc6eadba65";
++    sha256 = "6f1ef4e84b9214448ea4a530a562a20ad1ba5a7cfefd7ddda90a56e2404f3a87";
++  };
++
++  buildInputs = [ autoreconfHook pkgconfig openssl attr keyutils asciidoc libxslt ];
++
++  buildPhase = "make prefix=$out MANPAGE_DOCBOOK_XSL=${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl";
++
++  meta = {
++    description = "evmctl utility to manage digital signatures of the Linux kernel integrity subsystem (IMA/EVM)";
++    homepage = "http://sourceforge.net/projects/linux-ima/";
++    license = stdenv.lib.licenses.gpl2;
++    platforms = stdenv.lib.platforms.linux;
++    maintainers = with stdenv.lib.maintainers; [ tstrobel ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 518890ebb3d0..d732e140668e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9587,6 +9587,8 @@ let
  
--  version = "2.x-2015-07-05";
-+  version = "2.x-2015-07-27";
+   ifplugd = callPackage ../os-specific/linux/ifplugd { };
  
-   unifont_bdf = fetchurl {
-     url = "http://unifoundry.com/unifont-5.1.20080820.bdf.gz";
-@@ -43,8 +43,8 @@ stdenv.mkDerivation rec {
++  ima-evm-utils = callPackage ../os-specific/linux/ima-evm-utils { };
++
+   iomelt = callPackage ../os-specific/linux/iomelt { };
  
-   src = fetchFromSavannah {
-     repo = "grub";
--    rev = "0d7c7f751dc5a8338497bef8b38f78153c4f0464";
--    sha256 = "1vkd7na3kp9ri4xsd3zznvnrjzz1qsz62fycg941pm2k18r3m7xd";
-+    rev = "72fc110d95129410443b898e931ff7a1db75312e";
-+    sha256 = "0l2hws8h1jhww5s0m8pkwdggacpqb7fvz2jx83syg7ynczpgzbxs";
-   };
- 
-   nativeBuildInputs = [ autogen flex bison python autoconf automake ];
+   iotop = callPackage ../os-specific/linux/iotop { };
