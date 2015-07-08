@@ -1,15 +1,15 @@
-From: "cheecheeo" <cheecheeo@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mirrors: more imagemagick mirrors
-Date: Wed, 08 Jul 2015 21:49:02 +0000
-Message-ID: <8695.c119741059@nixpkgs.nixlore.dev>
-In-Reply-To: <8695@nixpkgs.nixlore.dev>
-References: <8695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fira-code: init at 0.5
+Date: Wed, 08 Jul 2015 21:53:21 +0000
+Message-ID: <8707.merged.1436392401@nixpkgs.nixlore.dev>
+In-Reply-To: <8707@nixpkgs.nixlore.dev>
+References: <8707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8695#issuecomment-119741059
-X-GitHub-Login: cheecheeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8707
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra Interesting find, it looks like more investigation is needed. I'll try and track down mirrors that have both the imagemagick tarball and a delegates directory and update this pull request accordingly.
+Merged into master as ee5bea4f81381d89e7b3beaee36b5fa8ad10d01b.
