@@ -1,33 +1,39 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] nixos/tests/printing: unmaintain
-Date: Wed, 08 Jul 2015 16:16:49 +0000
-Message-ID: <8708.patch.1b4a727959b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] calibre: update from 2.31.0 to 2.33.0
+Date: Wed, 08 Jul 2015 16:16:50 +0000
+Message-ID: <8708.patch.646938280949@nixpkgs.nixlore.dev>
 In-Reply-To: <8708@nixpkgs.nixlore.dev>
 References: <8708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/1b4a727959b95b2a793d9b3b4104f6ce517d013c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/646938280949734ecd53ae2b308b67095ffd118f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I won't be a good maintainer of printing tests, as I don't print.
-I don't know why I was made one in #8163, in the first place.
+moved from sourceforge to github as sourceforge is outdated
 ---
- nixos/tests/printing.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/misc/calibre/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/printing.nix b/nixos/tests/printing.nix
-index 0db9a529644b..ea18114b61c4 100644
---- a/nixos/tests/printing.nix
-+++ b/nixos/tests/printing.nix
-@@ -3,7 +3,7 @@
- import ./make-test.nix ({pkgs, ... }: {
-   name = "printing";
-   meta = with pkgs.stdenv.lib.maintainers; {
--    maintainers = [ iElectric eelco chaoflow jgeerds vcunat ];
-+    maintainers = [ iElectric eelco chaoflow jgeerds ];
+diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+index 787b5e805287..4c15ccc04289 100644
+--- a/pkgs/applications/misc/calibre/default.nix
++++ b/pkgs/applications/misc/calibre/default.nix
+@@ -5,11 +5,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "calibre-2.31.0";
++  name = "calibre-2.33.0";
++  version = "2.33.0";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/calibre/${name}.tar.xz";
+-    sha256 = "1414c324alvgwbiszalklck1kay41yca2wnm488imr2768fihzkz";
++    url = "https://github.com/kovidgoyal/calibre/releases/download/v${version}/${name}.tar.xz";
++    sha256 = "0j1micmjffi6rsn3ayblnz0wq648v05ckbn1qsiz086iaj2285q9";
    };
  
-   nodes = {
+   inherit python;
