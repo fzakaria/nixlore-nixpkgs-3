@@ -1,74 +1,36 @@
-From: "Thomas Strobel" <ts468@cam.ac.uk>
+From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] strongswan: add TNC build option
-Date: Wed, 08 Jul 2015 16:16:01 +0000
-Message-ID: <8708.patch.6f727a8a8375@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] perl-packages: DateTime-Format-Natural 1.02 -> 1.03
+Date: Wed, 08 Jul 2015 16:16:02 +0000
+Message-ID: <8708.patch.1b0e82659c7b@nixpkgs.nixlore.dev>
 In-Reply-To: <8708@nixpkgs.nixlore.dev>
 References: <8708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/6f727a8a8375c234aa8feef8bb30009374c68aaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/1b0e82659c7bd8828137a9361c4a09c17dba3982
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/strongswan/default.nix | 20 +++++++++++++++++---
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 19 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
-index 7d427ac9622d..7a9edef50044 100644
---- a/pkgs/tools/networking/strongswan/default.nix
-+++ b/pkgs/tools/networking/strongswan/default.nix
-@@ -1,4 +1,6 @@
--{ stdenv, fetchurl, gmp, pkgconfig, python, autoreconfHook }:
-+{ stdenv, fetchurl, gmp, pkgconfig, python, autoreconfHook
-+, curl, trousers, sqlite
-+, enableTNC ? false }:
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index bfb16d3720e3..6eaa7e11a111 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -2374,10 +2374,10 @@ let self = _self // overrides; _self = with self; {
+   };
  
- stdenv.mkDerivation rec {
-   name = "strongswan-5.3.2";
-@@ -10,7 +12,9 @@ stdenv.mkDerivation rec {
- 
-   dontPatchELF = true;
- 
--  buildInputs = [ gmp pkgconfig python autoreconfHook ];
-+  buildInputs =
-+    [ gmp pkgconfig python autoreconfHook ]
-+    ++ stdenv.lib.optionals enableTNC [ curl trousers sqlite ];
- 
-   patches = [
-     ./ext_auth-path.patch
-@@ -18,7 +22,17 @@ stdenv.mkDerivation rec {
-     ./updown-path.patch
-   ];
- 
--  configureFlags = [ "--enable-swanctl" "--enable-cmd" ];
-+  configureFlags =
-+    [ "--enable-swanctl" "--enable-cmd" ]
-+    ++ stdenv.lib.optionals enableTNC [
-+         "--disable-gmp" "--disable-aes" "--disable-md5" "--disable-sha1" "--disable-sha2" "--disable-fips-prf"
-+         "--enable-curl" "--enable-openssl" "--enable-eap-identity" "--enable-eap-md5" "--enable-eap-mschapv2"
-+         "--enable-eap-tnc" "--enable-eap-ttls" "--enable-eap-dynamic" "--enable-tnccs-20"
-+         "--enable-tnc-imc" "--enable-imc-os" "--enable-imc-attestation"
-+         "--enable-tnc-imv" "--enable-imv-attestation"
-+         "--with-tss=trousers"
-+         "--enable-aikgen"
-+         "--enable-sqlite" ];
- 
-   NIX_LDFLAGS = "-lgcc_s" ;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8c0a818b38fd..de30cfb392c3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3066,6 +3066,8 @@ let
- 
-   strongswan = callPackage ../tools/networking/strongswan { };
- 
-+  strongswanTNC = callPackage ../tools/networking/strongswan { enableTNC=true; };
-+
-   su = shadow.su;
- 
-   subsonic = callPackage ../servers/misc/subsonic { };
+   DateTimeFormatNatural = buildPerlPackage {
+-    name = "DateTime-Format-Natural-1.02";
++    name = "DateTime-Format-Natural-1.03";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/S/SC/SCHUBIGER/DateTime-Format-Natural-1.02.tar.gz;
+-      sha256 = "5479c48ade5eca9712784afee18c58308d56742a204d5ea9040d011f705303e3";
++      url = mirror://cpan/authors/id/S/SC/SCHUBIGER/DateTime-Format-Natural-1.03.tar.gz;
++      sha256 = "1m3bmv90kww8xr4dda75isvzigy8y3clgvk58zp0bxc5d7k4qdxi";
+     };
+     buildInputs = [ ModuleUtil TestMockTime ];
+     propagatedBuildInputs = [ Clone DateTime DateTimeTimeZone ListMoreUtils ParamsValidate boolean ];
