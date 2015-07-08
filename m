@@ -1,48 +1,62 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] libs3: 2015-01-09 -> 2015-04-23
-Date: Wed, 08 Jul 2015 16:15:17 +0000
-Message-ID: <8708.patch.4739848cbaef@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] ceph: Remove leaveDotGit as it is non-deterministic
+Date: Wed, 08 Jul 2015 16:15:18 +0000
+Message-ID: <8708.patch.dd41013dbace@nixpkgs.nixlore.dev>
 In-Reply-To: <8708@nixpkgs.nixlore.dev>
 References: <8708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/4739848cbaef02f95eff820fc3eadf653f0fb378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/dd41013dbace43cfe0ac6159c82cb193ef788355
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libs3/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/filesystems/ceph/0.80.nix | 3 +--
+ pkgs/tools/filesystems/ceph/0.94.nix | 3 +--
+ pkgs/tools/filesystems/ceph/dev.nix  | 3 +--
+ 3 files changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/libs3/default.nix b/pkgs/development/libraries/libs3/default.nix
-index 62970b719048..f5c4683e7308 100644
---- a/pkgs/development/libraries/libs3/default.nix
-+++ b/pkgs/development/libraries/libs3/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchFromGitHub, curl, libxml2 }:
- 
- stdenv.mkDerivation {
--  name = "libs3-2015-01-09";
-+  name = "libs3-2015-04-23";
- 
-   src = fetchFromGitHub {
-     owner = "bji";
-     repo = "libs3";
--    rev = "4d21fdc0857b88c964649b321057d7105d1e4da3";
--    sha256 = "1c33h8lzlpmsbkymd2dac9g8hqhd6j6yzdjrhha8bcqyys6vcpy3";
-+    rev = "11a4e976c28ba525e7d61fbc3867c345a2af1519";
-+    sha256 = "0xjjwyw14sk9am6s2m25hxi55vmsrc2yiawd6ln2lvg59xjcr48i";
+diff --git a/pkgs/tools/filesystems/ceph/0.80.nix b/pkgs/tools/filesystems/ceph/0.80.nix
+index 3e859626ee8d..ffb52f3fa5b1 100644
+--- a/pkgs/tools/filesystems/ceph/0.80.nix
++++ b/pkgs/tools/filesystems/ceph/0.80.nix
+@@ -6,8 +6,7 @@ callPackage ./generic.nix (args // rec {
+   src = fetchgit {
+     url = "git://github.com/ceph/ceph.git";
+     rev = "refs/tags/v${version}";
+-    leaveDotGit = true;
+-    sha256 = "0s81j6yj8y27hlx1hid9maz0l7bhjjskjxzxlhsikzmdc1j27m4r";
++    sha256 = "1arajccczjdqp7igs17569xlq5cj4azcm5wwixg6ryypjr2grcbl";
    };
  
-   buildInputs = [ curl libxml2 ];
-@@ -17,7 +17,7 @@ stdenv.mkDerivation {
-   meta = with stdenv.lib; {
-     homepage = https://github.com/bji/libs3;
-     description = "A library for interfacing with amazon s3";
--    license = licenses.gpl3;
-+    license = licenses.lgpl3;
-     platforms = platforms.unix;
+   patches = [
+diff --git a/pkgs/tools/filesystems/ceph/0.94.nix b/pkgs/tools/filesystems/ceph/0.94.nix
+index 3947cd70f56b..4dca90e5f273 100644
+--- a/pkgs/tools/filesystems/ceph/0.94.nix
++++ b/pkgs/tools/filesystems/ceph/0.94.nix
+@@ -6,8 +6,7 @@ callPackage ./generic.nix (args // rec {
+   src = fetchgit {
+     url = "https://github.com/ceph/ceph.git";
+     rev = "refs/tags/v${version}";
+-    leaveDotGit = true;
+-    sha256 = "094f9knxgx8vb9fb1yzld9ib4m0wpqwqgqjl3xqf0dzm48nxqd73";
++    sha256 = "1nhqzmxv7bz93b8rbd88wgmw9icm2lhmc94dfscgh23kfpipyd6l";
    };
- }
+ 
+   patches = [
+diff --git a/pkgs/tools/filesystems/ceph/dev.nix b/pkgs/tools/filesystems/ceph/dev.nix
+index c57bc200f24c..5cc183d1053c 100644
+--- a/pkgs/tools/filesystems/ceph/dev.nix
++++ b/pkgs/tools/filesystems/ceph/dev.nix
+@@ -6,8 +6,7 @@ callPackage ./generic.nix (args // rec {
+   src = fetchgit {
+     url = "https://github.com/ceph/ceph.git";
+     rev = "refs/tags/v${version}";
+-    leaveDotGit = true;
+-    sha256 = "13iyv53kq2ka5py759cdiw0wmzpsycskvhmyr74qkpxmw9g6177y";
++    sha256 = "0kydjyvb1566mh33p6dlljfx1r4cfdj8ic4i19h5r9vavkc46nf0";
+   };
+ 
+   patches = [ ./fix-pythonpath.patch ];
