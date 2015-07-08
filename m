@@ -1,83 +1,53 @@
-From: "aszlig" <aszlig@redmoonstudios.org>
+From: "Charles Strahan" <charles.c.strahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] vbox-guest: Remove all references to sbin/.
-Date: Wed, 08 Jul 2015 16:16:28 +0000
-Message-ID: <8708.patch.86b695a18e2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] riak2: use sensible default paths
+Date: Wed, 08 Jul 2015 16:16:29 +0000
+Message-ID: <8708.patch.878e69c67c44@nixpkgs.nixlore.dev>
 In-Reply-To: <8708@nixpkgs.nixlore.dev>
 References: <8708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/86b695a18e2a228b88387246107340a1bf6ae275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/878e69c67c44a521f6ad933bfcfab9e9595243b9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using $storepath/sbin is deprecated according to commit 98cedb3, so
-let's avoid putting anything in .../sbin for the guest additions.
-
-This is a continuation of the initial commit done by @ctheune at
-1fb1360, which unfortunately broke VM tests and only changed the path of
-the mount.vboxsf helper.
-
-With this commit, the VM test is fixed and I've also verified on my
-machine that it is indeed working again.
-
-Signed-off-by: aszlig <aszlig@redmoonstudios.org>
+Make exporting the RIAK_{ETC,LOG,DATA}_DIR variables optional;
+if they're not in the environment, we use the same default values as
+NixOS.
 ---
- nixos/modules/virtualisation/virtualbox-guest.nix           | 2 +-
- nixos/tests/virtualbox.nix                                  | 4 ++--
- .../virtualization/virtualbox/guest-additions/default.nix   | 6 ++----
- 3 files changed, 5 insertions(+), 7 deletions(-)
+ nixos/tests/riak.nix              | 2 +-
+ pkgs/servers/nosql/riak/2.1.1.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/virtualbox-guest.nix b/nixos/modules/virtualisation/virtualbox-guest.nix
-index a0e4bd558e05..6c4014fc4a1e 100644
---- a/nixos/modules/virtualisation/virtualbox-guest.nix
-+++ b/nixos/modules/virtualisation/virtualbox-guest.nix
-@@ -54,7 +54,7 @@ in
+diff --git a/nixos/tests/riak.nix b/nixos/tests/riak.nix
+index a56f51c4e50e..f36d12bdb2cf 100644
+--- a/nixos/tests/riak.nix
++++ b/nixos/tests/riak.nix
+@@ -16,6 +16,6 @@ import ./make-test.nix {
  
-         unitConfig.ConditionVirtualization = "oracle";
+     $master->waitForUnit("riak");
+     $master->sleep(20); # Hopefully this is long enough!!
+-    $master->succeed("RIAK_DATA_DIR='/var/db/riak' RIAK_LOG_DIR='/var/log/riak' RIAK_ETC_DIR='/etc/riak' riak ping 2>&1");
++    $master->succeed("riak ping 2>&1");
+   '';
+ }
+diff --git a/pkgs/servers/nosql/riak/2.1.1.nix b/pkgs/servers/nosql/riak/2.1.1.nix
+index 74cf03a1ca86..c62cea180be7 100644
+--- a/pkgs/servers/nosql/riak/2.1.1.nix
++++ b/pkgs/servers/nosql/riak/2.1.1.nix
+@@ -36,11 +36,11 @@ stdenv.mkDerivation rec {
  
--        serviceConfig.ExecStart = "@${kernel.virtualboxGuestAdditions}/sbin/VBoxService VBoxService --foreground";
-+        serviceConfig.ExecStart = "@${kernel.virtualboxGuestAdditions}/bin/VBoxService VBoxService --foreground";
-       };
+   postPatch = ''
+     sed -i deps/node_package/priv/base/env.sh \
+-      -e 's@{{platform_data_dir}}@$RIAK_DATA_DIR@' \
++      -e 's@{{platform_data_dir}}@''${RIAK_DATA_DIR:-/var/db/riak}@' \
+       -e 's@^RUNNER_SCRIPT_DIR=.*@RUNNER_SCRIPT_DIR='$out'/bin@' \
+       -e 's@^RUNNER_BASE_DIR=.*@RUNNER_BASE_DIR='$out'@' \
+-      -e 's@^RUNNER_ETC_DIR=.*@RUNNER_ETC_DIR=$RIAK_ETC_DIR@' \
+-      -e 's@^RUNNER_LOG_DIR=.*@RUNNER_LOG_DIR=$RIAK_LOG_DIR@'
++      -e 's@^RUNNER_ETC_DIR=.*@RUNNER_ETC_DIR=''${RIAK_ETC_DIR:-/etc/riak}@' \
++      -e 's@^RUNNER_LOG_DIR=.*@RUNNER_LOG_DIR=''${RIAK_LOG_DIR:-/var/log}@'
+   '';
  
-     services.xserver.videoDrivers = mkOverride 50 [ "virtualbox" ];
-diff --git a/nixos/tests/virtualbox.nix b/nixos/tests/virtualbox.nix
-index f94d219aba60..4895eb134dc1 100644
---- a/nixos/tests/virtualbox.nix
-+++ b/nixos/tests/virtualbox.nix
-@@ -8,7 +8,7 @@ import ./make-test.nix ({ pkgs, ... }: with pkgs.lib; let
-         #!${pkgs.stdenv.shell} -xe
-         export PATH="${pkgs.coreutils}/bin:${pkgs.utillinux}/bin"
- 
--        ${pkgs.linuxPackages.virtualboxGuestAdditions}/sbin/VBoxService
-+        ${pkgs.linuxPackages.virtualboxGuestAdditions}/bin/VBoxService
-         ${(attrs.vmScript or (const "")) pkgs}
- 
-         i=0
-@@ -39,7 +39,7 @@ import ./make-test.nix ({ pkgs, ... }: with pkgs.lib; let
-     ];
- 
-     boot.initrd.extraUtilsCommands = ''
--      copy_bin_and_libs "${pkgs.linuxPackages.virtualboxGuestAdditions}/sbin/mount.vboxsf"
-+      copy_bin_and_libs "${pkgs.linuxPackages.virtualboxGuestAdditions}/bin/mount.vboxsf"
-       copy_bin_and_libs "${pkgs.utillinux}/bin/unshare"
-       ${(attrs.extraUtilsCommands or (const "")) pkgs}
-     '';
-diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
-index ac447fd50d30..6bf0ef2e8258 100644
---- a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
-+++ b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
-@@ -87,10 +87,8 @@ stdenv.mkDerivation {
-     sed -i -e "s|/usr/bin|$out/bin|" bin/VBoxClient-all
- 
-     # Install binaries
--    mkdir -p $out/bin
--    install -m 4755 lib/VBoxGuestAdditions/mount.vboxsf $out/bin/mount.vboxsf
--    mkdir -p $out/sbin
--    install -m 755 sbin/VBoxService $out/sbin
-+    install -D -m 4755 lib/VBoxGuestAdditions/mount.vboxsf $out/bin/mount.vboxsf
-+    install -D -m 755 sbin/VBoxService $out/bin/VBoxService
- 
-     mkdir -p $out/bin
-     install -m 755 bin/VBoxClient $out/bin
+   preBuild = ''
