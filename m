@@ -1,78 +1,148 @@
-From: "Sander van der Burg" <svanderburg@gmail.com>
+From: "Thomas Bereknyei" <tomberek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] dd-agent: if nginx and mongodb integrations are enabled, then disk and network settings are not gathered anymore. This fixes the problem
-Date: Wed, 08 Jul 2015 16:15:59 +0000
-Message-ID: <8708.patch.5bbed3d52d24@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] GateOne: init at 1.2
+Date: Wed, 08 Jul 2015 16:16:00 +0000
+Message-ID: <8708.patch.cb6dc7159998@nixpkgs.nixlore.dev>
 In-Reply-To: <8708@nixpkgs.nixlore.dev>
 References: <8708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/5bbed3d52d242df55b6c96ee0b46b5303e673cdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/cb6dc7159998c45113dcc79f0a7b8443109ea1cd
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/monitoring/dd-agent.nix  | 28 +++++++++++++++++--
- 1 file changed, 26 insertions(+), 2 deletions(-)
+ nixos/modules/misc/ids.nix                    |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/services/networking/gateone.nix | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 ++++++
+ 4 files changed, 80 insertions(+)
+ create mode 100644 nixos/modules/services/networking/gateone.nix
 
-diff --git a/nixos/modules/services/monitoring/dd-agent.nix b/nixos/modules/services/monitoring/dd-agent.nix
-index 0e0340e2fa3f..8c847af3bfc0 100644
---- a/nixos/modules/services/monitoring/dd-agent.nix
-+++ b/nixos/modules/services/monitoring/dd-agent.nix
-@@ -51,6 +51,24 @@ let
-     # ganglia_port: 8651
-   '';
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index b25e3d7e40db..1e5393f26b54 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -228,6 +228,7 @@
+       subsonic = 204;
+       riak = 205;
+       shout = 206;
++      gateone = 207;
  
-+  diskConfig = pkgs.writeText "disk.yaml" ''
-+    init_config:
+       # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
+ 
+@@ -434,6 +435,7 @@
+       subsonic = 204;
+       riak = 205;
+       #shout = 206; #unused
++      gateone = 207;
+ 
+       # When adding a gid, make sure it doesn't match an existing
+       # uid. Users and groups with the same name should have equal
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 212555d7efcc..cafb869501fb 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -283,6 +283,7 @@
+   ./services/networking/firewall.nix
+   ./services/networking/flashpolicyd.nix
+   ./services/networking/freenet.nix
++  ./services/networking/gateone.nix
+   ./services/networking/git-daemon.nix
+   ./services/networking/gnunet.nix
+   ./services/networking/gogoclient.nix
+diff --git a/nixos/modules/services/networking/gateone.nix b/nixos/modules/services/networking/gateone.nix
+new file mode 100644
+index 000000000000..b8ae5490d7ba
+--- /dev/null
++++ b/nixos/modules/services/networking/gateone.nix
+@@ -0,0 +1,59 @@
++{ config, lib, pkgs, ...}:
++with lib;
++let
++  cfg = config.services.gateone;
++in
++{
++options = {
++    services.gateone = {
++      enable = mkEnableOption "GateOne server";
++      pidDir = mkOption {
++        default = "/run/gateone";
++        type = types.path;
++        description = ''Path of pid files for GateOne.'';
++      };
++      settingsDir = mkOption {
++        default = "/var/lib/gateone";
++        type = types.path;
++        description = ''Path of configuration files for GateOne.'';
++      };
++    };
++};
++config = mkIf cfg.enable {
++  environment.systemPackages = with pkgs.pythonPackages; [
++    gateone pkgs.openssh pkgs.procps pkgs.coreutils ];
 +
-+    instances:
-+      - use_mount: no
-+  '';
-+  
-+  networkConfig = pkgs.writeText "network.yaml" ''
-+    init_config:
++  users.extraUsers.gateone = {
++    description = "GateOne privilege separation user";
++    uid = config.ids.uids.gateone;
++    home = cfg.settingsDir;
++  };
++  users.extraGroups.gateone.gid = config.ids.gids.gateone;
 +
-+    instances:
-+      # Network check only supports one configured instance
-+      - collect_connection_state: false
-+        excluded_interfaces:
-+          - lo
-+          - lo0
-+  '';
++  systemd.services.gateone = with pkgs; {
++    description = "GateOne web-based terminal";
++    path = [ pythonPackages.gateone nix openssh procps coreutils ];
++    preStart = ''
++      if [ ! -d ${cfg.settingsDir} ] ; then
++        mkdir -m 0750 -p ${cfg.settingsDir}
++        mkdir -m 0750 -p ${cfg.pidDir}
++        chown -R gateone.gateone ${cfg.settingsDir}
++        chown -R gateone.gateone ${cfg.pidDir}
++      fi
++      '';
++    #unitConfig.RequiresMountsFor = "${cfg.settingsDir}";
++    serviceConfig = {
++      ExecStart = ''${pythonPackages.gateone}/bin/gateone --settings_dir=${cfg.settingsDir} --pid_file=${cfg.pidDir}/gateone.pid --gid=${toString config.ids.gids.gateone} --uid=${toString config.ids.uids.gateone}'';
++      User = "gateone";
++      Group = "gateone";
++      WorkingDirectory = cfg.settingsDir;
++      PermissionsStartOnly = true;
++
++    };
++
++    wantedBy = [ "multi-user.target" ];
++    requires = [ "network.target" ];
++  };
++};
++}
 +  
-   postgresqlConfig = pkgs.writeText "postgres.yaml" cfg.postgresqlConfig;
-   nginxConfig = pkgs.writeText "nginx.yaml" cfg.nginxConfig;
-   mongoConfig = pkgs.writeText "mongo.yaml" cfg.mongoConfig;
-@@ -58,6 +76,12 @@ let
-   etcfiles =
-     [ { source = ddConf;
-         target = "dd-agent/datadog.conf";
-+      }
-+      { source = diskConfig;
-+        target = "dd-agent/conf.d/disk.yaml";
-+      }
-+      { source = networkConfig;
-+        target = "dd-agent/conf.d/network.yaml";
-       } ] ++
-     (optional (cfg.postgresqlConfig != null)
-       { source = postgresqlConfig;
-@@ -143,7 +167,7 @@ in {
-         Restart = "always";
-         RestartSec = 2;
-       };
--      restartTriggers = [ pkgs.dd-agent ddConf postgresqlConfig nginxConfig mongoConfig ];
-+      restartTriggers = [ pkgs.dd-agent ddConf diskConfig networkConfig postgresqlConfig nginxConfig mongoConfig ];
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 39c459259eae..c2f17a66dfcc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3432,6 +3432,24 @@ let
      };
+   };
  
-     systemd.services.dogstatsd = {
-@@ -160,7 +184,7 @@ in {
-         RestartSec = 2;
-       };
-       environment.SSL_CERT_FILE = "/etc/ssl/certs/ca-bundle.crt";
--      restartTriggers = [ pkgs.dd-agent ddConf postgresqlConfig nginxConfig mongoConfig ];
-+      restartTriggers = [ pkgs.dd-agent ddConf diskConfig networkConfig postgresqlConfig nginxConfig mongoConfig ];
-     };
- 
-     environment.etc = etcfiles;
++  gateone = buildPythonPackage rec {
++    name = "gateone-1.2-0d57c3";
++    disabled = ! isPy27;
++    src = pkgs.fetchFromGitHub {
++      rev = "11ed97c663b3e8c1b8eba473b5cf8362b10d57c3";
++      owner= "liftoff";
++      repo = "GateOne";
++      sha256 ="0zp9vfs6sqbx4d0g45kkjinfmsl9zqwa6bhp3xd81wx3ph9yr1hq";
++    };
++    propagatedBuildInputs = with pkgs.pythonPackages; [tornado futures html5lib readline pkgs.openssl];
++    meta = {
++      homepage = https://liftoffsoftware.com/;
++      description = "GateOne is a web-based terminal emulator and SSH client";
++      maintainers = with maintainers; [ tomberek ];
++
++    };
++  };
++
+   gcutil = buildPythonPackage rec {
+     name = "gcutil-1.16.1";
+     meta.maintainers = with maintainers; [ phreedom ];
