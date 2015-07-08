@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caffe: init at git-rev 77d66dfc
-Date: Wed, 08 Jul 2015 17:35:41 +0000
-Message-ID: <8644.merged.1436376941@nixpkgs.nixlore.dev>
-In-Reply-To: <8644@nixpkgs.nixlore.dev>
-References: <8644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] HOTFIX: Do not allow GRUB re-installs at the moment!
+Date: Wed, 08 Jul 2015 17:44:11 +0000
+Message-ID: <8710.c119674379@nixpkgs.nixlore.dev>
+In-Reply-To: <8710@nixpkgs.nixlore.dev>
+References: <8710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8644
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8710#issuecomment-119674379
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f56344eb74a02460654c8db0f36caf9f8448f874.
+Eh, what is this for? If there is a bug, shouldn't we fix it instead?
