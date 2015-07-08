@@ -1,31 +1,30 @@
 From: "Luca Bruno" <lethalman88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] cpulimit: does not build on darwin (ZHF)
-Date: Wed, 08 Jul 2015 16:16:40 +0000
-Message-ID: <8708.patch.4a96fa92dbf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] pyfribidi: disable on python 3 (ZHF)
+Date: Wed, 08 Jul 2015 16:16:41 +0000
+Message-ID: <8708.patch.d30e63727f28@nixpkgs.nixlore.dev>
 In-Reply-To: <8708@nixpkgs.nixlore.dev>
 References: <8708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/4a96fa92dbf5e36a0fa526228e16f96cdcfd4c5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/d30e63727f28893158b3b1515209f06b90c2095e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/cpulimit/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/misc/cpulimit/default.nix b/pkgs/tools/misc/cpulimit/default.nix
-index 8ae137bbd899..72656d2969de 100644
---- a/pkgs/tools/misc/cpulimit/default.nix
-+++ b/pkgs/tools/misc/cpulimit/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     homepage = "http://limitcpu.sourceforge.net/";
-     description = "A tool to throttle the CPU usage of programs";
--    platforms = with platforms; linux ++ freebsd ++ darwin;
-+    platforms = with platforms; linux ++ freebsd;
-     license = licenses.gpl2;
-     maintainer = [maintainers.rycee];
-   };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c2f17a66dfcc..75d1f94d013e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5559,6 +5559,7 @@ let
+   pyfribidi = buildPythonPackage rec {
+     version = "0.11.0";
+     name = "pyfribidi-${version}";
++    disabled = isPy3k;
+ 
+     src = pkgs.fetchurl {
+       url = "https://pypi.python.org/packages/source/p/pyfribidi/${name}.zip";
