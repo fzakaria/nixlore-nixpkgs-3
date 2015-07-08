@@ -1,16 +1,15 @@
-From: "lihop" <lihop@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vimPlugins: wombat256 plugin wont build because the builder tries to unpack a .vim file
-Date: Tue, 07 Jul 2015 23:59:51 +0000
-Message-ID: <8694.c119377264@nixpkgs.nixlore.dev>
-In-Reply-To: <8694@nixpkgs.nixlore.dev>
-References: <8694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml modules needed for XAPI (XenServer)
+Date: Wed, 08 Jul 2015 03:53:03 +0000
+Message-ID: <8672.c119415626@nixpkgs.nixlore.dev>
+In-Reply-To: <8672@nixpkgs.nixlore.dev>
+References: <8672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8694#issuecomment-119377264
-X-GitHub-Login: lihop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8672#issuecomment-119415626
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga Yes, downloading from github works well and is better I think.
-I'll update wombat256 and use github when adding plugins from now on.
+Maybe nox-review? I think that is what our Travis CI is using. https://github.com/madjar/nox
