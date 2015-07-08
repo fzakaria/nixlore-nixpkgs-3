@@ -1,43 +1,48 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python-sigal: 0.7.0 -> 0.9.2
-Date: Wed, 08 Jul 2015 16:16:46 +0000
-Message-ID: <8708.patch.6b2c6bea0a84@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] llpp: update to 2015-07-30, fix build and don't fetch submodules
+Date: Wed, 08 Jul 2015 16:16:47 +0000
+Message-ID: <8708.patch.2dc42b1eeceb@nixpkgs.nixlore.dev>
 In-Reply-To: <8708@nixpkgs.nixlore.dev>
 References: <8708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/6b2c6bea0a84c54078cf7200e1fa3f3db629be50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/2dc42b1eeceb9613ac9faed01b325c8ca12c04f5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sigal has replaced argh with click, and now also depends on blinker.
-
-Tested by generating an album (sigal init + build + serve).
 ---
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/llpp/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 75d1f94d013e..1fa7c9dae5b9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12316,14 +12316,14 @@ let
+diff --git a/pkgs/applications/misc/llpp/default.nix b/pkgs/applications/misc/llpp/default.nix
+index bd0727ccab11..9d9b69f59588 100644
+--- a/pkgs/applications/misc/llpp/default.nix
++++ b/pkgs/applications/misc/llpp/default.nix
+@@ -1,19 +1,20 @@
+ { stdenv, makeWrapper, fetchgit, pkgconfig, ninja, ocaml, findlib, mupdf, lablgl
+-, gtk3, openjpeg, jbig2dec, mujs, xsel }:
++, gtk3, openjpeg, jbig2dec, mujs, xsel, openssl }:
+ 
+ let ocamlVersion = (builtins.parseDrvName (ocaml.name)).version;
+ in stdenv.mkDerivation rec {
+   name = "llpp-${version}";
+-  version = "21-git-2015-06-27";
++  version = "21-git-2015-07-30";
+ 
+   src = fetchgit {
+     url = "git://repo.or.cz/llpp.git";
+-    rev = "843c42ef41bb78a3b1ee995fc2bab91f8796e8ad";
+-    sha256 = "0h8wa7f5bj5sm3sr8namcyy81s4s80hyasimyfw935lqyw2q2k60";
++    rev = "e9fe06d684b145a104cc319673076e069e853cac";
++    sha256 = "0x3hgn6sfjln2sqdw40ylcj943rn732a6mlfwz01llx8ykiyvsvq";
++    fetchSubmodules = false;
    };
  
-   sigal = buildPythonPackage rec {
--    name = "sigal-0.7.0";
-+    name = "sigal-0.9.2";
+   buildInputs = [ pkgconfig ninja makeWrapper ocaml findlib mupdf lablgl
+-                  gtk3 jbig2dec openjpeg mujs ];
++                  gtk3 jbig2dec openjpeg mujs openssl ];
  
-     src = pkgs.fetchurl {
-       url = "http://pypi.python.org/packages/source/s/sigal/${name}.tar.gz";
--      md5 = "d2386706ac8543378aebde1ea4edeba4";
-+      sha256 = "0mk3bzaxn9snx9lc0pj9zvgdgdyhkza6b8z5x91772mlv84sfw6c";
-     };
- 
--    propagatedBuildInputs = with self; [ jinja2 markdown pillow pilkit clint argh pytest ];
-+    propagatedBuildInputs = with self; [ jinja2 markdown pillow pilkit clint click pytest blinker ];
- 
-     meta = {
-       description = "Yet another simple static gallery generator";
+   configurePhase = ''
+       sh configure.sh -O -F ${mupdf}
