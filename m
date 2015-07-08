@@ -1,15 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Luca Bruno" <lethalman88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] chromium: Merge pull request #9112 from @benley.
-Date: Wed, 08 Jul 2015 16:16:39 +0000
-Message-ID: <8708.patch.baf1d58432b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] cpulimit: does not build on darwin (ZHF)
+Date: Wed, 08 Jul 2015 16:16:40 +0000
+Message-ID: <8708.patch.4a96fa92dbf5@nixpkgs.nixlore.dev>
 In-Reply-To: <8708@nixpkgs.nixlore.dev>
 References: <8708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/baf1d58432b3841128cac6919eb090f1ad69fabb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/4a96fa92dbf5e36a0fa526228e16f96cdcfd4c5a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit baf1d58432b3841128cac6919eb090f1ad69fabb is a merge and has no patch of its own.]
+---
+ pkgs/tools/misc/cpulimit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/cpulimit/default.nix b/pkgs/tools/misc/cpulimit/default.nix
+index 8ae137bbd899..72656d2969de 100644
+--- a/pkgs/tools/misc/cpulimit/default.nix
++++ b/pkgs/tools/misc/cpulimit/default.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     homepage = "http://limitcpu.sourceforge.net/";
+     description = "A tool to throttle the CPU usage of programs";
+-    platforms = with platforms; linux ++ freebsd ++ darwin;
++    platforms = with platforms; linux ++ freebsd;
+     license = licenses.gpl2;
+     maintainer = [maintainers.rycee];
+   };
