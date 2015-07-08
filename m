@@ -1,44 +1,36 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] maven: move to dedicated directory to prevent clashes with other java applications
-Date: Wed, 08 Jul 2015 16:16:10 +0000
-Message-ID: <8708.patch.52fb36e7e05f@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] gradle: move to dedicated directory to prevent clashes with other java applications
+Date: Wed, 08 Jul 2015 16:16:11 +0000
+Message-ID: <8708.patch.4dde32b4f240@nixpkgs.nixlore.dev>
 In-Reply-To: <8708@nixpkgs.nixlore.dev>
 References: <8708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/52fb36e7e05ffbd8f517f4b9d51c81a7ddb063b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/4dde32b4f240cb68ba7455bcf98c25749fd0235e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/build-managers/apache-maven/builder.sh       | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/tools/build-managers/gradle/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/apache-maven/builder.sh b/pkgs/development/tools/build-managers/apache-maven/builder.sh
-index 03e4a0414026..8d06352b1356 100644
---- a/pkgs/development/tools/build-managers/apache-maven/builder.sh
-+++ b/pkgs/development/tools/build-managers/apache-maven/builder.sh
-@@ -2,16 +2,16 @@ source $stdenv/setup
+diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+index 3bff9d59e7fa..fd99437630c7 100644
+--- a/pkgs/development/tools/build-managers/gradle/default.nix
++++ b/pkgs/development/tools/build-managers/gradle/default.nix
+@@ -9,10 +9,10 @@ stdenv.mkDerivation rec {
+   };
  
- unpackPhase
+   installPhase = ''
+-    mkdir -pv $out
+-    cp -rv lib $out
++    mkdir -pv $out/gradle
++    cp -rv lib $out/gradle
  
--mkdir -p $out
--cp -r $name/* $out
-+mkdir -p $out/maven
-+cp -r $name/* $out/maven
- 
--wrapProgram $out/bin/mvn --set JAVA_HOME "$jdk"
-+makeWrapper $out/maven/bin/mvn $out/bin/mvn --set JAVA_HOME "$jdk"
- 
- # Add the maven-axis and JIRA plugin by default when using maven 1.x
--if [ -e $out/bin/maven ]
-+if [ -e $out/maven/bin/maven ]
- then
-   export OLD_HOME=$HOME
-   export HOME=.
--  $out/bin/maven plugin:download -DgroupId=maven-plugins -DartifactId=maven-axis-plugin -Dversion=0.7
-+  $out/maven/bin/maven plugin:download -DgroupId=maven-plugins -DartifactId=maven-axis-plugin -Dversion=0.7
-   export HOME=OLD_HOME
- fi
+-    gradle_launcher_jar=$(echo $out/lib/gradle-launcher-*.jar)
++    gradle_launcher_jar=$(echo $out/gradle/lib/gradle-launcher-*.jar)
+     test -f $gradle_launcher_jar
+     makeWrapper ${jdk}/bin/java $out/bin/gradle \
+       --set JAVA_HOME ${jdk} \
