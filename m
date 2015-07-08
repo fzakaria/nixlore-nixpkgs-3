@@ -1,46 +1,49 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] pythonPackages.pycares: init at 0.7.0
-Date: Wed, 08 Jul 2015 16:15:44 +0000
-Message-ID: <8708.patch.f3a0fa9d96ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] pythonPackages.aiodns: init at 0.3.2
+Date: Wed, 08 Jul 2015 16:15:45 +0000
+Message-ID: <8708.patch.44be36869fed@nixpkgs.nixlore.dev>
 In-Reply-To: <8708@nixpkgs.nixlore.dev>
 References: <8708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/f3a0fa9d96abc87daded54b8c2db20a869443083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/44be36869feda036a2eff3a3032c09b8acb0c5b9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/top-level/python-packages.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0cd5ef718c2f..5fcb060f6fb7 100644
+index 5fcb060f6fb7..3210141564b0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4216,6 +4216,23 @@ let
+@@ -275,6 +275,26 @@ let
      };
    };
  
-+  pycares = buildPythonPackage rec {
-+    name = "pycares-${version}";
-+    version = "0.7.0";
++  aiodns = buildPythonPackage rec {
++    name = "aiodns-${version}";
++    version = "0.3.2";
 +
 +    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/p/pycares/${name}.tar.gz";
-+      sha256 = "10lr3ij67khmfm14cb3sqch3vhv37f3j1whwznq6qy4prfmz5gvl";
++      url = "https://pypi.python.org/packages/source/a/aiodns/${name}.tar.gz";
++      sha256 = "0i9ypv9l4d59j87kkrsh1livfgnspyzcbx26jw9x58xs5z05xj7k";
 +    };
 +
-+    propagatedBuildInputs = [ pkgs.c-ares ];
++    propagatedBuildInputs = with self ; [
++      pycares
++    ] ++ optional (isPy33) self.asyncio
++      ++ optional (isPy26 || isPy27) self.trollius;
 +
 +    meta = {
-+      homepage = http://github.com/saghul/pycares;
-+      description = "Interface for c-ares";
++      homepage = http://github.com/saghul/aiodns;
 +      license = licenses.mit;
++      description = "Simple DNS resolver for asyncio";
 +    };
 +  };
  
-   pyramid = buildPythonPackage rec {
-     name = "pyramid-1.5.2";
+   alabaster = buildPythonPackage rec {
+     name = "alabaster-0.7.3";
