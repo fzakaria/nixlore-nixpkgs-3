@@ -1,30 +1,42 @@
 From: "Luca Bruno" <lethalman88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] pyfribidi: disable on python 3 (ZHF)
-Date: Wed, 08 Jul 2015 16:16:41 +0000
-Message-ID: <8708.patch.d30e63727f28@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] liboauth: use nss instead of openssl
+Date: Wed, 08 Jul 2015 16:16:42 +0000
+Message-ID: <8708.patch.6dd9a1360313@nixpkgs.nixlore.dev>
 In-Reply-To: <8708@nixpkgs.nixlore.dev>
 References: <8708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/d30e63727f28893158b3b1515209f06b90c2095e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8708/commits/6dd9a136031385a5c922bf5278ca941273a4ef27
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+OpenSSL support will be dropped in future releases of liboauth.
+Also fix a broken .la file which previously referenced -lcrypto
+without proper -L.
 ---
- pkgs/top-level/python-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/liboauth/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c2f17a66dfcc..75d1f94d013e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5559,6 +5559,7 @@ let
-   pyfribidi = buildPythonPackage rec {
-     version = "0.11.0";
-     name = "pyfribidi-${version}";
-+    disabled = isPy3k;
+diff --git a/pkgs/development/libraries/liboauth/default.nix b/pkgs/development/libraries/liboauth/default.nix
+index 3cb9629e3e1b..8f46d1c0bfd2 100644
+--- a/pkgs/development/libraries/liboauth/default.nix
++++ b/pkgs/development/libraries/liboauth/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, nss, openssl, pkgconfig }:
++{ fetchurl, stdenv, nss, nspr, pkgconfig }:
  
-     src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/p/pyfribidi/${name}.zip";
+ 
+ stdenv.mkDerivation rec {
+@@ -9,7 +9,9 @@ stdenv.mkDerivation rec {
+     sha256 = "07w1aq8y8wld43wmbk2q8134p3bfkp2vma78mmsfgw2jn1bh3xhd";
+   };
+ 
+-  buildInputs = [ nss openssl ];
++  buildInputs = [ pkgconfig nss nspr ];
++
++  configureFlags = [ "--enable-nss" ];
+ 
+   meta = with stdenv.lib; {
+     platforms = platforms.linux;
