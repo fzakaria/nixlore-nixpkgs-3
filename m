@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.nautilus: apply interactive_search.patch (by Daniel Wyatt)
-Date: Wed, 08 Jul 2015 13:09:17 +0000
-Message-ID: <8704.c119573460@nixpkgs.nixlore.dev>
-In-Reply-To: <8704@nixpkgs.nixlore.dev>
-References: <8704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml-modules: fix naming: "_" -> "-"
+Date: Wed, 08 Jul 2015 13:40:35 +0000
+Message-ID: <8705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8704#issuecomment-119573460
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8705
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @lethalman
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8705
+base-commit: 0f4b9218d2900a346d6f8c2c8077bc1b8c7f84e2
