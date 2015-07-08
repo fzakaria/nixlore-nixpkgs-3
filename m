@@ -1,26 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] HOTFIX: Do not allow GRUB re-installs at the moment!
-Date: Wed, 08 Jul 2015 17:29:42 +0000
-Message-ID: <8710.c119671160@nixpkgs.nixlore.dev>
-In-Reply-To: <8710@nixpkgs.nixlore.dev>
-References: <8710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caffe: init at git-rev 77d66dfc
+Date: Wed, 08 Jul 2015 17:35:41 +0000
+Message-ID: <8644.merged.1436376941@nixpkgs.nixlore.dev>
+In-Reply-To: <8644@nixpkgs.nixlore.dev>
+References: <8644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8710#issuecomment-119671160
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8644
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That should be fixed in master, try deleting /boot/boot and forcing a
-reinstall.
-
-On Wed, Jul 8, 2015, 10:28 ts468 notifications@github.com wrote:
-
-> I think grub configuration is split over two directories:
-> /boot/grub/grub.cfg
-> /boot/boot/grub/...
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/8710#issuecomment-119670869.
+Merged into master as f56344eb74a02460654c8db0f36caf9f8448f874.
