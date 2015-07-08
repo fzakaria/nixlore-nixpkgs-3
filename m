@@ -1,49 +1,47 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.pep257: init at 0.3.2
-Date: Wed, 08 Jul 2015 10:56:43 +0000
-Message-ID: <8700.patch.d9a4fc2df94f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.pytestpep257: init at 0.0.1
+Date: Wed, 08 Jul 2015 10:56:44 +0000
+Message-ID: <8700.patch.20f47e3abd02@nixpkgs.nixlore.dev>
 In-Reply-To: <8700@nixpkgs.nixlore.dev>
 References: <8700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8700/commits/d9a4fc2df94f73970fb35fc656ca4603e3d6a4f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8700/commits/20f47e3abd02f3373900e689c6e6a68b2a00204b
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pep257 is a static analysis tool for checking compliance with Python PEP 257.
-I stay with pep257-0.3.2 because newer versions does nos satisfy requirements
-for pytest-pep257.
 ---
- pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c31f34ffae3a..850bcaae6b21 100644
+index 850bcaae6b21..3619de2f4789 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8765,6 +8765,23 @@ let
+@@ -2452,6 +2452,24 @@ let
      };
    };
  
-+  pep257 = buildPythonPackage rec {
-+    name = "pep257-${version}";
-+    version = "0.3.2";
++  pytestpep257 = buildPythonPackage rec {
++     name = "pytest-pep257-${version}";
++     version = "0.0.1";
 +
-+    src = pkgs.fetchurl {
-+      url = "https://github.com/GreenSteam/pep257/archive/${version}.tar.gz";
-+      sha256 = "0v8aq0xzsa7clazszxl42904c3jpq69lg8a5hg754bqcqf72hfrn";
-+    };
++     src = pkgs.fetchurl {
++       url = "https://pypi.python.org/packages/source/p/pytest-pep257/${name}.tar.gz";
++       sha256 = "003vdkxpx37n0kjqpwgj3314hwk2jfz3nz58db7xh68bf8xy75lk";
++     };
 +
-+    meta = {
-+      homepage = https://github.com/GreenSteam/pep257/;
-+      description = "Python docstring style checker";
-+      longDescription = "Static analysis tool for checking compliance with Python PEP 257.";
-+      lecense = licenses.mit;
-+    };
++     propagatedBuildInputs = with self ; [ pytest pep257 ];
++
++     meta = {
++       homepage = https://github.com/anderslime/pytest-pep257;
++       description = "py.test plugin for PEP257";
++       license = licenses.mit;
++     };
 +  };
 +
-   percol = buildPythonPackage rec {
-     name = "percol-${version}";
-     version = "0.0.8";
+   pytestquickcheck = buildPythonPackage rec {
+     name = "pytest-quickcheck-0.8.2";
+ 
