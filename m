@@ -1,18 +1,17 @@
-From: "KaiSforza" <KaiSforza@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mercurial: Adding hg-git breaks builds on darwin
-Date: Thu, 09 Jul 2015 21:45:35 +0000
-Message-ID: <8728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: 2.6.3 -> 2.7.1
+Date: Thu, 09 Jul 2015 21:52:52 +0000
+Message-ID: <8712.c120154830@nixpkgs.nixlore.dev>
+In-Reply-To: <8712@nixpkgs.nixlore.dev>
+References: <8712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8728
-X-GitHub-Login: KaiSforza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8712#issuecomment-120154830
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-922c5550154a3d6c518279835161757cc1c3a941
+@codyopel the decision is yours, you know more about it than I do
 
-This commit breaks anything that uses Mercurial on darwin. With the addition of the `pythonPackages.dulwich` package the `pythonPackages.gevent` package is also brought in. With no support for darwin enabled in the gevent package, this causes Mercurial to not build. I would recommend rolling back this commit and keeping hg-git as a separate package, not tied to mercurial itself, if possible, or making the hg-git and dulwich packages only included in the mercurialFull package.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/8728
+and yes, I'm pretty sure `--pure` does nothing for `nix-build`
