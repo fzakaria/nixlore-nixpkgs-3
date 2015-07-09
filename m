@@ -1,15 +1,18 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "lihop" <lihop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] HOTFIX: Do not allow GRUB re-installs at the moment!
-Date: Thu, 09 Jul 2015 01:35:12 +0000
-Message-ID: <8710.c119778660@nixpkgs.nixlore.dev>
-In-Reply-To: <8710@nixpkgs.nixlore.dev>
-References: <8710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins: add random-vim and changeColorSchemes-vim
+Date: Thu, 09 Jul 2015 02:21:14 +0000
+Message-ID: <8713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8710#issuecomment-119778660
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8713
+X-GitHub-Login: lihop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building in master worked for me.
+[random-vim](http://www.vim.org/scripts/script.php?script_id=870): A "color scheme" to pseudo-randomly load a color scheme. 
+[changeColorSchemes](http://www.vim.org/scripts/script.php?script_id=870): Provides helper functions for switching between color schemes.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8713
+base-commit: 98e7674e88162fc0b6517faa962233c8b3ae75e4
