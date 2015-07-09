@@ -1,15 +1,20 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "roconnor" <roconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: 2.6.3 -> 2.7.1
-Date: Thu, 09 Jul 2015 03:28:39 +0000
-Message-ID: <8712.c119804020@nixpkgs.nixlore.dev>
-In-Reply-To: <8712@nixpkgs.nixlore.dev>
-References: <8712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wpa_supplicant: apply security patch 2015-5
+Date: Thu, 09 Jul 2015 04:18:54 +0000
+Message-ID: <8715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8712#issuecomment-119804020
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8715
+X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if we should keep `ffmpeg_2` pointing at 2.6. Don't want to break KDE. Does someone want to test if it all still builds with 2.7?
+See http://w1.fi/security/2015-5/incomplete-wps-and-p2p-nfc-ndef-record-payload-length-validation.txt
+
+The patch http://w1.fi/security/2015-5/0001-NFC-Fix-payload-length-validation-in-NDEF-record-par.patch
+doesn't apply cleanly to the wpa_supplicant 2.4 sources, so I've committed a patched patch to nixpkgs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8715
+base-commit: 6d6eb1913a38adf6fcd5c7bbab1208da9dc6d456
