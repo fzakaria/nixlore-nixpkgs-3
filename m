@@ -1,33 +1,33 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskell-presburger: enable tests
-Date: Thu, 09 Jul 2015 21:06:13 +0000
-Message-ID: <8727.patch.5d88acfa7067@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskell-http-media: enable tests
+Date: Thu, 09 Jul 2015 21:06:14 +0000
+Message-ID: <8727.patch.ac594b303d2e@nixpkgs.nixlore.dev>
 In-Reply-To: <8727@nixpkgs.nixlore.dev>
 References: <8727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8727/commits/5d88acfa7067605519dea67d82b9840c847cb8b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8727/commits/ac594b303d2efb978245626fa18aa7d8cc056af3
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests compile (and pass) since release of presburger version 1.3.1.
+The test suite builds and runs OK since version 0.6.2.
 ---
  pkgs/development/haskell-modules/configuration-common.nix | 3 ---
  1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8c8ca70ca80d..b581db8aa066 100644
+index b581db8aa066..d6cbc29a573d 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -88,9 +88,6 @@ self: super: {
-   yices-easy = dontDistribute super.yices-easy;
-   yices-painless = dontDistribute super.yices-painless;
+@@ -217,9 +217,6 @@ self: super: {
+   # https://github.com/haskell/bytestring/issues/41
+   bytestring_0_10_6_0 = dontCheck super.bytestring_0_10_6_0;
  
--  # The test suite refers to its own library with an invalid version constraint.
--  presburger = dontCheck super.presburger;
+-  # https://github.com/zmthy/http-media/issues/6
+-  http-media = dontCheck super.http-media;
 -
-   # Won't find it's header files without help.
-   sfml-audio = appendConfigureFlag super.sfml-audio "--extra-include-dirs=${pkgs.openal}/include/AL";
+   # tests don't compile for some odd reason
+   jwt = dontCheck super.jwt;
  
