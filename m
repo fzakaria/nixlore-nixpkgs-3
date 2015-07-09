@@ -1,15 +1,15 @@
-From: "sellout" <sellout@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CMake fails on OS X 10.10 (GTK2)
-Date: Thu, 09 Jul 2015 14:48:45 +0000
-Message-ID: <8165.closed.1436453325@nixpkgs.nixlore.dev>
-In-Reply-To: <8165@nixpkgs.nixlore.dev>
-References: <8165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlgraph: 1.8.5 -> 1.8.6
+Date: Thu, 09 Jul 2015 19:09:06 +0000
+Message-ID: <8521.c120112335@nixpkgs.nixlore.dev>
+In-Reply-To: <8521@nixpkgs.nixlore.dev>
+References: <8521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8165
-X-GitHub-Login: sellout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8521#issuecomment-120112335
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Looks like frama-c is not compatible with this new version.
