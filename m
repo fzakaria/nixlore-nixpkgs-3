@@ -1,23 +1,19 @@
 From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove Unstable Rust Packaging?
-Date: Thu, 09 Jul 2015 17:56:27 +0000
-Message-ID: <8697.c120087024@nixpkgs.nixlore.dev>
-In-Reply-To: <8697@nixpkgs.nixlore.dev>
-References: <8697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rustc: 1.0.0 -> 1.1.0
+Date: Thu, 09 Jul 2015 18:06:58 +0000
+Message-ID: <8668.c120089370@nixpkgs.nixlore.dev>
+In-Reply-To: <8668@nixpkgs.nixlore.dev>
+References: <8668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8697#issuecomment-120087024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8668#issuecomment-120089370
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am opposed to removing the unstable Rust packaging.
+Perhaps you're referring to #8567.
 
-I use unstable Rust frequently because it's the only way to use certain useful features such as compiler plugins (e.g. all of the lints in [rust-clippy](https://github.com/Manishearth/rust-clippy) require unstable Rust).
+It could be because of that, but this type of problem is more likely to be because you didn't update the hash when you switched to using `refs/tags/0.3.0` instead of the commit hash. Did you forget to do this, by any chance?
 
-I don't find it to be a big burden to keep the unstable Rust compiler updated, since much of the Nix packaging is already shared between the stable and the unstable Rust compilers.
-
-In fact, I already have a patch ready to update unstable Rust to a more recently nightly, but I'm waiting for #8668 to be merged first. I also have a python script that can update unstable Rust to the latest nightly (in fact, to exactly the same commit that the latest nightly has been built from).
-
-I much prefer using this script and compiling from source than downloading and running random binaries from the Internet. Each binary that you download and run increases the chance that your machine is trojaned due to the downloading server having been compromised. It is much harder to trojan a git repository without it being quickly noticed by someone.
+Note that you won't necessarily experience this error even if you forgot to update the hash, because Nix will reuse the output of the previous hash if you had already downloaded it. This means it would work on your machine (because Nix had already fetched the contents that had the previous hash), but it wouldn't work on others...
