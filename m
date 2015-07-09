@@ -1,15 +1,21 @@
 From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jruby: update 1.7.20.1 -> 1.7.21
-Date: Thu, 09 Jul 2015 19:22:34 +0000
-Message-ID: <8714.merged.1436469754@nixpkgs.nixlore.dev>
-In-Reply-To: <8714@nixpkgs.nixlore.dev>
-References: <8714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add phantomjs2
+Date: Thu, 09 Jul 2015 19:23:33 +0000
+Message-ID: <8683.c120117036@nixpkgs.nixlore.dev>
+In-Reply-To: <8683@nixpkgs.nixlore.dev>
+References: <8683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8683#issuecomment-120117036
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a8d37eefda22fbefe1d0147b0f8721e25d7073a.
+The build fails for me with
+
+```
+/nix/store/jm26xg0h3jcrg4bbrwiqx3jpirscdk0p-stdenv/setup: ./build.sh: /usr/bin/env: bad interpreter: No such file or directory
+```
+
+I guess you don't have chroot builds enabled.
