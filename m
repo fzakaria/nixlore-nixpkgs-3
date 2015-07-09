@@ -1,15 +1,24 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "KaiSforza" <KaiSforza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [WIP] Make GCC 5.x the default
-Date: Thu, 09 Jul 2015 22:28:13 +0000
-Message-ID: <8729.c120165286@nixpkgs.nixlore.dev>
-In-Reply-To: <8729@nixpkgs.nixlore.dev>
-References: <8729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mercurial: Move hg-git support to mercurialFull
+Date: Thu, 09 Jul 2015 22:43:14 +0000
+Message-ID: <8730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8729#issuecomment-120165286
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8730
+X-GitHub-Login: KaiSforza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently blocking is a known bug with syslinux 6.03 which prevents getting past the initial isolinux splash on the livecd in bios mode. This should be testable using `nix-build nixos/release.nix -A tests.bootBiosCdrom.x86_64-linux`
+hg-git and dulwich do not build on darwin, making the changes introduced
+in 922c555 disable any package that depends on mercurial on darwin.
+
+Instead of requiring this in the main mercurial package it has been
+moved to the mercurialFull package, a more feature complete version of
+mercurial.
+
+Fixes #8728
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8730
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
