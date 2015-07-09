@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add poezio
-Date: Thu, 09 Jul 2015 19:13:44 +0000
-Message-ID: <8719.c120113775@nixpkgs.nixlore.dev>
-In-Reply-To: <8719@nixpkgs.nixlore.dev>
-References: <8719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update syncthing 0.11.10 -> 0.11.13
+Date: Thu, 09 Jul 2015 19:18:33 +0000
+Message-ID: <8726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8719#issuecomment-120113775
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8726
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As poezio is a cli application you might want to use `namePrefix = "";`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8726
+base-commit: 0723117f4c6866552c00356037e28e2143a6f751
