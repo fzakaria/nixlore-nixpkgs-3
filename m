@@ -1,30 +1,25 @@
-From: "cheecheeo" <cheecheeo@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wvdial fails, broken wvstreams?
-Date: Thu, 09 Jul 2015 16:06:37 +0000
-Message-ID: <8725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdal: update from 1.11.2 to 2.0.0
+Date: Thu, 09 Jul 2015 16:55:37 +0000
+Message-ID: <8720.c120068286@nixpkgs.nixlore.dev>
+In-Reply-To: <8720@nixpkgs.nixlore.dev>
+References: <8720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8725
-X-GitHub-Login: cheecheeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8720#issuecomment-120068286
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I try to fire up wvdial it fails with the following error message:
+The [release notes](http://trac.osgeo.org/gdal/wiki/Release/2.0.0-News) list several backward incompatible changes. AFAICT merkartor gets broken:
 
 ```
-% sudo /home/jchee/.nix-profile/bin/wvdial --config=$HOME/wvdial.conf Verizon4G
---> WvDial: Internet dialer version 1.61
---> Initializing modem.
---> Sending: ATZ
-ATZ
-OK
-...
---> Modem initialized.
-wvdial: utils/wvtask.cc:410: static void WvTaskMan::_stackmaster(): Assertion `magic_number == -0x123678' failed.
+ImportExport/ImportExportGdal.cpp: In member function 'bool ImportExportGdal::import(Layer*, const QByteArray&, bool)':
+ImportExport/ImportExportGdal.cpp:451:12: error: 'Open' is not a member of 'OGRSFDriverRegistrar'
+     poDS = OGRSFDriverRegistrar::Open( "/vsimem/temp", FALSE );
 ```
 
-Searching around leads to https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=674006 It looks like libwvstreams (a dependency of wvdial) doesn't compile correctly with newer gccs.
+So does openscenegraph.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/8725
+There are at least to solutions: waiting for upstream changes (https://github.com/openstreetmap/merkaartor/issues/49) or keeping both gdal-1 and gdal-2 in nixpkgs.
