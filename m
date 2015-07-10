@@ -1,17 +1,25 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS cross-compile support
-Date: Sun, 28 Jun 2015 14:36:48 +0000
-Message-ID: <4963.c116286903@nixpkgs.nixlore.dev>
-In-Reply-To: <4963@nixpkgs.nixlore.dev>
-References: <4963@nixpkgs.nixlore.dev>
+Subject: Re: An experience with NixOS.
+Date: Fri, 10 Jul 2015 16:11:12 +0000
+Message-ID: <4952.c120447628@nixpkgs.nixlore.dev>
+In-Reply-To: <4952@nixpkgs.nixlore.dev>
+References: <4952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4963#issuecomment-116286903
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4952#issuecomment-120447628
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reminds me, I have an old WIP branch which pulls in the Perl cross-compile fixes from Buildroot:
+NB: I'm a Lisp guy who uses and likes NixOS, but isn't a big expert in NixOS.
 
-https://github.com/bjornfor/nixpkgs/tree/cross-compile-fixes
+Minor remarks: uiop:run-program has a now reliably portable :directory clause.
+If you only care about Unix, then you can use ; to separate commands in a single string.
+(If you want to support windows, & might work, but not all implementations can successfully use CMD.EXE on Windows, and /bin/sh isn't reliably present.)
+
+NixOS isn't perfect, but is accepting patches.
+
+If you're interested in static linking of libfixposix into sbcl images, I have recipes that need to be put together into actual code, that you may be interested in. If you want a NixOS package with dynamic linking the solution is to either enhance cffi so you can statically specify the search path, or have a wrapper that initializes the search environment around the binary.
+
+Also, the solution to false negatives is that a package breaks if it's missing a dependency, so whoever is writing the package specification will notice and fix it — and thereafter it will build deterministically.
