@@ -1,15 +1,19 @@
-From: "telotortium" <telotortium@users.noreply.github.com>
+From: "cheecheeo" <cheecheeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rustc: 1.0.0 -> 1.1.0
-Date: Fri, 10 Jul 2015 00:43:44 +0000
-Message-ID: <8668.c120186258@nixpkgs.nixlore.dev>
-In-Reply-To: <8668@nixpkgs.nixlore.dev>
-References: <8668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] fzf
+Date: Fri, 10 Jul 2015 01:10:00 +0000
+Message-ID: <8731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8668#issuecomment-120186258
-X-GitHub-Login: telotortium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8731
+X-GitHub-Login: cheecheeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That could be it. How do you force Nix to do a rebuild?
+Basically the same as #8248.
+
+cc: @magnetophon @matthiasbeyer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8731
+base-commit: 369febb9569bdd3ddb76d8de2db6e27441d13e9f
