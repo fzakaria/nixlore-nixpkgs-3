@@ -1,15 +1,22 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add poezio
-Date: Fri, 10 Jul 2015 08:08:40 +0000
-Message-ID: <8719.c120281741@nixpkgs.nixlore.dev>
-In-Reply-To: <8719@nixpkgs.nixlore.dev>
-References: <8719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.nautilus: apply interactive_search.patch (by Daniel Wyatt)
+Date: Fri, 10 Jul 2015 08:09:06 +0000
+Message-ID: <8704.c120282051@nixpkgs.nixlore.dev>
+In-Reply-To: <8704@nixpkgs.nixlore.dev>
+References: <8704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8719#issuecomment-120281741
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8704#issuecomment-120282051
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated. Thanks for feedbacks.
+```
+packageOverrides = pkgs:  {
+      gnome3 = pkgs.gnome3.overridePackages (self: super: {
+        nautilus = super.nautilus.overrideDerivation (oldAttrs: {
+          patches = oldAttrs.patches ++ [ ./patches/Interactive_search.patch ];
+        });
+      });
+```
