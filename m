@@ -1,20 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multipledispatch: init at 0.4.8
-Date: Fri, 10 Jul 2015 19:13:10 +0000
-Message-ID: <8737.c120497409@nixpkgs.nixlore.dev>
-In-Reply-To: <8737@nixpkgs.nixlore.dev>
-References: <8737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add poezio
+Date: Fri, 10 Jul 2015 20:42:42 +0000
+Message-ID: <8719.c120517001@nixpkgs.nixlore.dev>
+In-Reply-To: <8719@nixpkgs.nixlore.dev>
+References: <8719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8737#issuecomment-120497409
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8719#issuecomment-120517001
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No output has been received in the last 10 minutes, this potentially indicates a stalled build or something wrong with the build itself.
-> The build has been terminated
+Done.
 
-Package builds.
-
-Couldn't import though, see #8635
+I also included a small fix, let me know if the patch files should be placed somewhere else.
