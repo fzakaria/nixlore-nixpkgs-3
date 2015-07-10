@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libiconv: fix hash on darwin
-Date: Fri, 10 Jul 2015 03:41:52 +0000
-Message-ID: <8699.merged.1436499712@nixpkgs.nixlore.dev>
-In-Reply-To: <8699@nixpkgs.nixlore.dev>
-References: <8699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnupg: fix build on darwin
+Date: Fri, 10 Jul 2015 03:47:43 +0000
+Message-ID: <8732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8699
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8732
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d67699ae37b915cdf4950123b9e196a9820b70f.
+Can't use libusb on darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8732
+base-commit: 369febb9569bdd3ddb76d8de2db6e27441d13e9f
