@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] recoll: filters for LaTeX, RTF, and WordPerfect documents
-Date: Fri, 10 Jul 2015 12:43:32 +0000
-Message-ID: <8617.c120401102@nixpkgs.nixlore.dev>
-In-Reply-To: <8617@nixpkgs.nixlore.dev>
-References: <8617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.nautilus: apply interactive_search.patch (by Daniel Wyatt)
+Date: Fri, 10 Jul 2015 13:42:23 +0000
+Message-ID: <8704.c120414574@nixpkgs.nixlore.dev>
+In-Reply-To: <8704@nixpkgs.nixlore.dev>
+References: <8704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8617#issuecomment-120401102
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8704#issuecomment-120414574
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the travis failure is unrelated. These changes work for me, fwiw, and recoll reports no missing filters (I don't have any rtf or wpd files, so those wouldn't show up as missing anyway, I think ...)
+Hmm, I don't see why adding the option wasn't integrated upstream, i.e. all but switching the default, especially when that feature used to be in there until a few years ago. They just discuss it for years now and nothing happens https://bugzilla.gnome.org/show_bug.cgi?id=681871, while the patches _are_ available and used all the time in Ubuntu.
+
+Normally I'd stick closer to upstream, but in this case I would favor adding the option (and personally maybe even switching the default, but that's a low priority).
