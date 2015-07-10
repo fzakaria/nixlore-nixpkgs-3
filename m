@@ -1,12 +1,12 @@
 From: "John Chee" <cheecheeo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] go-shellwords: init at 35d512af75e283aae4ca1fc3d44b159ed66189a4
-Date: Fri, 10 Jul 2015 01:10:02 +0000
-Message-ID: <8731.patch.2d006f090e2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] fzf: init at 0.9.13
+Date: Fri, 10 Jul 2015 01:10:03 +0000
+Message-ID: <8731.patch.fb371c06427b@nixpkgs.nixlore.dev>
 In-Reply-To: <8731@nixpkgs.nixlore.dev>
 References: <8731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8731/commits/2d006f090e2a516018ebd8f217870194aa76dc48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8731/commits/fb371c06427b779213488808119216671cba5a26
 X-GitHub-Login: cheecheeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,50 @@ Content-Transfer-Encoding: 8bit
 
 patch by @magnetophon
 ---
- pkgs/top-level/go-packages.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/tools/misc/fzf/default.nix | 23 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/tools/misc/fzf/default.nix
 
-diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
-index bd0b95073c5c..77d96053e944 100644
---- a/pkgs/top-level/go-packages.nix
-+++ b/pkgs/top-level/go-packages.nix
-@@ -1378,6 +1378,18 @@ let
-     };
-   };
- 
-+  go-shellwords = buildGoPackage rec {
-+    rev = "35d512af75e283aae4ca1fc3d44b159ed66189a4";
-+    name = "go-shellwords-${rev}";
-+    goPackagePath = "github.com/junegunn/go-shellwords";
-+    src = fetchFromGitHub {
-+      inherit rev;
-+      owner = "junegunn";
-+      repo = "go-shellwords";
-+      sha256 = "c792abe5fda48d0dfbdc32a84edb86d884a0ccbd9ed49ad48a30cda5ba028a22";
-+    };
+diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
+new file mode 100644
+index 000000000000..58c2871ae85c
+--- /dev/null
++++ b/pkgs/tools/misc/fzf/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchFromGitHub, goPackages, syncthing, ncurses }:
++
++with goPackages;
++
++buildGoPackage rec {
++  name = "fzf-${version}";
++  version = "0.9.13";
++  goPackagePath = "github.com/junegunn/fzf";
++  src = fetchFromGitHub {
++    owner = "junegunn";
++    repo = "fzf";
++    rev = "${version}";
++    sha256 = "1m9zbf02d6i47c33jys9lr0krqfjk2dr8jzpfhnrb266qcdb27xi";
 +  };
 +
-   go-runit = buildGoPackage rec {
-     rev = "a9148323a615e2e1c93b7a9893914a360b4945c8";
-     name = "go-runit-${stdenv.lib.strings.substring 0 7 rev}";
++  buildInputs = with goPackages; [ crypto ginkgo gomega junegunn.go-runewidth go-shellwords ncurses syncthing text ];
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/junegunn/fzf;
++    description = "A command-line fuzzy finder written in Go";
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e6ad36078546..2b9e6d6610ab 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -878,6 +878,8 @@ let
+ 
+   filter_audio = callPackage ../development/libraries/filter_audio { };
+ 
++  fzf = callPackage ../tools/misc/fzf { };
++
+   gist = callPackage ../tools/text/gist { };
+ 
+   mcrl = callPackage ../tools/misc/mcrl { };
