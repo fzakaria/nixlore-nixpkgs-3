@@ -1,15 +1,18 @@
-From: "rbvermaa" <rbvermaa@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove python 2.6
-Date: Fri, 10 Jul 2015 09:28:28 +0000
-Message-ID: <8733.c120317392@nixpkgs.nixlore.dev>
-In-Reply-To: <8733@nixpkgs.nixlore.dev>
-References: <8733@nixpkgs.nixlore.dev>
+Subject: Clarify the policy on branches, point contribution.md to the manual
+Date: Fri, 10 Jul 2015 09:32:09 +0000
+Message-ID: <8734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8733#issuecomment-120317392
-X-GitHub-Login: rbvermaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8734
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I prefer to keep it, as we are using it for some older software. I also don't like the renaming. Perhaps just add a trace message that you are using a version that does not get security updates?
+Update the manual to include the policy about the branches such as staging: http://comments.gmane.org/gmane.linux.distributions.nixos/13447
+
+Instead of maintaining separate contribution guidelines in github and in the manual, we should link the contribution.md to the relevant section in the manual.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8734
