@@ -1,15 +1,20 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: update from 9.10.2 to 9.10.2-P2, fixes CVE-2015-4620
-Date: Fri, 10 Jul 2015 18:49:12 +0000
-Message-ID: <8736.merged.1436554152@nixpkgs.nixlore.dev>
-In-Reply-To: <8736@nixpkgs.nixlore.dev>
-References: <8736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multipledispatch: init at 0.4.8
+Date: Fri, 10 Jul 2015 19:13:10 +0000
+Message-ID: <8737.c120497409@nixpkgs.nixlore.dev>
+In-Reply-To: <8737@nixpkgs.nixlore.dev>
+References: <8737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8736
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8737#issuecomment-120497409
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13a163e8cc202026c5c5bf03e80d873e55c0c7c9.
+> No output has been received in the last 10 minutes, this potentially indicates a stalled build or something wrong with the build itself.
+> The build has been terminated
+
+Package builds.
+
+Couldn't import though, see #8635
