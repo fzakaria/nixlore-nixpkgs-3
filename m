@@ -1,18 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Clarify the policy on branches, point contribution.md to the manual
-Date: Fri, 10 Jul 2015 09:32:09 +0000
-Message-ID: <8734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove python 2.6
+Date: Fri, 10 Jul 2015 09:39:40 +0000
+Message-ID: <8733.c120321094@nixpkgs.nixlore.dev>
+In-Reply-To: <8733@nixpkgs.nixlore.dev>
+References: <8733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8734
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8733#issuecomment-120321094
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the manual to include the policy about the branches such as staging: http://comments.gmane.org/gmane.linux.distributions.nixos/13447
-
-Instead of maintaining separate contribution guidelines in github and in the manual, we should link the contribution.md to the relevant section in the manual.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/8734
+It could be marked as broken (`meta.broken = true`).
