@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "covex" <covex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Fixes and improvements for cross-building to Windows
-Date: Sat, 27 Jun 2015 09:44:52 +0000
-Message-ID: <7334.c115999643@nixpkgs.nixlore.dev>
-In-Reply-To: <7334@nixpkgs.nixlore.dev>
-References: <7334@nixpkgs.nixlore.dev>
+Subject: Re: kde5 autostart, not enabled?
+Date: Fri, 10 Jul 2015 08:19:08 +0000
+Message-ID: <7355.c120288778@nixpkgs.nixlore.dev>
+In-Reply-To: <7355@nixpkgs.nixlore.dev>
+References: <7355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7334#issuecomment-115999643
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7355#issuecomment-120288778
+X-GitHub-Login: covex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't seem important to be in the next release, as the releases are NixOS-centric...
+Only .desktop files are allowed in autostart now.
