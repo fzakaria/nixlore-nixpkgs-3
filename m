@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pystache: init at 0.5.4
-Date: Sat, 11 Jul 2015 10:52:21 +0000
-Message-ID: <8742.c120603677@nixpkgs.nixlore.dev>
-In-Reply-To: <8742@nixpkgs.nixlore.dev>
-References: <8742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colorama: 0.2.5 -> 0.3.3
+Date: Sat, 11 Jul 2015 10:54:23 +0000
+Message-ID: <8743.c120603722@nixpkgs.nixlore.dev>
+In-Reply-To: <8743@nixpkgs.nixlore.dev>
+References: <8743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8742#issuecomment-120603677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8743#issuecomment-120603722
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
