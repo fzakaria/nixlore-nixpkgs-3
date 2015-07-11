@@ -1,51 +1,86 @@
 From: "John Chee" <cheecheeo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.gmpy2: init at 2.0.6
-Date: Sat, 11 Jul 2015 22:14:46 +0000
-Message-ID: <8754.patch.f420f927f6d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tribler: 5.5.x-25411 -> 6.4.3
+Date: Sat, 11 Jul 2015 22:14:47 +0000
+Message-ID: <8754.patch.962f68f39029@nixpkgs.nixlore.dev>
 In-Reply-To: <8754@nixpkgs.nixlore.dev>
 References: <8754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8754/commits/f420f927f6d23153ae9885da630cfdf3b9efec62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8754/commits/962f68f39029b5f961a1aa0af64e5b8e5368db1a
 X-GitHub-Login: cheecheeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ .../networking/p2p/tribler/default.nix        | 49 ++++++++++++-------
+ 1 file changed, 30 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bea5b75012e7..d912e67eca0c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3338,6 +3338,28 @@ let
-     };
+diff --git a/pkgs/applications/networking/p2p/tribler/default.nix b/pkgs/applications/networking/p2p/tribler/default.nix
+index 5bc228f9a6b9..fed8f8ad31ff 100644
+--- a/pkgs/applications/networking/p2p/tribler/default.nix
++++ b/pkgs/applications/networking/p2p/tribler/default.nix
+@@ -1,33 +1,44 @@
+-{ stdenv, fetchsvn, pythonPackages, makeWrapper, nettools
++{ stdenv, fetchurl, pythonPackages, makeWrapper, nettools, libtorrentRasterbar
+ , enablePlayer ? false, vlc ? null }:
+ 
+-let rev = "25411"; in
+ 
+-stdenv.mkDerivation {
+-  name = "tribler-5.5.21-pre${rev}";
++stdenv.mkDerivation rec {
++  name = "tribler-${version}";
++  version = "v6.4.3";
+ 
+-  src = fetchsvn {
+-    url = http://svn.tribler.org/abc/branches/release-5.5.x;
+-    inherit rev;
+-    sha256 = "17c9svy4zjchzihk6mf0kh4lnvaxjfmgfmimyby5w0d3cwbw49zx";
++  src = fetchurl {
++    url = "https://github.com/Tribler/tribler/releases/download/${version}/Tribler-${version}.tar.xz";
++    sha256 = "1n5qi3jlby41w60zg6dvl933ypyiflq3rb0qkwhxi4b26s3vwvgr";
    };
  
-+  gmpy2 = buildPythonPackage rec {
-+    name = "gmpy2-2.0.6";
+-  buildInputs = [ pythonPackages.python pythonPackages.wrapPython makeWrapper ];
+-
+-  pythonPath =
+-    [ pythonPackages.wxPython pythonPackages.curses pythonPackages.apsw
+-      pythonPackages.setuptools pythonPackages.m2crypto pythonPackages.sqlite3
+-    ];
++  buildInputs = [
++    pythonPackages.python
++    pythonPackages.wrapPython
++    makeWrapper
++  ];
 +
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/g/gmpy2/${name}.zip";
-+      md5 = "7365d880953ba54c2cdcf171c7e19b2b";
-+    };
++  pythonPath = [
++    libtorrentRasterbar
++    pythonPackages.wxPython
++    pythonPackages.curses
++    pythonPackages.apsw
++    pythonPackages.twisted
++    pythonPackages.gmpy
++    pythonPackages.netifaces
++    pythonPackages.pil
++    pythonPackages.pycrypto
++    pythonPackages.pyasn1
++    pythonPackages.requests
++    pythonPackages.setuptools
++    pythonPackages.m2crypto
++    pythonPackages.sqlite3
++  ];
+ 
+   installPhase =
+     ''
+-      substituteInPlace Tribler/Core/NATFirewall/guessip.py \
+-          --replace /bin/netstat ${nettools}/bin/netstat \
+-          --replace /sbin/ifconfig ${nettools}/sbin/ifconfig
+-    
+       # Nasty hack; call wrapPythonPrograms to set program_PYTHONPATH.
+       wrapPythonPrograms
+-      
 +
-+    buildInputs = [
-+      pkgs.gcc
-+      pkgs.gmp
-+      pkgs.mpfr
-+      pkgs.libmpc
-+    ];
-+
-+    meta = {
-+      description = "GMP/MPIR, MPFR, and MPC interface to Python 2.6+ and 3.x";
-+      homepage = http://code.google.com/p/gmpy/;
-+      license = licenses.gpl3Plus;
-+    };
-+  };
-+
-   gmusicapi = with pkgs; pythonPackages.buildPythonPackage rec {
-     name = "gmusicapi-4.0.0";
+       mkdir -p $out/share/tribler
+       cp -prvd Tribler $out/share/tribler/
  
