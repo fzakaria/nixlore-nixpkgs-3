@@ -1,15 +1,15 @@
-From: "gridaphobe" <gridaphobe@users.noreply.github.com>
+From: "pikajude" <pikajude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Build Darwin's security-tool
-Date: Sat, 11 Jul 2015 00:22:59 +0000
-Message-ID: <8453.c120555418@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jul 2015 02:01:48 +0000
+Message-ID: <8453.merged.1436580108@nixpkgs.nixlore.dev>
 In-Reply-To: <8453@nixpkgs.nixlore.dev>
 References: <8453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8453#issuecomment-120555418
-X-GitHub-Login: gridaphobe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8453
+X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
+Merged into staging as 05a4733558a9c9341bcddfc5e7f46950ee7e1170.
