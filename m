@@ -1,15 +1,15 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "cheecheeo" <cheecheeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtox on master missing 99% of in-application icons
-Date: Sat, 11 Jul 2015 21:50:14 +0000
-Message-ID: <8648.c120663430@nixpkgs.nixlore.dev>
-In-Reply-To: <8648@nixpkgs.nixlore.dev>
-References: <8648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Tribler update
+Date: Sat, 11 Jul 2015 22:14:44 +0000
+Message-ID: <8754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8648#issuecomment-120663430
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8754
+X-GitHub-Login: cheecheeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have seen an older NixOS build of qtox with icons, yes. February or so..
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8754
+base-commit: caefb4e7462db546601a3dde6ed693cfee40bf3d
