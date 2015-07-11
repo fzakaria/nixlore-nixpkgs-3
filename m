@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openblas fails to compile
-Date: Sat, 11 Jul 2015 08:39:28 +0000
-Message-ID: <8614.c120596497@nixpkgs.nixlore.dev>
-In-Reply-To: <8614@nixpkgs.nixlore.dev>
-References: <8614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Qtile window manager - http://www.qtile.org/
+Date: Sat, 11 Jul 2015 09:07:21 +0000
+Message-ID: <8741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8614#issuecomment-120596497
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8741
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-'Detecting CPU failed' happened to me as well, on a machine with intel broadwell CPU. I made an upstream issue and was told to build from their 'develop' branch (I don't think they use 'master'). The develop branch worked. We should prod them to make a new release.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8741
+base-commit: 369febb9569bdd3ddb76d8de2db6e27441d13e9f
