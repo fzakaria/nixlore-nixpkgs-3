@@ -1,19 +1,39 @@
-From: "Havvy" <Havvy@users.noreply.github.com>
+From: "Ryan Scheel (Havvy)" <ryan.havvy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update io.js (v2.3.3 -> v2.3.4)
-Date: Sat, 11 Jul 2015 17:05:14 +0000
-Message-ID: <8750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update io.js (v2.3.3 -> v2.3.4)
+Date: Sat, 11 Jul 2015 17:05:15 +0000
+Message-ID: <8750.patch.2d77e49f6cf8@nixpkgs.nixlore.dev>
+In-Reply-To: <8750@nixpkgs.nixlore.dev>
+References: <8750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8750/commits/2d77e49f6cf8616d896e311bad47d9b625a38b23
 X-GitHub-Login: Havvy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This alone does **not** fix CVE-2015-1793. For that, the [openssl 1.0.2 package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/openssl/1.0.2.x.nix) needs to be updated. There's an [update](https://github.com/NixOS/nixpkgs/commit/5e156b9db78a7639c7a7de6964b7a9188431f895) on staging.
-
-The only user facing change is "npm: Upgraded to v2.12.1".
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/8750
-base-commit: 6d457c60bb71030b533b494a8dad260fa2274ae3
+ pkgs/development/web/iojs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/iojs/default.nix b/pkgs/development/web/iojs/default.nix
+index 6fef81300aba..1f7db61090ec 100644
+--- a/pkgs/development/web/iojs/default.nix
++++ b/pkgs/development/web/iojs/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, python, utillinux, openssl_1_0_2, http-parser, zlib, libuv }:
+ 
+ let
+-  version = "2.3.3";
++  version = "2.3.4";
+   inherit (stdenv.lib) optional maintainers licenses platforms;
+ in stdenv.mkDerivation {
+   name = "iojs-${version}";
+ 
+   src = fetchurl {
+     url = "https://iojs.org/dist/v${version}/iojs-v${version}.tar.gz";
+-    sha256 = "12fdz0as1sa34bq4a701qwrznpn7y1wq0yxlr5yw494ifchfm103";
++    sha256 = "1h9cjrs93c8rdycc0ahhc27wv826211aljvfmxfg8jdmg6nvibhq";
+   };
+ 
+   prePatch = ''
