@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update fonts 'unifont', 'fira', and 'fira-mono'
-Date: Sat, 11 Jul 2015 09:58:26 +0000
-Message-ID: <8739.c120600408@nixpkgs.nixlore.dev>
-In-Reply-To: <8739@nixpkgs.nixlore.dev>
-References: <8739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pystache: init at 0.5.4
+Date: Sat, 11 Jul 2015 10:22:29 +0000
+Message-ID: <8742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8739#issuecomment-120600408
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8742
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8742
+base-commit: 913dc46a2cc2265867bd4954f7e36365ea56d875
