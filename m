@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monitor.nixos.org broken patch for rtv 1.4 -> 1.4.1 and CVE-2014-5979
-Date: Sat, 11 Jul 2015 20:26:15 +0000
-Message-ID: <8751.c120659014@nixpkgs.nixlore.dev>
-In-Reply-To: <8751@nixpkgs.nixlore.dev>
-References: <8751@nixpkgs.nixlore.dev>
+Subject: Re: qtox on master missing 99% of in-application icons
+Date: Sat, 11 Jul 2015 21:43:05 +0000
+Message-ID: <8648.c120663101@nixpkgs.nixlore.dev>
+In-Reply-To: <8648@nixpkgs.nixlore.dev>
+References: <8648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8751#issuecomment-120659014
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8648#issuecomment-120663101
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, okay. I did not do anything to the commit, just ran my script on it, which generated the branch, commit and test-builded it, so ... I'm gonna change this by hand, yes!
+I can't tell from this issue; did the icons it qTox ever work correctly in NixOS? (I will presume so until told otherwise.) The resources should be compiled in, so it's not an issue of being unable to find files at runtime. Does the build show any errors related to `rcc`?
