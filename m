@@ -1,15 +1,15 @@
 From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pahole: init at 1decb1b
-Date: Sun, 12 Jul 2015 19:10:54 +0000
-Message-ID: <8746.c120754783@nixpkgs.nixlore.dev>
-In-Reply-To: <8746@nixpkgs.nixlore.dev>
-References: <8746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi: 0.15.5 -> 0.15.7
+Date: Sun, 12 Jul 2015 19:11:47 +0000
+Message-ID: <8759.merged.1436728307@nixpkgs.nixlore.dev>
+In-Reply-To: <8759@nixpkgs.nixlore.dev>
+References: <8759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8746#issuecomment-120754783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8759
 X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rename commit's name as it said in `CONTIBUTING.md`
+Merged into master as 514f2b2f6451c9c5ae6d761d1a83c00dbae9ac06.
