@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vifm: 0.7.8 -> 0.8
-Date: Sun, 12 Jul 2015 19:25:14 +0000
-Message-ID: <8780.c120755455@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jul 2015 19:25:39 +0000
+Message-ID: <8780.c120755472@nixpkgs.nixlore.dev>
 In-Reply-To: <8780@nixpkgs.nixlore.dev>
 References: <8780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8780#issuecomment-120755455
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8780#issuecomment-120755472
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor Thanks a lot for testing the update!
-
-Should I change the commit message and add a `Tested-by:` tag to it?
+Pushed to master (e7a01d6ff0cf6b8b97cf889d9e3bcfbd583cc71b), thanks.
