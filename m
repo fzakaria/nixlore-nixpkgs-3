@@ -1,18 +1,16 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terminado: init at 0.5
-Date: Sun, 12 Jul 2015 12:00:18 +0000
-Message-ID: <8771.c120712664@nixpkgs.nixlore.dev>
-In-Reply-To: <8771@nixpkgs.nixlore.dev>
-References: <8771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blaze: init at 0.8.2
+Date: Sun, 12 Jul 2015 12:09:14 +0000
+Message-ID: <8768.c120714727@nixpkgs.nixlore.dev>
+In-Reply-To: <8768@nixpkgs.nixlore.dev>
+References: <8768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8771#issuecomment-120712664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8768#issuecomment-120714727
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No output has been received in the last 10 minutes, this potentially indicates a stalled build or something wrong with the build itself.
-> The build has been terminated
-
-during pypy build
+There are some optional dependencies as well that I did not include here yet. However, I think it is best if by default those are installed as well. It's not really clear how each optional dependency is used.
+Add a flag `optional=true` in this case?
