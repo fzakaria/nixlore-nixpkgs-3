@@ -1,36 +1,39 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postfix: 2.11.4 -> 2.11.5
-Date: Sun, 12 Jul 2015 06:06:43 +0000
-Message-ID: <8760.patch.cc802f4940a0@nixpkgs.nixlore.dev>
-In-Reply-To: <8760@nixpkgs.nixlore.dev>
-References: <8760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monitor.nixos.org broken patch for rtv 1.4 -> 1.4.1 and CVE-2014-5979
+Date: Sun, 12 Jul 2015 06:57:47 +0000
+Message-ID: <8751.c120696393@nixpkgs.nixlore.dev>
+In-Reply-To: <8751@nixpkgs.nixlore.dev>
+References: <8751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8760/commits/cc802f4940a09f813102663e1c3d313d6a9ae1aa
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8751#issuecomment-120696393
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/postfix/2.11.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Travis says the hash is wrong:
 
-diff --git a/pkgs/servers/mail/postfix/2.11.nix b/pkgs/servers/mail/postfix/2.11.nix
-index 817f559cbd52..bfd10fb591b2 100644
---- a/pkgs/servers/mail/postfix/2.11.nix
-+++ b/pkgs/servers/mail/postfix/2.11.nix
-@@ -6,11 +6,11 @@ stdenv.mkDerivation rec {
- 
-   name = "postfix-${version}";
- 
--  version = "2.11.4";
-+  version = "2.11.5";
- 
-   src = fetchurl {
-     url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${name}.tar.gz";
--    sha256 = "07h3rdfgs449hb49rxcx4iapib0l0zchnhscgn4h00wcnlflq5gl";
-+    sha256 = "11riz8ggaa09pi8d6xv2807qp7yjn918mrylfvkfwmvcdlgwck0a";
-   };
- 
-   patches = [ ./postfix-2.11.0.patch ];
+`output path ‘/nix/store/rnwlj9n5fiqcva2qqv5vbxifiqvd8a40-rtv-v1.4.1-src’ should have r:sha256 hash ‘0jh7gcj7fdclfjcyh6kzvz25p5ivw5jn5b1fy863223f7fm4j7fz’, instead has ‘1f0blrgaj0pggy8rmz49j8zl7gf1qz6jdwz36jgq0zj417i71bmx’`
+
+Though to be honest, I have no idea where that hash came from. https://github.com/NixOS/nixpkgs/issues/6750 has an explanation of why the hash is not just the hash of v1.4.1.tar.gz from GitHub, but nix-prefetch-git claims the hash should be 8c868fe9b03d2d5cd47d9fe5490ca24427e74bc24d16492eca64c9bc9dd6f5b1. @copumpkin, since you were so helpful on the other thread, could you explain why my hash differs from what the Travis output said the hash should be?
+
+```
+$ pkgs/build-support/fetchgit/nix-prefetch-git --url https://github.com/michael-lazar/rtv --rev refs/tags/v1.4.1 --hash sha256
+Initialized empty Git repository in /tmp/git-checkout-tmp-ni2yvNKz/git-export/.git/
+remote: Counting objects: 25, done.
+remote: Compressing objects: 100% (21/21), done.
+remote: Total 25 (delta 0), reused 10 (delta 0), pack-reused 0
+Unpacking objects: 100% (25/25), done.
+From https://github.com/michael-lazar/rtv
+ * tag               v1.4.1     -> FETCH_HEAD
+Switched to a new branch 'fetchgit'
+git revision is a34f91d4da264c5e06100074aed93d477ba88a32
+git human-readable version is -- none --
+fatal: unrecognized argument: --no-patch
+Commit date is 
+removing `.git'...
+hash is 8c868fe9b03d2d5cd47d9fe5490ca24427e74bc24d16492eca64c9bc9dd6f5b1
+path is /nix/store/hwkgiim35gnymi92xhssg6w9i9gijyny-git-export
+8c868fe9b03d2d5cd47d9fe5490ca24427e74bc24d16492eca64c9bc9dd6f5b1
+```
