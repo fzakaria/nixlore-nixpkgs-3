@@ -1,16 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "retrry" <retrry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blaze: init at 0.8.2
-Date: Sun, 12 Jul 2015 12:09:14 +0000
-Message-ID: <8768.c120714727@nixpkgs.nixlore.dev>
-In-Reply-To: <8768@nixpkgs.nixlore.dev>
-References: <8768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vagrant: 1.7.2 -> 1.7.3
+Date: Sun, 12 Jul 2015 12:53:24 +0000
+Message-ID: <8772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8768#issuecomment-120714727
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8772
+X-GitHub-Login: retrry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are some optional dependencies as well that I did not include here yet. However, I think it is best if by default those are installed as well. It's not really clear how each optional dependency is used.
-Add a flag `optional=true` in this case?
+Update Vagrant to 1.7.3 version. At the moment Vagrant doesn't even work on master, because only 1.7.3 version supports VirtualBox 5.0. Built and tested on x86_64.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8772
+base-commit: cd492865d6e6b5aeaa243263af73fdddd4a6e3fd
