@@ -1,15 +1,17 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "tftio" <tftio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add `which` command to steam's environment
-Date: Sun, 12 Jul 2015 21:21:32 +0000
-Message-ID: <8788.c120762960@nixpkgs.nixlore.dev>
-In-Reply-To: <8788@nixpkgs.nixlore.dev>
-References: <8788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notion: improvement
+Date: Sun, 12 Jul 2015 21:25:55 +0000
+Message-ID: <8789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8788#issuecomment-120762960
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8789
+X-GitHub-Login: tftio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, base you changes on current master and force push to the corresponding branch.
+Builds the notion (not-ion) window manager. Tested with and without pango/xft patch on my local Linux system.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8789
+base-commit: fd06533def4948b3f42ceded8df6e15892f82b78
