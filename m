@@ -1,23 +1,40 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Issue 8152 - Reduce number of attribute set created by replaceChars.
-Date: Mon, 13 Jul 2015 21:51:58 +0000
-Message-ID: <8806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Issue 8152 - Reduce number of attribute set created by replaceChars.
+Date: Mon, 13 Jul 2015 21:51:59 +0000
+Message-ID: <8806.patch.be65ac7c32e3@nixpkgs.nixlore.dev>
+In-Reply-To: <8806@nixpkgs.nixlore.dev>
+References: <8806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8806/commits/be65ac7c32e3d23ecc5964f11cc8e3c658128ec3
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch reduce the number of attribute sets created by `replaceChars` by replacing the `fold` logic into a `findFirst`, and check if there is any results instead of creating a default one.
-
-Note that this implies that we are using `replaceChars` over ~270000 characters, which is probably another issue on its own.
-
-see https://github.com/NixOS/nixpkgs/issues/8152#issuecomment-121069562 .
-
-@edolstra , merging?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/8806
-base-commit: 7e3c95a0b813394b1a41b73e078d3ffd9e951979
+ lib/strings.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/lib/strings.nix b/lib/strings.nix
+index 39112407c570..d9f7f6c2db81 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -107,11 +107,13 @@ rec {
+   # replaceChars ["<" ">"] ["&lt;" "&gt;"] "<foo>" returns "&lt;foo&gt;".
+   replaceChars = del: new: s:
+     let
++      substList = lib.zipLists del new;
+       subst = c:
+-        (lib.fold
+-          (sub: res: if sub.fst == c then sub else res)
+-          {fst = c; snd = c;} (lib.zipLists del new)
+-        ).snd;
++        let found = lib.findFirst (sub: sub.fst == c) null substList; in
++        if found == null then
++          c
++        else
++          found.snd;
+     in
+       stringAsChars subst s;
+ 
