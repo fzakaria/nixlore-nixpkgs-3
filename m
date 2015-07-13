@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redshift: 1.9.1 -> 1.10
-Date: Mon, 13 Jul 2015 12:33:39 +0000
-Message-ID: <8611.c120911748@nixpkgs.nixlore.dev>
-In-Reply-To: <8611@nixpkgs.nixlore.dev>
-References: <8611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdal: update from 1.11.2 to 2.0.0
+Date: Mon, 13 Jul 2015 12:38:44 +0000
+Message-ID: <8720.merged.1436791124@nixpkgs.nixlore.dev>
+In-Reply-To: <8720@nixpkgs.nixlore.dev>
+References: <8720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8611#issuecomment-120911748
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8720
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds, it works, it removes a ton of dependencies. Why were they needed before, the world wonders?
+Merged into master as aca412639a51ce25e19321b84f040fba15397f27.
