@@ -1,16 +1,17 @@
-From: "cheecheeo" <cheecheeo@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Tribler update
-Date: Mon, 13 Jul 2015 04:39:14 +0000
-Message-ID: <8754.c120810977@nixpkgs.nixlore.dev>
-In-Reply-To: <8754@nixpkgs.nixlore.dev>
-References: <8754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helper tool to track XenServer components within nixpkgs
+Date: Mon, 13 Jul 2015 04:39:37 +0000
+Message-ID: <8673.c120811003@nixpkgs.nixlore.dev>
+In-Reply-To: <8673@nixpkgs.nixlore.dev>
+References: <8673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8754#issuecomment-120810977
-X-GitHub-Login: cheecheeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8673#issuecomment-120811003
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pSub I've successfully searched using the search functionality and downloaded a torrent. There is an intermediate popup that you need to close every once in a while that I haven't addressed.
-![screenshot from 2015-07-12 21 34 23](https://cloud.githubusercontent.com/assets/175882/8642762/5bd3d558-28de-11e5-82d0-52e677d12ec0.png)
+Thanks. The most important thing: can you confirm you've used this expression and it works?
+
+The other points are minor and can be fixed after merging this.
