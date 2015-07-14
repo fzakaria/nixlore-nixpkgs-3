@@ -1,37 +1,23 @@
-From: "MasseGuillaume" <MasseGuillaume@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Popcorn time changed their package format / download source
-Date: Tue, 14 Jul 2015 19:29:36 +0000
-Message-ID: <8800.c121349336@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2015 19:40:31 +0000
+Message-ID: <8800.c121353043@nixpkgs.nixlore.dev>
 In-Reply-To: <8800@nixpkgs.nixlore.dev>
 References: <8800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8800#issuecomment-121349336
-X-GitHub-Login: MasseGuillaume
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8800#issuecomment-121353043
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobvanderlinden I was trying that right now :P.
+@MasseGuillaume I ran into the same problem. It's because nwjs_12 doesn't have `nwsnapshot` and instead has `nwjc`. I've got it build, but it doesn't run correctly yet. Here is the work in progress: https://github.com/bobvanderlinden/nixpkgs/tree/popcorntime-0.3.8
 
-Do you know how to find missing files. node-webkit is a big black box to me and having error messages like:
+Edit: I get this as the error when running popcorntime:
 
 ```
-replacing old ‘node-webkit-0.11.2’
-installing ‘node-webkit-0.12.2’
-these derivations will be built:
-  /nix/store/k43449b1gv43pjpjvj2rww077nxq046b-node-webkit-0.12.2.drv
-building path(s) ‘/nix/store/blpkrk7dhv1rcy4bv79w4p305sypmbsf-node-webkit-0.12.2’
-unpacking sources
-unpacking source archive /nix/store/nbsifzfq2075gldn96w4kf2i9ryc41ka-nwjs-v0.12.2-linux-x64.tar.gz
-source root is nwjs-v0.12.2-linux-x64
-patching sources
-configuring
-no configure script, doing nothing
-building
-no Makefile, doing nothing
-installing
-stat: No such file or directory
+29626:0714/214041:ERROR:browser_main_loop.cc(170)] Running without the SUID sandbox! See https://code.google.com/p/chromium/wiki/LinuxSUIDSandboxDevelopment for more information on developing with the sandbox on.
+[29626:0714/214041:FATAL:udev_loader.cc(36)] Check failed: false. 
+ATTENTION: default value of option force_s3tc_enable overridden by environment.
 ```
-
-does not really help.
