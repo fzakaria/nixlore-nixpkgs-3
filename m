@@ -1,15 +1,15 @@
-From: "cheecheeo" <cheecheeo@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Tribler update
-Date: Tue, 14 Jul 2015 04:34:50 +0000
-Message-ID: <8754.c121130570@nixpkgs.nixlore.dev>
-In-Reply-To: <8754@nixpkgs.nixlore.dev>
-References: <8754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: 0.11.13 -> 0.11.15
+Date: Tue, 14 Jul 2015 06:19:33 +0000
+Message-ID: <8811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8754#issuecomment-121130570
-X-GitHub-Login: cheecheeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8811
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Thanks for the tip. Follow up PR:  #8810
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8811
+base-commit: 7f9cc5dc6112f896179594ea6c05b8d88d1f13db
