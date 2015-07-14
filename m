@@ -1,17 +1,15 @@
-From: "sv244" <sv244@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Popcorn time changed their package format / download source
-Date: Tue, 14 Jul 2015 22:28:12 +0000
-Message-ID: <8800.c121412075@nixpkgs.nixlore.dev>
-In-Reply-To: <8800@nixpkgs.nixlore.dev>
-References: <8800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-terminal: use GIO_EXTRA_MODULES in wrapper
+Date: Tue, 14 Jul 2015 22:56:18 +0000
+Message-ID: <8817.merged.1436914578@nixpkgs.nixlore.dev>
+In-Reply-To: <8817@nixpkgs.nixlore.dev>
+References: <8817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8800#issuecomment-121412075
-X-GitHub-Login: sv244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8817
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It depends on the audio codec. Not sure really. If its our libffmpegsumo.so then it should work.
-
-What episode exactly?
+Merged into master as 55ec4d62094c9c1d8c9ca7e76697711aa75a9668.
