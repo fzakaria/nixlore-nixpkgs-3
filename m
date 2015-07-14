@@ -1,20 +1,15 @@
-From: "sorokin" <sorokin@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xfs_repair is missing from initrd
-Date: Tue, 14 Jul 2015 20:52:42 +0000
-Message-ID: <8820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] popcorntime: 0.3.7.2 -> 0.3.8-3
+Date: Tue, 14 Jul 2015 21:00:22 +0000
+Message-ID: <8819.c121385088@nixpkgs.nixlore.dev>
+In-Reply-To: <8819@nixpkgs.nixlore.dev>
+References: <8819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8820
-X-GitHub-Login: sorokin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8819#issuecomment-121385088
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've got a (possible) corrupted xfs partition mounted at /. Grub prints errors "not a correct xfs inode", but xfs_repair think the partition is ok. I'm not sure who is right.
-
-I got a problem running xfs_repair on / partition. To run a xfs_repair I have to umount /. I booted a system with boot.debug1devices option. fsck.xfs is a simple script that tell user to run xfs_repair. The problem is there is no xfs_repair on initrd!
-
-To run xfs_repair I had to mount root partition, copy xfs_repair and all its dependencies on initrd, umount root partition. It would be great if initrd contains xfs_repair out of the box. At least in cases when a computer has at least for one xfs partition.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/8820
+Update: forgot to update the ia32 sha256 of nwjs. This should be fixed now.
