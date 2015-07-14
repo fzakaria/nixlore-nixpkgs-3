@@ -1,17 +1,19 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: 0.11.13 -> 0.11.15
-Date: Tue, 14 Jul 2015 20:47:20 +0000
-Message-ID: <8811.c121379792@nixpkgs.nixlore.dev>
-In-Reply-To: <8811@nixpkgs.nixlore.dev>
-References: <8811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] popcorntime: 0.3.7.2 -> 0.3.8-3
+Date: Tue, 14 Jul 2015 20:48:34 +0000
+Message-ID: <8819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8811#issuecomment-121379792
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8819
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I got it - better now?
+This upgrades popcorntime from 0.3.7.2 to 0.3.8-0. 0.3.8 was packaged differently, which required to build the package from source. It also needed nwjs 0.12, which is also added in this PR.
 
-Thanks for the pointer!
+Many thanks to @MasseGuillaume who did the initial work for the upgrade. This should solve issue #8800.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8819
+base-commit: 255a123a0e611a74b6a98f33974c6423bca65052
