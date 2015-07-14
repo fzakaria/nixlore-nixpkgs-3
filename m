@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbfstool: init at git-2015-07-09
-Date: Tue, 14 Jul 2015 08:12:40 +0000
-Message-ID: <8723.c121161292@nixpkgs.nixlore.dev>
-In-Reply-To: <8723@nixpkgs.nixlore.dev>
-References: <8723@nixpkgs.nixlore.dev>
+Subject: Re: no asound.conf from host-etc in steam-chroot-env
+Date: Tue, 14 Jul 2015 08:16:03 +0000
+Message-ID: <8767.c121162979@nixpkgs.nixlore.dev>
+In-Reply-To: <8767@nixpkgs.nixlore.dev>
+References: <8767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8723#issuecomment-121161292
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8767#issuecomment-121162979
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ts468 given it's the only package assuming there's a "lex" binary, yes I'd say patch only this package.
+@ktosiek do you mean it's already fixed in there or that we should commit the fix in there?
