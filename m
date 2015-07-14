@@ -1,17 +1,20 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "sorokin" <sorokin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Popcorn time changed their package format / download source
-Date: Tue, 14 Jul 2015 20:50:01 +0000
-Message-ID: <8800.c121381003@nixpkgs.nixlore.dev>
-In-Reply-To: <8800@nixpkgs.nixlore.dev>
-References: <8800@nixpkgs.nixlore.dev>
+Subject: xfs_repair is missing from initrd
+Date: Tue, 14 Jul 2015 20:52:42 +0000
+Message-ID: <8820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8800#issuecomment-121381003
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8820
+X-GitHub-Login: sorokin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MasseGuillaume indeed, I was also watching an old episode (never used popcorntime for tv-shows). Newer episodes do seem to work here too.
+I've got a (possible) corrupted xfs partition mounted at /. Grub prints errors "not a correct xfs inode", but xfs_repair think the partition is ok. I'm not sure who is right.
 
-I've cleaned up the commits and did a PR: https://github.com/NixOS/nixpkgs/pull/8819
+I got a problem running xfs_repair on / partition. To run a xfs_repair I have to umount /. I booted a system with boot.debug1devices option. fsck.xfs is a simple script that tell user to run xfs_repair. The problem is there is no xfs_repair on initrd!
+
+To run xfs_repair I had to mount root partition, copy xfs_repair and all its dependencies on initrd, umount root partition. It would be great if initrd contains xfs_repair out of the box. At least in cases when a computer has at least for one xfs partition.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8820
