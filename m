@@ -1,100 +1,113 @@
 From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] node-webkit: added nwjs 0.12.3
-Date: Tue, 14 Jul 2015 20:48:35 +0000
-Message-ID: <8819.patch.bb367f29dd57@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] popcorntime: 0.3.7.2 -> 0.3.8-3
+Date: Tue, 14 Jul 2015 20:48:36 +0000
+Message-ID: <8819.patch.f425aa3a1108@nixpkgs.nixlore.dev>
 In-Reply-To: <8819@nixpkgs.nixlore.dev>
 References: <8819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8819/commits/bb367f29dd578e0dcb45859c1da9b8d9313544c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8819/commits/f425aa3a1108e5e662376f7c0ff21880a14a21e1
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/node-webkit/nw12.nix | 59 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  4 ++
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/tools/node-webkit/nw12.nix
+ .../video/popcorntime/default.nix             | 65 ++++++++-----------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 29 insertions(+), 38 deletions(-)
 
-diff --git a/pkgs/development/tools/node-webkit/nw12.nix b/pkgs/development/tools/node-webkit/nw12.nix
-new file mode 100644
-index 000000000000..0ad3ece24651
---- /dev/null
-+++ b/pkgs/development/tools/node-webkit/nw12.nix
-@@ -0,0 +1,59 @@
-+{ stdenv, fetchurl, buildEnv, makeWrapper
-+, xlibs, alsaLib, dbus, glib, gtk, atk, pango, freetype, fontconfig
-+, gdk_pixbuf, cairo, zlib, nss, nssTools, nspr, gconf, expat, udev, libcap
-+, libnotify}:
-+let
-+  bits = if stdenv.system == "x86_64-linux" then "x64"
-+         else "ia32";
+diff --git a/pkgs/applications/video/popcorntime/default.nix b/pkgs/applications/video/popcorntime/default.nix
+index 45d8c452111f..41d8b5a577db 100644
+--- a/pkgs/applications/video/popcorntime/default.nix
++++ b/pkgs/applications/video/popcorntime/default.nix
+@@ -1,48 +1,39 @@
+-{ lib, stdenv, fetchurl, runCommand, makeWrapper, node_webkit_0_9,
+-  fromCi ? true,
+-  build ? "652",
+-  version ? if fromCi then "0.3.7-2-0ac62b848" else "0.3.7.2"
+-}:
++{ lib, stdenv, fetchurl, runCommand, makeWrapper, nwjs, zip }:
+ 
+ let
+-  config = 
+-    if stdenv.system == "x86_64-linux" then 
+-      {sys = "Linux32"; 
+-       sha256 = 
+-          if fromCi then "06av40b68xy2mv2fp9qg8npqmnvkl00p2jvbm2fdfnpc9jj746iy"
+-                    else "0lm9k4fr73a9p00i3xj2ywa4wvjf9csadm0pcz8d6imwwq44sa8b";
+-      }
+-    else if stdenv.system == "i686-linux" then 
+-      {sys = "Linux64"; 
+-       sha256 = 
+-        if fromCi then "1nr2zaixdr5vqynga7jig3fw9dckcnzcbdmbr8haq4a486x2nq0f"
+-                  else "1dz1cp31qbwamm9pf8ydmzzhnb6d9z73bigdv3y74dgicz3dpr91";
+-      }
+-    else throw "Unsupported system ${stdenv.system}";
+-
+-  fetchurlConf = 
+-    let
+-      ciBase = "https://ci.popcorntime.io/job/Popcorn-Experimental/652/artifact/build/releases/Popcorn-Time";
+-      relBase = "https://get.popcorntime.io/build";
+-    in {
+-      url = 
+-        if fromCi then "${ciBase}/${lib.toLower config.sys}/Popcorn-Time-${version}-${config.sys}.tar.xz"
+-        else "${relBase}/Popcorn-Time-${version}-Linux64.tar.xz";
+-      sha256 = config.sha256;
+-    };
++  version = "0.3.8-3";
+ 
+   popcorntimePackage = stdenv.mkDerivation rec {
+-    name = 
+-      if fromCi then "popcorntime-git-2015-07-07"
+-                else "popcorntime-${version}";
+-    src = fetchurl fetchurlConf;
++    name = "popcorntime-${version}";
++    src = if stdenv.system == "x86_64-linux" then
++        fetchurl {
++          url = "http://get.popcorntime.io/build/Popcorn-Time-${version}-Linux-64.tar.xz";
++          sha256 = "0q8c6m9majgv5a6hjl1b2ndmq4xx05zbarsydhqkivhh9aymvxgm";
++        }
++      else if stdenv.system == "i686-linux" then
++        fetchurl {
++          url = "https://get.popcorntime.io/build/Popcorn-Time-${version}-Linux-32.tar.xz";
++          sha256 = "1dz1cp31qbwamm9pf8ydmzzhnb6d9z73bigdv3y74dgicz3dpr92";
++        }
++      else throw "Unsupported system ${stdenv.system}";
 +
-+  nwEnv = buildEnv {
-+    name = "nwjs-env";
-+    paths = [
-+      xlibs.libX11 xlibs.libXrender glib gtk atk pango cairo gdk_pixbuf
-+      freetype fontconfig xlibs.libXcomposite alsaLib xlibs.libXdamage
-+      xlibs.libXext xlibs.libXfixes nss nspr gconf expat dbus stdenv.cc
-+      xlibs.libXtst xlibs.libXi xlibs.libXcursor xlibs.libXrandr libcap
-+      libnotify
-+    ];
-+  };
+     sourceRoot = ".";
 +
-+in stdenv.mkDerivation rec {
-+  name = "nwjs-${version}";
-+  version = "0.12.3";
++    buildInputs = [ zip ];
 +
-+  src = fetchurl {
-+    url = "http://dl.nwjs.io/v${version}/nwjs-v${version}-linux-${bits}.tar.gz";
-+    sha256 = if bits == "x64" then
-+      "1i5ipn5x188cx54pbbmjj1bz89vvcfx5z1c7pqy2xzglkyb2xsyg" else
-+      "117gx6yjbcya64yg2vybcfyp591sid209pg8a33k9afbsmgz684c";
-+  };
++    buildPhase = ''
++      rm Popcorn-Time install
++      zip -r package.nw package.json src node_modules
++      cat ${nwjs}/bin/nw package.nw > Popcorn-Time
++      chmod 555 Popcorn-Time
++    '';
 +
-+  phases = [ "unpackPhase" "installPhase" ];
+     installPhase = ''
+       mkdir -p $out
+-      cp -r *.so *.pak $out/
+-      cat ${node_webkit_0_9}/bin/nw package.nw > $out/Popcorn-Time
+-      chmod 555 $out/Popcorn-Time
++      cp -r * $out/
+     '';
 +
-+  installPhase = ''
-+    mkdir -p $out/share/nwjs
-+    cp -R * $out/share/nwjs
-+
-+    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/share/nwjs/nw
-+    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/share/nwjs/nwjc
-+
-+    ln -s ${udev}/lib/libudev.so $out/share/nwjs/libudev.so.0
-+
-+    patchelf --set-rpath "${nwEnv}/lib:${nwEnv}/lib64:$out/share/nwjs" $out/share/nwjs/nw
-+    patchelf --set-rpath "${nwEnv}/lib:${nwEnv}/lib64:$out/share/nwjs" $out/share/nwjs/nwjc
-+
-+    mkdir -p $out/bin
-+    ln -s $out/share/nwjs/nw $out/bin
-+    ln -s $out/share/nwjs/nwjc $out/bin
-+  '';
-+
-+  buildInputs = [ makeWrapper ];
-+
-+  meta = with stdenv.lib; {
-+    description = "An app runtime based on Chromium and node.js";
-+    homepage = http://nwjs.io/;
-+    platforms = ["i686-linux" "x86_64-linux"];
-+    maintainers = [ maintainers.offline ];
-+    license = licenses.bsd3;
-+  };
-+}
++    dontPatchELF = true;
+   };
+ in
+   runCommand "popcorntime-${version}" {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bd8ac1e3640d..759e0c715811 100644
+index 759e0c715811..e72ec62402a8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5604,6 +5604,10 @@ let
+@@ -2639,7 +2639,7 @@ let
  
-   node_webkit = node_webkit_0_9;
+   polkit_gnome = callPackage ../tools/security/polkit-gnome { };
  
-+  nwjs_0_12 = callPackage ../development/tools/node-webkit/nw12.nix {
-+    gconf = pkgs.gnome.GConf;
-+  };
-+
-   node_webkit_0_11 = callPackage ../development/tools/node-webkit/nw11.nix {
-     gconf = pkgs.gnome.GConf;
-   };
+-  popcorntime = callPackage ../applications/video/popcorntime { };
++  popcorntime = callPackage ../applications/video/popcorntime { nwjs = nwjs_0_12; };
+ 
+   ponysay = callPackage ../tools/misc/ponysay { };
+ 
