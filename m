@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add error context on module arguments evaluation.
-Date: Tue, 14 Jul 2015 13:16:17 +0000
-Message-ID: <8814.c121235028@nixpkgs.nixlore.dev>
-In-Reply-To: <8814@nixpkgs.nixlore.dev>
-References: <8814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird: 31.7.0 -> 38.1.0
+Date: Tue, 14 Jul 2015 13:43:14 +0000
+Message-ID: <8776.c121241156@nixpkgs.nixlore.dev>
+In-Reply-To: <8776@nixpkgs.nixlore.dev>
+References: <8776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8814#issuecomment-121235028
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8776#issuecomment-121241156
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
+Doesn't build locally. See travis error. I'm closing this as it's too trivial.
