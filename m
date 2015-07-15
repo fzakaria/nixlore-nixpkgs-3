@@ -1,15 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Extra arguments in `configuration.nix` with default values no longer work
-Date: Mon, 13 Jul 2015 18:37:31 +0000
-Message-ID: <7272.c121017777@nixpkgs.nixlore.dev>
-In-Reply-To: <7272@nixpkgs.nixlore.dev>
-References: <7272@nixpkgs.nixlore.dev>
+Subject: Re: setBlocking on Node 0.12.2
+Date: Wed, 15 Jul 2015 16:22:11 +0000
+Message-ID: <7243.c121667284@nixpkgs.nixlore.dev>
+In-Reply-To: <7243@nixpkgs.nixlore.dev>
+References: <7243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7272#issuecomment-121017777
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7243#issuecomment-121667284
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wizeman , I think we now have a special argument again for 1modulePath`, which can be used in the same way as you used to.  Can you confirm that it works fine for you?
+Latest unstable release ( 6ad8fab785695d04a6925e8b3464ca7c71a85c3f ) has this issue.
