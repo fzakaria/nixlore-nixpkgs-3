@@ -1,26 +1,19 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "bcarrell" <bcarrell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texLiveAuctex: init at 11.88
-Date: Wed, 15 Jul 2015 16:05:41 +0000
-Message-ID: <8609.c121662790@nixpkgs.nixlore.dev>
-In-Reply-To: <8609@nixpkgs.nixlore.dev>
-References: <8609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cassandra: init at 1.2.19
+Date: Wed, 15 Jul 2015 16:07:29 +0000
+Message-ID: <8843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8609#issuecomment-121662790
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8843
+X-GitHub-Login: bcarrell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's better to reuse.
+Cassandra 1.2 is currently not available (only 2+), so I made an attempt at packaging it.  Disclaimer:  I'm entirely new at this.
 
-On 15 July 2015 18:45:24 Asko Soukka notifications@github.com wrote:
+The expression is nearly entirely cloned from the 2.0+ versions, but it appears to work fine for 1.2 as well.
 
-> Would it be also better to duplicate whole auctex expression there, or 
-> still try reuse the default auctex expression? (Passed as argument for the 
-> new expression.)
-> 
-> ---
-> 
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/8609#issuecomment-121657087
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8843
+base-commit: 2926f3aa2c18549b8ce895b4056d48598d78d0ac
