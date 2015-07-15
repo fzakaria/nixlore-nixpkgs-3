@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SmartGitHg: 6.5.7 -> 6.5.9
-Date: Wed, 15 Jul 2015 10:44:03 +0000
-Message-ID: <8832.c121572487@nixpkgs.nixlore.dev>
-In-Reply-To: <8832@nixpkgs.nixlore.dev>
-References: <8832@nixpkgs.nixlore.dev>
+Subject: Re: Popcorn time changed their package format / download source
+Date: Wed, 15 Jul 2015 11:17:41 +0000
+Message-ID: <8800.c121585251@nixpkgs.nixlore.dev>
+In-Reply-To: <8800@nixpkgs.nixlore.dev>
+References: <8800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8832#issuecomment-121572487
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8800#issuecomment-121585251
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built locally thanks.
+@sv244 ok, as long as it's not a packaging problem it's alright.
