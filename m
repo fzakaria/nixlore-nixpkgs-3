@@ -1,23 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: skype: trying to read terms of service doesn't work out of the box
-Date: Wed, 15 Jul 2015 17:07:42 +0000
-Message-ID: <8846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qgis: 2.8.2 -> 2.10.0
+Date: Wed, 15 Jul 2015 17:10:29 +0000
+Message-ID: <8837.c121682058@nixpkgs.nixlore.dev>
+In-Reply-To: <8837@nixpkgs.nixlore.dev>
+References: <8837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8846
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8837#issuecomment-121682058
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-/run/current-system/sw/bin/xdg-open: line 672: e/nix/store/yg3d4qnyvb74b4hmw4484cicwk0r74yn-gnugrep-2.21/bin/grep: No such file or directory
-xdg-open: file 'http://ui.skype.com/ui/2/4.3.0.37/en/go/tou' does not exist
-/run/current-system/sw/bin/xdg-open: line 672: e/nix/store/yg3d4qnyvb74b4hmw4484cicwk0r74yn-gnugrep-2.21/bin/grep: No such file or directory
-xdg-open: file 'http://ui.skype.com/ui/2/4.3.0.37/en/go/privacy' does not exist
-```
-
-Not really sure how to handle this.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/8846
+Is version 2.10 released already? or is this a release candidate?
