@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compcert: 2.4 -> 2.5
-Date: Wed, 15 Jul 2015 17:16:39 +0000
-Message-ID: <8491.c121683752@nixpkgs.nixlore.dev>
-In-Reply-To: <8491@nixpkgs.nixlore.dev>
-References: <8491@nixpkgs.nixlore.dev>
+Subject: Re: Too slow downloads from cache
+Date: Wed, 15 Jul 2015 19:56:20 +0000
+Message-ID: <8502.c121727271@nixpkgs.nixlore.dev>
+In-Reply-To: <8502@nixpkgs.nixlore.dev>
+References: <8502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8491#issuecomment-121683752
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8502#issuecomment-121727271
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit renamed.
-
-Also, rather than an option, I’ve put the Coq library in a separate output.
+@viric I just noticed that what you pasted as the 'fast case' connects to 54.230.63.229, which belongs to the pool of 'sometimes gets stuck' in your previous comment. I just found out when trying this workaround at home, and indeed it gets stuck ;)
