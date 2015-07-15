@@ -1,24 +1,15 @@
-From: "gridaphobe" <gridaphobe@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnupg: fix build on darwin
-Date: Wed, 15 Jul 2015 23:54:18 +0000
-Message-ID: <8732.c121778332@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jul 2015 23:57:25 +0000
+Message-ID: <8732.c121779059@nixpkgs.nixlore.dev>
 In-Reply-To: <8732@nixpkgs.nixlore.dev>
 References: <8732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8732#issuecomment-121778332
-X-GitHub-Login: gridaphobe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8732#issuecomment-121779059
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The re-ordering of the `buildInputs` will cause a mass-rebuild of anything that depends on `gnupg`. It would be better to do
-
-```
-   buildInputs
-     = [ readline zlib libgpgerror libgcrypt libassuan libksba pth openldap bzip2 ]
-    ++ stdenv.lib.optional (!stdenv.isDarwin) libusb 
-    ++ [ curl libiconv ];
-```
-
-even though it's ugly..
+Ehh, it's only a handful of packages 10-20 that are mailreaders and the likes so it's not a big deal.
