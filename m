@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine: unstable 1.7.43 -> 1.7.45
-Date: Wed, 15 Jul 2015 13:36:02 +0000
-Message-ID: <8407.c121619381@nixpkgs.nixlore.dev>
-In-Reply-To: <8407@nixpkgs.nixlore.dev>
-References: <8407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] grsecurity: configure via sysctl
+Date: Wed, 15 Jul 2015 13:58:46 +0000
+Message-ID: <8080.c121624222@nixpkgs.nixlore.dev>
+In-Reply-To: <8080@nixpkgs.nixlore.dev>
+References: <8080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8407#issuecomment-121619381
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8080#issuecomment-121624222
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I've compiled it successfully some time ago but had a very hectic schedule then and forgot to test and merge, sorry.
+Note that the build failure is due to an unrelated problem, which I have fixed in my hardened branch https://github.com/joachifm/nixpkgs/commit/50d60dfc6d2419a4269acd26d6140c89cb5d62c8
