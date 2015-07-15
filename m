@@ -1,15 +1,15 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add support for meta.licenses
-Date: Sun, 28 Jun 2015 10:43:31 +0000
-Message-ID: <7528.closed.1435488211@nixpkgs.nixlore.dev>
-In-Reply-To: <7528@nixpkgs.nixlore.dev>
-References: <7528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pcp: new package
+Date: Wed, 15 Jul 2015 13:27:37 +0000
+Message-ID: <7492.c121616799@nixpkgs.nixlore.dev>
+In-Reply-To: <7492@nixpkgs.nixlore.dev>
+References: <7492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7528
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7492#issuecomment-121616799
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Any progress?
