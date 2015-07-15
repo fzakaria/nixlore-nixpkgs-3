@@ -1,40 +1,26 @@
-From: "lostdj" <lostdj@gmail.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SmartGitHg: 6.5.7 -> 6.5.9
-Date: Wed, 15 Jul 2015 10:18:43 +0000
-Message-ID: <8832.patch.a643e25286ee@nixpkgs.nixlore.dev>
-In-Reply-To: <8832@nixpkgs.nixlore.dev>
-References: <8832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xen: fixes (authored by michalpalka)
+Date: Wed, 15 Jul 2015 10:27:05 +0000
+Message-ID: <8833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8832/commits/a643e25286ee390cf2ccec91710283405c60255c
-X-GitHub-Login: lostdj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8833
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/smartgithg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Xen required a few changes in order to be usable:
+- Include xenfs module in initrd as loading it in the activation
+  script was failing.
+- Include /etc/default/xendomains, which is needed by
+  xen-domains service.
+- Create /var/log/xen and /var/lib/xen directories in
+  the xen-store service, which are needed by the xl command.
+  The directories could be created by any other script as long as
+  they are guaranteed to exist before xl is called.
+- Fix a reference to /bin/ls in the xendomains script.
 
-diff --git a/pkgs/applications/version-management/smartgithg/default.nix b/pkgs/applications/version-management/smartgithg/default.nix
-index f2a2fadae8c7..ccea8ffb3f27 100644
---- a/pkgs/applications/version-management/smartgithg/default.nix
-+++ b/pkgs/applications/version-management/smartgithg/default.nix
-@@ -7,7 +7,7 @@
- }:
- 
- let
--  the_version = "6_5_7";
-+  the_version = "6_5_9";
- 
- in
- 
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   src = fetchurl {
-     url = "http://www.syntevo.com/downloads/smartgit/" +
-           "smartgit-generic-${the_version}.tar.gz";
--    sha256 = "0db4dxp0dl173z9r8n25zdl1il240p751d2f77cw0nmyibik7q4l";
-+    sha256 = "09bvx1jgaqfxg8qv9f306bgh3k057shsi2xllxv1vw3xf0pvkbwa";
-   };
- 
-   buildInputs = [
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8833
+base-commit: 369febb9569bdd3ddb76d8de2db6e27441d13e9f
