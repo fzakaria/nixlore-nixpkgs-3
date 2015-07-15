@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texLiveAuctex: init at 11.88
-Date: Wed, 15 Jul 2015 13:33:43 +0000
-Message-ID: <8609.c121618439@nixpkgs.nixlore.dev>
-In-Reply-To: <8609@nixpkgs.nixlore.dev>
-References: <8609@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox headless mode
+Date: Wed, 15 Jul 2015 13:35:07 +0000
+Message-ID: <8834.c121619026@nixpkgs.nixlore.dev>
+In-Reply-To: <8834@nixpkgs.nixlore.dev>
+References: <8834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8609#issuecomment-121618439
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8834#issuecomment-121619026
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think, it's better to make it's own `default.nix`..
+:+1:
