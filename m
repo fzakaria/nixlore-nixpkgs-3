@@ -1,26 +1,21 @@
-From: "chaoflow" <chaoflow@users.noreply.github.com>
+From: "johbo" <johbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: Emacs now can access all NixOS info files
-Date: Wed, 15 Jul 2015 08:31:50 +0000
-Message-ID: <8519.c121528391@nixpkgs.nixlore.dev>
-In-Reply-To: <8519@nixpkgs.nixlore.dev>
-References: <8519@nixpkgs.nixlore.dev>
+Subject: Re: Nix-prefetch-hg command does not work on darwin
+Date: Wed, 15 Jul 2015 09:19:39 +0000
+Message-ID: <8174.c121544373@nixpkgs.nixlore.dev>
+In-Reply-To: <8174@nixpkgs.nixlore.dev>
+References: <8174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8519#issuecomment-121528391
-X-GitHub-Login: chaoflow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8174#issuecomment-121544373
+X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, Jul 15 2015, Damien Cassou wrote:
+Just ran into the same issue. Giving this a quick try. Found this in the wrapping script:
 
-> I think I will merge that in the next few days if I don't get any
-> other comment. It's working for me for week.s
+```
+export HOME=:
+```
 
-Thx for the patch! How long does it take to build the info dir?
-Could/Should we cache it?
-
-## 
-
-Florian Friesdorf flo@chaoflow.net
-GPG FPR: 7A13 5EEE 1421 9FC2 108D  BAAF 38F8 99A3 0C45 F083
+This might make it difficult to use a setting from my ~/.hgrc, not sure yet though.
