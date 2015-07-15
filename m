@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make libusb a dependency of GnuPG only on Linux.
-Date: Wed, 15 Jul 2015 08:13:13 +0000
-Message-ID: <8827.c121525116@nixpkgs.nixlore.dev>
-In-Reply-To: <8827@nixpkgs.nixlore.dev>
-References: <8827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diffpdf: fix icon
+Date: Wed, 15 Jul 2015 08:21:49 +0000
+Message-ID: <8828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8827#issuecomment-121525116
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8828
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mikesperber sorry? It seems libusb requires nothing in particular except pkgconfig.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8828
+base-commit: dce5ee811f5f8ec941c758c25e8d8a3a87c4cda0
