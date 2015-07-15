@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make libusb a dependency of GnuPG only on Linux.
-Date: Wed, 15 Jul 2015 08:29:14 +0000
-Message-ID: <8827.c121527892@nixpkgs.nixlore.dev>
-In-Reply-To: <8827@nixpkgs.nixlore.dev>
-References: <8827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpmmanager: init at 0.8.1
+Date: Wed, 15 Jul 2015 08:29:24 +0000
+Message-ID: <8829.merged.1436948964@nixpkgs.nixlore.dev>
+In-Reply-To: <8829@nixpkgs.nixlore.dev>
+References: <8829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8827#issuecomment-121527892
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8829
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh my bad, that was my change of adding the prefixup phase. Will fix this and also revert the other PR you sent for another package I don't remember.
+Merged into master as 723eaf845d75e7015488be7327ea77fa42dc0a94.
