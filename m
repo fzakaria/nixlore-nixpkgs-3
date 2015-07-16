@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "bosu" <bosu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] updating bitcoin to 0.11.0
-Date: Thu, 16 Jul 2015 12:06:08 +0000
-Message-ID: <8794.merged.1437048368@nixpkgs.nixlore.dev>
-In-Reply-To: <8794@nixpkgs.nixlore.dev>
-References: <8794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cpptest: init at 1.1.2
+Date: Thu, 16 Jul 2015 14:45:51 +0000
+Message-ID: <8855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8794
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8855
+X-GitHub-Login: bosu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 166aed12288a6be74ba89db9b539d10d2388cc1d.
+CppTest is a portable and powerful, yet simple, unit testing framework for handling automated tests in C++
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8855
+base-commit: 068db75d6833a4224d77e3248ce1f29c52d63499
