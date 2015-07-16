@@ -1,15 +1,15 @@
-From: "cheecheeo" <cheecheeo@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fzf
-Date: Thu, 16 Jul 2015 03:00:13 +0000
-Message-ID: <8731.c121810790@nixpkgs.nixlore.dev>
-In-Reply-To: <8731@nixpkgs.nixlore.dev>
-References: <8731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gmp: fix build on darwin
+Date: Thu, 16 Jul 2015 04:12:11 +0000
+Message-ID: <8851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8731#issuecomment-121810790
-X-GitHub-Login: cheecheeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8851
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@junegunn Done. Thanks for the comment.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8851
+base-commit: ec5f94fbcc882895c538eefe304f995b5079135f
