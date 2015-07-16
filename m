@@ -1,15 +1,19 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexget: 1.2.278 -> 1.2.337
-Date: Thu, 16 Jul 2015 20:56:16 +0000
-Message-ID: <8807.merged.1437080176@nixpkgs.nixlore.dev>
-In-Reply-To: <8807@nixpkgs.nixlore.dev>
-References: <8807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] socat2pre: 2.0.0-b7 -> 2.0.0-b8
+Date: Thu, 16 Jul 2015 21:30:41 +0000
+Message-ID: <8865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8807
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8865
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2ba10d15f1b78b04efde1c0cf177c1cf9ae86c5.
+Includes fix for [CVE-2015-1379](http://www.dest-unreach.org/socat/contrib/socat-secadv6.txt).
+
+cc @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8865
+base-commit: f2ba10d15f1b78b04efde1c0cf177c1cf9ae86c5
