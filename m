@@ -1,15 +1,15 @@
-From: "cpages" <cpages@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Too slow downloads from cache
-Date: Wed, 15 Jul 2015 19:56:20 +0000
-Message-ID: <8502.c121727271@nixpkgs.nixlore.dev>
-In-Reply-To: <8502@nixpkgs.nixlore.dev>
-References: <8502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] NixOS Modules: Aurora Scheduler and Thermos Executor
+Date: Thu, 16 Jul 2015 16:25:46 +0000
+Message-ID: <8132.c122010603@nixpkgs.nixlore.dev>
+In-Reply-To: <8132@nixpkgs.nixlore.dev>
+References: <8132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8502#issuecomment-121727271
-X-GitHub-Login: cpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8132#issuecomment-122010603
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@viric I just noticed that what you pasted as the 'fast case' connects to 54.230.63.229, which belongs to the pool of 'sometimes gets stuck' in your previous comment. I just found out when trying this workaround at home, and indeed it gets stuck ;)
+Waiting for https://github.com/NixOS/nixpkgs/commit/415407bd9328f9685d5abe5f0ff841af42dec017 to be available in `nixos-unstable` as I can't build the Aurora pakage right now due to https://github.com/NixOS/nixpkgs/issues/8431.
