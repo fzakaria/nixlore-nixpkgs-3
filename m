@@ -1,24 +1,19 @@
 From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `fetchgit` with `leaveDotGit = true` is still not completely deterministic
-Date: Fri, 17 Jul 2015 19:47:48 +0000
-Message-ID: <8567.c122391991@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jul 2015 19:58:14 +0000
+Message-ID: <8567.c122395541@nixpkgs.nixlore.dev>
 In-Reply-To: <8567@nixpkgs.nixlore.dev>
 References: <8567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8567#issuecomment-122391991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8567#issuecomment-122395541
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is causing such non-determinism?  Is that we might be downloading separated commit, then later, as the repository is optimized, we might download packed files?
+Also the solution above was suggested by @bjornfor before.
 
-I think this is doable if we do not clone all the branches/tag, but only the one that we care about, and run
+> Regarding point 1, it seems that the previous fetchgit did a shallow clone of the src/rust-installer submodule, because git log only shows one commit (the last one). However, now it seems to be doing a non-shallow clone of that submodule, because I can see the commit history (but only up to the same commit as in the previous fetchgit).
 
-```
-git repack -dnA
-git gc --prune=now
-```
-
-Otherwise, we would have to white-list the tags / branches that we are interested in.
+Yes, this is an optimization I made a while ago, because otherwise we were pulling full repositories all the time, which is extremely inefficient.  I think we can get rid of this limitation when we are downloading a copy of the history, by creating a branch, and making a local non-shared --depth=1 clone of the submodule and replacing the .git, by the one of the cloned version.
