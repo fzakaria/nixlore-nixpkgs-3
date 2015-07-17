@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dwb segfaults
-Date: Fri, 17 Jul 2015 14:08:17 +0000
-Message-ID: <7952.c122285180@nixpkgs.nixlore.dev>
-In-Reply-To: <7952@nixpkgs.nixlore.dev>
-References: <7952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] riak-2.1.1: new package
+Date: Fri, 17 Jul 2015 17:20:58 +0000
+Message-ID: <7827.c122347154@nixpkgs.nixlore.dev>
+In-Reply-To: <7827@nixpkgs.nixlore.dev>
+References: <7827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7952#issuecomment-122285180
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7827#issuecomment-122347154
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any progress here? I would suggest we remove dwb from the packages, but that might piss off some users... not sure here.
+Nope. I hope to get back to it soonish, though.
