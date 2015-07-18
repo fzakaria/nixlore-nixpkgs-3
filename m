@@ -1,31 +1,32 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/75] Use stdenv.shell instead of /bin/sh
-Date: Sat, 18 Jul 2015 16:54:32 +0000
-Message-ID: <8881.patch.eda9e5d2d555@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/75] Use stdenv.shell instead of /bin/sh
+Date: Sat, 18 Jul 2015 16:54:33 +0000
+Message-ID: <8881.patch.4635a3e225ac@nixpkgs.nixlore.dev>
 In-Reply-To: <8881@nixpkgs.nixlore.dev>
 References: <8881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8881/commits/eda9e5d2d555ebfe84d6c3feb0a8c4f86c59af2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8881/commits/4635a3e225ac58262df260ee8cd8877cb0b9b1e7
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/freestyle/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/misc/my-env/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/misc/freestyle/default.nix b/pkgs/misc/freestyle/default.nix
-index bb3520e300ab..79ae79daa66b 100644
---- a/pkgs/misc/freestyle/default.nix
-+++ b/pkgs/misc/freestyle/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation {
-     cp build/Freestyle $hide
-     cp -r build/linux-g++/debug/lib/python $hide/pylib
-     cat > $out/bin/Freestyle << EOF
--      #!/bin/sh
-+      #! ${stdenv.shell}
-       echo use export PYTHONPATH to add your py files to the search path
-       echo the style modules can be loded from directory $moddir
-       echo starting Freestyle know - have fun
+diff --git a/pkgs/misc/my-env/default.nix b/pkgs/misc/my-env/default.nix
+index ce7813b237cb..77b2d65c4f35 100644
+--- a/pkgs/misc/my-env/default.nix
++++ b/pkgs/misc/my-env/default.nix
+@@ -148,7 +148,8 @@ mkDerivation {
+ 
+     mkdir -p $out/bin
+     sed -e 's,@shell@,${shell},' -e s,@myenvpath@,$out/dev-envs/${name}, \
+-      -e 's,@name@,${name},' ${./loadenv.sh} > $out/bin/load-env-${name}
++      -e 's,@name@,${name},' -e 's,^\#\!/bin/sh,\#\!${stdenv.shell},' \
++      ${./loadenv.sh} > $out/bin/load-env-${name}
+     chmod +x $out/bin/load-env-${name}
+   '';
+ }
