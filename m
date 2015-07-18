@@ -1,45 +1,93 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/75] Use stdenv.shell instead of /bin/sh
-Date: Sat, 18 Jul 2015 16:55:23 +0000
-Message-ID: <8881.patch.bf14b811177b@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/75] Use stdenv.shell instead of /bin/sh
+Date: Sat, 18 Jul 2015 16:55:24 +0000
+Message-ID: <8881.patch.0d751ad0f182@nixpkgs.nixlore.dev>
 In-Reply-To: <8881@nixpkgs.nixlore.dev>
 References: <8881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8881/commits/bf14b811177bae0e5e44c0b2b80a4ca7abfd9b39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8881/commits/0d751ad0f1824416c96b15131376077289a03d9f
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/kdewrapper/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/build-support/release/ant-build.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/build-support/kdewrapper/default.nix b/pkgs/build-support/kdewrapper/default.nix
-index 64dfd7d0ca6b..f073968ab80c 100644
---- a/pkgs/build-support/kdewrapper/default.nix
-+++ b/pkgs/build-support/kdewrapper/default.nix
-@@ -3,7 +3,7 @@
- /* Supply a KDE program, and it will have the necessary KDE vars to
-   get icons, mime types, etc. working.
-   For example:
+diff --git a/pkgs/build-support/release/ant-build.nix b/pkgs/build-support/release/ant-build.nix
+index 06875f6b7654..1ff8b33dde67 100644
+--- a/pkgs/build-support/release/ant-build.nix
++++ b/pkgs/build-support/release/ant-build.nix
+@@ -28,7 +28,7 @@ stdenv.mkDerivation (
+     postPhases =
+       ["generateWrappersPhase" "finalPhase"];
+ 
+-    prePhases = 
++    prePhases =
+       ["antSetupPhase"];
+ 
+     antSetupPhase = with stdenv.lib; ''
+@@ -42,7 +42,7 @@ stdenv.mkDerivation (
+ 
+     installPhase = ''
+       mkdir -p $out/share/java
+-      ${ if jars == [] then '' 
++      ${ if jars == [] then ''
+            find . -name "*.jar" | xargs -I{} cp -v {} $out/share/java
+          '' else stdenv.lib.concatMapStrings (j: ''
+            cp -v ${j} $out/share/java
+@@ -55,17 +55,17 @@ stdenv.mkDerivation (
+       done
+     '';
+ 
+-    generateWrappersPhase = 
+-      let 
++    generateWrappersPhase =
++      let
+         cp = w: "-cp '${lib.optionalString (w ? classPath) w.classPath}${lib.optionalString (w ? mainClass) ":$out/share/java/*"}'";
+       in
+-      '' 
++      ''
+       header "Generating jar wrappers"
+     '' + (stdenv.lib.concatMapStrings (w: ''
+ 
+       mkdir -p $out/bin
+       cat >> $out/bin/${w.name} <<EOF
+-      #! /bin/sh
++      #! ${stdenv.shell}
+       export JAVA_HOME=$jre
+       $jre/bin/java ${cp w} ${if w ? mainClass then w.mainClass else "-jar ${w.jar}"} \$@
+       EOF
+@@ -81,7 +81,7 @@ stdenv.mkDerivation (
+       closeNest
+     '' else stdenv.lib.concatMapStrings (t: ''
+       header "Building '${t}' target"
+-      ant ${antFlags} ${t} 
++      ant ${antFlags} ${t}
+       closeNest
+     '') antTargets;
+ 
+@@ -95,11 +95,11 @@ stdenv.mkDerivation (
+       '';
+   }
+ 
+-  // removeAttrs args ["antProperties" "buildInputs" "pkgs" "jarWrappers"] // 
++  // removeAttrs args ["antProperties" "buildInputs" "pkgs" "jarWrappers"] //
+ 
+   {
+     name = name + (if src ? version then "-" + src.version else "");
 -  
 +
-   packageOverrides = pkgs : {
-     kdenliveWrapped = kde4.wrapper kde4.kdenlive;
-   };
-@@ -28,10 +28,10 @@ stdenv.mkDerivation {
-       KDEDIRS=$a''${KDEDIRS:+:}$KDEDIRS
-       QT_PLUGIN_PATH=$a/lib/qt4/plugins:$a/lib/kde4/plugins''${QT_PLUGIN_PATH:+:}$QT_PLUGIN_PATH
-     done
--    for a in ${program}/bin/*; do 
--      PROG=$out/bin/`basename $a` 
-+    for a in ${program}/bin/*; do
-+      PROG=$out/bin/`basename $a`
-     cat > $PROG << END
--    #!/bin/sh
-+    #! ${stdenv.shell}
-     export KDEDIRS=$KDEDIRS\''${KDEDIRS:+:}\$KDEDIRS
-     export QT_PLUGIN_PATH=$QT_PLUGIN_PATH\''${QT_PLUGIN_PATH:+:}\$QT_PLUGIN_PATH
-     exec $a "\$@"
+     buildInputs = [ant jre zip unzip] ++ stdenv.lib.optional (args ? buildInputs) args.buildInputs ;
+ 
+     postHook = ''
+@@ -109,6 +109,6 @@ stdenv.mkDerivation (
+ 
+       origSrc=$src
+       src=$(findTarball $src)
+-    ''; 
++    '';
+   }
+ )
