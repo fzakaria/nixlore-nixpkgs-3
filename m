@@ -1,45 +1,31 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/75] Use stdenv.shell instead of /bin/sh
-Date: Sat, 18 Jul 2015 16:54:58 +0000
-Message-ID: <8881.patch.2ca0e67360ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/75] Use stdenv.shell instead of /bin/sh
+Date: Sat, 18 Jul 2015 16:54:59 +0000
+Message-ID: <8881.patch.e8613041db29@nixpkgs.nixlore.dev>
 In-Reply-To: <8881@nixpkgs.nixlore.dev>
 References: <8881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8881/commits/2ca0e67360ad078e7d06da646acc6c88c6a8b99e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8881/commits/e8613041db296fd8d2232d49a315fee5bd2fda0b
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/xmpp/pyMAILt/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/x11/xorg/unichrome/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/xmpp/pyMAILt/default.nix b/pkgs/servers/xmpp/pyMAILt/default.nix
-index 9e3877735d6f..c5cd5b3935c1 100644
---- a/pkgs/servers/xmpp/pyMAILt/default.nix
-+++ b/pkgs/servers/xmpp/pyMAILt/default.nix
-@@ -1,5 +1,5 @@
--a :  
--let 
-+a :
-+let
-   fetchurl = a.fetchurl;
- 
-   buildInputs = with a; [
-@@ -27,12 +27,12 @@ rec {
-     sed -e '/configFiles/aconfigFiles += [os.getenv("HOME")+"/.python-mail-transport.xml"]' -i config.py
-     sed -e '/configFiles/iimport os' -i config.py
-     cp * $out/share/$name
--    echo "#! /bin/sh" > $out/bin/pyMAILt
-+    echo "#! ${a.stdenv.shell}" > $out/bin/pyMAILt
-     echo "cd $out/share/${name}" >> $out/bin/pyMAILt
-     echo "./mail.py \"$@\"" >> $out/bin/pyMAILt
-     chmod a+rx  $out/bin/pyMAILt $out/share/${name}/mail.py
-   '') ["minInit" "addInputs" "doUnpack" "defEnsureDir"];
--      
-+
-   name = "pyMAILt-20090101";
-   meta = {
-     description = "Email transport module for XMPP";
+diff --git a/pkgs/servers/x11/xorg/unichrome/default.nix b/pkgs/servers/x11/xorg/unichrome/default.nix
+index b9cedfc4679f..5c5dc31a19d3 100644
+--- a/pkgs/servers/x11/xorg/unichrome/default.nix
++++ b/pkgs/servers/x11/xorg/unichrome/default.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation {
+     glproto mesa automake autoconf libtool libXext utilmacros pixman ];
+   preConfigure = "chmod +x autogen.sh";
+   prePatch = ''
+-    sed s,/bin/bash,/bin/sh, -i git_version.sh
++    sed s,/bin/bash,${stdenv.shell}, -i git_version.sh
+   '';
+   patches = [ ./configure.patch ];
+   configureScript = "./autogen.sh";
