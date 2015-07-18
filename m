@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cargo: problem with CA certificates
-Date: Sat, 18 Jul 2015 09:37:44 +0000
-Message-ID: <8872.c122522237@nixpkgs.nixlore.dev>
-In-Reply-To: <8872@nixpkgs.nixlore.dev>
-References: <8872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nano: 2.4.1 -> 2.4.2
+Date: Sat, 18 Jul 2015 09:47:27 +0000
+Message-ID: <8873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8872#issuecomment-122522237
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8873
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Find how it searches for certificates. Curl with our CA accepts the URL.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8873
+base-commit: 0a00e06f91880d54f7e2711db3ad26644917e795
