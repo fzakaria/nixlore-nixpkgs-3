@@ -1,8 +1,8 @@
 From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Mysteriously inconsistent SSL Cert behavior with different nixpkgs versions / apps for a particular site
-Date: Sat, 18 Jul 2015 14:31:41 +0000
-Message-ID: <8867.closed.1437229901@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jul 2015 14:31:43 +0000
+Message-ID: <8867.reopened.1437229903@nixpkgs.nixlore.dev>
 In-Reply-To: <8867@nixpkgs.nixlore.dev>
 References: <8867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
