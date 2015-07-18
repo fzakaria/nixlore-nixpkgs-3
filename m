@@ -1,49 +1,45 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/75] Use stdenv.shell instead of /bin/sh
-Date: Sat, 18 Jul 2015 16:54:57 +0000
-Message-ID: <8881.patch.e02f7ba6f69b@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/75] Use stdenv.shell instead of /bin/sh
+Date: Sat, 18 Jul 2015 16:54:58 +0000
+Message-ID: <8881.patch.2ca0e67360ad@nixpkgs.nixlore.dev>
 In-Reply-To: <8881@nixpkgs.nixlore.dev>
 References: <8881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8881/commits/e02f7ba6f69b9e5773865be4ffcfcbd657aa9828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8881/commits/2ca0e67360ad078e7d06da646acc6c88c6a8b99e
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/xmpp/pyIRCt/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/servers/xmpp/pyMAILt/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/xmpp/pyIRCt/default.nix b/pkgs/servers/xmpp/pyIRCt/default.nix
-index 422ddd8c73d9..131e9f508d8f 100644
---- a/pkgs/servers/xmpp/pyIRCt/default.nix
-+++ b/pkgs/servers/xmpp/pyIRCt/default.nix
-@@ -1,8 +1,8 @@
+diff --git a/pkgs/servers/xmpp/pyMAILt/default.nix b/pkgs/servers/xmpp/pyMAILt/default.nix
+index 9e3877735d6f..c5cd5b3935c1 100644
+--- a/pkgs/servers/xmpp/pyMAILt/default.nix
++++ b/pkgs/servers/xmpp/pyMAILt/default.nix
+@@ -1,5 +1,5 @@
 -a :  
 -let 
 +a :
 +let
    fetchurl = a.fetchurl;
  
--  version = a.lib.attrByPath ["version"] "0.4" a; 
-+  version = a.lib.attrByPath ["version"] "0.4" a;
    buildInputs = with a; [
-     xmpppy pythonIRClib python makeWrapper
-   ];
-@@ -25,12 +25,12 @@ rec {
-     sed -e '/configFiles/aconfigFiles += [os.getenv("HOME")+"/.python-irc-transport.xml"]' -i config.py
+@@ -27,12 +27,12 @@ rec {
+     sed -e '/configFiles/aconfigFiles += [os.getenv("HOME")+"/.python-mail-transport.xml"]' -i config.py
      sed -e '/configFiles/iimport os' -i config.py
      cp * $out/share/$name
--    echo "#! /bin/sh" > $out/bin/pyIRCt
-+    echo "#! ${a.stdenv.shell}" > $out/bin/pyIRCt
-     echo "cd $out/share/${name}" >> $out/bin/pyIRCt
-     echo "./irc.py \"$@\"" >> $out/bin/pyIRCt
-     chmod a+rx  $out/bin/pyIRCt $out/share/${name}/irc.py
+-    echo "#! /bin/sh" > $out/bin/pyMAILt
++    echo "#! ${a.stdenv.shell}" > $out/bin/pyMAILt
+     echo "cd $out/share/${name}" >> $out/bin/pyMAILt
+     echo "./mail.py \"$@\"" >> $out/bin/pyMAILt
+     chmod a+rx  $out/bin/pyMAILt $out/share/${name}/mail.py
    '') ["minInit" "addInputs" "doUnpack" "defEnsureDir"];
 -      
 +
-   name = "pyIRCt-" + version;
+   name = "pyMAILt-20090101";
    meta = {
-     description = "IRC transport module for XMPP";
+     description = "Email transport module for XMPP";
