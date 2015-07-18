@@ -1,47 +1,53 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/75] Use stdenv.shell instead of /bin/sh
-Date: Sat, 18 Jul 2015 16:54:49 +0000
-Message-ID: <8881.patch.4ed897d692a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/75] Use stdenv.shell instead of /bin/sh
+Date: Sat, 18 Jul 2015 16:54:50 +0000
+Message-ID: <8881.patch.dbc047040dc3@nixpkgs.nixlore.dev>
 In-Reply-To: <8881@nixpkgs.nixlore.dev>
 References: <8881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8881/commits/4ed897d692a44036934caab1d0a16142ad62a728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8881/commits/dbc047040dc332954a71c1e354086420f9cdb6cc
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/tools/selenium/remote-control/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/lisp-modules/define-package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/selenium/remote-control/default.nix b/pkgs/development/tools/selenium/remote-control/default.nix
-index fbe11ed2bc04..06315006aab3 100644
---- a/pkgs/development/tools/selenium/remote-control/default.nix
-+++ b/pkgs/development/tools/selenium/remote-control/default.nix
-@@ -20,10 +20,10 @@ in stdenv.mkDerivation {
-       mv * $out/lib
-       bin="$out/bin/selenium-remote-control"
-       cat >> "$bin" << EOF
--      #!/bin/sh
-+      #! ${stdenv.shell}
-       exec ${jre}/bin/java -jar $out/lib/selenium-server-${version}/selenium-server.jar "\$@"
-       EOF
--      chmod +x "$bin" 
-+      chmod +x "$bin"
-     '';
-     */
+diff --git a/pkgs/development/lisp-modules/define-package.nix b/pkgs/development/lisp-modules/define-package.nix
+index 8623032ed375..d59005a26570 100644
+--- a/pkgs/development/lisp-modules/define-package.nix
++++ b/pkgs/development/lisp-modules/define-package.nix
+@@ -1,6 +1,6 @@
+-args @ {stdenv, clwrapper, baseName, version ? "latest", src, description, deps, 
++args @ {stdenv, clwrapper, baseName, version ? "latest", src, description, deps,
+   buildInputs ? [], meta ? {}, overrides?(x: {}), propagatedBuildInputs ? []}:
+-let 
++let
+   deployConfigScript = ''
+     config_script="$out"/lib/common-lisp-settings/${args.baseName}-shell-config.sh
+     mkdir -p "$(dirname "$config_script")"
+@@ -19,10 +19,10 @@ let
+     mkdir -p "$(dirname "$launch_script")"
+     touch "$launch_script"
+     chmod a+x "$launch_script"
+-    echo "#! /bin/sh" >> "$launch_script"
++    echo "#! ${stdenv.shell}" >> "$launch_script"
+     echo "source '$config_script'" >> "$launch_script"
+     echo "export LD_LIBRARY_PATH=\"\$NIX_LISP_LD_LIBRARY_PATH\''${NIX_LISP_LD_LIBRARY_PATH:+:}\$LD_LIBRARY_PATH\"" >> "$launch_script"
+-    echo '"${clwrapper}/bin/common-lisp.sh" "$@"' >> "$launch_script" 
++    echo '"${clwrapper}/bin/common-lisp.sh" "$@"' >> "$launch_script"
+   '';
+ basePackage = {
+   name = "lisp-${baseName}-${version}";
+@@ -42,7 +42,7 @@ basePackage = {
  
-@@ -41,9 +41,9 @@ in stdenv.mkDerivation {
-       cp $src $out/lib/
-       bin="$out/bin/selenium-remote-control"
-       cat >> "$bin" << EOF
--      #!/bin/sh
-+      #! ${stdenv.shell}
-       exec ${jre}/bin/java -jar "$out/lib/$(basename $src)" "\$@"
-       EOF
--      chmod +x "$bin" 
-+      chmod +x "$bin"
-     '';
- }
+     eval "$postInstall"
+   '';
+-  propagatedBuildInputs = (args.deps or []) ++ [clwrapper clwrapper.lisp] 
++  propagatedBuildInputs = (args.deps or []) ++ [clwrapper clwrapper.lisp]
+     ++ (args.propagatedBuildInputs or []);
+   buildInputs = buildInputs;
+   dontStrip=true;
