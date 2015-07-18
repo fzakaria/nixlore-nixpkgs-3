@@ -1,66 +1,40 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/75] Use stdenv.shell instead of /bin/sh
-Date: Sat, 18 Jul 2015 16:54:55 +0000
-Message-ID: <8881.patch.af596e241ec3@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/75] Use stdenv.shell instead of /bin/sh
+Date: Sat, 18 Jul 2015 16:54:56 +0000
+Message-ID: <8881.patch.5bf9cfe82fb0@nixpkgs.nixlore.dev>
 In-Reply-To: <8881@nixpkgs.nixlore.dev>
 References: <8881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8881/commits/af596e241ec3e4b14217b5eeb478e2a68cd7f66b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8881/commits/5bf9cfe82fb02c8d1e6029b0c09d1b1d464e781b
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/dart/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/development/interpreters/ruby/patches.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/dart/default.nix b/pkgs/development/interpreters/dart/default.nix
-index dd0d0e94482c..d1465a3afaf0 100644
---- a/pkgs/development/interpreters/dart/default.nix
-+++ b/pkgs/development/interpreters/dart/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, fetchurl }:
-- 
-+
- assert stdenv.system == "x86_64-linux" || stdenv.system == "i686-linux";
+diff --git a/pkgs/development/interpreters/ruby/patches.nix b/pkgs/development/interpreters/ruby/patches.nix
+index 0cc477c991ef..0a9783fda4fc 100644
+--- a/pkgs/development/interpreters/ruby/patches.nix
++++ b/pkgs/development/interpreters/ruby/patches.nix
+@@ -5,7 +5,7 @@
+ let
  
- stdenv.mkDerivation {
-   name = "dart-0.4";
-- 
-+
-   installPhase = ''
-     mkdir -p $out
-     cp -R * $out/
-@@ -12,15 +12,15 @@ stdenv.mkDerivation {
-     patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-              --set-rpath $libPath \
-              $out/bin/dart
--    
-+
-     # Hack around weird dart2js resolving bug
-     mv $out/bin/dart2js $out/bin/.dart2js
--    echo "#!/bin/sh" > $out/bin/dart2js
-+    echo "#! ${stdenv.shell}" > $out/bin/dart2js
-     echo "$out/bin/.dart2js \$*" >> $out/bin/dart2js
-     chmod +x $out/bin/dart2js
-   '';
--  
--  
-+
-+
-   src =
-     if stdenv.system == "x86_64-linux" then
-       fetchurl {
-@@ -32,8 +32,8 @@ stdenv.mkDerivation {
-         url = http://download.zef.s3.amazonaws.com/dartsdk-m4-linux-32.tar.gz;
-         sha256 = "00935c4vxfj2h3x354g75qdazswwissbwc7kj5k05l1m3lizikf6";
-       };
-- 
-+
-   libPath = stdenv.lib.makeLibraryPath [ stdenv.cc.cc ];
-- 
-+
-   dontStrip = true;
- }
+   patchUsrBinEnv = writeScript "path-usr-bin-env" ''
+-    #!/bin/sh
++    #! ${stdenv.shell}
+     echo "==================="
+     find "$1" -type f -name "*.rb" | xargs sed -i "s@/usr/bin/env@$(type -p env)@g"
+     find "$1" -type f -name "*.mk" | xargs sed -i "s@/usr/bin/env@$(type -p env)@g"
+@@ -60,7 +60,7 @@ in
+     '';
+     buildInputs = [ python ];
+     NIX_POST_EXTRACT_FILES_HOOK = writeScript "patch-scons" ''
+-      #!/bin/sh
++      #! ${stdenv.shell}
+       for i in `find "$1" -name scons`
+       do
+           sed -i -e "s@/usr/bin/env@$(type -p env)@g" $i
