@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix cargo sha
-Date: Sat, 18 Jul 2015 07:36:04 +0000
-Message-ID: <8862.c122508983@nixpkgs.nixlore.dev>
-In-Reply-To: <8862@nixpkgs.nixlore.dev>
-References: <8862@nixpkgs.nixlore.dev>
+Subject: Re: Mysteriously inconsistent SSL Cert behavior with different nixpkgs versions / apps for a particular site
+Date: Sat, 18 Jul 2015 07:37:16 +0000
+Message-ID: <8867.c122509047@nixpkgs.nixlore.dev>
+In-Reply-To: <8867@nixpkgs.nixlore.dev>
+References: <8867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8862#issuecomment-122508983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8867#issuecomment-122509047
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My fetch is getting yet another hash `16f371jj89xplfc1fygvvhyhrq634v0w9674gz6j06m7blxqylpx`. Do you know if `leaveDotGit` is needed? #8567.
+Are you sure that your curl can see that `SSL_CERT_FILE` variable? Beware of `nix-shell --pure` for this! EDIT: my `curl https://internal-tuner.pandora.com/` works fine.
