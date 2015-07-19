@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscrypt-proxy: 1.5.0 -> 1.6.0
-Date: Sun, 19 Jul 2015 21:33:04 +0000
-Message-ID: <8883.merged.1437341584@nixpkgs.nixlore.dev>
-In-Reply-To: <8883@nixpkgs.nixlore.dev>
-References: <8883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio: 0.10.0 -> 0.11.1
+Date: Sun, 19 Jul 2015 21:56:53 +0000
+Message-ID: <8866.c122709222@nixpkgs.nixlore.dev>
+In-Reply-To: <8866@nixpkgs.nixlore.dev>
+References: <8866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8883
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8866#issuecomment-122709222
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcd855fa7f1739174a0690180bfa8e2409c69586.
+LGTM.
