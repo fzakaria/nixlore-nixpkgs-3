@@ -1,15 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] popcorntime: 0.3.7.2 -> 0.3.8-3
-Date: Sun, 19 Jul 2015 13:16:17 +0000
-Message-ID: <8819.c122660462@nixpkgs.nixlore.dev>
-In-Reply-To: <8819@nixpkgs.nixlore.dev>
-References: <8819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: 0.11.15 -> 0.11.16
+Date: Sun, 19 Jul 2015 14:03:23 +0000
+Message-ID: <8889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8819#issuecomment-122660462
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8889
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MasseGuillaume Is `fromCi` still necessary when the package is build from source?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8889
+base-commit: 08c192a40b25c21144d690f3fb2d7fb4abff1bc3
