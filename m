@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlog: init at 1.2.12
-Date: Sun, 19 Jul 2015 11:30:18 +0000
-Message-ID: <8769.c122650715@nixpkgs.nixlore.dev>
-In-Reply-To: <8769@nixpkgs.nixlore.dev>
-References: <8769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] popcorntime: 0.3.7.2 -> 0.3.8-3
+Date: Sun, 19 Jul 2015 11:37:38 +0000
+Message-ID: <8819.c122650945@nixpkgs.nixlore.dev>
+In-Reply-To: <8819@nixpkgs.nixlore.dev>
+References: <8819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8769#issuecomment-122650715
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8819#issuecomment-122650945
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed. We should wait until release-15.07 branch-off happened, I guess.
+Merge conflict. Please rebase.
