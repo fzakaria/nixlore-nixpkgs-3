@@ -1,46 +1,45 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python requests v. 1.2.x broken for some python versions
-Date: Sun, 19 Jul 2015 20:40:48 +0000
-Message-ID: <8895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] popcorntime: 0.3.7.2 -> 0.3.8-3
+Date: Sun, 19 Jul 2015 20:46:34 +0000
+Message-ID: <8819.c122706235@nixpkgs.nixlore.dev>
+In-Reply-To: <8819@nixpkgs.nixlore.dev>
+References: <8819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8895
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8819#issuecomment-122706235
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-``` python
->>> requests.get("https://google.de")
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "/nix/store/nq1lq5k4y77h2wfvfsm61f9myb7jz5xs-python3.4-requests-1.2.3/lib/python3.4/site-packages/requests/api.py", line 55, in get
-    return request('get', url, **kwargs)
-  File "/nix/store/nq1lq5k4y77h2wfvfsm61f9myb7jz5xs-python3.4-requests-1.2.3/lib/python3.4/site-packages/requests/api.py", line 44, in request
-    return session.request(method=method, url=url, **kwargs)
-  File "/nix/store/nq1lq5k4y77h2wfvfsm61f9myb7jz5xs-python3.4-requests-1.2.3/lib/python3.4/site-packages/requests/sessions.py", line 335, in request
-    resp = self.send(prep, **send_kwargs)
-  File "/nix/store/nq1lq5k4y77h2wfvfsm61f9myb7jz5xs-python3.4-requests-1.2.3/lib/python3.4/site-packages/requests/sessions.py", line 438, in send
-    r = adapter.send(request, **kwargs)
-  File "/nix/store/nq1lq5k4y77h2wfvfsm61f9myb7jz5xs-python3.4-requests-1.2.3/lib/python3.4/site-packages/requests/adapters.py", line 292, in send
-    timeout=timeout
-  File "/nix/store/nq1lq5k4y77h2wfvfsm61f9myb7jz5xs-python3.4-requests-1.2.3/lib/python3.4/site-packages/requests/packages/urllib3/connectionpool.py", line 423, in urlopen
-    conn = self._get_conn(timeout=pool_timeout)
-  File "/nix/store/nq1lq5k4y77h2wfvfsm61f9myb7jz5xs-python3.4-requests-1.2.3/lib/python3.4/site-packages/requests/packages/urllib3/connectionpool.py", line 238, in _get_conn
-    return conn or self._new_conn()
-  File "/nix/store/nq1lq5k4y77h2wfvfsm61f9myb7jz5xs-python3.4-requests-1.2.3/lib/python3.4/site-packages/requests/packages/urllib3/connectionpool.py", line 562, in _new_conn
-    strict=self.strict)
-TypeError: __init__() got an unexpected keyword argument 'strict'
->>> requests.__version__
-'1.2.3'
+Hmm, there is some other issue on master atm.
+Trying to build:
+
 ```
-Current version on pypi is 2.7.0.
+nix-build -A 'pkgs.nodePackages.by-version."ascli"."0.3.0"'
+```
 
-Update: Oh, there is a `requests2`. Still, the v1 is broken.
+fails:
 
-Update 2: requests 1.2.1 patches python 3.3 compatability, so:
-- requests 1.2.1 – 1.2.3 should only be available in python 3.3
-- python34packages should only have requests2
+```
+npm ERR! Linux 3.18.13
+npm ERR! argv "/nix/store/fz6hvh4gqvlw81zaz593hm47i5wfmivn-nodejs-0.12.7/bin/node" "/nix/store/fz6hvh4gqvlw81zaz593hm47i5wfmivn-nodejs-0.12.7/bin/npm" "--registry" "http://www.example.com" "--nodedir=/nix/store/50khl4g71xx9fjpyycrzqhgzv73l9ah6-node-sources" "install" "/tmp/nix-build-nodejs-ascli-0.3.0.drv-1/package/../build-dir/package.tgz" "--fetch-retries" "0"
+npm ERR! node v0.12.7
+npm ERR! npm  v2.11.3
+npm ERR! code ENOTFOUND
+npm ERR! errno ENOTFOUND
+npm ERR! syscall getaddrinfo
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/8895
+npm ERR! network getaddrinfo ENOTFOUND www.example.com
+npm ERR! network This is most likely not a problem with npm itself
+npm ERR! network and is related to network connectivity.
+npm ERR! network In most cases you are behind a proxy or have bad network settings.
+npm ERR! network 
+npm ERR! network If you are behind a proxy, please make sure that the
+npm ERR! network 'proxy' config is set properly.  See: 'npm help config'
+
+npm ERR! Please include the following file with any support request:
+npm ERR!     /tmp/nix-build-nodejs-ascli-0.3.0.drv-1/build-dir/npm-debug.log
+```
+
+PopcornTime indirectly depends on ascli, so I get this same error when building popcorntime. I haven't figured out yet how to solve this.
