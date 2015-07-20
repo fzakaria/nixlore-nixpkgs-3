@@ -1,15 +1,15 @@
-From: "tftio" <tftio@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gxmessage: init at 3.4.3
-Date: Mon, 20 Jul 2015 20:02:44 +0000
-Message-ID: <8907.c123012100@nixpkgs.nixlore.dev>
-In-Reply-To: <8907@nixpkgs.nixlore.dev>
-References: <8907@nixpkgs.nixlore.dev>
+Subject: Re: twelf build broken
+Date: Mon, 20 Jul 2015 20:08:59 +0000
+Message-ID: <8761.c123014226@nixpkgs.nixlore.dev>
+In-Reply-To: <8761@nixpkgs.nixlore.dev>
+References: <8761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8907#issuecomment-123012100
-X-GitHub-Login: tftio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8761#issuecomment-123014226
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's ready to go, thanks @joachifm
+@vcunat Yes, I think so.
