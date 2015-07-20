@@ -1,64 +1,44 @@
 From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nfs-utils: 1.2.5 -> 1.3.2, potentially fixes CVE-2013-1923
-Date: Mon, 20 Jul 2015 09:37:11 +0000
-Message-ID: <8902.patch.4f928f3550df@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rpcbind: 0.2.3 -> 1.0.7
+Date: Mon, 20 Jul 2015 09:37:12 +0000
+Message-ID: <8902.patch.5c31245047a4@nixpkgs.nixlore.dev>
 In-Reply-To: <8902@nixpkgs.nixlore.dev>
 References: <8902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8902/commits/4f928f3550df3025106d1c7231b703aad28d1510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8902/commits/5c31245047a4bd0966059d0d5cd4e701745ee6c4
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/nfs-utils/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/servers/rpcbind/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/nfs-utils/default.nix b/pkgs/os-specific/linux/nfs-utils/default.nix
-index 6b30104b0833..75f25e268042 100644
---- a/pkgs/os-specific/linux/nfs-utils/default.nix
-+++ b/pkgs/os-specific/linux/nfs-utils/default.nix
-@@ -1,18 +1,18 @@
- { fetchurl, stdenv, tcp_wrappers, utillinux, libcap, libtirpc, libevent, libnfsidmap
--, lvm2, e2fsprogs, python
-+, lvm2, e2fsprogs, python, sqlite
- }:
+diff --git a/pkgs/servers/rpcbind/default.nix b/pkgs/servers/rpcbind/default.nix
+index 6eb8a57cab4f..6eb58d458382 100644
+--- a/pkgs/servers/rpcbind/default.nix
++++ b/pkgs/servers/rpcbind/default.nix
+@@ -1,16 +1,19 @@
+ { fetchurl, stdenv, pkgconfig, libtirpc
+ , useSystemd ? true, systemd }:
  
- stdenv.mkDerivation rec {
--  name = "nfs-utils-1.2.5";
-+  name = "nfs-utils-1.3.2"; # NOTE: when updating, remove the HACK BUG FIX below
- 
+-let version = "0.2.3";
++let version = "1.0.7";
+ in stdenv.mkDerivation rec {
+   name = "rpcbind-${version}";
+   
    src = fetchurl {
-     url = "mirror://sourceforge/nfs/${name}.tar.bz2";
--    sha256 = "16ssfkj36ljifyaskgwpd3ys8ylhi5gasq88aha3bhg5dr7yv59m";
-+    sha256 = "1xwilpdr1vizq2yhpzxpwqqr9f8kn0dy2wcpc626mf30ybp7572v";
+     url = "mirror://sourceforge/rpcbind/${version}/${name}.tar.bz2";
+-    sha256 = "0yyjzv4161rqxrgjcijkrawnk55rb96ha0pav48s03l2klx855wq";
++    sha256 = "14vl0kmavc1fay630f4w8l1hjfzhmcqm8d0akzahhgymh5fw1f7r";
    };
  
-   buildInputs =
-     [ tcp_wrappers utillinux libcap libtirpc libevent libnfsidmap
--      lvm2 e2fsprogs python
-+      lvm2 e2fsprogs python sqlite
-     ];
+   patches = [ ./sunrpc.patch ];
++  postPatch = ''
++    sed -e 's|/usr/include/tirpc|${libtirpc}/include/tirpc|' -i src/Makefile.am -i src/Makefile.in
++  '';
  
-   # FIXME: Add the dependencies needed for NFSv4 and TI-RPC.
-@@ -32,14 +32,15 @@ stdenv.mkDerivation rec {
-       done
-       sed -i s,/usr/sbin,$out/sbin, utils/statd/statd.c
- 
--      # https://bugzilla.redhat.com/show_bug.cgi?id=749195
--      sed -i s,PAGE_SIZE,getpagesize\(\), utils/blkmapd/device-process.c
-+      # HACK BUG FIX: needed for 1.3.2
-+      # http://git.linux-nfs.org/?p=steved/nfs-utils.git;a=commit;h=17a3e5bffb7110d46de1bf42b64b90713ff5ea50
-+      sed -e 's,daemon_init(!,daemon_init(,' -i utils/statd/statd.c
-     '';
- 
-   preBuild =
-     ''
-       makeFlags="sbindir=$out/sbin"
--      installFlags="statedir=$TMPDIR" # hack to make `make install' work
-+      installFlags="statedir=$TMPDIR statdpath=$TMPDIR" # hack to make `make install' work
-     '';
- 
-   # One test fails on mips.
+   buildInputs = [ libtirpc ]
+              ++ stdenv.lib.optional useSystemd systemd;
