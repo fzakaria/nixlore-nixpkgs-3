@@ -1,20 +1,17 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskell: doJailbreak pulls in GHC 7.8.x
-Date: Mon, 20 Jul 2015 09:18:14 +0000
-Message-ID: <8901@nixpkgs.nixlore.dev>
+Subject: Re: multilib gcc fails to build
+Date: Mon, 20 Jul 2015 09:34:50 +0000
+Message-ID: <8706.c122825705@nixpkgs.nixlore.dev>
+In-Reply-To: <8706@nixpkgs.nixlore.dev>
+References: <8706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8901
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8706#issuecomment-122825705
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a project here where I'm using 7.10 Haskell package set but I have to manually jailbreak the package. This causes Cabal-1.20.x being pulled in which causes GHC 7.8.4 to be pulled in, at least if I'm reading the dependency graph correctly.
+Now this problem is in master, and we're about to release soon. There are only a few packages depending on it, but still.
 
-It'd be great if it could just use 7.10 instead of pulling a second compiler just to perform a jailbreak.
-
-cc @peti
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/8901
+Thanks a lot for this idea (I've spent quite some time on this before I found this report). I looked into configure.ac now, and this message seems triggered during some autodetection if multilib status isn't specified. I think yours is the proper solution. I'll do some more testing.
