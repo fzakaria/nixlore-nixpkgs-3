@@ -1,17 +1,15 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Disable syncthing's update notification
-Date: Mon, 20 Jul 2015 21:17:28 +0000
-Message-ID: <8910.c123042581@nixpkgs.nixlore.dev>
-In-Reply-To: <8910@nixpkgs.nixlore.dev>
-References: <8910@nixpkgs.nixlore.dev>
+Subject: Re: Buildbot is broken
+Date: Mon, 20 Jul 2015 22:07:57 +0000
+Message-ID: <8909.c123062999@nixpkgs.nixlore.dev>
+In-Reply-To: <8909@nixpkgs.nixlore.dev>
+References: <8909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8910#issuecomment-123042581
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8909#issuecomment-123062999
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ctheune Yes, you're right, I would have thought that it's rather practical as a reminder ;-). But as I've noticed now, the NixOS stable releases will not be getting timely updates and so those users will be stuck with this annoying pop-up. :-/
-
-Either way, thanks a lot for looking into this :-)
+Sigh, wish they used alembic instead of sqlalchemy-migrate. We have to bump sqlalchemy as dependency, but most importantly start to use fixed point correctly in nix+python ecosystem
