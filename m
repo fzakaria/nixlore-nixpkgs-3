@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [WIP] Add services file for taskwarrior server service
-Date: Sun, 19 Jul 2015 16:23:38 +0000
-Message-ID: <7771.c122678429@nixpkgs.nixlore.dev>
-In-Reply-To: <7771@nixpkgs.nixlore.dev>
-References: <7771@nixpkgs.nixlore.dev>
+Subject: Re: calibre fails to build (QT incompatibility?)
+Date: Mon, 20 Jul 2015 09:15:26 +0000
+Message-ID: <7897.c122820058@nixpkgs.nixlore.dev>
+In-Reply-To: <7897@nixpkgs.nixlore.dev>
+References: <7897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7771#issuecomment-122678429
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7897#issuecomment-122820058
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased. Still WIP.
+Now a python dependency is failing. http://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.calibre.x86_64-linux
