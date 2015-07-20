@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: multilib gcc fails to build
-Date: Mon, 20 Jul 2015 09:34:50 +0000
-Message-ID: <8706.c122825705@nixpkgs.nixlore.dev>
-In-Reply-To: <8706@nixpkgs.nixlore.dev>
-References: <8706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nfs-utils, rpcbind: Update packages to fix nfs3 test
+Date: Mon, 20 Jul 2015 09:37:10 +0000
+Message-ID: <8902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8706#issuecomment-122825705
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8902
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now this problem is in master, and we're about to release soon. There are only a few packages depending on it, but still.
+Unbreaks the NFSv3 test, which has started to fail since the staging merge due to `rpc.mountd` segfaulting: http://hydra.nixos.org/build/23867058/nixlog/1/raw. I don't know particularly why it was broken there, but updating the packages seems to make it work.
 
-Thanks a lot for this idea (I've spent quite some time on this before I found this report). I looked into configure.ac now, and this message seems triggered during some autodetection if multilib status isn't specified. I think yours is the proper solution. I'll do some more testing.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8902
+base-commit: 8d507823ca1d2f57d2840bb43c52637bf00315f1
