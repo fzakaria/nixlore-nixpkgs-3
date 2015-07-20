@@ -1,61 +1,35 @@
-From: "Rehno Lindeque" <errantkid@gmail.com>
+From: "pikajude" <pikajude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins: add vim-multiple-cursors
-Date: Mon, 20 Jul 2015 20:15:24 +0000
-Message-ID: <8911.patch.f6f5b34977f2@nixpkgs.nixlore.dev>
-In-Reply-To: <8911@nixpkgs.nixlore.dev>
-References: <8911@nixpkgs.nixlore.dev>
+Subject: bower2nix generates the wrong hash
+Date: Mon, 20 Jul 2015 20:22:38 +0000
+Message-ID: <8912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8911/commits/f6f5b34977f28278af9971a527b12663791a324c
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8912
+X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/default.nix      | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+With the following `bower.json`:
+``` json
+{
+  "name": "test",
+  "version": "0.0.0",
+  "dependencies": {
+    "tipsy": "*"
+  }
+}
+```
+```
+$ nix-build -E "with import <nixpkgs> {}; pkgs.callPackage ($(bower2nix bower.json /dev/stdout)) {}"
+these derivations will be built:
+  /nix/store/f494jasghb1nhdcgr0yi4nwpdi10lxxi-tipsy-0.1.7.drv
+  /nix/store/3m0i74dl3p64dmnyg06vs51h9h3c8dd9-bower-env.drv
+building path(s) ‘/nix/store/4r5sjdv3vk0nlhv7iywf5frnb894v1vv-tipsy-0.1.7’
+{"name":"tipsy","homepage":"https://github.com/jaz303/tipsy","version":"0.1.7","_release":"0.1.7","_resolution":{"type":"version","tag":"v0.1.7","commit":"57ec6ab3479e5af820fdacf61770a8f5f5c33878"},"_source":"git://github.com/jaz303/tipsy.git","_target":"0.1.7"}output path ‘/nix/store/4r5sjdv3vk0nlhv7iywf5frnb894v1vv-tipsy-0.1.7’ should have r:sha256 hash ‘01kvfmmq75s6dwpr0f1i0i41lpj2vf9sqf4c4xmm6kaw53jdxiij’, instead has ‘0ldkxrl2vklw40afji09kmq1qqw71w1df77fp0bsv8ndnhnrdhr8’
+cannot build derivation ‘/nix/store/3m0i74dl3p64dmnyg06vs51h9h3c8dd9-bower-env.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/3m0i74dl3p64dmnyg06vs51h9h3c8dd9-bower-env.drv’ failed
+```
 
-diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index bc568f739450..ba7fda90a703 100644
---- a/pkgs/misc/vim-plugins/default.nix
-+++ b/pkgs/misc/vim-plugins/default.nix
-@@ -59,6 +59,7 @@ rec {
-   hoogle              = Hoogle;
-   ipython             = vim-ipython;
-   latex-live-preview  = vim-latex-live-preview;
-+  multiple-cursors    = vim-multiple-cursors;
-   necoGhc             = neco-ghc; # backwards compat, added 2014-10-18
-   neocomplete         = neocomplete-vim;
-   neosnippet          = neosnippet-vim;
-@@ -451,6 +452,17 @@ rec {
- 
-   };
- 
-+  vim-multiple-cursors = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "vim-multiple-cursors-2015-05-29";
-+    src = fetchgit {
-+      url = "git://github.com/terryma/vim-multiple-cursors";
-+      rev = "3199d34f57e1e20d2dd807b31a5a72d7f7d42e96";
-+      sha256 = "26b43c921b416cc19482d03435516d42a209ab104bac9979b073d0db61e95186";
-+    };
-+    dependencies = [];
-+
-+  };
-+
-   vim-nerdtree-tabs = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-     name = "vim-nerdtree-tabs-2014-09-25";
-     src = fetchgit {
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index f7b01d8af7f3..be9914ef8cfe 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -96,6 +96,7 @@
- "vim-gitgutter"
- "vim-iced-coffee-script"
- "vim-latex-live-preview"
-+"vim-multiple-cursors"
- "vim-signature"
- "vim-snippets"
- "vim2hs"
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8912
