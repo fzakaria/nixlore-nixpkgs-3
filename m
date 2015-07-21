@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "retrry" <retrry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator: 3.2.1 -> 3.4.2
-Date: Tue, 21 Jul 2015 15:39:01 +0000
-Message-ID: <8596.c123376023@nixpkgs.nixlore.dev>
-In-Reply-To: <8596@nixpkgs.nixlore.dev>
-References: <8596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Vagrant: 1.7.3 -> 1.7.4 (ZHF)
+Date: Tue, 21 Jul 2015 16:10:29 +0000
+Message-ID: <8923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8596#issuecomment-123376023
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8923
+X-GitHub-Login: retrry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current default `qt5 = qt54;` doesn't even have such options. Instead, it's a set of separately built modules.
+Update Vagrant to 1.7.4 version and fix embedded bundler path, so the build wouldn't fail. Built and tested on x86_64.
 
-I didn't want to do larger changes on packages I don't use at all, as I can't even test them properly...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8923
+base-commit: 14502c6446b5f516c6fa79a473d1880ff41e56f9
