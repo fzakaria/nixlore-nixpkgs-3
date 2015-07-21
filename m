@@ -1,51 +1,21 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ProofGeneral: 4.3pre131011 -> 4.3pre150313
-Date: Tue, 21 Jul 2015 07:29:31 +0000
-Message-ID: <8915.patch.1173278f3462@nixpkgs.nixlore.dev>
-In-Reply-To: <8915@nixpkgs.nixlore.dev>
-References: <8915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scsh: 0.6.7 -> 0.7 pre-release
+Date: Tue, 21 Jul 2015 08:00:09 +0000
+Message-ID: <8916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8915/commits/1173278f3462673dccd20b8be95cb1281a64f815
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8916
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/emacs-modes/proofgeneral/4.3pre.nix             | 6 +++---
- pkgs/applications/editors/emacs-modes/proofgeneral/pg.patch | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+The scsh HEAD is buildable, whereas 0.6.7 segfaults during image creation.
 
-diff --git a/pkgs/applications/editors/emacs-modes/proofgeneral/4.3pre.nix b/pkgs/applications/editors/emacs-modes/proofgeneral/4.3pre.nix
-index 96d7619d387b..815863ac6da1 100644
---- a/pkgs/applications/editors/emacs-modes/proofgeneral/4.3pre.nix
-+++ b/pkgs/applications/editors/emacs-modes/proofgeneral/4.3pre.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, emacs, texinfo, texLive, perl, which, automake, enableDoc ? false }:
- 
- stdenv.mkDerivation (rec {
--  name = "ProofGeneral-4.3pre131011";
-+  name = "ProofGeneral-4.3pre150313";
- 
-   src = fetchurl {
--    url = http://proofgeneral.inf.ed.ac.uk/releases/ProofGeneral-4.3pre131011.tgz;
--    sha256 = "0104iy2xik5npkdg9p2ir6zqyrmdc93azrgm3ayvg0z76vmnb816";
-+    url = "http://proofgeneral.inf.ed.ac.uk/releases/${name}.tgz";
-+    sha256 = "1jq5ykkk14xr5qcn4kyxmi5ls0fibr0y47gfygzm1mzrfvz9aw3f";
-   };
- 
-   sourceRoot = name;
-diff --git a/pkgs/applications/editors/emacs-modes/proofgeneral/pg.patch b/pkgs/applications/editors/emacs-modes/proofgeneral/pg.patch
-index c733911118de..704e4b6c8c7a 100644
---- a/pkgs/applications/editors/emacs-modes/proofgeneral/pg.patch
-+++ b/pkgs/applications/editors/emacs-modes/proofgeneral/pg.patch
-@@ -7,7 +7,7 @@ diff -r c7d8bfff4c0a bin/proofgeneral
-  if [ -z "$PGHOME" ] || [ ! -d "$PGHOME" ]; then
- -    # default relative to this script, otherwise PGHOMEDEFAULT
- -    MYDIR="`readlink --canonicalize "$0" | sed -ne 's,/bin/proofgeneral$,,p'`"
---    if [ -d "$MYDIR" ]; then
-+-    if [ -d "$MYDIR/generic" ]; then
- -	PGHOME="$MYDIR"
- -    elif [ -d "$PGHOMEDEFAULT" ]; then
- +    if [ -d "$PGHOMEDEFAULT" ]; then
+Tested briefly, works as advertised for me.
+
+If accepted, this PR supersedes https://github.com/NixOS/nixpkgs/pull/8893
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8916
+base-commit: 0907d28da4a49e5474ebca279d8e0beecaa50163
