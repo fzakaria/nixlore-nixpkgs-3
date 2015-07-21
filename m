@@ -1,41 +1,46 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] perl-URI: 1.60 -> 1.68
-Date: Tue, 21 Jul 2015 19:30:58 +0000
-Message-ID: <8929.patch.2b5a60700e5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] perl-Encode-Locale: 1.03 -> 1.05
+Date: Tue, 21 Jul 2015 19:30:59 +0000
+Message-ID: <8929.patch.04bf08c70704@nixpkgs.nixlore.dev>
 In-Reply-To: <8929@nixpkgs.nixlore.dev>
 References: <8929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8929/commits/2b5a60700e5d58a2aff1de03e41cdaeae5c23dc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8929/commits/04bf08c70704a045a41bdb9ab00f731d25802c96
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8aaf05d8bc0a..0f4a3cce4fef 100644
+index 0f4a3cce4fef..d9f02d470746 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -10380,14 +10380,15 @@ let self = _self // overrides; _self = with self; {
+@@ -3401,16 +3401,21 @@ let self = _self // overrides; _self = with self; {
    };
  
-   URI = buildPerlPackage {
--    name = "URI-1.60";
-+    name = "URI-1.68";
+   EncodeLocale = buildPerlPackage rec {
+-    name = "Encode-Locale-1.03";
++    name = "Encode-Locale-1.05";
      src = fetchurl {
--      url = mirror://cpan/authors/id/G/GA/GAAS/URI-1.60.tar.gz;
--      sha256 = "0xr31mf7lfrwhyvlx4pzp6p7alls5gi4bj8pk5g89f5cckfd74hz";
-+      url = mirror://cpan/authors/id/E/ET/ETHER/URI-1.68.tar.gz;
-+      sha256 = "c840d30f7657bfd4b2acbb311bd764232911cd3dc97e92415fbd0a242185c358";
+       url = "mirror://cpan/modules/by-module/Encode/${name}.tar.gz";
+-      sha256 = "0m9d1vdphlyzybgmdanipwd9ndfvyjgk3hzw250r299jjgh3fqzp";
++      sha256 = "176fa02771f542a4efb1dbc2a4c928e8f4391bf4078473bd6040d8f11adb0ec1";
      };
-     meta = {
-       description = "Uniform Resource Identifiers (absolute and relative)";
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+     preCheck = if stdenv.isCygwin then ''
+       sed -i"" -e "s@plan tests => 13@plan tests => 10@" t/env.t
+       sed -i"" -e "s@ok(env(\"\\\x@#ok(env(\"\\\x@" t/env.t
+       sed -i"" -e "s@ok(\$ENV{\"\\\x@#ok(\$ENV{\"\\\x@" t/env.t
+     '' else null;
++    meta = {
++      description = "Determine the locale encoding";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 +      maintainers = [ maintainers.rycee ];
-     };
++    };
    };
  
+   EnvPath = buildPerlPackage {
