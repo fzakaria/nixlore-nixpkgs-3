@@ -1,21 +1,31 @@
-From: "samuelrivas" <samuelrivas@users.noreply.github.com>
+From: "Samuel Rivas" <samuelrivas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Update ocaml to 4.02.1
-Date: Tue, 21 Jul 2015 20:46:49 +0000
-Message-ID: <8931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] Upgrade ocaml to 4.02.1
+Date: Tue, 21 Jul 2015 20:46:50 +0000
+Message-ID: <8931.patch.2f49c9ff49d5@nixpkgs.nixlore.dev>
+In-Reply-To: <8931@nixpkgs.nixlore.dev>
+References: <8931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8931/commits/2f49c9ff49d512fcd3c898ecaeebe0fab4d70e6f
 X-GitHub-Login: samuelrivas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moving to ocaml 4.02, but some packages won't compile easily. I plan to fix those things that are failing, but first I wanted to have an idea of the scope of fixing that, so this PR just makes them compile with the previous version.
-
-I am not sure this is the best way to proceed, maybe is better to remove the failing packages from ocamlPackages_4_02_1 (they are broken anyway)?
-
-Also, this contains some slightly unrelated bugs that were pointed out by nox. I am not sure why emacsmode and mysql are passing in hydra...
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/8931
-base-commit: 9395a4c645530d17e21b76f46384954d2417a668
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b962567781ff..f033b8ff9196 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4615,7 +4615,7 @@ let
+ 
+   };
+ 
+-  ocamlPackages = recurseIntoAttrs ocamlPackages_4_01_0;
++  ocamlPackages = recurseIntoAttrs ocamlPackages_4_02_1;
+   ocamlPackages_3_10_0 = (mkOcamlPackages ocaml_3_10_0 pkgs.ocamlPackages_3_10_0)
+   // { lablgtk = ocamlPackages_3_10_0.lablgtk_2_14; };
+   ocamlPackages_3_11_2 = (mkOcamlPackages ocaml_3_11_2 pkgs.ocamlPackages_3_11_2)
