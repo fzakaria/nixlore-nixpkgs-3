@@ -1,15 +1,24 @@
-From: "samuelrivas" <samuelrivas@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Update ocaml to 4.02.1
-Date: Tue, 21 Jul 2015 21:20:15 +0000
-Message-ID: <8931.c123481414@nixpkgs.nixlore.dev>
-In-Reply-To: <8931@nixpkgs.nixlore.dev>
-References: <8931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ppl: 1.0 -> 1.1, and fix build (add patch to fix ptrdiff_t errors)
+Date: Tue, 21 Jul 2015 22:03:58 +0000
+Message-ID: <8933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8931#issuecomment-123481414
-X-GitHub-Login: samuelrivas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8933
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mmmm, travis was oomkilled. Can someone rerun?
+I'm updating to 1.1 because that's the version that the patch (from
+Fedora) applies to. According to patch author, the patch comes from
+upstream ppl git repo, but unfortunately it's not included in the latest
+release :(
+
+Removing old patch that doesn't apply anymore.
+
+WARNING: Only build tested ppl itself, no other dependencies.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8933
+base-commit: 2a3a761639f8e5a0c393e8c2cb093ae89de76659
