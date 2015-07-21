@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "samuelrivas" <samuelrivas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator: 3.2.1 -> 3.4.2
-Date: Tue, 21 Jul 2015 12:15:15 +0000
-Message-ID: <8596.c123286862@nixpkgs.nixlore.dev>
-In-Reply-To: <8596@nixpkgs.nixlore.dev>
-References: <8596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add sitePackages to pypy's passthru
+Date: Tue, 21 Jul 2015 12:18:05 +0000
+Message-ID: <8919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8596#issuecomment-123286862
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8919
+X-GitHub-Login: samuelrivas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's because I forgot to push it :-) fdbd928fce
+This should fix the problem of nox-review crashing with
+
+```
+error: attribute ‘sitePackages’ missing, at /home/blah/.nox/nixpkgs/pkgs/top-level/python-packages.nix:7513:19
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8919
+base-commit: fdbd928fcea1da6466723826c1de73aaf675570e
