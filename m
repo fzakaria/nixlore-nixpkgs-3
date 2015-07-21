@@ -1,31 +1,17 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "desiderius" <desiderius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cctools: configure.ac:62: error: required file './ltmain.sh' not found
-Date: Tue, 21 Jul 2015 07:23:46 +0000
-Message-ID: <8905.c123197382@nixpkgs.nixlore.dev>
-In-Reply-To: <8905@nixpkgs.nixlore.dev>
-References: <8905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python-packages: falcon 0.2.0 -> 0.3.0
+Date: Tue, 21 Jul 2015 07:28:29 +0000
+Message-ID: <8914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8905#issuecomment-123197382
-X-GitHub-Login: datakurre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8914
+X-GitHub-Login: desiderius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build passed when I allowed shebang patch for libtool, but according to the comments in expression, this should not be done. 
+Tested with Python 2.7, 3.2, 3.3, 3.4 (+cython) & PyPy.
 
-```
-diff --git a/pkgs/development/tools/misc/libtool/libtool2.nix b/pkgs/development/tools/misc/libtool/libtool2.nix
-index 5d27b46..2db77ff 100644
---- a/pkgs/development/tools/misc/libtool/libtool2.nix
-+++ b/pkgs/development/tools/misc/libtool/libtool2.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-
-   # Don't fixup "#! /bin/sh" in Libtool, otherwise it will use the
-   # "fixed" path in generated files!
--  dontPatchShebangs = true;
-+  # dontPatchShebangs = true;
-
-   # XXX: The GNU ld wrapper does all sorts of nasty things wrt. RPATH, which
-   # leads to the failure of a number of tests.
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8914
+base-commit: 4d3434da9496dfd04f6df6c706e5d9c62554e1c0
