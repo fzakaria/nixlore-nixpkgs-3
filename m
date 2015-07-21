@@ -1,33 +1,45 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] khal: Change source to pypi.python.org
-Date: Tue, 21 Jul 2015 17:12:56 +0000
-Message-ID: <8927.patch.0015a47229b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] khal: 0.5.0 -> 0.6.0
+Date: Tue, 21 Jul 2015 17:12:57 +0000
+Message-ID: <8927.patch.d15d02c824a5@nixpkgs.nixlore.dev>
 In-Reply-To: <8927@nixpkgs.nixlore.dev>
 References: <8927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8927/commits/0015a47229b681a0beeddf1e340d32aaf4831cbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8927/commits/d15d02c824a5998b6815ae9c2ca0a70de2d35d2a
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/khal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/khal/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/khal/default.nix b/pkgs/applications/misc/khal/default.nix
-index 2652af9bed92..db7af2df0522 100644
+index db7af2df0522..cbc728bc1f5f 100644
 --- a/pkgs/applications/misc/khal/default.nix
 +++ b/pkgs/applications/misc/khal/default.nix
-@@ -5,8 +5,8 @@ pythonPackages.buildPythonPackage rec {
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, pkgs, pythonPackages }:
+ 
+ pythonPackages.buildPythonPackage rec {
+-  version = "0.5.0";
++  version = "0.6.0";
    name = "khal-${version}";
  
    src = fetchurl {
--    url = "https://github.com/geier/khal/archive/v${version}.tar.gz";
--    sha256 = "1rjs5s8ky4n628rs6l5ggaj2abb4kq2avvxmimjjgxz3zh9xlz6s";
-+    url = "https://pypi.python.org/packages/source/k/khal/khal-${version}.tar.gz";
-+    sha256 = "1042vnc0vsaf0yr44hb0bh227d4rn81smvxksrzwdwja3wwxk4m9";
+     url = "https://pypi.python.org/packages/source/k/khal/khal-${version}.tar.gz";
+-    sha256 = "1042vnc0vsaf0yr44hb0bh227d4rn81smvxksrzwdwja3wwxk4m9";
++    sha256 = "16nsib70rczln0hrh93bas58lr8crvq8yipj7qnfs4hbs9b8sbhs";
    };
  
    propagatedBuildInputs = with pythonPackages; [
+@@ -23,6 +23,7 @@ pythonPackages.buildPythonPackage rec {
+     tzlocal
+     urwid
+     python.modules.sqlite3
++    pkginfo
+   ];
+ 
+   meta = with stdenv.lib; {
