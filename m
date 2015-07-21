@@ -1,61 +1,82 @@
 From: "Sergey Mironov" <grrwlf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] omniorb: add the expression
-Date: Tue, 21 Jul 2015 11:24:16 +0000
-Message-ID: <8918.patch.d386d2b2d81b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lp_solve: add the expression
+Date: Tue, 21 Jul 2015 11:24:17 +0000
+Message-ID: <8918.patch.d05926ef1558@nixpkgs.nixlore.dev>
 In-Reply-To: <8918@nixpkgs.nixlore.dev>
 References: <8918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8918/commits/d386d2b2d81b4f1a1fac1f588c715b47973d2612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8918/commits/d05926ef15581718611fabc465ea33a84a4473a9
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/omniorb/default.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/tools/omniorb/default.nix
+ .../science/math/lp_solve/default.nix         | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/applications/science/math/lp_solve/default.nix
 
-diff --git a/pkgs/development/tools/omniorb/default.nix b/pkgs/development/tools/omniorb/default.nix
+diff --git a/pkgs/applications/science/math/lp_solve/default.nix b/pkgs/applications/science/math/lp_solve/default.nix
 new file mode 100644
-index 000000000000..180e714b81e0
+index 000000000000..09af2d708c96
 --- /dev/null
-+++ b/pkgs/development/tools/omniorb/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchurl, python }:
++++ b/pkgs/applications/science/math/lp_solve/default.nix
+@@ -0,0 +1,43 @@
++{ stdenv, fetchurl }:
++
 +stdenv.mkDerivation rec {
 +
-+  name = "omniorb-${version}";
++  name = "lp_solve-${version}";
++  version = "5.5.2.0";
 +
-+  version = "4.2.0";
-+
-+  src = fetchurl rec {
-+    url = "http://sourceforge.net/projects/omniorb/files/omniORB/omniORB-${version}/omniORB-${version}.tar.bz2";
-+    sha256 = "1g58xcw4641wyisp9wscrkzaqrz0vf123dgy52qq2a3wk7y77hkl";
++  src = fetchurl {
++    url = "http://sourceforge.net/projects/lpsolve/files/lpsolve/${version}/lp_solve_${version}_source.tar.gz";
++    sha256 = "176c7f023mb6b8bfmv4rfqnrlw88lsg422ca74zjh19i2h5s69sq";
 +  };
 +
-+  buildInputs = [ python ];
++  buildCommand = ''
++    . $stdenv/setup
++    tar xvfz $src
++    (
++    cd lp_solve*/lpsolve55
++    bash ccc
++    mkdir -pv $out/lib
++    cp -v bin/*/* $out/lib
++    )
++    (
++    cd lp_solve*/lp_solve
++    bash ccc
++    mkdir -pv $out/bin
++    cp -v bin/*/* $out/bin
++    )
++    (
++    mkdir -pv $out/include
++    cp -v lp_solve*/*.h $out/include
++    )
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "omniORB is a robust high performance CORBA ORB for C++ and Python. It is freely available under the terms of the GNU Lesser General Public License (for the libraries), and GNU General Public License (for the tools). omniORB is largely CORBA 2.6 compliant.";
-+    homepage    = "http://omniorb.sourceforge.net/";
++    description = "lp_solve is a Mixed Integer Linear Programming (MILP) solver.";
++    homepage    = "http://lpsolve.sourceforge.net";
 +    license     = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ smironov ];
 +    platforms   = platforms.unix;
 +  };
++
 +}
++
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0c15f9ce0a41..12da4b8e4f50 100644
+index 12da4b8e4f50..b3b0967d96f7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5326,6 +5326,8 @@ let
-   omake = callPackage ../development/tools/ocaml/omake { };
-   omake_rc1 = callPackage ../development/tools/ocaml/omake/0.9.8.6-rc1.nix { };
+@@ -1391,6 +1391,8 @@ let
  
-+  omniorb = callPackage ../development/tools/omniorb { };
+   libbladeRF = callPackage ../development/libraries/libbladeRF { };
+ 
++  lp_solve = callPackage ../applications/science/math/lp_solve { };
 +
-   opengrok = callPackage ../development/tools/misc/opengrok { };
+   lprof = callPackage ../tools/graphics/lprof { };
  
-   openocd = callPackage ../development/tools/misc/openocd { };
+   fdk_aac = callPackage ../development/libraries/fdk-aac { };
