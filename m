@@ -1,36 +1,15 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "desiderius" <desiderius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kde4.digikam: 4.10.0 -> 4.11.0
-Date: Wed, 22 Jul 2015 09:29:54 +0000
-Message-ID: <8943.patch.bb823e900a4b@nixpkgs.nixlore.dev>
-In-Reply-To: <8943@nixpkgs.nixlore.dev>
-References: <8943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python-packages: update elasticsearch-1.4.0 to elasticsearch-1.6.0
+Date: Wed, 22 Jul 2015 09:30:08 +0000
+Message-ID: <8944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8943/commits/bb823e900a4b78252dda8a7cf9c940b93fb4c81c
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8944
+X-GitHub-Login: desiderius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/digikam/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/digikam/default.nix b/pkgs/applications/graphics/digikam/default.nix
-index f86d3056db95..cfc15ed87bf2 100644
---- a/pkgs/applications/graphics/digikam/default.nix
-+++ b/pkgs/applications/graphics/digikam/default.nix
-@@ -6,11 +6,11 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "digikam-4.10.0";
-+  name = "digikam-4.11.0";
- 
-   src = fetchurl {
-     url = "http://download.kde.org/stable/digikam/${name}.tar.bz2";
--    sha256 = "4207e68b6221307111b66bb69485d3e88150df95dae014a99f6f161a3da0c725";
-+    sha256 = "1nak3w0717fpbpmklzd3xkkbp2mwi44yxnc789wzmi9d8z9n3jwh";
-   };
- 
-   nativeBuildInputs = [ cmake automoc4 pkgconfig ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/8944
+base-commit: db22d387db1396f8d8d3ff2a8607e53121f71ea7
