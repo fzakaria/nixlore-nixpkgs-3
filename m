@@ -1,17 +1,45 @@
-From: "taktoa" <taktoa@users.noreply.github.com>
+From: "Remy Goldschmidt" <taktoa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Update guile-gnome and g-wrap
-Date: Wed, 22 Jul 2015 18:01:50 +0000
-Message-ID: <8951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Update g-wrap to 1.9.15
+Date: Wed, 22 Jul 2015 18:01:51 +0000
+Message-ID: <8951.patch.a4075980da8a@nixpkgs.nixlore.dev>
+In-Reply-To: <8951@nixpkgs.nixlore.dev>
+References: <8951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8951/commits/a4075980da8ab90774a32ab326414460df4758c4
 X-GitHub-Login: taktoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should fix the guile-gnome-platform build.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/8951
-base-commit: 90de4aecf252976f4ab17c5de4f50f2e8d0e7340
+ pkgs/development/tools/guile/g-wrap/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/guile/g-wrap/default.nix b/pkgs/development/tools/guile/g-wrap/default.nix
+index e62ce13ebf7f..ed492a0b82df 100644
+--- a/pkgs/development/tools/guile/g-wrap/default.nix
++++ b/pkgs/development/tools/guile/g-wrap/default.nix
+@@ -1,11 +1,10 @@
+-{ fetchurl, stdenv, guile, libffi, pkgconfig, glib
+-, guile_lib }:
++{ fetchurl, stdenv, guile, libffi, pkgconfig, glib, guile_lib }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "g-wrap-1.9.13";
++  name = "g-wrap-1.9.15";
+   src = fetchurl {
+     url = "mirror://savannah/g-wrap/${name}.tar.gz";
+-    sha256 = "0fc874zlwzjahyliqnva1zfsv0chlx4cvfhwchij9n2d3kmsss9v";
++    sha256 = "140fcvp24pqmfmiibhjxl3s75hj26ln7pkl2wxas84lnchbj9m4d";
+   };
+ 
+   # Note: Glib support is optional, but it's quite useful (e.g., it's
+@@ -26,6 +25,6 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = http://www.nongnu.org/g-wrap/;
+     license = stdenv.lib.licenses.lgpl2Plus;
+-    maintainers = [ ];
++    maintainers = [ stdenv.lib.maintainers.taktoa ];
+   };
+ }
