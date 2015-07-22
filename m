@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "taktoa" <taktoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rollup GCC toolchains outside of pkgs.gcc
-Date: Wed, 22 Jul 2015 20:29:44 +0000
-Message-ID: <8735.c123852876@nixpkgs.nixlore.dev>
-In-Reply-To: <8735@nixpkgs.nixlore.dev>
-References: <8735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] g-wrap: 1.9.13 -> 1.9.15 and guile-gnome: 2.16.1 -> 2015/01/23 git
+Date: Wed, 22 Jul 2015 20:34:18 +0000
+Message-ID: <8952.c123853920@nixpkgs.nixlore.dev>
+In-Reply-To: <8952@nixpkgs.nixlore.dev>
+References: <8952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8735#issuecomment-123852876
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8952#issuecomment-123853920
+X-GitHub-Login: taktoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gfortran done in 784025c747.
+Commits renamed.
