@@ -1,17 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Designing a port-knocking NixOS module
-Date: Wed, 22 Jul 2015 21:38:55 +0000
-Message-ID: <8938.c123874507@nixpkgs.nixlore.dev>
-In-Reply-To: <8938@nixpkgs.nixlore.dev>
-References: <8938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luasocket: 2.0.2 -> 3.0-rc1
+Date: Wed, 22 Jul 2015 21:41:45 +0000
+Message-ID: <8957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8938#issuecomment-123874507
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8957
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman the idea would be that the machine doesn't have any open ports unless you "knock" properly to open them temporarily for your own IP. I'm having trouble envisioning a situation in which someone would want some ports wide open but others hidden behind port knocking. Do you have some? 
+This fixes TLS support in prosody.
 
-Independent of that, at a more basic level, it seems hard to ensure that the funky port-knocking `iptables` config doesn't clobber the various other `networking.firewall.*`-managed rules or vice versa.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8957
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
