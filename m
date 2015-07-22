@@ -1,15 +1,15 @@
-From: "taktoa" <taktoa@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] g-wrap: 1.9.13 -> 1.9.15 and guile-gnome: 2.16.1 -> 2015/01/23 git
-Date: Wed, 22 Jul 2015 20:34:18 +0000
-Message-ID: <8952.c123853920@nixpkgs.nixlore.dev>
-In-Reply-To: <8952@nixpkgs.nixlore.dev>
-References: <8952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] torbrowser: 2.4.2 -> 2.4.3
+Date: Wed, 22 Jul 2015 20:38:55 +0000
+Message-ID: <8953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8952#issuecomment-123853920
-X-GitHub-Login: taktoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8953
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commits renamed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8953
+base-commit: 24c13dfa81d59a14760ffc763d4c1a51a98f4f0a
