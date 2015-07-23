@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "samuelrivas" <samuelrivas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add borg backup software (fork of attic)
-Date: Thu, 23 Jul 2015 21:31:36 +0000
-Message-ID: <8928.merged.1437687096@nixpkgs.nixlore.dev>
-In-Reply-To: <8928@nixpkgs.nixlore.dev>
-References: <8928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update ocaml to 4.02.1
+Date: Thu, 23 Jul 2015 21:47:19 +0000
+Message-ID: <8931.c124248313@nixpkgs.nixlore.dev>
+In-Reply-To: <8931@nixpkgs.nixlore.dev>
+References: <8931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8928
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8931#issuecomment-124248313
+X-GitHub-Login: samuelrivas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6492dc8900637ea97735ec0cb1defb95df0312e0.
+Ah, cool. Anything left to move to ocaml 4.02? I can take a look during the weekend too
