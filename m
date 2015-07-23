@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Havvy" <Havvy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Oroborus (2.0.20): New Package
-Date: Thu, 23 Jul 2015 03:21:19 +0000
-Message-ID: <8947.c123949352@nixpkgs.nixlore.dev>
-In-Reply-To: <8947@nixpkgs.nixlore.dev>
-References: <8947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update io.js (2.3.4 -> 2.4.0)
+Date: Thu, 23 Jul 2015 04:26:17 +0000
+Message-ID: <8961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8947#issuecomment-123949352
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8961
+X-GitHub-Login: Havvy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I will study the docs and refactor everything later.
+Built locally successfully.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8961
+base-commit: 5f6dd482ac7198a8d309eadb04b16b9a595a9282
