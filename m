@@ -1,17 +1,21 @@
-From: "nathanielbaxter" <nathanielbaxter@users.noreply.github.com>
+From: "spl" <spl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: teamspeak_client has no .desktop file
-Date: Fri, 24 Jul 2015 04:38:28 +0000
-Message-ID: <8858.c124326723@nixpkgs.nixlore.dev>
-In-Reply-To: <8858@nixpkgs.nixlore.dev>
-References: <8858@nixpkgs.nixlore.dev>
+Subject: Re: ghcjs broken due to lens >= 4.12
+Date: Fri, 24 Jul 2015 06:26:35 +0000
+Message-ID: <8948.c124345079@nixpkgs.nixlore.dev>
+In-Reply-To: <8948@nixpkgs.nixlore.dev>
+References: <8948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8858#issuecomment-124326723
-X-GitHub-Login: nathanielbaxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8948#issuecomment-124345079
+X-GitHub-Login: spl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I personally have email notifications for nixpkgs turned off (unless someone mentions me), as there are too many pull requests/issues opened that aren't relevant to packages that I maintain, I suspect this applies to most nixpkgs package maintainers as there are a lot of them. The difference from most github projects being that we have lots of maintainers for packages within the project. You don't _have_ to do it, but it makes it much more likely that you'll get a response (I only saw this because a friend was reading through issues and pointing me to it).
+@peti I'm not sure I understand.
 
-Apparently the client pluginsdk has a decent icon. Added in #8972.
+It seems like you're suggesting a way to keep ghcjs building in its current state with the current nixpkgs. That's fine, of course. If there is a maintainer for the ghcjs package, the work doesn't sound like too much. If there is no maintainer, a simpler solution to a broken ghcjs would be to mark it broken and note the reason, allowing somebody else to fix it when possible.
+
+On the other hand, I'm asking how to detect when a Hackage update will break ghcjs. Is there any existing automated procedure/infrastructure for testing Nix packages against other package updates? Is it not possible to add ghcjs to that?
+
+Lastly, I think it would be a good idea to leave this ticket open until the issue is actually resolved.
