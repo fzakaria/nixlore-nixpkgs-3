@@ -1,30 +1,28 @@
-From: "danbst" <abcz2.uprola@gmail.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql: add reload command
-Date: Fri, 24 Jul 2015 02:21:13 +0000
-Message-ID: <8969.patch.26d5a1fc6286@nixpkgs.nixlore.dev>
-In-Reply-To: <8969@nixpkgs.nixlore.dev>
-References: <8969@nixpkgs.nixlore.dev>
+Subject: nixos-container: wrong message for --show-trace
+Date: Fri, 24 Jul 2015 02:29:28 +0000
+Message-ID: <8970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8969/commits/26d5a1fc62866812bb142cd228752c33bbbab214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8970
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/databases/postgresql.nix | 1 +
- 1 file changed, 1 insertion(+)
+```
+$ sudo nixos-container create test --config "services.postgresql.enable = true;"
+[sudo] password for danbst: 
+host IP is 10.233.1.1, container IP is 10.233.1.2
+error: The option `services.postgresql.package' is used but not defined.
+(use ‘--show-trace’ to show detailed location information)
+/run/current-system/sw/bin/nixos-container: failed to build initial container configuration
 
-diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-index 97927055ce37..4cff2818f3bf 100644
---- a/nixos/modules/services/databases/postgresql.nix
-+++ b/nixos/modules/services/databases/postgresql.nix
-@@ -207,6 +207,7 @@ in
- 
-         serviceConfig =
-           { ExecStart = "@${postgresql}/bin/postgres postgres ${toString flags}";
-+            ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-             User = "postgres";
-             Group = "postgres";
-             PermissionsStartOnly = true;
+$ sudo nixos-container create test --config "services.postgresql.enable = true;" --show-trace
+Unknown option: show-trace
+
+$ 
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8970
