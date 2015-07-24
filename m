@@ -1,15 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "nathanielbaxter" <nathanielbaxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: including syslimits.h fails if glibc is in build inputs
-Date: Fri, 24 Jul 2015 02:34:06 +0000
-Message-ID: <8962.c124295476@nixpkgs.nixlore.dev>
-In-Reply-To: <8962@nixpkgs.nixlore.dev>
-References: <8962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wine: unstable and staging update: 1.7.46 -> 1.7.47
+Date: Fri, 24 Jul 2015 02:59:45 +0000
+Message-ID: <8913.c124299351@nixpkgs.nixlore.dev>
+In-Reply-To: <8913@nixpkgs.nixlore.dev>
+References: <8913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8962#issuecomment-124295476
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8913#issuecomment-124299351
+X-GitHub-Login: nathanielbaxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, after reverting e08b9ab8d3d6362c774a786797347fa7483af773 in `master`, VirtualBox compiles fine on `i686-linux` and `x86_64-linux`, now the interesting part is: why? Because that commit seems to be architecture-unrelated.
+Added winetricks update as suggested. They all built correctly locally and I did some testing of wineUnstable/wineStaging, I don't often use winetricks but it seems to build correctly (and it's only a small update).
+
+winetricks maintainer: @the-kenny
