@@ -1,19 +1,17 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cargo Build is broken
-Date: Fri, 24 Jul 2015 12:03:51 +0000
-Message-ID: <8966.c124499808@nixpkgs.nixlore.dev>
-In-Reply-To: <8966@nixpkgs.nixlore.dev>
-References: <8966@nixpkgs.nixlore.dev>
+Subject: Re: including syslimits.h fails if glibc is in build inputs
+Date: Fri, 24 Jul 2015 12:39:31 +0000
+Message-ID: <8962.c124507122@nixpkgs.nixlore.dev>
+In-Reply-To: <8962@nixpkgs.nixlore.dev>
+References: <8962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8966#issuecomment-124499808
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8962#issuecomment-124507122
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your code is almost correct. You need to remove `cargoSnapshot.cargo` and `rustPlatform.rustc` from `buildInputs`, because `buildRustPackage` already does that implicitly.
+OK, filtering out that glibc include path fixes the build, so I pushed that for now.
 
-Regarding `depsSha256`, currently there isn't a good way to calculate it. What I do is to just put a valid but incorrect hash there (for example, taking an existing hash and replacing the last character with a zero), and then try to build. Nix will then tell you that your hash is incorrect, and it will tell you the correct one.
-
-I will look into the `cargo` build failure.
+It seems some interaction with usage of `#include_next`, but I don't see the particular cause nor why it doesn't appear everywhere else. Perhaps having `libiconv = glibc;` on linux isn't a good thing.
