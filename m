@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: purescript test fails
-Date: Thu, 23 Jul 2015 23:37:21 +0000
-Message-ID: <8965.c124269224@nixpkgs.nixlore.dev>
-In-Reply-To: <8965@nixpkgs.nixlore.dev>
-References: <8965@nixpkgs.nixlore.dev>
+Subject: Re: including syslimits.h fails if glibc is in build inputs
+Date: Fri, 24 Jul 2015 00:51:13 +0000
+Message-ID: <8962.c124282462@nixpkgs.nixlore.dev>
+In-Reply-To: <8962@nixpkgs.nixlore.dev>
+References: <8962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8965#issuecomment-124269224
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8962#issuecomment-124282462
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test fails because required files are missing from the release tarball! The release available from Hackage is incomplete. This is a bug that should be fixed upstream.
+Done. The issue seems to be in commit e08b9ab8d3d6362c774a786797347fa7483af773.
