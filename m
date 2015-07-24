@@ -1,15 +1,19 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: including syslimits.h fails if glibc is in build inputs
-Date: Fri, 24 Jul 2015 11:49:31 +0000
-Message-ID: <8962.c124497770@nixpkgs.nixlore.dev>
-In-Reply-To: <8962@nixpkgs.nixlore.dev>
-References: <8962@nixpkgs.nixlore.dev>
+Subject: Re: Cargo Build is broken
+Date: Fri, 24 Jul 2015 12:03:51 +0000
+Message-ID: <8966.c124499808@nixpkgs.nixlore.dev>
+In-Reply-To: <8966@nixpkgs.nixlore.dev>
+References: <8966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8962#issuecomment-124497770
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8966#issuecomment-124499808
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat if you read carefully what I (tried) explained above, that error also happens on x64 when glibc is in NIX_CFLAGS_COMPILE. But, virtualbox luckily compiles on x64 for some other reason.
+Your code is almost correct. You need to remove `cargoSnapshot.cargo` and `rustPlatform.rustc` from `buildInputs`, because `buildRustPackage` already does that implicitly.
+
+Regarding `depsSha256`, currently there isn't a good way to calculate it. What I do is to just put a valid but incorrect hash there (for example, taking an existing hash and replacing the last character with a zero), and then try to build. Nix will then tell you that your hash is incorrect, and it will tell you the correct one.
+
+I will look into the `cargo` build failure.
