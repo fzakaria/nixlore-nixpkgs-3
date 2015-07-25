@@ -1,23 +1,24 @@
 From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: insanity: polkit depends on spidermonkey
-Date: Sat, 25 Jul 2015 19:49:58 +0000
-Message-ID: <8989@nixpkgs.nixlore.dev>
+Subject: Re: insanity: polkit depends on spidermonkey
+Date: Sat, 25 Jul 2015 20:20:56 +0000
+Message-ID: <8989.c124884357@nixpkgs.nixlore.dev>
+In-Reply-To: <8989@nixpkgs.nixlore.dev>
+References: <8989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8989#issuecomment-124884357
 X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Citing the offender:
-
+Quoting thoughtpolice from #nixos:
 ```
-[deepfire@andromedae:~/src/nixpkgs]$ head -n3 pkgs/development/libraries/polkit/default.nix
-{ stdenv, fetchurl, pkgconfig, glib, expat, pam, intltool, spidermonkey
-, gobjectIntrospection, libxslt, docbook_xsl, docbook_xml_dtd_412
-, useSystemd ? stdenv.isLinux, systemd }:
+<thoughtpolice> You can disable polkit in your configuration.nix. It's
+                unclear how much stuff will continue to work without it,
+                I dunno.
+<thoughtpolice> e.g. networkmanager enables polkit authorization
+                rules. These require JavaScript. Although, it would be
+                nice to replace the spidermonkey dependency anyway...
+<thoughtpolice> Or rather, the way it will work.
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/8989
