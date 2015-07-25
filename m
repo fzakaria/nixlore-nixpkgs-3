@@ -1,15 +1,28 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "samuelrivas" <samuelrivas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Allow customizing PS1 in myEnvFun subshell
-Date: Tue, 26 May 2015 10:17:00 +0000
-Message-ID: <5562.c105478002@nixpkgs.nixlore.dev>
-In-Reply-To: <5562@nixpkgs.nixlore.dev>
-References: <5562@nixpkgs.nixlore.dev>
+Subject: Re: Better documentation for python.buildEnv / virtualenv
+Date: Sat, 25 Jul 2015 07:37:24 +0000
+Message-ID: <5623.c124816891@nixpkgs.nixlore.dev>
+In-Reply-To: <5623@nixpkgs.nixlore.dev>
+References: <5623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5562#issuecomment-105478002
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5623#issuecomment-124816891
+X-GitHub-Login: samuelrivas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping
+It took me a while to find out that one can run this to get all dependencies rooted for GC
+
+```
+$ nix-shell . --indirect --add-root .gcroots/dep
+```
+
+It is not mentioned in the man page for nix-shell, but I think is worth doing. Unless I am very wrong the
+
+```
+$ nix-instantiate . --indirect --add-root `pwd`/shell.drv
+$ nix-shell `pwd`/shell.drv
+```
+
+trick just adds a gc-root for the drv file, which is not what I would think of when asking for a "gc rooted nix shell environment." Generating the drv file is definitely not the most time consuming part of running `nix-shell` in a clean environment :)
