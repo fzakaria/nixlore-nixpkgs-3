@@ -1,41 +1,21 @@
-From: "AndersonTorres" <torres.anderson.85@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Stella: 4.6 -> 4.6.1
-Date: Sat, 25 Jul 2015 14:05:48 +0000
-Message-ID: <8984.patch.6ccd69872a1b@nixpkgs.nixlore.dev>
-In-Reply-To: <8984@nixpkgs.nixlore.dev>
-References: <8984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apache-httpd: update minor versions of both 2.2 and 2.4 for security-related fixes
+Date: Sat, 25 Jul 2015 15:02:04 +0000
+Message-ID: <8985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8984/commits/6ccd69872a1b7349aec68e244ede8c331874c5ba
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8985
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/stella/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+Latest available versions of both.
 
-diff --git a/pkgs/misc/emulators/stella/default.nix b/pkgs/misc/emulators/stella/default.nix
-index a2338f376a74..04976a2bb839 100644
---- a/pkgs/misc/emulators/stella/default.nix
-+++ b/pkgs/misc/emulators/stella/default.nix
-@@ -4,15 +4,14 @@ with stdenv.lib;
- stdenv.mkDerivation rec {
- 
-   name = "stella-${version}";
--  version = "4.6";
-+  version = "4.6.1";
- 
-   src = fetchurl {
-     url = "http://downloads.sourceforge.net/project/stella/stella/${version}/${name}-src.tar.gz";
--    sha256 = "03vg8cxr0hn99vrr2dcwhv610xi9vhlw08ypazpm0nny522a9j4d";
-+    sha256 = "126jph21b70jlxapzmll8pq36i53lb304hbsiap25160vdqid4n1";
-   };
- 
--  buildInputs = with stdenv.lib;
--  [ pkgconfig SDL2 ];
-+  buildInputs = [ pkgconfig SDL2 ];
- 
-   meta = {
-     description = "An open-source Atari 2600 VCS emulator";
+Should probably back-port these to stable too, but 2.4.12->2.4.16 might be a bit of a jump for stable. Possibly the right thing to do is to bring it up to just 2.4.14 on stable, which is the last release including security fixes.
+
+?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8985
+base-commit: 9d5508d85c33b8fb22d79dde6176792eac2c2696
