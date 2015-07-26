@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS closure size increase
-Date: Sun, 26 Jul 2015 12:05:26 +0000
-Message-ID: <8990.c124975914@nixpkgs.nixlore.dev>
-In-Reply-To: <8990@nixpkgs.nixlore.dev>
-References: <8990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pipelight: Add support for 32 bit linux.
+Date: Sun, 26 Jul 2015 13:41:55 +0000
+Message-ID: <9000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8990#issuecomment-124975914
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9000
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The separate building of poppler parts is a problem; maybe with some extra amount of work it could be fixed. c0d5cd0ff9 Therefore, we either get a bloat in space or in build-time dependencies (qt4, qt5).
+Done so by using the 32 bit stdenv as the requirement
+of this package was to be provided with a 32 bit
+compiler.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9000
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
