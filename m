@@ -1,88 +1,96 @@
-From: "Philip Potter" <philip.g.potter@gmail.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel: fix build, make compatible with openjdk
-Date: Sun, 26 Jul 2015 20:56:26 +0000
-Message-ID: <9008.patch.76dd430cd87c@nixpkgs.nixlore.dev>
-In-Reply-To: <9008@nixpkgs.nixlore.dev>
-References: <9008@nixpkgs.nixlore.dev>
+Subject: Re: Steam broken with radeon (foss) drivers
+Date: Sun, 26 Jul 2015 21:16:31 +0000
+Message-ID: <9003.c125040948@nixpkgs.nixlore.dev>
+In-Reply-To: <9003@nixpkgs.nixlore.dev>
+References: <9003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9008/commits/76dd430cd87c1fe9d859843c5d228abbdc7923bb
-X-GitHub-Login: philandstuff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9003#issuecomment-125040948
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bazel 981b7bc1 depends on protobuf-2.5 and won't work with 2.6 (and in
-bbe84fe3d upgraded straight to protobuf 3.0.0-alpha3); this commit fixes
-the dependency to depend on protobuf2_5 specifically.
+@hrdinka There are no 64bit libs: :cry: 
 
-The bazel compile.sh needs `which` on the PATH; so this commit adds that
-as a dependency.
-
-Setting JAVA_HOME to ${jdk} broke bazel when used with openjdk, with the
-message:
-
-    Problem with java installation: couldn't find/access rt.jar in /nix/store/z9vc0vzyzhnpl5l5inmqdnvdnbxmmmg7-openjdk-8u60b24
-
-This is because if you set JAVA_HOME, bazel will look for rt.jar in
-$JAVA_HOME/lib and $JAVA_HOME/jre/lib, but the nixpkgs openjdk
-distribution puts rt.jar in ${jdk}/lib/openjdk/jre/lib for some reason.
-
-To fix this, this commit uses the ${jdk.home} passthru value to use the
-appropriate JAVA_HOME for the given jdk.
-
-As bazel now works with openjdk, and openjdk is free while oraclejdk is
-not, this commit changes the default jdk for bazel to openjdk.
-
-Since this package didn't have a listed maintainer, I'm claiming it.
----
- pkgs/development/tools/build-managers/bazel/default.nix | 7 ++++---
- pkgs/top-level/all-packages.nix                         | 2 +-
- 2 files changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-index e9ddc17bb026..ff23390d79ca 100644
---- a/pkgs/development/tools/build-managers/bazel/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, jdk, zip, zlib, protobuf, pkgconfig, libarchive, unzip, makeWrapper }:
-+{ stdenv, fetchFromGitHub, jdk, zip, zlib, protobuf2_5, pkgconfig, libarchive, unzip, which, makeWrapper }:
- 
- stdenv.mkDerivation rec {
-   name = "bazel-20150326.981b7bc1";
-@@ -10,19 +10,20 @@ stdenv.mkDerivation rec {
-     sha256 = "0i9gxgqhfmix7hmkb15s7h9f8ssln08pixqm26pd1d20g0kfyxj7";
-   };
- 
--  buildInputs = [ pkgconfig protobuf zlib zip jdk libarchive unzip makeWrapper ];
-+  buildInputs = [ pkgconfig protobuf2_5 zlib zip jdk libarchive unzip which makeWrapper ];
- 
-   installPhase = ''
-     PROTOC=protoc bash compile.sh
-     mkdir -p $out/bin $out/share
-     cp -R output $out/share/bazel
-     ln -s $out/share/bazel/bazel $out/bin/bazel
--    wrapProgram $out/bin/bazel --set JAVA_HOME "${jdk}"
-+    wrapProgram $out/bin/bazel --set JAVA_HOME "${jdk.home}"
-   '';
- 
-   meta = {
-     homepage = http://github.com/google/bazel/;
-     description = "Build tool that builds code quickly and reliably";
-     license = stdenv.lib.licenses.asl20;
-+    maintainers = [ stdenv.lib.maintainers.philandstuff ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b8a389aa70f7..13d0e4dddbbd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5283,7 +5283,7 @@ let
- 
-   bam = callPackage ../development/tools/build-managers/bam {};
- 
--  bazel = callPackage ../development/tools/build-managers/bazel { jdk = oraclejdk8; };
-+  bazel = callPackage ../development/tools/build-managers/bazel { jdk = openjdk8; };
- 
-   bin_replace_string = callPackage ../development/tools/misc/bin_replace_string { };
- 
+```
+jascha at sinope in ~/.local/share/Steam
+$ find
+.
+./linux32
+./linux32/steamerrorreporter
+./steam.sh
+./steam_install_agreement.txt
+./steamdeps.txt
+./ubuntu12_32
+./ubuntu12_32/crashhandler.so
+./ubuntu12_32/steam-runtime
+./ubuntu12_32/steam-runtime/COPYING
+./ubuntu12_32/steam-runtime/common-licenses
+./ubuntu12_32/steam-runtime/common-licenses/GPL
+./ubuntu12_32/steam-runtime/common-licenses/Artistic
+./ubuntu12_32/steam-runtime/common-licenses/LGPL-2.1
+./ubuntu12_32/steam-runtime/common-licenses/BSD
+./ubuntu12_32/steam-runtime/common-licenses/GPL-1
+./ubuntu12_32/steam-runtime/common-licenses/GFDL-1.3
+./ubuntu12_32/steam-runtime/common-licenses/Apache-2.0
+./ubuntu12_32/steam-runtime/common-licenses/GPL-3
+./ubuntu12_32/steam-runtime/common-licenses/GFDL
+./ubuntu12_32/steam-runtime/common-licenses/LGPL
+./ubuntu12_32/steam-runtime/common-licenses/LGPL-3
+./ubuntu12_32/steam-runtime/common-licenses/GFDL-1.2
+./ubuntu12_32/steam-runtime/common-licenses/GPL-2
+./ubuntu12_32/steam-runtime/common-licenses/LGPL-2
+./ubuntu12_32/steam-runtime/README.txt
+./ubuntu12_32/steam-runtime/i386
+./ubuntu12_32/steam-runtime/i386/usr
+./ubuntu12_32/steam-runtime/i386/usr/lib
+./ubuntu12_32/steam-runtime/i386/usr/lib/i386-linux-gnu
+./ubuntu12_32/steam-runtime/i386/usr/lib/i386-linux-gnu/libfreetype.so.6.8.0
+./ubuntu12_32/steam-runtime/i386/usr/lib/i386-linux-gnu/libX11.so.6
+./ubuntu12_32/steam-runtime/i386/usr/lib/i386-linux-gnu/libXrandr.so.2
+./ubuntu12_32/steam-runtime/i386/usr/lib/i386-linux-gnu/libXdmcp.so.6
+./ubuntu12_32/steam-runtime/i386/usr/lib/i386-linux-gnu/libXrender.so.1
+./ubuntu12_32/steam-runtime/i386/usr/lib/i386-linux-gnu/libXdmcp.so.6.0.0
+./ubuntu12_32/steam-runtime/i386/usr/lib/i386-linux-gnu/libX11.so.6.3.0
+./ubuntu12_32/steam-runtime/i386/usr/lib/i386-linux-gnu/libXrender.so.1.3.0
+./ubuntu12_32/steam-runtime/i386/usr/lib/i386-linux-gnu/libstdc++.so.6.0.18
+./ubuntu12_32/steam-runtime/i386/usr/lib/i386-linux-gnu/libxcb.so.1
+./ubuntu12_32/steam-runtime/i386/usr/lib/i386-linux-gnu/libstdc++.so.6
+./ubuntu12_32/steam-runtime/i386/usr/lib/i386-linux-gnu/libXau.so.6.0.0
+./ubuntu12_32/steam-runtime/i386/usr/lib/i386-linux-gnu/libfreetype.so.6
+./ubuntu12_32/steam-runtime/i386/usr/lib/i386-linux-gnu/libxcb.so.1.1.0
+./ubuntu12_32/steam-runtime/i386/usr/lib/i386-linux-gnu/libXau.so.6
+./ubuntu12_32/steam-runtime/i386/usr/lib/i386-linux-gnu/libXrandr.so.2.2.0
+./ubuntu12_32/steam-runtime/i386/usr/lib/gcc
+./ubuntu12_32/steam-runtime/i386/usr/lib/gcc/i686-linux-gnu
+./ubuntu12_32/steam-runtime/i386/usr/lib/gcc/i686-linux-gnu/4.6.3
+./ubuntu12_32/steam-runtime/i386/usr/share
+./ubuntu12_32/steam-runtime/i386/usr/share/doc
+./ubuntu12_32/steam-runtime/i386/usr/share/doc/libxrandr2
+./ubuntu12_32/steam-runtime/i386/usr/share/doc/libxrandr2/copyright
+./ubuntu12_32/steam-runtime/i386/usr/share/doc/libxau6
+./ubuntu12_32/steam-runtime/i386/usr/share/doc/libxau6/copyright
+./ubuntu12_32/steam-runtime/i386/usr/share/doc/libgcc1
+./ubuntu12_32/steam-runtime/i386/usr/share/doc/gcc-4.6-base
+./ubuntu12_32/steam-runtime/i386/usr/share/doc/gcc-4.6-base/copyright
+./ubuntu12_32/steam-runtime/i386/usr/share/doc/libxrender1
+./ubuntu12_32/steam-runtime/i386/usr/share/doc/libxrender1/copyright
+./ubuntu12_32/steam-runtime/i386/usr/share/doc/libfreetype6
+./ubuntu12_32/steam-runtime/i386/usr/share/doc/libfreetype6/copyright
+./ubuntu12_32/steam-runtime/i386/usr/share/doc/libxdmcp6
+./ubuntu12_32/steam-runtime/i386/usr/share/doc/libxdmcp6/copyright
+./ubuntu12_32/steam-runtime/i386/usr/share/doc/libxcb1
+./ubuntu12_32/steam-runtime/i386/usr/share/doc/libxcb1/copyright
+./ubuntu12_32/steam-runtime/i386/usr/share/doc/libx11-6
+./ubuntu12_32/steam-runtime/i386/usr/share/doc/libx11-6/copyright
+./ubuntu12_32/steam-runtime/i386/usr/share/doc/libstdc++6
+./ubuntu12_32/steam-runtime/i386/lib
+./ubuntu12_32/steam-runtime/i386/lib/i386-linux-gnu
+./ubuntu12_32/steam-runtime/i386/lib/i386-linux-gnu/libgcc_s.so.1
+./ubuntu12_32/steam
+./bootstrap.tar.xz
+./logs
+./logs/bootstrap_log.txt
+```
