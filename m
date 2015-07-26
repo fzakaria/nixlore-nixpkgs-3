@@ -1,15 +1,24 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "philandstuff" <philandstuff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] theme-vertex: init at 20150718
-Date: Sun, 26 Jul 2015 20:33:11 +0000
-Message-ID: <8979.merged.1437942791@nixpkgs.nixlore.dev>
-In-Reply-To: <8979@nixpkgs.nixlore.dev>
-References: <8979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix bazel package
+Date: Sun, 26 Jul 2015 20:56:25 +0000
+Message-ID: <9008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8979
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9008
+X-GitHub-Login: philandstuff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bb59f2c571fa5ab9c1718162ea958ab30a959c5.
+google/bazel@981b7bc1 depends on protobuf-2.5 and won't work with 2.6 (and in
+google/bazel@bbe84fe3d upgraded straight to protobuf 3.0.0-alpha3); this commit fixes
+the dependency to depend on protobuf2_5 specifically.
+
+The bazel compile.sh needs `which` on the PATH; so this commit adds that
+as a dependency.
+
+Since this package didn't have a listed maintainer, I'm claiming it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9008
+base-commit: f12065cba6f190289084e973b4a150c05df1bacb
