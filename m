@@ -1,15 +1,15 @@
-From: "flosse" <flosse@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: broken coffee-script
-Date: Sun, 26 Jul 2015 09:07:15 +0000
-Message-ID: <8836.closed.1437901635@nixpkgs.nixlore.dev>
-In-Reply-To: <8836@nixpkgs.nixlore.dev>
-References: <8836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg-server: Fix XKB_BINDIR usage.
+Date: Sun, 26 Jul 2015 09:56:46 +0000
+Message-ID: <8993.c124966405@nixpkgs.nixlore.dev>
+In-Reply-To: <8993@nixpkgs.nixlore.dev>
+References: <8993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8836
-X-GitHub-Login: flosse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8993#issuecomment-124966405
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+cc @edolstra @shlevy
