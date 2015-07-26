@@ -1,19 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pidgin: better plugin support
-Date: Sun, 26 Jul 2015 11:50:21 +0000
-Message-ID: <8999@nixpkgs.nixlore.dev>
+Subject: Re: NixOS closure size increase
+Date: Sun, 26 Jul 2015 12:05:26 +0000
+Message-ID: <8990.c124975914@nixpkgs.nixlore.dev>
+In-Reply-To: <8990@nixpkgs.nixlore.dev>
+References: <8990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8990#issuecomment-124975914
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently some things are searched on a wrong place. Noticed by @akaWolf.
-`gtkutils: gdk_pixbuf_new_from_file() returned nothing for file /nix/store/fcj5mra7lqh2qd3wmcfkwhwq8iihfv6a-pidgin-2.10.11/share/pixmaps/pidgin/protocols/16/vkontakte.png: Failed to open file '/nix/store/fcj5mra7lqh2qd3wmcfkwhwq8iihfv6a-pidgin-2.10.11/share/pixmaps/pidgin/protocols/16/vkontakte.png': No such file or directory`
-
-Most likely, our patch for setting plugin search path will need to get improved.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/8999
+The separate building of poppler parts is a problem; maybe with some extra amount of work it could be fixed. c0d5cd0ff9 Therefore, we either get a bloat in space or in build-time dependencies (qt4, qt5).
