@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "henrytill" <henrytill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Qtile window manager - http://www.qtile.org/
-Date: Sun, 26 Jul 2015 17:53:36 +0000
-Message-ID: <8741.c125022874@nixpkgs.nixlore.dev>
-In-Reply-To: <8741@nixpkgs.nixlore.dev>
-References: <8741@nixpkgs.nixlore.dev>
+Subject: Re: Designing a port-knocking NixOS module
+Date: Sun, 26 Jul 2015 18:00:00 +0000
+Message-ID: <8938.c125023273@nixpkgs.nixlore.dev>
+In-Reply-To: <8938@nixpkgs.nixlore.dev>
+References: <8938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8741#issuecomment-125022874
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8938#issuecomment-125023273
+X-GitHub-Login: henrytill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @domenkozar
+What about a `networking.portknocking.strict` option which will throw an `abort` if there are other open ports?
