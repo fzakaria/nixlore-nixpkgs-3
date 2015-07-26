@@ -1,8 +1,8 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pidgin-mra: init at 54b2992
-Date: Sun, 26 Jul 2015 10:13:39 +0000
-Message-ID: <8996.closed.1437905619@nixpkgs.nixlore.dev>
+Date: Sun, 26 Jul 2015 10:14:08 +0000
+Message-ID: <8996.reopened.1437905648@nixpkgs.nixlore.dev>
 In-Reply-To: <8996@nixpkgs.nixlore.dev>
 References: <8996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
