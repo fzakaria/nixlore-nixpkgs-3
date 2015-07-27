@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt5 TLS is not packaged properly
-Date: Mon, 27 Jul 2015 20:13:14 +0000
-Message-ID: <9018.c125329368@nixpkgs.nixlore.dev>
-In-Reply-To: <9018@nixpkgs.nixlore.dev>
-References: <9018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghcNokinds: update 20150703 -> 20150718
+Date: Mon, 27 Jul 2015 20:17:20 +0000
+Message-ID: <9019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9018#issuecomment-125329368
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9019
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's what I saw too, when I was rebuilding Quassel with KF5 support. I'll try out the build on my server tonight and if all goes well, I'll switch back to the Qt 5 build for the NixOS module.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9019
+base-commit: 0411a4c376de8b3d9ab2a03c84c8b310f59b6380
