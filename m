@@ -1,17 +1,15 @@
-From: "eskimor" <eskimor@users.noreply.github.com>
+From: "aycanirican" <aycanirican@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Need to generate a 'dir' file for Texinfo manuals
-Date: Sat, 18 Jul 2015 20:36:14 +0000
-Message-ID: <3030.c122595690@nixpkgs.nixlore.dev>
-In-Reply-To: <3030@nixpkgs.nixlore.dev>
-References: <3030@nixpkgs.nixlore.dev>
+Subject: Re: Let cabal builder set --enable-executable-profiling
+Date: Mon, 27 Jul 2015 12:26:12 +0000
+Message-ID: <2734.c125186802@nixpkgs.nixlore.dev>
+In-Reply-To: <2734@nixpkgs.nixlore.dev>
+References: <2734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3030#issuecomment-122595690
-X-GitHub-Login: eskimor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2734#issuecomment-125186802
+X-GitHub-Login: aycanirican
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is this closed? I am going to use the posted workaround - thanks for that! On nixos 14.12 this is still (or again) present. Reopen?
-
-The workaround does not seem to work for me :-(
++1 for this.
