@@ -1,17 +1,16 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: insanity: polkit depends on spidermonkey
-Date: Mon, 27 Jul 2015 17:12:33 +0000
-Message-ID: <8989.c125275703@nixpkgs.nixlore.dev>
-In-Reply-To: <8989@nixpkgs.nixlore.dev>
-References: <8989@nixpkgs.nixlore.dev>
+Subject: Qt5 TLS is not packaged properly
+Date: Mon, 27 Jul 2015 18:59:41 +0000
+Message-ID: <9018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8989#issuecomment-125275703
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9018
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's something you should take up with the polkit maintainers.
+See [this comment](https://github.com/NixOS/nixpkgs/commit/c61d048427719d6e0c131f58825331df0a9d4ccc#commitcomment-12379971). Quassel cannot detect Qt5's TLS module for some reason.
 
-But note that only root can specify such rules, so I don't really see the (security) problem.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9018
