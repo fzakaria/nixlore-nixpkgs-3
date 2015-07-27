@@ -1,15 +1,15 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "christianlask" <christianlask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: including syslimits.h fails if glibc is in build inputs
-Date: Mon, 27 Jul 2015 11:10:24 +0000
-Message-ID: <8962.c125167956@nixpkgs.nixlore.dev>
-In-Reply-To: <8962@nixpkgs.nixlore.dev>
-References: <8962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torbrowser: 4.5.2 -> 4.5.3
+Date: Mon, 27 Jul 2015 11:24:17 +0000
+Message-ID: <8995.c125171910@nixpkgs.nixlore.dev>
+In-Reply-To: <8995@nixpkgs.nixlore.dev>
+References: <8995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8962#issuecomment-125167956
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8995#issuecomment-125171910
+X-GitHub-Login: christianlask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe I'm mistaken, but gcc 4.9 seems to be failing due to what looks like a similar glibc/gcc header issue: https://hydra.nixos.org/build/24001011
+I'll close it, then. Didn't see that PR beforehand.
