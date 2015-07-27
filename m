@@ -1,38 +1,15 @@
-From: "Daniel Brockman" <daniel@brockman.se>
+From: "aflatter" <aflatter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flow: 0.1.0 -> 0.13.1
-Date: Mon, 27 Jul 2015 09:54:45 +0000
-Message-ID: <9013.patch.322358db03de@nixpkgs.nixlore.dev>
-In-Reply-To: <9013@nixpkgs.nixlore.dev>
-References: <9013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add phantomjs2
+Date: Mon, 27 Jul 2015 10:22:06 +0000
+Message-ID: <8683.c125157408@nixpkgs.nixlore.dev>
+In-Reply-To: <8683@nixpkgs.nixlore.dev>
+References: <8683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9013/commits/322358db03dea08bcd8ba5efb641d8e55eb6fddf
-X-GitHub-Login: dbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8683#issuecomment-125157408
+X-GitHub-Login: aflatter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/flow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index 0777b5a5f9a6..893ac521307b 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchFromGitHub, ocaml, libelf }:
- 
- stdenv.mkDerivation rec {
--  version = "0.1.0";
-+  version = "0.13.1";
-   name = "flow-${version}";
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "flow";
-     rev = "v${version}";
--    sha256 = "1f33zmajd6agb36gp8bwj0yqihjhxnkpig9x3a4ggn369x6ixhn3";
-+    sha256 = "1p7rzhvmz9y7ii2z05mfdb49i45f82kx8c9ywciwqma06zycvd80";
-   };
- 
-   installPhase = ''
+@pSub this should be ready to merge
