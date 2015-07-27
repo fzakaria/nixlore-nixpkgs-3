@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torbrowser: 4.5.2 -> 4.5.3
-Date: Mon, 27 Jul 2015 08:26:04 +0000
-Message-ID: <8995.c125123567@nixpkgs.nixlore.dev>
-In-Reply-To: <8995@nixpkgs.nixlore.dev>
-References: <8995@nixpkgs.nixlore.dev>
+Subject: Re: Designing a port-knocking NixOS module
+Date: Mon, 27 Jul 2015 08:27:16 +0000
+Message-ID: <8938.c125123833@nixpkgs.nixlore.dev>
+In-Reply-To: <8938@nixpkgs.nixlore.dev>
+References: <8938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8995#issuecomment-125123567
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8938#issuecomment-125123833
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/pull/8953
+@henrytill what about a warning when you are trying to hammer your own feet in every way? There are a number of occasions where we'd have to assert any single user mistake, and we don't do it as it would clutter everything uselessly. I don't really see the reason for this nitpicking as it's not a requirement for the module/system to work.
