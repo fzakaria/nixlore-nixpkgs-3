@@ -1,15 +1,15 @@
-From: "cheecheeo" <cheecheeo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] entr: init at 3.2
-Date: Tue, 28 Jul 2015 03:04:20 +0000
-Message-ID: <8937.c125419329@nixpkgs.nixlore.dev>
-In-Reply-To: <8937@nixpkgs.nixlore.dev>
-References: <8937@nixpkgs.nixlore.dev>
+Subject: Re: Steam broken with radeon (foss) drivers
+Date: Tue, 28 Jul 2015 05:06:21 +0000
+Message-ID: <9003.c125449286@nixpkgs.nixlore.dev>
+In-Reply-To: <9003@nixpkgs.nixlore.dev>
+References: <9003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8937#issuecomment-125419329
-X-GitHub-Login: cheecheeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9003#issuecomment-125449286
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nckx Thanks for the pointers :+1:
+Seems "solved" (or wasn't really broken).
