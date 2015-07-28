@@ -1,15 +1,18 @@
-From: "philandstuff" <philandstuff@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix bazel package
-Date: Tue, 28 Jul 2015 19:40:34 +0000
-Message-ID: <9008.c125732349@nixpkgs.nixlore.dev>
-In-Reply-To: <9008@nixpkgs.nixlore.dev>
-References: <9008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] canto-{curses,daemon}: {0.9.4,0.9.3} -> {0.9.6,0.9.5}
+Date: Tue, 28 Jul 2015 20:14:57 +0000
+Message-ID: <9032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9008#issuecomment-125732349
-X-GitHub-Login: philandstuff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9032
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased to master to see if this fixes travis. was getting merge conflicts in unrelated files ¯\(°_o)/¯
+Built and tested locally. The changelog can be found here:
+http://codezen.org/canto-ng/news/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9032
+base-commit: 67757f52b18c70d84b871669633c7b204bce2e24
