@@ -1,15 +1,26 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update utop and camlp4
-Date: Wed, 29 Jul 2015 05:01:15 +0000
-Message-ID: <9028.c125843772@nixpkgs.nixlore.dev>
-In-Reply-To: <9028@nixpkgs.nixlore.dev>
-References: <9028@nixpkgs.nixlore.dev>
+Subject: confusion using JACK with PulseAudio
+Date: Wed, 29 Jul 2015 05:23:18 +0000
+Message-ID: <9036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9028#issuecomment-125843772
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9036
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-About camlp4, please check that the `postConfigure` hook is still needed (I think they’ve solved part of the issue upstream https://github.com/ocaml/camlp4/commit/81ed5cf2e857c08e433d891328767ad7f07f1447). Can you also replace `fetchurl` by `fetchzip` or `fetchFromGitHub` that are more reliable than the first. Thank you.
+Following the [Using JACK With PulseAudio](https://nixos.org/wiki/Audio_HOWTO#Using_JACK_with_PulseAudio) wiki instructions leads to this scenario:
+
+![screenshot - 07282015 - 10 05 16 pm](https://cloud.githubusercontent.com/assets/106511/8950465/d315451c-3576-11e5-928a-6ef2059a85f5.png)
+
+I believe by default the PulseAudio JACK Sink and PulseAudio JACK Source are switched around.
+
+In PulseAudio lingo, "Sink" means an output device, and "Source" means an input device. Yet, the Sink is registered as a readable client and the Source is registered as a writable client, which is backwards.
+
+I think this happened because when you register a port, JackPortIsOutput/JackPortIsInput is relative to the server, not the client. See: https://github.com/jackaudio/example-clients/blob/master/simple_client.c#L121
+
+Indeed, applications are happily outputting to PulseAudio, but they go silent when I turn the JACK server on. This is explained by my hypothesis above.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9036
