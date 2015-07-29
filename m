@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "Bevaz" <Bevaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xserver: qtile as desktopManager
-Date: Wed, 29 Jul 2015 09:11:44 +0000
-Message-ID: <9034.c125887740@nixpkgs.nixlore.dev>
-In-Reply-To: <9034@nixpkgs.nixlore.dev>
-References: <9034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ccache: create symlinks to gcc utils in ccache-links bin directory
+Date: Wed, 29 Jul 2015 09:11:50 +0000
+Message-ID: <9039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9034#issuecomment-125887740
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9039
+X-GitHub-Login: Bevaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok as long as it works for you :)
+When using ccache some compiler utils are missing. For example, build of `spl` requires `cpp`. This patch makes symlinks in `ccache-links/bin` folder for every compiler binary.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9039
+base-commit: 5945655fd6fecaff19df5ad9f8946d2b764809c7
