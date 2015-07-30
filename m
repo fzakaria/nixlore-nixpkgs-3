@@ -1,34 +1,21 @@
-From: "Romain Delhommais" <romain@delhommais.com>
+From: "spencerjanssen" <spencerjanssen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wealthfolio: add luuumine as maintainer
-Date: Mon, 14 Dec 2026 19:48:22 +0000
-Message-ID: <602449.patch.8c95eabe7f0d@nixpkgs.nixlore.dev>
-In-Reply-To: <602449@nixpkgs.nixlore.dev>
-References: <602449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stage-1: fix typo that breaks resume
+Date: Thu, 30 Jul 2015 21:33:27 +0000
+Message-ID: <9056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602449/commits/8c95eabe7f0d4d9f2d11579c95d2fa10f965b1d3
-X-GitHub-Login: luuumine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9056
+X-GitHub-Login: spencerjanssen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/wealthfolio/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+$d should be $sd, this causes resume from hibernate to fail if
+resumeDevice is not explicitly set in config.  Introduced in commit:
+'stage-1: Shut up warnings about swap devices that don't exist yet'
 
-diff --git a/pkgs/by-name/we/wealthfolio/package.nix b/pkgs/by-name/we/wealthfolio/package.nix
-index 816f382cab57..5302643a4af4 100644
---- a/pkgs/by-name/we/wealthfolio/package.nix
-+++ b/pkgs/by-name/we/wealthfolio/package.nix
-@@ -93,7 +93,10 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://wealthfolio.app/";
-     license = lib.licenses.agpl3Only;
-     mainProgram = "Wealthfolio";
--    maintainers = with lib.maintainers; [ kilianar ];
-+    maintainers = with lib.maintainers; [
-+      kilianar
-+      luuumine
-+    ];
-     platforms = lib.platforms.linux;
-   };
- })
+Resume stopped working after a recent update, and this commit fixes it for me.  I tested this against current nixos-unstable, but I have not tested the change after rebasing on master.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9056
+base-commit: 942e74bec8ba8d3de286f16a68dd73f22b78ce00
