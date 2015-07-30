@@ -1,16 +1,17 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "necramirez" <necramirez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xserver: qtile as windowManager
-Date: Thu, 30 Jul 2015 05:36:36 +0000
-Message-ID: <9047.c126190888@nixpkgs.nixlore.dev>
-In-Reply-To: <9047@nixpkgs.nixlore.dev>
-References: <9047@nixpkgs.nixlore.dev>
+Subject: Re: tig: fails to run on Darwin
+Date: Thu, 30 Jul 2015 07:42:43 +0000
+Message-ID: <8660.c126211728@nixpkgs.nixlore.dev>
+In-Reply-To: <8660@nixpkgs.nixlore.dev>
+References: <8660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9047#issuecomment-126190888
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8660#issuecomment-126211728
+X-GitHub-Login: necramirez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, `none+qtile` works, but `xfce+qtile` works too, hence my question about differences.
-qtile moved to window managers.
+I also get this error when I installed tig from nix-env.
+
+I installed tig from the Git repo (https://github.com/jonas/tig), and it works fine.
