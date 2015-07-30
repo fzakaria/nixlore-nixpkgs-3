@@ -1,15 +1,15 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] new python lib pafy init version 0.3.74
-Date: Thu, 30 Jul 2015 16:11:24 +0000
-Message-ID: <9053.c126386043@nixpkgs.nixlore.dev>
-In-Reply-To: <9053@nixpkgs.nixlore.dev>
-References: <9053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimpPlugins.gmic: 1.5.7.2 -> 1.6.5.0
+Date: Thu, 30 Jul 2015 16:19:20 +0000
+Message-ID: <8859.merged.1438273160@nixpkgs.nixlore.dev>
+In-Reply-To: <8859@nixpkgs.nixlore.dev>
+References: <8859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9053#issuecomment-126386043
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8859
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@odi: could you squash all commits into one (except the maintainers one), rebasing against current master?
+Merged into master as 35231964af4d6a6bcbc16115f9b645cd010f0c3d.
