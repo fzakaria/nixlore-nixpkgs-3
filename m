@@ -1,15 +1,19 @@
-From: "jhenahan" <jhenahan@users.noreply.github.com>
+From: "BernardNotarianni" <BernardNotarianni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make fish easily configurable as a default shell
-Date: Wed, 15 Jul 2015 15:02:16 +0000
-Message-ID: <5331.c121644591@nixpkgs.nixlore.dev>
-In-Reply-To: <5331@nixpkgs.nixlore.dev>
-References: <5331@nixpkgs.nixlore.dev>
+Subject: Re: i3status needs a default configuration file
+Date: Thu, 30 Jul 2015 21:49:09 +0000
+Message-ID: <5093.c126502336@nixpkgs.nixlore.dev>
+In-Reply-To: <5093@nixpkgs.nixlore.dev>
+References: <5093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5331#issuecomment-121644591
-X-GitHub-Login: jhenahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5093#issuecomment-126502336
+X-GitHub-Login: BernardNotarianni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll look into how nix.sh gets written and such after work today. I wouldn't expect it to be too labor-intensive.
+Hi @anderspapitto,
+
+I am newbie too with Nixos, but its look like we could try modifying the [installFlags](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/window-managers/i3/status.nix#L15) used for building i3status.
+
+Might be a good first step into contributing to NixOs :smile:
