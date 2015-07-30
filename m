@@ -1,15 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Huge performance regression in NixOS evaluation
-Date: Wed, 29 Jul 2015 11:09:06 +0000
-Message-ID: <8152.c125920933@nixpkgs.nixlore.dev>
-In-Reply-To: <8152@nixpkgs.nixlore.dev>
-References: <8152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] isabelle: 2014 -> 2015
+Date: Thu, 30 Jul 2015 14:14:00 +0000
+Message-ID: <8510.c126342663@nixpkgs.nixlore.dev>
+In-Reply-To: <8510@nixpkgs.nixlore.dev>
+References: <8510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8152#issuecomment-125920933
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8510#issuecomment-126342663
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good job! :beers:
+I agree with the last comment; texLive a rather heavy thing.
