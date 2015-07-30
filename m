@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: find -perm /mode doesn't work on Darwin
-Date: Thu, 30 Jul 2015 08:39:54 +0000
-Message-ID: <9044.c126226677@nixpkgs.nixlore.dev>
-In-Reply-To: <9044@nixpkgs.nixlore.dev>
-References: <9044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncmpcpp: 0.6.4 -> 0.6.5
+Date: Thu, 30 Jul 2015 09:04:09 +0000
+Message-ID: <9052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9044#issuecomment-126226677
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9052
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, maybe most of the former rebuild has happened already. I can't really tell with the new queuing semantics. https://github.com/NixOS/hydra/issues/190#issuecomment-122644897 Anyway, it will be good to have this fixed in the upcoming release, 15.08 I'd call it ;-)
+Test build on unstable and test started.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9052
+base-commit: 5686921dd5292026b7fc1fe8919d549a958fa67f
