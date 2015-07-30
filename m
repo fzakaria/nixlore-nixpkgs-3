@@ -1,21 +1,17 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] popcorntime: 0.3.7.2 -> 0.3.8-3
-Date: Thu, 30 Jul 2015 18:57:21 +0000
-Message-ID: <8819.c126438644@nixpkgs.nixlore.dev>
-In-Reply-To: <8819@nixpkgs.nixlore.dev>
-References: <8819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] perl-LWP: enable tests + a few version bumps
+Date: Thu, 30 Jul 2015 19:15:45 +0000
+Message-ID: <8929.c126443336@nixpkgs.nixlore.dev>
+In-Reply-To: <8929@nixpkgs.nixlore.dev>
+References: <8929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8819#issuecomment-126438644
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8929#issuecomment-126443336
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor Yes, it is generated with npm2nix. It hasn't occurred to me that it was so big! :|
+Looking at the Travis-CI job it seemed it wanted to build some 2000 packages. I did dig into that a little and it seems that it is the cacert package that is the cause of most of the builds since cacert has a dependency on LWP.  I don't know if 2000 would be considered a mass-rebuild or not, though.
 
-An alternative would be to include a shrinkwrap file (a file that includes all specific versions of the dependencies and hash node_modules in its entirety) and use `npm install` to install all packages. The downside of this method is, IF the hash changes (and it very well could), you'd have no idea which of the dependencies has changed and just have to recreate the hash.
-
-Other than that, leaveDotGit was there for a reason, but I don't know whether it's still needed. I'll have to check when the build succeeds.
-
-At the moment it seems the popcorntime devs have moved their opensubtitles repository, which results in faulty dependency in popcorntime-desktop (cannot find https://git.popcorntime.io/popcorntime/opensubtitles.git). I've opened an issue at popcorntime: https://git.popcorntime.io/popcorntime/desktop/issues/1447
+In any case, thanks for the merge.
