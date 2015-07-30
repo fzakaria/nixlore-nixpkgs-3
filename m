@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia: 0.3.9 -> 0.3.10
-Date: Thu, 30 Jul 2015 11:07:00 +0000
-Message-ID: <9007.c126274459@nixpkgs.nixlore.dev>
-In-Reply-To: <9007@nixpkgs.nixlore.dev>
-References: <9007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wine: unstable and staging update: 1.7.46 -> 1.7.47
+Date: Thu, 30 Jul 2015 11:58:06 +0000
+Message-ID: <8913.closed.1438257486@nixpkgs.nixlore.dev>
+In-Reply-To: <8913@nixpkgs.nixlore.dev>
+References: <8913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9007#issuecomment-126274459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8913
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc maintainers: @7c6f434c, @ttuegel.
+Closed without merging.
