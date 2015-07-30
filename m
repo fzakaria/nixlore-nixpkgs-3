@@ -1,19 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wicd doesn't work on unstable
-Date: Thu, 30 Jul 2015 08:32:48 +0000
-Message-ID: <9014.c126224555@nixpkgs.nixlore.dev>
-In-Reply-To: <9014@nixpkgs.nixlore.dev>
-References: <9014@nixpkgs.nixlore.dev>
+Subject: Re: find -perm /mode doesn't work on Darwin
+Date: Thu, 30 Jul 2015 08:35:22 +0000
+Message-ID: <9044.c126225392@nixpkgs.nixlore.dev>
+In-Reply-To: <9044@nixpkgs.nixlore.dev>
+References: <9044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9014#issuecomment-126224555
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9044#issuecomment-126225392
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It actually works "a bit" - In the GTK interface it fails connecting. It says:
-- Connecting
-- Not connected
+Man pages confirm it being deprecated on all platforms, thanks! Staged.
 
-(or what the actual terms are) But afterwards I am connected.
+@domenkozar: there was a stdenv rebuild scheduled in staging and now there's another one &ndash; would you make Hydra not rebuild all twice?
