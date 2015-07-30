@@ -1,20 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: moreutils: Version 0.55 vanished from the mirror
-Date: Thu, 30 Jul 2015 08:38:15 +0000
-Message-ID: <9051@nixpkgs.nixlore.dev>
+Subject: Re: find -perm /mode doesn't work on Darwin
+Date: Thu, 30 Jul 2015 08:39:54 +0000
+Message-ID: <9044.c126226677@nixpkgs.nixlore.dev>
+In-Reply-To: <9044@nixpkgs.nixlore.dev>
+References: <9044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9051
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9044#issuecomment-126226677
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-moreutils is broken on unstable because it is not longer available through the mirror.
-
-**CC** maintainer: @k0ral 
-
-I will try to provide a fix.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/9051
+Hmm, maybe most of the former rebuild has happened already. I can't really tell with the new queuing semantics. https://github.com/NixOS/hydra/issues/190#issuecomment-122644897 Anyway, it will be good to have this fixed in the upcoming release, 15.08 I'd call it ;-)
