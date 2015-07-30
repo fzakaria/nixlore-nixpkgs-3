@@ -1,29 +1,16 @@
-From: "jkakar" <jkakar@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: elixir-1.0.5 doesn't work on OS X
-Date: Thu, 30 Jul 2015 03:55:26 +0000
-Message-ID: <9050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xserver: qtile as windowManager
+Date: Thu, 30 Jul 2015 05:36:36 +0000
+Message-ID: <9047.c126190888@nixpkgs.nixlore.dev>
+In-Reply-To: <9047@nixpkgs.nixlore.dev>
+References: <9047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9050
-X-GitHub-Login: jkakar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9047#issuecomment-126190888
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using Nix 1.9 on OS X 10.10.4 (Yosemite) with the `elixir-1.0.5` package.  It installs without issues, but when I try to use the `mix` tool I get this error:
-
-```
-$ mix
-/Users/jkakar/.nix-profile/bin/mix: line 3: Mix.start: command not found
-/Users/jkakar/.nix-profile/bin/mix: line 4: Mix.CLI.main: command not found
-```
-
-I'm using the unstable channel:
-
-```
-$ nix-channel --list
-nixpkgs https://nixos.org/channels/nixpkgs-unstable
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/9050
+Yes, `none+qtile` works, but `xfce+qtile` works too, hence my question about differences.
+qtile moved to window managers.
