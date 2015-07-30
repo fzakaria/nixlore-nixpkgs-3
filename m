@@ -1,45 +1,21 @@
-From: "gridaphobe" <gridaphobe@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: elixir-1.0.5 doesn't work on OS X
-Date: Thu, 30 Jul 2015 18:04:36 +0000
-Message-ID: <9050.c126420398@nixpkgs.nixlore.dev>
-In-Reply-To: <9050@nixpkgs.nixlore.dev>
-References: <9050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] popcorntime: 0.3.7.2 -> 0.3.8-3
+Date: Thu, 30 Jul 2015 18:57:21 +0000
+Message-ID: <8819.c126438644@nixpkgs.nixlore.dev>
+In-Reply-To: <8819@nixpkgs.nixlore.dev>
+References: <8819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9050#issuecomment-126420398
-X-GitHub-Login: gridaphobe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8819#issuecomment-126438644
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hrm, I get (also Nix 1.9 and OS X 10.10.4)
+@bjornfor Yes, it is generated with npm2nix. It hasn't occurred to me that it was so big! :|
 
-```
-$ mix
-Failed to execute process '/Users/gridaphobe/.nix-profile/bin/mix'. Reason:
-exec: Exec format error
-The file '/Users/gridaphobe/.nix-profile/bin/mix' is marked as an executable but could not be run by the operating system.
-```
+An alternative would be to include a shrinkwrap file (a file that includes all specific versions of the dependencies and hash node_modules in its entirety) and use `npm install` to install all packages. The downside of this method is, IF the hash changes (and it very well could), you'd have no idea which of the dependencies has changed and just have to recreate the hash.
 
-It seems to be an issue with the shebang in `~/.nix-profile/bin/mix` as
+Other than that, leaveDotGit was there for a reason, but I don't know whether it's still needed. I'll have to check when the build succeeds.
 
-```
-$ elixir ~/.nix-profile/bin/mix
-** (Mix) Could not find a Mix.Project, please ensure a mix.exs file is available
-```
-
-seems to work just fine.
-
-I don't see anything obviously wrong with
-
-```
-$ cat ~/.nix-profile/bin/mix
-#!/nix/store/3vl3kb4r8h6abzsl46gg1nhz7ip3s1x2-elixir-1.0.5/bin/elixir
-# Reminder: apply any changes in this file to bin\mix.bat
-Mix.start
-Mix.CLI.main
-```
-
-though...
-
-(PS hi @jkakar, long time no see :)
+At the moment it seems the popcorntime devs have moved their opensubtitles repository, which results in faulty dependency in popcorntime-desktop (cannot find https://git.popcorntime.io/popcorntime/opensubtitles.git). I've opened an issue at popcorntime: https://git.popcorntime.io/popcorntime/desktop/issues/1447
