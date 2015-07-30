@@ -1,15 +1,18 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Add eclipse plugins
-Date: Thu, 30 Jul 2015 16:57:10 +0000
-Message-ID: <9020.c126401339@nixpkgs.nixlore.dev>
-In-Reply-To: <9020@nixpkgs.nixlore.dev>
-References: <9020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: nix-daemon: update maxJobs description
+Date: Thu, 30 Jul 2015 17:06:13 +0000
+Message-ID: <9055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9020#issuecomment-126401339
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9055
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How about exposing buildEclipsePlugin and buildEclipseUpdateSite to end-users? (Maybe under pkgs.eclipses.plugins.*?) That would make it easy to use out-of-tree plugins.
+I bought an X2 in 2006. It was awesome.
+Use a more contemporary (if contrived) and model-agnostic example.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9055
+base-commit: 19c6cf7756415c7f620f0385aba3c9d65c17b5a3
