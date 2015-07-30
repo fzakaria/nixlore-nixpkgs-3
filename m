@@ -1,30 +1,47 @@
 From: "Oliver Dunkl" <oliver.dunkl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Add odi to list of maintainers
-Date: Thu, 30 Jul 2015 09:50:35 +0000
-Message-ID: <9053.patch.ad686d3762ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python-packages: pafy init version 0.3.74
+Date: Thu, 30 Jul 2015 09:50:36 +0000
+Message-ID: <9053.patch.8b71698c0728@nixpkgs.nixlore.dev>
 In-Reply-To: <9053@nixpkgs.nixlore.dev>
 References: <9053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9053/commits/ad686d3762ceaae90038097741d8fce9fe9773fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9053/commits/8b71698c0728647b1cdf9bb6fbc0c5bd803e2701
 X-GitHub-Login: odi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/top-level/python-packages.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index b0a08cfd6195..f4cd203e41df 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -177,6 +177,7 @@
-   nslqqq = "Nikita Mikhailov <nslqqq@gmail.com>";
-   obadz = "obadz <dav-nixos@odav.org>";
-   ocharles = "Oliver Charles <ollie@ocharles.org.uk>";
-+  odi = "Oliver Dunkl <oliver.dunkl@gmail.com>";
-   offline = "Jaka Hudoklin <jakahudoklin@gmail.com>";
-   olcai = "Erik Timan <dev@timan.info>";
-   orbitz = "Malcolm Matalka <mmatalka@gmail.com>";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e760380132fa..d8f05132d952 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16790,4 +16790,24 @@ let
+       maintainers = with maintainers; [ kamilchm ];
+     };
+   };
++
++  pafy = buildPythonPackage rec {
++    name = "pafy-${version}";
++    version = "0.3.74";
++
++    src = pkgs.fetchurl {
++      url = "https://pypi.python.org/packages/source/p/pafy/${name}.tar.gz";
++      md5 = "fbf0e7f85914eaf35f87837232eec09c";
++    };
++
++    propagatedBuildInputs = with self; [ youtube-dl ];
++
++    meta = with stdenv.lib; {
++      description = "A library to download YouTube content and retrieve metadata";
++      homepage = http://np1.github.io/pafy/;
++      license = licenses.lgpl3Plus;
++      maintainers = with maintainers; [ odi ];
++    };
++  };
++
+ }; in pythonPackages
