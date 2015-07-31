@@ -1,18 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "retrry" <retrry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Spacemacs packaging (incl. layer support)
-Date: Fri, 31 Jul 2015 16:31:29 +0000
-Message-ID: <9068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minecraft-server: 1.8.1 -> 1.8.8
+Date: Fri, 31 Jul 2015 18:21:11 +0000
+Message-ID: <9069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9068
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9069
+X-GitHub-Login: retrry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be very nice to have support for spacemacs in nixpkgs.
-
-I wrote up a few thoughts about packaging it: https://gist.github.com/Profpatsch/ddff34d495f57b505a6b
+Built and tested on x86_64.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/9068
+GitHub: https://github.com/NixOS/nixpkgs/pull/9069
+base-commit: 0310b484946f3b2434e997655c44687889058ce2
