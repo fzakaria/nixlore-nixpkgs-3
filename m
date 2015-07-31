@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tig: fails to run on Darwin
-Date: Fri, 31 Jul 2015 15:19:09 +0000
-Message-ID: <8660.c126723077@nixpkgs.nixlore.dev>
-In-Reply-To: <8660@nixpkgs.nixlore.dev>
-References: <8660@nixpkgs.nixlore.dev>
+Subject: Re: fonts.fonts requires a reboot
+Date: Fri, 31 Jul 2015 15:21:37 +0000
+Message-ID: <9027.c126723570@nixpkgs.nixlore.dev>
+In-Reply-To: <9027@nixpkgs.nixlore.dev>
+References: <9027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8660#issuecomment-126723077
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9027#issuecomment-126723570
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, so it is an issue with the package definition. Someone with a darwin machine has to investigate, I cannot as I do not have a darwin machine, sorry. The information posted in this issue should be helpful anyways.
+@danbst: there may be other things changed than just attributes (e.g. implementation, versions of dependencies, anything). Note that restarting display-manager would kill _all_ graphical programs and force you to re-log, which is why we don't do it by default.
