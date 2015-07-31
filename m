@@ -1,38 +1,39 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] perl-URIIMAP: init at 1.01
-Date: Fri, 31 Jul 2015 01:57:01 +0000
-Message-ID: <9058.patch.dd991dd57638@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] perl-IMAPClient: init at 0.13
+Date: Fri, 31 Jul 2015 01:57:02 +0000
+Message-ID: <9058.patch.2392cf18976b@nixpkgs.nixlore.dev>
 In-Reply-To: <9058@nixpkgs.nixlore.dev>
 References: <9058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9058/commits/dd991dd576386acac34779ba3b572d975e831156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9058/commits/2392cf18976b1fc3977af17912ce170ef6972e62
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/top-level/perl-packages.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 51bc30ad1c89..12be02bbf5b2 100644
+index 12be02bbf5b2..bfb16d3720e3 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -10504,6 +10504,15 @@ let self = _self // overrides; _self = with self; {
-     buildInputs = [URI TestMore];
+@@ -4674,6 +4674,16 @@ let self = _self // overrides; _self = with self; {
+     };
    };
  
-+  URIIMAP = buildPerlPackage {
-+    name = "URI-imap-1.01";
++  IMAPClient = buildPerlPackage {
++    name = "IMAP-Client-0.13";
 +    src = fetchurl {
-+      url = mirror://cpan/authors/id/C/CW/CWEST/URI-imap-1.01.tar.gz;
-+      sha256 = "0bdv6mrdijcq46r3lmz801rscs63f8p9qqliy2safd6fds4rj55v";
++      url = mirror://cpan/authors/id/C/CO/CONTEB/IMAP-Client-0.13.tar.gz;
++      sha256 = "15fa4hpw2rqg2iadyz10rnv99hns78wph5qlh3257a3mbfjjyyla";
 +    };
-+    propagatedBuildInputs = [URI];
++    propagatedBuildInputs = [IOSocketSSL URIIMAP];
++    doCheck = false; # nondeterministic
 +  };
 +
-   URINested = buildPerlModule {
-     name = "URI-Nested-0.10";
+   ImportInto = buildPerlPackage {
+     name = "Import-Into-1.002004";
      src = fetchurl {
