@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Maxdamantus" <Maxdamantus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tig: fails to run on Darwin
-Date: Fri, 31 Jul 2015 09:14:07 +0000
-Message-ID: <8660.c126617979@nixpkgs.nixlore.dev>
-In-Reply-To: <8660@nixpkgs.nixlore.dev>
-References: <8660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg-server: Fix XKB_BINDIR usage.
+Date: Fri, 31 Jul 2015 09:17:04 +0000
+Message-ID: <8993.c126619151@nixpkgs.nixlore.dev>
+In-Reply-To: <8993@nixpkgs.nixlore.dev>
+References: <8993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8660#issuecomment-126617979
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8993#issuecomment-126619151
+X-GitHub-Login: Maxdamantus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you try to checkout the tag for 2.1.1 in your tig clone and `configure --prefix... && make && make install` from there? Does it fail like when installing via `nix-env`?
+I've tested that I can now actually run Xorg, yes. I haven't tried the NixOS invocation of it, but it includes the same workaround, just not in a place in a loop that might be called 0 or more times.
