@@ -1,20 +1,17 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "Bevaz" <Bevaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Firewall blocks internal libvirtd packets
-Date: Fri, 31 Jul 2015 14:33:06 +0000
-Message-ID: <9067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: set attribute isGNU = true
+Date: Fri, 31 Jul 2015 14:44:51 +0000
+Message-ID: <9066.c126711996@nixpkgs.nixlore.dev>
+In-Reply-To: <9066@nixpkgs.nixlore.dev>
+References: <9066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9067
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9066#issuecomment-126711996
+X-GitHub-Login: Bevaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libvirtd creates a default virtual switch (called `virbr0`) with a running DHCP server for all guest VMs. Our firewall seems to block all (or DHCP specific?) packets to guest VMs because when I disable the firwall it works.
+> So I have no idea who is maintaining the ccache stdenv. cc
 
-I've already put all libvirt related interfaces to `networking.firewall.trustedInterfaces` and allowed DHCP specific ports for TCP/UDP but the problem isn't solved.
-
-Any ideas?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/9067
+Last commits was made by @nckx
