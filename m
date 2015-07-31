@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: optionally enable pulseaudio
-Date: Fri, 31 Jul 2015 20:08:34 +0000
-Message-ID: <8087.c126801428@nixpkgs.nixlore.dev>
-In-Reply-To: <8087@nixpkgs.nixlore.dev>
-References: <8087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Steam: use native NixOS libraries instead of Steam Runtime
+Date: Fri, 31 Jul 2015 22:48:33 +0000
+Message-ID: <8299.c126829925@nixpkgs.nixlore.dev>
+In-Reply-To: <8299@nixpkgs.nixlore.dev>
+References: <8299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8087#issuecomment-126801428
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8299#issuecomment-126829925
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So... do we want this? I've been using this for two months nearly daily without any problems.
+@abbradar the LD_DEBUG env var should be most suitable for this. Set it to `all` to get spammed with every detail about what's gonna loaded. Setting it to help before calling an executable like a simple `ls` will explain the other options.
