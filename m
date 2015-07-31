@@ -1,17 +1,19 @@
-From: "Bevaz" <Bevaz@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: create symlinks to gcc utils in ccache-links bin directory
-Date: Fri, 31 Jul 2015 12:57:45 +0000
-Message-ID: <9039.c126682834@nixpkgs.nixlore.dev>
-In-Reply-To: <9039@nixpkgs.nixlore.dev>
-References: <9039@nixpkgs.nixlore.dev>
+Subject: Re: fonts.fonts requires a reboot
+Date: Fri, 31 Jul 2015 14:37:01 +0000
+Message-ID: <9027.c126710381@nixpkgs.nixlore.dev>
+In-Reply-To: <9027@nixpkgs.nixlore.dev>
+References: <9027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9039#issuecomment-126682834
-X-GitHub-Login: Bevaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9027#issuecomment-126710381
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please rename commit's name following our guide in CONTRIBUTING.md.
+xserver is not restarted by default under changes, and I think this is right
 
-Done
+what is wrong, is that nothing is echo-ed into console when some user actions are required after `nixos-rebuild`. There are "preactions", like "download this file yourself because it is non-free", but no "postactions"
+
+though these are thoughts only on "An xserver restart might be enough" part, not on bug itself
