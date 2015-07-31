@@ -1,12 +1,12 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python-polygon2: init at 2.0.7
-Date: Fri, 31 Jul 2015 10:15:58 +0000
-Message-ID: <9064.patch.aeb64d3c86aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python-ttfquery: init at 1.0.5
+Date: Fri, 31 Jul 2015 10:15:59 +0000
+Message-ID: <9064.patch.6e802ae64934@nixpkgs.nixlore.dev>
 In-Reply-To: <9064@nixpkgs.nixlore.dev>
 References: <9064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9064/commits/aeb64d3c86aa2480653eedd19f9c01b73e194a39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9064/commits/6e802ae6493454cc4c360c59c530ee1b2241eca8
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,38 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 It's a dependency of vpython, http://vpython.org/.
 ---
- pkgs/top-level/python-packages.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ pkgs/top-level/python-packages.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dd91cd41c38f..3de83d74f972 100644
+index 3de83d74f972..8617a81d0798 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9361,6 +9361,27 @@ let
-   };
+@@ -13586,6 +13586,28 @@ let
+    };
  
  
-+  polygon2 = pythonPackages.buildPythonPackage rec {
-+    name = "polygon2-2.0.7";
++  ttfquery = buildPythonPackage rec {
++    name = "ttfquery-${version}";
++    version = "1.0.5";
 +
 +    disabled = isPy3k;
 +
 +    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/P/Polygon2/Polygon2-2.0.7.zip";
-+      sha256 = "091z8m333kfsb5r6frx0v1cnhk4w85n8jrsr39pmia2q4a7kfyd7";
++      url = "https://pypi.python.org/packages/source/T/TTFQuery/TTFQuery-${version}.tar.gz";
++      sha256 = "0kbymjlxj0wmhsj3ckj84k8qcm53ivg2g7w1852pbqiyj1lx7f6m";
 +    };
 +
++    #propagatedBuildInputs = with pythonPackages; [  ];
++
 +    meta = with stdenv.lib; {
-+      description = "Handles polygonal shapes in 2D";
-+      homepage = http://www.j-raedler.de/projects/polygon;
-+      # This package also includes a (modified) copy of 'gpc', which has its
-+      # own license (free for non-commercial use), see homepage.
-+      license = licenses.lgpl2;
++      description = "FontTools-based package for querying system fonts";
++      homepage = http://ttfquery.sourceforge.net/;
++      #license = unknown;
 +      maintainers = [ maintainers.bjornfor ];
 +    };
 +  };
 +
 +
-   polylint = buildPythonPackage rec {
-     name = "polylint-${version}";
-     version = "158125c6ab";
+   turses = buildPythonPackage (rec {
+     name = "turses-0.2.23";
+ 
