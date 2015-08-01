@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: don't generate sshd keys with DSA or ECDSA algorithms by default
-Date: Mon, 27 Jul 2015 18:30:50 +0000
-Message-ID: <7939.closed.1438021850@nixpkgs.nixlore.dev>
-In-Reply-To: <7939@nixpkgs.nixlore.dev>
-References: <7939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] locate: option includeStore
+Date: Sat, 01 Aug 2015 23:08:28 +0000
+Message-ID: <8036.c126960805@nixpkgs.nixlore.dev>
+In-Reply-To: <8036@nixpkgs.nixlore.dev>
+References: <8036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7939
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8036#issuecomment-126960805
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@lethalman At long last.
+
+Squashed the commits while at it.
