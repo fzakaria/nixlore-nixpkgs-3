@@ -1,63 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostscript: add patch fixing CVE-2015-3228 (from debian)
-Date: Sat, 01 Aug 2015 19:01:34 +0000
-Message-ID: <9082.patch.b72c2bb6588e@nixpkgs.nixlore.dev>
-In-Reply-To: <9082@nixpkgs.nixlore.dev>
-References: <9082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makemkv 1.9.4 -> 1.9.5
+Date: Sat, 01 Aug 2015 20:17:41 +0000
+Message-ID: <9079.merged.1438460261@nixpkgs.nixlore.dev>
+In-Reply-To: <9079@nixpkgs.nixlore.dev>
+References: <9079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9082/commits/b72c2bb6588efa40b6d66b617fe82e12460fc9f2
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9079
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/ghostscript/CVE-2015-3228.patch | 20 ++++++++++++++++++++
- pkgs/misc/ghostscript/default.nix         |  6 +++++-
- 2 files changed, 25 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/misc/ghostscript/CVE-2015-3228.patch
-
-diff --git a/pkgs/misc/ghostscript/CVE-2015-3228.patch b/pkgs/misc/ghostscript/CVE-2015-3228.patch
-new file mode 100644
-index 000000000000..7be18b0a7302
---- /dev/null
-+++ b/pkgs/misc/ghostscript/CVE-2015-3228.patch
-@@ -0,0 +1,20 @@
-+Description: Sanity check for memory allocation.
-+ In gs_heap_alloc_bytes(), add a sanity check to ensure we don't overflow the
-+ variable holding the actual number of bytes we allocate.
-+Origin: upstream, http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=0c0b085
-+Author: Chris Liddell <chris.liddell@artifex.com>
-+Forwarded: yes
-+Bug-Debian: http://bugs.debian.org/793489
-+Last-Update: 2015-07-26
-+
-+--- a/base/gsmalloc.c
-++++ b/base/gsmalloc.c
-+@@ -178,7 +178,7 @@
-+     } else {
-+         uint added = size + sizeof(gs_malloc_block_t);
-+ 
-+-        if (mmem->limit - added < mmem->used)
-++        if (added <= size || mmem->limit - added < mmem->used)
-+             set_msg("exceeded limit");
-+         else if ((ptr = (byte *) Memento_label(malloc(added), cname)) == 0)
-+             set_msg("failed");
-diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-index 11f816dbb972..820e5f3cffe6 100644
---- a/pkgs/misc/ghostscript/default.nix
-+++ b/pkgs/misc/ghostscript/default.nix
-@@ -40,7 +40,11 @@ stdenv.mkDerivation rec {
-     # [] # maybe sometimes jpeg2000 support
-     ;
- 
--  patches = [ ./urw-font-files.patch ];
-+  patches = [
-+    ./urw-font-files.patch
-+    # fetched from debian's ghostscript 9.15_dfsg-1 (called 020150707~0c0b085.patch there)
-+    ./CVE-2015-3228.patch
-+  ];
- 
-   makeFlags = [ "cups_serverroot=$(out)" "cups_serverbin=$(out)/lib/cups" ];
- 
+Merged into master as e983245b6a72c73afb12c76857c3f8f1c1f10c4d.
