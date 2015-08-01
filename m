@@ -1,15 +1,17 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "nkaretnikov" <nkaretnikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Mercurial: update to 3.4.2
-Date: Sat, 01 Aug 2015 20:17:55 +0000
-Message-ID: <9071.merged.1438460275@nixpkgs.nixlore.dev>
-In-Reply-To: <9071@nixpkgs.nixlore.dev>
-References: <9071@nixpkgs.nixlore.dev>
+Subject: Keymap files are missing in vim
+Date: Sat, 01 Aug 2015 21:50:48 +0000
+Message-ID: <9083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9071
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9083
+X-GitHub-Login: nkaretnikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 479a43cf74bc37267dbb7e57931e7e745b2aa061.
+This is true for both `vim` and `vimHugeX`, so I ended up doing this:
+https://github.com/nkaretnikov/dotfiles-tau/commit/906b43285053df376c207bd2ce39c7bbee1c1f93
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9083
