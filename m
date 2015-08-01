@@ -1,15 +1,15 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen: fixes (authored by michalpalka)
-Date: Sat, 01 Aug 2015 14:59:40 +0000
-Message-ID: <8833.merged.1438441180@nixpkgs.nixlore.dev>
-In-Reply-To: <8833@nixpkgs.nixlore.dev>
-References: <8833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Add eclipse plugins
+Date: Sat, 01 Aug 2015 15:32:21 +0000
+Message-ID: <9020.c126928464@nixpkgs.nixlore.dev>
+In-Reply-To: <9020@nixpkgs.nixlore.dev>
+References: <9020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8833
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9020#issuecomment-126928464
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b284a3d1d62a8e0579c131f1420f27797483b54.
+@rycee: Awesome! Thank you!
