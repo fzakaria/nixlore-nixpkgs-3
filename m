@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elfutils: upgrade to 0.163 due to vague unspecified security issues mentioned by upstream
-Date: Sun, 02 Aug 2015 07:39:29 +0000
-Message-ID: <9084.c126996992@nixpkgs.nixlore.dev>
-In-Reply-To: <9084@nixpkgs.nixlore.dev>
-References: <9084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-modules: Fix copy of go modules src
+Date: Sun, 02 Aug 2015 07:48:24 +0000
+Message-ID: <9086.merged.1438501704@nixpkgs.nixlore.dev>
+In-Reply-To: <9086@nixpkgs.nixlore.dev>
+References: <9086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9084#issuecomment-126996992
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9086
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We use it very little in nixpkgs, preferring binutils in most cases.
+Merged into staging as f6f8c402ca9f830b40986ebf0237131b5973257a.
