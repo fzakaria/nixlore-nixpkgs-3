@@ -1,15 +1,18 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: place mount.vboxsf in bin/ instead of sbin/
-Date: Sun, 02 Aug 2015 14:50:19 +0000
-Message-ID: <9063.c127032118@nixpkgs.nixlore.dev>
-In-Reply-To: <9063@nixpkgs.nixlore.dev>
-References: <9063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] freeciv: 2.4.0 -> 2.5.0
+Date: Sun, 02 Aug 2015 19:40:01 +0000
+Message-ID: <9089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9063#issuecomment-127032118
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9089
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @aszlig
+Update freeciv version to 2.5.0.
+Remove the gtk switch as it is expected to be present by default.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9089
+base-commit: 6a3b25dbd3e1f3a7257bc34e97d51254392484c2
