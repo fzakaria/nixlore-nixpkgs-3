@@ -1,15 +1,17 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reverse_proxy module: helper to run nginx as reverse proxy
-Date: Mon, 03 Aug 2015 17:21:52 +0000
-Message-ID: <9103.c127336421@nixpkgs.nixlore.dev>
-In-Reply-To: <9103@nixpkgs.nixlore.dev>
-References: <9103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix thunderbird-bin desktop entry icon.
+Date: Mon, 03 Aug 2015 17:48:15 +0000
+Message-ID: <9104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9103#issuecomment-127336421
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9104
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do you think?
+The icon path of thunderbird-bin package is set incorrectly. This minor fix corrects that.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9104
+base-commit: 47dad51c2bd8990d4742ba9f3cc1a39d3cbcf702
