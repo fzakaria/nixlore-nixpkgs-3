@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "retrry" <retrry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ati-drivers: update to Catalyst 15.7 and fix building with recent kernels
-Date: Mon, 03 Aug 2015 06:58:50 +0000
-Message-ID: <9094.c127143984@nixpkgs.nixlore.dev>
-In-Reply-To: <9094@nixpkgs.nixlore.dev>
-References: <9094@nixpkgs.nixlore.dev>
+Subject: Re: Package collisions
+Date: Mon, 03 Aug 2015 07:31:20 +0000
+Message-ID: <9080.closed.1438587080@nixpkgs.nixlore.dev>
+In-Reply-To: <9080@nixpkgs.nixlore.dev>
+References: <9080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9094#issuecomment-127143984
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9080
+X-GitHub-Login: retrry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc maintainers @MarcWeber, @offline, @geerds.
+Closed.
