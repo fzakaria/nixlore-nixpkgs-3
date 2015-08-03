@@ -1,25 +1,17 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: perf-linux installation failure
-Date: Mon, 03 Aug 2015 07:57:53 +0000
-Message-ID: <9095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added dependency to gnome-music. Can't start without gnome3.tracker
+Date: Mon, 03 Aug 2015 07:59:43 +0000
+Message-ID: <9087.c127153953@nixpkgs.nixlore.dev>
+In-Reply-To: <9087@nixpkgs.nixlore.dev>
+References: <9087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9095
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9087#issuecomment-127153953
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am failing to install `perf-linux` on `nix-unstable` right now:
+Thanks but I'm confused. It's already in build inputs, it's `tracker` and you added next to it `gnome3.tracker`. What's the difference?
 
-```
-$ nix-env -i perf-linux
-...
-  LD       plugin_jbd2-in.o
-ld: cannot load ld backend library 'libld_elf_x86_64.so': libld_elf_x86_64.so: cannot open shared object file: No such file or directory
-```
-
-What more details should I provide?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/9095
+Also please explain why it cannot start?
