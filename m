@@ -1,64 +1,57 @@
-From: "Lancelot SIX" <lancelot@lancelotsix.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hubicfuse: init at 2.1.0
-Date: Mon, 03 Aug 2015 20:06:15 +0000
-Message-ID: <9106.patch.d165ea2329b1@nixpkgs.nixlore.dev>
-In-Reply-To: <9106@nixpkgs.nixlore.dev>
-References: <9106@nixpkgs.nixlore.dev>
+Subject: Re: NixOS/NixOps best practices for small lab?
+Date: Mon, 03 Aug 2015 21:26:20 +0000
+Message-ID: <9099.c127410056@nixpkgs.nixlore.dev>
+In-Reply-To: <9099@nixpkgs.nixlore.dev>
+References: <9099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9106/commits/d165ea2329b1f73fea087dab8ccbef7b339302b2
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9099#issuecomment-127410056
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/hubicfuse/default.nix | 25 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/tools/filesystems/hubicfuse/default.nix
+> 1. NixOS version is not being tracked by Git. Rather it is
+>    determined by running nix-channel commands on the hosts.
+>    This means that from a network-wide perspective each machine
+>    is being managed imperatively rather than declaratively from
+>    the Git repository. How should I solve this? (Is NixOps the
+>    solution?)
+> 2. The current state of the machine with respect to the Git
+>    repository is not clear. How do I know what is really
+>    running? One idea I have is to give each machine its own
+>    branch and have it always push its current running
+>    configuration there. This would then be manually reconciled
+>    with the master branch when machines should be brought
+>    closer into sync. This may be insanely over-complicated. The
+>    problem I want to avoid is losing changes when reinstalling
+>    a server from the master Git repo.
+> 
+> Generally I suppose that what I want to know is how other people
+> would approach these problem and where I could find example
+> configurations for reference. Also: is this a use case for
+> NixOps or not? I am not sure because the collection of servers I
+> am running is static and I am not dynamically provisioning new
+> ones.
 
-diff --git a/pkgs/tools/filesystems/hubicfuse/default.nix b/pkgs/tools/filesystems/hubicfuse/default.nix
-new file mode 100644
-index 000000000000..7ce48d288030
---- /dev/null
-+++ b/pkgs/tools/filesystems/hubicfuse/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchurl, pkgconfig, curl, openssl, fuse, libxml2, json_c, file }:
-+
-+stdenv.mkDerivation rec {
-+  name = "hubicfuse-${version}";
-+  version = "2.1.0";
-+
-+  src = fetchurl {
-+    url = https://github.com/TurboGit/hubicfuse/archive/v2.1.0.tar.gz;
-+    sha256 = "1mnijcwac6k3f6xknvdrsbmkkizpwbayqkb5l6jic15ymxv1fs7d";
-+  };
-+
-+  buildInputs = [ pkgconfig curl openssl fuse libxml2 json_c file ];
-+  postInstall = ''
-+    install hubic_token $out/bin
-+    mkdir -p $out/sbin
-+    ln -sf $out/bin/hubicfuse $out/sbin/mount.hubicfuse
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/TurboGit/hubicfuse;
-+    description = "FUSE-based filesystem to access hubic cloud storage";
-+    platforms = platforms.linux;
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 518890ebb3d0..60bd02eb1f6b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1870,6 +1870,8 @@ let
- 
-   httptunnel = callPackage ../tools/networking/httptunnel { };
- 
-+  hubicfuse = callPackage ../tools/filesystems/hubicfuse { };
-+
-   hwinfo = callPackage ../tools/system/hwinfo { };
- 
-   i2c-tools = callPackage ../os-specific/linux/i2c-tools { };
+You could use NixOps.  Then the machines whould be built on the central
+configuration machine (which has the NixOps sqlite database) with the
+same NixOS version and the closure copied and deployed on the target
+machine.
+
+I haven't found a way to specify a different NixOS channel per machine
+(e.g. something on stable and something on unstable).  It might be
+possible to have NixOS channel per NixOps network, but that doesn't seem
+so convenient.
+
+You don't have to use the standard NixOS channel but instead manage your
+own.  Or you can specify your own nixpkgs repo instead.  The more your
+nixpkgs differ from the official hydra, the more compilation you'll have
+to do.
+
+But you don't have to use NixOps.  It might be easier to simply manage
+the machines via ssh.
+
+And if you want complete control over the packages, fork nixpkgs and use
+your fork for the machines directly, instead of nix-channel.
