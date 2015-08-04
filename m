@@ -1,15 +1,17 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: place mount.vboxsf in bin/ instead of sbin/
-Date: Tue, 04 Aug 2015 18:58:11 +0000
-Message-ID: <9063.c127717599@nixpkgs.nixlore.dev>
-In-Reply-To: <9063@nixpkgs.nixlore.dev>
-References: <9063@nixpkgs.nixlore.dev>
+Subject: Re: fc-match fails to match fonts set in fonts.defaultFonts
+Date: Tue, 04 Aug 2015 19:21:42 +0000
+Message-ID: <9110.c127727483@nixpkgs.nixlore.dev>
+In-Reply-To: <9110@nixpkgs.nixlore.dev>
+References: <9110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9063#issuecomment-127717599
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9110#issuecomment-127727483
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thanks! I didn't complete this as I was a bit out of my depth and also wanted to know whether I'm on the right track. I'll be happy to help out more in the future on this one.
+User config: personally, I would expect that if I put some files into the user config instead of the system one, it will create the _same_ result for that user. But that's probably just nitpicking ATM.
+
+Another minor twist that got introduced: controlling the default font for a family by a file `conf.d/30-familyName.conf` installed with the fonts. #6793 That allows choosing among them also by standard nix-env priorities. I think interleaving isn't needed for those and it's enough to process them after the upstream config.
