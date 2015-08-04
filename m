@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "dfoxfranke" <dfoxfranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document `packageOverrides` in ~/.nixpkgs/config.nix
-Date: Fri, 03 Jul 2015 09:20:52 +0000
-Message-ID: <4505.c118287540@nixpkgs.nixlore.dev>
-In-Reply-To: <4505@nixpkgs.nixlore.dev>
-References: <4505@nixpkgs.nixlore.dev>
+Subject: Re: Chromium hiDPISupport ineffectual
+Date: Tue, 04 Aug 2015 14:24:00 +0000
+Message-ID: <4174.c127630013@nixpkgs.nixlore.dev>
+In-Reply-To: <4174@nixpkgs.nixlore.dev>
+References: <4174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4505#issuecomment-118287540
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4174#issuecomment-127630013
+X-GitHub-Login: dfoxfranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's some little docs now about packageOverrides: http://nixos.org/nixpkgs/manual/#sec-modify-via-packageOverrides
+I just tried this on a 27" 3840x2160 monitor (163dpi). If I put nothing on the command line then enabling hiDPI still has no effect vs. the default the build options, but `--force-device-scale-factor` works. On this same monitor and video card under Debian jessie with the official Chrome build, I got appropriate scaling automatically.
+
+Current hypothesis: X is misreporting my screen dimensions and this isn't a Chromium bug at all. I'll investigate more this evening.
