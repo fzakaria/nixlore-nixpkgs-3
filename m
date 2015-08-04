@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: create symlinks to gcc utils in ccache-links bin directory
-Date: Tue, 04 Aug 2015 12:55:35 +0000
-Message-ID: <9039.merged.1438692935@nixpkgs.nixlore.dev>
-In-Reply-To: <9039@nixpkgs.nixlore.dev>
-References: <9039@nixpkgs.nixlore.dev>
+Subject: Re: dnsmasq doesn't answer DHCP requests
+Date: Tue, 04 Aug 2015 14:05:12 +0000
+Message-ID: <8967.c127623577@nixpkgs.nixlore.dev>
+In-Reply-To: <8967@nixpkgs.nixlore.dev>
+References: <8967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9039
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8967#issuecomment-127623577
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bba10d8be4c43a3b12f907f83a52f91ea5513560.
+When using isc-dhcp-server (attribute name `dhcp` ) instead, it just works. I have only tested this on a bridge with LXC containers. The dhcp requests show up in tcpdump when dumping the traffic of the bridge from the host but never make it to dnsmasq (checked with strace), even though it is listening on port 67 UDP.
+
+Using a dedicated LXC container with Ubuntu trusty that just does DHCP with dnsmasq on the same bridge, it works, so it has to be related to NixOS. Disabling the firewall doesn't help.
