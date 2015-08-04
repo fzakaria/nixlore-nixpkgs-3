@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fc-match fails to match fonts set in fonts.defaultFonts
-Date: Tue, 04 Aug 2015 17:16:39 +0000
-Message-ID: <9110.closed.1438708599@nixpkgs.nixlore.dev>
-In-Reply-To: <9110@nixpkgs.nixlore.dev>
-References: <9110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] strongswan: enable more plugins
+Date: Tue, 04 Aug 2015 17:22:58 +0000
+Message-ID: <9115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9110
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9115
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9115
+base-commit: ba59ff216096feb83d3285d7d864da3394240ef1
