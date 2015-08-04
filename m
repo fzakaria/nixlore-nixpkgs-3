@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fc-match fails to match fonts set in fonts.defaultFonts
-Date: Tue, 04 Aug 2015 08:05:05 +0000
-Message-ID: <9110.c127513766@nixpkgs.nixlore.dev>
-In-Reply-To: <9110@nixpkgs.nixlore.dev>
-References: <9110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcouchbase: use cmake instead of automake
+Date: Tue, 04 Aug 2015 08:52:30 +0000
+Message-ID: <9074.c127530017@nixpkgs.nixlore.dev>
+In-Reply-To: <9074@nixpkgs.nixlore.dev>
+References: <9074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9110#issuecomment-127513766
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9074#issuecomment-127530017
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, is it possible that this is connected to perhaps font and/or fontconfig files not being immediately "visible" #9027? Have you rebooted after adding the fonts?
+Ok, turned out that I hadn't actually tested the commit because I had an override for libcouchbase in ~/.nixpkgs. Mea culpa. I had to upgrade the libcouchbase version as well but considering that 2.4.4 is from November 2014, I think that's a good thing anyway: there have been many important fixes and the API seems to have remained backwards compatible.
