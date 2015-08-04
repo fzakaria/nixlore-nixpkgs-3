@@ -1,36 +1,15 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: Fix widevine ppapi plugin loading
-Date: Tue, 04 Aug 2015 03:39:27 +0000
-Message-ID: <9112.patch.f098967293d9@nixpkgs.nixlore.dev>
-In-Reply-To: <9112@nixpkgs.nixlore.dev>
-References: <9112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GateOne: init at 1.2
+Date: Tue, 04 Aug 2015 04:16:21 +0000
+Message-ID: <9061.merged.1438661781@nixpkgs.nixlore.dev>
+In-Reply-To: <9061@nixpkgs.nixlore.dev>
+References: <9061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9112/commits/f098967293d9fc018badb3e3a7d7339f3e11aa9a
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9061
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See "Running a plugin in Chrome" section at:
-https://www.chromium.org/developers/design-documents/pepper-plugin-implementation
-
-The colon between the plugin's description and its mime type is indeed
-supposed to be a semicolon, according to that design doc.
----
- pkgs/applications/networking/browsers/chromium/plugins.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/plugins.nix b/pkgs/applications/networking/browsers/chromium/plugins.nix
-index 5bb6a93d8d74..0b0e5bd08382 100644
---- a/pkgs/applications/networking/browsers/chromium/plugins.nix
-+++ b/pkgs/applications/networking/browsers/chromium/plugins.nix
-@@ -53,7 +53,7 @@ let
-       wvDescription = "Playback of encrypted HTML audio/video content";
-       wvMimeTypes = "application/x-ppapi-widevine-cdm";
-       wvModule = "$widevine/lib/libwidevinecdmadapter.so";
--      wvInfo = "#${wvName}#${wvDescription}:${wvMimeTypes}";
-+      wvInfo = "#${wvName}#${wvDescription};${wvMimeTypes}";
-     in ''
-       flashVersion="$(
-         sed -n -r 's/.*"version": "([^"]+)",.*/\1/p' PepperFlash/manifest.json
+Merged into master as a5b976e8d334bed5d76cb1eda6aecc6a9e010299.
