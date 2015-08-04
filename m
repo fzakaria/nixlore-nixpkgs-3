@@ -1,17 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firewall blocks internal libvirtd packets
-Date: Tue, 04 Aug 2015 12:11:21 +0000
-Message-ID: <9067.c127579809@nixpkgs.nixlore.dev>
-In-Reply-To: <9067@nixpkgs.nixlore.dev>
-References: <9067@nixpkgs.nixlore.dev>
+Subject: Re: fc-match fails to match fonts set in fonts.defaultFonts
+Date: Tue, 04 Aug 2015 12:33:36 +0000
+Message-ID: <9110.c127586082@nixpkgs.nixlore.dev>
+In-Reply-To: <9110@nixpkgs.nixlore.dev>
+References: <9110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9067#issuecomment-127579809
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9110#issuecomment-127586082
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue as #8967, it's not specific to libvirt's dnsmasq and radvd has the same problems.
-
-I cant make it work by disabling the firewall.
+IPAPGothic is in your detailed list. Anyway, I don't know the exact semantics of fontconfig and I don't see it directly in the docs. I would think this font gets pruned (see [the `-a` parameter](http://linux.die.net/man/1/fc-match)) because whatever additional font requirements you specify, DejaVu will be in front and shadowing it.
