@@ -1,10 +1,12 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: Fix widevine ppapi plugin loading
-Date: Tue, 04 Aug 2015 03:39:26 +0000
-Message-ID: <9112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: Fix widevine ppapi plugin loading
+Date: Tue, 04 Aug 2015 03:39:27 +0000
+Message-ID: <9112.patch.f098967293d9@nixpkgs.nixlore.dev>
+In-Reply-To: <9112@nixpkgs.nixlore.dev>
+References: <9112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9112/commits/f098967293d9fc018badb3e3a7d7339f3e11aa9a
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +17,20 @@ https://www.chromium.org/developers/design-documents/pepper-plugin-implementatio
 
 The colon between the plugin's description and its mime type is indeed
 supposed to be a semicolon, according to that design doc.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/9112
-base-commit: b0e46fc3ead209ef24ed6214bd41ef6e604af54f
+ pkgs/applications/networking/browsers/chromium/plugins.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/plugins.nix b/pkgs/applications/networking/browsers/chromium/plugins.nix
+index 5bb6a93d8d74..0b0e5bd08382 100644
+--- a/pkgs/applications/networking/browsers/chromium/plugins.nix
++++ b/pkgs/applications/networking/browsers/chromium/plugins.nix
+@@ -53,7 +53,7 @@ let
+       wvDescription = "Playback of encrypted HTML audio/video content";
+       wvMimeTypes = "application/x-ppapi-widevine-cdm";
+       wvModule = "$widevine/lib/libwidevinecdmadapter.so";
+-      wvInfo = "#${wvName}#${wvDescription}:${wvMimeTypes}";
++      wvInfo = "#${wvName}#${wvDescription};${wvMimeTypes}";
+     in ''
+       flashVersion="$(
+         sed -n -r 's/.*"version": "([^"]+)",.*/\1/p' PepperFlash/manifest.json
