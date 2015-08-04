@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: regenerate CRAN and BIOC packages
-Date: Tue, 04 Aug 2015 10:47:39 +0000
-Message-ID: <9037.c127562881@nixpkgs.nixlore.dev>
-In-Reply-To: <9037@nixpkgs.nixlore.dev>
-References: <9037@nixpkgs.nixlore.dev>
+Subject: Re: haskell: doJailbreak pulls in GHC 7.8.x
+Date: Tue, 04 Aug 2015 10:51:32 +0000
+Message-ID: <8901.c127563807@nixpkgs.nixlore.dev>
+In-Reply-To: <8901@nixpkgs.nixlore.dev>
+References: <8901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9037#issuecomment-127562881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8901#issuecomment-127563807
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged in https://github.com/peti/nixpkgs/commit/75f6e547aad4531705043b66841905148f5e962e. The update will go to `master` once the test builds at http://hydra.cryp.to/jobset/nixpkgs/r-updates are through.
+ed739e3 improves the situation somewhat by removing the run-time dependency on `ghc`. A real fix will come a little later.
