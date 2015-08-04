@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell: doJailbreak pulls in GHC 7.8.x
-Date: Tue, 04 Aug 2015 10:51:32 +0000
-Message-ID: <8901.c127563807@nixpkgs.nixlore.dev>
-In-Reply-To: <8901@nixpkgs.nixlore.dev>
-References: <8901@nixpkgs.nixlore.dev>
+Subject: Re: NixOS closure size increase
+Date: Tue, 04 Aug 2015 11:13:34 +0000
+Message-ID: <8990.c127567684@nixpkgs.nixlore.dev>
+In-Reply-To: <8990@nixpkgs.nixlore.dev>
+References: <8990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8901#issuecomment-127563807
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8990#issuecomment-127567684
+X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ed739e3 improves the situation somewhat by removing the run-time dependency on `ghc`. A real fix will come a little later.
+Is this still a blocker? What is left to do here? What are the goal closure sizes before we can release?
