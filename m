@@ -1,44 +1,43 @@
 From: "AndersonTorres" <torres.anderson.85@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] MooX-late: init at 0.015
-Date: Tue, 04 Aug 2015 01:02:36 +0000
-Message-ID: <9109.patch.96a0d208a3f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Games-Solitaire-Verify: init at 0.1400
+Date: Tue, 04 Aug 2015 01:02:37 +0000
+Message-ID: <9109.patch.e72e77806b2a@nixpkgs.nixlore.dev>
 In-Reply-To: <9109@nixpkgs.nixlore.dev>
 References: <9109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9109/commits/96a0d208a3f0f378dd2c5bb07157c8c73c566578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9109/commits/e72e77806b2aa72a0ce01ece1be06eee19866be0
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7b2b0a95712b..605d4e1b958f 100644
+index 605d4e1b958f..8f1b0bf3c480 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6186,6 +6186,21 @@ let self = _self // overrides; _self = with self; {
-     };
+@@ -4062,6 +4062,20 @@ let self = _self // overrides; _self = with self; {
+     doCheck = false;
    };
  
-+  MooXlate = buildPerlPackage {
-+    name = "MooX-late-0.015";
++  GamesSolitaireVerify = buildPerlModule {
++    name = "Games-Solitaire-Verify-0.1400";
 +    src = fetchurl {
-+      url = mirror://cpan/authors/id/T/TO/TOBYINK/MooX-late-0.015.tar.gz;
-+      sha256 = "175326af3076fa8698669f289fad1322724978cddaf40ea04e600fcd7f6afbbf";
++      url = mirror://cpan/authors/id/S/SH/SHLOMIF/Games-Solitaire-Verify-0.1400.tar.gz;
++      sha256 = "0c897c17f23ed6710d0e3ddfb54cce0f00f5b68c55277181adc94a03b7d8c659";
 +    };
-+    buildInputs = [ TestFatal TestRequires ];
-+    propagatedBuildInputs = [ Moo TypeTiny ];
++    buildInputs = [ TestDifferences ];
++    propagatedBuildInputs = [ ClassXSAccessor ExceptionClass ListMoreUtils MooXlate ];
 +    meta = {
-+      homepage = https://metacpan.org/release/MooX-late;
-+      description = "Easily translate Moose code to Moo";
-+      license = "perl";
++      description = "Verify solutions for solitaire games";
++      license = "mit";
 +    };
 +  };
 +
-   MouseXSimpleConfig = buildPerlPackage {
-     name = "MouseX-SimpleConfig-0.11";
+   GD = buildPerlPackage rec {
+     name = "GD-2.53";
      src = fetchurl {
