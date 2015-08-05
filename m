@@ -1,15 +1,21 @@
-From: "eskimor" <eskimor@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Provide users.setupHomeScript option
-Date: Wed, 05 Aug 2015 18:38:08 +0000
-Message-ID: <9073.c128103181@nixpkgs.nixlore.dev>
-In-Reply-To: <9073@nixpkgs.nixlore.dev>
-References: <9073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xquartz: 1.14.6 -> 1.17.2
+Date: Wed, 05 Aug 2015 18:43:56 +0000
+Message-ID: <9126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9073#issuecomment-128103181
-X-GitHub-Login: eskimor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9126
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the feedback! I'll look into environment.etc.
+This updates our `xquartz` from 1.14.6 to 1.17.2 - which now matches our packaged version of `xorgserver` on Linux.
+
+This will cause some mass rebuilds due to the removal of a `libpciaccess` patch that's no longer needed.
+
+/cc @gridaphobe @pikajude @copumpkin @jwiegley
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9126
+base-commit: 926f073f55e7b662dcc26165465267c373c8d17e
