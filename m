@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: regenerate CRAN and BIOC packages
-Date: Wed, 05 Aug 2015 19:05:51 +0000
-Message-ID: <9037.c128112144@nixpkgs.nixlore.dev>
-In-Reply-To: <9037@nixpkgs.nixlore.dev>
-References: <9037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update utop and camlp4
+Date: Wed, 05 Aug 2015 22:06:44 +0000
+Message-ID: <9028.c128163990@nixpkgs.nixlore.dev>
+In-Reply-To: <9028@nixpkgs.nixlore.dev>
+References: <9028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9037#issuecomment-128112144
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9028#issuecomment-128163990
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@michelk, thank you for the update!
+Would you like to squash the three `camlp4` commits into one?
