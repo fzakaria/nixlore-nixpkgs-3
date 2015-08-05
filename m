@@ -1,15 +1,18 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipython: 3.1 -> 3.2.1
-Date: Wed, 05 Aug 2015 19:00:33 +0000
-Message-ID: <9124.c128110915@nixpkgs.nixlore.dev>
-In-Reply-To: <9124@nixpkgs.nixlore.dev>
-References: <9124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vpnc: 0.5.3 -> svn-rev-550
+Date: Wed, 05 Aug 2015 19:04:10 +0000
+Message-ID: <9128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9124#issuecomment-128110915
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9128
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm building it locally, will merge when it succeeds. I'm paranoid :-)
+also, change default local port from 500 to random to avoid
+clashes with other IPSec services like, e.g., strongSwan
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9128
+base-commit: ebe412e8f7ad8de74320371fc42e255df2e509b2
