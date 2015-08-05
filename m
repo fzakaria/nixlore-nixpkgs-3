@@ -1,73 +1,60 @@
-From: "makefu" <makefu@syntax-fehler.de>
+From: "sorokin" <sorokin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luaPackages.vicious: init at 2.1.3
-Date: Wed, 05 Aug 2015 20:13:18 +0000
-Message-ID: <9132.patch.86c973d429bf@nixpkgs.nixlore.dev>
-In-Reply-To: <9132@nixpkgs.nixlore.dev>
-References: <9132@nixpkgs.nixlore.dev>
+Subject: Dell XPS 13 9333 touchpad doesn't work on kernel 3.18
+Date: Wed, 05 Aug 2015 20:25:22 +0000
+Message-ID: <9133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9132/commits/86c973d429bfa00cce3e0b6a3adaed4c50796b44
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9133
+X-GitHub-Login: sorokin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vicious is a module for creating widgets on window managers.
-This commit adds the library and a wrapper lua file for easy importing.
+After upgrade to the latest master my touchpad stopped working.
 
-I use the library with the awesome window manager via luaModules:
+As I found out the problem is kernel 3.18, when I change kernel to 3.14 everything works ok.
 
-    services.xserver.windowManager.awesome.luaModules = [
-      pkgs.luaPackages.vicious
-    ];
+I switch kernel versions by changing pkgs/top-level/all-packages.nix:
+
+```
+-  linuxPackages = linuxPackages_3_18;
++  linuxPackages = linuxPackages_3_14;
+```
+
+The problem is very similar to one reported in https://bugs.archlinux.org/task/40921 There they claim that bug is fixed in 3.16, but there is people who experience the same issue on 3.16 kernel: https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1386077
+
+I don't know how to debug this kind of issues. xinput simple doesn't list a touchpad:
+
+```
+[ivan@nixos:~]$ cat xinput.txt.3.14 
+⎡ Virtual core pointer                          id=2    [master pointer  (3)]
+⎜   ↳ Virtual core XTEST pointer                id=4    [slave  pointer  (2)]
+⎜   ↳ SYNAPTICS Synaptics Large Touch Screen    id=9    [slave  pointer  (2)]
+⎜   ↳ SynPS/2 Synaptics TouchPad                id=12   [slave  pointer  (2)]
+⎣ Virtual core keyboard                         id=3    [master keyboard (2)]
+    ↳ Virtual core XTEST keyboard               id=5    [slave  keyboard (3)]
+    ↳ Power Button                              id=6    [slave  keyboard (3)]
+    ↳ Video Bus                                 id=7    [slave  keyboard (3)]
+    ↳ Power Button                              id=8    [slave  keyboard (3)]
+    ↳ Integrated_Webcam_HD                      id=10   [slave  keyboard (3)]
+    ↳ AT Translated Set 2 keyboard              id=11   [slave  keyboard (3)]
+    ↳ Dell WMI hotkeys                          id=13   [slave  keyboard (3)]
+
+[ivan@nixos:~]$ cat xinput.txt.3.18
+⎡ Virtual core pointer                          id=2    [master pointer  (3)]
+⎜   ↳ Virtual core XTEST pointer                id=4    [slave  pointer  (2)]
+⎜   ↳ SYNAPTICS Synaptics Large Touch Screen    id=9    [slave  pointer  (2)]
+⎣ Virtual core keyboard                         id=3    [master keyboard (2)]
+    ↳ Virtual core XTEST keyboard               id=5    [slave  keyboard (3)]
+    ↳ Power Button                              id=6    [slave  keyboard (3)]
+    ↳ Video Bus                                 id=7    [slave  keyboard (3)]
+    ↳ Power Button                              id=8    [slave  keyboard (3)]
+    ↳ Integrated_Webcam_HD                      id=10   [slave  keyboard (3)]
+    ↳ AT Translated Set 2 keyboard              id=11   [slave  keyboard (3)]
+    ↳ Dell WMI hotkeys                          id=12   [slave  keyboard (3)]
+```
+
+I'm not sure if this report fit nixos bugtracker. Probably this is a kernel problem, but also it can be some module-blacklisting problem. So I'm reporting this issue against nixos as the immediate vendor. Probably this issue should be forwarded somewhere.
+
 ---
- lib/maintainers.nix             |  1 +
- pkgs/top-level/lua-packages.nix | 25 +++++++++++++++++++++++++
- 2 files changed, 26 insertions(+)
-
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index f4cd203e41df..c490b9ee979d 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -151,6 +151,7 @@
-   madjar = "Georges Dubus <georges.dubus@compiletoi.net>";
-   magnetophon = "Bart Brouns <bart@magnetophon.nl>";
-   mahe = "Matthias Herrmann <matthias.mh.herrmann@gmail.com>";
-+  makefu = "Felix Richter <makefu@syntax-fehler.de>";
-   malyn = "Michael Alyn Miller <malyn@strangeGizmo.com>";
-   manveru = "Michael Fellinger <m.fellinger@gmail.com>";
-   marcweber = "Marc Weber <marco-oweber@gmx.de>";
-diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index 383f03934a2f..37a2ec6faee7 100644
---- a/pkgs/top-level/lua-packages.nix
-+++ b/pkgs/top-level/lua-packages.nix
-@@ -400,4 +400,29 @@ let
-     '';
-   };
- 
-+  vicious = stdenv.mkDerivation rec {
-+    name = "vicious-${version}";
-+    version = "2.1.3";
-+
-+    src = fetchzip {
-+      url    = "http://git.sysphere.org/vicious/snapshot/vicious-${version}.tar.xz";
-+      sha256 = "1c901siza5vpcbkgx99g1vkqiki5qgkzx2brnj4wrpbsbfzq0bcq";
-+    };
-+
-+    meta = with stdenv.lib; {
-+      description = "vicious widgets for window managers";
-+      homepage    = http://git.sysphere.org/vicious/;
-+      license     = licenses.gpl2;
-+      maintainers = with maintainers; [ makefu ];
-+      platforms   = platforms.linux;
-+    };
-+
-+    buildInputs = [ lua ];
-+    installPhase = ''
-+      mkdir -p $out/lib/lua/${lua.luaversion}/
-+      cp -r . $out/lib/lua/${lua.luaversion}/vicious/
-+      printf "package.path = '$out/lib/lua/${lua.luaversion}/?/init.lua;' ..  package.path\nreturn require((...) .. '.init')\n" > $out/lib/lua/${lua.luaversion}/vicious.lua
-+    '';
-+  };
-+
- }; in self
+GitHub: https://github.com/NixOS/nixpkgs/issues/9133
