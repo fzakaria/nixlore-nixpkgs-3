@@ -1,15 +1,15 @@
-From: "sorokin" <sorokin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dell XPS 13 9333 touchpad doesn't work on kernel 3.18
-Date: Wed, 05 Aug 2015 20:52:54 +0000
-Message-ID: <9133.c128144741@nixpkgs.nixlore.dev>
-In-Reply-To: <9133@nixpkgs.nixlore.dev>
-References: <9133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipython: 3.1 -> 3.2.1
+Date: Wed, 05 Aug 2015 21:10:09 +0000
+Message-ID: <9124.c128149637@nixpkgs.nixlore.dev>
+In-Reply-To: <9124@nixpkgs.nixlore.dev>
+References: <9124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9133#issuecomment-128144741
-X-GitHub-Login: sorokin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9124#issuecomment-128149637
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested kernel 4.0 and 4.1 touchpad doesn't work there either.
+Pushed to master (3944e4f980c610848f6b297aef7b12db14abf401). Thanks.
