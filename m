@@ -1,38 +1,23 @@
-From: "Maciek Starzyk" <mstarzyk@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obnam: 1.12 -> 1.13
-Date: Wed, 05 Aug 2015 17:34:59 +0000
-Message-ID: <9123.patch.fd08657281a5@nixpkgs.nixlore.dev>
-In-Reply-To: <9123@nixpkgs.nixlore.dev>
-References: <9123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ipython: 3.1 -> 3.2.1
+Date: Wed, 05 Aug 2015 18:03:59 +0000
+Message-ID: <9124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9123/commits/fd08657281a5c153b9dc088fd8b6b305135eeaeb
-X-GitHub-Login: mstarzyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9124
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/obnam/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ipython 3.2 and 3.2.1 are security/bugfix releases.
 
-diff --git a/pkgs/tools/backup/obnam/default.nix b/pkgs/tools/backup/obnam/default.nix
-index 910fe332d25e..edda974281e1 100644
---- a/pkgs/tools/backup/obnam/default.nix
-+++ b/pkgs/tools/backup/obnam/default.nix
-@@ -2,13 +2,13 @@
- 
- pythonPackages.buildPythonPackage rec {
-   name = "obnam-${version}";
--  version = "1.12";
-+  version = "1.13";
- 
-   namePrefix = "";
- 
-   src = fetchurl rec {
-     url = "http://code.liw.fi/debian/pool/main/o/obnam/obnam_${version}.orig.tar.xz";
--    sha256 = "09b9j2mygv1dsrq424j535c92wvlbzpwgzcgg7x922dxrnsdsxpr";
-+    sha256 = "13a9icgp7kvxaw700sdhxll0in00ghk0aacg26s4kxmxc85w92i4";
-   };
- 
-   buildInputs = [ pythonPackages.sphinx attr ];
+Tested locally `ipython`, `ipython qtconsole` and `ipython notebook` using Python 2.7.
+
+Didn't use nox-review wip since it tried pulling in a lot of haskell packages...
+
+cc maintainers @bjornfor @geerds
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9124
+base-commit: f12065cba6f190289084e973b4a150c05df1bacb
