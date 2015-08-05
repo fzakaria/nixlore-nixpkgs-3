@@ -1,38 +1,17 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qgis: fix python console and processing plugin
-Date: Wed, 05 Aug 2015 22:59:38 +0000
-Message-ID: <9138.patch.ec5940a49620@nixpkgs.nixlore.dev>
-In-Reply-To: <9138@nixpkgs.nixlore.dev>
-References: <9138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Version updates of a few Perl packages
+Date: Wed, 05 Aug 2015 23:27:05 +0000
+Message-ID: <9139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9138/commits/ec5940a49620357d4f17886ce640f4ceec51b71c
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9139
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/qgis/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Noticed that the existing perl-Perl-Critic wouldn't build so bumped to the latest version, which builds fine. Unfortunately, nox-review wasn't happy since other affected packages also couldn't build (due to reasons unrelated to Perl-Critic). So with these version updates a small part of the Perl packages are in Good Shape™ again.
 
-diff --git a/pkgs/applications/gis/qgis/default.nix b/pkgs/applications/gis/qgis/default.nix
-index bda364cb26f4..98663a946ae5 100644
---- a/pkgs/applications/gis/qgis/default.nix
-+++ b/pkgs/applications/gis/qgis/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, gdal, cmake, qt4, flex, bison, proj, geos, x11, sqlite, gsl,
--  pyqt4, qwt, fcgi, pythonPackages, libspatialindex, libspatialite, qscintilla, postgresql, makeWrapper }:
-+  qwt, fcgi, pythonPackages, libspatialindex, libspatialite, qscintilla, postgresql, makeWrapper }:
- 
- stdenv.mkDerivation rec {
-   name = "qgis-2.10.1";
- 
--  buildInputs = [ gdal qt4 flex bison proj geos x11 sqlite gsl pyqt4 qwt qscintilla
-+  buildInputs = [ gdal qt4 flex bison proj geos x11 sqlite gsl qwt qscintilla
-     fcgi libspatialindex libspatialite postgresql ] ++
--    (with pythonPackages; [ numpy psycopg2 ]);
-+    (with pythonPackages; [ numpy psycopg2 ]) ++ [ pythonPackages.qscintilla ];
- 
-   nativeBuildInputs = [ cmake makeWrapper ];
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9139
+base-commit: 3944e4f980c610848f6b297aef7b12db14abf401
