@@ -1,15 +1,24 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcouchbase: use cmake instead of automake
-Date: Wed, 05 Aug 2015 13:05:33 +0000
-Message-ID: <9074.merged.1438779933@nixpkgs.nixlore.dev>
-In-Reply-To: <9074@nixpkgs.nixlore.dev>
-References: <9074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Pysolfc
+Date: Wed, 05 Aug 2015 13:08:06 +0000
+Message-ID: <9109.c127992173@nixpkgs.nixlore.dev>
+In-Reply-To: <9109@nixpkgs.nixlore.dev>
+References: <9109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9074
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9109#issuecomment-127992173
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fc44305ad5a14e83e17917d02ed051005b3c5be.
+@AndersonTorres On your local clone you can do something like this:
+
+``` sh
+$ git checkout pysolfc        # switch to your branch
+$ git fetch origin            # fetch current nixpkgs master (if remote is called origin)
+$ git rebase origin/master    # rebase against current master
+# you will get a list of files with conflicts, fix these & add the files with `git add`
+$ git rebase --continue
+$ git push -f AndersonTorres  # if the remote of your github clone is called AndersonTorres
+```
