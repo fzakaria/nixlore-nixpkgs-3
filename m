@@ -1,17 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsl: fix sha256 of the patch
-Date: Thu, 06 Aug 2015 08:39:28 +0000
-Message-ID: <9143.c128292672@nixpkgs.nixlore.dev>
-In-Reply-To: <9143@nixpkgs.nixlore.dev>
-References: <9143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: fix python console and processing plugin
+Date: Thu, 06 Aug 2015 08:49:01 +0000
+Message-ID: <9138.c128294405@nixpkgs.nixlore.dev>
+In-Reply-To: <9138@nixpkgs.nixlore.dev>
+References: <9138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9143#issuecomment-128292672
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9138#issuecomment-128294405
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It’s not the hash that is wrong, but the URL:
-
-http://git.savannah.gnu.org/cgit/gsl.git/patch/?id=9cc12d0
+I've solved the link issue with `lndir`.
+Nice, that we've done same job twice =)
+https://github.com/NixOS/nixpkgs/pull/9070
