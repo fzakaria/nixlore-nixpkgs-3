@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "doshitan" <doshitan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Git tags for NixOS releases
-Date: Thu, 06 Aug 2015 14:21:55 +0000
-Message-ID: <9009.c128388924@nixpkgs.nixlore.dev>
-In-Reply-To: <9009@nixpkgs.nixlore.dev>
-References: <9009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tarsnap-service: add persistent option for systemd timer
+Date: Thu, 06 Aug 2015 14:46:11 +0000
+Message-ID: <8823.c128399817@nixpkgs.nixlore.dev>
+In-Reply-To: <8823@nixpkgs.nixlore.dev>
+References: <8823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9009#issuecomment-128388924
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8823#issuecomment-128399817
+X-GitHub-Login: doshitan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One problem I see is that people may be mislead into thinking that the tag denotes a particular release version of Nixpkgs, when in fact it's just the commit where the release and master began to diverge. Not sure how to convey that information properly ...
+Made the couple of changes suggested by @joachifm.
