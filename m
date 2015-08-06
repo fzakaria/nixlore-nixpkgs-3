@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Haskell: patch regex-tdfa-text to fix build (required to build Leksah) + minor fixes
-Date: Thu, 06 Aug 2015 09:57:49 +0000
-Message-ID: <9130.c128312729@nixpkgs.nixlore.dev>
-In-Reply-To: <9130@nixpkgs.nixlore.dev>
-References: <9130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscad: 2014.03 -> 2015.03-1
+Date: Thu, 06 Aug 2015 09:58:22 +0000
+Message-ID: <9144.merged.1438855102@nixpkgs.nixlore.dev>
+In-Reply-To: <9144@nixpkgs.nixlore.dev>
+References: <9144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9130#issuecomment-128312729
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9144
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@obadz, would you mind rebasing this PR relative to the current `master` branch so that it can be merged without conflicts?
+Merged into master as 2f97de9191b0989c33832a69d982bdee8111c7fc.
