@@ -1,15 +1,18 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Pysolfc
-Date: Thu, 06 Aug 2015 00:54:10 +0000
-Message-ID: <9109.c128197220@nixpkgs.nixlore.dev>
-In-Reply-To: <9109@nixpkgs.nixlore.dev>
-References: <9109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: add CheckAttach and vimwiki
+Date: Thu, 06 Aug 2015 02:03:31 +0000
+Message-ID: <9140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9109#issuecomment-128197220
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9140
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many thanks, @fpletz !
+[CheckAttach](http://www.vim.org/scripts/script.php?script_id=2796): Check for attachments when writing mails with mutt.
+[vimwiki](http://www.vim.org/scripts/script.php?script_id=2226): Personal Wiki for Vim.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9140
+base-commit: dec8f5993751db4081de6b25f17f857b1530b9ad
