@@ -1,20 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Git tags for NixOS releases
-Date: Thu, 06 Aug 2015 15:56:15 +0000
-Message-ID: <9009.c128417624@nixpkgs.nixlore.dev>
-In-Reply-To: <9009@nixpkgs.nixlore.dev>
-References: <9009@nixpkgs.nixlore.dev>
+Subject: Re: haskell: doJailbreak pulls in GHC 7.8.x
+Date: Thu, 06 Aug 2015 17:39:45 +0000
+Message-ID: <8901.c128454511@nixpkgs.nixlore.dev>
+In-Reply-To: <8901@nixpkgs.nixlore.dev>
+References: <8901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9009#issuecomment-128417624
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8901#issuecomment-128454511
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti: sounds like you just want to use `git describe --all --first-parent`. Example in my case:
-
-```
-$ git co master^ && git describe --all --first-parent
-remotes/ch/nixos-unstable-461-g2f97de9
-```
+The "real fix" is not possible right now. The only version of Cabal that doesn't break Cabal files during pretty-printing is 1.20.x, but that version cannot be built with GHC 7.10.2 because it requires certain core libraries that this compiler doesn't have (`deepseq ==1.3.*, filepath >=1 && <1.4, time >=1.1 && <1.5`). We have no choice but to use a binary compiled with GHC 7.8.4 at the moment.
