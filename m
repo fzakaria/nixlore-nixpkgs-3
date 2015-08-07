@@ -1,15 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texmacs: point to the right font files at runtime
-Date: Thu, 06 Aug 2015 20:20:35 +0000
-Message-ID: <8976.closed.1438892435@nixpkgs.nixlore.dev>
-In-Reply-To: <8976@nixpkgs.nixlore.dev>
-References: <8976@nixpkgs.nixlore.dev>
+Subject: Re: haskell: doJailbreak pulls in GHC 7.8.x
+Date: Fri, 07 Aug 2015 00:59:23 +0000
+Message-ID: <8901.c128551981@nixpkgs.nixlore.dev>
+In-Reply-To: <8901@nixpkgs.nixlore.dev>
+References: <8901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8976
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8901#issuecomment-128551981
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+is there an upstream Cabal ticket?
+
+EDIT: nevermind, found it https://github.com/haskell/cabal/issues/2598
