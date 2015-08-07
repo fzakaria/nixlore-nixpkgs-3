@@ -1,15 +1,19 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "mucaho" <mucaho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gateone: Fix startup
-Date: Fri, 07 Aug 2015 10:56:26 +0000
-Message-ID: <9150.c128672248@nixpkgs.nixlore.dev>
-In-Reply-To: <9150@nixpkgs.nixlore.dev>
-References: <9150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: fix python console and processing plugin
+Date: Fri, 07 Aug 2015 12:37:55 +0000
+Message-ID: <9138.c128689794@nixpkgs.nixlore.dev>
+In-Reply-To: <9138@nixpkgs.nixlore.dev>
+References: <9138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9150#issuecomment-128672248
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9138#issuecomment-128689794
+X-GitHub-Login: mucaho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please reword your commit message according to our [guidelines](https://hydra.nixos.org/build/24422016/download/1/nixpkgs/manual.html#chap-submitting-changes)
+@vbgl 
+I have checked out your fork and `nix-build` qgis from the nixpkgs root directory. The long build was worth it: I can confirm that the processing plugin works.
+Well done, thank you both for your effort!
+
+By the way, this issue has occurred in other distros as well. Is this something that the QGIS team should / can fix in their dependencies?
