@@ -1,8 +1,8 @@
 From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shellinabox: 2.14 -> 2.16
-Date: Fri, 07 Aug 2015 17:41:06 +0000
-Message-ID: <9154.closed.1438969266@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2015 17:41:44 +0000
+Message-ID: <9154.reopened.1438969304@nixpkgs.nixlore.dev>
 In-Reply-To: <9154@nixpkgs.nixlore.dev>
 References: <9154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
