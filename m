@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "dochang" <dochang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrap sbt with $JAVA_HOME
-Date: Fri, 07 Aug 2015 16:47:59 +0000
-Message-ID: <9148.c128761807@nixpkgs.nixlore.dev>
-In-Reply-To: <9148@nixpkgs.nixlore.dev>
-References: <9148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add new package git-crypt
+Date: Fri, 07 Aug 2015 17:29:49 +0000
+Message-ID: <9162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9148#issuecomment-128761807
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9162
+X-GitHub-Login: dochang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meh, missed the heredoc. Done.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9162
+base-commit: c25d82f64fcefe6cbdd7462c55261f10c64a2c8d
