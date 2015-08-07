@@ -1,15 +1,15 @@
-From: "CestDiego" <CestDiego@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Feature request: nixos-assimilate: Turn currently running system into NixOS
-Date: Wed, 05 Aug 2015 15:57:20 +0000
-Message-ID: <2079.c128048907@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2015 02:52:56 +0000
+Message-ID: <2079.c128572097@nixpkgs.nixlore.dev>
 In-Reply-To: <2079@nixpkgs.nixlore.dev>
 References: <2079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2079#issuecomment-128048907
-X-GitHub-Login: CestDiego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2079#issuecomment-128572097
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the status of this? Thank you guys for everything you do for the future of NixOps
+Definitely not getting done for this release; punting
