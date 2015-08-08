@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: callPackage_i686 is counter-intuitive with parameter overrides
-Date: Sat, 08 Aug 2015 20:10:13 +0000
-Message-ID: <9170.c129042073@nixpkgs.nixlore.dev>
-In-Reply-To: <9170@nixpkgs.nixlore.dev>
-References: <9170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrony: 1.31 -> 2.1.1
+Date: Sat, 08 Aug 2015 20:44:58 +0000
+Message-ID: <9168.merged.1439066698@nixpkgs.nixlore.dev>
+In-Reply-To: <9168@nixpkgs.nixlore.dev>
+References: <9168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9170#issuecomment-129042073
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9168
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I thought there might be some different way to have 32-bit overrides.
+Merged into master as 1629107a8ab45589197230d403e3effe5bd19780.
