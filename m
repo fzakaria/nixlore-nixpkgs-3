@@ -1,15 +1,24 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pencil 2.0.11 -> 2.0.13
-Date: Sat, 08 Aug 2015 18:09:26 +0000
-Message-ID: <9169.c129028232@nixpkgs.nixlore.dev>
-In-Reply-To: <9169@nixpkgs.nixlore.dev>
-References: <9169@nixpkgs.nixlore.dev>
+Subject: callPackage_i686 is counter-intuitive with parameter overrides
+Date: Sat, 08 Aug 2015 18:51:17 +0000
+Message-ID: <9170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9169#issuecomment-129028232
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9170
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh well, it's a simple bump. I'm building it locally and merging when it completes.
+When one uses
+
+```
+foopkg = callPackage_i686 ../foopkg {
+  barpkg = barpkg_baz;
+}
+```
+
+the barpkg is a 64-bit version. Currently I don't see how to improve it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9170
