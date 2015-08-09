@@ -1,48 +1,39 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] i2p: 0.9.20 -> 0.9.21
-Date: Sun, 09 Aug 2015 00:36:30 +0000
-Message-ID: <9172.patch.70ae60feb15f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] i2p service: use mkEnableOption
+Date: Sun, 09 Aug 2015 00:36:31 +0000
+Message-ID: <9172.patch.2c5775b14137@nixpkgs.nixlore.dev>
 In-Reply-To: <9172@nixpkgs.nixlore.dev>
 References: <9172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9172/commits/70ae60feb15f1ff12d6351a70ed2716ffba4943a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9172/commits/2c5775b141372fc87da66c405dda473f4679f11c
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://geti2p.net/en/blog/post/2015/07/31/0.9.21-Release
 ---
- pkgs/tools/networking/i2p/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/networking/i2p.nix | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
-diff --git a/pkgs/tools/networking/i2p/default.nix b/pkgs/tools/networking/i2p/default.nix
-index 1ef159131af2..cbfedab0faf2 100644
---- a/pkgs/tools/networking/i2p/default.nix
-+++ b/pkgs/tools/networking/i2p/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, procps, coreutils, fetchurl, jdk, jre, ant, gettext, which }:
+diff --git a/nixos/modules/services/networking/i2p.nix b/nixos/modules/services/networking/i2p.nix
+index bad22c791388..e6ee5fd1f957 100644
+--- a/nixos/modules/services/networking/i2p.nix
++++ b/nixos/modules/services/networking/i2p.nix
+@@ -7,15 +7,7 @@ let
+   homeDir = "/var/lib/i2p";
+ in {
+   ###### interface
+-  options.services.i2p = {
+-      enable = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Enables i2p as a running service upon activation.
+-        '';
+-      };
+-  };
++  options.services.i2p.enable = mkEnableOption "I2P router";
  
- stdenv.mkDerivation rec {
--  name = "i2p-0.9.20";
-+  name = "i2p-0.9.21";
-   src = fetchurl {
-     url = "https://github.com/i2p/i2p.i2p/archive/${name}.tar.gz";
--    sha256 = "10rynkl9dbnfl67ck3d7wdwz52h7354r7nbwcypsjnng4f1dmj5s";
-+    sha256 = "1cgki9sg0pc4d66rr556lw0682c4mmdvmr6awvsn7ch0rp4zav9f";
-   };
-   buildInputs = [ jdk ant gettext which ];
-   patches = [ ./i2p.patch ];
-@@ -34,9 +34,9 @@ stdenv.mkDerivation rec {
-     '';
- 
-   meta = with stdenv.lib; {
--    homepage = "https://geti2p.net";
-+    homepage = https://geti2p.net;
-     description = "Applications and router for I2P, anonymity over the Internet";
--    maintainers = [ stdenv.lib.maintainers.joelmo ];
-+    maintainers = [ maintainers.joelmo ];
-     license = licenses.gpl2;
-     # TODO: support other systems, just copy appropriate lib/wrapper.. to $out
-     platforms = [ "x86_64-linux" ];
+   ###### implementation
+   config = mkIf cfg.enable {
