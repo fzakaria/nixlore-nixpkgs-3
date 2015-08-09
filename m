@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "greedy" <greedy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio: rename *-wrapper and *-full attributes to *-with-packages
-Date: Sun, 09 Aug 2015 14:59:23 +0000
-Message-ID: <9181.c129194943@nixpkgs.nixlore.dev>
-In-Reply-To: <9181@nixpkgs.nixlore.dev>
-References: <9181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erlang: add setupHook to set ERL_LIBS
+Date: Sun, 09 Aug 2015 15:37:53 +0000
+Message-ID: <9182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9181#issuecomment-129194943
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9182
+X-GitHub-Login: greedy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @the-kenny
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9182
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
