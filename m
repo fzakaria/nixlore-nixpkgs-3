@@ -1,15 +1,15 @@
-From: "travisbhartwell" <travisbhartwell@users.noreply.github.com>
+From: "svenkeidel" <svenkeidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cannot use fail2ban out of the box
-Date: Sun, 09 Aug 2015 04:14:14 +0000
-Message-ID: <8437.c129103775@nixpkgs.nixlore.dev>
-In-Reply-To: <8437@nixpkgs.nixlore.dev>
-References: <8437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] isabelle: 2014 -> 2015
+Date: Sun, 09 Aug 2015 10:46:19 +0000
+Message-ID: <8510.c129165062@nixpkgs.nixlore.dev>
+In-Reply-To: <8510@nixpkgs.nixlore.dev>
+References: <8510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8437#issuecomment-129103775
-X-GitHub-Login: travisbhartwell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8510#issuecomment-129165062
+X-GitHub-Login: svenkeidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I filed the bug, I was new to NixOS and didn't realize the append nature of lines types.  I just tried this and it works great.  Perhaps some indication of this in the documentation would then be sufficient.
+@jwiegley I tried to make the TexLive dependency optional, but it still defines TexLive as a dependency even if the default for TexLive support is false. Can you help me, I'm stuck on this.
