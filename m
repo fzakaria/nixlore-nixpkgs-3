@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpdris2: fix version & locale directory
-Date: Sun, 09 Aug 2015 14:35:39 +0000
-Message-ID: <8106.c129191957@nixpkgs.nixlore.dev>
-In-Reply-To: <8106@nixpkgs.nixlore.dev>
-References: <8106@nixpkgs.nixlore.dev>
+Subject: Re: ghc has a hidden run-time dependency on binutils
+Date: Sun, 09 Aug 2015 20:35:16 +0000
+Message-ID: <8192.closed.1439152516@nixpkgs.nixlore.dev>
+In-Reply-To: <8192@nixpkgs.nixlore.dev>
+References: <8192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8106#issuecomment-129191957
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8192
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates?
+Closed.
