@@ -1,15 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update option-usages.nix expression to work with newer version of the module system.
-Date: Mon, 10 Aug 2015 15:24:33 +0000
-Message-ID: <9183.c129494150@nixpkgs.nixlore.dev>
-In-Reply-To: <9183@nixpkgs.nixlore.dev>
-References: <9183@nixpkgs.nixlore.dev>
+Subject: Re: setting LD_LIBRARY_PATH breaks meld, ansible, possibly any Python app in Nixpkgs that use lib-dynload
+Date: Mon, 10 Aug 2015 15:31:21 +0000
+Message-ID: <9186.c129497365@nixpkgs.nixlore.dev>
+In-Reply-To: <9186@nixpkgs.nixlore.dev>
+References: <9186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9183#issuecomment-129494150
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9186#issuecomment-129497365
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin currently `nixos-option` list where the options are declared, defined, but not where they are used.  This script does that.
+Ah, I see. Seems like a function in disguise!
