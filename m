@@ -1,15 +1,19 @@
-From: "dfoxfranke" <dfoxfranke@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ati-drivers: update to Catalyst 15.7 and fix building with recent kernels
-Date: Mon, 10 Aug 2015 00:19:51 +0000
-Message-ID: <9094.c129263311@nixpkgs.nixlore.dev>
-In-Reply-To: <9094@nixpkgs.nixlore.dev>
-References: <9094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pidgin-opensteamworks: init at v1.5.1
+Date: Mon, 10 Aug 2015 03:33:08 +0000
+Message-ID: <9189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9094#issuecomment-129263311
-X-GitHub-Login: dfoxfranke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9189
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to clarify in case someone is waiting on me: commit d7443ffb892be6c61eb71a20ae19e2da23f29dc8 fixes the problem mentioned in my previous comment, and to the best of my knowledge this should be ready to merge. I've been running it on my system for the past week.
+Adds pidgin-opensteamworks, a Pidgin plugin to add support for the Steam Friends/Steam IM service.
+
+As noted in the derivation, I've currently set the source to a mirror of the original Google Code repository under my github account, as the Google Code service is currently being deprecated. I'll change this when/if the project officially migrates elsewhere.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9189
+base-commit: a2064d9abb2b705c4f65f651342bb4ee875364f2
