@@ -1,25 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.updateName: use a different mechanism
-Date: Tue, 11 Aug 2015 17:37:09 +0000
-Message-ID: <9203.c129983418@nixpkgs.nixlore.dev>
-In-Reply-To: <9203@nixpkgs.nixlore.dev>
-References: <9203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zim: 0.62 -> 0.63
+Date: Tue, 11 Aug 2015 18:23:19 +0000
+Message-ID: <9205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9203#issuecomment-129983418
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9205
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this is a good idea. `overrideDerivation` is an ugly, inefficient hack that we shouldn't rely on in Nixpkgs itself. (It's fine for ad-hoc modifications in ~/.nixpkgs/config.nix.)
-
-The clean solution is to compute the correct name in the Nix expression for the package, e.g.
-
-```
-mkDerivation {
-  name = "bash-" + optionalString interactive "interactive-" + ...;
-}
-```
-
-Also, I don't think it's that confusing. The goal is to disambiguate names for `nix-env`, which it does.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9205
+base-commit: 6a3b25dbd3e1f3a7257bc34e97d51254392484c2
