@@ -1,15 +1,15 @@
-From: "robbinch" <robbinch@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spacemacs packaging (incl. layer support)
-Date: Tue, 11 Aug 2015 08:37:07 +0000
-Message-ID: <9068.c129769957@nixpkgs.nixlore.dev>
-In-Reply-To: <9068@nixpkgs.nixlore.dev>
-References: <9068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openpts: init at 0.2.6
+Date: Tue, 11 Aug 2015 10:28:28 +0000
+Message-ID: <9200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9068#issuecomment-129769957
-X-GitHub-Login: robbinch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9200
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good idea!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9200
+base-commit: 64b3974d1361cdc436d13b624b69b0e7cc1014e9
