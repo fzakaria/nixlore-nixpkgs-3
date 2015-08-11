@@ -1,15 +1,19 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "svenkeidel" <svenkeidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openpts: init at 0.2.6
-Date: Tue, 11 Aug 2015 12:10:59 +0000
-Message-ID: <9200.merged.1439295059@nixpkgs.nixlore.dev>
-In-Reply-To: <9200@nixpkgs.nixlore.dev>
-References: <9200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtkpod: 2.1.4 -> 2.1.5
+Date: Tue, 11 Aug 2015 14:26:02 +0000
+Message-ID: <9201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9200
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9201
+X-GitHub-Login: svenkeidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ae2e2b0f92e56d079e6a2488a1d1e12b16377df.
+This fixes some issues with libanjuta. The previous version spitted out hundrets
+of error messages whenever gtkpod changed the progressbar. This issue is fixed
+in 2.1.5.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9201
+base-commit: 18b2a21583fe7c7025f9caec0b4348e203535a0e
