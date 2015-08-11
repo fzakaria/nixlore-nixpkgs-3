@@ -1,21 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.updateName: use a different mechanism
-Date: Tue, 11 Aug 2015 18:35:41 +0000
-Message-ID: <9203.c130006829@nixpkgs.nixlore.dev>
-In-Reply-To: <9203@nixpkgs.nixlore.dev>
-References: <9203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnumeric: 1.12.20 -> 1.12.21
+Date: Tue, 11 Aug 2015 18:53:26 +0000
+Message-ID: <9206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9203#issuecomment-130006829
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9206
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From programming point of view, the following pattern seems better to me, and it is used in nixpkgs on quite a few places:
+Adds python support (tested locally: python console & custom python functions)
 
-``` nix
-foo-var2 = appendToName "-var2" (foo.override { /* some feature specs */ });
-```
+More recent versions are available (1.12.22 and 1.12.23) but they require libgsf >= 1.14.33, not yet available in nixpkgs.
 
-It also has more "functional style" feeling for me. Currently I see no suitable implementation, though, if `overrideDerivation` is better avoided.
+cc maintainer @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9206
+base-commit: c5db72671cea28d6a0531bc46d3466f8afac9b50
