@@ -1,15 +1,18 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "christianlask" <christianlask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xdg-open fail to open files with mupdf
-Date: Tue, 11 Aug 2015 01:37:33 +0000
-Message-ID: <9151.closed.1439257053@nixpkgs.nixlore.dev>
-In-Reply-To: <9151@nixpkgs.nixlore.dev>
-References: <9151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bar-xft: initial commit.
+Date: Tue, 11 Aug 2015 08:17:19 +0000
+Message-ID: <9199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9151
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9199
+X-GitHub-Login: christianlask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This expression builds a fork of the `bar` by lemonboy with
+xft-support.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9199
+base-commit: 80c137c7a2cb817834bbed60fab6c040ad11a218
