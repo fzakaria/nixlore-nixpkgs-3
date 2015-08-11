@@ -1,15 +1,17 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "simonvandel" <simonvandel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mutableUsers is named confusingly
-Date: Tue, 11 Aug 2015 23:02:06 +0000
-Message-ID: <9192.c130105201@nixpkgs.nixlore.dev>
-In-Reply-To: <9192@nixpkgs.nixlore.dev>
-References: <9192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keepassx: 2.0alpha6 -> 2.0beta1
+Date: Tue, 11 Aug 2015 23:05:22 +0000
+Message-ID: <9209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9192#issuecomment-130105201
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9209
+X-GitHub-Login: simonvandel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was never confused about this, but I see how this can be confusing. :+1: for something like `users.declarative`.
+Builds and tested on my machine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9209
+base-commit: 6a3b25dbd3e1f3a7257bc34e97d51254392484c2
