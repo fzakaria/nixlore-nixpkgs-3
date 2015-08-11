@@ -1,39 +1,51 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib.updateName: use a different mechanism
-Date: Tue, 11 Aug 2015 16:33:44 +0000
-Message-ID: <9203.patch.6e9d439ae387@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib.setName: use the different mechanism, fixup texLiveFull
+Date: Tue, 11 Aug 2015 16:33:45 +0000
+Message-ID: <9203.patch.32a2b929a839@nixpkgs.nixlore.dev>
 In-Reply-To: <9203@nixpkgs.nixlore.dev>
 References: <9203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9203/commits/6e9d439ae387516a1a4e1f77a90bc3b41248a8c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9203/commits/32a2b929a8390af25d056f4369b971840b94a4f4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found it slightly confusing that the paths of packages like
-bashInteractive didn't reflect the name seen by nix-env.
-I really prefer to keep these names equal.
-
-Now `appendToName` changes also the name-part in $out and drv paths.
-Name changes will cause a rebuild now, but it's a custom to use it for
-differently configured variants, i.e. the rebuild would happen anyway.
+The sole user of `setName` didn't support `overrideDerivation`.
 ---
- lib/meta.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ lib/meta.nix                    | 3 +--
+ pkgs/top-level/all-packages.nix | 5 +++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/lib/meta.nix b/lib/meta.nix
-index 44e3cc011f18..efd000e5f4ed 100644
+index efd000e5f4ed..ce79d17ba73c 100644
 --- a/lib/meta.nix
 +++ b/lib/meta.nix
-@@ -28,7 +28,8 @@ rec {
-      Example:
-        updateName (oldName: oldName + "-experimental") somePkg
+@@ -20,8 +20,7 @@ rec {
+   /* Change the symbolic name of a package for presentation purposes
+      (i.e., so that nix-env users can tell them apart).
    */
--  updateName = updater: drv: drv // {name = updater (drv.name);};
-+  updateName = updater: drv: drv.overrideDerivation
-+    (args: {name = updater args.name;});
+-  setName = name: drv: drv // {inherit name;};
+-
++  setName = name: updateName (_oldName: name);
  
+   /* Like `setName', but takes the previous name as an argument.
  
-   /* Append a suffix to the name of a package (before the version
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 53f2197069aa..5c7382b0392e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14992,9 +14992,10 @@ let
+   You need to use texLiveAggregationFun to regenerate, say, ls-R (TeX-related file list)
+   Just installing a few packages doesn't work.
+   */
+-  texLiveAggregationFun = params:
++  texLiveAggregationFun = makeOverridable (params:
+     builderDefsPackage (import ../tools/typesetting/tex/texlive/aggregate.nix)
+-      ({inherit poppler perl makeWrapper;} // params);
++      ({inherit poppler perl makeWrapper;} // params)
++  );
+ 
+   texDisser = callPackage ../tools/typesetting/tex/disser {};
+ 
