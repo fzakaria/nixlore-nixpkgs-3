@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "KaiSforza" <KaiSforza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Add eclipse plugins
-Date: Mon, 10 Aug 2015 21:17:20 +0000
-Message-ID: <9020.closed.1439241440@nixpkgs.nixlore.dev>
-In-Reply-To: <9020@nixpkgs.nixlore.dev>
-References: <9020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercurial: Move hg-git support to mercurialFull
+Date: Tue, 11 Aug 2015 06:12:53 +0000
+Message-ID: <8730.c129720277@nixpkgs.nixlore.dev>
+In-Reply-To: <8730@nixpkgs.nixlore.dev>
+References: <8730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9020
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8730#issuecomment-129720277
+X-GitHub-Login: KaiSforza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Will do. Just got back from vacation, should have it rebased and the comments looked at in the next few hours.
