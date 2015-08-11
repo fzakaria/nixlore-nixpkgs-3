@@ -1,37 +1,37 @@
-From: "sanbor" <sanbor@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Error installing python2.7-pandas-0.16.2 package
-Date: Tue, 11 Aug 2015 20:32:56 +0000
-Message-ID: <9207@nixpkgs.nixlore.dev>
+Subject: virt-manager: Settings schema [..] is not installed
+Date: Tue, 11 Aug 2015 20:43:45 +0000
+Message-ID: <9208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9207
-X-GitHub-Login: sanbor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9208
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't install pandas in OSX.
+```
+[clemens@nixos:~]$ virt-manager --no-fork
+[...]
+(virt-manager:2414): GLib-GIO-ERROR **: Settings schema 'org.virt-manager.virt-manager' is not installed
+Trace/breakpoint trap
+```
+
+It looks like the output dir for the gsettings-schemas changed -- maybe because of some build dependency updates? -- and hand-massaging the GSETTINGS_SCHEMA_DIR path in the wrapper script fixes that.
+
+The analogous change to the hand-massaging in the post_install section should be:
 
 ```
-test_dict_deprecate_kwarg (pandas.tests.test_util.TestDecorators) ... ok
-test_missing_deprecate_kwarg (pandas.tests.test_util.TestDecorators) ... ok
-test_locale (pandas.tests.test_util.TestTesting) ... ERROR
-
-======================================================================
-ERROR: test_locale (pandas.tests.test_util.TestTesting)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/private/var/folders/t9/l93xftz95gx9y9gq8zvq9wc00000gn/T/nix-build-python2.7-pandas-0.16.2.drv-0/pandas-0.16.2/pandas/tests/test_util.py", line 89, in test_locale
-    self.assertTrue(len(locales) >= 1)
-TypeError: object of type 'NoneType' has no len()
-
-----------------------------------------------------------------------
-Ran 7018 tests in 505.474s
-
-FAILED (SKIP=341, errors=1)
-builder for ‘/nix/store/gcfcm6dr4zrng9f8v778z1z7im8w78cx-python2.7-pandas-0.16.2.drv’ failed with exit code 1
-error: build of ‘/nix/store/gcfcm6dr4zrng9f8v778z1z7im8w78cx-python2.7-pandas-0.16.2.drv’ failed
+            --prefix GSETTINGS_SCHEMA_DIR : $out/share/glib-2.0/schemas \
 ```
+
+to
+
+```
+            --prefix GSETTINGS_SCHEMA_DIR : $out/share/gsettings-schemas/virt-manager-1.2.1/glib-2.0/schemas \
+```
+
+I haven't gotten time to test it properly yet. I'll submit a fix if nobody beats me to it.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/9207
+GitHub: https://github.com/NixOS/nixpkgs/issues/9208
