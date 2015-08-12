@@ -1,51 +1,44 @@
-From: "Badi' Abdul-Wahid" <abdulwahidc@gmail.com>
+From: "kalhauge" <kalhauge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keychain: support Darwin as a platform
-Date: Wed, 12 Aug 2015 14:36:00 +0000
-Message-ID: <9220.patch.aed29abec7a9@nixpkgs.nixlore.dev>
-In-Reply-To: <9220@nixpkgs.nixlore.dev>
-References: <9220@nixpkgs.nixlore.dev>
+Subject: Re: Can't build nvidiaLegacy340 on unstable release.
+Date: Wed, 12 Aug 2015 14:46:08 +0000
+Message-ID: <9218.c130327300@nixpkgs.nixlore.dev>
+In-Reply-To: <9218@nixpkgs.nixlore.dev>
+References: <9218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9220/commits/aed29abec7a940d33832f3b6651ede8657a63bbf
-X-GitHub-Login: badmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9218#issuecomment-130327300
+X-GitHub-Login: kalhauge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change provides support for Darwin as a platform by making the
-`procps` parameter optional. If the platform is linux, then
-`procps`/bin is added to the wrapped keychain's PATH, else not.
----
- pkgs/tools/misc/keychain/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Following https://devtalk.nvidia.com/default/topic/813458/linux/linux-4-0-rc1-346-35-build-error-_cr4-functions-fix/
 
-diff --git a/pkgs/tools/misc/keychain/default.nix b/pkgs/tools/misc/keychain/default.nix
-index 0892061a50d0..6ffd36312a3e 100644
---- a/pkgs/tools/misc/keychain/default.nix
-+++ b/pkgs/tools/misc/keychain/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchFromGitHub, makeWrapper, coreutils, openssh, gnupg
--, perl, procps, gnugrep, gawk, findutils, gnused }:
-+, perl, procps, gnugrep, gawk, findutils, gnused
-+, withProcps ? stdenv.isLinux }:
- 
- stdenv.mkDerivation rec {
-   name = "keychain-${version}";
-@@ -26,12 +27,16 @@ stdenv.mkDerivation rec {
-       --prefix PATH ":" "${gnused}/bin" \
-       --prefix PATH ":" "${findutils}/bin" \
-       --prefix PATH ":" "${gawk}/bin" \
--      --prefix PATH ":" "${procps}/bin"
-+      ${if withProcps then ("--prefix PATH \":\" ${procps}/bin") else ""}
-   '';
- 
-   meta = {
-     description = "Keychain management tool";
-     homepage = "http://www.funtoo.org/Keychain";
-     license = stdenv.lib.licenses.gpl2;
-+    # other platforms are untested (AFAIK)
-+    platforms =
-+      with stdenv.lib;
-+      platforms.linux ++ platforms.darwin;
-   };
+This patch should work, on linux kernels over 3.20:
+
+``` patch
+--- nv-pat.c~   2015-02-22 20:39:43.889075396 -0800
++++ nv-pat.c    2015-02-22 20:29:33.519735577 -0800
+@@ -35,8 +35,8 @@
+     unsigned long cr0 = read_cr0();
+     write_cr0(((cr0 & (0xdfffffff)) | 0x40000000));
+     wbinvd();
+-    *cr4 = read_cr4();
+-    if (*cr4 & 0x80) write_cr4(*cr4 & ~0x80);
++    *cr4 = __read_cr4();
++    if (*cr4 & 0x80) __write_cr4(*cr4 & ~0x80);
+     __flush_tlb();
  }
+
+@@ -46,7 +46,7 @@
+     wbinvd();
+     __flush_tlb();
+     write_cr0((cr0 & 0x9fffffff));
+-    if (cr4 & 0x80) write_cr4(cr4);
++    if (cr4 & 0x80) __write_cr4(cr4);
+ }
+
+ static int nv_determine_pat_mode(void)
+```
+
+But I'm new to nixos and have no idea how to apply it.
