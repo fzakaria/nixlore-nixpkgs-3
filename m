@@ -1,15 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "j-keck" <j-keck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freeciv: 2.4.0 -> 2.5.0
-Date: Wed, 12 Aug 2015 05:00:27 +0000
-Message-ID: <9089.merged.1439355627@nixpkgs.nixlore.dev>
-In-Reply-To: <9089@nixpkgs.nixlore.dev>
-References: <9089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbt: 0.13.8 -> 0.13.9
+Date: Wed, 12 Aug 2015 06:16:38 +0000
+Message-ID: <9213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9089
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9213
+X-GitHub-Login: j-keck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d460e1b5c26570d3e124ab9a5bd04764610cff6c.
+tested locally:
+
+```
+[j@nixos32:~/prj/github/nixpkgs]$ nix-env -i sbt -f . && sbt sbt-version
+installing ‘sbt-0.13.9’
+[info] Set current project to nixpkgs (in build file:/home/j/prj/github/nixpkgs/)
+[info] 0.13.9
+
+[j@nixos32:~/prj/github/nixpkgs]$ 
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9213
+base-commit: 0a33842ea39ab4231462d0310a5bd69b76b48973
