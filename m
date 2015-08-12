@@ -1,15 +1,18 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "rohitasva" <rohitasva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bar-xft: initial commit.
-Date: Wed, 12 Aug 2015 17:12:27 +0000
-Message-ID: <9199.merged.1439399547@nixpkgs.nixlore.dev>
-In-Reply-To: <9199@nixpkgs.nixlore.dev>
-References: <9199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dd-agent: added pg8000 python module as dependency
+Date: Wed, 12 Aug 2015 17:48:56 +0000
+Message-ID: <9222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9199
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9222
+X-GitHub-Login: rohitasva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af12334ec95bc76f90a8a541df6527032cd09c0e.
+Updated dd-agent.nix to include pg8000 python dependency.
+Updated postgresql prestart to create '.first_startup' file
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9222
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
