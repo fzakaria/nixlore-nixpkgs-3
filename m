@@ -1,15 +1,15 @@
-From: "rickynils" <rickynils@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obnam: Add dependency on python fuse. Fixes 'obnam mount'.
-Date: Wed, 12 Aug 2015 09:11:49 +0000
-Message-ID: <9158.merged.1439370709@nixpkgs.nixlore.dev>
-In-Reply-To: <9158@nixpkgs.nixlore.dev>
-References: <9158@nixpkgs.nixlore.dev>
+Subject: Re: mutableUsers is named confusingly
+Date: Wed, 12 Aug 2015 09:22:15 +0000
+Message-ID: <9192.c130233898@nixpkgs.nixlore.dev>
+In-Reply-To: <9192@nixpkgs.nixlore.dev>
+References: <9192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9158
-X-GitHub-Login: rickynils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9192#issuecomment-130233898
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d52a300f604bcf7eaceeb81c87ff0b3837e5c86.
+Note that in either mode NixOS supports declarative user accounts. It's just that in `mutableUsers = false`, it _only_ has declarative users.
