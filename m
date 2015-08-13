@@ -1,65 +1,52 @@
 From: "Guillaume Maudoux" <layus.on@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] python-cgroup-utils: init at 0.6
-Date: Thu, 13 Aug 2015 20:51:14 +0000
-Message-ID: <9240.patch.96a153925623@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] python-PyLTI: init at 0.4.0
+Date: Thu, 13 Aug 2015 20:51:15 +0000
+Message-ID: <9240.patch.0db8e6c79294@nixpkgs.nixlore.dev>
 In-Reply-To: <9240@nixpkgs.nixlore.dev>
 References: <9240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9240/commits/96a153925623144e69d436b9c95177bc39e9ef8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9240/commits/0db8e6c792948afc247d10e1f97f1c32a7d128c3
 X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix                |  1 +
  pkgs/top-level/python-packages.nix | 23 +++++++++++++++++++++++
- 2 files changed, 24 insertions(+)
+ 1 file changed, 23 insertions(+)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index ccce0d2e60dc..b43b8385f550 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -143,6 +143,7 @@
-   kragniz = "Louis Taylor <kragniz@gmail.com>";
-   ktosiek = "Tomasz Kontusz <tomasz.kontusz@gmail.com>";
-   lassulus = "Lassulus <lassulus@gmail.com>";
-+  layus = "Guillaume Maudoux <layus.on@gmail.com>";
-   lebastr = "Alexander Lebedev <lebastr@gmail.com>";
-   leonardoce = "Leonardo Cecchi <leonardo.cecchi@gmail.com>";
-   lethalman = "Luca Bruno <lucabru@src.gnome.org>";
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9e31283c16fc..7f4d46559671 100644
+index 7f4d46559671..9aa31d5a99c3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1104,6 +1104,29 @@ let
-     propagatedBuildInputs = with self; [ boto crcmod psutil ];
+@@ -4010,6 +4010,29 @@ let
+     };
    };
  
-+  cgroup-utils = buildPythonPackage rec {
-+    version = "0.6";
-+    name = "cgroup-utils-${version}";
++  lti = buildPythonPackage rec {
++    version = "0.4.0";
++    name = "PyLTI-${version}";
 +
-+    propagatedBuildInputs = with self; [ argparse ];
-+    buildInputs = with self; [ pep8 nose ];
-+    # Pep8 tests fail...
-+    doCheck = false;
++    propagatedBuildInputs = with self; [ httplib2 oauth oauth2 semantic-version ];
++    buildInputs = with self; [
++      flask httpretty oauthlib pyflakes pytest pytestcache pytestcov covCore
++      pytestflakes pytestpep8 sphinx mock
++    ];
 +
-+    src = pkgs.fetchFromGitHub {
-+      owner = "peo3";
-+      repo = "cgroup-utils";
-+      rev = "v${version}";
-+      sha256 = "1ck0aijzrg9xf6hjdxnynkapnyxw0y385jb0q7wyq4jf77ayfszc";
++    src = pkgs.fetchurl {
++      url = "https://pypi.python.org/packages/source/P/PyLTI/${name}.tar.gz";
++      sha256 = "1lkk6qx8yfx1h0rhi4abnd44x0wakggi6zs0nvi572lajf6ydmdh";
 +    };
 +
 +    meta = {
-+      description = "Utility tools for control groups of Linux";
++      description = "Implementation of IMS LTI interface that works with edX";
++      homepage = "https://github.com/mitodl/pylti";
++      license = licenses.bsdOriginal;
 +      maintainers = with maintainers; [ layus ];
-+      license = licenses.gpl2;
 +    };
 +  };
 +
-   circus = buildPythonPackage rec {
-     name = "circus-0.11.1";
+   logilab_astng = buildPythonPackage rec {
+     name = "logilab-astng-0.24.3";
  
