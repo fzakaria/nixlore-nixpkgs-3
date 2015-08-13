@@ -1,19 +1,15 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "danshapero" <danshapero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos module for accepting licenses
-Date: Thu, 13 Aug 2015 14:51:03 +0000
-Message-ID: <9234.c130717790@nixpkgs.nixlore.dev>
-In-Reply-To: <9234@nixpkgs.nixlore.dev>
-References: <9234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metis: init at 5.1.0
+Date: Thu, 13 Aug 2015 14:58:52 +0000
+Message-ID: <9223.c130721571@nixpkgs.nixlore.dev>
+In-Reply-To: <9223@nixpkgs.nixlore.dev>
+References: <9223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9234#issuecomment-130717790
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9223#issuecomment-130721571
+X-GitHub-Login: danshapero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A naive, untested suggestion:
-
-`myoraclejdk = pkgs.oraclejdk.override { license = accepted; };`
-
-... or some mechanism _outside_ of nixpkgs to override the `src` and the `license` attrs. That way nixpkgs has correct license information, and you can use a local repository of tarballs or whatever for the closed source, proprietary software.
+Woops, forgot to look before I leaped!
