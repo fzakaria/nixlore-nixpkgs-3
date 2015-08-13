@@ -1,18 +1,22 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "badmutex" <badmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos module for accepting licenses
-Date: Thu, 13 Aug 2015 13:17:06 +0000
-Message-ID: <9234.c130666136@nixpkgs.nixlore.dev>
-In-Reply-To: <9234@nixpkgs.nixlore.dev>
-References: <9234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] colordiff: support Darwin as a platform
+Date: Thu, 13 Aug 2015 14:15:28 +0000
+Message-ID: <9235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9234#issuecomment-130666136
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9235
+X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please let me know what you think!
+This change just adds darwin to the supported platforms attribute of
+the package.
 
-The need to better document license related options like, e.g., "allowUnfree" has been mentioned in #4493.
-Also, by requiring to accept licenses explicitly, the concerns for making oraclejdk available through an automated download, as raised in #6557, should be addressed.
+Tested on OS X 10.10.3
+
+@nckx for review.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9235
+base-commit: 3b95ae79cd4687c1d738a4ae8cb7915849a6af5b
