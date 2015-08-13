@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't build nvidiaLegacy340 on unstable release.
-Date: Thu, 13 Aug 2015 12:54:47 +0000
-Message-ID: <9218.c130659594@nixpkgs.nixlore.dev>
-In-Reply-To: <9218@nixpkgs.nixlore.dev>
-References: <9218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: improvements.
+Date: Thu, 13 Aug 2015 13:01:59 +0000
+Message-ID: <9232.c130662094@nixpkgs.nixlore.dev>
+In-Reply-To: <9232@nixpkgs.nixlore.dev>
+References: <9232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9218#issuecomment-130659594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9232#issuecomment-130662094
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the channel won't provide binaries for these packages (or any other unfree) in any case...
+/cc maintainers: @viric, @7c6f434c.
