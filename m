@@ -1,59 +1,21 @@
-From: "danshapero" <shapero.daniel@gmail.com>
+From: "ariscn" <ariscn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metis: init at 5.1.0
-Date: Wed, 12 Aug 2015 18:46:39 +0000
-Message-ID: <9223.patch.8885889b48f2@nixpkgs.nixlore.dev>
-In-Reply-To: <9223@nixpkgs.nixlore.dev>
-References: <9223@nixpkgs.nixlore.dev>
+Subject: Re: Can't install nix on Darwin
+Date: Thu, 13 Aug 2015 01:03:21 +0000
+Message-ID: <9215.c130493960@nixpkgs.nixlore.dev>
+In-Reply-To: <9215@nixpkgs.nixlore.dev>
+References: <9215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9223/commits/8885889b48f2c67d72d4dfd5fd3db9e51ac76a3a
-X-GitHub-Login: danshapero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9215#issuecomment-130493960
+X-GitHub-Login: ariscn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/math/metis/default.nix  | 20 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/libraries/science/math/metis/default.nix
+I was able to install Nix on OS X (10.10.4, which is current), but it's failing in a few weird ways.
 
-diff --git a/pkgs/development/libraries/science/math/metis/default.nix b/pkgs/development/libraries/science/math/metis/default.nix
-new file mode 100644
-index 000000000000..3ce94f28ac2a
---- /dev/null
-+++ b/pkgs/development/libraries/science/math/metis/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, fetchurl, unzip, cmake }:
-+
-+stdenv.mkDerivation {
-+  name = "metis-5.1.0";
-+
-+  src = fetchurl {
-+    url = "http://glaros.dtc.umn.edu/gkhome/fetch/sw/metis/metis-5.1.0.tar.gz";
-+    sha256 = "1cjxgh41r8k6j029yxs8msp3z6lcnpm16g5pvckk35kc7zhfpykn";
-+  };
-+
-+  cmakeFlags = [ "-DGKLIB_PATH=../GKlib" ];
-+  buildInputs = [ unzip cmake ];
-+
-+  meta = {
-+    description = "Serial graph partitioning and fill-reducing matrix ordering";
-+    homepage = http://glaros.dtc.umn.edu/gkhome/metis/metis/overview;
-+    license = stdenv.lib.licenses.asl20;
-+    platforms = stdenv.lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 95152c65de92..231b6d7d8c4c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14316,6 +14316,8 @@ let
- 
-   sage = callPackage ../applications/science/math/sage { };
- 
-+  metis = callPackage ../development/libraries/science/math/metis {};
-+
-   suitesparse_4_2 = callPackage ../development/libraries/science/math/suitesparse/4.2.nix { };
-   suitesparse_4_4 = callPackage ../development/libraries/science/math/suitesparse {};
-   suitesparse = suitesparse_4_4;
+When running `nix-channel --update`, it looks like it's unable to get http://nixos.org/releases/nixpkgs/nixpkgs-15.07pre66767.dec8f59//nixexprs.tar.xz, as the curl output on screen shows 0s. However, I can curl that file directly.
+
+When running `nix-env -qas`, it loops forever with: `download-from-binary-cache.pl: still waiting for ‘https://cache.nixos.org/qn2ajs1h9np6avqgv2cv5dwp7b8jf0hv.narinfo’ after 5 seconds...`
+
+I've tried Nix 1.9, as well as the master tarball from Hydra.
