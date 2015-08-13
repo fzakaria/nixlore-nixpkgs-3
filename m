@@ -1,15 +1,15 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mycli: init at 1.3.0
-Date: Thu, 13 Aug 2015 18:21:02 +0000
-Message-ID: <9226.c130788021@nixpkgs.nixlore.dev>
-In-Reply-To: <9226@nixpkgs.nixlore.dev>
-References: <9226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add support for Ubuntu Fan Networking
+Date: Thu, 13 Aug 2015 18:26:35 +0000
+Message-ID: <9188.c130790053@nixpkgs.nixlore.dev>
+In-Reply-To: <9188@nixpkgs.nixlore.dev>
+References: <9188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9226#issuecomment-130788021
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9188#issuecomment-130790053
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks,  rebased
+I've tested this pretty thoroughly so I'm going to merge this in now.
