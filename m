@@ -1,36 +1,21 @@
-From: "Rehno Lindeque" <errantkid@gmail.com>
+From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pymysql: 0.6.3 -> 0.6.6
-Date: Thu, 13 Aug 2015 05:09:26 +0000
-Message-ID: <9225.patch.4ddb8b18e0f6@nixpkgs.nixlore.dev>
-In-Reply-To: <9225@nixpkgs.nixlore.dev>
-References: <9225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mycli: init at 1.3.0
+Date: Thu, 13 Aug 2015 05:13:49 +0000
+Message-ID: <9226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9225/commits/4ddb8b18e0f6c27631d4ed24fd1799c81b189b26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9226
 X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[mycli](https://github.com/dbcli/mycli) is a clone of the nearly identical [pgcli](https://github.com/dbcli/pgcli) package already included in nixpkgs.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fa31cef3b704..3485503eddc3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8038,11 +8038,11 @@ let
- 
-   pymysql = buildPythonPackage rec {
-     name = "pymysql-${version}";
--    version = "0.6.3";
-+    version = "0.6.6";
-     src = pkgs.fetchgit {
-       url = https://github.com/PyMySQL/PyMySQL.git;
-       rev = "refs/tags/pymysql-${version}";
--      sha256 = "1m9fr2x49s3aixlmccr3w80skl19dya9h3x69wgl6ly1z27iyg24";
-+      sha256 = "12v8bw7pp455zqkwraxk69qycz2ngk18bbz60v72kdbp6kssnqhz";
-     };
-   };
- 
+This depends on [pymysql: 0.6.3 -> 0.6.6](https://github.com/NixOS/nixpkgs/pull/9225).
+
+Tested by installing on my computer.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9226
+base-commit: 50dc28d7a0d3a22e624b44bbd1708ad148cef554
