@@ -1,45 +1,46 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] python-packages ipython_genutils: init at 0.1.0
-Date: Fri, 14 Aug 2015 21:42:12 +0000
-Message-ID: <9254.patch.12e9aaf7538b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] python-packages traitlets: init at 4.0.0
+Date: Fri, 14 Aug 2015 21:42:13 +0000
+Message-ID: <9254.patch.470c99125aa5@nixpkgs.nixlore.dev>
 In-Reply-To: <9254@nixpkgs.nixlore.dev>
 References: <9254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9254/commits/12e9aaf7538b17d2814cedef283f9b0565ee6574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9254/commits/470c99125aa5f09b167c161ef62d3874d3dafcd2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8566e7b14b0d..baebd6433921 100644
+index baebd6433921..cb05ebd5700f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6911,6 +6911,22 @@ let
-       homepage = http://pypi.python.org/pypi/IPy;
+@@ -13880,6 +13880,23 @@ let
      };
    };
-+  
-+  ipython_genutils = buildPythonPackage rec {
-+    version = "0.1.0";
-+    name = "ipython_genutils-${version}";
+ 
++  traitlets = buildPythonPackage rec {
++    version = "4.0.0";
++    name = "traitlets-${version}";
 +    
 +    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/i/ipython_genutils/${name}.tar.gz";
-+      sha256 = "3a0624a251a26463c9dfa0ffa635ec51c4265380980d9a50d65611c3c2bd82a6";
++      url = "https://pypi.python.org/packages/source/t/traitlets/${name}.tar.gz";
++      sha256 = "0b140b4a94a4f1951887d9bce4650da211f79600fc9fdb422acc90c5bbe0233b";
 +    };
 +    
++    propagatedBuildInputs = with self; [ipython_genutils decorator];
++    
 +    meta = {
-+      description = "Vestigial utilities from IPython";
++      description = "Traitlets Python config system";
 +      homepage = http://ipython.org/;
 +      license = licenses.bsd3;
 +    };
 +  };
  
- 
-   ipaddr = buildPythonPackage rec {
+   python_mimeparse = buildPythonPackage rec {
+     name = "python-mimeparse-${version}";
