@@ -1,29 +1,45 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] ipython: 3.2 -> 4.0
-Date: Fri, 14 Aug 2015 21:42:06 +0000
-Message-ID: <9254@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] python-packages simplegeneric: init at 0.8.1
+Date: Fri, 14 Aug 2015 21:42:07 +0000
+Message-ID: <9254.patch.80b356a9187a@nixpkgs.nixlore.dev>
+In-Reply-To: <9254@nixpkgs.nixlore.dev>
+References: <9254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9254/commits/80b356a9187ade10a1f90de00cb9a4815e41d8e6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR features [The Big Split](https://blog.jupyter.org/2015/08/12/first-release-of-jupyter/)
-
-> IPython 3 was the last major monolithic release of IPython containing all of the language-agnostic code, such as the notebook, which is moving under the new name Jupyter. As part of that process, we have created several discrete packages for each component - nbformat for the notebook format, nbconvert for the notebook conversion machinery, notebook for the HTML notebook application, etc.
-
-This PR includes all dependencies needed.
-`ipython` is now a small package. If you want to have the notebook, you need to install
-`pythonXXPackages.notebook`
-and if you want to have the qtconsole. you need to install
-`pythonXXPackages.qtconsole`
-
-Guess I now need to rebase onto master because of the earlier update to `ipython 3.2.1`
-
-cc maintainers @bjornfor @jgeerds
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/9254
-base-commit: c2de55e6f85071052e965c309cb5dd694bbed59d
+ pkgs/top-level/python-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 42db423a451a..a646e3613928 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12603,6 +12603,22 @@ let
+       license = "unspecified"; # !
+     };
+   };
++  
++  simplegeneric = buildPythonPackage rec {
++    version = "0.8.1";
++    name = "simplegeneric-${version}";
++    
++    src = pkgs.fetchurl {
++      url = "https://pypi.python.org/packages/source/s/simplegeneric/${name}.zip";
++      sha256 = "dc972e06094b9af5b855b3df4a646395e43d1c9d0d39ed345b7393560d0b9173";
++    };
++    
++    meta = {
++      description = "Simple generic functions";
++      homepage = http://cheeseshop.python.org/pypi/simplegeneric;
++      license = licenses.zpt21;
++    };
++  };
+ 
+ 
+   simplejson = buildPythonPackage (rec {
