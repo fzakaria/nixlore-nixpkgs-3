@@ -1,47 +1,49 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] python-packages jupyter_client: init at 4.0.0
-Date: Fri, 14 Aug 2015 21:42:17 +0000
-Message-ID: <9254.patch.86137992f796@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] python-packages qtconsole: init at 4.0.1
+Date: Fri, 14 Aug 2015 21:42:18 +0000
+Message-ID: <9254.patch.529083ae67f0@nixpkgs.nixlore.dev>
 In-Reply-To: <9254@nixpkgs.nixlore.dev>
 References: <9254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9254/commits/86137992f796eb531d24e6f2b6a8131cf03b174c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9254/commits/529083ae67f032ce8d5c2f9927f8920e15612180
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The qtconsole used to be part of the ipython package.
 ---
- pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d8b28dac1802..5afbde5275e0 100644
+index 5afbde5275e0..4d5e0559e32a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7164,6 +7164,24 @@ let
+@@ -12003,6 +12003,25 @@ let
+       license = licenses.bsd3;
      };
    };
-   
-+  jupyter_client = buildPythonPackage rec {
-+    version = "4.0.0";
-+    name = "jupyter_client-${version}";
++  
++  qtconsole = buildPythonPackage rec {
++    version = "4.0.1";
++    name = "qtconsole-${version}";
 +    
 +    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/j/jupyter_client/${name}.tar.gz";
-+      sha256 = "a39a4181ea2021daf6e821acae836999ef6e0fefe603813a7a7d4658d2ffa2ac";
++      url = "https://pypi.python.org/packages/source/q/qtconsole/${name}.tar.gz";
++      sha256 = "7d2cf976bb960df11f413709b5b5b809365c48426110e946d0c12117e6ced3a5";
 +    };
-+        
-+    propagatedBuildInputs = with self; [traitlets jupyter_core pyzmq] ++ optional isPyPy py;
++    
++    buildInputs = with self; [] ++ optionals isPy27 [mock];
++    propagatedBuildInputs = with self; [traitlets jupyter_core jupyter_client pygments ipykernel pyqt4];
 +    
 +    meta = {
-+      description = "Jupyter protocol implementation and client libraries";
++      description = "Jupyter Qt console";
 +      homepage = http://jupyter.org/;
 +      license = licenses.bsd3;
-+    };  
++    };
 +  };
-+  
-   jupyter_core = buildPythonPackage rec {
-     version = "4.0.4";
-     name = "jupyter_core-${version}";
+ 
+   quantities = buildPythonPackage rec {
+     name = "quantities-0.10.1";
