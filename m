@@ -1,15 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add mayavi Python package and its dependencies.
-Date: Thu, 13 Aug 2015 22:47:39 +0000
-Message-ID: <4430.c130870543@nixpkgs.nixlore.dev>
-In-Reply-To: <4430@nixpkgs.nixlore.dev>
-References: <4430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Make nix-modules available when defining user environments.
+Date: Fri, 14 Aug 2015 12:43:43 +0000
+Message-ID: <4493.c131095410@nixpkgs.nixlore.dev>
+In-Reply-To: <4493@nixpkgs.nixlore.dev>
+References: <4493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4430#issuecomment-130870543
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4493#issuecomment-131095410
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @christopherpoole
+The follow-up on this PR is #9250.
