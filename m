@@ -1,46 +1,50 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/17] python-packages nbformat: init at 4.0.0
-Date: Fri, 14 Aug 2015 21:42:20 +0000
-Message-ID: <9254.patch.2e27fdab1fa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/17] python-packages nbconvert: init at 4.0.0
+Date: Fri, 14 Aug 2015 21:42:21 +0000
+Message-ID: <9254.patch.4aed6b2d2948@nixpkgs.nixlore.dev>
 In-Reply-To: <9254@nixpkgs.nixlore.dev>
 References: <9254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9254/commits/2e27fdab1fa2e4b27dd9c18b37b3e7c146c738f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9254/commits/4aed6b2d294819a70166a95f3fe097a0e49c0506
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/top-level/python-packages.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 23fc8fce5ff7..911f9fc46e27 100644
+index 911f9fc46e27..b94219f4e669 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8351,6 +8351,23 @@ let
+@@ -8351,6 +8351,27 @@ let
        license = licenses.lgpl21Plus;
      };
    };
-+  nbformat = buildPythonPackage rec {
-+    version = "4.0.0";
-+    name = "nbformat-${version}";
 +  
++  nbconvert = buildPythonPackage rec {
++    version = "4.0.0";
++    name = "nbconvert-${version}";
++    
 +    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/n/nbformat/${name}.tar.gz";
-+      sha256 = "daf9b990e96863d120aff123361156a316757757b81a8070eb6945e4a9774b2d";
++      url = "https://pypi.python.org/packages/source/n/nbconvert/${name}.tar.gz";
++      sha256 = "472ad15d1a71f1ef00c4094c11bb93638858fc89fb2c5838b3aa6b67d981b437";
 +    };
 +    
-+    propagatedBuildInputs = with self; [ipython_genutils traitlets jsonschema jupyter_core];
++    buildInputs = with self; [nose];
++    
++    propagatedBuildInputs = with self; [mistune jinja2 pygments traitlets jupyter_core nbformat ipykernel tornado jupyter_client];
 +    
 +    meta = {
-+      description = "The Jupyter Notebook format";
-+      homepage = "http://jupyter.org/";
++      description = "Converting Jupyter Notebooks";
++      homepage = http://jupyter.org/;
 +      license = licenses.bsd3;
-+    };
++    }; 
 +  };
- 
-   nbxmpp = buildPythonPackage rec {
-     name = "nbxmpp-0.5.3";
++  
+   nbformat = buildPythonPackage rec {
+     version = "4.0.0";
+     name = "nbformat-${version}";
