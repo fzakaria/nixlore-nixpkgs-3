@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gstreamer-1 does not honor /etc/asound.conf; potentially breaking audio for machines with more than one sound card
-Date: Fri, 14 Aug 2015 13:54:09 +0000
-Message-ID: <9247.c131112501@nixpkgs.nixlore.dev>
-In-Reply-To: <9247@nixpkgs.nixlore.dev>
-References: <9247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixuser: declarative user environments
+Date: Fri, 14 Aug 2015 13:55:44 +0000
+Message-ID: <9250.c131112881@nixpkgs.nixlore.dev>
+In-Reply-To: <9250@nixpkgs.nixlore.dev>
+References: <9250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9247#issuecomment-131112501
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9250#issuecomment-131112881
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, sorry, so it's likely the other way around :-)
+For instance, per-user declarative systemd services (with e.g. the same start/stop and restart-if-config-changed logic that `nixos-rebuild` has) is something that needs  `nixuser-rebuild` and can't be done with `.nixpkgs/config.nix` alone.
