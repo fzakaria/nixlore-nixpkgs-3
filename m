@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elm: add the platform and helpful scripts
-Date: Fri, 14 Aug 2015 15:40:37 +0000
-Message-ID: <9233.c131154216@nixpkgs.nixlore.dev>
-In-Reply-To: <9233@nixpkgs.nixlore.dev>
-References: <9233@nixpkgs.nixlore.dev>
+Subject: Re: gcc fails to build non-deterministically
+Date: Fri, 14 Aug 2015 16:59:47 +0000
+Message-ID: <9212.c131180317@nixpkgs.nixlore.dev>
+In-Reply-To: <9212@nixpkgs.nixlore.dev>
+References: <9212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9233#issuecomment-131154216
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9212#issuecomment-131180317
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyway, the code looks fine to me. Merge away if you feel that it's ready. Also, I'm about to push 9e7ce5b to disable the broken Elm variants in the haskellPackages set.
+BTW, let's not forget to revert 3d6bd6a1facff3993d1b581dfcf9ee2b6a751642
