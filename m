@@ -1,45 +1,47 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] python-packages simplegeneric: init at 0.8.1
-Date: Fri, 14 Aug 2015 21:42:07 +0000
-Message-ID: <9254.patch.80b356a9187a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] python-packages mistune: init at 0.7.1
+Date: Fri, 14 Aug 2015 21:42:08 +0000
+Message-ID: <9254.patch.4b12129b1e67@nixpkgs.nixlore.dev>
 In-Reply-To: <9254@nixpkgs.nixlore.dev>
 References: <9254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9254/commits/80b356a9187ade10a1f90de00cb9a4815e41d8e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9254/commits/4b12129b1e67c16ed64537239a64c5431b9f1d91
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 42db423a451a..a646e3613928 100644
+index a646e3613928..a068da3bcd72 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12603,6 +12603,22 @@ let
-       license = "unspecified"; # !
+@@ -7761,6 +7761,24 @@ let
+       maintainers = with maintainers; [ thoughtpolice ];
      };
    };
 +  
-+  simplegeneric = buildPythonPackage rec {
-+    version = "0.8.1";
-+    name = "simplegeneric-${version}";
-+    
++  mistune = buildPythonPackage rec {
++    version = "0.7.1";
++    name = "mistune-${version}";
++   
 +    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/s/simplegeneric/${name}.zip";
-+      sha256 = "dc972e06094b9af5b855b3df4a646395e43d1c9d0d39ed345b7393560d0b9173";
++      url = "https://pypi.python.org/packages/source/m/mistune/${name}.tar.gz";
++      sha256 = "6076dedf768348927d991f4371e5a799c6a0158b16091df08ee85ee231d929a7";
 +    };
 +    
++    buildInputs = with self; [nose];
++    
 +    meta = {
-+      description = "Simple generic functions";
-+      homepage = http://cheeseshop.python.org/pypi/simplegeneric;
-+      license = licenses.zpt21;
++      decription = "The fastest markdown parser in pure Python";
++      homepage = https://github.com/lepture/mistune;
++      license = licenses.bsd3;
 +    };
 +  };
  
- 
-   simplejson = buildPythonPackage (rec {
+   mitmproxy = buildPythonPackage rec {
+     baseName = "mitmproxy";
