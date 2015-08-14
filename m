@@ -1,117 +1,71 @@
 From: =?utf-8?q?Tim_J=C3=A4ger?= <jger.tm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ghc-mod: 5.2.1.2 -> 5.3.0.0 Not broken anymore
-Date: Fri, 14 Aug 2015 15:18:11 +0000
-Message-ID: <9251.patch.31e4accdb177@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cabal-helper: 0.3.8.0 -> 0.5.1.0
+Date: Fri, 14 Aug 2015 15:18:12 +0000
+Message-ID: <9251.patch.2c78f7b59730@nixpkgs.nixlore.dev>
 In-Reply-To: <9251@nixpkgs.nixlore.dev>
 References: <9251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9251/commits/31e4accdb177d1fc5e8f64f9eac6858bf100fd3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9251/commits/2c78f7b597307175cd446e7e13b0cdf2347e1ae4
 X-GitHub-Login: jgertm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../configuration-ghc-7.10.x.nix              |  9 ---
- .../haskell-modules/hackage-packages.nix      | 67 ++++++++++---------
- 2 files changed, 34 insertions(+), 42 deletions(-)
+ .../haskell-modules/hackage-packages.nix      | 42 +++++++++----------
+ 1 file changed, 21 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
-index e78aa0e98397..7892eae8fac4 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
-@@ -199,15 +199,6 @@ self: super: {
-   pell = dontDistribute super.pell;
-   quadratic-irrational = dontDistribute super.quadratic-irrational;
- 
--  # https://github.com/kazu-yamamoto/ghc-mod/issues/437
--  ghc-mod = markBroken super.ghc-mod;
--  HaRe = dontDistribute super.HaRe;
--  ghc-imported-from = dontDistribute super.ghc-imported-from;
--  git-vogue = dontDistribute super.git-vogue;
--  haskell-token-utils = dontDistribute super.haskell-token-utils;
--  hbb = dontDistribute super.hbb;
--  hsdev = dontDistribute super.hsdev;
--
-   # https://github.com/lymar/hastache/issues/47
-   hastache = dontCheck super.hastache;
- 
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 27345770034a..81f096d3457a 100644
+index 81f096d3457a..83949123b6af 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -55249,39 +55249,40 @@ self: {
-      }) {};
+@@ -29550,27 +29550,27 @@ self: {
  
-   "ghc-mod" = callPackage
--    ({ mkDerivation, async, base, Cabal, containers, data-default
--     , deepseq, directory, djinn-ghc, doctest, filepath, ghc, ghc-paths
--     , ghc-syb-utils, haskell-src-exts, hlint, hspec, io-choice
--     , monad-control, monad-journal, mtl, old-time, pretty, process
--     , split, syb, temporary, text, time, transformers
--     , transformers-base
+   "cabal-helper" = callPackage
+     ({ mkDerivation, base, bytestring, Cabal, data-default, directory
+-     , extra, filepath, ghc-prim, mtl, process, template-haskell
+-     , temporary, transformers, unix, utf8-string
 -     }:
 -     mkDerivation {
--       pname = "ghc-mod";
--       version = "5.2.1.2";
--       sha256 = "11wnrdb6blw169w6kd49ax9h1r9qkka5329lmdhimvki8amv8riv";
+-       pname = "cabal-helper";
+-       version = "0.3.8.0";
+-       sha256 = "1l2ign8q4kdsnypqvjl8x152lkb0s1zfn08vshirz2qf4v5wxs3n";
 -       isLibrary = true;
 -       isExecutable = true;
 -       libraryHaskellDepends = [
--         base Cabal containers deepseq directory djinn-ghc filepath ghc
--         ghc-paths ghc-syb-utils haskell-src-exts hlint io-choice
--         monad-control monad-journal mtl old-time pretty process split syb
--         temporary text time transformers transformers-base
+-         base Cabal data-default directory filepath ghc-prim mtl process
+-         transformers
 -       ];
 -       executableHaskellDepends = [
--         async base containers data-default directory filepath ghc mtl
--         old-time pretty process split time
+-         base bytestring Cabal directory filepath process template-haskell
+-         temporary transformers utf8-string
 -       ];
--       testHaskellDepends = [
--         base Cabal containers deepseq directory djinn-ghc doctest filepath
--         ghc ghc-paths ghc-syb-utils haskell-src-exts hlint hspec io-choice
--         monad-control monad-journal mtl old-time pretty process split syb
--         temporary text time transformers transformers-base
--       ];
--       homepage = "http://www.mew.org/~kazu/proj/ghc-mod/";
--       description = "Happy Haskell Programming";
--       license = stdenv.lib.licenses.bsd3;
+-       testHaskellDepends = [ base extra unix ];
+-       description = "Simple interface to some of Cabal's configuration state used by ghc-mod";
+-       license = stdenv.lib.licenses.agpl3;
 -     }) {};
-+    ({ mkDerivation, async, base, bytestring, cabal-helper, cereal
-+    , containers, deepseq, directory, djinn-ghc, doctest, emacs
-+    , fclabels, filepath, ghc, ghc-paths, ghc-syb-utils
-+    , haskell-src-exts, hlint, hspec, monad-control, monad-journal, mtl
-+    , old-time, pretty, process, split, stdenv, syb, temporary, text
-+    , time, transformers, transformers-base
++    , extra, filepath, ghc-prim, mtl, process, stdenv, template-haskell
++    , temporary, transformers, unix, utf8-string
 +    }:
 +    mkDerivation {
-+    pname = "ghc-mod";
-+    version = "5.3.0.0";
-+    sha256 = "1ypy2nc3lsxldpm8kvpk3gsgkmrv3q59qyi1pd0fs4pkdr53a0zx";
-+    isLibrary = true;
-+    isExecutable = true;
-+    libraryHaskellDepends = [
-+        async base bytestring cabal-helper cereal containers deepseq
-+        directory djinn-ghc fclabels filepath ghc ghc-paths ghc-syb-utils
-+        haskell-src-exts hlint monad-control monad-journal mtl old-time
-+        pretty process split syb temporary text time transformers
-+        transformers-base
-+    ];
-+    executableHaskellDepends = [
-+        # async base bytestring cabal-helper cereal containers deepseq
-+        # directory djinn-ghc fclabels filepath ghc ghc-paths ghc-syb-utils
-+        # haskell-src-exts hlint monad-control monad-journal mtl old-time
-+        # pretty process split syb temporary text time transformers
-+        # transformers-base
-+        async base containers directory filepath ghc mtl
-+        old-time pretty process split time
-+    ];
-+    testHaskellDepends = [ base doctest hspec ];
-+    homepage = "http://www.mew.org/~kazu/proj/ghc-mod/";
-+    description = "Happy Haskell Programming";
-+    license = stdenv.lib.licenses.agpl3;
++      pname = "cabal-helper";
++      version = "0.5.1.0";
++      sha256 = "0iafxymy9rr22slidg6w9bbsm62iz53phbjw4qymq9683i4p6dsn";
++      isLibrary = true;
++      isExecutable = true;
++      libraryHaskellDepends = [
++        base bytestring Cabal data-default directory filepath ghc-prim mtl
++        process template-haskell temporary transformers utf8-string
++      ];
++      executableHaskellDepends = [
++        base bytestring Cabal directory filepath process template-haskell
++        temporary transformers utf8-string
++      ];
++      testHaskellDepends = [ base extra process unix ];
++      description = "Simple interface to some of Cabal's configuration state used by ghc-mod";
++      license = stdenv.lib.licenses.agpl3;
 +    }) {};
  
-   "ghc-mtl" = callPackage
-     ({ mkDerivation, base, exceptions, extensible-exceptions, ghc, mtl
+   "cabal-install_1_18_1_0" = callPackage
+     ({ mkDerivation, array, base, bytestring, Cabal, containers
