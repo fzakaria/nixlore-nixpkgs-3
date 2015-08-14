@@ -1,17 +1,33 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elm: add the platform and helpful scripts
-Date: Fri, 14 Aug 2015 08:53:51 +0000
-Message-ID: <9233.c131030251@nixpkgs.nixlore.dev>
-In-Reply-To: <9233@nixpkgs.nixlore.dev>
-References: <9233@nixpkgs.nixlore.dev>
+Subject: buildEnv fails on empty list
+Date: Fri, 14 Aug 2015 09:00:06 +0000
+Message-ID: <9248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9233#issuecomment-131030251
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9248
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch looks fine to me. I wonder about two things:
-1. Why don't the packages live underneath `pkgs/development/pkgs/development/elm-modules`? Putting them underneath the compiler is unusual in Nixpkgs.
-2. What is the reason for duplicating Haskell build expressions like `elm-compiler` rather than using the ones we already have?
+buildEnv fails on empty list. For example, the following fails to build:
+
+testenv = pkgs.buildEnv {
+  name = "test";
+  paths = [];
+  pathsToLink = ["/bin"];
+};
+
+Whereas changing pathsToLink to the default makes an empty list work:
+testenv = pkgs.buildEnv {
+  name = "test";
+  paths = [];
+  pathsToLink = ["/"];
+};
+
+The same is true if only one package is included in the list to paths.
+
+Any hints on how to solve that issue?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9248
