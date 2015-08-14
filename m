@@ -1,46 +1,47 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] python-packages traitlets: init at 4.0.0
-Date: Fri, 14 Aug 2015 21:42:13 +0000
-Message-ID: <9254.patch.470c99125aa5@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] python-packages jupyter_core: init at 4.0.4
+Date: Fri, 14 Aug 2015 21:42:14 +0000
+Message-ID: <9254.patch.2669bf2005f7@nixpkgs.nixlore.dev>
 In-Reply-To: <9254@nixpkgs.nixlore.dev>
 References: <9254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9254/commits/470c99125aa5f09b167c161ef62d3874d3dafcd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9254/commits/2669bf2005f7a6e612c6d223046532355063bc32
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index baebd6433921..cb05ebd5700f 100644
+index cb05ebd5700f..d4cbd28e2902 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13880,6 +13880,23 @@ let
+@@ -7138,6 +7138,24 @@ let
+       license = licenses.mit;
      };
    };
- 
-+  traitlets = buildPythonPackage rec {
-+    version = "4.0.0";
-+    name = "traitlets-${version}";
++  
++  jupyter_core = buildPythonPackage rec {
++    version = "4.0.4";
++    name = "jupyter_core-${version}";
 +    
 +    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/t/traitlets/${name}.tar.gz";
-+      sha256 = "0b140b4a94a4f1951887d9bce4650da211f79600fc9fdb422acc90c5bbe0233b";
++      url = "https://pypi.python.org/packages/source/j/jupyter_core/${name}.tar.gz";
++      sha256 = "fcf45478025f34174943993947f51a41ad871ac998a14bf1cb87d8eb61e75c6d";
 +    };
 +    
-+    propagatedBuildInputs = with self; [ipython_genutils decorator];
++    propagatedBuildInputs = with self; [traitlets];
 +    
 +    meta = {
-+      description = "Traitlets Python config system";
-+      homepage = http://ipython.org/;
++      description = "Jupyter core package. A base package on which Jupyter projects rely";
++      homepage = http://jupyter.org/;
 +      license = licenses.bsd3;
 +    };
 +  };
  
-   python_mimeparse = buildPythonPackage rec {
-     name = "python-mimeparse-${version}";
+ 
+   keyring = buildPythonPackage rec {
