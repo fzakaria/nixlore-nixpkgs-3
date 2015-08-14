@@ -1,47 +1,45 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] python-packages pickleshare: init at 0.5
-Date: Fri, 14 Aug 2015 21:42:11 +0000
-Message-ID: <9254.patch.d0f947cfc4fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] python-packages ipython_genutils: init at 0.1.0
+Date: Fri, 14 Aug 2015 21:42:12 +0000
+Message-ID: <9254.patch.12e9aaf7538b@nixpkgs.nixlore.dev>
 In-Reply-To: <9254@nixpkgs.nixlore.dev>
 References: <9254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9254/commits/d0f947cfc4fdab63b1adfc57c8367b7b4db30d04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9254/commits/12e9aaf7538b17d2814cedef283f9b0565ee6574
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/top-level/python-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0464197a7eaf..8566e7b14b0d 100644
+index 8566e7b14b0d..baebd6433921 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9529,6 +9529,24 @@ let
+@@ -6911,6 +6911,22 @@ let
+       homepage = http://pypi.python.org/pypi/IPy;
      };
    };
- 
-+  pickleshare = buildPythonPackage rec {
-+    version = "0.5";
-+    name = "pickleshare-${version}";
++  
++  ipython_genutils = buildPythonPackage rec {
++    version = "0.1.0";
++    name = "ipython_genutils-${version}";
 +    
 +    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/p/pickleshare/${name}.tar.gz";
-+      sha256 = "c0be5745035d437dbf55a96f60b7712345b12423f7d0951bd7d8dc2141ca9286";
++      url = "https://pypi.python.org/packages/source/i/ipython_genutils/${name}.tar.gz";
++      sha256 = "3a0624a251a26463c9dfa0ffa635ec51c4265380980d9a50d65611c3c2bd82a6";
 +    };
-+    
-+    propagatedBuildInputs = with self; [pathpy];
 +    
 +    meta = {
-+      description = "Tiny 'shelve'-like database with concurrency support";
-+      homepage = https://github.com/vivainio/pickleshare;
-+      license = licenses.mit;
++      description = "Vestigial utilities from IPython";
++      homepage = http://ipython.org/;
++      license = licenses.bsd3;
 +    };
 +  };
-+  
-   pip = buildPythonPackage rec {
-     version = "1.5.6";
-     name = "pip-${version}";
+ 
+ 
+   ipaddr = buildPythonPackage rec {
