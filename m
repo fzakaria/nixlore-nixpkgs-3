@@ -1,45 +1,34 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] networkx: 1.9.1 -> 1.10
-Date: Sat, 15 Aug 2015 08:41:59 +0000
-Message-ID: <9256.patch.069a168e0cf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python-packages nipype
+Date: Sat, 15 Aug 2015 08:42:00 +0000
+Message-ID: <9256.patch.8eac52d5c649@nixpkgs.nixlore.dev>
 In-Reply-To: <9256@nixpkgs.nixlore.dev>
 References: <9256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9256/commits/069a168e0cf7d544010b7431e0702bb53b943198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9256/commits/8eac52d5c649c4e64feeeeb3f52e7a32a60206b8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to newer version.
-Networkx supports py3k. Currently, networkx is broken on pypy though.
+networkx works on py3k, however, nipype 0.10.0 doesn't. Upstream master
+seems to work with py3k though.
 ---
- pkgs/top-level/python-packages.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/top-level/python-packages.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 42db423a451a..c2dce8edd7ed 100644
+index c2dce8edd7ed..9c094cfb5467 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16845,12 +16845,16 @@ let
-   };
+@@ -8416,6 +8416,9 @@ let
+     version = "0.10.0";
+     name = "nipype-${version}";
  
-   networkx = buildPythonPackage rec {
--    name = "networkx-1.9.1";
--    disabled = ! isPy27;
-+    version = "1.10";
-+    name = "networkx-${version}";
- 
-+    # Currently broken on PyPy. 
-+    # https://github.com/networkx/networkx/pull/1361
-+    disabled = isPyPy;
++    # Uses python 2 print. Master seems to be Py3 compatible.
++    disabled = isPy3k;
 +    
      src = pkgs.fetchurl {
--      url = "https://pypi.python.org/packages/source/n/networkx/networkx-1.9.1.tar.gz";
--      sha256 = "6380eb38d0b5770d7e50813c8a48ff7c373b2187b4220339c1adce803df01c59";
-+      url = "https://pypi.python.org/packages/source/n/networkx/${name}.tar.gz";
-+      sha256 = "ced4095ab83b7451cec1172183eff419ed32e21397ea4e1971d92a5808ed6fb8";
-     };
- 
-     propagatedBuildInputs = with self; [ nose decorator ];
+       url = "http://pypi.python.org/packages/source/n/nipype/${name}.tar.gz";
+       md5 = "480013709633a6d292e2ef668443e0c9";
