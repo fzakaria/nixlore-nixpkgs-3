@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirtd service sometimes fail immediately after system update
-Date: Sat, 15 Aug 2015 21:26:07 +0000
-Message-ID: <9266.c131449235@nixpkgs.nixlore.dev>
-In-Reply-To: <9266@nixpkgs.nixlore.dev>
-References: <9266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] direnv: 2.6.0 -> 2.7.0
+Date: Sat, 15 Aug 2015 21:45:04 +0000
+Message-ID: <9267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9266#issuecomment-131449235
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9267
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's possible that libvirtd requires some additional time for cleaning up after `stop`, hence not even your manual `restart` worked because it was too fast. That's just supposition though.
+Just another release. This one has support for loading environment variables from the nix-shell.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9267
+base-commit: c90ed187de1d2c194184c9c7adbc2d98467b3166
