@@ -1,17 +1,28 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update python-cryptography to 1.0.
-Date: Sun, 16 Aug 2015 11:43:06 +0000
-Message-ID: <9274.c131530662@nixpkgs.nixlore.dev>
-In-Reply-To: <9274@nixpkgs.nixlore.dev>
-References: <9274@nixpkgs.nixlore.dev>
+Subject: `lib.isStorePath': Don't error on lists-of-derivations as input
+Date: Sun, 16 Aug 2015 13:35:46 +0000
+Message-ID: <9278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9274#issuecomment-131530662
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9278
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll also note that I think you'll find if you only add those things to buildInputs, openssl (for instance), will fail.  I think they need to be propagatedBuildInputs.
+I just found out rather painfully that `lib.isStorePath` errors when given lists-of-derivations like `[ pkgs.emacs ]`.
 
-That said, I am spectacularly ignorant about much of this stuff---I'm no python guy, and I'm a pretty mediocre nix guy to boot.  I just want to be able to 'nix-env -i borg'.  I'm only taking on all this other stuff in service of getting that working.  If someone more conversant and literate about this stuff is willing to take it on, I would be quite happy to step aside; this was not how I anticipated spending my weekend.
+This leads to unintuitive error messages if you accidentally put lists of derivations inside `environment.systemPackages`.
+
+Test: 
+
+`lib.isStorePath [pkgs.emacs]` 
+
+=>
+
+`error: cannot coerce a list to a string, at /home/moritz/dev/nixpkgs/lib/strings.nix:224:73`
+
+One solution suggested in IRC by @bennofs is wrapping the whole thing in `tryEval`, but we're unsure about the performance implications.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9278
