@@ -2,14 +2,14 @@ From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Better xdg_utils
 Date: Sun, 16 Aug 2015 18:24:14 +0000
-Message-ID: <9282.c131598787@nixpkgs.nixlore.dev>
+Message-ID: <9282.closed.1439749454@nixpkgs.nixlore.dev>
 In-Reply-To: <9282@nixpkgs.nixlore.dev>
 References: <9282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9282#issuecomment-131598787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9282
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, merged into staging thanks.
+Closed without merging.
