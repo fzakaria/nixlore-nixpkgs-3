@@ -1,15 +1,25 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elm: add the platform and helpful scripts
-Date: Sun, 16 Aug 2015 19:17:09 +0000
-Message-ID: <9233.c131608136@nixpkgs.nixlore.dev>
-In-Reply-To: <9233@nixpkgs.nixlore.dev>
-References: <9233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shake: add new package
+Date: Sun, 16 Aug 2015 19:22:37 +0000
+Message-ID: <9283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9233#issuecomment-131608136
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9283
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JustusAdam I think it's probably something you can bring up in the [elm-discuss](https://groups.google.com/forum/#!forum/elm-discuss) mailinglist, we probably want to avoid spamming this PR. (I believe Hackage should be fine as long as you don't depend on Elm platform packages).
+Hi,
+
+shake is a build tool written in Haskell. Since the build tool is not limited
+to haskell projects I took the liberty of putting it in the top-level. Is that
+alright ?
+
+shake's default.nix is generated with `cabal2nix cabal://shake > default.nix`
+but was missing gcc as a test dependency. Is there a better way to add gcc as a
+dependency without having to add it back on the next shake update ?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9283
+base-commit: d234c64032b00fdb3758b41f1f239d77875f8533
