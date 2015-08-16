@@ -1,15 +1,15 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Make nix-modules available when defining user environments.
-Date: Fri, 14 Aug 2015 12:43:43 +0000
-Message-ID: <4493.closed.1439556223@nixpkgs.nixlore.dev>
-In-Reply-To: <4493@nixpkgs.nixlore.dev>
-References: <4493@nixpkgs.nixlore.dev>
+Subject: Re: Document release process for NixOS
+Date: Sun, 16 Aug 2015 16:55:38 +0000
+Message-ID: <4442.c131581725@nixpkgs.nixlore.dev>
+In-Reply-To: <4442@nixpkgs.nixlore.dev>
+References: <4442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4493
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4442#issuecomment-131581725
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+IMHO, we should also create git tags: https://github.com/NixOS/nixpkgs/issues/9009
