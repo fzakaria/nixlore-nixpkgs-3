@@ -1,17 +1,20 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update python-cryptography to 1.0.
-Date: Sun, 16 Aug 2015 11:37:23 +0000
-Message-ID: <9274.c131530063@nixpkgs.nixlore.dev>
-In-Reply-To: <9274@nixpkgs.nixlore.dev>
-References: <9274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-app: init at git 2015/08/16
+Date: Sun, 16 Aug 2015 11:37:54 +0000
+Message-ID: <9277.c131530071@nixpkgs.nixlore.dev>
+In-Reply-To: <9277@nixpkgs.nixlore.dev>
+References: <9277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9274#issuecomment-131530063
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9277#issuecomment-131530071
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does build for me, for python34, which I guess is the default.  I'm assuming from the fact that you had to add enum34, that that's not the one you're building against?
+@ts468 I think we can get inspiration from `buildFHSUserEnv` [1] and `buildFHSChrootEnv` [2].  Then instead of making an FHS compliant environment, we can only mount the necessary resources.
 
-Trying to work through the issues that arise from 'nox-review' has actually led me to tweak this change a bit (as well as fix what seems to be a bunch of unbuildable packages) in some of the ways you note; I hope to finish working through those issues today, at which time I'll update this PR.
+But maybe this would be easier with `xdg-app-helper`, I have no idea.
+
+[1] https://github.com/NixOS/nixpkgs/tree/master/pkgs/build-support/build-fhs-userenv
+[2] https://github.com/NixOS/nixpkgs/tree/master/pkgs/build-support/build-fhs-chrootenv
