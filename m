@@ -1,17 +1,25 @@
-From: "JustusAdam" <JustusAdam@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elm: add the platform and helpful scripts
-Date: Sun, 16 Aug 2015 08:42:40 +0000
-Message-ID: <9233.c131504229@nixpkgs.nixlore.dev>
-In-Reply-To: <9233@nixpkgs.nixlore.dev>
-References: <9233@nixpkgs.nixlore.dev>
+Subject: Re: libvirtd service sometimes fail immediately after system update
+Date: Sun, 16 Aug 2015 08:44:43 +0000
+Message-ID: <9266.c131504282@nixpkgs.nixlore.dev>
+In-Reply-To: <9266@nixpkgs.nixlore.dev>
+References: <9266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9233#issuecomment-131504229
-X-GitHub-Login: JustusAdam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9266#issuecomment-131504282
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`elm-init` doesn't depend on any elm platform packages.
+On Sunday, August 16, 2015, Bjørn Forsman notifications@github.com wrote:
 
-I personally haven't used any package distribution other than hackage and I'd appreciate if someone could tell me what the canonical way of publishing elm related software is now so I can submit upstream changes to the right place.
+> It might be. But normal service restarts are generally quick (I can do sudo
+> systemctl restart libvirtd in <1 second).
+>
+> Systemd is quite async. Doing systemcltl start may return immediately but
+> still do something in the background for several seconds.
+
+##
+
+NixOS Linux http://nixos.org
