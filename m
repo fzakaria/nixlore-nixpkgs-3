@@ -1,21 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xdg-app: init at git 2015/08/16
-Date: Sun, 16 Aug 2015 10:15:00 +0000
-Message-ID: <9277.c131519829@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2015 11:03:40 +0000
+Message-ID: <9277.c131524951@nixpkgs.nixlore.dev>
 In-Reply-To: <9277@nixpkgs.nixlore.dev>
 References: <9277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9277#issuecomment-131519829
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9277#issuecomment-131524951
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Xdg-App is a tool that uses OSTree to install and update runtimes and applications.
-
-It also allows the user to start these applications in a container-like environment where they are isolated (to various degrees) from the host operating system. In particular, each application depends on a particular runtime which supplies /usr for the application.
-```
-
-Would be nice to have a similar mechanism on top of nix.
+@nbp How would you design such a mechanism for nixos? For now I'm mainly interested into xdg-app-helper, which seems to be the part that does all the namespacing magic and which works without all the ostree overhead. I'm thinking of using it for the local nixup environment (nixup shell) and for having wine applications that can be installed into the nix store.
