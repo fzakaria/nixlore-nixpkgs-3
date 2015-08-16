@@ -1,113 +1,60 @@
 From: "Maciek Starzyk" <mstarzyk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Added beanstalkd module
-Date: Sun, 16 Aug 2015 19:40:03 +0000
-Message-ID: <9285.patch.54e6ab041717@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] snapper: 0.2.4 -> 0.2.6
+Date: Sun, 16 Aug 2015 19:40:04 +0000
+Message-ID: <9285.patch.2dd160057c28@nixpkgs.nixlore.dev>
 In-Reply-To: <9285@nixpkgs.nixlore.dev>
 References: <9285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9285/commits/54e6ab041717bcce0181245d6cca06bf05a53446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9285/commits/2dd160057c28f9ac5b0627a6476d0040b557287e
 X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix               |  1 +
- nixos/modules/services/queue/beanstalkd.nix | 75 +++++++++++++++++++++
- 2 files changed, 76 insertions(+)
- create mode 100644 nixos/modules/services/queue/beanstalkd.nix
+ pkgs/tools/misc/snapper/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 733f3c5d853d..df3a104221d3 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -356,6 +356,7 @@
-   ./services/networking/zerotierone.nix
-   ./services/networking/znc.nix
-   ./services/printing/cupsd.nix
-+  ./services/queue/beanstalkd.nix
-   ./services/scheduling/atd.nix
-   ./services/scheduling/chronos.nix
-   ./services/scheduling/cron.nix
-diff --git a/nixos/modules/services/queue/beanstalkd.nix b/nixos/modules/services/queue/beanstalkd.nix
-new file mode 100644
-index 000000000000..9609042cbd01
---- /dev/null
-+++ b/nixos/modules/services/queue/beanstalkd.nix
-@@ -0,0 +1,75 @@
-+{ config, pkgs, lib, ... }: 
-+
-+with lib;
-+
-+let
-+    cfg = config.services.beanstalkd;
-+in
-+{
-+    options = {
-+        services.beanstalkd = {
-+            enable = mkEnableOption "beanstalkd, a simple, fast work queue";
-+
-+            bindAddress = mkOption {
-+                type = types.string;
-+                default = "127.0.0.1";
-+                example = "0.0.0.0";
-+                description = ''
-+                    Listen on address.
-+                '';
-+            };
-+
-+            port = mkOption {
-+                type = types.int;
-+                default = 11300;
-+                description = ''
-+                    Listen on port.
-+                '';
-+            };
-+
-+            dataDir = mkOption {
-+                type = types.path;
-+                default = "/var/lib/beanstalkd";
-+                description = ''
-+                    Data directory for beanstalkd.
-+                '';
-+            };
-+
-+            extraParams = mkOption {
-+                type = types.string;
-+                default = "";
-+                description = ''
-+                    Extra command line parameters for beanstalkd.
-+                '';
-+            };
-+        };
-+    };
-+
-+
-+    config = mkIf config.services.beanstalkd.enable {
-+        systemd.services.beanstalkd = {
-+            description = "Beanstalkd is a simple, fast work queue.";
-+
-+            after = [ "network.target" ];
-+
-+            wantedBy = [ "multi-user.target" ];
-+
-+            serviceConfig = {
-+                ExecStart = "${pkgs.beanstalkd}/bin/beanstalkd" +
-+                    " -b ${cfg.dataDir}" +
-+                    " -l ${cfg.bindAddress}" +
-+                    " -p ${toString cfg.port}" +
-+                    " ${cfg.extraParams}";
-+                User = "nobody";
-+                Group = "nogroup";
-+                PermissionsStartOnly = true;
-+            };
-+
-+            # TODO: Move users to configuration?
-+            preStart = ''
-+                mkdir -m 0700 -p ${cfg.dataDir}
-+                chown -R nobody:nogroup ${cfg.dataDir}
-+            '';
-+        };
-+    };
-+}
+diff --git a/pkgs/tools/misc/snapper/default.nix b/pkgs/tools/misc/snapper/default.nix
+index 0f28b15ea973..f42d6a3bd0ba 100644
+--- a/pkgs/tools/misc/snapper/default.nix
++++ b/pkgs/tools/misc/snapper/default.nix
+@@ -1,12 +1,13 @@
+ { stdenv, fetchgit, autoconf, automake, boost, pkgconfig, libtool, acl, libxml2, btrfsProgs, dbus_libs, docbook_xsl, libxslt, docbook_xml_dtd_45,  diffutils, pam, utillinux, attr, gettext }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "snapper-0.2.4";
++  name = "snapper-${version}";
++  version = "0.2.6";
+ 
+   src = fetchgit {
+     url = "https://github.com/openSUSE/snapper";
+-    rev = "24e18153f7a32d0185dcfb20f8b8a4709ba8fe4a";
+-    sha256 = "ec4b829430bd7181995e66a26ac86e8ac71c27e77faf8eb06db71d645c6f859b";
++    rev = "071c381b356a505dcb59811e917f776592eca89b";
++    sha256 = "1n5jxym07a47l0zys2lp1rmzfl7lhkgp0sdg6hxbhzhy192j0v16";
+   };
+ 
+   buildInputs = [ autoconf automake boost pkgconfig libtool acl libxml2 btrfsProgs dbus_libs docbook_xsl libxslt docbook_xml_dtd_45 diffutils pam utillinux attr gettext ];
+@@ -18,8 +19,9 @@ stdenv.mkDerivation rec {
+     substituteInPlace snapper/Makefile.am --replace \
+       "libsnapper_la_LIBADD = -lboost_thread-mt -lboost_system-mt -lxml2 -lacl -lz -lm" \
+       "libsnapper_la_LIBADD = -lboost_thread -lboost_system -lxml2 -lacl -lz -lm";
+-    # general cleanup
+-    sed -i 's/^INCLUDES/AM_CPPFLAGS/' $(grep -rl ^INCLUDES .|grep "\.am$")
++    # Install dbus service file to /share instead of /usr/share
++    substituteInPlace data/Makefile.am  --replace \
++      "usr/share/dbus-1/system-services" "share/dbus-1/system-services"
+     '';
+ 
+   configurePhase = ''
+@@ -40,6 +42,8 @@ stdenv.mkDerivation rec {
+   postInstall = ''
+     cp -r $out/$out/* $out
+     rm -r $out/nix
++    substituteInPlace $out/share/dbus-1/system-services/* \
++        --replace "/usr/sbin" "$out/bin"
+     '';
+ 
+   meta = with stdenv.lib; {
