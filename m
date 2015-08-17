@@ -1,22 +1,33 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "martinklepsch" <martinklepsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: When using Qt Creator: cannot find -lGL
-Date: Mon, 17 Aug 2015 19:20:38 +0000
-Message-ID: <9300.c131935079@nixpkgs.nixlore.dev>
-In-Reply-To: <9300@nixpkgs.nixlore.dev>
-References: <9300@nixpkgs.nixlore.dev>
+Subject: [password-store] not listed in darwin
+Date: Mon, 17 Aug 2015 19:21:01 +0000
+Message-ID: <9302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9300#issuecomment-131935079
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9302
+X-GitHub-Login: martinklepsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we can modify the mkspecs file in qtbase:
+Tried to install password-store on OS X but without the following change it wasn't possible. I'm not sure if this is all that needs to be done or even if it's the right way. It's basically an adaptation of something @henrytill told me in IRC.
 
-```
--QMAKE_LIBS_OPENGL       = -lGL
-+QMAKE_LIBS_OPENGL       = -lGL -L${mesa_noglu}/lib
+``` diff
+diff --git a/pkgs/tools/security/pass/default.nix b/pkgs/tools/security/pass/default.nix
+index 0480962..6b15b80 100644
+--- a/pkgs/tools/security/pass/default.nix
++++ b/pkgs/tools/security/pass/default.nix
+@@ -2,8 +2,7 @@
+ , coreutils, gnused, getopt, pwgen, git, tree, gnupg, which
+ , makeWrapper
+
+-, xclip ? null, xdotool ? null, dmenu ? null
+-, x11Support ? true
++, x11Support ? if stdenv.isDarwin then false else true, xclip, xdotool, dmenu
+ }:
+
+ assert x11Support -> xclip != null
 ```
 
-Mesa is already in the closure.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9302
