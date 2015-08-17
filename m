@@ -1,33 +1,56 @@
-From: "martinklepsch" <martinklepsch@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [password-store] not listed in darwin
-Date: Mon, 17 Aug 2015 19:21:01 +0000
-Message-ID: <9302@nixpkgs.nixlore.dev>
+Subject: Re: gstreamer-1 does not honor /etc/asound.conf; potentially breaking audio for machines with more than one sound card
+Date: Mon, 17 Aug 2015 19:24:28 +0000
+Message-ID: <9247.c131936075@nixpkgs.nixlore.dev>
+In-Reply-To: <9247@nixpkgs.nixlore.dev>
+References: <9247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9302
-X-GitHub-Login: martinklepsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9247#issuecomment-131936075
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried to install password-store on OS X but without the following change it wasn't possible. I'm not sure if this is all that needs to be done or even if it's the right way. It's basically an adaptation of something @henrytill told me in IRC.
+The new `gstreamer` version does not seem to respect `/etc/asound.conf`. My laptop has two sound cards -- HDMI and PCH: 
 
-``` diff
-diff --git a/pkgs/tools/security/pass/default.nix b/pkgs/tools/security/pass/default.nix
-index 0480962..6b15b80 100644
---- a/pkgs/tools/security/pass/default.nix
-+++ b/pkgs/tools/security/pass/default.nix
-@@ -2,8 +2,7 @@
- , coreutils, gnused, getopt, pwgen, git, tree, gnupg, which
- , makeWrapper
-
--, xclip ? null, xdotool ? null, dmenu ? null
--, x11Support ? true
-+, x11Support ? if stdenv.isDarwin then false else true, xclip, xdotool, dmenu
- }:
-
- assert x11Support -> xclip != null
+```
+$ aplay -l
+**** List of PLAYBACK Hardware Devices ****
+card 0: HDMI [HDA Intel HDMI], device 3: HDMI 0 [HDMI 0]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: HDMI [HDA Intel HDMI], device 7: HDMI 1 [HDMI 1]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: HDMI [HDA Intel HDMI], device 8: HDMI 2 [HDMI 2]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 1: PCH [HDA Intel PCH], device 0: ALC3226 Analog [ALC3226 Analog]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/9302
+Now, the sound card used by default is card 0 (HMDI) -- which is no good for me, because the laptop's speaker works only with PCH. So I switched the default device to card 1 by having `configuration.nix` create an `/etc/asound.conf` file that says:
+
+```
+sound.extraConfig = ''
+  pcm.!default {
+          type hw
+          card PCH
+  }
+
+  ctl.!default {
+          type hw
+          card PCH
+  }
+'';
+```
+
+This worked fine, until @wkennington updated to `gstreamer-1.0`, which does not respect that setting for some reason. I managed to work around that issue by replacing the `/etc/asound.conf` bit with a slightly more hard-core approach:
+
+```
+boot.extraModprobeConfig = "options snd_hda_intel index=1";
+```
+
+This config option makes sure that PCH becomes card 0 -- the default -- and Firefox works fine ever since.
