@@ -1,47 +1,20 @@
-From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
+From: "kquick" <kquick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] htop: 1.0.3 -> (git) 2015-08-12
-Date: Mon, 17 Aug 2015 21:29:43 +0000
-Message-ID: <9307.patch.54916ba6574c@nixpkgs.nixlore.dev>
-In-Reply-To: <9307@nixpkgs.nixlore.dev>
-References: <9307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Haskell packages not matching broken version should be allowed.
+Date: Mon, 17 Aug 2015 21:33:46 +0000
+Message-ID: <9287.c131968626@nixpkgs.nixlore.dev>
+In-Reply-To: <9287@nixpkgs.nixlore.dev>
+References: <9287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9307/commits/54916ba6574c68106192330711723613922562bf
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9287#issuecomment-131968626
+X-GitHub-Login: kquick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Temporarily update to git HEAD for the "display program basename"
-functionality it provides.
----
- pkgs/os-specific/linux/htop/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+> > This issue points out the friction between "maintainer" and "user". In this case, the assert helps the > > > maintainer at the expense of the users.
+> > Again, I don't believe that I understand your point. Why do you think that this override affect users > negatively?
 
-diff --git a/pkgs/os-specific/linux/htop/default.nix b/pkgs/os-specific/linux/htop/default.nix
-index d35b5340e9dd..8e7df5bb8a5b 100644
---- a/pkgs/os-specific/linux/htop/default.nix
-+++ b/pkgs/os-specific/linux/htop/default.nix
-@@ -1,14 +1,17 @@
--{ fetchurl, stdenv, ncurses }:
-+{ fetchFromGitHub, stdenv, autoreconfHook, ncurses }:
- 
- stdenv.mkDerivation rec {
--  name = "htop-1.0.3";
-+  name = "htop-2015-08-12";
- 
--  src = fetchurl {
--    url = "http://hisham.hm/htop/releases/1.0.3/htop-1.0.3.tar.gz";
--    sha256 = "0a8qbpsifzjwc4f45xfwm48jhm59g6q5hlib4bf7z13mgy95fp05";
-+  src = fetchFromGitHub {
-+    sha256 = "017aihyg0bjli1hlvcqgqxpwzy2ayvwv6byhqd97n9sqfkmi9i0p";
-+    rev = "f2c053a88497f3ad5ae786c16ecf1275212c13be";
-+    repo = "htop";
-+    owner = "hishamhm";
-   };
- 
-   buildInputs = [ ncurses ];
-+  nativeBuildInputs = [ autoreconfHook ];
- 
-   meta = {
-     description = "An interactive process viewer for Linux";
+Basically just saying that from the "users" point of view, if the version supplied is no longer the known broken version that the build should or could simply be attempted with the optimistic perspective that it would succeed.  This is in contrast to your position where the assert fails so that you as the maintainer know that the nix specifications need to be updated to return things to operational mode.  However, that's also the optimistic perspective and there's no assurance that the new version isn't still broken.
+
+Thanks for the explanation; I am closing this pull request since it's not the desired direction.  Do you know what specifically was broken with cmdlib 0.3.5?  I can submit a new pull request that either updates the "broken" check to match the 0.3.6 version or else remove the markBroken for cmdlib entirely.
