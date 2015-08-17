@@ -1,56 +1,39 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "fowlay" <fowlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gstreamer-1 does not honor /etc/asound.conf; potentially breaking audio for machines with more than one sound card
-Date: Mon, 17 Aug 2015 19:24:28 +0000
-Message-ID: <9247.c131936075@nixpkgs.nixlore.dev>
-In-Reply-To: <9247@nixpkgs.nixlore.dev>
-References: <9247@nixpkgs.nixlore.dev>
+Subject: remmina not usable as NX client
+Date: Mon, 17 Aug 2015 19:28:19 +0000
+Message-ID: <9303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9247#issuecomment-131936075
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9303
+X-GitHub-Login: fowlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new `gstreamer` version does not seem to respect `/etc/asound.conf`. My laptop has two sound cards -- HDMI and PCH: 
+I am trying to use 'remmina' as a client towards a legacy NX server. Using remmina as a legacy NX client does work on other platforms, e g Ubuntu 14.04.
 
-```
-$ aplay -l
-**** List of PLAYBACK Hardware Devices ****
-card 0: HDMI [HDA Intel HDMI], device 3: HDMI 0 [HDMI 0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 0: HDMI [HDA Intel HDMI], device 7: HDMI 1 [HDMI 1]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 0: HDMI [HDA Intel HDMI], device 8: HDMI 2 [HDMI 2]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: PCH [HDA Intel PCH], device 0: ALC3226 Analog [ALC3226 Analog]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-```
+My Nix version is 1.9. Here is what happens:
 
-Now, the sound card used by default is card 0 (HMDI) -- which is no good for me, because the laptop's speaker works only with PCH. So I switched the default device to card 1 by having `configuration.nix` create an `/etc/asound.conf` file that says:
+Starting remmina-1.0.0 succeeds, a GUI comes up and I get the following progress messages in the console (NX is mentioned which makes hope rise):
 
-```
-sound.extraConfig = ''
-  pcm.!default {
-          type hw
-          card PCH
-  }
+Remmina plugin GKEYRING (type=Secret) registered.
+NX: detected keyboard type pc105/se
+Remmina plugin NX (type=Protocol) registered.
+Remmina plugin XDMCP (type=Protocol) registered.
+Remmina plugin VNC (type=Protocol) registered.
+Remmina plugin VNCI (type=Protocol) registered.
+Remmina plugin RDP (type=Protocol) registered.
+Remmina plugin RDPF (type=File) registered.
+Remmina plugin RDPS (type=Preference) registered.
+Remmina plugin SFTP (type=Protocol) registered.
 
-  ctl.!default {
-          type hw
-          card PCH
-  }
-'';
-```
+Creating a connection (Connection->New) works. I give the connection a name, set the Protocol to NX and specify Server as host:port.
 
-This worked fine, until @wkennington updated to `gstreamer-1.0`, which does not respect that setting for some reason. I managed to work around that issue by replacing the `/etc/asound.conf` bit with a slightly more hard-core approach:
+Menu-clicking the connection and selecting Connect works. I enter username and password and I get an "NX Sessions" window. In this window I can see my existing session (previously started from a different NX client).
 
-```
-boot.extraModprobeConfig = "options snd_hda_intel index=1";
-```
+However, clicking Restore does not work. I get a pop-up saying
 
-This config option makes sure that PCH becomes card 0 -- the default -- and Firefox works fine ever since.
+Failed to execute child process "nxproxy" (No such file or directory)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9303
