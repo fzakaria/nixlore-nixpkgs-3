@@ -1,15 +1,18 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gstreamer-1 does not honor /etc/asound.conf; potentially breaking audio for machines with more than one sound card
-Date: Mon, 17 Aug 2015 21:15:14 +0000
-Message-ID: <9247.c131962846@nixpkgs.nixlore.dev>
-In-Reply-To: <9247@nixpkgs.nixlore.dev>
-References: <9247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] htop: patch to (optionally) hide programme paths
+Date: Mon, 17 Aug 2015 21:29:42 +0000
+Message-ID: <9307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9247#issuecomment-131962846
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9307
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been digging around firefox / gstreamer / alsaLib to see where it pulls that file from. From what i can tell it should be reading ${alsaLib}/share/alsa/alsa.conf which instructs the library to load /etc/asound.conf. Obviously this isn't happening in gst1. I wonder if there is something different between gstreamer-ffmpeg and gst-libav which is causing this issue pnly for h.264 content.
+This makes using htop on NixOS a lot more pleasant (IMO).
+Rebased patch has been merged upstream but not yet released.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9307
+base-commit: 5d964375e5d53944c7581df5826be586dd1c5efc
