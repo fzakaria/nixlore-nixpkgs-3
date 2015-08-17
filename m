@@ -1,15 +1,15 @@
-From: "seagreen" <seagreen@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable: postgresql cannot open postgresql.conf permission denied
-Date: Thu, 13 Aug 2015 17:28:01 +0000
-Message-ID: <8451.c130770831@nixpkgs.nixlore.dev>
-In-Reply-To: <8451@nixpkgs.nixlore.dev>
-References: <8451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: Emacs now can access all NixOS info files
+Date: Mon, 17 Aug 2015 09:17:53 +0000
+Message-ID: <8519.c131740796@nixpkgs.nixlore.dev>
+In-Reply-To: <8519@nixpkgs.nixlore.dev>
+References: <8519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8451#issuecomment-130770831
-X-GitHub-Login: seagreen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8519#issuecomment-131740796
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed for me in unstable.
+So, what do we do about this issue? I propose something that can be integrated today. @peti proposes something better but there is no patch. What about merging my code today and reverting it when somebody proposes something better?
