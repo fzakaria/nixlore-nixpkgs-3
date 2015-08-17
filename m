@@ -1,23 +1,27 @@
 From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: improvements.
-Date: Mon, 17 Aug 2015 11:20:59 +0000
-Message-ID: <9232.c131785136@nixpkgs.nixlore.dev>
-In-Reply-To: <9232@nixpkgs.nixlore.dev>
-References: <9232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keepass: improvements
+Date: Mon, 17 Aug 2015 11:37:46 +0000
+Message-ID: <9249.c131791210@nixpkgs.nixlore.dev>
+In-Reply-To: <9249@nixpkgs.nixlore.dev>
+References: <9249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9232#issuecomment-131785136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9249#issuecomment-131791210
 X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c : I had a look at the resulting `*.desktop` and it seem to already use refer to
-`libreoffice --calc`.
+@obadz : Thanks for the quick response. 
 
-Ubuntu seems to also define shorter `localc`, `lowriter`, etc cli aliases which aren't present by
-default. However I'm not sure that it would bring much more convenience here.
+Not a bad idea to add myself as a maintainer as this script is by no mean lean. Would be a 
+first time. Any pre-requisite to be met for that purpose?
 
-@bjornfor : Indeed for the NOOP. Never realized that. How about I expend an expression there
-so that it give us a single point of control for both the name of the `libreoffice` alias and reference
-to it through `*.desktop` files?
+Also I thought this script might eventually be adapted so that it can be used by other mono
+package (that most likely won't be provide pre-packaged free desktop icons). The script
+can also extract free desktop icons from an executable or a dll which is what I was doing
+before the package changed to building from source. 
+
+Maybe it could be trigged by an optional field to be used with the new architecture for mono
+application (specific mono derivation). The script could use some improvements so that it
+require less information.
