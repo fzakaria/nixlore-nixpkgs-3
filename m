@@ -1,49 +1,33 @@
-From: "William Casarin" <bill@casarin.me>
+From: "michelk" <michelk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spectrwm: 2.6.2 -> 2.7.2
-Date: Mon, 17 Aug 2015 07:25:41 +0000
-Message-ID: <9290.patch.f51546888d64@nixpkgs.nixlore.dev>
-In-Reply-To: <9290@nixpkgs.nixlore.dev>
-References: <9290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] R: 3.2.1 -> 3.2.2
+Date: Mon, 17 Aug 2015 08:19:56 +0000
+Message-ID: <9291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9290/commits/f51546888d64ab1cae7a444e764589c41abc4577
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9291
+X-GitHub-Login: michelk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/spectrwm/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+My build fails with 
 
-diff --git a/pkgs/applications/window-managers/spectrwm/default.nix b/pkgs/applications/window-managers/spectrwm/default.nix
-index ad6fcddf5be4..39825e37f30f 100644
---- a/pkgs/applications/window-managers/spectrwm/default.nix
-+++ b/pkgs/applications/window-managers/spectrwm/default.nix
-@@ -15,13 +15,14 @@
- 
- stdenv.mkDerivation rec {
-   name = "spectrwm-${version}";
--  version = "2.6.2";
-+  version = "2.7.2";
- 
-   src = fetchurl {
--    url = "https://github.com/conformal/spectrwm/archive/SPECTRWM_2_6_2.tar.gz";
--    sha256 = "1pc9p3vwa4bsv76myqkqhp4cxspr72s5igi7cs9xrpd4xx6xc90s";
-+    url = "https://github.com/conformal/spectrwm/archive/SPECTRWM_2_7_2.tar.gz";
-+    sha256 = "1yssqnhxlfl1b60gziqp8c5pzs1lr8p6anrnp9ga1zfdql3b7993";
-   };
- 
-+
-   buildInputs = [
-     libX11
-     libxcb
-@@ -35,7 +36,7 @@ stdenv.mkDerivation rec {
-     xcbutilwm
-   ];
- 
--  sourceRoot = "spectrwm-SPECTRWM_2_6_2/linux";
-+  sourceRoot = "spectrwm-SPECTRWM_2_7_2/linux";
-   makeFlags="PREFIX=$(out)";
-   installPhase = "PREFIX=$out make install";
- 
+```
+make[3]: Entering directory '/tmp/nix-build-R-3.2.2.drv-0/R-3.2.2/tests'
+running code in 'reg-tests-1a.R' ... OK
+running code in 'reg-tests-1b.R' ... OK
+running code in 'reg-tests-1c.R' ... OK
+running code in 'reg-tests-2.R' ... OK
+  comparing 'reg-tests-2.Rout' to './reg-tests-2.Rout.save' ... OK
+running code in 'reg-examples1.R' ... OK
+running code in 'reg-examples2.R' ... OK
+running code in 'reg-packages.R' ...Makefile.common:93: recipe for target 'reg-packages.Rout' failed
+```
+
+Not sure how to address this. Is this an upstream bug or related to our build?
+
+cc @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9291
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
