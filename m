@@ -1,20 +1,15 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: suspend does not trigger, despite desktopManagerHandlesLidAndPower = false
-Date: Tue, 18 Aug 2015 00:35:29 +0000
-Message-ID: <9313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urweb: 20150214 -> 20150520
+Date: Tue, 18 Aug 2015 00:42:51 +0000
+Message-ID: <9311.merged.1439858571@nixpkgs.nixlore.dev>
+In-Reply-To: <9311@nixpkgs.nixlore.dev>
+References: <9311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9313
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9311
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've noticed recently that this option has mostly stopped working for me. Occasionally closing the laptop lid will prompt a suspend (as it should), but most of the time, it appears to be entirely ignored. Prior to maybe this week (not sure of the exact time), it always worked.
-
-I am running slim and i3, and have reproed this with linux 4.0 and 4.1
-
-I am on commit 6a99539d72c760ecdc641e5c18c83ff38138b452 of nixpkgs
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/9313
+Merged into master as d33170a3d29bfa8f1a49a6dc481378c00d1b33f3.
