@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texLiveLatexXColor (and thus texLiveBeamer and texLiveFull) fail to build
-Date: Tue, 18 Aug 2015 11:49:18 +0000
-Message-ID: <9318.c132184944@nixpkgs.nixlore.dev>
-In-Reply-To: <9318@nixpkgs.nixlore.dev>
-References: <9318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Audio updates
+Date: Tue, 18 Aug 2015 12:00:52 +0000
+Message-ID: <9273.c132186894@nixpkgs.nixlore.dev>
+In-Reply-To: <9273@nixpkgs.nixlore.dev>
+References: <9273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9318#issuecomment-132184944
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9273#issuecomment-132186894
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can build them fine on latest nixos-unstable channel 2c933ad3 and x86_64-linux. EDIT: your version and master ATM have exactly same derivation hash.
+Travis check is ok now, build killed because of memory constraints
