@@ -1,17 +1,33 @@
-From: "dfoxfranke" <dfoxfranke@users.noreply.github.com>
+From: "Daniel Fox Franke" <dfoxfranke@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oidentd: listen on IPv6
-Date: Tue, 18 Aug 2015 05:13:34 +0000
-Message-ID: <9317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oidentd: listen on IPv6
+Date: Tue, 18 Aug 2015 05:13:35 +0000
+Message-ID: <9317.patch.fc96dbb1a2ab@nixpkgs.nixlore.dev>
+In-Reply-To: <9317@nixpkgs.nixlore.dev>
+References: <9317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9317/commits/fc96dbb1a2ab7a5dc75670acb45d603ca728eaeb
 X-GitHub-Login: dfoxfranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If IPv6 is enabled, run oidentd with `-a ::` so that it will listen and accept connections on IPv6 interface addresses.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/9317
-base-commit: 9395a4c645530d17e21b76f46384954d2417a668
+ nixos/modules/services/networking/oidentd.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/oidentd.nix b/nixos/modules/services/networking/oidentd.nix
+index 923e7cd0986e..738ab8313a5d 100644
+--- a/nixos/modules/services/networking/oidentd.nix
++++ b/nixos/modules/services/networking/oidentd.nix
+@@ -28,7 +28,9 @@ with lib;
+     jobs.oidentd =
+       { startOn = "started network-interfaces";
+         daemonType = "fork";
+-        exec = "${pkgs.oidentd}/sbin/oidentd -u oidentd -g nogroup";
++        exec = "${pkgs.oidentd}/sbin/oidentd -u oidentd -g nogroup" +
++          optionalString config.networking.enableIPv6 " -a ::"
++        ;
+       };
+ 
+     users.extraUsers.oidentd = {
