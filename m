@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freeglut: 2.8.1 -> 3.0.0 (and some cleanup)
-Date: Tue, 18 Aug 2015 08:39:52 +0000
-Message-ID: <9299.c132121028@nixpkgs.nixlore.dev>
-In-Reply-To: <9299@nixpkgs.nixlore.dev>
-References: <9299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Moving llvm 3.5.0 to llvm 3.5.2
+Date: Tue, 18 Aug 2015 09:19:05 +0000
+Message-ID: <9315.c132134204@nixpkgs.nixlore.dev>
+In-Reply-To: <9315@nixpkgs.nixlore.dev>
+References: <9315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9299#issuecomment-132121028
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9315#issuecomment-132134204
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin isn't tested AFAIK, but `glut` doesn't seem a critical package anyway.
+Merged as of 2e416464419f9462b2f55375ce8b9199b843f136
+
+Note that DragonEgg is not building at the moment, but it's a bug upstream. Since this is a relatively low profile project, I opted to let it break, for the moment.
