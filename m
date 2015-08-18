@@ -1,8 +1,8 @@
 From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] overrideDerivation: fix meta handling
-Date: Tue, 18 Aug 2015 15:38:13 +0000
-Message-ID: <9312.closed.1439912293@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2015 15:38:16 +0000
+Message-ID: <9312.reopened.1439912296@nixpkgs.nixlore.dev>
 In-Reply-To: <9312@nixpkgs.nixlore.dev>
 References: <9312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
