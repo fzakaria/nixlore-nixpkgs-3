@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freeglut: 2.8.1 -> 3.0.0 (and some cleanup)
-Date: Tue, 18 Aug 2015 12:17:03 +0000
-Message-ID: <9299.c132189294@nixpkgs.nixlore.dev>
-In-Reply-To: <9299@nixpkgs.nixlore.dev>
-References: <9299@nixpkgs.nixlore.dev>
+Subject: Re: python-cryptography is failing to build
+Date: Tue, 18 Aug 2015 12:17:57 +0000
+Message-ID: <9261.c132189454@nixpkgs.nixlore.dev>
+In-Reply-To: <9261@nixpkgs.nixlore.dev>
+References: <9261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9299#issuecomment-132189294
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9261#issuecomment-132189454
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hate regressions :-)
+Can be closed now, yup :)
