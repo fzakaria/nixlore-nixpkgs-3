@@ -1,19 +1,19 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "martinklepsch" <martinklepsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Documentation indexes
-Date: Tue, 18 Aug 2015 22:56:50 +0000
-Message-ID: <9326.c132384443@nixpkgs.nixlore.dev>
-In-Reply-To: <9326@nixpkgs.nixlore.dev>
-References: <9326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darwin support for password-store
+Date: Tue, 18 Aug 2015 23:01:16 +0000
+Message-ID: <9330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9326#issuecomment-132384443
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9330
+X-GitHub-Login: martinklepsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It adds less than 50 symlinks there on my system with pretty much every
-usable core and half of graphical packages installed (because most
-packages have everything under `/share/doc/<package-name>` in their
-respective outputs and `buildEnv` symlinks to those), but simplifies
-documentation browsing a whole lot. I insist that it should be there.
+> This is my first change of a nix pkg and I barely know what I'm doing :wink: 
+
+Wanted to install `password-store` but couldn't get it listed as available without these changes.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9330
+base-commit: 56d6a3d846ebc8c87cfabafa1e549298f3103df0
