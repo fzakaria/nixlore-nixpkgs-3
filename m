@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texLiveLatexXColor (and thus texLiveBeamer and texLiveFull) fail to build
-Date: Tue, 18 Aug 2015 10:37:45 +0000
-Message-ID: <9318.c132163118@nixpkgs.nixlore.dev>
-In-Reply-To: <9318@nixpkgs.nixlore.dev>
-References: <9318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 0.11.16 -> 0.11.20
+Date: Tue, 18 Aug 2015 11:08:17 +0000
+Message-ID: <9319.merged.1439896097@nixpkgs.nixlore.dev>
+In-Reply-To: <9319@nixpkgs.nixlore.dev>
+References: <9319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9318#issuecomment-132163118
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9319
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having an error message and/or a suggestion what the issue might be would be nice.
+Merged into master as 3409dc7fe820aca231caa5058ef7448af0046984.
