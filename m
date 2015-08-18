@@ -1,53 +1,61 @@
 From: "Kosyrev Serge" <_deepfire@feelingofgreen.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] sblim-sfcc init at 2.2.9
-Date: Tue, 18 Aug 2015 13:02:08 +0000
-Message-ID: <9323.patch.90f40408c8d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] openwsman init at 2.6.0
+Date: Tue, 18 Aug 2015 13:02:09 +0000
+Message-ID: <9323.patch.d8b3c4c49c50@nixpkgs.nixlore.dev>
 In-Reply-To: <9323@nixpkgs.nixlore.dev>
 References: <9323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9323/commits/90f40408c8d842345c01bd581b7697463f3854f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9323/commits/d8b3c4c49c509e15944b5a44ecf183a4991692d5
 X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/sblim-sfcc/default.nix          | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/libraries/sblim-sfcc/default.nix
+ .../libraries/openwsman/default.nix           | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/libraries/openwsman/default.nix
 
-diff --git a/pkgs/development/libraries/sblim-sfcc/default.nix b/pkgs/development/libraries/sblim-sfcc/default.nix
+diff --git a/pkgs/development/libraries/openwsman/default.nix b/pkgs/development/libraries/openwsman/default.nix
 new file mode 100644
-index 000000000000..9ec7afabab16
+index 000000000000..0eb940c119ea
 --- /dev/null
-+++ b/pkgs/development/libraries/sblim-sfcc/default.nix
-@@ -0,0 +1,30 @@
-+{ fetchgit, stdenv, autoconf, automake, libtool, curl }:
++++ b/pkgs/development/libraries/openwsman/default.nix
+@@ -0,0 +1,38 @@
++{ fetchurl, stdenv, autoconf, automake, libtool, pkgconfig, libxml2, curl, cmake, pam, sblim-sfcc }:
 +
 +stdenv.mkDerivation rec {
-+  version = "2.2.9";
-+  name = "sblim-sfcc-${version}";
++  version = "2.6.0";
++  name = "openwsman-${version}";
 +
-+  src = fetchgit {
-+    url = "https://github.com/kkaempf/sblim-sfcc.git";
-+    rev = "f70fecb410a53531e4fe99d39cf81b581819cac9";
-+    sha256 = "1dlhjvi888kz3bq56n0f86f25ny48a18rm4rgb4rx04aimas3dvj";
++  src = fetchurl {
++    url = "https://github.com/Openwsman/openwsman/archive/v${version}.tar.gz";
++    sha256 = "0gw2dsjxzpchg3s85kplwgp9xhd9l7q4fh37iy7r203pvir4k6s4";
 +  };
 +
-+  preConfigure = "./autoconfiscate.sh";
++  buildInputs = [ autoconf automake libtool pkgconfig libxml2 curl cmake pam sblim-sfcc ];
 +
-+  buildInputs = [ autoconf automake libtool curl ];
++  cmakeFlags = [
++    "-DCMAKE_BUILD_RUBY_GEM=no"
++  ];
++
++  preConfigure = ''
++    cmakeFlags="$cmakeFlags -DPACKAGE_ARCHITECTURE=$(uname -m)";
++  '';
++
++  configureFlags = "--disable-more-warnings";
 +
 +  meta = {
-+    description = "Small Footprint CIM Client Library";
++    description = "Openwsman server implementation and client api with bindings";
 +
-+    homepage = http://sourceforge.net/projects/sblim/;
++    homepage = https://github.com/Openwsman/openwsman;
++    downloadPage = "https://github.com/Openwsman/openwsman/releases";
 +
 +    maintainers = [ stdenv.lib.maintainers.deepfire ];
 +
-+    license = stdenv.lib.licenses.cpl10;
++    license = stdenv.lib.licenses.bsd3;
 +
 +    platforms = stdenv.lib.platforms.gnu;  # arbitrary choice
 +
@@ -55,15 +63,15 @@ index 000000000000..9ec7afabab16
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c4ec4d50c250..a09fdadf9dbf 100644
+index a09fdadf9dbf..142419ec4983 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8102,6 +8102,8 @@ let
+@@ -7802,6 +7802,8 @@ let
+     };
+   };
  
-   SDL2_ttf = callPackage ../development/libraries/SDL2_ttf { };
- 
-+  sblim-sfcc = callPackage ../development/libraries/sblim-sfcc {};
++  openwsman = callPackage ../development/libraries/openwsman {};
 +
-   serd = callPackage ../development/libraries/serd {};
+   ortp = callPackage ../development/libraries/ortp { };
  
-   serf = callPackage ../development/libraries/serf {};
+   p11_kit = callPackage ../development/libraries/p11-kit { };
