@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python-cryptography is failing to build
-Date: Tue, 18 Aug 2015 12:17:57 +0000
-Message-ID: <9261.c132189454@nixpkgs.nixlore.dev>
-In-Reply-To: <9261@nixpkgs.nixlore.dev>
-References: <9261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Audio updates
+Date: Tue, 18 Aug 2015 12:28:09 +0000
+Message-ID: <9273.c132192576@nixpkgs.nixlore.dev>
+In-Reply-To: <9273@nixpkgs.nixlore.dev>
+References: <9273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9261#issuecomment-132189454
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9273#issuecomment-132192576
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can be closed now, yup :)
+Please notice my first comment :)
