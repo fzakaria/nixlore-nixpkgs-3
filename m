@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "iand675" <iand675@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Move licenseAllowed check into the builder attribute (fixes #7541)
-Date: Wed, 19 Aug 2015 21:27:46 +0000
-Message-ID: <9305.c132791730@nixpkgs.nixlore.dev>
-In-Reply-To: <9305@nixpkgs.nixlore.dev>
-References: <9305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Upgrade to latest docker compose version
+Date: Wed, 19 Aug 2015 21:28:50 +0000
+Message-ID: <9350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9305#issuecomment-132791730
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9350
+X-GitHub-Login: iand675
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One unintended side-effect of this change is that Hydra no longer skips packages with `meta.broken = true` silently. Instead, such packages are evaluated, fail, and thus show up in the "evaluation error" section.
+This just bumps the versions as necessary to run docker-compose 1.4
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9350
+base-commit: d05cb3e0ea8074faf9251f1d1630d78b03375467
