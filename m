@@ -1,15 +1,15 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "kquick" <kquick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: suspend does not trigger, despite desktopManagerHandlesLidAndPower = false
-Date: Wed, 19 Aug 2015 16:59:24 +0000
-Message-ID: <9313.closed.1440003564@nixpkgs.nixlore.dev>
-In-Reply-To: <9313@nixpkgs.nixlore.dev>
-References: <9313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Specify no-tests cabal flag for vty-ui under ghc 7.10.x
+Date: Wed, 19 Aug 2015 17:18:14 +0000
+Message-ID: <9345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9313
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9345
+X-GitHub-Login: kquick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9345
+base-commit: 710f8a717063136257cb844b2a5e815d6d50260b
