@@ -1,27 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Make mariadb conform to multiple-outputs
-Date: Tue, 18 Aug 2015 21:04:16 +0000
-Message-ID: <8494.c132350164@nixpkgs.nixlore.dev>
-In-Reply-To: <8494@nixpkgs.nixlore.dev>
-References: <8494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: Emacs now can access all NixOS info files
+Date: Wed, 19 Aug 2015 11:46:47 +0000
+Message-ID: <8519.closed.1439984807@nixpkgs.nixlore.dev>
+In-Reply-To: <8519@nixpkgs.nixlore.dev>
+References: <8519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8494#issuecomment-132350164
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8519
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll need to rebase and at least comment out the code for checking
-dependencies. I think it's worth keeping around until we have a nix
-feature, just not enabled in the default build. Anyone updating the package
-should build with it enabled though.
-
-On Tue, Aug 18, 2015, 13:11 Pascal Wittmann notifications@github.com
-wrote:
-
-> Any updates on this?
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/8494#issuecomment-132335597.
+Closed without merging.
