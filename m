@@ -1,15 +1,16 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fatresize
-Date: Wed, 19 Aug 2015 20:52:23 +0000
-Message-ID: <9301.c132780337@nixpkgs.nixlore.dev>
-In-Reply-To: <9301@nixpkgs.nixlore.dev>
-References: <9301@nixpkgs.nixlore.dev>
+Subject: Update systemd
+Date: Wed, 19 Aug 2015 20:55:56 +0000
+Message-ID: <9347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9301#issuecomment-132780337
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9347
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase.
+What is the state of updating systemd to newer version? I can see branches on @edolstra github https://github.com/edolstra/systemd/tree/nixos-v220. Do they work?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9347
