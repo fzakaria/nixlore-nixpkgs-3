@@ -1,15 +1,15 @@
-From: "rick68" <rick68@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softether: support SoftEther VPN 4.18
-Date: Wed, 19 Aug 2015 08:05:16 +0000
-Message-ID: <9334.closed.1439971516@nixpkgs.nixlore.dev>
-In-Reply-To: <9334@nixpkgs.nixlore.dev>
-References: <9334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Audio updates
+Date: Wed, 19 Aug 2015 08:15:30 +0000
+Message-ID: <9273.merged.1439972130@nixpkgs.nixlore.dev>
+In-Reply-To: <9273@nixpkgs.nixlore.dev>
+References: <9273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9334
-X-GitHub-Login: rick68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9273
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 7d807f32d4838150984526e41441dee3640956b9.
