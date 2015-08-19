@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NAR_info_file_'xxx'_is_signed_by_unknown_key_=E2=80=98hydra?= =?utf-8?q?.nixos.org-1=E2=80=99;_ignoring?=
-Date: Wed, 19 Aug 2015 11:33:40 +0000
-Message-ID: <9129.c132555556@nixpkgs.nixlore.dev>
-In-Reply-To: <9129@nixpkgs.nixlore.dev>
-References: <9129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remove PKG_CONFIG_PATH from profileRelativeEnvVars
+Date: Wed, 19 Aug 2015 11:34:39 +0000
+Message-ID: <9339.c132556046@nixpkgs.nixlore.dev>
+In-Reply-To: <9339@nixpkgs.nixlore.dev>
+References: <9339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9129#issuecomment-132555556
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9339#issuecomment-132556046
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra, thank you for the quick response!
+We also don't set variables like `LIBRARY_PATH` or `C_INCLUDE_PATH`, which would be necessary if you want NixOS to behave like a "normal" distro wrt software development.
