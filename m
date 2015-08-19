@@ -1,15 +1,17 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] overrideDerivation: fix meta handling
-Date: Wed, 19 Aug 2015 05:11:51 +0000
-Message-ID: <9312.c132449162@nixpkgs.nixlore.dev>
-In-Reply-To: <9312@nixpkgs.nixlore.dev>
-References: <9312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: apply four security fixes from upstream
+Date: Wed, 19 Aug 2015 05:15:22 +0000
+Message-ID: <9325.c132449965@nixpkgs.nixlore.dev>
+In-Reply-To: <9325@nixpkgs.nixlore.dev>
+References: <9325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9312#issuecomment-132449162
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9325#issuecomment-132449965
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran nox-review locally and it completed successfully (after https://github.com/NixOS/nixpkgs/commit/278f4a5592f5bdab49ae7077c32ca0b1706ef936), so the Travis failure can be ignored.
+I normally do that, but now I had two reasons not to. First, I fetched from upstream commits directly and needed to clean changes to changelog files (those almost never apply); second, fetching itself was really painful, as it took many queries to make it display a page properly (perhaps overloaded servers).
+
+There might be some better source to fetch from, likely some other distro.
