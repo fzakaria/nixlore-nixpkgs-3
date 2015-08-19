@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 2.2.1 -> 2.4.0
-Date: Wed, 19 Aug 2015 07:44:41 +0000
-Message-ID: <9231.c132479997@nixpkgs.nixlore.dev>
-In-Reply-To: <9231@nixpkgs.nixlore.dev>
-References: <9231@nixpkgs.nixlore.dev>
+Subject: Re: HTML5 video display frequently freezes after recent updates
+Date: Wed, 19 Aug 2015 07:48:31 +0000
+Message-ID: <9304.c132480575@nixpkgs.nixlore.dev>
+In-Reply-To: <9304@nixpkgs.nixlore.dev>
+References: <9304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9231#issuecomment-132479997
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9304#issuecomment-132480575
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-try running NixOS tests with it.
+This should be fixed by reverting those changes.
+5711761622ceccc1fb2c97c965150fa8495546fc
+54dee45402634e06491042edc01c377d08bb589d
