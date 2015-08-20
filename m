@@ -1,32 +1,33 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "miah" <miah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox Nightly 40.0.2 segmentation errors
-Date: Thu, 20 Aug 2015 22:17:11 +0000
-Message-ID: <9368.c133195752@nixpkgs.nixlore.dev>
-In-Reply-To: <9368@nixpkgs.nixlore.dev>
-References: <9368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bundler_HEAD: correct sha mismatch
+Date: Thu, 20 Aug 2015 22:38:03 +0000
+Message-ID: <9379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9368#issuecomment-133195752
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9379
+X-GitHub-Login: miah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I reverted all of my changes and it is still reliably crashing under
-similar circumstances. Maybe this is a bug in 40.0?
+While trying to install bundix on osx/darwin I ran into a sha mismatch: https://gist.github.com/miah/e2ee1d82096a2e8b5e9c
 
-On Thu, Aug 20, 2015, 13:59 William Kennington william@wkennington.com
-wrote:
+Thanks to help from @bendlas on irc, I think this may be the resolution.
 
-> Unsure but it looks like they are going to bundle it soon. Anyway I
-> disabled jemalloc and I'm still segfaulting in similar ways to the above
-> post.
-> 
-> On Thu, Aug 20, 2015, 11:12 Eelco Dolstra notifications@github.com
-> wrote:
-> 
-> > Then why doesn't Mozilla enable it by default? There must be a reason...
-> > 
-> > —
-> > Reply to this email directly or view it on GitHub
-> > https://github.com/NixOS/nixpkgs/issues/9368#issuecomment-133104632.
+```
+nixpkgs/pkgs/build-support/fetchgit$: ./nix-prefetch-git --url https://github.com/bundler/bundler.git --rev a2343c9eabf5403d8ffcbca4dea33d18a60fc157
+...
+* [new tag]         v1.9.9     -> v1.9.9
+Switched to a new branch 'fetchgit'
+git revision is a2343c9eabf5403d8ffcbca4dea33d18a60fc157
+git human-readable version is v1.7.9-390-ga2343c9
+Commit date is 2015-01-11 17:25:27 -0800
+removing `.git'...
+hash is f2ad04be4fe01e738ceab0cd03efb73a4a141fa07de02b42304b1f91dde7ca04
+path is /nix/store/yg9ygrrf644g5sf9yk7v3n05j05pqnqh-git-export
+f2ad04be4fe01e738ceab0cd03efb73a4a141fa07de02b42304b1f91dde7ca04
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9379
+base-commit: 901dd019de477bbf759d178ad3001b4709d3250b
