@@ -1,107 +1,80 @@
-From: "mwilson-ns" <mwilson-ns@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Locale-related error on running gawk
-Date: Thu, 20 Aug 2015 15:33:32 +0000
-Message-ID: <9371@nixpkgs.nixlore.dev>
+Subject: xmonad multimonitor support broken
+Date: Thu, 20 Aug 2015 15:39:30 +0000
+Message-ID: <9372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9371
-X-GitHub-Login: mwilson-ns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9372
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After doing a system update to my Arch machine, I can no longer run awk (and other things, e.g., perl) because of what look like locale-related issues perhaps due to glibc.
+Xmonad treats all plugged monitors as one big shared workspace. (expected behavior is one workspace per screen)
 
-`which awk`:
+Note, it was working as expected before I ran a `nixos-rebuild switch --upgrade` today that updated many packages.
+
+xrandr output:
+
 ```
-/home/mwilson/.nix-profile/bin/awk
+Screen 0: minimum 8 x 8, current 5760 x 1080, maximum 32767 x 32767
+eDP1 connected 1920x1080+0+0 (normal left inverted right x axis y axis) 344mm x 193mm
+   1920x1080     60.06*+
+   1400x1050     59.98  
+   1600x900      60.00  
+   1280x1024     60.02  
+   1280x960      60.00  
+   1368x768      60.00  
+   1280x720      60.00  
+   1024x768      60.00  
+   1024x576      60.00  
+   960x540       60.00  
+   800x600       60.32    56.25  
+   864x486       60.00  
+   640x480       59.94  
+   720x405       60.00  
+   640x360       60.00  
+DP1 disconnected (normal left inverted right x axis y axis)
+DP2 disconnected (normal left inverted right x axis y axis)
+DP2-1 connected 1920x1080+1920+0 (normal left inverted right x axis y axis) 528mm x 297mm
+   1920x1080     60.00*+  50.00    59.94  
+   1680x1050     59.88  
+   1600x900      59.98  
+   1280x1024     60.02  
+   1280x800      59.91  
+   1280x720      59.97    60.00    50.00    59.94  
+   1024x768      60.00  
+   800x600       60.32  
+   720x576       50.00  
+   720x480       60.00    59.94  
+   640x480       60.00    59.94  
+   720x400       70.08  
+DP2-2 connected 1920x1080+3840+0 (normal left inverted right x axis y axis) 509mm x 286mm
+   1920x1080     60.00*+  59.94  
+   1680x1050     59.88  
+   1280x1024     75.02    60.02  
+   1440x900      74.98    59.90  
+   1280x960      60.00  
+   1152x864      75.00  
+   1280x720      60.00    50.00    59.94  
+   1440x576      50.00  
+   1024x768      75.08    70.07    60.00  
+   832x624       74.55  
+   800x600       72.19    75.00    60.32    56.25  
+   720x576       50.00  
+   720x480       60.00    59.94  
+   640x480       75.00    72.81    66.67    60.00    59.94  
+   720x400       70.08  
+DP2-3 disconnected (normal left inverted right x axis y axis)
+HDMI1 disconnected (normal left inverted right x axis y axis)
+HDMI2 disconnected (normal left inverted right x axis y axis)
+VGA1 disconnected (normal left inverted right x axis y axis)
+VIRTUAL1 disconnected (normal left inverted right x axis y axis)
 ```
-`awk`
-```
-awk: loadlocale.c:130: _nl_intern_locale_data: Assertion `cnt < (sizeof (_nl_value_type_LC_COLLATE) / sizeof (_nl_value_type_LC_COLLATE[0]))' failed.
-```
-`ldd $(which awk)`:
-```
-    linux-vdso.so.1 (0x00007fff8dbc5000)
-    libdl.so.2 => /nix/store/6k9z1sfl7kghmagwd205k3i81pbcw57s-glibc-2.21/lib/libdl.so.2 (0x00007f943dc61000)
-    libm.so.6 => /nix/store/6k9z1sfl7kghmagwd205k3i81pbcw57s-glibc-2.21/lib/libm.so.6 (0x00007f943d95e000)
-    libc.so.6 => /nix/store/6k9z1sfl7kghmagwd205k3i81pbcw57s-glibc-2.21/lib/libc.so.6 (0x00007f943d5be000)
-    /nix/store/6k9z1sfl7kghmagwd205k3i81pbcw57s-glibc-2.21/lib/ld-linux-x86-64.so.2 (0x00007f943de65000)
-```
-`strace awk`
-```
-execve("/home/mwilson/.nix-profile/bin/awk", ["awk"], [/* 73 vars */]) = 0
-brk(0)                                  = 0x1cd7000
-mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7fab8c93c000
-access("/etc/ld-nix.so.preload", R_OK)  = -1 ENOENT (No such file or directory)
-open("/nix/store/6k9z1sfl7kghmagwd205k3i81pbcw57s-glibc-2.21/lib/tls/x86_64/libdl.so.2", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-stat("/nix/store/6k9z1sfl7kghmagwd205k3i81pbcw57s-glibc-2.21/lib/tls/x86_64", 0x7ffca8594560) = -1 ENOENT (No such file or directory)
-open("/nix/store/6k9z1sfl7kghmagwd205k3i81pbcw57s-glibc-2.21/lib/tls/libdl.so.2", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-stat("/nix/store/6k9z1sfl7kghmagwd205k3i81pbcw57s-glibc-2.21/lib/tls", 0x7ffca8594560) = -1 ENOENT (No such file or directory)
-open("/nix/store/6k9z1sfl7kghmagwd205k3i81pbcw57s-glibc-2.21/lib/x86_64/libdl.so.2", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-stat("/nix/store/6k9z1sfl7kghmagwd205k3i81pbcw57s-glibc-2.21/lib/x86_64", 0x7ffca8594560) = -1 ENOENT (No such file or directory)
-open("/nix/store/6k9z1sfl7kghmagwd205k3i81pbcw57s-glibc-2.21/lib/libdl.so.2", O_RDONLY|O_CLOEXEC) = 3
-read(3, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0p\16\0\0\0\0\0\0"..., 832) = 832
-fstat(3, {st_mode=S_IFREG|0555, st_size=18638, ...}) = 0
-mmap(NULL, 2109712, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x7fab8c51a000
-mprotect(0x7fab8c51c000, 2097152, PROT_NONE) = 0
-mmap(0x7fab8c71c000, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x2000) = 0x7fab8c71c000
-close(3)                                = 0
-open("/nix/store/6k9z1sfl7kghmagwd205k3i81pbcw57s-glibc-2.21/lib/libm.so.6", O_RDONLY|O_CLOEXEC) = 3
-read(3, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\360W\0\0\0\0\0\0"..., 832) = 832
-fstat(3, {st_mode=S_IFREG|0555, st_size=1127110, ...}) = 0
-mmap(NULL, 3154264, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x7fab8c217000
-mprotect(0x7fab8c318000, 2097152, PROT_NONE) = 0
-mmap(0x7fab8c518000, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x101000) = 0x7fab8c518000
-close(3)                                = 0
-open("/nix/store/6k9z1sfl7kghmagwd205k3i81pbcw57s-glibc-2.21/lib/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
-read(3, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\260\n\2\0\0\0\0\0"..., 832) = 832
-fstat(3, {st_mode=S_IFREG|0555, st_size=1920067, ...}) = 0
-mmap(NULL, 4096, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7fab8c93b000
-mmap(NULL, 3799584, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x7fab8be77000
-mprotect(0x7fab8c00d000, 2097152, PROT_NONE) = 0
-mmap(0x7fab8c20d000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x196000) = 0x7fab8c20d000
-mmap(0x7fab8c213000, 14880, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0x7fab8c213000
-close(3)                                = 0
-mmap(NULL, 4096, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7fab8c93a000
-mmap(NULL, 4096, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7fab8c939000
-arch_prctl(ARCH_SET_FS, 0x7fab8c93a700) = 0
-mprotect(0x7fab8c20d000, 16384, PROT_READ) = 0
-mprotect(0x7fab8c518000, 4096, PROT_READ) = 0
-mprotect(0x7fab8c71c000, 4096, PROT_READ) = 0
-mprotect(0x7fab8c93e000, 4096, PROT_READ) = 0
-brk(0)                                  = 0x1cd7000
-brk(0x1cf8000)                          = 0x1cf8000
-open("/nix/store/6k9z1sfl7kghmagwd205k3i81pbcw57s-glibc-2.21/lib/locale/locale-archive", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-open("/usr/lib/locale/locale-archive", O_RDONLY|O_CLOEXEC) = 3
-fstat(3, {st_mode=S_IFREG|0644, st_size=1629600, ...}) = 0
-mmap(NULL, 1629600, PROT_READ, MAP_PRIVATE, 3, 0) = 0x7fab8c7ab000
-close(3)                                = 0
-write(2, "awk: loadlocale.c:130: _nl_inter"..., 150awk: loadlocale.c:130: _nl_intern_locale_data: Assertion `cnt < (sizeof (_nl_value_type_LC_COLLATE) / sizeof (_nl_value_type_LC_COLLATE[0]))' failed.
-) = 150
-mmap(NULL, 4096, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7fab8c7aa000
-rt_sigprocmask(SIG_UNBLOCK, [ABRT], NULL, 8) = 0
-gettid()                                = 12282
-tgkill(12282, 12282, SIGABRT)           = 0
---- SIGABRT {si_signo=SIGABRT, si_code=SI_TKILL, si_pid=12282, si_uid=1000} ---
-+++ killed by SIGABRT (core dumped) +++
-```
-OS: arch linux
-```
-cat /etc/lsb-release                                                                    1 ↵
-LSB_VERSION=1.4
-DISTRIB_ID=Arch
-DISTRIB_RELEASE=rolling
-DISTRIB_DESCRIPTION="Arch Linux"
-```
-```
-uname -a                                                                                                                                                                                         127 ↵
-Linux octet 4.1.5-1-ARCH #1 SMP PREEMPT Tue Aug 11 15:41:14 CEST 2015 x86_64 GNU/Linux
-```
-```
-nix-env --version                                                                                                                                                                                  1 ↵
-nix-env (Nix) 1.9
-```
+
+Switching back to an older generation at boot doesn't remove the problem.
+
+nix-channel: nixos https://nixos.org/channels/nixos-unstable
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/9371
+GitHub: https://github.com/NixOS/nixpkgs/issues/9372
