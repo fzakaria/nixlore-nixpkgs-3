@@ -1,16 +1,17 @@
-From: "akaWolf" <akaWolf@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtcreator: refactor for using qt54; qt4SDK, qt5SDK: commented
-Date: Thu, 20 Aug 2015 11:48:09 +0000
-Message-ID: <9343.c132984367@nixpkgs.nixlore.dev>
-In-Reply-To: <9343@nixpkgs.nixlore.dev>
-References: <9343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] edbrowse: 3.5.2 -> 3.5.4.1
+Date: Thu, 20 Aug 2015 12:38:06 +0000
+Message-ID: <9366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9343#issuecomment-132984367
-X-GitHub-Login: akaWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9366
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor one more: how can wrong path of Qt doc (which can even not installed) affect the build process of Qt Creator?
-are we talking about the same issue?
+This update also fixes javascript support by installing the edbrowse-js binary and replacing the path in the `exec("edbrowse-js")` call with the nix store path.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9366
+base-commit: 3506c0bf04538c4a25b57dd43600b61907796008
