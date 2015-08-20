@@ -1,15 +1,15 @@
-From: "iand675" <iand675@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use shared libsass for hsass
-Date: Thu, 20 Aug 2015 14:18:17 +0000
-Message-ID: <9360.c133026983@nixpkgs.nixlore.dev>
-In-Reply-To: <9360@nixpkgs.nixlore.dev>
-References: <9360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes: fix build
+Date: Thu, 20 Aug 2015 14:19:57 +0000
+Message-ID: <9370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9360#issuecomment-133026983
-X-GitHub-Login: iand675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9370
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti Thanks for the help!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9370
+base-commit: c9c3a3cb721ca61b7e85183ffae56b8bcb44af30
