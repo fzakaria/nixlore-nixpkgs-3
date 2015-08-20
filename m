@@ -1,15 +1,15 @@
-From: "akaWolf" <akaWolf@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtcreator: refactor for using qt54; qt4SDK, qt5SDK: commented
-Date: Thu, 20 Aug 2015 18:14:43 +0000
-Message-ID: <9343.c133105210@nixpkgs.nixlore.dev>
-In-Reply-To: <9343@nixpkgs.nixlore.dev>
-References: <9343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: fix build
+Date: Thu, 20 Aug 2015 18:25:32 +0000
+Message-ID: <9370.merged.1440095132@nixpkgs.nixlore.dev>
+In-Reply-To: <9370@nixpkgs.nixlore.dev>
+References: <9370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9343#issuecomment-133105210
-X-GitHub-Login: akaWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9370
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it remains unclear for me, but good that it's working.
+Merged into master as ca86b52590d46e07209c3a6e719810dad8621f4d.
