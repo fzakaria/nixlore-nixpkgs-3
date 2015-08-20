@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xmonad multimonitor support broken
-Date: Thu, 20 Aug 2015 17:59:43 +0000
-Message-ID: <9372.c133098945@nixpkgs.nixlore.dev>
-In-Reply-To: <9372@nixpkgs.nixlore.dev>
-References: <9372@nixpkgs.nixlore.dev>
+Subject: Re: gnome3: calendar and gtkdialog conflict
+Date: Thu, 20 Aug 2015 18:01:54 +0000
+Message-ID: <9369.c133099615@nixpkgs.nixlore.dev>
+In-Reply-To: <9369@nixpkgs.nixlore.dev>
+References: <9369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9372#issuecomment-133098945
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9369#issuecomment-133099615
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any X11 support isn't in the base ghc package, I believe. To see how Haskell stuff works with Nix, best read http://nixos.org/nixpkgs/manual/#how-to-install-a-compiler-with-libraries, I think.
+About gnome packages, it's always better to use directly `gnome3.defaultIconTheme` which fixes icons on non-nixos and also propagates `hicolor_icon_theme`.
