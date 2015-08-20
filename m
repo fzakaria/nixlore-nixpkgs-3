@@ -1,17 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xmonad multimonitor support broken
-Date: Thu, 20 Aug 2015 16:47:39 +0000
-Message-ID: <9372.c133072726@nixpkgs.nixlore.dev>
-In-Reply-To: <9372@nixpkgs.nixlore.dev>
-References: <9372@nixpkgs.nixlore.dev>
+Subject: Re: Firefox Nightly 40.0.2 segmentation errors
+Date: Thu, 20 Aug 2015 16:48:19 +0000
+Message-ID: <9368.c133072871@nixpkgs.nixlore.dev>
+In-Reply-To: <9368@nixpkgs.nixlore.dev>
+References: <9368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9372#issuecomment-133072726
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9368#issuecomment-133072871
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Switching back to an older generation at boot doesn't remove the problem.
+Jemalloc is used on windows so I would argue that's unlikely, but it's
+possible they have a bunch of untested Unix only code.
 
-That's the most suspicious point to me.
+On Thu, Aug 20, 2015, 09:44 Vladimír Čunát notifications@github.com wrote:
+
+> It might be the jemalloc change – the FF docs advise to use very few
+> configure options in general to avoid problems, and less tested memory
+> allocator changes can well cause segfaults.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/9368#issuecomment-133072040.
