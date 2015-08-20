@@ -1,22 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnome3: calendar and gtkdialog conflict
-Date: Thu, 20 Aug 2015 13:20:48 +0000
-Message-ID: <9369@nixpkgs.nixlore.dev>
+Subject: Re: Firefox Nightly 40.0.2 segmentation errors
+Date: Thu, 20 Aug 2015 13:22:04 +0000
+Message-ID: <9368.c133005241@nixpkgs.nixlore.dev>
+In-Reply-To: <9368@nixpkgs.nixlore.dev>
+References: <9368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9369
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9368#issuecomment-133005241
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-collision between ‘/nix/store/v5mlpd0bq3nxsx7h6fxj0ks535vfmm6w-gnome-calendar-3.16.2/share/icons/hicolor/icon-theme.cache’
-and ‘/nix/store/g75h5dlk8rzym8ljgf4cgj04pl8m6zy6-gtkdialog-0.8.3/share/icons/hicolor/icon-theme.cache’;
-use ‘nix-env --set-flag priority NUMBER PKGNAME’ to change the priority of one of the conflicting packages
-```
-
-CC @lethalman
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/9369
+Also note f6c1004b2a64138f84bb03c9bf473151adfa50dd, which switched Firefox to use a bunch of Nixpkgs libraries (rather than internal versions). This has caused problems in the past.
