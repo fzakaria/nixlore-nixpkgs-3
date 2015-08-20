@@ -1,42 +1,44 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dropbox: 3.8.5 -> 3.6.9
-Date: Thu, 20 Aug 2015 18:29:30 +0000
-Message-ID: <9373.patch.190af0b5ce5b@nixpkgs.nixlore.dev>
-In-Reply-To: <9373@nixpkgs.nixlore.dev>
-References: <9373@nixpkgs.nixlore.dev>
+Subject: Re: xmonad multimonitor support broken
+Date: Thu, 20 Aug 2015 18:30:25 +0000
+Message-ID: <9372.c133110250@nixpkgs.nixlore.dev>
+In-Reply-To: <9372@nixpkgs.nixlore.dev>
+References: <9372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9373/commits/190af0b5ce5bd6e1509a3ac13cbb5eda3ea10241
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9372#issuecomment-133110250
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dropbox as of 3.8.4 depends on qt 5.4, while nixos-14.12 is on qt 5.3
-https://www.dropboxforum.com/hc/en-us/community/posts/204541685-Release-Candidate-3-8-4
+Thanks for the advice!
+As `Graphics.X11.Xinerama` is in X11-extras, I tried the following:
 
-This reverts commit f961f3d7939805270d3983769198f7f20834b884.
-fixes #9338
----
- pkgs/applications/networking/dropbox/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+```
+nix-shell -p "haskellngPackages.ghcWithPackages (pkgs: [pkgs.X11 pkgs.X11-extras])"
+```
 
-diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
-index c8f558df294e..5487cffa346f 100644
---- a/pkgs/applications/networking/dropbox/default.nix
-+++ b/pkgs/applications/networking/dropbox/default.nix
-@@ -18,11 +18,11 @@
- # them with our own.
- 
- let
--  version = "3.8.5";
-+  version = "3.6.9";
-   sha256 =
-     {
--      "x86_64-linux" = "1r0wz2fsx2piasl04qsgwbl88bi0ajr0dm2swbslxwkf789vk18y";
--      "i686-linux" = "1dvfgp9dg3frhwmchwa6fyws4im9vgicchfsv0zzflvc7rm9fcig";
-+      "x86_64-linux" = "1i260mi40siwcx9b2sj4zwszxmj1l88mpmyqncsfa72k02jz22j3";
-+      "i686-linux" = "0qqc8qbfaighbhjq9y22ka6n6apl8b6cr80a9rkpk2qsk99k8h1z";
-     }."${stdenv.system}" or (throw "system ${stdenv.system} not supported");
- 
-   arch =
+But it failed with the following error:
+
+```
+...
+Building X11-extras-0.4...
+Preprocessing library X11-extras-0.4...
+
+Graphics/X11/Xlib/Extras.hsc:1:12: Warning:
+    -fglasgow-exts is deprecated: Use individual extensions instead
+[1 of 2] Compiling Graphics.X11.Xlib.Extras ( dist/build/Graphics/X11/Xlib/Extras.hs, dist/build/Graphics/X11/Xlib/Extras.o )
+
+Graphics/X11/Xlib/Extras.hsc:812:25:
+    Not in scope: ‘unsafePerformIO’
+
+Graphics/X11/Xlib/Extras.hsc:839:36:
+    Not in scope: ‘unsafePerformIO’
+builder for ‘/nix/store/4g78gq15crdq7wn5bpvypbnhkpmj9ng4-haskell-X11-extras-0.4.drv’ failed with exit code 1
+cannot build derivation ‘/nix/store/ccqd7gk85k3zh2gxq7z89v98w6hsydf9-ghc-7.10.2.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/ccqd7gk85k3zh2gxq7z89v98w6hsydf9-ghc-7.10.2.drv’ failed
+/run/current-system/sw/bin/nix-shell: failed to build all dependencies
+```
+
+That seems odd as `unsafePerformIO` should be available in base.
