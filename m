@@ -1,15 +1,16 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texLiveLatexXColor (and thus texLiveBeamer and texLiveFull) fail to build
-Date: Thu, 20 Aug 2015 17:36:30 +0000
-Message-ID: <9318.c133088872@nixpkgs.nixlore.dev>
-In-Reply-To: <9318@nixpkgs.nixlore.dev>
-References: <9318@nixpkgs.nixlore.dev>
+Subject: Re: Dropbox stopped working since update to 3.8.5 on 32 bit machine
+Date: Thu, 20 Aug 2015 17:37:40 +0000
+Message-ID: <9338.c133089157@nixpkgs.nixlore.dev>
+In-Reply-To: <9338@nixpkgs.nixlore.dev>
+References: <9338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9318#issuecomment-133088872
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9338#issuecomment-133089157
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat does this satisfy feedback-requested, or is there more information I can provide?
+also, which channel are you on?
+I just set up a nixos-unstable 32bit vm with dropbox 3.8.8 (not yet pushed) and it works fine
