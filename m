@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mutableUsers is named confusingly
-Date: Thu, 20 Aug 2015 18:45:20 +0000
-Message-ID: <9192.c133114048@nixpkgs.nixlore.dev>
-In-Reply-To: <9192@nixpkgs.nixlore.dev>
-References: <9192@nixpkgs.nixlore.dev>
+Subject: Re: gnome3: calendar and gtkdialog conflict
+Date: Thu, 20 Aug 2015 18:49:08 +0000
+Message-ID: <9369.c133116470@nixpkgs.nixlore.dev>
+In-Reply-To: <9369@nixpkgs.nixlore.dev>
+References: <9369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9192#issuecomment-133114048
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9369#issuecomment-133116470
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like @bjornfor his suggestion. Totally self-explanatory.
+@lethalman thanks for the clarification, I'll fix it in a few hours
