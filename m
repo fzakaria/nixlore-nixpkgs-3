@@ -1,15 +1,28 @@
-From: "joelmo" <joelmo@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mobile broadband in KDE 5 Connection Editor
-Date: Fri, 21 Aug 2015 18:38:26 +0000
-Message-ID: <9389.c133526639@nixpkgs.nixlore.dev>
-In-Reply-To: <9389@nixpkgs.nixlore.dev>
-References: <9389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtox updated
+Date: Fri, 21 Aug 2015 19:14:43 +0000
+Message-ID: <9388.c133534942@nixpkgs.nixlore.dev>
+In-Reply-To: <9388@nixpkgs.nixlore.dev>
+References: <9388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9389#issuecomment-133526639
-X-GitHub-Login: joelmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9388#issuecomment-133534942
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Super :sun_with_face:
+@akaWolf you can simplify this:
+
+```
+    mv $out/bin/qtox $out/bin/qtox-wrapped
+    makeWrapper $out/bin/qtox-wrapped $out/bin/qtox \
+      --prefix QT_PLUGIN_PATH : ${qt5.svg}/lib/qt5/plugins
+```
+
+better:
+
+```
+wrapProgram $out/bin/qtox \
+  --prefix QT_PLUGIN_PATH : ${qt5.svg}/lib/qt5/plugins
+```
