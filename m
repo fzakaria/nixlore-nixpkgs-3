@@ -1,17 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `fetchgit` with `leaveDotGit = true` is still not completely deterministic
-Date: Fri, 21 Aug 2015 12:30:46 +0000
-Message-ID: <8567.c133410590@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2015 12:43:02 +0000
+Message-ID: <8567.c133414200@nixpkgs.nixlore.dev>
 In-Reply-To: <8567@nixpkgs.nixlore.dev>
 References: <8567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8567#issuecomment-133410590
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8567#issuecomment-133414200
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's certainly best to avoid dealing with `.git` at all, and only a few packages use `leaveDotGit`.
+@edolstra I'm a big fan of removing `leaveDotGit`, as soon as all packages that use it are updated. However, I also think that until then, unpacking the objects is a good stop-gap. The basic git object-db format is pretty stable, so determinism would only depend on the gc working consistently.
 
-In any case, packing isn't meant to be fully deterministic. Efficiency and settings of that can differ in different git versions. @bendlas: I don't see why first pack everything and then unpack it.
+@vcunat I wasn't sure if `git gc` would do the same thing without a preceding repack. Also, repacking makes sure that we only deal with pack files, i.e. can mkdir a fresh object dir and unpack into that.
+
+Another thought: Would it be worth it to have a canonical, deterministic representation of versioned repositories in nix? Not git specific, but with a git dir conjurable from such a representation (as well as other formats)?
