@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elm: fix patch hashes
-Date: Fri, 21 Aug 2015 10:59:10 +0000
-Message-ID: <9381.merged.1440154750@nixpkgs.nixlore.dev>
-In-Reply-To: <9381@nixpkgs.nixlore.dev>
-References: <9381@nixpkgs.nixlore.dev>
+Subject: Re: assertion failed in emacs-24/default.nix
+Date: Fri, 21 Aug 2015 11:13:03 +0000
+Message-ID: <9385.c133374473@nixpkgs.nixlore.dev>
+In-Reply-To: <9385@nixpkgs.nixlore.dev>
+References: <9385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9381
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9385#issuecomment-133374473
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65e2f18885b3f6e2e1833e59d7c7614e477581e3.
+Thanks!
+
+PS Shouldn't they be mutually exclusive... ?!
