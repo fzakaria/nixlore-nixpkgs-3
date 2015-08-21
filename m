@@ -1,19 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "sivertb" <sivertb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `fetchgit` with `leaveDotGit = true` is still not completely deterministic
-Date: Fri, 21 Aug 2015 18:27:49 +0000
-Message-ID: <8567.c133523908@nixpkgs.nixlore.dev>
-In-Reply-To: <8567@nixpkgs.nixlore.dev>
-References: <8567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium: Support building with NaCl
+Date: Fri, 21 Aug 2015 19:28:49 +0000
+Message-ID: <8560.c133537604@nixpkgs.nixlore.dev>
+In-Reply-To: <8560@nixpkgs.nixlore.dev>
+References: <8560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8567#issuecomment-133523908
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8560#issuecomment-133537604
+X-GitHub-Login: sivertb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess the main reason of having the `leaveDotGit` option around is to be able to answer a few git commands.  The most common is likely to be `git describe`, but I would not bet on the fact that this is the only one.
-
-What I can suggests would be to provide a placeholder `.git` directory in the downloaded sources which serves as a cache of expected commands.  Then we provide a wrapped `git` command which check if this `.git` folder is a repository or a cache and issue an error if there is no cache hit for the given command.
-
-Also, note that Hydra (used to?) relies on `leaveDotGit` to do things such as merging top-git branches.  So we might be able to remove it from the nix expression, but we will have to keep it in the script.
+I did originally download the NaCl toolchains separately, and specified the toolchain path with `pnacl_newlib_toolchain` as described in http://www.chromium.org/nativeclient/pnacl/building-pnacl-components-for-distribution-packagers, but I ran into some trouble with stamp files. Can't recall if the trouble was with version 42 (no longer a problem) or newer. It would probably be possible to get this working with some fiddling around.
