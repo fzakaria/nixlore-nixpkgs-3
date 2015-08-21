@@ -1,17 +1,20 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-vm-tools spams the logs
-Date: Fri, 21 Aug 2015 17:30:00 +0000
-Message-ID: <9262.c133504975@nixpkgs.nixlore.dev>
-In-Reply-To: <9262@nixpkgs.nixlore.dev>
-References: <9262@nixpkgs.nixlore.dev>
+Subject: Mobile broadband in KDE 5 Connection Editor
+Date: Fri, 21 Aug 2015 18:15:24 +0000
+Message-ID: <9389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9262#issuecomment-133504975
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9389
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've made https://github.com/vmware/open-vm-tools/pull/35.
-And add temporary https://github.com/NixOS/nixpkgs/commit/3ebe6fa802f19b05eea7923287d1cd7ee6c2bcc9.
-Builds fine, but please test.
+Setting up a mobile broadband connection using KDEs connection editor is not possible. The first dialouge let's you choose if you are setting up a GSM or CDMA device. When clicking next the dialogue is closed.
+
+Can I get more information about what's happening?
+
+@ttuegel (you know kde)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9389
