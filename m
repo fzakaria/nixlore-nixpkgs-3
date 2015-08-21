@@ -1,28 +1,20 @@
-From: "samuelrivas" <samuelrivas@users.noreply.github.com>
+From: "y-usuzumi" <y-usuzumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Better documentation for python.buildEnv / virtualenv
-Date: Sat, 25 Jul 2015 07:37:24 +0000
-Message-ID: <5623.c124816891@nixpkgs.nixlore.dev>
-In-Reply-To: <5623@nixpkgs.nixlore.dev>
-References: <5623@nixpkgs.nixlore.dev>
+Subject: Re: PulseAudio: Disable flat volume?
+Date: Fri, 21 Aug 2015 19:41:36 +0000
+Message-ID: <5632.c133539910@nixpkgs.nixlore.dev>
+In-Reply-To: <5632@nixpkgs.nixlore.dev>
+References: <5632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5623#issuecomment-124816891
-X-GitHub-Login: samuelrivas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5632#issuecomment-133539910
+X-GitHub-Login: y-usuzumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It took me a while to find out that one can run this to get all dependencies rooted for GC
+Do you read all hardware docs and kernel help before you configure your kernel? Do you read all wiki pages before you use a Linux distro? I guess not. Why we take this stupid default setting so serious? Because it can possibly CAUSE PHYSICAL DAMAGE!
 
-```
-$ nix-shell . --indirect --add-root .gcroots/dep
-```
+If someone doesn't read the doc, and his system crashes, it's his fault.
+If someone uses your OS and he doesn't read the doc, and he's dead, it's your fault.
 
-It is not mentioned in the man page for nix-shell, but I think is worth doing. Unless I am very wrong the
-
-```
-$ nix-instantiate . --indirect --add-root `pwd`/shell.drv
-$ nix-shell `pwd`/shell.drv
-```
-
-trick just adds a gc-root for the drv file, which is not what I would think of when asking for a "gc rooted nix shell environment." Generating the drv file is definitely not the most time consuming part of running `nix-shell` in a clean environment :)
+If you don't want to take any responsibility for this, simply say that in your disclaimer.
