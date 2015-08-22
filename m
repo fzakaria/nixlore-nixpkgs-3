@@ -1,27 +1,15 @@
-From: "massimo-zaniboni" <massimo-zaniboni@users.noreply.github.com>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: "nix-shell" requires "bash" runtime dependency
-Date: Fri, 21 Aug 2015 23:27:03 +0000
-Message-ID: <9393@nixpkgs.nixlore.dev>
+Subject: Re: ghcjs does not build on NixOS unstable (15.08pre67312.2c933ad)
+Date: Sat, 22 Aug 2015 00:25:11 +0000
+Message-ID: <9328.c133596321@nixpkgs.nixlore.dev>
+In-Reply-To: <9328@nixpkgs.nixlore.dev>
+References: <9328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9393
-X-GitHub-Login: massimo-zaniboni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9328#issuecomment-133596321
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I installed Nix on a Linux Mint OS. If I execute something like
-```
-nix-shell '<nixpkgs>' -A hello 
-```
-the shell is not started, no error message is displayed, and error code is 0 (no error).
-
-If I install bash, the nix-shell works correctly:
-```
-nix-env -i bash 
-nix-shell '<nixpkgs>' -A hello 
-```
-Probably nix-shell requires some explicit runtime dependency to the bash package, but I don't know how to specify it in nix-shell script.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/9393
+@ryantrinkle - are those branches supported by the binary cache you maintain?
