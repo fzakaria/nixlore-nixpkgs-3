@@ -1,17 +1,15 @@
-From: "doshitan" <doshitan@users.noreply.github.com>
+From: "thedebugger" <thedebugger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tarsnap: 1.0.35 -> 1.0.36.1 and use upstream bash completion scripts
-Date: Sat, 22 Aug 2015 00:46:13 +0000
-Message-ID: <9387.c133612871@nixpkgs.nixlore.dev>
-In-Reply-To: <9387@nixpkgs.nixlore.dev>
-References: <9387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-packages: Add dynect python package
+Date: Sat, 22 Aug 2015 01:17:58 +0000
+Message-ID: <9380.c133622908@nixpkgs.nixlore.dev>
+In-Reply-To: <9380@nixpkgs.nixlore.dev>
+References: <9380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9387#issuecomment-133612871
-X-GitHub-Login: doshitan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9380#issuecomment-133622908
+X-GitHub-Login: thedebugger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roconnor I was tempted to use `version` to construct the url initially, but wasn't sure if it'd be considered unrelated or maybe there was a specific reason not to tie the url to the version or whatever. Since you suggested it though, I'll happily make the change.
-
-Edit: and the amended commit wiped out the comments by @roconnor, dang GitHub
+Seems like a transist error. Closing the PR to retrigger the travis build.
