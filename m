@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dochang" <dochang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xlockmore: clean configure flags and add Xinerama and DPMS support
-Date: Sat, 22 Aug 2015 06:22:50 +0000
-Message-ID: <9391.c133644092@nixpkgs.nixlore.dev>
-In-Reply-To: <9391@nixpkgs.nixlore.dev>
-References: <9391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gradle: 2.2.1 -> 2.6
+Date: Sat, 22 Aug 2015 07:01:58 +0000
+Message-ID: <9394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9391#issuecomment-133644092
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9394
+X-GitHub-Login: dochang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't find good that `inputs` remains in runtime closure. However, it's only in RPATH, so that should be easily fixable...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9394
+base-commit: 6d6eb1913a38adf6fcd5c7bbab1208da9dc6d456
