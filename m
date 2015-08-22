@@ -1,17 +1,17 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Provide users.setupHomeScript option
-Date: Sat, 22 Aug 2015 18:47:22 +0000
-Message-ID: <9073.c133739568@nixpkgs.nixlore.dev>
-In-Reply-To: <9073@nixpkgs.nixlore.dev>
-References: <9073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Move licenseAllowed check into the builder attribute (fixes #7541)
+Date: Sat, 22 Aug 2015 18:49:45 +0000
+Message-ID: <9305.c133739687@nixpkgs.nixlore.dev>
+In-Reply-To: <9305@nixpkgs.nixlore.dev>
+References: <9305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9073#issuecomment-133739568
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9305#issuecomment-133739687
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But how we wll get dotfiles? ln them from /etc?
+> Are you sure the evaluation errors were from my patch?
 
-Yes.
+Yes, I am sure.
