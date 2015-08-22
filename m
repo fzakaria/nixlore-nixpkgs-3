@@ -1,15 +1,17 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "iand675" <iand675@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages: Apply packageOverrides package-by-package
-Date: Sat, 22 Aug 2015 21:30:33 +0000
-Message-ID: <9400.c133755847@nixpkgs.nixlore.dev>
-In-Reply-To: <9400@nixpkgs.nixlore.dev>
-References: <9400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libbson: init at 1.1.10
+Date: Sat, 22 Aug 2015 22:13:03 +0000
+Message-ID: <9401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9400#issuecomment-133755847
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9401
+X-GitHub-Login: iand675
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, and this fixes #2817.
+Adds the libbson package.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9401
+base-commit: 4962bc3e3d7d78a8e81e1427b2fdce35de9388cc
