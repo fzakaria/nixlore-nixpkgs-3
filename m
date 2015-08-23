@@ -1,15 +1,25 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-packages: Add dynect python package
-Date: Sun, 23 Aug 2015 10:22:34 +0000
-Message-ID: <9380.c133813310@nixpkgs.nixlore.dev>
-In-Reply-To: <9380@nixpkgs.nixlore.dev>
-References: <9380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Sane config: Fix config generation to work with the hplip backend in NixOS.
+Date: Sun, 23 Aug 2015 12:01:19 +0000
+Message-ID: <9404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9380#issuecomment-133813310
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9404
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please don't mix whitespace cleanup and adding new packages.
+cc @ttuegel ,
+
+The generation of the sane-config failed because we attempted to link a second time dll.conf, which I presumed should be the result of the concatenation of the backend.
+
+Also, the generation failed, because the hplip backend does not have a `/etc/sane.d/dll.d` directory, and the find command failed and cause the job to exit.
+
+The second patch removes a `find` command warning about the fact the `-maxdepth` applies globally.
+
+This configuration works well for me, with the `hplip` backend.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9404
+base-commit: ef721079ca6911ba5e2fdba83d346f24cb9969e9
