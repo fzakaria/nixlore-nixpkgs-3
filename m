@@ -1,24 +1,20 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio: 3.7.7.1 -> 3.7.8
-Date: Sun, 23 Aug 2015 17:33:09 +0000
-Message-ID: <9356.c133881051@nixpkgs.nixlore.dev>
-In-Reply-To: <9356@nixpkgs.nixlore.dev>
-References: <9356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plan9port: 20140306 -> git-2015-06-29
+Date: Sun, 23 Aug 2015 17:39:38 +0000
+Message-ID: <9410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9356#issuecomment-133881051
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9410
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure, we can wait a bit before merging.
+We were already using snapshots, but development moved to github.
+Also add "9" to $out/bin as it is the recommended practice, see
+install.txt. Tested it on my system.
+cc @ftrvxmtrx
 
-V ned., 23. avg. 2015 6:01 pop. je oseba Bjørn Forsman <
-notifications@github.com> napisala:
-
-> nox-review on local machine succeeded.
->
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/9356#issuecomment-133869447.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9410
+base-commit: 6b892be9a8689d157ebdeeda75dfe2957a02560b
