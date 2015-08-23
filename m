@@ -1,27 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdal: python bindings fail on non-NixOS systems
-Date: Sun, 23 Aug 2015 14:12:11 +0000
-Message-ID: <9386.c133847169@nixpkgs.nixlore.dev>
-In-Reply-To: <9386@nixpkgs.nixlore.dev>
-References: <9386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] services.nsd.zones.<name>.data: Do not interpret '$' sign.
+Date: Sun, 23 Aug 2015 14:43:49 +0000
+Message-ID: <9284.c133852594@nixpkgs.nixlore.dev>
+In-Reply-To: <9284@nixpkgs.nixlore.dev>
+References: <9284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9386#issuecomment-133847169
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9284#issuecomment-133852594
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In a suitable `nix-shell`, they appear to work.
+> This patch however will break all nsd configurations out there—should we add some kind of notification/warning when building the new configuration?
 
-```
-% nix-shell -p python gdal
-$ gdal_merge.py -h
-Unrecognised command option: -h
-Usage: gdal_merge.py [-o out_filename] [-of out_format] [-co NAME=VALUE]*
-                     [-ps pixelsize_x pixelsize_y] [-tap] [-separate] [-q] [-v] [-pct]
-                     [-ul_lr ulx uly lrx lry] [-init "value [value...]"]
-                     [-n nodata_value] [-a_nodata output_nodata_value]
-                     [-ot datatype] [-createonly] input_files
-                     [--help-general]
-```
+I added some documentation for it.  Nix is not made to do some string processing, ideally we should request nsd to verify that the zone file is correct.  Would there be a way to do so?
