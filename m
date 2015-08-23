@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scanmem: init at 0.15.2
-Date: Sun, 23 Aug 2015 13:28:50 +0000
-Message-ID: <9406.closed.1440336530@nixpkgs.nixlore.dev>
-In-Reply-To: <9406@nixpkgs.nixlore.dev>
-References: <9406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Apache service module: allow compression
+Date: Sun, 23 Aug 2015 13:32:35 +0000
+Message-ID: <9407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9406
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9407
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Adds `enableCompression` flag and sets up mod_deflate.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9407
+base-commit: 3bbd79aaa65062f81311300668dd58d7b66c14a3
