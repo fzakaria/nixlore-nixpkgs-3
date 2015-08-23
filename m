@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "akaWolf" <akaWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scanmem: init at 0.15.2
-Date: Sun, 23 Aug 2015 08:41:16 +0000
-Message-ID: <9403.c133804819@nixpkgs.nixlore.dev>
-In-Reply-To: <9403@nixpkgs.nixlore.dev>
-References: <9403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtcreator: refactor for using qt54; qt4SDK, qt5SDK: commented
+Date: Sun, 23 Aug 2015 08:41:55 +0000
+Message-ID: <9343.c133804853@nixpkgs.nixlore.dev>
+In-Reply-To: <9343@nixpkgs.nixlore.dev>
+References: <9343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9403#issuecomment-133804819
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9343#issuecomment-133804853
+X-GitHub-Login: akaWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"If you obtained the source from the source repository (instead of a archive), run: ./autogen.sh". Maybe you can download the archive instead, with fetchzip?
+@bjornfor there is other way, if, as said @ttuegel, all env vars regarding Qt (to be more precise, QML2_IMPORT_PATH) are set appropriately, but I don't know, what @ttuegel want to do exactly.
