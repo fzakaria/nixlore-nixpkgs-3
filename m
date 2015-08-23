@@ -1,15 +1,15 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Observations/issues on Sony Vaio Pro 13
-Date: Sat, 22 Aug 2015 17:35:16 +0000
-Message-ID: <6304.c133730225@nixpkgs.nixlore.dev>
-In-Reply-To: <6304@nixpkgs.nixlore.dev>
-References: <6304@nixpkgs.nixlore.dev>
+Subject: Re: nixOS: keyboard not working after boot
+Date: Sun, 23 Aug 2015 04:14:35 +0000
+Message-ID: <6132.c133779097@nixpkgs.nixlore.dev>
+In-Reply-To: <6132@nixpkgs.nixlore.dev>
+References: <6132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6304#issuecomment-133730225
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6132#issuecomment-133779097
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you so much for tip (1). I have been trying to get this to work for a long time now, and that did it.
+@nigelgbanks I'm hitting the same problem with an Acer CB3-111 Chromebook. Using a Unetbootin USB drive (had to toggle the bootable flag on the partition using fdisk for John Lewis' coreboot to boot it)
