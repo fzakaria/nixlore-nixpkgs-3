@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnucash does not build
-Date: Thu, 13 Aug 2015 12:11:51 +0000
-Message-ID: <1533.c130645172@nixpkgs.nixlore.dev>
-In-Reply-To: <1533@nixpkgs.nixlore.dev>
-References: <1533@nixpkgs.nixlore.dev>
+Subject: Re: Merge clang and gcc wrappers
+Date: Sun, 23 Aug 2015 02:42:19 +0000
+Message-ID: <1554.c133776154@nixpkgs.nixlore.dev>
+In-Reply-To: <1554@nixpkgs.nixlore.dev>
+References: <1554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1533#issuecomment-130645172
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1554#issuecomment-133776154
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While investigating a similar issue, I've discovered that `webkitgtk2` provides `webkit-1.0.pc` -- we can update again now.
+This seems to have been fixed in 48f63c2f2e3752df2a0b73cad9b9bba9eda8ac60, Can someone close it?
