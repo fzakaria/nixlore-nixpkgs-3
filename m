@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "akaWolf" <akaWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obnam: 1.14 -> 1.15
-Date: Sun, 23 Aug 2015 14:47:25 +0000
-Message-ID: <9375.merged.1440341245@nixpkgs.nixlore.dev>
-In-Reply-To: <9375@nixpkgs.nixlore.dev>
-References: <9375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtcreator: refactor for using qt54; qt4SDK, qt5SDK: commented
+Date: Sun, 23 Aug 2015 15:23:49 +0000
+Message-ID: <9343.c133864785@nixpkgs.nixlore.dev>
+In-Reply-To: <9343@nixpkgs.nixlore.dev>
+References: <9343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9375
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9343#issuecomment-133864785
+X-GitHub-Login: akaWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39c76445b93d6bcc75baf44fcfa9bec20267952b.
+@ttuegel ok, I'll do some refactor of PR.
