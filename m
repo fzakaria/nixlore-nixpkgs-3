@@ -1,33 +1,38 @@
-From: "iand675" <iand675@users.noreply.github.com>
+From: "joepie91" <joepie91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbson: init at 1.1.10
-Date: Sun, 23 Aug 2015 22:16:31 +0000
-Message-ID: <9401.c133945862@nixpkgs.nixlore.dev>
-In-Reply-To: <9401@nixpkgs.nixlore.dev>
-References: <9401@nixpkgs.nixlore.dev>
+Subject: libGL not working on non-NixOS (without setting up)
+Date: Sun, 23 Aug 2015 22:18:38 +0000
+Message-ID: <9415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9401#issuecomment-133945862
-X-GitHub-Login: iand675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9415
+X-GitHub-Login: joepie91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the error that I get without automake114x:
+- **Package:** openarena
+- **Error:** /nix/store/q8smn7k0y349ymfc9mdnja0wa6s79njv-openarena-0.8.8/openarena-0.8.8/openarena.x86_64: error while loading shared libraries: libGL.so.1: cannot open shared object file: No such file or directory
+- **Platform:** openSUSE 13.1, x86_64, XFCE
+- **Version:** nix-env (Nix) 1.9
+
+Installation works, running it does not.
+
 ```
-building
-make flags: SHELL=/nix/store/zmd4jk4db5lgxb8l93mhkvr3x92g2sx2-bash-4.3-p39/bin/bash
-CDPATH="${ZSH_VERSION+.}:" && cd . && /nix/store/zmd4jk4db5lgxb8l93mhkvr3x92g2sx2-bash-4.3-p39/bin/bash /tmp/nix-build-libbson-1.1.10.drv-0/libbson-1.1.10.tar.gz/build/autotools/missing aclocal-1.14 -I build/autotools/m4
-/tmp/nix-build-libbson-1.1.10.drv-0/libbson-1.1.10.tar.gz/build/autotools/missing: line 81: aclocal-1.14: command not found
-WARNING: 'aclocal-1.14' is missing on your system.
-         You should only need it if you modified 'acinclude.m4' or
-         'configure.ac' or m4 files included by 'configure.ac'.
-         The 'aclocal' program is part of the GNU Automake package:
-         <http://www.gnu.org/software/automake>
-         It also requires GNU Autoconf, GNU m4 and Perl in order to run:
-         <http://www.gnu.org/software/autoconf>
-         <http://www.gnu.org/software/m4/>
-         <http://www.perl.org/>
-Makefile:849: recipe for target 'aclocal.m4' failed
-make: *** [aclocal.m4] Error 127
-builder for ‘/nix/store/pq2g5wf5xrlskbxpvw1i8ab1lzw6wa10-libbson-1.1.10.drv’ failed with exit code 2
+sven@linux-etoq:~> nix-env -i openarena
+installing ‘openarena-0.8.8’
+these paths will be fetched (390.19 MiB download, 426.80 MiB unpacked):
+  /nix/store/q8smn7k0y349ymfc9mdnja0wa6s79njv-openarena-0.8.8
+fetching path ‘/nix/store/q8smn7k0y349ymfc9mdnja0wa6s79njv-openarena-0.8.8’...
+
+*** Downloading ‘https://cache.nixos.org/nar/194liswh0vgrj02q7q7ww8igizn45bri6ip4m5wxa47s3ghj65q7.nar.xz’ to ‘/nix/store/q8smn7k0y349ymfc9mdnja0wa6s79njv-openarena-0.8.8’...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  390M  100  390M    0     0  7996k      0  0:00:49  0:00:49 --:--:-- 9247k
+
+building path(s) ‘/nix/store/j0lc0hns2kna9sw1g3k46zbazxhsxha0-user-environment’
+sven@linux-etoq:~> openarena 
+/nix/store/q8smn7k0y349ymfc9mdnja0wa6s79njv-openarena-0.8.8/openarena-0.8.8/openarena.x86_64: error while loading shared libraries: libGL.so.1: cannot open shared object file: No such file or directory
 ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9415
