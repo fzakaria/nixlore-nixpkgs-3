@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix updmap invocation in texLive
-Date: Mon, 24 Aug 2015 20:48:49 +0000
-Message-ID: <9430.c134375656@nixpkgs.nixlore.dev>
-In-Reply-To: <9430@nixpkgs.nixlore.dev>
-References: <9430@nixpkgs.nixlore.dev>
+Subject: Re: texLiveLatexXColor (and thus texLiveBeamer and texLiveFull) fail to build
+Date: Mon, 24 Aug 2015 20:51:03 +0000
+Message-ID: <9318.c134376285@nixpkgs.nixlore.dev>
+In-Reply-To: <9318@nixpkgs.nixlore.dev>
+References: <9318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9430#issuecomment-134375656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9318#issuecomment-134376285
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just in the last hour I've fixed it in the new infrastructure as well.
+@oxij: I've never heard of `biblatex` binary. Can you find some reference?
