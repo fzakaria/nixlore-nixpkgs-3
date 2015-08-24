@@ -1,15 +1,15 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add opt-in BitcoinXT support
-Date: Mon, 24 Aug 2015 19:36:07 +0000
-Message-ID: <9344.closed.1440444967@nixpkgs.nixlore.dev>
-In-Reply-To: <9344@nixpkgs.nixlore.dev>
-References: <9344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remove PKG_CONFIG_PATH from profileRelativeEnvVars
+Date: Mon, 24 Aug 2015 19:36:43 +0000
+Message-ID: <9339.c134350410@nixpkgs.nixlore.dev>
+In-Reply-To: <9339@nixpkgs.nixlore.dev>
+References: <9339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9339#issuecomment-134350410
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+:+1:
