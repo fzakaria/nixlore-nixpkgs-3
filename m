@@ -1,15 +1,16 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "akaWolf" <akaWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: fix for building docker 1.7, which doesn't compile with Go 1.5
-Date: Mon, 24 Aug 2015 07:05:51 +0000
-Message-ID: <9411.closed.1440399951@nixpkgs.nixlore.dev>
-In-Reply-To: <9411@nixpkgs.nixlore.dev>
-References: <9411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtcreator: refactor for using qt54; qt4SDK, qt5SDK: commented
+Date: Mon, 24 Aug 2015 08:19:38 +0000
+Message-ID: <9343.c134088534@nixpkgs.nixlore.dev>
+In-Reply-To: <9343@nixpkgs.nixlore.dev>
+References: <9343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9411
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9343#issuecomment-134088534
+X-GitHub-Login: akaWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@bjornfor sorry, I'm unable to describe this shortly... :)
+If you tell me what, I'll add it to commit msg.
