@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive-{core,extra}: remove docs and sources
-Date: Mon, 24 Aug 2015 08:28:11 +0000
-Message-ID: <9029.c134090945@nixpkgs.nixlore.dev>
-In-Reply-To: <9029@nixpkgs.nixlore.dev>
-References: <9029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipelight: Add support for 32 bit linux.
+Date: Mon, 24 Aug 2015 16:18:16 +0000
+Message-ID: <9000.c134279442@nixpkgs.nixlore.dev>
+In-Reply-To: <9000@nixpkgs.nixlore.dev>
+References: <9000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9029#issuecomment-134090945
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9000#issuecomment-134279442
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I started rewriting for `stdenv.mkDerivation`, and then I got to thinking of a comprehensive solution to #287...
+@nathanielbaxter: Anything that's still preventing merge?
