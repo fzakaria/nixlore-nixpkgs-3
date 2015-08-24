@@ -1,20 +1,16 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: New OSX changes break pure-darwin dyld
-Date: Mon, 24 Aug 2015 21:57:39 +0000
-Message-ID: <9432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] overrideDerivation: fix meta handling
+Date: Mon, 24 Aug 2015 22:35:20 +0000
+Message-ID: <9312.c134400892@nixpkgs.nixlore.dev>
+In-Reply-To: <9312@nixpkgs.nixlore.dev>
+References: <9312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9432
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9312#issuecomment-134400892
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any executable built with the `pure-darwin` stdenv will print "Killed: 9" when run; the culprit is our copy of dyld, which I assume is now blacklisted by the security changes Apple has made.
-
-I'll investigate the changes and see if I can get a copy of dyld that works properly, but in the meantime, we can use `/usr/lib/dyld`. Fortunately it has no external dependencies so we don't have to poke more holes in the sandbox.
-
-@copumpkin @jwiegley
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/9432
+The other possibility would be to replace stdenv.mkDerivation, similarly to overrideCabal in https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/haskell-modules/default.nix#L38, but either way the implementation will be tied to stdenv. 
+Perhaps we could move customisation.nix into pkgs/, since NixOS's only use is https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/testing.nix#L181 and that is to override a package. (hydraJob would move to attrSets)
