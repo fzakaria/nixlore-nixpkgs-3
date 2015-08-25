@@ -1,23 +1,31 @@
-From: "noqqe" <noqqe@users.noreply.github.com>
+From: "Florian Baumann" <flo@noqqe.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fixed: mlmmj-recieve: No such file or directory
-Date: Tue, 25 Aug 2015 13:30:52 +0000
-Message-ID: <9439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fixed: mlmmj-recieve: No such file or directory
+Date: Tue, 25 Aug 2015 13:30:53 +0000
+Message-ID: <9439.patch.d43496300e00@nixpkgs.nixlore.dev>
+In-Reply-To: <9439@nixpkgs.nixlore.dev>
+References: <9439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9439/commits/d43496300e0064afa940c8fe822762983051793c
 X-GitHub-Login: noqqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-currently the mlmmj service does not work because of a wrong path in the module.
-```
-Aug 25 13:16:47 hostname local[48781]: fatal: execvp /nix/store/jb0l4ahlsdx7ldfawi42vkqra68vj0p3-mlmmj-1.2.18.1/mlmmj-receive: No such file or directory
-Aug 25 13:16:47 hostname postfix/local[48780]: 7FFB284835A0: to=<mail@example.org>, relay=local, delay=0.03, delays=0.02/0/0/0, dsn=4.3.0, status=deferred (temporary failure. Command output: local: fatal: execvp /nix/store/jb0l4ahlsdx7ldfawi42vkqra68vj0p3-mlmmj-1.2.18.1/mlmmj-receive: No such file or directory )
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/9439
-base-commit: 97dada000580870dc18adb6a6ec7cd20a33f1eb7
+ nixos/modules/services/mail/mlmmj.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/mail/mlmmj.nix b/nixos/modules/services/mail/mlmmj.nix
+index db3a266d011f..5843a6745f58 100644
+--- a/nixos/modules/services/mail/mlmmj.nix
++++ b/nixos/modules/services/mail/mlmmj.nix
+@@ -11,7 +11,7 @@ let
+   listCtl = domain: list: "${listDir domain list}/control";
+   transport = domain: list: "${domain}--${list}@local.list.mlmmj mlmmj:${domain}/${list}";
+   virtual = domain: list: "${list}@${domain} ${domain}--${list}@local.list.mlmmj";
+-  alias = domain: list: "${list}: \"|${pkgs.mlmmj}/mlmmj-receive -L ${listDir domain list}/\"";
++  alias = domain: list: "${list}: \"|${pkgs.mlmmj}/bin/mlmmj-receive -L ${listDir domain list}/\"";
+   subjectPrefix = list: "[${list}]";
+   listAddress = domain: list: "${list}@${domain}";
+   customHeaders = list: domain: [ "List-Id: ${list}" "Reply-To: ${list}@${domain}" ];
