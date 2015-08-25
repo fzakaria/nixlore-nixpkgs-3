@@ -1,31 +1,22 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eclipse-scala: fix sha256, file changed upstream
-Date: Tue, 25 Aug 2015 14:58:07 +0000
-Message-ID: <9442.patch.d4966bb0de46@nixpkgs.nixlore.dev>
-In-Reply-To: <9442@nixpkgs.nixlore.dev>
-References: <9442@nixpkgs.nixlore.dev>
+Subject: Replacing a stdenv for an entire nixpkgs set
+Date: Tue, 25 Aug 2015 15:23:50 +0000
+Message-ID: <9443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9442/commits/d4966bb0de46920cf6b851c154bb718de585646e
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9443
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/eclipse/plugins.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I see that there's a `config.replaceStdenv` option, but I don't want to set that field in a (user-)global config file.
 
-diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-index 284ea9117241..84d7a1db6a75 100644
---- a/pkgs/applications/editors/eclipse/plugins.nix
-+++ b/pkgs/applications/editors/eclipse/plugins.nix
-@@ -298,7 +298,7 @@ rec {
- 
-     src = fetchzip {
-       url = "http://download.scala-ide.org/sdk/lithium/e44/scala211/stable/update-site.zip";
--      sha256 = "0p2dbf56rw733dhsxy9hdwmbzqlk01j8f2hci21bsipq5w2144x6";
-+      sha256 = "0x5cdcm7p2ynz5ryw041gb150sripf9i4m1yrfqklnn581yqm6y8";
-     };
- 
-     meta = with stdenv.lib; {
+For example, for the purposes of building an image, I want to build my entire set of packages with `-fPIE`. That doesn't mean I want all my normal packages to be built with the `-fPIE` stdenv.
+
+Note that I don't just want to pass a custom `stdenv` to one package, which I know how to do. I want to pass the custom `stdenv` to a package and all its dependencies, and basically have `pkgs` such that any attribute I ask for in it will use the custom `stdenv`.
+
+For now, I can import `all-packages.nix` and pass it a dummy config with the `replaceStdenv` attribute, but I'm hoping for a better way. Is there one?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9443
