@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libb2: init at 0.97
-Date: Tue, 25 Aug 2015 21:06:44 +0000
-Message-ID: <9409.merged.1440536804@nixpkgs.nixlore.dev>
-In-Reply-To: <9409@nixpkgs.nixlore.dev>
-References: <9409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Apache configuration improvements
+Date: Tue, 25 Aug 2015 21:40:16 +0000
+Message-ID: <9435.c134749888@nixpkgs.nixlore.dev>
+In-Reply-To: <9435@nixpkgs.nixlore.dev>
+References: <9435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9409
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9435#issuecomment-134749888
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2216a05c822067bebd033799d2e70d7ee58e1b44.
+Yeah we should definitely go for using php-fpm only and ditch mod_php if possible. PHP internals has thought about deprecating mod_php but it sadly still is used too often to get rid of it.. I'll have a look at freshening up the fpm module to be configurable in a more human-friendly way soon and try to get support for that into apache by flicking over a simple switch.
