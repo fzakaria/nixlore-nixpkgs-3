@@ -1,15 +1,15 @@
-From: "akaWolf" <akaWolf@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qtcreator: refactor for using qt54; qt4SDK, qt5SDK: commented
-Date: Wed, 26 Aug 2015 16:14:56 +0000
-Message-ID: <9343.c135083146@nixpkgs.nixlore.dev>
+Date: Wed, 26 Aug 2015 16:17:03 +0000
+Message-ID: <9343.c135084088@nixpkgs.nixlore.dev>
 In-Reply-To: <9343@nixpkgs.nixlore.dev>
 References: <9343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9343#issuecomment-135083146
-X-GitHub-Login: akaWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9343#issuecomment-135084088
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel maybe so, but I didn't specify none of them in 'buildInputs'.
+@akaWolf Qt Script depends on Qt Tools.
