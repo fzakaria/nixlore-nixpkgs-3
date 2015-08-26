@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHS*Env: add documentation
-Date: Wed, 26 Aug 2015 17:34:38 +0000
-Message-ID: <9460.merged.1440610478@nixpkgs.nixlore.dev>
-In-Reply-To: <9460@nixpkgs.nixlore.dev>
-References: <9460@nixpkgs.nixlore.dev>
+Subject: Re: Rename `inotifyTools` to `inotify-tools`
+Date: Wed, 26 Aug 2015 18:29:53 +0000
+Message-ID: <9456.c135131856@nixpkgs.nixlore.dev>
+In-Reply-To: <9456@nixpkgs.nixlore.dev>
+References: <9456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9460
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9456#issuecomment-135131856
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 859576c8957f4f7a074f35f308f6b54fb0fcd1bf.
+Yes, but it would be nice if using deprecated aliases would print a warning during evaluation.
