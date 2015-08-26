@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Merge clang and gcc wrappers
-Date: Sun, 23 Aug 2015 07:18:54 +0000
-Message-ID: <1554.closed.1440314334@nixpkgs.nixlore.dev>
-In-Reply-To: <1554@nixpkgs.nixlore.dev>
-References: <1554@nixpkgs.nixlore.dev>
+Subject: Re: Provide `buildGoPackage` function with $GOPATH setuphook
+Date: Wed, 26 Aug 2015 17:47:31 +0000
+Message-ID: <1131.c135121306@nixpkgs.nixlore.dev>
+In-Reply-To: <1131@nixpkgs.nixlore.dev>
+References: <1131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1554
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1131#issuecomment-135121306
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is done.
