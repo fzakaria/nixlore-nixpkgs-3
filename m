@@ -1,15 +1,15 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cldoc: init at 1.9
-Date: Wed, 26 Aug 2015 05:15:01 +0000
-Message-ID: <9448.closed.1440566101@nixpkgs.nixlore.dev>
-In-Reply-To: <9448@nixpkgs.nixlore.dev>
-References: <9448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] svtplay-dl: 0.10.2015.05.24 -> 0.10.2015.08.24
+Date: Wed, 26 Aug 2015 06:43:52 +0000
+Message-ID: <9449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9448
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9449
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9449
+base-commit: 3b1c772d1285c4a4dd76a15fa7e1767160af2791
