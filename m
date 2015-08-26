@@ -1,86 +1,125 @@
 From: "Daniel Fox Franke" <dfoxfranke@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] cvs-fast-export: init at 1.32
-Date: Wed, 26 Aug 2015 02:08:33 +0000
-Message-ID: <9447.patch.2194295fffc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] reposurgeon: init at 3.28
+Date: Wed, 26 Aug 2015 02:08:34 +0000
+Message-ID: <9447.patch.686fec3ce754@nixpkgs.nixlore.dev>
 In-Reply-To: <9447@nixpkgs.nixlore.dev>
 References: <9447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9447/commits/2194295fffc068a0f035c4bf0ef1daea21912f78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9447/commits/686fec3ce75419f0fcc2aaefcce65ea0c1ac4867
 X-GitHub-Login: dfoxfranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cvs-fast-export/default.nix               | 47 +++++++++++++++++++
+ .../reposurgeon/default.nix                   | 66 +++++++++++++++++++
+ .../reposurgeon/fix-preserve-type.patch       | 12 ++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/applications/version-management/cvs-fast-export/default.nix
+ 3 files changed, 80 insertions(+)
+ create mode 100644 pkgs/applications/version-management/reposurgeon/default.nix
+ create mode 100644 pkgs/applications/version-management/reposurgeon/fix-preserve-type.patch
 
-diff --git a/pkgs/applications/version-management/cvs-fast-export/default.nix b/pkgs/applications/version-management/cvs-fast-export/default.nix
+diff --git a/pkgs/applications/version-management/reposurgeon/default.nix b/pkgs/applications/version-management/reposurgeon/default.nix
 new file mode 100644
-index 000000000000..cf80dd3ef67f
+index 000000000000..5c2dde955721
 --- /dev/null
-+++ b/pkgs/applications/version-management/cvs-fast-export/default.nix
-@@ -0,0 +1,47 @@
-+{stdenv, fetchurl, makeWrapper, flex, bison,
-+ asciidoc, docbook_xml_dtd_45, docbook_xml_xslt,
-+ libxml2, libxslt,
-+ python27, rcs, cvs, git,
-+ coreutils, rsync}:
++++ b/pkgs/applications/version-management/reposurgeon/default.nix
+@@ -0,0 +1,66 @@
++{stdenv, fetchurl, makeWrapper, python27, python27Packages, git,
++ docbook_xml_dtd_412, docbook_xml_xslt, asciidoc, xmlto,
++ cython ? null,
++ bazaar ? null, cvs ? null, darcs ? null, fossil ? null,
++ mercurial ? null, monotone ? null, rcs ? null, src ? null,
++ subversion ? null, cvs_fast_export ? null }:
 +with stdenv; with lib;
 +mkDerivation rec {
-+  name = "cvs-fast-export-${meta.version}";
++  name = "reposurgeon-${meta.version}";
 +  meta = {
-+    version = "1.32";
-+    description = "Export an RCS or CVS history as a fast-import stream";
-+    license = licenses.gpl2Plus;
++    description = "A tool for editing version-control repository history";
++    version = "3.28";
++    license = licenses.bsd3;
++    homepage = "http://www.catb.org/esr/reposurgeon/";
 +    maintainers = with maintainers; [ dfoxfranke ];
-+    homepage = "http://www.catb.org/esr/cvs-fast-export/";
 +    platforms = platforms.all;
 +  };
 +
 +  src = fetchurl {
-+    url = "http://www.catb.org/~esr/cvs-fast-export/cvs-fast-export-1.32.tar.gz";
-+    sha256 = "5bfb9a5650517d337a96a598795b50bc40ce12172854a6581267e7be3dbcfb97";
++    url = "http://www.catb.org/~esr/reposurgeon/reposurgeon-3.28.tar.gz";
++    sha256 = "3225b44109b8630310a0ea6fe63a3485d27aa46deaf80e8d07820e01a6f62626";
 +  };
 +
-+  buildInputs = [
-+    flex bison asciidoc docbook_xml_dtd_45 docbook_xml_xslt libxml2 libxslt
-+    python27 rcs cvs git makeWrapper
-+  ];
++  # See https://gitlab.com/esr/reposurgeon/issues/17
++  patches = [ ./fix-preserve-type.patch ];  
++
++  buildInputs =
++    [ docbook_xml_dtd_412 docbook_xml_xslt asciidoc xmlto makeWrapper ] ++
++    optional (cython != null) cython
++  ;
 +
 +  preBuild = ''
 +    makeFlagsArray=(
-+      XML_CATALOG_FILES="${docbook_xml_dtd_45}/xml/dtd/docbook/catalog.xml ${docbook_xml_xslt}/xml/xsl/docbook/catalog.xml"
++      XML_CATALOG_FILES="${docbook_xml_dtd_412}/xml/dtd/docbook/catalog.xml ${docbook_xml_xslt}/xml/xsl/docbook/catalog.xml"
 +      prefix="$out"
++      pyinclude="-I${python27}/include/python2.7"
++      pylib="-L${python27}/lib -lpython2.7"
 +    )
 +  '';
 +
-+  doCheck = true;
++  buildFlags = "all" + (if cython != null then " cyreposurgeon" else "");
++
++  installTargets =
++    "install" + (if cython != null then " install-cyreposurgeon" else "")
++  ;
 +
 +  postInstall =
 +    let
-+      binpath = makeSearchPath "bin" [ out rcs cvs git coreutils rsync ];
++      binpath = makeSearchPath "bin" (
++        filter (x: x != null)
++        [ out git bazaar cvs darcs fossil mercurial
++          monotone rcs src subversion cvs_fast_export ]
++      );
++      pythonpath = makeSearchPath (python27.sitePackages) (
++        filter (x: x != null)
++        [ python27Packages.readline or null python27Packages.hglib or null ]
++      );
 +    in ''
-+      for prog in cvs-fast-export cvsconvert cvssync; do
++      for prog in reposurgeon repodiffer repotool; do
 +        wrapProgram $out/bin/$prog \
-+          --prefix PATH : ${binpath}
++          --prefix PATH : "${binpath}" \
++          --prefix PYTHONPATH : "${pythonpath}"
 +      done
 +    ''
-+  ;
++  ;    
 +}
+diff --git a/pkgs/applications/version-management/reposurgeon/fix-preserve-type.patch b/pkgs/applications/version-management/reposurgeon/fix-preserve-type.patch
+new file mode 100644
+index 000000000000..ef3568b7b927
+--- /dev/null
++++ b/pkgs/applications/version-management/reposurgeon/fix-preserve-type.patch
+@@ -0,0 +1,12 @@
++diff -Nru reposurgeon-3.28/reposurgeon reposurgeon-3.28-new/reposurgeon
++--- reposurgeon-3.28/reposurgeon	2015-07-05 15:17:13.000000000 -0400
+++++ reposurgeon-3.28-new/reposurgeon	2015-08-25 18:23:11.347591137 -0400
++@@ -193,7 +193,7 @@
++         importer=b"git fast-import --quiet",
++         checkout=b"git checkout",
++         lister=b"git ls-files",
++-        preserve=(b'.git/config', b'.git/hooks'),
+++        preserve=set((b'.git/config', b'.git/hooks')),
++         authormap=b".git/cvs-authors",
++         ignorename=b".gitignore",
++         dfltignores=b"",	# Has none
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9bc1ea2f1b26..4870293a4432 100644
+index 4870293a4432..84eaff2ab850 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1242,6 +1242,8 @@ let
+@@ -2842,6 +2842,8 @@ let
  
-   cutter = callPackage ../tools/networking/cutter { };
+   replace = callPackage ../tools/text/replace { };
  
-+  cvs_fast_export = callPackage ../applications/version-management/cvs-fast-export { };
++  reposurgeon = callPackage ../applications/version-management/reposurgeon { };
 +
-   dadadodo = callPackage ../tools/text/dadadodo { };
+   reptyr = callPackage ../os-specific/linux/reptyr {};
  
-   daemonize = callPackage ../tools/system/daemonize { };
+   rescuetime = callPackage ../applications/misc/rescuetime { };
