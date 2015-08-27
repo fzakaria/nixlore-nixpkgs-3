@@ -1,15 +1,15 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchurl caches based on sha256, even when url is changed
-Date: Thu, 27 Aug 2015 19:44:46 +0000
-Message-ID: <9484.closed.1440704686@nixpkgs.nixlore.dev>
-In-Reply-To: <9484@nixpkgs.nixlore.dev>
-References: <9484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 0.11.21 -> 0.11.22
+Date: Thu, 27 Aug 2015 22:29:55 +0000
+Message-ID: <9476.merged.1440714595@nixpkgs.nixlore.dev>
+In-Reply-To: <9476@nixpkgs.nixlore.dev>
+References: <9476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9484
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9476
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as d6eaae77f9c0a27749fede931176c28ae0825c5d.
