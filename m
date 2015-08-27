@@ -1,22 +1,53 @@
-From: "fazo96" <fazo96@users.noreply.github.com>
+From: "Enrico Fasoli" <fazius2009@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syncthing: fixed service to follow correct defaults and additional configurability
-Date: Thu, 27 Aug 2015 14:28:40 +0000
-Message-ID: <9477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fixed syncthing service to work as expected
+Date: Thu, 27 Aug 2015 14:28:41 +0000
+Message-ID: <9477.patch.eed31ba6ce37@nixpkgs.nixlore.dev>
+In-Reply-To: <9477@nixpkgs.nixlore.dev>
+References: <9477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9477/commits/eed31ba6ce37b8fffb1b187eb42ca1b35ef11a92
 X-GitHub-Login: fazo96
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I changed a few things with the syncthing service:
-- the config home is not set to `${dataDir}/.synchting` anymore because it forces users to store stuff into a `.syncthing` directory which also makes impossible to follow syncthing's default behavior of using `~/.config/syncthing`
-- use `-no-browser` so syncthing doesn't even try to start the browser
-- set `dataDir` to `~/.config/syncthing` because that's syncthing's default setting
-- change `dataDir`'s description to match actual behavior: syncthing doesn't store the actual shared data there, only configuration files and keys
-- remove `preStart` hook because it's not needed, syncthing figures it out on its own
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/9477
-base-commit: ccd0b231c3cc8a5c1505e25119714188847eeaa7
+ nixos/modules/services/networking/syncthing.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+index 02572c1e27d2..d5accfef1cb5 100644
+--- a/nixos/modules/services/networking/syncthing.nix
++++ b/nixos/modules/services/networking/syncthing.nix
+@@ -36,9 +36,7 @@ in
+       dataDir = mkOption {
+         default = "/var/lib/syncthing";
+         description = ''
+-          Path where the `.syncthing` (settings and keys) and `Sync`
+-          (your synced files) directories will exist. This can be your home
+-          directory.
++          Path where the settings and keys will exist.
+         '';
+       };
+ 
+@@ -57,18 +55,12 @@ in
+         after = [ "network.target" ];
+         wantedBy = [ "multi-user.target" ];
+         environment.STNORESTART = "placeholder";  # do not self-restart
+-        environment.HOME = "${cfg.dataDir}";
+         serviceConfig = {
+           User = "${cfg.user}";
+           PermissionsStartOnly = true;
+           Restart = "always";
+-          ExecStart = "${pkgs.syncthing}/bin/syncthing -home=${cfg.dataDir}/.syncthing";
++          ExecStart = "${pkgs.syncthing}/bin/syncthing -no-browser -home=${cfg.dataDir}";
+         };
+-        preStart = ''
+-          mkdir -p ${cfg.dataDir}
+-          chown ${cfg.user} ${cfg.dataDir}
+-        '';
+-
+       };
+ 
+     environment.systemPackages = [ pkgs.syncthing ];
