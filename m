@@ -1,15 +1,19 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdelibs has propagated dependency on cmake, automoc
-Date: Thu, 27 Aug 2015 15:50:42 +0000
-Message-ID: <9478.c135474990@nixpkgs.nixlore.dev>
-In-Reply-To: <9478@nixpkgs.nixlore.dev>
-References: <9478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xdaliclock: replace use of builderDefsPackage
+Date: Thu, 27 Aug 2015 15:53:37 +0000
+Message-ID: <9481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9478#issuecomment-135474990
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9481
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would definitely break some builds, but those could be manually propagated.
+Another step in #4210
+
+CC @7c6f434c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9481
+base-commit: 7043fa844cb6425c50de7ede9b3a37db8de7f92e
