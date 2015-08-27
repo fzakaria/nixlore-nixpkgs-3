@@ -1,15 +1,18 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "joshuafcole" <joshuafcole@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix NetworkManager connection sharing
-Date: Thu, 27 Aug 2015 05:51:11 +0000
-Message-ID: <9463.c135302113@nixpkgs.nixlore.dev>
-In-Reply-To: <9463@nixpkgs.nixlore.dev>
-References: <9463@nixpkgs.nixlore.dev>
+Subject: Synergy: Autostart option starts regardless of whether X11 is up.
+Date: Thu, 27 Aug 2015 06:59:51 +0000
+Message-ID: <9468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9463#issuecomment-135302113
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9468
+X-GitHub-Login: joshuafcole
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @urkud as maintainer of NM and wpa_supplicant.
+Synergy crashes without an X Display available, but the autostart option attempts to start synergy  regardless of whether login is graphical or TTY. It would probably make more sense to spawn this after graphical.target.
+
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/misc/synergy.nix#L98
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9468
