@@ -1,17 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support sensible NixOS-on-EC2 startup from userdata
-Date: Tue, 25 Aug 2015 18:53:42 +0000
-Message-ID: <6662.c134700565@nixpkgs.nixlore.dev>
-In-Reply-To: <6662@nixpkgs.nixlore.dev>
-References: <6662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add an entry to eclipses for scala-ide
+Date: Thu, 27 Aug 2015 07:31:11 +0000
+Message-ID: <6760.c135320640@nixpkgs.nixlore.dev>
+In-Reply-To: <6760@nixpkgs.nixlore.dev>
+References: <6760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6662#issuecomment-134700565
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6760#issuecomment-135320640
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyarly the EC2 images support it now, but we need to wait for a release (any day now!) until they go live.
-
-@rbvermaa is there a clean way for hydra to publish AMIs for its builds? it's a "slightly impure" operation, but would be pretty cool.
+I think this PR could be closed. There is a derivation named `eclipse-scala_sdk-4.0.0` now. It is a bit out of date, though. If you want a more recent Scala-IDE I would suggest to use `eclipse-platform` package and add the `scala` plugin as described in the [nixpkgs manual](https://nixos.org/nixpkgs/manual/#sec-eclipse). I believe this has pretty much everything from Scala-IDE except the branding.
