@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-fedora: 0.3.33 -> 0.4.0
-Date: Thu, 27 Aug 2015 09:17:13 +0000
-Message-ID: <9260.closed.1440667033@nixpkgs.nixlore.dev>
-In-Reply-To: <9260@nixpkgs.nixlore.dev>
-References: <9260@nixpkgs.nixlore.dev>
+Subject: Re: Firefox Nightly 40.0.2 segmentation errors
+Date: Thu, 27 Aug 2015 09:19:25 +0000
+Message-ID: <9368.closed.1440667165@nixpkgs.nixlore.dev>
+In-Reply-To: <9368@nixpkgs.nixlore.dev>
+References: <9368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9260
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9368
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
