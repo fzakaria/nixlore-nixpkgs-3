@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python-packages scikit-learn: doctests fail at 15.09 and master
-Date: Thu, 27 Aug 2015 09:37:27 +0000
-Message-ID: <9472.c135364841@nixpkgs.nixlore.dev>
-In-Reply-To: <9472@nixpkgs.nixlore.dev>
-References: <9472@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for release-15.09
+Date: Thu, 27 Aug 2015 09:45:03 +0000
+Message-ID: <9471.c135366804@nixpkgs.nixlore.dev>
+In-Reply-To: <9471@nixpkgs.nixlore.dev>
+References: <9471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9472#issuecomment-135364841
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9471#issuecomment-135366804
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking to #9471
+I'll update the haskell package set to a more stable version soon'ish. Getting rid of _all_ errors is going to be hard, though, because Darwin/x86_64 is living in the wild west Haskell-wise and a _lot_ of builds fail on that platform.
