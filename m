@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimproc: Fix when run on non-NixOS linux distros
-Date: Fri, 28 Aug 2015 11:42:18 +0000
-Message-ID: <9486.c135746668@nixpkgs.nixlore.dev>
-In-Reply-To: <9486@nixpkgs.nixlore.dev>
-References: <9486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pidgin-opensteamworks: 1.5.1 -> 1.6.1
+Date: Fri, 28 Aug 2015 11:43:30 +0000
+Message-ID: <9489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9486#issuecomment-135746668
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9489
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Also, changed source url to (new) official github repo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9489
+base-commit: c2de55e6f85071052e965c309cb5dd694bbed59d
