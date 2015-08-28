@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xrdb has runtime dependency on cpp
-Date: Fri, 28 Aug 2015 19:55:51 +0000
-Message-ID: <9480.c135872932@nixpkgs.nixlore.dev>
-In-Reply-To: <9480@nixpkgs.nixlore.dev>
-References: <9480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] telegram-cli: keep arguments passed to the wrapper
+Date: Fri, 28 Aug 2015 20:38:28 +0000
+Message-ID: <9500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9480#issuecomment-135872932
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9500
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least Arch Linux uses the `mcpp` preprocessor, so it should work for us as well. It's only 992K currently (single-output, i686).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9500
+base-commit: c2de55e6f85071052e965c309cb5dd694bbed59d
