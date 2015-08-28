@@ -1,15 +1,17 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scilab-bin: init at 5.5.2
-Date: Fri, 28 Aug 2015 22:25:42 +0000
-Message-ID: <9499.c135901679@nixpkgs.nixlore.dev>
-In-Reply-To: <9499@nixpkgs.nixlore.dev>
-References: <9499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] add spidermonkey 31.5, and upgrade 0ad to version 18 Alpha
+Date: Fri, 28 Aug 2015 22:31:29 +0000
+Message-ID: <9502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9499#issuecomment-135901679
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9502
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I missed that `$NIX_GCC` became `$NIX_CC` as well.  Fixed and tested against master.
+In terms of testing, I have played a small amount of 0ad locally with this patch - it seems to work just fine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9502
+base-commit: 90a7bb69d076292d4955708d6cb29efa8b84951e
