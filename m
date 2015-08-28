@@ -1,19 +1,15 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bundler_HEAD: hash problems due to #8567
-Date: Thu, 27 Aug 2015 12:30:12 +0000
-Message-ID: <9005.c135407400@nixpkgs.nixlore.dev>
-In-Reply-To: <9005@nixpkgs.nixlore.dev>
-References: <9005@nixpkgs.nixlore.dev>
+Subject: Re: Warnings about uninitialized variables during GRUB install
+Date: Fri, 28 Aug 2015 07:02:20 +0000
+Message-ID: <8876.c135657149@nixpkgs.nixlore.dev>
+In-Reply-To: <8876@nixpkgs.nixlore.dev>
+References: <8876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9005#issuecomment-135407400
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8876#issuecomment-135657149
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And again different (on OS X).
-
-I spend some time trying to go to either solution (fixing bundler or fixing leaveDotGit) but I couldn't find a vector for either. :/ This is getting really annoying dealing with bundix packages and really anything on bundler-env. 
-
-Could we alternatively switch to a released version?
+This still happens. I put milestone 15.09 because I think it gives a really bad impression of the project when greeted with such warning/errors (although not fatal) in the installer.
