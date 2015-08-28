@@ -1,38 +1,15 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "lebastr" <lebastr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimproc: Fix when run on non-NixOS linux distros
-Date: Fri, 28 Aug 2015 05:07:55 +0000
-Message-ID: <9486.patch.a16611948650@nixpkgs.nixlore.dev>
-In-Reply-To: <9486@nixpkgs.nixlore.dev>
-References: <9486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmidiroute: init at 0.3.0
+Date: Fri, 28 Aug 2015 05:45:10 +0000
+Message-ID: <9483.c135641334@nixpkgs.nixlore.dev>
+In-Reply-To: <9483@nixpkgs.nixlore.dev>
+References: <9483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9486/commits/a16611948650e45bbd9e7a7fcae357e4445e51a8
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9483#issuecomment-135641334
+X-GitHub-Login: lebastr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prior to this change, if there exists a /lib*/ld-linux*.so.2 on a
-system, vimproc will try to load vimproc_linux64.so or
-vimproc_linux32.so instead of vimproc_unix.so, which is what nix
-actually builds.
----
- pkgs/misc/vim-plugins/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index 23f8b0e16e3d..668bbf7d5718 100644
---- a/pkgs/misc/vim-plugins/default.nix
-+++ b/pkgs/misc/vim-plugins/default.nix
-@@ -647,7 +647,10 @@ rec {
-     buildInputs = [ which ];
- 
-     buildPhase = ''
--      sed -i 's/vimproc_mac\.so/vimproc_unix\.so/' autoload/vimproc.vim
-+      substituteInPlace autoload/vimproc.vim \
-+        --replace vimproc_mac.so vimproc_unix.so \
-+        --replace vimproc_linux64.so vimproc_unix.so \
-+        --replace vimproc_linux32.so vimproc_unix.so
-       make -f make_unix.mak
-     '';
-   };
+It's work on my machine (x86-64 architecture) and builded from masters point: f423ba38630
