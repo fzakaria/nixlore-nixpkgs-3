@@ -1,15 +1,15 @@
-From: "lebastr" <lebastr@users.noreply.github.com>
+From: "cheecheeo" <cheecheeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmidiroute: init at 0.3.0
-Date: Fri, 28 Aug 2015 05:45:10 +0000
-Message-ID: <9483.c135641334@nixpkgs.nixlore.dev>
-In-Reply-To: <9483@nixpkgs.nixlore.dev>
-References: <9483@nixpkgs.nixlore.dev>
+Subject: Re: Tribler fails to start
+Date: Fri, 28 Aug 2015 06:06:47 +0000
+Message-ID: <9457.c135643442@nixpkgs.nixlore.dev>
+In-Reply-To: <9457@nixpkgs.nixlore.dev>
+References: <9457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9483#issuecomment-135641334
-X-GitHub-Login: lebastr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9457#issuecomment-135643442
+X-GitHub-Login: cheecheeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's work on my machine (x86-64 architecture) and builded from masters point: f423ba38630
+@gavinrogers installing tribler off of commit 225ae4c5f8a11183fffbc0f78c988f0a2cf3d16f works without crashing. Can you confirm? If it does then it should be as easy a `git bisect` with something like `timeout` to figure out which commit started breaking it.
