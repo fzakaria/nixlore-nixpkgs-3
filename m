@@ -1,15 +1,17 @@
-From: "fazo96" <fazo96@users.noreply.github.com>
+From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ne: init at 3.0.1
-Date: Fri, 28 Aug 2015 14:26:00 +0000
-Message-ID: <9465.c135787789@nixpkgs.nixlore.dev>
-In-Reply-To: <9465@nixpkgs.nixlore.dev>
-References: <9465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add myself as maintainer.
+Date: Fri, 28 Aug 2015 14:27:56 +0000
+Message-ID: <9495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9465#issuecomment-135787789
-X-GitHub-Login: fazo96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9495
+X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I squashed commits and named them following conventions in the nixpkgs manual :)
+Related to https://github.com/NixOS/cabal2nix/pull/196
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9495
+base-commit: 01a874b3cfd268261f660474377826dfb53a126c
