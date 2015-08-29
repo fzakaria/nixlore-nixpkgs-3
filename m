@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mutableUsers = false; can lock you out of root
-Date: Fri, 28 Aug 2015 14:52:16 +0000
-Message-ID: <7308.c135796271@nixpkgs.nixlore.dev>
-In-Reply-To: <7308@nixpkgs.nixlore.dev>
-References: <7308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added K Framework
+Date: Sat, 29 Aug 2015 11:01:37 +0000
+Message-ID: <7419.c135972366@nixpkgs.nixlore.dev>
+In-Reply-To: <7419@nixpkgs.nixlore.dev>
+References: <7419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7308#issuecomment-135796271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7419#issuecomment-135972366
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we should find a solution for this release otherwise it will wait another 6 months and the current behaviour is unclear as I've seen many people being locked out
+Fails to build: http://hydra.nixos.org/build/25067189/nixlog/1/raw
