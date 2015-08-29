@@ -1,15 +1,28 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvswitch service: fix ipsec startup order
-Date: Sat, 29 Aug 2015 17:19:56 +0000
-Message-ID: <9528.merged.1440868796@nixpkgs.nixlore.dev>
-In-Reply-To: <9528@nixpkgs.nixlore.dev>
-References: <9528@nixpkgs.nixlore.dev>
+Subject: NetworkManager: Error: Failed to add '<ssid>' connection: Insufficient privileges.
+Date: Sat, 29 Aug 2015 17:24:32 +0000
+Message-ID: <9532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9528
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9532
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be1d6923a87dd075db4ae8c363ca16e4dfd5367c.
+Doing
+```
+$ nmcli con add con-name <ssid> ifname wlp1s0 type wifi ssid <ssid>
+```
+or using the nm-applet, I get the "Insufficient privileges" error.
+
+I'm a member of the networkmanager (gid = 57) group and I'm running network manager with:
+``` nix
+networking.networkmanager.enable = true;
+```
+Nothing in the log.  Used to work fine with GNOME3.
+
+Cc @lethalman @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9532
