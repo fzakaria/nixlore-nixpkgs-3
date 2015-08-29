@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xrdb has runtime dependency on cpp
+Subject: Re: [PATCH 0/1] xrdb: Use mcpp as the preprocessor (fixes #9480)
 Date: Sat, 29 Aug 2015 06:30:42 +0000
-Message-ID: <9480.closed.1440829842@nixpkgs.nixlore.dev>
-In-Reply-To: <9480@nixpkgs.nixlore.dev>
-References: <9480@nixpkgs.nixlore.dev>
+Message-ID: <9501.closed.1440829842@nixpkgs.nixlore.dev>
+In-Reply-To: <9501@nixpkgs.nixlore.dev>
+References: <9501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9501
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
