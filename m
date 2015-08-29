@@ -1,52 +1,58 @@
 From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/17] prometheus-nginx-exporter: fold into go-packages.nix
-Date: Sat, 29 Aug 2015 21:52:07 +0000
-Message-ID: <9539.patch.612248829736@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/17] prometheus-node-exporter: fold into go-packages.nix
+Date: Sat, 29 Aug 2015 21:52:08 +0000
+Message-ID: <9539.patch.4c95e4959315@nixpkgs.nixlore.dev>
 In-Reply-To: <9539@nixpkgs.nixlore.dev>
 References: <9539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9539/commits/6122488297369518cb2bf1b876f9fdf072a27924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9539/commits/4c95e495931520e8104eba5d2fa065ff8b030933
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../prometheus/nginx_exporter/default.nix     | 29 -------------------
+ .../prometheus/node_exporter/default.nix      | 35 -------------------
  pkgs/top-level/all-packages.nix               |  3 +-
- pkgs/top-level/go-packages.nix                | 16 ++++++++++
- 3 files changed, 17 insertions(+), 31 deletions(-)
- delete mode 100644 pkgs/servers/monitoring/prometheus/nginx_exporter/default.nix
+ pkgs/top-level/go-packages.nix                | 24 +++++++++++++
+ 3 files changed, 25 insertions(+), 37 deletions(-)
+ delete mode 100644 pkgs/servers/monitoring/prometheus/node_exporter/default.nix
 
-diff --git a/pkgs/servers/monitoring/prometheus/nginx_exporter/default.nix b/pkgs/servers/monitoring/prometheus/nginx_exporter/default.nix
+diff --git a/pkgs/servers/monitoring/prometheus/node_exporter/default.nix b/pkgs/servers/monitoring/prometheus/node_exporter/default.nix
 deleted file mode 100644
-index b716bdd17227..000000000000
---- a/pkgs/servers/monitoring/prometheus/nginx_exporter/default.nix
+index 2aff12a42a4b..000000000000
+--- a/pkgs/servers/monitoring/prometheus/node_exporter/default.nix
 +++ /dev/null
-@@ -1,29 +0,0 @@
+@@ -1,35 +0,0 @@
 -{ lib, goPackages, fetchFromGitHub }:
 -
--let self = goPackages.buildGoPackage rec {
--  name = "prometheus-nginx-exporter-${version}";
--  version = "git-2015-06-01";
--  goPackagePath = "github.com/discordianfish/nginx_exporter";
+-with goPackages;
+-
+-let self = buildGoPackage rec {
+-  name = "prometheus-node-exporter-${rev}";
+-  rev = "0.10.0";
+-  goPackagePath = "github.com/prometheus/node_exporter";
 -
 -  src = fetchFromGitHub {
--    owner = "discordianfish";
--    repo = "nginx_exporter";
--    rev = "2cf16441591f6b6e58a8c0439dcaf344057aea2b";
--    sha256 = "0p9j0bbr2lr734980x2p8d67lcify21glwc5k3i3j4ri4vadpxvc";
+-    owner = "prometheus";
+-    repo = "node_exporter";
+-    inherit rev;
+-    sha256 = "0dmczav52v9vi0kxl8gd2s7x7c94g0vzazhyvlq1h3729is2nf0p";
 -  };
 -
 -  buildInputs = [
--    goPackages.prometheus.client_golang
--    goPackages.prometheus.log
+-    go-runit
+-    ntp
+-    prometheus.client_golang
+-    prometheus.client_model
+-    prometheus.log
+-    protobuf
 -  ];
 -
 -  meta = with lib; {
--    description = "Metrics relay from nginx stats to Prometheus";
--    homepage = https://github.com/discordianfish/nginx_exporter;
+-    description = "Prometheus exporter for machine metrics";
+-    homepage = https://github.com/prometheus/node_exporter;
 -    license = licenses.asl20;
 -    maintainers = with maintainers; [ benley ];
 -    platforms = platforms.unix;
@@ -55,38 +61,46 @@ index b716bdd17227..000000000000
 -
 -in self.bin
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5a483fa24293..9a623ecb45a2 100644
+index 9a623ecb45a2..11067e8ed35a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9204,9 +9204,8 @@ let
-   prometheus-haproxy-exporter = goPackages.prometheus.haproxy-exporter.bin;
+@@ -9205,9 +9205,8 @@ let
    prometheus-mesos-exporter = goPackages.prometheus.mesos-exporter.bin;
    prometheus-mysqld-exporter = goPackages.prometheus.mysqld-exporter.bin;
-+  prometheus-nginx-exporter = goPackages.prometheus.nginx-exporter.bin;
+   prometheus-nginx-exporter = goPackages.prometheus.nginx-exporter.bin;
++  prometheus-node-exporter = goPackages.prometheus.node-exporter.bin;
  
--  prometheus-nginx-exporter =
--    callPackage ../servers/monitoring/prometheus/nginx_exporter { };
-   prometheus-node-exporter =
-     callPackage ../servers/monitoring/prometheus/node_exporter { };
+-  prometheus-node-exporter =
+-    callPackage ../servers/monitoring/prometheus/node_exporter { };
    prometheus-pushgateway =
+     callPackage ../servers/monitoring/prometheus/pushgateway { };
+   prometheus-statsd-bridge =
 diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
-index 6dfa51921769..508862007320 100644
+index 508862007320..3a70e93db323 100644
 --- a/pkgs/top-level/go-packages.nix
 +++ b/pkgs/top-level/go-packages.nix
-@@ -2105,6 +2105,22 @@ let
+@@ -2121,6 +2121,30 @@ let
      };
    };
  
-+  prometheus.nginx-exporter = buildFromGitHub {
-+    rev = "2cf16441591f6b6e58a8c0439dcaf344057aea2b";
-+    date = "2015-06-01";
-+    owner = "discordianfish";
-+    repo = "nginx_exporter";
-+    sha256 = "0p9j0bbr2lr734980x2p8d67lcify21glwc5k3i3j4ri4vadpxvc";
-+    buildInputs = [ prometheus.client_golang prometheus.log ];
++  prometheus.node-exporter = buildFromGitHub {
++    rev = "0.10.0";
++    owner = "prometheus";
++    repo = "node_exporter";
++    sha256 = "0dmczav52v9vi0kxl8gd2s7x7c94g0vzazhyvlq1h3729is2nf0p";
++
++    buildInputs = [
++      go-runit
++      ntp
++      prometheus.client_golang
++      prometheus.client_model
++      prometheus.log
++      protobuf
++    ];
++
 +    meta = with stdenv.lib; {
-+      description = "Metrics relay from nginx stats to Prometheus";
-+      homepage = https://github.com/discordianfish/nginx_exporter;
++      description = "Prometheus exporter for machine metrics";
++      homepage = https://github.com/prometheus/node_exporter;
 +      license = licenses.asl20;
 +      maintainers = with maintainers; [ benley ];
 +      platforms = platforms.unix;
