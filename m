@@ -1,51 +1,23 @@
-From: "Andrew Kelley" <superjoe30@gmail.com>
+From: "dfoxfranke" <dfoxfranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg: 2.7.1 -> 2.7.2
-Date: Sat, 29 Aug 2015 05:09:15 +0000
-Message-ID: <9513.patch.9dd6f4f6cea7@nixpkgs.nixlore.dev>
-In-Reply-To: <9513@nixpkgs.nixlore.dev>
-References: <9513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glob2: fix build failure
+Date: Sat, 29 Aug 2015 05:15:06 +0000
+Message-ID: <9514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9513/commits/9dd6f4f6cea709b4c57cc4d00616b8122a6f4ae1
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9514
+X-GitHub-Login: dfoxfranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg-full/default.nix | 4 ++--
- pkgs/development/libraries/ffmpeg/2.7.nix          | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+The same issue was reported here to Debian:
+https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=746854
 
-diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
-index 263943411e83..dd8a3aef8d46 100644
---- a/pkgs/development/libraries/ffmpeg-full/default.nix
-+++ b/pkgs/development/libraries/ffmpeg-full/default.nix
-@@ -231,11 +231,11 @@ assert x11grabExtlib -> libX11 != null && libXv != null;
- 
- stdenv.mkDerivation rec {
-   name = "ffmpeg-${version}";
--  version = "2.7.1";
-+  version = "2.7.2";
- 
-   src = fetchurl {
-     url = "https://www.ffmpeg.org/releases/${name}.tar.bz2";
--    sha256 = "087pyx1wxvniq3wgj6z80wrb7ampwwsmwndmr7lymzhm4iyvj1vy";
-+    sha256 = "1wlygd0jp34dk4qagi4h9psn4yk8zgyj7zy9lrpm5332mm87bsvw";
-   };
- 
-   patchPhase = ''patchShebangs .'';
-diff --git a/pkgs/development/libraries/ffmpeg/2.7.nix b/pkgs/development/libraries/ffmpeg/2.7.nix
-index 3e4708fdf466..105239c48c9c 100644
---- a/pkgs/development/libraries/ffmpeg/2.7.nix
-+++ b/pkgs/development/libraries/ffmpeg/2.7.nix
-@@ -1,7 +1,7 @@
- { callPackage, ... } @ args:
- 
- callPackage ./generic.nix (args // rec {
--  version = "${branch}.1";
-+  version = "${branch}.2";
-   branch = "2.7";
--  sha256 = "087pyx1wxvniq3wgj6z80wrb7ampwwsmwndmr7lymzhm4iyvj1vy";
-+  sha256 = "1wlygd0jp34dk4qagi4h9psn4yk8zgyj7zy9lrpm5332mm87bsvw";
- })
+Apparently this failure only cropped up with g++-4.9, but looking at
+the code I have no idea how it ever worked without this patch.
+
+cc @7c6f434c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9514
+base-commit: d2dce19793069b6104ff7df29af92316e7fe3b50
