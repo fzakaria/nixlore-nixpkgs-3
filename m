@@ -1,67 +1,48 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python bokeh: init at 0.10.0
-Date: Sat, 29 Aug 2015 11:24:42 +0000
-Message-ID: <9520.patch.ccb3eb13d948@nixpkgs.nixlore.dev>
-In-Reply-To: <9520@nixpkgs.nixlore.dev>
-References: <9520@nixpkgs.nixlore.dev>
+Subject: Postfix upgrade fails on 15.09
+Date: Sat, 29 Aug 2015 11:59:52 +0000
+Message-ID: <9521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9520/commits/ccb3eb13d948963f0d24e8c84883fc83f60fc353
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9521
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 38 ++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+Using a simple config in 14.12:
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f9c9a6698f1d..e4ff24af3d5b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1583,6 +1583,44 @@ let
-      };
+```
+    postfix = {
+      enable = true;
+      hostname = "mail.domenkozar.com";
+      domain = "domenkozar.com";
+      destination = [ "mail.domenkozar.com" "localhost" ];
+      rootAlias = "domen@dev.si";
+      extraConfig = ''
+      '';
     };
- 
-+  bokeh = buildPythonPackage rec {
-+    name = "bokeh-${version}";
-+    version = "0.10.0";
-+
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/b/bokeh/${name}.tar.gz";
-+      sha256 = "2d8bd8c98e2f62b2a28328d3cc95bfbe257742fa7efc9c382b4c8ae4a141df14";
-+    };
-+
-+    disabled = isPyPy;
-+
-+    propagatedBuildInputs = with self; [
-+      flask
-+      jinja2
-+      markupsafe
-+      werkzeug
-+      itsdangerous
-+      dateutil
-+      requests
-+      six
-+      pygments
-+      pystache
-+      markdown
-+      pyyaml
-+      pyzmq
-+      tornado
-+      colorama
-+      ]
-+      ++ optionals ( isPy26 ) [ argparse ]
-+      ++ optionals ( !isPy3k && !isPyPy ) [ websocket_client ]
-+      ++ optionals ( !isPyPy ) [ numpy pandas greenlet ];
-+
-+    meta = {
-+      description = "Statistical and novel interactive HTML plots for Python";
-+      homepage = "http://github.com/bokeh/bokeh";
-+      license = licenses.bsd3;
-+    };
-+  };
- 
-   boto = buildPythonPackage rec {
-     name = "boto-${version}";
+```
+
+When I upgrade to 15.09:
+
+```
+● postfix.service - Postfix mail server
+   Loaded: loaded (/nix/store/hv7lfs2yxl7cfyp5bzz8h8110p1clryy-unit-postfix.service/postfix.service)
+   Active: failed (Result: exit-code) since Sat 2015-08-29 13:49:50 CEST; 16ms ago
+  Process: 14877 ExecStart=/nix/store/lqyagzswhxqvcw7mqz47sixfpdb5n8xa-postfix-pre-start/bin/postfix-pre-start (code=exited, status=1/FAILURE)
+ Main PID: 14877 (code=exited, status=1/FAILURE)
+
+Aug 29 13:49:48 guava postfix/postfix-script[15178]: warning: not set-gid or not owner+group+world executable: /nix/store/cc4pm722gzhrpdlw7maw2ak12ygydx46-postfix-2.11.5/sbin/postqueue
+Aug 29 13:49:48 guava postfix/postfix-script[15179]: warning: not set-gid or not owner+group+world executable: /nix/store/cc4pm722gzhrpdlw7maw2ak12ygydx46-postfix-2.11.5/sbin/postdrop
+Aug 29 13:49:48 guava postfix/postfix-script[15185]: starting the Postfix mail system
+Aug 29 13:49:48 guava postfix/master[15187]: fatal: open lock file /var/lib/postfix/master.lock: cannot open file: Permission denied
+Aug 29 13:49:49 guava postfix/master[15186]: fatal: daemon initialization failure
+Aug 29 13:49:50 guava postfix/postfix-script[15290]: fatal: mail system startup failed
+Aug 29 13:49:50 guava systemd[1]: postfix.service: main process exited, code=exited, status=1/FAILURE
+Aug 29 13:49:50 guava systemd[1]: Failed to start Postfix mail server.
+Aug 29 13:49:50 guava systemd[1]: Unit postfix.service entered failed state.
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9521
