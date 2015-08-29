@@ -1,15 +1,15 @@
 From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: add blkid from utillinux to path
-Date: Sat, 29 Aug 2015 16:32:52 +0000
-Message-ID: <9530.merged.1440865972@nixpkgs.nixlore.dev>
-In-Reply-To: <9530@nixpkgs.nixlore.dev>
-References: <9530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtpass: 0.8.4 -> 1.0.1
+Date: Sat, 29 Aug 2015 16:33:29 +0000
+Message-ID: <9529.merged.1440866009@nixpkgs.nixlore.dev>
+In-Reply-To: <9529@nixpkgs.nixlore.dev>
+References: <9529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9529
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95e2403f867555d4278db1c0fc18c493e5e880d4.
+Merged into master as 03b564620bd21e3a653e8d25bd656d8101b8b8be.
