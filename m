@@ -1,17 +1,30 @@
-From: "massimo-zaniboni" <massimo-zaniboni@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "nix-shell" requires "bash" runtime dependency
-Date: Sat, 29 Aug 2015 14:30:49 +0000
-Message-ID: <9393.c135991759@nixpkgs.nixlore.dev>
-In-Reply-To: <9393@nixpkgs.nixlore.dev>
-References: <9393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spyder: 2.2.5 -> 2.3.6
+Date: Sat, 29 Aug 2015 15:10:02 +0000
+Message-ID: <9174.c135997272@nixpkgs.nixlore.dev>
+In-Reply-To: <9174@nixpkgs.nixlore.dev>
+References: <9174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9393#issuecomment-135991759
-X-GitHub-Login: massimo-zaniboni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9174#issuecomment-135997272
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh nix-shell needs bash package for working correctly, so nix-shell can depend explicitly from bash package, or Nix can install bash package by default during initial installation, or the manual in the nix-shell section, should specify that installing bash package is mandatory.
+I thought this would work:
 
-I'm saying this, because I spent a lot of time trying nix-shell examples. There were no error messages, but only some strange behavior that puzzled me. It started working correctly only when I installed bash package.
+```
+  spyder = callPackage ../applications/science/spyder {
+    rope = if isPy3k then null else rope;
+  };
+```
+
+but it didn't:
+
+```
+$ time nox-review wip --against HEAD~1
+error: while querying the derivation named ‘spyder-2.3.6’:
+while evaluating the attribute ‘propagatedNativeBuildInputs’ of the derivation ‘spyder-2.3.6’ at /home/bfo/proj/code/forks/nixpkgs/pkgs/development/python-modules/generic/default.nix:65:3:
+undefined variable ‘rope’ at /home/bfo/proj/code/forks/nixpkgs/pkgs/top-level/python-packages.nix:13276:37
+```
