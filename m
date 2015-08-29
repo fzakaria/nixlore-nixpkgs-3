@@ -1,50 +1,47 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python-packages objgraph: init at 2.0.1
-Date: Sat, 29 Aug 2015 11:04:53 +0000
-Message-ID: <9519.patch.88d444b36f6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python-packages dill: init at 0.2.4
+Date: Sat, 29 Aug 2015 11:04:54 +0000
+Message-ID: <9519.patch.582c9a81dc8a@nixpkgs.nixlore.dev>
 In-Reply-To: <9519@nixpkgs.nixlore.dev>
 References: <9519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9519/commits/88d444b36f6ee2a3e6dd6b8f5d865d4b46c67264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9519/commits/582c9a81dc8a54b07fc365f5affa98dfd5b0e0b6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 42db423a451a..b56628456e3c 100644
+index b56628456e3c..34be9dc338a0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8850,6 +8850,27 @@ let
-       maintainers = with maintainers; [ phreedom thoughtpolice ];
+@@ -2946,6 +2946,24 @@ let
+       license = licenses.mit;
      };
-   });
+   };
 +  
-+  objgraph = buildPythonPackage rec {
-+    name = "objgraph-${version}";
-+    version = "2.0.1";
++  dill = buildPythonPackage rec {
++    name = "dill-${version}";
++    version = "0.2.4";
 +    
 +    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/o/objgraph/${name}.tar.gz";
-+      sha256 = "841de52715774ec1d0e97d9b4462d6e3e10406155f9b61f54ba7db984c45442a";
++      url = "https://pypi.python.org/packages/source/d/dill/${name}.tgz";
++      sha256 = "deca57da33ad2121ab1b9c4493bf8eb2b3a72b6426d4b9a3a853a073c68b97ca";
 +    };
 +    
-+    # Tests fail with PyPy.
-+    disabled = isPyPy;
-+    
-+    propagatedBuildInputs = with self; [pkgs.graphviz];
++    propagatedBuildInputs = with self; [objgraph];
 +    
 +    meta = {
-+      description = "Draws Python object reference graphs with graphviz";
-+      homepage = http://mg.pov.lt/objgraph/;
-+      license = licenses.mit;
++      description = "Serialize all of python (almost)";
++      homepage = http://www.cacr.caltech.edu/~mmckerns/dill.htm;
++      license = licenses.bsd3;
 +    };
 +  };
  
-   odo = buildPythonPackage rec {
-     name = "odo-${version}";
+   discogs_client = buildPythonPackage rec {
+     name = "discogs-client-2.0.2";
