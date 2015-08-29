@@ -1,15 +1,16 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "yochai" <yochai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cvs-fast-export: don't link against librt
-Date: Sat, 29 Aug 2015 16:35:48 +0000
-Message-ID: <9526.c136007788@nixpkgs.nixlore.dev>
-In-Reply-To: <9526@nixpkgs.nixlore.dev>
-References: <9526@nixpkgs.nixlore.dev>
+Subject: Re: Kde5 fails on 15.09
+Date: Sat, 29 Aug 2015 16:38:16 +0000
+Message-ID: <9522.c136007928@nixpkgs.nixlore.dev>
+In-Reply-To: <9522@nixpkgs.nixlore.dev>
+References: <9522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9526#issuecomment-136007788
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9522#issuecomment-136007928
+X-GitHub-Login: yochai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is `librt` not required for Linux? Normally, packages link that library so that they have an rpath that allows them to load it dynamically at run-time (or rather, `libpthread` does that, I believe). So, when the library is removed, the package will still compile fine, but it will fail at runtime when calling functions like `pthread_cancel` or something like that.
+I copied the file from tty then killed the display-manager. X never crashed completely from the bug.
+I think I found the source, I removed 'qt5full' from the installed packages, can you see if adding the package causes the problem ?
