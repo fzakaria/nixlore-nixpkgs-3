@@ -1,15 +1,17 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "dfoxfranke" <dfoxfranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Go 1.5 has a runtime dependency on go 1.4.2
-Date: Sat, 29 Aug 2015 01:09:26 +0000
-Message-ID: <9488.closed.1440810566@nixpkgs.nixlore.dev>
-In-Reply-To: <9488@nixpkgs.nixlore.dev>
-References: <9488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Darwin fixes for reposurgeon and cvs-fast-export
+Date: Sat, 29 Aug 2015 01:31:34 +0000
+Message-ID: <9505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9488
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9505
+X-GitHub-Login: dfoxfranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This fixes the `cvs-fast-export` error seen in http://hydra.nixos.org/build/25203299/nixlog/1, and tells Hydra not to build `reposurgeon` on Darwin due to a bug in one of its dependencies (see 5a6ebe6 commit message for details).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9505
+base-commit: ab6af31ecb72dcdd4f5b41a13c030b1d40889d91
