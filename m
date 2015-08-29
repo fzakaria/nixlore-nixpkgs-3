@@ -1,31 +1,26 @@
-From: "Daniel Fox Franke" <dfoxfranke@gmail.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.tar: disable tests
-Date: Sat, 29 Aug 2015 02:44:32 +0000
-Message-ID: <9508.patch.17667cd6ac26@nixpkgs.nixlore.dev>
-In-Reply-To: <9508@nixpkgs.nixlore.dev>
-References: <9508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-prefetch-scripts: fix shebang lines for portability
+Date: Sat, 29 Aug 2015 02:50:40 +0000
+Message-ID: <9509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9508/commits/17667cd6ac261c936b1d185b3f8292c30d551143
-X-GitHub-Login: dfoxfranke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9509
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They fail on i686-linux: http://hydra.nixos.org/build/25088435/nixlog/2
----
- pkgs/development/haskell-modules/configuration-common.nix | 1 +
- 1 file changed, 1 insertion(+)
+In theory this is entirely moot, because these should be used after
+the shebang line is rewritten, but this makes them much more likely to
+work if they do get run as-is on non-NixOS systems, particularly those
+that do not use bash for their /bin/sh (including Ubuntu and Debian).
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 5e135a999733..11a806289ed6 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -465,6 +465,7 @@ self: super: {
-   static-resources = dontCheck super.static-resources;
-   strive = dontCheck super.strive;                      # fails its own hlint test with tons of warnings
-   svndump = dontCheck super.svndump;
-+  tar = dontCheck super.tar; #http://hydra.nixos.org/build/25088435/nixlog/2 (fails only on 32-bit)
-   thumbnail-plus = dontCheck super.thumbnail-plus;
-   tickle = dontCheck super.tickle;
-   tpdb = dontCheck super.tpdb;
+Moving the -e to a separate line makes it stick even if somebody
+invokes them as "bash nix-prefetch-something" for whatever reason.
+
+This makes me wonder: is there a canonically correct shebang line
+to use for shell scripts in nixpkgs?  If not, should there be one?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9509
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
