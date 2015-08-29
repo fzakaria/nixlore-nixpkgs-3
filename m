@@ -1,117 +1,162 @@
 From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] prometheus-*: trivial cleanup
-Date: Sat, 29 Aug 2015 21:51:58 +0000
-Message-ID: <9539.patch.ff03cf23c667@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] prometheus: fold definition into go-packages.nix
+Date: Sat, 29 Aug 2015 21:51:59 +0000
+Message-ID: <9539.patch.d74e65bd6f85@nixpkgs.nixlore.dev>
 In-Reply-To: <9539@nixpkgs.nixlore.dev>
 References: <9539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9539/commits/ff03cf23c667d0656380613bb8e56486bff13f18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9539/commits/d74e65bd6f85878758b0ff1bf7f7a2e2a2b6550e
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/prometheus/alertmanager/default.nix   | 4 ++--
- .../monitoring/prometheus/collectd_exporter/default.nix       | 2 +-
- pkgs/servers/monitoring/prometheus/default.nix                | 2 +-
- .../monitoring/prometheus/haproxy_exporter/default.nix        | 2 +-
- pkgs/servers/monitoring/prometheus/mesos_exporter/default.nix | 2 +-
- pkgs/servers/monitoring/prometheus/node_exporter/default.nix  | 2 +-
- pkgs/servers/monitoring/prometheus/pushgateway/default.nix    | 2 +-
- pkgs/servers/monitoring/prometheus/statsd_bridge/default.nix  | 2 +-
- 8 files changed, 9 insertions(+), 9 deletions(-)
+ .../servers/monitoring/prometheus/default.nix | 57 -------------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ pkgs/top-level/go-packages.nix                | 54 ++++++++++++++++++
+ 3 files changed, 55 insertions(+), 58 deletions(-)
+ delete mode 100644 pkgs/servers/monitoring/prometheus/default.nix
 
-diff --git a/pkgs/servers/monitoring/prometheus/alertmanager/default.nix b/pkgs/servers/monitoring/prometheus/alertmanager/default.nix
-index 91b4bb9e9f95..36867f17da34 100644
---- a/pkgs/servers/monitoring/prometheus/alertmanager/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/alertmanager/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, goPackages, fetchFromGitHub }:
-+{ lib, goPackages, fetchFromGitHub }:
- 
- let self = goPackages.buildGoPackage rec {
-   name = "prometheus-alertmanager-${rev}";
-@@ -31,7 +31,7 @@ let self = goPackages.buildGoPackage rec {
- 
-   meta = with lib; {
-     description = "Alert dispatcher for the Prometheus monitoring system";
--    homepage = "https://github.com/prometheus/alertmanager";
-+    homepage = https://github.com/prometheus/alertmanager;
-     license = licenses.asl20;
-     maintainers = with maintainers; [ benley ];
-     platforms = platforms.unix;
-diff --git a/pkgs/servers/monitoring/prometheus/collectd_exporter/default.nix b/pkgs/servers/monitoring/prometheus/collectd_exporter/default.nix
-index dff02d3cc921..d652347fdab0 100644
---- a/pkgs/servers/monitoring/prometheus/collectd_exporter/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/collectd_exporter/default.nix
-@@ -16,7 +16,7 @@ let self = goPackages.buildGoPackage rec {
- 
-   meta = with lib; {
-     description = "Relay server for exporting metrics from collectd to Prometheus";
--    homepage = "https://github.com/prometheus/alertmanager";
-+    homepage = https://github.com/prometheus/alertmanager;
-     license = licenses.asl20;
-     maintainers = with maintainers; [ benley ];
-     platforms = platforms.unix;
 diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-index bdf87e279ba3..86399363fe24 100644
+deleted file mode 100644
+index 86399363fe24..000000000000
 --- a/pkgs/servers/monitoring/prometheus/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, goPackages, fetchFromGitHub, vim }:
-+{ lib, goPackages, fetchFromGitHub }:
++++ /dev/null
+@@ -1,57 +0,0 @@
+-{ lib, goPackages, fetchFromGitHub }:
+-
+-let self = goPackages.buildGoPackage rec {
+-  name = "prometheus-${version}";
+-  version = "0.15.1";
+-  goPackagePath = "github.com/prometheus/prometheus";
+-  rev = "64349aade284846cb194be184b1b180fca629a7c";
+-
+-  src = fetchFromGitHub {
+-    inherit rev;
+-    owner = "prometheus";
+-    repo = "prometheus";
+-    sha256 = "0gljpwnlip1fnmhbc96hji2rc56xncy97qccm7v1z5j1nhc5fam2";
+-  };
+-
+-  buildInputs = with goPackages; [
+-    consul
+-    dns
+-    fsnotify.v1
+-    go-zookeeper
+-    goleveldb
+-    httprouter
+-    logrus
+-    net
+-    prometheus.client_golang
+-    prometheus.log
+-    yaml-v2
+-  ];
+-
+-  preInstall = ''
+-    mkdir -p "$bin/share/doc/prometheus" "$bin/etc/prometheus"
+-    cp -a $src/documentation/* $bin/share/doc/prometheus
+-    cp -a $src/console_libraries $src/consoles $bin/etc/prometheus
+-  '';
+-
+-  # Metadata that gets embedded into the binary
+-  buildFlagsArray = let t = "${goPackagePath}/version"; in
+-  ''
+-    -ldflags=
+-        -X ${t}.Version=${version}
+-        -X ${t}.Revision=${builtins.substring 0 6 rev}
+-        -X ${t}.Branch=master
+-        -X ${t}.BuildUser=nix@nixpkgs
+-        -X ${t}.BuildDate=20150101-00:00:00
+-        -X ${t}.GoVersion=${lib.getVersion goPackages.go}
+-  '';
+-
+-  meta = with lib; {
+-    description = "Service monitoring system and time series database";
+-    homepage = http://prometheus.io;
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ benley ];
+-    platforms = platforms.unix;
+-  };
+-};
+-
+-in self.bin
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b101735627bd..a94a5b780d0c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9197,7 +9197,7 @@ let
+   postgresql_jdbc = callPackage ../servers/sql/postgresql/jdbc { };
  
- let self = goPackages.buildGoPackage rec {
-   name = "prometheus-${version}";
-diff --git a/pkgs/servers/monitoring/prometheus/haproxy_exporter/default.nix b/pkgs/servers/monitoring/prometheus/haproxy_exporter/default.nix
-index 9ff421aa212f..8ea0677d163f 100644
---- a/pkgs/servers/monitoring/prometheus/haproxy_exporter/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/haproxy_exporter/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, goPackages, fetchFromGitHub, }:
-+{ lib, goPackages, fetchFromGitHub }:
+   prom2json = callPackage ../servers/monitoring/prometheus/prom2json { };
+-  prometheus = callPackage ../servers/monitoring/prometheus { };
++  prometheus = goPackages.prometheus.prometheus.bin;
+   prometheus-alertmanager =
+     callPackage ../servers/monitoring/prometheus/alertmanager { };
+   prometheus-cli =
+diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
+index 8677855802dc..0d55c765cfb4 100644
+--- a/pkgs/top-level/go-packages.nix
++++ b/pkgs/top-level/go-packages.nix
+@@ -1998,6 +1998,60 @@ let
+     sha256 = "0pj3gzw9b58l72w0rkpn03ayssglmqfmyxghhfad6mh0b49dvj3r";
+   };
  
- let self = goPackages.buildGoPackage rec {
-   name = "prometheus-haproxy-exporter-0.4.0";
-diff --git a/pkgs/servers/monitoring/prometheus/mesos_exporter/default.nix b/pkgs/servers/monitoring/prometheus/mesos_exporter/default.nix
-index 1fd9224e17ff..d9b78bcc0b9f 100644
---- a/pkgs/servers/monitoring/prometheus/mesos_exporter/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/mesos_exporter/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, goPackages, fetchFromGitHub }:
-+{ lib, goPackages, fetchFromGitHub }:
- 
- let self = goPackages.buildGoPackage rec {
-   name = "prometheus-mesos-exporter-${rev}";
-diff --git a/pkgs/servers/monitoring/prometheus/node_exporter/default.nix b/pkgs/servers/monitoring/prometheus/node_exporter/default.nix
-index 8635228a612c..2aff12a42a4b 100644
---- a/pkgs/servers/monitoring/prometheus/node_exporter/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/node_exporter/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, goPackages, fetchFromGitHub }:
-+{ lib, goPackages, fetchFromGitHub }:
- 
- with goPackages;
- 
-diff --git a/pkgs/servers/monitoring/prometheus/pushgateway/default.nix b/pkgs/servers/monitoring/prometheus/pushgateway/default.nix
-index 5d21b53ab722..ee6d071a84ca 100644
---- a/pkgs/servers/monitoring/prometheus/pushgateway/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/pushgateway/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, goPackages, fetchFromGitHub }:
-+{ lib, goPackages, fetchFromGitHub }:
- 
- with goPackages;
- 
-diff --git a/pkgs/servers/monitoring/prometheus/statsd_bridge/default.nix b/pkgs/servers/monitoring/prometheus/statsd_bridge/default.nix
-index 52672edcdb61..f4dea0b7580c 100644
---- a/pkgs/servers/monitoring/prometheus/statsd_bridge/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/statsd_bridge/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, goPackages, fetchFromGitHub }:
-+{ lib, goPackages, fetchFromGitHub }:
- 
- let self = goPackages.buildGoPackage rec {
-   name = "prometheus-statsd-bridge-${version}";
++  prometheus.prometheus = buildGoPackage rec {
++    name = "prometheus-${version}";
++    version = "0.15.1";
++    goPackagePath = "github.com/prometheus/prometheus";
++    rev = "64349aade284846cb194be184b1b180fca629a7c";
++
++    src = fetchFromGitHub {
++      inherit rev;
++      owner = "prometheus";
++      repo = "prometheus";
++      sha256 = "0gljpwnlip1fnmhbc96hji2rc56xncy97qccm7v1z5j1nhc5fam2";
++    };
++
++    buildInputs = [
++      consul
++      dns
++      fsnotify.v1
++      go-zookeeper
++      goleveldb
++      httprouter
++      logrus
++      net
++      prometheus.client_golang
++      prometheus.log
++      yaml-v2
++    ];
++
++    preInstall = ''
++      mkdir -p "$bin/share/doc/prometheus" "$bin/etc/prometheus"
++      cp -a $src/documentation/* $bin/share/doc/prometheus
++      cp -a $src/console_libraries $src/consoles $bin/etc/prometheus
++    '';
++
++    # Metadata that gets embedded into the binary
++    buildFlagsArray = let t = "${goPackagePath}/version"; in
++    ''
++      -ldflags=
++          -X ${t}.Version=${version}
++          -X ${t}.Revision=${builtins.substring 0 6 rev}
++          -X ${t}.Branch=master
++          -X ${t}.BuildUser=nix@nixpkgs
++          -X ${t}.BuildDate=20150101-00:00:00
++          -X ${t}.GoVersion=${stdenv.lib.getVersion go}
++    '';
++
++    meta = with stdenv.lib; {
++      description = "Service monitoring system and time series database";
++      homepage = http://prometheus.io;
++      license = licenses.asl20;
++      maintainers = with maintainers; [ benley ];
++      platforms = platforms.unix;
++    };
++  };
++
+   pty = buildFromGitHub {
+     rev    = "67e2db24c831afa6c64fc17b4a143390674365ef";
+     owner  = "kr";
