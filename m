@@ -1,17 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5: embed path to mesa (libGL) in Qt mkspecs file
-Date: Sat, 29 Aug 2015 19:30:15 +0000
-Message-ID: <9524.c136028016@nixpkgs.nixlore.dev>
-In-Reply-To: <9524@nixpkgs.nixlore.dev>
-References: <9524@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for release-15.09
+Date: Sat, 29 Aug 2015 19:36:53 +0000
+Message-ID: <9471.c136030078@nixpkgs.nixlore.dev>
+In-Reply-To: <9471@nixpkgs.nixlore.dev>
+References: <9471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9524#issuecomment-136028016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9471#issuecomment-136030078
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we apply this, will it still use libGL from `/run/opengl-driver/lib` during runtime?
-
-BTW, I believe we need to make `substituteInPlace` fail when no substitution happens.
+@globin: that's a regular building derivation &ndash; those should never have network access. Any sources have to get downloaded in advance by fixed-output derivations (`fetch*` typically).
