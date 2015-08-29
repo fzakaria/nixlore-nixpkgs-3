@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "dfoxfranke" <dfoxfranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kde5 fails on 15.09
-Date: Sat, 29 Aug 2015 17:02:47 +0000
-Message-ID: <9522.c136009670@nixpkgs.nixlore.dev>
-In-Reply-To: <9522@nixpkgs.nixlore.dev>
-References: <9522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cvs-fast-export: don't link against librt
+Date: Sat, 29 Aug 2015 17:05:14 +0000
+Message-ID: <9526.c136009777@nixpkgs.nixlore.dev>
+In-Reply-To: <9526@nixpkgs.nixlore.dev>
+References: <9526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9522#issuecomment-136009670
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9526#issuecomment-136009777
+X-GitHub-Login: dfoxfranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-buildnEnv has an option for this, which is off by default for nixos profile
+@eric-s-raymond I'm not proposing this as an upstream change (such a change would be a little tricker), just a change to the NixOS package. `librt` doesn't exist on Darwin so trying to link against it there causes a build error, and every version of NixOS that this is going into has sufficiently recent `glibc` to not require `-lrt` to get `clock_gettime()`.
