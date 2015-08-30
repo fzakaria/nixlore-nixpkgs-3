@@ -1,38 +1,24 @@
-From: "Kamil Chmielewski" <kamil.chm@gmail.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bleujeans: fix hanging on connect screen
-Date: Sun, 30 Aug 2015 14:15:04 +0000
-Message-ID: <9557.patch.4b522294c87b@nixpkgs.nixlore.dev>
-In-Reply-To: <9557@nixpkgs.nixlore.dev>
-References: <9557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] go: 1.5 darwin
+Date: Sun, 30 Aug 2015 14:21:15 +0000
+Message-ID: <9558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9557/commits/4b522294c87b22b50f1b6597a9761b9085745d99
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9558
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/mozilla-plugins/bluejeans/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes build issues on Darwin.
 
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/bluejeans/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/bluejeans/default.nix
-index c61b0e8a70c9..65f9ef50f778 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/bluejeans/default.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/bluejeans/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, xorg, gtk, glib, gdk_pixbuf, dpkg, libXext, libXfixes
--, libXrender, libuuid, libXrandr, libXcomposite
-+, libXrender, libuuid, libXrandr, libXcomposite, libpulseaudio
- }:
- 
- with stdenv.lib;
-@@ -10,7 +10,7 @@ let
-     [gtk glib stdenv.cc.cc];
- 
-   rpathPlugin = makeLibraryPath
--    [ stdenv.cc.cc gtk glib xorg.libX11 gdk_pixbuf libXext libXfixes libXrender libXrandr libuuid libXcomposite ];
-+    [ stdenv.cc.cc gtk glib xorg.libX11 gdk_pixbuf libXext libXfixes libXrender libXrandr libuuid libXcomposite libpulseaudio ];
- 
- in
- 
+I would prefer to keep CGO enabled but it seems like go 1.5 now depends on dsymutil and the Darwin stdenv provides a [dummy version of it](https://github.com/NixOS/nixpkgs/blob/fa9c81f69468098e0dd0ca79ea4d2ef74ec6bc0c/pkgs/os-specific/darwin/binutils/default.nix#L15.
+
+Related issues:
+- https://github.com/NixOS/nixpkgs/issues/9437
+- https://github.com/golang/go/issues/11887
+- https://github.com/golang/go/issues/11994
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9558
+base-commit: c2c70b5edd59a4364f8a81d1667a3ed7e9f1f49c
