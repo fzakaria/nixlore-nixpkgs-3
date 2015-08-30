@@ -1,40 +1,44 @@
 From: "Marius Bakke" <m.bakke@warwick.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python-fixtures: init at 1.3.1
-Date: Sun, 30 Aug 2015 09:47:24 +0000
-Message-ID: <9549.patch.faee34d86f1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python-linecache2: init at 1.0.0
+Date: Sun, 30 Aug 2015 09:47:25 +0000
+Message-ID: <9549.patch.3ca9c973d557@nixpkgs.nixlore.dev>
 In-Reply-To: <9549@nixpkgs.nixlore.dev>
 References: <9549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9549/commits/faee34d86f1bb18b88b791268823d1d1ad5e56d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9549/commits/3ca9c973d557bae99685dc85ae66acf7f0a501b1
 X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/top-level/python-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b82dc2fcfd4e..cd3d383aa29d 100644
+index cd3d383aa29d..164bc95fade4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3525,6 +3525,17 @@ let
-     propagatedBuildInputs = with self; [ rpkg offtrac urlgrabber fedora_cert ];
-   });
+@@ -4059,6 +4059,21 @@ let
+     };
+   };
  
-+  fixtures = buildPythonPackage rec {
-+    name = "fixtures-1.3.1";
++  linecache2 = buildPythonPackage rec {
++    name = "linecache2-1.0.0";
 +    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/f/fixtures/${name}.tar.gz";
-+      md5 = "72959be66e26b09641a1e3902f631e62";
++      url = "https://pypi.python.org/packages/source/l/linecache2/${name}.tar.gz";
++      md5 = "7b25d0289ec36bff1f9e63c4329ce65c";
 +    };
-+    doCheck = true;
-+    buildInputs = with self; [ pbr ] ++
-+      stdenv.lib.optional doCheck [ testtools ];
++    doCheck = false;
++    buildInputs = with pythonPackages; [ pbr ] ++
++      stdenv.lib.optional doCheck [ unittest2 fixtures ];
++    meta = {
++      description = "Backports of the linecache module";
++      homepage =  https://github.com/testing-cabal/linecache2;
++    };
 +  };
 +
-   fudge = buildPythonPackage rec {
-     name = "fudge-0.9.6";
-     src = pkgs.fetchurl {
+   logilab_astng = buildPythonPackage rec {
+     name = "logilab-astng-0.24.3";
+ 
