@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "dfoxfranke" <dfoxfranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5: embed path to mesa (libGL) in Qt mkspecs file
-Date: Sat, 29 Aug 2015 23:11:15 +0000
-Message-ID: <9524.merged.1440889875@nixpkgs.nixlore.dev>
-In-Reply-To: <9524@nixpkgs.nixlore.dev>
-References: <9524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-generic-builder: stop pre-pending "haskell-" to package names
+Date: Sun, 30 Aug 2015 00:32:11 +0000
+Message-ID: <9538.c136065804@nixpkgs.nixlore.dev>
+In-Reply-To: <9538@nixpkgs.nixlore.dev>
+References: <9538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9524
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9538#issuecomment-136065804
+X-GitHub-Login: dfoxfranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9a8c5a988901a7e9c6f26214916ade70f262a45.
+Won't this create a lot of name conflicts? Several libraries on Hackage are named after some C library they wrap, e.g. http://hackage.haskell.org/package/curl
