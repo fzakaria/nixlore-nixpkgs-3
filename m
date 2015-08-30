@@ -1,31 +1,15 @@
-From: "Aycan iRiCAN" <iricanaycan@gmail.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/62] add wrapProgram to buildInputs
-Date: Sun, 30 Aug 2015 00:52:44 +0000
-Message-ID: <9543.patch.8d8457d9aee9@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/62] Merge pull request #10178 from aycanirican/snort_inline_support
+Date: Sun, 30 Aug 2015 00:52:45 +0000
+Message-ID: <9543.patch.c416e4a12904@nixpkgs.nixlore.dev>
 In-Reply-To: <9543@nixpkgs.nixlore.dev>
 References: <9543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9543/commits/8d8457d9aee9d8e471a0794650f1b82883432071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9543/commits/c416e4a129045b6e37bac0f7e4ca24573f7d75d5
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/ids/snort/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/ids/snort/default.nix b/pkgs/applications/networking/ids/snort/default.nix
-index 4a8007796b1c..04dd87a025ed 100644
---- a/pkgs/applications/networking/ids/snort/default.nix
-+++ b/pkgs/applications/networking/ids/snort/default.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1gmlrh9ygpd5h6nnrr4090wk5n2yq2yrvwi7q6xbm6lxj4rcamyv";
-   };
-   
--  buildInputs = [ libpcap pcre libdnet daq zlib flex bison ];
-+  buildInputs = [ makeWrapper libpcap pcre libdnet daq zlib flex bison ];
- 
-   enableParallelBuilding = true;
- 
+[nixlore: commit c416e4a129045b6e37bac0f7e4ca24573f7d75d5 is a merge and has no patch of its own.]
