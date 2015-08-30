@@ -1,50 +1,45 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Karn Kallio" <kkallio@skami.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/62] haskell-users-guide.md: document static linking
-Date: Sun, 30 Aug 2015 00:52:41 +0000
-Message-ID: <9543.patch.3f727911bfe8@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/62] symbola: fix zip hash and adjust documentation installation
+Date: Sun, 30 Aug 2015 00:52:42 +0000
+Message-ID: <9543.patch.ff742d5475ef@nixpkgs.nixlore.dev>
 In-Reply-To: <9543@nixpkgs.nixlore.dev>
 References: <9543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9543/commits/3f727911bfe81cbc623107036c76cc8af2e134dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9543/commits/ff742d5475ef79fd8788def1f1a748a78bc67220
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/haskell-users-guide.md | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ pkgs/data/fonts/symbola/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/doc/haskell-users-guide.md b/doc/haskell-users-guide.md
-index b06a81e5b36a..446f08eb697c 100644
---- a/doc/haskell-users-guide.md
-+++ b/doc/haskell-users-guide.md
-@@ -666,6 +666,27 @@ to find out the store path of the system's zlib library. Now, you can
-    The same thing applies to `cabal configure`, of course, if you're
-    building with `cabal-install` instead of Stack.
+diff --git a/pkgs/data/fonts/symbola/default.nix b/pkgs/data/fonts/symbola/default.nix
+index 5b2113dc57e8..253fd9cd3e98 100644
+--- a/pkgs/data/fonts/symbola/default.nix
++++ b/pkgs/data/fonts/symbola/default.nix
+@@ -5,11 +5,7 @@ stdenv.mkDerivation rec {
  
-+## Creating statically linked binaries
-+
-+There are two levels of static linking. The first option is to configure the
-+build with the Cabal flag `--disable-executable-dynamic`. In Nix expressions,
-+this can be achieved by setting the attribute:
-+
-+    enableSharedExecutables = false;
-+
-+That gives you a binary with statically linked Haskell libraries and
-+dynamically linked system libraries.
-+
-+To link both Haskell libraries and system libraries statically, the additional
-+flags `--ghc-option=-optl=-static --ghc-option=-optl=-pthread` need to be used.
-+In Nix, this is accomplished with:
-+
-+    configureFlags = [ "--ghc-option=-optl=-static" "--ghc-option=-optl=-pthread" ];
-+
-+It's important to realize, however, that most system libraries in Nix are built
-+as shared libraries only, i.e. there is just no static library available that
-+Cabal could link!
-+
+   src = fetchurl {
+     url = "http://users.teilar.gr/~g1951d/Symbola.zip";
+-    sha256 = "07bczpl3vqdpg2gakfddhzzgpb6v2wpasv7rwqxkyg9yd9lmbr0s";
+-  };
+-  docs_pdf = fetchurl {
+-    url = "http://users.teilar.gr/~g1951d/Symbola.pdf";
+-    sha256 = "1zmq1ijl0k5hrc6vpa2xp9n1x2zrrd7ng3jwc9yf0qsi3pmkpk0p";
++    sha256 = "1lfs2j816332ysvpb5ibj2gwpmyqyispqdl7skkshf2gra18hmhd";
+   };
  
- # Other resources
+   buildInputs = [ unzip ];
+@@ -24,8 +20,7 @@ stdenv.mkDerivation rec {
  
+     mkdir -p "$out/doc/${name}"
+     cp -v Symbola.docx "$out/doc/${name}/"
+-    cp -v Symbola.htm "$out/doc/${name}/"
+-    cp -v "$docs_pdf" "$out/doc/${name}/${docs_pdf.name}"
++    cp -v Symbola.pdf "$out/doc/${name}/"
+   '';
+ 
+   meta = {
