@@ -1,151 +1,121 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/62] ncurses: 5.9 -> 6.0
-Date: Sun, 30 Aug 2015 00:52:18 +0000
-Message-ID: <9543.patch.3f1d497fbe33@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/62] openssh: 6.9p1 -> 7.1p1
+Date: Sun, 30 Aug 2015 00:52:19 +0000
+Message-ID: <9543.patch.88b814575016@nixpkgs.nixlore.dev>
 In-Reply-To: <9543@nixpkgs.nixlore.dev>
 References: <9543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9543/commits/3f1d497fbe331f731a3cb10632b7ebb99d489bf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9543/commits/88b814575016ae9685851aa0d78f613e7d15d700
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This intentionally leaves out support for using existing dsa keys as
+they are insecure and should not be enabled by default. If you need this
+support, please make the changes in your ssh_config and sshd_config.
 ---
- .../development/libraries/ncurses/default.nix | 24 ++++------
- .../development/libraries/ncurses/gcc-5.patch | 46 -------------------
- 2 files changed, 10 insertions(+), 60 deletions(-)
- delete mode 100644 pkgs/development/libraries/ncurses/gcc-5.patch
+ pkgs/tools/networking/openssh/default.nix     |  6 +-
+ .../openssh/openssh-6.9p1-security-7.0.patch  | 65 -------------------
+ 2 files changed, 3 insertions(+), 68 deletions(-)
+ delete mode 100644 pkgs/tools/networking/openssh/openssh-6.9p1-security-7.0.patch
 
-diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-index c505d89a6d8f..046c7347f863 100644
---- a/pkgs/development/libraries/ncurses/default.nix
-+++ b/pkgs/development/libraries/ncurses/default.nix
-@@ -1,38 +1,39 @@
--{ lib, stdenv, fetchurl
-+{ lib, stdenv, fetchurl, pkgconfig, libtool
- 
- , mouseSupport ? false
- , unicode ? true
- 
- , gpm
--
--# Extra Options
--, abiVersion ? "5"
- }:
- 
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index 2004e453a0d9..50d53bdff2cd 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -17,11 +17,11 @@ let
+ in
+ with stdenv.lib;
  stdenv.mkDerivation rec {
--  name = "ncurses-5.9";
-+  name = "ncurses-6.0";
+-  name = "openssh-6.9p1";
++  name = "openssh-7.1p1";
  
    src = fetchurl {
-     url = "mirror://gnu/ncurses/${name}.tar.gz";
--    sha256 = "0fsn7xis81za62afan0vvm38bvgzg5wfmv1m86flqcj0nj7jjilh";
-+    sha256 = "0q3jck7lna77z5r42f13c4xglc7azd19pxfrjrpgp2yf615w4lgm";
+     url = "mirror://openbsd/OpenSSH/portable/${name}.tar.gz";
+-    sha256 = "1zkci5nbpb4frmzj2vr3kv9j47x2h72kvybcpr0d8mzk73sls1vf";
++    sha256 = "0a44mnr8bvw41zg83xh4sb55d8nds29j95gxvxk5qg863lnns2pw";
    };
  
--  # gcc-5.patch should be removed after 5.9
--  patches = [ ./clang.patch ./gcc-5.patch ];
-+  patches = [ ./clang.patch ];
+   prePatch = optionalString hpnSupport
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+       export NIX_LDFLAGS="$NIX_LDFLAGS -lgcc_s"
+     '';
  
-   configureFlags = [
-     "--with-shared"
-+    "--with-cxx-shared"
-+    "--with-libtool"
-     "--without-debug"
-+    "--enable-overwrite"  # Needed for proper header installation
-     "--enable-pc-files"
-     "--enable-symlinks"
-   ] ++ lib.optional unicode "--enable-widec";
+-  patches = [ ./locale_archive.patch ./openssh-6.9p1-security-7.0.patch];
++  patches = [ ./locale_archive.patch ];
  
-+  nativeBuildInputs = [ pkgconfig libtool ];
-   buildInputs = lib.optional (mouseSupport && stdenv.isLinux) gpm;
- 
-   preConfigure = ''
-     configureFlagsArray+=("--includedir=$out/include")
-     export PKG_CONFIG_LIBDIR="$out/lib/pkgconfig"
-     mkdir -p "$PKG_CONFIG_LIBDIR"
-+    configureFlagsArray+=("--with-pkg-config-libdir=$PKG_CONFIG_LIBDIR")
-   '' + lib.optionalString stdenv.isCygwin ''
-     sed -i -e 's,LIB_SUFFIX="t,LIB_SUFFIX=",' configure
-   '';
-@@ -69,7 +70,6 @@ stdenv.mkDerivation rec {
-         for dylibtype in so dll dylib; do
-           if [ -e "$out/lib/lib''${lib}$suffix.$dylibtype" ]; then
-             ln -svf lib''${lib}$suffix.$dylibtype $out/lib/lib$lib$newsuffix.$dylibtype
--            ln -svf lib''${lib}$suffix.$dylibtype.${abiVersion} $out/lib/lib$lib$newsuffix.$dylibtype.${abiVersion}
-           fi
-         done
-         for statictype in a dll.a la; do
-@@ -82,10 +82,6 @@ stdenv.mkDerivation rec {
-     done
-   '';
- 
--  preFixup = ''
--    rm $out/lib/*.a
--  '';
--
-   meta = {
-     description = "Free software emulation of curses in SVR4 and more";
- 
-@@ -112,6 +108,6 @@ stdenv.mkDerivation rec {
- 
-   passthru = {
-     ldflags = "-lncurses";
--    inherit unicode abiVersion;
-+    inherit unicode;
-   };
- }
-diff --git a/pkgs/development/libraries/ncurses/gcc-5.patch b/pkgs/development/libraries/ncurses/gcc-5.patch
+   buildInputs = [ zlib openssl libedit pkgconfig pam ]
+     ++ optional withKerberos [ kerberos ];
+diff --git a/pkgs/tools/networking/openssh/openssh-6.9p1-security-7.0.patch b/pkgs/tools/networking/openssh/openssh-6.9p1-security-7.0.patch
 deleted file mode 100644
-index 2448229b88e1..000000000000
---- a/pkgs/development/libraries/ncurses/gcc-5.patch
+index 02e9eb3a9739..000000000000
+--- a/pkgs/tools/networking/openssh/openssh-6.9p1-security-7.0.patch
 +++ /dev/null
-@@ -1,46 +0,0 @@
--https://bugs.gentoo.org/545114
+@@ -1,65 +0,0 @@
+-http://pkgs.fedoraproject.org/cgit/openssh.git/commit/openssh-6.9p1-security-7.0.patch?h=f22&id=4776fad91e7e1f626f33e8c240d0ccecd663554d
 -
--extracted from the upstream change (which had many unrelated commits in one)
--
--From 97bb4678dc03e753290b39bbff30ba2825df9517 Mon Sep 17 00:00:00 2001
--From: "Thomas E. Dickey" <dickey@invisible-island.net>
--Date: Sun, 7 Dec 2014 03:10:09 +0000
--Subject: [PATCH] ncurses 5.9 - patch 20141206
--
--+ modify MKlib_gen.sh to work around change in development version of
--  gcc introduced here:
--	  https://gcc.gnu.org/ml/gcc-patches/2014-06/msg02185.html
--	  https://gcc.gnu.org/ml/gcc-patches/2014-07/msg00236.html
--  (reports by Marcus Shawcroft, Maohui Lei).
--
--diff --git a/ncurses/base/MKlib_gen.sh b/ncurses/base/MKlib_gen.sh
--index d8cc3c9..b91398c 100755
----- a/ncurses/base/MKlib_gen.sh
--+++ b/ncurses/base/MKlib_gen.sh
--@@ -474,11 +474,22 @@ sed -n -f $ED1 \
-- 	-e 's/gen_$//' \
-- 	-e 's/  / /g' >>$TMP
+-diff --git a/sshpty.c b/sshpty.c
+-index 7bb7641..15da8c6 100644
+---- a/sshpty.c
+-+++ b/sshpty.c
+-@@ -1,4 +1,4 @@
+--/* $OpenBSD: sshpty.c,v 1.29 2014/09/03 18:55:07 djm Exp $ */
+-+/* $OpenBSD: sshpty.c,v 1.30 2015/07/30 23:09:15 djm Exp $ */
+- /*
+-  * Author: Tatu Ylonen <ylo@cs.hut.fi>
+-  * Copyright (c) 1995 Tatu Ylonen <ylo@cs.hut.fi>, Espoo, Finland
+-@@ -197,7 +197,7 @@ pty_setowner(struct passwd *pw, const char *tty)
+- 	/* Determine the group to make the owner of the tty. */
+- 	grp = getgrnam("tty");
+- 	gid = (grp != NULL) ? grp->gr_gid : pw->pw_gid;
+--	mode = (grp != NULL) ? 0622 : 0600;
+-+	mode = (grp != NULL) ? 0620 : 0600;
 - 
--+cat >$ED1 <<EOF
--+s/  / /g
--+s/^ //
--+s/ $//
--+s/P_NCURSES_BOOL/NCURSES_BOOL/g
--+EOF
--+
--+# A patch discussed here:
--+#	https://gcc.gnu.org/ml/gcc-patches/2014-06/msg02185.html
--+# introduces spurious #line markers.  Work around that by ignoring the system's
--+# attempt to define "bool" and using our own symbol here.
--+sed -e 's/bool/P_NCURSES_BOOL/g' $TMP > $ED2
--+cat $ED2 >$TMP
--+
-- $preprocessor $TMP 2>/dev/null \
---| sed \
---	-e 's/  / /g' \
---	-e 's/^ //' \
---	-e 's/_Bool/NCURSES_BOOL/g' \
--+| sed -f $ED1 \
-- | $AWK -f $AW2 \
-- | sed -f $ED3 \
-- | sed \
+- 	/*
+- 	 * Change owner and mode of the tty as required.
+-diff --git a/monitor.c b/monitor.c
+-index b410965..f1b873d 100644
+---- a/monitor.c
+-+++ b/monitor.c
+-@@ -1084,9 +1084,7 @@ extern KbdintDevice sshpam_device;
+- int
+- mm_answer_pam_init_ctx(int sock, Buffer *m)
+- {
+--
+- 	debug3("%s", __func__);
+--	authctxt->user = buffer_get_string(m, NULL);
+- 	sshpam_ctxt = (sshpam_device.init_ctx)(authctxt);
+- 	sshpam_authok = NULL;
+- 	buffer_clear(m);
+-@@ -1166,14 +1166,16 @@ mm_answer_pam_respond(int sock, Buffer *m)
+- int
+- mm_answer_pam_free_ctx(int sock, Buffer *m)
+- {
+-+	int r = sshpam_authok != NULL && sshpam_authok == sshpam_ctxt;
+- 
+- 	debug3("%s", __func__);
+- 	(sshpam_device.free_ctx)(sshpam_ctxt);
+-+	sshpam_ctxt = sshpam_authok = NULL;
+- 	buffer_clear(m);
+- 	mm_request_send(sock, MONITOR_ANS_PAM_FREE_CTX, m);
+- 	auth_method = "keyboard-interactive";
+- 	auth_submethod = "pam";
+--	return (sshpam_authok == sshpam_ctxt);
+-+	return r;
+- }
+- #endif
+- 
+-diff --git a/monitor_wrap.c b/monitor_wrap.c
+-index e6217b3..eac421b 100644
+---- a/monitor_wrap.c
+-+++ b/monitor_wrap.c
+-@@ -614,7 +614,6 @@ mm_sshpam_init_ctx(Authctxt *authctxt)
+- 
+- 	debug3("%s", __func__);
+- 	buffer_init(&m);
+--	buffer_put_cstring(&m, authctxt->user);
+- 	mm_request_send(pmonitor->m_recvfd, MONITOR_REQ_PAM_INIT_CTX, &m);
+- 	debug3("%s: waiting for MONITOR_ANS_PAM_INIT_CTX", __func__);
+- 	mm_request_receive_expect(pmonitor->m_recvfd, MONITOR_ANS_PAM_INIT_CTX, &m);
