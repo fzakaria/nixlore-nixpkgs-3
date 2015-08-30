@@ -1,53 +1,55 @@
 From: "Arnold Krille" <arnold@arnoldarts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/62] jackaudio: Add libuuid as propagatedBuildInput
-Date: Sun, 30 Aug 2015 00:53:05 +0000
-Message-ID: <9543.patch.48f05f7b101e@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/62] jackmix: Build jackmix in two flavours
+Date: Sun, 30 Aug 2015 00:53:06 +0000
+Message-ID: <9543.patch.3bce303e05f3@nixpkgs.nixlore.dev>
 In-Reply-To: <9543@nixpkgs.nixlore.dev>
 References: <9543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9543/commits/48f05f7b101e8505c895540c1afca9a3221e4519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9543/commits/3bce303e05f3310b19d9f47e9bb5c1ba484ee456
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The jack/jack.h includes uuid/uuid.h, therefox libuuid should be a propagated input for anything using jack.
+Flavours are:
+- *jackmix* using jack2 (default)
+- *jackmix_jack1* using jack1
 ---
- pkgs/misc/jackaudio/default.nix | 3 ++-
- pkgs/misc/jackaudio/jack1.nix   | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/jackmix/default.nix | 5 ++---
+ pkgs/top-level/all-packages.nix             | 1 +
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/misc/jackaudio/default.nix b/pkgs/misc/jackaudio/default.nix
-index 25fd1a5cbbf7..73cb62f3e037 100644
---- a/pkgs/misc/jackaudio/default.nix
-+++ b/pkgs/misc/jackaudio/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, pkgconfig, python, makeWrapper
--, bash, libsamplerate, libsndfile, readline
-+, bash, libsamplerate, libsndfile, libuuid, readline
+diff --git a/pkgs/applications/audio/jackmix/default.nix b/pkgs/applications/audio/jackmix/default.nix
+index 7d840198dc7c..8176a3404702 100644
+--- a/pkgs/applications/audio/jackmix/default.nix
++++ b/pkgs/applications/audio/jackmix/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgs }:
++{ stdenv, fetchurl, pkgs, jack ? pkgs.libjack2 }:
  
- # Optional Dependencies
- , dbus ? null, pythonDBus ? null, libffado ? null, alsaLib ? null
-@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
- 
-     optDbus optPythonDBus optLibffado optAlsaLib optLibopus
+ stdenv.mkDerivation rec {
+   name = "jackmix-0.5.2";
+@@ -11,9 +11,8 @@ stdenv.mkDerivation rec {
+     pkgs.pkgconfig
+     pkgs.scons
+     pkgs.kde4.qt4
+-    pkgs.jack1
+     pkgs.lash
+-    pkgs.libuuid # should be a propagatedBuildInput on jack1
++    jack
    ];
-+  propagatedBuildInputs = [ libuuid ];
  
-   prePatch = ''
-     substituteInPlace svnversion_regenerate.sh --replace /bin/bash ${bash}/bin/bash
-diff --git a/pkgs/misc/jackaudio/jack1.nix b/pkgs/misc/jackaudio/jack1.nix
-index 1c5c78548f5b..4250efcb6a29 100644
---- a/pkgs/misc/jackaudio/jack1.nix
-+++ b/pkgs/misc/jackaudio/jack1.nix
-@@ -27,7 +27,8 @@ stdenv.mkDerivation rec {
-   '';
+   buildPhase = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0dcec4870b18..9d77849bbb77 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11803,6 +11803,7 @@ let
+   jackmeter = callPackage ../applications/audio/jackmeter { };
  
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ optAlsaLib optDb optLibuuid optLibffado optCelt ];
-+  buildInputs = [ optAlsaLib optDb optLibffado optCelt ];
-+  propagatedBuildInputs = [ optLibuuid ];
-   
-   meta = with stdenv.lib; {
-     description = "JACK audio connection kit";
+   jackmix = callPackage ../applications/audio/jackmix { };
++  jackmix_jack1 = jackmix.override { jack = jack1; };
+ 
+   jalv = callPackage ../applications/audio/jalv { };
+ 
