@@ -1,77 +1,73 @@
 From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/62] enblend-enfuse: rename to actual package name
-Date: Sun, 30 Aug 2015 00:52:35 +0000
-Message-ID: <9543.patch.4a92863fd55d@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/62] git-hub: minor clean-up
+Date: Sun, 30 Aug 2015 00:52:36 +0000
+Message-ID: <9543.patch.910dfd53bdff@nixpkgs.nixlore.dev>
 In-Reply-To: <9543@nixpkgs.nixlore.dev>
 References: <9543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9543/commits/4a92863fd55de5a1b73c3ba68c1dc1eb66dc841a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9543/commits/910dfd53bdff391b7b531b6c6752ce628b94bcf7
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Retain old and unreadable "enblendenfuse" alias for compatibility.
+Move meta out of the way; inherit the GitHub home page from src;
+`with platforms; linux` -> `platforms.linux`.
 ---
- pkgs/applications/graphics/gimp/plugins/default.nix | 2 +-
- pkgs/applications/graphics/hugin/default.nix        | 4 ++--
- pkgs/top-level/all-packages.nix                     | 3 ++-
- 3 files changed, 5 insertions(+), 4 deletions(-)
+ .../git-and-tools/git-hub/default.nix         | 30 +++++++++----------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
-index ea638de7925d..702911fee744 100644
---- a/pkgs/applications/graphics/gimp/plugins/default.nix
-+++ b/pkgs/applications/graphics/gimp/plugins/default.nix
-@@ -245,7 +245,7 @@ rec {
- 
-   /* =============== simple script files ==================== */
- 
--  # also have a look at enblendenfuse in all-packages.nix
-+  # also have a look at enblend-enfuse in all-packages.nix
-   exposureBlend = scriptDerivation {
-     name = "exposure-blend";
-     src = fetchurl {
-diff --git a/pkgs/applications/graphics/hugin/default.nix b/pkgs/applications/graphics/hugin/default.nix
-index 88912cbda55d..b11ed1a99df7 100644
---- a/pkgs/applications/graphics/hugin/default.nix
-+++ b/pkgs/applications/graphics/hugin/default.nix
+diff --git a/pkgs/applications/version-management/git-and-tools/git-hub/default.nix b/pkgs/applications/version-management/git-and-tools/git-hub/default.nix
+index e47d2569b109..e657215f2cd5 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-hub/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-hub/default.nix
 @@ -1,7 +1,7 @@
- { stdenv, cmake, fetchurl, gnumake, pkgconfig
- , boost, gettext, tclap, wxGTK
- , freeglut, glew, libXi, libXmu, mesa
--, autopanosiftc, enblendenfuse, exiv2, ilmbase, lensfun, libpng, libtiff
-+, autopanosiftc, enblend-enfuse, exiv2, ilmbase, lensfun, libpng, libtiff
- , openexr, panotools, perlPackages
- }:
+ { stdenv, fetchFromGitHub, docutils, python }:
  
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+ let version = "0.9.0"; in
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   name = "git-hub-${version}";
  
-   # commandline tools needed by the hugin batch processor
-   # you may have to tell hugin (in the preferences) where these binaries reside
--  propagatedUserEnvPackages = [ autopanosiftc enblendenfuse gnumake
-+  propagatedUserEnvPackages = [ autopanosiftc enblend-enfuse gnumake
-                                 perlPackages.ImageExifTool
-                               ];
+   src = fetchFromGitHub {
+@@ -11,20 +11,6 @@ stdenv.mkDerivation {
+     owner = "sociomantic";
+   };
  
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d0bf1a051098..c599390157c1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1366,7 +1366,7 @@ let
+-  meta = with stdenv.lib; {
+-    inherit version;
+-    description = "Git command line interface to GitHub";
+-    longDescription = ''
+-      A simple command line interface to GitHub, enabling most useful GitHub
+-      tasks (like creating and listing pull request or issues) to be accessed
+-      directly through the Git command line.
+-    '';
+-    homepage = https://github.com/sociomantic/git-hub;
+-    license = licenses.gpl3Plus;
+-    platforms = with platforms; linux;
+-    maintainers = with maintainers; [ nckx ];
+-  };
+-
+   buildInputs = [ python ];
+   nativeBuildInputs = [ docutils ];
  
-   emv = callPackage ../tools/misc/emv { };
- 
--  enblendenfuse = callPackage ../tools/graphics/enblend-enfuse { };
-+  enblend-enfuse = callPackage ../tools/graphics/enblend-enfuse { };
- 
-   encfs = callPackage ../tools/filesystems/encfs { };
- 
-@@ -15106,6 +15106,7 @@ aliases = with self; rec {
-   clangAnalyzer = clang-analyzer;  # added 2015-02-20
-   cool-old-term = cool-retro-term; # added 2015-01-31
-   cv = progress; # added 2015-09-06
-+  enblendenfuse = enblend-enfuse;	# 2015-09-30
-   exfat-utils = exfat;                  # 2015-09-11
-   firefoxWrapper = firefox-wrapper;
-   fuse_exfat = exfat;                   # 2015-09-11
+@@ -41,4 +27,18 @@ stdenv.mkDerivation {
+     # Remove inert ftdetect vim plugin and a README that's a man page subset:
+     rm -r $out/share/{doc,vim}
+   '';
++
++  meta = with stdenv.lib; {
++    inherit version;
++    inherit (src.meta) homepage;
++    description = "Git command line interface to GitHub";
++    longDescription = ''
++      A simple command line interface to GitHub, enabling most useful GitHub
++      tasks (like creating and listing pull request or issues) to be accessed
++      directly through the Git command line.
++    '';
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ nckx ];
++  };
+ }
