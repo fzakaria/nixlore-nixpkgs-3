@@ -1,15 +1,24 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] prometheus-*: fixes to deal with goPackages multiple-outputs changes
-Date: Sun, 30 Aug 2015 07:53:33 +0000
-Message-ID: <9539.merged.1440921213@nixpkgs.nixlore.dev>
-In-Reply-To: <9539@nixpkgs.nixlore.dev>
-References: <9539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scikit-learn: fix i686 build failures
+Date: Sun, 30 Aug 2015 08:10:57 +0000
+Message-ID: <9547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9539
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9547
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfabf80425db2ac59e4ff6721c48be11c4399c55.
+Currently i686 builds fail because a couple of doctests fail.
+The values are correct, but the dtype is missing.
+This commit disables doctests.
+
+This patch should also be applied to the 15.09 branch.
+#9471 #9472
+
+I built locally on x86-64, but couldn't tell whether the doctests really were disabled or not.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9547
+base-commit: 16b47aff4b6df31dcceb77078d09e8dbf702ad61
