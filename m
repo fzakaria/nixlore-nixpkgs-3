@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "nbarbey" <nbarbey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conky: 1.9.0 -> 1.10.0
-Date: Sun, 30 Aug 2015 20:10:13 +0000
-Message-ID: <9559.merged.1440965413@nixpkgs.nixlore.dev>
-In-Reply-To: <9559@nixpkgs.nixlore.dev>
-References: <9559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fuseiso: init at 20070708
+Date: Sun, 30 Aug 2015 20:37:44 +0000
+Message-ID: <9565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9559
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9565
+X-GitHub-Login: nbarbey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 582ed94aa266265e8ca546558ae77e584d365bf7.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9565
+base-commit: 984ca122f4b03d96598f3c7bca771956855d4169
