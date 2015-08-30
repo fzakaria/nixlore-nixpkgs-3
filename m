@@ -1,73 +1,50 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Jude Taylor" <me@jude.bio>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/62] kde4.kdesdk-kioslaves: fix by resurrecting svn-1.8
-Date: Sun, 30 Aug 2015 00:52:28 +0000
-Message-ID: <9543.patch.e9fcbe67b09f@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/62] add darwin.libobjc to some ruby gems that need it
+Date: Sun, 30 Aug 2015 00:52:29 +0000
+Message-ID: <9543.patch.83a5cfb260e2@nixpkgs.nixlore.dev>
 In-Reply-To: <9543@nixpkgs.nixlore.dev>
 References: <9543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9543/commits/e9fcbe67b09fd21395e10a19b967f8add0127018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9543/commits/83a5cfb260e22027b0b9d4736f9b6ed127355864
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just bringing back pre-bc54ecd811e state as well.
 ---
- .../version-management/subversion/default.nix    | 16 ++++++++++++++--
- pkgs/top-level/all-packages.nix                  |  1 +
- 2 files changed, 15 insertions(+), 2 deletions(-)
+ .../interpreters/ruby/bundler-env/default-gem-config.nix   | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
-index db29360c9ecb..f563bebd9db8 100644
---- a/pkgs/applications/version-management/subversion/default.nix
-+++ b/pkgs/applications/version-management/subversion/default.nix
-@@ -8,6 +8,7 @@
- , stdenv, fetchurl, apr, aprutil, zlib, sqlite
- , apacheHttpd ? null, expat, swig ? null, jdk ? null, python ? null, perl ? null
- , sasl ? null, serf ? null
-+, branch ? "1.9"
+diff --git a/pkgs/development/interpreters/ruby/bundler-env/default-gem-config.nix b/pkgs/development/interpreters/ruby/bundler-env/default-gem-config.nix
+index b4e04f6ec904..3ae74057a54f 100644
+--- a/pkgs/development/interpreters/ruby/bundler-env/default-gem-config.nix
++++ b/pkgs/development/interpreters/ruby/bundler-env/default-gem-config.nix
+@@ -20,7 +20,7 @@
+ { lib, fetchurl, writeScript, ruby, libxml2, libxslt, python, stdenv, which
+ , libiconv, postgresql, v8_3_16_14, clang, sqlite, zlib, imagemagick
+ , pkgconfig , ncurses, xapian, gpgme, utillinux, fetchpatch, tzdata, icu, libffi
+-, cmake, libssh2, openssl, mysql
++, cmake, libssh2, openssl, mysql, darwin
  }:
  
- assert bdbSupport -> aprutil.bdbSupport;
-@@ -15,15 +16,26 @@ assert httpServer -> apacheHttpd != null;
- assert pythonBindings -> swig != null && python != null;
- assert javahlBindings -> jdk != null && perl != null;
- 
-+let
-+  config = {
-+    "1.9".ver_min = "2";
-+    "1.9".sha1 = "fb9db3b7ddf48ae37aa8785872301b59bfcc7017";
-+
-+    "1.8".ver_min = "14";
-+    "1.8".sha1 = "0698efc58373e7657f6dd3ce13cab7b002ffb497";
-+  };
-+in
-+assert builtins.hasAttr branch config;
-+
- stdenv.mkDerivation (rec {
- 
--  version = "1.9.2";
-+  version = "${branch}." + config.${branch}.ver_min;
- 
-   name = "subversion-${version}";
- 
-   src = fetchurl {
-     url = "mirror://apache/subversion/${name}.tar.bz2";
--    sha1 = "fb9db3b7ddf48ae37aa8785872301b59bfcc7017";
-+    inherit (config.${branch}) sha1;
+ let
+@@ -70,6 +70,7 @@ in
+       "--with-exslt-lib=${libxslt}/lib"
+       "--with-exslt-include=${libxslt}/include"
+     ] ++ lib.optional stdenv.isDarwin "--with-iconv-dir=${libiconv}";
++    buildInputs = lib.optional stdenv.isDarwin darwin.libobjc;
    };
  
-   buildInputs = [ zlib apr aprutil sqlite ]
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 79862d8613aa..af8de26af19b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13921,6 +13921,7 @@ let
-         libcanberra = libcanberra_kde;
-         boost = boost155;
-         kdelibs = kdeApps_15_08.kdelibs;
-+        subversionClient = subversionClient.override { branch = "1.8"; };
-       }
-       ../desktops/kde-4.14;
+   pg = attrs: {
+@@ -119,6 +120,10 @@ in
+     '';
+   };
  
++  unf_ext = attrs: {
++    buildInputs = lib.optional stdenv.isDarwin darwin.libobjc;
++  };
++
+   xapian-ruby = attrs: {
+     # use the system xapian
+     buildInputs = [ xapian pkgconfig zlib ];
