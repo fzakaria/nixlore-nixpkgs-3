@@ -1,23 +1,20 @@
-From: "eskimor" <eskimor@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Provide users.setupHomeScript option
-Date: Sun, 30 Aug 2015 08:03:12 +0000
-Message-ID: <9073.c136096350@nixpkgs.nixlore.dev>
-In-Reply-To: <9073@nixpkgs.nixlore.dev>
-References: <9073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixuser: declarative user environments
+Date: Sun, 30 Aug 2015 13:43:16 +0000
+Message-ID: <9250.c136139061@nixpkgs.nixlore.dev>
+In-Reply-To: <9250@nixpkgs.nixlore.dev>
+References: <9250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9073#issuecomment-136096350
-X-GitHub-Login: eskimor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9250#issuecomment-136139061
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is run exactly once for each system & user you have. The script that is run can be git clones, mr commands whatever. So it is not his patch or git/mr, but this patch together with git/mr.
+The first version does not have to be perfect, it just has to handle basic features on which we can iterate.
 
-It is really just a minor feature, because you could of course run nixos-install  and afterwards a script which sets up home directories. But with this patch you have everything in one place, which is in the spirit of nixos, I think. For example if you want to remove a user for your setups, you do this in one place instead of in two. If you add a new user to your configuration and have the git repo on your server already, then all you need to to is add the user to your configuraion.nix file and nix takes care of everything.
-- One command installation
-- Integrated user management includes setting up home directories
+If you want to eliminate dead code, rewrite everything in another language, share the logic with other part of the repository, … then we can still do these after these modifications are merged.
 
-Whether you find this useful or not depends on your workflow. But what is nice - not even does it cost you nothing if you don't use it, it even costs you nothing if you use it. Because if the home directories are already present ( a check that is run already) nothing happens.
-
-Also this patch it is not necessarily your system or this patch, there could easily be both and people choose what they prefer.
+The most important part is to have something which is working, and merged.
+Do anybody see any blocker which might prevent this from working?
