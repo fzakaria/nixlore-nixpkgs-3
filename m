@@ -1,67 +1,61 @@
-From: "Thomas Strobel" <ts468@cam.ac.uk>
+From: "Renzo Carbonara" <gnuk0001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/62] miraclecast: init at 0.0-git-20151002
-Date: Sun, 30 Aug 2015 00:52:57 +0000
-Message-ID: <9543.patch.9e33e2365eef@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/62] nvidiabl: fix for kernel >= 4 (close #10174)
+Date: Sun, 30 Aug 2015 00:52:58 +0000
+Message-ID: <9543.patch.4902ec1c7862@nixpkgs.nixlore.dev>
 In-Reply-To: <9543@nixpkgs.nixlore.dev>
 References: <9543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9543/commits/9e33e2365eeff59e9a25701dc2cf8dbcc38a9dc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9543/commits/4902ec1c7862a38a6a5eebb686f04ea463ad353b
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../os-specific/linux/miraclecast/default.nix | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/os-specific/linux/miraclecast/default.nix
+ pkgs/os-specific/linux/nvidiabl/default.nix   |  2 ++
+ .../linux/nvidiabl/linux4compat.patch         | 22 +++++++++++++++++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/nvidiabl/linux4compat.patch
 
-diff --git a/pkgs/os-specific/linux/miraclecast/default.nix b/pkgs/os-specific/linux/miraclecast/default.nix
+diff --git a/pkgs/os-specific/linux/nvidiabl/default.nix b/pkgs/os-specific/linux/nvidiabl/default.nix
+index a5a43926e045..a6797608664f 100644
+--- a/pkgs/os-specific/linux/nvidiabl/default.nix
++++ b/pkgs/os-specific/linux/nvidiabl/default.nix
+@@ -8,6 +8,8 @@ stdenv.mkDerivation {
+     sha256 = "1c7ar39wc8jpqh67sw03lwnyp0m9l6dad469ybqrgcywdiwxspwj";
+   };
+ 
++  patches = [ ./linux4compat.patch ];
++
+   preConfigure = ''
+     sed -i 's|/sbin/depmod|#/sbin/depmod|' Makefile
+   '';
+diff --git a/pkgs/os-specific/linux/nvidiabl/linux4compat.patch b/pkgs/os-specific/linux/nvidiabl/linux4compat.patch
 new file mode 100644
-index 000000000000..3d5a76144af5
+index 000000000000..ad8236a2b630
 --- /dev/null
-+++ b/pkgs/os-specific/linux/miraclecast/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, udev, systemd, glib, readline }:
++++ b/pkgs/os-specific/linux/nvidiabl/linux4compat.patch
+@@ -0,0 +1,22 @@
++From 2bf6f08b2492cc04a2c39fdcb22a2d0c18963d1c Mon Sep 17 00:00:00 2001
++From: sonic414 <sonic414@gmail.com>
++Date: Tue, 28 Apr 2015 19:30:15 +0530
++Subject: [PATCH] strnicmp to strncasecmp in Linux 4.0.0
 +
-+with stdenv.lib;
-+stdenv.mkDerivation rec {
-+  name = "miraclecast-0.0-git-20151002";
++---
++ nvidiabl-module.c | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
 +
-+  src = fetchFromGitHub {
-+    owner = "albfan";
-+    repo = "miraclecast";
-+    rev = "30b8c2d22391423f76ba582aaaa1e0936869103a";
-+    sha256 = "0i076n76kq64fayc7v06gr1853pk5r6ms86m57vd1xsjd0r9wyxd";
-+  };
-+
-+  # INFO: It is important to list 'systemd' first as for now miraclecast
-+  # links against a customized systemd. Otherwise, a systemd package from
-+  # a propagatedBuildInput could take precedence.
-+  buildInputs = [ systemd autoreconfHook pkgconfig udev glib readline ];
-+
-+  meta = {
-+    homepage = https://github.com/albfan/miraclecast;
-+    description = "Connect external monitors via Wi-Fi";
-+    license = licenses.lgpl21Plus;
-+    maintainers = with maintainers; [ tstrobel ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 144547f6dac8..fa466cf84ced 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10006,6 +10006,10 @@ let
- 
-   mingetty = callPackage ../os-specific/linux/mingetty { };
- 
-+  miraclecast = callPackage ../os-specific/linux/miraclecast {
-+    systemd = systemd.override { enableKDbus = true; };
-+  };
-+
-   module_init_tools = callPackage ../os-specific/linux/module-init-tools { };
- 
-   aggregateModules = modules:
++diff --git a/nvidiabl-module.c b/nvidiabl-module.c
++index b789ea4..b306579 100644
++--- a/nvidiabl-module.c
+++++ b/nvidiabl-module.c
++@@ -214,7 +214,7 @@ static int __init nvidiabl_init(void)
++ #if LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,39)
++ 	
++ 	for (iii = 0 ; iii < sizeof(backlight_type_ids) ; iii++) {
++-		if (strnicmp(bl_type, backlight_type_ids[iii].id, sizeof(bl_type)) == 0) {
+++		if (strncasecmp(bl_type, backlight_type_ids[iii].id, sizeof(bl_type)) == 0) {
++ 			props.type = backlight_type_ids[iii].type;
++ 			printk(KERN_INFO "nvidiabl: backlight type is %s\n", backlight_type_ids[iii].id);
++ 		}
