@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fixed typo in doc.
-Date: Sun, 30 Aug 2015 16:12:42 +0000
-Message-ID: <9561.closed.1440951162@nixpkgs.nixlore.dev>
-In-Reply-To: <9561@nixpkgs.nixlore.dev>
-References: <9561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mediainfo: 0.7.75 -> 0.7.76
+Date: Sun, 30 Aug 2015 16:49:40 +0000
+Message-ID: <9563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9561
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9563
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully built locally.
+
+Cc maintainers : @devhell
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9563
+base-commit: 12d3de1caa1a5add989f07292eefa56516d7c583
