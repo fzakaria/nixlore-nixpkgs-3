@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.unite: Init at 2015-08-29
-Date: Sun, 30 Aug 2015 22:33:22 +0000
-Message-ID: <9507.c136210754@nixpkgs.nixlore.dev>
-In-Reply-To: <9507@nixpkgs.nixlore.dev>
-References: <9507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gohufont: add console version
+Date: Sun, 30 Aug 2015 22:59:34 +0000
+Message-ID: <9510.c136212988@nixpkgs.nixlore.dev>
+In-Reply-To: <9510@nixpkgs.nixlore.dev>
+References: <9510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9507#issuecomment-136210754
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9510#issuecomment-136212988
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.  What's the criteria for which plugins should be listed by their bare name vs a github uri?
+Is it ok?
