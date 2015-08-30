@@ -1,40 +1,21 @@
-From: "Rommel M. Martinez" <ebzzry@gmail.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fixed typo in doc.
-Date: Sun, 30 Aug 2015 15:39:10 +0000
-Message-ID: <9561.patch.b61b8f220480@nixpkgs.nixlore.dev>
-In-Reply-To: <9561@nixpkgs.nixlore.dev>
-References: <9561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] makeWrapper: accept `--argv0` flag
+Date: Sun, 30 Aug 2015 16:01:42 +0000
+Message-ID: <9562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9561/commits/b61b8f2204801879cf95e269161bb228da9fca03
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9562
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/haskell-users-guide.xml | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This flag allows setting the argv[0] parameter given to the wrapped executable, in case the new argv[0] passthrough functionality is not desired. The argv[0] parameter can be given explicitly, or the old behavior can be recovered by passing an empty argv[0], i.e. `makeWrapper --argv0 "" ...`.
 
-diff --git a/doc/haskell-users-guide.xml b/doc/haskell-users-guide.xml
-index 35eac42e0cfb..803efbab695a 100644
---- a/doc/haskell-users-guide.xml
-+++ b/doc/haskell-users-guide.xml
-@@ -95,7 +95,7 @@ $ nix-env -qaP coreutils
- nixos.coreutils  coreutils-8.23
- </programlisting>
-   <para>
--    If your system responds like that (most NixOS installatios will),
-+    If your system responds like that (most NixOS installations will),
-     then the attribute path to <literal>haskellPackages</literal> is
-     <literal>nixos.haskellPackages</literal>. Thus, if you want to
-     use <literal>nix-env</literal> without giving an explicit
-@@ -812,7 +812,7 @@ export NIX_CFLAGS_LINK=&quot;-L/usr/lib&quot;
-           <para>
-             <link xlink:href="http://lists.science.uu.nl/pipermail/nix-dev/2015-April/016912.html">Part
-             3</link> describes the infrastructure that keeps the
--            Haskell package set in Nixpkgs uptodate.
-+            Haskell package set in Nixpkgs up-to-date.
-           </para>
-         </listitem>
-       </itemizedlist>
+This would rebuild 7514 packages.
+
+We need this for a proper fix for a Conkeror bug. There is a workaround which I will apply if this patch is rejected from the `release-15.09` branch. If accepted, I would also merge this into master.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9562
+base-commit: 986bce5d83ff97c4ec2b05dd94f054660968e27c
