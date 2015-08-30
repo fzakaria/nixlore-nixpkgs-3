@@ -1,47 +1,48 @@
 From: "Marius Bakke" <m.bakke@warwick.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pbr: 0.9.0 -> 1.6.0
-Date: Sun, 30 Aug 2015 09:52:08 +0000
-Message-ID: <9550.patch.f5f24ce88437@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] oslosphinx: init at 3.1.0
+Date: Sun, 30 Aug 2015 09:52:09 +0000
+Message-ID: <9550.patch.642a10df0e29@nixpkgs.nixlore.dev>
 In-Reply-To: <9550@nixpkgs.nixlore.dev>
 References: <9550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9550/commits/f5f24ce88437e007a89c8940d6ec08c555543de4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9550/commits/642a10df0e29cfc03998c159e48ad314d91a7170
 X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3dc84c72c45e..056cc63f85b0 100644
+index 056cc63f85b0..6fc88325339f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9277,19 +9277,18 @@ let
-   };
+@@ -9014,6 +9014,25 @@ let
  
-   pbr = buildPythonPackage rec {
--    name = "pbr-0.9.0";
-+    name = "pbr-1.6.0";
+   });
  
-     src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/p/pbr/${name}.tar.gz";
--      sha256 = "e5a57c434b1faa509a00bf458d2c7af965199d9cced3d05a547bff9880f7e8cb";
-+      sha256 = "1lg1klrczvzfan89y3bl9ykrknl3nb01vvai37fkww24apzyibjf";
-     };
- 
--    # pip depend on $HOME setting
--    preConfigure = "export HOME=$TMPDIR";
--
-     doCheck = false;
- 
--    buildInputs = with self; [ pip ];
-+    propagatedBuildInputs = with self; [ pip ];
-+    buildInputs = with self; [ virtualenv ]
-+      ++ stdenv.lib.optional doCheck testtools;
- 
-     meta = {
-       description = "Python Build Reasonableness";
++  oslosphinx = buildPythonPackage rec {
++    name = "oslosphinx-3.1.0";
++
++    src = pkgs.fetchurl {
++      url = "https://pypi.python.org/packages/source/o/oslosphinx/${name}.tar.gz";
++      md5= "4fcac44bd6ef174586307a1508ff228f";
++    };
++
++    doCheck = false;
++
++    buildInputs = with self; [
++      pbr requests2
++        (sphinx.override {src = pkgs.fetchurl {
++          url = "https://pypi.python.org/packages/source/s/sphinx/sphinx-1.2.3.tar.gz";
++          sha256 = "94933b64e2fe0807da0612c574a021c0dac28c7bd3c4a23723ae5a39ea8f3d04";
++        };})
++    ];
++  };
++
+   pagerduty = buildPythonPackage rec {
+     name = "pagerduty-${version}";
+     version = "0.2.1";
