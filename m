@@ -1,73 +1,41 @@
 From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/62] git-hub: minor clean-up
-Date: Sun, 30 Aug 2015 00:52:36 +0000
-Message-ID: <9543.patch.910dfd53bdff@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/62] perlPackages.Cairo: 1.105 -> 1.106
+Date: Sun, 30 Aug 2015 00:52:37 +0000
+Message-ID: <9543.patch.7d78c0b84bca@nixpkgs.nixlore.dev>
 In-Reply-To: <9543@nixpkgs.nixlore.dev>
 References: <9543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9543/commits/910dfd53bdff391b7b531b6c6752ce628b94bcf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9543/commits/7d78c0b84bca40dbbb21e16a594841832a396dc5
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move meta out of the way; inherit the GitHub home page from src;
-`with platforms; linux` -> `platforms.linux`.
 ---
- .../git-and-tools/git-hub/default.nix         | 30 +++++++++----------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-hub/default.nix b/pkgs/applications/version-management/git-and-tools/git-hub/default.nix
-index e47d2569b109..e657215f2cd5 100644
---- a/pkgs/applications/version-management/git-and-tools/git-hub/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-hub/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub, docutils, python }:
- 
- let version = "0.9.0"; in
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   name = "git-hub-${version}";
- 
-   src = fetchFromGitHub {
-@@ -11,20 +11,6 @@ stdenv.mkDerivation {
-     owner = "sociomantic";
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index ead04c0f088d..8f10c206ef08 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -715,15 +715,15 @@ let self = _self // overrides; _self = with self; {
    };
  
--  meta = with stdenv.lib; {
--    inherit version;
--    description = "Git command line interface to GitHub";
--    longDescription = ''
--      A simple command line interface to GitHub, enabling most useful GitHub
--      tasks (like creating and listing pull request or issues) to be accessed
--      directly through the Git command line.
--    '';
--    homepage = https://github.com/sociomantic/git-hub;
--    license = licenses.gpl3Plus;
--    platforms = with platforms; linux;
--    maintainers = with maintainers; [ nckx ];
--  };
--
-   buildInputs = [ python ];
-   nativeBuildInputs = [ docutils ];
- 
-@@ -41,4 +27,18 @@ stdenv.mkDerivation {
-     # Remove inert ftdetect vim plugin and a README that's a man page subset:
-     rm -r $out/share/{doc,vim}
-   '';
-+
-+  meta = with stdenv.lib; {
-+    inherit version;
-+    inherit (src.meta) homepage;
-+    description = "Git command line interface to GitHub";
-+    longDescription = ''
-+      A simple command line interface to GitHub, enabling most useful GitHub
-+      tasks (like creating and listing pull request or issues) to be accessed
-+      directly through the Git command line.
-+    '';
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ nckx ];
-+  };
- }
+   Cairo = buildPerlPackage rec {
+-    name = "Cairo-1.105";
++    name = "Cairo-1.106";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/X/XA/XAOC/${name}.tar.gz";
+-      sha256 = "0im025wy1346w7b7hi6im08bfn6x4ma0cxmjz6xnk8riizm1s84q";
++      sha256 = "1i25kks408c54k2zxskvg54l5k3qadzm8n72ffga9jy7ic0h6j76";
+     };
+     buildInputs = [ ExtUtilsDepends ExtUtilsPkgConfig pkgs.cairo ];
+     meta = {
+       homepage = http://gtk2-perl.sourceforge.net/;
+-      description = "Perl interface to the cairo 2d vector graphics library";
++      description = "Perl interface to the cairo 2D vector graphics library";
+       maintainers = with maintainers; [ nckx ];
+       license = stdenv.lib.licenses.lgpl21Plus;
+     };
