@@ -1,15 +1,15 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio: rename *-wrapper and *-full attributes to *-with-packages
-Date: Sun, 30 Aug 2015 21:16:20 +0000
-Message-ID: <9181.closed.1440969380@nixpkgs.nixlore.dev>
-In-Reply-To: <9181@nixpkgs.nixlore.dev>
-References: <9181@nixpkgs.nixlore.dev>
+Subject: Re: Firefox Nightly 40.0.2 segmentation errors
+Date: Sun, 30 Aug 2015 22:11:55 +0000
+Message-ID: <9368.c136206492@nixpkgs.nixlore.dev>
+In-Reply-To: <9368@nixpkgs.nixlore.dev>
+References: <9368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9181
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9368#issuecomment-136206492
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+is this fixed?
