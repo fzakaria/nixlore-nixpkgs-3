@@ -1,32 +1,36 @@
-From: "Aycan iRiCAN" <iricanaycan@gmail.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/62] snort: typo fix
-Date: Sun, 30 Aug 2015 00:52:47 +0000
-Message-ID: <9543.patch.5d952d68dead@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/62] glpk: 4.52.1 -> 4.56
+Date: Sun, 30 Aug 2015 00:52:48 +0000
+Message-ID: <9543.patch.5a7ad7d36c27@nixpkgs.nixlore.dev>
 In-Reply-To: <9543@nixpkgs.nixlore.dev>
 References: <9543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9543/commits/5d952d68deadca348d611e2d6fcda2c893f50b2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9543/commits/5a7ad7d36c27972bc6d0f9069c1343add99f8ded
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/ids/snort/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/libraries/glpk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/ids/snort/default.nix b/pkgs/applications/networking/ids/snort/default.nix
-index 224f7152bef8..62c784a7fb79 100644
---- a/pkgs/applications/networking/ids/snort/default.nix
-+++ b/pkgs/applications/networking/ids/snort/default.nix
-@@ -14,8 +14,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/glpk/default.nix b/pkgs/development/libraries/glpk/default.nix
+index 2b1a5b571ef0..d4ff7d9603f6 100644
+--- a/pkgs/development/libraries/glpk/default.nix
++++ b/pkgs/development/libraries/glpk/default.nix
+@@ -1,11 +1,11 @@
+ { fetchurl, stdenv }:
  
-   enableParallelBuilding = true;
+ stdenv.mkDerivation rec {
+-  name = "glpk-4.52.1";
++  name = "glpk-4.56";
  
--  configureFlags = "--disable-static-daq --enable-control-socket --with-daq-includes=${daq}/includes --with-daq-libraries=${daq}/lib \
--    --dynamic-preprocessor-lib-dir $out/lib/snort_dynamicpreprocessor/ --dynamic-engine-lib-dir $out/lib/snort_dynamicengine";
-+  configureFlags = "--disable-static-daq --enable-control-socket --with-daq-includes=${daq}/includes --with-daq-libraries=${daq}/lib --dynamic-preprocessor-lib-dir $out/lib/snort_dynamicpreprocessor/ --dynamic-engine-lib-dir $out/lib/snort_dynamicengine";
+   src = fetchurl {
+     url = "mirror://gnu/glpk/${name}.tar.gz";
+-    sha256 = "0nz9ngmx23c8gbjr8l8ygnfaanxj2mwbl8awpg630bgrkxdnhc9j";
++    sha256 = "0syzix6qvpn0fzp08c84c8snansf1cam5vd0dk2w91mz2c85d18h";
+   };
  
-   postInstall = ''
-     wrapProgram $out/bin/snort --add-flags "--daq-dir ${daq}/lib/daq"
+   doCheck = true;
