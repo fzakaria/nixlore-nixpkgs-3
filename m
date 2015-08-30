@@ -1,44 +1,34 @@
 From: "Marius Bakke" <m.bakke@warwick.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python-linecache2: init at 1.0.0
-Date: Sun, 30 Aug 2015 09:47:25 +0000
-Message-ID: <9549.patch.3ca9c973d557@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python-testtools: make tests optional
+Date: Sun, 30 Aug 2015 09:47:26 +0000
+Message-ID: <9549.patch.5b83af167399@nixpkgs.nixlore.dev>
 In-Reply-To: <9549@nixpkgs.nixlore.dev>
 References: <9549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9549/commits/3ca9c973d557bae99685dc85ae66acf7f0a501b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9549/commits/5b83af1673997bb67728dcaeb8cafe815f72d6de
 X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/top-level/python-packages.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cd3d383aa29d..164bc95fade4 100644
+index 164bc95fade4..8cbc648e2f17 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4059,6 +4059,21 @@ let
+@@ -14105,8 +14105,9 @@ let
+       url = "https://pypi.python.org/packages/source/t/testtools/${name}.tar.gz";
+       sha256 = "15yxz8d70iy1b1x6gd7spvblq0mjxjardl4vnaqasxafzc069zca";
      };
-   };
- 
-+  linecache2 = buildPythonPackage rec {
-+    name = "linecache2-1.0.0";
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/l/linecache2/${name}.tar.gz";
-+      md5 = "7b25d0289ec36bff1f9e63c4329ce65c";
-+    };
+-
+-    buildInputs = with self; [ pbr ];
 +    doCheck = false;
-+    buildInputs = with pythonPackages; [ pbr ] ++
-+      stdenv.lib.optional doCheck [ unittest2 fixtures ];
-+    meta = {
-+      description = "Backports of the linecache module";
-+      homepage =  https://github.com/testing-cabal/linecache2;
-+    };
-+  };
-+
-   logilab_astng = buildPythonPackage rec {
-     name = "logilab-astng-0.24.3";
++    buildInputs = with self; [ pbr ] ++
++      stdenv.lib.optional doCheck [ traceback2 unittest2 ];
+     propagatedBuildInputs = with self; [ self.python_mimeparse self.extras lxml ];
  
+     meta = {
