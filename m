@@ -1,48 +1,44 @@
 From: "Marius Bakke" <m.bakke@warwick.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] oslosphinx: init at 3.1.0
-Date: Sun, 30 Aug 2015 09:52:09 +0000
-Message-ID: <9550.patch.642a10df0e29@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] stevedore: 0.15 -> 1.7.0
+Date: Sun, 30 Aug 2015 09:52:10 +0000
+Message-ID: <9550.patch.1869b8f213ae@nixpkgs.nixlore.dev>
 In-Reply-To: <9550@nixpkgs.nixlore.dev>
 References: <9550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9550/commits/642a10df0e29cfc03998c159e48ad314d91a7170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9550/commits/1869b8f213ae9b4d0e1a3bc4f629a27fa30ff459
 X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/top-level/python-packages.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 056cc63f85b0..6fc88325339f 100644
+index 6fc88325339f..49d5d1ad4b49 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9014,6 +9014,25 @@ let
+@@ -12808,16 +12808,17 @@ let
+   };
  
-   });
+   stevedore = buildPythonPackage rec {
+-    name = "stevedore-0.15";
++    name = "stevedore-1.7.0";
  
-+  oslosphinx = buildPythonPackage rec {
-+    name = "oslosphinx-3.1.0";
-+
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/o/oslosphinx/${name}.tar.gz";
-+      md5= "4fcac44bd6ef174586307a1508ff228f";
-+    };
-+
+     src = pkgs.fetchurl {
+       url = "http://pypi.python.org/packages/source/s/stevedore/${name}.tar.gz";
+-      sha256 = "bec9269cbfa58de4f0849ec79bb7d54eeeed9df8b5fbfa1637fbc68062822847";
++      sha256 = "149pjc0c3z6khjisn4yil3f94qjnzwafz093wc8rrzbw828qdkv8";
+     };
+ 
+-    buildInputs = with self; [ pbr pip ] ++ optional isPy26 argparse;
 +    doCheck = false;
-+
-+    buildInputs = with self; [
-+      pbr requests2
-+        (sphinx.override {src = pkgs.fetchurl {
-+          url = "https://pypi.python.org/packages/source/s/sphinx/sphinx-1.2.3.tar.gz";
-+          sha256 = "94933b64e2fe0807da0612c574a021c0dac28c7bd3c4a23723ae5a39ea8f3d04";
-+        };})
-+    ];
-+  };
-+
-   pagerduty = buildPythonPackage rec {
-     name = "pagerduty-${version}";
-     version = "0.2.1";
+ 
+-    propagatedBuildInputs = with self; [ setuptools ];
++    buildInputs = with self; [ pbr oslosphinx ];
++    propagatedBuildInputs = with self; [ six argparse ];
+ 
+     meta = {
+       description = "Manage dynamic plugins for Python applications";
