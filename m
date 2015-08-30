@@ -1,171 +1,151 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/62] openssl: Major bump 1.0.1 -> 1.0.2
-Date: Sun, 30 Aug 2015 00:52:17 +0000
-Message-ID: <9543.patch.eae9889b8225@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/62] ncurses: 5.9 -> 6.0
+Date: Sun, 30 Aug 2015 00:52:18 +0000
+Message-ID: <9543.patch.3f1d497fbe33@nixpkgs.nixlore.dev>
 In-Reply-To: <9543@nixpkgs.nixlore.dev>
 References: <9543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9543/commits/eae9889b8225a9acce42b4aa0b254ff9dca0a85c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9543/commits/3f1d497fbe331f731a3cb10632b7ebb99d489bf4
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/openssl/1.0.2.x.nix | 84 -------------------
- .../development/libraries/openssl/default.nix |  4 +-
- pkgs/development/web/iojs/default.nix         |  4 +-
- pkgs/top-level/all-packages.nix               |  8 --
- 4 files changed, 4 insertions(+), 96 deletions(-)
- delete mode 100644 pkgs/development/libraries/openssl/1.0.2.x.nix
+ .../development/libraries/ncurses/default.nix | 24 ++++------
+ .../development/libraries/ncurses/gcc-5.patch | 46 -------------------
+ 2 files changed, 10 insertions(+), 60 deletions(-)
+ delete mode 100644 pkgs/development/libraries/ncurses/gcc-5.patch
 
-diff --git a/pkgs/development/libraries/openssl/1.0.2.x.nix b/pkgs/development/libraries/openssl/1.0.2.x.nix
-deleted file mode 100644
-index 28254cb390d4..000000000000
---- a/pkgs/development/libraries/openssl/1.0.2.x.nix
-+++ /dev/null
-@@ -1,84 +0,0 @@
--{ stdenv, fetchurl, perl
--, withCryptodev ? false, cryptodevHeaders }:
+diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+index c505d89a6d8f..046c7347f863 100644
+--- a/pkgs/development/libraries/ncurses/default.nix
++++ b/pkgs/development/libraries/ncurses/default.nix
+@@ -1,38 +1,39 @@
+-{ lib, stdenv, fetchurl
++{ lib, stdenv, fetchurl, pkgconfig, libtool
+ 
+ , mouseSupport ? false
+ , unicode ? true
+ 
+ , gpm
 -
--with stdenv.lib;
--let
--  opensslCrossSystem = attrByPath [ "openssl" "system" ]
--    (throw "openssl needs its platform name cross building" null)
--    stdenv.cross;
--in
--stdenv.mkDerivation rec {
--  name = "openssl-1.0.2d";
--
--  src = fetchurl {
--    urls = [
--      "http://www.openssl.org/source/${name}.tar.gz"
--      "http://openssl.linux-mirror.org/source/${name}.tar.gz"
--    ];
--    sha1 = "d01d17b44663e8ffa6a33a5a30053779d9593c3d";
--  };
--
--  patches = optional stdenv.isCygwin ./1.0.1-cygwin64.patch;
--
--  nativeBuildInputs = [ perl ];
--  buildInputs = stdenv.lib.optional withCryptodev cryptodevHeaders;
--
--  # On x86_64-darwin, "./config" misdetects the system as
--  # "darwin-i386-cc".  So specify the system type explicitly.
--  configureScript =
--    if stdenv.system == "x86_64-darwin" then "./Configure darwin64-x86_64-cc"
--    else if stdenv.system == "x86_64-solaris" then "./Configure solaris64-x86_64-gcc"
--    else "./config";
--
--  configureFlags = [
--    "shared"
--    "--libdir=lib"
--    "--openssldir=etc/ssl"
--  ] ++ stdenv.lib.optionals withCryptodev [
--    "-DHAVE_CRYPTODEV"
--    "-DUSE_CRYPTODEV_DIGESTS"
--  ];
--
--  makeFlags = [
--    "MANDIR=$(out)/share/man"
--  ];
--
--  # Parallel building is broken in OpenSSL.
--  enableParallelBuilding = false;
--
--  postInstall = ''
--    # If we're building dynamic libraries, then don't install static
--    # libraries.
--    if [ -n "$(echo $out/lib/*.so $out/lib/*.dylib $out/lib/*.dll)" ]; then
--        rm "$out/lib/"*.a
--    fi
--
--    # remove dependency on Perl at runtime
--    rm -r $out/etc/ssl/misc $out/bin/c_rehash
--  '';
--
--  postFixup = ''
--    # Check to make sure we don't depend on perl
--    if grep -r '${perl}' $out; then
--      echo "Found an erroneous dependency on perl ^^^" >&2
--      exit 1
--    fi
--  '';
--
--  crossAttrs = {
--    preConfigure=''
--      # It's configure does not like --build or --host
--      export configureFlags="${concatStringsSep " " (configureFlags ++ [ opensslCrossSystem ])}"
--    '';
--
--    configureScript = "./Configure";
--  };
--
--  meta = {
--    homepage = http://www.openssl.org/;
--    description = "A cryptographic library that implements the SSL and TLS protocols";
--    platforms = stdenv.lib.platforms.all;
--    maintainers = [ stdenv.lib.maintainers.simons ];
--    priority = 10; # resolves collision with ‘man-pages’
--  };
--}
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index ca3e7999f9be..31bd7fb2d673 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -8,14 +8,14 @@ let
-     stdenv.cross;
- in
+-# Extra Options
+-, abiVersion ? "5"
+ }:
+ 
  stdenv.mkDerivation rec {
--  name = "openssl-1.0.1p";
-+  name = "openssl-1.0.2d";
+-  name = "ncurses-5.9";
++  name = "ncurses-6.0";
  
    src = fetchurl {
-     urls = [
-       "http://www.openssl.org/source/${name}.tar.gz"
-       "http://openssl.linux-mirror.org/source/${name}.tar.gz"
-     ];
--    sha1 = "9d1977cc89242cd11471269ece2ed4650947c046";
-+    sha256 = "671c36487785628a703374c652ad2cebea45fa920ae5681515df25d9f2c9a8c8";
+     url = "mirror://gnu/ncurses/${name}.tar.gz";
+-    sha256 = "0fsn7xis81za62afan0vvm38bvgzg5wfmv1m86flqcj0nj7jjilh";
++    sha256 = "0q3jck7lna77z5r42f13c4xglc7azd19pxfrjrpgp2yf615w4lgm";
    };
  
-   outputs = [ "out" "man" ];
-diff --git a/pkgs/development/web/iojs/default.nix b/pkgs/development/web/iojs/default.nix
-index 6a0c8ca512e8..a44a6d6c6c4a 100644
---- a/pkgs/development/web/iojs/default.nix
-+++ b/pkgs/development/web/iojs/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, python, utillinux, openssl_1_0_2, http-parser, zlib, libuv }:
-+{ stdenv, fetchurl, python, utillinux, openssl, http-parser, zlib, libuv }:
+-  # gcc-5.patch should be removed after 5.9
+-  patches = [ ./clang.patch ./gcc-5.patch ];
++  patches = [ ./clang.patch ];
  
- let
-   version = "3.1.0";
-@@ -21,7 +21,7 @@ in stdenv.mkDerivation {
-   # causes configure to fail, so don't add --disable-static.
-   dontDisableStatic = true;
+   configureFlags = [
+     "--with-shared"
++    "--with-cxx-shared"
++    "--with-libtool"
+     "--without-debug"
++    "--enable-overwrite"  # Needed for proper header installation
+     "--enable-pc-files"
+     "--enable-symlinks"
+   ] ++ lib.optional unicode "--enable-widec";
  
--  buildInputs = [ python openssl_1_0_2 http-parser zlib libuv ] ++ (optional stdenv.isLinux utillinux);
-+  buildInputs = [ python openssl http-parser zlib libuv ] ++ (optional stdenv.isLinux utillinux);
-   setupHook = ../nodejs/setup-hook.sh;
++  nativeBuildInputs = [ pkgconfig libtool ];
+   buildInputs = lib.optional (mouseSupport && stdenv.isLinux) gpm;
  
-   passthru.interpreterName = "iojs";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e924feaf78e9..da0a18c9ed7d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7706,14 +7706,6 @@ let
-     };
-   };
+   preConfigure = ''
+     configureFlagsArray+=("--includedir=$out/include")
+     export PKG_CONFIG_LIBDIR="$out/lib/pkgconfig"
+     mkdir -p "$PKG_CONFIG_LIBDIR"
++    configureFlagsArray+=("--with-pkg-config-libdir=$PKG_CONFIG_LIBDIR")
+   '' + lib.optionalString stdenv.isCygwin ''
+     sed -i -e 's,LIB_SUFFIX="t,LIB_SUFFIX=",' configure
+   '';
+@@ -69,7 +70,6 @@ stdenv.mkDerivation rec {
+         for dylibtype in so dll dylib; do
+           if [ -e "$out/lib/lib''${lib}$suffix.$dylibtype" ]; then
+             ln -svf lib''${lib}$suffix.$dylibtype $out/lib/lib$lib$newsuffix.$dylibtype
+-            ln -svf lib''${lib}$suffix.$dylibtype.${abiVersion} $out/lib/lib$lib$newsuffix.$dylibtype.${abiVersion}
+           fi
+         done
+         for statictype in a dll.a la; do
+@@ -82,10 +82,6 @@ stdenv.mkDerivation rec {
+     done
+   '';
  
--  openssl_1_0_2 = callPackage ../development/libraries/openssl/1.0.2.x.nix {
--    fetchurl = fetchurlBoot;
--    cryptodevHeaders = linuxPackages.cryptodev.override {
--      fetchurl = fetchurlBoot;
--      onlyHeaders = true;
--    };
--  };
+-  preFixup = ''
+-    rm $out/lib/*.a
+-  '';
 -
-   openwsman = callPackage ../development/libraries/openwsman {};
+   meta = {
+     description = "Free software emulation of curses in SVR4 and more";
  
-   ortp = callPackage ../development/libraries/ortp { };
+@@ -112,6 +108,6 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     ldflags = "-lncurses";
+-    inherit unicode abiVersion;
++    inherit unicode;
+   };
+ }
+diff --git a/pkgs/development/libraries/ncurses/gcc-5.patch b/pkgs/development/libraries/ncurses/gcc-5.patch
+deleted file mode 100644
+index 2448229b88e1..000000000000
+--- a/pkgs/development/libraries/ncurses/gcc-5.patch
++++ /dev/null
+@@ -1,46 +0,0 @@
+-https://bugs.gentoo.org/545114
+-
+-extracted from the upstream change (which had many unrelated commits in one)
+-
+-From 97bb4678dc03e753290b39bbff30ba2825df9517 Mon Sep 17 00:00:00 2001
+-From: "Thomas E. Dickey" <dickey@invisible-island.net>
+-Date: Sun, 7 Dec 2014 03:10:09 +0000
+-Subject: [PATCH] ncurses 5.9 - patch 20141206
+-
+-+ modify MKlib_gen.sh to work around change in development version of
+-  gcc introduced here:
+-	  https://gcc.gnu.org/ml/gcc-patches/2014-06/msg02185.html
+-	  https://gcc.gnu.org/ml/gcc-patches/2014-07/msg00236.html
+-  (reports by Marcus Shawcroft, Maohui Lei).
+-
+-diff --git a/ncurses/base/MKlib_gen.sh b/ncurses/base/MKlib_gen.sh
+-index d8cc3c9..b91398c 100755
+---- a/ncurses/base/MKlib_gen.sh
+-+++ b/ncurses/base/MKlib_gen.sh
+-@@ -474,11 +474,22 @@ sed -n -f $ED1 \
+- 	-e 's/gen_$//' \
+- 	-e 's/  / /g' >>$TMP
+- 
+-+cat >$ED1 <<EOF
+-+s/  / /g
+-+s/^ //
+-+s/ $//
+-+s/P_NCURSES_BOOL/NCURSES_BOOL/g
+-+EOF
+-+
+-+# A patch discussed here:
+-+#	https://gcc.gnu.org/ml/gcc-patches/2014-06/msg02185.html
+-+# introduces spurious #line markers.  Work around that by ignoring the system's
+-+# attempt to define "bool" and using our own symbol here.
+-+sed -e 's/bool/P_NCURSES_BOOL/g' $TMP > $ED2
+-+cat $ED2 >$TMP
+-+
+- $preprocessor $TMP 2>/dev/null \
+--| sed \
+--	-e 's/  / /g' \
+--	-e 's/^ //' \
+--	-e 's/_Bool/NCURSES_BOOL/g' \
+-+| sed -f $ED1 \
+- | $AWK -f $AW2 \
+- | sed -f $ED3 \
+- | sed \
