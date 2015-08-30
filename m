@@ -1,15 +1,17 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "sofuture" <sofuture@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager: build with dnsmasq
-Date: Sun, 30 Aug 2015 01:09:14 +0000
-Message-ID: <9541.closed.1440896954@nixpkgs.nixlore.dev>
-In-Reply-To: <9541@nixpkgs.nixlore.dev>
-References: <9541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add hack font
+Date: Sun, 30 Aug 2015 01:28:17 +0000
+Message-ID: <9545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9541
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9545
+X-GitHub-Login: sofuture
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+add package for [hack](http://sourcefoundry.org/hack/) font
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9545
+base-commit: c2de55e6f85071052e965c309cb5dd694bbed59d
