@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager: Error: Failed to add '<ssid>' connection: Insufficient privileges.
-Date: Sun, 30 Aug 2015 21:43:09 +0000
-Message-ID: <9532.c136197730@nixpkgs.nixlore.dev>
-In-Reply-To: <9532@nixpkgs.nixlore.dev>
-References: <9532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python-packages dask: init at 0.7.0
+Date: Sun, 30 Aug 2015 22:00:11 +0000
+Message-ID: <9519.merged.1440972011@nixpkgs.nixlore.dev>
+In-Reply-To: <9519@nixpkgs.nixlore.dev>
+References: <9519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9532#issuecomment-136197730
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9519
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous nixos-unstable release: 69367e4ebcacd65b8e4fce52c80c7d6bda20c404
+Merged into master as ca29db9262cb423ae4fef4811538dba3fe6d59c7.
