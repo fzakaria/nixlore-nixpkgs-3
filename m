@@ -1,15 +1,20 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "sg2002" <sg2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.5.0 -> 2.5.1
-Date: Mon, 31 Aug 2015 22:07:43 +0000
-Message-ID: <9584.c136514168@nixpkgs.nixlore.dev>
-In-Reply-To: <9584@nixpkgs.nixlore.dev>
-References: <9584@nixpkgs.nixlore.dev>
+Subject: VNC service with KDE
+Date: Mon, 31 Aug 2015 23:21:35 +0000
+Message-ID: <9585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9584#issuecomment-136514168
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9585
+X-GitHub-Login: sg2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem. You're the one who did the work :-)
+Since jobs are deprecated, people who want to get a VNC server running need to use systemd.
+
+The problem is that writing a systemd unit for, for example tightvnc with KDE is extremely hard, since you have to pass to it every single path that KDE needs.
+
+So NixOS would probably need to provide some kind of "KDE in VNC" package, that would provide those paths and can be easily required by a systemd unit.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9585
