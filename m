@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bash build failure on 15.09
-Date: Mon, 31 Aug 2015 04:23:01 +0000
-Message-ID: <9504.c136248903@nixpkgs.nixlore.dev>
-In-Reply-To: <9504@nixpkgs.nixlore.dev>
-References: <9504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: fixed service to follow correct defaults and additional configurability
+Date: Mon, 31 Aug 2015 05:45:40 +0000
+Message-ID: <9477.c136272912@nixpkgs.nixlore.dev>
+In-Reply-To: <9477@nixpkgs.nixlore.dev>
+References: <9477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9504#issuecomment-136248903
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9477#issuecomment-136272912
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If there's an issue with nix's implementation of multiple outputs, has anyone filed a bug against the NixOS/nix repo?
+Can't add much value here. I'm running on OS X. :) The changes sound and look sensible, to me, though (at a superficial glance).
