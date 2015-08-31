@@ -1,15 +1,18 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "dfoxfranke" <dfoxfranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen: remove 4.4.1 + fixes compilation of 4.5.x
-Date: Mon, 31 Aug 2015 14:52:57 +0000
-Message-ID: <9577.closed.1441032777@nixpkgs.nixlore.dev>
-In-Reply-To: <9577@nixpkgs.nixlore.dev>
-References: <9577@nixpkgs.nixlore.dev>
+Subject: wpa_supplicant: service won't start if config file is a link to the store
+Date: Mon, 31 Aug 2015 16:39:12 +0000
+Message-ID: <9578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9577
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9578
+X-GitHub-Login: dfoxfranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The `preStart` script for `wpa_supplicant` tries to set permissions and possibly append text to `/etc/wpa_supplicant.conf`. If these operations fail, the daemon won't start. This is annoying for users who have their own system modules which generate a `wpa_supplicant` configuration as a read-only file in the store.
+
+See also #9466, cc @thoughtpolice.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9578
