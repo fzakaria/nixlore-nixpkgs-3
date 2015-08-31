@@ -1,15 +1,15 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: fixed service to follow correct defaults and additional configurability
-Date: Mon, 31 Aug 2015 05:45:40 +0000
-Message-ID: <9477.c136272912@nixpkgs.nixlore.dev>
-In-Reply-To: <9477@nixpkgs.nixlore.dev>
-References: <9477@nixpkgs.nixlore.dev>
+Subject: Re: Rename `inotifyTools` to `inotify-tools`
+Date: Mon, 31 Aug 2015 07:30:50 +0000
+Message-ID: <9456.c136287536@nixpkgs.nixlore.dev>
+In-Reply-To: <9456@nixpkgs.nixlore.dev>
+References: <9456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9477#issuecomment-136272912
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9456#issuecomment-136287536
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't add much value here. I'm running on OS X. :) The changes sound and look sensible, to me, though (at a superficial glance).
+@Havvy: the deprecation of a name might be for different reasons, such us upstream renaming (cool-old-term -> cool-retro-term). We would have to split away this specific naming-unification group, which does make most of all deprecations ATM.
