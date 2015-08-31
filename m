@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lowfatcomputing" <lowfatcomputing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pirate-get: init at 0.2.7
-Date: Mon, 31 Aug 2015 13:43:56 +0000
-Message-ID: <9574.merged.1441028636@nixpkgs.nixlore.dev>
-In-Reply-To: <9574@nixpkgs.nixlore.dev>
-References: <9574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] multimarkdown: init at 4.7.1
+Date: Mon, 31 Aug 2015 13:55:15 +0000
+Message-ID: <9575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9574
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9575
+X-GitHub-Login: lowfatcomputing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77f18a152bcb92a329fc6cef6712b095c7aff752.
+Added package for the new (v4) multimarkdown. You can ignore NixOS/nixpkgs/pull/9567.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9575
+base-commit: ea7b5bb8b0462a01fc5288eb94dca0b0d779bd2b
