@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 1.6.0 -> 1.6.2
-Date: Sat, 29 Aug 2015 16:50:41 +0000
-Message-ID: <8406.closed.1440867041@nixpkgs.nixlore.dev>
-In-Reply-To: <8406@nixpkgs.nixlore.dev>
-References: <8406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Make mariadb conform to multiple-outputs
+Date: Mon, 31 Aug 2015 07:30:50 +0000
+Message-ID: <8494.c136287538@nixpkgs.nixlore.dev>
+In-Reply-To: <8494@nixpkgs.nixlore.dev>
+References: <8494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8406
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8494#issuecomment-136287538
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+So there is a way to make it work now?
