@@ -1,17 +1,19 @@
-From: "lowfatcomputing" <lowfatcomputing@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psoc-programmer: init at 2014-11-26
-Date: Mon, 31 Aug 2015 19:48:37 +0000
-Message-ID: <9566.c136480621@nixpkgs.nixlore.dev>
-In-Reply-To: <9566@nixpkgs.nixlore.dev>
-References: <9566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curaLulzbot: init at 15.02.1-1.03-5064
+Date: Mon, 31 Aug 2015 20:47:55 +0000
+Message-ID: <9582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9566#issuecomment-136480621
-X-GitHub-Login: lowfatcomputing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9582
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd be interested in feedback or alternative suggestions (if any) about the psoc-prog wrapper script I created because of the long config directory path.
+A fork of the official Cura application for Lulzbot 3D printers.
 
-I'm concerned that the name `prog` will have conflicts with other packages. I'm going to go modify `prog` later tonight to read config from a default directory unless otherwise specified on cli and rename the executable to `psoc-prog`. Upstream is inactive.
+This package is using the binary Debian package from Aleph Objects since it's the official supported/stable package.  Building from source is currently very painful since the project is split into two repositories and the release tags are a mess.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9582
+base-commit: c30410e2dcf9d58facd7ccc09078cf0ec34cd3b7
