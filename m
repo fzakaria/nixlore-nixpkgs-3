@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add note about using profiledHaskellPackages
-Date: Mon, 31 Aug 2015 11:01:03 +0000
-Message-ID: <9573.merged.1441018863@nixpkgs.nixlore.dev>
-In-Reply-To: <9573@nixpkgs.nixlore.dev>
-References: <9573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makeWrapper: accept `--argv0` flag
+Date: Mon, 31 Aug 2015 11:05:11 +0000
+Message-ID: <9562.c136336058@nixpkgs.nixlore.dev>
+In-Reply-To: <9562@nixpkgs.nixlore.dev>
+References: <9562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9573
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9562#issuecomment-136336058
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5409b4ed45540c2c00dc4f02f1d0cc65ff97f49.
+Yes, this new proposal certainly seems the best option so far :-)
