@@ -1,19 +1,25 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Better Ruby/Bundler infrastructure
-Date: Tue, 01 Sep 2015 10:27:59 +0000
-Message-ID: <8612.c136667248@nixpkgs.nixlore.dev>
-In-Reply-To: <8612@nixpkgs.nixlore.dev>
-References: <8612@nixpkgs.nixlore.dev>
+Subject: Re: find -perm /mode doesn't work on Darwin
+Date: Tue, 01 Sep 2015 21:36:48 +0000
+Message-ID: <9044.c136868413@nixpkgs.nixlore.dev>
+In-Reply-To: <9044@nixpkgs.nixlore.dev>
+References: <9044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8612#issuecomment-136667248
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9044#issuecomment-136868413
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 for the new approach. It should solve having to re-build all the ruby dependencies whenever the gemset.nix is changing.
+> Yes the issue is that patch-shebangs.sh depends on the new
+> findutils which isn't available during stage2. I also don't see
+> the findutils being installed during the various stages of the
+> darwin stdenv. It's a bit of a chicken and egg problem since the
+> installation of findutils probably depends on the patch-shebang
+> script.
 
-Have you had any thoughts on injecting runtime dependencies like openssl ? Right now it has to be done on the app level but I feel like it could be made part of the gem dependencies.
-
-Dealing with rubygems and bundler is quite insane. I wish they where only used to host, resolve and build dependencies. If fact it's possible to go one step further and completely abandon rubygems and bundler at runtime. All the runtime needs is all the ruby lib paths in the RUBYLIB environment variable. That also makes startup faster because no gem "activation" is necessary. (EDIT: rails is a different story because it depends on bundler specifically)
+Shouldn't the find (or whole findutils) be somehow part of the
+bootstrapping tools instead of depending on host OS programs?
+E.g. busybox has a find applet.  Or is that one not suitable?  Or we
+don't use busybox for bootstrapping?
