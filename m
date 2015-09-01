@@ -1,15 +1,15 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncthing can't start because it can't find its binary
-Date: Tue, 01 Sep 2015 18:41:13 +0000
-Message-ID: <9596.c136823798@nixpkgs.nixlore.dev>
-In-Reply-To: <9596@nixpkgs.nixlore.dev>
-References: <9596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 6.9.1-0 -> 6.9.2-0
+Date: Tue, 01 Sep 2015 19:56:16 +0000
+Message-ID: <9591.closed.1441137376@nixpkgs.nixlore.dev>
+In-Reply-To: <9591@nixpkgs.nixlore.dev>
+References: <9591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9596#issuecomment-136823798
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9591
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wkennington Thanks!
+Closed without merging.
