@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-anthy: 1.5.6 -> 1.5.7
-Date: Tue, 01 Sep 2015 17:31:23 +0000
-Message-ID: <9595.merged.1441128683@nixpkgs.nixlore.dev>
-In-Reply-To: <9595@nixpkgs.nixlore.dev>
-References: <9595@nixpkgs.nixlore.dev>
+Subject: Re: syncthing can't start because it can't find its binary
+Date: Tue, 01 Sep 2015 18:07:07 +0000
+Message-ID: <9596.c136814521@nixpkgs.nixlore.dev>
+In-Reply-To: <9596@nixpkgs.nixlore.dev>
+References: <9596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9595
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9596#issuecomment-136814521
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ab89ab1e6afabd0d6a2001cfbb7c1690f5aa65e.
+Syncthing isn't supposed to build with go 1.5 at this point AFAICT. I didn't do the update to .22 but when I tried to prepare .23 today I noticed that the default changed and started using 1.4 explicitly.
+
+Unfortunately there's other stuff (psutils) broken at the moment for me on OS X so I wasn't able to wrap this up today.
