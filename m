@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python-INGInious: add at 0.3.dev1
-Date: Tue, 01 Sep 2015 01:26:41 +0000
-Message-ID: <9240.merged.1441070801@nixpkgs.nixlore.dev>
-In-Reply-To: <9240@nixpkgs.nixlore.dev>
-References: <9240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixuser: declarative user environments
+Date: Tue, 01 Sep 2015 04:30:13 +0000
+Message-ID: <9250.c136582415@nixpkgs.nixlore.dev>
+In-Reply-To: <9250@nixpkgs.nixlore.dev>
+References: <9250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9240
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9250#issuecomment-136582415
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as beda13e18ab13c74a8fd55e8cf07b51c3253e947.
+> if/when this is merged into NixOS, all of the systemd.services.user.\* options should probably be removed/deprecated
+
+This is highly debatable. It is perfectly valid for an admin to want to provide predefined user services for its users through `configuration.nix`.
