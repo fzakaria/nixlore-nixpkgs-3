@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lttng-modules: 2.6.0-5 -> 2.6.2-1, fixes build on kernel 3.18
-Date: Tue, 01 Sep 2015 12:16:06 +0000
-Message-ID: <9588.closed.1441109766@nixpkgs.nixlore.dev>
-In-Reply-To: <9588@nixpkgs.nixlore.dev>
-References: <9588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] txt2tags: init at 2.6
+Date: Tue, 01 Sep 2015 12:58:22 +0000
+Message-ID: <9594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9588
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9594
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+txt2tags is a KISS markup language
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9594
+base-commit: b4ad13f667143a444a82fd9da5b46d65ff32a26b
