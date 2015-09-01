@@ -1,28 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wrapPython mangles some shebang lines
-Date: Tue, 01 Sep 2015 11:20:39 +0000
-Message-ID: <9593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lttng-modules: 2.6.0-5 -> 2.6.2-1, fixes build on kernel 3.18
+Date: Tue, 01 Sep 2015 11:23:54 +0000
+Message-ID: <9588.c136678660@nixpkgs.nixlore.dev>
+In-Reply-To: <9588@nixpkgs.nixlore.dev>
+References: <9588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9593
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9588#issuecomment-136678660
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For example, it will rewrite
-
-```
-#! /usr/bin/env python2.7
-```
-
-to
-
-```
-#! /nix/store/ys8vhhxncry5plwzma27vdgz5cv59f2s-python-2.7.10/bin/python2.72.7
-```
-
-(note `2.72.7` at the end)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/9593
+@lethalman: Thanks, looks good. (I gave up on lttng-modules for a while after pointing out to them that the latest releases didn't build and they didn't do anything about it.) If you or anyone else doesn't merge it now, I'll do it when I get home from work.
