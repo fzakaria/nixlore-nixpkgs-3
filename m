@@ -1,46 +1,26 @@
-From: "Luca Bruno" <lethalman88@gmail.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lttng-modules: 2.6.0-5 -> 2.6.2-1, fixes build on kernel 3.18
-Date: Tue, 01 Sep 2015 08:48:39 +0000
-Message-ID: <9588.patch.74d1c1f20880@nixpkgs.nixlore.dev>
-In-Reply-To: <9588@nixpkgs.nixlore.dev>
-References: <9588@nixpkgs.nixlore.dev>
+Subject: Re: The Eclipse executable launcher was unable to locate its companion shared library
+Date: Tue, 01 Sep 2015 08:58:13 +0000
+Message-ID: <9587.c136640208@nixpkgs.nixlore.dev>
+In-Reply-To: <9587@nixpkgs.nixlore.dev>
+References: <9587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9588/commits/74d1c1f208802e22ec5d6695294c6e076b95854a
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9587#issuecomment-136640208
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/lttng-modules/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+In the generated `eclipse` script, removing the `exec` seems to fix the problem:
 
-diff --git a/pkgs/os-specific/linux/lttng-modules/default.nix b/pkgs/os-specific/linux/lttng-modules/default.nix
-index 5fe065d3cc66..128838c9c5cc 100644
---- a/pkgs/os-specific/linux/lttng-modules/default.nix
-+++ b/pkgs/os-specific/linux/lttng-modules/default.nix
-@@ -1,16 +1,17 @@
--{ stdenv, fetchgit, kernel }:
-+{ stdenv, fetchFromGitHub, kernel }:
- 
- assert stdenv.lib.versionAtLeast kernel.version "3.4";  # fails on 3.2
- 
- stdenv.mkDerivation rec {
-   pname = "lttng-modules-${version}";
-   name = "${pname}-${kernel.version}";
--  version = "2.6.0-5-g1b2a542";
-+  version = "2.6.2-1-g7a88f8b";
- 
--  src = fetchgit {
--    url = "https://github.com/lttng/lttng-modules.git";
--    rev = "1b2a5429de815c95643df2eadf91253909708728";
--    sha256 = "0zccaiadnk0xl6xrqaqlg9rpkwjgbq2fiyc3psylzqimnx0ydxc2";
-+  src = fetchFromGitHub {
-+    owner = "lttng";
-+    repo = "lttng-modules";
-+    rev = "7a88f8b50696dd71e80c08661159caf8e119bf51";
-+    sha256 = "1i185dvk4wn7fmmx1zfv6g15x8wi38jmav2dmq0mmy8cvriajq8h";
-   };
- 
-   preConfigure = ''
+``` patch
+--- /nix/store/ab0nff29jim5vmsgj9phaqg1bh5sgkzh-eclipse-sdk-4.5/bin/eclipse 1970-01-01 01:00:01.000000000 +0100
++++ /tmp/eclipse    2015-09-01 10:56:52.056133253 +0200
+@@ -1,4 +1,4 @@
+ #! /nix/store/548wfw1i43glkx8lkyjmbg59h6127qky-bash-4.3-p39/bin/bash -e
+ export PATH=/nix/store/rf9gx5mr9shzabhhr2rx1sj6k5pv2c3w-openjdk-8u60b24-jre/bin${PATH:+:}$PATH
+ export LD_LIBRARY_PATH=/nix/store/26zyb2byw1sqr2afbz6ql3352ri847jd-glib-2.44.1/lib:/nix/store/c62hagflgrp9n1bahmxwlfyn0a2c4kwf-gtk+-2.24.28/lib:/nix/store/mjn78jwnbnskllxrq7r6rp2kw87fq0yn-libXtst-1.2.2/lib:/nix/store/yvm7gs12sn0pdiqy9ij76012wafxzjr6-webkitgtk-2.4.9/lib${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH
+-exec -a "$0" /nix/store/ab0nff29jim5vmsgj9phaqg1bh5sgkzh-eclipse-sdk-4.5/eclipse/eclipse -configuration $HOME/.eclipse/org.eclipse.platform_4.5.0/configuration "${extraFlagsArray[@]}" "$@"
++/nix/store/ab0nff29jim5vmsgj9phaqg1bh5sgkzh-eclipse-sdk-4.5/eclipse/eclipse -configuration $HOME/.eclipse/org.eclipse.platform_4.5.0/configuration "${extraFlagsArray[@]}" "$@"
+```
