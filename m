@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gohufont: add console version
-Date: Tue, 01 Sep 2015 18:54:53 +0000
-Message-ID: <9510.c136827174@nixpkgs.nixlore.dev>
-In-Reply-To: <9510@nixpkgs.nixlore.dev>
-References: <9510@nixpkgs.nixlore.dev>
+Subject: Re: python-packages scikit-learn: doctests fail at 15.09 and master
+Date: Tue, 01 Sep 2015 19:49:22 +0000
+Message-ID: <9472.closed.1441136962@nixpkgs.nixlore.dev>
+In-Reply-To: <9472@nixpkgs.nixlore.dev>
+References: <9472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9510#issuecomment-136827174
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9472
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#9576 as been merged. It should build fine now.
+Closed.
