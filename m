@@ -1,32 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lxc and taskwarrior use deprecated 'have' command from bash-completion package
-Date: Wed, 02 Sep 2015 19:17:45 +0000
-Message-ID: <9616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive-moderntimeline: 0.8 (broken) -> 0.9
+Date: Wed, 02 Sep 2015 19:29:29 +0000
+Message-ID: <9612.c137221089@nixpkgs.nixlore.dev>
+In-Reply-To: <9612@nixpkgs.nixlore.dev>
+References: <9612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9616
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9612#issuecomment-137221089
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-whenever starting a new bash instance, I get the following grep help text:
-
-```
-Aufruf: grep [OPTION]... MUSTER [DATEI]...
-„grep --help“ liefert weitere Informationen.
-```
-
-which translates to:
-
-```
-Usage: grep [OPTION]... PATTERN [FILE]...
-Try 'grep --help' for more information.
-```
-
-My rc scripts do not contain the related call to `grep`, I confirmed this by re-`source`-ing my init scripts.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/9616
+Note: you might be interested in the new TeX infrastructure https://github.com/NixOS/nixpkgs/issues/287#issuecomment-136310741.
