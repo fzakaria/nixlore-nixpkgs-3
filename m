@@ -1,23 +1,37 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wxPython always uses Python 2.7
-Date: Wed, 02 Sep 2015 15:58:13 +0000
-Message-ID: <9610@nixpkgs.nixlore.dev>
+Subject: cpupower needs modprobe
+Date: Wed, 02 Sep 2015 16:35:39 +0000
+Message-ID: <9611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9610
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9611
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thus `python34Packages.wxPython` actually uses 2.7 rather than 3.4:
+I noticed the following errors in my journal:
 
 ```
-$ nix-store -qR $(nix-instantiate -A python34Packages.wxPython) | grep python-
-/nix/store/xrig1svcrisl7fj2wikaw42ixdg93lsb-python-2.7.10.drv
+Sep 02 17:58:46 hera systemd[1]: Starting CPU Frequency Governor Setup...
+Sep 02 17:58:46 hera cpupower[479]: sh: modprobe: command not found
+Sep 02 17:58:46 hera cpupower[479]: Setting cpu: 0
+Sep 02 17:58:46 hera cpupower[479]: Error setting new values. Common errors:
+Sep 02 17:58:46 hera cpupower[479]: - Do you have proper administration rights? (super-user?)
+Sep 02 17:58:46 hera cpupower[479]: - Is the governor you requested available and modprobed?
+Sep 02 17:58:46 hera cpupower[479]: - Trying to set an invalid policy?
+Sep 02 17:58:46 hera cpupower[479]: - Trying to set a specific frequency, but userspace governor is not available,
+Sep 02 17:58:46 hera cpupower[479]: for example because of hardware which cannot be set to a specific frequency
+Sep 02 17:58:46 hera cpupower[479]: or because the userspace governor isn't loaded?
 ```
 
-(Noticed by accident, I don't actually need wxPython.)
+This is probably fixed by adding the following to `systemd.services.cpufreq` in `nixos/modules/tasks/cpu-freq.nix`:
+
+``` nix
+{ path = [ config.system.sbin.modprobe ]; }
+```
+
+(Note I'm on a recent checkout of `nixos-15.09-small`)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/9610
+GitHub: https://github.com/NixOS/nixpkgs/issues/9611
