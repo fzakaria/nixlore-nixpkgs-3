@@ -1,15 +1,17 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ffmpeg-full: align pkgname with attrname
-Date: Wed, 02 Sep 2015 11:24:10 +0000
-Message-ID: <9602.c137036741@nixpkgs.nixlore.dev>
+Date: Wed, 02 Sep 2015 11:36:55 +0000
+Message-ID: <9602.c137040368@nixpkgs.nixlore.dev>
 In-Reply-To: <9602@nixpkgs.nixlore.dev>
 References: <9602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9602#issuecomment-137036741
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9602#issuecomment-137040368
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this patch it's just a coincidence that ffmpeg-full gets picked over the ffmpeg package (non-full) so I don't feel too well about it. Really we should be using attribute names everywhere…
+Huh? I think it's the other way around, _without_ this patch it's a coincidence that the non-full version is picked.
+
+Yes, using attrnames would solve this, but as long as the "command-not-found" mechanism works the way it does, we better align attrnames and pkgnames.
