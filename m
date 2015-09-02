@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added afpfs-ng
-Date: Tue, 01 Sep 2015 15:56:11 +0000
-Message-ID: <7324.c136768541@nixpkgs.nixlore.dev>
-In-Reply-To: <7324@nixpkgs.nixlore.dev>
-References: <7324@nixpkgs.nixlore.dev>
+Subject: Re: mutableUsers = false; can lock you out of root
+Date: Wed, 02 Sep 2015 14:18:31 +0000
+Message-ID: <7308.closed.1441203511@nixpkgs.nixlore.dev>
+In-Reply-To: <7308@nixpkgs.nixlore.dev>
+References: <7308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7324#issuecomment-136768541
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7308
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This actually worked but needs to resolve a conflict with current master and also follow the new commit guidelines from CONTRIBUTING.md
+Closed.
