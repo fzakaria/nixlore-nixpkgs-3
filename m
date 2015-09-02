@@ -1,84 +1,82 @@
 From: "Kovacsics Robert (NixOS-SSD2)" <kovirobi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] wmii-hg: init at 2012-12-09
-Date: Wed, 02 Sep 2015 15:37:36 +0000
-Message-ID: <9609.patch.97aea3a85735@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] wmii service: refactor to use wmii_hg
+Date: Wed, 02 Sep 2015 15:37:37 +0000
+Message-ID: <9609.patch.f0fd7ec5f72f@nixpkgs.nixlore.dev>
 In-Reply-To: <9609@nixpkgs.nixlore.dev>
 References: <9609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9609/commits/97aea3a857359a5205f56c98a8476ef73efa39ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9609/commits/f0fd7ec5f72fe61673783ee9f67cf86342a520f4
 X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/wmii-hg/default.nix       | 45 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/applications/window-managers/wmii-hg/default.nix
+ .../services/x11/window-managers/wmii.nix     | 28 ++++++++-----------
+ 1 file changed, 12 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/wmii-hg/default.nix b/pkgs/applications/window-managers/wmii-hg/default.nix
-new file mode 100644
-index 000000000000..a7d492a05dc8
---- /dev/null
-+++ b/pkgs/applications/window-managers/wmii-hg/default.nix
-@@ -0,0 +1,45 @@
-+{ stdenv, fetchhg, pkgconfig, libixp_hg, txt2tags, dash, python
-+, libX11 , libXrender, libXext, libXinerama, libXrandr, libXft }:
-+
-+stdenv.mkDerivation rec {
-+  rev = "2823";
-+  version = "hg-2012-12-09";
-+  name = "wmii-${version}";
-+
-+  src = fetchhg {
-+    url = https://code.google.com/p/wmii/;
-+    sha256 = "1wqw41jb2fhq902a04ixfzmx0lia1pawahm1ymyrs3is6mm32r51";
-+    inherit rev;
-+  };
-+
-+  # for dlopen-ing
-+  patchPhase = ''
-+    substituteInPlace lib/libstuff/x11/xft.c --replace "libXft.so" "${libXft}/lib/libXft.so"
-+  '';
-+
-+  configurePhase = ''
-+    for file in $(grep -lr '#!.*sh'); do
-+      sed -i 's|#!.*sh|#!${dash}/bin/dash|' $file
-+    done
-+
-+    cat <<EOF >> config.mk
-+    PREFIX = $out
-+    LIBIXP = ${libixp_hg}/lib/libixp.a
-+    BINSH = ${dash}/bin/dash
-+    EOF
-+  '';
-+
-+  buildInputs = [ pkgconfig libixp_hg txt2tags dash python
-+                  libX11 libXrender libXext libXinerama libXrandr libXft ];
-+
-+  # For some reason including mercurial in buildInputs did not help
-+  makeFlags = "WMII_HGVERSION=hg${rev}";
-+
-+  meta = {
-+    homepage = "https://code.google.com/p/wmii/";
-+    description = "A small window manager controlled by a 9P filesystem";
-+    maintainers = with stdenv.lib.maintainers; [ kovirobi ];
-+    license = stdenv.lib.licenses.mit;
-+    inherit version;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cd7673ab0ae1..bd50784e636d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13324,6 +13324,8 @@ let
-     includeUnpack = config.stdenv.includeUnpack or false;
+diff --git a/nixos/modules/services/x11/window-managers/wmii.nix b/nixos/modules/services/x11/window-managers/wmii.nix
+index 75f6fdfe3bc4..e6f534a1be66 100644
+--- a/nixos/modules/services/x11/window-managers/wmii.nix
++++ b/nixos/modules/services/x11/window-managers/wmii.nix
+@@ -1,47 +1,43 @@
+-{ config, lib, pkgs, ... }:
+-
+-with lib;
++{ config, lib, pkgs, options, modulesPath }:
+ 
+ let
+-
++  inherit (lib) mkOption mkIf singleton;
+   cfg = config.services.xserver.windowManager.wmii;
+-
++  wmii = pkgs.wmii_hg;
+ in
+-
+ {
+   options = {
+-
+     services.xserver.windowManager.wmii.enable = mkOption {
+       default = false;
+       example = true;
+       description = "Enable the wmii window manager.";
+     };
+-
    };
  
-+  wmii_hg = callPackage ../applications/window-managers/wmii-hg { };
-+
-   wordnet = callPackage ../applications/misc/wordnet { };
+   config = mkIf cfg.enable {
+-
+     services.xserver.windowManager.session = singleton
+       # stop wmii by
+       #   $wmiir xwrite /ctl quit
+       # this will cause wmii exiting with exit code 0
++      # (or "mod+a quit", which is bound to do the same thing in wmiirc
++      # by default)
+       #
+       # why this loop?
+       # wmii crashes once a month here. That doesn't matter that much
+-      # wmii can recover very well. However without loop the x session terminates and then your workspace setup is
+-      # lost and all applications running on X will terminate.
++      # wmii can recover very well. However without loop the X session
++      # terminates and then your workspace setup is lost and all
++      # applications running on X will terminate.
+       # Another use case is kill -9 wmii; after rotating screen.
+-      # Note: we don't like kill for that purpose. But it works (-> subject "wmii and xrandr" on mailinglist)
++      # Note: we don't like kill for that purpose. But it works (->
++      # subject "wmii and xrandr" on mailinglist)
+       { name = "wmii";
+         start = ''
+           while :; do
+-            ${pkgs.wmiiSnap}/bin/wmii && break
++            ${wmii}/bin/wmii && break
+           done
+         '';
+       };
  
-   workrave = callPackage ../applications/misc/workrave {
+-    environment.systemPackages = [ pkgs.wmiiSnap ];
+-
++    environment.systemPackages = [ wmii ];
+   };
+-
+ }
