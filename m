@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Postfix upgrade fails on 15.09
-Date: Wed, 02 Sep 2015 07:56:11 +0000
-Message-ID: <9521.c136968635@nixpkgs.nixlore.dev>
-In-Reply-To: <9521@nixpkgs.nixlore.dev>
-References: <9521@nixpkgs.nixlore.dev>
+Subject: Re: python-packages scikit-learn: doctests fail at 15.09 and master
+Date: Wed, 02 Sep 2015 08:06:37 +0000
+Message-ID: <9472.c136971009@nixpkgs.nixlore.dev>
+In-Reply-To: <9472@nixpkgs.nixlore.dev>
+References: <9472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9521#issuecomment-136968635
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9472#issuecomment-136971009
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti @bjornfor @hrdinka as you were the last to touch postfix
+looks like my fix broke it for python2.7 ... http://hydra.nixos.org/build/25458591
