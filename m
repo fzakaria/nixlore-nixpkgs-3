@@ -1,23 +1,23 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ikiwiki test suite is broken
-Date: Wed, 02 Sep 2015 09:29:14 +0000
-Message-ID: <9473.c136997135@nixpkgs.nixlore.dev>
+Date: Wed, 02 Sep 2015 09:47:40 +0000
+Message-ID: <9473.c137004083@nixpkgs.nixlore.dev>
 In-Reply-To: <9473@nixpkgs.nixlore.dev>
 References: <9473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9473#issuecomment-136997135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9473#issuecomment-137004083
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**outdated comment, don't read, to be deleted**
+The problem is the dependency ikiwiki -> PerlMagick -> imagemagick, and that imagemagick does not depend anymore on ghostscript after @edolstra changes.
 
-Yes the fact is that ghostscript is no more a runtime dep for imagemagick. @edolstra reverted the commits but forgot the necessary configureFlags for ghostscript and rsvg, see https://github.com/NixOS/nixpkgs/blob/5d2fd00457c19fc92f5c9ebd9b61aa3702351b32/pkgs/applications/graphics/ImageMagick/default.nix#L47 .
+So first of all I've committed 873a6ce9a86181335e222e481b6c48ce94bbd48c to enable ghostscript in imagemagickBig, otherwise there was no difference with imagemagick.
 
-For ikiwiki it can be fixed by adding ghostscript in the buildInputs, but the question is whether we want imagemagick to keep reading pdf by default or not.
+Then either:
+- ikiwiki needs a PerlMagick with imagemagickBig
+- or ikiwiki needs ghostscript explicitly at buildtime and runtime, in which case imagemagick will run ghostscript programs instead of using the library
 
-EDIT: was looking the wrong file. The problem is that `ghostscript = null` by default. So I guess that's wanted. The fix for ikiwiki should be to either add ghostscript to the buildInputs then, but in the service also add ghostscript, or rebuild a new imagemagick.
-
-EDIT 2: imagemagickBig is still not able to read pdf, it has no runtime dep on ghostscript at all.
+I'd prefer the first option, but I have no idea what's the proper way of overriding the inputs of PerlMagick.
