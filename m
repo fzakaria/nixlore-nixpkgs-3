@@ -1,36 +1,29 @@
-From: "Kovacsics Robert (NixOS-SSD2)" <kovirobi@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] remind: 3.1.14 -> 3.1.15
-Date: Wed, 02 Sep 2015 08:59:29 +0000
-Message-ID: <9601.patch.83eed584bf3a@nixpkgs.nixlore.dev>
-In-Reply-To: <9601@nixpkgs.nixlore.dev>
-References: <9601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg-full: align pkgname with attrname
+Date: Wed, 02 Sep 2015 10:17:56 +0000
+Message-ID: <9602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9601/commits/83eed584bf3a544db560283e0986408fb1a0f079
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9602
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/remind/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Without this, users are presented with this endless loop:
 
-diff --git a/pkgs/tools/misc/remind/default.nix b/pkgs/tools/misc/remind/default.nix
-index 574178222c6f..11d6991b89cb 100644
---- a/pkgs/tools/misc/remind/default.nix
-+++ b/pkgs/tools/misc/remind/default.nix
-@@ -1,10 +1,10 @@
- {stdenv, fetchurl} :
- 
- stdenv.mkDerivation {
--  name = "remind-3.1.14";
-+  name = "remind-3.1.15";
-   src = fetchurl {
--    url = http://www.roaringpenguin.com/files/download/remind-03.01.14.tar.gz;
--    sha256 = "1b9ij3r95lf14q6dyh8ilzc3y5yxxc1iss8wj3i49n6zjvklml8a";
-+    url = http://www.roaringpenguin.com/files/download/remind-03.01.15.tar.gz;
-+    sha256 = "1hcfcxz5fjzl7606prlb7dgls5kr8z3wb51h48s6qm8ang0b9nla";
-   };
- 
-   meta = {
+```
+  $ ffplay
+  The program ‘ffplay’ is currently not installed. You can install it by
+  typing:
+    nix-env -i ffmpeg
+  $ nix-env -i ffmpeg
+  $ ffplay
+  The program ‘ffplay’ is currently not installed. You can install it by
+  typing:
+    nix-env -i ffmpeg
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9602
+base-commit: 873a6ce9a86181335e222e481b6c48ce94bbd48c
