@@ -1,15 +1,21 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.klaus: 0.4.10 -> 0.6.0
-Date: Wed, 02 Sep 2015 07:00:31 +0000
-Message-ID: <9597.closed.1441177231@nixpkgs.nixlore.dev>
-In-Reply-To: <9597@nixpkgs.nixlore.dev>
-References: <9597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remind: 3.1.14 -> 3.1.15
+Date: Wed, 02 Sep 2015 08:59:28 +0000
+Message-ID: <9601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9597
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9601
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes (from docs/WHATSNEW):
+- BUG FIX: Fix a buffer overflow found by Alexander Keller
+- BUG FIX: Fix a typo in this file: was 2014 instead of 2015.
+- BUG FIX: Make parser reject an AT followed by more than one time.
+- BUG FIX: Make parser reject epeated delta or *repeat values.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9601
+base-commit: 25a29e667141688f780d155f65fd1c65df7f82cb
