@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.virtualboxGuest.enable obsolete warning after updated in config
-Date: Wed, 02 Sep 2015 02:56:29 +0000
-Message-ID: <9600.c136919086@nixpkgs.nixlore.dev>
-In-Reply-To: <9600@nixpkgs.nixlore.dev>
-References: <9600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makeWrapper: accept `--argv0` flag
+Date: Wed, 02 Sep 2015 04:21:10 +0000
+Message-ID: <9562.c136933950@nixpkgs.nixlore.dev>
+In-Reply-To: <9562@nixpkgs.nixlore.dev>
+References: <9562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9600#issuecomment-136919086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9562#issuecomment-136933950
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be fine now, I believe. Thanks.
+Pushed. I was waiting for more mass-rebuild changes to push together to 15.09.
