@@ -1,13 +1,13 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] makeWrapper: accept `--argv0` flag
-Date: Wed, 02 Sep 2015 04:21:10 +0000
-Message-ID: <9562.closed.1441167670@nixpkgs.nixlore.dev>
-In-Reply-To: <9562@nixpkgs.nixlore.dev>
-References: <9562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xen: remove 4.4.1 + fixes compilation of 4.5.x
+Date: Wed, 02 Sep 2015 06:34:20 +0000
+Message-ID: <9572.closed.1441175660@nixpkgs.nixlore.dev>
+In-Reply-To: <9572@nixpkgs.nixlore.dev>
+References: <9572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9562
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9572
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
