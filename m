@@ -1,66 +1,84 @@
 From: "Kovacsics Robert (NixOS-SSD2)" <kovirobi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libixp-hg: init at 2012-12-02
-Date: Wed, 02 Sep 2015 15:37:35 +0000
-Message-ID: <9609.patch.b1238d6731f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] wmii-hg: init at 2012-12-09
+Date: Wed, 02 Sep 2015 15:37:36 +0000
+Message-ID: <9609.patch.97aea3a85735@nixpkgs.nixlore.dev>
 In-Reply-To: <9609@nixpkgs.nixlore.dev>
 References: <9609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9609/commits/b1238d6731f2f6ef8da88c2a90a23ae8ea3aef00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9609/commits/97aea3a857359a5205f56c98a8476ef73efa39ab
 X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libixp-hg/default.nix           | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/libraries/libixp-hg/default.nix
+ .../window-managers/wmii-hg/default.nix       | 45 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/wmii-hg/default.nix
 
-diff --git a/pkgs/development/libraries/libixp-hg/default.nix b/pkgs/development/libraries/libixp-hg/default.nix
+diff --git a/pkgs/applications/window-managers/wmii-hg/default.nix b/pkgs/applications/window-managers/wmii-hg/default.nix
 new file mode 100644
-index 000000000000..456e1de25dfc
+index 000000000000..a7d492a05dc8
 --- /dev/null
-+++ b/pkgs/development/libraries/libixp-hg/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchhg, txt2tags }:
++++ b/pkgs/applications/window-managers/wmii-hg/default.nix
+@@ -0,0 +1,45 @@
++{ stdenv, fetchhg, pkgconfig, libixp_hg, txt2tags, dash, python
++, libX11 , libXrender, libXext, libXinerama, libXrandr, libXft }:
 +
 +stdenv.mkDerivation rec {
-+  rev = "148";
-+  version = "hg-2012-12-02";
-+  name = "libixp-${version}";
++  rev = "2823";
++  version = "hg-2012-12-09";
++  name = "wmii-${version}";
 +
 +  src = fetchhg {
-+    url = https://code.google.com/p/libixp/;
-+    sha256 = "1nbnh2ff18fsrs28mx4bfgncq1d1nw5dd6iwhwvv5x2g9w7q5vvj";
++    url = https://code.google.com/p/wmii/;
++    sha256 = "1wqw41jb2fhq902a04ixfzmx0lia1pawahm1ymyrs3is6mm32r51";
 +    inherit rev;
 +  };
 +
-+  configurePhase = ''
-+   sed -i -e "s|^PREFIX.*=.*$|PREFIX = $out|" config.mk
++  # for dlopen-ing
++  patchPhase = ''
++    substituteInPlace lib/libstuff/x11/xft.c --replace "libXft.so" "${libXft}/lib/libXft.so"
 +  '';
 +
-+  buildInputs = [ txt2tags ];
++  configurePhase = ''
++    for file in $(grep -lr '#!.*sh'); do
++      sed -i 's|#!.*sh|#!${dash}/bin/dash|' $file
++    done
++
++    cat <<EOF >> config.mk
++    PREFIX = $out
++    LIBIXP = ${libixp_hg}/lib/libixp.a
++    BINSH = ${dash}/bin/dash
++    EOF
++  '';
++
++  buildInputs = [ pkgconfig libixp_hg txt2tags dash python
++                  libX11 libXrender libXext libXinerama libXrandr libXft ];
++
++  # For some reason including mercurial in buildInputs did not help
++  makeFlags = "WMII_HGVERSION=hg${rev}";
 +
 +  meta = {
-+    homepage = https://code.google.com/p/libixp/;
-+    description = "Portable, simple C-language 9P client and server libary";
++    homepage = "https://code.google.com/p/wmii/";
++    description = "A small window manager controlled by a 9P filesystem";
 +    maintainers = with stdenv.lib.maintainers; [ kovirobi ];
 +    license = stdenv.lib.licenses.mit;
 +    inherit version;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6b9a82edf334..cd7673ab0ae1 100644
+index cd7673ab0ae1..bd50784e636d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7562,6 +7562,8 @@ let
-     inherit fetchurl stdenv;
-   });
+@@ -13324,6 +13324,8 @@ let
+     includeUnpack = config.stdenv.includeUnpack or false;
+   };
  
-+  libixp_hg = callPackage ../development/libraries/libixp-hg { };
++  wmii_hg = callPackage ../applications/window-managers/wmii-hg { };
 +
-   libyaml = callPackage ../development/libraries/libyaml { };
+   wordnet = callPackage ../applications/misc/wordnet { };
  
-   libyamlcpp = callPackage ../development/libraries/libyaml-cpp { };
+   workrave = callPackage ../applications/misc/workrave {
