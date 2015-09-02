@@ -1,15 +1,15 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncthing can't start because it can't find its binary
-Date: Wed, 02 Sep 2015 00:28:24 +0000
-Message-ID: <9596.closed.1441153704@nixpkgs.nixlore.dev>
-In-Reply-To: <9596@nixpkgs.nixlore.dev>
-References: <9596@nixpkgs.nixlore.dev>
+Subject: Re: Cabal2nix hash keeps changing
+Date: Wed, 02 Sep 2015 00:40:07 +0000
+Message-ID: <9599.c136903238@nixpkgs.nixlore.dev>
+In-Reply-To: <9599@nixpkgs.nixlore.dev>
+References: <9599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9596
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9599#issuecomment-136903238
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Sounds like #8567 with `deepClone` as well. /cc maintainer @peti.
