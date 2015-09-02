@@ -1,17 +1,15 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "mschristiansen" <mschristiansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: HTML5 video display frequently freezes after recent updates
-Date: Tue, 01 Sep 2015 22:18:51 +0000
-Message-ID: <9304.c136879774@nixpkgs.nixlore.dev>
-In-Reply-To: <9304@nixpkgs.nixlore.dev>
-References: <9304@nixpkgs.nixlore.dev>
+Subject: Re: Can't compile gtk2hs-buildtools with GHCJS
+Date: Wed, 02 Sep 2015 13:41:59 +0000
+Message-ID: <9175.c137085753@nixpkgs.nixlore.dev>
+In-Reply-To: <9175@nixpkgs.nixlore.dev>
+References: <9175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9304#issuecomment-136879774
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9175#issuecomment-137085753
+X-GitHub-Login: mschristiansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have seen manifestations of 1100000 in the range of FFearly3x-FF41, with the following caveats:
-- outside of NixOS
-- wonky hardware with unstable hardware timers
++1 same problem here :-(
