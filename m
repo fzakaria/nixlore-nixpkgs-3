@@ -1,17 +1,23 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dredozubov" <dredozubov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg-full: align pkgname with attrname
-Date: Wed, 02 Sep 2015 11:36:55 +0000
-Message-ID: <9602.c137040368@nixpkgs.nixlore.dev>
-In-Reply-To: <9602@nixpkgs.nixlore.dev>
-References: <9602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "mass-replace deprecated usage of find -perm (Fixes #9044)"
+Date: Wed, 02 Sep 2015 11:44:06 +0000
+Message-ID: <9603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9602#issuecomment-137040368
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9603
+X-GitHub-Login: dredozubov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh? I think it's the other way around, _without_ this patch it's a coincidence that the non-full version is picked.
+This makes find unusable on darwin, breaking most of the builds.
 
-Yes, using attrnames would solve this, but as long as the "command-not-found" mechanism works the way it does, we better align attrnames and pkgnames.
+This reverts commit 862900e42e00dbc83215def6df1091f5129a8930.
+
+see #9044
+
+[https://reviewable.io/review_button.png](https://reviewable.io/reviews/nixos/nixpkgs/9603)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9603
+base-commit: bd84ebaa1e0359f41350e053ed24592b169b5714
