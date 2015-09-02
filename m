@@ -1,44 +1,39 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: journald not saving logs to disk
-Date: Wed, 02 Sep 2015 20:04:29 +0000
-Message-ID: <9614.c137228419@nixpkgs.nixlore.dev>
-In-Reply-To: <9614@nixpkgs.nixlore.dev>
-References: <9614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] {lib}mediainfo{-gui}: 0.7.76 -> 0.7.77
+Date: Wed, 02 Sep 2015 20:08:25 +0000
+Message-ID: <9617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9614#issuecomment-137228419
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9617
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I can see this as well. It's probably 5d02c02a9bfd6912e4e0f700b1b35e76d1d6bd3f, ~~sounds like this might be needed as well~~ (EDIT: bleh, this doesn't create the journal directory either):
+Local build and run successful.
+
+From the ChangeLog:
 
 ```
-diff --git nixos/modules/system/boot/systemd.nix nixos/modules/system/boot/systemd.nix
-index 05369da..f290253 100644
---- nixos/modules/system/boot/systemd.nix
-+++ nixos/modules/system/boot/systemd.nix
-@@ -733,6 +733,7 @@ in
-       };
+Version 0.7.77, 2015-09-02
 
-     environment.etc."tmpfiles.d/systemd.conf".source = "${systemd}/example/tmpfiles.d/systemd.conf";
-+    environment.etc."tmpfiles.d/var.conf".source = "${systemd}/example/tmpfiles.d/var.conf";
-     environment.etc."tmpfiles.d/x11.conf".source = "${systemd}/example/tmpfiles.d/x11.conf";
-
-     environment.etc."tmpfiles.d/nixos.conf".text =
++ #B941, MXF: files having only a video stream and an ancillary data
+  stream were having incorrect second video stream
++ MOV: detection of r210 CodecID as raw RGB
++ Ancillary data: detection of all metadata blocks (previously: only the
+  first one was detected)
+x MPEG-TS: Wrong demux of TSP (188+16 TS) files having PES with only
+  padding x MediaTrace #2: XML malformed with Flags items (hotfix, flags
+  meaning disabled in XML output)
+x MediaTrace #3: XML malformed with some MP4 files
+x MediaTrace #6: XML duplicated attributes
+x MediaTrace #10: versioned xsd, creating library name and version
+x MediaTrace: XML content was not escaped
+x #B947, Amazon S3 support (REST API v2), CLI/DLL only and if compiled
+  with libcurl support: Analyze file on s3 was not working if secret key
+  contains / character
 ```
 
-Details: in `systemd.conf`, we have
-
-```
-z /var/log/journal 2755 root systemd-journal - -
-z /var/log/journal/%m 2755 root systemd-journal - -
-```
-
-but looks like that's not actually enough (`man tmpfiles.d`):
-
-```
-       z
-           Adjust the access mode, group and user, and restore the SELinux security context of a file or directory, if it exists. Lines of this type accept shell-style globs in place of normal path names. Does not follow symlinks.
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9617
+base-commit: 89cec0c096d3b06c61553d616cabbab229ea616f
