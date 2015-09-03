@@ -1,15 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "rowhit" <rowhit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scons: 2.3.5 -> 2.3.6
-Date: Thu, 03 Sep 2015 19:08:32 +0000
-Message-ID: <9639.merged.1441307312@nixpkgs.nixlore.dev>
-In-Reply-To: <9639@nixpkgs.nixlore.dev>
-References: <9639@nixpkgs.nixlore.dev>
+Subject: Unknown SSL protocol error in connection to fedorahosted.org:443
+Date: Thu, 03 Sep 2015 19:10:13 +0000
+Message-ID: <9640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9639
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9640
+X-GitHub-Login: rowhit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcb0bdbaa065acfb4541ce298be995cf792a86ca.
+I am relatively new to NixOS. While installing a very simple nixos configuration with bare minimum hardware.nix and openssh service, I am receiving the above mentioned error. It complains about following:
+"error: cannot download liberation-fonts-ttf-2.00.1.tar.gz from any mirror builder for /nix/store/1vigkpqw48s1vqryzkq8p...."
+I have already checked that:
+- Internet connection is connection is fine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9640
