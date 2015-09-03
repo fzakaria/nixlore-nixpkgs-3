@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: find -perm /mode doesn't work on Darwin
-Date: Thu, 03 Sep 2015 07:00:02 +0000
-Message-ID: <9044.c137355278@nixpkgs.nixlore.dev>
-In-Reply-To: <9044@nixpkgs.nixlore.dev>
-References: <9044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-modules: fix naming: "_" -> "-"
+Date: Thu, 03 Sep 2015 07:08:35 +0000
+Message-ID: <8705.c137356719@nixpkgs.nixlore.dev>
+In-Reply-To: <8705@nixpkgs.nixlore.dev>
+References: <8705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9044#issuecomment-137355278
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8705#issuecomment-137356719
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure `-executable` wouldn't work for **our** darwin bootstrap? A downside to that would be breaking (other) BSDs most likely, but reports of using those with nix are very scarce.
+The origin of my initiative is that I have a script that converts RPM specification files to nix package definitions. The RPM specifications used dashes for naming ocaml modules, as do DEB files and the macports repository. Of course that's not an argument as, e.g., Arch Linux is using the original package name.
+
+Do you know how if there is a nixpkgs specific naming convention for a large collection like, e.g., all the Haskell packages? Maybe the same could be adapted for ocaml as well. If it's simply upstream names, then I declare defeat and I'm very sorry for all the trouble! ;)
