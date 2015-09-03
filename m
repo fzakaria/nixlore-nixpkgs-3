@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Revert "mass-replace deprecated usage of find -perm (Fixes #9044)"
-Date: Thu, 03 Sep 2015 06:43:03 +0000
-Message-ID: <9603.c137351932@nixpkgs.nixlore.dev>
+Date: Thu, 03 Sep 2015 06:46:32 +0000
+Message-ID: <9603.c137352300@nixpkgs.nixlore.dev>
 In-Reply-To: <9603@nixpkgs.nixlore.dev>
 References: <9603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9603#issuecomment-137351932
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9603#issuecomment-137352300
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat do you mean I should checkout all the relevant files touched by that commit locally ...?
+@usharf: checkout the whole nixpkgs tree, of course.
