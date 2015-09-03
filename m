@@ -1,22 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Konqueror location bar does not work
-Date: Thu, 03 Sep 2015 21:10:09 +0000
-Message-ID: <9645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove desktopManagerHandlesLidAndPower
+Date: Thu, 03 Sep 2015 21:20:00 +0000
+Message-ID: <9642.c137578059@nixpkgs.nixlore.dev>
+In-Reply-To: <9642@nixpkgs.nixlore.dev>
+References: <9642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9645
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9642#issuecomment-137578059
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To reproduce:
-- Start konqueror.
-- Type a URL.
-- Press Enter.
-- Nothing happens.
-
-This is KDE 4.14.10 on NixOS 15.09.179.93a41c5.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/9645
+Instead of bluntly removing, we should use https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/rename.nix#L64 to make it give an useful warning for those that still have it in their configs.
