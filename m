@@ -1,15 +1,17 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cli mode PHP has no default configuration file
-Date: Thu, 03 Sep 2015 12:17:08 +0000
-Message-ID: <9625.c137419655@nixpkgs.nixlore.dev>
-In-Reply-To: <9625@nixpkgs.nixlore.dev>
-References: <9625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Revert jack2 to release v1.9.10
+Date: Thu, 03 Sep 2015 12:26:58 +0000
+Message-ID: <9635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9625#issuecomment-137419655
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9635
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc package maintainer @globin
+As discussed in #9470, this reverts jack2 from a git snapshot to the current stable release and includes a patch (from debian) to fix compilation with gcc5.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9635
+base-commit: ecd873ddb0433d055cf4503aa4c5761e413a559b
