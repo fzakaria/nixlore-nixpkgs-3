@@ -1,78 +1,62 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] suitesparse: build shared library
-Date: Thu, 03 Sep 2015 23:07:26 +0000
-Message-ID: <9649.patch.6dd5600f2525@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] openlibm: init at 0.4.1
+Date: Thu, 03 Sep 2015 23:07:27 +0000
+Message-ID: <9649.patch.85bd9c327f54@nixpkgs.nixlore.dev>
 In-Reply-To: <9649@nixpkgs.nixlore.dev>
 References: <9649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9649/commits/6dd5600f25254c9c5911ba8eb8440f098b57b7e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9649/commits/85bd9c327f5479c8587f84b38306eeeee43b46d5
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/suitesparse/default.nix      |  2 +
- .../shared_suitesparseconfig.patch            | 39 +++++++++++++++++++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/libraries/science/math/suitesparse/shared_suitesparseconfig.patch
+ .../science/math/openlibm/default.nix         | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/libraries/science/math/openlibm/default.nix
 
-diff --git a/pkgs/development/libraries/science/math/suitesparse/default.nix b/pkgs/development/libraries/science/math/suitesparse/default.nix
-index f30db472b0de..eab492a8faff 100644
---- a/pkgs/development/libraries/science/math/suitesparse/default.nix
-+++ b/pkgs/development/libraries/science/math/suitesparse/default.nix
-@@ -14,6 +14,8 @@ stdenv.mkDerivation {
-     sha256 = "1zdn1y0ij6amj7smmcslkqgbqv9yy5cwmbyzqc9v6drzdzllgbpj";
-   };
- 
-+  patches = [ ./shared_suitesparseconfig.patch ];
-+
-   preConfigure = ''
-     mkdir -p $out/lib
-     mkdir -p $out/include
-diff --git a/pkgs/development/libraries/science/math/suitesparse/shared_suitesparseconfig.patch b/pkgs/development/libraries/science/math/suitesparse/shared_suitesparseconfig.patch
+diff --git a/pkgs/development/libraries/science/math/openlibm/default.nix b/pkgs/development/libraries/science/math/openlibm/default.nix
 new file mode 100644
-index 000000000000..6dc2bda343aa
+index 000000000000..4b5af7fedbd6
 --- /dev/null
-+++ b/pkgs/development/libraries/science/math/suitesparse/shared_suitesparseconfig.patch
-@@ -0,0 +1,39 @@
-+diff -ru3 SuiteSparse.old/SuiteSparse_config/Makefile SuiteSparse/SuiteSparse_config/Makefile
-+--- SuiteSparse.old/SuiteSparse_config/Makefile	2015-08-27 23:15:02.905837087 +0300
-++++ SuiteSparse/SuiteSparse_config/Makefile	2015-08-27 23:29:19.126448284 +0300
-+@@ -8,17 +8,21 @@
-+ 
-+ include SuiteSparse_config.mk
-+ 
-+-ccode: libsuitesparseconfig.a
-++ccode: libsuitesparseconfig.a libsuitesparseconfig.so
-+ 
-+-all: libsuitesparseconfig.a
-++all: libsuitesparseconfig.a libsuitesparseconfig.so
-+ 
-+-library: libsuitesparseconfig.a
-++library: libsuitesparseconfig.a libsuitesparseconfig.so
-+ 
-+-libsuitesparseconfig.a: SuiteSparse_config.c SuiteSparse_config.h
-++SuiteSparse_config.o: SuiteSparse_config.c SuiteSparse_config.h
-+ 	$(CC) $(CF) -c SuiteSparse_config.c
-++
-++libsuitesparseconfig.a: SuiteSparse_config.o
-+ 	$(ARCHIVE) libsuitesparseconfig.a SuiteSparse_config.o
-+ 	$(RANLIB) libsuitesparseconfig.a
-+-	- $(RM) SuiteSparse_config.o
-++
-++libsuitesparseconfig.so: SuiteSparse_config.o
-++	$(LD) -shared -o libsuitesparseconfig.so SuiteSparse_config.o
-+ 
-+ distclean: purge
-+ 
-+@@ -32,6 +36,8 @@
-+ install:
-+ 	$(CP) libsuitesparseconfig.a $(INSTALL_LIB)/libsuitesparseconfig.$(VERSION).a
-+ 	( cd $(INSTALL_LIB) ; ln -sf libsuitesparseconfig.$(VERSION).a libsuitesparseconfig.a )
-++	$(CP) libsuitesparseconfig.so $(INSTALL_LIB)/libsuitesparseconfig.$(VERSION).so
-++	( cd $(INSTALL_LIB) ; ln -sf libsuitesparseconfig.$(VERSION).so libsuitesparseconfig.so )
-+ 	$(CP) SuiteSparse_config.h $(INSTALL_INCLUDE)
-+ 	chmod 644 $(INSTALL_LIB)/libsuitesparseconfig*.a
-+ 	chmod 644 $(INSTALL_INCLUDE)/SuiteSparse_config.h
++++ b/pkgs/development/libraries/science/math/openlibm/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  name = "openlibm-${version}";
++  version = "0.4.1";
++
++  src = fetchFromGitHub {
++    owner = "JuliaLang";
++    repo = "openlibm";
++    rev = "v${version}";
++    sha256 = "1s6mb00khjwqxzpxycr82nvfaicp9zcdjq6srx1dz1zdn4a349sh";
++  };
++
++  makeFlags = [ "prefix=" "DESTDIR=$(out)" ];
++
++  meta = with stdenv.lib; {
++    description = "An effort to have a high quality, portable, standalone C mathematical library";
++    homepage = "http://openlibm.org/";
++    platforms = platforms.all;
++    maintainers = with maintainers; [ abbradar ];
++    license = with licenses; [ mit bsd2 isc ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fea38eb7de91..9b525702e491 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14416,6 +14416,8 @@ let
+   # standard BLAS and LAPACK.
+   openblasCompat = openblas.override { blas64 = false; };
+ 
++  openlibm = callPackage ../development/libraries/science/math/openlibm { };
++
+   mathematica = callPackage ../applications/science/math/mathematica { };
+   mathematica9 = callPackage ../applications/science/math/mathematica/9.nix { };
+ 
