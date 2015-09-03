@@ -1,15 +1,15 @@
-From: "dredozubov" <dredozubov@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "mass-replace deprecated usage of find -perm (Fixes #9044)"
-Date: Thu, 03 Sep 2015 12:40:19 +0000
-Message-ID: <9603.c137424404@nixpkgs.nixlore.dev>
-In-Reply-To: <9603@nixpkgs.nixlore.dev>
-References: <9603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: specify that *Flags are string lists
+Date: Thu, 03 Sep 2015 13:02:34 +0000
+Message-ID: <9607.c137432389@nixpkgs.nixlore.dev>
+In-Reply-To: <9607@nixpkgs.nixlore.dev>
+References: <9607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9603#issuecomment-137424404
-X-GitHub-Login: dredozubov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9607#issuecomment-137432389
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@usharf afair no, there isn't. And this is a perfect argument for merging this asap. Currently you can't make user experience on darwin worse that it is.
++1, I've been fixing occurrences of plain strings in `makeFlags` where I found them for quite some time.
