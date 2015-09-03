@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dragonegg: does not build with gcc49
-Date: Thu, 03 Sep 2015 09:05:31 +0000
-Message-ID: <9624.closed.1441271131@nixpkgs.nixlore.dev>
-In-Reply-To: <9624@nixpkgs.nixlore.dev>
-References: <9624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] environment.pathsToLink = [ "/share" ];
+Date: Thu, 03 Sep 2015 09:13:55 +0000
+Message-ID: <9622.c137387487@nixpkgs.nixlore.dev>
+In-Reply-To: <9622@nixpkgs.nixlore.dev>
+References: <9622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9624
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9622#issuecomment-137387487
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+:-1: because this bloats the system profile. (`/share` can easily produce a few dozen megabytes of symlinks, which need to be regenerated on almost every configuration change.)
