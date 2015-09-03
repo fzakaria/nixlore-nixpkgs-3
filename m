@@ -1,36 +1,37 @@
-From: "Eric Sagnes" <eric.sagnes@gmail.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php-imagick: init at 3.1.2
-Date: Thu, 03 Sep 2015 04:05:24 +0000
-Message-ID: <9627.patch.8c45b7b89371@nixpkgs.nixlore.dev>
-In-Reply-To: <9627@nixpkgs.nixlore.dev>
-References: <9627@nixpkgs.nixlore.dev>
+Subject: connman: containers interfaces should be blacklisted
+Date: Thu, 03 Sep 2015 04:56:04 +0000
+Message-ID: <9628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9627/commits/8c45b7b893717c81c342c64086f0a46abf04de24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9628
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/php-packages.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Hi,
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 9fc605be1e3e..e9f2d145226e 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -12,6 +12,13 @@ let self = with self; {
-     sha256 = "1mhbz56mbnq7dryf2d64l84lj3fpr5ilmg2424glans3wcg772hp";
-   };
- 
-+  imagick = buildPecl {
-+    name = "imagick-3.1.2";
-+    sha256 = "14vclf2pqcgf3w8nzqbdw0b9v30q898344c84jdbw2sa62n6k1sj";
-+    configureFlags = "--with-imagick=${pkgs.imagemagick}";
-+    buildInputs = [ pkgs.pkgconfig ];
-+  };
-+
-   memcache = buildPecl {
-     name = "memcache-3.0.8";
- 
+While using `connman`, interfaces made by containers are enabled and `connman` will connect to them when wifi is lost.
+
+Adding the following to `/etc/connman/main.conf` should fix it
+```
+[General]
+NetworkInterfaceBlacklist=vmnet,vboxnet,virbr,ifb,ve
+```
+but for some reason, `/etc/connman/main.conf` seems ignored.
+
+`journalctl` log after restarting connman:
+```
+ 9月 03 13:49:59 alpha connmand[20360]: ve-test {create} index 23 type 1 <ETHER>
+ 9月 03 13:49:59 alpha connmand[20360]: ve-test {RX} 25 packets 70723 bytes
+ 9月 03 13:49:59 alpha connmand[20360]: ve-test {TX} 466 packets 80684 bytes
+ 9月 03 13:49:59 alpha connmand[20360]: ve-test {update} flags 36866 <DOWN>
+ 9月 03 13:49:59 alpha connmand[20360]: ve-test {newlink} index 23 address 4E:F9:81:71:C0:13 mtu 1500
+ 9月 03 13:49:59 alpha connmand[20360]: ve-test {newlink} index 23 operstate 2 <DOWN>
+ 9月 03 13:49:59 alpha connmand[20360]: Adding interface ve-test [ ethernet ]
+```
+Having containers interfaces blacklisted by default would be nice.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9628
