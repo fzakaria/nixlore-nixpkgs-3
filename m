@@ -1,54 +1,47 @@
-From: "Brandon Martin" <zmbmartin@gmail.com>
+From: "cheecheeo" <cheecheeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim: update python_framework.patch for darwin
-Date: Thu, 03 Sep 2015 21:41:53 +0000
-Message-ID: <9646.patch.265e67515286@nixpkgs.nixlore.dev>
-In-Reply-To: <9646@nixpkgs.nixlore.dev>
-References: <9646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texlive/moderntimeline: 0.8 -> 0.9
+Date: Thu, 03 Sep 2015 21:45:03 +0000
+Message-ID: <9647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9646/commits/265e6751528616a386e6f925c84d1d2d1d3acc3c
-X-GitHub-Login: codedmart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9647
+X-GitHub-Login: cheecheeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vim/python_framework.patch            | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+Before:
 
-diff --git a/pkgs/applications/editors/vim/python_framework.patch b/pkgs/applications/editors/vim/python_framework.patch
-index b7c7cee6cd93..ba4ddef889f6 100644
---- a/pkgs/applications/editors/vim/python_framework.patch
-+++ b/pkgs/applications/editors/vim/python_framework.patch
-@@ -1,23 +1,24 @@
--diff --git a/src/auto/configure b/src/auto/configure
--index a9755a0..4a0e2a4 100755
- --- a/auto/configure
- +++ b/auto/configure
--@@ -5638,10 +5638,6 @@ __:
-+@@ -5895,13 +5895,6 @@
-  eof
-  	    	    eval "`cd ${PYTHON_CONFDIR} && make -f "${tmp_mkf}" __ | sed '/ directory /d'`"
-  	    rm -f -- "${tmp_mkf}"
- -	    if test "x$MACOSX" = "xyes" && ${vi_cv_path_python} -c \
- -		"import sys; sys.exit(${vi_cv_var_python_version} < 2.3)"; then
- -	      vi_cv_path_python_plibs="-framework Python"
-+-	      if test "x${vi_cv_path_python}" != "x/usr/bin/python" && test -n "${python_PYTHONFRAMEWORKPREFIX}"; then
-+-		  vi_cv_path_python_plibs="-F${python_PYTHONFRAMEWORKPREFIX} -framework Python"
-+-	      fi
- -	    else
-  	      if test "${vi_cv_var_python_version}" = "1.4"; then
-  		  vi_cv_path_python_plibs="${PYTHON_CONFDIR}/libModules.a ${PYTHON_CONFDIR}/libPython.a ${PYTHON_CONFDIR}/libObjects.a ${PYTHON_CONFDIR}/libParser.a"
-  	      else
--@@ -5649,7 +5645,6 @@ eof
-- 	      fi
-+@@ -5921,7 +5914,6 @@
-  	      vi_cv_path_python_plibs="${vi_cv_path_python_plibs} ${python_BASEMODLIBS} ${python_LIBS} ${python_SYSLIBS} ${python_LINKFORSHARED}"
-  	      	      vi_cv_path_python_plibs=`echo $vi_cv_path_python_plibs | sed s/-ltermcap//`
---	    fi
-  
-- fi
-+-fi
-  
-+ 	if ${vi_cv_dll_name_python+:} false; then :
-+   $as_echo_n "(cached) " >&6
+```
+% nix-env --file $NIXPKGS -iA texLiveFull
+replacing old ‘texlive-full’
+installing ‘texlive-full’
+these derivations will be built:
+  /nix/store/qljxmyvigspy373fyb72znc4jq2pwz0c-moderntimeline.zip.drv
+  /nix/store/ry75pi265pd23vvskzi9d0hyi2z5jnx4-moderntimeline-0.8.drv
+  /nix/store/x3iqg14dyab40n0z1rpx4bqfi3sz53cw-TeXLive-linkdir.drv
+building path(s) ‘/nix/store/in98i5f7sy9za0hnq81zpbhwix3h54fa-moderntimeline.zip’
+
+trying http://www.ctan.org/tex-archive/macros/latex/contrib/moderntimeline.zip
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100   353  100   353    0     0    453      0 --:--:-- --:--:-- --:--:--     0
+100  184k  100  184k    0     0   167k      0  0:00:01  0:00:01 --:--:--  167k
+output path ‘/nix/store/in98i5f7sy9za0hnq81zpbhwix3h54fa-moderntimeline.zip’ should have sha256 hash ‘0y2m0qd0izrfjcwrmf3nvzkqmrhkdhzbv29s4c0knksdnfgcchc8’, instead has ‘155c3m9qk8pzbkvy60pan5byfzf1wn6pd43fq7k3732g9zjzrsak’
+cannot build derivation ‘/nix/store/ry75pi265pd23vvskzi9d0hyi2z5jnx4-moderntimeline-0.8.drv’: 1 dependencies couldn't be built
+cannot build derivation ‘/nix/store/x3iqg14dyab40n0z1rpx4bqfi3sz53cw-TeXLive-linkdir.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/x3iqg14dyab40n0z1rpx4bqfi3sz53cw-TeXLive-linkdir.drv’ failed
+```
+
+After:
+
+```
+% nix-env --file $NIXPKGS -iA texLiveFull
+replacing old ‘texlive-full’
+installing ‘texlive-full’
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9647
+base-commit: b716673f971311c40cd037c95860ea36c6e9ff2c
