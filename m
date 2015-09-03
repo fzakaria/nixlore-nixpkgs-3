@@ -1,15 +1,17 @@
-From: "akaWolf" <akaWolf@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QtCreator missing QML modules (empty welcome screen)
-Date: Thu, 03 Sep 2015 11:25:46 +0000
-Message-ID: <9629.c137411939@nixpkgs.nixlore.dev>
-In-Reply-To: <9629@nixpkgs.nixlore.dev>
-References: <9629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libunwind: add a patch to address a problem with Julia
+Date: Thu, 03 Sep 2015 11:32:49 +0000
+Message-ID: <9634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9629#issuecomment-137411939
-X-GitHub-Login: akaWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9634
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel ok, but after we need to delete that string (when the problem with env. sett. will be fixed).
+https://github.com/JuliaLang/julia/issues/3469. Should be beneficial to other LLVM-JIT+libunwind projects as well (e.g. Pyston). I suppose we want this in `staging` first.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9634
+base-commit: 4028f8878683ed9fc281f376a05d2b5bbe8d1ace
