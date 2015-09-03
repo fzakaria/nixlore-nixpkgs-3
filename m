@@ -1,15 +1,45 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator: fix #9629
-Date: Thu, 03 Sep 2015 16:09:28 +0000
-Message-ID: <9637.c137498165@nixpkgs.nixlore.dev>
-In-Reply-To: <9637@nixpkgs.nixlore.dev>
-References: <9637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Revert jack2 to release v1.9.10
+Date: Thu, 03 Sep 2015 16:16:12 +0000
+Message-ID: <9635.c137499696@nixpkgs.nixlore.dev>
+In-Reply-To: <9635@nixpkgs.nixlore.dev>
+References: <9635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9637#issuecomment-137498165
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9635#issuecomment-137499696
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@akaWolf: Thanks. Did you test it? If not, I'm building it now. (Btw, I think this affects master branch too, so we should commit to master and then cherry-pick back to release-15.09. I'll do that when I've tested it.)
+Ack, I'll test this soon.
+
+On Thu, Sep 3, 2015, 05:27 goibhniu notifications@github.com wrote:
+
+> As discussed in #9470 https://github.com/NixOS/nixpkgs/issues/9470,
+> this reverts jack2 from a git snapshot to the current stable release and
+> 
+> ## includes a patch (from debian) to fix compilation with gcc5.
+> 
+> You can view, comment on, or merge this pull request online at:
+> 
+>   https://github.com/NixOS/nixpkgs/pull/9635
+> Commit Summary
+> - Revert "jack2: 1.9.10 -> 2015-06-02"
+> - mednafen: fix src url (sourceforge -> mednafen.fobby.net)
+> - Merge branch 'master' into jack-stable
+> - jack2: apply patch to fix build with gcc5
+> 
+> File Changes
+> - _M_ pkgs/misc/jackaudio/default.nix
+>   https://github.com/NixOS/nixpkgs/pull/9635/files#diff-0 (10)
+> - _A_ pkgs/misc/jackaudio/jack-gcc5.patch
+>   https://github.com/NixOS/nixpkgs/pull/9635/files#diff-1 (26)
+> 
+> Patch Links:
+> - https://github.com/NixOS/nixpkgs/pull/9635.patch
+> - https://github.com/NixOS/nixpkgs/pull/9635.diff
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/9635.
