@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nox: use propagatedBuildInputs instead of pythonPath
-Date: Thu, 03 Sep 2015 10:52:41 +0000
-Message-ID: <9633.closed.1441277561@nixpkgs.nixlore.dev>
-In-Reply-To: <9633@nixpkgs.nixlore.dev>
-References: <9633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] environment.pathsToLink = [ "/share" ];
+Date: Thu, 03 Sep 2015 10:54:43 +0000
+Message-ID: <9622.c137407300@nixpkgs.nixlore.dev>
+In-Reply-To: <9622@nixpkgs.nixlore.dev>
+References: <9622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9633
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9622#issuecomment-137407300
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Let me know if you want me to resubmit with the paths in https://github.com/NixOS/nixpkgs/pull/9622#issuecomment-137403324
