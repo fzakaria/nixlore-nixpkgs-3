@@ -1,83 +1,78 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pcre2: init at 10.20
-Date: Thu, 03 Sep 2015 23:07:25 +0000
-Message-ID: <9649.patch.fba289e52c0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] suitesparse: build shared library
+Date: Thu, 03 Sep 2015 23:07:26 +0000
+Message-ID: <9649.patch.6dd5600f2525@nixpkgs.nixlore.dev>
 In-Reply-To: <9649@nixpkgs.nixlore.dev>
 References: <9649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9649/commits/fba289e52c0fdc0891015dc6379db39266e4beff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9649/commits/6dd5600f25254c9c5911ba8eb8440f098b57b7e6
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/pcre2/default.nix | 42 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  4 ++
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/libraries/pcre2/default.nix
+ .../science/math/suitesparse/default.nix      |  2 +
+ .../shared_suitesparseconfig.patch            | 39 +++++++++++++++++++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/libraries/science/math/suitesparse/shared_suitesparseconfig.patch
 
-diff --git a/pkgs/development/libraries/pcre2/default.nix b/pkgs/development/libraries/pcre2/default.nix
-new file mode 100644
-index 000000000000..810a99f8cd73
---- /dev/null
-+++ b/pkgs/development/libraries/pcre2/default.nix
-@@ -0,0 +1,42 @@
-+{ stdenv, fetchurl, unicodeSupport ? true
-+, windows ? null
-+}:
-+
-+with stdenv.lib;
-+
-+stdenv.mkDerivation rec {
-+  name = "pcre2-10.20";
-+
-+  src = fetchurl {
-+    url = "ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/${name}.tar.bz2";
-+    sha256 = "0yj8mm9ll9zj3v47rvmmqmr1ybxk72rr2lym3rymdsf905qjhbik";
-+  };
-+
-+  configureFlags = [ "--enable-jit" ]
-+                ++ stdenv.lib.optional unicodeSupport "--enable-unicode";
-+
-+  doCheck = with stdenv; !(isCygwin || isFreeBSD);
-+    # XXX: test failure on Cygwin
-+    # we are running out of stack on both freeBSDs on Hydra
-+
-+  crossAttrs = optionalAttrs (stdenv.cross.libc == "msvcrt") {
-+    buildInputs = [ windows.mingw_w64_pthreads.crossDrv ];
-+  };
-+
-+  meta = {
-+    homepage = "http://www.pcre.org/";
-+    description = "A library for Perl Compatible Regular Expressions";
-+    license = stdenv.lib.licenses.bsd3;
-+
-+    longDescription = ''
-+      The PCRE library is a set of functions that implement regular
-+      expression pattern matching using the same syntax and semantics as
-+      Perl 5. PCRE has its own native API, as well as a set of wrapper
-+      functions that correspond to the POSIX regular expression API. The
-+      PCRE library is free, even for building proprietary software.
-+    '';
-+
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ abbradar ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e4d34f58e79a..fea38eb7de91 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7889,6 +7889,10 @@ let
-     unicodeSupport = config.pcre.unicode or true;
+diff --git a/pkgs/development/libraries/science/math/suitesparse/default.nix b/pkgs/development/libraries/science/math/suitesparse/default.nix
+index f30db472b0de..eab492a8faff 100644
+--- a/pkgs/development/libraries/science/math/suitesparse/default.nix
++++ b/pkgs/development/libraries/science/math/suitesparse/default.nix
+@@ -14,6 +14,8 @@ stdenv.mkDerivation {
+     sha256 = "1zdn1y0ij6amj7smmcslkqgbqv9yy5cwmbyzqc9v6drzdzllgbpj";
    };
  
-+  pcre2 = callPackage ../development/libraries/pcre2 {
-+    unicodeSupport = config.pcre.unicode or true;
-+  };
++  patches = [ ./shared_suitesparseconfig.patch ];
 +
-   pdf2xml = callPackage ../development/libraries/pdf2xml {} ;
- 
-   phonon = callPackage ../development/libraries/phonon/qt4 {};
+   preConfigure = ''
+     mkdir -p $out/lib
+     mkdir -p $out/include
+diff --git a/pkgs/development/libraries/science/math/suitesparse/shared_suitesparseconfig.patch b/pkgs/development/libraries/science/math/suitesparse/shared_suitesparseconfig.patch
+new file mode 100644
+index 000000000000..6dc2bda343aa
+--- /dev/null
++++ b/pkgs/development/libraries/science/math/suitesparse/shared_suitesparseconfig.patch
+@@ -0,0 +1,39 @@
++diff -ru3 SuiteSparse.old/SuiteSparse_config/Makefile SuiteSparse/SuiteSparse_config/Makefile
++--- SuiteSparse.old/SuiteSparse_config/Makefile	2015-08-27 23:15:02.905837087 +0300
+++++ SuiteSparse/SuiteSparse_config/Makefile	2015-08-27 23:29:19.126448284 +0300
++@@ -8,17 +8,21 @@
++ 
++ include SuiteSparse_config.mk
++ 
++-ccode: libsuitesparseconfig.a
+++ccode: libsuitesparseconfig.a libsuitesparseconfig.so
++ 
++-all: libsuitesparseconfig.a
+++all: libsuitesparseconfig.a libsuitesparseconfig.so
++ 
++-library: libsuitesparseconfig.a
+++library: libsuitesparseconfig.a libsuitesparseconfig.so
++ 
++-libsuitesparseconfig.a: SuiteSparse_config.c SuiteSparse_config.h
+++SuiteSparse_config.o: SuiteSparse_config.c SuiteSparse_config.h
++ 	$(CC) $(CF) -c SuiteSparse_config.c
+++
+++libsuitesparseconfig.a: SuiteSparse_config.o
++ 	$(ARCHIVE) libsuitesparseconfig.a SuiteSparse_config.o
++ 	$(RANLIB) libsuitesparseconfig.a
++-	- $(RM) SuiteSparse_config.o
+++
+++libsuitesparseconfig.so: SuiteSparse_config.o
+++	$(LD) -shared -o libsuitesparseconfig.so SuiteSparse_config.o
++ 
++ distclean: purge
++ 
++@@ -32,6 +36,8 @@
++ install:
++ 	$(CP) libsuitesparseconfig.a $(INSTALL_LIB)/libsuitesparseconfig.$(VERSION).a
++ 	( cd $(INSTALL_LIB) ; ln -sf libsuitesparseconfig.$(VERSION).a libsuitesparseconfig.a )
+++	$(CP) libsuitesparseconfig.so $(INSTALL_LIB)/libsuitesparseconfig.$(VERSION).so
+++	( cd $(INSTALL_LIB) ; ln -sf libsuitesparseconfig.$(VERSION).so libsuitesparseconfig.so )
++ 	$(CP) SuiteSparse_config.h $(INSTALL_INCLUDE)
++ 	chmod 644 $(INSTALL_LIB)/libsuitesparseconfig*.a
++ 	chmod 644 $(INSTALL_INCLUDE)/SuiteSparse_config.h
