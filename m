@@ -1,15 +1,20 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "ragnard" <ragnard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: specify that *Flags are string lists
-Date: Thu, 03 Sep 2015 13:02:34 +0000
-Message-ID: <9607.c137432389@nixpkgs.nixlore.dev>
-In-Reply-To: <9607@nixpkgs.nixlore.dev>
-References: <9607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rkt: Don't download stage1 image during build.
+Date: Thu, 03 Sep 2015 13:06:47 +0000
+Message-ID: <9636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9607#issuecomment-137432389
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9636
+X-GitHub-Login: ragnard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1, I've been fixing occurrences of plain strings in `makeFlags` where I found them for quite some time.
+Second attempt to resolve this issue. Copies stage1 image into expected
+place manually. This has been improved in rkt master where there is a
+configure option for specifying the location of this file. Can update
+when next stable rkt is released.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9636
+base-commit: ecd873ddb0433d055cf4503aa4c5761e413a559b
