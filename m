@@ -1,15 +1,28 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updated atom to 1.0.10
-Date: Fri, 04 Sep 2015 08:56:14 +0000
-Message-ID: <9605.c137682898@nixpkgs.nixlore.dev>
-In-Reply-To: <9605@nixpkgs.nixlore.dev>
-References: <9605@nixpkgs.nixlore.dev>
+Subject: slock: cannot disable the out-of-memory killer for this process
+Date: Fri, 04 Sep 2015 09:00:23 +0000
+Message-ID: <9656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9605#issuecomment-137682898
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9656
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this broke atom, it doesn't start correctly: Uncaught TypeError: Cannot read property 'dispatch' of null
+Hi,
+
+Running [`slock`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/misc/screensavers/slock/default.nix) as a normal user return the following error message:
+
+```
+slock
+cannot disable the out-of-memory killer for this process
+```
+
+Running it as root or with `sudo` lock the screen as expected so it might be a permission issue.
+- NixOS using unstable channel
+- version: slock 1.2
+- Store hash: 51aw7a7l3lv4gkryxab3z1fi4p2xrxl8-slock-1.2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9656
