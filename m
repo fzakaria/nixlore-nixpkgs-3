@@ -1,16 +1,16 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KWin missing window resize cursor
-Date: Fri, 04 Sep 2015 12:27:13 +0000
-Message-ID: <9659@nixpkgs.nixlore.dev>
+Subject: Plasma "Add Widgets" menu is empty
+Date: Fri, 04 Sep 2015 12:29:23 +0000
+Message-ID: <9660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9660
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-KWin does not display the correct resize cursor when one hovers over the edge of the window. The window may still be resized, but the normal cursor is displayed.
+The "Add Widgets" menu is empty in Plasma. The desktop and panel are still populated with widgets, so it appears that Plasma can find the widgets and the problem is with the menu itself.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/9659
+GitHub: https://github.com/NixOS/nixpkgs/issues/9660
