@@ -1,15 +1,21 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "meteficha" <meteficha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mutableUsers = false; can lock you out of root
-Date: Wed, 02 Sep 2015 15:57:22 +0000
-Message-ID: <7308.c137143066@nixpkgs.nixlore.dev>
-In-Reply-To: <7308@nixpkgs.nixlore.dev>
-References: <7308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/45] GNOME 3.16
+Date: Fri, 04 Sep 2015 00:33:32 +0000
+Message-ID: <7357.c137610220@nixpkgs.nixlore.dev>
+In-Reply-To: <7357@nixpkgs.nixlore.dev>
+References: <7357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7308#issuecomment-137143066
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357#issuecomment-137610220
+X-GitHub-Login: meteficha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great!
+> Some icons like gnome-photos and gnome-documents are not showing up.
+
+Both apps have icons on `nixos-15.09`, so I guess this checkbox can be marked.
+
+> Eventually add support for bluetooth. Partially done, gnome doesn't find any adapter.
+
+If you keep `bluetoothctl` open, you can see that GNOME is able to start and stop scanning for devices whenever you enter and exit the Bluetooth settings.  Also, if you, for example, set up a pairing with a smartphone via `bluetoothctl`, the smartphone will then appear on the top-right menu as a possible internet connection.
