@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jkakar" <jkakar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: find -perm /mode doesn't work on Darwin
-Date: Fri, 04 Sep 2015 15:32:08 +0000
-Message-ID: <9044.c137769528@nixpkgs.nixlore.dev>
-In-Reply-To: <9044@nixpkgs.nixlore.dev>
-References: <9044@nixpkgs.nixlore.dev>
+Subject: Re: elixir-1.0.5 doesn't work on OS X
+Date: Fri, 04 Sep 2015 17:44:25 +0000
+Message-ID: <9050.c137802926@nixpkgs.nixlore.dev>
+In-Reply-To: <9050@nixpkgs.nixlore.dev>
+References: <9050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9044#issuecomment-137769528
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9050#issuecomment-137802926
+X-GitHub-Login: jkakar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chamini2: yes, e.g. revert that patch, as #9603 suggests.
+@ryanartecona Nice catch.  Doing `mix new myapp` will generate a new
+app skeleton if everything is working as it should.
