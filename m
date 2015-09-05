@@ -1,37 +1,36 @@
 From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] mpmath: 0.17 -> 0.19
-Date: Sat, 05 Sep 2015 01:35:57 +0000
-Message-ID: <9664.patch.646cd4260dbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ply: 3.4 -> 3.7
+Date: Sat, 05 Sep 2015 01:35:58 +0000
+Message-ID: <9664.patch.f99566d35f5e@nixpkgs.nixlore.dev>
 In-Reply-To: <9664@nixpkgs.nixlore.dev>
 References: <9664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9664/commits/646cd4260dbe17a0ae471f601156de0e26dfc086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9664/commits/f99566d35f5efd80194e182bed2689bc92548404
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 86dc2383627c..f4657335d767 100644
+index f4657335d767..cdc5a9514e8c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8106,11 +8106,11 @@ let
+@@ -9191,11 +9191,11 @@ let
    };
  
-   mpmath = buildPythonPackage rec {
--    name = "mpmath-0.17";
-+    name = "mpmath-0.19";
+   ply = buildPythonPackage (rec {
+-    name = "ply-3.4";
++    name = "ply-3.7";
  
      src = pkgs.fetchurl {
--      url    = "https://mpmath.googlecode.com/files/${name}.tar.gz";
--      sha256 = "1blgzwq4irzaf8abb4z0d2r48903n9zxf51fhnv3gv09bgxjqzxh";
-+      url = "https://pypi.python.org/packages/source/m/mpmath/${name}.tar.gz";
-+      sha256 = "08ijsr4ifrqv3cjc26mkw0dbvyygsa99in376hr4b96ddm1gdpb8";
+       url = "http://www.dabeaz.com/ply/${name}.tar.gz";
+-      sha256 = "0sslnbpws847r1j1f41fjpn76w0asywfqgxwzyjrvmmxnw8myhxg";
++      sha256 = "105gw1xayqww99qsls0lv37z4hzg5qnglxkd7s3h96hw9jsbfpzq";
      };
  
      meta = {
