@@ -1,19 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wxPython: 3.0.0.0 -> 3.0.2.0 & refactor to use buildPythonPackage
-Date: Sat, 05 Sep 2015 16:54:57 +0000
-Message-ID: <9665.c137976760@nixpkgs.nixlore.dev>
-In-Reply-To: <9665@nixpkgs.nixlore.dev>
-References: <9665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Pass platform specific find flags for executables (needed by darwin)
+Date: Sat, 05 Sep 2015 16:59:20 +0000
+Message-ID: <9667.c137976952@nixpkgs.nixlore.dev>
+In-Reply-To: <9667@nixpkgs.nixlore.dev>
+References: <9667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9665#issuecomment-137976760
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9667#issuecomment-137976952
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I gave a try to the generic.nix pattern to unite the derivation for the two versions of wxPython.
-
-The wxPython packages are now enabled only for python2.7 (there is no upstream support for python3).
-
-Travis failed but the rebuild went through locally without error.
+It's possible that darwin stdenv stages will get reworked anyway in the meantime, e.g. due to #9655.
