@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "chamini2" <chamini2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] New package: Mathics
-Date: Sat, 05 Sep 2015 02:12:00 +0000
-Message-ID: <9664.c137893966@nixpkgs.nixlore.dev>
-In-Reply-To: <9664@nixpkgs.nixlore.dev>
-References: <9664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "mass-replace deprecated usage of find -perm (Fixes #9044)"
+Date: Sat, 05 Sep 2015 03:08:06 +0000
+Message-ID: <9603.c137896883@nixpkgs.nixlore.dev>
+In-Reply-To: <9603@nixpkgs.nixlore.dev>
+References: <9603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9664#issuecomment-137893966
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9603#issuecomment-137896883
+X-GitHub-Login: chamini2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this appears to have caused a rebuild of Chromium.  FUN FUN FUN
+I tried this and it works, I vote for merging while a cross-platform solution is worked on.
