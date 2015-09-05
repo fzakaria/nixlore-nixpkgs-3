@@ -1,15 +1,15 @@
-From: "chamini2" <chamini2@users.noreply.github.com>
+From: "noqqe" <noqqe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "mass-replace deprecated usage of find -perm (Fixes #9044)"
-Date: Sat, 05 Sep 2015 03:08:06 +0000
-Message-ID: <9603.c137896883@nixpkgs.nixlore.dev>
-In-Reply-To: <9603@nixpkgs.nixlore.dev>
-References: <9603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlmmj: Fixed postfix config items to make module work again
+Date: Sat, 05 Sep 2015 08:40:23 +0000
+Message-ID: <9661.c137929164@nixpkgs.nixlore.dev>
+In-Reply-To: <9661@nixpkgs.nixlore.dev>
+References: <9661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9603#issuecomment-137896883
-X-GitHub-Login: chamini2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9661#issuecomment-137929164
+X-GitHub-Login: noqqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried this and it works, I vote for merging while a cross-platform solution is worked on.
+@jagajaga better this way?
