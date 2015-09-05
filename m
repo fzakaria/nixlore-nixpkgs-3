@@ -1,15 +1,17 @@
-From: "timbertson" <timbertson@users.noreply.github.com>
+From: "johbo" <johbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gup: new package
-Date: Sat, 05 Sep 2015 11:24:49 +0000
-Message-ID: <9653.c137945093@nixpkgs.nixlore.dev>
-In-Reply-To: <9653@nixpkgs.nixlore.dev>
-References: <9653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Pass platform specific find flags for executables (needed by darwin)
+Date: Sat, 05 Sep 2015 11:49:40 +0000
+Message-ID: <9666.c137946839@nixpkgs.nixlore.dev>
+In-Reply-To: <9666@nixpkgs.nixlore.dev>
+References: <9666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9653#issuecomment-137945093
-X-GitHub-Login: timbertson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9666#issuecomment-137946839
+X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, looks like that still doesn't work - it got past `nix-env`, but now it's unable to calculate `nix-env -qaP --drv-path` without fully evaluating all the attributes of the package. Is there anything I can do, or is it just not possible to have any part of a derivation be fetched externally?
+Closing this, going to create a new pull request which targets staging.
+
+Just for the record: Found out that find in packages can already come out of the findutils derivation, so it's not the darwin one and can work without the change.
