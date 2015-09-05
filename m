@@ -1,36 +1,78 @@
 From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ply: 3.4 -> 3.7
-Date: Sat, 05 Sep 2015 01:35:58 +0000
-Message-ID: <9664.patch.f99566d35f5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mathics: init at 0.8
+Date: Sat, 05 Sep 2015 01:35:59 +0000
+Message-ID: <9664.patch.9f1860626173@nixpkgs.nixlore.dev>
 In-Reply-To: <9664@nixpkgs.nixlore.dev>
 References: <9664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9664/commits/f99566d35f5efd80194e182bed2689bc92548404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9664/commits/9f1860626173e2c671afd196d0106baa4eed0694
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix    |  2 ++
+ pkgs/top-level/python-packages.nix | 35 ++++++++++++++++++++++++++++++
+ 2 files changed, 37 insertions(+)
 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a1139d7c5cdd..9836c37be222 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -898,6 +898,8 @@ let
+ 
+   gmic = callPackage ../tools/graphics/gmic { };
+ 
++  mathics = pythonPackages.mathics;
++
+   mcrl = callPackage ../tools/misc/mcrl { };
+ 
+   mcrl2 = callPackage ../tools/misc/mcrl2 { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f4657335d767..cdc5a9514e8c 100644
+index cdc5a9514e8c..cbe90c93eb58 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9191,11 +9191,11 @@ let
+@@ -7752,6 +7752,41 @@ let
    };
  
-   ply = buildPythonPackage (rec {
--    name = "ply-3.4";
-+    name = "ply-3.7";
  
-     src = pkgs.fetchurl {
-       url = "http://www.dabeaz.com/ply/${name}.tar.gz";
--      sha256 = "0sslnbpws847r1j1f41fjpn76w0asywfqgxwzyjrvmmxnw8myhxg";
-+      sha256 = "105gw1xayqww99qsls0lv37z4hzg5qnglxkd7s3h96hw9jsbfpzq";
-     };
- 
-     meta = {
++  mathics = buildPythonPackage rec {
++    name = "mathics-${version}";
++    version = "0.8";
++    src = pkgs.fetchFromGitHub {
++      owner = "mathics";
++      repo = "Mathics";
++      rev = "v${version}";
++      sha256 = "1hyrxnhxw35vn00k55hp9bkg8vg4dsphrpfg1yg4cn53y78rk1im";
++    };
++
++    buildInputs = with self; [ pexpect ];
++
++    propagatedBuildInputs = with self; [
++      argparse
++      cython
++      colorama
++      dateutil
++      django_1_6
++      mpmath
++      readline
++      interruptingcow
++      ply
++      sqlite3
++      sympy
++    ];
++
++    meta = {
++      description = "A general-purpose computer algebra system";
++      homepage = http://www.mathics.org;
++      license = licenses.gpl3;
++      maintainers = [ maintainers.benley ];
++    };
++  };
++
++
+   matplotlib = callPackage ../development/python-modules/matplotlib/default.nix {
+     stdenv = if stdenv.isDarwin then pkgs.clangStdenv else pkgs.stdenv;
+     enableGhostscript = true;
