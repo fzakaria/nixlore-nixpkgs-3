@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "Pamelloes" <Pamelloes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlmmj: Fixed postfix config items to make module work again
-Date: Sat, 05 Sep 2015 20:47:58 +0000
-Message-ID: <9661.c137994008@nixpkgs.nixlore.dev>
-In-Reply-To: <9661@nixpkgs.nixlore.dev>
-References: <9661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Pass platform specific find flags for executables (needed by darwin)
+Date: Sat, 05 Sep 2015 20:59:18 +0000
+Message-ID: <9667.c137994404@nixpkgs.nixlore.dev>
+In-Reply-To: <9667@nixpkgs.nixlore.dev>
+References: <9667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9661#issuecomment-137994008
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9667#issuecomment-137994404
+X-GitHub-Login: Pamelloes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup. Thank you!
+I just tested this, and it appears to work (I haven't finished rebuilding my environment, but I've gotten past the point where find would cause a failure).
