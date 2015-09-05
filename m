@@ -1,31 +1,19 @@
-From: "Mathnerd314" <mathnerd314.gph+hs@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evolution-data-server: Fix crash
-Date: Sat, 05 Sep 2015 16:39:09 +0000
-Message-ID: <9668.patch.5ab139c893f7@nixpkgs.nixlore.dev>
-In-Reply-To: <9668@nixpkgs.nixlore.dev>
-References: <9668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wxPython: 3.0.0.0 -> 3.0.2.0 & refactor to use buildPythonPackage
+Date: Sat, 05 Sep 2015 16:54:57 +0000
+Message-ID: <9665.c137976760@nixpkgs.nixlore.dev>
+In-Reply-To: <9665@nixpkgs.nixlore.dev>
+References: <9665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9668/commits/5ab139c893f76021075f8c7bb07ef706bb7193cd
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9665#issuecomment-137976760
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gnome-3/3.16/core/evolution-data-server/default.nix         | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I gave a try to the generic.nix pattern to unite the derivation for the two versions of wxPython.
 
-diff --git a/pkgs/desktops/gnome-3/3.16/core/evolution-data-server/default.nix b/pkgs/desktops/gnome-3/3.16/core/evolution-data-server/default.nix
-index 2126aa9ee4db..81a64e9e1757 100644
---- a/pkgs/desktops/gnome-3/3.16/core/evolution-data-server/default.nix
-+++ b/pkgs/desktops/gnome-3/3.16/core/evolution-data-server/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = with gnome3;
-     [ pkgconfig glib python intltool libsoup libxml2 gtk gnome_online_accounts
--      gcr p11_kit libgweather libgdata gperf makeWrapper icu sqlite ]
-+      gcr p11_kit libgweather libgdata gperf makeWrapper icu sqlite gsettings_desktop_schemas ]
-     ++ stdenv.lib.optional valaSupport vala;
- 
-   propagatedBuildInputs = [ libsecret nss nspr libical db ];
+The wxPython packages are now enabled only for python2.7 (there is no upstream support for python3).
+
+Travis failed but the rebuild went through locally without error.
