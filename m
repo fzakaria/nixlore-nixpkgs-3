@@ -1,19 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use bundled LLVM with Julia
-Date: Sat, 05 Sep 2015 09:31:42 +0000
-Message-ID: <9648.c137936055@nixpkgs.nixlore.dev>
-In-Reply-To: <9648@nixpkgs.nixlore.dev>
-References: <9648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mercurial: 3.4.2 -> 3.5.1
+Date: Sat, 05 Sep 2015 09:36:59 +0000
+Message-ID: <9615.c137937203@nixpkgs.nixlore.dev>
+In-Reply-To: <9615@nixpkgs.nixlore.dev>
+References: <9615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9648#issuecomment-137936055
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9615#issuecomment-137937203
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel Actually I've got a proper 32-bit build on x86_64 (according to `file` output), and after investigating more it looks like this should work:
-
-https://github.com/JuliaLang/julia/blob/master/Make.inc#L436 says `MARCH=ARCH` by default, and `JULIA_CPU_TARGET=MARCH`. `ARCH` itself is derived from the first word in `gcc -dumpmachine` which should be right (we don't expose `x86_64` compiler for `i686` and otherwise).
-
-https://github.com/JuliaLang/julia#architecture-customization implies (but non-explicitly) that builds are generic by default, Makefile seems to match this.
+@johbo np, i just thought you would be interested into mercurial stuff and to have as much as possible upstream. could you check if mercurial stuff is ok in both branches "master" and "release-15.09"?
