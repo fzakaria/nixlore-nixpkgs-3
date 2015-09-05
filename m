@@ -1,26 +1,31 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "Mathnerd314" <mathnerd314.gph+hs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evolution-data-server: Fix crash
-Date: Sat, 05 Sep 2015 16:39:08 +0000
-Message-ID: <9668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evolution-data-server: Fix crash
+Date: Sat, 05 Sep 2015 16:39:09 +0000
+Message-ID: <9668.patch.5ab139c893f7@nixpkgs.nixlore.dev>
+In-Reply-To: <9668@nixpkgs.nixlore.dev>
+References: <9668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9668/commits/5ab139c893f76021075f8c7bb07ef706bb7193cd
 X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In journalctl, several hundred times:
-
-```
-Aug 28 08:33:44 nixos org.gnome.Shell.CalendarServer[913]: (.gnome-shell-calendar-server-wrapped:3103): ShellCalendarServer-CRITICAL **: create_client_for_source: assertion 'client == NULL' failed
-Aug 28 08:33:42 nixos org.gnome.Shell.CalendarServer[913]: (.gnome-shell-calendar-server-wrapped:3103): ShellCalendarServer-WARNING **: The calendar backend for 'Tasks' has crashed.
-Aug 28 08:33:42 nixos kernel: traps: .evolution-cale[3150] trap int3 ip:7f8e21e655b0 sp:7ffd0f1c8fa0 error:0
-Aug 28 08:33:42 nixos org.gnome.evolution.dataserver.Calendar7[913]: (.evolution-calendar-factory-subprocess-wrapped:3150): GLib-GIO-ERROR **: Settings schema 'org.gnome.system.proxy' is not installed
-```
-
-Basically, gnome-shell starts .evolution-calendar-factory-subprocess-wrapped, it crashes due to lack of gsettings, gnome-shell sees it crashed, restarts it, etc.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/9668
-base-commit: 02fc4551f5d1eeb657cddea4658eb4212518311c
+ .../gnome-3/3.16/core/evolution-data-server/default.nix         | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/gnome-3/3.16/core/evolution-data-server/default.nix b/pkgs/desktops/gnome-3/3.16/core/evolution-data-server/default.nix
+index 2126aa9ee4db..81a64e9e1757 100644
+--- a/pkgs/desktops/gnome-3/3.16/core/evolution-data-server/default.nix
++++ b/pkgs/desktops/gnome-3/3.16/core/evolution-data-server/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = with gnome3;
+     [ pkgconfig glib python intltool libsoup libxml2 gtk gnome_online_accounts
+-      gcr p11_kit libgweather libgdata gperf makeWrapper icu sqlite ]
++      gcr p11_kit libgweather libgdata gperf makeWrapper icu sqlite gsettings_desktop_schemas ]
+     ++ stdenv.lib.optional valaSupport vala;
+ 
+   propagatedBuildInputs = [ libsecret nss nspr libical db ];
