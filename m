@@ -1,30 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "johbo" <johbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] wxpython: remove redundant attribute `openglSupport`
-Date: Sat, 05 Sep 2015 09:19:42 +0000
-Message-ID: <9665.patch.1fff5d7aa269@nixpkgs.nixlore.dev>
-In-Reply-To: <9665@nixpkgs.nixlore.dev>
-References: <9665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "mass-replace deprecated usage of find -perm (Fixes #9044)"
+Date: Sat, 05 Sep 2015 09:20:35 +0000
+Message-ID: <9603.c137935653@nixpkgs.nixlore.dev>
+In-Reply-To: <9603@nixpkgs.nixlore.dev>
+References: <9603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9665/commits/1fff5d7aa26928f9640a124dedf63303e7ba1641
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9603#issuecomment-137935653
+X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wxPython/generic.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/wxPython/generic.nix b/pkgs/development/python-modules/wxPython/generic.nix
-index 44fe24ae67a3..8990f5cf4d1b 100644
---- a/pkgs/development/python-modules/wxPython/generic.nix
-+++ b/pkgs/development/python-modules/wxPython/generic.nix
-@@ -28,7 +28,5 @@ buildPythonPackage rec {
-     ${python}/bin/${python.executable} setup.py ${stdenv.lib.concatStringsSep " " setupPyBuildFlags} install --prefix=$out
-   '';
- 
--  inherit openglSupport;
--
-   passthru = { inherit wxGTK openglSupport; };
- }
+Just also ran into this, like the idea with the `stripAllFlags` example, anybody preparing this already?
