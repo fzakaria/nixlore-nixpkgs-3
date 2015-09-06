@@ -1,16 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "greedy" <greedy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Darwin: CF-855.17 is broken
-Date: Sun, 06 Sep 2015 07:04:30 +0000
-Message-ID: <9674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i18n: Add option to set console keymap from xkb
+Date: Sun, 06 Sep 2015 07:16:12 +0000
+Message-ID: <9675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9674
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9675
+X-GitHub-Login: greedy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hydra.nixos.org has Darwin build errors (such as `cabal2nix`) because `CF` is broken in `master`: http://hydra.nixos.org/build/25570197. Does anyone know what that package is and how it might be possible to fix it?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/9674
+GitHub: https://github.com/NixOS/nixpkgs/pull/9675
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
