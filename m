@@ -1,17 +1,17 @@
-From: "sbruce" <sbruce@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updated atom to 1.0.10
-Date: Sun, 06 Sep 2015 14:38:09 +0000
-Message-ID: <9605.c138090161@nixpkgs.nixlore.dev>
-In-Reply-To: <9605@nixpkgs.nixlore.dev>
-References: <9605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wxPython: 3.0.0.0 -> 3.0.2.0 & refactor to use buildPythonPackage
+Date: Sun, 06 Sep 2015 15:16:14 +0000
+Message-ID: <9665.c138092291@nixpkgs.nixlore.dev>
+In-Reply-To: <9665@nixpkgs.nixlore.dev>
+References: <9665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9605#issuecomment-138090161
-X-GitHub-Login: sbruce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9665#issuecomment-138092291
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My nix-store -qR output matches your output: https://gist.github.com/sbruce/a28f3da6355d6900a727
+Thanks for your comments. I have removed the redundant `openglSupport` attribute.
 
-I'll try changing to 15.09.189.a30ecea (Dingo) and see if I can duplicate your errors.
+Concerning `callPackage`, I’ve taken inspiration from the `gnutls` package (https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L6527). The derivation still use `callPackage`, but in the files `2.8.nix` and `3.0.nix`.
