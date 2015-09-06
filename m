@@ -1,17 +1,18 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wxPython: 3.0.0.0 -> 3.0.2.0 & refactor to use buildPythonPackage
-Date: Sun, 06 Sep 2015 15:16:14 +0000
-Message-ID: <9665.c138092291@nixpkgs.nixlore.dev>
-In-Reply-To: <9665@nixpkgs.nixlore.dev>
-References: <9665@nixpkgs.nixlore.dev>
+Subject: spacefm: warnings on startup, missing dependencies, thumbnails don't work
+Date: Sun, 06 Sep 2015 15:19:59 +0000
+Message-ID: <9678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9665#issuecomment-138092291
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9678
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your comments. I have removed the redundant `openglSupport` attribute.
+I installed spacefm on nixos-unstable channel. I observed a couple of problems:
+1. Most of the program icons are missing.
+2. Thumbnails do not work. I tried view -> preferences, click "show thumbnails" asked to edit /etc/spacefm and said it was going to ask for a root password. After that thumbnails still did not work but the checkbox shows checked.
 
-Concerning `callPackage`, I’ve taken inspiration from the `gnutls` package (https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L6527). The derivation still use `callPackage`, but in the files `2.8.nix` and `3.0.nix`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9678
