@@ -1,15 +1,15 @@
-From: "greedy" <greedy@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i18n: Add option to set console keymap from xkb
-Date: Sun, 06 Sep 2015 13:49:21 +0000
-Message-ID: <9675.c138086626@nixpkgs.nixlore.dev>
-In-Reply-To: <9675@nixpkgs.nixlore.dev>
-References: <9675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Updated atom to 1.0.10
+Date: Sun, 06 Sep 2015 13:52:16 +0000
+Message-ID: <9605.c138086705@nixpkgs.nixlore.dev>
+In-Reply-To: <9605@nixpkgs.nixlore.dev>
+References: <9605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9675#issuecomment-138086626
-X-GitHub-Login: greedy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9605#issuecomment-138086705
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I originally had the xkb options inserted as interpolations as well but changed it because I was worried about what would happen if they contained shell metacharacters. I suppose any valid values wouldn't have such characters in it though. Is there an overall nix philosophy on things like this?
+I run `15.09.189.a30ecea (Dingo)` aswell and tested 1.0.10, it works here. I run KDE. @domenkozar maybe atom loads some bad cache, did you try start with a clean home directory? Maybe some cache files are placed under /var or /tmp too.
