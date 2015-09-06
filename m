@@ -1,64 +1,34 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "spencerjanssen" <spencerjanssen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Redis won't start (who/what changed DB permissions?)
-Date: Sun, 06 Sep 2015 20:38:25 +0000
-Message-ID: <9687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevedore: add pbr to propagatedBuildInputs
+Date: Sun, 06 Sep 2015 21:11:11 +0000
+Message-ID: <9630.c138125444@nixpkgs.nixlore.dev>
+In-Reply-To: <9630@nixpkgs.nixlore.dev>
+References: <9630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9687
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9630#issuecomment-138125444
+X-GitHub-Login: spencerjanssen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed this today (on release-15.09, not that I think it matters much):
-
+@mbakke It was a runtime crash:
 ```
-● redis.service - Redis Server
-   Loaded: loaded (/nix/store/142hjx9hqjs8jildv5q1v75l4r7sdc2l-unit-redis.service/redis.service)
-   Active: failed (Result: exit-code) since sø. 2015-09-06 22:12:54 CEST; 15ms ago
-  Process: 9958 ExecStart=/nix/store/bfwcmnyqp9r2c64awgaifmsbli7vbb0f-redis-3.0.2/bin/redis-server /nix/store/dlpp696byx54wxxgcz1cbpbyqixgsi70-redis.conf (code=exited, status=1/FAILURE)
- Main PID: 9958 (code=exited, status=1/FAILURE)
-
-sep. 06 22:12:54 mini systemd[1]: Starting Redis Server...
-sep. 06 22:12:54 mini systemd[1]: Started Redis Server.
-sep. 06 22:12:54 mini redis-server[9958]: Can't chdir to '/var/lib/redis': Permission denied
-sep. 06 22:12:54 mini systemd[1]: redis.service: main process exited, code=exited, status=1/FAILURE
-sep. 06 22:12:54 mini systemd[1]: Unit redis.service entered failed state.
-sep. 06 22:12:54 mini systemd[1]: redis.service failed.
+~  nix-shell -p pythonPackages.flexget --run flexget                                                 ~
+Traceback (most recent call last):
+  File "/nix/store/3j6zxfpxagn0d841192dq6f7m5llzjw0-python2.7-FlexGet-1.2.337/bin/.flexget-wrapped", line 6, in <module>
+    from pkg_resources import load_entry_point
+  File "/nix/store/1axqs4cf1rrf7kdvfm705vlis98n8xc7-python2.7-setuptools-18.2/lib/python2.7/site-packages/setuptools-18.2-py2.7.egg/pkg_resources/__init__.py", line 3084, in <module>
+    @_call_aside
+  File "/nix/store/1axqs4cf1rrf7kdvfm705vlis98n8xc7-python2.7-setuptools-18.2/lib/python2.7/site-packages/setuptools-18.2-py2.7.egg/pkg_resources/__init__.py", line 3070, in _call_aside
+    f(*args, **kwargs)
+  File "/nix/store/1axqs4cf1rrf7kdvfm705vlis98n8xc7-python2.7-setuptools-18.2/lib/python2.7/site-packages/setuptools-18.2-py2.7.egg/pkg_resources/__init__.py", line 3097, in _initialize_master_working_set
+    working_set = WorkingSet._build_master()
+  File "/nix/store/1axqs4cf1rrf7kdvfm705vlis98n8xc7-python2.7-setuptools-18.2/lib/python2.7/site-packages/setuptools-18.2-py2.7.egg/pkg_resources/__init__.py", line 651, in _build_master
+    ws.require(__requires__)
+  File "/nix/store/1axqs4cf1rrf7kdvfm705vlis98n8xc7-python2.7-setuptools-18.2/lib/python2.7/site-packages/setuptools-18.2-py2.7.egg/pkg_resources/__init__.py", line 952, in require
+    needed = self.resolve(parse_requirements(requirements))
+  File "/nix/store/1axqs4cf1rrf7kdvfm705vlis98n8xc7-python2.7-setuptools-18.2/lib/python2.7/site-packages/setuptools-18.2-py2.7.egg/pkg_resources/__init__.py", line 839, in resolve
+    raise DistributionNotFound(req, requirers)
+pkg_resources.DistributionNotFound: The 'pbr<2.0,>=1.3' distribution was not found and is required by stevedore
 ```
-
-I've had redis running for months, and suddenly it gets permission denied to its DB path? How can that happen? Currently:
-
-```
-$ sudo ls -l /var/lib/redis/
-total 148
--rw-r--r-- 1 96 nogroup 148080 juni  14 00:23 dump.rdb
-$ sudo namei -l /var/lib/redis/
-f: /var/lib/redis/
-drwxr-xr-x root root /
-drwxr-xr-x root root var
-drwxr-xr-x root root lib
-drwx------ 96   root redis
-```
-
-UID 96 was what the 'keys' user used before it was disabled (in nixos/modules/misc/ids.nix). Why does that user own /var/lib/redis?
-
-Worked around with
-
-```
-$ sudo chown redis /var/lib/redis/
-$ sudo chown redis /var/lib/redis/dump.rdb
-```
-
-We can make this situation fix itself (but not the cause of it) by making the init script always set correct permissions. Currently the init script looks like this:
-
-```
-          if ! test -e ${cfg.dbpath}; then
-              install -d -m0700 -o ${cfg.user} ${cfg.dbpath}
-          fi
-```
-
-(Ref. https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/databases/redis.nix#L211-L215)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/9687
