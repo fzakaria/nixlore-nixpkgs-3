@@ -1,29 +1,36 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Bring hostname into scope needed by mysql_install_db
-Date: Mon, 07 Sep 2015 15:23:40 +0000
-Message-ID: <9696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mysql: add nettools to path
+Date: Mon, 07 Sep 2015 15:23:41 +0000
+Message-ID: <9696.patch.1f1e02daadad@nixpkgs.nixlore.dev>
+In-Reply-To: <9696@nixpkgs.nixlore.dev>
+References: <9696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9696/commits/1f1e02daadadd3ca88d50d5d81034b3244a7a93e
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed the following in my journal when starting the mysql service:
-
-```
-mysql-pre-start[11129]: /nix/store/ap9mvgy8i7gxfws9scncnzf0q1l2d9m2-mariadb-10.0.21/bin/mysql_install_db: line 340: hostname: command not found
-mysql-pre-start[11129]: WARNING: The host '' could not be looked up with resolveip.
-mysql-pre-start[11129]: This probably means that your libc libraries are not 100 % compatible
-mysql-pre-start[11129]: with this binary MariaDB version. The MariaDB daemon, mysqld, should work
-mysql-pre-start[11129]: normally with the exception that host name resolving will not work.
-mysql-pre-start[11129]: This means that you should use IP addresses instead of hostnames
-mysql-pre-start[11129]: when specifying MariaDB privileges !
-```
-
-Adding nettools to the path fixes this. It might be cleaner to wrap mysql_install_db into a script that sets the PATH but this was the quickest fix I could come up with.
-
+The mysql_install_db command, called in preStart, needs the hostname command.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/9696
-base-commit: a030a7284e13297140b7d078029407f7a6f27b58
+ nixos/modules/services/databases/mysql.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+index 1cdecedfc772..efc52e917b00 100644
+--- a/nixos/modules/services/databases/mysql.nix
++++ b/nixos/modules/services/databases/mysql.nix
+@@ -167,6 +167,12 @@ in
+ 
+         unitConfig.RequiresMountsFor = "${cfg.dataDir}";
+ 
++        path = [
++          # Needed for the mysql_install_db command in the preStart script
++          # which calls the hostname command.
++          pkgs.nettools
++        ];
++
+         preStart =
+           ''
+             if ! test -e ${cfg.dataDir}/mysql; then
