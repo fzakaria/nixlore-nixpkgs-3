@@ -1,15 +1,19 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "samuelrivas" <samuelrivas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gup: new package
-Date: Mon, 07 Sep 2015 19:43:48 +0000
-Message-ID: <9653.c138367456@nixpkgs.nixlore.dev>
-In-Reply-To: <9653@nixpkgs.nixlore.dev>
-References: <9653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add erlang-mode for emacs
+Date: Mon, 07 Sep 2015 19:50:44 +0000
+Message-ID: <9699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9653#issuecomment-138367456
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9699
+X-GitHub-Login: samuelrivas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rename commit's name following our guide in `CONTRIBUTING.md`.
+Just for convenience when working with emacs extensions, otherwise one needs to
+know where the emacs mode is (and the path depends on the version of Erlang
+used)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9699
+base-commit: 24c0ca1f5d95bb5159316adcc38fed1da397579a
