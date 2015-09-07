@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: slock: cannot disable the out-of-memory killer for this process
-Date: Mon, 07 Sep 2015 06:33:40 +0000
-Message-ID: <9656.c138206667@nixpkgs.nixlore.dev>
-In-Reply-To: <9656@nixpkgs.nixlore.dev>
-References: <9656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vte (gnome2): apply change-scroll-region.patch
+Date: Mon, 07 Sep 2015 07:49:55 +0000
+Message-ID: <9688.c138218440@nixpkgs.nixlore.dev>
+In-Reply-To: <9688@nixpkgs.nixlore.dev>
+References: <9688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9656#issuecomment-138206667
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9688#issuecomment-138218440
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder how other screen locker handle the password, as I've certainly run `xlockmore` without any wrapper or raised privileges.
-
-I don't think we have such automatic triggers based on `systemPackages`, and I'm not completely certain we should have.
+It seems upstream applied the patch. Isn't it better to use a released version of vte?
