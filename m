@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vte (gnome2): apply change-scroll-region.patch
-Date: Mon, 07 Sep 2015 08:57:17 +0000
-Message-ID: <9688.closed.1441616237@nixpkgs.nixlore.dev>
-In-Reply-To: <9688@nixpkgs.nixlore.dev>
-References: <9688@nixpkgs.nixlore.dev>
+Subject: Re: Darwin: CF-855.17 is broken
+Date: Mon, 07 Sep 2015 08:57:22 +0000
+Message-ID: <9674.c138243098@nixpkgs.nixlore.dev>
+In-Reply-To: <9674@nixpkgs.nixlore.dev>
+References: <9674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9688
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9674#issuecomment-138243098
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Are there any benefits fixing darwin stuff on 15.09? As far as I know darwin users just use master branch
