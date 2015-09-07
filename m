@@ -1,15 +1,15 @@
-From: "ardumont" <ardumont@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [new] github-release
-Date: Mon, 07 Sep 2015 21:06:28 +0000
-Message-ID: <9702.c138377194@nixpkgs.nixlore.dev>
-In-Reply-To: <9702@nixpkgs.nixlore.dev>
-References: <9702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wordpress: 4.2.2 -> 4.3
+Date: Mon, 07 Sep 2015 21:06:37 +0000
+Message-ID: <9703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9702#issuecomment-138377194
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9703
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat This is the original PR i intended in #9697
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9703
+base-commit: a030a7284e13297140b7d078029407f7a6f27b58
