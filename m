@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "garrison" <garrison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] environment.pathsToLink = [ "/share" ];
-Date: Mon, 07 Sep 2015 13:46:49 +0000
-Message-ID: <9622.c138303885@nixpkgs.nixlore.dev>
-In-Reply-To: <9622@nixpkgs.nixlore.dev>
-References: <9622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vte (gnome2): apply change-scroll-region.patch
+Date: Mon, 07 Sep 2015 13:47:54 +0000
+Message-ID: <9688.c138304050@nixpkgs.nixlore.dev>
+In-Reply-To: <9688@nixpkgs.nixlore.dev>
+References: <9688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9622#issuecomment-138303885
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9688#issuecomment-138304050
+X-GitHub-Login: garrison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean, is it worth losing the generality of including `/share` given that the only sizeable subdirectory we're avoiding is `/locale`, coming in at 13Mb (on my system at least) ?
+Thanks for the quick turnaround!  This is one of the reasons I continue to turn again and again to nix.  (Meanwhile, I've been [waiting since last year](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=737305) for Debian to apply the same patch...)
