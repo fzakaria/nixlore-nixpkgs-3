@@ -1,15 +1,19 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "garrison" <garrison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] New package: Mathics
-Date: Mon, 07 Sep 2015 00:39:29 +0000
-Message-ID: <9664.c138143262@nixpkgs.nixlore.dev>
-In-Reply-To: <9664@nixpkgs.nixlore.dev>
-References: <9664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vte (gnome2): apply change-scroll-region.patch
+Date: Mon, 07 Sep 2015 02:53:50 +0000
+Message-ID: <9688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9664#issuecomment-138143262
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9688
+X-GitHub-Login: garrison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damn, I thought I saw the tests pass when I built it at home.  I'll try to get it fixed.
+More info (including upstream fix): https://github.com/mobile-shell/moshweb/blob/cb07c674787c083d82f6a1c68a3edbd50332f2ba/index.html#L754-L773
+
+Patch from: https://bug542087.bugzilla-attachments.gnome.org/attachment.cgi?id=176035
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9688
+base-commit: de2bba6d8c2701fceb8c2904a4270559f77beedf
