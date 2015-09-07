@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] environment.pathsToLink = [ "/share" ];
-Date: Mon, 07 Sep 2015 19:22:13 +0000
-Message-ID: <9622.c138362732@nixpkgs.nixlore.dev>
-In-Reply-To: <9622@nixpkgs.nixlore.dev>
-References: <9622@nixpkgs.nixlore.dev>
+Subject: Re: [new package] github-release
+Date: Mon, 07 Sep 2015 19:29:34 +0000
+Message-ID: <9697.c138363479@nixpkgs.nixlore.dev>
+In-Reply-To: <9697@nixpkgs.nixlore.dev>
+References: <9697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9622#issuecomment-138362732
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9697#issuecomment-138363479
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thx
+I don't understand. Did you mean this to be a pull request? I see no link to any commit.
