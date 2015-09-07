@@ -1,65 +1,129 @@
 From: "Anders Papitto" <anderspapitto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bitlbee-facebook: init at 2015-08-27
-Date: Mon, 07 Sep 2015 23:17:17 +0000
-Message-ID: <9711.patch.207f74eee976@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] bitlbee service: enable plugins
+Date: Mon, 07 Sep 2015 23:17:18 +0000
+Message-ID: <9711.patch.78f7a09e3af9@nixpkgs.nixlore.dev>
 In-Reply-To: <9711@nixpkgs.nixlore.dev>
 References: <9711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9711/commits/207f74eee976330e0d99c969aa729157fab6cb0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9711/commits/78f7a09e3af902f5c20639c00d72ccd9dd56a55c
 X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bitlbee-facebook/default.nix              | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix
+ nixos/modules/services/networking/bitlbee.nix | 20 ++++++++++++++-----
+ .../instant-messengers/bitlbee/plugins.nix    | 20 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 37 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/applications/networking/instant-messengers/bitlbee/plugins.nix
 
-diff --git a/pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix b/pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix
+diff --git a/nixos/modules/services/networking/bitlbee.nix b/nixos/modules/services/networking/bitlbee.nix
+index 27b7dd71d9e5..5e6847097a94 100644
+--- a/nixos/modules/services/networking/bitlbee.nix
++++ b/nixos/modules/services/networking/bitlbee.nix
+@@ -16,11 +16,12 @@ let
+     ''
+     [settings]
+     RunMode = Daemon
+-    User = bitlbee  
++    User = bitlbee
+     ConfigDir = ${cfg.configDir}
+     DaemonInterface = ${cfg.interface}
+     DaemonPort = ${toString cfg.portNumber}
+     AuthMode = ${cfg.authMode}
++    Plugindir = ${pkgs.bitlbee-plugins cfg.plugins}/lib/bitlbee
+     ${lib.optionalString (cfg.hostName != "") "HostName = ${cfg.hostName}"}
+     ${lib.optionalString (cfg.protocols != "") "Protocols = ${cfg.protocols}"}
+     ${cfg.extraSettings}
+@@ -72,7 +73,7 @@ in
+             Open -- Accept connections from anyone, use NickServ for user authentication.
+             Closed -- Require authorization (using the PASS command during login) before allowing the user to connect at all.
+             Registered -- Only allow registered users to use this server; this disables the register- and the account command until the user identifies himself.
+-        ''; 
++        '';
+       };
+ 
+       hostName = mkOption {
+@@ -85,6 +86,15 @@ in
+         '';
+       };
+ 
++      plugins = mkOption {
++        type = types.listOf types.package;
++        default = [];
++        example = literalExample "[ pkgs.bitlbee-facebook ]";
++        description = ''
++          The list of bitlbee plugins to install.
++        '';
++      };
++
+       configDir = mkOption {
+         default = "/var/lib/bitlbee";
+         type = types.path;
+@@ -107,14 +117,14 @@ in
+         default = "";
+         description = ''
+           Will be inserted in the Settings section of the config file.
+-        ''; 
++        '';
+       };
+ 
+       extraDefaults = mkOption {
+         default = "";
+         description = ''
+           Will be inserted in the Default section of the config file.
+-        ''; 
++        '';
+       };
+ 
+     };
+@@ -138,7 +148,7 @@ in
+         gid = config.ids.gids.bitlbee;
+       };
+ 
+-    systemd.services.bitlbee = 
++    systemd.services.bitlbee =
+       { description = "BitlBee IRC to other chat networks gateway";
+         after = [ "network.target" ];
+         wantedBy = [ "multi-user.target" ];
+diff --git a/pkgs/applications/networking/instant-messengers/bitlbee/plugins.nix b/pkgs/applications/networking/instant-messengers/bitlbee/plugins.nix
 new file mode 100644
-index 000000000000..1427cc06ce42
+index 000000000000..4e05e7cae970
 --- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix
-@@ -0,0 +1,27 @@
-+{ fetchurl, fetchFromGitHub, stdenv, bitlbee, autoconf, automake, libtool, pkgconfig, glib, json_glib }:
++++ b/pkgs/applications/networking/instant-messengers/bitlbee/plugins.nix
+@@ -0,0 +1,20 @@
++{ stdenv, bitlbee }:
 +
 +with stdenv.lib;
-+stdenv.mkDerivation rec {
-+  name = "bitlbee-facebook-2015-08-27";
 +
-+  src = fetchFromGitHub {
-+    rev = "094a11b542e2cd8fac4f00fe01870ecd1cb4c062";
-+    owner = "jgeboski";
-+    repo = "bitlbee-facebook";
-+    sha256 = "1dvbl1z6fl3wswvqbs82vkqlggk24dyi8w7cmm5jh1fmaznmwqrl";
-+  };
++plugins:
 +
-+  buildInputs = [ bitlbee autoconf automake libtool pkgconfig glib json_glib ];
-+
-+  preConfigure = ''
-+    export BITLBEE_PLUGINDIR=$out/lib/bitlbee
-+    ./autogen.sh
++stdenv.mkDerivation {
++  inherit bitlbee plugins;
++  name = "bitlbee-plugins";
++  buildInputs = [ bitlbee plugins ];
++  phases = [ "installPhase" ];
++  installPhase = ''
++    mkdir -p $out/lib/bitlbee
++    for plugin in $plugins; do
++      for thing in $(ls $plugin/lib/bitlbee); do
++        ln -s $plugin/lib/bitlbee/$thing $out/lib/bitlbee/
++      done
++    done
 +  '';
-+
-+  meta = {
-+    description = "The Facebook protocol plugin for bitlbee";
-+
-+    homepage = https://github.com/jgeboski/bitlbee-facebook;
-+    license = licenses.gpl2Plus;
-+  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 47bc0bb85b87..d6b79ca4d94b 100644
+index d6b79ca4d94b..f057d3f4a41c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10829,6 +10829,7 @@ let
+@@ -10829,6 +10829,8 @@ let
    bibletime = callPackage ../applications/misc/bibletime { };
  
    bitlbee = callPackage ../applications/networking/instant-messengers/bitlbee { };
-+  bitlbee-facebook = callPackage ../applications/networking/instant-messengers/bitlbee-facebook { };
++  bitlbee-plugins = callPackage ../applications/networking/instant-messengers/bitlbee/plugins.nix { };
++
+   bitlbee-facebook = callPackage ../applications/networking/instant-messengers/bitlbee-facebook { };
  
    bitmeter = callPackage ../applications/audio/bitmeter { };
- 
