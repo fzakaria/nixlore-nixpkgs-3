@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] environment.pathsToLink = [ "/share" ];
-Date: Mon, 07 Sep 2015 19:17:46 +0000
-Message-ID: <9622.closed.1441653466@nixpkgs.nixlore.dev>
+Date: Mon, 07 Sep 2015 19:17:58 +0000
+Message-ID: <9622.c138362442@nixpkgs.nixlore.dev>
 In-Reply-To: <9622@nixpkgs.nixlore.dev>
 References: <9622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9622#issuecomment-138362442
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Right, pushed your commit now I got back to the computer.
