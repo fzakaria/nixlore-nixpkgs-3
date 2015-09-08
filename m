@@ -1,46 +1,41 @@
 From: "Antoine R. Dumont" <antoine.romain.dumont@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dash-functional: init at 2.11.0
-Date: Tue, 08 Sep 2015 15:25:00 +0000
-Message-ID: <9724.patch.8fc12e64e65a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] org-trello: 0.6.9.3 -> 0.7.5
+Date: Tue, 08 Sep 2015 15:25:01 +0000
+Message-ID: <9724.patch.47012e37bf1a@nixpkgs.nixlore.dev>
 In-Reply-To: <9724@nixpkgs.nixlore.dev>
 References: <9724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9724/commits/8fc12e64e65ad36152c5f685a5e997d59d01af7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9724/commits/47012e37bf1aa23485abe14b977ef26657c4d8c8
 X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/emacs-packages.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/top-level/emacs-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index 6ec01551aed6..0317bc31de9e 100644
+index 0317bc31de9e..b8a609fb83a6 100644
 --- a/pkgs/top-level/emacs-packages.nix
 +++ b/pkgs/top-level/emacs-packages.nix
-@@ -385,6 +385,23 @@ let self = _self // overrides;
-     };
-   };
+@@ -1036,14 +1036,14 @@ let self = _self // overrides;
  
-+  dash-functional = melpaBuild rec {
-+    pname = "dash-functional";
-+      version = "2.11.0";
-+      src = fetchFromGitHub {
-+      owner  = "magnars";
-+      repo   = "dash.el";
-+      rev    = version;
-+      sha256 = "02gfrcda7gj3j5yx71dz40xylrafl4pcaj7bgfajqi9by0w2nrnx";
-+    };
-+    packageRequires = [ dash ];
-+    files = [ "dash-functional.el" ];
-+    meta = {
-+      description = "Collection of useful combinators for Emacs Lisp.";
-+      license = gpl3Plus;
-+    };
-+  };
-+
-   deferred = melpaBuild rec {
-     version = "0.3.2";
-     pname = "deferred";
+   org-trello = melpaBuild rec {
+     pname = "org-trello";
+-    version = "0.6.9.3";
++    version = "0.7.5";
+     src = fetchFromGitHub {
+       owner = "org-trello";
+       repo = pname;
+-      rev = "f1e1401a373dd492eee49fb131b1cd66b3a9ac37";
+-      sha256 = "003gdh8rgdl3k8h20wgbciqyacyqr64w1wfdqvwm9qdz414q5yj3";
++      rev = "3718ed704094e5e5a491749f1f722d76ba4b7d73";
++      sha256 = "1561nxjva8892via0l8315y3fih4r4q9gzycmvh33db8gqzq4l86";
+     };
+-    packageRequires = [ request-deferred deferred dash s ];
++    packageRequires = [ request-deferred deferred dash-functional s ];
+     files = [ "org-trello-*.el" ];
+     meta = {
+       description = "Org minor mode - 2-way sync org & trello";
