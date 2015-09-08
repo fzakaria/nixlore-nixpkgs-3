@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "akaWolf" <akaWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add package tmate
-Date: Tue, 08 Sep 2015 11:46:51 +0000
-Message-ID: <9673.c138529413@nixpkgs.nixlore.dev>
-In-Reply-To: <9673@nixpkgs.nixlore.dev>
-References: <9673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stage-1-init: add support for the ability of specify a name of squashfs image
+Date: Tue, 08 Sep 2015 11:54:17 +0000
+Message-ID: <9722.c138530932@nixpkgs.nixlore.dev>
+In-Reply-To: <9722@nixpkgs.nixlore.dev>
+References: <9722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9673#issuecomment-138529413
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9722#issuecomment-138530932
+X-GitHub-Login: akaWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-He meant the commit message, I'm certain, which you fixed. What do you mean by "naming branches"?
+cc @edolstra
