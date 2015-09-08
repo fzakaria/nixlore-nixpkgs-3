@@ -1,31 +1,21 @@
-From: "Simon Vandel Sillesen" <simon.vandel@gmail.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sundtek: change date style from dd-mm-yyyy to yyyy-mm-dd
-Date: Tue, 08 Sep 2015 14:02:12 +0000
-Message-ID: <9723.patch.c84089a787d4@nixpkgs.nixlore.dev>
-In-Reply-To: <9723@nixpkgs.nixlore.dev>
-References: <9723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove desktopManagerHandlesLidAndPower
+Date: Tue, 08 Sep 2015 14:51:47 +0000
+Message-ID: <9642.c138590745@nixpkgs.nixlore.dev>
+In-Reply-To: <9642@nixpkgs.nixlore.dev>
+References: <9642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9723/commits/c84089a787d42347489db3035b3df672f4407e9d
-X-GitHub-Login: simonvandel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9642#issuecomment-138590745
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/drivers/sundtek/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+So we kept the option, but no desktopManager uses it anymore? Not sure if that’s the way to go …
 
-diff --git a/pkgs/misc/drivers/sundtek/default.nix b/pkgs/misc/drivers/sundtek/default.nix
-index 847413c3f616..b3a3252a4a2c 100644
---- a/pkgs/misc/drivers/sundtek/default.nix
-+++ b/pkgs/misc/drivers/sundtek/default.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
- 
- let
--  version = "07-09-2015";
-+  version = "2015-09-07";
-   rpath = makeLibraryPath [ "$out/lib" "$out/bin" ];
-   platform = with stdenv;
-     if isx86_64 then "64bit"
+The use cases I can think about:
+1. You don’t have a DM; then you probably want to configure it, but: You want to configure _how_ lid and power should be handled, e.g. whether to go to standby on closing the lid, systemwide
+2. You have a DM: Then you want the DM to handle it, and default to above system-wide configuration.
+
+It’s the multiuser problem again, there is no good way to cater more than one user on nixos.
