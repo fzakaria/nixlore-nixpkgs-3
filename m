@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spacefm: warnings on startup, missing dependencies, thumbnails don't work
-Date: Tue, 08 Sep 2015 17:51:27 +0000
-Message-ID: <9678.c138647403@nixpkgs.nixlore.dev>
-In-Reply-To: <9678@nixpkgs.nixlore.dev>
-References: <9678@nixpkgs.nixlore.dev>
+Subject: Re: Handling lid events
+Date: Tue, 08 Sep 2015 17:52:06 +0000
+Message-ID: <9725.c138647551@nixpkgs.nixlore.dev>
+In-Reply-To: <9725@nixpkgs.nixlore.dev>
+References: <9725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9678#issuecomment-138647403
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9725#issuecomment-138647551
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't tried, but I guess the solution I have purposed for #9679 should also work here.
+This can be done without any custom code by configuring `HandleLidSwitch` in http://www.freedesktop.org/software/systemd/man/logind.conf.html, can't it?
