@@ -1,15 +1,17 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "akaWolf" <akaWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos networking module: resolvconf + dnsmasq
-Date: Tue, 08 Sep 2015 10:55:56 +0000
-Message-ID: <9683.c138517488@nixpkgs.nixlore.dev>
-In-Reply-To: <9683@nixpkgs.nixlore.dev>
-References: <9683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stage-1-init: add support for the ability of specify a name of squashfs image
+Date: Tue, 08 Sep 2015 11:09:59 +0000
+Message-ID: <9722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9683#issuecomment-138517488
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9722
+X-GitHub-Login: akaWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you maybe help me to understand your concerns? I thought the idea of having dnsmasq in the loop is to have a static /etc/resolv.conf that points to dnsmasq only, and then only update dnsmasq with resolvconf?
+It's very useful to have such ability, since sometimes exists a need to create bootable USB flash drive with multiple distributives and their versions. Currently with NixOS it's only possible to create one more partition with squashfs image. After that change you can specify the name of squashfs image (like `boot.iso=nixos32/rootfs.squashfs` in the boot kernel options of bootloader config), and the need in creation additional partition will dissapear.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9722
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
