@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Create NixTeX
-Date: Tue, 08 Sep 2015 16:36:20 +0000
-Message-ID: <287.c138624034@nixpkgs.nixlore.dev>
+Date: Tue, 08 Sep 2015 16:40:48 +0000
+Message-ID: <287.c138625211@nixpkgs.nixlore.dev>
 In-Reply-To: <287@nixpkgs.nixlore.dev>
 References: <287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287#issuecomment-138624034
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287#issuecomment-138625211
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for testing. It's good to catch most errors while this is fresh in my mind.
-
-The hyphenation problem disappeared then?
+No, we still need to specify needed packages for now (`scheme-small xetex dehyph-exptl hyphen-ancientgreek`), but at least there is a workaround ^_^. I'll try to compile something complex now...
