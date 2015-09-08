@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Create NixTeX
-Date: Tue, 08 Sep 2015 16:13:16 +0000
-Message-ID: <287.c138616470@nixpkgs.nixlore.dev>
+Date: Tue, 08 Sep 2015 16:24:30 +0000
+Message-ID: <287.c138620626@nixpkgs.nixlore.dev>
 In-Reply-To: <287@nixpkgs.nixlore.dev>
 References: <287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287#issuecomment-138616470
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287#issuecomment-138620626
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Argh! For `xetex` we need wrapper to pass `argv[0]` for `xelatex` to work properly!
+The argv0 problem should be gone now.
