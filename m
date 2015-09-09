@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcmanfm: image thumbnails do not work
-Date: Wed, 09 Sep 2015 13:35:41 +0000
-Message-ID: <9679.c138910766@nixpkgs.nixlore.dev>
-In-Reply-To: <9679@nixpkgs.nixlore.dev>
-References: <9679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathics: Fix unit tests
+Date: Wed, 09 Sep 2015 13:39:05 +0000
+Message-ID: <9712.c138911516@nixpkgs.nixlore.dev>
+In-Reply-To: <9712@nixpkgs.nixlore.dev>
+References: <9712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9679#issuecomment-138910766
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9712#issuecomment-138911516
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, tumbler should be found via dbus normally. I don't know if it's possible to wrap an executable to find it. You can try. (I'm using xfce, so I have tumbler provided by default and not even clearing `$PATH` can avoid it.)
+Welp.  It doesn't _work_ on python 3, so now there are still hydra builds failing for it.
