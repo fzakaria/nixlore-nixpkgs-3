@@ -1,15 +1,22 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plugin support for bitlbee, and facebook plugin
-Date: Wed, 09 Sep 2015 00:03:53 +0000
-Message-ID: <9711.merged.1441757033@nixpkgs.nixlore.dev>
-In-Reply-To: <9711@nixpkgs.nixlore.dev>
-References: <9711@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox and VLC segfaults related to QT_PLUGIN_PATH
+Date: Wed, 09 Sep 2015 01:07:27 +0000
+Message-ID: <9732.c138743777@nixpkgs.nixlore.dev>
+In-Reply-To: <9732@nixpkgs.nixlore.dev>
+References: <9732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9711
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9732#issuecomment-138743777
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90a7bb69d076292d4955708d6cb29efa8b84951e.
+i've hit the same issue with the recent update on unstable channel.
+
+i've noted similar issues and a solution here:
+https://nixos.org/wiki/Nix_impurities
+
+# proposal
+
+what you won't like: QT_PLUGIN_PATH is a global variable and as such problematic. **we could use make-wrapper to create a closure for each qt program.**
