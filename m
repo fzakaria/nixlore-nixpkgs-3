@@ -1,24 +1,21 @@
-From: "miah" <miah@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: perl 'illegal mode string' Darwin
-Date: Wed, 09 Sep 2015 01:35:05 +0000
-Message-ID: <9737@nixpkgs.nixlore.dev>
+Subject: Re: (Some?) KDE apps not usable outside of full kde install
+Date: Wed, 09 Sep 2015 02:26:15 +0000
+Message-ID: <9680.c138757944@nixpkgs.nixlore.dev>
+In-Reply-To: <9680@nixpkgs.nixlore.dev>
+References: <9680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9737
-X-GitHub-Login: miah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9680#issuecomment-138757944
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build log: https://gist.github.com/miah/6aa9a52afe954106a2dd
+> Do you have a starting point for me to read up on how this works by any chance?
 
-```
-patching script interpreter paths in /nix/store/ry1xfxg5rm02caqzszjidqrgvzhp75hg-zlib-1.2.8
-find: -perm: /0100: illegal mode string
-builder for ‘/nix/store/c7as6qpcysyl0s6820nzcjc0y9n9h3m9-zlib-1.2.8.drv’ failed with exit code 1
-```
+Not yet, everything is still very much in flux. It's a process of continually tweaking the infrastructure to fix programs that break.
 
-Unless I'm mistaken, `find` on Darwin doesn't support `/ form`. See: https://developer.apple.com/library/mac/documentation/Darwin/Reference/ManPages/man1/find.1.html vs http://linux.die.net/man/1/find
+> Regarding the immutable sycoca db, how does it work with optional dependencies like kparts, kipi plugins, etc?
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/9737
+It doesn't. Runtime (optional) dependencies are against the Nix Way because they prevent reproducible program behavior. All those runtime dependencies will now be built-in.
