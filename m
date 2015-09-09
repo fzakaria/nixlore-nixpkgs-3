@@ -1,21 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "a1russell" <a1russell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (Some?) KDE apps not usable outside of full kde install
-Date: Wed, 09 Sep 2015 02:26:15 +0000
-Message-ID: <9680.c138757944@nixpkgs.nixlore.dev>
-In-Reply-To: <9680@nixpkgs.nixlore.dev>
-References: <9680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add playonlinux derivation.
+Date: Wed, 09 Sep 2015 03:40:04 +0000
+Message-ID: <9708.c138770620@nixpkgs.nixlore.dev>
+In-Reply-To: <9708@nixpkgs.nixlore.dev>
+References: <9708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9680#issuecomment-138757944
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9708#issuecomment-138770620
+X-GitHub-Login: a1russell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you have a starting point for me to read up on how this works by any chance?
-
-Not yet, everything is still very much in flux. It's a process of continually tweaking the infrastructure to fix programs that break.
-
-> Regarding the immutable sycoca db, how does it work with optional dependencies like kparts, kipi plugins, etc?
-
-It doesn't. Runtime (optional) dependencies are against the Nix Way because they prevent reproducible program behavior. All those runtime dependencies will now be built-in.
+I think I just figured it out. The two files in question are $out/share/playonlinux/bin/check_dd_amd64.bz2 and $out/share/playonlinux/bin/check_dd_x86.bz2. Bunzipped, these are ELF files. The nix builder fixupPhase runs a command called `patchelf` on any ELF file it detects; however, since these two files are bzipped, `patchelf` was not detecting them. I shall bunzip them before fixupPhase and bzip them back afterwards.
