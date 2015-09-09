@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Regenerate CRAN packages
-Date: Wed, 09 Sep 2015 18:30:11 +0000
-Message-ID: <9748.c138999231@nixpkgs.nixlore.dev>
-In-Reply-To: <9748@nixpkgs.nixlore.dev>
-References: <9748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: added libdrm to chrootenv.
+Date: Wed, 09 Sep 2015 19:02:09 +0000
+Message-ID: <9728.merged.1441825329@nixpkgs.nixlore.dev>
+In-Reply-To: <9728@nixpkgs.nixlore.dev>
+References: <9728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9748#issuecomment-138999231
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9728
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You might also pull a fix from https://github.com/abbradar/nixpkgs/commit/8e018e63a7b22381eb1cd18d9fbba86abd40775e
+Merged into master as 1aebbb7b6ae4720307cf168d41336e8363966091.
