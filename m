@@ -1,15 +1,29 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add playonlinux derivation.
-Date: Wed, 09 Sep 2015 09:28:46 +0000
-Message-ID: <9708.merged.1441790926@nixpkgs.nixlore.dev>
-In-Reply-To: <9708@nixpkgs.nixlore.dev>
-References: <9708@nixpkgs.nixlore.dev>
+Subject: substitute / substituteInPlace don't fail on missing files
+Date: Wed, 09 Sep 2015 09:32:44 +0000
+Message-ID: <9744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9708
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9744
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2017d56edfe07018cacf54f8be089c8e1846da40.
+For example, the upower expression has:
+
+```
+      substituteInPlace src/notify-upower.sh \
+        --replace /usr/bin/dbus-send ${dbus_tools}/bin/dbus-send
+```
+
+but `src/notify-upower.sh` doesn't exist. The builder just prints
+
+```
+cat: src/notify-upower.sh: No such file or directory
+```
+
+and continues.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9744
