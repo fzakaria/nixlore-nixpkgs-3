@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: build error on darwin stdenv-darwin-boot-3/setup ... syntax error near unexpected token `;'
-Date: Wed, 09 Sep 2015 12:41:44 +0000
-Message-ID: <9730.c138896779@nixpkgs.nixlore.dev>
-In-Reply-To: <9730@nixpkgs.nixlore.dev>
-References: <9730@nixpkgs.nixlore.dev>
+Subject: Re: Regenerate CRAN packages
+Date: Wed, 09 Sep 2015 12:42:04 +0000
+Message-ID: <9748.c138896838@nixpkgs.nixlore.dev>
+In-Reply-To: <9748@nixpkgs.nixlore.dev>
+References: <9748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9730#issuecomment-138896779
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9748#issuecomment-138896838
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what package?
+I've regenerated them myself -- https://github.com/abbradar/nixpkgs/commit/8eb379d2e4a81db895cb3078e09f370238d01cd8, if you want to use that.
