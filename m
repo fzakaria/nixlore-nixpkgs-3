@@ -1,16 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ccl-1.10 has a wrong hash
-Date: Wed, 09 Sep 2015 10:41:36 +0000
-Message-ID: <9746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpress: 4.2.2 -> 4.3
+Date: Wed, 09 Sep 2015 10:47:34 +0000
+Message-ID: <9703.c138871294@nixpkgs.nixlore.dev>
+In-Reply-To: <9703@nixpkgs.nixlore.dev>
+References: <9703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9746
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9703#issuecomment-138871294
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-output path ‘/nix/store/6ra16vllksz9wv4fkh17w5lg336zvryb-ccl-r16313’ should have r:sha256 hash ‘11lmdvzj1mbm7mbr22vjbcrsvinyz8n32a91ms324xqdqpr82ifb’, instead has ‘04p77n18cw0bc8i66mp2vfrhlliahrx66lm004a3nw3h0mdk0gd8’
+just updated: https://github.com/nixcloud/wordpress-translations **but not the nix expression** yet.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/9746
+**note:** i want to have a SVN based repository for that. for now just use the updated repository but we will soon have a SVN based one which then will take over.
