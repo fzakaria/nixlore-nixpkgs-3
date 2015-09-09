@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: setting LD_LIBRARY_PATH breaks meld, ansible, possibly any Python app in Nixpkgs that use lib-dynload
-Date: Wed, 09 Sep 2015 07:43:14 +0000
-Message-ID: <9186.closed.1441784594@nixpkgs.nixlore.dev>
-In-Reply-To: <9186@nixpkgs.nixlore.dev>
-References: <9186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellinabox: 2.14 -> 2.16
+Date: Wed, 09 Sep 2015 10:48:17 +0000
+Message-ID: <9154.c138871841@nixpkgs.nixlore.dev>
+In-Reply-To: <9154@nixpkgs.nixlore.dev>
+References: <9154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9186
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9154#issuecomment-138871841
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@pSub I kept thinking they meant the PR title, not the commit name.
+
+Fixed.
