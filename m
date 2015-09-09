@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Create NixTeX
-Date: Wed, 09 Sep 2015 11:17:47 +0000
-Message-ID: <287.c138879247@nixpkgs.nixlore.dev>
+Date: Wed, 09 Sep 2015 11:22:51 +0000
+Message-ID: <287.c138879963@nixpkgs.nixlore.dev>
 In-Reply-To: <287@nixpkgs.nixlore.dev>
 References: <287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287#issuecomment-138879247
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287#issuecomment-138879963
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-luatex: I suspect it's related to me moving it _after_ installation. When I was building all TeX binaries at once, luatex worked fine.
+`dontStrip` actually fixed the problem, but it would be interesting to find out why...
