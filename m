@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shellinabox: 2.14 -> 2.16
-Date: Tue, 08 Sep 2015 15:47:10 +0000
-Message-ID: <9154.c138605443@nixpkgs.nixlore.dev>
-In-Reply-To: <9154@nixpkgs.nixlore.dev>
-References: <9154@nixpkgs.nixlore.dev>
+Subject: Re: setting LD_LIBRARY_PATH breaks meld, ansible, possibly any Python app in Nixpkgs that use lib-dynload
+Date: Wed, 09 Sep 2015 07:43:14 +0000
+Message-ID: <9186.c138813993@nixpkgs.nixlore.dev>
+In-Reply-To: <9186@nixpkgs.nixlore.dev>
+References: <9186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9154#issuecomment-138605443
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9186#issuecomment-138813993
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tomberek If you rename the commit message accordingly I will merge this PR.
+I believe there are a few special vars that just should matter, e.g. LD_PRELOAD, etc.
