@@ -1,19 +1,24 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "khumba" <khumba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathics: Fix unit tests
-Date: Wed, 09 Sep 2015 14:59:08 +0000
-Message-ID: <9712.c138938289@nixpkgs.nixlore.dev>
-In-Reply-To: <9712@nixpkgs.nixlore.dev>
-References: <9712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jitsi: fix the run script to work when installed via systemPackages
+Date: Wed, 09 Sep 2015 16:49:52 +0000
+Message-ID: <9754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9712#issuecomment-138938289
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9754
+X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where are the broken builds?
+Otherwise, the wrong directory is changed into, and trying to start Jitsi gives:
 
-It seems to me that there is a dependency of mathics that already prevents building with python 3, so adding explicit disabling in mathics will not change anything regarding Hydra (right now).
+```
+$ jitsi
+Error: Could not find or load main class net.java.sip.communicator.launcher.SIPCommunicator
+```
 
-If mathics itself is incompatible with py3, it is of course cleaner to explicitly disable.
+(After this, I hit #3482.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9754
+base-commit: 6727f767395b8da7700bc56694a51e13e7f07144
