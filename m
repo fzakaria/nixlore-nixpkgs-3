@@ -1,15 +1,15 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpress: 4.2.2 -> 4.3
-Date: Wed, 09 Sep 2015 10:47:38 +0000
-Message-ID: <9703.merged.1441795658@nixpkgs.nixlore.dev>
-In-Reply-To: <9703@nixpkgs.nixlore.dev>
-References: <9703@nixpkgs.nixlore.dev>
+Subject: Re: ccl-1.10 has a wrong hash
+Date: Wed, 09 Sep 2015 11:21:13 +0000
+Message-ID: <9746.c138879728@nixpkgs.nixlore.dev>
+In-Reply-To: <9746@nixpkgs.nixlore.dev>
+References: <9746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9703
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9746#issuecomment-138879728
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb546ca4a871b0ec130c3fa23903e295899420ee.
+/cc maintainers: @7c6f434c, @muflax. Could it be that fetchsvn isn't completely deterministic?
