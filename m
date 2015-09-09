@@ -1,17 +1,21 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "lowfatcomputing" <lowfatcomputing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cpupower needs modprobe
-Date: Wed, 09 Sep 2015 08:56:54 +0000
-Message-ID: <9611.c138838070@nixpkgs.nixlore.dev>
-In-Reply-To: <9611@nixpkgs.nixlore.dev>
-References: <9611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] urjtag: path fixes, more useflags, and enabled features
+Date: Wed, 09 Sep 2015 09:17:06 +0000
+Message-ID: <9742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9611#issuecomment-138838070
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9742
+X-GitHub-Login: lowfatcomputing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cpufreq service module adds the governor module to the list of kernel modules to be loaded at bootup, so it should have been loaded by systemd before the cpufreq service runs.
+After trying to use the UrJTAG package I submitted earlier some problems with it became apparent and are now fixed with this commit.
+- fixed paths to `MANUFACTURERS` file, etc (for urjtag `detect` command) file by removing `DESTDIR=$(out)` _and_ removing `--prefix=/` [You were right](https://github.com/NixOS/nixpkgs/pull/9533#discussion_r38264576), @bjornfor 
+- added more useflags
+- enabled those features that work (such as readline support)
+- switched to `svn` URL so that rev number can be included in version string: `UrJTAG 0.10 #2051` and so that one doesn't need to download the `web/` subdirectory.
 
-I believe the error is actually a symptom that the ondemand governor is unsupported. Even with modprobe in path, I get the above error when using the ondemand governor. Trying to enable the governor manually (writing directly to /sys) fails as well. The other governors work just fine.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9742
+base-commit: fbaaa9cccc868bd9cb33b97c08997ca37e9a66b8
