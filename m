@@ -1,15 +1,15 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add csdp support for Micromega tactics in Coq.
-Date: Thu, 10 Sep 2015 15:52:37 +0000
-Message-ID: <9765.c139288589@nixpkgs.nixlore.dev>
-In-Reply-To: <9765@nixpkgs.nixlore.dev>
-References: <9765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpress: allow extending Wordpress's .htaccess file
+Date: Thu, 10 Sep 2015 16:18:00 +0000
+Message-ID: <9773.merged.1441901880@nixpkgs.nixlore.dev>
+In-Reply-To: <9773@nixpkgs.nixlore.dev>
+References: <9773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9765#issuecomment-139288589
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9773
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The http://www.coin-or.org/ website is currently down for maintenance.  That is why the travis-ci is failing.  I'll wait for the website to return before I push this change.
+Merged into master as 38ed88538d734be60f6c3d91549d51d6e4e6043c.
