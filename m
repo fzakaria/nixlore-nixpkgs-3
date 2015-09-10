@@ -1,25 +1,16 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ccl-1.10 has a wrong hash
-Date: Thu, 10 Sep 2015 13:20:09 +0000
-Message-ID: <9746.c139232042@nixpkgs.nixlore.dev>
-In-Reply-To: <9746@nixpkgs.nixlore.dev>
-References: <9746@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox and VLC segfaults related to QT_PLUGIN_PATH
+Date: Thu, 10 Sep 2015 13:37:00 +0000
+Message-ID: <9732.c139236516@nixpkgs.nixlore.dev>
+In-Reply-To: <9732@nixpkgs.nixlore.dev>
+References: <9732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9746#issuecomment-139232042
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9732#issuecomment-139236516
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe, i don't know
-
-this works for me:
-
-  ccl = pkgs.stdenv.lib.overrideDerivation pkgs.ccl (oldAttrs : {
-    src = pkgs.fetchsvn {
-      url = http://svn.clozure.com/publicsvn/openmcl/release/1.10/linuxx86/ccl;
-      rev = oldAttrs.revision;
-      sha256 = "04p77n18cw0bc8i66mp2vfrhlliahrx66lm004a3nw3h0mdk0gd8";
-    };
-  });
+I think it better to revert to VirtualBox 4. Because there is another VB bug https://forums.virtualbox.org/viewtopic.php?f=7&t=68883. I got it myself too. 
+Or we need to bring old kernel back.
