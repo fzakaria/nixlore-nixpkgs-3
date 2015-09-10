@@ -1,51 +1,32 @@
-From: "Bas van Dijk" <v.dijk.bas@gmail.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordpress: allow extending Wordpress's .htaccess file
-Date: Thu, 10 Sep 2015 11:27:48 +0000
-Message-ID: <9773.patch.5cf5e7ff4c59@nixpkgs.nixlore.dev>
-In-Reply-To: <9773@nixpkgs.nixlore.dev>
-References: <9773@nixpkgs.nixlore.dev>
+Subject: OpenVPN service doesn't fail if there are startup errors
+Date: Thu, 10 Sep 2015 11:59:39 +0000
+Message-ID: <9774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9773/commits/5cf5e7ff4c597f8244e631013ea70b737c3b3ed8
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9774
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../web-servers/apache-httpd/wordpress.nix        | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+I followed the example config on http://nixos.org/nixos/manual/ch-options.html#opt-services.openvpn.servers but accidentally didn't write the full path for the static key. Checking `journalctl -u openvpn-server.service` reveals
 
-diff --git a/nixos/modules/services/web-servers/apache-httpd/wordpress.nix b/nixos/modules/services/web-servers/apache-httpd/wordpress.nix
-index 2df8d354803b..921f774bcaa0 100644
---- a/nixos/modules/services/web-servers/apache-httpd/wordpress.nix
-+++ b/nixos/modules/services/web-servers/apache-httpd/wordpress.nix
-@@ -40,6 +40,8 @@ let
-     RewriteRule ^(.*\.php)$ $1 [L]
-     RewriteRule . index.php [L]
-     </IfModule>
-+
-+    ${config.extraHtaccess}
-   '';
- 
-   # WP translation can be found here:
-@@ -220,7 +222,18 @@ in
-         settings, see <link xlink:href='http://codex.wordpress.org/Editing_wp-config.php'/>.
-       '';
-     };
--  }; 
-+    extraHtaccess = mkOption {
-+      default = "";
-+      example =
-+        ''
-+          php_value upload_max_filesize 20M
-+          php_value post_max_size 20M
-+        '';
-+      description = ''
-+        Any additional text to be appended to Wordpress's .htaccess file.
-+      '';
-+    };
-+  };
- 
-   documentRoot = wordpressRoot;
- 
+```
+Sep 10 13:52:14 myserver.mydomain systemd[1]: Starting OpenVPN instance ‘server’...
+Sep 10 13:52:14 myserver.mydomain openvpn[13349]: Options error: --secret fails with 'static.key': No such file or directory
+Sep 10 13:52:14 myserver.mydomain openvpn[13349]: Options error: Please correct these errors.
+Sep 10 13:52:14 myserver.mydomain openvpn[13349]: Use --help for more information.
+Sep 10 13:52:14 myserver.mydomain systemd[1]: openvpn-server.service: main process exited, code=exited, status=1/FAILURE
+Sep 10 13:52:14 myserver.mydomain systemd[1]: Failed to start OpenVPN instance ‘server’.
+Sep 10 13:52:14 myserver.mydomain systemd[1]: Unit openvpn-server.service entered failed state.
+Sep 10 13:52:14 myserver.mydomain systemd[1]: openvpn-server.service failed.
+Sep 10 13:52:14 myserver.mydomain systemd[1]: openvpn-server.service holdoff time over, scheduling restart.
+Sep 10 13:52:14 myserver.mydomain systemd[1]: Stopping OpenVPN instance ‘server’...
+Sep
+```
+
+This is despite `nixos-rebuild switch` claiming to have succeeded. It seems like `nixos-rebuild switch` should have failed because the service was unable to start up.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9774
