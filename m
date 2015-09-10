@@ -1,15 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualbox 5.0 breaks /dev/vboxusb permissions
-Date: Thu, 10 Sep 2015 16:57:34 +0000
-Message-ID: <9736.c139309379@nixpkgs.nixlore.dev>
-In-Reply-To: <9736@nixpkgs.nixlore.dev>
-References: <9736@nixpkgs.nixlore.dev>
+Subject: Re: ocaml packaging seems broken e.g. ocsigen
+Date: Thu, 10 Sep 2015 17:54:14 +0000
+Message-ID: <9749.c139325656@nixpkgs.nixlore.dev>
+In-Reply-To: <9749@nixpkgs.nixlore.dev>
+References: <9749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9736#issuecomment-139309379
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9749#issuecomment-139325656
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qknight: Thanks for debugging, what is the actual error message that is shown?
+About your first issue (`ocsigenserver` failing): does the native version of the server (`ocsigenserver.opt`) work? is your issue solved by the following change: https://github.com/NixOS/nixpkgs/commit/cbd2ae34751361cbae039f6066459493fa3a0885?
+
+About your second issue (errors when compiling OCaml programs in a specific environment): could you be more precise about the code you attempt to compile and the compilation commands you use? (i.e., provide a minimal example to help understanding and fixing the issue). Thanks.
