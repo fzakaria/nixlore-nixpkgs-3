@@ -1,15 +1,17 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "michelk" <michelk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudatoolkit: don't move $out/include to $out/usr_include
-Date: Thu, 10 Sep 2015 09:16:17 +0000
-Message-ID: <9769.c139178572@nixpkgs.nixlore.dev>
-In-Reply-To: <9769@nixpkgs.nixlore.dev>
-References: <9769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geos: 3.4.2 -> 3.5.0
+Date: Thu, 10 Sep 2015 10:18:57 +0000
+Message-ID: <9770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9769#issuecomment-139178572
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9770
+X-GitHub-Login: michelk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM :+1:
+cc @vbgl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9770
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
