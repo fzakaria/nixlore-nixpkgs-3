@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "michelk" <michelk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: some packages have bad name/version
-Date: Thu, 10 Sep 2015 12:20:22 +0000
-Message-ID: <9771.c139217940@nixpkgs.nixlore.dev>
-In-Reply-To: <9771@nixpkgs.nixlore.dev>
-References: <9771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] R: regenerate CRAN and BIOC packages
+Date: Thu, 10 Sep 2015 12:35:11 +0000
+Message-ID: <9775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9771#issuecomment-139217940
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9775
+X-GitHub-Login: michelk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have `ruby-2.2.2-p0 < 2.2.2-p0-bundler-2015-01-11` to add.
+cc @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9775
+base-commit: d61df24f36abe39ccf258ddf411d52cbcebf5a92
