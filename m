@@ -1,27 +1,25 @@
-From: "sbruce" <sbruce@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updated atom to 1.0.10
-Date: Thu, 10 Sep 2015 11:22:11 +0000
-Message-ID: <9605.c139208206@nixpkgs.nixlore.dev>
-In-Reply-To: <9605@nixpkgs.nixlore.dev>
-References: <9605@nixpkgs.nixlore.dev>
+Subject: Re: ccl-1.10 has a wrong hash
+Date: Thu, 10 Sep 2015 13:20:09 +0000
+Message-ID: <9746.c139232042@nixpkgs.nixlore.dev>
+In-Reply-To: <9746@nixpkgs.nixlore.dev>
+References: <9746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9605#issuecomment-139208206
-X-GitHub-Login: sbruce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9746#issuecomment-139232042
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar https://github.com/domenkozar Atom starts up without an
-error. The console log, in Atom, is also empty.
+maybe, i don't know
 
-On Thu, Sep 10, 2015 at 2:03 AM, Domen Kožar notifications@github.com
-wrote:
+this works for me:
 
-> @sbruce https://github.com/sbruce can you try running it like nix-shell
-> -p atom --pure --command "atom" -I <path to where nixpkgs folder with
-> atom_1_0_11 is in>
->
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/9605#issuecomment-139157350.
+  ccl = pkgs.stdenv.lib.overrideDerivation pkgs.ccl (oldAttrs : {
+    src = pkgs.fetchsvn {
+      url = http://svn.clozure.com/publicsvn/openmcl/release/1.10/linuxx86/ccl;
+      rev = oldAttrs.revision;
+      sha256 = "04p77n18cw0bc8i66mp2vfrhlliahrx66lm004a3nw3h0mdk0gd8";
+    };
+  });
