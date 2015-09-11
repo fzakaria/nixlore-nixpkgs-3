@@ -1,15 +1,22 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "khumba" <khumba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos containers: fix system path when reloading
-Date: Fri, 11 Sep 2015 15:00:24 +0000
-Message-ID: <9772.c139568752@nixpkgs.nixlore.dev>
-In-Reply-To: <9772@nixpkgs.nixlore.dev>
-References: <9772@nixpkgs.nixlore.dev>
+Subject: Valid profile names for nixos-rebuild?
+Date: Fri, 11 Sep 2015 15:16:59 +0000
+Message-ID: <9800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9772#issuecomment-139568752
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9800
+X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra updated, falling back to system profile now, as done in other parts of the module.
+```
+$ nixos-rebuild boot -p foo
+$ nixos-rebuild boot -p bar-12
+$ nixos-rebuild boot -p baz-12.14
+```
+
+All of these create symlinks in /nix/var/nix/profiles/system-profiles (and they will be set as active it 'switch' is given), but only the first one gets added as a submenu in Grub.  Is it problematic to have profile names with `-[0-9]` in them?  Should they be strictly alphabetic?  If so, let's document this :).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9800
