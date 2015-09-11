@@ -1,32 +1,21 @@
-From: "Paulus Esterhazy" <pesterhazy@gmail.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parallel: no dependency on `procps` on Darwin
-Date: Fri, 11 Sep 2015 09:16:21 +0000
-Message-ID: <9789.patch.caf43ad5af9d@nixpkgs.nixlore.dev>
-In-Reply-To: <9789@nixpkgs.nixlore.dev>
-References: <9789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-prefetch-git: pull all tags from remote when checkouting by revision
+Date: Fri, 11 Sep 2015 10:19:14 +0000
+Message-ID: <9790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9789/commits/caf43ad5af9dc9936f38b2cc4d22c0d224dc5e5d
-X-GitHub-Login: pesterhazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9790
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #9592
----
- pkgs/tools/misc/parallel/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This fixes fetching for a nasty combination:
+1. To be checkouted is a revision which corresponds to a tag in form "<tag>^{}".
+2. This revision is not fetched by default.
 
-diff --git a/pkgs/tools/misc/parallel/default.nix b/pkgs/tools/misc/parallel/default.nix
-index d96ca1080d83..1d3d14d7e234 100644
---- a/pkgs/tools/misc/parallel/default.nix
-+++ b/pkgs/tools/misc/parallel/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-     sed -i 's,#![ ]*/usr/bin/env[ ]*perl,#!${perl}/bin/perl,' $out/bin/*
- 
-     wrapProgram $out/bin/parallel \
--      --prefix PATH : "${procps}/bin" \
-+      ${if stdenv.isLinux then ("--prefix PATH \":\" ${procps}/bin") else ""} \
-       --prefix PATH : "${perl}/bin" \
-   '';
- 
+I've stumbled upon this while trying to fetch Julia's complete package repository.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9790
+base-commit: 9681e04d5851d49f98bcdc2aed215ffdc68ace4e
