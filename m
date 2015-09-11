@@ -1,100 +1,68 @@
 From: "Aaron Schif" <aaronschif@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] Add the antigen package manager.
-Date: Fri, 11 Sep 2015 00:36:10 +0000
-Message-ID: <9784.patch.2bb28a231160@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] Add j4-dmenu-desktop
+Date: Fri, 11 Sep 2015 00:36:11 +0000
+Message-ID: <9784.patch.82098aff4e9c@nixpkgs.nixlore.dev>
 In-Reply-To: <9784@nixpkgs.nixlore.dev>
 References: <9784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9784/commits/2bb28a231160dcf92b7bc3cd46e997cd1ebad766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9784/commits/82098aff4e9c9850f6db419a5858d0e29fb34ffc
 X-GitHub-Login: danwwagner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix                           |  1 +
- .../package-management/antigen/default.nix    | 28 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  8 ++++--
- 3 files changed, 34 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/tools/package-management/antigen/default.nix
+ .../launchers/j4-dmenu-desktop/default.nix    | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/misc/launchers/j4-dmenu-desktop/default.nix
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index b43b8385f550..826de36248c4 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -7,6 +7,7 @@
-      so it's easy to ping a package @maintainer.
-   */
- 
-+  aaronschif = "Aaron Schif <aaronschif@gmail.com>";
-   abaldeau = "Andreas Baldeau <andreas@baldeau.net>";
-   abbradar = "Nikolay Amiantov <ab@fmap.me>";
-   adev	   = "Adrien Devresse <adev@adev.name>";
-diff --git a/pkgs/tools/package-management/antigen/default.nix b/pkgs/tools/package-management/antigen/default.nix
+diff --git a/pkgs/misc/launchers/j4-dmenu-desktop/default.nix b/pkgs/misc/launchers/j4-dmenu-desktop/default.nix
 new file mode 100644
-index 000000000000..877571bf2325
+index 000000000000..0932b2f0dc2a
 --- /dev/null
-+++ b/pkgs/tools/package-management/antigen/default.nix
-@@ -0,0 +1,28 @@
-+{stdenv, fetchurl}:
++++ b/pkgs/misc/launchers/j4-dmenu-desktop/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchurl, gcc, cmake, git }:
 +stdenv.mkDerivation rec {
-+  name = "antigen-${version}";
-+  version = "1.0.0";
++  name = "j4-dmenu-desktop-${version}";
++  version = "2.13";
 +
 +  src = fetchurl {
-+    url = https://github.com/zsh-users/antigen/archive/v1.tar.gz;
-+    sha256 = "0ivq9lzqqbkcyscbh3hhp44iwvmhfcqbkzn87ai3cgmwsysxfjvd";
++    url = https://github.com/enkore/j4-dmenu-desktop/archive/r2.13.tar.gz;
++    sha256 = "10gzi60gcjr2w19dh391mcyvfskajwsk83dxzarp2hhww1jbrixh";
 +  };
 +
-+  phases = "unpackPhase installPhase";
++  cmakeFlags = [ "-DNO_TESTS=True" ];
 +
 +  installPhase = ''
-+    mkdir -p $prefix/bin/
-+    cp antigen.zsh $prefix/bin/
++    make install
++    mkdir -p $out/share/man/man1
++    mv ../j4-dmenu-desktop.1 $out/share/man/man1/
 +  '';
 +
 +  meta = {
-+    description = "Package manager for the zsh shell.";
-+    maintainers = [ stdenv.lib.maintainers.aaronschif ];
++    description = "A fast desktop menu";
 +    longDescription = ''
-+      Antigen is a small set of functions that help you easily manage your shell (zsh) plugins,
-+      called bundles. The concept is pretty much the same as bundles in a typical vim+pathogen
-+      setup. Antigen is to zsh, what Vundle is to vim.
++      j4-dmenu-desktop is a replacement for i3-dmenu-desktop. It's purpose is to find .desktop files
++      and offer you a menu to start an application using dmenu. Since r2.7 j4-dmenu-desktop doesn't
++      require i3wm anymore and should work just fine on about any desktop environment.
 +    '';
-+    homepage = https://github.com/zsh-users/antigen;
++    homepage = https://github.com/enkore/j4-dmenu-desktop;
++    maintainers = [ stdenv.lib.maintainers.aaronschif ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index da574c93fed4..ff6b8442536b 100644
+index da574c93fed4..a33de25d2fa8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -573,6 +573,8 @@ let
+@@ -1961,6 +1961,8 @@ let
  
-   analog = callPackage ../tools/admin/analog {};
+   isync = callPackage ../tools/networking/isync { };
  
-+  antigen = callPackage ../tools/package-management/antigen {};
++  j4-dmenu-desktop = callPackage ../misc/launchers/j4-dmenu-desktop { };
 +
-   apktool = callPackage ../development/tools/apktool {
-     buildTools = androidenv.buildTools;
-   };
-@@ -721,7 +723,7 @@ let
+   jaaa = callPackage ../applications/audio/jaaa { };
  
-   bc = callPackage ../tools/misc/bc { };
- 
--  bdf2psf = callPackage ../tools/misc/bdf2psf { };  
-+  bdf2psf = callPackage ../tools/misc/bdf2psf { };
- 
-   bcache-tools = callPackage ../tools/filesystems/bcache-tools { };
- 
-@@ -6289,8 +6291,8 @@ let
-   freealut = callPackage ../development/libraries/freealut { };
- 
-   freeglut = callPackage ../development/libraries/freeglut { };
--  
--  freenect = callPackage ../development/libraries/freenect { 
-+
-+  freenect = callPackage ../development/libraries/freenect {
-       inherit (xlibs) libXi libXmu;
-   };
- 
+   jd-gui = callPackage_i686 ../tools/security/jd-gui { };
