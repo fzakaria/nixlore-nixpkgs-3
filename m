@@ -1,30 +1,49 @@
-From: "Bryan Gardiner" <bog@khumba.net>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] jitsi: add myself as maintainer
-Date: Fri, 11 Sep 2015 02:33:33 +0000
-Message-ID: <9785.patch.476f2e3e2dda@nixpkgs.nixlore.dev>
-In-Reply-To: <9785@nixpkgs.nixlore.dev>
-References: <9785@nixpkgs.nixlore.dev>
+Subject: jython and yed expressions break with jre = oraclejre8
+Date: Fri, 11 Sep 2015 03:15:33 +0000
+Message-ID: <9786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9785/commits/476f2e3e2dda1def282808870e8055021484b3f4
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9786
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/instant-messengers/jitsi/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+In my config.nix I have:
 
-diff --git a/pkgs/applications/networking/instant-messengers/jitsi/default.nix b/pkgs/applications/networking/instant-messengers/jitsi/default.nix
-index f8a637ca4fe7..c3548af93469 100644
---- a/pkgs/applications/networking/instant-messengers/jitsi/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/jitsi/default.nix
-@@ -66,6 +66,7 @@ stdenv.mkDerivation rec {
-     description = "Open Source Video Calls and Chat";
-     license = stdenv.lib.licenses.lgpl21Plus.shortName;
-     platforms = stdenv.lib.platforms.linux;
-+    maintainers = [ stdenv.lib.maintainers.khumba ];
-   };
- 
- }
+``` nix
+{
+  allowUnfree = true;
+  packageOverrides = pkgs: with pkgs; rec {
+    jdk = oraclejdk8;
+    jre = oraclejre8;
+  };
+}
+```
+
+And if I want to do anything, I get this an error:
+
+```
+$ nix-env -qaP
+error: attribute ‘platforms’ missing, at /nix/store/wzp6bj5fcr07s37ncp61jznvf0s0pav0-nixos-15.09.308.2734724/nixos/pkgs/development/interpreters/jython/default.nix:27:17
+(use ‘--show-trace’ to show detailed location information)
+```
+
+I have to remove the jython and yed attributes to make things work:
+
+``` nix
+{
+  allowUnfree = true;
+  packageOverrides = pkgs: with pkgs; rec {
+    jdk = oraclejdk8;
+    jre = oraclejre8;
+
+    jython = null;
+    yed = null;
+  };
+}
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9786
