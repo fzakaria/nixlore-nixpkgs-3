@@ -1,17 +1,17 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Stopping display-manager leads to black screen on 15.09
-Date: Fri, 11 Sep 2015 10:31:08 +0000
-Message-ID: <9755.c139512086@nixpkgs.nixlore.dev>
-In-Reply-To: <9755@nixpkgs.nixlore.dev>
-References: <9755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3: 4.10.3 -> 4.10.4
+Date: Fri, 11 Sep 2015 10:52:21 +0000
+Message-ID: <9791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9755#issuecomment-139512086
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9791
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream bug here:
+I test builded but I did not start it yet.
 
-https://bugs.freedesktop.org/show_bug.cgi?id=91974
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9791
+base-commit: 9681e04d5851d49f98bcdc2aed215ffdc68ace4e
