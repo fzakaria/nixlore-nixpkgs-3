@@ -1,15 +1,17 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "khumba" <khumba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jitsi: patch RPATHs for missing libraries
-Date: Fri, 11 Sep 2015 07:36:13 +0000
-Message-ID: <9785.c139474220@nixpkgs.nixlore.dev>
-In-Reply-To: <9785@nixpkgs.nixlore.dev>
-References: <9785@nixpkgs.nixlore.dev>
+Subject: Re: Stopping display-manager leads to black screen on 15.09
+Date: Fri, 11 Sep 2015 07:37:54 +0000
+Message-ID: <9755.c139474672@nixpkgs.nixlore.dev>
+In-Reply-To: <9755@nixpkgs.nixlore.dev>
+References: <9755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9785#issuecomment-139474220
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9755#issuecomment-139474672
+X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@khumba right now I'm unable to confirm you changes, I'll ping you when I do. I have in principal no problem with adding useful attributes to the passthru set. To your last question I would answer, do you need the home of the jdk or the jre? It isn't necessarily true that they have to be the same, even if they are so at this moment.
+It's a problem with xf86-video-intel since the last release, 2.99.917.
+I switched back to that version and the problem is gone.  I'd like to
+try git HEAD and failing that, bisect.
