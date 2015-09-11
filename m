@@ -1,21 +1,52 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "Bryan Gardiner" <bog@khumba.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] jitsi: patch RPATHs for missing libraries
-Date: Fri, 11 Sep 2015 02:33:29 +0000
-Message-ID: <9785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] openjdk8: add the architecture passthru from openjdk7
+Date: Fri, 11 Sep 2015 02:33:30 +0000
+Message-ID: <9785.patch.4140c7fe16d5@nixpkgs.nixlore.dev>
+In-Reply-To: <9785@nixpkgs.nixlore.dev>
+References: <9785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9785/commits/4140c7fe16d58c79f98d8a29abda1e4cda116924
 X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jitsi bundles some .so files for Linux that need RPATHs to function correctly.  Otherwise, Jitsi will still start (if installed in a user environment, #9754), but with missing functionality, for example without audio because no audio libraries are found.
-
-CC @edwtjo as the maintainer of openjdk8: Is it alright for me to add an `architecture` passthru variable as there is in the openjdk7 expression (openjdk/default.nix)?  Could you please confirm that this is still valid (and in particular, the name of the i386 directory)?  I'm running 64-bit and haven't tested with a 32-bit system.  Also, `jdk.jre.home` has the same value as `jdk.home`, is using `jdk.jre.home` preferred?
-
-Thanks.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/9785
-base-commit: 54ced3be71424cd9d929826929551764b0b1fa2c
+ pkgs/development/compilers/openjdk/8.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/openjdk/8.nix b/pkgs/development/compilers/openjdk/8.nix
+index bb1bba5d1c6f..0e9184e1c628 100644
+--- a/pkgs/development/compilers/openjdk/8.nix
++++ b/pkgs/development/compilers/openjdk/8.nix
+@@ -5,6 +5,18 @@
+ }:
+ 
+ let
++
++  /**
++   * The JRE libraries are in directories that depend on the CPU.
++   */
++  architecture =
++    if stdenv.system == "i686-linux" then
++      "i386"
++    else if stdenv.system == "x86_64-linux" then
++      "amd64"
++    else
++      throw "openjdk requires i686-linux or x86_64 linux";
++
+   update = "60";
+   build = "24";
+   baseurl = "http://hg.openjdk.java.net/jdk8u/jdk8u";
+@@ -204,6 +216,9 @@ let
+       platforms = platforms.linux;
+     };
+ 
+-    passthru.home = "${openjdk8}/lib/openjdk";
++    passthru = {
++      inherit architecture;
++      home = "${openjdk8}/lib/openjdk";
++    };
+   };
+ in openjdk8
