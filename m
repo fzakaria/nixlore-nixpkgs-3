@@ -1,15 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin: CF-855.17 is broken
-Date: Fri, 11 Sep 2015 20:16:35 +0000
-Message-ID: <9674.c139652524@nixpkgs.nixlore.dev>
-In-Reply-To: <9674@nixpkgs.nixlore.dev>
-References: <9674@nixpkgs.nixlore.dev>
+Subject: Re: virtualbox 5.0 breaks /dev/vboxusb permissions
+Date: Fri, 11 Sep 2015 20:20:19 +0000
+Message-ID: <9736.c139653151@nixpkgs.nixlore.dev>
+In-Reply-To: <9736@nixpkgs.nixlore.dev>
+References: <9736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9674#issuecomment-139652524
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9736#issuecomment-139653151
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll try to take a look this weekend if nobody gets to it first.
+there is not much of an error message but as i said: **VBoxManage list usbhost** as root returns a device while as normal user it won't.
+
+if i find the time, in a few days, i will debug this futher. sorry i can't help more than to report this finding right now!
