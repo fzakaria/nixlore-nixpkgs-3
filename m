@@ -1,67 +1,42 @@
 From: "Bryan Gardiner" <bog@khumba.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] jitsi: patch RPATHs of bundled .so files
-Date: Fri, 11 Sep 2015 02:33:31 +0000
-Message-ID: <9785.patch.8ef6197be5da@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] jitsi: make a path patch for java slightly safer
+Date: Fri, 11 Sep 2015 02:33:32 +0000
+Message-ID: <9785.patch.e422c2398cd9@nixpkgs.nixlore.dev>
 In-Reply-To: <9785@nixpkgs.nixlore.dev>
 References: <9785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9785/commits/8ef6197be5da964f35dec5a4a580fb9685ee9e2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9785/commits/e422c2398cd946b3e80ee415f76f4d5c930396b4
 X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly helps with bug #3482.
 ---
- .../instant-messengers/jitsi/default.nix      | 26 ++++++++++++++++++-
- 1 file changed, 25 insertions(+), 1 deletion(-)
+ .../networking/instant-messengers/jitsi/default.nix             | 2 +-
+ .../networking/instant-messengers/jitsi/jitsi.patch             | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/jitsi/default.nix b/pkgs/applications/networking/instant-messengers/jitsi/default.nix
-index 195c95884780..decd7b6f3926 100644
+index decd7b6f3926..f8a637ca4fe7 100644
 --- a/pkgs/applications/networking/instant-messengers/jitsi/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/jitsi/default.nix
-@@ -1,4 +1,7 @@
--{ stdenv, fetchurl, makeDesktopItem, unzip, ant, jdk }:
-+{ stdenv, lib, fetchurl, makeDesktopItem, unzip, ant, jdk
-+# Optional, Jitsi still runs without, but you may pass null:
-+, alsaLib, dbus_libs, gtk2, libpulseaudio, openssl, xlibs
-+}:
- 
- stdenv.mkDerivation rec {
- 
-@@ -22,6 +25,21 @@ stdenv.mkDerivation rec {
-     categories = "Application;Internet;";
-   };
- 
-+  libPath = lib.makeLibraryPath ([
-+    stdenv.cc.cc  # For libstdc++.
-+  ] ++ lib.filter (x: x != null) [
-+    alsaLib
-+    dbus_libs
-+    gtk2
-+    libpulseaudio
-+    openssl
-+  ] ++ lib.optionals (xlibs != null) [
-+    xlibs.libX11
-+    xlibs.libXext
-+    xlibs.libXScrnSaver
-+    xlibs.libXv
-+  ]);
-+
-   buildInputs = [unzip ant jdk];
- 
-   buildPhase = ''ant make'';
-@@ -35,6 +53,12 @@ stdenv.mkDerivation rec {
+@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
+     mkdir $out/bin
+     cp resources/install/generic/run.sh $out/bin/jitsi
      chmod +x $out/bin/jitsi
-     sed -i 's| java | ${jdk}/bin/java |' $out/bin/jitsi
+-    sed -i 's| java | ${jdk}/bin/java |' $out/bin/jitsi
++    substituteInPlace $out/bin/jitsi --replace '@JAVA@' '${jdk}/bin/java'
      patchShebangs $out
-+
-+    libPath="$libPath:${jdk.jre.home}/lib/${jdk.architecture}"
-+    find $out/ -type f -name '*.so' | while read file; do
-+      patchelf --set-rpath "$libPath" "$file" && \
-+          patchelf --shrink-rpath "$file"
-+    done
-   '';
  
-   meta = {
+     libPath="$libPath:${jdk.jre.home}/lib/${jdk.architecture}"
+diff --git a/pkgs/applications/networking/instant-messengers/jitsi/jitsi.patch b/pkgs/applications/networking/instant-messengers/jitsi/jitsi.patch
+index 9163cecd175b..942b3cd0cbe6 100644
+--- a/pkgs/applications/networking/instant-messengers/jitsi/jitsi.patch
++++ b/pkgs/applications/networking/instant-messengers/jitsi/jitsi.patch
+@@ -24,4 +24,4 @@
+  
+  export PATH=$PATH:native
+ -java $CLIENTARGS -classpath "lib/felix.jar:sc-bundles/sc-launcher.jar:sc-bundles/util.jar:lib/" -Djava.library.path=native -Dfelix.config.properties=file:./lib/felix.client.run.properties -Djava.util.logging.config.file=lib/logging.properties net.java.sip.communicator.launcher.SIPCommunicator
+-+exec java $CLIENTARGS -classpath "lib/felix.jar:sc-bundles/sc-launcher.jar:sc-bundles/util.jar:lib/" -Djava.library.path=$NATIVELIBS -Dfelix.config.properties=file:lib/felix.client.run.properties -Djava.util.logging.config.file=lib/logging.properties net.java.sip.communicator.launcher.SIPCommunicator
+++exec @JAVA@ $CLIENTARGS -classpath "lib/felix.jar:sc-bundles/sc-launcher.jar:sc-bundles/util.jar:lib/" -Djava.library.path=$NATIVELIBS -Dfelix.config.properties=file:lib/felix.client.run.properties -Djava.util.logging.config.file=lib/logging.properties net.java.sip.communicator.launcher.SIPCommunicator
