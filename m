@@ -1,15 +1,26 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/deluge: restart daemon if it's stopped from GUI
-Date: Fri, 11 Sep 2015 15:32:10 +0000
-Message-ID: <9782.c139576835@nixpkgs.nixlore.dev>
-In-Reply-To: <9782@nixpkgs.nixlore.dev>
-References: <9782@nixpkgs.nixlore.dev>
+Subject: error: The option `virtualisation.docker.storageDriver' is used but not defined.
+Date: Fri, 11 Sep 2015 16:03:20 +0000
+Message-ID: <9801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9782#issuecomment-139576835
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9801
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1, I sometimes restart it and then start it with systemd.
+I'm getting this error on latest release-15.09 channel (15.09.308.2734724):
+
+```
+$ nixos-rebuild build -Q
+building Nix...
+building the system configuration...
+error: The option `virtualisation.docker.storageDriver' is used but not defined.
+(use ‘--show-trace’ to show detailed location information)
+```
+
+I'm guessing this commit caused it: https://github.com/NixOS/nixpkgs/commit/c2d1617b91ed4bb0b589d133da7f5428dd625b12
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9801
