@@ -1,52 +1,67 @@
 From: "Bryan Gardiner" <bog@khumba.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] openjdk8: add the architecture passthru from openjdk7
-Date: Fri, 11 Sep 2015 02:33:30 +0000
-Message-ID: <9785.patch.4140c7fe16d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] jitsi: patch RPATHs of bundled .so files
+Date: Fri, 11 Sep 2015 02:33:31 +0000
+Message-ID: <9785.patch.8ef6197be5da@nixpkgs.nixlore.dev>
 In-Reply-To: <9785@nixpkgs.nixlore.dev>
 References: <9785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9785/commits/4140c7fe16d58c79f98d8a29abda1e4cda116924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9785/commits/8ef6197be5da964f35dec5a4a580fb9685ee9e2e
 X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Possibly helps with bug #3482.
 ---
- pkgs/development/compilers/openjdk/8.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ .../instant-messengers/jitsi/default.nix      | 26 ++++++++++++++++++-
+ 1 file changed, 25 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/openjdk/8.nix b/pkgs/development/compilers/openjdk/8.nix
-index bb1bba5d1c6f..0e9184e1c628 100644
---- a/pkgs/development/compilers/openjdk/8.nix
-+++ b/pkgs/development/compilers/openjdk/8.nix
-@@ -5,6 +5,18 @@
- }:
+diff --git a/pkgs/applications/networking/instant-messengers/jitsi/default.nix b/pkgs/applications/networking/instant-messengers/jitsi/default.nix
+index 195c95884780..decd7b6f3926 100644
+--- a/pkgs/applications/networking/instant-messengers/jitsi/default.nix
++++ b/pkgs/applications/networking/instant-messengers/jitsi/default.nix
+@@ -1,4 +1,7 @@
+-{ stdenv, fetchurl, makeDesktopItem, unzip, ant, jdk }:
++{ stdenv, lib, fetchurl, makeDesktopItem, unzip, ant, jdk
++# Optional, Jitsi still runs without, but you may pass null:
++, alsaLib, dbus_libs, gtk2, libpulseaudio, openssl, xlibs
++}:
  
- let
-+
-+  /**
-+   * The JRE libraries are in directories that depend on the CPU.
-+   */
-+  architecture =
-+    if stdenv.system == "i686-linux" then
-+      "i386"
-+    else if stdenv.system == "x86_64-linux" then
-+      "amd64"
-+    else
-+      throw "openjdk requires i686-linux or x86_64 linux";
-+
-   update = "60";
-   build = "24";
-   baseurl = "http://hg.openjdk.java.net/jdk8u/jdk8u";
-@@ -204,6 +216,9 @@ let
-       platforms = platforms.linux;
-     };
+ stdenv.mkDerivation rec {
  
--    passthru.home = "${openjdk8}/lib/openjdk";
-+    passthru = {
-+      inherit architecture;
-+      home = "${openjdk8}/lib/openjdk";
-+    };
+@@ -22,6 +25,21 @@ stdenv.mkDerivation rec {
+     categories = "Application;Internet;";
    };
- in openjdk8
+ 
++  libPath = lib.makeLibraryPath ([
++    stdenv.cc.cc  # For libstdc++.
++  ] ++ lib.filter (x: x != null) [
++    alsaLib
++    dbus_libs
++    gtk2
++    libpulseaudio
++    openssl
++  ] ++ lib.optionals (xlibs != null) [
++    xlibs.libX11
++    xlibs.libXext
++    xlibs.libXScrnSaver
++    xlibs.libXv
++  ]);
++
+   buildInputs = [unzip ant jdk];
+ 
+   buildPhase = ''ant make'';
+@@ -35,6 +53,12 @@ stdenv.mkDerivation rec {
+     chmod +x $out/bin/jitsi
+     sed -i 's| java | ${jdk}/bin/java |' $out/bin/jitsi
+     patchShebangs $out
++
++    libPath="$libPath:${jdk.jre.home}/lib/${jdk.architecture}"
++    find $out/ -type f -name '*.so' | while read file; do
++      patchelf --set-rpath "$libPath" "$file" && \
++          patchelf --shrink-rpath "$file"
++    done
+   '';
+ 
+   meta = {
