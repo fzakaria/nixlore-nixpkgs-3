@@ -1,15 +1,21 @@
-From: "statusfailed" <statusfailed@users.noreply.github.com>
+From: "pesterhazy" <pesterhazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] added more configuration options to gitit to allow github authentication
-Date: Fri, 11 Sep 2015 08:59:31 +0000
-Message-ID: <9778.c139492532@nixpkgs.nixlore.dev>
-In-Reply-To: <9778@nixpkgs.nixlore.dev>
-References: <9778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] parallel: no dependency on `procps` on Darwin
+Date: Fri, 11 Sep 2015 09:16:20 +0000
+Message-ID: <9789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9778#issuecomment-139492532
-X-GitHub-Login: statusfailed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9789
+X-GitHub-Login: pesterhazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it just the commits that need to be renamed, or the pull request too?
+Fixes #9592 
+
+`parallel` is also required for building go packages.
+
+This does not implement @copumpkin's suggestion in #9592. Instead it's a temporary workaround until a logical `ps` attribute is provided (I'm not confident enough for this suggestion just yet).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9789
+base-commit: e62b38bee8ab8f19ee94d0edfb6e819dbe6fdd00
