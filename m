@@ -1,32 +1,49 @@
-From: "Mathnerd314" <mathnerd314.gph+hs@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quassel: Start after its databases
-Date: Fri, 11 Sep 2015 21:46:07 +0000
-Message-ID: <9805.patch.91e6a8e5a26a@nixpkgs.nixlore.dev>
-In-Reply-To: <9805@nixpkgs.nixlore.dev>
-References: <9805@nixpkgs.nixlore.dev>
+Subject: Re: error: The option `virtualisation.docker.storageDriver' is used but not defined.
+Date: Fri, 11 Sep 2015 21:56:15 +0000
+Message-ID: <9801.c139670214@nixpkgs.nixlore.dev>
+In-Reply-To: <9801@nixpkgs.nixlore.dev>
+References: <9801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9805/commits/91e6a8e5a26a1ea4aa1c122883be29b910eb3d19
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9801#issuecomment-139670214
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/quassel.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+I tried this:
 
-diff --git a/nixos/modules/services/networking/quassel.nix b/nixos/modules/services/networking/quassel.nix
-index 005eb7bd7614..15db2d5346b8 100644
---- a/nixos/modules/services/networking/quassel.nix
-+++ b/nixos/modules/services/networking/quassel.nix
-@@ -78,7 +78,8 @@ in
-       { description = "Quassel IRC client daemon";
- 
-         wantedBy = [ "multi-user.target" ];
--        after = [ "network.target" ];
-+        after = [ "network.target" ] ++ optional config.services.postgresql.enable "postgresql.service"
-+                                     ++ optional config.services.mysql.enable "mysql.service";
- 
-         preStart = ''
-           mkdir -p ${cfg.dataDir}
+```
+diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+index ba078cc..20f06b5 100644
+--- a/nixos/modules/virtualisation/docker.nix
++++ b/nixos/modules/virtualisation/docker.nix
+@@ -45,7 +45,8 @@ in
+       };
+     storageDriver =
+       mkOption {
+-        type = types.enum ["aufs" "btrfs" "devicemapper" "overlay" "zfs"];
++        type = types.nullOr (types.enum ["aufs" "btrfs" "devicemapper" "overlay" "zfs"]);
++        default = null;
+         description =
+           ''
+             This option determines which Docker storage driver to use.
+@@ -86,6 +87,14 @@ in
+   ###### implementation
+
+   config = mkIf cfg.enable (mkMerge [
++    { assertions = [ {
++        assertion = cfg.storageDriver != null;
++        message = ''
++          Option services.docker.storageDriver is not defined (required because
++          services.docker.enable is true).
++        '';
++        } ];
++    }
+     { environment.systemPackages = [ pkgs.docker ];
+       users.extraGroups.docker.gid = config.ids.gids.docker;
+     }
+```
+
+But got "error: cannot coerce null to a string". Is it because the mkMerge causes the option to be evaluated before the assert?
