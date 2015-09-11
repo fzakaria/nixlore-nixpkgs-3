@@ -1,17 +1,17 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualbox 5.0 breaks /dev/vboxusb permissions
-Date: Fri, 11 Sep 2015 20:20:19 +0000
-Message-ID: <9736.c139653151@nixpkgs.nixlore.dev>
-In-Reply-To: <9736@nixpkgs.nixlore.dev>
-References: <9736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go: 1.5 darwin
+Date: Fri, 11 Sep 2015 20:25:49 +0000
+Message-ID: <9558.c139654118@nixpkgs.nixlore.dev>
+In-Reply-To: <9558@nixpkgs.nixlore.dev>
+References: <9558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9736#issuecomment-139653151
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9558#issuecomment-139654118
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there is not much of an error message but as i said: **VBoxManage list usbhost** as root returns a device while as normal user it won't.
+It's a bit of a hack but this fixes cgo building on OSX. @pesterhazy want to give it another shot at this branch ?
 
-if i find the time, in a few days, i will debug this futher. sorry i can't help more than to report this finding right now!
+I'm sure there is a better way to bring the dsymutil tool into the environment. If anyone has suggestions I'm happy to make the changes.
