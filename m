@@ -1,34 +1,15 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libao: enable libcap only on Linux
-Date: Fri, 11 Sep 2015 12:56:03 +0000
-Message-ID: <9794.patch.2cc27bcfd8e3@nixpkgs.nixlore.dev>
-In-Reply-To: <9794@nixpkgs.nixlore.dev>
-References: <9794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netcdf-cxx4: init at 4.2.1
+Date: Fri, 11 Sep 2015 12:59:34 +0000
+Message-ID: <9795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9794/commits/2cc27bcfd8e3dcd32ce49a954284420c1023b5b0
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9795
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libao/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libao/default.nix b/pkgs/development/libraries/libao/default.nix
-index 18ff4dcb7c8c..a8948e8ae8c0 100644
---- a/pkgs/development/libraries/libao/default.nix
-+++ b/pkgs/development/libraries/libao/default.nix
-@@ -10,8 +10,9 @@ stdenv.mkDerivation rec {
-   };
- 
-   buildInputs =
--    [ pkgconfig libcap ] ++
--    lib.optional stdenv.isLinux (if usePulseAudio then libpulseaudio else alsaLib);
-+    [ pkgconfig ] ++
-+    lib.optional stdenv.isLinux (if usePulseAudio then libpulseaudio else alsaLib) ++
-+    lib.optional stdenv.isLinux libcap;
- 
-   meta = {
-     longDescription = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/9795
+base-commit: ea72d27a211bff9dc8fc589bd40bc8252d853079
