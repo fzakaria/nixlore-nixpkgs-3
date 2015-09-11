@@ -1,17 +1,27 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpress: execute the extraConfig before loading wp-settings.php
-Date: Fri, 11 Sep 2015 20:34:46 +0000
-Message-ID: <9733.c139655694@nixpkgs.nixlore.dev>
-In-Reply-To: <9733@nixpkgs.nixlore.dev>
-References: <9733@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=E2=80=98openjdk-8u60b24=E2=80=99_upgrades_to_=E2=80=98open?= =?utf-8?q?jdk-8u60b24-bootstrap.tar.xz=E2=80=99?=
+Date: Fri, 11 Sep 2015 20:45:37 +0000
+Message-ID: <9743.c139657655@nixpkgs.nixlore.dev>
+In-Reply-To: <9743@nixpkgs.nixlore.dev>
+References: <9743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9733#issuecomment-139655694
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9743#issuecomment-139657655
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure because i'm not using this feature but when it works for you it is probably what we want. i don't understand quite why that was required though.
+This breaks the ability to have the bootstrap tested as being buildable as
+part of the release. This expression should be alive and built regularly to
+ensure its possible to rebuild the bootstrap when JAVA changes are made.
 
-could you enlight me on that? do you think there is a down-side of merging this code?
+On Wed, Sep 9, 2015, 02:44 Eelco Dolstra notifications@github.com wrote:
+
+> Closed #9743 https://github.com/NixOS/nixpkgs/issues/9743 via ee83598
+> https://github.com/NixOS/nixpkgs/commit/ee8359868831991f6cf3ca62d950d731c66796db
+> .
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/9743#event-404630833.
