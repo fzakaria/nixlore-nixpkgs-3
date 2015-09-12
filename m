@@ -1,45 +1,33 @@
-From: "Bryan Gardiner" <bog@khumba.net>
+From: "khumba" <khumba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goatee, goatee-gtk: add myself as maintainer
-Date: Sat, 12 Sep 2015 03:46:31 +0000
-Message-ID: <9811.patch.7d7484747182@nixpkgs.nixlore.dev>
-In-Reply-To: <9811@nixpkgs.nixlore.dev>
-References: <9811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jitsi: patch RPATHs for missing libraries
+Date: Sat, 12 Sep 2015 04:08:07 +0000
+Message-ID: <9785.c139711048@nixpkgs.nixlore.dev>
+In-Reply-To: <9785@nixpkgs.nixlore.dev>
+References: <9785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9811/commits/7d7484747182613505355bea4cac75f30f7aad8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9785#issuecomment-139711048
 X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix                                            | 1 +
- .../development/haskell-modules/configuration-hackage2nix.yaml | 3 +++
- 2 files changed, 4 insertions(+)
+On Fri, 11 Sep 2015 00:36:18 -0700
+Edward Tjörnhammar notifications@github.com wrote:
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 0a146e517258..d2e64463e554 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -141,6 +141,7 @@
-   jwilberding = "Jordan Wilberding <jwilberding@afiniate.com>";
-   jzellner = "Jeff Zellner <jeffz@eml.cc>";
-   kamilchm = "Kamil Chmielewski <kamil.chm@gmail.com>";
-+  khumba = "Bryan Gardiner <bog@khumba.net>";
-   kkallio = "Karn Kallio <tierpluspluslists@gmail.com>";
-   koral = "Koral <koral@mailoo.org>";
-   kovirobi = "Kovacsics Robert <kovirobi@gmail.com>";
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index ee41684bfb7a..ecabc4c2b821 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -86,6 +86,9 @@ package-maintainers:
-     - cased
-     - pipes-csv
-     - pipes-mongodb
-+  khumba:
-+    - goatee
-+    - goatee-gtk
-   psibi:
-     - path-pieces
-     - persistent
+> @khumba right now I'm unable to confirm you changes, I'll ping you
+> when I do. I have in principal no problem with adding useful
+> attributes to the passthru set.
+
+Alright, thanks Edward, no rush.  If I find time this weekend, I'll
+test a 32-bit install out and report back whether it works for me,
+installing NixOS being the effortless task it is.
+
+> To your last question I would answer, do you need the home of the
+> jdk or the jre? It isn't necessarily true that they have to be the
+> same, even if they are so at this moment.
+
+Just the JRE, this path is only for runtime; thanks.
+
+Also, I'm interested in maintaining this, so I added a commit for
+that.
