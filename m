@@ -1,33 +1,15 @@
-From: "ip1981" <ip1981@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: enum of integers
-Date: Sat, 12 Sep 2015 14:00:44 +0000
-Message-ID: <9826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add libjack2-git
+Date: Sat, 12 Sep 2015 14:01:34 +0000
+Message-ID: <9808.merged.1442066494@nixpkgs.nixlore.dev>
+In-Reply-To: <9808@nixpkgs.nixlore.dev>
+References: <9808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9826
-X-GitHub-Login: ip1981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9808
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good?
-``` nix
-show = v: let t = typeOf v;
-            in if t == "string" then ''"${v}"''
-          else if t == "int" then toString v
-          else ''<${t}>'';
-/* ... */
-enum = name: values: nameValuePair name (mkOption { type = mkOptionType {
-  name = "one of ${concatStringsSep ", " (map show values)}";
-  check = flip elem values;
-  merge = mergeOneOption;
-};});
-```
-Examples:
-```
-The option value `strongswan.ca.foo.auto' in `<unknown-file>' is not a one of "ignore", "add".
-The option value `strongswan.setup.charondebug.app' in `<unknown-file>' is not a one of -1, 0, 1, 2, 3, 4.
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/9826
+Merged into master as 9dff2395b6f39ac0ea245a09551288f9bb8ea523.
