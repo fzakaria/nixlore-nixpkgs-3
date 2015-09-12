@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "nixos-rebuild switch" (seemingly) kills networking
-Date: Sat, 12 Sep 2015 21:28:15 +0000
-Message-ID: <9821.c139820909@nixpkgs.nixlore.dev>
-In-Reply-To: <9821@nixpkgs.nixlore.dev>
-References: <9821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Desmume: init ao 0.9.11
+Date: Sat, 12 Sep 2015 21:36:16 +0000
+Message-ID: <9833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9821#issuecomment-139820909
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9833
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wkennington reloading doesn't break anything, maybe you thought restarting?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9833
+base-commit: 52868789983f5e6f35aa1c504314e242b3b2a47a
