@@ -1,33 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: "nixos-rebuild switch" (seemingly) kills networking
-Date: Sat, 12 Sep 2015 11:49:31 +0000
-Message-ID: <9821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sox: 14.4.1 -> 14.4.2
+Date: Sat, 12 Sep 2015 11:58:50 +0000
+Message-ID: <9822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9821
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9822
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a thing that's happened numerous times. I'm logged into a remote system with ssh and run `nixos-rebuild switch` and my ssh session freezes, and I cannot reach the remote machine anymore.
+@MarcWeber
 
-Today I did a relatively small change (or so I thought):
+Tested on OS X 10.10.4 and Linux x86_64.
 
-```
-$ sudo nixos-rebuild switch -Q
-building Nix...
-building the system configuration...
-updating GRUB 2 menu...
-activating the configuration...
-setting up /etc...
-reloading the following units: dbus.service
-restarting the following units: polkit.service
-the following new units were started: docker.service
-$
-```
-
-At this point my session froze. I cannot reach the machine anymore. It's not only ssh that's gone, I cannot even ping the machine. What is going on?
+Those patches are incorporated into the upstream, so that no longer needed.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/9821
+GitHub: https://github.com/NixOS/nixpkgs/pull/9822
+base-commit: 54e430a68959bd090dd31513b91de1f71eb5f0da
