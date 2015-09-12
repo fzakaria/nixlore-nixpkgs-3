@@ -1,20 +1,20 @@
 From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Use proper SDK and command-line tools on OS X 10.11
-Date: Sat, 12 Sep 2015 02:13:24 +0000
-Message-ID: <9809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Workaround for getcwd configure test on 10.11.
+Date: Sat, 12 Sep 2015 02:26:09 +0000
+Message-ID: <9810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9810
 X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some packages do not compile on OS X 10.11 (e.g., #9329). I believe this is because the 10.9 SDK and command-line tools no longer work reliably on 10.11. Replacing the 10.9 SDK and command-line tools with the 10.11 versions fixes the problem in my environment.
+See https://openradar.appspot.com/22671534 for a description of the
+problem.
 
-I don't know Nix well enough to provide a pull request for a proper fix that works for 10.11 and earlier versions, but for someone more knowledgeable, I believe the relevant Software Update catalog for the 10.11 tools is here:
-
-https://swscan.apple.com/content/catalogs/others/index-10.11-1.sucatalog
+Fixes #9707.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/9809
+GitHub: https://github.com/NixOS/nixpkgs/pull/9810
+base-commit: 6727f767395b8da7700bc56694a51e13e7f07144
