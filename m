@@ -1,47 +1,55 @@
 From: "Tomasz Kontusz" <tomasz.kontusz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lttng-modules: 2.6.2-1-g7a88f8b -> 2.6.3
-Date: Sat, 12 Sep 2015 09:26:58 +0000
-Message-ID: <9816.patch.a1734c3045d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] openafs: patches for linux 4.2
+Date: Sat, 12 Sep 2015 09:26:59 +0000
+Message-ID: <9816.patch.43899f4d2e42@nixpkgs.nixlore.dev>
 In-Reply-To: <9816@nixpkgs.nixlore.dev>
 References: <9816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9816/commits/a1734c3045d8082b0e1f86630f84a56486093602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9816/commits/43899f4d2e42e129b428398a547a9846f9eb4227
 X-GitHub-Login: ktosiek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also drops the assertion about kernel.version - we don't have
-anything older than 3.4 in nixpkgs anyway.
 ---
- pkgs/os-specific/linux/lttng-modules/default.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ pkgs/servers/openafs-client/default.nix | 26 ++++++++++++++++++-------
+ 1 file changed, 19 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/lttng-modules/default.nix b/pkgs/os-specific/linux/lttng-modules/default.nix
-index 128838c9c5cc..dc21176fa3ca 100644
---- a/pkgs/os-specific/linux/lttng-modules/default.nix
-+++ b/pkgs/os-specific/linux/lttng-modules/default.nix
-@@ -1,17 +1,13 @@
--{ stdenv, fetchFromGitHub, kernel }:
+diff --git a/pkgs/servers/openafs-client/default.nix b/pkgs/servers/openafs-client/default.nix
+index e2f01206c9bd..5d8e255f47f1 100644
+--- a/pkgs/servers/openafs-client/default.nix
++++ b/pkgs/servers/openafs-client/default.nix
+@@ -1,13 +1,25 @@
+-{ stdenv, fetchurl, which, autoconf, automake, flex, yacc,
++{ stdenv, fetchurl, fetchgit, which, autoconf, automake, flex, yacc,
+   kernel, glibc, ncurses, perl, kerberos }:
+ 
++let
++  version = if stdenv.lib.versionAtLeast kernel.version "4.2"
++    then "1.6.14-1-602130"
++    else "1.6.14";
++in
+ stdenv.mkDerivation {
+-  name = "openafs-1.6.14-${kernel.version}";
 -
--assert stdenv.lib.versionAtLeast kernel.version "3.4";  # fails on 3.2
-+{ stdenv, fetchurl, kernel }:
+-  src = fetchurl {
+-    url = http://www.openafs.org/dl/openafs/1.6.14/openafs-1.6.14-src.tar.bz2;
+-    sha256 = "3e62c798a7f982c4f88d85d32e46bee6a47848d207b1e318fe661ce44ae4e01f";
+-  };
++  name = "openafs-${version}-${kernel.version}";
++
++  src = if version == "1.6.14-1-602130"
++    # 1.6.14 + patches to run on linux 4.2 that will get into 1.6.15
++    then fetchgit {
++      url = "git://git.openafs.org/openafs.git";
++      rev = "feab09080ec050b3026eff966352b058e2c2295b";
++      sha256 = "03j71c7y487jbjmm6ydr1hw38pf43j2dz153xknndf4x4v21nnp2";
++    }
++    else fetchurl {
++      url = "http://www.openafs.org/dl/openafs/${version}/openafs-${version}-src.tar.bz2";
++      sha256 = "3e62c798a7f982c4f88d85d32e46bee6a47848d207b1e318fe661ce44ae4e01f";
++    };
  
- stdenv.mkDerivation rec {
-   pname = "lttng-modules-${version}";
-   name = "${pname}-${kernel.version}";
--  version = "2.6.2-1-g7a88f8b";
-+  version = "2.6.3";
+   buildInputs = [ autoconf automake flex yacc ncurses perl which ];
  
--  src = fetchFromGitHub {
--    owner = "lttng";
--    repo = "lttng-modules";
--    rev = "7a88f8b50696dd71e80c08661159caf8e119bf51";
--    sha256 = "1i185dvk4wn7fmmx1zfv6g15x8wi38jmav2dmq0mmy8cvriajq8h";
-+  src = fetchurl {
-+    url = "http://lttng.org/files/lttng-modules/lttng-modules-${version}.tar.bz2";
-+    sha256 = "0sk7cyjf5ylmxqrrrz5zmmw4c0dmxh1f98aj870gmcnxfa76y4mx";
-   };
- 
-   preConfigure = ''
