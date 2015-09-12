@@ -1,35 +1,31 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] qt5: add -examplesdir configure flag
-Date: Sat, 12 Sep 2015 09:32:48 +0000
-Message-ID: <9817.patch.c8e00182c9b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] WIP: qtcreator: enable Qt documentation and examples
+Date: Sat, 12 Sep 2015 09:32:49 +0000
+Message-ID: <9817.patch.0ebe4a9c31dc@nixpkgs.nixlore.dev>
 In-Reply-To: <9817@nixpkgs.nixlore.dev>
 References: <9817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9817/commits/c8e00182c9b10041291dd0ccd02207350c42431a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9817/commits/0ebe4a9c31dc78fa8441ff3363fcf1f7d44287d5
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed to put examples into a sensible location;
-$out/share/doc/qt5/examples, instead of $out/examples. This should (in
-theory) also make 'qt-env' find the examples, because it picks up /share
-but not /examples from the underlying modules.
 ---
- pkgs/development/libraries/qt-5/5.4/qtbase.nix | 2 +-
+ pkgs/top-level/all-packages.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/qt-5/5.4/qtbase.nix b/pkgs/development/libraries/qt-5/5.4/qtbase.nix
-index 30d53eb874be..70e84ce43893 100644
---- a/pkgs/development/libraries/qt-5/5.4/qtbase.nix
-+++ b/pkgs/development/libraries/qt-5/5.4/qtbase.nix
-@@ -85,7 +85,7 @@ stdenv.mkDerivation {
-     sed -i 's/PATHS.*NO_DEFAULT_PATH//' "qtbase/mkspecs/features/data/cmake/Qt5BasicConfig.cmake.in"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eb76e4efffed..9fa5528b2330 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7911,7 +7911,7 @@ let
+   });
  
-     export configureFlags+="-plugindir $out/lib/qt5/plugins -importdir $out/lib/qt5/imports -qmldir $out/lib/qt5/qml"
--    export configureFlags+=" -docdir $out/share/doc/qt5"
-+    export configureFlags+=" -docdir $out/share/doc/qt5 -examplesdir $out/share/doc/qt5/examples"
-   '';
+   qtcreator = callPackage ../development/qtcreator {
+-    qtLib = qt54;
++    qtLib = qt54.override { buildDocs = true; buildExamples = true; };
+     withDocumentation = true;
+   };
  
-   prefixKey = "-prefix ";
