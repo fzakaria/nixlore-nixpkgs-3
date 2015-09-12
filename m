@@ -1,26 +1,22 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "pikajude" <pikajude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "nixos-rebuild switch" (seemingly) kills networking
-Date: Sat, 12 Sep 2015 21:46:43 +0000
-Message-ID: <9821.c139821933@nixpkgs.nixlore.dev>
-In-Reply-To: <9821@nixpkgs.nixlore.dev>
-References: <9821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Merge Ruby versions into one file
+Date: Sat, 12 Sep 2015 21:58:31 +0000
+Message-ID: <9834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9821#issuecomment-139821933
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9834
+X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, is the activation script not actually showing everything being
-triggered to restart? It doesn't seem right that docker and polkit changing
-would break networking.
+This makes adding new Ruby versions a bit easier and less copy-paste-y, in the style of PHP.
 
-On Sat, Sep 12, 2015, 14:28 lethalman notifications@github.com wrote:
+Effective changes:
+- `--without-tk` and `--without-tcl` have been removed from my (unused) version of 1.8.7 as the configure script doesn't recognize them.
 
-> @wkennington https://github.com/wkennington reloading doesn't break
-> anything, maybe you thought restarting?
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/9821#issuecomment-139820909.
+There is one TODO in the code regarding the new derivation for 1.8.7, which needs autoconf to build when it didn't before. I'm not sure why this is, and I can't build old 1.8.7 on my laptop at all because `missing.h` conflicts with a bunch of Libsystem stuff.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9834
+base-commit: 5aa066a9429afa801b08f6fae9ab1a82094249e1
