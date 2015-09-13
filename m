@@ -1,17 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "joepie91" <joepie91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of bundled dependencies in libreoffice
-Date: Sun, 13 Sep 2015 15:21:17 +0000
-Message-ID: <9841.c139886996@nixpkgs.nixlore.dev>
-In-Reply-To: <9841@nixpkgs.nixlore.dev>
-References: <9841@nixpkgs.nixlore.dev>
+Subject: Re: Segmentation fault: bzflag and Red Eclipse fail to run on non-NixOS, likely Mesa version mismatch
+Date: Sun, 13 Sep 2015 15:37:30 +0000
+Message-ID: <9840.c139888128@nixpkgs.nixlore.dev>
+In-Reply-To: <9840@nixpkgs.nixlore.dev>
+References: <9840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9841#issuecomment-139886996
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9840#issuecomment-139888128
+X-GitHub-Login: joepie91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, if the related functionality looks like working after such a change, there is a good chance that it actually works.
+Hm. It doesn't seem to work, even with a 'clean' copy of libGL:
 
-My experience is based on some of similar changes breaking builds completely; hopefully, partial breakage is less  common.
+```
+sven@linux-etoq:~/projects/nixpkgs/test> patchelf --set-interpreter /nix/store/qlxp7vb63fp8kx5vk9a0y3rj8svbvl27-glibc-2.21/lib/ld-linux-x86-64.so.2 ~/libgl-shim/libGL.so.1 
+cannot find section .interp
+```
+
+(I checked the ld-linux path, the one that is used above exists.)
