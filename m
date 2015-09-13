@@ -1,17 +1,21 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm 3.7
-Date: Sun, 13 Sep 2015 19:38:27 +0000
-Message-ID: <9815.c139911704@nixpkgs.nixlore.dev>
-In-Reply-To: <9815@nixpkgs.nixlore.dev>
-References: <9815@nixpkgs.nixlore.dev>
+Subject: Re: Segmentation fault: bzflag and Red Eclipse fail to run on non-NixOS, likely Mesa version mismatch
+Date: Sun, 13 Sep 2015 19:43:04 +0000
+Message-ID: <9840.c139911954@nixpkgs.nixlore.dev>
+In-Reply-To: <9840@nixpkgs.nixlore.dev>
+References: <9840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9815#issuecomment-139911704
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9840#issuecomment-139911954
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. I believe LLVM 3.7 is needed to get Nix working on OS X 10.11 due to changes Apple made to nullable and generics in its system headers [1]. I was trying to get LLVM 3.7 working in my fork but didn't really know what I was going, so this will be very helpful. 
+> --- SIGSEGV {si_signo=SIGSEGV, si_code=SEGV_MAPERR, si_addr=0x338} ---
 
-[1] https://code.google.com/p/chromium/issues/detail?id=499448
+The error code here (`SEGV_MAPERR`) suggests that some symbol was not resolved correctly. I'm guessing that it has something to do with this:
+
+> open("/home/sven/libgl-shim/libatiadlxx.so", O_RDONLY|O_CLOEXEC [wait(0x857f) = 26449] WIFSTOPPED,sig=133 ) = -1 ENOENT (No such file or directory)
+
+This is that library that it's trying to `dlopen` (or something). It never does successfully load this library. I still think you need to copy it to `$HOME/libgl-shim` for the drivers to find it. You should patch it the same way we did with libGL: set its RPATH, run the Nix ldd on it, and `--add-needed` (by absolute path) any libraries that are still missing.
