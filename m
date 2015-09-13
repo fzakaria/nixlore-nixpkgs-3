@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix libxcb missing xinput support
-Date: Sun, 13 Sep 2015 08:51:48 +0000
-Message-ID: <9835.closed.1442134308@nixpkgs.nixlore.dev>
-In-Reply-To: <9835@nixpkgs.nixlore.dev>
-References: <9835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Desmume: init ao 0.9.11
+Date: Sun, 13 Sep 2015 10:25:04 +0000
+Message-ID: <9833.c139858253@nixpkgs.nixlore.dev>
+In-Reply-To: <9833@nixpkgs.nixlore.dev>
+References: <9833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9835
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9833#issuecomment-139858253
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can someone explain why Travis is with an internal error?
