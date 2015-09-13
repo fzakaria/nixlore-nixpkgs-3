@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jack2: update from b5bceb to 460063
-Date: Sat, 12 Sep 2015 14:01:34 +0000
-Message-ID: <9467.closed.1442066494@nixpkgs.nixlore.dev>
-In-Reply-To: <9467@nixpkgs.nixlore.dev>
-References: <9467@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for release-15.09
+Date: Sun, 13 Sep 2015 17:59:41 +0000
+Message-ID: <9471.c139899994@nixpkgs.nixlore.dev>
+In-Reply-To: <9471@nixpkgs.nixlore.dev>
+References: <9471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9467
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9471#issuecomment-139899994
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yes it was. Only a few tests left to fix: http://hydra.nixos.org/eval/1221074#tabs-still-fail
