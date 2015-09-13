@@ -1,19 +1,15 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i3 build is broken
-Date: Fri, 04 Sep 2015 20:53:30 +0000
-Message-ID: <7957.c137849515@nixpkgs.nixlore.dev>
-In-Reply-To: <7957@nixpkgs.nixlore.dev>
-References: <7957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [WIP] Add services file for taskwarrior server service
+Date: Sun, 13 Sep 2015 10:16:51 +0000
+Message-ID: <7771.c139858011@nixpkgs.nixlore.dev>
+In-Reply-To: <7771@nixpkgs.nixlore.dev>
+References: <7771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7957#issuecomment-137849515
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7771#issuecomment-139858011
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar 
-As far as I can tell, it's not completely fixed - the tests have just been disabled until someone fixes it for real - see `doCheck = false` in 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/window-managers/i3/default.nix
-
-We may want to keep this or some other issue open until the tests are reenabled
+Somehow I cannot manage to test build my system with taskserver enabled. It always tells me `services.taskserver` does not exist.
