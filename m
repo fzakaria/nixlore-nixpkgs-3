@@ -1,64 +1,66 @@
 From: "Matej Cotman" <cotman.matej@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] xtreemfs: use mkEnableOption instead of mkOption
-Date: Sun, 13 Sep 2015 13:02:47 +0000
-Message-ID: <9839.patch.a35cebb3b178@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] xtreemfs: set mrc and osd as dir dependencies
+Date: Sun, 13 Sep 2015 13:02:48 +0000
+Message-ID: <9839.patch.c666955b7599@nixpkgs.nixlore.dev>
 In-Reply-To: <9839@nixpkgs.nixlore.dev>
 References: <9839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9839/commits/a35cebb3b1789797e4e0102bc8da9d694b55abef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9839/commits/c666955b7599c0db6d856c2f11f76c28299313cb
 X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/network-filesystems/xtreemfs.nix | 21 +++----------------
- 1 file changed, 3 insertions(+), 18 deletions(-)
+ .../services/network-filesystems/xtreemfs.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
 diff --git a/nixos/modules/services/network-filesystems/xtreemfs.nix b/nixos/modules/services/network-filesystems/xtreemfs.nix
-index 215b76bb4709..2d57464ce046 100644
+index 2d57464ce046..b051214e1d08 100644
 --- a/nixos/modules/services/network-filesystems/xtreemfs.nix
 +++ b/nixos/modules/services/network-filesystems/xtreemfs.nix
-@@ -82,12 +82,7 @@ in
+@@ -72,6 +72,13 @@ let
+     ${cfg.osd.extraConfig}
+   '';
  
-     services.xtreemfs = {
++  optionalDir = optionals cfg.dir.enable ["xtreemfs-dir.service"];
++
++  systemdOptionalDependencies = {
++    after = [ "network.target" ] ++ optionalDir;
++    wantedBy = [ "multi-user.target" ] ++ optionalDir;
++  };
++
+ in
  
--      enable = mkOption {
--        default = false;
--        description = ''
--          Whether to enable XtreemFS.
--        '';
--      };
-+      enable = mkEnableOption "XtreemFS";
+ {
+@@ -441,25 +448,21 @@ in
+       };
+     };
  
-       homeDir = mkOption {
-         default = "/var/lib/xtreemfs";
-@@ -169,12 +164,7 @@ in
-           '';
-         };
-         replication = {
--          enable = mkOption {
--            default = false;
--            description = ''
--              Whether to enable XtreemFS DIR replication plugin.
--            '';
--          };
-+          enable = mkEnableOption "XtreemFS DIR replication plugin";
-           extraConfig = mkOption {
-             example = ''
-               # participants of the replication including this replica
-@@ -308,12 +298,7 @@ in
-           '';
-         };
-         replication = {
--          enable = mkOption {
--            default = false;
--            description = ''
--              Whether to enable XtreemFS MRC replication plugin.
--            '';
--          };
-+          enable = mkEnableOption "XtreemFS MRC replication plugin";
-           extraConfig = mkOption {
-             example = ''
-               # participants of the replication including this replica
+-    systemd.services.xtreemfs-mrc = mkIf cfg.mrc.enable {
++    systemd.services.xtreemfs-mrc = mkIf cfg.mrc.enable ({
+       description = "XtreemFS-MRC Server";
+-      after = [ "network.target" ];
+-      wantedBy = [ "multi-user.target" ];
+       serviceConfig = {
+         User = "xtreemfs";
+         ExecStart = "${startupScript "org.xtreemfs.mrc.MRC" mrcConfig}";
+       };
+-    };
++    } // systemdOptionalDependencies);
+ 
+-    systemd.services.xtreemfs-osd = mkIf cfg.osd.enable {
++    systemd.services.xtreemfs-osd = mkIf cfg.osd.enable ({
+       description = "XtreemFS-OSD Server";
+-      after = [ "network.target" ];
+-      wantedBy = [ "multi-user.target" ];
+       serviceConfig = {
+         User = "xtreemfs";
+         ExecStart = "${startupScript "org.xtreemfs.osd.OSD" osdConfig}";
+       };
+-    };
++    } // systemdOptionalDependencies);
+ 
+   };
+ 
