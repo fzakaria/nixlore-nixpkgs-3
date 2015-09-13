@@ -1,124 +1,159 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "Matej Cotman" <cotman.matej@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] update xtreemfs and add nixos module
-Date: Sun, 13 Sep 2015 13:02:44 +0000
-Message-ID: <9839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] xtreemfs: repackage and update
+Date: Sun, 13 Sep 2015 13:02:45 +0000
+Message-ID: <9839.patch.346c744530cc@nixpkgs.nixlore.dev>
+In-Reply-To: <9839@nixpkgs.nixlore.dev>
+References: <9839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9839/commits/346c744530cc6362a9093421466064eebee30965
 X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- repackage xtreemfs
-- nixos module
-
-cc @offlinehacker and package maintainer @7c6f434c
-
-I was testing with this configuration (ssl and replication with two servers):
-```
-services = {
-  xtreemfs = {
-    enable = true;
-    dir = {
-      uuid = "0a7b017c-4e27-41f5-991a-dd80aa3b2106";
-      extraConfig = ''
-        ssl.enabled = true
-        ssl.protocol = tlsv12
-        ssl.service_creds.pw = <passphrase>
-        ssl.service_creds.container = pkcs12
-        ssl.service_creds = /etc/xos/xtreemfs/truststore/certs/dir.p12
-        ssl.trusted_certs = /etc/xos/xtreemfs/truststore/certs/trusted.jks
-        ssl.trusted_certs.pw = <jks_passphrase>
-        ssl.trusted_certs.container = jks
-      '';
-      replication = {
-        enable = true;
-        extraConfig = ''
-          babudb.repl.participant.0 = 192.168.0.11
-          babudb.repl.participant.0.port = 35676
-          babudb.repl.participant.1 = 192.168.0.10
-          babudb.repl.participant.1.port = 35676
-          babudb.repl.sync.n = 1
-          babudb.ssl.enabled = true
-          babudb.ssl.protocol = tlsv12
-          babudb.ssl.service_creds = /etc/xos/xtreemfs/truststore/certs/osd.p12
-          babudb.ssl.service_creds.pw = <passphrase>
-          babudb.ssl.service_creds.container = pkcs12
-          babudb.ssl.trusted_certs = /etc/xos/xtreemfs/truststore/certs/trusted.jks
-          babudb.ssl.trusted_certs.pw = <jks_passphrase>
-          babudb.ssl.trusted_certs.container = jks
-          babudb.ssl.authenticationWithoutEncryption = false
-        '';
-      };
-    };
-    mrc = {
-      uuid = "1c84471d-0337-4165-9572-fb865b4aee8f";
-      extraConfig = ''
-        osd_check_interval = 300
-        no_atime = true
-        local_clock_renewal = 0
-        remote_time_sync = 30000
-        authentication_provider = org.xtreemfs.common.auth.NullAuthProvider
-        capability_secret = <secret>
-        dir_service.host = 192.168.0.11
-        dir_service.port = 32638
-        dir_service.1.host = 192.168.0.10
-        dir_service.1.port = 32638
-        ssl.enabled = true
-        ssl.protocol = tlsv12
-        ssl.service_creds.pw = <passphrase>
-        ssl.service_creds.container = pkcs12
-        ssl.service_creds = /etc/xos/xtreemfs/truststore/certs/mrc.p12
-        ssl.trusted_certs = /etc/xos/xtreemfs/truststore/certs/trusted.jks
-        ssl.trusted_certs.pw = <jks_passphrase>
-        ssl.trusted_certs.container = jks
-      '';
-      replication = {
-        enable = true;
-        extraConfig = ''
-          babudb.repl.participant.0 = 192.168.0.11
-          babudb.repl.participant.0.port = 35678
-          babudb.repl.participant.1 = 192.168.0.10
-          babudb.repl.participant.1.port = 35678
-          babudb.repl.sync.n = 1
-          babudb.ssl.enabled = true
-          babudb.ssl.protocol = tlsv12
-          babudb.ssl.service_creds = /etc/xos/xtreemfs/truststore/certs/osd.p12
-          babudb.ssl.service_creds.pw = <passphrase>
-          babudb.ssl.service_creds.container = pkcs12
-          babudb.ssl.trusted_certs = /etc/xos/xtreemfs/truststore/certs/trusted.jks
-          babudb.ssl.trusted_certs.pw = <jks_passphrase>
-          babudb.ssl.trusted_certs.container = jks
-          babudb.ssl.authenticationWithoutEncryption = false
-        '';
-      };
-    };
-    osd = {
-        uuid = "d189172c-3f67-4d1f-87c6-d9fb1f826547";
-        extraConfig = ''
-          dir_service.host = 192.168.0.11
-          dir_service.port = 32638
-          dir_service.1.host = 192.168.0.10
-          dir_service.1.port = 32638
-          local_clock_renewal = 0
-          remote_time_sync = 30000
-          report_free_space = true
-          capability_secret = <secret>
-          ssl.enabled = true
-          ssl.service_creds.pw = <passphrase>
-          ssl.service_creds.container = pkcs12
-          ssl.service_creds = /etc/xos/xtreemfs/truststore/certs/osd.p12
-          ssl.trusted_certs = /etc/xos/xtreemfs/truststore/certs/trusted.jks
-          ssl.trusted_certs.pw = <jks_passphrase>
-          ssl.trusted_certs.container = jks
-        '';
-      };
-    };
-  };
-};
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/9839
-base-commit: f46fe7b909a4385c576e1ac612b5b8e076a3b338
+ pkgs/tools/filesystems/xtreemfs/default.nix | 127 +++++++++-----------
+ 1 file changed, 56 insertions(+), 71 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/xtreemfs/default.nix b/pkgs/tools/filesystems/xtreemfs/default.nix
+index 81be62b5159a..8f090c297813 100644
+--- a/pkgs/tools/filesystems/xtreemfs/default.nix
++++ b/pkgs/tools/filesystems/xtreemfs/default.nix
+@@ -1,80 +1,65 @@
+-x@{builderDefsPackage
+-  , boost, fuse, openssl, cmake, attr, jdk, ant, which, python, file
+-  , ...}:
+-builderDefsPackage
+-(a :  
+-let 
+-  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++ 
+-    [];
+-
+-  buildInputs = map (n: builtins.getAttr n x)
+-    (builtins.attrNames (builtins.removeAttrs x helperArgNames));
+-  sourceInfo = rec {
+-    baseName="XtreemFS";
+-    version="1.4";
+-    name="${baseName}-${version}";
+-    url="http://xtreemfs.googlecode.com/files/${name}.tar.gz";
+-    hash="1hzd6anplxdcl4cg6xwriqk9b34541r7ah1ab2xavv149a2ll25s";
+-  };
+-in
+-rec {
+-  src = a.fetchurl {
+-    url = sourceInfo.url;
+-    sha256 = sourceInfo.hash;
++{ stdenv, boost, fuse, openssl, cmake, attr, jdk, ant, which, file, python
++, fetchurl, lib, valgrind, makeWrapper, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  src = fetchFromGitHub {
++    # using unstable release because stable (v1.5.1) has broken repl java plugin
++    rev = "7ddcb081aa125b0cfb008dc98addd260b8353ab3";
++    owner = "xtreemfs";
++    repo = "xtreemfs";
++    sha256 = "1hjmd32pla27zf98ghzz6r5ml8ry86m9dsryv1z01kxv5l95b3m0";
+   };
+ 
+-  inherit (sourceInfo) name version;
+-  inherit buildInputs;
++  name = "XtreemFS-${version}";
++  version = "1.5.1.81";
++
++  buildInputs = [ which attr makeWrapper python ];
++
++  preConfigure = ''
++    export JAVA_HOME=${jdk}
++    export ANT_HOME=${ant}
++
++    export BOOST_INCLUDEDIR=${boost.dev}/include
++    export BOOST_LIBRARYDIR=${boost.lib}/lib
++    export OPENSSL_ROOT_DIR=${openssl}
++
++    substituteInPlace cpp/cmake/FindValgrind.cmake \
++      --replace "/usr/local" "${valgrind}"
++
++    substituteInPlace cpp/CMakeLists.txt \
++      --replace '"/lib64" "/usr/lib64"' '"${attr}/lib" "${fuse}/lib"'
++
++    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${fuse}/include"
++    export NIX_CFLAGS_LINK="$NIX_CFLAGS_LINK -L${fuse}/lib"
++
++    export DESTDIR=$out
+ 
+-  /* doConfigure should be removed if not needed */
+-  phaseNames = ["setVars" "fixMakefile" "doMakeInstall" "fixInterpreterBin"
+-    "fixInterpreterEtc"
+-    "usrIsOut"];
++    substituteInPlace Makefile \
++      --replace "/usr/share/" "/share/" \
++      --replace 'BIN_DIR=$(DESTDIR)/usr/bin' "BIN_DIR=$out/bin"
+ 
+-  setVars = a.noDepEntry ''
+-    export JAVA_HOME="${jdk}"
+-    export ANT_HOME="${ant}"
+-    export CMAKE_HOME=${cmake}
++    substituteInPlace etc/init.d/generate_initd_scripts.sh \
++      --replace "/bin/bash" "${stdenv.shell}"
++
++    # do not put cmake into buildInputs
++    export PATH="$PATH:${cmake}/bin"
++  '';
++
++  preBuild = ''
++    substituteInPlace configure \
++    --replace "/usr/bin/file" "${file}/bin/file"
++  '';
++
++  doCheck = false;
++
++  postInstall = ''
++    rm -r $out/sbin
+   '';
+ 
+-  fixMakefile = a.fullDepEntry ''
+-    sed -e 's@DESTDIR)/usr@DESTDIR)@g' -i Makefile
+-
+-    sed -e 's@/usr/bin/@@g' -i cpp/thirdparty/protobuf-*/configure
+-    sed -e 's@/usr/bin/@@g' -i cpp/thirdparty/protobuf-*/gtest/configure
+-    sed -e 's@/usr/bin/@@g' -i cpp/thirdparty/gtest-*/configure
+-  '' ["doUnpack" "minInit"];
+-
+-  fixInterpreterBin = a.doPatchShebangs "$out/bin";
+-  fixInterpreterEtc = a.doPatchShebangs "$out/etc/xos/xtreemfs";
+-
+-  usrIsOut = a.fullDepEntry ''
+-    sed -e "s@/usr/@$out/@g" -i \
+-      "$out"/{bin/xtfs_*,etc/xos/xtreemfs/*.*,etc/xos/xtreemfs/*/*,etc/init.d/*}
+-    sed -e "s@JAVA_HOME=/usr@JAVA_HOME=${jdk}@g" -i \
+-      "$out"/{bin/xtfs_*,etc/init.d/*}
+-  '' ["minInit"];
+-
+-  makeFlags = [
+-    ''DESTDIR="$out"''
+-    ''SHELL="${a.stdenv.shell}"''
+-  ];
+-      
+   meta = {
+     description = "A distributed filesystem";
+-    maintainers = with a.lib.maintainers;
+-    [
+-      raskin
+-    ];
+-    platforms = with a.lib.platforms;
+-      linux;
+-    license = a.lib.licenses.bsd3;
+-    broken = true;
++    maintainers = with lib.maintainers; [ raskin matejc ];
++    platforms = lib.platforms.linux;
++    license = lib.licenses.bsd3;
+   };
+-  passthru = {
+-    updateInfo = {
+-      downloadPage = "http://xtreemfs.org/download_sources.php";
+-    };
+-  };
+-}) x
+-
++}
