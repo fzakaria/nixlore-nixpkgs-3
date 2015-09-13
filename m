@@ -1,17 +1,17 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Segmentation fault: bzflag and Red Eclipse fail to run on non-NixOS, likely Mesa version mismatch
-Date: Sun, 13 Sep 2015 16:40:23 +0000
-Message-ID: <9840.c139893526@nixpkgs.nixlore.dev>
+Date: Sun, 13 Sep 2015 16:41:12 +0000
+Message-ID: <9840.c139893558@nixpkgs.nixlore.dev>
 In-Reply-To: <9840@nixpkgs.nixlore.dev>
 References: <9840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9840#issuecomment-139893526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9840#issuecomment-139893558
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So, likely we need to add patchelf --set-interpreter /nix/store/qlxp7vb63fp8kx5vk9a0y3rj8svbvl27-glibc-2.21/lib/ld-linux.so.2 (check that the file exists) to make sure that ld from nix is used. In nix packages at least we always do that.
+> libX11.so.6 => not found
 
-Shared libraries don't have interpreters, only executables. The executable in this case was compiled by Nixpkgs.
+@joepie91 This is almost certainly (part) of the problem. Can you check where the unmodified libGL gets libX11 from? That path will need to be added to the RPATH of the modified libGL.
