@@ -1,17 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos manual: local version references online links (github)
-Date: Sun, 13 Sep 2015 15:51:01 +0000
-Message-ID: <9820.c139889785@nixpkgs.nixlore.dev>
-In-Reply-To: <9820@nixpkgs.nixlore.dev>
-References: <9820@nixpkgs.nixlore.dev>
+Subject: Re: Segmentation fault: bzflag and Red Eclipse fail to run on non-NixOS, likely Mesa version mismatch
+Date: Sun, 13 Sep 2015 16:40:23 +0000
+Message-ID: <9840.c139893526@nixpkgs.nixlore.dev>
+In-Reply-To: <9840@nixpkgs.nixlore.dev>
+References: <9840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9820#issuecomment-139889785
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9840#issuecomment-139893526
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoa, I’m reimplementing obvious stuff again.
+> So, likely we need to add patchelf --set-interpreter /nix/store/qlxp7vb63fp8kx5vk9a0y3rj8svbvl27-glibc-2.21/lib/ld-linux.so.2 (check that the file exists) to make sure that ld from nix is used. In nix packages at least we always do that.
 
-But yeah, the absolute paths are still there.
+Shared libraries don't have interpreters, only executables. The executable in this case was compiled by Nixpkgs.
