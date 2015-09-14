@@ -1,15 +1,15 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problem with grub after nixos-install
-Date: Mon, 14 Sep 2015 08:01:11 +0000
-Message-ID: <8600.c139990127@nixpkgs.nixlore.dev>
-In-Reply-To: <8600@nixpkgs.nixlore.dev>
-References: <8600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Security: integrate pam_mount into PAM of NixOS
+Date: Mon, 14 Sep 2015 09:34:57 +0000
+Message-ID: <8602.c140017684@nixpkgs.nixlore.dev>
+In-Reply-To: <8602@nixpkgs.nixlore.dev>
+References: <8602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8600#issuecomment-139990127
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8602#issuecomment-140017684
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am currently having this problem with NixOS 14.12.
+@obadz, thanks, I'll look into it
