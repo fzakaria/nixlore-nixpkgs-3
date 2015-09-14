@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of bundled dependencies in libreoffice
-Date: Mon, 14 Sep 2015 10:57:18 +0000
-Message-ID: <9841.c140038046@nixpkgs.nixlore.dev>
-In-Reply-To: <9841@nixpkgs.nixlore.dev>
-References: <9841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxappearance: 0.5.5 -> 0.6.1
+Date: Mon, 14 Sep 2015 11:34:51 +0000
+Message-ID: <9845.merged.1442230491@nixpkgs.nixlore.dev>
+In-Reply-To: <9845@nixpkgs.nixlore.dev>
+References: <9845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9841#issuecomment-140038046
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9845
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I've updated the description, I agree closure size should also be accounted for. The hardest part will be figuring out what build dependencies for libreoffice won't be needed anymore (which was my primary goal)
+Merged into master as 4e1b9578d2566fb410ee6c675e6bf93e6d55eb17.
