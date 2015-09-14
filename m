@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm 3.7
-Date: Mon, 14 Sep 2015 09:49:27 +0000
-Message-ID: <9815.c140020618@nixpkgs.nixlore.dev>
-In-Reply-To: <9815@nixpkgs.nixlore.dev>
-References: <9815@nixpkgs.nixlore.dev>
+Subject: Re: "nixos-rebuild switch" (seemingly) kills networking
+Date: Mon, 14 Sep 2015 10:11:49 +0000
+Message-ID: <9821.c140027701@nixpkgs.nixlore.dev>
+In-Reply-To: <9821@nixpkgs.nixlore.dev>
+References: <9821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9815#issuecomment-140020618
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9821#issuecomment-140027701
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As for mesa, the latest stable release (10.6.7) can't yet deal with 3.7 renaming R600 to AMDGPU. It's likely 11.0.1 will be fine with that; I expect that release in about two weeks.
+There is no match for "NetworkManager" in the journal, in the relevant time period.
+
+I've rebooted the machine now. When I get back home I'll try to SSH into it. I'm guessing my issue has little to do with NixOS :-/
