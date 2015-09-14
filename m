@@ -1,32 +1,20 @@
-From: "Bryan Gardiner" <bog@khumba.net>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos: make mount, umount setuid to enable fstab user/users mount options
-Date: Mon, 14 Sep 2015 03:06:37 +0000
-Message-ID: <9849.patch.77f8e056f11b@nixpkgs.nixlore.dev>
-In-Reply-To: <9849@nixpkgs.nixlore.dev>
-References: <9849@nixpkgs.nixlore.dev>
+Subject: Cannot mount ZFS filesystems as of ZFS 0.6.5 update
+Date: Mon, 14 Sep 2015 07:15:44 +0000
+Message-ID: <9850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9849/commits/77f8e056f11bcbc0453d9843b24d1896b7ae4bd2
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9850
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #9848.
----
- nixos/modules/security/setuid-wrappers.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+As of the ZFS update to 0.6.5 in commits 6727f767395b8da7700bc56694a51e13e7f07144 and 9cb93e7966414be2b7fe11bd361a6893463c7ea7, my system fails to mount ZFS filesystems with `invalid argument`. It does successfully import the pool, and running a scrub doesn't return any errors, I just can't mount any filesystems inside the pool.
 
-diff --git a/nixos/modules/security/setuid-wrappers.nix b/nixos/modules/security/setuid-wrappers.nix
-index 2a289dc402ce..e36811f7d2a1 100644
---- a/nixos/modules/security/setuid-wrappers.nix
-+++ b/nixos/modules/security/setuid-wrappers.nix
-@@ -76,7 +76,7 @@ in
- 
-   config = {
- 
--    security.setuidPrograms = [ "fusermount" ];
-+    security.setuidPrograms = [ "fusermount" "mount" "umount" ];
- 
-     system.activationScripts.setuid =
-       let
+This is somewhat problematic when I'm using a ZFS root. Reverting just those two changes on top of the current unstable channel causes ZFS to work fine.
+
+I ran into the issue using the git version of zfs, @nathanielbaxter has the same problem running on the stable version of zfs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9850
