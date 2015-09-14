@@ -1,12 +1,12 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm 3.7
+Subject: Re: [PATCH 0/1] erlang-mode: refactor maintainers
 Date: Mon, 14 Sep 2015 21:49:10 +0000
-Message-ID: <9815.closed.1442267350@nixpkgs.nixlore.dev>
-In-Reply-To: <9815@nixpkgs.nixlore.dev>
-References: <9815@nixpkgs.nixlore.dev>
+Message-ID: <9855.closed.1442267350@nixpkgs.nixlore.dev>
+In-Reply-To: <9855@nixpkgs.nixlore.dev>
+References: <9855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9855
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
