@@ -1,38 +1,31 @@
-From: "William Casarin" <bill@casarin.me>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-utils: 1.1.0-rc3p7 -> 1.1.0-rc3p36
-Date: Mon, 14 Sep 2015 08:03:15 +0000
-Message-ID: <9851.patch.5fba91b9e968@nixpkgs.nixlore.dev>
-In-Reply-To: <9851@nixpkgs.nixlore.dev>
-References: <9851@nixpkgs.nixlore.dev>
+Subject: Re: "nixos-rebuild switch" (seemingly) kills networking
+Date: Mon, 14 Sep 2015 08:17:27 +0000
+Message-ID: <9821.c139994306@nixpkgs.nixlore.dev>
+In-Reply-To: <9821@nixpkgs.nixlore.dev>
+References: <9821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9851/commits/5fba91b9e968be48d0116d2dad63a73aaf4e3065
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9821#issuecomment-139994306
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/xdg-utils/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'm on the "remote" system now (it's a desktop machine at work). The only network config I have is `networking.hostName = "i7pc-nixos"`. In other words, I use DHCP. (On the other system I've had this issue with, on nixos-14.12 about a 6 - 12 months ago, I used static IP address and disabled firewall.)
 
-diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
-index 170539b3805c..7b56faea20c7 100644
---- a/pkgs/tools/X11/xdg-utils/default.nix
-+++ b/pkgs/tools/X11/xdg-utils/default.nix
-@@ -15,12 +15,12 @@ let
- in
- 
- stdenv.mkDerivation rec {
--  name = "xdg-utils-1.1.0-rc3p7";
-+  name = "xdg-utils-1.1.0-rc3p36";
- 
-   src = fetchzip {
-     name = "${name}.tar.gz";
--    url = "http://cgit.freedesktop.org/xdg/xdg-utils/snapshot/e8ee3b18d16e4.tar.gz";
--    sha256 = "1hz6rv45blcii1a8n1j45rg8vzm98vh4fvlca3zmay1kp57yr4jl";
-+    url = "http://cgit.freedesktop.org/xdg/xdg-utils/snapshot/3bfe91b7eaee40bb1bb7cc7a3b3cae982c282fa8.tar.gz";
-+    sha256 = "1llf9vl0qicsbaj9pw87xwa27v68sv4s41z7qqj7wq85n3jdd2db";
-   };
- 
-   # just needed when built from git
+I don't see anything alarming in the journal (I can post the whole thing if necessary), but I find it interesting that even though the output of "nixos-rebuild switch -Q" didn't mention networking, the journal has this:
+
+```
+Sep 12 13:39:42 i7pc-nixos sudo[10166]: bfo : TTY=pts/3 ; PWD=/home/bfo/work/fara ; USER=root ; COMMAND=/run/current-system/sw/bin/nixos-rebuild switch -Q
+...
+Sep 12 13:39:46 i7pc-nixos nixos[10186]: switching to system configuration /nix/store/lgwal2xmx9wh0pa8c6y2b8n7zlc6ds19-nixos-15.09.295.f9799e7
+...
+Sep 12 13:39:46 i7pc-nixos systemd[1]: Stopping All Network Interfaces.
+Sep 12 13:39:46 i7pc-nixos systemd[1]: Stopped target All Network Interfaces.
+...
+Sep 12 13:39:48 i7pc-nixos systemd[1]: Starting All Network Interfaces.
+Sep 12 13:39:48 i7pc-nixos systemd[1]: Reached target All Network Interfaces.
+```
+
+I just learned that because I haven't configured the firewall, pings are not allowed (doh!). Further, my colleagues can ssh to my machine (all on local network, no VPN). So maybe the problem is at the other end. I'm confused.
