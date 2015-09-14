@@ -1,15 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "adnelson" <adnelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lttng-modules: 2.6.2-1-g7a88f8b -> 2.6.3
-Date: Mon, 14 Sep 2015 19:54:09 +0000
-Message-ID: <9861.c140188873@nixpkgs.nixlore.dev>
-In-Reply-To: <9861@nixpkgs.nixlore.dev>
-References: <9861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pandas: add libcxx dependency on osx
+Date: Mon, 14 Sep 2015 20:08:29 +0000
+Message-ID: <9862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9861#issuecomment-140188873
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9862
+X-GitHub-Login: adnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picked to release-15.09 (1b83abb27b759827fd385b29810cce0b4a8504a5).
+@FRidh 
+
+Pandas was failing to build on darwin, complaining that `complex` could not be found. This file is located in the `libcxx` package, which I added as a dependency and patched the `setup.py` file to include. For whatever reason, this doesn't seem to be a problem on linux.
+
+Tested on OSX 10.10.2.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9862
+base-commit: 135fc6a76964afbf6f0cb6a52df05303828a9dac
