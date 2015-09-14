@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of bundled dependencies in libreoffice
-Date: Mon, 14 Sep 2015 10:15:51 +0000
-Message-ID: <9841.c140028446@nixpkgs.nixlore.dev>
-In-Reply-To: <9841@nixpkgs.nixlore.dev>
-References: <9841@nixpkgs.nixlore.dev>
+Subject: Re: fstab "user" and "users" options need setuid mount/umount commands
+Date: Mon, 14 Sep 2015 10:30:22 +0000
+Message-ID: <9848.c140030809@nixpkgs.nixlore.dev>
+In-Reply-To: <9848@nixpkgs.nixlore.dev>
+References: <9848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9841#issuecomment-140028446
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9848#issuecomment-140030809
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A good reference is Gentoo ebuild, they have packaged everything except the ddl: https://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-x86/app-office/libreoffice/libreoffice-5.0.0.5.ebuild?view=markup
+I'm using both `user,users` and everything works.
