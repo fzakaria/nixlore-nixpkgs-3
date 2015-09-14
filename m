@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ktosiek" <ktosiek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deluge: 1.3.11 -> 1.3.12
-Date: Mon, 14 Sep 2015 19:29:33 +0000
-Message-ID: <9857.merged.1442258973@nixpkgs.nixlore.dev>
-In-Reply-To: <9857@nixpkgs.nixlore.dev>
-References: <9857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openafs: patches for linux 4.2
+Date: Mon, 14 Sep 2015 19:32:36 +0000
+Message-ID: <9860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9857
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9860
+X-GitHub-Login: ktosiek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc6c6f144461bb3ce020040db5fcefe6484c0502.
+This is a cherry-pick from https://github.com/NixOS/nixpkgs/pull/9816
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9860
+base-commit: bc6c6f144461bb3ce020040db5fcefe6484c0502
