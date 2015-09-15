@@ -1,31 +1,39 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos networking module: resolvconf + dnsmasq
-Date: Tue, 15 Sep 2015 07:41:37 +0000
-Message-ID: <9683.c140308371@nixpkgs.nixlore.dev>
-In-Reply-To: <9683@nixpkgs.nixlore.dev>
-References: <9683@nixpkgs.nixlore.dev>
+Subject: Re: virtualbox 5.0 breaks /dev/vboxusb permissions
+Date: Tue, 15 Sep 2015 15:24:27 +0000
+Message-ID: <9736.c140428441@nixpkgs.nixlore.dev>
+In-Reply-To: <9736@nixpkgs.nixlore.dev>
+References: <9736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9683#issuecomment-140308371
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9736#issuecomment-140428441
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll look into this more but I'm pretty sure that is something you have to
-live with unless you want to disable writing to /etc/resolv.conf entirely
-and possible breaking some things. You could do this in your own configs
-but I don't think this is a sane default.
+On NixOS 15.09.343.1b83abb (with VirtualBox 5.0.4) I get the same number of devices listed with/without sudo `[sudo] VBoxManage list usbhost`. My user is in the "vboxusers" group (of course).
 
-On Tue, Sep 15, 2015 at 12:02 AM ts468 notifications@github.com wrote:
+```
+$ ls -lR /dev/vbox*
+crw-rw---- 1 root vboxusers 10, 58 Sep 15 17:11 /dev/vboxdrv
+crw-rw-rw- 1 root root      10, 57 Sep 15 17:11 /dev/vboxdrvu
+crw-rw---- 1 root vboxusers 10, 56 Sep 15 17:11 /dev/vboxnetctl
 
-> @wkennington https://github.com/wkennington Thanks for your help! How
-> do I prevent resolvconf from adding search domains for private interfaces
-> then? I've got the option of adding a domain with the expand-hosts option
-> in dnsmasq, but I don't know of a way how to get rid of a domain that is
-> included in /etc/resolv.conf. Does it mean I should patch resolvconf
-> instead?
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/9683#issuecomment-140299733.
+/dev/vboxusb:
+total 0
+drwxr-x--- 2 root vboxusers 100 Sep 15 17:11 001
+drwxr-x--- 2 root vboxusers  60 Sep 15 17:11 002
+
+/dev/vboxusb/001:
+total 0
+crw-rw---- 1 root vboxusers 189, 5 Sep 15 17:11 006
+crw-rw---- 1 root vboxusers 189, 6 Sep 15 17:11 007
+crw-rw---- 1 root vboxusers 189, 7 Sep 15 17:11 008
+
+/dev/vboxusb/002:
+total 0
+crw-rw---- 1 root vboxusers 189, 129 Sep 15 17:11 002
+```
+
+@qknight: Still an issue? Are you on master or release branch now?
