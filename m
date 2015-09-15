@@ -1,23 +1,23 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: overrideCabal calls nest in an unexpected way
-Date: Tue, 15 Sep 2015 10:48:02 +0000
-Message-ID: <9871@nixpkgs.nixlore.dev>
+Subject: Instructions on how to set a user shell correctly
+Date: Tue, 15 Sep 2015 11:05:49 +0000
+Message-ID: <9872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9871
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9872
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If `overrideCabal` is used to modify a derivation that was subjected to an 'overrideCabal' already, then the second (outer) invocation will use the `mkDerivaiton` function created by the first (inner) one. This means that the outer `overrideCabal` cannot undo changes made by the inner one. For example, the derivation `foo2` will have a dependency on `self.bar` in the following example:
+A the moment the instructions on how to set a user shell correctly are rather hand-wavey and easy to misconfigure. For example I was told that `bash` is the wrong choice (https://github.com/NixOS/nix/issues/644#issuecomment-140075874) which is mentioned nowhere.
 
-```
-foo  = overrideCabal super.foo (drv: { executableHaskellDepends = [ self.bar ] });
-foo2 = overrideCabal self.foo (drv: { executableHaskellDepends = [] });
-```
+This is further complicated because `users.defaultUserShell` has no default.
 
-This seems counter-intuitive at best.
+The way of setting it to `current-system/sw` does look like more of a hack to me.
+
+What I’d like have is a nix symbol for the most used shells and an easy way to turn a shell into one.
+Maybe a shell type would make sense?
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/9871
+GitHub: https://github.com/NixOS/nixpkgs/issues/9872
