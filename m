@@ -1,15 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unetbootin: 608 -> 613
-Date: Tue, 15 Sep 2015 04:15:36 +0000
-Message-ID: <9864.merged.1442290536@nixpkgs.nixlore.dev>
-In-Reply-To: <9864@nixpkgs.nixlore.dev>
-References: <9864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] all-packages: Use callPackage where possible
+Date: Tue, 15 Sep 2015 04:30:05 +0000
+Message-ID: <9869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9864
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9869
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3519eb040874d4271957aab987c65076ada6e14.
+This creates no new derivations, although it does add (identical) copies of pixman and squid-3.5.1 due to the use of callPackages.
+
+I also have to add explicit arguments to builderDefs packages; this is apparently a good thing.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9869
+base-commit: f3519eb040874d4271957aab987c65076ada6e14
