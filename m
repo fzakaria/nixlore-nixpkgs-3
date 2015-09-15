@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "adevress" <adevress@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Make mariadb conform to multiple-outputs
-Date: Wed, 09 Sep 2015 18:21:45 +0000
-Message-ID: <8494.c138997322@nixpkgs.nixlore.dev>
-In-Reply-To: <8494@nixpkgs.nixlore.dev>
-References: <8494@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_HDF5:_Add_support_for_C++_bindings,_no_suppleme?= =?utf-8?q?ntar_dependency,_enabl=E2=80=A6?=
+Date: Tue, 15 Sep 2015 12:52:41 +0000
+Message-ID: <8316.closed.1442321561@nixpkgs.nixlore.dev>
+In-Reply-To: <8316@nixpkgs.nixlore.dev>
+References: <8316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8494#issuecomment-138997322
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8316
+X-GitHub-Login: adevress
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Won't make it into 15.09
+Closed without merging.
