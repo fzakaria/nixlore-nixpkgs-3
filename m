@@ -1,45 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python-packages inginious: does not need multiprocessing package
-Date: Tue, 15 Sep 2015 11:28:10 +0000
-Message-ID: <9873.patch.ca769a679a21@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python-packages multiprocessing: remove package
+Date: Tue, 15 Sep 2015 11:28:11 +0000
+Message-ID: <9873.patch.3633a3b6f192@nixpkgs.nixlore.dev>
 In-Reply-To: <9873@nixpkgs.nixlore.dev>
 References: <9873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9873/commits/ca769a679a21c3bef366eab6447995887e47d80e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9873/commits/3633a3b6f192683e69fac617d54a9d80a9ca2f00
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inginious does not actually need the multiprocessing.
+multiprocessing is a backport for Python 2.4 and 2.5. Both versions are
+not supported on Nix. This removes the multiprocessing package.
 ---
- pkgs/top-level/python-packages.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 734cce373650..a3458d522e42 100644
+index a3458d522e42..07f391cdd554 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7128,7 +7128,7 @@ let
- 
-     propagatedBuildInputs = with self; [
-       requests2 # Needs to be first;
--      cgroup-utils docker-custom docutils lti multiprocessing pygments pymongo
-+      cgroup-utils docker-custom docutils lti pygments pymongo
-       pyyaml rpyc selenium sh simpleldap tidylib virtual-display web
-       websocket_client
-     ];
-@@ -7138,6 +7138,12 @@ let
-       md5 = "40474dd6b6d4fc26e47a1d9c77bcf943";
+@@ -8505,15 +8505,6 @@ let
      };
+   };
  
-+    # Remove multiprocessing
-+    # https://github.com/UCL-INGI/INGInious/issues/73
-+    patchPhase = ''
-+      sed -i '34d' setup.py
-+    '';
-+
-     meta = {
-       description = "An intelligent grader that allows secured and automated testing of code made by students.";
-       homepage = "https://github.com/UCL-INGI/INGInious";
+-  multiprocessing = buildPythonPackage rec {
+-    name = "multiprocessing-2.6.2.1";
+-
+-    src = pkgs.fetchurl {
+-      url = "https://pypi.python.org/packages/source/m/multiprocessing/${name}.tar.gz";
+-      md5 = "5cc484396c040102116ccc2355379c72";
+-    };
+-  };
+-
+   munkres = buildPythonPackage rec {
+     name = "munkres-1.0.6";
+ 
