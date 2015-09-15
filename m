@@ -1,12 +1,12 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] perl-Config-INI: 0.020 -> 0.025
-Date: Tue, 15 Sep 2015 23:28:32 +0000
-Message-ID: <9881.patch.c2705ef98d4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] perl-Pod-Weaver: 4.004 -> 4.012
+Date: Tue, 15 Sep 2015 23:28:33 +0000
+Message-ID: <9881.patch.34ce5ce6525e@nixpkgs.nixlore.dev>
 In-Reply-To: <9881@nixpkgs.nixlore.dev>
 References: <9881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9881/commits/c2705ef98d4ca155cc9445ef99127559793b2145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9881/commits/34ce5ce6525ef44c31cc010d7953bc38233d9bbe
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,28 +17,29 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 73761b393b7a..b4c359b5af0e 100644
+index b4c359b5af0e..6bee2bc69f65 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -1839,17 +1839,18 @@ let self = _self // overrides; _self = with self; {
+@@ -9069,18 +9069,19 @@ let self = _self // overrides; _self = with self; {
      };
    };
  
--  ConfigINI = buildPerlPackage {
--    name = "Config-INI-0.020";
-+  ConfigINI = buildPerlPackage rec {
-+    name = "Config-INI-0.025";
+-  PodWeaver = buildPerlPackage {
+-    name = "Pod-Weaver-4.004";
++  PodWeaver = buildPerlPackage rec {
++    name = "Pod-Weaver-4.012";
      src = fetchurl {
--      url = mirror://cpan/authors/id/R/RJ/RJBS/Config-INI-0.020.tar.gz;
--      sha256 = "0ef298da75e3a7becd1f358422cea621c5cf0420278aa6a1bdd2dd14efe07bc9";
+-      url = mirror://cpan/authors/id/R/RJ/RJBS/Pod-Weaver-4.004.tar.gz;
+-      sha256 = "0hw500qkbmnwm385za5x7ypijx0lqk8cfc9jq232v95ka0hqcg29";
 +      url = "mirror://cpan/authors/id/R/RJ/RJBS/${name}.tar.gz";
-+      sha256 = "628bf76d5b91f89dde22d4813ec033026ebf71b772bb61ccda909da00c869732";
++      sha256 = "d801cbfaff22d418943d0c5dcb8c145b8cc4d56741f9c33923ef891241116ad6";
      };
--    propagatedBuildInputs = [ IOString MixinLinewise ];
-+    propagatedBuildInputs = [ MixinLinewise ];
+     buildInputs = [ PPI SoftwareLicense TestDifferences ];
+-    propagatedBuildInputs = [ ConfigMVP ConfigMVPReaderINI DateTime ListMoreUtils LogDispatchouli Moose MooseAutobox ParamsUtil PodElemental StringFlogger StringFormatter StringRewritePrefix namespaceautoclean ];
++    propagatedBuildInputs = [ ConfigMVP ConfigMVPReaderINI DateTime ListMoreUtils LogDispatchouli MixinLinewise ModuleRuntime Moose ParamsUtil PodElemental StringFlogger StringFormatter StringRewritePrefix namespaceautoclean ];
      meta = {
-       homepage = https://github.com/rjbs/Config-INI;
-       description = "Simple .ini-file format";
+       homepage = https://github.com/rjbs/pod-weaver;
+       description = "Weave together a Pod document from an outline";
        license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 +      maintainers = [ maintainers.rycee ];
      };
