@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] byobu: fixup script paths
-Date: Tue, 15 Sep 2015 06:59:00 +0000
-Message-ID: <9866.merged.1442300340@nixpkgs.nixlore.dev>
-In-Reply-To: <9866@nixpkgs.nixlore.dev>
-References: <9866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-packages: Use callPackage where possible
+Date: Tue, 15 Sep 2015 07:00:09 +0000
+Message-ID: <9869.c140299384@nixpkgs.nixlore.dev>
+In-Reply-To: <9869@nixpkgs.nixlore.dev>
+References: <9869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9866
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9869#issuecomment-140299384
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39af9df25baf7fab741e96e6f059247bde199ef6.
+@vcunat pkgs.xorg is in the default scope, so callPackages would have to access the contents of pkgs.xorg before it is even imported.
+
+@nckx I forgot to re-check the earlier ones, looks like that's the only one I missed.
