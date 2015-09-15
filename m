@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages: Use callPackage where possible
-Date: Tue, 15 Sep 2015 06:38:10 +0000
-Message-ID: <9869.c140295348@nixpkgs.nixlore.dev>
-In-Reply-To: <9869@nixpkgs.nixlore.dev>
-References: <9869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] byobu: fixup script paths
+Date: Tue, 15 Sep 2015 06:46:00 +0000
+Message-ID: <9866.c140296205@nixpkgs.nixlore.dev>
+In-Reply-To: <9866@nixpkgs.nixlore.dev>
+References: <9866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9869#issuecomment-140295348
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9866#issuecomment-140296205
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Identical copies? I can't see anything like that in the diff (looked at occurrences of `pixman` and `squid`).
-
-In `xorg`, why did you use `callPackagesWith pkgs` instead of `callPackages`?
+Wow! quite impressive.
+It worked as expected so I updated the PR.
+Thanks!
