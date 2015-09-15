@@ -1,15 +1,15 @@
-From: "adevress" <adevress@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_HDF5:_Add_support_for_C++_bindings,_no_suppleme?= =?utf-8?q?ntar_dependency,_enabl=E2=80=A6?=
-Date: Tue, 15 Sep 2015 12:52:41 +0000
-Message-ID: <8316.closed.1442321561@nixpkgs.nixlore.dev>
-In-Reply-To: <8316@nixpkgs.nixlore.dev>
-References: <8316@nixpkgs.nixlore.dev>
+Subject: Re: Cannot connect with updated wpa_supplicant
+Date: Tue, 15 Sep 2015 18:05:49 +0000
+Message-ID: <8332.c140485649@nixpkgs.nixlore.dev>
+In-Reply-To: <8332@nixpkgs.nixlore.dev>
+References: <8332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8316
-X-GitHub-Login: adevress
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8332#issuecomment-140485649
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hmm, I see the workaround was reverted, so what do we do about this to satisfy both cases? (Some want TLS-1.2 and some want eduroam.) Make it configurable? I can't see anyone having a version that can do both (e.g. Debian and Arch still use 2.3).
