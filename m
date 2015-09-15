@@ -1,19 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomahawk: 0.8.3 -> 0.8.4
-Date: Tue, 15 Sep 2015 09:48:35 +0000
-Message-ID: <9858.c140340300@nixpkgs.nixlore.dev>
-In-Reply-To: <9858@nixpkgs.nixlore.dev>
-References: <9858@nixpkgs.nixlore.dev>
+Subject: overrideCabal calls nest in an unexpected way
+Date: Tue, 15 Sep 2015 10:48:02 +0000
+Message-ID: <9871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9858#issuecomment-140340300
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9871
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The invocation of "nix-build -A tomahawk /home/travis/.nox/nixpkgs" failed
-> The build failed due to running out of memory:
-> This is not uncommon on Travis.
+If `overrideCabal` is used to modify a derivation that was subjected to an 'overrideCabal' already, then the second (outer) invocation will use the `mkDerivaiton` function created by the first (inner) one. This means that the outer `overrideCabal` cannot undo changes made by the inner one. For example, the derivation `foo2` will have a dependency on `self.bar` in the following example:
 
-I ran `nox-review pr 9858` but after a long time of compiling the building unfortunately failed while attempting to retrieve `quazip-0.7.1.tar.gz`, but that's of course unrelated to the version bump.
+```
+foo  = overrideCabal super.foo (drv: { executableHaskellDepends = [ self.bar ] });
+foo2 = overrideCabal self.foo (drv: { executableHaskellDepends = [] });
+```
+
+This seems counter-intuitive at best.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9871
