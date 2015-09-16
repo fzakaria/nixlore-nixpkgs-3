@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sharing data between containers and NixOS Host
-Date: Wed, 16 Sep 2015 17:29:41 +0000
-Message-ID: <9886.c140812701@nixpkgs.nixlore.dev>
-In-Reply-To: <9886@nixpkgs.nixlore.dev>
-References: <9886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: Add 4.2.0 (backport to release-15.09)
+Date: Wed, 16 Sep 2015 18:29:34 +0000
+Message-ID: <9816.c140834240@nixpkgs.nixlore.dev>
+In-Reply-To: <9816@nixpkgs.nixlore.dev>
+References: <9816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9886#issuecomment-140812701
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9816#issuecomment-140834240
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Open PR in #7993
+Maybe you can remove `linux-testing.nix`, since it's obsoleted by this PR?
