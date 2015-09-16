@@ -1,20 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pitivi outdated
-Date: Wed, 16 Sep 2015 21:41:35 +0000
-Message-ID: <9894@nixpkgs.nixlore.dev>
+Subject: Re: 15.09 UEFI install fails to boot with Nvidia (nouveau)
+Date: Wed, 16 Sep 2015 21:58:48 +0000
+Message-ID: <9893.c140907191@nixpkgs.nixlore.dev>
+In-Reply-To: <9893@nixpkgs.nixlore.dev>
+References: <9893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9894
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9893#issuecomment-140907191
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And the current version (0.93) doesn’t start.
+The installer itself boots fine, right?
 
-I tried just updating to 0.94, but apparently they have moved to `python3` and just replacing `pythonPackages` with `python3Packages` leads to some runtime dependencies missing.
-
-cc @iyzsong
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/9894
+Nouveau might be chosen as the default by X, but it doesn't work everywhere IIRC. On Maxwell cards, "modesetting" driver [seems preferred](http://www.phoronix.com/scan.php?page=news_item&px=nouveau-drop-glamor-max). `/var/log/X.0.log.old` should show more details (unless you restarted X multiple times since then).
