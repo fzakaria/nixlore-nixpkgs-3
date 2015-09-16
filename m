@@ -1,33 +1,36 @@
-From: "noqqe" <noqqe@users.noreply.github.com>
+From: "Florian Baumann" <flo@noqqe.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mlmmj: Fix invalid mailman entry and update dbs
-Date: Wed, 16 Sep 2015 07:36:52 +0000
-Message-ID: <9883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mlmmj: Fix invalid mailman entry and update transports and virtual dbs on activation
+Date: Wed, 16 Sep 2015 07:36:53 +0000
+Message-ID: <9883.patch.88a3951926f6@nixpkgs.nixlore.dev>
+In-Reply-To: <9883@nixpkgs.nixlore.dev>
+References: <9883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9883/commits/88a3951926f625c8005515d70ca73ebd5bcfb443
 X-GitHub-Login: noqqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-two things are contained in this PR that are somehow related.
-### Invalid Mailman Command
-
-There is a "$domain mailman:" entry generated on creation which ends up in a warning and messages that cannot be delivered due to "mail transport unavailables"
-```
-Sep 16 09:22:05 nixe.k4cg.org postfix/qmgr[23117]: warning: connect to transport private/mailman: No such file or directory
-Sep 16 09:22:05 nixe.k4cg.org postfix/error[23227]: 8973C8975E6C: to=<$mailaddr>, relay=none, delay=0.03, delays=0.02/0/0/0, dsn=4.3.0, status=deferred (mail transport unavailable)
-```
-### virtual and transports databases are not updated
-
-when new content is coming (or changed) the belonging virtuals.db and transports.db are not being updated by module
-```
-warning: database /var/lib/mlmmj/transports.db is older than source file /var/lib/mlmmj/transports
-```
-Both of these errors are fixed in the PR
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/9883
-base-commit: b8e776bbe4163fb0e55ba8c4bc2038025eb6aa4f
+ nixos/modules/services/mail/mlmmj.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/mail/mlmmj.nix b/nixos/modules/services/mail/mlmmj.nix
+index f8a33f395a68..e2b37522cb16 100644
+--- a/nixos/modules/services/mail/mlmmj.nix
++++ b/nixos/modules/services/mail/mlmmj.nix
+@@ -109,9 +109,10 @@ in
+           ${pkgs.coreutils}/bin/chown -R ${cfg.user}:${cfg.group} ${spoolDir}
+           ${lib.concatMapStrings (createList cfg.listDomain) cfg.mailLists}
+           echo ${lib.concatMapStrings (virtual cfg.listDomain) cfg.mailLists} > ${stateDir}/virtuals
+-          echo ${cfg.listDomain} mailman: > ${stateDir}/transports
+-          echo ${lib.concatMapStrings (transport cfg.listDomain) cfg.mailLists} >> ${stateDir}/transports
+-    '';
++          echo ${lib.concatMapStrings (transport cfg.listDomain) cfg.mailLists} > ${stateDir}/transports
++          ${pkgs.postfix}/bin/postmap ${stateDir}/virtuals
++          ${pkgs.postfix}/bin/postmap ${stateDir}/transports
++      '';
+ 
+     systemd.services."mlmmj-maintd" = {
+       description = "mlmmj maintenance daemon";
