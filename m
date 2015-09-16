@@ -1,18 +1,17 @@
-From: "joelmo" <joelmo@users.noreply.github.com>
+From: "khumba" <khumba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Wine 64+WoW bins from Hydra
-Date: Wed, 16 Sep 2015 12:24:04 +0000
-Message-ID: <9887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jitsi: patch RPATHs for missing libraries
+Date: Wed, 16 Sep 2015 13:26:17 +0000
+Message-ID: <9785.c140741630@nixpkgs.nixlore.dev>
+In-Reply-To: <9785@nixpkgs.nixlore.dev>
+References: <9785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9887
-X-GitHub-Login: joelmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9785#issuecomment-140741630
+X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we add wine64 in top-level so that Hydra builds them? They take a long time to compile here.
-
-cc @bendlas
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/9887
+Oh that's a nice trick.  Then yes, the lib/openjdk/lib/i386 directory
+is correct for the 32-bit build.  Branch rebased, the conflict was
+only me being added to maintainers.
