@@ -1,15 +1,15 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teensy-loader-cli: consistent naming, version bump
-Date: Wed, 16 Sep 2015 17:17:24 +0000
-Message-ID: <9889.closed.1442423844@nixpkgs.nixlore.dev>
-In-Reply-To: <9889@nixpkgs.nixlore.dev>
-References: <9889@nixpkgs.nixlore.dev>
+Subject: Re: Sharing data between containers and NixOS Host
+Date: Wed, 16 Sep 2015 17:29:41 +0000
+Message-ID: <9886.c140812701@nixpkgs.nixlore.dev>
+In-Reply-To: <9886@nixpkgs.nixlore.dev>
+References: <9886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9889
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9886#issuecomment-140812701
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Open PR in #7993
