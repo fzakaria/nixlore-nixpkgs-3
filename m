@@ -1,31 +1,28 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swig3: re-enable darwin builds
-Date: Wed, 16 Sep 2015 20:33:05 +0000
-Message-ID: <9892.patch.cc1af6640c0c@nixpkgs.nixlore.dev>
-In-Reply-To: <9892@nixpkgs.nixlore.dev>
-References: <9892@nixpkgs.nixlore.dev>
+Subject: 15.09 UEFI install fails to boot with Nvidia (nouveau)
+Date: Wed, 16 Sep 2015 20:40:20 +0000
+Message-ID: <9893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9892/commits/cc1af6640c0ca24ee8dd64b987377eda0d429ae5
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9893
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/swig/3.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I just did a new UEFI installation of 15.09 on my desktop featuring an Nvidia graphics card. The installation succeeded however, when booting the system it got stuck. I guess it uses the nouveau driver by default. I solved it by using the proprietary nvidia driver 
 
-diff --git a/pkgs/development/tools/misc/swig/3.x.nix b/pkgs/development/tools/misc/swig/3.x.nix
-index 88e73276a77f..389e473240bb 100644
---- a/pkgs/development/tools/misc/swig/3.x.nix
-+++ b/pkgs/development/tools/misc/swig/3.x.nix
-@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
-     # Licensing is a mess: http://www.swig.org/Release/LICENSE .
-     license = "BSD-style";
- 
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = stdenv.lib.platforms.unix;
- 
-     maintainers = with stdenv.lib.maintainers; [ urkud ];
-   };
+```
+services.xserver.videoDrivers = [ nvidia ];
+```
+
+and of course enabling the non-free packages
+
+```
+nixpkgs.config.allowUnfree = true;
+```
+
+Anyway, I thought it be good to add this here in case others get stuck with the same issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9893
