@@ -1,17 +1,31 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swig3: re-enable darwin builds
-Date: Wed, 16 Sep 2015 20:33:04 +0000
-Message-ID: <9892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swig3: re-enable darwin builds
+Date: Wed, 16 Sep 2015 20:33:05 +0000
+Message-ID: <9892.patch.cc1af6640c0c@nixpkgs.nixlore.dev>
+In-Reply-To: <9892@nixpkgs.nixlore.dev>
+References: <9892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9892/commits/cc1af6640c0ca24ee8dd64b987377eda0d429ae5
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to build and work fine on my macs, at least.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/9892
-base-commit: 5a0759971f8667133b498e8e8d982052a52d10ad
+ pkgs/development/tools/misc/swig/3.x.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/misc/swig/3.x.nix b/pkgs/development/tools/misc/swig/3.x.nix
+index 88e73276a77f..389e473240bb 100644
+--- a/pkgs/development/tools/misc/swig/3.x.nix
++++ b/pkgs/development/tools/misc/swig/3.x.nix
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+     # Licensing is a mess: http://www.swig.org/Release/LICENSE .
+     license = "BSD-style";
+ 
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = stdenv.lib.platforms.unix;
+ 
+     maintainers = with stdenv.lib.maintainers; [ urkud ];
+   };
