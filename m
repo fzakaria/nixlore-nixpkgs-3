@@ -1,19 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "khumba" <khumba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: fstab "user" and "users" options need setuid mount/umount commands
-Date: Wed, 16 Sep 2015 06:12:43 +0000
-Message-ID: <9848.c140640044@nixpkgs.nixlore.dev>
+Date: Wed, 16 Sep 2015 06:28:36 +0000
+Message-ID: <9848.c140643040@nixpkgs.nixlore.dev>
 In-Reply-To: <9848@nixpkgs.nixlore.dev>
 References: <9848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9848#issuecomment-140640044
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9848#issuecomment-140643040
+X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, this thread's syntax seems broken in a way I haven't yet seen on GitHub. I'm unable to completely fix it within a minute or two.
+> Hmm, this thread's syntax seems broken in a way I haven't yet seen
+> on GitHub. I'm unable to completely fix it within a minute or two.
 
-> what do you think of fstab generation asserting setuid mount/umount then? It should abort if it knows that part of fstab is not going to work.
+Aha, that looks better, thanks.  I've had other recent comments of
+mine look totally messed up as well, sigh.
 
-I think warning when the options are specified an wouldn't work is fine. It could even advise you to add (u)mount to `security.setuidPrograms`.
+https://github.com/haskell/haskell-mode/issues/851#issuecomment-138134386
+https://github.com/haskell/haskell-mode/issues/851#issuecomment-138140917
