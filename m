@@ -1,20 +1,19 @@
 From: "dasjoe" <dasjoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Booting off ZFS doesn't work as intended, as mount.zfs disallows legacy mounts
-Date: Thu, 17 Sep 2015 22:26:29 +0000
-Message-ID: <9904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stage-1: fix ZFS root mount
+Date: Thu, 17 Sep 2015 22:50:56 +0000
+Message-ID: <9905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9905
 X-GitHub-Login: dasjoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This affects at least NixOS 15.09.343.1b83abb.
+Fixes #9904, although `stage-2-init.sh` still tries to remount `/` rw, then complains about not being able to do so.
 
-`stage-1-init.sh` builds an fstab on the fly and then calls `mount` on all entries, effectively trying to override a ZFS dataset's `mountpoint` property, which is not allowed unless it's set to `legacy`.
-
-This makes the `mount` fail, leading to a system that's not bootable without using `boot.shell_on_fail` to manually mount the root dataset to /mnt-root/.
+Signed-off-by: Hajo Möller dasjoe@gmail.com
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/9904
+GitHub: https://github.com/NixOS/nixpkgs/pull/9905
+base-commit: ec765da36f1c05bfc765c8f07d9129502d270b4f
