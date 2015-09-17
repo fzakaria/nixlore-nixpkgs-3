@@ -1,12 +1,12 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dfilemanager: update to latest git revision
+Subject: Re: [PATCH 0/1] pythonPackages.elasticsearchdsl: 0.0.4 -> 0.0.8
 Date: Thu, 17 Sep 2015 19:20:29 +0000
-Message-ID: <9762.closed.1442517629@nixpkgs.nixlore.dev>
-In-Reply-To: <9762@nixpkgs.nixlore.dev>
-References: <9762@nixpkgs.nixlore.dev>
+Message-ID: <9767.closed.1442517629@nixpkgs.nixlore.dev>
+In-Reply-To: <9767@nixpkgs.nixlore.dev>
+References: <9767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9767
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
