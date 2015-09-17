@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurial: Move hg-git support to mercurialFull
-Date: Wed, 16 Sep 2015 07:48:04 +0000
-Message-ID: <8730.c140658509@nixpkgs.nixlore.dev>
-In-Reply-To: <8730@nixpkgs.nixlore.dev>
-References: <8730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update ocaml to 4.02.1
+Date: Thu, 17 Sep 2015 18:49:24 +0000
+Message-ID: <8931.c141185047@nixpkgs.nixlore.dev>
+In-Reply-To: <8931@nixpkgs.nixlore.dev>
+References: <8931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8730#issuecomment-140658509
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8931#issuecomment-141185047
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am a little lost now ... what is the state of this PR?
+So, what's the status of this PR?
