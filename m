@@ -1,17 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "dasjoe" <dasjoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ati-unfree: Cannot build with kernel 4.{2, 3}
-Date: Thu, 17 Sep 2015 21:13:31 +0000
-Message-ID: <9903.c141229832@nixpkgs.nixlore.dev>
-In-Reply-To: <9903@nixpkgs.nixlore.dev>
-References: <9903@nixpkgs.nixlore.dev>
+Subject: Booting off ZFS doesn't work as intended, as mount.zfs disallows legacy mounts
+Date: Thu, 17 Sep 2015 22:26:29 +0000
+Message-ID: <9904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9903#issuecomment-141229832
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9904
+X-GitHub-Login: dasjoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will test tomorrow whether I can build my system with kernel 4.1. Would be nice to get 4.2, though.
+This affects at least NixOS 15.09.343.1b83abb.
 
-Maybe one of you can teach me how to find these patches, so I can provide the fixes myself?
+`stage-1-init.sh` builds an fstab on the fly and then calls `mount` on all entries, effectively trying to override a ZFS dataset's `mountpoint` property, which is not allowed unless it's set to `legacy`.
+
+This makes the `mount` fail, leading to a system that's not bootable without using `boot.shell_on_fail` to manually mount the root dataset to /mnt-root/.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9904
