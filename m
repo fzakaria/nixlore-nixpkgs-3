@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some packages downgrade when using `--upgrade`
-Date: Thu, 17 Sep 2015 10:29:51 +0000
-Message-ID: <9758.c141038449@nixpkgs.nixlore.dev>
-In-Reply-To: <9758@nixpkgs.nixlore.dev>
-References: <9758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox-guest nixos module: fix VBoxService systemd service
+Date: Thu, 17 Sep 2015 10:41:51 +0000
+Message-ID: <9876.c141040212@nixpkgs.nixlore.dev>
+In-Reply-To: <9876@nixpkgs.nixlore.dev>
+References: <9876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9758#issuecomment-141038449
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9876#issuecomment-141040212
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Filed a PR to fix this.
+Okay, I'm going a different route and try to fix (or backport) `systemd-detect-virt`.
