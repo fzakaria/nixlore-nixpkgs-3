@@ -1,12 +1,12 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] perl-MooX-Types-MooseLike-Numeric: init at 1.02
-Date: Fri, 18 Sep 2015 17:15:19 +0000
-Message-ID: <9922.patch.501de562d5bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] perl-Test-Class: init at 0.50
+Date: Fri, 18 Sep 2015 17:15:20 +0000
+Message-ID: <9922.patch.f912306a0b16@nixpkgs.nixlore.dev>
 In-Reply-To: <9922@nixpkgs.nixlore.dev>
 References: <9922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9922/commits/501de562d5bdd2e8d19a6c924df65482594da300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9922/commits/f912306a0b16a5c03dccdbbbde531cec145b2b8f
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,28 +17,28 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 00e9cc72bc26..f00757f49ecf 100644
+index f00757f49ecf..f914409b7b7b 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -7140,6 +7140,21 @@ let self = _self // overrides; _self = with self; {
-     propagatedBuildInputs = [ Moo TestFatal ];
+@@ -10546,6 +10546,21 @@ let self = _self // overrides; _self = with self; {
+     };
    };
  
-+  MooXTypesMooseLikeNumeric = buildPerlPackage rec {
-+    name = "MooX-Types-MooseLike-Numeric-1.02";
++  TestClass = buildPerlPackage rec {
++    name = "Test-Class-0.50";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/M/MA/MATEU/${name}.tar.gz";
-+      sha256 = "6186f75ab2747723fd979249ec6ee0c4550f5b47aa50c0d222cc7d3590182bb6";
++      url = "mirror://cpan/authors/id/E/ET/ETHER/${name}.tar.gz";
++      sha256 = "099154ed8caf3ff97c71237fab952264ac1c03d9270737a56071cabe65991350";
 +    };
-+    buildInputs = [ TestFatal ];
-+    propagatedBuildInputs = [ MooXTypesMooseLike ];
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [ MROCompat ModuleRuntime TryTiny ];
 +    meta = {
-+      description = "Moo types for numbers";
++      description = "Easily create test classes in an xUnit/JUnit style";
 +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 +      maintainers = [ maintainers.rycee ];
 +    };
 +  };
 +
-   MooseAutobox = buildPerlPackage {
-     name = "Moose-Autobox-0.15";
+   TestCleanNamespaces = buildPerlPackage {
+     name = "Test-CleanNamespaces-0.16";
      src = fetchurl {
