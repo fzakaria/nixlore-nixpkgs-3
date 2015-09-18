@@ -1,15 +1,15 @@
-From: "dfoxfranke" <dfoxfranke@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ati-unfree: Cannot build with kernel 4.{2, 3}
-Date: Fri, 18 Sep 2015 16:01:14 +0000
-Message-ID: <9903.c141493473@nixpkgs.nixlore.dev>
-In-Reply-To: <9903@nixpkgs.nixlore.dev>
-References: <9903@nixpkgs.nixlore.dev>
+Subject: Re: fstab "user" and "users" options need setuid mount/umount commands
+Date: Fri, 18 Sep 2015 16:16:10 +0000
+Message-ID: <9848.c141496722@nixpkgs.nixlore.dev>
+In-Reply-To: <9848@nixpkgs.nixlore.dev>
+References: <9848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9903#issuecomment-141493473
-X-GitHub-Login: dfoxfranke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9848#issuecomment-141496722
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, AMD released Catalyst 15.9 the other day, but 4.x kernels still aren't officially supported. I take this as a signal that they probably never will be until after the `fglrx` -> `amdgpu` migration. I'm not aware of any community patches available yet for 4.2. I can take a crack at doing the work myself, but it'll probably be at least a week before I have the time.
+Setuid programs were never a good idea on _any_ distribution, but they're especially problematic on NixOS because Nix doesn't support them. So we need hacks like setuid wrappers to support them. The fewer setuid binaries we have, the better. There are cases where we don't have an alternative for making something setuid at the moment (e.g. `passwd`), but IMHO that's not the case for mount - we've done fine without setuid mount for years.
