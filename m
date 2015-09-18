@@ -1,24 +1,15 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] Add gotty
-Date: Fri, 18 Sep 2015 19:10:21 +0000
-Message-ID: <9923.c141538739@nixpkgs.nixlore.dev>
-In-Reply-To: <9923@nixpkgs.nixlore.dev>
-References: <9923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: add physlock service
+Date: Fri, 18 Sep 2015 19:15:42 +0000
+Message-ID: <9930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9923#issuecomment-141538739
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9930
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're missing a
-
-```
-    postInstall = ''
-      mkdir $out/bin
-      cp go/bin/gotty $out/bin/gotty
-    '';
-```
-
-In your gotty expression. You might want to recheck the others as well.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9930
+base-commit: 0fdb93864ee81056238b6bdd368b5db23e8ef2cf
