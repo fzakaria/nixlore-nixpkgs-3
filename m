@@ -1,81 +1,26 @@
-From: "Bryan Gardiner" <bog@khumba.net>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] claws-mail: fix attachment MIME type detection
-Date: Fri, 18 Sep 2015 11:37:40 +0000
-Message-ID: <9915.patch.268b4d5cfe8a@nixpkgs.nixlore.dev>
-In-Reply-To: <9915@nixpkgs.nixlore.dev>
-References: <9915@nixpkgs.nixlore.dev>
+Subject: Re: fish is called twice
+Date: Fri, 18 Sep 2015 11:55:15 +0000
+Message-ID: <9914.c141428340@nixpkgs.nixlore.dev>
+In-Reply-To: <9914@nixpkgs.nixlore.dev>
+References: <9914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9915/commits/268b4d5cfe8a223918eb3e3a664ddc4cb1bce89f
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9914#issuecomment-141428340
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds support for shared-mime-info to Claws, to fix attachments in
-outgoing messages always having MIME type application/octet-stream
-because Claws doesn't know where to look, instead complaining:
-
-/nix/store/...-claws-mail-3.11.1/etc/mime.types: fopen: No such file or directory
-
-Moreover, Claws relies on incoming MIME types for knowing when e.g. to
-display an attached image, so sending application/octet-stream
-unnecessarily is bad.
-
-Tested against release-15.09.
----
- .../networking/mailreaders/claws-mail/default.nix  |  6 +++++-
- .../networking/mailreaders/claws-mail/mime.patch   | 14 ++++++++++++++
- 2 files changed, 19 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/networking/mailreaders/claws-mail/mime.patch
-
-diff --git a/pkgs/applications/networking/mailreaders/claws-mail/default.nix b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-index 07141da35717..23f5e4ec1bab 100644
---- a/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-+++ b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-@@ -1,7 +1,7 @@
- { fetchurl, stdenv
- , curl, dbus, dbus_glib, enchant, gtk, gnutls, gnupg, gpgme, libarchive
- , libcanberra, libetpan, libnotify, libsoup, libxml2, networkmanager, openldap
--, perl, pkgconfig, poppler, python, webkitgtk2
-+, perl, pkgconfig, poppler, python, shared_mime_info, webkitgtk2
- 
- # Build options
- # TODO: A flag to build the manual.
-@@ -47,6 +47,8 @@ stdenv.mkDerivation {
-     sha256 = "0w13xzri9d3165qsxf1dig1f0gxn3ib4lysfc9pgi4zpyzd0zgrw";
-   };
- 
-+  patches = [ ./mime.patch ];
-+
-   buildInputs =
-     [ curl dbus dbus_glib gtk gnutls libetpan perl pkgconfig python ]
-     ++ optional enableSpellcheck enchant
-@@ -85,5 +87,7 @@ stdenv.mkDerivation {
-   postInstall = ''
-     mkdir -p $out/share/applications
-     cp claws-mail.desktop $out/share/applications
-+
-+    ln -sT ${shared_mime_info}/share/mime $out/share/mime
-   '';
- }
-diff --git a/pkgs/applications/networking/mailreaders/claws-mail/mime.patch b/pkgs/applications/networking/mailreaders/claws-mail/mime.patch
-new file mode 100644
-index 000000000000..5437c1c65d76
---- /dev/null
-+++ b/pkgs/applications/networking/mailreaders/claws-mail/mime.patch
-@@ -0,0 +1,14 @@
-+--- a/src/procmime.c	2015-09-18 04:03:11.767654094 -0700
-++++ b/src/procmime.c	2015-09-18 04:08:38.834503034 -0700
-+@@ -1196,11 +1196,7 @@
-+ 	if (mime_type_list) 
-+ 		return mime_type_list;
-+ 	
-+-#if defined(__NetBSD__) || defined(__OpenBSD__) || defined(__FreeBSD__)
-+ 	if ((fp = procmime_fopen(DATAROOTDIR "/mime/globs", "rb")) == NULL) 
-+-#else
-+-	if ((fp = procmime_fopen("/usr/share/mime/globs", "rb")) == NULL) 
-+-#endif
-+ 	{
-+ 		fp_is_glob_file = FALSE;
-+ 		if ((fp = procmime_fopen("/etc/mime.types", "rb")) == NULL) {
+Holy moley:
+```
+> env fish_log_forks=1 result/bin/fish
+546: g_fork_count: 0
+starting to read initsourcing data config
+…
+fork #1: Executing keepalive fork for 'echo "begin; $argv "\n" ;end <&3 3<&-" | source 3<&0'
+fork #2: Executing fork for internal builtin for 'echo'
+fork #3: forking for '/nix/store/r8m8d2r74dkn4amqlyhywqx30s8ycw8w-fish-2.2.0/bin/fish' in '-'
+546: g_fork_count: 0
+starting to read initsourcing data config
+```
