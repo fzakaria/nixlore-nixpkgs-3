@@ -1,15 +1,26 @@
-From: "listx" <listx@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: The option `virtualisation.docker.storageDriver' is used but not defined.
-Date: Fri, 18 Sep 2015 06:25:48 +0000
-Message-ID: <9801.c141356172@nixpkgs.nixlore.dev>
-In-Reply-To: <9801@nixpkgs.nixlore.dev>
-References: <9801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Improve thunar/thunarx.
+Date: Fri, 18 Sep 2015 07:17:06 +0000
+Message-ID: <9908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9801#issuecomment-141356172
-X-GitHub-Login: listx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9908
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I also have devicemapper as the default storage driver on NixOS.
+Allows one to register plugins not built directly as
+part of thunar by using an environment variable
+instead of a build time fixed value.
+
+This could allow one to wrap `thunar` in a `thunar-with-plugins`
+package where plugins are declared instead of being found (a
+bit in the same fashion as gstreamer plugins).
+
+Note that when no environment variable present, simply
+fallback to previous behavior.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9908
+base-commit: 222f5454a0432b70e8a1f3dfea0e69b70cf67590
