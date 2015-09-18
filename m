@@ -1,43 +1,49 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] perl-DateTime-Format-MySQL: init at 0.05
-Date: Fri, 18 Sep 2015 17:15:13 +0000
-Message-ID: <9922.patch.00163a09d37c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] perl-File-LibMagic: init at 1.13
+Date: Fri, 18 Sep 2015 17:15:14 +0000
+Message-ID: <9922.patch.372429b44641@nixpkgs.nixlore.dev>
 In-Reply-To: <9922@nixpkgs.nixlore.dev>
 References: <9922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9922/commits/00163a09d37c6c9e07837ebb8aa75ebb3e347244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9922/commits/372429b44641fcf2000588b71bf5ac256b55f6ae
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/top-level/perl-packages.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 2e126b42e968..0ec7b6016336 100644
+index 0ec7b6016336..376fb741ef44 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2754,6 +2754,20 @@ let self = _self // overrides; _self = with self; {
-     };
+@@ -4440,6 +4440,26 @@ let self = _self // overrides; _self = with self; {
+     propagatedBuildInputs = [ CryptRijndael ];
    };
  
-+  DateTimeFormatMySQL = buildPerlPackage rec {
-+    name = "DateTime-Format-MySQL-0.05";
++  FileLibMagic = buildPerlPackage rec {
++    name = "File-LibMagic-1.13";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/X/XM/XMIKEW/${name}.tar.gz";
-+      sha256 = "26d0348a930aa34d3b33ec1b2a9d9629f2ee78234e224ca74d594703922ca2e9";
++      url = "mirror://cpan/authors/id/D/DR/DROLSKY/${name}.tar.gz";
++      sha256 = "61f92c3137a3b86d63e61313b51aa2673991110d655eee792ea11c68bf2c0092";
 +    };
-+    propagatedBuildInputs = [ DateTime DateTimeFormatBuilder ];
++    buildInputs = [ TestFatal pkgs.file ];
++    makeMakerFlags = "--lib=${pkgs.file}/lib";
++    preCheck = ''
++      substituteInPlace t/oo-api.t \
++        --replace "/usr/share/file/magic.mgc" "${pkgs.file}/share/misc/magic.mgc"
++    '';
 +    meta = {
-+      description = "Parse and format MySQL dates and times";
++      homepage = http://metacpan.org/release/File::LibMagic;
++      description = "Determine MIME types of data or files using libmagic";
 +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 +      maintainers = [ maintainers.rycee ];
 +    };
 +  };
 +
-   DateTimeFormatPg = buildPerlPackage {
-     name = "DateTime-Format-Pg-0.16008";
+   FileListing = buildPerlPackage rec {
+     name = "File-Listing-6.04";
      src = fetchurl {
