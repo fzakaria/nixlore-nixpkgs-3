@@ -1,263 +1,30 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Add service: mpdscribble
-Date: Sat, 19 Sep 2015 12:40:27 +0000
-Message-ID: <9940.patch.4206ae16e7c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Add mpdscribble in module-list
+Date: Sat, 19 Sep 2015 12:40:28 +0000
+Message-ID: <9940.patch.e57fbd610a87@nixpkgs.nixlore.dev>
 In-Reply-To: <9940@nixpkgs.nixlore.dev>
 References: <9940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9940/commits/4206ae16e7c579530396483c042c9f66d304859c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9940/commits/e57fbd610a87aa209ead7e138b0d3f45e1033908
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/audio/mpdscribble.nix | 238 +++++++++++++++++++
- 1 file changed, 238 insertions(+)
- create mode 100644 nixos/modules/services/audio/mpdscribble.nix
+ nixos/modules/module-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/audio/mpdscribble.nix b/nixos/modules/services/audio/mpdscribble.nix
-new file mode 100644
-index 000000000000..8acc42338fdc
---- /dev/null
-+++ b/nixos/modules/services/audio/mpdscribble.nix
-@@ -0,0 +1,238 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+  gid = config.ids.gids.mpdscribble;
-+  cfg = config.services.mpdscribble;
-+
-+  mpdscribbleBaseConf = ''
-+    [mpdscribble]
-+    host = "${cfg.mpdHost}" # optional, defaults to $MPD_HOST or localhost
-+    port = "${cfg.mpdPort}" # optional, defaults to $MPD_PORT or 6600
-+    log = "${cfg.logFile}"
-+    verbose = ${cfg.verbosity}
-+    proxy = "${cfg.proxy}" # optional, e. g. http://your.proxy:8080, defaults to none
-+  '';
-+
-+  mkCfgSection = name: cfgset:
-+    if cfgset.enable then
-+      ''
-+        [${name}]
-+        url = "${cfgset.url}"
-+        username = "${cfgset.username}"
-+        password = "${cfgset.password}"
-+        journal = "${cfgset.journal}"
-+      '' else "";
-+
-+  mpdscribbleLastfmConf = mkCfgSection "last.fm" cfg.lastfm;
-+  mpdscribbleLibrefmConf = mkCfgSection "libre.fm" cfg.librefm;
-+
-+  mpdscribbleConf = pkgs.writeText "mpdscribble.conf"
-+    (concatStrings
-+      mpdscribbleBaseConf
-+      mpdscribbleLastfmConf
-+      mpdscribbleLibrefmConf);
-+in
-+{
-+  options = {
-+    services.mpdscribble = {
-+
-+      enable = mkEnableOption "mpdscribble, a scrobble client for mpd";
-+
-+      user = mkOption {
-+        default = "mpdscribble";
-+        description = "User account under which mpdscribble runs.";
-+      };
-+
-+      group = mkOption {
-+        default = "mpdscribble";
-+        description = "Group account under which mpdscribble runs.";
-+      };
-+
-+      mpdHost = mkOption {
-+        default = "localhost";
-+        example = ''
-+          192.168.1.2
-+        '';
-+        type = types.string;
-+        description = ''
-+          MPD host
-+        '';
-+      };
-+
-+      mpdPort = mkOption {
-+        default = 6600;
-+        type = types.int;
-+        description = ''
-+          MPD Port
-+        '';
-+      };
-+
-+      logFile = mkOption {
-+        default = /dev/null;
-+        example = /home/user/.mpdscribble.log;
-+        type = types.path;
-+        description = ''
-+          Path of logfile
-+        '';
-+      };
-+
-+      verbosity = mkOption {
-+        default = 2;
-+        example = 3;
-+        type = types.int;
-+        description = ''
-+          Verbosity of logging.
-+          "0" means log only critical errors (e.g. "out of memory");
-+          "1"  also logs non-critical  errors (e.g. "server unreachable");
-+          "2" logs informational messages (e.g.  "new song");
-+          "3" prints  a lot  of debugging messages.
-+        '';
-+      };
-+
-+      proxy = mkOption {
-+        default = "";
-+        example = ''http://your.proxy:8080'';
-+        type = types.string;
-+        description = ''
-+          HTTP Proxy URL.
-+        '';
-+      };
-+
-+      lastfm = {
-+
-+        enable = mkOption {
-+          default = false;
-+          description = ''
-+            Enable Lastfm scrobbling.
-+          '';
-+        };
-+
-+        url = mkOption {
-+          default = ''http://post.audioscrobbler.com/'';
-+          example = ''http://post.audioscrobbler.com/'';
-+          type = types.string;
-+          description = ''
-+            The handshake URL of the scrobbler.
-+          '';
-+        };
-+
-+        username = mkOption {
-+          default = "";
-+          example = "";
-+          type = types.string;
-+          description = ''
-+            Last.fm User
-+          '';
-+        };
-+
-+        password = mkOption {
-+          default = "";
-+          example = "";
-+          type = types.str;
-+          description = ''
-+            Last.fm Password
-+
-+            You should really not specify your plain-text password here, but
-+            pass the MD5 hash of it, as mpdscribble suggests.
-+
-+            For further information look here: http://dev.man-online.org/man1/mpdscribble/
-+            or in your local copy of the manpage.
-+          '';
-+        };
-+
-+        journal = mkOption {
-+          default = "";
-+          example = /home/user/.mpdscribble.lastfm.cache;
-+          type = types.path;
-+          description = ''
-+            (Optional) file path for caching scrobbles when no internet connection
-+            is available.
-+          '';
-+        };
-+
-+      };
-+
-+      librefm = {
-+
-+        enable = mkOption {
-+          default = false;
-+          description = ''
-+            Enable Librefm scrobbling.
-+          '';
-+        };
-+
-+        url = mkOption {
-+          default = ''http://turtle.libre.fm/'';
-+          example = ''http://turtle.libre.fm/'';
-+          type = types.string;
-+          description = ''
-+            The handshake URL of the scrobbler.
-+          '';
-+        };
-+
-+        username = mkOption {
-+          default = "";
-+          example = "";
-+          type = types.string;
-+          description = ''
-+            Librefm user.
-+          '';
-+        };
-+
-+        password = mkOption {
-+          default = "";
-+          example = "";
-+          type = types.string;
-+          description = ''
-+            Librefm Password
-+
-+            You should really not specify your plain-text password here, but
-+            pass the MD5 hash of it, as mpdscribble suggests.
-+
-+            For further information look here: http://dev.man-online.org/man1/mpdscribble/
-+            or in your local copy of the manpage.
-+          '';
-+        };
-+
-+        journal = mkOption {
-+          default = "";
-+          example = /home/user/.mpdscribble.librefm.cache;
-+          type = types.path;
-+          description = ''
-+            (Optional) file path for caching scrobbles when no internet connection
-+            is available.
-+          '';
-+        };
-+
-+      };
-+
-+    };
-+
-+  };
-+
-+  config = mkIf cfg.enable {
-+    systemd.services.mpdscribble = {
-+      after         = [ "mpd.service" ];
-+      description   = "MPD scrobble client for lastfm/librefm";
-+      wants         = [ "mpd.service" ];
-+      preStart      = ''
-+        mkdir -p ${dirOf cfg.lastfm.journal}
-+        mkdir -p ${dirOf cfg.librefm.journal}
-+        mkdir -p ${dirOf cfg.logFile}
-+      '';
-+
-+      serviceConfig = {
-+        User = cfg.user;
-+        Group = cfg.group;
-+        ExecStart = "${pkgs.mpdscribble}/bin/mpdscribble --no-daemon --host localhost --conf ${mpdscribbleConf}";
-+        PermissionsStartOnly = true;
-+      };
-+
-+    };
-+
-+    environment.systemPackages = [ mpdscribble ];
-+  };
-+
-+}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 76547a614543..82bf35a2e61b 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -99,6 +99,7 @@
+   ./services/audio/icecast.nix
+   ./services/audio/liquidsoap.nix
+   ./services/audio/mpd.nix
++  ./services/audio/mpdscribble.nix
+   ./services/audio/mopidy.nix
+   ./services/backup/almir.nix
+   ./services/backup/bacula.nix
