@@ -1,15 +1,16 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] Add gotty
-Date: Sat, 19 Sep 2015 06:38:55 +0000
-Message-ID: <9923.c141631059@nixpkgs.nixlore.dev>
-In-Reply-To: <9923@nixpkgs.nixlore.dev>
-References: <9923@nixpkgs.nixlore.dev>
+Subject: beast source is not available
+Date: Sat, 19 Sep 2015 08:08:21 +0000
+Message-ID: <9936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9923#issuecomment-141631059
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9936
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's wierd, someone with more intimate knowledge about the go builder will have to look at that. Perhaps @lethalman ?
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/audio/beast/default.nix does not build because the source is not available where the pkg is looking.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9936
