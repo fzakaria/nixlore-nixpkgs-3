@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zimwriterfs: init at 20150710.
-Date: Sat, 19 Sep 2015 10:24:14 +0000
-Message-ID: <9906.c141643419@nixpkgs.nixlore.dev>
-In-Reply-To: <9906@nixpkgs.nixlore.dev>
-References: <9906@nixpkgs.nixlore.dev>
+Subject: Re: nix-env: Install-name/uninstall-name mismatch
+Date: Sat, 19 Sep 2015 11:02:27 +0000
+Message-ID: <9937.c141648462@nixpkgs.nixlore.dev>
+In-Reply-To: <9937@nixpkgs.nixlore.dev>
+References: <9937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9906#issuecomment-141643419
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9937#issuecomment-141648462
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please make it shorter. Also read https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes.
+The -e names should correspond to the names used by -i without -A. It's also what's shown in the list of installed packages (`nix-env -q`).
+
+Still, the two "naming systems" are a thing to improve, IMO, in the long term. EDIT: this belongs to the nix repo, but I suppose I'll leave it here now.
