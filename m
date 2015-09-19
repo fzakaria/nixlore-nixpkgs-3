@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Remove Qt 5.3
-Date: Sat, 19 Sep 2015 15:38:54 +0000
-Message-ID: <9943.c141680604@nixpkgs.nixlore.dev>
-In-Reply-To: <9943@nixpkgs.nixlore.dev>
-References: <9943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodejs: 0.12.7 -> 4.1.0
+Date: Sat, 19 Sep 2015 15:43:26 +0000
+Message-ID: <9941.c141682032@nixpkgs.nixlore.dev>
+In-Reply-To: <9941@nixpkgs.nixlore.dev>
+References: <9941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9943#issuecomment-141680604
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9941#issuecomment-141682032
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, we have QWT in Nixpkgs and it builds fine with Qt 5.4.
-
-Strike that, our QWT is built with Qt 4 for some bizarre reason.
+Perhaps it would be wise to put this on a separate attribute for now?
