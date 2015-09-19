@@ -1,15 +1,17 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add synaptics options for palm detection and scroll speed
-Date: Sat, 19 Sep 2015 00:25:20 +0000
-Message-ID: <9913.c141600318@nixpkgs.nixlore.dev>
-In-Reply-To: <9913@nixpkgs.nixlore.dev>
-References: <9913@nixpkgs.nixlore.dev>
+Subject: Re: pitivi outdated
+Date: Sat, 19 Sep 2015 00:40:13 +0000
+Message-ID: <9894.c141601824@nixpkgs.nixlore.dev>
+In-Reply-To: <9894@nixpkgs.nixlore.dev>
+References: <9894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9913#issuecomment-141600318
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9894#issuecomment-141601824
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By not testing you mean you don't use this in your own configuration? Otherwise it looks good to me.
+I have do the update, it work fine for me.
+but the crash problem @Profpatsch reported is another issue,
+feel free to reopen this issue.
