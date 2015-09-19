@@ -1,18 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs: 0.12.7 -> 4.1.0
-Date: Sat, 19 Sep 2015 21:24:23 +0000
-Message-ID: <9941.c141708554@nixpkgs.nixlore.dev>
-In-Reply-To: <9941@nixpkgs.nixlore.dev>
-References: <9941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission-remote-gtk: 1.1.1 -> 1.2
+Date: Sat, 19 Sep 2015 21:43:37 +0000
+Message-ID: <9947.merged.1442699017@nixpkgs.nixlore.dev>
+In-Reply-To: <9947@nixpkgs.nixlore.dev>
+References: <9947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9941#issuecomment-141708554
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9947
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I follow the reasoning etc, and the PR looks good so :+1:.
-
-I would just like this change to be documented in the release notes so people will know to recompile their modules.
-(incidentally, npm2nix solves this problem by making nodejs part of the dependency of the modules)
+Merged into master as c25677d95ab1e5fcf82112e85a6e7173b2322182.
