@@ -1,32 +1,38 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gitit: Remove staticDir and templatesDir
-Date: Sun, 20 Sep 2015 16:39:52 +0000
-Message-ID: <9962.patch.de4b2bc7074c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Re-introduce hard coded staticDir/templatesDir as defaults for config options
+Date: Sun, 20 Sep 2015 16:39:53 +0000
+Message-ID: <9962.patch.29ba5c8ec3d4@nixpkgs.nixlore.dev>
 In-Reply-To: <9962@nixpkgs.nixlore.dev>
 References: <9962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9962/commits/de4b2bc7074c06843d76d7724955259f1dabc56a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9962/commits/29ba5c8ec3d43e81c0f933368edccbbc2430d8c3
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as these cannot be overridden if specified here.
 ---
- nixos/modules/services/misc/gitit.nix | 2 --
- 1 file changed, 2 deletions(-)
+ nixos/modules/services/misc/gitit.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/nixos/modules/services/misc/gitit.nix b/nixos/modules/services/misc/gitit.nix
-index 8e9e761b6092..79fc85f854ee 100644
+index 79fc85f854ee..748423355cb8 100644
 --- a/nixos/modules/services/misc/gitit.nix
 +++ b/nixos/modules/services/misc/gitit.nix
-@@ -643,8 +643,6 @@ in
+@@ -137,6 +137,7 @@ let
  
-     services.gitit = {
-       haskellPackages = mkDefault pkgs.haskellPackages;
--      staticDir = gititShared + "/data/static";
--      templatesDir = gititShared + "/data/templates";
-       plugins = [ ];
-     };
+       staticDir = mkOption {
+         type = types.path;
++        default = gititShared + "/data/static";
+         description = ''
+           Specifies the path of the static directory (containing javascript,
+           css, and images).  If it does not exist, gitit will create it and
+@@ -207,6 +208,7 @@ let
  
+       templatesDir = mkOption {
+         type = types.path;
++        default = gititShared + "/data/templates";
+         description = ''
+           Specifies the path of the directory containing page templates.  If it
+           does not exist, gitit will create it with default templates.  Users
