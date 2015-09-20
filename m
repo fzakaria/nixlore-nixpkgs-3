@@ -1,17 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Broadcom drivers don't compile with linuxPackages_4_2
-Date: Sun, 20 Sep 2015 22:12:08 +0000
-Message-ID: <9948.c141840766@nixpkgs.nixlore.dev>
-In-Reply-To: <9948@nixpkgs.nixlore.dev>
-References: <9948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl-File-LibMagic: 1.13 -> 1.15
+Date: Sun, 20 Sep 2015 22:13:15 +0000
+Message-ID: <9970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9948#issuecomment-141840766
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9970
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aaronlevin You're very welcome - glad I could help! And thank you for being so responsive. I just opened a PR to turn on those config settings by default, so you shouldn't need to customize your kernel for too much longer. I'll also update the wiki.
-
-I'm not sure what it would entail, but I might also see if we can have our `nixos-generate-config` detect that the `brcmfmac` driver should be used, instead of `wl` - and also add the `enableAllFirmware` line.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9970
+base-commit: 4cbed031e366f122a5405569b3a747059574c798
