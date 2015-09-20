@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitit: Remove staticDir and templatesDir
-Date: Sun, 20 Sep 2015 17:17:42 +0000
-Message-ID: <9962.c141811871@nixpkgs.nixlore.dev>
-In-Reply-To: <9962@nixpkgs.nixlore.dev>
-References: <9962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handbrake: 0.9.9 -> 0.10.2
+Date: Sun, 20 Sep 2015 17:24:58 +0000
+Message-ID: <9964.c141812215@nixpkgs.nixlore.dev>
+In-Reply-To: <9964@nixpkgs.nixlore.dev>
+References: <9964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9962#issuecomment-141811871
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9964#issuecomment-141812215
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edwtjo Sorry I do not understand your comment. Shall I set these options to `null` by default?
-
-What's funny: As far as I can see, the path for the static and template dir is hard coded to the store itself in the service definition. And there is no way to override a service, is there? So this package is rather useless as-is.
+Eh, shouldn't the checksum be updated at least?
