@@ -1,17 +1,15 @@
-From: "aaronlevin" <aaronlevin@users.noreply.github.com>
+From: "Pamelloes" <Pamelloes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Broadcom drivers don't compile with linuxPackages_4_2
-Date: Sun, 20 Sep 2015 19:00:05 +0000
-Message-ID: <9948.c141821224@nixpkgs.nixlore.dev>
-In-Reply-To: <9948@nixpkgs.nixlore.dev>
-References: <9948@nixpkgs.nixlore.dev>
+Subject: Re: Python 3.4 is broken in Darwin Pure-Stdenv
+Date: Sun, 20 Sep 2015 19:08:06 +0000
+Message-ID: <9952.c141821641@nixpkgs.nixlore.dev>
+In-Reply-To: <9952@nixpkgs.nixlore.dev>
+References: <9952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9948#issuecomment-141821224
-X-GitHub-Login: aaronlevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9952#issuecomment-141821641
+X-GitHub-Login: Pamelloes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cstrahan still no luck. I've posted my conifguration here: https://gist.github.com/aaronlevin/6d0526fc075c2a2d2c71 let me know if you see anything weird in there. I've messed around a lot in there so likely there's weird stuff happening.
-
-I appreciate the help!
+I talked with @datakurre on IRC and they made [this](https://github.com/datakurre/nixpkgs/commit/c07bc3f633bc5ec1b811e09d9532d5d9ea66253c) commit which allows python3.4 to build in pure darwin. I'm unclear as to whether or not the fix will break builds on other systems. If the patch holds up, it should probably be merged into mater. :)
