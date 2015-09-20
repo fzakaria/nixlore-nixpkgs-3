@@ -1,39 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "aaronlevin" <aaronlevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixpkgs-lint: don't find license with new syntax
-Date: Sun, 20 Sep 2015 19:34:37 +0000
-Message-ID: <9966@nixpkgs.nixlore.dev>
+Subject: Re: Broadcom drivers don't compile with linuxPackages_4_2
+Date: Sun, 20 Sep 2015 19:40:30 +0000
+Message-ID: <9948.c141825276@nixpkgs.nixlore.dev>
+In-Reply-To: <9948@nixpkgs.nixlore.dev>
+References: <9948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9966
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9948#issuecomment-141825276
+X-GitHub-Login: aaronlevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for example this has a correct license:
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/system/ioping/default.nix#L17
-
-but nixpkgs-lint don't recognize it:
+@cstrahan: I disabled the `broadcom-sta` package in `hardware-configuration.nix` and it still didn't work. Looking at `journalctl` logs I see this:
 
 ```
-$ nixpkgs-lint -f /home/davidak/nixpkgs/ -p ioping
-=== Package meta information ===
-
-ioping: Lacks a license
-
-=== Package name collisions ===
-
-=== Bottom line ===
-Number of packages: 1
-Number of bad names: 0
-Number of missing maintainers: 0
-Number of missing platforms: 0
-Number of missing licenses: 1
-Number of missing descriptions: 0
-Number of bad descriptions: 0
-Number of name collisions: 0
+Sep 20 21:37:40 aaronlevin-nixos systemd-modules-load[463]: Failed to find module 'wl'
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/9966
