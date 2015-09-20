@@ -1,17 +1,17 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Wmii and libixp updated to use hg
-Date: Sat, 19 Sep 2015 14:19:43 +0000
-Message-ID: <9609.c141672672@nixpkgs.nixlore.dev>
-In-Reply-To: <9609@nixpkgs.nixlore.dev>
-References: <9609@nixpkgs.nixlore.dev>
+Subject: Re: VNC service with KDE
+Date: Sun, 20 Sep 2015 02:55:54 +0000
+Message-ID: <9585.c141733538@nixpkgs.nixlore.dev>
+In-Reply-To: <9585@nixpkgs.nixlore.dev>
+References: <9585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9609#issuecomment-141672672
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9585#issuecomment-141733538
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still would be nice to track the problem down. The only change I can think of is that it uses `~/.wmii-hg` not `~/.wmii-3.5`. I really should have documented that in the release notes, I will open a PR later, sorry.
-
-Also, check which `wmii` `slim` is launching, it may be a different one to what you are launching manually.
+NixOS could do with a tigervnc service. It is on my todo list. Porting it from Fedora _should_ be trivial.
+tigervnc installs the required vnc module for the xserver already. It should be as simple as install tiger vnc, open the correct ports on the firewall, vncpasswd, start the systemd unit and vnc into the machine.
+I will probably be referring to https://wiki.archlinux.org/index.php/TigerVNC when I find time to have a bash at this as it is very helpful.
