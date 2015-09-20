@@ -1,15 +1,20 @@
-From: "aaronlevin" <aaronlevin@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Broadcom drivers don't compile with linuxPackages_4_2
-Date: Sun, 20 Sep 2015 20:54:55 +0000
-Message-ID: <9948.c141833507@nixpkgs.nixlore.dev>
-In-Reply-To: <9948@nixpkgs.nixlore.dev>
-References: <9948@nixpkgs.nixlore.dev>
+Subject: syncthing: version string broken
+Date: Sun, 20 Sep 2015 21:13:34 +0000
+Message-ID: <9968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9948#issuecomment-141833507
-X-GitHub-Login: aaronlevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9968
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-building the kernel now.
+`"version": "unknown-dev"`
+
+version 0.11.11 was ok. i installed 0.11.24 from unstable channel and it has this problem.
+
+cc @ctheune
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9968
