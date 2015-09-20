@@ -1,37 +1,23 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "aaronlevin" <aaronlevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Broadcom drivers don't compile with linuxPackages_4_2
-Date: Sun, 20 Sep 2015 19:28:28 +0000
-Message-ID: <9948.c141823275@nixpkgs.nixlore.dev>
+Date: Sun, 20 Sep 2015 19:32:58 +0000
+Message-ID: <9948.c141823564@nixpkgs.nixlore.dev>
 In-Reply-To: <9948@nixpkgs.nixlore.dev>
 References: <9948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9948#issuecomment-141823275
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9948#issuecomment-141823564
+X-GitHub-Login: aaronlevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting. So, I also have a line like so:
+here is what I get:
 
 ```
-[    0.481423] wl: module license 'MIXED/Proprietary' taints kernel.
+04:00.0 Network controller [0280]: Broadcom Corporation BCM43602 802.11ac Wireless LAN SoC [14e4:43ba] (rev 01)
 ```
 
-However, I don't see those other two messages. A little googling led me here: https://github.com/coldnew/macbookpro-2015-config
+it says supported in `3.17+`. But if I disable the broadcom drivers (by removing the line from `hardware-configuration.nix`) it still doesn't work. Is there anything else I should do?
 
-That suggests that there's a driver shipped as part of the kernel which might be usable, depending on your model. Could you run this, please?
-
-```
-lspci -nn | grep "Network controller"
-```
-
-That should give you the PCI device ID for your network interface. For example, that gives me:
-
-```
-03:00.0 Network controller [0280]: Broadcom Corporation BCM4360 802.11ac Wireless Network Adapter [14e4:43a0] (rev 03)
-```
-
-Where `14e4:43a0` is the ID.
-
-Let me know what your ID is. If it's listed the following page, we can see if we can skip third-party drivers entirely: https://wireless.wiki.kernel.org/en/users/drivers/brcm80211
+I'm am going to try again just for good measure, though.
