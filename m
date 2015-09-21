@@ -1,39 +1,15 @@
-From: "William A. Kennington III" <william@wkennington.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btrfsProgs: 4.1.2 -> 4.2
-Date: Mon, 21 Sep 2015 06:04:33 +0000
-Message-ID: <9975.patch.d148bd56a4da@nixpkgs.nixlore.dev>
-In-Reply-To: <9975@nixpkgs.nixlore.dev>
-References: <9975@nixpkgs.nixlore.dev>
+Subject: Re: libgcrypt "make check" fails on OS X 10.11
+Date: Mon, 21 Sep 2015 06:27:36 +0000
+Message-ID: <9818.c141888134@nixpkgs.nixlore.dev>
+In-Reply-To: <9818@nixpkgs.nixlore.dev>
+References: <9818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9975/commits/d148bd56a4dab99d14360469b8f82f3c34959ea8
-X-GitHub-Login: ktosiek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9818#issuecomment-141888134
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/btrfsprogs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/filesystems/btrfsprogs/default.nix b/pkgs/tools/filesystems/btrfsprogs/default.nix
-index a9f507ec7f18..b217b43524b3 100644
---- a/pkgs/tools/filesystems/btrfsprogs/default.nix
-+++ b/pkgs/tools/filesystems/btrfsprogs/default.nix
-@@ -2,14 +2,14 @@
- , asciidoc, xmlto, docbook_xml_dtd_45, docbook_xsl, libxslt
- }:
- 
--let version = "4.1.2"; in
-+let version = "4.2"; in
- 
- stdenv.mkDerivation rec {
-   name = "btrfs-progs-${version}";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v${version}.tar.xz";
--    sha256 = "04ig3gbfq0zccyqrcrl21g1kp1snqxaflb0i09izp2l6l3361nv2";
-+    sha256 = "1glglnglwz1rz6zy54xwdm601n5csbd1g73lx0rz8ay5jhz3q8r5";
-   };
- 
-   buildInputs = [
+Note: this issue is fixed/worked around by 34c092b11479b7dac2cfda6c806772d8951ca077.
