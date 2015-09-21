@@ -1,15 +1,15 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot connect with updated wpa_supplicant
-Date: Sun, 20 Sep 2015 17:51:21 +0000
-Message-ID: <8332.c141814942@nixpkgs.nixlore.dev>
-In-Reply-To: <8332@nixpkgs.nixlore.dev>
-References: <8332@nixpkgs.nixlore.dev>
+Subject: Re: Too slow downloads from cache
+Date: Mon, 21 Sep 2015 19:39:38 +0000
+Message-ID: <8502.c142087719@nixpkgs.nixlore.dev>
+In-Reply-To: <8502@nixpkgs.nixlore.dev>
+References: <8502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8332#issuecomment-141814942
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8502#issuecomment-142087719
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'll look into it again, but something is still broken at my uni's eduroam or nixos. i'm checking out git-head tonight and rebuild again. tomorrow i'll gather some logs, maybe i'll find something useful.
+I also have surpisingly low download speed from `cache.nixos.org`. Tight now it’s around 300 Kb/s, but sometimes gets as low as 20 Kb/s. And this happens both at my home and at the office. I guess, I first notices this last Friday, but I’m not sure, things might be this way for longer time.
