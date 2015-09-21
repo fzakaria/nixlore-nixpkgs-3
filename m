@@ -1,17 +1,18 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] Add gotty
-Date: Mon, 21 Sep 2015 09:00:22 +0000
-Message-ID: <9923.c141916483@nixpkgs.nixlore.dev>
-In-Reply-To: <9923@nixpkgs.nixlore.dev>
-References: <9923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] inconsolata-lgc: init at 30bbc1b
+Date: Mon, 21 Sep 2015 09:30:32 +0000
+Message-ID: <9977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9923#issuecomment-141916483
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9977
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seemed that my initial suggestion to use `cp` wasn't very good, I just assumed that the go subdirectory was in a temporary build dir when in fact it was already in the store. This has something to do with the go builder which probably populates some sort of environment for building, I still haven't read up. In any case, none of that really matters since gotty was already in a safe store path, i.e. just linking it in bin presents the executable to the profile.
+Add Inconsolata-LGC, fork of Inconsolata font with improved Cyrillic
+and Greek support.
 
-And thanks!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/9977
+base-commit: 7c149b86c3c2e84a07c7eb575e23c64878507fc8
