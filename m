@@ -1,15 +1,15 @@
-From: "kalhauge" <kalhauge@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CLASSPATH not set
-Date: Mon, 21 Sep 2015 18:04:01 +0000
-Message-ID: <9847.c142062769@nixpkgs.nixlore.dev>
-In-Reply-To: <9847@nixpkgs.nixlore.dev>
-References: <9847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-scripts: Add prefetcher for github
+Date: Mon, 21 Sep 2015 18:22:16 +0000
+Message-ID: <9978.c142066897@nixpkgs.nixlore.dev>
+In-Reply-To: <9978@nixpkgs.nixlore.dev>
+References: <9978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9847#issuecomment-142062769
-X-GitHub-Login: kalhauge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9978#issuecomment-142066897
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this changed already active at `nixpkgs-unstable`? If so it does not work.
+Please do not merge. I want to provide some patches to this.
