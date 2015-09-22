@@ -1,15 +1,15 @@
-From: "martinklepsch" <martinklepsch@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Workaround for getcwd configure test on 10.11.
-Date: Tue, 22 Sep 2015 21:10:00 +0000
-Message-ID: <9810.c142423781@nixpkgs.nixlore.dev>
-In-Reply-To: <9810@nixpkgs.nixlore.dev>
-References: <9810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] 4 new audio derivations
+Date: Tue, 22 Sep 2015 22:01:26 +0000
+Message-ID: <10006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9810#issuecomment-142423781
-X-GitHub-Login: martinklepsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10006
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10006
+base-commit: 3ef2f54fa39cc6e4d44315bea92136448b137647
