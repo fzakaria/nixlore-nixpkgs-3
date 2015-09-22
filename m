@@ -1,21 +1,25 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add gradle 2.5.
-Date: Tue, 22 Sep 2015 01:41:20 +0000
-Message-ID: <9980.c142156614@nixpkgs.nixlore.dev>
-In-Reply-To: <9980@nixpkgs.nixlore.dev>
-References: <9980@nixpkgs.nixlore.dev>
+Subject: ati-drivers - nix store collision /lib/xorg/modules/extensions/libglx.so
+Date: Tue, 22 Sep 2015 01:44:05 +0000
+Message-ID: <9993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9980#issuecomment-142156614
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9993
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would change the commit message to the format:
+I use the proprietary ati catalyst drivers and there is a store collision between :
 
 ```
-gradle25: init at 2.5
-
-For some projects (especially using android ndk), we still need to keep 2.5. 
+ati-drivers-15.7-4.1.7/lib/xorg/modules/extensions/libglx.so' and xorg-server-1.17.2/lib/xorg/modules/extensions/libglx.so
 ```
+
+Is there any way to fix this without just deleting xorg-server-1.17.2/lib/xorg/modules/extensions/libglx.so if ati-drivers are installed?
+Would linking do it?
+I am asking because I have a weird bug where the xserver will not start after a rebuild boot and I have to reboot the machine again and then it does.
+Tnx
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/9993
