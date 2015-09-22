@@ -1,15 +1,18 @@
-From: "utdemir" <utdemir@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs: 0.12.7 -> 4.1.0
-Date: Tue, 22 Sep 2015 18:00:34 +0000
-Message-ID: <9941.c142365967@nixpkgs.nixlore.dev>
-In-Reply-To: <9941@nixpkgs.nixlore.dev>
-References: <9941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Pithos
+Date: Tue, 22 Sep 2015 18:10:22 +0000
+Message-ID: <10004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9941#issuecomment-142365967
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10004
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer, Oh, I should have been more careful, fixed, thanks.
+- move from own file to python-packages.nix
+- upgrade from 1.0.1 to 1.1.1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10004
+base-commit: 48200a96e0063fa25132d1e5907ab1271f3205ad
