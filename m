@@ -1,83 +1,36 @@
-From: "Joel Moberg" <joel.moberg@gmail.com>
+From: "martinklepsch" <martinklepsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] airwave: init at 1.2.1
-Date: Tue, 22 Sep 2015 22:01:30 +0000
-Message-ID: <10006.patch.32d79dae92e6@nixpkgs.nixlore.dev>
-In-Reply-To: <10006@nixpkgs.nixlore.dev>
-References: <10006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Add saws python package
+Date: Tue, 22 Sep 2015 22:01:52 +0000
+Message-ID: <10007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10006/commits/32d79dae92e63219ee9581e42a773f402373528c
-X-GitHub-Login: joelmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10007
+X-GitHub-Login: martinklepsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/airwave/default.nix | 44 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/applications/audio/airwave/default.nix
+Hello. This is my first real PR to nixpkgs.
 
-diff --git a/pkgs/applications/audio/airwave/default.nix b/pkgs/applications/audio/airwave/default.nix
-new file mode 100644
-index 000000000000..2db62069c0c3
---- /dev/null
-+++ b/pkgs/applications/audio/airwave/default.nix
-@@ -0,0 +1,44 @@
-+{ stdenv, fetchurl, pkgs, callPackage, vstsdk, gnused }:
-+
-+let
-+  wine32 = 
-+      (callPackage ../../../misc/emulators/wine {
-+          wineRelease = "unstable";
-+          wineBuild = "wine32";
-+      });
-+  wine64 = 
-+      (callPackage ../../../misc/emulators/wine {
-+          wineRelease = "unstable";
-+          wineBuild = "wine64";
-+      });
-+in
-+stdenv.mkDerivation rec {
-+  name = "airwave-${version}";
-+  version = "1.2.1";
-+  src = fetchurl {
-+    url = "https://github.com/phantom-code/airwave/archive/${version}.tar.gz";
-+    sha256 = "1smwaggqk3aim9mknf7ahm4zpsrgqn8j18ivwyflnhvhpdrahqh6";
-+  };
-+  cmakeFlags = [ "-DVSTSDK_PATH=${vstsdk}" ];
-+  # Fixes linking error for airwave-host-64:
-+  preBuild = ''
-+    ${gnused}/bin/sed -i src/host/CMakeFiles/airwave-host-64.dir/link.txt \
-+      -e "s#wineg++#${wine64}/bin/wineg++#"
-+  '';
-+  buildInputs = with pkgs; [ 
-+      cmake 
-+      file
-+      gcc_multi
-+      glibc_multi
-+      qt5Full
-+      wine32
-+      wine64
-+      x11
-+  ];
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/phantom-code/airwave;
-+    description = "WINE-based VST bridge";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.joelmo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f53410f81a49..abda733bc7f3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -531,6 +531,8 @@ let
-   aircrackng = callPackage ../tools/networking/aircrack-ng { };
- 
-   airfield = callPackage ../tools/networking/airfield { };
-+  
-+  airwave = callPackage ../applications/audio/airwave {};
- 
-   analog = callPackage ../tools/admin/analog {};
- 
+It's not 100% done yet I'm afraid but now is probably a good time to get feedback/advice.
+
+The last hurdle I'm facing is that when trying to install `python3.4-saws-0.1.1` it fails because it cant find `awscli`. For some reason this works fine with `python2.7-saws-0.1.1`. I'm lost on the quest figuring out why that is.
+
+```
+Searching for awscli>=1.7.46
+
+Note: Bypassing https://pypi.python.org/simple/awscli/ (disallowed host; see http://bit.ly/1dg9ijs for details).
+
+Couldn't find index page for 'awscli' (maybe misspelled?)
+Scanning index of all packages (this may take a while)
+
+Note: Bypassing https://pypi.python.org/simple/ (disallowed host; see http://bit.ly/1dg9ijs for details).
+
+No local packages or download links found for awscli>=1.7.46
+```
+
+We should probably wait merging this until https://github.com/donnemartin/saws/issues/22 is done.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10007
+base-commit: 3ef2f54fa39cc6e4d44315bea92136448b137647
