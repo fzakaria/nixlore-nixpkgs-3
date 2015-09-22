@@ -1,18 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Switch to systemd-networkd
-Date: Tue, 22 Sep 2015 14:18:17 +0000
-Message-ID: <10001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos networking: add vswitch option
+Date: Tue, 22 Sep 2015 14:25:08 +0000
+Message-ID: <10000.c142304596@nixpkgs.nixlore.dev>
+In-Reply-To: <10000@nixpkgs.nixlore.dev>
+References: <10000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10001
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10000#issuecomment-142304596
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently we have two implementations of the basic network options (like `networking.interfaces`), namely the old scripted implementation, and systemd-networkd. We should make the latter the default and (eventually) drop the former.
-
-This would also remove dhcpcd and possibly replace openresolv by systemd-resolved.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/10001
+It seems as `networkd` doesn't have native support for `Open vSwitch`, yet? So we would have to add it as, e.g., unit with network target anyway, or? Or we would have to wait, which I might not have enough patience for ;) Well, at least that's my understanding of `networkd` so far.
