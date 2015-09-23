@@ -1,15 +1,24 @@
-From: "codyopel" <codyopel@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-drivers: refactor & nvidia_x11 -> nvidia-drivers
-Date: Wed, 23 Sep 2015 18:40:00 +0000
-Message-ID: <10015.c142692393@nixpkgs.nixlore.dev>
-In-Reply-To: <10015@nixpkgs.nixlore.dev>
-References: <10015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Update rust and dependants
+Date: Wed, 23 Sep 2015 19:36:52 +0000
+Message-ID: <10024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10015#issuecomment-142692393
-X-GitHub-Login: codyopel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10024
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I updated it with 304.xx, I haven't fully tested it though so the kernel module will need patching with newer kernels.
+This updates:
+- rust
+- rustUnstable
+- rustRegistry
+- cargo
+- rustfmt
+
+PR is tested
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10024
+base-commit: 0d0be1387869f8ddc84a9548fc327015b7745ec4
