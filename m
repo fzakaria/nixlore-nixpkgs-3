@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Pithos
-Date: Wed, 23 Sep 2015 21:43:46 +0000
-Message-ID: <10004.c142739107@nixpkgs.nixlore.dev>
-In-Reply-To: <10004@nixpkgs.nixlore.dev>
-References: <10004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dfhack: init at 0.40.24-r3
+Date: Wed, 23 Sep 2015 21:53:48 +0000
+Message-ID: <9972.c142741253@nixpkgs.nixlore.dev>
+In-Reply-To: <9972@nixpkgs.nixlore.dev>
+References: <9972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10004#issuecomment-142739107
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9972#issuecomment-142741253
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lowfatcomputing, the only icon is the system tray one. It shows up fine in my tray.. does it not work for you?
+Merged as 7c149b86c3c2e84a07c7eb575e23c64878507fc8
