@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-drivers: refactor & nvidia_x11 -> nvidia-drivers
-Date: Wed, 23 Sep 2015 08:22:49 +0000
-Message-ID: <10015.c142527369@nixpkgs.nixlore.dev>
-In-Reply-To: <10015@nixpkgs.nixlore.dev>
-References: <10015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos networking: add vswitch option
+Date: Wed, 23 Sep 2015 08:34:28 +0000
+Message-ID: <10000.c142529381@nixpkgs.nixlore.dev>
+In-Reply-To: <10000@nixpkgs.nixlore.dev>
+References: <10000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10015#issuecomment-142527369
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10000#issuecomment-142529381
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Niptick we can fix during cherry-picking: there should be an empty line after the first one in the commit message.
+@offlinehacker Thanks for your review! I don't know if Open vSwitch allows to enslave bridge interfaces. Do you think I should filter bridge interfaces out?
