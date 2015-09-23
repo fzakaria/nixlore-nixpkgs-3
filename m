@@ -1,15 +1,17 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-iscsi: 2.0-871 -> 2.0-873
-Date: Wed, 23 Sep 2015 15:41:14 +0000
-Message-ID: <10016.c142643040@nixpkgs.nixlore.dev>
-In-Reply-To: <10016@nixpkgs.nixlore.dev>
-References: <10016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] firefox: Update to 41.0 (cherry-pick to 15.09; untested)
+Date: Wed, 23 Sep 2015 16:14:58 +0000
+Message-ID: <10021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10016#issuecomment-142643040
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10021
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done
+I'll merge this myself once I've verified it works, or feel free to try it and merge it yourself.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10021
+base-commit: dc18f39bfb2f9d1ba62c7e8ad98544bb15cb26b2
