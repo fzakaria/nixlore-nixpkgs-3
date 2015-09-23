@@ -1,16 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-scripts: Add prefetcher for github
-Date: Tue, 22 Sep 2015 23:40:45 +0000
-Message-ID: <9978.c142453905@nixpkgs.nixlore.dev>
-In-Reply-To: <9978@nixpkgs.nixlore.dev>
-References: <9978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postfix service: fix recipientDelimiter not to be dependent on sslCert
+Date: Wed, 23 Sep 2015 01:09:38 +0000
+Message-ID: <10009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9978#issuecomment-142453905
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10009
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer :+1:
-Will close in a day if no objections.
+There's no reason I know of that these options should be tied together.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10009
+base-commit: df665ded7e9a5980c6ae51a9df8203706c1150c9
