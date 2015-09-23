@@ -1,15 +1,15 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use proper SDK and command-line tools on OS X 10.11
-Date: Wed, 23 Sep 2015 22:33:05 +0000
-Message-ID: <9809.c142749270@nixpkgs.nixlore.dev>
-In-Reply-To: <9809@nixpkgs.nixlore.dev>
-References: <9809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update rust and dependants
+Date: Wed, 23 Sep 2015 23:15:02 +0000
+Message-ID: <10024.c142757391@nixpkgs.nixlore.dev>
+In-Reply-To: <10024@nixpkgs.nixlore.dev>
+References: <10024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9809#issuecomment-142749270
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10024#issuecomment-142757391
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try my fork, the 'elcap' branch. Works fine for me.
+@domenkozar https://hydra.glob.in/build/1025/nixlog/2 this seems to fix cargo, didn't try to update dependencies.
