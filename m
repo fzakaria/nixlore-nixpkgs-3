@@ -1,20 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive: mirroring is bad
-Date: Wed, 23 Sep 2015 20:53:31 +0000
-Message-ID: <10026.c142725097@nixpkgs.nixlore.dev>
-In-Reply-To: <10026@nixpkgs.nixlore.dev>
-References: <10026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update rust and dependants
+Date: Wed, 23 Sep 2015 21:04:42 +0000
+Message-ID: <10024.c142727622@nixpkgs.nixlore.dev>
+In-Reply-To: <10024@nixpkgs.nixlore.dev>
+References: <10024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10026#issuecomment-142725097
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10024#issuecomment-142727622
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just built `dblatex` on 0d0be1387869f8ddc84a9548fc327015b7745ec4, and it downloaded and compiled everything just fine:
-
-```
-$ nix-build --no-out-link -A dblatex
-/nix/store/wxmw9fmg8sxq3wvph3bmbyrik396hwzm-dblatex-0.3.7
-```
+@wkennington apparently did most of this stuff already just now, I cannot guarantee that this will fix the cargo failures, but possibly it could, will have to see.
