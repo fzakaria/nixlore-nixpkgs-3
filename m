@@ -1,15 +1,19 @@
-From: "wavewave" <wavewave@users.noreply.github.com>
+From: "k0001" <k0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc-android
-Date: Wed, 23 Sep 2015 02:56:19 +0000
-Message-ID: <9973.c142476583@nixpkgs.nixlore.dev>
-In-Reply-To: <9973@nixpkgs.nixlore.dev>
-References: <9973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bump ghcjs, ghcjs-boot, ghcjs-shims
+Date: Wed, 23 Sep 2015 03:15:07 +0000
+Message-ID: <10011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9973#issuecomment-142476583
-X-GitHub-Login: wavewave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10011
+X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success in making an android app with haskell!  See [haskell-android-example](https://github.com/wavewave/haskell-android-example). I built this on `adb-fhs-shell.nix` in [nix-build-ghc-android](https://github.com/wavewave/nix-build-ghc-android) (FHS environment built by `buildFHSUserEnv`). Currently, the sample app shows number of available CPUs from haskell on GUI `TextView`.
+This built just fine locally. I changed some of the `fetchgit` calls to `fetchFromGitHub` as the latter downloads the source code faster. 
+
+Notice that GHCJS's `master` branch has finally merged all the changes of its `improved-base` branch, which is a backwards incompatible change in some ways, so some downstream packages that haven't yet been made compatible with the new version of `ghcjs-base` may fail to compile now. I will send some more pull-requests tomorrow making some of those upgrades, in particular for whatever is needed to properly build `reflex-dom` and all its dependencies.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10011
+base-commit: df665ded7e9a5980c6ae51a9df8203706c1150c9
