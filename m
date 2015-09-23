@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Regenerate CRAN packages
-Date: Tue, 22 Sep 2015 22:40:55 +0000
-Message-ID: <9748.c142441624@nixpkgs.nixlore.dev>
-In-Reply-To: <9748@nixpkgs.nixlore.dev>
-References: <9748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] urjtag: path fixes, more useflags, and enabled features
+Date: Wed, 23 Sep 2015 19:17:11 +0000
+Message-ID: <9742.closed.1443035831@nixpkgs.nixlore.dev>
+In-Reply-To: <9742@nixpkgs.nixlore.dev>
+References: <9742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9748#issuecomment-142441624
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9742
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More fixes: https://github.com/abbradar/nixpkgs/commit/0735a4ff71f87e40c457ef2099825c30f0f1126a
+Closed without merging.
