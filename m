@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x42-plugins: add xz so it can unpack itself
-Date: Wed, 23 Sep 2015 15:38:36 +0000
-Message-ID: <10019.c142642174@nixpkgs.nixlore.dev>
-In-Reply-To: <10019@nixpkgs.nixlore.dev>
-References: <10019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-iscsi: 2.0-871 -> 2.0-873
+Date: Wed, 23 Sep 2015 15:41:14 +0000
+Message-ID: <10016.c142643040@nixpkgs.nixlore.dev>
+In-Reply-To: <10016@nixpkgs.nixlore.dev>
+References: <10016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10019#issuecomment-142642174
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10016#issuecomment-142643040
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK. I will no longer actively look into this, so it's likely we will never find out if it disappears by itself now.
+done
