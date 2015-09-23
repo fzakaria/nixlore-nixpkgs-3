@@ -1,15 +1,17 @@
-From: "martinklepsch" <martinklepsch@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add saws python package
-Date: Wed, 23 Sep 2015 11:51:21 +0000
-Message-ID: <10007.c142577014@nixpkgs.nixlore.dev>
-In-Reply-To: <10007@nixpkgs.nixlore.dev>
-References: <10007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redshift: build user service file
+Date: Wed, 23 Sep 2015 11:53:59 +0000
+Message-ID: <10018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10007#issuecomment-142577014
-X-GitHub-Login: martinklepsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10018
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar aws-cli is supposed to work with lots of python versions (https://github.com/aws/aws-cli#aws-cli) — why is it packaged with py27? Is that something I could have seen in the nix file?
+Is it okay to leave out display-manager.service for the user service? Maybe I misread the problem.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10018
+base-commit: 68bd8e4a9dc247726ae89cc8739574261718e328
