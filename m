@@ -1,70 +1,21 @@
-From: "Renzo Carbonara" <gnuk0001@gmail.com>
+From: "k0001" <k0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bump ghcjs, ghcjs-boot, ghcjs-shims
-Date: Wed, 23 Sep 2015 03:15:08 +0000
-Message-ID: <10011.patch.01f5c466ab6f@nixpkgs.nixlore.dev>
-In-Reply-To: <10011@nixpkgs.nixlore.dev>
-References: <10011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghcjs-dom bump
+Date: Wed, 23 Sep 2015 04:11:55 +0000
+Message-ID: <10012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10011/commits/01f5c466ab6fbf3e9d34950d3684e8213ee83897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10012
 X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghcjs/default.nix | 28 +++++++++++---------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+It built just fine in my computer.
 
-diff --git a/pkgs/development/compilers/ghcjs/default.nix b/pkgs/development/compilers/ghcjs/default.nix
-index 5423c41f25ba..0c270bfc0997 100644
---- a/pkgs/development/compilers/ghcjs/default.nix
-+++ b/pkgs/development/compilers/ghcjs/default.nix
-@@ -29,7 +29,7 @@
- , lens
- , parallel, safe, shelly, split, stringsearch, syb
- , tar, terminfo
--, vector, yaml, fetchgit, Cabal
-+, vector, yaml, fetchgit, fetchFromGitHub, Cabal
- , alex, happy, git, gnumake, autoconf, patch
- , automake, libtool
- , cryptohash
-@@ -40,23 +40,27 @@
- let
-   version = "0.1.0";
-   ghcjsBoot = fetchgit {
--    url = git://github.com/ghcjs/ghcjs-boot.git;
--    rev = "d435c60b62d24b7a4117493f7aaecbfa09968fe6"; # 7.10 branch
--    sha256 = "07vhmjz21ccnqccms003550xacmwb08pjdkhnjcwcbl2603v4na1";
-+    url = "git://github.com/ghcjs/ghcjs-boot.git";
-+    rev = "ec9f795b42b40fd24933d1672db153df5a29cc00"; # master branch
-+    sha256 = "0bkvqlsgb9n0faayi4k1dlkn9cbm99a66m9nnx1kykb44qcl40yg";
-     fetchSubmodules = true;
-   };
--  shims = fetchgit {
--    url = git://github.com/ghcjs/shims.git;
--    rev = "0b670ca27fff3f0bad515c37e56ccb8b4d6758fb"; # master branch
--    sha256 = "19zq79f2y59lw7c8m100awh3rcra5yhbsvpb5xmp3mq6grac7h08";
-+  shims = fetchFromGitHub {
-+    owner = "ghcjs";
-+    repo = "shims";
-+    rev = "01e01dee31a4786b3d01092e72350b0859a9f8c9"; # master branch
-+    sha256 = "01m1yhq6l71azx0zqbpzmqc6rxxf654hgjibc0lz2cg5942wh1hf";
-   };
- in mkDerivation (rec {
-   pname = "ghcjs";
-   inherit version;
--  src = fetchgit {
--    url = git://github.com/ghcjs/ghcjs.git;
--    rev = "39c1cb6d5d2551b306a7957a0e7f682f4a048490"; # master branch
--    sha256 = "1v2hpmhdssgf1jmchiwkvp5j8j6rw3k0hpkf326vb8l1b0kbmibr";
-+  # `src` is ghcjs's a3157072c2593debf2e45e751e9a8aa90b860b4d plus this
-+  # additional dependency bump: https://github.com/ghcjs/ghcjs/pull/408
-+  src = fetchFromGitHub {
-+    owner = "k0001";
-+    repo = "ghcjs";
-+    rev = "1b767e0b3dabdd1561bd17314d472651bfd9b97c";
-+    sha256 = "0j4vj47qljbcbrp3md3jwxwl2kz9k85visq6yi1x8wdch4wb2kgy";
-   };
-   isLibrary = true;
-   isExecutable = true;
+Note 01f5c466ab6fbf3e9d34950d3684e8213ee83897 is introduced by #10011. In other words, this pull-request depends on #10011.
+
+Thanks to @mayhewluke for his suggestions on how to package this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10012
+base-commit: 735f0f2ca8b9da0791554a6335f2f0b1238ffad8
