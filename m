@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bump ghcjs, ghcjs-boot, ghcjs-shims
-Date: Wed, 23 Sep 2015 13:10:17 +0000
-Message-ID: <10011.closed.1443013817@nixpkgs.nixlore.dev>
-In-Reply-To: <10011@nixpkgs.nixlore.dev>
-References: <10011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Build i686 mesa with llvm 3.4
+Date: Wed, 23 Sep 2015 13:12:47 +0000
+Message-ID: <9983.c142595044@nixpkgs.nixlore.dev>
+In-Reply-To: <9983@nixpkgs.nixlore.dev>
+References: <9983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10011
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9983#issuecomment-142595044
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I don't know, maybe leave it as it is? To me, using _OpenGL_ in a _32-bit_ qemu seems so rare a combination that I don't want to spend much energy on it. Especially when some updates will fix it soon (though not on 15.09).
