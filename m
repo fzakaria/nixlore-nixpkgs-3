@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Improve thunar/thunarx.
-Date: Wed, 23 Sep 2015 16:58:22 +0000
-Message-ID: <9908.c142662226@nixpkgs.nixlore.dev>
+Date: Wed, 23 Sep 2015 16:58:32 +0000
+Message-ID: <9908.closed.1443027512@nixpkgs.nixlore.dev>
 In-Reply-To: <9908@nixpkgs.nixlore.dev>
 References: <9908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9908#issuecomment-142662226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9908
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good.
+Closed without merging.
