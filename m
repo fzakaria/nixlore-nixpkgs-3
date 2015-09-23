@@ -1,17 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update rust and dependants
-Date: Wed, 23 Sep 2015 21:18:53 +0000
-Message-ID: <10024.c142731577@nixpkgs.nixlore.dev>
-In-Reply-To: <10024@nixpkgs.nixlore.dev>
-References: <10024@nixpkgs.nixlore.dev>
+Subject: Re: texlive: mirroring is bad
+Date: Wed, 23 Sep 2015 21:21:13 +0000
+Message-ID: <10026.c142732257@nixpkgs.nixlore.dev>
+In-Reply-To: <10026@nixpkgs.nixlore.dev>
+References: <10026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10024#issuecomment-142731577
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10026#issuecomment-142732257
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Yep! racer WIP, will push onto here in a sec.~~
+Or, I'll just rephrase the issue as "Can't compile dblatex when `build-max-jobs` is 24".
 
-Working on racer but have to rebuild rust, so I'll open a new PR for that tomorrow.
+Can we do anything about this?
