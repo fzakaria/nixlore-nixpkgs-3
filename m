@@ -1,15 +1,18 @@
-From: "itkovian" <itkovian@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elasticsearch: 1.5.2 -> 1.7.2
-Date: Thu, 24 Sep 2015 09:52:26 +0000
-Message-ID: <10028.c142877511@nixpkgs.nixlore.dev>
-In-Reply-To: <10028@nixpkgs.nixlore.dev>
-References: <10028@nixpkgs.nixlore.dev>
+Subject: NixOS installer (14.12): reconfiguration requires network due to (sic!) manual rebuild
+Date: Thu, 24 Sep 2015 09:52:33 +0000
+Message-ID: <10036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10028#issuecomment-142877511
-X-GitHub-Login: itkovian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10036
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I did not. At the moment, I cannot get anything installed either due to #9809, so I cannot really help at this moment.
+Non-package changes to the live installer's `configuration.nix` and consequent rebuild-switch cause network access to download manual-related things.
+
+This causes problems when the network is unavailable -- and indeed, in the cases when this editing of configuration is for network's sake.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10036
