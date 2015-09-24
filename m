@@ -1,15 +1,17 @@
-From: "joshuafcole" <joshuafcole@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update arduino package from 1.0.6 to 1.6.5-r3
-Date: Thu, 24 Sep 2015 21:29:20 +0000
-Message-ID: <10047.c143055791@nixpkgs.nixlore.dev>
-In-Reply-To: <10047@nixpkgs.nixlore.dev>
-References: <10047@nixpkgs.nixlore.dev>
+Subject: Re: NixOS installer (14.12): reconfiguration requires network due to (sic!) manual rebuild
+Date: Thu, 24 Sep 2015 21:45:45 +0000
+Message-ID: <10036.c143058966@nixpkgs.nixlore.dev>
+In-Reply-To: <10036@nixpkgs.nixlore.dev>
+References: <10036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10047#issuecomment-143055791
-X-GitHub-Login: joshuafcole
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10036#issuecomment-143058966
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I try to fix this, how can I reproduce your error? The Travis build was successful.
+> BTW, why does --keep-going fail in the end if something fails to build? I'd rather make it switch no matter what.
+
+There's nothing to switch to. BTW, that fix can only help with the manual.
