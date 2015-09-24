@@ -1,40 +1,40 @@
 From: "Patrick Mahoney" <pat@polycrystal.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] execline 2.1.2.0 -> 2.1.4.0
-Date: Thu, 24 Sep 2015 11:18:33 +0000
-Message-ID: <10038.patch.1fcf088a6a4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] s6-dns 2.0.0.3 -> 2.0.0.4
+Date: Thu, 24 Sep 2015 11:18:34 +0000
+Message-ID: <10038.patch.9eb0f8307c9e@nixpkgs.nixlore.dev>
 In-Reply-To: <10038@nixpkgs.nixlore.dev>
 References: <10038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10038/commits/1fcf088a6a4c7e5f7b1c22b19f23e83332646fcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10038/commits/9eb0f8307c9ebedebacda5d5fb4af6f7c1507e34
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/execline/default.nix | 4 ++--
+ pkgs/tools/networking/s6-dns/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/execline/default.nix b/pkgs/tools/misc/execline/default.nix
-index 162cc9a48ff8..7478b1e33eea 100644
---- a/pkgs/tools/misc/execline/default.nix
-+++ b/pkgs/tools/misc/execline/default.nix
+diff --git a/pkgs/tools/networking/s6-dns/default.nix b/pkgs/tools/networking/s6-dns/default.nix
+index e8ed6e68e414..233425dc3a11 100644
+--- a/pkgs/tools/networking/s6-dns/default.nix
++++ b/pkgs/tools/networking/s6-dns/default.nix
 @@ -2,7 +2,7 @@
  
  let
  
--  version = "2.1.2.0";
-+  version = "2.1.4.0";
+-  version = "2.0.0.3";
++  version = "2.0.0.4";
  
  in stdenv.mkDerivation rec {
  
 @@ -11,7 +11,7 @@ in stdenv.mkDerivation rec {
    src = fetchgit {
-     url = "git://git.skarnet.org/execline";
+     url = "git://git.skarnet.org/s6-dns";
      rev = "refs/tags/v${version}";
--    sha256 = "0p9wp1rq8010k5yxlvamajhi6m24r9v7ikb7scvznf6zb2b0d9hf";
-+    sha256 = "1ih0mmkra3aa697nz7haaifq2hfy3wjj39npxzg9zr37m7yw67yz";
+-    sha256 = "0kabv1k5xn2vhwlq42913d22kd1f79nssmi7jkncgvsgv1zs0sym";
++    sha256 = "0h2s0r0g0qi74aw04c0jap09yjzzprwc6ihknx8bqgbzv08yv03w";
    };
  
    dontDisableStatic = true;
