@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bump Gnome to 3.18
-Date: Thu, 24 Sep 2015 11:58:43 +0000
-Message-ID: <10031.c142908652@nixpkgs.nixlore.dev>
-In-Reply-To: <10031@nixpkgs.nixlore.dev>
-References: <10031@nixpkgs.nixlore.dev>
+Subject: NixOS option defaults referring to store paths should display in manual
+Date: Thu, 24 Sep 2015 12:09:17 +0000
+Message-ID: <10039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10031#issuecomment-142908652
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10039
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think, if we have some temporary solution now, someone else (upstream/distro) will find a long-term reliable one soon. The pango stable release was just a few days ago...
+Relevant: 89e983786a4e2cf6dd238af4df6da373cc01e62b #10036
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10039
