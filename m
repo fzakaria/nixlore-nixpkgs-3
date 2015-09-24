@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: bump Gnome to 3.18
-Date: Thu, 24 Sep 2015 11:45:16 +0000
-Message-ID: <10031.c142905866@nixpkgs.nixlore.dev>
+Date: Thu, 24 Sep 2015 11:58:43 +0000
+Message-ID: <10031.c142908652@nixpkgs.nixlore.dev>
 In-Reply-To: <10031@nixpkgs.nixlore.dev>
 References: <10031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10031#issuecomment-142905866
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10031#issuecomment-142908652
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat gtkmm requires 2.38. I will try to stick gnome c++ modules to the older version I think.
+I think, if we have some temporary solution now, someone else (upstream/distro) will find a long-term reliable one soon. The pango stable release was just a few days ago...
