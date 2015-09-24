@@ -1,17 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS installer (14.12): reconfiguration requires network due to (sic!) manual rebuild
-Date: Thu, 24 Sep 2015 21:45:45 +0000
-Message-ID: <10036.c143058966@nixpkgs.nixlore.dev>
-In-Reply-To: <10036@nixpkgs.nixlore.dev>
-References: <10036@nixpkgs.nixlore.dev>
+Subject: Re: Make llvmPackages_3_7 the default?
+Date: Thu, 24 Sep 2015 21:48:33 +0000
+Message-ID: <10046.c143059503@nixpkgs.nixlore.dev>
+In-Reply-To: <10046@nixpkgs.nixlore.dev>
+References: <10046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10036#issuecomment-143058966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10046#issuecomment-143059503
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> BTW, why does --keep-going fail in the end if something fails to build? I'd rather make it switch no matter what.
-
-There's nothing to switch to. BTW, that fix can only help with the manual.
+Yes, 10.x would have to be patched to compile with 3.7, but default doesn't determine what mesa uses. Typically the support needs to be tested per-package anyway, as things tend to break.
