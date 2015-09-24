@@ -1,15 +1,21 @@
-From: "joshuafcole" <joshuafcole@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update arduino package from 1.0.6 to 1.6.5-r3
-Date: Thu, 24 Sep 2015 20:42:59 +0000
-Message-ID: <10047.c143045284@nixpkgs.nixlore.dev>
-In-Reply-To: <10047@nixpkgs.nixlore.dev>
-References: <10047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [WIP] taskwarrior-web: init at 1.1.11
+Date: Thu, 24 Sep 2015 20:52:16 +0000
+Message-ID: <10048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10047#issuecomment-143045284
-X-GitHub-Login: joshuafcole
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10048
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There were some nontrivial changes to the build process, and all due credit to clever in the #nixos irc for helping me debug them.
+This is WIP.
+
+It includes a service definition for `taskwarrior-web` (feel free to test, I will do asap).
+
+I want to implement [http-authentication for the service](https://github.com/theunraveler/taskwarrior-web/wiki/Additional-.taskrc-options) - but not today, maybe tomorrow.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10048
+base-commit: baf1d1dcd77a66450adb54e22b5748566b06a8d7
