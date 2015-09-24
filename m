@@ -1,15 +1,15 @@
-From: "aespinosa" <aespinosa@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: support the client only in darwin
-Date: Thu, 24 Sep 2015 11:43:15 +0000
-Message-ID: <10020.c142905599@nixpkgs.nixlore.dev>
-In-Reply-To: <10020@nixpkgs.nixlore.dev>
-References: <10020@nixpkgs.nixlore.dev>
+Subject: Re: bump Gnome to 3.18
+Date: Thu, 24 Sep 2015 11:43:20 +0000
+Message-ID: <10031.c142905606@nixpkgs.nixlore.dev>
+In-Reply-To: <10031@nixpkgs.nixlore.dev>
+References: <10031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10020#issuecomment-142905599
-X-GitHub-Login: aespinosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10031#issuecomment-142905606
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the feedback @offlinehacker . I wasn't familiar with stdenv.lib.optional[s] before. I hope this works now.
+What about remaining on pangomm-2.36.0 for now? That shouldn't break anything, right? I see only [one bug](https://bugzilla.gnome.org/show_bug.cgi?id=751531) mentioned in the news and we could pick that patch.
