@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "pmahoney" <pmahoney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bump Gnome to 3.18
-Date: Thu, 24 Sep 2015 11:17:35 +0000
-Message-ID: <10031.c142900504@nixpkgs.nixlore.dev>
-In-Reply-To: <10031@nixpkgs.nixlore.dev>
-References: <10031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Skarnet updates
+Date: Thu, 24 Sep 2015 11:18:31 +0000
+Message-ID: <10038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10031#issuecomment-142900504
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10038
+X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And that "something" is gtkmm 2.24 :(
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10038
+base-commit: 83ac62eb5d19625338dea35dd63e4f684e0dca38
