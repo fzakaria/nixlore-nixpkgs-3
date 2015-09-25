@@ -1,15 +1,15 @@
-From: "maeng22" <maeng22@users.noreply.github.com>
+From: "pmahoney" <pmahoney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pianoteq: copy LV2 binaries to /lib/lv2
-Date: Mon, 14 Dec 2026 19:09:23 +0000
-Message-ID: <601952.c7710728455@nixpkgs.nixlore.dev>
-In-Reply-To: <601952@nixpkgs.nixlore.dev>
-References: <601952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] s6-rc: new derivation
+Date: Fri, 25 Sep 2015 13:37:58 +0000
+Message-ID: <10056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601952#issuecomment-7710728455
-X-GitHub-Login: maeng22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10056
+X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I didn't think about that. I'll test it and make a commit if that works. Thanks
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10056
+base-commit: 6b096582df2b058166dce2a49c26b4a2802abece
