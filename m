@@ -1,15 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Merge Ruby versions into one file
-Date: Fri, 25 Sep 2015 07:52:05 +0000
-Message-ID: <9834.c143151971@nixpkgs.nixlore.dev>
-In-Reply-To: <9834@nixpkgs.nixlore.dev>
-References: <9834@nixpkgs.nixlore.dev>
+Subject: Re: bump Gnome to 3.18
+Date: Fri, 25 Sep 2015 08:29:57 +0000
+Message-ID: <10031.c143160112@nixpkgs.nixlore.dev>
+In-Reply-To: <10031@nixpkgs.nixlore.dev>
+References: <10031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9834#issuecomment-143151971
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10031#issuecomment-143160112
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks fine
+Built the test, will push to staging today...
