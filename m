@@ -1,33 +1,52 @@
 From: "Florian Paul Schmidt" <mista.tapas@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] add morphis package
-Date: Fri, 25 Sep 2015 09:37:14 +0000
-Message-ID: <10052.patch.34b43e244b4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] add initial morphis package nix
+Date: Fri, 25 Sep 2015 09:37:15 +0000
+Message-ID: <10052.patch.5c3839edde9c@nixpkgs.nixlore.dev>
 In-Reply-To: <10052@nixpkgs.nixlore.dev>
 References: <10052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10052/commits/34b43e244b4d701ecb781e2bf43709760d43c02c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10052/commits/5c3839edde9cd12e4dc38f9efb26a70e65a33d7a
 X-GitHub-Login: fps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../networking/morphis/default.nix            | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/networking/morphis/default.nix
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aed68689f7d6..48ca58918fda 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2394,6 +2394,10 @@ let
-     pythonPackages = python3Packages;
-   };
- 
-+  morphis = callPackage ../applications/networking/morphis {
-+    pythonPackages = python34Packages;
+diff --git a/pkgs/applications/networking/morphis/default.nix b/pkgs/applications/networking/morphis/default.nix
+new file mode 100644
+index 000000000000..a70a9572e0ac
+--- /dev/null
++++ b/pkgs/applications/networking/morphis/default.nix
+@@ -0,0 +1,27 @@
++{ lib, pythonPackages, fetchurl }:
++
++pythonPackages.buildPythonPackage rec {
++  name = "morphis-${version}";
++  version = "0.8";
++  namePrefix = "";
++
++  src = fetchurl {
++    url = "https://morph.is/v${version}/morphis-${version}.tar.xz";
++    sha256 = "1wpxh5fhj8nx4yx4cvmc087cnf4iqwxf7zd7rdh2ln3pgxrjfral";
 +  };
 +
-   nsjail = callPackage ../tools/security/nsjail {};
- 
-   nss_pam_ldapd = callPackage ../tools/networking/nss-pam-ldapd {};
++  buildInputs = [ pythonPackages.pbr ];
++
++  propagatedBuildInputs = with pythonPackages; [
++      pycrypto
++      sqlalchemy
++    ];
++
++  meta = {
++    homepage = http://morph.is;
++    description = "A distributed datastore";
++    maintainers = [ lib.maintainers.madjar ];
++    platforms = lib.platforms.all;
++  };
++}
++
