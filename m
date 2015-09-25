@@ -1,15 +1,21 @@
-From: "fazo96" <fazo96@users.noreply.github.com>
+From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncthing: version string broken
-Date: Fri, 25 Sep 2015 00:49:52 +0000
-Message-ID: <9968.c143092362@nixpkgs.nixlore.dev>
-In-Reply-To: <9968@nixpkgs.nixlore.dev>
-References: <9968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Upgrade plex to 0.9.12.11.1406
+Date: Fri, 25 Sep 2015 02:58:44 +0000
+Message-ID: <10049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9968#issuecomment-143092362
-X-GitHub-Login: fazo96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10049
+X-GitHub-Login: anderslundstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's fixed here, running latest unstable with syncthing 0.11.25. This issue should be closed
+Upgraded version. New binaries need libstdc++.so.6 so I made a symlink to that one. Not sure if that is the proper way to do it.
+
+Fixes #9996
+
+Thanks @joshuafcole for help.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10049
+base-commit: 83ac62eb5d19625338dea35dd63e4f684e0dca38
