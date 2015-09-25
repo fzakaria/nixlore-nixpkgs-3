@@ -1,31 +1,54 @@
 From: "Florian Paul Schmidt" <mista.tapas@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] change maintainer
-Date: Fri, 25 Sep 2015 09:37:24 +0000
-Message-ID: <10052.patch.39d4483b06aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] correct hash and add dependency
+Date: Fri, 25 Sep 2015 09:37:25 +0000
+Message-ID: <10052.patch.ee0fb59436a0@nixpkgs.nixlore.dev>
 In-Reply-To: <10052@nixpkgs.nixlore.dev>
 References: <10052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10052/commits/39d4483b06aa07089cc75df86a11bda4f970a151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10052/commits/ee0fb59436a0be2341d3dc1289fcd3cfd6e45d34
 X-GitHub-Login: fps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/morphis/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/morphis/default.nix | 5 +++--
+ pkgs/top-level/all-packages.nix                  | 2 +-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/morphis/default.nix b/pkgs/applications/networking/morphis/default.nix
-index a70a9572e0ac..282be31bfbd0 100644
+index 282be31bfbd0..88f01cfa6eaa 100644
 --- a/pkgs/applications/networking/morphis/default.nix
 +++ b/pkgs/applications/networking/morphis/default.nix
-@@ -20,7 +20,7 @@ pythonPackages.buildPythonPackage rec {
-   meta = {
-     homepage = http://morph.is;
-     description = "A distributed datastore";
--    maintainers = [ lib.maintainers.madjar ];
-+    maintainers = [ "Florian Paul Schmidt <mista.tapas@gmx.net>" ];
-     platforms = lib.platforms.all;
+@@ -7,14 +7,15 @@ pythonPackages.buildPythonPackage rec {
+ 
+   src = fetchurl {
+     url = "https://morph.is/v${version}/morphis-${version}.tar.xz";
+-    sha256 = "1wpxh5fhj8nx4yx4cvmc087cnf4iqwxf7zd7rdh2ln3pgxrjfral";
++    sha256 = "0a6diff0lipd2lds4ix7syvdag134alfidw7g4infg9l6fx54dl9";
    };
- }
+ 
+   buildInputs = [ pythonPackages.pbr ];
+ 
+   propagatedBuildInputs = with pythonPackages; [
+       pycrypto
+-      sqlalchemy
++      sqlalchemy9
++      cython
+     ];
+ 
+   meta = {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4e91d12c3eba..8f005f76626e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2385,7 +2385,7 @@ let
+   };
+ 
+   morphis = callPackage ../applications/networking/morphis {
+-    pythonPackages = python34Packages;
++    pythonPackages = python35Packages;
+   };
+ 
+   nsjail = callPackage ../tools/security/nsjail {};
