@@ -1,45 +1,19 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bwm_ng: Move version to own variable
-Date: Fri, 25 Sep 2015 13:55:21 +0000
-Message-ID: <10060.patch.8ca7e4c2d1b5@nixpkgs.nixlore.dev>
-In-Reply-To: <10060@nixpkgs.nixlore.dev>
-References: <10060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libgit2: 0.21.2 -> 0.23.2
+Date: Fri, 25 Sep 2015 13:57:11 +0000
+Message-ID: <10061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10060/commits/8ca7e4c2d1b5ace88660bdf86760982cd500cc65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10061
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/bwm-ng/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Test build suceeded on my machine.
 
-diff --git a/pkgs/tools/networking/bwm-ng/default.nix b/pkgs/tools/networking/bwm-ng/default.nix
-index 91eec73b9dca..353425108a2e 100644
---- a/pkgs/tools/networking/bwm-ng/default.nix
-+++ b/pkgs/tools/networking/bwm-ng/default.nix
-@@ -1,8 +1,11 @@
- { stdenv, fetchurl, ncurses }:
- 
-+let
-+  version = "0.6.1";
-+in
- stdenv.mkDerivation rec {
--  name = "bwm-ng-0.6.1";
--  
-+  name = "bwm-ng-${version}";
-+
-   src = fetchurl {
-     url = "http://www.gropp.org/bwm-ng/${name}.tar.gz";
-     sha256 = "1w0dwpjjm9pqi613i8glxrgca3rdyqyp3xydzagzr5ndc34z6z02";
-@@ -42,7 +45,7 @@ stdenv.mkDerivation rec {
-         This was influenced by the old bwm util written by Barney (barney@freewill.tzo.com) which had some issues with faster interfaces and was very simple. Since i had almost all code done anyway for other projects, i decided to create my own version.
- 
-         I actually don't know if netstat input is useful at all. I saw this elsewhere, so i added it. Its target is "netstat 1.42 (2001-04-15)" linux or Free/Open/netBSD. If there are other formats i would be happy to add them.
--        
-+
-         (from homepage)
-     '';
-   };
+As this is a library update, I'm not sure how to test this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10061
+base-commit: 6b096582df2b058166dce2a49c26b4a2802abece
