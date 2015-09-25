@@ -1,15 +1,15 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tgt: init at 1.0.60
-Date: Fri, 25 Sep 2015 13:15:25 +0000
-Message-ID: <10045.merged.1443186925@nixpkgs.nixlore.dev>
+Date: Fri, 25 Sep 2015 13:15:28 +0000
+Message-ID: <10045.c143218021@nixpkgs.nixlore.dev>
 In-Reply-To: <10045@nixpkgs.nixlore.dev>
 References: <10045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10045#issuecomment-143218021
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ae95b2ea67643d0f9f01119f3ed0e5bccd40254.
+Travis passed thanks.
