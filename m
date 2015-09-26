@@ -1,15 +1,15 @@
-From: "utdemir" <utdemir@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs: 0.12.7 -> 4.1.0
-Date: Sat, 26 Sep 2015 09:38:53 +0000
-Message-ID: <9941.c143415027@nixpkgs.nixlore.dev>
-In-Reply-To: <9941@nixpkgs.nixlore.dev>
-References: <9941@nixpkgs.nixlore.dev>
+Subject: Re: bump Gnome to 3.18
+Date: Sat, 26 Sep 2015 12:21:29 +0000
+Message-ID: <10031.c143430093@nixpkgs.nixlore.dev>
+In-Reply-To: <10031@nixpkgs.nixlore.dev>
+References: <10031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9941#issuecomment-143415027
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10031#issuecomment-143430093
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker I didn't tried this on Darwin, trying now.
+Pushed to staging. Closing this, I will put the missing bits in the usual issue #247
