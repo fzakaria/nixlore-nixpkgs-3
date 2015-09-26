@@ -1,25 +1,17 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "nmikhailov" <nmikhailov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: some unicode does not display correctly in chromium
-Date: Sat, 26 Sep 2015 17:55:44 +0000
-Message-ID: <10077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Enable setting extended NetworkManager hooks
+Date: Sat, 26 Sep 2015 18:04:31 +0000
+Message-ID: <10078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10077
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10078
+X-GitHub-Login: nmikhailov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using the example of
-http://www.madore.org/~david/misc/unitest/#confucius
-
-which renders correctly in firefox (the text in that section matches the image), but not in chromium (I see some placeholder boxes)
-
-my font configuration is exactly that given in https://nixos.org/wiki/Fonts. I'm running nixos-unstable. I don't have flash enabled, or any other modifications to the default chromium package.
-
-From a bit of research, I've found that it might be the case that chromium restricts access to system fonts in some way, as a privacy aid - possibly that is to blame.
-
-Note: this occurs without any addons (running chromium as `chromium --incognito`)
+Also would be useful in release-15.09 branch
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/10077
+GitHub: https://github.com/NixOS/nixpkgs/pull/10078
+base-commit: 54acc6ada32705d670bff2fc1f106bcf3b52746f
