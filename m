@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] new package: orpie 1.5.2
-Date: Sat, 26 Sep 2015 19:54:10 +0000
-Message-ID: <10075.c143488741@nixpkgs.nixlore.dev>
-In-Reply-To: <10075@nixpkgs.nixlore.dev>
-References: <10075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heatseeker: init at 1.3.0
+Date: Sat, 26 Sep 2015 20:13:43 +0000
+Message-ID: <10066.c143491713@nixpkgs.nixlore.dev>
+In-Reply-To: <10066@nixpkgs.nixlore.dev>
+References: <10066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10075#issuecomment-143488741
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10066#issuecomment-143491713
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit message should be "orpie: init at 1.5.2" (according to CONTRIBUTING.md).
+I don't understand why travis failed: I built this totally fine locally.
