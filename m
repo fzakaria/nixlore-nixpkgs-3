@@ -1,48 +1,42 @@
 From: "Greyson Fischer" <greyson@foosoft.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.ofxhome: init at 0.3.1
-Date: Sun, 27 Sep 2015 02:38:48 +0000
-Message-ID: <10083.patch.833afad27ad1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pythonPackages.ofxclient: init at 1.3.8
+Date: Sun, 27 Sep 2015 02:38:49 +0000
+Message-ID: <10083.patch.3cf410680680@nixpkgs.nixlore.dev>
 In-Reply-To: <10083@nixpkgs.nixlore.dev>
 References: <10083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10083/commits/833afad27ad1176de3ebce7ac27428d30a27ac0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10083/commits/3cf4106806807f3dedfe1cdd671d96de78a085b5
 X-GitHub-Login: greyson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/top-level/python-packages.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b65cf1e47de4..1c4acc56d5e4 100644
+index 1c4acc56d5e4..fc21f7b9b901 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17960,6 +17960,25 @@ let
+@@ -17960,6 +17960,19 @@ let
      };
    };
  
-+  ofxhome = buildPythonPackage rec {
-+	name = "ofxhome-0.3.1";
++  ofxclient = buildPythonPackage rec {
++    name = "ofxclient-1.3.8";
 +	src = pkgs.fetchurl {
-+	  url = "https://pypi.python.org/packages/source/o/ofxhome/${name}.tar.gz";
-+	  md5 = "98e8ef92ccd443ab750fcb0741efe816";
++	  url = "https://pypi.python.org/packages/source/o/ofxclient/${name}.tar.gz";
++	  md5 = "a632e157f9c98524bf9302a0c6788174";
 +	};
-+
-+	buildInputs = with self; [ nose ];
 +
 +	# ImportError: No module named tests
 +	doCheck = false;
 +
-+    meta = {
-+      homepage = "https://github.com/captin411/ofxhome";
-+      description = "ofxhome.com financial institution lookup REST client";
-+      license = licenses.mit;
-+    };
++	propagatedBuildInputs = with self; [ ofxhome ofxparse beautifulsoup keyring argparse ];
 +  };
 +
-   ofxparse = buildPythonPackage rec {
- 	name = "ofxparse-0.14";
+   ofxhome = buildPythonPackage rec {
+ 	name = "ofxhome-0.3.1";
  	src = pkgs.fetchurl {
