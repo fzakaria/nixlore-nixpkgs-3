@@ -1,15 +1,20 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "ardumont" <ardumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: update systemd service config according to upstream example
-Date: Sun, 27 Sep 2015 14:59:49 +0000
-Message-ID: <9984.c143564872@nixpkgs.nixlore.dev>
-In-Reply-To: <9984@nixpkgs.nixlore.dev>
-References: <9984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emacs-packages: elpy init at 1.9.0 + deps (yasnippet, etc...)
+Date: Sun, 27 Sep 2015 15:21:23 +0000
+Message-ID: <10043.c143567266@nixpkgs.nixlore.dev>
+In-Reply-To: <10043@nixpkgs.nixlore.dev>
+References: <10043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9984#issuecomment-143564872
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10043#issuecomment-143567266
+X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why not use the upstream unit directly (via `systemd.packages`)?
+> I think you've lost the `for` cycle when patching deps in `elpy`. Copy-paste is not good.
+
+You mean that, during the patchPhase, I could map substitution on elpy.el and elpy-pkg.el instead of copy/paste. Indeed. 
+Thanks @oxij.
+
+(I reformulated because I did not get it at first.)
