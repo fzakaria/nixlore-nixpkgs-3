@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "cresh" <cresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autoconf-archive: 2015.02.24 -> 2015.09.25
-Date: Sun, 27 Sep 2015 13:52:54 +0000
-Message-ID: <10086.merged.1443361974@nixpkgs.nixlore.dev>
-In-Reply-To: <10086@nixpkgs.nixlore.dev>
-References: <10086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxkbcommon: Remove `--version-script` from Makefile on Darwin.
+Date: Sun, 27 Sep 2015 15:43:04 +0000
+Message-ID: <10094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10086
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10094
+X-GitHub-Login: cresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d15e437cff9167d263164abf702783f82b43c71d.
+`--version-script` as an argument to `ld` is not supported on OS X.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10094
+base-commit: 6070cd09fc8382528788e86d44537a7d9ccdd9f1
