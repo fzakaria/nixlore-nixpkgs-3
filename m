@@ -1,26 +1,24 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: redshift-gtk: Can't find GTK
-Date: Sun, 27 Sep 2015 17:09:47 +0000
-Message-ID: <10097@nixpkgs.nixlore.dev>
+Subject: bash: cannot create directory '/nix/store/...-bash-4.3-p42': File exist
+Date: Sun, 27 Sep 2015 17:49:46 +0000
+Message-ID: <10098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10097
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10098
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I'm on Darwin (OSX 10.10.5) with stdenvDarwinPure and using sandboxed (chroot = true) builds. Someone mentioned about "multiple-outputs" causing similar errors elsewhere?
+
+How should I debug or provide more info?
+
 ```
-$ redshift-gtk
-ERROR:root:Could not find any typelib for Gtk
-Traceback (most recent call last):
-  File "/nix/store/cv83zk3zndq3271mwyph52xyfq5m84ws-redshift-1.10/bin/.redshift-gtk-wrapped", line 26, in <module>
-    from redshift_gtk.statusicon import run
-  File "/nix/store/cv83zk3zndq3271mwyph52xyfq5m84ws-redshift-1.10/lib/python3.4/site-packages/redshift_gtk/statusicon.py", line 32, in <module>
-    from gi.repository import Gtk, GLib, GObject
-ImportError: cannot import name 'Gtk'
+mkdir: cannot create directory '/nix/store/3yk5qfadx9zbk58gfrk0i1n973dsxy40-bash-4.3-p42': File exists
+builder for ‘/nix/store/1sfhavv67z00lfm80daaz5q2rpzxrz65-bash-4.3-p42.drv’ failed with exit code 1
+error: build of ‘/nix/store/1sfhavv67z00lfm80daaz5q2rpzxrz65-bash-4.3-p42.drv’ failed
 ```
-This happens on release-15.09 and master, and whether I run result/bin/redshift-gtk or install it in a user environment or system-wide.  I tried a few things (e.g. adding gtk3 to buildInputs) but I don't know Python and GTK+ well enough to fix this.  The daemon works fine.  What am I missing :)?  CC @mornfall, @nckx.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/10097
+GitHub: https://github.com/NixOS/nixpkgs/issues/10098
