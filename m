@@ -1,24 +1,17 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Cannot connect with updated wpa_supplicant
-Date: Mon, 28 Sep 2015 12:40:31 +0000
-Message-ID: <8332.c143731778@nixpkgs.nixlore.dev>
+Date: Mon, 28 Sep 2015 16:18:08 +0000
+Message-ID: <8332.c143794116@nixpkgs.nixlore.dev>
 In-Reply-To: <8332@nixpkgs.nixlore.dev>
 References: <8332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8332#issuecomment-143731778
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8332#issuecomment-143794116
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i added this to my configuration, after installing `cacert` and downloading the root-certificate - without success
+Yeah, in this log I see no certificate errors, but there's that `wlp3s0: RSN: PMKID mismatch - authentication server may have derived different MSK?!` which does seem to be the TLS-1.2 bug.
 
-> security.pki.certificateFiles = [ "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt" /AddTrustExternalCARoot.crt];
-
-i also updated networkmanager and wpa-supplicant, still nothing. then i tried my old `wpa_supplicant.conf`[1] without networkmanager and it still couldn't connect. [2]
-
-@vcunat any other hints?
-
-[1] http://pastebin.com/rAjpnKQT
-[2] http://pastebin.com/Vs57D0z1
+It's possible that commenting-out the config line in 783af9a isn't enough and `=n` has to be used instead. I can't see the default value for sure.
