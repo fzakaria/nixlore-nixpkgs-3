@@ -1,15 +1,15 @@
-From: "bdimcheff" <bdimcheff@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome and xfce can't coexist due to conflicting desktopManagerHandlesLidAndPower
-Date: Mon, 28 Sep 2015 20:50:34 +0000
-Message-ID: <9641.c143870021@nixpkgs.nixlore.dev>
-In-Reply-To: <9641@nixpkgs.nixlore.dev>
-References: <9641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt: 1.5.23 -> 1.5.24
+Date: Mon, 28 Sep 2015 22:26:14 +0000
+Message-ID: <9621.c143891314@nixpkgs.nixlore.dev>
+In-Reply-To: <9621@nixpkgs.nixlore.dev>
+References: <9621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9641#issuecomment-143870021
-X-GitHub-Login: bdimcheff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9621#issuecomment-143891314
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is fixed now, at least in unstable, no?
+I just pushed 47c92a8 with the patchset from Arch. Let me know if this is okay for you (who are using `mutt-with-sidebar`)
