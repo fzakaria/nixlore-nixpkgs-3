@@ -1,17 +1,15 @@
-From: "akaWolf" <akaWolf@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] WIP: qtcreator: fix examples (make them visible)
-Date: Mon, 28 Sep 2015 10:40:15 +0000
-Message-ID: <9817.c143704626@nixpkgs.nixlore.dev>
-In-Reply-To: <9817@nixpkgs.nixlore.dev>
-References: <9817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos networking: add vswitch option
+Date: Mon, 28 Sep 2015 22:52:58 +0000
+Message-ID: <10000.merged.1443480778@nixpkgs.nixlore.dev>
+In-Reply-To: <10000@nixpkgs.nixlore.dev>
+References: <10000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9817#issuecomment-143704626
-X-GitHub-Login: akaWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10000
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor 
-Looks like we need for every submodule do also «make install_docs».
-«make install» already should install examples, but looks like there is something wrong with paths. By default make is trying to install examples to the directory where Qt is installed (I guess, it's determined by «qmake -query» output).
+Merged into master as 6d5a742c2ea7c940345f96457b133d049f495d51.
