@@ -1,31 +1,30 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "Asko Soukka" <asko.soukka@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python27: ensure multiprocessing being built with darwin sandbox
-Date: Mon, 28 Sep 2015 07:33:38 +0000
-Message-ID: <10111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python27: ensure multiprocessing being built with darwin sandbox
+Date: Mon, 28 Sep 2015 07:33:39 +0000
+Message-ID: <10111.patch.fce75486def6@nixpkgs.nixlore.dev>
+In-Reply-To: <10111@nixpkgs.nixlore.dev>
+References: <10111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10111/commits/fce75486def627997a0f6d1155b5739235cc10a8
 X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would fix #10092
-
-Without this, when python is built with chroot enabled on darwin with stdenvDarwinPure, python is built without multiuprocessing support, because configure fails to test platform semaphore support, effectively resulting
-```
->>> import multiprocessing
->>> multiprocessing.RLock()
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "/nix/store/nr4yvydamabs72m4yzr8xzjniqfk9vjj-python-2.7.10/lib/python2.7/multiprocessing/__init__.py", line 182, in RLock
-    from multiprocessing.synchronize import RLock
-  File "/nix/store/nr4yvydamabs72m4yzr8xzjniqfk9vjj-python-2.7.10/lib/python2.7/multiprocessing/synchronize.py", line 59, in <module>
-    " function, see issue 3770.")
-ImportError: This platform lacks a functioning sem_open implementation, therefore, the required synchronization primitives needed will not function, see issue 3770.
-```
-This enforces the required configure flag to always build multiprocessing on darwin.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/10111
-base-commit: 7cef1a4150a799d5a4ca3f1c42d0ac8d55fed1f9
+ pkgs/development/interpreters/python/2.7/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/interpreters/python/2.7/default.nix b/pkgs/development/interpreters/python/2.7/default.nix
+index 6f951bc28370..a14cee54cd52 100644
+--- a/pkgs/development/interpreters/python/2.7/default.nix
++++ b/pkgs/development/interpreters/python/2.7/default.nix
+@@ -80,6 +80,7 @@ let
+     "ac_cv_func_bind_textdomain_codeset=yes"
+   ] ++ optionals stdenv.isDarwin [
+     "--disable-toolbox-glue"
++    "ac_cv_posix_semaphores_enabled=yes"
+   ];
+ 
+   postConfigure = if stdenv.isCygwin then ''
