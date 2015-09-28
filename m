@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "shen390s" <shen390s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gpaste needs update for gnome3.18
-Date: Mon, 28 Sep 2015 08:02:18 +0000
-Message-ID: <10108.c143664744@nixpkgs.nixlore.dev>
-In-Reply-To: <10108@nixpkgs.nixlore.dev>
-References: <10108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add new version unison(2.48.3)
+Date: Mon, 28 Sep 2015 08:09:53 +0000
+Message-ID: <10113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10108#issuecomment-143664744
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10113
+X-GitHub-Login: shen390s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's no hurry, you can package it when gnome 3.18 will be in the unstable channel.
+add new version of unison(2.48.3)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10113
+base-commit: b373bf9c7d54827504781009efbb4bee15856d86
