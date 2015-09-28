@@ -1,15 +1,17 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "shen390s" <shen390s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ihaskell fails at startup
-Date: Mon, 28 Sep 2015 07:02:12 +0000
-Message-ID: <10074.closed.1443423732@nixpkgs.nixlore.dev>
-In-Reply-To: <10074@nixpkgs.nixlore.dev>
-References: <10074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Unison 2.48.3
+Date: Mon, 28 Sep 2015 07:19:14 +0000
+Message-ID: <10110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10074
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10110
+X-GitHub-Login: shen390s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+add unison 2.48.3 support for nixos
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10110
+base-commit: b373bf9c7d54827504781009efbb4bee15856d86
