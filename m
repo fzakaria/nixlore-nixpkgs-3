@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gpaste needs update for gnome3.18
-Date: Mon, 28 Sep 2015 08:32:46 +0000
-Message-ID: <10108.c143675435@nixpkgs.nixlore.dev>
-In-Reply-To: <10108@nixpkgs.nixlore.dev>
-References: <10108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27: ensure multiprocessing being built with darwin sandbox
+Date: Mon, 28 Sep 2015 08:55:40 +0000
+Message-ID: <10111.c143682953@nixpkgs.nixlore.dev>
+In-Reply-To: <10111@nixpkgs.nixlore.dev>
+References: <10111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10108#issuecomment-143675435
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10111#issuecomment-143682953
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DamienCassou yes it will, I believe there are also some other programs that will break. It's not a mandatory component, so no worries :)
+Does it only apply to python 2.7?
