@@ -1,18 +1,18 @@
 From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin: nodejs build fails when applying patch /nix/store/...-no-xcode.patch
-Date: Mon, 28 Sep 2015 14:58:41 +0000
-Message-ID: <10109.c143767504@nixpkgs.nixlore.dev>
-In-Reply-To: <10109@nixpkgs.nixlore.dev>
-References: <10109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix broken patch to nodejs-4-1 when building on Darwin
+Date: Mon, 28 Sep 2015 14:59:54 +0000
+Message-ID: <10095.c143767813@nixpkgs.nixlore.dev>
+In-Reply-To: <10095@nixpkgs.nixlore.dev>
+References: <10095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10109#issuecomment-143767504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10095#issuecomment-143767813
 X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does not seem to
+@gridaphobe @pikajude Any change that you could review that? This did not work for me in a sandboxed build, but resulted:
 
 ```
 applying patch /nix/store/f60zh4jyq40dhzk7mvb4g653lpjh5sbq-no-xcode.patch
@@ -76,5 +76,3 @@ creating  ./config.mk
 builder for ‘/nix/store/n35i4z5s08dxaj8fxcb8g04l06fq7fq6-nodejs-4.1.0.drv’ failed with exit code 1
 error: build of ‘/nix/store/n35i4z5s08dxaj8fxcb8g04l06fq7fq6-nodejs-4.1.0.drv’ failed
 ```
-
-The pull probably works for non-sandboxed builds with XCode or CLT installed, but seemingly not with sandbox enabled.
