@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "bdimcheff" <bdimcheff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (Some?) KDE apps not usable outside of full kde install
-Date: Sun, 27 Sep 2015 12:19:37 +0000
-Message-ID: <9680.c143546340@nixpkgs.nixlore.dev>
-In-Reply-To: <9680@nixpkgs.nixlore.dev>
-References: <9680@nixpkgs.nixlore.dev>
+Subject: Re: gnome and xfce can't coexist due to conflicting desktopManagerHandlesLidAndPower
+Date: Mon, 28 Sep 2015 20:50:34 +0000
+Message-ID: <9641.c143870021@nixpkgs.nixlore.dev>
+In-Reply-To: <9641@nixpkgs.nixlore.dev>
+References: <9641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9680#issuecomment-143546340
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9641#issuecomment-143870021
+X-GitHub-Login: bdimcheff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jraygauthier My plan is the same as everything else: make it a built time dependency. If it's built into the Sycoca database, it should be launchable on-demand. Of course, this won't help KDE 4 at all.
+I think this is fixed now, at least in unstable, no?
