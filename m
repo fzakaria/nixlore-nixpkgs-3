@@ -1,15 +1,15 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio: 0.11.1 -> 0.12.0
-Date: Mon, 28 Sep 2015 19:56:28 +0000
-Message-ID: <10105.c143857920@nixpkgs.nixlore.dev>
-In-Reply-To: <10105@nixpkgs.nixlore.dev>
-References: <10105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xurls: 0.7.0 -> 0.8.0
+Date: Mon, 28 Sep 2015 20:04:14 +0000
+Message-ID: <10119.merged.1443470654@nixpkgs.nixlore.dev>
+In-Reply-To: <10119@nixpkgs.nixlore.dev>
+References: <10119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10105#issuecomment-143857920
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10119
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll look into this later today
+Merged into master as 8eecf2d98ac45387945ad49d69364e97ed20400b.
