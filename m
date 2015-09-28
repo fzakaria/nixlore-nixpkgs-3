@@ -1,38 +1,32 @@
-From: "Maciek Starzyk" <mstarzyk@gmail.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obnam: 1.16 -> 1.17
-Date: Mon, 28 Sep 2015 20:15:48 +0000
-Message-ID: <10120.patch.034f72dbe84a@nixpkgs.nixlore.dev>
-In-Reply-To: <10120@nixpkgs.nixlore.dev>
-References: <10120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] networking module: init 'wlanInterfaces' option
+Date: Mon, 28 Sep 2015 20:18:46 +0000
+Message-ID: <10121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10120/commits/034f72dbe84a174b1ec772d126ef09801fb17586
-X-GitHub-Login: mstarzyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10121
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/obnam/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Configuration option for setting up virtual WLAN interfaces.
 
-diff --git a/pkgs/tools/backup/obnam/default.nix b/pkgs/tools/backup/obnam/default.nix
-index b43ce30b2a89..4b6ffd09a412 100644
---- a/pkgs/tools/backup/obnam/default.nix
-+++ b/pkgs/tools/backup/obnam/default.nix
-@@ -2,13 +2,13 @@
- 
- pythonPackages.buildPythonPackage rec {
-   name = "obnam-${version}";
--  version = "1.16";
-+  version = "1.17";
- 
-   namePrefix = "";
- 
-   src = fetchurl rec {
-     url = "http://code.liw.fi/debian/pool/main/o/obnam/obnam_${version}.orig.tar.xz";
--    sha256 = "0fv9pxilg0mjs6pw80c3sm23p5smpapyc49zgcm839qarl90fqz5";
-+    sha256 = "01h1la07ra9v5zaqbs1qzsri2pdc9qrk2pz8y07msqg850w59k3v";
-   };
- 
-   buildInputs = [ pythonPackages.sphinx attr ];
+If the hardware NIC supports it, then multiple virtual WLAN interfaces can be configured through the options of the new `networking.wlanInterfaces` module. For example, the following configuration transforms the device with the persistent udev name `wlp6s0` into a `managed` and a `ad hoc` device with the device names `wlan-managed0` and `wlan-adhoc0`, respectively:
+
+networking.wlanInterfaces = {
+    "wlan-managed0" = {
+        type = "managed";
+        device = "wlp6s0";
+    };
+     "wlan-adhoc0" = {
+        type = "ibss";
+        device = "wlp6s0";
+    };
+};
+
+Internally, a udev rule is created that matches `wlp6s0` and runs a script which adds the missing virtual interfaces and re-configures the `wlp6s0` interface accordingly. Once the new interfaces are created by the Linux kernel, the configuration of the interfaces is managed by udev and systemd in the usual way.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10121
+base-commit: e0d5b14ce412f6ff629d4fb5104d34a0b00804b7
