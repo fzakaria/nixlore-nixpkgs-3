@@ -1,15 +1,15 @@
 From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bash: cannot create directory '/nix/store/...-bash-4.3-p42': File exist
-Date: Mon, 28 Sep 2015 17:43:28 +0000
-Message-ID: <10098.closed.1443462208@nixpkgs.nixlore.dev>
-In-Reply-To: <10098@nixpkgs.nixlore.dev>
-References: <10098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix broken patch to nodejs-4-1 when building on Darwin
+Date: Mon, 28 Sep 2015 17:47:38 +0000
+Message-ID: <10095.c143818769@nixpkgs.nixlore.dev>
+In-Reply-To: <10095@nixpkgs.nixlore.dev>
+References: <10095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10095#issuecomment-143818769
 X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Sounds like I should get my head out of sand and just update the no-xcode patch...
