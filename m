@@ -1,21 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] picolisp, ccl and sbcl improvements
-Date: Tue, 29 Sep 2015 20:06:02 +0000
-Message-ID: <10104.c144175337@nixpkgs.nixlore.dev>
-In-Reply-To: <10104@nixpkgs.nixlore.dev>
-References: <10104@nixpkgs.nixlore.dev>
+Subject: Re: darwin: http-parser doesn't build with sandbox enabled
+Date: Tue, 29 Sep 2015 20:12:12 +0000
+Message-ID: <10091.c144178176@nixpkgs.nixlore.dev>
+In-Reply-To: <10091@nixpkgs.nixlore.dev>
+References: <10091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10104#issuecomment-144175337
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10091#issuecomment-144178176
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor Thank you for your feedback.  I have fixed what you suggested.
+I think there are two levels of solution here:
+1. Compile `sysctl` ourselves: http://www.opensource.apple.com/source/system_cmds/system_cmds-643.30.1/sysctl.tproj/
+2. Realize that most things that want `sysctl` are doing the sort of thing that we don't want them to do. In this case, it looks like `gyp` is trying to figure out how many CPUs we have so that presumably it can build things in parallel. We have a Nix variable for that, and `gyp` should be fixed to respect our variable.
 
-The only thing I left was pkgs in pkgs/development/compilers/sbcl/default.nix because otherwise it is not possible to refer to sbclBootstrap for the default case of sbclBootstrapHost.  Without explicit pkgs arg I get error "undefined variable ‘sbclBootstrap’".
-
-{ stdenv, fetchurl, pkgs, sbclBootstrapHost ? "${pkgs.sbclBootstrap}/bin/sbcl --disable-debugger --no-userinit --no-sysinit", which }:
-
-Please let me know if I need to change anything.
+Obviously, I'd prefer #2 :smile:
