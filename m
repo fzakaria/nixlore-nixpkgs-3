@@ -1,15 +1,16 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdk-pixbuf 2.31.7 does not build on Darwin
-Date: Tue, 29 Sep 2015 22:25:20 +0000
-Message-ID: <10136.c144208418@nixpkgs.nixlore.dev>
-In-Reply-To: <10136@nixpkgs.nixlore.dev>
-References: <10136@nixpkgs.nixlore.dev>
+Subject: Konqueror man support
+Date: Tue, 29 Sep 2015 22:28:26 +0000
+Message-ID: <10145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10136#issuecomment-144208418
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10145
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Nope.
+I discovered Konqueror have support for displaying man pages, typing url man:swapon should show a man page. Some patch is needed for this to work, in konqueror or somewhere I don't know.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10145
