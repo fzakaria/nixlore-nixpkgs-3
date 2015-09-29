@@ -1,21 +1,20 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "mstrm" <mstrm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fish: math command is missing bc
-Date: Tue, 29 Sep 2015 21:27:38 +0000
-Message-ID: <10141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] audacity: Use soundtouch
+Date: Tue, 29 Sep 2015 21:29:56 +0000
+Message-ID: <10142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10141
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10142
+X-GitHub-Login: mstrm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-> math 20
-env: bc: No such file or directory
-```
+This enables change pitch (without changing tempo) and change tempo
+(without changing pitch) effects. It works for me.
 
-cc @ocharles
+@the-kenny
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/10141
+GitHub: https://github.com/NixOS/nixpkgs/pull/10142
+base-commit: 922d3ec839ef24bea419dc9350b860830c0b46f5
