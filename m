@@ -1,15 +1,17 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin: nodejs build fails when applying patch /nix/store/...-no-xcode.patch
-Date: Tue, 29 Sep 2015 20:53:56 +0000
-Message-ID: <10109.c144188468@nixpkgs.nixlore.dev>
-In-Reply-To: <10109@nixpkgs.nixlore.dev>
-References: <10109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gyp: Fix sandboxed build on stdenvDarwinPure
+Date: Tue, 29 Sep 2015 20:54:27 +0000
+Message-ID: <10140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10109#issuecomment-144188468
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10140
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is already fixed in staging, let me see if I can find the commit...
+Fixes #10091
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10140
+base-commit: 92e98c2b03611c04eddd9f0d53641d1e84f800fc
