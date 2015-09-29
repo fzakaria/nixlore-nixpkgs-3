@@ -1,32 +1,21 @@
-From: "Christian Gram Kalhauge" <christian@kalhauge.dk>
+From: "Nekroze" <Nekroze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Disable haddock from hnn
-Date: Tue, 29 Sep 2015 05:02:12 +0000
-Message-ID: <10128.patch.a43f2113e683@nixpkgs.nixlore.dev>
-In-Reply-To: <10128@nixpkgs.nixlore.dev>
-References: <10128@nixpkgs.nixlore.dev>
+Subject: Re: Docker service not starting with ZFS storage driver.
+Date: Tue, 29 Sep 2015 06:30:00 +0000
+Message-ID: <10127.c143958253@nixpkgs.nixlore.dev>
+In-Reply-To: <10127@nixpkgs.nixlore.dev>
+References: <10127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10128/commits/a43f2113e68359530c5fc1fdc595c83be9adf3ab
-X-GitHub-Login: kalhauge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10127#issuecomment-143958253
+X-GitHub-Login: Nekroze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disabling haddock in hnn, because the inline '-- ^' is broken, this
-breaks the build. By ignoring the haddock build, `hnn` builds again.
----
- pkgs/development/haskell-modules/hackage-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+I did end playing around with this more and noticed that I can successfully start the docker daemon so long as I use the command in the systemd file in a shell as root. however systemd executing the same thing fails and causes the error. Oddly enough I am now getting a different error from the systemd service, the one that shows that docker is capable of using the specified storage driver but that something else went wrong.
 
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index d91f8153e20c..d96da945d1e9 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -89389,6 +89389,7 @@ self: {
-        pname = "hnn";
-        version = "0.2.0.0";
-        sha256 = "5cea3b1ab4be9df69328ad31c77fbf3daf0be39c0c92e17e15709ea582ce228e";
-+       doHaddock = false;
-        libraryHaskellDepends = [
-          base binary bytestring hmatrix mwc-random random vector
-          vector-binary-instances zlib
+```
+Error starting daemon: error initializing graphdriver: prerequisites for driver not satisfied (wrong filesystem?)
+```
+
+The part that is confusing me, and I think the crux of the issue, is that I can start the daemon in a shell as root but systemd can't.
