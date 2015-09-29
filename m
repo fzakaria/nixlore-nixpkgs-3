@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: update python_framework.patch for darwin
-Date: Tue, 29 Sep 2015 19:42:36 +0000
-Message-ID: <9646.merged.1443555756@nixpkgs.nixlore.dev>
-In-Reply-To: <9646@nixpkgs.nixlore.dev>
-References: <9646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Updated atom to 1.0.10
+Date: Tue, 29 Sep 2015 20:15:31 +0000
+Message-ID: <9605.c144179191@nixpkgs.nixlore.dev>
+In-Reply-To: <9605@nixpkgs.nixlore.dev>
+References: <9605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9646
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9605#issuecomment-144179191
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e166298ed3a46c50a0c94c0b9ec339aedca9859d.
+I've tried 1.0.19, all the same :/ Tried many different things what could be wrong, can't figure out what's going on. Maybe time to package atom from source?
