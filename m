@@ -1,20 +1,17 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: redshift-gtk: Can't find GTK
-Date: Tue, 29 Sep 2015 22:59:17 +0000
-Message-ID: <10097.c144215141@nixpkgs.nixlore.dev>
-In-Reply-To: <10097@nixpkgs.nixlore.dev>
-References: <10097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs: init go-ethereum at 1.1.3
+Date: Tue, 29 Sep 2015 23:02:33 +0000
+Message-ID: <10146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10097#issuecomment-144215141
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10146
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, at least it works now :).
+@edolstra @wkennington where i should put this? I think it should be separate package, but it breaks current design. Do we have an agreement what to do with go packages?
 
-I am interesting in looking into the icon, since there's also an
-icon-related file collision when trying to install both Redshift and
-Claws into a user environment (not on NixOS right now, can't recall
-which file, icon.theme or something like that).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10146
+base-commit: 05fd70b4be7d80dedcb005698ed4d2095111a6b1
