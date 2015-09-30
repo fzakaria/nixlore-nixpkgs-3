@@ -1,19 +1,15 @@
-From: "a1russell" <a1russell@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwarf-fortress: add dfhack
-Date: Wed, 30 Sep 2015 14:21:20 +0000
-Message-ID: <10082.c144426778@nixpkgs.nixlore.dev>
-In-Reply-To: <10082@nixpkgs.nixlore.dev>
-References: <10082@nixpkgs.nixlore.dev>
+Subject: Re: gdk-pixbuf 2.31.7 does not build on Darwin
+Date: Wed, 30 Sep 2015 15:36:28 +0000
+Message-ID: <10136.c144449149@nixpkgs.nixlore.dev>
+In-Reply-To: <10136@nixpkgs.nixlore.dev>
+References: <10136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10082#issuecomment-144426778
-X-GitHub-Login: a1russell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10136#issuecomment-144449149
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, unfortunately I didn't. That must have happened as I was working on this. I did try to ask around on IRC a few times, and @roconnor said it would be fine for me to work on this, but I never caught you @the-kenny.
-
-I haven't had a chance to try that new package yet, but from reading it seems that it would require two steps: run `dfhack_install_dir` and _then_ run `dfhack`.
-
-My approach I am hoping is cleaner than that. If I'm wrong about how to run dfhack from #9972 then problem solved for me.
+I'm all for disabling the `gdk-pixbuf` tests.  That has been one of the most fragile expressions I've ever used on Darwin, as the tests sometimes fail without reason.  However, 2.31.6 does build reliably so far.
