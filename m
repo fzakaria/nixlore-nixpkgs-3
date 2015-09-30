@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS closure size increase
-Date: Tue, 29 Sep 2015 09:48:30 +0000
-Message-ID: <8990.closed.1443520110@nixpkgs.nixlore.dev>
-In-Reply-To: <8990@nixpkgs.nixlore.dev>
-References: <8990@nixpkgs.nixlore.dev>
+Subject: Re: Git tags for NixOS releases
+Date: Wed, 30 Sep 2015 22:21:08 +0000
+Message-ID: <9009.c144560747@nixpkgs.nixlore.dev>
+In-Reply-To: <9009@nixpkgs.nixlore.dev>
+References: <9009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8990
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9009#issuecomment-144560747
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Done
