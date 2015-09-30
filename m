@@ -1,18 +1,52 @@
 From: "novaluke" <novaluke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Provide the package versions in `ghcjs-boot` to GHC as well
-Date: Wed, 30 Sep 2015 01:58:33 +0000
-Message-ID: <10147@nixpkgs.nixlore.dev>
+Subject: nix-build isn't working with GHCJS
+Date: Wed, 30 Sep 2015 02:31:29 +0000
+Message-ID: <10148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10148
 X-GitHub-Login: novaluke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ghcjs-boot` uses its own versions of [several packages](https://github.com/ghcjs/ghcjs-boot/tree/master/boot). When working on a project using both GHC and GHCJS it would be good to be able to use the exact same versions of these packages across both halves of the project. This is currently not possible because `nixpkgs` just [hands off](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/haskell-modules/configuration-ghcjs.nix#L16) responsibility for those packages to `ghcjs`, so there is no way to access their derivations.
+When using `nix-build` with a GHCJS `mkDerivation` I end up with the following message:
 
-I don't think it's as simple as going through and adding the derivations to [configuration-ghcjs.nix](pkgs/development/haskell-modules/configuration-ghcjs.nix), though - changing the derivations from `null` to an actual derivation seems like it would cause problems on the GHCJS side of things. I'm not sure how this could be solved, but it would be great if we could get something going!
+```
+$ nix-build
+...
+In-place registering foo-0.0.0...
+all.js:
+'/nix/store/b4hm2k5lzqjr4d6zs5ikqf5y2ivijzsa-ghcjs-0.1.0/bin/ghcjs-pkg' exited
+with an error:
+foo-0.0.0: Warning: haddock-interfaces:
+/tmp/nix-build-haskell-foo-0.0.0.drv-0/yesod/dist/doc/html/foo/foo.haddock
+doesn't exist or isn't a file
+foo-0.0.0: Warning: haddock-html:
+/tmp/nix-build-haskell-foo-0.0.0.drv-0/yesod/dist/doc/html/foo doesn't
+exist or isn't a directory
+foo-0.0.0: cannot find any of
+["Client.hi","Client.p_hi","Client.dyn_hi","Client.js_hi","Client.js_p_hi"]
+(use --force to override)
+builder for ‘/nix/store/1nq7hzgy9lhp3r9kpxjlzpcpkxr45asz-haskell-foo-0.0.0.drv’ failed with exit code 1
+error: build of ‘/nix/store/1nq7hzgy9lhp3r9kpxjlzpcpkxr45asz-haskell-foo-0.0.0.drv’ failed
+```
+
+I'm not sure where this error is coming from or why I'm getting it. My derivation looks like the following:
+
+``` nix
+mkDerivation {
+  pname = "foo";
+  version = "0.0.0";
+  src = ./.;
+  isLibrary = true;
+  isExecutable = true;
+  buildDepends = [ ... ];
+  license = "undefined";
+}
+```
+
+Setting `doCheck`, `doHoogle`, and `doHaddock` to false don't appear to make a difference. As a workaround I'm just using `nix-shell --run 'ghcjs Client.hs'` instead, but it would be nice to get `nix-build` working.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/10147
+GitHub: https://github.com/NixOS/nixpkgs/issues/10148
