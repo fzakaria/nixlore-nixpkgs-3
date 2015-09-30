@@ -1,21 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sshd service: allow override of AuthorizedKeysFiles
-Date: Wed, 30 Sep 2015 17:34:00 +0000
-Message-ID: <10155.c144484935@nixpkgs.nixlore.dev>
+Date: Wed, 30 Sep 2015 17:38:34 +0000
+Message-ID: <10155.c144486357@nixpkgs.nixlore.dev>
 In-Reply-To: <10155@nixpkgs.nixlore.dev>
 References: <10155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10155#issuecomment-144484935
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10155#issuecomment-144486357
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changing this is dangerous because it can cause people to be locked out of their systems. For instance, the VirtualBox NixOps image has:
+This doesn't change the default, it just allows you to override it. I agree that it can be dangerous to change, which is why I asked about adding a note - I'm not sure where to document that.
 
-```
-services.openssh.authorizedKeysFiles = [ ".vbox-nixops-client-key" ];
-```
-
-With this PR, such VMs would no longer allow logging in via the keys in ~/.ssh/authorized_keys.
+I personally use CAs instead of raw pubkeys, so I prefer to set this to the empty list. I'm new to NixOS and I wasn't able to change the setting from my configuration.nix - let me know if I'm missing something.
