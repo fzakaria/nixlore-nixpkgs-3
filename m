@@ -1,15 +1,15 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: redshift-gtk: Can't find GTK
-Date: Wed, 30 Sep 2015 08:37:20 +0000
-Message-ID: <10097.c144328173@nixpkgs.nixlore.dev>
-In-Reply-To: <10097@nixpkgs.nixlore.dev>
-References: <10097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heatseeker: init at 1.3.0
+Date: Wed, 30 Sep 2015 09:26:57 +0000
+Message-ID: <10066.c144337143@nixpkgs.nixlore.dev>
+In-Reply-To: <10066@nixpkgs.nixlore.dev>
+References: <10066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10097#issuecomment-144328173
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10066#issuecomment-144337143
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the collision so LGTM (doesn't help the tray icon).  Would you mind pushing khumba/nixpkgs@f81109a to master please, with the corresponding fix for Claws?
+Okay, I ran `nox-review pr 10066` locally and that works too, so I think this must be a spurious failure.
