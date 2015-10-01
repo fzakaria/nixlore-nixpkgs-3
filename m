@@ -1,27 +1,21 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "mstrm" <mstrm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pantheon-terminal: window-size not saved
-Date: Thu, 01 Oct 2015 20:09:15 +0000
-Message-ID: <10171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: Use soundtouch
+Date: Thu, 01 Oct 2015 21:02:37 +0000
+Message-ID: <10142.c144847327@nixpkgs.nixlore.dev>
+In-Reply-To: <10142@nixpkgs.nixlore.dev>
+References: <10142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10171
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10142#issuecomment-144847327
+X-GitHub-Login: mstrm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ pantheon-terminal 
-[_LOG_LEVEL_INFO 22:05:38.383910] Application.vala:153: Terminal version: 0.3.1.3
-[_LOG_LEVEL_INFO 22:05:38.383989] Application.vala:155: Kernel version: 3.18.21
-[_LOG_LEVEL_INFO 22:05:38.387631] [GLib-GIO] Using the 'memory' GSettings backend.  Your settings will not be saved or shared with other applications.
-[_LOG_LEVEL_WARN 22:05:38.387856] [GLib-GObject] The property GSettings:schema is deprecated and shouldn't be used anymore. It will be removed in a future version.
-[_LOG_LEVEL_DEBUG 22:05:38.387923] Settings.vala:158: Loading settings from schema 'org.pantheon.terminal.saved-state'
-[_LOG_LEVEL_DEBUG 22:05:38.388443] Settings.vala:158: Loading settings from schema 'org.pantheon.terminal.settings'
-[_LOG_LEVEL_WARN 22:05:38.709549] Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
-```
+Yes, that feature "change pitch", and "change tempo" gets added by this commit. For me those are not available on linux without soundtouch.
 
-cc @ollieh
+It is interesting that it refuses to build on you computer. The way I thought nixos worked, is that if you have the same currentSystem and the same checkout (commit) of nixpkgs on two computers, then you are guaranted that the build either works on both of them or fails on both of them (unless the builder does something crazy like fail on a certain time).
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/10171
+If you have the time you could checkout this commit in nixpkgs (you dont have to upgrade your computer), and run nix-build <path to nixpkgs> -A audacity (on the computer that failed). The exact currentSystem for me is "x86_64-linux", which should be the same for you.
+
+However travis also fails so maybe something is wrong.
