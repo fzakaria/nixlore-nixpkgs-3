@@ -1,12 +1,12 @@
 From: "ardumont" <ardumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-packages: importmagic init at 0.1.3
-Date: Thu, 01 Oct 2015 10:24:38 +0000
-Message-ID: <10071.closed.1443695078@nixpkgs.nixlore.dev>
-In-Reply-To: <10071@nixpkgs.nixlore.dev>
-References: <10071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-packages: elpy 1.0.1 -> 1.9.0
+Date: Thu, 01 Oct 2015 10:25:05 +0000
+Message-ID: <10096.closed.1443695105@nixpkgs.nixlore.dev>
+In-Reply-To: <10096@nixpkgs.nixlore.dev>
+References: <10096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10096
 X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
