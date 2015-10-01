@@ -1,15 +1,15 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "Nekroze" <Nekroze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacity: Use soundtouch
-Date: Thu, 01 Oct 2015 22:36:53 +0000
-Message-ID: <10142.closed.1443739013@nixpkgs.nixlore.dev>
-In-Reply-To: <10142@nixpkgs.nixlore.dev>
-References: <10142@nixpkgs.nixlore.dev>
+Subject: Re: Docker service not starting with ZFS storage driver.
+Date: Thu, 01 Oct 2015 23:55:03 +0000
+Message-ID: <10127.c144880196@nixpkgs.nixlore.dev>
+In-Reply-To: <10127@nixpkgs.nixlore.dev>
+References: <10127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10142
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10127#issuecomment-144880196
+X-GitHub-Login: Nekroze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@offlinehacker Indeed i have tried running the executable mentioned in systemd by specifying the full path. Just dont understand why systemd fails to start the service when I can run the command it says is failing.
