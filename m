@@ -1,48 +1,65 @@
 From: "Antoine R. Dumont" <antoine.romain.dumont@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] emacs-packages: pyvenv init at 1.7
-Date: Thu, 01 Oct 2015 11:51:30 +0000
-Message-ID: <10167.patch.d69c493eed80@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] emacs-packages: elpy init at 1.9.0
+Date: Thu, 01 Oct 2015 11:51:31 +0000
+Message-ID: <10167.patch.3e9173943789@nixpkgs.nixlore.dev>
 In-Reply-To: <10167@nixpkgs.nixlore.dev>
 References: <10167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10167/commits/d69c493eed8013446fcc3b1d3f8f959a83372969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10167/commits/3e917394378969edc0c2d4e45f1f04761d8dce6e
 X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/emacs-packages.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/top-level/emacs-packages.nix | 36 +++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
 diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index e16cafade0e1..393ce3436447 100644
+index 393ce3436447..360096aa1ffb 100644
 --- a/pkgs/top-level/emacs-packages.nix
 +++ b/pkgs/top-level/emacs-packages.nix
-@@ -1233,6 +1233,25 @@ let self = _self // overrides;
-     meta = { license = gpl3Plus; };
+@@ -440,6 +440,42 @@ let self = _self // overrides;
+     };
    };
  
-+  pyvenv = melpaBuild rec {
-+    pname = "pyvenv";
-+    version = "1.7";
++  elpy = melpaBuild rec {
++    pname   = "elpy";
++    version = "1.9.0";
 +    src = fetchFromGitHub {
 +      owner  = "jorgenschaefer";
 +      repo   = pname;
-+      rev    = "e4f2fa7a32cf480f34d628d8eb5b9b60374d0e8e";
-+      sha256 = "1669id1p69kpq8zzldxj1p6iyz68701snn462g22k2acfzc2bfha";
++      rev    = "39ea47c73f040ce8dcc1c2d2639ebc0eb57ab8c8";
++      sha256 = "0q3av1qv4m6aj4bil608f688hjpr5px8zqnnrdqx784nz98rpjrs";
 +    };
++
++    patchPhase = ''
++      for file in elpy.el elpy-pkg.el; do
++        substituteInPlace $file \
++            --replace "company \"0.8.2\"" "company \"${company.version}\"" \
++            --replace "find-file-in-project \"3.3\"" "find-file-in-project \"${find-file-in-project.version}\"" \
++            --replace "highlight-indentation \"0.5.0\"" "highlight-indentation \"${highlight-indentation.version}\"" \
++            --replace "pyvenv \"1.3\"" "pyvenv \"${pyvenv.version}\"" \
++            --replace "yasnippet \"0.8.0\"" "yasnippet \"${yasnippet.version}\""
++     done
++    '';
++
++    packageRequires = [
++      company find-file-in-project highlight-indentation pyvenv yasnippet
++    ];
++
 +    meta = {
-+      description = "Python virtual environment interface for Emacs";
++      description = "Emacs Python Development Environment";
 +      longDescription = ''
-+        This is a simple global minor mode which will replicate the changes done
-+        by virtualenv activation inside Emacs.
++        Elpy is an Emacs package to bring powerful Python editing to Emacs.
++        It combines a number of other packages, both written in Emacs Lisp as
++        well as Python.
 +      '';
-+      license = gpl2Plus;
++      license = gpl3Plus;
 +    };
 +  };
 +
-   rainbow-delimiters = melpaBuild rec {
-     pname = "rainbow-delimiters";
-     version = "2.1.1";
+   engine-mode = melpaBuild rec {
+     pname = "engine-mode";
+     version = "1.0.0";
