@@ -1,15 +1,15 @@
-From: "svenkeidel" <svenkeidel@users.noreply.github.com>
+From: "ardumont" <ardumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell: Feldspar does not compile with Syntactic >= 2.0
-Date: Thu, 01 Oct 2015 14:47:51 +0000
-Message-ID: <10164.closed.1443710871@nixpkgs.nixlore.dev>
-In-Reply-To: <10164@nixpkgs.nixlore.dev>
-References: <10164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [python+emacs packages] Update elpy environment
+Date: Thu, 01 Oct 2015 15:33:55 +0000
+Message-ID: <10167.c144764151@nixpkgs.nixlore.dev>
+In-Reply-To: <10167@nixpkgs.nixlore.dev>
+References: <10167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10164
-X-GitHub-Login: svenkeidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10167#issuecomment-144764151
+X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@oxij Thanks!
