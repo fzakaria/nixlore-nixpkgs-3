@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capnproto: 0.5.1.2 -> 0.5.3
-Date: Thu, 01 Oct 2015 12:16:44 +0000
-Message-ID: <10124.merged.1443701804@nixpkgs.nixlore.dev>
-In-Reply-To: <10124@nixpkgs.nixlore.dev>
-References: <10124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networking module: init 'wlanInterfaces' option
+Date: Thu, 01 Oct 2015 13:39:58 +0000
+Message-ID: <10121.c144728499@nixpkgs.nixlore.dev>
+In-Reply-To: <10121@nixpkgs.nixlore.dev>
+References: <10121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10124
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10121#issuecomment-144728499
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 375ab720b3e7a1939fe38e2cbe134289fcab0cd1.
+@edolstra Thanks a lot for your support on that PR! I think it's ready to be merged.
