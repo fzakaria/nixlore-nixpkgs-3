@@ -1,35 +1,27 @@
-From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <benno.fuenfstueck@gmail.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell: shared libs must be enabled for new ghcs
-Date: Thu, 01 Oct 2015 19:35:27 +0000
-Message-ID: <10170.patch.d1e0c5e25022@nixpkgs.nixlore.dev>
-In-Reply-To: <10170@nixpkgs.nixlore.dev>
-References: <10170@nixpkgs.nixlore.dev>
+Subject: pantheon-terminal: window-size not saved
+Date: Thu, 01 Oct 2015 20:09:15 +0000
+Message-ID: <10171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10170/commits/d1e0c5e25022cf17e37c6db153490ca4b6c2e541
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10171
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/generic-builder.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+```
+$ pantheon-terminal 
+[_LOG_LEVEL_INFO 22:05:38.383910] Application.vala:153: Terminal version: 0.3.1.3
+[_LOG_LEVEL_INFO 22:05:38.383989] Application.vala:155: Kernel version: 3.18.21
+[_LOG_LEVEL_INFO 22:05:38.387631] [GLib-GIO] Using the 'memory' GSettings backend.  Your settings will not be saved or shared with other applications.
+[_LOG_LEVEL_WARN 22:05:38.387856] [GLib-GObject] The property GSettings:schema is deprecated and shouldn't be used anymore. It will be removed in a future version.
+[_LOG_LEVEL_DEBUG 22:05:38.387923] Settings.vala:158: Loading settings from schema 'org.pantheon.terminal.saved-state'
+[_LOG_LEVEL_DEBUG 22:05:38.388443] Settings.vala:158: Loading settings from schema 'org.pantheon.terminal.settings'
+[_LOG_LEVEL_WARN 22:05:38.709549] Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+```
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 8e2a61806022..aeec40f226b6 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -49,6 +49,12 @@
- 
- assert editedCabalFile != null -> revision != null;
- 
-+# GHC >= 7.8 uses the platform's dynamic loader for loading packages
-+# at runtime (used for interactive code evaluation, like done by GHCi
-+# or TemplateHaskell), which requires that we build shared libraries
-+# as well.
-+assert (!(ghc.isGhcjs or false) && stdenv.lib.versionOlder "7.7" ghc.version) -> enableSharedLibraries;
-+
- let
- 
-   inherit (stdenv.lib) optional optionals optionalString versionOlder
+cc @ollieh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10171
