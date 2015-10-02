@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lsof-4.87 fails on Mac OS X 10.9
-Date: Fri, 02 Oct 2015 23:29:03 +0000
-Message-ID: <4778.c145182779@nixpkgs.nixlore.dev>
-In-Reply-To: <4778@nixpkgs.nixlore.dev>
-References: <4778@nixpkgs.nixlore.dev>
+Subject: Re: Trim whitespace for screen and programlisting elements in manual
+Date: Fri, 02 Oct 2015 23:30:18 +0000
+Message-ID: <4996.c145182902@nixpkgs.nixlore.dev>
+In-Reply-To: <4996@nixpkgs.nixlore.dev>
+References: <4996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4778#issuecomment-145182779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4996#issuecomment-145182902
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still a problem?
+ok, too much work for little gain
