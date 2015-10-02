@@ -1,21 +1,61 @@
-From: "k0001" <k0001@users.noreply.github.com>
+From: "Renzo Carbonara" <gnuk0001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidiabl: fix for kernel >= 4
-Date: Fri, 02 Oct 2015 03:53:32 +0000
-Message-ID: <10174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidiabl: fix for kernel >= 4
+Date: Fri, 02 Oct 2015 03:53:33 +0000
+Message-ID: <10174.patch.e0087d8d6526@nixpkgs.nixlore.dev>
+In-Reply-To: <10174@nixpkgs.nixlore.dev>
+References: <10174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10174/commits/e0087d8d65264643dfcd4886ad89b4daca265f29
 X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch allows `nvidiabl` to compile with `linux >= 4`, while still continuing to compile with older versions. I tried locally with `linuxPackages` (3.18) and `linuxPackages_4_2`.
-
-The patch has been reported upstream already https://github.com/guillaumezin/nvidiabl/pull/105
-
-I would appreciate it if this patch can find its way into the `release-15.09` branch too (assuming that's where the `nixos-15.09` gets its updates from).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/10174
-base-commit: 9594fcf5eca4c4d97d0e76ea97982a7fb271c7ff
+ pkgs/os-specific/linux/nvidiabl/default.nix   |  2 ++
+ .../linux/nvidiabl/linux4compat.patch         | 22 +++++++++++++++++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/nvidiabl/linux4compat.patch
+
+diff --git a/pkgs/os-specific/linux/nvidiabl/default.nix b/pkgs/os-specific/linux/nvidiabl/default.nix
+index a5a43926e045..a6797608664f 100644
+--- a/pkgs/os-specific/linux/nvidiabl/default.nix
++++ b/pkgs/os-specific/linux/nvidiabl/default.nix
+@@ -8,6 +8,8 @@ stdenv.mkDerivation {
+     sha256 = "1c7ar39wc8jpqh67sw03lwnyp0m9l6dad469ybqrgcywdiwxspwj";
+   };
+ 
++  patches = [ ./linux4compat.patch ];
++
+   preConfigure = ''
+     sed -i 's|/sbin/depmod|#/sbin/depmod|' Makefile
+   '';
+diff --git a/pkgs/os-specific/linux/nvidiabl/linux4compat.patch b/pkgs/os-specific/linux/nvidiabl/linux4compat.patch
+new file mode 100644
+index 000000000000..ad8236a2b630
+--- /dev/null
++++ b/pkgs/os-specific/linux/nvidiabl/linux4compat.patch
+@@ -0,0 +1,22 @@
++From 2bf6f08b2492cc04a2c39fdcb22a2d0c18963d1c Mon Sep 17 00:00:00 2001
++From: sonic414 <sonic414@gmail.com>
++Date: Tue, 28 Apr 2015 19:30:15 +0530
++Subject: [PATCH] strnicmp to strncasecmp in Linux 4.0.0
++
++---
++ nvidiabl-module.c | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/nvidiabl-module.c b/nvidiabl-module.c
++index b789ea4..b306579 100644
++--- a/nvidiabl-module.c
+++++ b/nvidiabl-module.c
++@@ -214,7 +214,7 @@ static int __init nvidiabl_init(void)
++ #if LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,39)
++ 	
++ 	for (iii = 0 ; iii < sizeof(backlight_type_ids) ; iii++) {
++-		if (strnicmp(bl_type, backlight_type_ids[iii].id, sizeof(bl_type)) == 0) {
+++		if (strncasecmp(bl_type, backlight_type_ids[iii].id, sizeof(bl_type)) == 0) {
++ 			props.type = backlight_type_ids[iii].type;
++ 			printk(KERN_INFO "nvidiabl: backlight type is %s\n", backlight_type_ids[iii].id);
++ 		}
