@@ -1,34 +1,34 @@
-From: "dmalikov" <dmalikov@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `nix-env -iA nixpkgs.hello` fails with `File name too long` error on Darwin
-Date: Fri, 02 Oct 2015 19:54:36 +0000
-Message-ID: <10188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nasty: init at 0.6
+Date: Fri, 02 Oct 2015 19:58:56 +0000
+Message-ID: <10189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10188
-X-GitHub-Login: dmalikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10189
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
->> nix-env -iA nixpkgs.hello
-installing ‘hello-2.10’
-...
-building path(s) ‘/nix/store/j2pznrp1s8vzjfjg12f9iqjriv7i7287-architecture-265’
-unpacking sources
-unpacking source archive /nix/store/6biigblkl6k2klgkqwsf0r9v3yb14301-architecture-265.tar.gz
-source root is architecture-265
-installing
-...
-post-installation fixup
-gzipping man pages in /nix/store/japcp50p0r6qh8vn4cffgmbi3jrvvd4q-cpio-2.12
-stripping (with flags -S) in /nix/store/japcp50p0r6qh8vn4cffgmbi3jrvvd4q-cpio-2.12/bin
-error (ignored): getting status of ‘/private/var/folders/4z/wrr232f910s5lk_j2zmn3y1m0000gn/T/nix-build-cpio-2.12.drv-0/cpio-2.12/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---’: File name too long
-error: getting status of ‘/private/var/folders/4z/wrr232f910s5lk_j2zmn3y1m0000gn/T/nix-build-cpio-2.12.drv-0/cpio-2.12/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---/confdir-14B---’: File name too long
-```
+it compiles and can get started, but don't work.
 
-Full log: http://lpaste.net/raw/7923154109140566016
-Latest nixpkgs revision: 423613129505299ee0779863cd759c0afb31ce24
+always the gpg-agent get's started and asks for the password.
+this is a known problem of this program: http://manpages.ubuntu.com/manpages/trusty/man1/nasty.1.html
+
+i tried one hour to fix it but it isn't worth the time since it is just a proof-of-concept.
+
+if someone want to use it, one have to disable the asking for the passphrase.
+
+you can `nix-env -iA nixos.pinentry` and create the file `~/.gnupg/gpg-agent.conf`
+get the path `whereis pinentry-curses`
+and put it in the file like:
+`pinentry-program /nix/store/379aaq5g4mjfg34pkz1rx5h02f3zk6sx-user-environment/bin/pinentry-curses`
+this way not a windows opens but you get asked on the console. nasty still don't do anything...
+
+https://dilawarnotes.wordpress.com/2013/02/13/disable-gpg-gui-asking-for-paraphrase/
+
+maybe we don't add this to nixpkgs or mark it as broken?
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/10188
+GitHub: https://github.com/NixOS/nixpkgs/pull/10189
+base-commit: b345f70939ca0249b9fc019d7c6acd2398f869d1
