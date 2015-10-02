@@ -1,8 +1,8 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] calibre-server service: init
-Date: Fri, 02 Oct 2015 14:04:44 +0000
-Message-ID: <10107.closed.1443794684@nixpkgs.nixlore.dev>
+Date: Fri, 02 Oct 2015 14:04:45 +0000
+Message-ID: <10107.reopened.1443794685@nixpkgs.nixlore.dev>
 In-Reply-To: <10107@nixpkgs.nixlore.dev>
 References: <10107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
