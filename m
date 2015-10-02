@@ -1,55 +1,15 @@
-From: "shdpl" <shdpl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: incorrect hostname --fqdn
-Date: Fri, 02 Oct 2015 13:45:29 +0000
-Message-ID: <10183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fully support large file on x86-32
+Date: Fri, 02 Oct 2015 13:59:44 +0000
+Message-ID: <10181.c145029529@nixpkgs.nixlore.dev>
+In-Reply-To: <10181@nixpkgs.nixlore.dev>
+References: <10181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10183
-X-GitHub-Login: shdpl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10181#issuecomment-145029529
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure whether it's a bug of nixos, but i noticed unusual situation about my configuration.
-
-This is invalid ( i think ) behavior
-
-``` nix
-{
-  networking = { 
-    hostName = "hostname";
-    domain = "domain.tld";
-  };
-}
-```
-
-``` bash
-# hostname --short
-hostname
-# hostname --domain
-(none)
-```
-
-After small change results are correct
-
-``` nix
-{
-  networking = { 
-    hostName = "hostname";
-    domain = "domain.tld";
-    search = [ "domain.tld" ];
-  };
-}
-```
-
-``` bash
-# hostname --short
-hostname
-# hostname --domain
-domain.tld
-```
-
-Nothing huge, but if one needs hostname correct --fqdn solution is not totally obvious.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/10183
+From what I read now, that define magically changes sizes of some fields, which may cause problem if the particular package isn't ready for it. I think it needs to be fixed per-package &ndash; it might often be called "large file support" (the problem shouldn't happen on x86_64).
