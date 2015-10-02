@@ -1,17 +1,17 @@
-From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jackmix: add to nixpkgs
-Date: Fri, 02 Oct 2015 22:06:05 +0000
-Message-ID: <10152.c145167282@nixpkgs.nixlore.dev>
-In-Reply-To: <10152@nixpkgs.nixlore.dev>
-References: <10152@nixpkgs.nixlore.dev>
+Subject: Re: fish: math command is missing bc
+Date: Fri, 02 Oct 2015 22:52:26 +0000
+Message-ID: <10141.c145174932@nixpkgs.nixlore.dev>
+In-Reply-To: <10141@nixpkgs.nixlore.dev>
+References: <10141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10152#issuecomment-145167282
-X-GitHub-Login: kampfschlaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10141#issuecomment-145174932
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor sounds good. But I think pulling in pkgs is from the examples in the wiki. I will probably change that with the next cleanup.
+@jagajaga Of course, but `math` is fish default functionality, see http://fishshell.com/docs/current/commands.html#math
 
-@lethalman as far as I have seen during my local compiles, the jack/jack.h of jack2 also includes uuid/uuid.h. At least both jack-versions should share the header.
+So it’s a dependency.
