@@ -1,34 +1,71 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "David Kleuker" <git@davidak.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nasty: init at 0.6
-Date: Fri, 02 Oct 2015 19:58:56 +0000
-Message-ID: <10189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nasty: init at 0.6
+Date: Fri, 02 Oct 2015 19:58:57 +0000
+Message-ID: <10189.patch.3de09c6594d4@nixpkgs.nixlore.dev>
+In-Reply-To: <10189@nixpkgs.nixlore.dev>
+References: <10189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10189/commits/3de09c6594d43314037357d7e26a5b8af3e661b7
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it compiles and can get started, but don't work.
-
-always the gpg-agent get's started and asks for the password.
-this is a known problem of this program: http://manpages.ubuntu.com/manpages/trusty/man1/nasty.1.html
-
-i tried one hour to fix it but it isn't worth the time since it is just a proof-of-concept.
-
-if someone want to use it, one have to disable the asking for the passphrase.
-
-you can `nix-env -iA nixos.pinentry` and create the file `~/.gnupg/gpg-agent.conf`
-get the path `whereis pinentry-curses`
-and put it in the file like:
-`pinentry-program /nix/store/379aaq5g4mjfg34pkz1rx5h02f3zk6sx-user-environment/bin/pinentry-curses`
-this way not a windows opens but you get asked on the console. nasty still don't do anything...
-
-https://dilawarnotes.wordpress.com/2013/02/13/disable-gpg-gui-asking-for-paraphrase/
-
-maybe we don't add this to nixpkgs or mark it as broken?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/10189
-base-commit: b345f70939ca0249b9fc019d7c6acd2398f869d1
+ pkgs/tools/security/nasty/default.nix | 32 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/security/nasty/default.nix
+
+diff --git a/pkgs/tools/security/nasty/default.nix b/pkgs/tools/security/nasty/default.nix
+new file mode 100644
+index 000000000000..6952ccc8ac45
+--- /dev/null
++++ b/pkgs/tools/security/nasty/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchurl, gpgme }:
++
++stdenv.mkDerivation rec {
++  name = "nasty-${version}";
++  version = "0.6";
++
++  src = fetchurl {
++    url = "http://www.vanheusden.com/nasty/${name}.tgz";
++    sha256 = "1dznlxr728k1pgy1kwmlm7ivyl3j3rlvkmq34qpwbwbj8rnja1vn";
++  };
++
++  buildInputs = [ gpgme ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp nasty $out/bin
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Recover the passphrase of your PGP or GPG-key";
++    longDescription = ''
++    Nasty is a program that helps you to recover the passphrase of your PGP or GPG-key
++    in case you forget or lost it. It is mostly a proof-of-concept: with a different implementation
++    this program could be at least 100x faster.
++    '';
++    homepage = http://www.vanheusden.com/nasty/;
++    license = licenses.gpl2;
++    maintainers = with maintainers; davidak;
++    platforms = with platforms; unix;
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9d77849bbb77..27914c13243b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2292,6 +2292,8 @@ let
+ 
+   namazu = callPackage ../tools/text/namazu { };
+ 
++  nasty = callPackage ../tools/security/nasty { };
++
+   nbd = callPackage ../tools/networking/nbd { };
+ 
+   ndjbdns = callPackage ../tools/networking/ndjbdns { };
