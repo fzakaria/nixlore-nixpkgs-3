@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd eats 100% of a single core
-Date: Fri, 02 Oct 2015 23:52:30 +0000
-Message-ID: <9429.closed.1443829950@nixpkgs.nixlore.dev>
-In-Reply-To: <9429@nixpkgs.nixlore.dev>
-References: <9429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] R: 3.2.1 -> 3.2.2
+Date: Sat, 03 Oct 2015 06:46:27 +0000
+Message-ID: <9291.c145210344@nixpkgs.nixlore.dev>
+In-Reply-To: <9291@nixpkgs.nixlore.dev>
+References: <9291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9429
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9291#issuecomment-145210344
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed by 87b75c33ced7a6c34e303662ac9658efaa880218
