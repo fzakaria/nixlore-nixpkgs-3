@@ -1,15 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-fhs-chrootenv: add /etc/os-release from host
-Date: Sat, 03 Oct 2015 12:47:02 +0000
-Message-ID: <10205.c145245798@nixpkgs.nixlore.dev>
-In-Reply-To: <10205@nixpkgs.nixlore.dev>
-References: <10205@nixpkgs.nixlore.dev>
+Subject: Re: build-fhs-userenv: add "extraBindMounts" option?
+Date: Sat, 03 Oct 2015 12:47:56 +0000
+Message-ID: <10204.c145245833@nixpkgs.nixlore.dev>
+In-Reply-To: <10204@nixpkgs.nixlore.dev>
+References: <10204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10205#issuecomment-145245798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10204#issuecomment-145245833
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thoughts? CC @abbradar.
+For example, I have a big disk at /data that I'd like to use from the chroot.
