@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FMOD libraries source unavailable
-Date: Sat, 03 Oct 2015 22:04:52 +0000
-Message-ID: <10213.c145293820@nixpkgs.nixlore.dev>
-In-Reply-To: <10213@nixpkgs.nixlore.dev>
-References: <10213@nixpkgs.nixlore.dev>
+Subject: GHCJS LTS package sets
+Date: Sat, 03 Oct 2015 23:01:27 +0000
+Message-ID: <10215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10213#issuecomment-145293820
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10215
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at http://www.fmod.org/download/, it doesn't seem to be meant to be freely distributable anymore as they apparently require registration.
+It's awesome that we have LTS package sets now, but they only work for GHC. Stackage supports/is-about-to-support using LTS with ghcjs, so it would be nice if we had ghcjs LTS package sets too.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10215
