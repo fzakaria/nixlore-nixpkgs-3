@@ -1,15 +1,15 @@
-From: "gridaphobe" <gridaphobe@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] guile: use GNU libtool even on darwin
-Date: Sat, 03 Oct 2015 16:49:56 +0000
-Message-ID: <10068.closed.1443890996@nixpkgs.nixlore.dev>
-In-Reply-To: <10068@nixpkgs.nixlore.dev>
-References: <10068@nixpkgs.nixlore.dev>
+Subject: Re: fish: math command is missing bc
+Date: Sat, 03 Oct 2015 19:11:17 +0000
+Message-ID: <10141.c145279674@nixpkgs.nixlore.dev>
+In-Reply-To: <10141@nixpkgs.nixlore.dev>
+References: <10141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10068
-X-GitHub-Login: gridaphobe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10141#issuecomment-145279674
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is  on unstable already. Problem is `math` is implemented as a fish file and probably calls `command bc` somewhere.
