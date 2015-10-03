@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-fhs-chrootenv: add /etc/os-release from host
-Date: Sat, 03 Oct 2015 13:59:10 +0000
-Message-ID: <10205.c145250656@nixpkgs.nixlore.dev>
-In-Reply-To: <10205@nixpkgs.nixlore.dev>
-References: <10205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: add debug builds support
+Date: Sat, 03 Oct 2015 13:59:12 +0000
+Message-ID: <10202.c145250672@nixpkgs.nixlore.dev>
+In-Reply-To: <10202@nixpkgs.nixlore.dev>
+References: <10202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10205#issuecomment-145250656
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10202#issuecomment-145250672
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would be somewhat misleading as it is on non-NixOS setups -- it would be better IMHO to write some NixOS-related thing here. Other than this, no complaints!
+It's very new. I plan to pick some packages to use it soon by default (down from mass-rebuild ones such as glibc). However, IMO it should be hand-checked per-package, as the packages may strip by themselves, and it likely increases link-time memory requirements (by multiples), etc.
