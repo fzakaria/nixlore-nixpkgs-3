@@ -1,10 +1,12 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build-fhs-chrootenv: add /etc/os-release from host
-Date: Sat, 03 Oct 2015 12:46:05 +0000
-Message-ID: <10205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-fhs-chrootenv: add /etc/os-release from host
+Date: Sat, 03 Oct 2015 12:46:06 +0000
+Message-ID: <10205.patch.05668fbe92d8@nixpkgs.nixlore.dev>
+In-Reply-To: <10205@nixpkgs.nixlore.dev>
+References: <10205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10205/commits/05668fbe92d805f311be54931d576ec1b0382def
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,11 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 This allows software inside the chroot to identify the host OS via the
 standard /etc/os-release file.
-
 ---
+ pkgs/build-support/build-fhs-chrootenv/env.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-I'm actually a bit unsure whether the chroot should be "opaque" or not, but I figure it's probably best to add /etc/os-release. (I guess there are other places where the host system info leaks in as well.)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/10205
-base-commit: 51db26ee030d108cdcc7881264636829c7f944bc
+diff --git a/pkgs/build-support/build-fhs-chrootenv/env.nix b/pkgs/build-support/build-fhs-chrootenv/env.nix
+index a2ac8288e8ec..9665c71d3dfd 100644
+--- a/pkgs/build-support/build-fhs-chrootenv/env.nix
++++ b/pkgs/build-support/build-fhs-chrootenv/env.nix
+@@ -95,6 +95,7 @@ let
+       # symlink other core stuff
+       ln -s /host-etc/localtime localtime
+       ln -s /host-etc/machine-id machine-id
++      ln -s /host-etc/os-release os-release
+ 
+       # symlink PAM stuff
+       ln -s /host-etc/pam.d pam.d
