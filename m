@@ -1,15 +1,23 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_django:_make_all_django_addon_packages_depend_o?= =?utf-8?q?n_generic_"django",_al=E2=80=A6?=
-Date: Sat, 03 Oct 2015 12:57:51 +0000
-Message-ID: <8986.c145246155@nixpkgs.nixlore.dev>
-In-Reply-To: <8986@nixpkgs.nixlore.dev>
-References: <8986@nixpkgs.nixlore.dev>
+Subject: Re: Qt5 TLS is not packaged properly
+Date: Sat, 03 Oct 2015 16:39:03 +0000
+Message-ID: <9018.c145263591@nixpkgs.nixlore.dev>
+In-Reply-To: <9018@nixpkgs.nixlore.dev>
+References: <9018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8986#issuecomment-145246155
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9018#issuecomment-145263591
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh that was a pleasant surprise.
+This is fixed. Closed. (I hope that works from my phone)
+
+On Sat, Oct 3, 2015, 02:21 Vladimír Čunát notifications@github.com wrote:
+
+> Ping.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/9018#issuecomment-145230362.
