@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Git tags for NixOS releases
-Date: Fri, 02 Oct 2015 23:50:54 +0000
-Message-ID: <9009.closed.1443829854@nixpkgs.nixlore.dev>
-In-Reply-To: <9009@nixpkgs.nixlore.dev>
-References: <9009@nixpkgs.nixlore.dev>
+Subject: Re: Qt5 TLS is not packaged properly
+Date: Sat, 03 Oct 2015 09:21:20 +0000
+Message-ID: <9018.c145230362@nixpkgs.nixlore.dev>
+In-Reply-To: <9018@nixpkgs.nixlore.dev>
+References: <9018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9009
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9018#issuecomment-145230362
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Ping.
