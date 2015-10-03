@@ -1,15 +1,17 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "khumba" <khumba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fully support large file on x86-32
-Date: Sat, 03 Oct 2015 00:06:30 +0000
-Message-ID: <10181.c145186116@nixpkgs.nixlore.dev>
-In-Reply-To: <10181@nixpkgs.nixlore.dev>
-References: <10181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] claws-mail: 3.11.1 -> 3.12.0, remove priority workaround
+Date: Sat, 03 Oct 2015 01:29:49 +0000
+Message-ID: <10191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10181#issuecomment-145186116
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10191
+X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-another problem i was wondering how to solve for the patches I've been doing, this is only required on 32bit builds, it isn't needed at all on 64bit builds, so that means adding some clutter with if (system == ...) everywhere
+I've been using Claws 3.12.0 for about a week without problems, and I don't see any blockers upstream.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10191
+base-commit: 3a658f4c41d9e30c31d366f2388c69181e8cb3d1
