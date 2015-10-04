@@ -1,17 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHCJS LTS package sets
-Date: Sun, 04 Oct 2015 14:58:15 +0000
-Message-ID: <10215.c145356135@nixpkgs.nixlore.dev>
-In-Reply-To: <10215@nixpkgs.nixlore.dev>
-References: <10215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/jenkins: rework environment handling
+Date: Sun, 04 Oct 2015 15:03:36 +0000
+Message-ID: <10227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10215#issuecomment-145356135
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10227
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hah. In the short term, I believe there exists versions of ghcjs for only more recent LTSs.
+Jenkins gets (by default) an additional environment of
 
-In the long term, yes I suppose it will double the number of package sets. Is that a problem though? We don't need to cache every package set. And since the LTS has the same packages for GHC or GHCJS, it shouldn't actually require more cabal2nix scraping, just generating a `compiler -> package set` expression to be instantiated with the correct version of ghcjs and ghc.
+  { NIX_REMOTE = "daemon"; }
+
+This has the following problems:
+1. NIX_REMOTE disappears when users specify additional environment
+    variables, because defaults have low merge priority.
+2. nix cannot be used without additional NIX_PATH envvar, which is
+    currently missing.
+3. If you try to use HTTPS, you'll see that jenkins lacks
+    SSL_CERT_FILE, causing it to fail.
+
+This commit adds config.environment.sessionVariables and NIX_REMOTE to
+the set of variables that are always there for jenkins, making nix and
+HTTPS work out of the box.
+
+services.jenkins.environment is now empty by default.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10227
+base-commit: f91c5bcc7a1e171ea19c55cdf45bb3de9bcaf396
