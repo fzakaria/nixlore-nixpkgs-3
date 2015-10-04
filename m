@@ -1,32 +1,60 @@
 From: "Tomas Hlavaty" <tom@logand.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] sbclBootstrap: don't patchelf on darwin
-Date: Sun, 04 Oct 2015 19:59:46 +0000
-Message-ID: <10229.patch.da8b05363b33@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] gtk-server: added
+Date: Sun, 04 Oct 2015 19:59:47 +0000
+Message-ID: <10229.patch.3a4db8d7e54e@nixpkgs.nixlore.dev>
 In-Reply-To: <10229@nixpkgs.nixlore.dev>
 References: <10229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10229/commits/da8b05363b339e6bbe6b9f38ce6275643ba6798b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10229/commits/3a4db8d7e54ed53b7028d7f1ba23c37eb3a5d618
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/commit/00935b25541bea0d6324e08e2e3821ac5cad09fd#commitcomment-13552300
 ---
- pkgs/development/compilers/sbcl/bootstrap.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../interpreters/gtk-server/default.nix       | 21 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/interpreters/gtk-server/default.nix
 
-diff --git a/pkgs/development/compilers/sbcl/bootstrap.nix b/pkgs/development/compilers/sbcl/bootstrap.nix
-index 0b5b48e088ee..6e9124af6116 100644
---- a/pkgs/development/compilers/sbcl/bootstrap.nix
-+++ b/pkgs/development/compilers/sbcl/bootstrap.nix
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
-       --add-flags "--core $out/share/sbcl/sbcl.core"
-   '';
+diff --git a/pkgs/development/interpreters/gtk-server/default.nix b/pkgs/development/interpreters/gtk-server/default.nix
+new file mode 100644
+index 000000000000..34ca504259eb
+--- /dev/null
++++ b/pkgs/development/interpreters/gtk-server/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchurl, libffcall, gtk2, pkgconfig }:
++
++stdenv.mkDerivation rec {
++  v = "2.3.1";
++  name = "gtk-server-${v}";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/gtk-server/${name}-sr.tar.gz";
++    sha256 = "0z8ng5rhxc7fpsj3d50h25wkgcnxjfy030jm8r9w9m729w2c9hxb";
++  };
++
++  buildInputs = [ libffcall gtk2 pkgconfig ];
++
++  configureOptions = [ "--with-gtk2" ];
++
++  meta = {
++    description = "gtk-server for interpreted GUI programming";
++    homepage = "http://www.gtk-server.org/";
++    license = stdenv.lib.licenses.gpl2Plus;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dcd15c789cce..d78ff602cd38 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3994,6 +3994,8 @@ let
  
--  postFixup = stdenv.lib.optionalString (!stdenv.isArm) ''
-+  postFixup = stdenv.lib.optionalString (!stdenv.isArm && stdenv.isLinux) ''
-     patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) $out/share/sbcl/sbcl
-   '';
+   gforth = callPackage ../development/compilers/gforth {};
  
++  gtk-server = callPackage ../development/interpreters/gtk-server {};
++
+   # Haskell and GHC
+ 
+   haskell = callPackage ./haskell-packages.nix { };
