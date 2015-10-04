@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: build-fhs-userenv: add "extraBindMounts" option?
-Date: Sun, 04 Oct 2015 11:16:10 +0000
-Message-ID: <10204.c145337166@nixpkgs.nixlore.dev>
-In-Reply-To: <10204@nixpkgs.nixlore.dev>
-References: <10204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: make virtualisation.docker.storageDriver optional
+Date: Sun, 04 Oct 2015 11:19:02 +0000
+Message-ID: <10100.c145337271@nixpkgs.nixlore.dev>
+In-Reply-To: <10100@nixpkgs.nixlore.dev>
+References: <10100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10204#issuecomment-145337166
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10100#issuecomment-145337271
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @abbradar.
-
-Do you think it's a good idea? Should it be implemented as an runtime option or a (nix) buildtime option?
+My opinion is that it must be mandatory, just like when you create ordinary filesystems. I wonder what happens if docker changes default value...
