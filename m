@@ -1,27 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: mysql and mariadb are bloated, probably due to static linking
-Date: Sat, 03 Oct 2015 09:25:19 +0000
-Message-ID: <172.c145230492@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2015 10:25:56 +0000
+Message-ID: <172.c145334123@nixpkgs.nixlore.dev>
 In-Reply-To: <172@nixpkgs.nixlore.dev>
 References: <172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172#issuecomment-145230492
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172#issuecomment-145334123
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To the actual issue:
+It is bloated, because all the binaries are kind of statically linked. They are dynamic, but the build process include something static into them. The binaries are huge, while they could be much smaller.
 
-```
-143M    /nix/store/q9x4gy1k1xwyr5w3xm8cwy0vi9pkgsrh-mysql-5.5.45
-```
-
-After deleting `lib/*.a` in f7d52106:
-
-```
-120M    /nix/store/yky32ik5y42k5ra991wgkiymdvl9hgrc-mysql-5.5.45
-```
-
-That doesn't look too bloated to me in comparison, and `mysql55` isn't in default closures anyway (anymore).
+I've tried to investigate but cmake burns my mind.
