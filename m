@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: detect brcmfmac requirement
-Date: Sun, 04 Oct 2015 00:35:19 +0000
-Message-ID: <9971.c145302740@nixpkgs.nixlore.dev>
-In-Reply-To: <9971@nixpkgs.nixlore.dev>
-References: <9971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eureqa: init at 1_22_0
+Date: Sun, 04 Oct 2015 04:37:42 +0000
+Message-ID: <9896.c145317530@nixpkgs.nixlore.dev>
+In-Reply-To: <9896@nixpkgs.nixlore.dev>
+References: <9896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9971#issuecomment-145302740
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9896#issuecomment-145317530
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(and, yeah, `not-detected` already enables all firmware but ideally you'd delete that import once you're sure all your hardware has been, well, detected)
+Closing this as I have no plans to work on it.
