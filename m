@@ -1,36 +1,31 @@
 From: "Tomas Hlavaty" <tom@logand.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] sbcl: 1.2.15 -> 1.2.16
-Date: Sun, 04 Oct 2015 19:59:43 +0000
-Message-ID: <10229.patch.502f13d625cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] cmucl: fix on x86_64-linux
+Date: Sun, 04 Oct 2015 19:59:44 +0000
+Message-ID: <10229.patch.047d7c6f03a4@nixpkgs.nixlore.dev>
 In-Reply-To: <10229@nixpkgs.nixlore.dev>
 References: <10229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10229/commits/502f13d625cc0f1d8a8d8488e9f79e6abc9a2eb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10229/commits/047d7c6f03a42389a50bbecb9698293a5e7f4788
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/sbcl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
-index 661279db1a90..a865b7e1d4be 100644
---- a/pkgs/development/compilers/sbcl/default.nix
-+++ b/pkgs/development/compilers/sbcl/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b04283b945bf..dcd15c789cce 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3710,7 +3710,7 @@ let
  
- stdenv.mkDerivation rec {
-   name    = "sbcl-${version}";
--  version = "1.2.15";
-+  version = "1.2.16";
+   closurecompiler = callPackage ../development/compilers/closure { };
  
-   src = fetchurl {
-     url    = "mirror://sourceforge/project/sbcl/sbcl/${version}/${name}-source.tar.bz2";
--    sha256 = "0l8nrf5qnr8c9hr6bn1kd86mnr2s37b493azh9rrk3v59f56wnnr";
-+    sha256 = "08bg99dhjpvfi3fg4ak6c8kcrfb2ssdsfwwj46nfwniq0jmavacf";
-   };
+-  cmucl_binary = callPackage ../development/compilers/cmucl/binary.nix { };
++  cmucl_binary = callPackage_i686 ../development/compilers/cmucl/binary.nix { };
  
-   buildInputs = [ which ];
+   compcert = callPackage ../development/compilers/compcert (
+     if system == "x86_64-linux"
