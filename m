@@ -1,40 +1,32 @@
 From: "Tomas Hlavaty" <tom@logand.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] cmucl: 20b -> 21a
-Date: Sun, 04 Oct 2015 19:59:45 +0000
-Message-ID: <10229.patch.7b252d94a6e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] sbclBootstrap: don't patchelf on darwin
+Date: Sun, 04 Oct 2015 19:59:46 +0000
+Message-ID: <10229.patch.da8b05363b33@nixpkgs.nixlore.dev>
 In-Reply-To: <10229@nixpkgs.nixlore.dev>
 References: <10229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10229/commits/7b252d94a6e9fb8a8f74dfb4fe1cb2c3fc196f9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10229/commits/da8b05363b339e6bbe6b9f38ce6275643ba6798b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/NixOS/nixpkgs/commit/00935b25541bea0d6324e08e2e3821ac5cad09fd#commitcomment-13552300
 ---
- pkgs/development/compilers/cmucl/binary.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/sbcl/bootstrap.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/cmucl/binary.nix b/pkgs/development/compilers/cmucl/binary.nix
-index 027857ccda0b..1276b1500a13 100644
---- a/pkgs/development/compilers/cmucl/binary.nix
-+++ b/pkgs/development/compilers/cmucl/binary.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/compilers/sbcl/bootstrap.nix b/pkgs/development/compilers/sbcl/bootstrap.nix
+index 0b5b48e088ee..6e9124af6116 100644
+--- a/pkgs/development/compilers/sbcl/bootstrap.nix
++++ b/pkgs/development/compilers/sbcl/bootstrap.nix
+@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
+       --add-flags "--core $out/share/sbcl/sbcl.core"
+   '';
  
- let
-   inherit (stdenv) system;
--  version = "20b";
-+  version = "21a";
-   downloadUrl = arch:
-     "http://common-lisp.net/project/cmucl/downloads/release/" +
-     "${version}/cmucl-${version}-${arch}.tar.bz2";
-@@ -13,7 +13,7 @@ let
-   dist =
-     if system == "i686-linux" then fetchDist {
-         arch = "x86-linux";
--        sha256 = "1s00r1kszk5zhmv7m8z5q2wcqjn2gn7fbqwji3hgnsdvbb1f3jdn";
-+        sha256 = "0w8dcaiasfd4fbj340zaf6wcjfgc4wzkvr24gbxa5rr3aw10rl02";
-       }
-     else throw "Unsupported platform for cmucl.";
- in
+-  postFixup = stdenv.lib.optionalString (!stdenv.isArm) ''
++  postFixup = stdenv.lib.optionalString (!stdenv.isArm && stdenv.isLinux) ''
+     patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) $out/share/sbcl/sbcl
+   '';
+ 
