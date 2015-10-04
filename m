@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Include ZFS commands in PATH for ZFS storagedriver
-Date: Sun, 04 Oct 2015 12:16:33 +0000
-Message-ID: <10223.c145342293@nixpkgs.nixlore.dev>
-In-Reply-To: <10223@nixpkgs.nixlore.dev>
-References: <10223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fully support large file on x86-32
+Date: Sun, 04 Oct 2015 12:17:53 +0000
+Message-ID: <10181.c145342743@nixpkgs.nixlore.dev>
+In-Reply-To: <10181@nixpkgs.nixlore.dev>
+References: <10181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10223#issuecomment-145342293
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10181#issuecomment-145342743
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-release-15.09: b9791bbf2f2185aa97819fcfa1512371b9ec2675, master: 791b600aac6e230b7d536d404516e92d10b7ca65.
+I do wonder what most distros do about this. I read through the thread on glibc ML (not very attentively), but it seemed unconclusive. Change of API and ABI of those glibc calls might not bring many problems.
+
+Note that the problem only manifests when you actually attempt to get inode numbers (or file sizes) larger than 4G (they say).
