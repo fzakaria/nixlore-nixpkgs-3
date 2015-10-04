@@ -1,15 +1,21 @@
 From: "cransom" <cransom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docker service not starting with ZFS storage driver.
-Date: Sun, 04 Oct 2015 05:35:53 +0000
-Message-ID: <10127.c145319182@nixpkgs.nixlore.dev>
-In-Reply-To: <10127@nixpkgs.nixlore.dev>
-References: <10127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Include ZFS commands in PATH for ZFS storagedriver
+Date: Sun, 04 Oct 2015 06:03:55 +0000
+Message-ID: <10223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10127#issuecomment-145319182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10223
 X-GitHub-Login: cransom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this. The issue is that the ZFS storage driver makes calls to the zfs binary which doesn't exist in the systemd $PATH when this is started.
+The docker ZFS storagedriver relies on the zfs command which is not part of a typical path.  This causes docker to eventually fail if using the ZFS storage driver because it cannot create the ZFS file systems.
+
+This commit adds pkgs.zfs to the systemd docker path if ZFS is set as the storagedriver for docker.
+
+This will resolve https://github.com/NixOS/nixpkgs/issues/10127
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10223
+base-commit: cac0d87d98841bdd028e0ec55936632cc680e179
