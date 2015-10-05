@@ -1,15 +1,31 @@
-From: "polynomial" <polynomial@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add allowedTCPPorts for opening firewall ports
-Date: Mon, 05 Oct 2015 16:38:57 +0000
-Message-ID: <10197.c145593733@nixpkgs.nixlore.dev>
-In-Reply-To: <10197@nixpkgs.nixlore.dev>
-References: <10197@nixpkgs.nixlore.dev>
+Subject: Re: Setting networking.firewall.checkReversePath prevents DHCP server to work
+Date: Mon, 05 Oct 2015 16:39:35 +0000
+Message-ID: <10101.c145593888@nixpkgs.nixlore.dev>
+In-Reply-To: <10101@nixpkgs.nixlore.dev>
+References: <10101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10197#issuecomment-145593733
-X-GitHub-Login: polynomial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10101#issuecomment-145593888
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you are trying to enable multiple services on the same box having to manage the port openings via combined lists makes the code harder to read. We've found it preferable to follow this approach: https://github.com/NixOS/nixpkgs/blob/0761f81da71fc6a940c7f51129b6c7717db78e87/nixos/modules/services/games/minecraft-server.nix#L68-L71
+I wonder why this doesn't work for your dhcp setup but my dhcp server is
+handing out leases fine with the default rpfilter settings. Does this only
+affect virtual network interfaces some how?
+
+On Mon, Oct 5, 2015, 01:25 Mathijs Kwik notifications@github.com wrote:
+
+> I agree that's quite a common case. To fix this, we can change the
+> default, document this behavior, or add an extra rule to the raw table
+> (detect/accept dhcp before rpfilter). In case of the extra rule, we can
+> hard-code 0.0.0.0 and udp 67, or make things more configurable.
+> 
+> I think adding 1 boolean (default true) option to add this exception is
+> nicest.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/10101#issuecomment-145461663.
