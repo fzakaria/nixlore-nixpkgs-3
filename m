@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "polynomial" <polynomial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-httpd: adopt mozilla's SSL configuration recommendation
-Date: Mon, 05 Oct 2015 16:38:33 +0000
-Message-ID: <10231.c145593629@nixpkgs.nixlore.dev>
-In-Reply-To: <10231@nixpkgs.nixlore.dev>
-References: <10231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add allowedTCPPorts for opening firewall ports
+Date: Mon, 05 Oct 2015 16:38:57 +0000
+Message-ID: <10197.c145593733@nixpkgs.nixlore.dev>
+In-Reply-To: <10197@nixpkgs.nixlore.dev>
+References: <10197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10231#issuecomment-145593629
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10197#issuecomment-145593733
+X-GitHub-Login: polynomial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there similar configuration tweaks that we should apply to OpenSSL directly, i.e. so that Postfix, dovecot and other applications benefit from them?
+If you are trying to enable multiple services on the same box having to manage the port openings via combined lists makes the code harder to read. We've found it preferable to follow this approach: https://github.com/NixOS/nixpkgs/blob/0761f81da71fc6a940c7f51129b6c7717db78e87/nixos/modules/services/games/minecraft-server.nix#L68-L71
