@@ -1,17 +1,15 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Setting networking.firewall.checkReversePath prevents DHCP server to work
-Date: Mon, 05 Oct 2015 08:25:13 +0000
-Message-ID: <10101.c145461663@nixpkgs.nixlore.dev>
-In-Reply-To: <10101@nixpkgs.nixlore.dev>
-References: <10101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs bumps: ghcjs, ghcjs-boot, ghcjs-shims, ghcjs-dom
+Date: Mon, 05 Oct 2015 08:52:10 +0000
+Message-ID: <10234.merged.1444035130@nixpkgs.nixlore.dev>
+In-Reply-To: <10234@nixpkgs.nixlore.dev>
+References: <10234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10101#issuecomment-145461663
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10234
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree that's quite a common case. To fix this, we can change the default, document this behavior, or add an extra rule to the `raw` table (detect/accept dhcp before rpfilter). In case of the extra rule, we can hard-code `0.0.0.0` and `udp 67`, or make things more configurable.
-
-I think adding 1 boolean (default true) option to add this exception is nicest.
+Merged into master as 3b9e450e42f0ad8ff1f9ee0aac60328b2b10db1d.
