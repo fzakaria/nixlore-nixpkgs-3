@@ -1,27 +1,19 @@
-From: "xuzhao9" <xuzhao9@users.noreply.github.com>
+From: "Havvy" <Havvy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Emacs 24.5 fails to build on OS X El Capitan
-Date: Mon, 05 Oct 2015 21:49:32 +0000
-Message-ID: <10247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs: 4.1.0 -> 4.1.2
+Date: Mon, 05 Oct 2015 22:44:26 +0000
+Message-ID: <10248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10247
-X-GitHub-Login: xuzhao9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10248
+X-GitHub-Login: Havvy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nix-env -i emacs
-```
+Fixes a major CVE from io.js 3.x onwards.
 
-gives following error:
-
-```
-ld: library not found for -lSystem
-clang-3.6: error: linker command failed with exit code 1 (use -v to see invocation)
-```
-
-This happens when nix is trying to build CoreFoundation.framework.
+Build and tested on my machine.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/10247
+GitHub: https://github.com/NixOS/nixpkgs/pull/10248
+base-commit: c4a32f6376a32e08c9bb0376f71f1852fefa3922
