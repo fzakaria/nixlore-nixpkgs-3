@@ -1,19 +1,23 @@
-From: "k0001" <k0001@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHCJS LTS package sets
-Date: Mon, 05 Oct 2015 15:52:14 +0000
-Message-ID: <10215.c145578013@nixpkgs.nixlore.dev>
-In-Reply-To: <10215@nixpkgs.nixlore.dev>
-References: <10215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-httpd: adopt mozilla's SSL configuration recommendation
+Date: Mon, 05 Oct 2015 16:07:40 +0000
+Message-ID: <10231.c145583923@nixpkgs.nixlore.dev>
+In-Reply-To: <10231@nixpkgs.nixlore.dev>
+References: <10231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10215#issuecomment-145578013
-X-GitHub-Login: k0001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10231#issuecomment-145583923
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correction from my previous comment: 
+The `nixos.org` configuration has:
 
-> whatever GHC compiler GHCJS expects (as of today, ghc7102)
+```
+              SSLProtocol All -SSLv2 -SSLv3
+              SSLCipherSuite HIGH:!aNULL:!MD5:!EXP
+              SSLHonorCipherOrder on
+```
 
-Actually, for this particular case, it is not true that GHCJS expects a particular compiler (at least not today). In theory we could have, say, `haskell.packages.ghc7102_for_ghcjsHEAD` and `haskell.packages.ghc784_for_ghcjsHEAD`, but there is no need to add every possible combination of GHC version and GHCJS version right away; it can be done as the need for it arises.
+(i.e. it drops medium ciphers). This seems more maintainable to me than explicitly listing lots of ciphers.
