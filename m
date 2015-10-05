@@ -1,32 +1,58 @@
-From: "miguel-negrao" <miguel-negrao@users.noreply.github.com>
+From: "novaluke" <novaluke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ihaskell-widgets doesn't build
-Date: Mon, 05 Oct 2015 21:16:28 +0000
-Message-ID: <10245@nixpkgs.nixlore.dev>
+Subject: Re: GHCJS LTS package sets
+Date: Mon, 05 Oct 2015 21:20:21 +0000
+Message-ID: <10215.c145671548@nixpkgs.nixlore.dev>
+In-Reply-To: <10215@nixpkgs.nixlore.dev>
+References: <10215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10245
-X-GitHub-Login: miguel-negrao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10215#issuecomment-145671548
+X-GitHub-Login: novaluke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-log: http://hydra.cryp.to/build/1279625/nixlog/1
+Here's another approach: handle things at the `ghcjs.withPackages` level. Then there wouldn't be a need to have another package set.
 
-Does this error happen when generating the documentation ? If so, can the generation of documentation be turned off ?
+**The Problem:** GHCJS hardcodes a bunch of packages into itself. In order to avoid having `nix` derivations conflicting with that, `configuration-ghcjs.nix` [defines the packages as null](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/haskell-modules/configuration-ghcjs.nix#L16), effectively defaulting to the built-in versions. However, that then causes the problem that `nixpkgs` has no information on the package versions and thus they can't be matched on the GHC side of things.
 
-It also happens on version 0.2.2.0 (current for unstable channel).
-```
-nix-instantiate --eval -E '(import <nixpkgs> {}).lib.nixpkgsVersion'
-"16.03pre70000.2702f01"
-```
-Should I report it upstream ?
+**The Idea:** So what if instead `configuration-ghcjs.nix` _did_ define derivations for the versions of all the packages built in to GHCJS? Then if any of those packages were passed to `ghcjs.withPackages` it would just ignore them (or print an error/warning). This way the `haskell.packages.ghcjs` package set would appear to contain the exact same packages to both GHC and GHCJS but under the hood it'd be using the GHCJS built-in packages when the compiler is GHCJS. Essentially to ensure compatibility between GHC and GHCJS you'd just use the same package set for both, which would hopefully be intuitive rather than confusing.
 
-Also when starting ihaskell it posts:
-```
-[W 20:31:00.226 NotebookApp] Unrecognized alias: '--kernel=haskell', it will probably have no effect.
-[W 20:31:00.266 NotebookApp] ipywidgets package not installed.  Widgets are unavailable.
-```
-Which suggests that '--kernel=haskell' is not needed, and that in order for ihaskell-widgets to work in ihaskell, ipywidgets must also be added ?
+I'm in the middle of switching over to NixOS right now so I don't have a working development setup yet (and therefore can't prepare a PR right now) but here's a **(psuedo-code)** example:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/10245
+```
+# configuration-ghcjs.nix
+...
+aeson = overrideCabal super.aeson (drv: {
+  version = "0.9.0.1";
+  ...
+});
+
+withPackages = packages:
+  let pkgs = filterOutGhcjsBuiltins packages
+  in super.withPackages pkgs
+```
+
+```
+# /home/user/project/server.nix
+...
+haskellPackages.mkDerivation {
+  ...
+  buildDepends = with haskell.packages.ghcjs; [
+    aeson
+    ...
+  ];
+}
+```
+
+```
+# /home/user/project/client.nix
+...
+haskell.packages.ghcjs.mkDerivation {
+  ...
+  buildDepends = with haskell.packages.ghcjs; [
+    aeson
+    ...
+  ];
+}
+```
