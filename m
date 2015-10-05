@@ -1,20 +1,16 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FMOD libraries source unavailable
-Date: Mon, 05 Oct 2015 13:09:17 +0000
-Message-ID: <10213.c145522713@nixpkgs.nixlore.dev>
-In-Reply-To: <10213@nixpkgs.nixlore.dev>
-References: <10213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Added some vim plugins
+Date: Mon, 05 Oct 2015 13:51:24 +0000
+Message-ID: <10180.c145533190@nixpkgs.nixlore.dev>
+In-Reply-To: <10180@nixpkgs.nixlore.dev>
+References: <10180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10213#issuecomment-145522713
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10180#issuecomment-145533190
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so we can either:
--delete the package and the ones that depend on them (which would be only gzdoom afaik)
--host the source our self (and ignore their copyright?)
--or mark it as broken so it won't build anymore.
-
-@thoughtpolice because he seems to be the current maintainer of fmod
+I must have let my editor indent it, I'll fix it in a minute.
+Btw, I got a problem with vim2nix, the vimshell plugin gets two "dependencies" fields, which need to be removed by hand.
