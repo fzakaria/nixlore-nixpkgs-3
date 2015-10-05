@@ -1,17 +1,19 @@
-From: "Mayeu" <Mayeu@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox and VLC segfaults related to QT_PLUGIN_PATH
-Date: Fri, 02 Oct 2015 14:19:41 +0000
-Message-ID: <9732.c145034482@nixpkgs.nixlore.dev>
-In-Reply-To: <9732@nixpkgs.nixlore.dev>
-References: <9732@nixpkgs.nixlore.dev>
+Subject: Re: (Some?) KDE apps not usable outside of full kde install
+Date: Mon, 05 Oct 2015 16:27:10 +0000
+Message-ID: <9680.c145590999@nixpkgs.nixlore.dev>
+In-Reply-To: <9680@nixpkgs.nixlore.dev>
+References: <9680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9732#issuecomment-145034482
-X-GitHub-Login: Mayeu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9680#issuecomment-145590999
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK my freeze issue on other kernels than the 3.18.21 may have been bogus. It seems that after upgrading my BIOS/UEFI and the CPU microcode I don't face the freeze issue anymore with Virtualbox. (I can't be 100%, since I don't really have a deterministic way of triggering the bug.)
-
-Anyway, I think you can safely ignore my comment about the others kernels.
+@eduarrrd : I managed to package digikam so that it work in any DE. I used some of the strategies
+@ttuegel used in his branch for the KDE 5 packages (immutable sycoca + wrapper). You can see
+the details in #10219. I am certain same techniques can be used to fix both okular and genview (I had
+the same oxygen issue with digikam). For `gwenview` to use the kipiplugins, we will however have to
+create a separate kipiplugins package built from digikam sources (this is what is done on debian / ubuntu).
