@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHCJS LTS package sets
-Date: Mon, 05 Oct 2015 08:53:03 +0000
-Message-ID: <10215.c145466547@nixpkgs.nixlore.dev>
-In-Reply-To: <10215@nixpkgs.nixlore.dev>
-References: <10215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python-dateutil -> 2.4.2
+Date: Mon, 05 Oct 2015 09:31:48 +0000
+Message-ID: <10236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10215#issuecomment-145466547
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10236
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am sorry for being dull, but what does it mean to "make sure that built-in libraries match the LTS versions"?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10236
+base-commit: 7c516259e77a0d6662608fe9a5e4b1ca34a14ad8
