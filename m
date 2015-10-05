@@ -1,17 +1,77 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-httpd: adopt mozilla's SSL configuration recommendation
-Date: Mon, 05 Oct 2015 16:23:17 +0000
-Message-ID: <10231.c145590093@nixpkgs.nixlore.dev>
-In-Reply-To: <10231@nixpkgs.nixlore.dev>
-References: <10231@nixpkgs.nixlore.dev>
+Subject: Optional services in Gnome 3
+Date: Mon, 05 Oct 2015 16:34:37 +0000
+Message-ID: <10241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10231#issuecomment-145590093
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10241
+X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice, I agree that it's best to let OpenSSL/LibreSSL to manage the cipher suite.
+Most of the services enabled by default when enabling Gnome 3 as the desktop manager are only required by the optional packages. Requiring you to disable them when you only want to use the core packages and a small subset of the optional packages.
 
-A bit OT but https://www.nixos.org/ doesn't return a valid SSL certificate. Otherwise than that SSLLabs seems pretty happy: https://www.ssllabs.com/ssltest/analyze.html?d=nixos.org
+I disabled the optional packages by excluding them:
+    environment.gnome3.excludePackages = pkgs.gnome3.optionalPackages;
+
+And added the ones I wanted to keep in environment.systemPackages. 
+
+The following services are all optional, they only disable parts of Gnome, but are nog required for it to run correctly.
+
+```
+# Used in e.g. GParted to acquire the necessary rights
+# without having to open it as administrator.
+security.polkit
+
+# GNOME Disks (gnome-disk-utility) is a GUI around this service.
+services.udisks2
+
+# As far as I could tell only required by the users settings menu.
+services.accounts-daemon
+
+# Used to determine your location, used in e.g. GNOME Maps.
+services.geoclue2
+
+# Assistive Technology Service Provider Interface,
+# a framework to integrate accessibility functions in applications.
+services.gnome3.at-spi2-core
+
+# By using the evolution-data-server, other GNOME applications
+# are integrating with Evolution.
+services.gnome3.evolution-data-server
+
+# These speak for themselves.
+services.gnome3.gnome-documents
+services.gnome3.gnome-online-accounts
+services.gnome3.gnome-user-share
+
+# Necessary for Nautilus to have the ability to automount e.g. USB sticks.
+services.gnome3.gvfs
+
+# GUI for PGP keys, works in combination with Gnome keyring.
+services.gnome3.seahorse
+
+# A quick previewer for Nautilus.
+services.gnome3.sushi
+
+# Tracker is a search engine, search tool and metadata storage system. 
+services.gnome3.tracker
+
+# Required by the sound mechnisms of Gnome.
+hardware.pulseaudio
+
+# Backend used in e.g. Empathy, the chat client.
+services.telepathy
+
+# If enabled, Gnome has integration for it in the top bar.
+networking.networkmanager
+
+# If enabled, the bluetooth settings menu can be used.
+hardware.bluetooth
+```
+
+In my case for example, only having polkit, gvfs and pulseaudio will suffice. So maybe it would be better to have a setting that determines whether they should be enabled by default? Like environment.gnome3.includeOptional, which would then include pkgs.gnome3.optionalPackages and enable these services.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10241
