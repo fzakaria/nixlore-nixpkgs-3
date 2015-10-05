@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: can't build rss2irc from haskellPackages
-Date: Mon, 05 Oct 2015 16:36:37 +0000
-Message-ID: <10240.closed.1444062997@nixpkgs.nixlore.dev>
-In-Reply-To: <10240@nixpkgs.nixlore.dev>
-References: <10240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-httpd: adopt mozilla's SSL configuration recommendation
+Date: Mon, 05 Oct 2015 16:38:33 +0000
+Message-ID: <10231.c145593629@nixpkgs.nixlore.dev>
+In-Reply-To: <10231@nixpkgs.nixlore.dev>
+References: <10231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10231#issuecomment-145593629
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Are there similar configuration tweaks that we should apply to OpenSSL directly, i.e. so that Postfix, dovecot and other applications benefit from them?
