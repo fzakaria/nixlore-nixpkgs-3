@@ -1,58 +1,84 @@
-From: "Thomas Strobel" <ts468@cam.ac.uk>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos containers: use scopedImport
-Date: Tue, 06 Oct 2015 17:34:59 +0000
-Message-ID: <10258.patch.2205b3427a9f@nixpkgs.nixlore.dev>
-In-Reply-To: <10258@nixpkgs.nixlore.dev>
-References: <10258@nixpkgs.nixlore.dev>
+Subject: gdk-pixbuf: don't build on darwin
+Date: Tue, 06 Oct 2015 17:36:25 +0000
+Message-ID: <10259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10258/commits/2205b3427a9f6d8e1e65da2c07f436099f001e26
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10259
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NO working change! It is just to get feedback.
+`platforms.unix` but i don't know if this is intended for OS X. maybe remove darwin from platform.
 
-What's the proper way of using scopedImport for specifying a <nixpkgs> path
-per container? Does it work at all? And if so, how? :)
+```
+$ nix-env -i gdk-pixbuf-2.31.7
+[...]
+  CCLD     gdk-pixbuf-pixdata
+  CC       queryloaders.o
+  CCLD     gdk-pixbuf-query-loaders
+  CC       test-gdk-pixbuf.o
+  CCLD     test-gdk-pixbuf
+  GISCAN   GdkPixbuf-2.0.gir
+  GICOMP   GdkPixbuf-2.0.gir
+LOADERS=`echo libpixbufloader-*.la` ; \
+if test "x$LOADERS" != 'xlibpixbufloader-*.la' ; then \
+          echo "Writing a loaders.cache file to use when running examples before installing gdk-pixbuf."; \
+  ../gdk-pixbuf/gdk-pixbuf-query-loaders $LOADERS > ./loaders.cache ;\
+else \
+          echo "No dynamic modules found; will use only static modules for uninstalled example programs."; \
+  touch loaders.cache; \
+fi
+Writing a loaders.cache file to use when running examples before installing gdk-pixbuf.
+make[4]: Leaving directory '/private/var/folders/g0/80z2tlp95k3gdmx68vhslfl80000gn/T/nix-build-gdk-pixbuf-2.31.7.drv-0/gdk-pixbuf-2.31.7/gdk-pixbuf'
+make[3]: Leaving directory '/private/var/folders/g0/80z2tlp95k3gdmx68vhslfl80000gn/T/nix-build-gdk-pixbuf-2.31.7.drv-0/gdk-pixbuf-2.31.7/gdk-pixbuf'
+make[2]: Leaving directory '/private/var/folders/g0/80z2tlp95k3gdmx68vhslfl80000gn/T/nix-build-gdk-pixbuf-2.31.7.drv-0/gdk-pixbuf-2.31.7/gdk-pixbuf'
+Making all in po
+make[2]: Entering directory '/private/var/folders/g0/80z2tlp95k3gdmx68vhslfl80000gn/T/nix-build-gdk-pixbuf-2.31.7.drv-0/gdk-pixbuf-2.31.7/po'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/private/var/folders/g0/80z2tlp95k3gdmx68vhslfl80000gn/T/nix-build-gdk-pixbuf-2.31.7.drv-0/gdk-pixbuf-2.31.7/po'
+Making all in docs
+make[2]: Entering directory '/private/var/folders/g0/80z2tlp95k3gdmx68vhslfl80000gn/T/nix-build-gdk-pixbuf-2.31.7.drv-0/gdk-pixbuf-2.31.7/docs'
+Making all in reference
+make[3]: Entering directory '/private/var/folders/g0/80z2tlp95k3gdmx68vhslfl80000gn/T/nix-build-gdk-pixbuf-2.31.7.drv-0/gdk-pixbuf-2.31.7/docs/reference'
+Making all in gdk-pixbuf
+make[4]: Entering directory '/private/var/folders/g0/80z2tlp95k3gdmx68vhslfl80000gn/T/nix-build-gdk-pixbuf-2.31.7.drv-0/gdk-pixbuf-2.31.7/docs/reference/gdk-pixbuf'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/private/var/folders/g0/80z2tlp95k3gdmx68vhslfl80000gn/T/nix-build-gdk-pixbuf-2.31.7.drv-0/gdk-pixbuf-2.31.7/docs/reference/gdk-pixbuf'
+make[4]: Entering directory '/private/var/folders/g0/80z2tlp95k3gdmx68vhslfl80000gn/T/nix-build-gdk-pixbuf-2.31.7.drv-0/gdk-pixbuf-2.31.7/docs/reference'
+make[4]: Nothing to be done for 'all-am'.
+make[4]: Leaving directory '/private/var/folders/g0/80z2tlp95k3gdmx68vhslfl80000gn/T/nix-build-gdk-pixbuf-2.31.7.drv-0/gdk-pixbuf-2.31.7/docs/reference'
+make[3]: Leaving directory '/private/var/folders/g0/80z2tlp95k3gdmx68vhslfl80000gn/T/nix-build-gdk-pixbuf-2.31.7.drv-0/gdk-pixbuf-2.31.7/docs/reference'
+make[3]: Entering directory '/private/var/folders/g0/80z2tlp95k3gdmx68vhslfl80000gn/T/nix-build-gdk-pixbuf-2.31.7.drv-0/gdk-pixbuf-2.31.7/docs'
+make[3]: Nothing to be done for 'all-am'.
+make[3]: Leaving directory '/private/var/folders/g0/80z2tlp95k3gdmx68vhslfl80000gn/T/nix-build-gdk-pixbuf-2.31.7.drv-0/gdk-pixbuf-2.31.7/docs'
+make[2]: Leaving directory '/private/var/folders/g0/80z2tlp95k3gdmx68vhslfl80000gn/T/nix-build-gdk-pixbuf-2.31.7.drv-0/gdk-pixbuf-2.31.7/docs'
+Making all in tests
+make[2]: Entering directory '/private/var/folders/g0/80z2tlp95k3gdmx68vhslfl80000gn/T/nix-build-gdk-pixbuf-2.31.7.drv-0/gdk-pixbuf-2.31.7/tests'
+make  all-am
+make[3]: Entering directory '/private/var/folders/g0/80z2tlp95k3gdmx68vhslfl80000gn/T/nix-build-gdk-pixbuf-2.31.7.drv-0/gdk-pixbuf-2.31.7/tests'
+  CC       pixbuf-read.o
+  CCLD     pixbuf-read
+  CC       pixbuf-lowmem.o
+  CCLD     pixbuf-lowmem
+Undefined symbols for architecture x86_64:
+  "___libc_free", referenced from:
+      _record_bytes in pixbuf-lowmem.o
+      _free in pixbuf-lowmem.o
+  "___libc_malloc", referenced from:
+      _malloc in pixbuf-lowmem.o
+      _calloc in pixbuf-lowmem.o
+      _realloc in pixbuf-lowmem.o
+  "___libc_realloc", referenced from:
+      _realloc in pixbuf-lowmem.o
+ld: symbol(s) not found for architecture x86_64
+clang-3.6: error: linker command failed with exit code 1 (use -v to see invocation)
+Makefile:1149: recipe for target 'pixbuf-lowmem' failed
+make[3]: *** [pixbuf-lowmem] Error 1
+```
+
+cc @edolstra
+
 ---
- nixos/lib/eval-config.nix                   |  2 +-
- nixos/modules/virtualisation/containers.nix | 11 ++++++++++-
- 2 files changed, 11 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/lib/eval-config.nix b/nixos/lib/eval-config.nix
-index a87b285c5b7b..6f72a01cc0dc 100644
---- a/nixos/lib/eval-config.nix
-+++ b/nixos/lib/eval-config.nix
-@@ -14,7 +14,7 @@
-   # be set modularly anyway.
-   pkgs ? null
- , # !!! what do we gain by making this configurable?
--  baseModules ? import ../modules/module-list.nix
-+  baseModules ? import <nixpkgs/nixos/modules/module-list.nix>
- , # !!! See comment about args in lib/modules.nix
-   extraArgs ? {}
- , # !!! See comment about args in lib/modules.nix
-diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-index 02cf1fe46a55..f9a732195a6e 100644
---- a/nixos/modules/virtualisation/containers.nix
-+++ b/nixos/modules/virtualisation/containers.nix
-@@ -146,7 +146,16 @@ in
- 
-           config = mkMerge
-             [ (mkIf options.config.isDefined {
--                path = (import ../../lib/eval-config.nix {
-+                # INFO: https://github.com/NixOS/nixpkgs/pull/2563
-+                path = 
-+                  let
-+                    overrides = {
-+                      nixPath = [ { prefix = "nixpkgs"; path = "/tmp/nixpkgs"; } ] ++ builtins.nixPath;
-+                      import = fn: scopedImport overrides fn;
-+                      scopedImport = attrs: fn: scopedImport (overrides // attrs) fn;
-+                      builtins = builtins // overrides;
-+                    };
-+                  in (scopedImport overrides ../../lib/eval-config.nix {
-                   inherit system;
-                   modules =
-                     let extraConfig =
+GitHub: https://github.com/NixOS/nixpkgs/issues/10259
