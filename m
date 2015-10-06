@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "rkoe" <rkoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualbox: Does not work since I'm on kernel 4.*, worked with 3.18.*
-Date: Tue, 06 Oct 2015 11:54:04 +0000
-Message-ID: <10203.c145835438@nixpkgs.nixlore.dev>
-In-Reply-To: <10203@nixpkgs.nixlore.dev>
-References: <10203@nixpkgs.nixlore.dev>
+Subject: Re: nix-collect-garbage doesn't recognise --print-*
+Date: Tue, 06 Oct 2015 12:20:54 +0000
+Message-ID: <10252.c145840444@nixpkgs.nixlore.dev>
+In-Reply-To: <10252@nixpkgs.nixlore.dev>
+References: <10252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10203#issuecomment-145835438
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10252#issuecomment-145840444
+X-GitHub-Login: rkoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cransom How can I rebuild the kernel modules?
+-> https://github.com/NixOS/nix/issues/641
