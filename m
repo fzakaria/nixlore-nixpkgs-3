@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs 24.5 fails to build on OS X El Capitan
-Date: Tue, 06 Oct 2015 07:35:16 +0000
-Message-ID: <10247.c145768345@nixpkgs.nixlore.dev>
-In-Reply-To: <10247@nixpkgs.nixlore.dev>
-References: <10247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add allowedTCPPorts for opening firewall ports
+Date: Tue, 06 Oct 2015 08:09:51 +0000
+Message-ID: <10197.c145777269@nixpkgs.nixlore.dev>
+In-Reply-To: <10197@nixpkgs.nixlore.dev>
+References: <10197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10247#issuecomment-145768345
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10197#issuecomment-145777269
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see some details here #9329
+@polynomial the correct way to pass arguments to another module is not to pass them. That's functional approach. Think declarative: define your own options like any other module does.
