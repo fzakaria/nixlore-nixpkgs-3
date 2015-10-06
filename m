@@ -1,36 +1,23 @@
-From: "Ptival" <Ptival@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ocaml compiler suite executables fail to load unix.cma
-Date: Tue, 06 Oct 2015 21:49:00 +0000
-Message-ID: <10265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos containers: use scopedImport
+Date: Tue, 06 Oct 2015 22:10:07 +0000
+Message-ID: <10258.c146016933@nixpkgs.nixlore.dev>
+In-Reply-To: <10258@nixpkgs.nixlore.dev>
+References: <10258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10265
-X-GitHub-Login: Ptival
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10258#issuecomment-146016933
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get the following error when trying to load unix.cma in either ocaml, camlp5, or camlp5o, both in 15.09 and unstable:
-```
-ocaml unix.cma
-Error while loading "/nix/store/9s1lxw0szc8vi1zn9igpli7drqxbj7mp-ocaml-4.01.0/lib/ocaml/unix.cma": error loading shared library: /nix/store/g9savnaxaya238lfgcbb0ziidywpyich-ocaml-4.02.1/lib/ocaml/stublibs/dllunix.so: /nix/store/g9savnaxaya238lfgcbb0ziidywpyich-ocaml-4.02.1/lib/ocaml/stublibs/dllunix.so: undefined symbol: caml_strdup.
-```
-```
-camlp5 -I /nix/store/9s1lxw0szc8vi1zn9igpli7drqxbj7mp-ocaml-4.01.0/lib/ocaml/ unix.cma
-Error while loading "/nix/store/9s1lxw0szc8vi1zn9igpli7drqxbj7mp-ocaml-4.01.0/lib/ocaml/unix.cma": error loading shared library: /nix/store/g9savnaxaya238lfgcbb0ziidywpyich-ocaml-4.02.1/lib/ocaml/stublibs/dllunix.so: /nix/store/g9savnaxaya238lfgcbb0ziidywpyich-ocaml-4.02.1/lib/ocaml/stublibs/dllunix.so: undefined symbol: caml_strdup.
-```
-I don't know why it tries to pull dllunix.so from ocaml-4.02.1, and apparently it gets confused with the newly-introduced caml_strdup (introduced in 4.02).
+@domenkozar @nbp, thanks for thinking about my problem.
 
-Here is the environment I am trying to run from:
-```
-with import <nixpkgs> {}; {
-  env = stdenv.mkDerivation {
-    name = "plugin";
-    buildInputs = [ coqPackages_8_5.coq ocaml ocamlPackages.camlp5_6_strict ];
-  };
-}
-```
-Paging in @vbgl maybe?
+@nbp You're right, I want to specify a particular version of nixpkgs for a container. But it's part of a more far-reaching plan :)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/10265
+I saw the modules of @shlevy, and I have the same use case in that I want to specify a particular nixpkgs revision within the NixOS configuration. First, like @shlevy did, for the host machine, and then step by step I want to decouple the content of a nspawn/lxc/docker container or of a kvm/xen virtual machine from the nixpkgs revision of the host machine.
+
+What I could imagine is to extend the `nixPath` option by a `nixRev` option which is valid only if `nixPath` points to a git repository. If `nixRev` would then be set to `HEAD` by default, then the extended `nixPath` would mimic the current behavior but it would also allow to easily make the configuration deterministic in a self-contained way.
+
+But first I have to understand how to use the `nixPath` and `scopedImport` options properly :)
