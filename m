@@ -1,33 +1,25 @@
-From: "Tim Cuthbertson" <tim@gfxmonk.net>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ipython: add darwin-specific dependencies
-Date: Tue, 06 Oct 2015 11:03:23 +0000
-Message-ID: <10250.patch.2e2b2c39d571@nixpkgs.nixlore.dev>
-In-Reply-To: <10250@nixpkgs.nixlore.dev>
-References: <10250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taskserver: Export pki generator script
+Date: Tue, 06 Oct 2015 11:34:45 +0000
+Message-ID: <10251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10250/commits/2e2b2c39d571a1ca1c4c4d012842b45e42088d37
-X-GitHub-Login: timbertson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10251
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+The generator script needs "certtool" in the PATH, so we export gnutls
+(which provides the "certtool")
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fdd7bc4d0b82..19cda7e3290d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7375,7 +7375,9 @@ let
- 
-     buildInputs = with self; [nose] ++ optionals isPy27 [mock];
- 
--    propagatedBuildInputs = with self; [decorator pickleshare simplegeneric traitlets readline requests pexpect sqlite3];
-+    propagatedBuildInputs = with self;
-+      [decorator pickleshare simplegeneric traitlets readline requests pexpect sqlite3]
-+      ++ optionals stdenv.isDarwin [appnope gnureadline];
- 
-     meta = {
-       description = "IPython: Productive Interactive Computing";
+The scripts live in $out/bin/pki now and the relative pathes inside them
+are patched to be absolute pathes.
+
+---
+
+Feedback welcome.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10251
+base-commit: 5c66135b25cb73f64a52bf1a580445b8e607a20c
