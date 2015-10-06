@@ -1,20 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Use rump kernel fs-utils to build disk images instead of a VM
-Date: Tue, 06 Oct 2015 15:46:58 +0000
-Message-ID: <10257@nixpkgs.nixlore.dev>
+Subject: Re: Use rump kernel fs-utils to build disk images instead of a VM
+Date: Tue, 06 Oct 2015 15:56:18 +0000
+Message-ID: <10257.c145908719@nixpkgs.nixlore.dev>
+In-Reply-To: <10257@nixpkgs.nixlore.dev>
+References: <10257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10257
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10257#issuecomment-145908719
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/rumpkernel/fs-utils.
+Hm, I don't see how it's cleaner - it sounds more complicated. For instance, currently we can just run `switch-to-configuration boot` in the VM to install Grub, which presumably wouldn't work if you don't have a block device to write to.
 
-The problem with the VM approach is that it causes trouble for builders running in e.g., Amazon EC2, since we don't have nested virtualization, so the image-building VM is painfully slow. The slowness also applies on platforms like Darwin, where `qemu-kvm` is not a thing (no KVM) so we're forced to emulate.
-
-`fs-utils` allows us to run filesystem operations purely in user space, which should be both cleaner and faster on EC2 and Darwin.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/10257
+Once upon a time we used User-Mode Linux for this sort of thing, but I don't know if that's still viable (I have the impression it's kind of dead).
