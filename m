@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GHCJS LTS package sets
-Date: Tue, 06 Oct 2015 01:03:21 +0000
-Message-ID: <10215.c145713239@nixpkgs.nixlore.dev>
+Date: Tue, 06 Oct 2015 01:04:32 +0000
+Message-ID: <10215.c145713361@nixpkgs.nixlore.dev>
 In-Reply-To: <10215@nixpkgs.nixlore.dev>
 References: <10215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10215#issuecomment-145713239
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10215#issuecomment-145713361
+X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mayhewluke that actually sounds pretty good to me if `ghcjs.withpackages` could assert that the version is correct before it ignores it.
+Maybe the packages can explicitly indicate, somehow, that they're supposed to be built-in?  I would definitely find it very confusing if, e.g., an override to add a patch was silently ignored.
