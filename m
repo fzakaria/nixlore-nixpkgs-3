@@ -1,36 +1,32 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] python toolz: 0.7.2 -> 0.7.4
-Date: Tue, 06 Oct 2015 20:45:31 +0000
-Message-ID: <10264.patch.25a4b3631bac@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] python mathics: disable for Python 3
+Date: Tue, 06 Oct 2015 20:45:32 +0000
+Message-ID: <10264.patch.e04b5f5c15ed@nixpkgs.nixlore.dev>
 In-Reply-To: <10264@nixpkgs.nixlore.dev>
 References: <10264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10264/commits/25a4b3631bac45e68984a3fab1c4710f8d4394d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10264/commits/e04b5f5c15eda3db9decc124631356603801dc4e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Python 3 is not supported upstream.
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9aa653a5205d..e0a2e2367a3b 100644
+index e0a2e2367a3b..f95ef7e1de17 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14933,11 +14933,11 @@ let
- 
-   toolz = buildPythonPackage rec{
-     name = "toolz-${version}";
--    version = "0.7.2";
-+    version = "0.7.4";
- 
-     src = pkgs.fetchurl{
-       url = "https://pypi.python.org/packages/source/t/toolz/toolz-${version}.tar.gz";
--      md5 = "6f045541a9e7ee755b7b00fced4a7fde";
-+      sha256 = "43c2c9e5e7a16b6c88ba3088a9bfc82f7db8e13378be7c78d6c14a5f8ed05afd";
+@@ -8137,6 +8137,8 @@ let
+       sha256 = "1hyrxnhxw35vn00k55hp9bkg8vg4dsphrpfg1yg4cn53y78rk1im";
      };
  
-     meta = {
++    disabled = isPy3k;
++
+     patches = [ ../development/python-modules/mathics/disable_console_tests.patch ];
+ 
+     buildInputs = with self; [ pexpect ];
