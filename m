@@ -1,40 +1,42 @@
 From: "Tim Cuthbertson" <tim@gfxmonk.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] appnope: init at 0.1.0
-Date: Tue, 06 Oct 2015 11:03:20 +0000
-Message-ID: <10250.patch.6254357e9a5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] gnureadline: init at 6.3.3
+Date: Tue, 06 Oct 2015 11:03:21 +0000
+Message-ID: <10250.patch.dbaff49b2bb7@nixpkgs.nixlore.dev>
 In-Reply-To: <10250@nixpkgs.nixlore.dev>
 References: <10250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10250/commits/6254357e9a5bb00bb96ee4a3908620b5424a15ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10250/commits/dbaff49b2bb74d8e57d7a99ba5f303e36d581e96
 X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/top-level/python-packages.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 00b67937145e..2288cfdb91f0 100644
+index 2288cfdb91f0..949d7046f6be 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -504,6 +504,17 @@ let
+@@ -3763,6 +3763,19 @@ let
      };
    };
  
-+  appnope = buildPythonPackage rec {
-+    version = "0.1.0";
-+    name = "appnope-${version}";
++  gnureadline = buildPythonPackage rec {
++    version = "6.3.3";
++    name = "gnureadline-${version}";
++    disabled = isPyPy;
 +
 +    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/a/appnope/${name}.tar.gz";
-+      sha256 = "0wgdwp5v7r4g2bss8vbdxah12hsy2mvzxh3sil9s4iskjbz5z6cb";
++      url = "https://pypi.python.org/packages/source/g/gnureadline/${name}.tar.gz";
++      sha256 = "1ghck2zz4xbqa3wz73brgjhrqj55p9hc1fq6c9zb09dnyhwb0nd2";
 +    };
 +
-+    meta.platforms = platforms.darwin;
++    buildInputs = [ pkgs.ncurses ];
 +  };
- 
-   apsw = buildPythonPackage rec {
-     name = "apsw-3.7.6.2-r1";
++
+   gnutls = buildPythonPackage rec {
+     name = "python-gnutls";
+     src = pkgs.fetchurl {
