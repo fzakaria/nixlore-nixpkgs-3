@@ -1,20 +1,19 @@
-From: "fictitious" <fictitious@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perl: dependency on gcc and others
-Date: Tue, 06 Oct 2015 03:28:26 +0000
-Message-ID: <10244.c145732001@nixpkgs.nixlore.dev>
-In-Reply-To: <10244@nixpkgs.nixlore.dev>
-References: <10244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome3 test: increase timeout
+Date: Tue, 06 Oct 2015 04:11:15 +0000
+Message-ID: <10249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10244#issuecomment-145732001
-X-GitHub-Login: fictitious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10249
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With regard to gcc - if I'm not mistaken, it keeps path to c compiler and all the flags that were used when perl was compiled, so that perl modules written in C and installed later would be compiled by the same compiler with the same flags. 
+The gnome3 test has been failing recently ([1](http://hydra.nixos.org/build/26608126/nixlog/1/raw) [2](http://hydra.nixos.org/build/26605926/nixlog/1/raw)); this is due to exit code 124 which is [the command timing out](https://www.gnu.org/software/coreutils/manual/html_node/timeout-invocation.html).
 
-Brief description of Config can be found here http://search.cpan.org/~shay/perl-5.20.3/configpm , 
-list of all confg variables is documented here: http://perl5.git.perl.org/perl.git/blob/HEAD:/Porting/Glossary 
+This increases the timeout to 900, to align with the similar timeout in https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/test-driver/Machine.pm#L222
 
-TL;DR it's there so that any random perl code can know exactly how this particular perl installation was configured.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10249
+base-commit: bcf536ff3fb6338caeb92c4fce0c7053599aeb91
