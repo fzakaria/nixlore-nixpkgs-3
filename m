@@ -1,15 +1,20 @@
-From: "novaluke" <novaluke@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHCJS LTS package sets
-Date: Tue, 06 Oct 2015 21:16:26 +0000
-Message-ID: <10215.c146004236@nixpkgs.nixlore.dev>
-In-Reply-To: <10215@nixpkgs.nixlore.dev>
-References: <10215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nasty: init at 0.6
+Date: Tue, 06 Oct 2015 21:20:44 +0000
+Message-ID: <10189.c146005573@nixpkgs.nixlore.dev>
+In-Reply-To: <10189@nixpkgs.nixlore.dev>
+References: <10189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10215#issuecomment-146004236
-X-GitHub-Login: novaluke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10189#issuecomment-146005573
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti That seems like a much cleaner way to do things. It does carry one downside, however - I don't see a way to provide a warning/error to users who try to supply their own version of one of the built-in packages. This then results in the package choice being silently ignored, which would be confusing, as @ryantrinkle points out.
+i asked the developer of the program and he gave me the final hint go get it working.
+
+you have to do this:
+https://wiki.archlinux.org/index.php/GnuPG#Unattended_passphrase
+
+where should i document it, so if someone installs the package knows how to use it?
