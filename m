@@ -1,38 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: "nix-shell -p qt5.base" fails on 2nd run
-Date: Wed, 07 Oct 2015 15:20:34 +0000
-Message-ID: <10273@nixpkgs.nixlore.dev>
+Subject: Re: ocaml compiler suite executables fail to load unix.cma
+Date: Wed, 07 Oct 2015 16:40:57 +0000
+Message-ID: <10265.c146257461@nixpkgs.nixlore.dev>
+In-Reply-To: <10265@nixpkgs.nixlore.dev>
+References: <10265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10273
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10265#issuecomment-146257461
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... due to left-over files created the first run:
+Hmm. Cannot reproduce. I tried the following on fedora with the unstable channel and NixOS 15.09: 
+1. install (`nix-env -i`) OCaml-4.02;
+2. start a `nix-shell` with Coq, OCaml-4.01 and corresponding camlp5;
+3. run the commands you’ve given (`ocaml unix.cma` and `camlp5 -I $(ocamlc -where) unix.cma`)
 
-```
-$ mkdir /tmp/test
-$ cd /tmp/test
-$ nix-shell -p qt5.base
-qmake: File exists
-[nix-shell:/tmp/test]$ tree -L 2
-.
-└── qmake-shell
-    ├── bin
-    ├── include
-    ├── lib
-    ├── mkspecs
-    ├── nix-support
-    └── share
-
-7 directories, 0 files
-[nix-shell:/tmp/test]$ exit
-$ nix-shell -p qt5.base
-cp: cannot create regular file ‘/tmp/test/qmake-shell/bin/qmake’: Permission denied
-$ 
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/10273
+Everything works without error. Have you got any more hint?
