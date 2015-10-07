@@ -1,15 +1,15 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdelibs: improvements
-Date: Wed, 07 Oct 2015 02:26:27 +0000
-Message-ID: <10266.c146060803@nixpkgs.nixlore.dev>
-In-Reply-To: <10266@nixpkgs.nixlore.dev>
-References: <10266@nixpkgs.nixlore.dev>
+Subject: Re: sddm: fails to start with xauth error
+Date: Wed, 07 Oct 2015 03:17:40 +0000
+Message-ID: <10211.closed.1444187860@nixpkgs.nixlore.dev>
+In-Reply-To: <10211@nixpkgs.nixlore.dev>
+References: <10211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10266#issuecomment-146060803
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10211
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supporting #10219.
+Closed.
