@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add cockatrice
-Date: Sun, 04 Oct 2015 23:56:41 +0000
-Message-ID: <6801.c145403458@nixpkgs.nixlore.dev>
-In-Reply-To: <6801@nixpkgs.nixlore.dev>
-References: <6801@nixpkgs.nixlore.dev>
+Subject: Re: systemd: update to 227
+Date: Wed, 07 Oct 2015 22:37:18 +0000
+Message-ID: <6671.c146352372@nixpkgs.nixlore.dev>
+In-Reply-To: <6671@nixpkgs.nixlore.dev>
+References: <6671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6801#issuecomment-145403458
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6671#issuecomment-146352372
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates?
+Hmm, now there's 227 with _lot's of new awesomeness, and many bugfixes!_ Lennart is just too fast for us.
