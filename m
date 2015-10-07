@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ipython: add darwin-specific dependencies
-Date: Wed, 07 Oct 2015 06:59:54 +0000
-Message-ID: <10250.c146096495@nixpkgs.nixlore.dev>
-In-Reply-To: <10250@nixpkgs.nixlore.dev>
-References: <10250@nixpkgs.nixlore.dev>
+Subject: Re: OS X 10.11 (El Capitan) linker error for CoreFoundation
+Date: Wed, 07 Oct 2015 07:05:53 +0000
+Message-ID: <10263.c146097159@nixpkgs.nixlore.dev>
+In-Reply-To: <10263@nixpkgs.nixlore.dev>
+References: <10263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10250#issuecomment-146096495
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10263#issuecomment-146097159
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you need to disable `gnureadline` for pypy since it doesn't support extension modules. It seems like the reason Travis is failing now.
+@dhess where do I need to add it? do I need to override the ld-wrapper script? I wasn't able to figure out.
