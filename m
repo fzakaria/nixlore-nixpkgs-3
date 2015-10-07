@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sddm: fails to start with xauth error
-Date: Wed, 07 Oct 2015 03:57:56 +0000
-Message-ID: <10211.c146071769@nixpkgs.nixlore.dev>
-In-Reply-To: <10211@nixpkgs.nixlore.dev>
-References: <10211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sympy: enable ipython
+Date: Wed, 07 Oct 2015 05:00:33 +0000
+Message-ID: <10267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10211#issuecomment-146071769
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10267
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is fixed _properly_ in 6a80bb9. The config file was not loaded because it was "too old." It wasn't actually, but its mtime was being compared against an uninitialized value.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10267
+base-commit: 6a80bb95f79b61b1fe516b9b9a55fcec96835fcd
