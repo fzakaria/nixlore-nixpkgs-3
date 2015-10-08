@@ -2,14 +2,14 @@ From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Create a script that given an PR url/id, creates hydra oneshot job
 Date: Thu, 08 Oct 2015 12:22:26 +0000
-Message-ID: <10279.c146521247@nixpkgs.nixlore.dev>
+Message-ID: <10279.closed.1444306946@nixpkgs.nixlore.dev>
 In-Reply-To: <10279@nixpkgs.nixlore.dev>
 References: <10279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10279#issuecomment-146521247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10279
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-k
+Closed.
