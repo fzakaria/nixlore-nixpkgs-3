@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "aespinosa" <aespinosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt5 multimediawidgets not working properly
-Date: Thu, 08 Oct 2015 18:54:21 +0000
-Message-ID: <10138.reopened.1444330461@nixpkgs.nixlore.dev>
-In-Reply-To: <10138@nixpkgs.nixlore.dev>
-References: <10138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: change the default gem download location
+Date: Thu, 08 Oct 2015 18:56:31 +0000
+Message-ID: <10129.closed.1444330591@nixpkgs.nixlore.dev>
+In-Reply-To: <10129@nixpkgs.nixlore.dev>
+References: <10129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10138
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10129
+X-GitHub-Login: aespinosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
