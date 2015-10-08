@@ -1,15 +1,22 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Rewrite `fetchgitLocal`
-Date: Thu, 08 Oct 2015 12:30:22 +0000
-Message-ID: <10176.c146523314@nixpkgs.nixlore.dev>
-In-Reply-To: <10176@nixpkgs.nixlore.dev>
-References: <10176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] installer: add graphical GNOME iso
+Date: Thu, 08 Oct 2015 13:00:20 +0000
+Message-ID: <10288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10176#issuecomment-146523314
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10288
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eh. I'm not in favor of using `builtins.currentTime` in Nixpkgs. It's an undocumented misfeature that shouldn't be relied on.
+Adds a new iso for the release with GNOME 3. Renames `graphical` to `graphical-kde`.
+
+Screenshot on virtualbox:
+![](http://i.imgur.com/lVVKirq.png?1)
+
+cc @edolstra @domenkozar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10288
+base-commit: 694a5ba291c37a324cc8076e456e2e9c85077029
