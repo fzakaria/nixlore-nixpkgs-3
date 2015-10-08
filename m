@@ -1,47 +1,46 @@
 From: "Pitometsu" <Pitometsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wicd-curses not working
-Date: Thu, 08 Oct 2015 09:33:18 +0000
-Message-ID: <10281@nixpkgs.nixlore.dev>
+Subject: optimus -b primus
+Date: Thu, 08 Oct 2015 09:36:31 +0000
+Message-ID: <10282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10282
 X-GitHub-Login: Pitometsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+LDPATH problem with primus
+
 ```
-$ wicd-curses
-Traceback (most recent call last):
-  File "/nix/store/aqcd9nzlpdkprbrv08wvjlbl6irr1xm8-wicd-1.7.2.4/share/curses/wicd-curses.py", line 1063, in <module>
-    main()
-  File "/nix/store/aqcd9nzlpdkprbrv08wvjlbl6irr1xm8-wicd-1.7.2.4/share/curses/wicd-curses.py", line 995, in main
-    ui.run_wrapper(run)
-  File "/nix/store/v8mzs7wfw9rnlhsayhkvkq0cq3ycj0sp-python2.7-urwid-1.3.0/lib/python2.7/site-packages/urwid/display_common.py", line 757, in run_wrapper
-    return fn()
-  File "/nix/store/aqcd9nzlpdkprbrv08wvjlbl6irr1xm8-wicd-1.7.2.4/share/curses/wicd-curses.py", line 88, in wrapper
-    return func(*args, **kargs)
-  File "/nix/store/aqcd9nzlpdkprbrv08wvjlbl6irr1xm8-wicd-1.7.2.4/share/curses/wicd-curses.py", line 1003, in run
-    app = appGUI()
-  File "/nix/store/aqcd9nzlpdkprbrv08wvjlbl6irr1xm8-wicd-1.7.2.4/share/curses/wicd-curses.py", line 591, in __init__
-    self.update_status()
-  File "/nix/store/aqcd9nzlpdkprbrv08wvjlbl6irr1xm8-wicd-1.7.2.4/share/curses/wicd-curses.py", line 88, in wrapper
-    return func(*args, **kargs)
-  File "/nix/store/aqcd9nzlpdkprbrv08wvjlbl6irr1xm8-wicd-1.7.2.4/share/curses/wicd-curses.py", line 734, in update_status
-    self.set_status):
-  File "/nix/store/aqcd9nzlpdkprbrv08wvjlbl6irr1xm8-wicd-1.7.2.4/share/curses/wicd-curses.py", line 88, in wrapper
-    return func(*args, **kargs)
-  File "/nix/store/aqcd9nzlpdkprbrv08wvjlbl6irr1xm8-wicd-1.7.2.4/share/curses/wicd-curses.py", line 161, in check_for_wireless
-    ('$C', ip))
-  File "/nix/store/aqcd9nzlpdkprbrv08wvjlbl6irr1xm8-wicd-1.7.2.4/share/curses/wicd-curses.py", line 781, in set_status
-    self.update_ui()
-  File "/nix/store/aqcd9nzlpdkprbrv08wvjlbl6irr1xm8-wicd-1.7.2.4/share/curses/wicd-curses.py", line 88, in wrapper
-    return func(*args, **kargs)
-  File "/nix/store/aqcd9nzlpdkprbrv08wvjlbl6irr1xm8-wicd-1.7.2.4/share/curses/wicd-curses.py", line 930, in update_ui
-    input_data = ui.get_input_nonblocking()
-AttributeError: 'Screen' object has no attribute 'get_input_nonblocking'
+$ vblank_mode=0 optirun -b primus glxgears
+
+[145099.138326] [ERROR]Accel/display bridge primus is not installed.
+
+$ optirun -vvv glxgears
+
+[145105.393264] [DEBUG]Reading file: /nix/store/dzx6ylg6q7f8yrb58bxz49vicwnapf97-bumblebee-3.2.1/etc/bu
+[145105.393408] [INFO]Configured driver: nvidia
+[145105.393638] [DEBUG]optirun version 3.2.1 starting...
+[145105.393670] [DEBUG]Active configuration:
+[145105.393675] [DEBUG] bumblebeed config file: /nix/store/dzx6ylg6q7f8yrb58bxz49vicwnapf97-bumblebee-3
+[145105.393685] [DEBUG] X display: :8
+[145105.393711] [DEBUG] LD_LIBRARY_PATH: /nix/store/hbdszg2p7ra6n7f1dgdya8h3br98baxl-bumblebee-env/lib::/nix/store/fq3f0nq7ssff42dldlwhbmh8imn88m1x-bumblebee-i686-env/lib
+[145105.393722] [DEBUG] Socket path: /var/run/bumblebee.socket
+[145105.393727] [DEBUG] Accel/display bridge: auto
+[145105.393732] [DEBUG] VGL Compression: proxy
+[145105.393742] [DEBUG] VGLrun extra options: 
+[145105.393752] [DEBUG] Primus LD Path: /usr/lib/primus:/usr/lib32/primus
+[145105.393780] [DEBUG]Using auto-detected bridge virtualgl
+[145105.909972] [INFO]Response: Yes. X is active.
+
+[145105.909992] [INFO]Running application using virtualgl.
+[145105.910082] [DEBUG]Process vglrun started, PID 9398.
+924 frames in 5.0 seconds = 184.592 FPS
 ```
-wicd-gtk work. Issue with pythod [already](https://bbs.archlinux.org/viewtopic.php?id=190578) has been [solved](https://technik.blogbasis.net/wicd-curses-fix-fuer-attributeerror-screen-object-no-attribute-get_input_nonblocking-04-12-2014) in [upsteream](http://wicd.sourceforge.net/development.php).
+
+You see: `Primus LD Path: /usr/lib/primus:/usr/lib32/primus`
+[Here](https://github.com/Bumblebee-Project/Bumblebee/issues/417) similar issue solved.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/10281
+GitHub: https://github.com/NixOS/nixpkgs/issues/10282
