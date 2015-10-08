@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update jq to current release
-Date: Thu, 08 Oct 2015 21:20:15 +0000
-Message-ID: <10291.merged.1444339215@nixpkgs.nixlore.dev>
-In-Reply-To: <10291@nixpkgs.nixlore.dev>
-References: <10291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add package: swiften-3.0beta2 (C++ XMPP library)
+Date: Thu, 08 Oct 2015 21:24:59 +0000
+Message-ID: <10292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10291
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10292
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 859ce479c660930fbe59698d44e0ce3a6c069e98.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10292
+base-commit: d0ed2a7917bab11b7c71d9de2b32eabd6aaf6c57
