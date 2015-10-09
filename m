@@ -1,20 +1,15 @@
-From: "Pitometsu" <Pitometsu@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: redshift-gtk
-Date: Fri, 09 Oct 2015 17:01:35 +0000
-Message-ID: <10280.c146932293@nixpkgs.nixlore.dev>
-In-Reply-To: <10280@nixpkgs.nixlore.dev>
-References: <10280@nixpkgs.nixlore.dev>
+Subject: Re: services.openssh.permitRootLogin = "no" does nothing
+Date: Fri, 09 Oct 2015 17:24:13 +0000
+Message-ID: <10294.c146938557@nixpkgs.nixlore.dev>
+In-Reply-To: <10294@nixpkgs.nixlore.dev>
+References: <10294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10280#issuecomment-146932293
-X-GitHub-Login: Pitometsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10294#issuecomment-146938557
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat why so?
-
-```
-$  nix-channel --list
-nixos https://nixos.org/channels/nixos-unstable
-```
+Does the generated `sshd_config` file not contain the setting you specified?
