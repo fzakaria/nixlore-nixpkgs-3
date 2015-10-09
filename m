@@ -1,15 +1,18 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Is that a bug in fetchurl/builder.sh?
-Date: Thu, 08 Oct 2015 23:03:35 +0000
-Message-ID: <10260.c146711807@nixpkgs.nixlore.dev>
-In-Reply-To: <10260@nixpkgs.nixlore.dev>
-References: <10260@nixpkgs.nixlore.dev>
+Subject: Re: FMOD libraries source unavailable
+Date: Fri, 09 Oct 2015 01:55:31 +0000
+Message-ID: <10213.c146735995@nixpkgs.nixlore.dev>
+In-Reply-To: <10213@nixpkgs.nixlore.dev>
+References: <10213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10260#issuecomment-146711807
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10213#issuecomment-146735995
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Thanks a lot! I was just not sure whether that was intended or not.
+More solutions:
+4. Use requireFile and recommend creating an account / downloading it yourself
+5. Make a curl script to log in with a default Username/Password combination and download it
+6. Email them nicely and ask them to make it public again
