@@ -1,33 +1,15 @@
-From: "Joe Hermaszewski" <git@monoid.al>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Bump neovim version
-Date: Sat, 10 Oct 2015 18:32:35 +0000
-Message-ID: <10309.patch.0b8cfe2e8f67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Bump neovim version
+Date: Sat, 10 Oct 2015 18:39:57 +0000
+Message-ID: <10309.c147115316@nixpkgs.nixlore.dev>
 In-Reply-To: <10309@nixpkgs.nixlore.dev>
 References: <10309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10309/commits/0b8cfe2e8f67eb7978244a306befa890ef8027da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10309#issuecomment-147115316
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/neovim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
-index c55d4b0e76a7..732748f2ac9e 100644
---- a/pkgs/applications/editors/neovim/default.nix
-+++ b/pkgs/applications/editors/neovim/default.nix
-@@ -58,8 +58,8 @@ let
-     name = "neovim-${version}";
- 
-     src = fetchFromGitHub {
--      sha256 = "1lycql0lwi7ynrsaln4kxybwvxb9fvganiq3ba4pnpcfgl155k1j";
--      rev = "6270d431aaeed71e7a8782411f36409ab8e0ee35";
-+      sha256 = "1kx4jsajl09klg0h0gzsv7mjz2kr09q4glznxwf8f5cncahgldfc";
-+      rev = "57d3a2a52fea57874d08472d0f8ee8f1bcee87c1";
-       repo = "neovim";
-       owner = "neovim";
-     };
+Whoops! I excluded that line while making the commit! I'll try this one again :)
