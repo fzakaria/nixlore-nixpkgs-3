@@ -1,17 +1,27 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "yochai" <yochai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Steam: use native NixOS libraries instead of Steam Runtime
-Date: Wed, 07 Oct 2015 11:46:11 +0000
-Message-ID: <8299.c146166972@nixpkgs.nixlore.dev>
+Date: Sat, 10 Oct 2015 13:09:10 +0000
+Message-ID: <8299.c147087858@nixpkgs.nixlore.dev>
 In-Reply-To: <8299@nixpkgs.nixlore.dev>
 References: <8299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8299#issuecomment-146166972
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8299#issuecomment-147087858
+X-GitHub-Login: yochai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar I have tested the patchset with several games including civ5 (+all addons) and everything does work as expected :+1:
+@hrdinka thank you, tried to follow it before commenting, typo, assumed I tried to do the wrong thing, it is working now.
 
-@yochai https://help.github.com/articles/checking-out-pull-requests-locally/
+@abbradar I've tested the patchset with some games (including civ 5), most of them just works, but I had the following problems.
+
+Dota 2: 
+1. Text in Hebrew doesn't show in the chat rooms on the main screen, just an empty message.
+2. When you point an hero in game, you are suppose to see a box with the player's name, hero name and level, it's empty with this patchset.
+
+Book Of Unwritten Tales: The Critter Chronicles: in the first run, the keyboard didn't work, but I didn't manage to duplicate it.
+
+Trine 2 doesn't work, it is missing libdrm https://github.com/NixOS/nixpkgs/pull/9728.
+
+Every other game I tried just works.
