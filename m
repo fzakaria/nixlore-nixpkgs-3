@@ -1,16 +1,22 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "Emm" <Emm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] add non-daw to nixpkgs
-Date: Sat, 10 Oct 2015 21:04:09 +0000
-Message-ID: <10305.c147125699@nixpkgs.nixlore.dev>
-In-Reply-To: <10305@nixpkgs.nixlore.dev>
-References: <10305@nixpkgs.nixlore.dev>
+Subject: Connman systemd unit is incorrect
+Date: Sat, 10 Oct 2015 21:16:45 +0000
+Message-ID: <10314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10305#issuecomment-147125699
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10314
+X-GitHub-Login: Emm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did not know how to squash (had problems with rebase, I'm quite new to git)  so I made another pull request here #10313, hopefully this time it's ok.
-Thank you both for your help, next package submission will be better ;)
+Connman doesn't work out of the box. Currently, it appears to start before wpa_supplicant finishes and hence gives a "no carrier" error when scanning for wifi.
+
+It should probably have a "Wants" dependency on wpa_supplicant to ensure proper dependency order.
+
+At the moment, systemctl claims that connman has been active since 2min 13s, but wpa_supplicant since only 41s.
+
+This is on 15.09
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10314
