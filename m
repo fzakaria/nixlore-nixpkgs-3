@@ -1,16 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: old-version -> new-version
-Date: Sat, 10 Oct 2015 19:27:47 +0000
-Message-ID: <10311.c147118754@nixpkgs.nixlore.dev>
-In-Reply-To: <10311@nixpkgs.nixlore.dev>
-References: <10311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] add non-daw to nixpkgs
+Date: Sat, 10 Oct 2015 19:28:07 +0000
+Message-ID: <10305.c147118780@nixpkgs.nixlore.dev>
+In-Reply-To: <10305@nixpkgs.nixlore.dev>
+References: <10305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10311#issuecomment-147118754
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10305#issuecomment-147118780
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So please properly name commit's name.
-`neovim: 2015-06-09 -> 2015-10-08`
+Before we can merge you should also squash the commits into one (Adding yourself to maintainers.nix can be a separate commit).
