@@ -1,15 +1,18 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duplicity: add paramiko,pycrypto,ecdsa to deps
-Date: Sat, 10 Oct 2015 20:04:33 +0000
-Message-ID: <10312.c147121947@nixpkgs.nixlore.dev>
-In-Reply-To: <10312@nixpkgs.nixlore.dev>
-References: <10312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Added non pkg, added myself to maintainers
+Date: Sat, 10 Oct 2015 21:02:05 +0000
+Message-ID: <10313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10312#issuecomment-147121947
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10313
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that was quick, thanks!
+http://non.tuxfamily.org/
+(mirror of pull request #10305)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10313
+base-commit: cd1732f58e04204e101f53088e50d549cb059da1
