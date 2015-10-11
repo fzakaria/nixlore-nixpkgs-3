@@ -1,29 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: clementine segfaults
-Date: Sun, 11 Oct 2015 19:35:15 +0000
-Message-ID: <10326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim: Create symlink to correct python3 binary
+Date: Sun, 11 Oct 2015 19:35:49 +0000
+Message-ID: <10327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10326
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10327
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Steps to reproduce:
-1. On NixOS 15.09, install clementine: `nix-env -iA nixos.clementine`
-2. Run clementine and try to play a song.
-
-The result is this:
-
-```
-$ clementine
-...
-(clementine:14064): GStreamer-CRITICAL **: gst_object_unref: assertion 'object != NULL' failed
-Segmentation fault
-```
-
-(I don't have any gstreamer packages in my profile.)
+The symlink being created pointed to 'python' rather than 'python3'
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/10326
+GitHub: https://github.com/NixOS/nixpkgs/pull/10327
+base-commit: b345f70939ca0249b9fc019d7c6acd2398f869d1
