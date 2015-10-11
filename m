@@ -1,16 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchzip: respect the `name` argument
-Date: Fri, 09 Oct 2015 22:16:38 +0000
-Message-ID: <8795.c146998471@nixpkgs.nixlore.dev>
-In-Reply-To: <8795@nixpkgs.nixlore.dev>
-References: <8795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owncloud: 7.0.5 -> 8.1.0
+Date: Sun, 11 Oct 2015 11:52:18 +0000
+Message-ID: <8740.c147185918@nixpkgs.nixlore.dev>
+In-Reply-To: <8740@nixpkgs.nixlore.dev>
+References: <8740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8795#issuecomment-146998471
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8740#issuecomment-147185918
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, even if it was merged, nixpkgs still requires Nix >= 1.8 and I don’t think it is a good idea to bump the minimum version right now.
-But nevertheless I’m surprised that this PR with the workaround was not merged, I totally forgot about it. Is anything preventing it from being merged?
+Will close now. Others are better in doing these kind of updates.
