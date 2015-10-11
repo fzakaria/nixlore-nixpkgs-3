@@ -1,16 +1,18 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: support for sharing arbitrary directories between nixos-containers and host system
-Date: Sun, 11 Oct 2015 11:49:10 +0000
-Message-ID: <10315.c147185815@nixpkgs.nixlore.dev>
-In-Reply-To: <10315@nixpkgs.nixlore.dev>
-References: <10315@nixpkgs.nixlore.dev>
+Subject: Serious Security Bug on TeamSpeak
+Date: Sun, 11 Oct 2015 12:22:24 +0000
+Message-ID: <10318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10315#issuecomment-147185815
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10318
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-duplicate of #9886 
-open in PR #7993
+"We have just released a very important security update for the TeamSpeak 3 Client addressing a RFI (Remote File Inclusion) vulnerability. Please upgrade your desktop clients to version 3.0.18.1 immediately. The update is available for Windows, Linux and OS X. Mobile clients for Android and iOS are not affected by this issue."
+
+http://forum.teamspeak.com/showthread.php/120755
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10318
