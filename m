@@ -1,21 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fuzzy-id" <fuzzy-id@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libGL not working on non-NixOS (without setting up)
-Date: Wed, 07 Oct 2015 16:41:06 +0000
-Message-ID: <9415.c146257499@nixpkgs.nixlore.dev>
-In-Reply-To: <9415@nixpkgs.nixlore.dev>
-References: <9415@nixpkgs.nixlore.dev>
+Subject: Re: NixOS UEFI installation instructions incomplete
+Date: Sun, 11 Oct 2015 11:56:14 +0000
+Message-ID: <9096.c147186058@nixpkgs.nixlore.dev>
+In-Reply-To: <9096@nixpkgs.nixlore.dev>
+References: <9096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9415#issuecomment-146257499
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9096#issuecomment-147186058
+X-GitHub-Login: fuzzy-id
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unfortunately, the i965_dri.so is only searched in the wrong places, so I had to copy it to .nix_libs/dri/tls/i965_dri.so:
+I stumbled over this issue, too. I was accustomed from other distros to have a separate `/boot` and `/boot/efi` partition…
 
-That part is a very good solution, I think, except symlink should be better than copy (due to your OS updates).
+I think the changes  to the manual as proposed by heydojo should be merged as soon as possible.
 
-> Yes, but neither ldd nor LD_DEBUG helped here, since they did not show the missing libraries.
-
-Hmm, then I suppose these are also cases using `dlopen`, unfortunately. I know nothing better than `strace` for that, which is what you used.
+Switching to grub is a process which involves further steps and should thus be discussed in a separate ticket/issue.
