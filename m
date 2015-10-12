@@ -1,15 +1,19 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "Havvy" <Havvy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Changing defaultGateway does not apply on `switch`
-Date: Mon, 12 Oct 2015 18:57:58 +0000
-Message-ID: <10344.c147491334@nixpkgs.nixlore.dev>
-In-Reply-To: <10344@nixpkgs.nixlore.dev>
-References: <10344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs: 4.1.2 -> 4.2.1
+Date: Mon, 12 Oct 2015 19:37:36 +0000
+Message-ID: <10359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10344#issuecomment-147491334
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10359
+X-GitHub-Login: Havvy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reminds me of another "basic networking" setting that was painful to change through `switch`: https://github.com/NixOS/nixpkgs/issues/6830. Mine might be unrelated though.
+Built and tested as working locally.
+
+Should I also add a "nodejs-argon" package to nixpkgs since this version is a "LTS (30 months)" release?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10359
+base-commit: 0eb45e0ff98fe269bc8d1b3924c471e54f582c4f
