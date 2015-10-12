@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cssselect: 0.7.1 -> 0.9.1
-Date: Mon, 12 Oct 2015 16:30:08 +0000
-Message-ID: <10332.c147453142@nixpkgs.nixlore.dev>
-In-Reply-To: <10332@nixpkgs.nixlore.dev>
-References: <10332@nixpkgs.nixlore.dev>
+Subject: Re: unstable channel hasn't updated for 14+ days
+Date: Mon, 12 Oct 2015 16:39:50 +0000
+Message-ID: <10353.c147456419@nixpkgs.nixlore.dev>
+In-Reply-To: <10353@nixpkgs.nixlore.dev>
+References: <10353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10332#issuecomment-147453142
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10353#issuecomment-147456419
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure why it's failing. It builds fine on my system.
+I tried to restart those 40176 staging builds, but the Hydra web front-end can't do it. It constructs an SQL command that's too big for the database server to execute, and then all I get is "internal error".
