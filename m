@@ -1,15 +1,26 @@
-From: "travisbhartwell" <travisbhartwell@users.noreply.github.com>
+From: "fps" <fps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mumble cannot find CELT codec
-Date: Mon, 12 Oct 2015 14:43:02 +0000
-Message-ID: <10275.c147418551@nixpkgs.nixlore.dev>
-In-Reply-To: <10275@nixpkgs.nixlore.dev>
-References: <10275@nixpkgs.nixlore.dev>
+Subject: Include the manual on tty8 in default config?
+Date: Mon, 12 Oct 2015 14:46:52 +0000
+Message-ID: <10354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10275#issuecomment-147418551
-X-GitHub-Login: travisbhartwell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10354
+X-GitHub-Login: fps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested.  Looks good!  Thanks for trying to resolve this.
+Hi,
+
+having the manual available on tty8 is very useful during the installation. It would be almost as useful to have it in the installed system as well. I suppose this option would be simple enough to disable for users that do not want it, but might help new users tremendously (I missed it).
+
+<pre>
+  services.nixosManual.showManual = true;
+</pre>
+
+Maybe even have the same hint as in the installation environment printed out on console until the user disables it (so people are reminded that they have the manual available on tty8 at all times)?
+
+Another option would maybe be to have a text based browser like links or w3w installed per default, so nixos-help works out of the box on a freshly installed system?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10354
