@@ -1,18 +1,15 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Lightdm does not "remember" user session
-Date: Mon, 12 Oct 2015 13:09:07 +0000
-Message-ID: <10349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpcs: init at 2.3.4
+Date: Mon, 12 Oct 2015 13:38:43 +0000
+Message-ID: <10345.c147402650@nixpkgs.nixlore.dev>
+In-Reply-To: <10345@nixpkgs.nixlore.dev>
+References: <10345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10349
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10345#issuecomment-147402650
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When you login with lightdm, usually (on other distros) lightdm saves your choice and when you type username next time, session will be switched to your previous choice and after entering the password it will login to that session.
-
-In nixos (tested on 16.03) lightdm ignores all previous choices and login always to first session.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/10349
+I guess it would be nice to have two commits here: One where you add yourself as maintainer, the second one with the package.
