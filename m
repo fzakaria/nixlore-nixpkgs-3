@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "javaguirre" <javaguirre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bump nix version requirement to 1.10, fixes #10337
-Date: Mon, 12 Oct 2015 06:39:43 +0000
-Message-ID: <10340.c147300796@nixpkgs.nixlore.dev>
-In-Reply-To: <10340@nixpkgs.nixlore.dev>
-References: <10340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spideroak: 5.1.6 -> 6.0.1
+Date: Mon, 12 Oct 2015 07:26:22 +0000
+Message-ID: <10341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10340#issuecomment-147300796
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10341
+X-GitHub-Login: javaguirre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated that wiki article as well. Are there no version-agnostic one-click links? I suppose we should review such critical stuff and move to nix manual (maybe rewrite to be sure of licensing).
+Changed deprecated ensureDir for mkdir.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10341
+base-commit: 3d0c064d1b047975464272921561d41d28b4a2e2
