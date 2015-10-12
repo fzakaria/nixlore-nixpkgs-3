@@ -1,16 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: unstable channel hasn't updated for 14+ days
-Date: Mon, 12 Oct 2015 14:18:06 +0000
-Message-ID: <10353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leksah: add the appropriate deps (don't merge)
+Date: Mon, 12 Oct 2015 14:18:28 +0000
+Message-ID: <10351.c147411116@nixpkgs.nixlore.dev>
+In-Reply-To: <10351@nixpkgs.nixlore.dev>
+References: <10351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10353
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10351#issuecomment-147411116
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [unstable-channel](https://github.com/NixOS/nixpkgs-channels) is stuck at commit e916273209560b302ab231606babf5ce1c481f08, mostly because of [test failures](https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents) related to GNOME3, but several other tests have failed in an on/off fashion, too.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/10353
+cc // @lethalman @peti @jaccokrijnen @ocharles
