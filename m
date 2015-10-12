@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "michelk" <michelk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saga: 2.2.0 -> 2.2.1
-Date: Mon, 12 Oct 2015 07:46:42 +0000
-Message-ID: <10342.merged.1444636002@nixpkgs.nixlore.dev>
-In-Reply-To: <10342@nixpkgs.nixlore.dev>
-References: <10342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] R: fix some modules with configure-shebang-error
+Date: Mon, 12 Oct 2015 08:12:03 +0000
+Message-ID: <10343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10342
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10343
+X-GitHub-Login: michelk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d21347a9197fa5d302473995f7df1cbd3530ac8a.
+- xml2: fix configure script
+- rversion, devtools: mark as unbroken
+  dependency R-curl was fixed in 513e31185bb15a8c2b52149b1f1c2b3fe1740745
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10343
+base-commit: d21347a9197fa5d302473995f7df1cbd3530ac8a
