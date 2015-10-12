@@ -1,18 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Regenerate Node packages
-Date: Mon, 12 Oct 2015 18:47:03 +0000
-Message-ID: <10358@nixpkgs.nixlore.dev>
+Subject: Re: Changing defaultGateway does not apply on `switch`
+Date: Mon, 12 Oct 2015 18:57:58 +0000
+Message-ID: <10344.c147491334@nixpkgs.nixlore.dev>
+In-Reply-To: <10344@nixpkgs.nixlore.dev>
+References: <10344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10358
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10344#issuecomment-147491334
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't build `parsoid` service on `master` now (`contextify` fails to build), and there is a new '0.4.0' version in the wild so regeneration might fix things. Unfortunately, I've stumbled into errors one after another while trying to regenerate by myself.
-
-cc @offlinehacker (last person who regenerated packages)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/10358
+Reminds me of another "basic networking" setting that was painful to change through `switch`: https://github.com/NixOS/nixpkgs/issues/6830. Mine might be unrelated though.
