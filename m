@@ -1,15 +1,19 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chroot-env: simplify, clean directories structure
-Date: Mon, 12 Oct 2015 14:15:13 +0000
-Message-ID: <10320.c147410404@nixpkgs.nixlore.dev>
-In-Reply-To: <10320@nixpkgs.nixlore.dev>
-References: <10320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] leksah: add the appropriate deps (don't merge)
+Date: Mon, 12 Oct 2015 14:17:25 +0000
+Message-ID: <10351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10320#issuecomment-147410404
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10351
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor Well, I'd prefer to deprecate it after all, but you might be not the only one hit by the lack of announcements, so let's postpone this. For now I'll put a warning if it's used.
+wrapGAppsHook seems to be called twice for a mysterious reason. I've added a little guard making sure that if that happens, it doesn't just delete the binary, which is what it was doing before. Instead, it will wrap the wrapper.
+
+leksah needs deps on defaultIcontTheme, wrapGAppsHook, gtk3 and a the right path to leksah-server which this commit provides.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10351
+base-commit: f51c54ba022f35a578e9bae5774ec4e552420435
