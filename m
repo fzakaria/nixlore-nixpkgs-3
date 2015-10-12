@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bring back `rubyLibs`, as people are still using it.
-Date: Thu, 08 Oct 2015 17:14:50 +0000
-Message-ID: <6580.c146627792@nixpkgs.nixlore.dev>
-In-Reply-To: <6580@nixpkgs.nixlore.dev>
-References: <6580@nixpkgs.nixlore.dev>
+Subject: Re: profile-sync-daemon: New version available and useOverlayFS?
+Date: Mon, 12 Oct 2015 17:12:09 +0000
+Message-ID: <6576.c147464385@nixpkgs.nixlore.dev>
+In-Reply-To: <6576@nixpkgs.nixlore.dev>
+References: <6576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6580#issuecomment-146627792
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6576#issuecomment-147464385
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be nice to get this back in, I need for example sass compiler that is gone now.
+@prikhi ping? :)
