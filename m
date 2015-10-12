@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linker error running CrashPlanDesktop from crashplan
-Date: Mon, 12 Oct 2015 23:04:40 +0000
-Message-ID: <10365.c147544784@nixpkgs.nixlore.dev>
-In-Reply-To: <10365@nixpkgs.nixlore.dev>
-References: <10365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Nuweb: init at 1.58
+Date: Mon, 12 Oct 2015 23:07:57 +0000
+Message-ID: <10339.merged.1444691277@nixpkgs.nixlore.dev>
+In-Reply-To: <10339@nixpkgs.nixlore.dev>
+References: <10339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10365#issuecomment-147544784
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10339
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should the package be marked as broken then?
+Merged into master as 1f172c6e7b0582cc9d2873dda0e94e7418002f03.
