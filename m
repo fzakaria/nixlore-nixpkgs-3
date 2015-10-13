@@ -1,15 +1,15 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't enable copy-com service
-Date: Tue, 13 Oct 2015 17:52:36 +0000
-Message-ID: <10379.c147794643@nixpkgs.nixlore.dev>
-In-Reply-To: <10379@nixpkgs.nixlore.dev>
-References: <10379@nixpkgs.nixlore.dev>
+Subject: Re: TeamSpeak 3, missing libquazip.so
+Date: Tue, 13 Oct 2015 17:55:18 +0000
+Message-ID: <10356.closed.1444758918@nixpkgs.nixlore.dev>
+In-Reply-To: <10356@nixpkgs.nixlore.dev>
+References: <10356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10379#issuecomment-147794643
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10356
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nckx hm. service is not auto-launching. there is nothing about it in `journalctl` logs and no `CopyConsole` process
+Closed.
