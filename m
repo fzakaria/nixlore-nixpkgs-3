@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: TeamSpeak 3, missing libquazip.so
-Date: Tue, 13 Oct 2015 09:37:55 +0000
-Message-ID: <10356.c147663967@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2015 09:38:31 +0000
+Message-ID: <10356.c147664075@nixpkgs.nixlore.dev>
 In-Reply-To: <10356@nixpkgs.nixlore.dev>
 References: <10356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10356#issuecomment-147663967
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10356#issuecomment-147664075
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:cry:
+but but but I need TS3 ;(
