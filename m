@@ -1,15 +1,20 @@
 From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Changing defaultGateway does not apply on `switch`
-Date: Tue, 13 Oct 2015 05:43:32 +0000
-Message-ID: <10344.c147610528@nixpkgs.nixlore.dev>
-In-Reply-To: <10344@nixpkgs.nixlore.dev>
-References: <10344@nixpkgs.nixlore.dev>
+Subject: Setting firewall.enable to false does not activate properly on nixos-rebuild switch
+Date: Tue, 13 Oct 2015 06:17:34 +0000
+Message-ID: <10368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10344#issuecomment-147610528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10368
 X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's at least related on a conceptual level. They have different activation scripts, but those scripts seem not very well integrated. Unfortunately my kung fu isn't strong enough yet: neither my systemd knowledge nor the intentions of the activation scripts are clear to me to make a fix.
+Hurks. I keep running into nitty things with switch-based activation. :(
+
+See above: when the firewall was enabled and I set it to "false" then after that I loose access to the iptables binary, so it seems the change was applied in general. However, installing the binaries into my environment manually and taking a look at the kernel itself shows that it keeps the old rules.
+
+Is this really intentional? This wouldn't apply cleanly for a reboot and the machine will be in an unpredictable state. Or is this just "don't manage the firewall any longer"?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10368
