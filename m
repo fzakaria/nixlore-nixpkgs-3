@@ -1,21 +1,57 @@
-From: "nathanielbaxter" <nathanielbaxter@users.noreply.github.com>
+From: "Nathaniel Baxter" <nathaniel.baxter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teamspeak_client: Fixed qt and quazip lib references.
-Date: Tue, 13 Oct 2015 11:15:35 +0000
-Message-ID: <10372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teamspeak_client: Fixed qt and quazip lib references.
+Date: Tue, 13 Oct 2015 11:15:36 +0000
+Message-ID: <10372.patch.102f70bfb2f0@nixpkgs.nixlore.dev>
+In-Reply-To: <10372@nixpkgs.nixlore.dev>
+References: <10372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10372/commits/102f70bfb2f0aacae281d7ffda876aabad7b253a
 X-GitHub-Login: nathanielbaxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes some runtime quazip library reference, and forces qt55 instead of qt54 to be required, as teamspeak builds against the former.
-
-Note: I am the maintainer.
-
-Also see: #10356
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/10372
-base-commit: c84499968f311006ce0e5413926c90605a54befa
+ .../networking/instant-messengers/teamspeak/client.nix   | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
+index d6c645e2f2c5..a18ffac5d63d 100644
+--- a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
++++ b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, makeWrapper, makeDesktopItem, zlib, glib, libpng, freetype
+-, xorg, fontconfig, qt5, xkeyboard_config, alsaLib, libpulseaudio ? null
++, xorg, fontconfig, qt55, xkeyboard_config, alsaLib, libpulseaudio ? null
+ , libredirect, quazip, less, which, unzip
+ }:
+ 
+@@ -12,7 +12,7 @@ let
+   deps =
+     [ zlib glib libpng freetype xorg.libSM xorg.libICE xorg.libXrender
+       xorg.libXrandr xorg.libXfixes xorg.libXcursor xorg.libXinerama
+-      xorg.libxcb fontconfig xorg.libXext xorg.libX11 alsaLib qt5.base libpulseaudio
++      xorg.libxcb fontconfig xorg.libXext xorg.libX11 alsaLib qt55.qtbase libpulseaudio
+     ];
+ 
+   desktopItem = makeDesktopItem {
+@@ -71,7 +71,7 @@ stdenv.mkDerivation rec {
+   installPhase =
+     ''
+       # Delete unecessary libraries - these are provided by nixos.
+-      rm *.so.*
++      rm *.so.* *.so
+       rm qt.conf
+ 
+       # Install files.
+@@ -89,7 +89,8 @@ stdenv.mkDerivation rec {
+       ln -s $out/lib/teamspeak/ts3client $out/bin/ts3client
+ 
+       wrapProgram $out/bin/ts3client \
+-        --set LD_PRELOAD "${libredirect}/lib/libredirect.so:${quazip}/lib/libquazip.so" \
++        --set LD_LIBRARY_PATH "${quazip}/lib" \
++        --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
+         --set QT_PLUGIN_PATH "$out/lib/teamspeak/platforms" \
+         --set NIX_REDIRECTS /usr/share/X11/xkb=${xkeyboard_config}/share/X11/xkb
+     '';
