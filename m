@@ -1,17 +1,19 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "brodul" <brodul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't enable copy-com service
-Date: Tue, 13 Oct 2015 18:33:50 +0000
-Message-ID: <10379.c147805780@nixpkgs.nixlore.dev>
-In-Reply-To: <10379@nixpkgs.nixlore.dev>
-References: <10379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scrolls: update binary source hash
+Date: Tue, 13 Oct 2015 18:43:28 +0000
+Message-ID: <10380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10379#issuecomment-147805780
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10380
+X-GitHub-Login: brodul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Random idea: maybe CopyConsole tries to perform DNS lookups before the network is fully configured, fails, and doesn't try again. What does restarting the service (once you have a verified working network connection) produce?
+Update Mojang Scrolls game client (close source).
 
-it starts without errors
+The linux client is still in beta. So the binary on the fetch URL changes from time to time.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10380
+base-commit: e57024f821c94caf5684964474073649b8b6356b
