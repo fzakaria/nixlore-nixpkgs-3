@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: Create symlink to correct python3 binary
-Date: Tue, 13 Oct 2015 22:39:09 +0000
-Message-ID: <10327.reopened.1444775949@nixpkgs.nixlore.dev>
-In-Reply-To: <10327@nixpkgs.nixlore.dev>
-References: <10327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leksah: add the appropriate deps (don't merge)
+Date: Tue, 13 Oct 2015 22:45:29 +0000
+Message-ID: <10351.c147874970@nixpkgs.nixlore.dev>
+In-Reply-To: <10351@nixpkgs.nixlore.dev>
+References: <10351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10327
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10351#issuecomment-147874970
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+`libraryHaskellDepends` are `propagatedBuildInputs`.
