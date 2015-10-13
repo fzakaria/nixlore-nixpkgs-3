@@ -1,33 +1,15 @@
-From: "Jordan Woehr" <jordanwoehr@gmail.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Latest llvm-general now requires llvm 3.5
-Date: Tue, 13 Oct 2015 14:19:17 +0000
-Message-ID: <10375.patch.2b09bfc3c8b5@nixpkgs.nixlore.dev>
-In-Reply-To: <10375@nixpkgs.nixlore.dev>
-References: <10375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] alsa-tools-1.0.29: add initial package
+Date: Tue, 13 Oct 2015 14:22:59 +0000
+Message-ID: <10369.c147729352@nixpkgs.nixlore.dev>
+In-Reply-To: <10369@nixpkgs.nixlore.dev>
+References: <10369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10375/commits/2b09bfc3c8b54536dca99186f8f1fef3482e96c1
-X-GitHub-Login: woehr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10369#issuecomment-147729352
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index cc11adbb431a..ad26ad43bdfb 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -635,8 +635,8 @@ self: super: {
-   # Uses OpenGL in testing
-   caramia = dontCheck super.caramia;
- 
--  # Supports only 3.4 for now, https://github.com/bscarlet/llvm-general/issues/144
--  llvm-general = super.llvm-general.override { llvm-config = pkgs.llvm_34; };
-+  # Supports only 3.5 for now, https://github.com/bscarlet/llvm-general/issues/142
-+  llvm-general = super.llvm-general.override { llvm-config = pkgs.llvm_35; };
- 
-   # Needs help finding LLVM.
-   spaceprobe = addBuildTool super.spaceprobe self.llvmPackages.llvm;
+I don't believe that a newly added package can mess up things much. A patch that modifies, say `glibc`, would need more attention, but this doesn't seem to be the case here.
