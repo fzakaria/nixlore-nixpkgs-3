@@ -1,23 +1,60 @@
-From: "nathanielbaxter" <nathanielbaxter@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] teamspeak_client security update for release branch/es
-Date: Tue, 13 Oct 2015 23:55:57 +0000
-Message-ID: <10383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] teamspeak_client: 3.0.16 -> 3.18.1
+Date: Tue, 13 Oct 2015 23:55:58 +0000
+Message-ID: <10383.patch.8961020b32fd@nixpkgs.nixlore.dev>
+In-Reply-To: <10383@nixpkgs.nixlore.dev>
+References: <10383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10383/commits/8961020b32fd605405bde327a0ec36e339f9d68d
 X-GitHub-Login: nathanielbaxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Important security update for teamspeak_client. Fixes a bug which allows remote access to the local filesystem via the teamspeak client (see [forum thread](http://forum.teamspeak.com/showthread.php/120755-SECURITY-UPDATE-TeamSpeak-3-Client-3-0-18-1-is-Available)).
-
-While building/testing this, I found that qt 5.5 is not built on hydra for this branch, which is required for the teamspeak client update. My understanding is that hydra will start building it as it builds teamspeak.
-
-Note: I am the maintainer for this package.
-
-These could also be pushed to release-14.12, I forget the policy for updating old stable branches.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/10383
-base-commit: 8b8697993eb02e511e3ae142efd242acd9bd2925
+ .../networking/instant-messengers/teamspeak/client.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
+index ece4b9f0e013..54b0d282e9be 100644
+--- a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
++++ b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
+@@ -6,7 +6,7 @@
+ let
+ 
+   arch = if stdenv.is64bit then "amd64" else "x86";
+- 
++
+   libDir = if stdenv.is64bit then "lib64" else "lib";
+ 
+   deps =
+@@ -30,7 +30,7 @@ in
+ stdenv.mkDerivation rec {
+   name = "teamspeak-client-${version}";
+ 
+-  version = "3.0.16";
++  version = "3.0.18.1";
+ 
+   src = fetchurl {
+     urls = [
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+       "http://teamspeak.gameserver.gamed.de/ts3/releases/${version}/TeamSpeak3-Client-linux_${arch}-${version}.run"
+       "http://files.teamspeak-services.com/releases/${version}/TeamSpeak3-Client-linux_${arch}-${version}.run"
+     ];
+-    sha256 = if stdenv.is64bit 
++    sha256 = if stdenv.is64bit
+                 then "0gvphrmrkyy1g2nprvdk7cvawznzlv4smw0mlvzd4b9mvynln0v2"
+                 else "1b3nbvfpd8lx3dig8z5yk6zjkbmsy6y938dhj1f562wc8adixciz";
+   };
+@@ -96,8 +96,8 @@ stdenv.mkDerivation rec {
+ 
+   dontStrip = true;
+   dontPatchELF = true;
+-  
+-  meta = { 
++
++  meta = {
+     description = "The TeamSpeak voice communication tool";
+     homepage = http://teamspeak.com/;
+     license = "http://www.teamspeak.com/?page=downloads&type=ts3_linux_client_latest";
