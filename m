@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: icon-theme.cache conflicts
-Date: Tue, 13 Oct 2015 12:49:45 +0000
-Message-ID: <10370.closed.1444740585@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2015 12:51:03 +0000
+Message-ID: <10370.c147705577@nixpkgs.nixlore.dev>
 In-Reply-To: <10370@nixpkgs.nixlore.dev>
 References: <10370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10370
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10370#issuecomment-147705577
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+oh ok, I see. If I find any of those I'll fix as well, thanks for quick response and fix.
