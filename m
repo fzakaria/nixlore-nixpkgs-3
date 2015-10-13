@@ -1,32 +1,17 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't start display-manager.service on LiveCD
-Date: Tue, 13 Oct 2015 19:18:19 +0000
-Message-ID: <10381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leksah: add the appropriate deps (don't merge)
+Date: Tue, 13 Oct 2015 19:20:17 +0000
+Message-ID: <10351.c147821927@nixpkgs.nixlore.dev>
+In-Reply-To: <10351@nixpkgs.nixlore.dev>
+References: <10351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10381
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10351#issuecomment-147821927
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When starting `display-manager.service` on a LiveCD, I get errors along the lines of:
+There's no deduplication when adding build inputs, as that would be relatively complicated (it's purely bash code). Most hooks are idempotent, so it wouldn't matter.
 
-```
-Starting X11 ...
-Started X11 Server.
-Multiple occurrences of section [X-*-Core] in /nix/store/...-kdmrc. Consider merging them.
-Multiple occurrences of section [Shutdown] in /nix/store/...-kdmrc. Consider merging them.
-Multiple occurrences of section [X-*-Core] in /nix/store/...-kdmrc. Consider merging them.
-Multiple occurrences of key 'Session' in section [X-*-Core] of /nix/store/...-kdmrc
-Multiple occurrences of key 'AllowRootLogin' in section [X-*-Core] of /nix/store/...-kdmrc
-Multiple occurrences of key 'SessionDirs' in section [X-*-Core] of /nix/store/...-kdmrc
-Multiple occurrences of section [X-*-Greeter] in /nix/store/...-kdmrc. Consider merging them.
-Multiple occurrences of section [X-:*-Core] in /nix/store/...-kdmrc. Consider merging them.
-Multiple occurrences of key 'ServerCmd' in section [X-:*-Core] of /nix/store/...-kdmrc
-X server died during startup
-X server for display :0 cannot be started. session disabled
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/10381
+What about adding a guard variable to each problematic hook?
