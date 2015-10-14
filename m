@@ -1,21 +1,33 @@
-From: "fps" <fps@users.noreply.github.com>
+From: "Florian Paul Schmidt" <mista.tapas@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ardour: 4.1 -> 4.2 (fix the git revision and hash to _really_ pull the latest 4.2)
-Date: Wed, 14 Oct 2015 14:54:22 +0000
-Message-ID: <10388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ardour: fix the git revision and hash to _really_ pull the latest 4.2 version
+Date: Wed, 14 Oct 2015 14:54:23 +0000
+Message-ID: <10388.patch.8b847ce3d6d6@nixpkgs.nixlore.dev>
+In-Reply-To: <10388@nixpkgs.nixlore.dev>
+References: <10388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10388/commits/8b847ce3d6d6dcb3ea3b8772fd2be21b1394ecdd
 X-GitHub-Login: fps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default ardour package claimed to be based off version 4.2 but pulled a git rev which corresponded to 4.1. This PR just fixes the git rev and hash.
-
-The nix exp also has some probably unnecessary cruft in it which I'll take a look at when 4.3 comes out.
-
-Compiled and runs locally on channel 15.09
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/10388
-base-commit: e57024f821c94caf5684964474073649b8b6356b
+ pkgs/applications/audio/ardour/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
+index e47dbfb856bf..56ba68df70b4 100644
+--- a/pkgs/applications/audio/ardour/default.nix
++++ b/pkgs/applications/audio/ardour/default.nix
+@@ -25,8 +25,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "Ardour";
+     repo = "ardour";
+-    rev = "fe672c827cb2c08c94b1fa7e527d884c522a1af7";
+-    sha256 = "12yfy9l5mnl96ix4s2qicp3m2zscli1a4bd50nk9v035pgf77s3f";
++    rev = "05e3a00b7e3a52a838bc5ec9ee7b3b9e6a271feb";
++    sha256 = "1j8zw0bvh16qwyy8qrqynpak9nghl9j3qhjjcdl7wh9raafjqc00";
+   };
+ 
+   buildInputs =
