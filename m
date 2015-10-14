@@ -1,15 +1,15 @@
-From: "yochai" <yochai@users.noreply.github.com>
+From: "a1russell" <a1russell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Steam: use native NixOS libraries instead of Steam Runtime
-Date: Wed, 14 Oct 2015 03:47:29 +0000
-Message-ID: <8299.c147925071@nixpkgs.nixlore.dev>
-In-Reply-To: <8299@nixpkgs.nixlore.dev>
-References: <8299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] package Citrix Receiver 13.1
+Date: Wed, 14 Oct 2015 11:13:34 +0000
+Message-ID: <8458.c148020459@nixpkgs.nixlore.dev>
+In-Reply-To: <8458@nixpkgs.nixlore.dev>
+References: <8458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8299#issuecomment-147925071
-X-GitHub-Login: yochai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8458#issuecomment-148020459
+X-GitHub-Login: a1russell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga when I've built it with corefonts the issue was solved for me, have you tried that ?
+What's the status of this, please? I'd also like a Citrix Receiver package.
