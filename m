@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: add enable_hangout_services_extension=true
-Date: Wed, 14 Oct 2015 10:29:36 +0000
-Message-ID: <10277.c148006714@nixpkgs.nixlore.dev>
-In-Reply-To: <10277@nixpkgs.nixlore.dev>
-References: <10277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leksah: add the appropriate deps (don't merge)
+Date: Wed, 14 Oct 2015 10:33:37 +0000
+Message-ID: <10351.c148007890@nixpkgs.nixlore.dev>
+In-Reply-To: <10351@nixpkgs.nixlore.dev>
+References: <10351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10277#issuecomment-148006714
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10351#issuecomment-148007890
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @aszlig (based on git log)
+Yes. `xxxSystemDepends` are not propagated, only `xxxHaskellDepends` are.
