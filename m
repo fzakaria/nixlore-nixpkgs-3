@@ -1,15 +1,16 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leksah: add the appropriate deps (don't merge)
-Date: Wed, 14 Oct 2015 09:25:47 +0000
-Message-ID: <10351.c147988201@nixpkgs.nixlore.dev>
-In-Reply-To: <10351@nixpkgs.nixlore.dev>
-References: <10351@nixpkgs.nixlore.dev>
+Subject: Allow deprecate / obsolete NixOS options outside of Nixpkgs/NixOS
+Date: Wed, 14 Oct 2015 09:33:52 +0000
+Message-ID: <10385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10351#issuecomment-147988201
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10385
+X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-but now we're using `executableSystemDepends` so should just be `nativeBuildInputs` ?
+Currently we can only define if an option is deprecate / obsolete inside NixOS. I would like to deprecate some options that are defined in nixops, so it would be nice if there would be a library, or a module available to express this inside nixops.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10385
