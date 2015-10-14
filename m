@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unstable channel hasn't updated for 14+ days
-Date: Wed, 14 Oct 2015 12:06:37 +0000
-Message-ID: <10353.c148029082@nixpkgs.nixlore.dev>
-In-Reply-To: <10353@nixpkgs.nixlore.dev>
-References: <10353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgbackup: bump to 0.27.0 and rename to correct name borgbackup
+Date: Wed, 14 Oct 2015 12:11:05 +0000
+Message-ID: <10336.merged.1444824665@nixpkgs.nixlore.dev>
+In-Reply-To: <10336@nixpkgs.nixlore.dev>
+References: <10336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10353#issuecomment-148029082
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10336
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, word has it that `staging` contains a fix for the gnome3 test failure, so the fact we cannot merge it to `master` seems relevant for this issue.
+Merged into master as 372e5586b2872de94b657d2386c91464e0671a32.
