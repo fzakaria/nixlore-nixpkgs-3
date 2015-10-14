@@ -1,17 +1,17 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "robbinch" <robbinch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Switch stdenvs to pure-darwin
-Date: Wed, 14 Oct 2015 00:01:42 +0000
-Message-ID: <10187.c147887977@nixpkgs.nixlore.dev>
-In-Reply-To: <10187@nixpkgs.nixlore.dev>
-References: <10187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix typo in nixos/modules/tasks/filesystems/nfs.nix.
+Date: Wed, 14 Oct 2015 00:51:27 +0000
+Message-ID: <10384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10187#issuecomment-147887977
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10384
+X-GitHub-Login: robbinch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I already :+1: 'd on the mailing list, but, just in case it can help un-wedge this, here's another :+1: !
+**statd** should be **cfg.statd**.
 
-It'd be great to get this ball rolling again.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10384
+base-commit: 0eb45e0ff98fe269bc8d1b3924c471e54f582c4f
