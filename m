@@ -1,57 +1,17 @@
-From: "Nathaniel Baxter" <nathaniel.baxter@gmail.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] teamspeak_client: Fixed qt and quazip lib references.
-Date: Tue, 13 Oct 2015 23:56:00 +0000
-Message-ID: <10383.patch.8e5be37d63e5@nixpkgs.nixlore.dev>
-In-Reply-To: <10383@nixpkgs.nixlore.dev>
-References: <10383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Switch stdenvs to pure-darwin
+Date: Wed, 14 Oct 2015 00:01:42 +0000
+Message-ID: <10187.c147887977@nixpkgs.nixlore.dev>
+In-Reply-To: <10187@nixpkgs.nixlore.dev>
+References: <10187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10383/commits/8e5be37d63e50bca2eaba21c88cc8d8987e858d8
-X-GitHub-Login: nathanielbaxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10187#issuecomment-147887977
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/teamspeak/client.nix   | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+I already :+1: 'd on the mailing list, but, just in case it can help un-wedge this, here's another :+1: !
 
-diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-index d6c645e2f2c5..a18ffac5d63d 100644
---- a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-+++ b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, makeWrapper, makeDesktopItem, zlib, glib, libpng, freetype
--, xorg, fontconfig, qt5, xkeyboard_config, alsaLib, libpulseaudio ? null
-+, xorg, fontconfig, qt55, xkeyboard_config, alsaLib, libpulseaudio ? null
- , libredirect, quazip, less, which, unzip
- }:
- 
-@@ -12,7 +12,7 @@ let
-   deps =
-     [ zlib glib libpng freetype xorg.libSM xorg.libICE xorg.libXrender
-       xorg.libXrandr xorg.libXfixes xorg.libXcursor xorg.libXinerama
--      xorg.libxcb fontconfig xorg.libXext xorg.libX11 alsaLib qt5.base libpulseaudio
-+      xorg.libxcb fontconfig xorg.libXext xorg.libX11 alsaLib qt55.qtbase libpulseaudio
-     ];
- 
-   desktopItem = makeDesktopItem {
-@@ -71,7 +71,7 @@ stdenv.mkDerivation rec {
-   installPhase =
-     ''
-       # Delete unecessary libraries - these are provided by nixos.
--      rm *.so.*
-+      rm *.so.* *.so
-       rm qt.conf
- 
-       # Install files.
-@@ -89,7 +89,8 @@ stdenv.mkDerivation rec {
-       ln -s $out/lib/teamspeak/ts3client $out/bin/ts3client
- 
-       wrapProgram $out/bin/ts3client \
--        --set LD_PRELOAD "${libredirect}/lib/libredirect.so:${quazip}/lib/libquazip.so" \
-+        --set LD_LIBRARY_PATH "${quazip}/lib" \
-+        --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
-         --set QT_PLUGIN_PATH "$out/lib/teamspeak/platforms" \
-         --set NIX_REDIRECTS /usr/share/X11/xkb=${xkeyboard_config}/share/X11/xkb
-     '';
+It'd be great to get this ball rolling again.
