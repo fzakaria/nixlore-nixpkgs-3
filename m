@@ -1,18 +1,15 @@
-From: "robbinch" <robbinch@users.noreply.github.com>
+From: "dochang" <dochang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Typo in nixos/modules/tasks/filesystems/nfs.nix
-Date: Thu, 15 Oct 2015 00:15:36 +0000
-Message-ID: <10394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] editorconfig-core-c: init at 0.12.0
+Date: Thu, 15 Oct 2015 00:32:26 +0000
+Message-ID: <10395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10394
-X-GitHub-Login: robbinch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10395
+X-GitHub-Login: dochang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is fixed by #10384. Can this be merged to release-15.09 as well?
-
-As it stands, services.nfs.statdPort cannot be used.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/10394
+GitHub: https://github.com/NixOS/nixpkgs/pull/10395
+base-commit: f4dbf6d7c88b457a4476ff97f8c861e0a6540685
