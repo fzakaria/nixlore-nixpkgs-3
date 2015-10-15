@@ -1,15 +1,15 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildEnv (breaking texlive): allow very big lists to be passed
-Date: Tue, 13 Oct 2015 15:32:45 +0000
-Message-ID: <9757.c147752057@nixpkgs.nixlore.dev>
-In-Reply-To: <9757@nixpkgs.nixlore.dev>
-References: <9757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-generate-config: detect brcmfmac requirement
+Date: Thu, 15 Oct 2015 11:13:43 +0000
+Message-ID: <9971.c148355054@nixpkgs.nixlore.dev>
+In-Reply-To: <9971@nixpkgs.nixlore.dev>
+References: <9971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9757#issuecomment-147752057
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9971#issuecomment-148355054
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was browsing the Nix manual and found passAsFile, this seems like an ideal case for it.
+Pushed with @shlevy's comments applied.
