@@ -1,17 +1,17 @@
-From: "aespinosa" <aespinosa@users.noreply.github.com>
+From: "dasjoe" <dasjoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ruby, bundix: bundlerEnv-based packages installs Gemfiles in ~/.nix-profile
-Date: Thu, 15 Oct 2015 22:17:48 +0000
-Message-ID: <10177.c148539008@nixpkgs.nixlore.dev>
-In-Reply-To: <10177@nixpkgs.nixlore.dev>
-References: <10177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfs: 0.6.5.2 -> 0.6.5.3
+Date: Thu, 15 Oct 2015 23:30:23 +0000
+Message-ID: <10407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10177#issuecomment-148539008
-X-GitHub-Login: aespinosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10407
+X-GitHub-Login: dasjoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The file is actually being referenced  in the bin/script-name. But I'm also not sure if its needed at the nix-profile.
+Bugfix release, see https://github.com/zfsonlinux/zfs/releases/tag/zfs-0.6.5.3 for changelog
 
-Maybe do something similar to goPackages where the outputs are out (for dependencies) and bin for actual binaries.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10407
+base-commit: 9685b08db78b7512ba361ea0b57e57f9787e6759
