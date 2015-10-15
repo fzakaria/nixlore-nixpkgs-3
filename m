@@ -1,15 +1,15 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "prikhi" <prikhi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Redshift needs gtk python package
-Date: Thu, 15 Oct 2015 15:28:30 +0000
-Message-ID: <10329.c148422899@nixpkgs.nixlore.dev>
-In-Reply-To: <10329@nixpkgs.nixlore.dev>
-References: <10329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pencil: v2.0.13 -> v2.0.14
+Date: Thu, 15 Oct 2015 15:42:08 +0000
+Message-ID: <10402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10329#issuecomment-148422899
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10402
+X-GitHub-Login: prikhi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, didn't see your reply, thanks Vladimír.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10402
+base-commit: 62e676b9598d2638e846761160082f6fec392ffe
