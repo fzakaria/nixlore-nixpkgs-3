@@ -1,32 +1,42 @@
 From: "Florian Paul Schmidt" <mista.tapas@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ardour: add a clarifying comment to patchPhase
-Date: Thu, 15 Oct 2015 23:33:13 +0000
-Message-ID: <10408.patch.a8113e2c8c3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ardour: 4.3 -> 4.4
+Date: Thu, 15 Oct 2015 23:33:14 +0000
+Message-ID: <10408.patch.2a6cb7902e67@nixpkgs.nixlore.dev>
 In-Reply-To: <10408@nixpkgs.nixlore.dev>
 References: <10408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10408/commits/a8113e2c8c3c522e3a35d75c278c582cac444ddb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10408/commits/2a6cb7902e67efd2d7a3f59fbd6143035a50be2d
 X-GitHub-Login: fps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/ardour/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/audio/ardour/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
-index a9f699a04cd0..c9075220cd6b 100644
+index c9075220cd6b..f44f1a2b78a0 100644
 --- a/pkgs/applications/audio/ardour/default.nix
 +++ b/pkgs/applications/audio/ardour/default.nix
-@@ -37,6 +37,9 @@ stdenv.mkDerivation rec {
-       makeWrapper pango perl pkgconfig python rubberband serd sord-svn sratom suil taglib vampSDK
-     ];
+@@ -15,7 +15,7 @@ let
+   # "git describe" when _not_ on an annotated tag(!): MAJOR.MINOR-REV-HASH.
  
-+  # ardour's wscript has a "tarball" target but that required the git revision
-+  # be available. Since this is an unzipped tarball fetched from github we 
-+  # have to do that ourself.
-   patchPhase = ''
-     printf '#include "libs/ardour/ardour/revision.h"\nnamespace ARDOUR { const char* revision = \"${tag}-${builtins.substring 0 8 src.rev}\"; }\n' > libs/ardour/revision.cc
-     sed 's|/usr/include/libintl.h|${glibc}/include/libintl.h|' -i wscript
+   # Version to build.
+-  tag = "4.3";
++  tag = "4.4";
+ 
+ in
+ 
+@@ -25,8 +25,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "Ardour";
+     repo = "ardour";
+-    rev = "8d46cc99fe2778c5658b659f4f1fe6ac828bb9e9";
+-    sha256 = "0rr55s3rirlfq455x0xzx8w09kji1fac2n8cx9p6p57qsfvxxblp";
++    rev = "b00d75adf63db155ef2873bd9d259dc8ca256be6";
++    sha256 = "1gnrcnq2ksnh7fsa301v1c4p5dqrbqpjylf02rg3za3ab58wxi7l";
+   };
+ 
+   buildInputs =
