@@ -1,20 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Switch stdenvs to pure-darwin
-Date: Thu, 15 Oct 2015 12:54:32 +0000
-Message-ID: <10187.c148376177@nixpkgs.nixlore.dev>
-In-Reply-To: <10187@nixpkgs.nixlore.dev>
-References: <10187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] OpenStack (Liberty): Nova, Glance, Neutron, Keystone
+Date: Thu, 15 Oct 2015 13:04:14 +0000
+Message-ID: <10399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10187#issuecomment-148376177
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10399
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is probably due to:
+Nova, Glance, Neutron, Keystone (from Liberty release) are packaged.
 
-```
-pkgs/stdenv/pure-darwin/default.nix:{ system      ? builtins.currentSystem
-pkgs/stdenv/pure-darwin/make-bootstrap-tools.nix:{system ? builtins.currentSystem}:
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10399
+base-commit: ff9b89c21d51548eac0138df430de6b4db2c8a5a
