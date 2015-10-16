@@ -1,65 +1,65 @@
 From: =?utf-8?q?Juho_=C3=96stman?= <juho.ostman@kapsi.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] bcprov: init at 1.53
-Date: Fri, 16 Oct 2015 20:05:54 +0000
-Message-ID: <10424.patch.ed30ed4a0890@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] android-backup-extractor: init at git-2015-06-12
+Date: Fri, 16 Oct 2015 20:05:55 +0000
+Message-ID: <10424.patch.be7fce594bb8@nixpkgs.nixlore.dev>
 In-Reply-To: <10424@nixpkgs.nixlore.dev>
 References: <10424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10424/commits/ed30ed4a089033aa57ce4511b294ee67a42e221c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10424/commits/be7fce594bb8c91406ad600f0cf4d6d72a2c25cb
 X-GitHub-Login: atanasi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/java/bcprov/default.nix         | 26 +++++++++++++++++++
+ .../android-backup-extractor/default.nix      | 26 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
  2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/libraries/java/bcprov/default.nix
+ create mode 100644 pkgs/tools/backup/android-backup-extractor/default.nix
 
-diff --git a/pkgs/development/libraries/java/bcprov/default.nix b/pkgs/development/libraries/java/bcprov/default.nix
+diff --git a/pkgs/tools/backup/android-backup-extractor/default.nix b/pkgs/tools/backup/android-backup-extractor/default.nix
 new file mode 100644
-index 000000000000..f1e793c27a9f
+index 000000000000..2ea482643996
 --- /dev/null
-+++ b/pkgs/development/libraries/java/bcprov/default.nix
++++ b/pkgs/tools/backup/android-backup-extractor/default.nix
 @@ -0,0 +1,26 @@
-+{ stdenv, fetchurl, unzip, jdk }:
-+stdenv.mkDerivation rec {
-+  name = "bcprov-jdk15on-153";
-+  nativeBuildInputs = [ unzip jdk ];
-+  src = fetchurl {
-+    url = "http://www.bouncycastle.org/download/bcprov-jdk15on-153.tar.gz";
-+    sha256 = "ef4a4fdb2777ee62a787304afe17c5401df869dc5d74cc5306f1270e3cb69615";
++{ stdenv, fetchgit, makeWrapper, ant, jdk, bcprov } :
++stdenv.mkDerivation {
++  name = "android-backup-extractor-git-2015-06-12";
++  src = fetchgit {
++    url = "https://github.com/nelenkov/android-backup-extractor.git";
++    rev = "434afd12e8b59aa335888352c1ab5756c7778061";
++    sha256 = "a6da00c8fcc5a4ff0a4498fe03c67f8b18b1755546061969adc58ba168f38eb9";
 +  };
++  nativeBuildInputs = [ ant jdk makeWrapper ];
 +  buildPhase = "
-+    unpackFile src.zip
-+    find org -name 'test' -prune -o -name '*.java' -print0 | xargs -0 javac -encoding UTF-8
-+    mkdir build
-+    find org -name '*.class' -print0 | xargs -0 cp --parents -t build
-+    jar cf ${name}.jar -C build .
++    # build.xml expects this name for the bcprov library
++    ln -s ${bcprov}/share/java/*.jar lib/bcprov-jdk15on-150.jar
++    ant
 +  ";
 +  installPhase = ''
-+    mkdir -p "$out/share/java";
-+    cp ${name}.jar $out/share/java
++    mkdir -p $out/bin $out/lib/android-backup-extractor
++    cp abe.jar $out/lib/android-backup-extractor
++    makeWrapper ${jdk.jre}/bin/java $out/bin/abe --add-flags "-cp $out/lib/android-backup-extractor/abe.jar org.nick.abe.Main"
 +  '';
 +  meta = {
-+    description = "A Java implementation of cryptographic algorithms";
-+    homepage = "http://www.bouncycastle.org/java.html";
-+    license = stdenv.lib.licenses.mit;
++    description = "Utility to extract and repack Android backups created with adb backup";
++    homepage = "https://github.com/nelenkov/android-backup-extractor";
++    license = stdenv.lib.licenses.asl20;
 +    platforms = stdenv.lib.platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8a70dab70d55..903d9809ffa4 100644
+index 903d9809ffa4..bf8cff7f3dbd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5930,6 +5930,8 @@ let
+@@ -478,6 +478,8 @@ let
  
-   babl = callPackage ../development/libraries/babl { };
+   abduco = callPackage ../tools/misc/abduco { };
  
-+  bcprov = callPackage ../development/libraries/java/bcprov { };
++  android-backup-extractor = callPackage ../tools/backup/android-backup-extractor { };
 +
-   beecrypt = callPackage ../development/libraries/beecrypt { };
+   acct = callPackage ../tools/system/acct { };
  
-   belle-sip = callPackage ../development/libraries/belle-sip { };
+   acoustidFingerprinter = callPackage ../tools/audio/acoustid-fingerprinter {
