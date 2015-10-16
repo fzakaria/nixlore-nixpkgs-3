@@ -1,10 +1,12 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "Brian McKenna" <brian@brianmckenna.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-generate-config: look at mmc_host for device drivers
-Date: Fri, 16 Oct 2015 06:42:04 +0000
-Message-ID: <10413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-generate-config: look at mmc_host for device drivers
+Date: Fri, 16 Oct 2015 06:42:05 +0000
+Message-ID: <10413.patch.3ef956eb5077@nixpkgs.nixlore.dev>
+In-Reply-To: <10413@nixpkgs.nixlore.dev>
+References: <10413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10413/commits/3ef956eb5077fed94aad2883811cd510449a69c3
 X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,7 +15,22 @@ Content-Transfer-Encoding: 8bit
 I needed to add sdhci_acpi and mmc_block to my initrd modules in order to boot
 my Chromebook. Looking under /sys/class/mmc_host/*/device/driver/module will
 give us the sdhci_acpi dependency.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/10413
-base-commit: a7f09b201e85f3f30a83eb57751dda29d2aa1003
+ nixos/modules/installer/tools/nixos-generate-config.pl | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+index 19656c9b9eae..c590c4cde3f0 100644
+--- a/nixos/modules/installer/tools/nixos-generate-config.pl
++++ b/nixos/modules/installer/tools/nixos-generate-config.pl
+@@ -233,8 +233,8 @@ foreach my $path (glob "/sys/bus/usb/devices/*") {
+ }
+ 
+ 
+-# Add the modules for all block devices.
+-foreach my $path (glob "/sys/class/block/*") {
++# Add the modules for all block and MMC devices.
++foreach my $path (glob "/sys/class/{block,mmc_host}/*") {
+     my $module;
+     if (-e "$path/device/driver/module") {
+         $module = basename `readlink -f $path/device/driver/module`;
