@@ -1,15 +1,22 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: add enable_hangout_services_extension=true
-Date: Fri, 16 Oct 2015 13:19:35 +0000
-Message-ID: <10277.c148714726@nixpkgs.nixlore.dev>
-In-Reply-To: <10277@nixpkgs.nixlore.dev>
-References: <10277@nixpkgs.nixlore.dev>
+Subject: Amarok icons are missing.
+Date: Fri, 16 Oct 2015 13:40:13 +0000
+Message-ID: <10419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10277#issuecomment-148714726
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10419
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this gyp variable was created specifically to be able to include these features in Chromium builds: https://code.google.com/p/chromium/issues/detail?id=343567
+nixos 16.03
+
+nix-env -i amarok
+
+:(
+
+(I'm not using kde, I'm using xfce+gtk)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10419
