@@ -1,36 +1,58 @@
-From: "Jude Taylor" <me@jude.bio>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/58] nodejs-0.10: apply gyp patches to node-gyp in fixup
-Date: Sat, 17 Oct 2015 20:59:33 +0000
-Message-ID: <10442.patch.de497895aeea@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/58] musescore: 2.0.1 -> 2.0.2
+Date: Sat, 17 Oct 2015 20:59:34 +0000
+Message-ID: <10442.patch.4c95dc541b72@nixpkgs.nixlore.dev>
 In-Reply-To: <10442@nixpkgs.nixlore.dev>
 References: <10442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10442/commits/de497895aeeab8c806aeb44a482b5e8da45c2869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10442/commits/4c95dc541b72061d644a47eed87b7e23f3765355
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/nodejs/v0_10.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/applications/audio/musescore/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v0_10.nix b/pkgs/development/web/nodejs/v0_10.nix
-index 47de2e72d403..a5ee621de34a 100644
---- a/pkgs/development/web/nodejs/v0_10.nix
-+++ b/pkgs/development/web/nodejs/v0_10.nix
-@@ -56,6 +56,13 @@ in stdenv.mkDerivation {
+diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
+index 9dbfc96d5717..e1f0472ce9e4 100644
+--- a/pkgs/applications/audio/musescore/default.nix
++++ b/pkgs/applications/audio/musescore/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, cmake, pkgconfig
++{ stdenv, fetchzip, cmake, pkgconfig
+ , alsaLib, freetype, libjack2, lame, libogg, libpulseaudio, libsndfile, libvorbis
+ , portaudio, qtbase, qtdeclarative, qtenginio, qtscript, qtsvg, qttools
+ , qtwebkit, qtxmlpatterns
+@@ -6,11 +6,11 @@
  
-   enableParallelBuilding = true;
+ stdenv.mkDerivation rec {
+   name = "musescore-${version}";
+-  version = "2.0.1";
++  version = "2.0.2";
  
-+  postFixup = ''
-+    pushd $out/lib/node_modules/npm/node_modules/node-gyp
-+    patch -p2 < ${./no-xcode.patch}
-+    popd
-+    sed -i 's/raise.*No Xcode or CLT version detected.*/version = "7.0.0"/' $out/lib/node_modules/npm/node_modules/node-gyp/gyp/pylib/gyp/xcode_emulation.py
+-  src = fetchurl {
++  src = fetchzip {
+     url = "https://github.com/musescore/MuseScore/archive/v${version}.tar.gz";
+-    sha256 = "0n4xk35jggdq2dcizqjq1kdpclih4scpl93ymmxahvfa1vvwn5iw";
++    sha256 = "12a83v4i830gj76z5744034y1vvwzgy27mjbjp508yh9bd328yqw";
+   };
+ 
+   makeFlags = [
+@@ -33,8 +33,14 @@ stdenv.mkDerivation rec {
+     make lrelease
+   '';
+ 
++  postBuild = ''
++    make manpages
 +  '';
 +
-   passthru.interpreterName = "nodejs-0.10";
+   nativeBuildInputs = [ cmake pkgconfig ];
  
-   meta = {
++  enableParallelBuilding = true;
++
+   buildInputs = [
+     alsaLib libjack2 freetype lame libogg libpulseaudio libsndfile libvorbis
+     portaudio qtbase qtdeclarative qtenginio qtscript qtsvg qttools
