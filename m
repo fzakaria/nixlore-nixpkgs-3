@@ -1,15 +1,18 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium does not build on unstable-small
-Date: Sat, 17 Oct 2015 00:44:27 +0000
-Message-ID: <10425.c148871727@nixpkgs.nixlore.dev>
-In-Reply-To: <10425@nixpkgs.nixlore.dev>
-References: <10425@nixpkgs.nixlore.dev>
+Subject: gdb auto-load safe-path should include ${pkgs.gcc}
+Date: Sat, 17 Oct 2015 02:13:18 +0000
+Message-ID: <10427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10425#issuecomment-148871727
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10427
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @aszlig
+by default, if you are debugging with gdb, stl containers like std::vector can't be pretty-printed using the pretty-printers that ship with gcc, because gdb doesn't know that it can trust things in /nix/store/_gcc_
+
+the safe-path should be configured at compile time or with a wrapper to include this path
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10427
