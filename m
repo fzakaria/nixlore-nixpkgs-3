@@ -1,36 +1,65 @@
-From: "William A. Kennington III" <william@wkennington.com>
+From: =?utf-8?q?Guillaume_Mass=C3=A9?= <masgui@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/58] chromium: 45.0.2454.101 -> 46.0.2490.71
-Date: Sat, 17 Oct 2015 20:58:53 +0000
-Message-ID: <10442.patch.0ad0fbdf8aeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/58] kawkab-mono font type
+Date: Sat, 17 Oct 2015 20:58:54 +0000
+Message-ID: <10442.patch.ca9b59a3edc4@nixpkgs.nixlore.dev>
 In-Reply-To: <10442@nixpkgs.nixlore.dev>
 References: <10442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10442/commits/0ad0fbdf8aebeb01b10d71117eab7aaccbe01849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10442/commits/ca9b59a3edc48dabca8caedc5467884b8142690c
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/chromium/source/sources.nix       | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/data/fonts/kawkab-mono/default.nix | 26 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/data/fonts/kawkab-mono/default.nix
 
-diff --git a/pkgs/applications/networking/browsers/chromium/source/sources.nix b/pkgs/applications/networking/browsers/chromium/source/sources.nix
-index 3ce3dd813c1f..974a4ecf27b2 100644
---- a/pkgs/applications/networking/browsers/chromium/source/sources.nix
-+++ b/pkgs/applications/networking/browsers/chromium/source/sources.nix
-@@ -13,9 +13,9 @@
-     sha256bin64 = "1m8vv3qh79an3719afz7n2ijqanf4cyxz2q4bzm512x52z5zipl7";
-   };
-   stable = {
--    version = "45.0.2454.101";
--    sha256 = "1yw5xlgy5hd3iwcyf0sillq5p367fcpvp4mizpmv52cwmv52ss0v";
--    sha256bin32 = "1ll8lmkmx7v74naz1vcnrwk5ighh0skfcb66jkq4kgxrb5fjgwm5";
--    sha256bin64 = "1cwbd3n77dnbfnrfr8g0qng9xkgvz6y7mx489gpx1wsamgi42bzj";
-+    version = "46.0.2490.71";
-+    sha256 = "1dnwhwvn39x8lm1jszjn8y7vy478zy75gm696rr2dvk4kqj1hjyd";
-+    sha256bin32 = "1v1acg32dzmkydzy7sh6xjbzqar052iw8x8hql2yjz5kxznir4sf";
-+    sha256bin64 = "15ladhxiym760mid5zq09vp73irzwlp31br9yqslzgv4460ma3np";
-   };
- }
+diff --git a/pkgs/data/fonts/kawkab-mono/default.nix b/pkgs/data/fonts/kawkab-mono/default.nix
+new file mode 100644
+index 000000000000..4f6e430f7a24
+--- /dev/null
++++ b/pkgs/data/fonts/kawkab-mono/default.nix
+@@ -0,0 +1,26 @@
++{stdenv, fetchurl, unzip}:
++
++stdenv.mkDerivation rec {
++  name = "kawkab-mono-20151015";
++
++  src = fetchurl {
++    url = "http://makkuk.com/kawkab-mono/downloads/kawkab-mono-0.1.zip";
++    sha256 = "16pv9s4q7199aacbzfi2d10rcrq77vyfvzcy42g80nhfrkz1cb0m";
++  };
++
++  buildInputs = [ unzip ];
++  sourceRoot = ".";
++
++  installPhase = ''
++    mkdir -p $out/share/fonts/truetype
++    cp *.ttf $out/share/fonts/truetype
++  '';
++
++  meta = {
++    description = "An arab fixed-width font";
++    homepage = "http://makkuk.com/kawkab-mono/";
++    license = stdenv.lib.licenses.ofl;
++  };
++}
++
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b1608bf2f2e5..cd5462b15b09 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10537,6 +10537,8 @@ let
+ 
+   junicode = callPackage ../data/fonts/junicode { };
+ 
++  kawkab-mono-font = callPackage ../data/fonts/kawkab-mono {};
++
+   kochi-substitute = callPackage ../data/fonts/kochi-substitute {};
+ 
+   kochi-substitute-naga10 = callPackage ../data/fonts/kochi-substitute-naga10 {};
