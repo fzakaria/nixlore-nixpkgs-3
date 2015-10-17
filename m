@@ -1,15 +1,33 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "Petar Bogdanovic" <petar@smokva.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/58] Merge pull request #10403 from rehno-lindeque/heroku-3.42.20
-Date: Sat, 17 Oct 2015 20:58:55 +0000
-Message-ID: <10442.patch.280621778a85@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/58] install ripmime manual into share/man instead of man
+Date: Sat, 17 Oct 2015 20:58:56 +0000
+Message-ID: <10442.patch.07372d04a24c@nixpkgs.nixlore.dev>
 In-Reply-To: <10442@nixpkgs.nixlore.dev>
 References: <10442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10442/commits/280621778a854eb2c5544f28d0fe27d6affc20fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10442/commits/07372d04a24cd431a4694e6a4182b91396482806
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 280621778a854eb2c5544f28d0fe27d6affc20fd is a merge and has no patch of its own.]
+---
+ pkgs/tools/networking/ripmime/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/ripmime/default.nix b/pkgs/tools/networking/ripmime/default.nix
+index d9445b749761..fd5964cb55fc 100644
+--- a/pkgs/tools/networking/ripmime/default.nix
++++ b/pkgs/tools/networking/ripmime/default.nix
+@@ -29,8 +29,8 @@ rec {
+   /* doConfigure should be removed if not needed */
+   phaseNames = ["fixTarget" "doMakeInstall"];
+   fixTarget = a.fullDepEntry (''
+-    sed -i Makefile -e "s@LOCATION=.*@LOCATION=$out@"
+-    mkdir -p "$out/bin" "$out/man/man1"
++    sed -i Makefile -e "s@LOCATION=.*@LOCATION=$out@" -e "s@man/man1@share/&@"
++    mkdir -p "$out/bin" "$out/share/man/man1"
+   '') ["doUnpack" "minInit" "defEnsureDir"];
+       
+   meta = {
