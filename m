@@ -1,37 +1,36 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/58] kernel: 3.12.48 -> 3.12.49
-Date: Sat, 17 Oct 2015 20:58:45 +0000
-Message-ID: <10442.patch.cfb265195910@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/58] gnupg: 2.1.8 -> 2.1.9
+Date: Sat, 17 Oct 2015 20:58:46 +0000
+Message-ID: <10442.patch.7fccf2ea6892@nixpkgs.nixlore.dev>
 In-Reply-To: <10442@nixpkgs.nixlore.dev>
 References: <10442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10442/commits/cfb265195910d76d4394eb75126054ef5c45aa98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10442/commits/7fccf2ea68925293a3d8f552fd6495ec45a87f54
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-3.12.nix | 4 ++--
+ pkgs/tools/security/gnupg/21.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-3.12.nix b/pkgs/os-specific/linux/kernel/linux-3.12.nix
-index da520d13a021..2fdabf30c99b 100644
---- a/pkgs/os-specific/linux/kernel/linux-3.12.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-3.12.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, perl, buildLinux, ... } @ args:
+diff --git a/pkgs/tools/security/gnupg/21.nix b/pkgs/tools/security/gnupg/21.nix
+index 20d2eb15b978..5fbd6e83970c 100644
+--- a/pkgs/tools/security/gnupg/21.nix
++++ b/pkgs/tools/security/gnupg/21.nix
+@@ -13,11 +13,11 @@ with stdenv.lib;
+ assert x11Support -> pinentry != null;
  
- import ./generic.nix (args // rec {
--  version = "3.12.48";
-+  version = "3.12.49";
-   extraMeta.branch = "3.12";
+ stdenv.mkDerivation rec {
+-  name = "gnupg-2.1.8";
++  name = "gnupg-2.1.9";
  
    src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v3.x/linux-${version}.tar.xz";
--    sha256 = "1mvvpi2s8avg629y72miak8mdbv0mwb5dz0m7b48aah6dg866hiz";
-+    sha256 = "1vl8ghwhrs2sxd7kgi95nqlmf5k8ps0kr2lyly40ys262174i8lg";
+     url = "mirror://gnupg/gnupg/${name}.tar.bz2";
+-    sha256 = "18w14xp0ynzzwpklyplkzbrncds1hly4k2gjx115swch8qgd1f53";
++    sha256 = "1dpp555glln6fldk72ad7lkrn8h3cr2bg714z5kfn2qrawx67dqw";
    };
  
-   features.iwlwifi = true;
+   postPatch = stdenv.lib.optionalString stdenv.isLinux ''
