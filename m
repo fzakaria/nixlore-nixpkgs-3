@@ -1,36 +1,57 @@
-From: "Florian Paul Schmidt" <mista.tapas@gmx.net>
+From: "Jude Taylor" <me@jude.bio>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/58] xonotic: 0.8.0 -> 0.8.1
-Date: Sat, 17 Oct 2015 20:59:04 +0000
-Message-ID: <10442.patch.c4b29447308c@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/58] re-fix evaluation of libSystemClosure
+Date: Sat, 17 Oct 2015 20:59:05 +0000
+Message-ID: <10442.patch.c70ec3ec63dc@nixpkgs.nixlore.dev>
 In-Reply-To: <10442@nixpkgs.nixlore.dev>
 References: <10442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10442/commits/c4b29447308cefb29419bda2ad79e38e627afdce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10442/commits/c70ec3ec63dc0ee995ac16cd6699d20934911353
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/xonotic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/stdenv/pure-darwin/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/games/xonotic/default.nix b/pkgs/games/xonotic/default.nix
-index 7b68e1e3d365..7fb7c11694fd 100644
---- a/pkgs/games/xonotic/default.nix
-+++ b/pkgs/games/xonotic/default.nix
-@@ -8,11 +8,11 @@
- }:
+diff --git a/pkgs/stdenv/pure-darwin/default.nix b/pkgs/stdenv/pure-darwin/default.nix
+index 860d2e0b54bf..5fbfb16a66ed 100644
+--- a/pkgs/stdenv/pure-darwin/default.nix
++++ b/pkgs/stdenv/pure-darwin/default.nix
+@@ -6,8 +6,7 @@
  
- stdenv.mkDerivation rec {
--  name = "xonotic-0.8.0";
-+  name = "xonotic-0.8.1";
+ let
+   # libSystem and its transitive dependencies. Get used to this; it's a recurring theme in darwin land
+-  libSystemClosure = if system == "x86_64-darwin"
+-  then [
++  libSystemClosure = [
+     "/usr/lib/libSystem.dylib"
+     "/usr/lib/libSystem.B.dylib"
+     "/usr/lib/libobjc.A.dylib"
+@@ -17,16 +16,18 @@ let
+     "/usr/lib/libc++.1.dylib"
+     "/usr/lib/libDiagnosticMessagesClient.dylib"
+     "/usr/lib/system"
+-  ]
+-  else [];
++  ];
  
-   src = fetchurl {
-     url = "http://dl.xonotic.org/${name}.zip";
--    sha256 = "0w336750sq8nwqljlcj3znk4iaj3nvn6id144d7j72vsh84ci1qa";
-+    sha256 = "0vy4hkrbpz9g91gb84cbv4xl845qxaknak6hshk2yflrw90wr2xy";
-   };
+-  fetch = { file, sha256 }: derivation ((import <nix/fetchurl.nix> {
++  fetch = { file, sha256 }: let drv = import <nix/fetchurl.nix> {
+     url = "https://dl.dropboxusercontent.com/u/2857322/${file}";
+     inherit sha256;
+     executable = true;
+-  }).drvAttrs // {
+-    __impureHostDeps = libSystemClosure;
+-  });
++  }; in
++  if drv.drvAttrs.system == "x86_64-darwin"
++    then derivation (drv.drvAttrs // {
++      __impureHostDeps = libSystemClosure;
++    })
++    else drv;
  
-   buildInputs = [
+   bootstrapFiles = {
+     sh    = fetch { file = "sh";    sha256 = "1qakpg37vl61jnkplz13m3g1csqr85cg8ybp6jwiv6apmg26isnm"; };
