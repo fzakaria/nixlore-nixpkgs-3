@@ -1,61 +1,31 @@
-From: "Lancelot SIX" <lancelot@lancelotsix.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs.complexity: 0.4 -> 1.3
-Date: Sat, 17 Oct 2015 08:25:27 +0000
-Message-ID: <10432.patch.f4c250f76ffa@nixpkgs.nixlore.dev>
-In-Reply-To: <10432@nixpkgs.nixlore.dev>
-References: <10432@nixpkgs.nixlore.dev>
+Subject: Re: Syncthing doesn't work anymore on unstable-small
+Date: Sat, 17 Oct 2015 08:36:13 +0000
+Message-ID: <10431.c148895841@nixpkgs.nixlore.dev>
+In-Reply-To: <10431@nixpkgs.nixlore.dev>
+References: <10431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10432/commits/f4c250f76ffa151bcc6cf3ac37d368f85ae14f16
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10431#issuecomment-148895841
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://lists.gnu.org/archive/html/info-gnu/2015-10/msg00004.html
-for announcement
----
- .../tools/misc/complexity/default.nix         | 23 ++++---------------
- 1 file changed, 5 insertions(+), 18 deletions(-)
+root@subi:~# systemctl status syncthing -l
+● syncthing.service - Syncthing service
+   Loaded: loaded (/nix/store/gdrl33jqz93nvlby524xaiqg9pbsqss4-unit-syncthing.service/syncthing.service)
+   Active: inactive (dead) since Sat 2015-10-17 10:34:52 CEST; 21s ago
+  Process: 5285 ExecStart=/nix/store/naijwcnfhg5jzjs13q48q373sqh58pln-go1.4-syncthing-v0.11.25-bin/bin/syncthing -no-browser -home=/home/hyper/Desktop/Syncthing (code=exited, status=2)
+ Main PID: 5285 (code=exited, status=2)
 
-diff --git a/pkgs/development/tools/misc/complexity/default.nix b/pkgs/development/tools/misc/complexity/default.nix
-index 4508fd641195..35c332f28773 100644
---- a/pkgs/development/tools/misc/complexity/default.nix
-+++ b/pkgs/development/tools/misc/complexity/default.nix
-@@ -1,31 +1,18 @@
--{ fetchurl, stdenv, autogen, texinfo }:
-+{ fetchurl, stdenv, autogen }:
- 
- stdenv.mkDerivation rec {
--  # FIXME: Currently fails to build.
--  name = "complexity-0.4";
-+  name = "complexity-${version}";
-+  version = "1.3";
- 
-   src = fetchurl {
-     url = "mirror://gnu/complexity/${name}.tar.gz";
--    sha256 = "0dmk2pm7vi95482hnbbp597640bsjw5gg57j8cpy87855cl69yr8";
-+    sha256 = "19bc64sxpqd5rqylqaa7dijz2x7qp2b0dg3ah3fb3qbcvd8b4wgy";
-   };
- 
--  buildInputs =
--    [ autogen
--      texinfo  # XXX: shouldn't be needed, per GCS
--    ];
--
--  # Hack to work around build defect.
--  makeFlags = "MAKEINFOFLAGS=--no-validate";
-+  buildInputs = [ autogen ];
- 
-   doCheck = true;
- 
--  preBuild = ''
--    sed -i -e '/gets is a security/d' lib/stdio.in.h
--    sed -i '42 i\
--      #undef false\
--      #undef true' src/complexity.h
--  '';
--
-   meta = {
-     description = "C code complexity measurement tool";
- 
+Oct 17 10:34:52 subi syncthing[5285]: /tmp/nix-build-go1.4-syncthing-v0.11.25.drv-0/go/src/github.com/syncthing/syncthing/lib/model/model.go:1001 +0x2ff
+Oct 17 10:34:52 subi syncthing[5285]: created by github.com/syncthing/syncthing/lib/model.(_Model).AddConnection
+Oct 17 10:34:52 subi syncthing[5285]: /tmp/nix-build-go1.4-syncthing-v0.11.25.drv-0/go/src/github.com/syncthing/syncthing/lib/model/model.go:951 +0x5c8
+Oct 17 10:34:52 subi syncthing[5285]: goroutine 94 [select]:
+Oct 17 10:34:52 subi syncthing[5285]: github.com/syncthing/syncthing/lib/events.(_Subscription).Poll(0xc208620020, 0xdf8475800, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, ...)
+Oct 17 10:34:52 subi syncthing[5285]: /tmp/nix-build-go1.4-syncthing-v0.11.25.drv-0/go/src/github.com/syncthing/syncthing/lib/events/events.go:192 +0x3c3
+Oct 17 10:34:52 subi syncthing[5285]: github.com/syncthing/syncthing/lib/model.sendIndexes(0x7f2bac7000f0, 0xc20b4c53d0, 0xc208132624, 0xc, 0xc2081364c0, 0xc20806ce60)
+Oct 17 10:34:52 subi syncthing[5285]: /tmp/nix-build-go1.4-syncthing-v0.11.25.drv-0/go/src/github.com/syncthing/syncthing/lib/model/model.go:1012 +0x3d6
+Oct 17 10:34:52 subi syncthing[5285]: created by github.com/syncthing/syncthing/lib/model.(*Model).AddConnection
+Oct 17 10:34:52 subi syncthing[5285]: /tmp/nix-build-go1.4-syncthing-v0.11.25.drv-0/go/src/github.com/syncthing/syncthing/lib/model/model.go:951 +0x5c8
