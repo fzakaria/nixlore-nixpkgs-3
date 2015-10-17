@@ -1,76 +1,55 @@
-From: "William A. Kennington III" <william@wkennington.com>
+From: "Charles Strahan" <charles.c.strahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/58] grsecurityUnstable: 4.1.7 -> 4.2.3
-Date: Sat, 17 Oct 2015 20:58:47 +0000
-Message-ID: <10442.patch.194357ad2036@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/58] powertop: fix --auto-tune
+Date: Sat, 17 Oct 2015 20:58:48 +0000
+Message-ID: <10442.patch.b1edc7909a11@nixpkgs.nixlore.dev>
 In-Reply-To: <10442@nixpkgs.nixlore.dev>
 References: <10442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10442/commits/194357ad2036ba723bf8bd66ad250dfb19384c4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10442/commits/b1edc7909a116bf48ea95c41c6702941cf62a792
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See https://lists.01.org/pipermail/powertop/2014-December/001727.html
 ---
- pkgs/build-support/grsecurity/default.nix   | 2 +-
- pkgs/os-specific/linux/kernel/linux-4.1.nix | 1 -
- pkgs/os-specific/linux/kernel/linux-4.2.nix | 1 +
- pkgs/os-specific/linux/kernel/patches.nix   | 6 +++---
- 4 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/powertop/auto-tune.patch | 11 +++++++++++
+ pkgs/os-specific/linux/powertop/default.nix     |  6 +++++-
+ 2 files changed, 16 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/linux/powertop/auto-tune.patch
 
-diff --git a/pkgs/build-support/grsecurity/default.nix b/pkgs/build-support/grsecurity/default.nix
-index f26291e7daae..3bf40a2e8d6b 100644
---- a/pkgs/build-support/grsecurity/default.nix
-+++ b/pkgs/build-support/grsecurity/default.nix
-@@ -33,7 +33,7 @@ let
+diff --git a/pkgs/os-specific/linux/powertop/auto-tune.patch b/pkgs/os-specific/linux/powertop/auto-tune.patch
+new file mode 100644
+index 000000000000..c9095336e8dc
+--- /dev/null
++++ b/pkgs/os-specific/linux/powertop/auto-tune.patch
+@@ -0,0 +1,11 @@
++diff --git a/src/devices/devfreq.cpp b/src/devices/devfreq.cpp
++index d2e56e3..4de5c9b 100644
++--- a/src/devices/devfreq.cpp
+++++ b/src/devices/devfreq.cpp
++@@ -247,6 +247,7 @@ void create_all_devfreq_devices(void)
++ 		fprintf(stderr, "Devfreq not enabled\n");
++ 		is_enabled = false;
++ 		closedir(dir);
+++		dir = NULL;
++ 		return;
++ 	}
+diff --git a/pkgs/os-specific/linux/powertop/default.nix b/pkgs/os-specific/linux/powertop/default.nix
+index 9e32cd70cfb7..82ca746d6a47 100644
+--- a/pkgs/os-specific/linux/powertop/default.nix
++++ b/pkgs/os-specific/linux/powertop/default.nix
+@@ -10,7 +10,11 @@ stdenv.mkDerivation rec {
  
-     grKernel = if cfg.stable
-                then mkKernel pkgs.linux_3_14 stable-patch
--               else mkKernel pkgs.linux_4_1 test-patch;
-+               else mkKernel pkgs.linux_4_2 test-patch;
+   buildInputs = [ gettext libnl ncurses pciutils pkgconfig zlib ];
  
-     ## -- grsecurity configuration ---------------------------------------------
+-  patchPhase = ''
++  # Fix --auto-tune bug:
++  # https://lists.01.org/pipermail/powertop/2014-December/001727.html
++  patches = [ ./auto-tune.patch ];
++
++  postPatch = ''
+     substituteInPlace src/main.cpp --replace "/sbin/modprobe" "modprobe"
+   '';
  
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.1.nix b/pkgs/os-specific/linux/kernel/linux-4.1.nix
-index ba0ff2a5ede6..8a1f27afb8aa 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.1.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.1.nix
-@@ -2,7 +2,6 @@
- 
- import ./generic.nix (args // rec {
-   version = "4.1.10";
--  # Remember to update grsecurity!
-   extraMeta.branch = "4.1";
- 
-   src = fetchurl {
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.2.nix b/pkgs/os-specific/linux/kernel/linux-4.2.nix
-index a2d9b5076dd6..24df9a7eb92b 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.2.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.2.nix
-@@ -2,6 +2,7 @@
- 
- import ./generic.nix (args // rec {
-   version = "4.2.3";
-+  # Remember to update grsecurity!
-   extraMeta.branch = "4.2";
- 
-   src = fetchurl {
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index de1b16347e16..cd34819a8489 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -87,10 +87,10 @@ rec {
-     };
- 
-   grsecurity_unstable = grsecPatch
--    { kversion  = "4.1.7";
--      revision  = "201509131604";
-+    { kversion  = "4.2.3";
-+      revision  = "201510130858";
-       branch    = "test";
--      sha256    = "1frfyi1pkiqc3awri3sr7xv41qxc8m2kb1yhfvj6xkrwb9li2bki";
-+      sha256    = "0ndzcx9i94c065dlyvgykmin5bfkbydrv0kxxq52a4c9is6nlsrb";
-     };
- 
-   grsec_fix_path =
