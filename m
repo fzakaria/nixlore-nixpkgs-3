@@ -1,15 +1,21 @@
-From: "atanasi" <atanasi@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bcprov: init at 1.53, bcpkix: init at 1.53, portecle: init at 1.9, android-backup-extractor: init at git-2015-06-12
-Date: Sat, 17 Oct 2015 07:30:47 +0000
-Message-ID: <10424.closed.1445067047@nixpkgs.nixlore.dev>
-In-Reply-To: <10424@nixpkgs.nixlore.dev>
-References: <10424@nixpkgs.nixlore.dev>
+Subject: Syncthing doesn't work anymore on unstable-small
+Date: Sat, 17 Oct 2015 08:05:19 +0000
+Message-ID: <10431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10424
-X-GitHub-Login: atanasi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10431
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+hyper@subi:~$ systemctl status syncthing
+● syncthing.service - Syncthing service
+   Loaded: loaded (/nix/store/gdrl33jqz93nvlby524xaiqg9pbsqss4-unit-syncthing.service/syncthing.service)
+   Active: inactive (dead) since Sat 2015-10-17 10:03:27 CEST; 1min 1s ago
+  Process: 1011 ExecStart=/nix/store/naijwcnfhg5jzjs13q48q373sqh58pln-go1.4-syncthing-v0.11.25-bin/bin/syncthing -no-browser -home=/home/hyper/Desktop/Syncthing (code=exited, status=2)
+ Main PID: 1011 (code=exited, status=2)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10431
