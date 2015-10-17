@@ -1,18 +1,17 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gdb auto-load safe-path should include ${pkgs.gcc}
-Date: Sat, 17 Oct 2015 02:13:18 +0000
-Message-ID: <10427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] musescore: 2.0.1 -> 2.0.2
+Date: Sat, 17 Oct 2015 03:53:01 +0000
+Message-ID: <10428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10427
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10428
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-by default, if you are debugging with gdb, stl containers like std::vector can't be pretty-printed using the pretty-printers that ship with gcc, because gdb doesn't know that it can trust things in /nix/store/_gcc_
-
-the safe-path should be configured at compile time or with a wrapper to include this path
+Tested on linux x86_64: builds and runs.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/10427
+GitHub: https://github.com/NixOS/nixpkgs/pull/10428
+base-commit: de497895aeeab8c806aeb44a482b5e8da45c2869
