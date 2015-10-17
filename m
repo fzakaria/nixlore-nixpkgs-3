@@ -1,55 +1,165 @@
-From: "Charles Strahan" <charles.c.strahan@gmail.com>
+From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/58] powertop: fix --auto-tune
-Date: Sat, 17 Oct 2015 20:58:48 +0000
-Message-ID: <10442.patch.b1edc7909a11@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/58] Paratype PT: init
+Date: Sat, 17 Oct 2015 20:58:49 +0000
+Message-ID: <10442.patch.60be0292504c@nixpkgs.nixlore.dev>
 In-Reply-To: <10442@nixpkgs.nixlore.dev>
 References: <10442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10442/commits/b1edc7909a116bf48ea95c41c6702941cf62a792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10442/commits/60be0292504c965c4065748c1e9080a200459f24
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://lists.01.org/pipermail/powertop/2014-December/001727.html
 ---
- pkgs/os-specific/linux/powertop/auto-tune.patch | 11 +++++++++++
- pkgs/os-specific/linux/powertop/default.nix     |  6 +++++-
- 2 files changed, 16 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/os-specific/linux/powertop/auto-tune.patch
+ pkgs/data/fonts/paratype-pt/mono.nix  | 36 +++++++++++++++++++++++++++
+ pkgs/data/fonts/paratype-pt/sans.nix  | 36 +++++++++++++++++++++++++++
+ pkgs/data/fonts/paratype-pt/serif.nix | 36 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  4 +++
+ 4 files changed, 112 insertions(+)
+ create mode 100644 pkgs/data/fonts/paratype-pt/mono.nix
+ create mode 100644 pkgs/data/fonts/paratype-pt/sans.nix
+ create mode 100644 pkgs/data/fonts/paratype-pt/serif.nix
 
-diff --git a/pkgs/os-specific/linux/powertop/auto-tune.patch b/pkgs/os-specific/linux/powertop/auto-tune.patch
+diff --git a/pkgs/data/fonts/paratype-pt/mono.nix b/pkgs/data/fonts/paratype-pt/mono.nix
 new file mode 100644
-index 000000000000..c9095336e8dc
+index 000000000000..7c7a8c530e21
 --- /dev/null
-+++ b/pkgs/os-specific/linux/powertop/auto-tune.patch
-@@ -0,0 +1,11 @@
-+diff --git a/src/devices/devfreq.cpp b/src/devices/devfreq.cpp
-+index d2e56e3..4de5c9b 100644
-+--- a/src/devices/devfreq.cpp
-++++ b/src/devices/devfreq.cpp
-+@@ -247,6 +247,7 @@ void create_all_devfreq_devices(void)
-+ 		fprintf(stderr, "Devfreq not enabled\n");
-+ 		is_enabled = false;
-+ 		closedir(dir);
-++		dir = NULL;
-+ 		return;
-+ 	}
-diff --git a/pkgs/os-specific/linux/powertop/default.nix b/pkgs/os-specific/linux/powertop/default.nix
-index 9e32cd70cfb7..82ca746d6a47 100644
---- a/pkgs/os-specific/linux/powertop/default.nix
-+++ b/pkgs/os-specific/linux/powertop/default.nix
-@@ -10,7 +10,11 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ gettext libnl ncurses pciutils pkgconfig zlib ];
- 
--  patchPhase = ''
-+  # Fix --auto-tune bug:
-+  # https://lists.01.org/pipermail/powertop/2014-December/001727.html
-+  patches = [ ./auto-tune.patch ];
++++ b/pkgs/data/fonts/paratype-pt/mono.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchurl, unzip }:
 +
-+  postPatch = ''
-     substituteInPlace src/main.cpp --replace "/sbin/modprobe" "modprobe"
-   '';
++stdenv.mkDerivation rec {
++  name = "paratype-pt-mono";
++
++  src = fetchurl rec {
++    url = "http://www.paratype.ru/uni/public/PTMono.zip";
++    sha256 = "1wqaai7d6xh552vvr5svch07kjn1q89ab5jimi2z0sbd0rbi86vl";
++  };
++
++  buildInputs = [unzip];
++
++  phases = "unpackPhase installPhase";
++  sourceRoot = ".";
++
++  installPhase = ''
++    mkdir -p $out/share/fonts/truetype
++    mkdir -p $out/share/doc/paratype
++    cp *.ttf $out/share/fonts/truetype
++    cp *.txt $out/share/doc/paratype
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "http://www.paratype.ru/public/"; 
++    description = "An open Paratype font";
++
++    license = "Open Paratype license"; 
++    # no commercial distribution of the font on its own
++    # must rename on modification
++    # http://www.paratype.ru/public/pt_openlicense.asp
++
++    platforms = platforms.all;
++    maintainers = with maintainers; [ raskin ];
++  };
++}
++
+diff --git a/pkgs/data/fonts/paratype-pt/sans.nix b/pkgs/data/fonts/paratype-pt/sans.nix
+new file mode 100644
+index 000000000000..2958611e474b
+--- /dev/null
++++ b/pkgs/data/fonts/paratype-pt/sans.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchurl, unzip }:
++
++stdenv.mkDerivation rec {
++  name = "paratype-pt-sane";
++
++  src = fetchurl rec {
++    url = "http://www.paratype.ru/uni/public/PTSans.zip";
++    sha256 = "1j9gkbqyhxx8pih5agr9nl8vbpsfr9vdqmhx73ji3isahqm3bhv5";
++  };
++
++  buildInputs = [unzip];
++
++  phases = "unpackPhase installPhase";
++  sourceRoot = ".";
++
++  installPhase = ''
++    mkdir -p $out/share/fonts/truetype
++    mkdir -p $out/share/doc/paratype
++    cp *.ttf $out/share/fonts/truetype
++    cp *.txt $out/share/doc/paratype
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "http://www.paratype.ru/public/"; 
++    description = "An open Paratype font";
++
++    license = "Open Paratype license"; 
++    # no commercial distribution of the font on its own
++    # must rename on modification
++    # http://www.paratype.ru/public/pt_openlicense.asp
++
++    platforms = platforms.all;
++    maintainers = with maintainers; [ raskin ];
++  };
++}
++
+diff --git a/pkgs/data/fonts/paratype-pt/serif.nix b/pkgs/data/fonts/paratype-pt/serif.nix
+new file mode 100644
+index 000000000000..b0304c373867
+--- /dev/null
++++ b/pkgs/data/fonts/paratype-pt/serif.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchurl, unzip }:
++
++stdenv.mkDerivation rec {
++  name = "paratype-pt-serif";
++
++  src = fetchurl rec {
++    url = "http://www.paratype.ru/uni/public/PTSerif.zip";
++    sha256 = "0x3l58c1rvwmh83bmmgqwwbw9av1mvvq68sw2hdkyyihjvamyvvs";
++  };
++
++  buildInputs = [unzip];
++
++  phases = "unpackPhase installPhase";
++  sourceRoot = ".";
++
++  installPhase = ''
++    mkdir -p $out/share/fonts/truetype
++    mkdir -p $out/share/doc/paratype
++    cp *.ttf $out/share/fonts/truetype
++    cp *.txt $out/share/doc/paratype
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "http://www.paratype.ru/public/"; 
++    description = "An open Paratype font";
++
++    license = "Open Paratype license"; 
++    # no commercial distribution of the font on its own
++    # must rename on modification
++    # http://www.paratype.ru/public/pt_openlicense.asp
++
++    platforms = platforms.all;
++    maintainers = with maintainers; [ raskin ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dbafc1050bd8..b1608bf2f2e5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10588,6 +10588,10 @@ let
  
+   pecita = callPackage ../data/fonts/pecita {};
+ 
++  paratype-pt-mono = callPackage ../data/fonts/paratype-pt/mono.nix {};
++  paratype-pt-sans = callPackage ../data/fonts/paratype-pt/sans.nix {};
++  paratype-pt-serif = callPackage ../data/fonts/paratype-pt/serif.nix {};
++
+   poly = callPackage ../data/fonts/poly { };
+ 
+   posix_man_pages = callPackage ../data/documentation/man-pages-posix { };
