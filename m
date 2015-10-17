@@ -1,87 +1,62 @@
-From: "Rok Garbas" <rok@garbas.si>
+From: "Brian McKenna" <brian@brianmckenna.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/58] vimPlugins: some vim addons got removed in e206ea5b probably by accident
-Date: Sat, 17 Oct 2015 20:59:16 +0000
-Message-ID: <10442.patch.731bb36652ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/58] leela: init at 12.fe7a35a
+Date: Sat, 17 Oct 2015 20:59:17 +0000
+Message-ID: <10442.patch.d0de36ba7ada@nixpkgs.nixlore.dev>
 In-Reply-To: <10442@nixpkgs.nixlore.dev>
 References: <10442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10442/commits/731bb36652ce04935e0093e901c70ec528cba590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10442/commits/d0de36ba7ada3c60b387d873621980eede27fa74
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/default.nix | 44 +++++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
+ pkgs/tools/graphics/leela/default.nix | 23 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/tools/graphics/leela/default.nix
 
-diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index 5110ed409c6c..601f99c7f4b4 100644
---- a/pkgs/misc/vim-plugins/default.nix
-+++ b/pkgs/misc/vim-plugins/default.nix
-@@ -1191,6 +1191,17 @@ rec {
-     '';
-   };
- 
-+  tlib = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "tlib-2015-08-05";
-+    src = fetchgit {
-+      url = "git://github.com/tomtom/tlib_vim";
-+      rev = "4c128ee2fee6d97cc5c6089e7797b4ad536de2a4";
-+      sha256 = "9cd0fc23bb332d5ae939019929d989b636b891c894f350c38234eaf084e0656c";
-+    };
-+    dependencies = [];
+diff --git a/pkgs/tools/graphics/leela/default.nix b/pkgs/tools/graphics/leela/default.nix
+new file mode 100644
+index 000000000000..fa151420ebb5
+--- /dev/null
++++ b/pkgs/tools/graphics/leela/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchFromGitHub, pkgconfig, poppler }:
 +
++stdenv.mkDerivation {
++  name = "leela-12.fe7a35a";
++
++  src = fetchFromGitHub {
++    owner = "TrilbyWhite";
++    repo = "Leela";
++    rev = "576a60185b191d3a3030fef10492fe32d2125563";
++    sha256 = "1k6n758r9dhjmc1pnpk6qzpg0q7pkq2hf18z3b0s2z198jpkg9s3";
 +  };
 +
-   undotree = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-     name = "undotree-2015-08-19";
-     src = fetchgit {
-@@ -1202,6 +1213,17 @@ rec {
- 
-   };
- 
-+  vim-addon-actions = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "vim-addon-actions-2014-09-22";
-+    src = fetchgit {
-+      url = "git://github.com/MarcWeber/vim-addon-actions";
-+      rev = "a5d20500fb8812958540cf17862bd73e7af64936";
-+      sha256 = "d2c3eb7a1f29e7233c6fcf3b02d07efebe8252d404ee593419ad399a5fdf6383";
-+    };
-+    dependencies = ["vim-addon-mw-utils" "tlib"];
++  buildInputs = [ pkgconfig poppler ];
 +
++  installFlags = [ "PREFIX=$(out)" "MANDIR=$(out)/share/man" ];
++
++  meta = {
++    description = "CLI frontend to the poppler-glib libary of PDF tools";
++    homepage = https://github.com/TrilbyWhite/Leela;
++    license = stdenv.lib.licenses.gpl3;
++    maintainers = [ stdenv.lib.maintainers.puffnfresh ];
 +  };
-+
-   vim-addon-async = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-     name = "vim-addon-async-2013-10-18";
-     src = fetchgit {
-@@ -1235,6 +1257,28 @@ rec {
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cf40adb5c7ed..8476d3cd37ff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2057,6 +2057,8 @@ let
  
-   };
+   leafpad = callPackage ../applications/editors/leafpad { };
  
-+  vim-addon-errorformats = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "vim-addon-errorformats-2014-11-05";
-+    src = fetchgit {
-+      url = "git://github.com/MarcWeber/vim-addon-errorformats";
-+      rev = "dcbb203ad5f56e47e75fdee35bc92e2ba69e1d28";
-+      sha256 = "a1260206545d5ae17f2e6b3319f5cf1808b74e792979b1c6667d75974cc53f95";
-+    };
-+    dependencies = [];
++  leela = callPackage ../tools/graphics/leela { };
 +
-+  };
-+
-+  vim-addon-goto-thing-at-cursor = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "vim-addon-goto-thing-at-cursor-2012-01-11";
-+    src = fetchgit {
-+      url = "git://github.com/MarcWeber/vim-addon-goto-thing-at-cursor";
-+      rev = "f052e094bdb351829bf72ae3435af9042e09a6e4";
-+      sha256 = "34658ac99d9a630db9c544b3dfcd2c3df69afa5209e27558cc022b7afc2078ea";
-+    };
-+    dependencies = ["tlib"];
-+
-+  };
-+
-   vim-addon-local-vimrc = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-     name = "vim-addon-local-vimrc-2015-03-19";
-     src = fetchgit {
+   lftp = callPackage ../tools/networking/lftp { };
+ 
+   libconfig = callPackage ../development/libraries/libconfig { };
