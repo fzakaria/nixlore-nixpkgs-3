@@ -1,37 +1,15 @@
-From: "Anders Lundstedt" <anders@anderslundstedt.se>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/58] zerotierone: 1.0.4 -> 1.0.5
-Date: Sat, 17 Oct 2015 20:59:02 +0000
-Message-ID: <10442.patch.7fcad28102a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/58] ardour: merge upstream master
+Date: Sat, 17 Oct 2015 20:59:03 +0000
+Message-ID: <10442.patch.a8b7b385dcb8@nixpkgs.nixlore.dev>
 In-Reply-To: <10442@nixpkgs.nixlore.dev>
 References: <10442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10442/commits/7fcad28102a072a97e8a876289d9f209cb8f3f3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10442/commits/a8b7b385dcb88dbd76afbbcf1d081187a55c0f53
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/zerotierone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/zerotierone/default.nix b/pkgs/tools/networking/zerotierone/default.nix
-index c6a456e202ab..f38b3becf4c7 100644
---- a/pkgs/tools/networking/zerotierone/default.nix
-+++ b/pkgs/tools/networking/zerotierone/default.nix
-@@ -3,12 +3,12 @@
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
--  version = "1.0.4";
-+  version = "1.0.5";
-   name = "zerotierone";
- 
-   src = fetchurl {
-     url = "https://github.com/zerotier/ZeroTierOne/archive/${version}.tar.gz";
--    sha256 = "1klnsjajlas71flbf6w2q3iqhhqrmzqpd2g4qw9my66l7kcsbxfd";
-+    sha256 = "6e2de5477fefdab21802b1047d753ac38c85074a7d6b41387125fd6941f25ab2";
-   };
- 
-   preConfigure = ''
+[nixlore: commit a8b7b385dcb88dbd76afbbcf1d081187a55c0f53 is a merge and has no patch of its own.]
