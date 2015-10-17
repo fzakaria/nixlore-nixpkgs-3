@@ -1,62 +1,36 @@
-From: "Brian McKenna" <brian@brianmckenna.org>
+From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/58] leela: init at 12.fe7a35a
-Date: Sat, 17 Oct 2015 20:59:17 +0000
-Message-ID: <10442.patch.d0de36ba7ada@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/58] radicale: 0.10 -> 1.0.1
+Date: Sat, 17 Oct 2015 20:59:18 +0000
+Message-ID: <10442.patch.6a5673196572@nixpkgs.nixlore.dev>
 In-Reply-To: <10442@nixpkgs.nixlore.dev>
 References: <10442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10442/commits/d0de36ba7ada3c60b387d873621980eede27fa74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10442/commits/6a567319657262bf213c08e8553ce4b9711dc914
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/leela/default.nix | 23 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/tools/graphics/leela/default.nix
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/graphics/leela/default.nix b/pkgs/tools/graphics/leela/default.nix
-new file mode 100644
-index 000000000000..fa151420ebb5
---- /dev/null
-+++ b/pkgs/tools/graphics/leela/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchFromGitHub, pkgconfig, poppler }:
-+
-+stdenv.mkDerivation {
-+  name = "leela-12.fe7a35a";
-+
-+  src = fetchFromGitHub {
-+    owner = "TrilbyWhite";
-+    repo = "Leela";
-+    rev = "576a60185b191d3a3030fef10492fe32d2125563";
-+    sha256 = "1k6n758r9dhjmc1pnpk6qzpg0q7pkq2hf18z3b0s2z198jpkg9s3";
-+  };
-+
-+  buildInputs = [ pkgconfig poppler ];
-+
-+  installFlags = [ "PREFIX=$(out)" "MANDIR=$(out)/share/man" ];
-+
-+  meta = {
-+    description = "CLI frontend to the poppler-glib libary of PDF tools";
-+    homepage = https://github.com/TrilbyWhite/Leela;
-+    license = stdenv.lib.licenses.gpl3;
-+    maintainers = [ stdenv.lib.maintainers.puffnfresh ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cf40adb5c7ed..8476d3cd37ff 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2057,6 +2057,8 @@ let
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d7bedaec8d45..ad6af6032bcb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4753,11 +4753,11 @@ let
+   radicale = buildPythonPackage rec {
+     name = "radicale-${version}";
+     namePrefix = "";
+-    version = "0.10";
++    version = "1.0.1";
  
-   leafpad = callPackage ../applications/editors/leafpad { };
+     src = pkgs.fetchurl {
+       url = "http://pypi.python.org/packages/source/R/Radicale/Radicale-${version}.tar.gz";
+-      sha256 = "0r1x23h9raadpdmxnanvhajvkk0ix377mv94jlazr18nfpsj4r8c";
++      sha256 = "0q0vxqg32lp9bzbqn06x7igwq3a9hcmpspvj3icyf0rlg786i2p1";
+     };
  
-+  leela = callPackage ../tools/graphics/leela { };
-+
-   lftp = callPackage ../tools/networking/lftp { };
- 
-   libconfig = callPackage ../development/libraries/libconfig { };
+     propagatedBuildInputs = with self; [
