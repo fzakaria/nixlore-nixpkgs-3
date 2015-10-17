@@ -1,31 +1,19 @@
-From: "Allan Espinosa" <allan.espinosa@outlook.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby: adjust the libPath
-Date: Sat, 17 Oct 2015 13:30:33 +0000
-Message-ID: <10435.patch.c20e79abb996@nixpkgs.nixlore.dev>
-In-Reply-To: <10435@nixpkgs.nixlore.dev>
-References: <10435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] i3, kid3, refind: Package updates
+Date: Sat, 17 Oct 2015 14:01:48 +0000
+Message-ID: <10436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10435/commits/c20e79abb9961d8b72d70dd7cc640558cd6f3a8e
-X-GitHub-Login: aespinosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10436
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/ruby/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I test compiled each of these package updates. I didn't run them, though.
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 89e0016f98de..185d6619596c 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -129,7 +129,7 @@ let
-           inherit majorVersion minorVersion teenyVersion patchLevel;
-           rubyEngine = "ruby";
-           baseRuby = baseruby;
--          libPath = "lib/${versionNoPatch}";
-+          libPath = "lib/${rubyEngine}/${versionNoPatch}";
-           gemPath = "lib/${rubyEngine}/gems/${versionNoPatch}";
-         };
-       }
+Feel free to push these commits directly to master.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10436
+base-commit: de497895aeeab8c806aeb44a482b5e8da45c2869
