@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "telotortium" <telotortium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plugin "fancy" in Claws Mail is not working
-Date: Sun, 18 Oct 2015 07:42:21 +0000
-Message-ID: <10421.c148987238@nixpkgs.nixlore.dev>
-In-Reply-To: <10421@nixpkgs.nixlore.dev>
-References: <10421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xf86-video-ast: 0.98.0 -> 1.1.5
+Date: Sun, 18 Oct 2015 07:43:05 +0000
+Message-ID: <10451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10421#issuecomment-148987238
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10451
+X-GitHub-Login: telotortium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, channels [lag behind](https://nixos.org/wiki/FAQ#What_are_channels_and_how_they_get_updated.3F), so it will take some time to get there (hours, days, difficult to guess). In the meantime, you can build from git, branch release-15.09.
+Fix failure of 0.98.0 to compile with NixOS 15.09 (due to referencing a
+symbol `IOADDRESS` that has been removed from X.org drivers).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10451
+base-commit: 1145130e9b55667de80b3e34ff1f99a167af0145
