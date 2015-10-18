@@ -1,42 +1,18 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "igsha" <igsha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eclipse-plugin-testng: 6.9.7 -> 6.9.8
-Date: Sun, 18 Oct 2015 16:20:35 +0000
-Message-ID: <10461.patch.3a6439f8d51e@nixpkgs.nixlore.dev>
-In-Reply-To: <10461@nixpkgs.nixlore.dev>
-References: <10461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fuse-7z-ng: init at git-2014-06-08
+Date: Sun, 18 Oct 2015 16:28:35 +0000
+Message-ID: <10462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10461/commits/3a6439f8d51e145cc37a6bd8fe3458be588dafe9
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10462
+X-GitHub-Login: igsha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/eclipse/plugins.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I've tested locally with nix-build and nix-env -f
+There is no version for this program. I reused git master last commit date
 
-diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-index 493858f93c8a..d437c222fa84 100644
---- a/pkgs/applications/editors/eclipse/plugins.nix
-+++ b/pkgs/applications/editors/eclipse/plugins.nix
-@@ -335,16 +335,16 @@ rec {
- 
-   testng = buildEclipsePlugin rec {
-     name = "testng-${version}";
--    version = "6.9.7.201510070420";
-+    version = "6.9.8.201510130443";
- 
-     srcFeature = fetchurl {
-       url = "http://beust.com/eclipse/features/org.testng.eclipse_${version}.jar";
--      sha256 = "185m6zcz1havhl94qgwms9szcs7vhrrq8rckbrb1vz02208yyhpn";
-+      sha256 = "0g0dva1zpqk0rz0vgr025g2cfc47snr857fsqcrssmp9qmy8x0i0";
-     };
- 
-     srcPlugin = fetchurl {
-       url = "http://beust.com/eclipse/plugins/org.testng.eclipse_${version}.jar";
--      sha256 = "1rw678cd9nm623dvaddncadaclif62zcb15jl7ryzcmck2y380l5";
-+      sha256 = "16mnvqkakixqp3bcnyx6x2iwkhnv3k4q561c97kssz98xsrr8f54";
-     };
- 
-     meta = with stdenv.lib; {
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10462
+base-commit: 5c56b7e526db1865ffd5a3d5040774e308267132
