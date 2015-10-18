@@ -1,18 +1,19 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vino remote control is not working
-Date: Sun, 18 Oct 2015 22:03:16 +0000
-Message-ID: <10466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libressl: 2.2.3 -> 2.2.4
+Date: Sun, 18 Oct 2015 22:03:45 +0000
+Message-ID: <10467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10466
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10467
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Vino, the VNC server integrated within Gnome 3, is only allowing read-only mode, even if remote control is enabled. I tried Vino in Arch Linux and it worked as expected, so I compared the dependencies of Vino in Arch Linux with those of NixOS and apparently some dependencies were missing. After installing them I got the same error I got on Arch Linux initially (which made me hopeful), namely that the encryption mechanism implemented in Vino is not supported by most VNC clients. The solution to that problem is to disable the encryption in Vino, which is impossible to do from within the settings menu, it can only be done using dconf. However this entry, together with a few others, is missing from NixOS when viewing the entries under remote_control in the dconf editor.
+This release fixes a buffer overrun and a memory leak.
 
-I did compare the build script of Arch Linux with that of NixOS, but there is nothing special about it, so doubt it has anything to do with how Arch Linux configured it.
+See: http://ftp.openbsd.org/pub/OpenBSD/patches/5.8/common/007_obj2txt.patch.sig
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/10466
+GitHub: https://github.com/NixOS/nixpkgs/pull/10467
+base-commit: 1145130e9b55667de80b3e34ff1f99a167af0145
