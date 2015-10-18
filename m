@@ -1,43 +1,65 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] Support network in initrd and entering LUKS passphrase via SSH
-Date: Sun, 18 Oct 2015 16:18:18 +0000
-Message-ID: <10460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] mkinitcpio-nfs-utils: init at 0.3
+Date: Sun, 18 Oct 2015 16:18:19 +0000
+Message-ID: <10460.patch.e7684e34ec6b@nixpkgs.nixlore.dev>
+In-Reply-To: <10460@nixpkgs.nixlore.dev>
+References: <10460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10460/commits/e7684e34ec6b2c469f11dafc8759db4ef5e8431d
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pile of changes adds three main things to NixOS:
-
-1) Support network in initrd; possible use cases may be SSH (implemented here) or network root filesystem:
-2) Support SSH in initrd via the new network support;
-3) Support entering LUKS passphrase via SSH.
-
-This calls for a flurry of changes:
-
-1) Add new `mkinitcpio-nfs-utils` package from Arch, which provides a nice little utility for parsing `ip=` kernel parameter and setting up a connection;
-2) Add a patch for `dropbear` to propagate `LD_LIBRARY_PATH` (needed for running things via SSH);
-3) Add support for excluding paths from nuking via `nuke-references`; this adds a `perl` dependency to it;
-4) Use (3) to remove workarounds from `stage-1` for when `$out` is nuked too;
-6) Add a new hook for extra commands in `stage-1` named `postEarlyDeviceCommands`, called before `preLVMCommands` (where passphrase request occurs); it's used to initialize networking and start SSH server.
-6) Add a new NixOS module which makes necessary changes to `initrd` to support networking and SSH; we may want some things moved into core `initrd` later, such as `mount devpts`;
-7) Finally, add a wrapper around `cryptsetup` to `luksroot` which saves its arguments and allows one to call `cryptsetup` from another place simultaneously; when one succeeds, others (waiting for a passphrase which was already entered) are killed.
-
-This allows one to encrypt root partition on a remote server and enter the passphrase via SSH, inspired by `dropbear_initrd_encrypt` AUR package in Arch Linux. When `cryptsetup` asks for a passphrase, you may log in via SSH, run `cryptsetup-askpass`, enter the phrase and startup will proceed automatically.
-
-The main problem I see is that SSH private keys are stored unprotected in the Nix store, so this can be somewhat dangerous. Possible attack scenario is:
-
-1) Gain access to read arbitrary files on the filesystem (with any user), steal SSH private keys;
-2) Wait until server is rebooted; Intercept SSH connection with a proxy and record the passphrase;
-3) Physically remove the drive (or get access to the raw partition via another means) and decrypt it.
-
-This can be prevented if the keys are stored somewhere where regular users can't access them; any ideas how can we accomplish this?
-
-cc @nckx (`dropbear` changes), @edolstra (`nuke-references` changes); I'm not sure who to ping w.r.t. `luksroot` changes.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/10460
-base-commit: 5c56b7e526db1865ffd5a3d5040774e308267132
+ .../linux/mkinitcpio-nfs-utils/default.nix    | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/mkinitcpio-nfs-utils/default.nix
+
+diff --git a/pkgs/os-specific/linux/mkinitcpio-nfs-utils/default.nix b/pkgs/os-specific/linux/mkinitcpio-nfs-utils/default.nix
+new file mode 100644
+index 000000000000..f4e7ad1f2344
+--- /dev/null
++++ b/pkgs/os-specific/linux/mkinitcpio-nfs-utils/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchurl, xz }:
++
++stdenv.mkDerivation rec {
++  name = "mkinitcpio-nfs-utils-0.3";
++
++  src = fetchurl {
++    url = "https://sources.archlinux.org/other/mkinitcpio/${name}.tar.xz";
++    sha256 = "0fc93sfk41ycpa33083kyd7i4y00ykpbhj5qlw611bjghj4x946j";
++    # ugh, upstream...
++    name = "${name}.tar.gz";
++  };
++
++  makeFlags = [ "DESTDIR=$(out)" "bindir=/bin" ];
++
++  postInstall = ''
++    rm -rf $out/usr
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = https://archlinux.org/;
++    description = "ipconfig and nfsmount tools for root on NFS, ported from klibc";
++    license = licenses.gpl2;
++    platforms  = platforms.linux;
++    maintainers = with maintainers; [ abbradar ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 95a17101120b..83d5fe9ce917 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10063,6 +10063,8 @@ let
+     systemd = systemd.override { enableKDbus = true; };
+   };
+ 
++  mkinitcpio-nfs-utils = callPackage ../os-specific/linux/mkinitcpio-nfs-utils { };
++
+   module_init_tools = callPackage ../os-specific/linux/module-init-tools { };
+ 
+   aggregateModules = modules:
