@@ -1,47 +1,25 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libressl: 2.2.3 -> 2.2.4
-Date: Sun, 18 Oct 2015 22:03:46 +0000
-Message-ID: <10467.patch.af86a58051d8@nixpkgs.nixlore.dev>
-In-Reply-To: <10467@nixpkgs.nixlore.dev>
-References: <10467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [RFC] libssl abstraction, default to libressl instead of openssl
+Date: Sun, 18 Oct 2015 22:17:14 +0000
+Message-ID: <10468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10467/commits/af86a58051d858dc70b52ae551600f90a08d7bc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10468
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release fixes a buffer overrun and a memory leak.
+This is a RFC to add a generic libssl attribute to depend on an openssl compatible libssl implementation. Also, this changes the default libssl implementation to libressl.
 
-See: http://ftp.openbsd.org/pub/OpenBSD/patches/5.8/common/007_obj2txt.patch.sig
+Some software doesn't work yet with libressl, so there are some hardcoded dependencies on openssl where I stumbled on problems, but not all packages were tested. My laptop and some service VMs are working flawlessly. This is a work in progress.
+
+Currently, libssl also includes libcrypto and the openssl utility (both included in libressl) but this could also be split out if needed.
+
+I'd like some feedback if this change is welcome or if you prefer to add this in another way.
+
+Side note: The libressl folks are working on a new TLS API called libtls, thus the choice to name the old API libssl (which is also the actual name of the library in question), which is already available in libressl today: http://www.openbsd.org/papers/libtls-fsec-2015/
+
 ---
- pkgs/development/libraries/libressl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
-index 8d9743a880f1..fd18c7f56526 100644
---- a/pkgs/development/libraries/libressl/default.nix
-+++ b/pkgs/development/libraries/libressl/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "libressl-${version}";
--  version = "2.2.3";
-+  version = "2.2.4";
- 
-   src = fetchurl {
-     url    = "mirror://openbsd/LibreSSL/${name}.tar.gz";
--    sha256 = "10nq2rpyzgl7xhdip9mmn7hzb6hcjffbjcb04jchxmlivwdc5k51";
-+    sha256 = "0zlsxw366n438dc14zqnim6fc5vh1574jj95hv1sym46prcrhh3b";
-   };
- 
-   enableParallelBuilding = true;
-@@ -15,6 +15,6 @@ stdenv.mkDerivation rec {
-     description = "Free TLS/SSL implementation";
-     homepage    = "http://www.libressl.org";
-     platforms   = platforms.all;
--    maintainers = with maintainers; [ thoughtpolice wkennington ];
-+    maintainers = with maintainers; [ thoughtpolice wkennington fpletz ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/10468
+base-commit: 947fdd6b7e7f9281bad024331f242e26bdc68916
