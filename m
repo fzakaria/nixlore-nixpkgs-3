@@ -1,36 +1,17 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electrum: 2.4.3 -> 2.5.1
-Date: Sun, 18 Oct 2015 15:22:25 +0000
-Message-ID: <10459.patch.95df56a0219f@nixpkgs.nixlore.dev>
-In-Reply-To: <10459@nixpkgs.nixlore.dev>
-References: <10459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: init at 45.0.2454.101-1
+Date: Sun, 18 Oct 2015 15:23:30 +0000
+Message-ID: <10324.c149024728@nixpkgs.nixlore.dev>
+In-Reply-To: <10324@nixpkgs.nixlore.dev>
+References: <10324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10459/commits/95df56a0219f16c0a264657f9cad908ecd145575
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10324#issuecomment-149024728
+X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/electrum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@aszlig I have done what you suggested, it is now leveraging the update code as used by Chromium for its plugin binaries.
 
-diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index ed37b0d96bc7..4ac4c93471e9 100644
---- a/pkgs/applications/misc/electrum/default.nix
-+++ b/pkgs/applications/misc/electrum/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   name = "electrum-${version}";
--  version = "2.4.3";
-+  version = "2.5.1";
- 
-   src = fetchurl {
-     url = "https://download.electrum.org/Electrum-${version}.tar.gz";
--    sha256 = "00z02rdlhasryccjsw1j7563xl76i6x40ah1lnn9asad1gp6520f";
-+    sha256 = "0wjqf2ifw1ww6iyj0h0i63zjmy0yhmzl91sgc5hc4j2x5bd2c3am";
-   };
- 
-   propagatedBuildInputs = with pythonPackages; [
+@jagajaga It has been merged into one commit.
