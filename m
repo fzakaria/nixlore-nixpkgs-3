@@ -1,36 +1,17 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsodium: 1.0.3 -> 1.0.6
-Date: Sun, 18 Oct 2015 15:19:51 +0000
-Message-ID: <10458.patch.e1af75bf8d44@nixpkgs.nixlore.dev>
-In-Reply-To: <10458@nixpkgs.nixlore.dev>
-References: <10458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electrum: 2.4.3 -> 2.5.1
+Date: Sun, 18 Oct 2015 15:22:24 +0000
+Message-ID: <10459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10458/commits/e1af75bf8d44871d102a23d40258ddc5e2e3e9fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10459
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libsodium/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tested briefly, works for me.
 
-diff --git a/pkgs/development/libraries/libsodium/default.nix b/pkgs/development/libraries/libsodium/default.nix
-index 0b0656df4f66..c6f10a5531c4 100644
---- a/pkgs/development/libraries/libsodium/default.nix
-+++ b/pkgs/development/libraries/libsodium/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "libsodium-1.0.3";
-+  name = "libsodium-1.0.6";
- 
-   src = fetchurl {
-     url = "https://download.libsodium.org/libsodium/releases/${name}.tar.gz";
--    sha256 = "120jkda2q58p0n68banh64vsfm3hgqnacagj425d218cr4ycdkyb";
-+    sha256 = "0ngvcjwg6m9nivzi208yvz8yvmk6kxnvyr25w907kaicgpm063cl";
-   };
- 
-   NIX_LDFLAGS = stdenv.lib.optionalString stdenv.cc.isGNU "-lssp";
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10459
+base-commit: 5c56b7e526db1865ffd5a3d5040774e308267132
