@@ -1,73 +1,57 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] nuke-references: support -e option
-Date: Sun, 18 Oct 2015 16:18:24 +0000
-Message-ID: <10460.patch.3c7871a1c027@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] nixos/luksroot: use 'nuke-refs -e' option to simplify things
+Date: Sun, 18 Oct 2015 16:18:25 +0000
+Message-ID: <10460.patch.1bd3d9de2acf@nixpkgs.nixlore.dev>
 In-Reply-To: <10460@nixpkgs.nixlore.dev>
 References: <10460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10460/commits/3c7871a1c027da0b22c8b280944e374273f2874b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10460/commits/1bd3d9de2acf17e4b727cbf4d1487d5ad5e42159
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/nuke-references/builder.sh | 25 +++++++++++++++----
- .../build-support/nuke-references/default.nix |  5 ++--
- 2 files changed, 23 insertions(+), 7 deletions(-)
+ nixos/modules/system/boot/luksroot.nix | 7 ++-----
+ nixos/modules/system/boot/stage-1.nix  | 2 +-
+ 2 files changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/build-support/nuke-references/builder.sh b/pkgs/build-support/nuke-references/builder.sh
-index 9e8c464d8288..02eac664d437 100644
---- a/pkgs/build-support/nuke-references/builder.sh
-+++ b/pkgs/build-support/nuke-references/builder.sh
-@@ -3,11 +3,26 @@ source $stdenv/setup
- mkdir -p $out/bin
- cat > $out/bin/nuke-refs <<EOF
- #! $SHELL -e
--for i in \$*; do
--    if test ! -L \$i -a -f \$i; then
--        cat \$i | sed "s|$NIX_STORE/[a-z0-9]*-|$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-|g" > \$i.tmp
--        if test -x \$i; then chmod +x \$i.tmp; fi
--        mv \$i.tmp \$i
-+
-+excludes=""
-+while getopts e: o; do
-+    case "\$o" in
-+        e) storeId=\$(echo "\$OPTARG" | sed -n "s|^$NIX_STORE/\\([a-z0-9]\{32\}\\)-.*|\1|p")
-+           if [ -z "\$storeId" ]; then
-+               echo "-e argument must be a Nix store path"
-+               exit 1
-+           fi
-+           excludes="\$excludes(?!\$storeId)"
-+        ;;
-+    esac
-+done
-+shift \$((\$OPTIND-1))
-+
-+for i in "\$@"; do
-+    if test ! -L "\$i" -a -f "\$i"; then
-+        cat "\$i" | $perl/bin/perl -pe "s|$NIX_STORE/\$excludes[a-z0-9]{32}-|$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-|g" > "\$i.tmp"
-+        if test -x "\$i"; then chmod +x "\$i.tmp"; fi
-+        mv "\$i.tmp" "\$i"
-     fi
- done
- EOF
-diff --git a/pkgs/build-support/nuke-references/default.nix b/pkgs/build-support/nuke-references/default.nix
-index d672184553f6..8f976ad462cc 100644
---- a/pkgs/build-support/nuke-references/default.nix
-+++ b/pkgs/build-support/nuke-references/default.nix
-@@ -3,9 +3,10 @@
- # path (/nix/store/eeee...).  This is useful for getting rid of
- # dependencies that you know are not actually needed at runtime.
+diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+index 4a14ff1879c9..0a680b2d5cf2 100644
+--- a/nixos/modules/system/boot/luksroot.nix
++++ b/nixos/modules/system/boot/luksroot.nix
+@@ -432,6 +432,8 @@ in
  
--{stdenv}:
-+{ stdenv, perl }:
+         cat > $out/bin/openssl-wrap <<EOF
+         #!$out/bin/sh
++        export OPENSSL_CONF=$out/etc/ssl/openssl.cnf
++        $out/bin/openssl "\$@"
+         EOF
+         chmod +x $out/bin/openssl-wrap
+       ''}
+@@ -442,11 +444,6 @@ in
+       ${optionalString luks.yubikeySupport ''
+         $out/bin/ykchalresp -V
+         $out/bin/ykinfo -V
+-        cat > $out/bin/openssl-wrap <<EOF
+-        #!$out/bin/sh
+-        export OPENSSL_CONF=$out/etc/ssl/openssl.cnf
+-        $out/bin/openssl "\$@"
+-        EOF
+         $out/bin/openssl-wrap version
+       ''}
+     '';
+diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+index 4399123f0c3c..81102a835413 100644
+--- a/nixos/modules/system/boot/stage-1.nix
++++ b/nixos/modules/system/boot/stage-1.nix
+@@ -104,7 +104,7 @@ let
+       stripDirs "lib bin" "-s"
  
- stdenv.mkDerivation {
-   name = "nuke-references";
-   builder = ./builder.sh;
--}
-\ No newline at end of file
-+  inherit perl;
-+}
+       # Run patchelf to make the programs refer to the copied libraries.
+-      for i in $out/bin/* $out/lib/*; do if ! test -L $i; then nuke-refs $i; fi; done
++      for i in $out/bin/* $out/lib/*; do if ! test -L $i; then nuke-refs -e $out $i; fi; done
+ 
+       for i in $out/bin/*; do
+           if ! test -L $i; then
