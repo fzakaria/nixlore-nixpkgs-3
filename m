@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyquery: 1.2.4 -> 1.2.9
-Date: Sun, 18 Oct 2015 22:17:18 +0000
-Message-ID: <10333.merged.1445206638@nixpkgs.nixlore.dev>
-In-Reply-To: <10333@nixpkgs.nixlore.dev>
-References: <10333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vue: 3.2.2 -> 3.3.0
+Date: Sun, 18 Oct 2015 23:13:03 +0000
+Message-ID: <10469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10333
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10469
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d43a1125c3858e97aae8f7f7d9f60c78f9e0b259.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10469
+base-commit: d43a1125c3858e97aae8f7f7d9f60c78f9e0b259
