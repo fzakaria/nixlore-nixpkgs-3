@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pirate-get: 0.2.7 -> 0.2.8
-Date: Sun, 18 Oct 2015 23:24:02 +0000
-Message-ID: <10334.c149064072@nixpkgs.nixlore.dev>
-In-Reply-To: <10334@nixpkgs.nixlore.dev>
-References: <10334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vue: 3.2.2 -> 3.3.0
+Date: Sun, 18 Oct 2015 23:29:55 +0000
+Message-ID: <10469.merged.1445210995@nixpkgs.nixlore.dev>
+In-Reply-To: <10469@nixpkgs.nixlore.dev>
+References: <10469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10334#issuecomment-149064072
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10469
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should build now.
+Merged into master as 6ebf6615efb8e2f15a809b5539eddc4aeb2a73fd.
