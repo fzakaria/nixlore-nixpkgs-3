@@ -1,15 +1,17 @@
-From: "behlendorf" <behlendorf@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: 0.6.5.2 -> 0.6.5.3
-Date: Sun, 18 Oct 2015 17:15:03 +0000
-Message-ID: <10407.c149031326@nixpkgs.nixlore.dev>
-In-Reply-To: <10407@nixpkgs.nixlore.dev>
-References: <10407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apacheHttpd: 2.4.16 -> 2.4.17
+Date: Sun, 18 Oct 2015 17:43:34 +0000
+Message-ID: <10463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10407#issuecomment-149031326
-X-GitHub-Login: behlendorf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10463
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, you'll probably want to track the -release branch which is maintained @nedbass.  It will get updated for critical bug fixes and support for the latest kernels.  As always we'll keep the master is good shape but it will get the larger more disruptive changes first so there's more potential something will be overlooked.
+Fixes compilation with libressl 2.3
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10463
+base-commit: 7256b0a0ceed006840a495ca6d64fef48f885d8f
