@@ -1,64 +1,59 @@
 From: "Mathnerd314" <mathnerd314.gph+hs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] tai-ahom: init at 2015-07-06
-Date: Mon, 19 Oct 2015 02:32:22 +0000
-Message-ID: <10470.patch.1219fcf89ca7@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] mro-unicode: init at 2013-05-25
+Date: Mon, 19 Oct 2015 02:32:23 +0000
+Message-ID: <10470.patch.a3d693f22bb9@nixpkgs.nixlore.dev>
 In-Reply-To: <10470@nixpkgs.nixlore.dev>
 References: <10470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10470/commits/1219fcf89ca7081f36070a103212f57c08124771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10470/commits/a3d693f22bb97da541edd1865365b0cf500745cd
 X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/tai-languages/default.nix | 25 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/data/fonts/tai-languages/default.nix
+ pkgs/data/fonts/mro-unicode/default.nix | 20 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/data/fonts/mro-unicode/default.nix
 
-diff --git a/pkgs/data/fonts/tai-languages/default.nix b/pkgs/data/fonts/tai-languages/default.nix
+diff --git a/pkgs/data/fonts/mro-unicode/default.nix b/pkgs/data/fonts/mro-unicode/default.nix
 new file mode 100644
-index 000000000000..0b9a63f2cb38
+index 000000000000..493a26e5556e
 --- /dev/null
-+++ b/pkgs/data/fonts/tai-languages/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/data/fonts/mro-unicode/default.nix
+@@ -0,0 +1,20 @@
 +{ lib, runCommand, fetchurl }:
 +
-+{
-+tai-ahom = runCommand "tai-ahom-2015-07-06" {
++runCommand "mro-unicode-2013-05-25" {
 +  src = fetchurl {
-+    url = "https://github.com/enabling-languages/tai-languages/blob/b57a3ea4589af69bb8e87c6c4bb7cd367b52f0b7/ahom/.fonts/ttf/.original/AhomUnicode_FromMartin.ttf?raw=true";
-+    sha256 = "0zpjsylm29qc3jdv5kv0689pcirai46j7xjp5dppi0fmzxaxqnsk";
++    url = "https://github.com/phjamr/MroUnicode/raw/master/MroUnicode-Regular.ttf";
++    sha256 = "1za74ych0sh97ks6qp9iqq9jankgnkrq65s350wsbianwi72di45";
 +  };
 +
 +  meta = with lib; {
-+    homepage = https://github.com/enabling-languages/tai-languages;
-+    description = "Unicode-compliant Tai Ahom font";
++    homepage = https://github.com/phjamr/MroUnicode;
++    description = "Unicode-compliant Mro font";
 +    maintainers = with maintainers; [ mathnerd314 ];
-+    license = licenses.ofl; # See font metadata
++    license = licenses.ofl;
 +    platforms = platforms.all;
 +  };
 +}
 +''
 +  mkdir -p $out/share/fonts/truetype
-+  cp $src $out/share/fonts/truetype/AhomUnicode.ttf
-+'';
-+
-+# TODO: package others (Khamti Shan, Tai Aiton, Tai Phake, and/or Assam Tai)
-+
-+}
++  cp $src $out/share/fonts/truetype/MroUnicode-Regular.ttf
++''
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8af7fdd5a205..328cf3adf003 100644
+index 328cf3adf003..f7d194682c04 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10677,6 +10677,8 @@ let
-   source-han-sans-simplified-chinese = sourceHanSansPackages.simplified-chinese;
-   source-han-sans-traditional-chinese = sourceHanSansPackages.traditional-chinese;
+@@ -10599,6 +10599,8 @@ let
  
-+  inherit (callPackages ../data/fonts/tai-languages { }) tai-ahom;
+   mplus-outline-fonts = callPackage ../data/fonts/mplus-outline-fonts { };
+ 
++  mro-unicode = callPackage ../data/fonts/mro-unicode { };
 +
-   tango-icon-theme = callPackage ../data/icons/tango-icon-theme { };
+   nafees = callPackage ../data/fonts/nafees { };
  
-   themes = name: callPackage (../data/misc/themes + ("/" + name + ".nix")) {};
+   inherit (callPackages ../data/fonts/noto-fonts {})
