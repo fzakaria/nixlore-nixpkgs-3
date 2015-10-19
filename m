@@ -1,15 +1,30 @@
-From: "dasjoe" <dasjoe@users.noreply.github.com>
+From: =?utf-8?q?Hajo_M=C3=B6ller?= <dasjoe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] asterisk: fix service installation and upgrade to 13.6.0
-Date: Mon, 19 Oct 2015 17:11:35 +0000
-Message-ID: <10480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] service.asterisk: fix dir creation
+Date: Mon, 19 Oct 2015 17:11:36 +0000
+Message-ID: <10480.patch.de9e05153d2c@nixpkgs.nixlore.dev>
+In-Reply-To: <10480@nixpkgs.nixlore.dev>
+References: <10480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10480/commits/de9e05153d2c64886246b140e68de8b70b5b7b10
 X-GitHub-Login: dasjoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/10480
-base-commit: a6626bef1aea76f05ac3cec1d4966f4a26de9ed1
+ nixos/modules/services/networking/asterisk.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/networking/asterisk.nix b/nixos/modules/services/networking/asterisk.nix
+index b079cb227303..13617a1b6c58 100644
+--- a/nixos/modules/services/networking/asterisk.nix
++++ b/nixos/modules/services/networking/asterisk.nix
+@@ -201,6 +201,7 @@ in
+         for d in '${varlibdir}' '${spooldir}' '${logdir}'; do
+           # TODO: Make exceptions for /var directories that likely should be updated
+           if [ ! -e "$d" ]; then
++            mkdir -p "$d"
+             cp --recursive ${pkgs.asterisk}/"$d" "$d"
+             chown --recursive ${asteriskUser} "$d"
+             find "$d" -type d | xargs chmod 0755
