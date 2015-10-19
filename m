@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "dasjoe" <dasjoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: include WideVine patch to get NetFlix
-Date: Mon, 19 Oct 2015 16:29:40 +0000
-Message-ID: <10444.c149271428@nixpkgs.nixlore.dev>
-In-Reply-To: <10444@nixpkgs.nixlore.dev>
-References: <10444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] asterisk: fix service installation and upgrade to 13.6.0
+Date: Mon, 19 Oct 2015 17:11:35 +0000
+Message-ID: <10480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10444#issuecomment-149271428
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10480
+X-GitHub-Login: dasjoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes widevine for me :+1:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10480
+base-commit: a6626bef1aea76f05ac3cec1d4966f4a26de9ed1
