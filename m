@@ -1,22 +1,30 @@
-From: "PJBee" <PJBee@users.noreply.github.com>
+From: "Perry Barnoy" <pjbarnoy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] xfce4-whiskermenu-plugin
-Date: Mon, 19 Oct 2015 18:02:50 +0000
-Message-ID: <10483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] - Added myself as a maintainer - Boilerplate whiskermenu expression
+Date: Mon, 19 Oct 2015 18:02:51 +0000
+Message-ID: <10483.patch.79321fbecdf9@nixpkgs.nixlore.dev>
+In-Reply-To: <10483@nixpkgs.nixlore.dev>
+References: <10483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10483/commits/79321fbecdf9c20c83f2275a8162455ceda2159e
 X-GitHub-Login: PJBee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whisker Menu plugin for Xfce by Graeme Gott.
-
-Release 1.5.1
-
-http://gottcode.org/xfce4-whiskermenu-plugin/
-https://github.com/gottcode/xfce4-whiskermenu-plugin
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/10483
-base-commit: 48d837f31004f33683df1af1b074ccf547658110
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 1b02bd371301..ce9e8f39d66b 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -216,6 +216,7 @@
+   phreedom = "Evgeny Egorochkin <phreedom@yandex.ru>";
+   pierron = "Nicolas B. Pierron <nixos@nbp.name>";
+   piotr = "Piotr Pietraszkiewicz <ppietrasa@gmail.com>";
++  pjbarnoy = "Perry Barnoy <pjbarnoy@gmail.com>";
+   pjones = "Peter Jones <pjones@devalot.com>";
+   pkmx = "Chih-Mao Chen <pkmx.tw@gmail.com>";
+   plcplc = "Philip Lykke Carlsen <plcplc@gmail.com>";
