@@ -1,17 +1,21 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [RFC] libssl abstraction, default to libressl instead of openssl
-Date: Mon, 19 Oct 2015 11:33:19 +0000
-Message-ID: <10468.c149189935@nixpkgs.nixlore.dev>
-In-Reply-To: <10468@nixpkgs.nixlore.dev>
-References: <10468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Improve hdf5 options
+Date: Mon, 19 Oct 2015 13:18:12 +0000
+Message-ID: <10477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10468#issuecomment-149189935
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10477
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generally openssl has had much more CVEs than openssl since libressl forking off and libressl aim to clean up a lot of the old cruft from which is totally worthless now.
+While adding options to the function, I also provided some default derivations in `pkgs/top-level/all-packages.nix` (`hdf5-cpp` and `hdf5-fortran`).
 
-See https://wiki.freebsd.org/LibreSSL for a list of vulnerabilities.
+I am not sure if this is the best way to proceed. Those options are mainly used to build libraries, and can easily be overridden by any derivation that needs the library. Only a subset of the possible derivations is described in `all-packages.nix`. On the other hand, having the  derivations available here is kind of way to let user know that those options exists for the library…
+
+What would be the “canonical” approach to write this derivation?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10477
+base-commit: 947fdd6b7e7f9281bad024331f242e26bdc68916
