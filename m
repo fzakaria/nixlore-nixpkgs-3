@@ -1,30 +1,15 @@
-From: =?utf-8?q?Hajo_M=C3=B6ller?= <dasjoe@gmail.com>
+From: "fazo96" <fazo96@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] service.asterisk: fix dir creation
-Date: Mon, 19 Oct 2015 21:08:37 +0000
-Message-ID: <10486.patch.2f3fe48a26c5@nixpkgs.nixlore.dev>
-In-Reply-To: <10486@nixpkgs.nixlore.dev>
-References: <10486@nixpkgs.nixlore.dev>
+Subject: Re: Connman systemd unit is incorrect
+Date: Mon, 19 Oct 2015 21:26:34 +0000
+Message-ID: <10314.c149352148@nixpkgs.nixlore.dev>
+In-Reply-To: <10314@nixpkgs.nixlore.dev>
+References: <10314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10486/commits/2f3fe48a26c5c86de3f2d5d081e57a13dd0e1b39
-X-GitHub-Login: dasjoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10314#issuecomment-149352148
+X-GitHub-Login: fazo96
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/asterisk.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/networking/asterisk.nix b/nixos/modules/services/networking/asterisk.nix
-index b079cb227303..13617a1b6c58 100644
---- a/nixos/modules/services/networking/asterisk.nix
-+++ b/nixos/modules/services/networking/asterisk.nix
-@@ -201,6 +201,7 @@ in
-         for d in '${varlibdir}' '${spooldir}' '${logdir}'; do
-           # TODO: Make exceptions for /var directories that likely should be updated
-           if [ ! -e "$d" ]; then
-+            mkdir -p "$d"
-             cp --recursive ${pkgs.asterisk}/"$d" "$d"
-             chown --recursive ${asteriskUser} "$d"
-             find "$d" -type d | xargs chmod 0755
+I had the "no carrier" error before but random restarting connman or something always fixed it. However I still have the issue sometimes and always have to restart wpa_supplicant and connman services to solve it. If I have time, I'll research the issue and try your fix to figure it out.
