@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "odi" <odi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [RFC] libssl abstraction, default to libressl instead of openssl
-Date: Mon, 19 Oct 2015 14:37:07 +0000
-Message-ID: <10468.c149234515@nixpkgs.nixlore.dev>
-In-Reply-To: <10468@nixpkgs.nixlore.dev>
-References: <10468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python-packages: pafy 0.3.74 -> 0.4.1
+Date: Mon, 19 Oct 2015 14:46:37 +0000
+Message-ID: <10479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10468#issuecomment-149234515
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10479
+X-GitHub-Login: odi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I personally would prefer using libressl 2.2.4 as default for now in NixOS as that is the latest stable release, 2.3 being the current snapshot releases.
+bump up version of pafy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10479
+base-commit: 48d837f31004f33683df1af1b074ccf547658110
