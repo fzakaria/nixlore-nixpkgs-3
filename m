@@ -1,69 +1,59 @@
 From: "Mathnerd314" <mathnerd314.gph+hs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] oldsindhi: init at 0.1
-Date: Mon, 19 Oct 2015 02:32:19 +0000
-Message-ID: <10470.patch.952f7fdb6774@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] sampradaya: init at 2015-05-26
+Date: Mon, 19 Oct 2015 02:32:20 +0000
+Message-ID: <10470.patch.dcd2c88847cc@nixpkgs.nixlore.dev>
 In-Reply-To: <10470@nixpkgs.nixlore.dev>
 References: <10470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10470/commits/952f7fdb677445652e9ecfeed73c9700089b9789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10470/commits/dcd2c88847cc5e9d136a47452f79a5a3d0ebf4e5
 X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/oldsindhi/default.nix | 30 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/data/fonts/oldsindhi/default.nix
+ pkgs/data/fonts/sampradaya/default.nix | 20 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/data/fonts/sampradaya/default.nix
 
-diff --git a/pkgs/data/fonts/oldsindhi/default.nix b/pkgs/data/fonts/oldsindhi/default.nix
+diff --git a/pkgs/data/fonts/sampradaya/default.nix b/pkgs/data/fonts/sampradaya/default.nix
 new file mode 100644
-index 000000000000..411af37932af
+index 000000000000..57639d8e6ab9
 --- /dev/null
-+++ b/pkgs/data/fonts/oldsindhi/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchurl, p7zip }:
++++ b/pkgs/data/fonts/sampradaya/default.nix
+@@ -0,0 +1,20 @@
++{ lib, runCommand, fetchurl }:
 +
-+stdenv.mkDerivation rec {
-+  name = "oldsindhi-${version}";
-+  version = "0.1";
-+
++runCommand "sampradaya-2015-05-26" {
 +  src = fetchurl {
-+    url = "https://github.com/MihailJP/oldsindhi/releases/download/0.1/OldSindhi-0.1.7z";
-+    sha256 = "1sbmxyxi81k88hkfw7gnnpgd5vy2vyj5y5428cd6nz4zlaclgq8z";
++    url = "https://bitbucket.org/OorNaattaan/sampradaya/raw/afa9f7c6ab17e14bd7dd74d0acaec2f75454dfda/Sampradaya.ttf";
++    sha256 = "0110k1yh5kz3f04wp72bfz59pxjc7p6jv7m5p0rqn1kqbf7g3pck";
 +  };
 +
-+  buildInputs = [ p7zip ];
-+
-+  unpackCmd = "7z x $curSrc";
-+
-+  installPhase = ''
-+    mkdir -p $out/share/fonts/truetype
-+    mkdir -p $out/share/doc/${name}
-+    cp -v *.ttf $out/share/fonts/truetype/
-+    cp -v README *.txt $out/share/doc/${name}
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/MihailJP/oldsindhi;
-+    description = "Free Sindhi Khudabadi font";
++  meta = with lib; {
++    homepage = https://bitbucket.org/OorNaattaan/sampradaya/;
++    description = "Unicode-compliant Grantha font";
 +    maintainers = with maintainers; [ mathnerd314 ];
-+    license = licenses.bsd2;
++    license = licenses.ofl; # See font metadata
 +    platforms = platforms.all;
 +  };
 +}
++''
++  mkdir -p $out/share/fonts/truetype
++  cp $src $out/share/fonts/truetype/Sampradaya.ttf
++''
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aa575fdd6e58..31c756339944 100644
+index 31c756339944..e66ae9e59b03 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10608,6 +10608,8 @@ let
+@@ -10632,6 +10632,8 @@ let
+     perl = perl516; # syntax error at troffprepro line 49, near "do subst("
+   };
  
-   oldstandard = callPackage ../data/fonts/oldstandard { };
- 
-+  oldsindhi = callPackage ../data/fonts/oldsindhi { };
++  sampradaya = callPackage ../data/fonts/sampradaya { };
 +
-   open-dyslexic = callPackage ../data/fonts/open-dyslexic { };
+   shared_mime_info = callPackage ../data/misc/shared-mime-info { };
  
-   opensans-ttf = callPackage ../data/fonts/opensans-ttf { };
+   shared_desktop_ontologies = callPackage ../data/misc/shared-desktop-ontologies { };
