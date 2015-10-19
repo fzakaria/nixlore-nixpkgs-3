@@ -1,30 +1,36 @@
 From: =?utf-8?q?Hajo_M=C3=B6ller?= <dasjoe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] service.asterisk: fix dir creation
-Date: Mon, 19 Oct 2015 17:11:36 +0000
-Message-ID: <10480.patch.de9e05153d2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] asterisk: 13.3.2 -> 13.6.0
+Date: Mon, 19 Oct 2015 17:11:37 +0000
+Message-ID: <10480.patch.0baef5b80648@nixpkgs.nixlore.dev>
 In-Reply-To: <10480@nixpkgs.nixlore.dev>
 References: <10480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10480/commits/de9e05153d2c64886246b140e68de8b70b5b7b10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10480/commits/0baef5b8064809737ee1fd19a428eff5965fa2f0
 X-GitHub-Login: dasjoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/asterisk.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/servers/asterisk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/asterisk.nix b/nixos/modules/services/networking/asterisk.nix
-index b079cb227303..13617a1b6c58 100644
---- a/nixos/modules/services/networking/asterisk.nix
-+++ b/nixos/modules/services/networking/asterisk.nix
-@@ -201,6 +201,7 @@ in
-         for d in '${varlibdir}' '${spooldir}' '${logdir}'; do
-           # TODO: Make exceptions for /var directories that likely should be updated
-           if [ ! -e "$d" ]; then
-+            mkdir -p "$d"
-             cp --recursive ${pkgs.asterisk}/"$d" "$d"
-             chown --recursive ${asteriskUser} "$d"
-             find "$d" -type d | xargs chmod 0755
+diff --git a/pkgs/servers/asterisk/default.nix b/pkgs/servers/asterisk/default.nix
+index c37292d385f5..d9bb0fd70eb3 100644
+--- a/pkgs/servers/asterisk/default.nix
++++ b/pkgs/servers/asterisk/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "asterisk-${version}";
+-  version = "13.3.2";
++  version = "13.6.0";
+ 
+   src = fetchurl {
+     url = "http://downloads.asterisk.org/pub/telephony/asterisk/asterisk-${version}.tar.gz";
+-    sha256 = "19dafvy6ch4v8949bjim64fff456k78156m30dy2yvhm94m5k1zz";
++    sha256 = "0nh0fnqx84as92kk9d73s0386cndd17l06y1c72jl2bdjhyba0ca";
+   };
+ 
+   # Note that these sounds are included with the release tarball. They are
