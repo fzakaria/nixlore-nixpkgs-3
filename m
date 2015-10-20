@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taskserver: Export pki generator script
-Date: Tue, 20 Oct 2015 09:05:58 +0000
-Message-ID: <10251.c149485898@nixpkgs.nixlore.dev>
-In-Reply-To: <10251@nixpkgs.nixlore.dev>
-References: <10251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chroot-env: simplify, clean directories structure
+Date: Tue, 20 Oct 2015 10:29:27 +0000
+Message-ID: <10320.c149515719@nixpkgs.nixlore.dev>
+In-Reply-To: <10320@nixpkgs.nixlore.dev>
+References: <10320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10251#issuecomment-149485898
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10320#issuecomment-149515719
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@geerds: @aszlig seems to be interested in taskwarrior/taskserver as well, as you can see in https://github.com/matthiasbeyer/nixpkgs/pull/3 but nothing happened in the last 14 days, sadly. Anyways, maybe we can reuse these commits, of course.
+No problem, but I think `targetPkgs` and `multiPkgs` were there for a very long time (in a previous release, even), so there shouldn't be a problem using them in stable.
