@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam-runtime: build using new Runtime build system
-Date: Tue, 20 Oct 2015 15:49:57 +0000
-Message-ID: <10498.c149611371@nixpkgs.nixlore.dev>
-In-Reply-To: <10498@nixpkgs.nixlore.dev>
-References: <10498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python pyflakes: 0.9.2 -> 1.0.0
+Date: Tue, 20 Oct 2015 16:07:22 +0000
+Message-ID: <10500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10498#issuecomment-149611371
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10500
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did several minor fixes and optimizations. Among others we now prefetch with MD5 checksums and just use them instead of calling `md5sum` later in `build-runtime.py`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10500
+base-commit: c0a963e3cc6bd9c049f6db198a6acf92ee795e4e
