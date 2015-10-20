@@ -1,17 +1,19 @@
-From: "bdimcheff" <bdimcheff@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-filters: make shell string longer
-Date: Tue, 20 Oct 2015 14:11:00 +0000
-Message-ID: <10493.c149579951@nixpkgs.nixlore.dev>
-In-Reply-To: <10493@nixpkgs.nixlore.dev>
-References: <10493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steam-runtime: build using new Runtime build system
+Date: Tue, 20 Oct 2015 14:20:47 +0000
+Message-ID: <10498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10493#issuecomment-149579951
-X-GitHub-Login: bdimcheff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10498
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I switched to the declaration you suggested, and it still worked for me locally.  The only reason I didn't do that to begin with is because it's been 10 years since I've written C in any capacity.
+This is a followup to https://github.com/NixOS/nixpkgs/pull/8299 which I've decided to move into a separate PR. This is a new Runtime derivation which instead of downloading a runtime from Steam servers builds it using (patched) native Runtime build system.
 
-@nckx I have now. ;) https://bugs.linuxfoundation.org/show_bug.cgi?id=1325
+The big upside of this is that we get the latest up-to-date runtime. One can also build Beta or Debug runtimes, which sounds very nice to have. The downside is downloading time -- you need to get all the Runtime packages from Steam repositories, and this takes time. Building Runtime for one architecture takes 2 minutes now, majority of this time spent in downloading.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10498
+base-commit: c0a963e3cc6bd9c049f6db198a6acf92ee795e4e
