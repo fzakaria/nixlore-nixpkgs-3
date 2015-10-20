@@ -1,17 +1,17 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unstable channel hasn't updated for 14+ days
-Date: Tue, 20 Oct 2015 07:07:32 +0000
-Message-ID: <10353.c149457495@nixpkgs.nixlore.dev>
-In-Reply-To: <10353@nixpkgs.nixlore.dev>
-References: <10353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-filters: make shell string longer
+Date: Tue, 20 Oct 2015 07:22:15 +0000
+Message-ID: <10493.c149460729@nixpkgs.nixlore.dev>
+In-Reply-To: <10493@nixpkgs.nixlore.dev>
+References: <10493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10353#issuecomment-149457495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10493#issuecomment-149460729
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried to restart those 40176 staging builds, but the Hydra web front-end can't do it.
+Why not make it exactly as long as it needs to be? `char modern_shell[] = SHELL;`
 
-Would you try restarting staging now? After some updates, there are <19k abortions.
+Note: I'm not certain which C/++ standards this requires, but it shouldn't succeed while doing something unexpected, like the fixed-length string can.
