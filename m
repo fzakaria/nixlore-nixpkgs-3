@@ -1,128 +1,100 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] nixos/kde5: refine Phonon backend options
-Date: Wed, 21 Oct 2015 14:31:03 +0000
-Message-ID: <10514.patch.1eaf29a9192f@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] plasma54: propagate packages to user profile
+Date: Wed, 21 Oct 2015 14:31:04 +0000
+Message-ID: <10514.patch.0263e083bea1@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/1eaf29a9192f73391404ba14f3f004ce857ec0ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/0263e083bea163f1287efc124dd15c35b7d577b7
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/x11/desktop-managers/kde5.nix    | 78 ++++++++++---------
- 1 file changed, 41 insertions(+), 37 deletions(-)
+ nixos/modules/services/x11/desktop-managers/kde5.nix  | 1 -
+ pkgs/desktops/plasma-5.4/plasma-desktop/default.nix   | 5 ++++-
+ pkgs/desktops/plasma-5.4/plasma-mediacenter.nix       | 5 ++++-
+ pkgs/desktops/plasma-5.4/plasma-workspace/default.nix | 5 ++++-
+ 4 files changed, 12 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/modules/services/x11/desktop-managers/kde5.nix b/nixos/modules/services/x11/desktop-managers/kde5.nix
-index 831c95cd850c..62931d9b1dac 100644
+index 62931d9b1dac..bde5aad07a05 100644
 --- a/nixos/modules/services/x11/desktop-managers/kde5.nix
 +++ b/nixos/modules/services/x11/desktop-managers/kde5.nix
-@@ -8,33 +8,6 @@ let
-   cfg = xcfg.desktopManager.kde5;
-   xorg = pkgs.xorg;
+@@ -73,7 +73,6 @@ in
+         pkgs.qt4 # qtconfig is the only way to set Qt 4 theme
  
--  phononBackends = {
--    gstreamer = [
--      pkgs.phonon_backend_gstreamer
--      pkgs.gst_all.gstreamer
--      pkgs.gst_all.gstPluginsBase
--      pkgs.gst_all.gstPluginsGood
--      pkgs.gst_all.gstPluginsUgly
--      pkgs.gst_all.gstPluginsBad
--      pkgs.gst_all.gstFfmpeg # for mp3 playback
--      pkgs.phonon_qt5_backend_gstreamer
--      pkgs.gst_all_1.gstreamer
--      pkgs.gst_all_1.gst-plugins-base
--      pkgs.gst_all_1.gst-plugins-good
--      pkgs.gst_all_1.gst-plugins-ugly
--      pkgs.gst_all_1.gst-plugins-bad
--      pkgs.gst_all_1.gst-libav # for mp3 playback
--    ];
--
--    vlc = [
--      pkgs.phonon_qt5_backend_vlc
--      pkgs.phonon_backend_vlc
--    ];
--  };
--
--  phononBackendPackages = flip concatMap cfg.phononBackends
--    (name: attrByPath [name] (throw "unknown phonon backend `${name}'") phononBackends);
--
-   kf5 = pkgs.kf5_stable;
-   plasma5 = pkgs.plasma5_stable;
-   kdeApps = pkgs.kdeApps_stable;
-@@ -51,14 +24,24 @@ in
-         description = "Enable the Plasma 5 (KDE 5) desktop environment.";
-       };
+         kf5.kinit
+-        kf5.kglobalaccel
  
--      phononBackends = mkOption {
--        type = types.listOf types.str;
--        default = ["gstreamer"];
--        example = ["gstreamer" "vlc"];
--        description = ''
--          Phonon backends to use in KDE. Only the VLC and GStreamer backends are
--          available. The GStreamer backend is preferred by upstream.
--        '';
-+      phonon = {
-+
-+        gstreamer = {
-+          enable = mkOption {
-+            type = types.bool;
-+            default = true;
-+            description = "Enable the GStreamer Phonon backend (recommended).";
-+          };
-+        };
-+
-+        vlc = {
-+          enable = mkOption {
-+            type = types.bool;
-+            default = false;
-+            description = "Enable the VLC Phonon backend.";
-+          };
-+        };
-+
-       };
+         plasma5.breeze
+         plasma5.kde-cli-tools
+diff --git a/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix b/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix
+index 77dfe3d91820..eb013292805a 100644
+--- a/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix
++++ b/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix
+@@ -9,7 +9,7 @@
+ , libcanberra_kde, libpulseaudio, makeKDEWrapper, utillinux
+ }:
  
-     };
-@@ -126,7 +109,28 @@ in
-       ++ lib.optional config.networking.networkmanager.enable plasma5.plasma-nm
-       ++ lib.optional config.hardware.pulseaudio.enable plasma5.plasma-pa
-       ++ lib.optional config.powerManagement.enable plasma5.powerdevil
--      ++ phononBackendPackages;
-+      ++ lib.optionals cfg.phonon.gstreamer.enable
-+        [
-+          pkgs.phonon_backend_gstreamer
-+          pkgs.gst_all.gstreamer
-+          pkgs.gst_all.gstPluginsBase
-+          pkgs.gst_all.gstPluginsGood
-+          pkgs.gst_all.gstPluginsUgly
-+          pkgs.gst_all.gstPluginsBad
-+          pkgs.gst_all.gstFfmpeg # for mp3 playback
-+          pkgs.phonon_qt5_backend_gstreamer
-+          pkgs.gst_all_1.gstreamer
-+          pkgs.gst_all_1.gst-plugins-base
-+          pkgs.gst_all_1.gst-plugins-good
-+          pkgs.gst_all_1.gst-plugins-ugly
-+          pkgs.gst_all_1.gst-plugins-bad
-+          pkgs.gst_all_1.gst-libav # for mp3 playback
-+        ]
-+      ++ lib.optionals cfg.phonon.vlc.enable
-+        [
-+          pkgs.phonon_qt5_backend_vlc
-+          pkgs.phonon_backend_vlc
-+        ];
+-plasmaPackage {
++plasmaPackage rec {
+   name = "plasma-desktop";
+   nativeBuildInputs = [
+     extra-cmake-modules
+@@ -28,6 +28,9 @@ plasmaPackage {
+     kglobalaccel ki18n kpeople krunner kwin plasma-framework
+     plasma-workspace qtdeclarative qtx11extras
+   ];
++  # All propagatedBuildInputs should be present in the profile because
++  # wrappers cannot be used here.
++  propagatedUserEnvPkgs = propagatedBuildInputs;
+   patches = [
+     (substituteAll {
+       src = ./0001-hwclock.patch;
+diff --git a/pkgs/desktops/plasma-5.4/plasma-mediacenter.nix b/pkgs/desktops/plasma-5.4/plasma-mediacenter.nix
+index 40912087b8c8..afd8a18bbbd6 100644
+--- a/pkgs/desktops/plasma-5.4/plasma-mediacenter.nix
++++ b/pkgs/desktops/plasma-5.4/plasma-mediacenter.nix
+@@ -4,7 +4,7 @@
+ , taglib
+ }:
  
-     environment.pathsToLink = [ "/share" ];
+-plasmaPackage {
++plasmaPackage rec {
+   name = "plasma-mediacenter";
+   nativeBuildInputs = [
+     extra-cmake-modules
+@@ -17,4 +17,7 @@ plasmaPackage {
+     baloo kactivities kdeclarative kfilemetadata ki18n kio
+     plasma-framework
+   ];
++  # All propagatedBuildInputs should be present in the profile because
++  # wrappers cannot be used here.
++  propagatedUserEnvPkgs = propagatedBuildInputs;
+ }
+diff --git a/pkgs/desktops/plasma-5.4/plasma-workspace/default.nix b/pkgs/desktops/plasma-5.4/plasma-workspace/default.nix
+index a2843a192907..37f55204ec1c 100644
+--- a/pkgs/desktops/plasma-5.4/plasma-workspace/default.nix
++++ b/pkgs/desktops/plasma-5.4/plasma-workspace/default.nix
+@@ -10,7 +10,7 @@
+ , xprop, xrdb, xset, xsetroot, solid, qtquickcontrols
+ }:
  
-@@ -136,7 +140,7 @@ in
-     };
+-plasmaPackage {
++plasmaPackage rec {
+   name = "plasma-workspace";
+   nativeBuildInputs = [
+     extra-cmake-modules
+@@ -28,6 +28,9 @@ plasmaPackage {
+     kidletime krunner ktexteditor kwin libkscreen libksysguard
+     plasma-framework qtquick1 qtquickcontrols qtx11extras solid
+   ];
++  # All propagatedBuildInputs should be present in the profile because
++  # impure wrappers are used below.
++  propagatedUserEnvPkgs = propagatedBuildInputs;
+   patches = [ ./0001-startkde-NixOS-patches.patch ];
  
-     environment.profileRelativeEnvVars =
--      mkIf (lib.elem "gstreamer" cfg.phononBackends)
-+      mkIf cfg.phonon.gstreamer.enable
-       {
-         GST_PLUGIN_SYSTEM_PATH = [ "/lib/gstreamer-0.10" ];
-         GST_PLUGIN_SYSTEM_PATH_1_0 = [ "/lib/gstreamer-1.0" ];
+   inherit bash coreutils gnused gnugrep socat;
