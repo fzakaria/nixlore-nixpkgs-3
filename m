@@ -1,15 +1,19 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "demin-dmitriy" <demin-dmitriy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services/misc/bepasty: init at 2015-10-21
-Date: Wed, 21 Oct 2015 22:03:18 +0000
-Message-ID: <10512.c150037837@nixpkgs.nixlore.dev>
-In-Reply-To: <10512@nixpkgs.nixlore.dev>
-References: <10512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libgksu: fix paths to sudo
+Date: Wed, 21 Oct 2015 22:32:58 +0000
+Message-ID: <10524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10512#issuecomment-150037837
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10524
+X-GitHub-Login: demin-dmitriy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good for me! Let's wait for another feedback.
+gksudo didn't work because libgksu used wrong sudo file that doesn't have setuid bit.
+
+cc: @romildo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10524
+base-commit: 95eb3a2256030878e7d40ebe45f4498f813deafe
