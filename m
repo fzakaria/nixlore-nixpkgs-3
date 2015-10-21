@@ -1,70 +1,273 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] ktexteditor: update patches
-Date: Wed, 21 Oct 2015 14:30:50 +0000
-Message-ID: <10514.patch.fe0ea38e8558@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] separate makeQtWrapper from qtbase setup-hook
+Date: Wed, 21 Oct 2015 14:30:51 +0000
+Message-ID: <10514.patch.1a466efdb790@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/fe0ea38e85588fb3c7cfedb0d80ca3e8e2085d73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/1a466efdb790d09ee67376310ff9e4539f4667b0
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ktexteditor/0001-no-qcoreapplication.patch   | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/applications/audio/cantata/default.nix   |  6 ++-
+ pkgs/applications/audio/dfasma/default.nix    |  4 +-
+ .../audio/sonic-visualiser/default.nix        |  4 +-
+ .../display-managers/sddm/default.nix         |  4 +-
+ .../misc/cool-retro-term/default.nix          |  5 +-
+ .../libraries/qt-5/5.5/default.nix            |  4 +-
+ .../libraries/qt-5/5.5/make-qt-wrapper.sh     | 52 +++++++++++++++++++
+ .../libraries/qt-5/5.5/qtbase/setup-hook.sh   | 32 ------------
+ 8 files changed, 70 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/development/libraries/qt-5/5.5/make-qt-wrapper.sh
 
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/ktexteditor/0001-no-qcoreapplication.patch b/pkgs/development/libraries/kde-frameworks-5.15/ktexteditor/0001-no-qcoreapplication.patch
-index c2e77a537c5a..def55bff9b23 100644
---- a/pkgs/development/libraries/kde-frameworks-5.15/ktexteditor/0001-no-qcoreapplication.patch
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/ktexteditor/0001-no-qcoreapplication.patch
+diff --git a/pkgs/applications/audio/cantata/default.nix b/pkgs/applications/audio/cantata/default.nix
+index fa0fe73ebae3..2d399ba44da3 100644
+--- a/pkgs/applications/audio/cantata/default.nix
++++ b/pkgs/applications/audio/cantata/default.nix
 @@ -1,6 +1,6 @@
--From 71e28c7c6fdd1142f04c662f45cc8f779e457cda Mon Sep 17 00:00:00 2001
-+From dc50fffdc72b76498384ce2f9065c3757b786d71 Mon Sep 17 00:00:00 2001
- From: Thomas Tuegel <ttuegel@gmail.com>
--Date: Sun, 15 Feb 2015 19:09:17 -0600
-+Date: Wed, 14 Oct 2015 09:08:59 -0500
- Subject: [PATCH] no qcoreapplication
+ { stdenv, fetchurl, cmake
+ , withQt4 ? false, qt4
+-, withQt5 ? true, qtbase, qtsvg, qttools
++, withQt5 ? true, qtbase, qtsvg, qttools, makeQtWrapper
  
- ---
-@@ -8,16 +8,16 @@ Subject: [PATCH] no qcoreapplication
-  1 file changed, 4 insertions(+), 7 deletions(-)
+ # I'm unable to make KDE work here, crashes at runtime so I simply
+ # make Qt4 the default until someone who wants KDE can figure it out.
+@@ -68,6 +68,8 @@ stdenv.mkDerivation rec {
+     ++ stdenv.lib.optional withMusicbrainz libmusicbrainz5
+     ++ stdenv.lib.optional (withTaglib && !withKDE4 && withDevices) udisks2;
  
- diff --git a/src/syntax/data/katehighlightingindexer.cpp b/src/syntax/data/katehighlightingindexer.cpp
--index 3f02e8c..d1a865b 100644
-+index 3c63140..e3d5efe 100644
- --- a/src/syntax/data/katehighlightingindexer.cpp
- +++ b/src/syntax/data/katehighlightingindexer.cpp
--@@ -49,19 +49,16 @@ QStringList readListing(const QString &fileName)
-+@@ -51,19 +51,16 @@ QStringList readListing(const QString &fileName)
-  
-  int main(int argc, char *argv[])
-  {
- -    // get app instance
- -    QCoreApplication app(argc, argv);
---    
-+-
-      // ensure enough arguments are passed
- -    if (app.arguments().size() < 3)
- +    if (argc < 3)
-@@ -34,9 +34,9 @@ index 3f02e8c..d1a865b 100644
-      if (hlFilenamesListing.isEmpty()) {
-          return 1;
-      }
--@@ -127,7 +124,7 @@ int main(int argc, char *argv[])
-+@@ -147,7 +144,7 @@ int main(int argc, char *argv[])
-          return anyError;
--     
-+ 
-      // create outfile, after all has worked!
- -    QFile outFile(app.arguments().at(1));
- +    QFile outFile(QString::fromLocal8Bit(argv[1]));
-@@ -44,5 +44,5 @@ index 3f02e8c..d1a865b 100644
-          return 7;
-  
- -- 
--2.1.4
-+2.5.2
++  nativeBuildInputs = stdenv.lib.optional withQt5 makeQtWrapper;
++
+   unpackPhase = "tar -xvf $src";
+   sourceRoot = "${name}";
  
+@@ -91,7 +93,7 @@ stdenv.mkDerivation rec {
+     "-DENABLE_UDISKS2=ON"
+   ];
+ 
+-  postInstall = ''
++  postInstall = stdenv.lib.optionalString withQt5 ''
+     wrapQtProgram "$out/bin/cantata"
+   '';
+ 
+diff --git a/pkgs/applications/audio/dfasma/default.nix b/pkgs/applications/audio/dfasma/default.nix
+index d439f344f5ba..9be3fff6ecbd 100644
+--- a/pkgs/applications/audio/dfasma/default.nix
++++ b/pkgs/applications/audio/dfasma/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, fftw, libsndfile, qtbase, qtmultimedia }:
++{ stdenv, fetchFromGitHub, fftw, libsndfile, qtbase, qtmultimedia, makeQtWrapper }:
+ 
+ let
+ 
+@@ -41,6 +41,8 @@ in stdenv.mkDerivation {
+ 
+   buildInputs = [ fftw libsndfile qtbase qtmultimedia ];
+ 
++  nativeBuildInputs = [ makeQtWrapper ];
++
+   postPatch = ''
+     substituteInPlace dfasma.pro --replace '$$DFASMAVERSIONGITPRO' '${version}'
+     cp -Rv "${reaperFork.src}"/* external/REAPER
+diff --git a/pkgs/applications/audio/sonic-visualiser/default.nix b/pkgs/applications/audio/sonic-visualiser/default.nix
+index bef2006d60b2..ae7a39240a54 100644
+--- a/pkgs/applications/audio/sonic-visualiser/default.nix
++++ b/pkgs/applications/audio/sonic-visualiser/default.nix
+@@ -2,7 +2,7 @@
+ 
+ { stdenv, fetchurl, alsaLib, bzip2, fftw, libjack2, libX11, liblo
+ , libmad, libogg, librdf, librdf_raptor, librdf_rasqal, libsamplerate
+-, libsndfile, pkgconfig, libpulseaudio, qtbase, redland
++, libsndfile, pkgconfig, libpulseaudio, makeQtWrapper, qtbase, redland
+ , rubberband, serd, sord, vampSDK, fftwFloat
+ }:
+ 
+@@ -32,6 +32,8 @@ stdenv.mkDerivation rec {
+       libX11
+     ];
+ 
++  nativeBuildInputs = [ makeQtWrapper ];
++
+   buildPhase = ''
+     for i in sonic-visualiser svapp svcore svgui;
+       do cd $i && qmake -makefile PREFIX=$out && cd ..;
+diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
+index aad4bccb4181..97bda43166aa 100644
+--- a/pkgs/applications/display-managers/sddm/default.nix
++++ b/pkgs/applications/display-managers/sddm/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchpatch, makeWrapper, fetchFromGitHub, cmake, pkgconfig, libxcb, libpthreadstubs
++{ stdenv, fetchpatch, makeQtWrapper, fetchFromGitHub, cmake, pkgconfig, libxcb, libpthreadstubs
+ , libXdmcp, libXau, qtbase, qtdeclarative, qttools, pam, systemd }:
+ 
+ let
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./sddm-ignore-config-mtime.patch ];
+ 
+-  nativeBuildInputs = [ cmake pkgconfig qttools ];
++  nativeBuildInputs = [ cmake makeQtWrapper pkgconfig qttools ];
+ 
+   buildInputs = [ libxcb libpthreadstubs libXdmcp libXau qtbase qtdeclarative pam systemd ];
+ 
+diff --git a/pkgs/applications/misc/cool-retro-term/default.nix b/pkgs/applications/misc/cool-retro-term/default.nix
+index 9f97e1eccee6..890bc2c016b0 100644
+--- a/pkgs/applications/misc/cool-retro-term/default.nix
++++ b/pkgs/applications/misc/cool-retro-term/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchgit, makeWrapper, qtbase, qtquick1, qmltermwidget }:
++{ stdenv, fetchgit, makeQtWrapper, qtbase, qtquick1, qmltermwidget }:
+ 
+ stdenv.mkDerivation rec {
+   version = "1.0.0";
+@@ -15,7 +15,8 @@ stdenv.mkDerivation rec {
+     sed -i -e '/qmltermwidget/d' cool-retro-term.pro
+   '';
+ 
+-  buildInputs = [ makeWrapper qtbase qtquick1 qmltermwidget ];
++  buildInputs = [ qtbase qtquick1 qmltermwidget ];
++  nativeBuildInputs = [ makeQtWrapper ];
+ 
+   configurePhase = "qmake PREFIX=$out";
+ 
+diff --git a/pkgs/development/libraries/qt-5/5.5/default.nix b/pkgs/development/libraries/qt-5/5.5/default.nix
+index 87895eaa0aa2..d5f542a06fa3 100644
+--- a/pkgs/development/libraries/qt-5/5.5/default.nix
++++ b/pkgs/development/libraries/qt-5/5.5/default.nix
+@@ -18,7 +18,7 @@
+ , decryptSslTraffic ? false
+ }:
+ 
+-let inherit (pkgs) stdenv; in
++let inherit (pkgs) makeSetupHook makeWrapper stdenv; in
+ 
+ with stdenv.lib;
+ 
+@@ -101,6 +101,8 @@ let
+       qtx11extras = callPackage ./qtx11extras.nix {};
+       qtxmlpatterns = callPackage ./qtxmlpatterns.nix {};
+ 
++      makeQtWrapper = makeSetupHook { deps = [ makeWrapper ]; } ./make-qt-wrapper.sh;
++
+     };
+ 
+ in makeScope pkgs.newScope addPackages
+diff --git a/pkgs/development/libraries/qt-5/5.5/make-qt-wrapper.sh b/pkgs/development/libraries/qt-5/5.5/make-qt-wrapper.sh
+new file mode 100644
+index 000000000000..f4f13833b8d0
+--- /dev/null
++++ b/pkgs/development/libraries/qt-5/5.5/make-qt-wrapper.sh
+@@ -0,0 +1,52 @@
++addQtDependency() {
++    addToSearchPath QT_PLUGIN_PATH "$1/lib/qt5/plugins"
++    addToSearchPath QML_IMPORT_PATH "$1/lib/qt5/imports"
++    addToSearchPath QML2_IMPORT_PATH "$1/lib/qt5/qml"
++    addToSearchPath XDG_DATA_DIRS "$1/share"
++}
++
++wrapQtProgram() {
++    local prog="$1"
++    shift
++    if [[ -n "$QT_WRAPPER_IMPURE" ]]; then
++        wrapProgram "$prog" \
++            --prefix QT_PLUGIN_PATH : "$QT_PLUGIN_PATH" \
++            --prefix QML_IMPORT_PATH : "$QML_IMPORT_PATH" \
++            --prefix QML2_IMPORT_PATH : "$QML2_IMPORT_PATH" \
++            "$@"
++    else
++        wrapProgram "$prog" \
++            --set QT_PLUGIN_PATH "$QT_PLUGIN_PATH" \
++            --set QML_IMPORT_PATH "$QML_IMPORT_PATH" \
++            --set QML2_IMPORT_PATH "$QML2_IMPORT_PATH" \
++            "$@"
++    fi
++}
++
++makeQtWrapper() {
++    local old="$1"
++    local new="$2"
++    shift
++    shift
++    if [[ -n "$QT_WRAPPER_IMPURE" ]]; then
++        makeWrapper "$old" "$new" \
++            --prefix QT_PLUGIN_PATH : "$QT_PLUGIN_PATH" \
++            --prefix QML_IMPORT_PATH : "$QML_IMPORT_PATH" \
++            --prefix QML2_IMPORT_PATH : "$QML2_IMPORT_PATH" \
++            "$@"
++    else
++        makeWrapper "$old" "$new" \
++            --set QT_PLUGIN_PATH "$QT_PLUGIN_PATH" \
++            --set QML_IMPORT_PATH "$QML_IMPORT_PATH" \
++            --set QML2_IMPORT_PATH "$QML2_IMPORT_PATH" \
++            "$@"
++    fi
++}
++
++# cannot use addToSearchPath because these directories may not exist yet
++export QT_PLUGIN_PATH="$QT_PLUGIN_PATH${QT_PLUGIN_PATH:+:}$out/lib/qt5/plugins"
++export QML_IMPORT_PATH="$QML_IMPORT_PATH${QML_IMPORT_PATH:+:}$out/lib/qt5/imports"
++export QML2_IMPORT_PATH="$QML2_IMPORT_PATH${QML2_IMPORT_PATH:+:}$out/lib/qt5/qml"
++export XDG_DATA_DIRS="$XDG_DATA_DIRS${XDG_DATA_DIRS:+:}$out/share"
++
++envHooks+=(addQtDependency)
+diff --git a/pkgs/development/libraries/qt-5/5.5/qtbase/setup-hook.sh b/pkgs/development/libraries/qt-5/5.5/qtbase/setup-hook.sh
+index cae1aeaac2cc..ab34cbd36751 100644
+--- a/pkgs/development/libraries/qt-5/5.5/qtbase/setup-hook.sh
++++ b/pkgs/development/libraries/qt-5/5.5/qtbase/setup-hook.sh
+@@ -18,11 +18,6 @@ addQtModule() {
+             fi
+         done
+     fi
+-
+-    addToSearchPath QT_PLUGIN_PATH "$1/lib/qt5/plugins"
+-    addToSearchPath QML_IMPORT_PATH "$1/lib/qt5/imports"
+-    addToSearchPath QML2_IMPORT_PATH "$1/lib/qt5/qml"
+-    addToSearchPath XDG_DATA_DIRS "$1/share"
+ }
+ 
+ rmQtModules() {
+@@ -49,28 +44,6 @@ setQMakePath() {
+     export PATH="$qtOut/bin${PATH:+:}$PATH"
+ }
+ 
+-wrapQtProgram() {
+-    local prog="$1"
+-    shift
+-    wrapProgram "$prog" \
+-        --set QT_PLUGIN_PATH "$QT_PLUGIN_PATH" \
+-        --set QML_IMPORT_PATH "$QML_IMPORT_PATH" \
+-        --set QML2_IMPORT_PATH "$QML2_IMPORT_PATH" \
+-        "$@"
+-}
+-
+-makeQtWrapper() {
+-    local old="$1"
+-    local new="$2"
+-    shift
+-    shift
+-    makeWrapper "$old" "$new" \
+-        --set QT_PLUGIN_PATH "$QT_PLUGIN_PATH" \
+-        --set QML_IMPORT_PATH "$QML_IMPORT_PATH" \
+-        --set QML2_IMPORT_PATH "$QML2_IMPORT_PATH" \
+-        "$@"
+-}
+-
+ qtOut=""
+ if [[ -z "$NIX_QT_SUBMODULE" ]]; then
+     qtOut="$PWD/qmake-$name"
+@@ -91,11 +64,6 @@ Documentation = share/doc/qt5
+ EOF
+ 
+ export QMAKE="$qtOut/bin/qmake"
+-# cannot use addToSearchPath because these directories may not exist yet
+-export QT_PLUGIN_PATH="$QT_PLUGIN_PATH${QT_PLUGIN_PATH:+:}$out/lib/qt5/plugins"
+-export QML_IMPORT_PATH="$QML_IMPORT_PATH${QML_IMPORT_PATH:+:}$out/lib/qt5/imports"
+-export QML2_IMPORT_PATH="$QML2_IMPORT_PATH${QML2_IMPORT_PATH:+:}$out/lib/qt5/qml"
+-export XDG_DATA_DIRS="$XDG_DATA_DIRS${XDG_DATA_DIRS:+:}$out/share"
+ 
+ envHooks+=(addQtModule)
+ preConfigurePhases+=(setQMakePath)
