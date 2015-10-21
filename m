@@ -1,17 +1,24 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: add enable_hangout_services_extension=true
-Date: Wed, 21 Oct 2015 18:02:40 +0000
-Message-ID: <10277.c149978998@nixpkgs.nixlore.dev>
-In-Reply-To: <10277@nixpkgs.nixlore.dev>
-References: <10277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] filesystems: use list of strings for fs options
+Date: Wed, 21 Oct 2015 18:31:44 +0000
+Message-ID: <10518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10277#issuecomment-149978998
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10518
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed it would be nice if we could toggle at runtime but since that's not a possibility, I think it's better on than off as screenshare works when on and there are no downside that I could see after 2 weeks of use.
+Allow usage of list of strings instead of a comma-separated string for filesystem options. Deprecate the comma-separated string style with a warning message; convert this to a hard error after 16.09.
+15.09 was just released, so this provides a deprecation period during the 16.03 release.
 
-Also it's on in Chrome branded builds so this must be a relatively well tested code path.
+I've tested that this will provide a deprecation warning for current setups, that switching to a list of strings makes the warning go away, and that the warning becomes a hard error if the version if 16.09.
+
+A few notes for review:
+- I have little Perl experience so I'd appreciate extra review on my changes to nixos-generate-config.pl.
+- config.system apparently wasn't available in filesystem.nix so instead of using config.system.nixosRelease I read the .version file directly - let me know if there's a better way to do this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10518
+base-commit: 61d7fde27c03b31abca9960fac8a2fd17cc398c3
