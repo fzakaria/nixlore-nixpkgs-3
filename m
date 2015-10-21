@@ -1,41 +1,66 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] kwin: depend on qtmultimedia
-Date: Wed, 21 Oct 2015 14:31:11 +0000
-Message-ID: <10514.patch.d3d89b1a7107@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] extra-cmake-modules: propagate MIME type providers
+Date: Wed, 21 Oct 2015 14:31:12 +0000
+Message-ID: <10514.patch.56fa8ba8ee2a@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/d3d89b1a7107b768841ac1a83596e6fc04f743ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/56fa8ba8ee2a6d5cfd80a181065ae57e51a15b31
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5.4/kwin/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../extra-cmake-modules/default.nix           |  2 ++
+ .../extra-cmake-modules/setup-hook.sh         | 27 +++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/extra-cmake-modules/setup-hook.sh
 
-diff --git a/pkgs/desktops/plasma-5.4/kwin/default.nix b/pkgs/desktops/plasma-5.4/kwin/default.nix
-index 89da25f691d8..2ba35807ff86 100644
---- a/pkgs/desktops/plasma-5.4/kwin/default.nix
-+++ b/pkgs/desktops/plasma-5.4/kwin/default.nix
-@@ -4,7 +4,8 @@
- , ki18n, kiconthemes, kinit, kio, knewstuff, knotifications
- , kpackage, kservice, kwayland, kwidgetsaddons, kwindowsystem
- , kxmlgui, libinput, libICE, libSM, plasma-framework, qtdeclarative
--, qtscript, qtx11extras, udev, wayland, xcb-util-cursor, makeQtWrapper
-+, qtmultimedia, qtscript, qtx11extras, udev, wayland, xcb-util-cursor
-+, makeQtWrapper
- }:
+diff --git a/pkgs/development/libraries/kde-frameworks-5.15/extra-cmake-modules/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/extra-cmake-modules/default.nix
+index 3c5b4155fa46..4e1b1aff3bd1 100644
+--- a/pkgs/development/libraries/kde-frameworks-5.15/extra-cmake-modules/default.nix
++++ b/pkgs/development/libraries/kde-frameworks-5.15/extra-cmake-modules/default.nix
+@@ -4,6 +4,8 @@ kdeFramework {
+   name = "extra-cmake-modules";
+   patches = [ ./0001-extra-cmake-modules-paths.patch ];
  
- plasmaPackage {
-@@ -22,7 +23,7 @@ plasmaPackage {
-   ];
-   propagatedBuildInputs = [
-     kactivities kdeclarative kglobalaccel ki18n kio kwindowsystem
--    plasma-framework qtdeclarative qtx11extras
-+    plasma-framework qtdeclarative qtmultimedia qtx11extras
-   ];
-   patches = [ ./0001-qdiriterator-follow-symlinks.patch ];
-   postInstall = ''
++  setupHook = ./setup-hook.sh;
++
+   # It is OK to propagate these inputs as long as
+   # extra-cmake-modules is never a propagated input
+   # of some other derivation.
+diff --git a/pkgs/development/libraries/kde-frameworks-5.15/extra-cmake-modules/setup-hook.sh b/pkgs/development/libraries/kde-frameworks-5.15/extra-cmake-modules/setup-hook.sh
+new file mode 100644
+index 000000000000..a6fa6189240b
+--- /dev/null
++++ b/pkgs/development/libraries/kde-frameworks-5.15/extra-cmake-modules/setup-hook.sh
+@@ -0,0 +1,27 @@
++addMimePkg() {
++    local propagated
++
++    if [[ -d "$1/share/mime" ]]; then
++        propagated=
++        for pkg in $propagatedBuildInputs; do
++            if [[ "z$pkg" == "z$1" ]]; then
++                propagated=1
++            fi
++        done
++        if [[ -z $propagated ]]; then
++            propagatedBuildInputs="$propagatedBuildInputs $1"
++        fi
++
++        propagated=
++        for pkg in $propagatedUserEnvPkgs; do
++            if [[ "z$pkg" == "z$1" ]]; then
++                propagated=1
++            fi
++        done
++        if [[ -z $propagated ]]; then
++            propagatedUserEnvPkgs="$propagatedUserEnvPkgs $1"
++        fi
++    fi
++}
++
++envHooks+=(addMimePkg)
