@@ -1,12 +1,12 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] qt55: set Qt Quick import paths from NIX_PROFILES
-Date: Wed, 21 Oct 2015 14:30:57 +0000
-Message-ID: <10514.patch.631cc08578f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] qt55: set QML import paths from NIX_PROFILES
+Date: Wed, 21 Oct 2015 14:30:58 +0000
+Message-ID: <10514.patch.f3e60fee3ac6@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/631cc08578f164000896c6ebe3f9bd9772cfa237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/f3e60fee3ac68b6c8e77e328c30a98ad43399ae8
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,60 +14,61 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../libraries/qt-5/5.5/default.nix            |  2 +-
- .../libraries/qt-5/5.5/qtquick1.nix           |  6 ---
+ .../libraries/qt-5/5.5/qtdeclarative.nix      |  7 ----
  .../0001-nix-profiles-import-paths.patch      | 37 +++++++++++++++++++
- .../libraries/qt-5/5.5/qtquick1/default.nix   |  7 ++++
- 4 files changed, 45 insertions(+), 7 deletions(-)
- delete mode 100644 pkgs/development/libraries/qt-5/5.5/qtquick1.nix
- create mode 100644 pkgs/development/libraries/qt-5/5.5/qtquick1/0001-nix-profiles-import-paths.patch
- create mode 100644 pkgs/development/libraries/qt-5/5.5/qtquick1/default.nix
+ .../qt-5/5.5/qtdeclarative/default.nix        |  8 ++++
+ 4 files changed, 46 insertions(+), 8 deletions(-)
+ delete mode 100644 pkgs/development/libraries/qt-5/5.5/qtdeclarative.nix
+ create mode 100644 pkgs/development/libraries/qt-5/5.5/qtdeclarative/0001-nix-profiles-import-paths.patch
+ create mode 100644 pkgs/development/libraries/qt-5/5.5/qtdeclarative/default.nix
 
 diff --git a/pkgs/development/libraries/qt-5/5.5/default.nix b/pkgs/development/libraries/qt-5/5.5/default.nix
-index d5f542a06fa3..1391667e3eb7 100644
+index 1391667e3eb7..10d7f6eb914e 100644
 --- a/pkgs/development/libraries/qt-5/5.5/default.nix
 +++ b/pkgs/development/libraries/qt-5/5.5/default.nix
-@@ -83,7 +83,7 @@ let
-       qtmultimedia = callPackage ./qtmultimedia.nix {
-         inherit (pkgs.gst_all_1) gstreamer gst-plugins-base;
-       };
--      qtquick1 = callPackage ./qtquick1.nix {};
-+      qtquick1 = callPackage ./qtquick1 {};
-       qtquickcontrols = callPackage ./qtquickcontrols.nix {};
-       qtscript = callPackage ./qtscript {};
-       qtsensors = callPackage ./qtsensors.nix {};
-diff --git a/pkgs/development/libraries/qt-5/5.5/qtquick1.nix b/pkgs/development/libraries/qt-5/5.5/qtquick1.nix
+@@ -73,7 +73,7 @@ let
+       /* qtandroidextras = not packaged */
+       /* qtcanvas3d = not packaged */
+       qtconnectivity = callPackage ./qtconnectivity.nix {};
+-      qtdeclarative = callPackage ./qtdeclarative.nix {};
++      qtdeclarative = callPackage ./qtdeclarative {};
+       qtdoc = callPackage ./qtdoc.nix {};
+       qtenginio = callPackage ./qtenginio.nix {};
+       qtgraphicaleffects = callPackage ./qtgraphicaleffects.nix {};
+diff --git a/pkgs/development/libraries/qt-5/5.5/qtdeclarative.nix b/pkgs/development/libraries/qt-5/5.5/qtdeclarative.nix
 deleted file mode 100644
-index 23282e029065..000000000000
---- a/pkgs/development/libraries/qt-5/5.5/qtquick1.nix
+index a71f11b7d40d..000000000000
+--- a/pkgs/development/libraries/qt-5/5.5/qtdeclarative.nix
 +++ /dev/null
-@@ -1,6 +0,0 @@
--{ qtSubmodule, qtscript, qtsvg, qtwebkit, qtxmlpatterns }:
+@@ -1,7 +0,0 @@
+-{ qtSubmodule, python, qtbase, qtsvg, qtxmlpatterns }:
 -
 -qtSubmodule {
--  name = "qtquick1";
--  qtInputs = [ qtscript qtsvg qtwebkit qtxmlpatterns ];
+-  name = "qtdeclarative";
+-  qtInputs = [ qtbase qtsvg qtxmlpatterns ];
+-  nativeBuildInputs = [ python ];
 -}
-diff --git a/pkgs/development/libraries/qt-5/5.5/qtquick1/0001-nix-profiles-import-paths.patch b/pkgs/development/libraries/qt-5/5.5/qtquick1/0001-nix-profiles-import-paths.patch
+diff --git a/pkgs/development/libraries/qt-5/5.5/qtdeclarative/0001-nix-profiles-import-paths.patch b/pkgs/development/libraries/qt-5/5.5/qtdeclarative/0001-nix-profiles-import-paths.patch
 new file mode 100644
-index 000000000000..63b141f6ce5a
+index 000000000000..8e86f97a9477
 --- /dev/null
-+++ b/pkgs/development/libraries/qt-5/5.5/qtquick1/0001-nix-profiles-import-paths.patch
++++ b/pkgs/development/libraries/qt-5/5.5/qtdeclarative/0001-nix-profiles-import-paths.patch
 @@ -0,0 +1,37 @@
-+From bbc706b3fcb90ca3b2b51d5e3434145572152711 Mon Sep 17 00:00:00 2001
++From 3f6fa74067aacd0e595e45b4ef7ce754514cb205 Mon Sep 17 00:00:00 2001
 +From: Thomas Tuegel <ttuegel@gmail.com>
-+Date: Sat, 17 Oct 2015 09:29:51 -0500
++Date: Sat, 17 Oct 2015 09:28:18 -0500
 +Subject: [PATCH] nix profiles import paths
 +
 +---
-+ src/declarative/qml/qdeclarativeimport.cpp | 14 ++++++++++++++
++ src/qml/qml/qqmlimport.cpp | 14 ++++++++++++++
 + 1 file changed, 14 insertions(+)
 +
-+diff --git a/src/declarative/qml/qdeclarativeimport.cpp b/src/declarative/qml/qdeclarativeimport.cpp
-+index 9404834..d185ed5 100644
-+--- a/src/declarative/qml/qdeclarativeimport.cpp
-++++ b/src/declarative/qml/qdeclarativeimport.cpp
-+@@ -725,6 +725,20 @@ QDeclarativeImportDatabase::QDeclarativeImportDatabase(QDeclarativeEngine *e)
-+ 
++diff --git a/src/qml/qml/qqmlimport.cpp b/src/qml/qml/qqmlimport.cpp
++index 5a54609..f33c2f9 100644
++--- a/src/qml/qml/qqmlimport.cpp
+++++ b/src/qml/qml/qqmlimport.cpp
++@@ -1549,6 +1549,20 @@ QQmlImportDatabase::QQmlImportDatabase(QQmlEngine *e)
++     QString installImportsPath =  QLibraryInfo::location(QLibraryInfo::Qml2ImportsPath);
 +     addImportPath(installImportsPath);
 + 
 ++    // Add import paths derived from NIX_PROFILES.
@@ -76,7 +77,7 @@ index 000000000000..63b141f6ce5a
 ++        QLatin1Char pathSep(' ');
 ++        QStringList paths = QFile::decodeName(nixProfilesEnv).split(pathSep, QString::SkipEmptyParts);
 ++        for (QStringList::iterator it = paths.begin(); it != paths.end(); ++it) {
-++            it->append("/lib/qt5/imports");
+++            it->append("/lib/qt5/qml");
 ++            QString canonicalPath = QDir(*it).canonicalPath();
 ++            if (!canonicalPath.isEmpty()) {
 ++                addImportPath(canonicalPath);
@@ -85,21 +86,22 @@ index 000000000000..63b141f6ce5a
 ++    }
 ++
 +     // env import paths
-+     QByteArray envImportPath = qgetenv("QML_IMPORT_PATH");
++     QByteArray envImportPath = qgetenv("QML2_IMPORT_PATH");
 +     if (!envImportPath.isEmpty()) {
 +-- 
 +2.5.2
 +
-diff --git a/pkgs/development/libraries/qt-5/5.5/qtquick1/default.nix b/pkgs/development/libraries/qt-5/5.5/qtquick1/default.nix
+diff --git a/pkgs/development/libraries/qt-5/5.5/qtdeclarative/default.nix b/pkgs/development/libraries/qt-5/5.5/qtdeclarative/default.nix
 new file mode 100644
-index 000000000000..d1c7bb389a49
+index 000000000000..9181c37b2258
 --- /dev/null
-+++ b/pkgs/development/libraries/qt-5/5.5/qtquick1/default.nix
-@@ -0,0 +1,7 @@
-+{ qtSubmodule, qtscript, qtsvg, qtwebkit, qtxmlpatterns }:
++++ b/pkgs/development/libraries/qt-5/5.5/qtdeclarative/default.nix
+@@ -0,0 +1,8 @@
++{ qtSubmodule, python, qtbase, qtsvg, qtxmlpatterns }:
 +
 +qtSubmodule {
-+  name = "qtquick1";
++  name = "qtdeclarative";
 +  patches = [ ./0001-nix-profiles-import-paths.patch ];
-+  qtInputs = [ qtscript qtsvg qtwebkit qtxmlpatterns ];
++  qtInputs = [ qtbase qtsvg qtxmlpatterns ];
++  nativeBuildInputs = [ python ];
 +}
