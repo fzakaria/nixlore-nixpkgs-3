@@ -1,12 +1,12 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] kservice: update patches
-Date: Wed, 21 Oct 2015 14:30:43 +0000
-Message-ID: <10514.patch.e6d48dfde9ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] kcmutils: update patches
+Date: Wed, 21 Oct 2015 14:30:44 +0000
+Message-ID: <10514.patch.7e864e0ec514@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/e6d48dfde9fffdc053ffe96ed0c11b61e6736250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/7e864e0ec5146a93607a911c79e0efbdf7d64eb4
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,128 +14,72 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../0001-qdiriterator-follow-symlinks.patch   | 25 +++++++++++++++++++
- .../kservice/0002-no-canonicalize-path.patch  | 25 +++++++++++++++++++
- .../kde-frameworks-5.15/kservice/default.nix  |  4 +--
- ...service-kbuildsycoca-follow-symlinks.patch | 13 ----------
- ...ce-kbuildsycoca-no-canonicalize-path.patch | 13 ----------
- 5 files changed, 52 insertions(+), 28 deletions(-)
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kservice/0001-qdiriterator-follow-symlinks.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kservice/0002-no-canonicalize-path.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kservice/kservice-kbuildsycoca-follow-symlinks.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kservice/kservice-kbuildsycoca-no-canonicalize-path.patch
+ .../kde-frameworks-5.15/kcmutils/default.nix  |  2 +-
+ ...utils-pluginselector-follow-symlinks.patch | 13 ----------
+ 3 files changed, 26 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kcmutils/0001-qdiriterator-follow-symlinks.patch
+ delete mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kcmutils/kcmutils-pluginselector-follow-symlinks.patch
 
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kservice/0001-qdiriterator-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.15/kservice/0001-qdiriterator-follow-symlinks.patch
+diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kcmutils/0001-qdiriterator-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.15/kcmutils/0001-qdiriterator-follow-symlinks.patch
 new file mode 100644
-index 000000000000..3d8397d8ee2d
+index 000000000000..0d861fa95012
 --- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kservice/0001-qdiriterator-follow-symlinks.patch
++++ b/pkgs/development/libraries/kde-frameworks-5.15/kcmutils/0001-qdiriterator-follow-symlinks.patch
 @@ -0,0 +1,25 @@
-+From ae8919eb81abad369e4a26ffcd845b140983398d Mon Sep 17 00:00:00 2001
++From f14d2a275323a47104b33eb61c5b6910ae1a9f59 Mon Sep 17 00:00:00 2001
 +From: Thomas Tuegel <ttuegel@gmail.com>
-+Date: Wed, 14 Oct 2015 06:28:57 -0500
-+Subject: [PATCH 1/2] qdiriterator follow symlinks
++Date: Wed, 14 Oct 2015 06:43:53 -0500
++Subject: [PATCH] qdiriterator follow symlinks
 +
 +---
-+ src/sycoca/kbuildsycoca.cpp | 2 +-
++ src/kpluginselector.cpp | 2 +-
 + 1 file changed, 1 insertion(+), 1 deletion(-)
 +
-+diff --git a/src/sycoca/kbuildsycoca.cpp b/src/sycoca/kbuildsycoca.cpp
-+index 1deae14..250baa8 100644
-+--- a/src/sycoca/kbuildsycoca.cpp
-++++ b/src/sycoca/kbuildsycoca.cpp
-+@@ -208,7 +208,7 @@ bool KBuildSycoca::build()
-+         QStringList relFiles;
-+         const QStringList dirs = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, m_resourceSubdir, QStandardPaths::LocateDirectory);
-+         Q_FOREACH (const QString &dir, dirs) {
-+-            QDirIterator it(dir, QDirIterator::Subdirectories);
-++            QDirIterator it(dir, QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
-+             while (it.hasNext()) {
-+                 const QString filePath = it.next();
-+                 Q_ASSERT(filePath.startsWith(dir)); // due to the line below...
-+-- 
-+2.5.2
-+
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kservice/0002-no-canonicalize-path.patch b/pkgs/development/libraries/kde-frameworks-5.15/kservice/0002-no-canonicalize-path.patch
-new file mode 100644
-index 000000000000..685c68526119
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kservice/0002-no-canonicalize-path.patch
-@@ -0,0 +1,25 @@
-+From 46d124da602d84b7611a7ff0ac0862168d451cdb Mon Sep 17 00:00:00 2001
-+From: Thomas Tuegel <ttuegel@gmail.com>
-+Date: Wed, 14 Oct 2015 06:31:29 -0500
-+Subject: [PATCH 2/2] no canonicalize path
-+
-+---
-+ src/sycoca/vfolder_menu.cpp | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/src/sycoca/vfolder_menu.cpp b/src/sycoca/vfolder_menu.cpp
-+index d3e31c3..d15d743 100644
-+--- a/src/sycoca/vfolder_menu.cpp
-++++ b/src/sycoca/vfolder_menu.cpp
-+@@ -415,7 +415,7 @@ VFolderMenu::absoluteDir(const QString &_dir, const QString &baseDir, bool keepR
-+     }
-+ 
-+     if (!relative) {
-+-        QString resolved = QDir(dir).canonicalPath();
-++      QString resolved = QDir::cleanPath(dir);
-+         if (!resolved.isEmpty()) {
-+             dir = resolved;
++diff --git a/src/kpluginselector.cpp b/src/kpluginselector.cpp
++index 9c3431d..d6b1ee2 100644
++--- a/src/kpluginselector.cpp
+++++ b/src/kpluginselector.cpp
++@@ -305,7 +305,7 @@ void KPluginSelector::addPlugins(const QString &componentName,
++     QStringList desktopFileNames;
++     const QStringList dirs = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, componentName + QStringLiteral("/kpartplugins"), QStandardPaths::LocateDirectory);
++     Q_FOREACH (const QString &dir, dirs) {
++-        QDirIterator it(dir, QStringList() << QStringLiteral("*.desktop"), QDir::NoFilter, QDirIterator::Subdirectories);
+++      QDirIterator it(dir, QStringList() << QStringLiteral("*.desktop"), QDir::NoFilter, QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
++         while (it.hasNext()) {
++             desktopFileNames.append(it.next());
 +         }
 +-- 
 +2.5.2
 +
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kservice/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/kservice/default.nix
-index ba1bd03f9df6..ab017ce402ab 100644
---- a/pkgs/development/libraries/kde-frameworks-5.15/kservice/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kservice/default.nix
-@@ -9,8 +9,8 @@ kdeFramework {
-   buildInputs = [ kcoreaddons kcrash kdbusaddons ];
-   propagatedBuildInputs = [ kconfig ki18n kwindowsystem ];
-   patches = [
--    ./kservice-kbuildsycoca-follow-symlinks.patch
--    ./kservice-kbuildsycoca-no-canonicalize-path.patch
-+    ./0001-qdiriterator-follow-symlinks.patch
-+    ./0002-no-canonicalize-path.patch
+diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kcmutils/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/kcmutils/default.nix
+index a0eb805e62b5..dbbb783ac615 100644
+--- a/pkgs/development/libraries/kde-frameworks-5.15/kcmutils/default.nix
++++ b/pkgs/development/libraries/kde-frameworks-5.15/kcmutils/default.nix
+@@ -10,7 +10,7 @@ kdeFramework {
+     kcoreaddons kiconthemes kitemviews kpackage kxmlgui
    ];
+   propagatedBuildInputs = [ kconfigwidgets kdeclarative ki18n kservice ];
+-  patches = [ ./kcmutils-pluginselector-follow-symlinks.patch ];
++  patches = [ ./0001-qdiriterator-follow-symlinks.patch ];
    meta = {
      maintainers = [ lib.maintainers.ttuegel ];
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kservice/kservice-kbuildsycoca-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.15/kservice/kservice-kbuildsycoca-follow-symlinks.patch
+   };
+diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kcmutils/kcmutils-pluginselector-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.15/kcmutils/kcmutils-pluginselector-follow-symlinks.patch
 deleted file mode 100644
-index e9bc418544ab..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.15/kservice/kservice-kbuildsycoca-follow-symlinks.patch
+index 47b8dfad1800..000000000000
+--- a/pkgs/development/libraries/kde-frameworks-5.15/kcmutils/kcmutils-pluginselector-follow-symlinks.patch
 +++ /dev/null
 @@ -1,13 +0,0 @@
--diff --git a/src/kbuildsycoca/kbuildsycoca.cpp b/src/kbuildsycoca/kbuildsycoca.cpp
--index 69b1427..9c37a49 100644
----- a/src/kbuildsycoca/kbuildsycoca.cpp
--+++ b/src/kbuildsycoca/kbuildsycoca.cpp
--@@ -227,7 +227,7 @@ bool KBuildSycoca::build()
--         QStringList relFiles;
--         const QStringList dirs = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, g_resourceSubdir, QStandardPaths::LocateDirectory);
--         Q_FOREACH (const QString &dir, dirs) {
---            QDirIterator it(dir, QDirIterator::Subdirectories);
--+            QDirIterator it(dir, QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
--             while (it.hasNext()) {
--                 const QString filePath = it.next();
--                 Q_ASSERT(filePath.startsWith(dir)); // due to the line below...
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kservice/kservice-kbuildsycoca-no-canonicalize-path.patch b/pkgs/development/libraries/kde-frameworks-5.15/kservice/kservice-kbuildsycoca-no-canonicalize-path.patch
-deleted file mode 100644
-index 7e21ebfe86f2..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.15/kservice/kservice-kbuildsycoca-no-canonicalize-path.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/src/kbuildsycoca/vfolder_menu.cpp b/src/kbuildsycoca/vfolder_menu.cpp
--index 2eb1275..e39a36f 100644
----- a/src/kbuildsycoca/vfolder_menu.cpp
--+++ b/src/kbuildsycoca/vfolder_menu.cpp
--@@ -412,7 +412,7 @@ VFolderMenu::absoluteDir(const QString &_dir, const QString &baseDir, bool keepR
--     }
-- 
--     if (!relative) {
---        QString resolved = QDir(dir).canonicalPath();
--+        QString resolved = QDir::cleanPath(dir);
--         if (!resolved.isEmpty()) {
--             dir = resolved;
+-diff --git a/src/kpluginselector.cpp b/src/kpluginselector.cpp
+-index c63241b..2243f94 100644
+---- a/src/kpluginselector.cpp
+-+++ b/src/kpluginselector.cpp
+-@@ -304,7 +304,7 @@ void KPluginSelector::addPlugins(const QString &componentName,
+-     QStringList desktopFileNames;
+-     const QStringList dirs = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, componentName + QStringLiteral("/kpartplugins"), QStandardPaths::LocateDirectory);
+-     Q_FOREACH (const QString &dir, dirs) {
+--        QDirIterator it(dir, QStringList() << QStringLiteral("*.desktop"), QDir::NoFilter, QDirIterator::Subdirectories);
+-+        QDirIterator it(dir, QStringList() << QStringLiteral("*.desktop"), QDir::NoFilter, QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
+-         while (it.hasNext()) {
+-             desktopFileNames.append(it.next());
 -         }
