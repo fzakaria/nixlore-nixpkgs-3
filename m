@@ -1,58 +1,121 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] qtbase: propagate runtime dependencies
-Date: Wed, 21 Oct 2015 14:31:17 +0000
-Message-ID: <10514.patch.34a76b034aef@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] plasma-desktop: fix QML import paths for Qt 5.5
+Date: Wed, 21 Oct 2015 14:31:18 +0000
+Message-ID: <10514.patch.06bed66c2d85@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/34a76b034aefe28e4ef9b7b453010bc33639f246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/06bed66c2d85ca0b433b526ddc0426e8b72734d7
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is done so that makeQtWrapper works correctly.
 ---
- .../libraries/qt-5/5.5/qtbase/setup-hook.sh   | 21 ++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ .../plasma-desktop/0001-hwclock.patch         |  6 +--
+ .../plasma-desktop/0002-zoneinfo.patch        |  6 +--
+ .../0003-qt-5.5-QML-import-paths.patch        | 39 +++++++++++++++++++
+ .../plasma-5.4/plasma-desktop/default.nix     |  1 +
+ 4 files changed, 46 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/desktops/plasma-5.4/plasma-desktop/0003-qt-5.5-QML-import-paths.patch
 
-diff --git a/pkgs/development/libraries/qt-5/5.5/qtbase/setup-hook.sh b/pkgs/development/libraries/qt-5/5.5/qtbase/setup-hook.sh
-index ab34cbd36751..33380ce0d979 100644
---- a/pkgs/development/libraries/qt-5/5.5/qtbase/setup-hook.sh
-+++ b/pkgs/development/libraries/qt-5/5.5/qtbase/setup-hook.sh
-@@ -20,6 +20,25 @@ addQtModule() {
-     fi
- }
+diff --git a/pkgs/desktops/plasma-5.4/plasma-desktop/0001-hwclock.patch b/pkgs/desktops/plasma-5.4/plasma-desktop/0001-hwclock.patch
+index 1a0ca99113d9..a0b1f880ba85 100644
+--- a/pkgs/desktops/plasma-5.4/plasma-desktop/0001-hwclock.patch
++++ b/pkgs/desktops/plasma-5.4/plasma-desktop/0001-hwclock.patch
+@@ -1,7 +1,7 @@
+-From bce620c9dcb25a4e603b22ead5c004b053dae7bf Mon Sep 17 00:00:00 2001
++From 618d86f35b83ee9e57da12be9d0866e34e487b88 Mon Sep 17 00:00:00 2001
+ From: Thomas Tuegel <ttuegel@gmail.com>
+ Date: Fri, 28 Aug 2015 10:16:38 -0500
+-Subject: [PATCH 1/2] hwclock
++Subject: [PATCH 1/3] hwclock
  
-+propagateRuntimeDeps() {
-+    local propagated
-+    for dir in "lib/qt5/plugins" "lib/qt5/qml" "lib/qt5/imports"; do
-+        if [[ -d "$1/$dir" ]]; then
-+            propagated=
-+            for pkg in $propagatedBuildInputs; do
-+                if [[ "z$pkg" == "z$1" ]]; then
-+                    propagated=1
-+                    break
-+                fi
-+            done
-+            if [[ -z $propagated ]]; then
-+                propagatedBuildInputs="$propagatedBuildInputs $1"
-+            fi
-+            break
-+        fi
-+    done
-+}
+ ---
+  kcms/dateandtime/helper.cpp | 6 +-----
+@@ -32,5 +32,5 @@ index cec5ab8..fc4a6b9 100644
+          KProcess::execute(hwclock, QStringList() << "--systohc");
+      }
+ -- 
+-2.5.0
++2.5.2
+ 
+diff --git a/pkgs/desktops/plasma-5.4/plasma-desktop/0002-zoneinfo.patch b/pkgs/desktops/plasma-5.4/plasma-desktop/0002-zoneinfo.patch
+index 321bf083ae26..900c4d095e87 100644
+--- a/pkgs/desktops/plasma-5.4/plasma-desktop/0002-zoneinfo.patch
++++ b/pkgs/desktops/plasma-5.4/plasma-desktop/0002-zoneinfo.patch
+@@ -1,7 +1,7 @@
+-From 2778186be31a8f949135ed99232eafee201a668d Mon Sep 17 00:00:00 2001
++From decdc77a7e89b6f1bb3d49268b08a43daf4a7147 Mon Sep 17 00:00:00 2001
+ From: Thomas Tuegel <ttuegel@gmail.com>
+ Date: Fri, 28 Aug 2015 10:16:53 -0500
+-Subject: [PATCH 2/2] zoneinfo
++Subject: [PATCH 2/3] zoneinfo
+ 
+ ---
+  kcms/dateandtime/helper.cpp | 7 ++++++-
+@@ -26,5 +26,5 @@ index fc4a6b9..7b64d05 100644
+      if (QFile::exists(tz)) { // make sure the new TZ really exists
+          QFile::remove("/etc/localtime");
+ -- 
+-2.5.0
++2.5.2
+ 
+diff --git a/pkgs/desktops/plasma-5.4/plasma-desktop/0003-qt-5.5-QML-import-paths.patch b/pkgs/desktops/plasma-5.4/plasma-desktop/0003-qt-5.5-QML-import-paths.patch
+new file mode 100644
+index 000000000000..56d74ee1e94f
+--- /dev/null
++++ b/pkgs/desktops/plasma-5.4/plasma-desktop/0003-qt-5.5-QML-import-paths.patch
+@@ -0,0 +1,39 @@
++From d640d060109e552b333578abc80a36b47e521d4c Mon Sep 17 00:00:00 2001
++From: Thomas Tuegel <ttuegel@gmail.com>
++Date: Mon, 19 Oct 2015 18:45:36 -0500
++Subject: [PATCH 3/3] qt-5.5 QML import paths
 +
- rmQtModules() {
-     cat "$out/nix-support/qt-inputs" | while read file; do
-       if [[ -h "$out/$file" ]]; then
-@@ -65,7 +84,7 @@ EOF
- 
- export QMAKE="$qtOut/bin/qmake"
- 
--envHooks+=(addQtModule)
-+envHooks+=(addQtModule propagateRuntimeDeps)
- preConfigurePhases+=(setQMakePath)
- 
- if [[ -n "$NIX_QT_SUBMODULE" ]]; then
++---
++ containments/desktop/package/contents/ui/main.qml | 2 +-
++ containments/panel/contents/ui/main.qml           | 2 +-
++ 2 files changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/containments/desktop/package/contents/ui/main.qml b/containments/desktop/package/contents/ui/main.qml
++index 8c42706..fc74433 100644
++--- a/containments/desktop/package/contents/ui/main.qml
+++++ b/containments/desktop/package/contents/ui/main.qml
++@@ -28,7 +28,7 @@ import org.kde.draganddrop 2.0 as DragDrop
++ 
++ import org.kde.private.desktopcontainment.desktop 0.1 as Desktop
++ 
++-import "LayoutManager.js" as LayoutManager
+++import "../code/LayoutManager.js" as LayoutManager
++ 
++ DragDrop.DropArea {
++     id: root
++diff --git a/containments/panel/contents/ui/main.qml b/containments/panel/contents/ui/main.qml
++index 6a6f364..edba48e 100644
++--- a/containments/panel/contents/ui/main.qml
+++++ b/containments/panel/contents/ui/main.qml
++@@ -25,7 +25,7 @@ import org.kde.plasma.components 2.0 as PlasmaComponents
++ import org.kde.kquickcontrolsaddons 2.0
++ import org.kde.draganddrop 2.0 as DragDrop
++ 
++-import "LayoutManager.js" as LayoutManager
+++import "../code/LayoutManager.js" as LayoutManager
++ 
++ DragDrop.DropArea {
++     id: root
++-- 
++2.5.2
++
+diff --git a/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix b/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix
+index 51b67b343f27..6c9e45212c08 100644
+--- a/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix
++++ b/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix
+@@ -37,6 +37,7 @@ plasmaPackage rec {
+       hwclock = "${utillinux}/sbin/hwclock";
+     })
+     ./0002-zoneinfo.patch
++    ./0003-qt-5.5-QML-import-paths.patch
+   ];
+   NIX_CFLAGS_COMPILE = [ "-I${xorgserver}/include/xorg" ];
+   cmakeFlags = [
