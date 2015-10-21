@@ -1,15 +1,18 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: add enable_hangout_services_extension=true
-Date: Wed, 21 Oct 2015 19:14:56 +0000
-Message-ID: <10277.merged.1445454896@nixpkgs.nixlore.dev>
-In-Reply-To: <10277@nixpkgs.nixlore.dev>
-References: <10277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build-fhs-chrootenv: add /etc/mtab -> /proc/mounts symlink
+Date: Wed, 21 Oct 2015 19:36:46 +0000
+Message-ID: <10520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10277
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10520
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7088df0100b8ce7b116bf907bcc48acd66c1fa6.
+Needed to be able to run some programs (e.g. tune2fs) in the chroot.
+AFAIK, using /etc/mtab is deprecated, but programs still use it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10520
+base-commit: 6f156db45bf00766408c3631bedd447b7eabcdf1
