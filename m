@@ -1,68 +1,45 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: build-fhs-userenv: possibly map all UIDs?
-Date: Wed, 21 Oct 2015 13:27:49 +0000
-Message-ID: <10496.c149893498@nixpkgs.nixlore.dev>
-In-Reply-To: <10496@nixpkgs.nixlore.dev>
-References: <10496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] services/misc/bepasty: init at 2015-10-21
+Date: Wed, 21 Oct 2015 14:00:48 +0000
+Message-ID: <10512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10496#issuecomment-149893498
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10512
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar: I tested adding EINVAL handling like EPERM, like you suggested.
+This module implements a way to start one or more bepasty servers.
+It supports configuring the listen address of gunicorn and how bepasty
+behaves internally.
 
-Patch applied to fakeroot-18.4:
+Configuring multiple bepasty servers provides a way to serve pastes externally
+without authentication and provide creating,listing,deleting pastes interally.
+nginx can be used to provide access via hostname + listen address.
 
-```
-diff --git a/libfakeroot.c b/libfakeroot.c
-index 68a95fb..70da8bc 100644
---- a/libfakeroot.c
-+++ b/libfakeroot.c
-@@ -792,7 +792,7 @@ int chown(const char *path, uid_t owner, gid_t group){
-     r=next_lchown(path,owner,group);
-   else
-     r=0;
--  if(r&&(errno==EPERM))
-+  if(r&&(errno==EPERM||errno==EINVAL))
-     r=0;
-
-   return r;
-@@ -819,7 +819,7 @@ int lchown(const char *path, uid_t owner, gid_t group){
-     r=next_lchown(path,owner,group);
-   else
-     r=0;
--  if(r&&(errno==EPERM))
-+  if(r&&(errno==EPERM||errno==EINVAL))
-     r=0;
-
-   return r;
-@@ -843,7 +843,7 @@ int fchown(int fd, uid_t owner, gid_t group){
-   else
-     r=0;
-
--  if(r&&(errno==EPERM))
-+  if(r&&(errno==EPERM||errno==EINVAL))
-     r=0;
-
-   return r;
-@@ -870,7 +870,7 @@ int fchownat(int dir_fd, const char *path, uid_t owner, gid_t group, int flags)
-   else
-     r=0;
-
--  if(r&&(errno==EPERM))
-+  if(r&&(errno==EPERM||errno==EINVAL))
-     r=0;
-
-   return r;
-```
-
-It works:
+`configuration.nix`:
 
 ```
-$ unshare -U -m ./_install/bin/fakeroot -- chown 0:0 test-file     # no errors
+services.bepasty = {
+  enable = true;
+  servers = {
+
+    internal = {
+      defaultPermissions = "admin,list,create,read,delete";
+      secretKey = "secret";
+      bind = "127.0.0.1:8000";
+    };
+
+    external = {
+      defaultPermissions = "read";
+      bind = "127.0.0.1:8001";
+      secretKey = "another-secret";
+    };
+  };
+};
 ```
 
-I guess upstream needs to be involved at this point. (Maybe there are more syscalls that need EINVAL handling, possibly all?)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10512
+base-commit: 03b1d6d3c55d3bb0bd267d22cae82fcbc09f1b86
