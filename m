@@ -1,38 +1,31 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: =?utf-8?q?St=C3=A9phane_Jourdois?= <sjourdois@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] haskellPackages: skip hsparql checks
-Date: Wed, 21 Oct 2015 14:31:39 +0000
-Message-ID: <10514.patch.154328f938ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] lilypond: allow build on darwin
+Date: Wed, 21 Oct 2015 14:31:40 +0000
+Message-ID: <10514.patch.587912c4a344@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/154328f938adaad8e9557bc474e0c4a4739a8292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/587912c4a3443bb1d6fede4266eb093b3566ee3e
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/misc/lilypond/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7d3407a28880..61e7ecdc686e 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -406,6 +406,7 @@ self: super: {
-   hs2048 = dontCheck super.hs2048;
-   hsbencher = dontCheck super.hsbencher;
-   hsexif = dontCheck super.hsexif;
-+  hsparql = dontCheck super.hsparql; # https://github.com/robstewart57/hsparql/issues/15
-   hspec-server = dontCheck super.hspec-server;
-   HTF = dontCheck super.HTF;
-   HTF_0_12_2_3 = dontCheck super.HTF_0_12_2_3;
-@@ -446,6 +447,7 @@ self: super: {
-   punycode = dontCheck super.punycode;
-   pwstore-cli = dontCheck super.pwstore-cli;
-   quantities = dontCheck super.quantities;
-+  rdf4h = dontCheck super.rdf4h; # https://github.com/robstewart57/rdf4h/issues/32
-   redis-io = dontCheck super.redis-io;
-   rethinkdb = dontCheck super.rethinkdb;
-   Rlang-QQ = dontCheck super.Rlang-QQ;
+diff --git a/pkgs/misc/lilypond/default.nix b/pkgs/misc/lilypond/default.nix
+index 9021092d9280..21df615d6616 100644
+--- a/pkgs/misc/lilypond/default.nix
++++ b/pkgs/misc/lilypond/default.nix
+@@ -52,7 +52,7 @@ stdenv.mkDerivation rec{
+     homepage = http://lilypond.org/;
+     license = licenses.gpl3;
+     maintainers = [ maintainers.marcweber ];
+-    platforms = platforms.linux;
++    platforms = platforms.all;
+   };
+ 
+   patches = [ ./findlib.patch ];
