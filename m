@@ -1,84 +1,128 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] nixos/kde5: only install required packages
-Date: Wed, 21 Oct 2015 14:31:02 +0000
-Message-ID: <10514.patch.7d7c1bb9632d@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] nixos/kde5: refine Phonon backend options
+Date: Wed, 21 Oct 2015 14:31:03 +0000
+Message-ID: <10514.patch.1eaf29a9192f@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/7d7c1bb9632dd7cb1402200d537d0ec1eceaddd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/1eaf29a9192f73391404ba14f3f004ce857ec0ab
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/x11/desktop-managers/kde5.nix    | 39 ++++++++++++++++---
- 1 file changed, 33 insertions(+), 6 deletions(-)
+ .../services/x11/desktop-managers/kde5.nix    | 78 ++++++++++---------
+ 1 file changed, 41 insertions(+), 37 deletions(-)
 
 diff --git a/nixos/modules/services/x11/desktop-managers/kde5.nix b/nixos/modules/services/x11/desktop-managers/kde5.nix
-index b0528d185e2c..831c95cd850c 100644
+index 831c95cd850c..62931d9b1dac 100644
 --- a/nixos/modules/services/x11/desktop-managers/kde5.nix
 +++ b/nixos/modules/services/x11/desktop-managers/kde5.nix
-@@ -36,9 +36,7 @@ let
-     (name: attrByPath [name] (throw "unknown phonon backend `${name}'") phononBackends);
+@@ -8,33 +8,6 @@ let
+   cfg = xcfg.desktopManager.kde5;
+   xorg = pkgs.xorg;
  
+-  phononBackends = {
+-    gstreamer = [
+-      pkgs.phonon_backend_gstreamer
+-      pkgs.gst_all.gstreamer
+-      pkgs.gst_all.gstPluginsBase
+-      pkgs.gst_all.gstPluginsGood
+-      pkgs.gst_all.gstPluginsUgly
+-      pkgs.gst_all.gstPluginsBad
+-      pkgs.gst_all.gstFfmpeg # for mp3 playback
+-      pkgs.phonon_qt5_backend_gstreamer
+-      pkgs.gst_all_1.gstreamer
+-      pkgs.gst_all_1.gst-plugins-base
+-      pkgs.gst_all_1.gst-plugins-good
+-      pkgs.gst_all_1.gst-plugins-ugly
+-      pkgs.gst_all_1.gst-plugins-bad
+-      pkgs.gst_all_1.gst-libav # for mp3 playback
+-    ];
+-
+-    vlc = [
+-      pkgs.phonon_qt5_backend_vlc
+-      pkgs.phonon_backend_vlc
+-    ];
+-  };
+-
+-  phononBackendPackages = flip concatMap cfg.phononBackends
+-    (name: attrByPath [name] (throw "unknown phonon backend `${name}'") phononBackends);
+-
    kf5 = pkgs.kf5_stable;
--
    plasma5 = pkgs.plasma5_stable;
--
    kdeApps = pkgs.kdeApps_stable;
+@@ -51,14 +24,24 @@ in
+         description = "Enable the Plasma 5 (KDE 5) desktop environment.";
+       };
  
- in
-@@ -88,18 +86,47 @@ in
+-      phononBackends = mkOption {
+-        type = types.listOf types.str;
+-        default = ["gstreamer"];
+-        example = ["gstreamer" "vlc"];
+-        description = ''
+-          Phonon backends to use in KDE. Only the VLC and GStreamer backends are
+-          available. The GStreamer backend is preferred by upstream.
+-        '';
++      phonon = {
++
++        gstreamer = {
++          enable = mkOption {
++            type = types.bool;
++            default = true;
++            description = "Enable the GStreamer Phonon backend (recommended).";
++          };
++        };
++
++        vlc = {
++          enable = mkOption {
++            type = types.bool;
++            default = false;
++            description = "Enable the VLC Phonon backend.";
++          };
++        };
++
+       };
+ 
      };
- 
-     environment.systemPackages =
--      filter isDerivation (builtins.attrValues plasma5)
--      ++ filter isDerivation (builtins.attrValues kf5)
--      ++ [
-+      [
-         pkgs.qt4 # qtconfig is the only way to set Qt 4 theme
- 
-+        kf5.kinit
-+        kf5.kglobalaccel
-+
-+        plasma5.breeze
-+        plasma5.kde-cli-tools
-+        plasma5.kdeplasma-addons
-+        plasma5.kgamma5
-+        plasma5.khelpcenter
-+        plasma5.khotkeys
-+        plasma5.kinfocenter
-+        plasma5.kmenuedit
-+        plasma5.kscreen
-+        plasma5.ksysguard
-+        plasma5.kwayland
-+        plasma5.kwin
-+        plasma5.kwrited
-+        plasma5.milou
-+        plasma5.oxygen
-+        plasma5.polkit-kde-agent
-+        plasma5.systemsettings
-+
-+        plasma5.plasma-desktop
-+        plasma5.plasma-workspace
-+        plasma5.plasma-workspace-wallpapers
-+
-         kdeApps.dolphin
-         kdeApps.konsole
- 
-         pkgs.hicolor_icon_theme
- 
-+        plasma5.kde-gtk-config
-         pkgs.orion # GTK theme, nearly identical to Breeze
--      ] ++ phononBackendPackages;
-+      ]
-+      ++ lib.optional config.hardware.bluetooth.enable plasma5.bluedevil
-+      ++ lib.optional config.networking.networkmanager.enable plasma5.plasma-nm
-+      ++ lib.optional config.hardware.pulseaudio.enable plasma5.plasma-pa
-+      ++ lib.optional config.powerManagement.enable plasma5.powerdevil
-+      ++ phononBackendPackages;
+@@ -126,7 +109,28 @@ in
+       ++ lib.optional config.networking.networkmanager.enable plasma5.plasma-nm
+       ++ lib.optional config.hardware.pulseaudio.enable plasma5.plasma-pa
+       ++ lib.optional config.powerManagement.enable plasma5.powerdevil
+-      ++ phononBackendPackages;
++      ++ lib.optionals cfg.phonon.gstreamer.enable
++        [
++          pkgs.phonon_backend_gstreamer
++          pkgs.gst_all.gstreamer
++          pkgs.gst_all.gstPluginsBase
++          pkgs.gst_all.gstPluginsGood
++          pkgs.gst_all.gstPluginsUgly
++          pkgs.gst_all.gstPluginsBad
++          pkgs.gst_all.gstFfmpeg # for mp3 playback
++          pkgs.phonon_qt5_backend_gstreamer
++          pkgs.gst_all_1.gstreamer
++          pkgs.gst_all_1.gst-plugins-base
++          pkgs.gst_all_1.gst-plugins-good
++          pkgs.gst_all_1.gst-plugins-ugly
++          pkgs.gst_all_1.gst-plugins-bad
++          pkgs.gst_all_1.gst-libav # for mp3 playback
++        ]
++      ++ lib.optionals cfg.phonon.vlc.enable
++        [
++          pkgs.phonon_qt5_backend_vlc
++          pkgs.phonon_backend_vlc
++        ];
  
      environment.pathsToLink = [ "/share" ];
  
+@@ -136,7 +140,7 @@ in
+     };
+ 
+     environment.profileRelativeEnvVars =
+-      mkIf (lib.elem "gstreamer" cfg.phononBackends)
++      mkIf cfg.phonon.gstreamer.enable
+       {
+         GST_PLUGIN_SYSTEM_PATH = [ "/lib/gstreamer-0.10" ];
+         GST_PLUGIN_SYSTEM_PATH_1_0 = [ "/lib/gstreamer-1.0" ];
