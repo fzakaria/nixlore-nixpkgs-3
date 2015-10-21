@@ -1,107 +1,149 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] kiconthemes: default theme is breeze
-Date: Wed, 21 Oct 2015 14:31:54 +0000
-Message-ID: <10514.patch.e8937219851f@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] kde-gtk-config: follow symlinks
+Date: Wed, 21 Oct 2015 14:31:55 +0000
+Message-ID: <10514.patch.ba948efe0302@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/e8937219851f45cacd22980c0d80d21ad110f6f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/ba948efe03024849391ace7fa8b1db032dee4447
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/kde-frameworks-5.15/default.nix |  2 +-
- .../kde-frameworks-5.15/kiconthemes.nix       | 13 ----------
- .../kiconthemes/0001-default-icon-theme.patch | 25 +++++++++++++++++++
- .../kiconthemes/default.nix                   | 14 +++++++++++
- 4 files changed, 40 insertions(+), 14 deletions(-)
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kiconthemes.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/0001-default-icon-theme.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/default.nix
+ pkgs/desktops/plasma-5.4/default.nix          |  2 +-
+ pkgs/desktops/plasma-5.4/kde-gtk-config.nix   | 27 -------------
+ .../kde-gtk-config/0001-follow-symlinks.patch | 39 +++++++++++++++++++
+ .../plasma-5.4/kde-gtk-config/default.nix     | 28 +++++++++++++
+ 4 files changed, 68 insertions(+), 28 deletions(-)
+ delete mode 100644 pkgs/desktops/plasma-5.4/kde-gtk-config.nix
+ create mode 100644 pkgs/desktops/plasma-5.4/kde-gtk-config/0001-follow-symlinks.patch
+ create mode 100644 pkgs/desktops/plasma-5.4/kde-gtk-config/default.nix
 
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/default.nix
-index 6b6b95ab3c70..52b76d3dfc43 100644
---- a/pkgs/development/libraries/kde-frameworks-5.15/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/default.nix
-@@ -69,7 +69,7 @@ let
-     kguiaddons = callPackage ./kguiaddons.nix {};
-     khtml = callPackage ./khtml.nix {};
-     ki18n = callPackage ./ki18n.nix {};
--    kiconthemes = callPackage ./kiconthemes.nix {};
-+    kiconthemes = callPackage ./kiconthemes {};
-     kidletime = callPackage ./kidletime.nix {};
-     kimageformats = callPackage ./kimageformats.nix {};
-     kinit = callPackage ./kinit {};
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes.nix b/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes.nix
+diff --git a/pkgs/desktops/plasma-5.4/default.nix b/pkgs/desktops/plasma-5.4/default.nix
+index 59b09a2dfbe2..570134d824f3 100644
+--- a/pkgs/desktops/plasma-5.4/default.nix
++++ b/pkgs/desktops/plasma-5.4/default.nix
+@@ -51,7 +51,7 @@ let
+       let version = (builtins.parseDrvName breeze-qt5.name).version;
+       in symlinkJoin "breeze-${version}" [ breeze-qt4 breeze-qt5 ];
+     kde-cli-tools = callPackage ./kde-cli-tools.nix {};
+-    kde-gtk-config = callPackage ./kde-gtk-config.nix {};
++    kde-gtk-config = callPackage ./kde-gtk-config {};
+     kdecoration = callPackage ./kdecoration.nix {};
+     kdeplasma-addons = callPackage ./kdeplasma-addons.nix {};
+     kgamma5 = callPackage ./kgamma5.nix {};
+diff --git a/pkgs/desktops/plasma-5.4/kde-gtk-config.nix b/pkgs/desktops/plasma-5.4/kde-gtk-config.nix
 deleted file mode 100644
-index 02b516afedc6..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes.nix
+index fb5059b7eb83..000000000000
+--- a/pkgs/desktops/plasma-5.4/kde-gtk-config.nix
 +++ /dev/null
-@@ -1,13 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kconfigwidgets, ki18n
--, kitemviews, qtsvg
+@@ -1,27 +0,0 @@
+-{ plasmaPackage
+-, extra-cmake-modules
+-, glib
+-, gtk2
+-, gtk3
+-, karchive
+-, kcmutils
+-, kconfigwidgets
+-, ki18n
+-, kiconthemes
+-, kio
+-, knewstuff
 -}:
 -
--kdeFramework {
--  name = "kiconthemes";
+-plasmaPackage {
+-  name = "kde-gtk-config";
 -  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ kconfigwidgets kitemviews qtsvg ];
--  propagatedBuildInputs = [ ki18n ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
+-  buildInputs = [
+-    glib gtk2 gtk3 karchive kcmutils kconfigwidgets kiconthemes
+-    knewstuff
+-  ];
+-  propagatedBuildInputs = [ ki18n kio ];
+-  cmakeFlags = [
+-    "-DGTK2_GLIBCONFIG_INCLUDE_DIR=${glib}/lib/glib-2.0/include"
+-    "-DGTK2_GDKCONFIG_INCLUDE_DIR=${gtk2}/lib/gtk-2.0/include"
+-  ];
 -}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/0001-default-icon-theme.patch b/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/0001-default-icon-theme.patch
+diff --git a/pkgs/desktops/plasma-5.4/kde-gtk-config/0001-follow-symlinks.patch b/pkgs/desktops/plasma-5.4/kde-gtk-config/0001-follow-symlinks.patch
 new file mode 100644
-index 000000000000..0470b32da738
+index 000000000000..759eda4cc134
 --- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/0001-default-icon-theme.patch
-@@ -0,0 +1,25 @@
-+From 61dd07a27b229d33ceb386e9f909773d5885999c Mon Sep 17 00:00:00 2001
++++ b/pkgs/desktops/plasma-5.4/kde-gtk-config/0001-follow-symlinks.patch
+@@ -0,0 +1,39 @@
++From 33b25c2e3c7a002c7f726cd79fc4bab22b1299be Mon Sep 17 00:00:00 2001
 +From: Thomas Tuegel <ttuegel@gmail.com>
-+Date: Tue, 27 Oct 2015 17:14:36 -0500
-+Subject: [PATCH] default icon theme
++Date: Tue, 27 Oct 2015 18:07:54 -0500
++Subject: [PATCH] follow symlinks
 +
 +---
-+ src/kicontheme.cpp | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
++ src/appearancegtk2.cpp  | 2 +-
++ src/iconthemesmodel.cpp | 2 +-
++ 2 files changed, 2 insertions(+), 2 deletions(-)
 +
-+diff --git a/src/kicontheme.cpp b/src/kicontheme.cpp
-+index d0ab4b9..dce7773 100644
-+--- a/src/kicontheme.cpp
-++++ b/src/kicontheme.cpp
-+@@ -542,7 +542,7 @@ void KIconTheme::reconfigure()
-+ // static
-+ QString KIconTheme::defaultThemeName()
-+ {
-+-    return QLatin1String("oxygen");
-++    return QLatin1String("breeze");
-+ }
-+ 
-+ void KIconTheme::assignIconsToContextMenu(ContextMenus type,
++diff --git a/src/appearancegtk2.cpp b/src/appearancegtk2.cpp
++index b1e0b52..095cddc 100644
++--- a/src/appearancegtk2.cpp
+++++ b/src/appearancegtk2.cpp
++@@ -73,7 +73,7 @@ QString AppearanceGTK2::themesGtkrcFile(const QString& themeName) const
++     QStringList themes=installedThemes();
++     themes=themes.filter(QRegExp("/"+themeName+"/?$"));
++     if(themes.size()==1) {
++-        QDirIterator it(themes.first(), QDirIterator::Subdirectories);
+++        QDirIterator it(themes.first(), QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
++         while(it.hasNext()) {
++             it.next();
++             if(it.fileName()=="gtkrc") {
++diff --git a/src/iconthemesmodel.cpp b/src/iconthemesmodel.cpp
++index 07c7ad7..b04d978 100644
++--- a/src/iconthemesmodel.cpp
+++++ b/src/iconthemesmodel.cpp
++@@ -46,7 +46,7 @@ QList<QDir> IconThemesModel::installedThemesPaths()
++     
++     foreach(const QString& dir, dirs) {
++         QDir userIconsDir(dir);
++-        QDirIterator it(userIconsDir.path(), QDir::NoDotAndDotDot|QDir::AllDirs|QDir::NoSymLinks);
+++        QDirIterator it(userIconsDir.path(), QDir::NoDotAndDotDot|QDir::AllDirs);
++         while(it.hasNext()) {
++             QString currentPath = it.next();
++             QDir dir(currentPath);
 +-- 
 +2.6.2
 +
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/default.nix
+diff --git a/pkgs/desktops/plasma-5.4/kde-gtk-config/default.nix b/pkgs/desktops/plasma-5.4/kde-gtk-config/default.nix
 new file mode 100644
-index 000000000000..71114f68fb43
+index 000000000000..6b41599994d5
 --- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/default.nix
-@@ -0,0 +1,14 @@
-+{ kdeFramework, lib, extra-cmake-modules, kconfigwidgets, ki18n
-+, kitemviews, qtsvg
++++ b/pkgs/desktops/plasma-5.4/kde-gtk-config/default.nix
+@@ -0,0 +1,28 @@
++{ plasmaPackage
++, extra-cmake-modules
++, glib
++, gtk2
++, gtk3
++, karchive
++, kcmutils
++, kconfigwidgets
++, ki18n
++, kiconthemes
++, kio
++, knewstuff
 +}:
 +
-+kdeFramework {
-+  name = "kiconthemes";
-+  patches = [ ./0001-default-icon-theme.patch ];
++plasmaPackage {
++  name = "kde-gtk-config";
++  patches = [ ./0001-follow-symlinks.patch ];
 +  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ kconfigwidgets kitemviews qtsvg ];
-+  propagatedBuildInputs = [ ki18n ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
++  buildInputs = [
++    glib gtk2 gtk3 karchive kcmutils kconfigwidgets kiconthemes
++    knewstuff
++  ];
++  propagatedBuildInputs = [ ki18n kio ];
++  cmakeFlags = [
++    "-DGTK2_GLIBCONFIG_INCLUDE_DIR=${glib}/lib/glib-2.0/include"
++    "-DGTK2_GDKCONFIG_INCLUDE_DIR=${gtk2}/lib/gtk-2.0/include"
++  ];
 +}
