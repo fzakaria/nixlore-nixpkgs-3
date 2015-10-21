@@ -1,45 +1,26 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] activemq: Add 5.12.1 version
-Date: Wed, 21 Oct 2015 11:33:59 +0000
-Message-ID: <10509.patch.9c668d847fdb@nixpkgs.nixlore.dev>
-In-Reply-To: <10509@nixpkgs.nixlore.dev>
-References: <10509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oraclejdk: 8u60 -> 8u65, 8u66
+Date: Wed, 21 Oct 2015 12:24:19 +0000
+Message-ID: <10510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10509/commits/9c668d847fdbd97100718fa86c3161570e89f6f4
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10510
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/apache-activemq/5.12.nix | 6 ++++++
- pkgs/top-level/all-packages.nix                     | 2 ++
- 2 files changed, 8 insertions(+)
- create mode 100644 pkgs/development/libraries/apache-activemq/5.12.nix
+8u65 is a Critical Patch Update (CPU), contains critical security updates.
+8u66 is a Patch Set Update (PSU), contains all updates of the CPU, plus additional fixes.
 
-diff --git a/pkgs/development/libraries/apache-activemq/5.12.nix b/pkgs/development/libraries/apache-activemq/5.12.nix
-new file mode 100644
-index 000000000000..e2e3af96532a
---- /dev/null
-+++ b/pkgs/development/libraries/apache-activemq/5.12.nix
-@@ -0,0 +1,6 @@
-+import ./recent.nix
-+  rec {
-+    version = "5.12.1";
-+    sha256 = "1hn6pls12dzc2fngz6lji7kmz7blvd3z1dq4via8gd4fjflmw5c9";
-+    mkUrl = name: "mirror://apache/activemq/${version}/${name}-bin.tar.gz";
-+  }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8f10895d9d9b..ce8ddb862e5c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5983,6 +5983,8 @@ let
- 
-   activemq = callPackage ../development/libraries/apache-activemq/5.8.nix { };
- 
-+  activemq512 = callPackage ../development/libraries/apache-activemq/5.12.nix { };
-+
-   adns = callPackage ../development/libraries/adns { };
- 
-   afflib = callPackage ../development/libraries/afflib { };
+Oracle recommends using CPU version unless users are affected by the bugs fixed by the PSU, so that I made separate packages for each versions and made CPU version as the defaults (without postfix).
+http://www.oracle.com/technetwork/java/javase/cpu-psu-explained-2331472.html
+
+8u65 release notes: http://www.oracle.com/technetwork/java/javase/8u65-relnotes-2687063.html
+8u66 release notes: http://www.oracle.com/technetwork/java/javase/8u66-relnotes-2692847.html
+
+Both tested on x86_64.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10510
+base-commit: 5cbc177dfbab2b9348e7485d3ceaf0ed5ac4a5bf
