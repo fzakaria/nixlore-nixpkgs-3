@@ -1,12 +1,12 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] perl-CatalystPluginSessionDynamicExpiry: init at 0.04
-Date: Wed, 21 Oct 2015 14:31:32 +0000
-Message-ID: <10514.patch.e8f53a86d3d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] perl-CatalystPluginSessionStoreFile: init at 0.18
+Date: Wed, 21 Oct 2015 14:31:33 +0000
+Message-ID: <10514.patch.bb2b74d90019@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/e8f53a86d3d6353e6c6ae8fcfa1458cc43da4857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/bb2b74d900199eed7d462af67dd35e4379201479
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,27 +17,27 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b6019a8fea50..f6fd7de7e23d 100644
+index f6fd7de7e23d..c749441c098c 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -1172,6 +1172,20 @@ let self = _self // overrides; _self = with self; {
+@@ -1212,6 +1212,20 @@ let self = _self // overrides; _self = with self; {
      };
    };
  
-+  CatalystPluginSessionDynamicExpiry = buildPerlPackage rec {
-+    name = "Catalyst-Plugin-Session-DynamicExpiry-0.04";
++  CatalystPluginSessionStoreFile = buildPerlPackage rec {
++    name = "Catalyst-Plugin-Session-Store-File-0.18";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/B/BO/BOBTFISH/${name}.tar.gz";
-+      sha256 = "7707c56734cdb1512f733dc400fadf6f4c53cb217b58207857824dad6780a079";
++      url = "mirror://cpan/authors/id/F/FL/FLORA/${name}.tar.gz";
++      sha256 = "54738e3ce76f8be8b66947092d28973c73d79d1ee19b5d92b057552f8ff09b4f";
 +    };
-+    propagatedBuildInputs = [ CatalystPluginSession CatalystRuntime MROCompat Moose namespaceautoclean ];
++    propagatedBuildInputs = [ CacheCache CatalystPluginSession CatalystRuntime ClassDataInheritable MROCompat ];
 +    meta = {
-+      description = "Per-session custom expiry times";
++      description = "File storage backend for session data";
 +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 +      maintainers = [ stdenv.lib.maintainers.rycee ];
 +    };
 +  };
 +
-   CatalystPluginSessionStateCookie = buildPerlPackage rec {
-     name = "Catalyst-Plugin-Session-State-Cookie-0.17";
+   CatalystPluginStackTrace = buildPerlPackage {
+     name = "Catalyst-Plugin-StackTrace-0.12";
      src = fetchurl {
