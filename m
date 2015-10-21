@@ -1,108 +1,146 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] Revert "kiconthemes: default theme is breeze"
-Date: Wed, 21 Oct 2015 14:31:59 +0000
-Message-ID: <10514.patch.ad1314aabee8@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] plasma_stable: plasma-5.3.2 -> plasma-5.4.2
+Date: Wed, 21 Oct 2015 14:32:00 +0000
+Message-ID: <10514.patch.50cc343a40ef@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/ad1314aabee83a4eaa7adcb6bab3efb30bdbe1b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/50cc343a40ef08d6482ae551e67c5eb7dc1b311d
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 6454d8725b21fbd8c85acdda4cc1de4e8eb9c1a7.
 ---
- .../libraries/kde-frameworks-5.15/default.nix |  2 +-
- .../kde-frameworks-5.15/kiconthemes.nix       | 13 ++++++++++
- .../kiconthemes/0001-default-icon-theme.patch | 25 -------------------
- .../kiconthemes/default.nix                   | 14 -----------
- 4 files changed, 14 insertions(+), 40 deletions(-)
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kiconthemes.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/0001-default-icon-theme.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/default.nix
+ .../0001-qalculate-filename-string-type.patch |   28 -
+ pkgs/applications/kde-apps-15.04/default.nix  |  540 --
+ ...guard-0001-disable-signalplottertest.patch |   36 -
+ .../kdelibs/polkit-install.patch              |   12 -
+ .../kde-apps-15.04/kf5-renames.json           |   70 -
+ .../applications/kde-apps-15.04/packages.json | 5693 -----------------
+ pkgs/applications/kde-apps-15.04/packages.sh  |   22 -
+ .../kde-apps-15.04/plasma5-renames.json       |   20 -
+ pkgs/applications/kde-apps-15.04/renames.json |   31 -
+ .../applications/kde-apps-15.04/setup-hook.sh |   12 -
+ pkgs/desktops/plasma-5.3/default.nix          |  258 -
+ pkgs/desktops/plasma-5.3/kf5-renames.json     |   70 -
+ .../kwin-import-plugin-follow-symlinks.patch  |   13 -
+ .../plasma-5.3/kwin/libinput-0.8.patch        |   25 -
+ .../libkscreen/libkscreen-backend-path.patch  |  130 -
+ pkgs/desktops/plasma-5.3/manifest.sh          |   10 -
+ pkgs/desktops/plasma-5.3/packages.json        | 1358 ----
+ pkgs/desktops/plasma-5.3/packages.sh          |   22 -
+ .../plasma-desktop-hwclock.patch              |   24 -
+ .../plasma-desktop-xkb-rules.patch            |   47 -
+ .../plasma-desktop-zoneinfo.patch             |   18 -
+ .../0001-startkde-NixOS-patches.patch         |  411 --
+ pkgs/desktops/plasma-5.3/renames.json         |   20 -
+ pkgs/desktops/plasma-5.3/setup-hook.sh        |    1 -
+ .../libraries/kde-frameworks-5.10/default.nix |  217 -
+ .../kde-frameworks-5.10/dependencies.sh       |   22 -
+ .../0001-extra-cmake-modules-paths.patch      |   74 -
+ .../kauth/kauth-policy-install.patch          |   13 -
+ ...utils-pluginselector-follow-symlinks.patch |   13 -
+ ...igwidgets-helpclient-follow-symlinks.patch |   13 -
+ .../kdoctools-no-find-docbook-xml.patch       |   12 -
+ .../kinit/0001-kinit-libpath.patch            |   42 -
+ .../kpackage/0001-allow-external-paths.patch  |   25 -
+ ...service-kbuildsycoca-follow-symlinks.patch |   13 -
+ ...ce-kbuildsycoca-no-canonicalize-path.patch |   13 -
+ .../0001-no-qcoreapplication.patch            |   48 -
+ .../kde-frameworks-5.10/packages.json         | 2090 ------
+ .../libraries/kde-frameworks-5.10/packages.sh |   22 -
+ .../plasma-framework-external-paths.patch     |   13 -
+ .../kde-frameworks-5.10/renames.json          |   70 -
+ .../kde-frameworks-5.10/setup-hook.sh         |    1 -
+ pkgs/top-level/all-packages.nix               |    9 +-
+ 42 files changed, 3 insertions(+), 11578 deletions(-)
+ delete mode 100644 pkgs/applications/kde-apps-15.04/cantor/0001-qalculate-filename-string-type.patch
+ delete mode 100644 pkgs/applications/kde-apps-15.04/default.nix
+ delete mode 100644 pkgs/applications/kde-apps-15.04/kde-workspace/ksysguard-0001-disable-signalplottertest.patch
+ delete mode 100644 pkgs/applications/kde-apps-15.04/kdelibs/polkit-install.patch
+ delete mode 100644 pkgs/applications/kde-apps-15.04/kf5-renames.json
+ delete mode 100644 pkgs/applications/kde-apps-15.04/packages.json
+ delete mode 100755 pkgs/applications/kde-apps-15.04/packages.sh
+ delete mode 100644 pkgs/applications/kde-apps-15.04/plasma5-renames.json
+ delete mode 100644 pkgs/applications/kde-apps-15.04/renames.json
+ delete mode 100644 pkgs/applications/kde-apps-15.04/setup-hook.sh
+ delete mode 100644 pkgs/desktops/plasma-5.3/default.nix
+ delete mode 100644 pkgs/desktops/plasma-5.3/kf5-renames.json
+ delete mode 100644 pkgs/desktops/plasma-5.3/kwin/kwin-import-plugin-follow-symlinks.patch
+ delete mode 100644 pkgs/desktops/plasma-5.3/kwin/libinput-0.8.patch
+ delete mode 100644 pkgs/desktops/plasma-5.3/libkscreen/libkscreen-backend-path.patch
+ delete mode 100755 pkgs/desktops/plasma-5.3/manifest.sh
+ delete mode 100644 pkgs/desktops/plasma-5.3/packages.json
+ delete mode 100755 pkgs/desktops/plasma-5.3/packages.sh
+ delete mode 100644 pkgs/desktops/plasma-5.3/plasma-desktop/plasma-desktop-hwclock.patch
+ delete mode 100644 pkgs/desktops/plasma-5.3/plasma-desktop/plasma-desktop-xkb-rules.patch
+ delete mode 100644 pkgs/desktops/plasma-5.3/plasma-desktop/plasma-desktop-zoneinfo.patch
+ delete mode 100644 pkgs/desktops/plasma-5.3/plasma-workspace/0001-startkde-NixOS-patches.patch
+ delete mode 100644 pkgs/desktops/plasma-5.3/renames.json
+ delete mode 100644 pkgs/desktops/plasma-5.3/setup-hook.sh
+ delete mode 100644 pkgs/development/libraries/kde-frameworks-5.10/default.nix
+ delete mode 100755 pkgs/development/libraries/kde-frameworks-5.10/dependencies.sh
+ delete mode 100644 pkgs/development/libraries/kde-frameworks-5.10/extra-cmake-modules/0001-extra-cmake-modules-paths.patch
+ delete mode 100644 pkgs/development/libraries/kde-frameworks-5.10/kauth/kauth-policy-install.patch
+ delete mode 100644 pkgs/development/libraries/kde-frameworks-5.10/kcmutils/kcmutils-pluginselector-follow-symlinks.patch
+ delete mode 100644 pkgs/development/libraries/kde-frameworks-5.10/kconfigwidgets/kconfigwidgets-helpclient-follow-symlinks.patch
+ delete mode 100644 pkgs/development/libraries/kde-frameworks-5.10/kdoctools/kdoctools-no-find-docbook-xml.patch
+ delete mode 100644 pkgs/development/libraries/kde-frameworks-5.10/kinit/0001-kinit-libpath.patch
+ delete mode 100644 pkgs/development/libraries/kde-frameworks-5.10/kpackage/0001-allow-external-paths.patch
+ delete mode 100644 pkgs/development/libraries/kde-frameworks-5.10/kservice/kservice-kbuildsycoca-follow-symlinks.patch
+ delete mode 100644 pkgs/development/libraries/kde-frameworks-5.10/kservice/kservice-kbuildsycoca-no-canonicalize-path.patch
+ delete mode 100644 pkgs/development/libraries/kde-frameworks-5.10/ktexteditor/0001-no-qcoreapplication.patch
+ delete mode 100644 pkgs/development/libraries/kde-frameworks-5.10/packages.json
+ delete mode 100755 pkgs/development/libraries/kde-frameworks-5.10/packages.sh
+ delete mode 100644 pkgs/development/libraries/kde-frameworks-5.10/plasma-framework/plasma-framework-external-paths.patch
+ delete mode 100644 pkgs/development/libraries/kde-frameworks-5.10/renames.json
+ delete mode 100644 pkgs/development/libraries/kde-frameworks-5.10/setup-hook.sh
 
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/default.nix
-index 52b76d3dfc43..6b6b95ab3c70 100644
---- a/pkgs/development/libraries/kde-frameworks-5.15/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/default.nix
-@@ -69,7 +69,7 @@ let
-     kguiaddons = callPackage ./kguiaddons.nix {};
-     khtml = callPackage ./khtml.nix {};
-     ki18n = callPackage ./ki18n.nix {};
--    kiconthemes = callPackage ./kiconthemes {};
-+    kiconthemes = callPackage ./kiconthemes.nix {};
-     kidletime = callPackage ./kidletime.nix {};
-     kimageformats = callPackage ./kimageformats.nix {};
-     kinit = callPackage ./kinit {};
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes.nix b/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes.nix
-new file mode 100644
-index 000000000000..02b516afedc6
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes.nix
-@@ -0,0 +1,13 @@
-+{ kdeFramework, lib, extra-cmake-modules, kconfigwidgets, ki18n
-+, kitemviews, qtsvg
-+}:
-+
-+kdeFramework {
-+  name = "kiconthemes";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ kconfigwidgets kitemviews qtsvg ];
-+  propagatedBuildInputs = [ ki18n ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/0001-default-icon-theme.patch b/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/0001-default-icon-theme.patch
-deleted file mode 100644
-index 0470b32da738..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/0001-default-icon-theme.patch
-+++ /dev/null
-@@ -1,25 +0,0 @@
--From 61dd07a27b229d33ceb386e9f909773d5885999c Mon Sep 17 00:00:00 2001
--From: Thomas Tuegel <ttuegel@gmail.com>
--Date: Tue, 27 Oct 2015 17:14:36 -0500
--Subject: [PATCH] default icon theme
--
-----
-- src/kicontheme.cpp | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/src/kicontheme.cpp b/src/kicontheme.cpp
--index d0ab4b9..dce7773 100644
----- a/src/kicontheme.cpp
--+++ b/src/kicontheme.cpp
--@@ -542,7 +542,7 @@ void KIconTheme::reconfigure()
-- // static
-- QString KIconTheme::defaultThemeName()
-- {
---    return QLatin1String("oxygen");
--+    return QLatin1String("breeze");
-- }
-- 
-- void KIconTheme::assignIconsToContextMenu(ContextMenus type,
---- 
--2.6.2
--
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/default.nix
-deleted file mode 100644
-index 71114f68fb43..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/default.nix
-+++ /dev/null
-@@ -1,14 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kconfigwidgets, ki18n
--, kitemviews, qtsvg
--}:
--
--kdeFramework {
--  name = "kiconthemes";
--  patches = [ ./0001-default-icon-theme.patch ];
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ kconfigwidgets kitemviews qtsvg ];
--  propagatedBuildInputs = [ ki18n ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
+[nixlore: this patch is 379501 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/kde-apps-15.04/cantor/0001-qalculate-filename-string-type.patch b/pkgs/applications/kde-apps-15.04/cantor/0001-qalculate-filename-string-type.patch
+diff --git a/pkgs/applications/kde-apps-15.04/default.nix b/pkgs/applications/kde-apps-15.04/default.nix
+diff --git a/pkgs/applications/kde-apps-15.04/kde-workspace/ksysguard-0001-disable-signalplottertest.patch b/pkgs/applications/kde-apps-15.04/kde-workspace/ksysguard-0001-disable-signalplottertest.patch
+diff --git a/pkgs/applications/kde-apps-15.04/kdelibs/polkit-install.patch b/pkgs/applications/kde-apps-15.04/kdelibs/polkit-install.patch
+diff --git a/pkgs/applications/kde-apps-15.04/kf5-renames.json b/pkgs/applications/kde-apps-15.04/kf5-renames.json
+diff --git a/pkgs/applications/kde-apps-15.04/packages.json b/pkgs/applications/kde-apps-15.04/packages.json
+diff --git a/pkgs/applications/kde-apps-15.04/packages.sh b/pkgs/applications/kde-apps-15.04/packages.sh
+diff --git a/pkgs/applications/kde-apps-15.04/plasma5-renames.json b/pkgs/applications/kde-apps-15.04/plasma5-renames.json
+diff --git a/pkgs/applications/kde-apps-15.04/renames.json b/pkgs/applications/kde-apps-15.04/renames.json
+diff --git a/pkgs/applications/kde-apps-15.04/setup-hook.sh b/pkgs/applications/kde-apps-15.04/setup-hook.sh
+diff --git a/pkgs/desktops/plasma-5.3/default.nix b/pkgs/desktops/plasma-5.3/default.nix
+diff --git a/pkgs/desktops/plasma-5.3/kf5-renames.json b/pkgs/desktops/plasma-5.3/kf5-renames.json
+diff --git a/pkgs/desktops/plasma-5.3/kwin/kwin-import-plugin-follow-symlinks.patch b/pkgs/desktops/plasma-5.3/kwin/kwin-import-plugin-follow-symlinks.patch
+diff --git a/pkgs/desktops/plasma-5.3/kwin/libinput-0.8.patch b/pkgs/desktops/plasma-5.3/kwin/libinput-0.8.patch
+diff --git a/pkgs/desktops/plasma-5.3/libkscreen/libkscreen-backend-path.patch b/pkgs/desktops/plasma-5.3/libkscreen/libkscreen-backend-path.patch
+diff --git a/pkgs/desktops/plasma-5.3/manifest.sh b/pkgs/desktops/plasma-5.3/manifest.sh
+diff --git a/pkgs/desktops/plasma-5.3/packages.json b/pkgs/desktops/plasma-5.3/packages.json
+diff --git a/pkgs/desktops/plasma-5.3/packages.sh b/pkgs/desktops/plasma-5.3/packages.sh
+diff --git a/pkgs/desktops/plasma-5.3/plasma-desktop/plasma-desktop-hwclock.patch b/pkgs/desktops/plasma-5.3/plasma-desktop/plasma-desktop-hwclock.patch
+diff --git a/pkgs/desktops/plasma-5.3/plasma-desktop/plasma-desktop-xkb-rules.patch b/pkgs/desktops/plasma-5.3/plasma-desktop/plasma-desktop-xkb-rules.patch
+diff --git a/pkgs/desktops/plasma-5.3/plasma-desktop/plasma-desktop-zoneinfo.patch b/pkgs/desktops/plasma-5.3/plasma-desktop/plasma-desktop-zoneinfo.patch
+diff --git a/pkgs/desktops/plasma-5.3/plasma-workspace/0001-startkde-NixOS-patches.patch b/pkgs/desktops/plasma-5.3/plasma-workspace/0001-startkde-NixOS-patches.patch
+diff --git a/pkgs/desktops/plasma-5.3/renames.json b/pkgs/desktops/plasma-5.3/renames.json
+diff --git a/pkgs/desktops/plasma-5.3/setup-hook.sh b/pkgs/desktops/plasma-5.3/setup-hook.sh
+diff --git a/pkgs/development/libraries/kde-frameworks-5.10/default.nix b/pkgs/development/libraries/kde-frameworks-5.10/default.nix
+diff --git a/pkgs/development/libraries/kde-frameworks-5.10/dependencies.sh b/pkgs/development/libraries/kde-frameworks-5.10/dependencies.sh
+diff --git a/pkgs/development/libraries/kde-frameworks-5.10/extra-cmake-modules/0001-extra-cmake-modules-paths.patch b/pkgs/development/libraries/kde-frameworks-5.10/extra-cmake-modules/0001-extra-cmake-modules-paths.patch
+diff --git a/pkgs/development/libraries/kde-frameworks-5.10/kauth/kauth-policy-install.patch b/pkgs/development/libraries/kde-frameworks-5.10/kauth/kauth-policy-install.patch
+diff --git a/pkgs/development/libraries/kde-frameworks-5.10/kcmutils/kcmutils-pluginselector-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.10/kcmutils/kcmutils-pluginselector-follow-symlinks.patch
+diff --git a/pkgs/development/libraries/kde-frameworks-5.10/kconfigwidgets/kconfigwidgets-helpclient-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.10/kconfigwidgets/kconfigwidgets-helpclient-follow-symlinks.patch
+diff --git a/pkgs/development/libraries/kde-frameworks-5.10/kdoctools/kdoctools-no-find-docbook-xml.patch b/pkgs/development/libraries/kde-frameworks-5.10/kdoctools/kdoctools-no-find-docbook-xml.patch
+diff --git a/pkgs/development/libraries/kde-frameworks-5.10/kinit/0001-kinit-libpath.patch b/pkgs/development/libraries/kde-frameworks-5.10/kinit/0001-kinit-libpath.patch
+diff --git a/pkgs/development/libraries/kde-frameworks-5.10/kpackage/0001-allow-external-paths.patch b/pkgs/development/libraries/kde-frameworks-5.10/kpackage/0001-allow-external-paths.patch
+diff --git a/pkgs/development/libraries/kde-frameworks-5.10/kservice/kservice-kbuildsycoca-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.10/kservice/kservice-kbuildsycoca-follow-symlinks.patch
+diff --git a/pkgs/development/libraries/kde-frameworks-5.10/kservice/kservice-kbuildsycoca-no-canonicalize-path.patch b/pkgs/development/libraries/kde-frameworks-5.10/kservice/kservice-kbuildsycoca-no-canonicalize-path.patch
+diff --git a/pkgs/development/libraries/kde-frameworks-5.10/ktexteditor/0001-no-qcoreapplication.patch b/pkgs/development/libraries/kde-frameworks-5.10/ktexteditor/0001-no-qcoreapplication.patch
+diff --git a/pkgs/development/libraries/kde-frameworks-5.10/packages.json b/pkgs/development/libraries/kde-frameworks-5.10/packages.json
+diff --git a/pkgs/development/libraries/kde-frameworks-5.10/packages.sh b/pkgs/development/libraries/kde-frameworks-5.10/packages.sh
+diff --git a/pkgs/development/libraries/kde-frameworks-5.10/plasma-framework/plasma-framework-external-paths.patch b/pkgs/development/libraries/kde-frameworks-5.10/plasma-framework/plasma-framework-external-paths.patch
+diff --git a/pkgs/development/libraries/kde-frameworks-5.10/renames.json b/pkgs/development/libraries/kde-frameworks-5.10/renames.json
+diff --git a/pkgs/development/libraries/kde-frameworks-5.10/setup-hook.sh b/pkgs/development/libraries/kde-frameworks-5.10/setup-hook.sh
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/50cc343a40ef08d6482ae551e67c5eb7dc1b311d.patch
