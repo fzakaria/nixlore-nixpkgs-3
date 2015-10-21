@@ -1,47 +1,47 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] dolphin: wrap with Qt paths
-Date: Wed, 21 Oct 2015 14:31:50 +0000
-Message-ID: <10514.patch.51a611462fc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] gwenview: wrap with Qt paths
+Date: Wed, 21 Oct 2015 14:31:51 +0000
+Message-ID: <10514.patch.804320f9b1e6@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/51a611462fc9db63ecb0065989a0f46ba4482863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/804320f9b1e6dc0be9022588c48261b7ee367cd3
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde-apps-15.08/dolphin.nix | 5 +++++
+ pkgs/applications/kde-apps-15.08/gwenview.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/applications/kde-apps-15.08/dolphin.nix b/pkgs/applications/kde-apps-15.08/dolphin.nix
-index 102108a057cd..3218146f510e 100644
---- a/pkgs/applications/kde-apps-15.08/dolphin.nix
-+++ b/pkgs/applications/kde-apps-15.08/dolphin.nix
+diff --git a/pkgs/applications/kde-apps-15.08/gwenview.nix b/pkgs/applications/kde-apps-15.08/gwenview.nix
+index 4e867f4dbb10..732ac11e96d0 100644
+--- a/pkgs/applications/kde-apps-15.08/gwenview.nix
++++ b/pkgs/applications/kde-apps-15.08/gwenview.nix
 @@ -2,6 +2,7 @@
  , lib
  , extra-cmake-modules
  , kdoctools
 +, makeQtWrapper
- , kinit
- , kcmutils
- , kcoreaddons
-@@ -31,6 +32,7 @@ kdeApp {
+ , baloo
+ , exiv2
+ , kactivities
+@@ -18,6 +19,7 @@ kdeApp {
    nativeBuildInputs = [
      extra-cmake-modules
      kdoctools
 +    makeQtWrapper
    ];
    buildInputs = [
-     kinit
-@@ -58,6 +60,9 @@ kdeApp {
-     ktexteditor
-     kwindowsystem
+     exiv2
+@@ -32,6 +34,9 @@ kdeApp {
+     kio
+     qtx11extras
    ];
 +  postInstall = ''
-+    wrapQtProgram "$out/bin/dolphin"
++    wrapQtProgram "$out/bin/gwenview"
 +  '';
    meta = {
      license = with lib.licenses; [ gpl2 fdl12 ];
