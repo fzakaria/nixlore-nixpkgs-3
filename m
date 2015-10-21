@@ -1,41 +1,108 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] nixos/kde5: install a more complete desktop
-Date: Wed, 21 Oct 2015 14:31:58 +0000
-Message-ID: <10514.patch.2d055e17aa7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] Revert "kiconthemes: default theme is breeze"
+Date: Wed, 21 Oct 2015 14:31:59 +0000
+Message-ID: <10514.patch.ad1314aabee8@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/2d055e17aa7dae29e56c080db344b8270dc60aca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/ad1314aabee83a4eaa7adcb6bab3efb30bdbe1b7
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 6454d8725b21fbd8c85acdda4cc1de4e8eb9c1a7.
 ---
- nixos/modules/services/x11/desktop-managers/kde5.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .../libraries/kde-frameworks-5.15/default.nix |  2 +-
+ .../kde-frameworks-5.15/kiconthemes.nix       | 13 ++++++++++
+ .../kiconthemes/0001-default-icon-theme.patch | 25 -------------------
+ .../kiconthemes/default.nix                   | 14 -----------
+ 4 files changed, 14 insertions(+), 40 deletions(-)
+ create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kiconthemes.nix
+ delete mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/0001-default-icon-theme.patch
+ delete mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/default.nix
 
-diff --git a/nixos/modules/services/x11/desktop-managers/kde5.nix b/nixos/modules/services/x11/desktop-managers/kde5.nix
-index 3b428cc612c1..7d740bca1e4a 100644
---- a/nixos/modules/services/x11/desktop-managers/kde5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/kde5.nix
-@@ -97,11 +97,17 @@ in
-         plasma5.plasma-workspace
-         plasma5.plasma-workspace-wallpapers
- 
-+        kdeApps.ark
-         kdeApps.dolphin
-         kdeApps.dolphin-plugins
-+        kdeApps.ffmpegthumbs
-+        kdeApps.gwenview
-+        kdeApps.kate
-+        kdeApps.kdegraphics-thumbnailers
-         kdeApps.konsole
-+        kdeApps.okular
-+        kdeApps.print-manager
- 
--        kdeApps.oxygen-icons
-         pkgs.hicolor_icon_theme
- 
-         plasma5.kde-gtk-config
+diff --git a/pkgs/development/libraries/kde-frameworks-5.15/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/default.nix
+index 52b76d3dfc43..6b6b95ab3c70 100644
+--- a/pkgs/development/libraries/kde-frameworks-5.15/default.nix
++++ b/pkgs/development/libraries/kde-frameworks-5.15/default.nix
+@@ -69,7 +69,7 @@ let
+     kguiaddons = callPackage ./kguiaddons.nix {};
+     khtml = callPackage ./khtml.nix {};
+     ki18n = callPackage ./ki18n.nix {};
+-    kiconthemes = callPackage ./kiconthemes {};
++    kiconthemes = callPackage ./kiconthemes.nix {};
+     kidletime = callPackage ./kidletime.nix {};
+     kimageformats = callPackage ./kimageformats.nix {};
+     kinit = callPackage ./kinit {};
+diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes.nix b/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes.nix
+new file mode 100644
+index 000000000000..02b516afedc6
+--- /dev/null
++++ b/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes.nix
+@@ -0,0 +1,13 @@
++{ kdeFramework, lib, extra-cmake-modules, kconfigwidgets, ki18n
++, kitemviews, qtsvg
++}:
++
++kdeFramework {
++  name = "kiconthemes";
++  nativeBuildInputs = [ extra-cmake-modules ];
++  buildInputs = [ kconfigwidgets kitemviews qtsvg ];
++  propagatedBuildInputs = [ ki18n ];
++  meta = {
++    maintainers = [ lib.maintainers.ttuegel ];
++  };
++}
+diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/0001-default-icon-theme.patch b/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/0001-default-icon-theme.patch
+deleted file mode 100644
+index 0470b32da738..000000000000
+--- a/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/0001-default-icon-theme.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-From 61dd07a27b229d33ceb386e9f909773d5885999c Mon Sep 17 00:00:00 2001
+-From: Thomas Tuegel <ttuegel@gmail.com>
+-Date: Tue, 27 Oct 2015 17:14:36 -0500
+-Subject: [PATCH] default icon theme
+-
+----
+- src/kicontheme.cpp | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/src/kicontheme.cpp b/src/kicontheme.cpp
+-index d0ab4b9..dce7773 100644
+---- a/src/kicontheme.cpp
+-+++ b/src/kicontheme.cpp
+-@@ -542,7 +542,7 @@ void KIconTheme::reconfigure()
+- // static
+- QString KIconTheme::defaultThemeName()
+- {
+--    return QLatin1String("oxygen");
+-+    return QLatin1String("breeze");
+- }
+- 
+- void KIconTheme::assignIconsToContextMenu(ContextMenus type,
+--- 
+-2.6.2
+-
+diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/default.nix
+deleted file mode 100644
+index 71114f68fb43..000000000000
+--- a/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes/default.nix
++++ /dev/null
+@@ -1,14 +0,0 @@
+-{ kdeFramework, lib, extra-cmake-modules, kconfigwidgets, ki18n
+-, kitemviews, qtsvg
+-}:
+-
+-kdeFramework {
+-  name = "kiconthemes";
+-  patches = [ ./0001-default-icon-theme.patch ];
+-  nativeBuildInputs = [ extra-cmake-modules ];
+-  buildInputs = [ kconfigwidgets kitemviews qtsvg ];
+-  propagatedBuildInputs = [ ki18n ];
+-  meta = {
+-    maintainers = [ lib.maintainers.ttuegel ];
+-  };
+-}
