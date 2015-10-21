@@ -1,15 +1,17 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "simonvandel" <simonvandel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plugin "fancy" in Claws Mail is not working
-Date: Wed, 21 Oct 2015 05:52:32 +0000
-Message-ID: <10421.c149790648@nixpkgs.nixlore.dev>
-In-Reply-To: <10421@nixpkgs.nixlore.dev>
-References: <10421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tvheadend: 4.0.4 -> 4.0.6
+Date: Wed, 21 Oct 2015 07:15:52 +0000
+Message-ID: <10505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10421#issuecomment-149790648
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10505
+X-GitHub-Login: simonvandel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ha :).  It shouldn't, I deliberately tried to avoid that.  Thanks.
+Added a comment about network download, and cleaned it up a little
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10505
+base-commit: f608644c23cfcfecbcd98ea20f07164d2ce4b762
