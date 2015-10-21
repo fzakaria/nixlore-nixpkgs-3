@@ -1,12 +1,12 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] perl-CatalystPluginSessionStoreFile: init at 0.18
-Date: Wed, 21 Oct 2015 14:31:33 +0000
-Message-ID: <10514.patch.bb2b74d90019@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] perl-CatalystPluginStatusMessage: init at 1.002000
+Date: Wed, 21 Oct 2015 14:31:34 +0000
+Message-ID: <10514.patch.940daf494dae@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/bb2b74d900199eed7d462af67dd35e4379201479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/940daf494dae21ae3bf8dc628f7b9a3665aa6bfe
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,27 +17,27 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f6fd7de7e23d..c749441c098c 100644
+index c749441c098c..06f79195a674 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -1212,6 +1212,20 @@ let self = _self // overrides; _self = with self; {
+@@ -1254,6 +1254,20 @@ let self = _self // overrides; _self = with self; {
      };
    };
  
-+  CatalystPluginSessionStoreFile = buildPerlPackage rec {
-+    name = "Catalyst-Plugin-Session-Store-File-0.18";
++  CatalystPluginStatusMessage = buildPerlPackage rec {
++    name = "Catalyst-Plugin-StatusMessage-1.002000";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/F/FL/FLORA/${name}.tar.gz";
-+      sha256 = "54738e3ce76f8be8b66947092d28973c73d79d1ee19b5d92b057552f8ff09b4f";
++      url = "mirror://cpan/authors/id/H/HK/HKCLARK/${name}.tar.gz";
++      sha256 = "649c894ab16f9f48ada8f9cc599a7ecbb8891ab3761ff6fd510520c6de407c1f";
 +    };
-+    propagatedBuildInputs = [ CacheCache CatalystPluginSession CatalystRuntime ClassDataInheritable MROCompat ];
++    propagatedBuildInputs = [ CatalystRuntime SubName strictures ];
 +    meta = {
-+      description = "File storage backend for session data";
++      description = "Handle passing of status messages between screens of a web application";
 +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 +      maintainers = [ stdenv.lib.maintainers.rycee ];
 +    };
 +  };
 +
-   CatalystPluginStackTrace = buildPerlPackage {
-     name = "Catalyst-Plugin-StackTrace-0.12";
+   CatalystViewDownload = buildPerlPackage rec {
+     name = "Catalyst-View-Download-0.09";
      src = fetchurl {
