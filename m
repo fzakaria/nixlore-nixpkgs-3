@@ -1,121 +1,195 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] plasma-desktop: fix QML import paths for Qt 5.5
-Date: Wed, 21 Oct 2015 14:31:18 +0000
-Message-ID: <10514.patch.06bed66c2d85@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] plasma-workspace: fix QML import paths for Qt 5.5
+Date: Wed, 21 Oct 2015 14:31:19 +0000
+Message-ID: <10514.patch.8df5411ad1cb@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/06bed66c2d85ca0b433b526ddc0426e8b72734d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/8df5411ad1cbdf131a61dac96de61ebe578be3f5
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plasma-desktop/0001-hwclock.patch         |  6 +--
- .../plasma-desktop/0002-zoneinfo.patch        |  6 +--
- .../0003-qt-5.5-QML-import-paths.patch        | 39 +++++++++++++++++++
- .../plasma-5.4/plasma-desktop/default.nix     |  1 +
- 4 files changed, 46 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/desktops/plasma-5.4/plasma-desktop/0003-qt-5.5-QML-import-paths.patch
+ .../0001-startkde-NixOS-patches.patch         |   8 +-
+ .../0002-qt-5.5-QML-import-paths.patch        | 123 ++++++++++++++++++
+ .../plasma-5.4/plasma-workspace/default.nix   |   5 +-
+ 3 files changed, 131 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/desktops/plasma-5.4/plasma-workspace/0002-qt-5.5-QML-import-paths.patch
 
-diff --git a/pkgs/desktops/plasma-5.4/plasma-desktop/0001-hwclock.patch b/pkgs/desktops/plasma-5.4/plasma-desktop/0001-hwclock.patch
-index 1a0ca99113d9..a0b1f880ba85 100644
---- a/pkgs/desktops/plasma-5.4/plasma-desktop/0001-hwclock.patch
-+++ b/pkgs/desktops/plasma-5.4/plasma-desktop/0001-hwclock.patch
-@@ -1,7 +1,7 @@
--From bce620c9dcb25a4e603b22ead5c004b053dae7bf Mon Sep 17 00:00:00 2001
-+From 618d86f35b83ee9e57da12be9d0866e34e487b88 Mon Sep 17 00:00:00 2001
+diff --git a/pkgs/desktops/plasma-5.4/plasma-workspace/0001-startkde-NixOS-patches.patch b/pkgs/desktops/plasma-5.4/plasma-workspace/0001-startkde-NixOS-patches.patch
+index 6752258112ef..9f2de9c7f9a0 100644
+--- a/pkgs/desktops/plasma-5.4/plasma-workspace/0001-startkde-NixOS-patches.patch
++++ b/pkgs/desktops/plasma-5.4/plasma-workspace/0001-startkde-NixOS-patches.patch
+@@ -1,14 +1,14 @@
+-From d34575dc1edb9fcc8e7608e82e63c6c9d20f37ea Mon Sep 17 00:00:00 2001
++From 3d837f48853987d5adaf69a9498c4cf116368a18 Mon Sep 17 00:00:00 2001
  From: Thomas Tuegel <ttuegel@gmail.com>
- Date: Fri, 28 Aug 2015 10:16:38 -0500
--Subject: [PATCH 1/2] hwclock
-+Subject: [PATCH 1/3] hwclock
+ Date: Thu, 27 Aug 2015 20:36:39 -0500
+-Subject: [PATCH] startkde NixOS patches
++Subject: [PATCH 1/2] startkde NixOS patches
  
  ---
-  kcms/dateandtime/helper.cpp | 6 +-----
-@@ -32,5 +32,5 @@ index cec5ab8..fc4a6b9 100644
-          KProcess::execute(hwclock, QStringList() << "--systohc");
-      }
+  startkde/startkde.cmake | 219 ++++++++++++++++++++----------------------------
+  1 file changed, 89 insertions(+), 130 deletions(-)
+ 
+ diff --git a/startkde/startkde.cmake b/startkde/startkde.cmake
+-index cfbe227..999dd8f 100644
++index 2c4c315..d418253 100644
+ --- a/startkde/startkde.cmake
+ +++ b/startkde/startkde.cmake
+ @@ -1,8 +1,31 @@
+@@ -400,5 +400,5 @@ index cfbe227..999dd8f 100644
+  
+  echo 'startkde: Done.'  1>&2
  -- 
 -2.5.0
 +2.5.2
  
-diff --git a/pkgs/desktops/plasma-5.4/plasma-desktop/0002-zoneinfo.patch b/pkgs/desktops/plasma-5.4/plasma-desktop/0002-zoneinfo.patch
-index 321bf083ae26..900c4d095e87 100644
---- a/pkgs/desktops/plasma-5.4/plasma-desktop/0002-zoneinfo.patch
-+++ b/pkgs/desktops/plasma-5.4/plasma-desktop/0002-zoneinfo.patch
-@@ -1,7 +1,7 @@
--From 2778186be31a8f949135ed99232eafee201a668d Mon Sep 17 00:00:00 2001
-+From decdc77a7e89b6f1bb3d49268b08a43daf4a7147 Mon Sep 17 00:00:00 2001
- From: Thomas Tuegel <ttuegel@gmail.com>
- Date: Fri, 28 Aug 2015 10:16:53 -0500
--Subject: [PATCH 2/2] zoneinfo
-+Subject: [PATCH 2/3] zoneinfo
- 
- ---
-  kcms/dateandtime/helper.cpp | 7 ++++++-
-@@ -26,5 +26,5 @@ index fc4a6b9..7b64d05 100644
-      if (QFile::exists(tz)) { // make sure the new TZ really exists
-          QFile::remove("/etc/localtime");
- -- 
--2.5.0
-+2.5.2
- 
-diff --git a/pkgs/desktops/plasma-5.4/plasma-desktop/0003-qt-5.5-QML-import-paths.patch b/pkgs/desktops/plasma-5.4/plasma-desktop/0003-qt-5.5-QML-import-paths.patch
+diff --git a/pkgs/desktops/plasma-5.4/plasma-workspace/0002-qt-5.5-QML-import-paths.patch b/pkgs/desktops/plasma-5.4/plasma-workspace/0002-qt-5.5-QML-import-paths.patch
 new file mode 100644
-index 000000000000..56d74ee1e94f
+index 000000000000..8eec571654ed
 --- /dev/null
-+++ b/pkgs/desktops/plasma-5.4/plasma-desktop/0003-qt-5.5-QML-import-paths.patch
-@@ -0,0 +1,39 @@
-+From d640d060109e552b333578abc80a36b47e521d4c Mon Sep 17 00:00:00 2001
++++ b/pkgs/desktops/plasma-5.4/plasma-workspace/0002-qt-5.5-QML-import-paths.patch
+@@ -0,0 +1,123 @@
++From 709fe8bff26c9680de13be5e8e5bc587c25a9b2e Mon Sep 17 00:00:00 2001
 +From: Thomas Tuegel <ttuegel@gmail.com>
-+Date: Mon, 19 Oct 2015 18:45:36 -0500
-+Subject: [PATCH 3/3] qt-5.5 QML import paths
++Date: Mon, 19 Oct 2015 18:55:36 -0500
++Subject: [PATCH 2/2] qt-5.5 QML import paths
 +
 +---
-+ containments/desktop/package/contents/ui/main.qml | 2 +-
-+ containments/panel/contents/ui/main.qml           | 2 +-
-+ 2 files changed, 2 insertions(+), 2 deletions(-)
++ applets/analog-clock/contents/ui/analogclock.qml                     | 2 +-
++ applets/batterymonitor/package/contents/ui/BatteryItem.qml           | 2 +-
++ applets/batterymonitor/package/contents/ui/CompactRepresentation.qml | 2 +-
++ applets/batterymonitor/package/contents/ui/PopupDialog.qml           | 2 +-
++ applets/batterymonitor/package/contents/ui/batterymonitor.qml        | 2 +-
++ applets/lock_logout/contents/ui/lockout.qml                          | 2 +-
++ applets/notifications/package/contents/ui/main.qml                   | 2 +-
++ applets/systemtray/package/contents/ui/main.qml                      | 2 +-
++ 8 files changed, 8 insertions(+), 8 deletions(-)
 +
-+diff --git a/containments/desktop/package/contents/ui/main.qml b/containments/desktop/package/contents/ui/main.qml
-+index 8c42706..fc74433 100644
-+--- a/containments/desktop/package/contents/ui/main.qml
-++++ b/containments/desktop/package/contents/ui/main.qml
-+@@ -28,7 +28,7 @@ import org.kde.draganddrop 2.0 as DragDrop
++diff --git a/applets/analog-clock/contents/ui/analogclock.qml b/applets/analog-clock/contents/ui/analogclock.qml
++index edb3af9..7eb839d 100644
++--- a/applets/analog-clock/contents/ui/analogclock.qml
+++++ b/applets/analog-clock/contents/ui/analogclock.qml
++@@ -25,7 +25,7 @@ import org.kde.plasma.calendar 2.0 as PlasmaCalendar
++ import QtQuick.Layouts 1.1
 + 
-+ import org.kde.private.desktopcontainment.desktop 0.1 as Desktop
++ import org.kde.plasma.core 2.0 as PlasmaCore
++-import "logic.js" as Logic
+++import "../code/logic.js" as Logic
 + 
-+-import "LayoutManager.js" as LayoutManager
-++import "../code/LayoutManager.js" as LayoutManager
++ Item {
++     id: analogclock
++diff --git a/applets/batterymonitor/package/contents/ui/BatteryItem.qml b/applets/batterymonitor/package/contents/ui/BatteryItem.qml
++index 8d43797..3322369 100644
++--- a/applets/batterymonitor/package/contents/ui/BatteryItem.qml
+++++ b/applets/batterymonitor/package/contents/ui/BatteryItem.qml
++@@ -26,7 +26,7 @@ import org.kde.plasma.components 2.0 as PlasmaComponents
++ import org.kde.plasma.extras 2.0 as PlasmaExtras
++ import org.kde.plasma.workspace.components 2.0
++ import org.kde.kcoreaddons 1.0 as KCoreAddons
++-import "logic.js" as Logic
+++import "../code/logic.js" as Logic
 + 
-+ DragDrop.DropArea {
++ Item {
++     id: batteryItem
++diff --git a/applets/batterymonitor/package/contents/ui/CompactRepresentation.qml b/applets/batterymonitor/package/contents/ui/CompactRepresentation.qml
++index b4059cb..ae8eeaf 100755
++--- a/applets/batterymonitor/package/contents/ui/CompactRepresentation.qml
+++++ b/applets/batterymonitor/package/contents/ui/CompactRepresentation.qml
++@@ -24,7 +24,7 @@ import QtQuick.Layouts 1.1
++ import org.kde.plasma.core 2.0 as PlasmaCore
++ import org.kde.plasma.components 2.0 as Components
++ import org.kde.plasma.workspace.components 2.0
++-import "logic.js" as Logic
+++import "../code/logic.js" as Logic
++ 
++ MouseArea {
 +     id: root
-+diff --git a/containments/panel/contents/ui/main.qml b/containments/panel/contents/ui/main.qml
-+index 6a6f364..edba48e 100644
-+--- a/containments/panel/contents/ui/main.qml
-++++ b/containments/panel/contents/ui/main.qml
-+@@ -25,7 +25,7 @@ import org.kde.plasma.components 2.0 as PlasmaComponents
++diff --git a/applets/batterymonitor/package/contents/ui/PopupDialog.qml b/applets/batterymonitor/package/contents/ui/PopupDialog.qml
++index d4952c6..2b6586d 100644
++--- a/applets/batterymonitor/package/contents/ui/PopupDialog.qml
+++++ b/applets/batterymonitor/package/contents/ui/PopupDialog.qml
++@@ -23,7 +23,7 @@ import org.kde.plasma.core 2.0 as PlasmaCore
++ import org.kde.plasma.components 2.0 as Components
++ import org.kde.plasma.extras 2.0 as PlasmaExtras
 + import org.kde.kquickcontrolsaddons 2.0
-+ import org.kde.draganddrop 2.0 as DragDrop
++-import "logic.js" as Logic
+++import "../code/logic.js" as Logic
 + 
-+-import "LayoutManager.js" as LayoutManager
-++import "../code/LayoutManager.js" as LayoutManager
++ FocusScope {
++     id: dialog
++diff --git a/applets/batterymonitor/package/contents/ui/batterymonitor.qml b/applets/batterymonitor/package/contents/ui/batterymonitor.qml
++index a086581..6e1e8be 100755
++--- a/applets/batterymonitor/package/contents/ui/batterymonitor.qml
+++++ b/applets/batterymonitor/package/contents/ui/batterymonitor.qml
++@@ -25,7 +25,7 @@ import org.kde.plasma.plasmoid 2.0
++ import org.kde.plasma.core 2.0 as PlasmaCore
++ import org.kde.kcoreaddons 1.0 as KCoreAddons
++ import org.kde.kquickcontrolsaddons 2.0
++-import "logic.js" as Logic
+++import "../code/logic.js" as Logic
 + 
-+ DragDrop.DropArea {
++ Item {
++     id: batterymonitor
++diff --git a/applets/lock_logout/contents/ui/lockout.qml b/applets/lock_logout/contents/ui/lockout.qml
++index d243796..86475df 100644
++--- a/applets/lock_logout/contents/ui/lockout.qml
+++++ b/applets/lock_logout/contents/ui/lockout.qml
++@@ -23,7 +23,7 @@ import org.kde.plasma.plasmoid 2.0
++ import org.kde.plasma.core 2.0 as PlasmaCore
++ import org.kde.plasma.components 2.0
++ import org.kde.kquickcontrolsaddons 2.0
++-import "data.js" as Data
+++import "../code/data.js" as Data
++ 
++ Flow {
++     id: lockout
++diff --git a/applets/notifications/package/contents/ui/main.qml b/applets/notifications/package/contents/ui/main.qml
++index 2871cdb..3f50856 100644
++--- a/applets/notifications/package/contents/ui/main.qml
+++++ b/applets/notifications/package/contents/ui/main.qml
++@@ -28,7 +28,7 @@ import org.kde.plasma.extras 2.0 as PlasmaExtras
++ 
++ import org.kde.plasma.private.notifications 1.0
++ 
++-import "uiproperties.js" as UiProperties
+++import "../code/uiproperties.js" as UiProperties
++ 
++ MouseEventListener {
++     id: notificationsApplet
++diff --git a/applets/systemtray/package/contents/ui/main.qml b/applets/systemtray/package/contents/ui/main.qml
++index 2e26455..864c9c5 100644
++--- a/applets/systemtray/package/contents/ui/main.qml
+++++ b/applets/systemtray/package/contents/ui/main.qml
++@@ -25,7 +25,7 @@ import org.kde.plasma.core 2.0 as PlasmaCore
++ // import org.kde.plasma.extras 2.0 as PlasmaExtras
++ 
++ import org.kde.private.systemtray 2.0 as SystemTray
++-import "Layout.js" as LayoutManager
+++import "../code/Layout.js" as LayoutManager
++ 
++ Item {
 +     id: root
 +-- 
 +2.5.2
 +
-diff --git a/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix b/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix
-index 51b67b343f27..6c9e45212c08 100644
---- a/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix
-+++ b/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix
-@@ -37,6 +37,7 @@ plasmaPackage rec {
-       hwclock = "${utillinux}/sbin/hwclock";
-     })
-     ./0002-zoneinfo.patch
-+    ./0003-qt-5.5-QML-import-paths.patch
+diff --git a/pkgs/desktops/plasma-5.4/plasma-workspace/default.nix b/pkgs/desktops/plasma-5.4/plasma-workspace/default.nix
+index 4a7f8b460ed5..0b4e4165ae6c 100644
+--- a/pkgs/desktops/plasma-5.4/plasma-workspace/default.nix
++++ b/pkgs/desktops/plasma-5.4/plasma-workspace/default.nix
+@@ -28,7 +28,10 @@ plasmaPackage rec {
+     kidletime krunner ktexteditor kwin libkscreen libksysguard
+     plasma-framework qtquick1 qtquickcontrols qtx11extras solid
    ];
-   NIX_CFLAGS_COMPILE = [ "-I${xorgserver}/include/xorg" ];
-   cmakeFlags = [
+-  patches = [ ./0001-startkde-NixOS-patches.patch ];
++  patches = [
++    ./0001-startkde-NixOS-patches.patch
++    ./0002-qt-5.5-QML-import-paths.patch
++  ];
+ 
+   inherit bash coreutils gnused gnugrep socat;
+   inherit kconfig kinit kservice qttools;
