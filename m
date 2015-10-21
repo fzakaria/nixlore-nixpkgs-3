@@ -1,35 +1,21 @@
-From: "wedens" <wedens@eldis.ru>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf: 0.10.4 -> 0.10.8
-Date: Wed, 21 Oct 2015 10:49:36 +0000
-Message-ID: <10508.patch.c67e8c16e3b8@nixpkgs.nixlore.dev>
-In-Reply-To: <10508@nixpkgs.nixlore.dev>
-References: <10508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add 5.12.1 version of Apache ActiveMQ in addition to 5.8.0
+Date: Wed, 21 Oct 2015 11:33:57 +0000
+Message-ID: <10509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10508/commits/c67e8c16e3b84dbb289b7258a96535fd82e3eba2
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10509
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/go-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The Apache ActiveMQ version is currently at `5.8.0`, the most recent stable version is `5.12.1`.
 
-diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
-index 28b8360262a0..d9a35988979b 100644
---- a/pkgs/top-level/go-packages.nix
-+++ b/pkgs/top-level/go-packages.nix
-@@ -607,10 +607,10 @@ let
-   };
- 
-   fzf = buildFromGitHub {
--    rev = "0.10.4";
-+    rev = "0.10.8";
-     owner = "junegunn";
-     repo = "fzf";
--    sha256 = "06wda8pm1invnj4sfwcicw9qim3jdf9s1fcrai7xqz7wgy74qv1f";
-+    sha256 = "0dkf2qb9k7x97lph6y45hmqqig4jkcg176c6jkf2r5866dydq549";
- 
-     buildInputs = [
-       crypto ginkgo gomega junegunn.go-runewidth go-shellwords pkgs.ncurses text
+I looked at the `tomcat` `.nix` files and used that as a template to add another entry for activemq 5.12.1, without overwriting the 5.8.0 version.
+
+If there is no reason to keep the old 5.8.0 version around an alternative would be to just bump that one.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10509
+base-commit: 70d7cfdb8c4bb970daff73418389d7dbadf69005
