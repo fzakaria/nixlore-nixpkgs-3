@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "mucaho" <mucaho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildEnv (breaking texlive): allow very big lists to be passed
-Date: Thu, 15 Oct 2015 21:23:38 +0000
-Message-ID: <9757.c148524994@nixpkgs.nixlore.dev>
-In-Reply-To: <9757@nixpkgs.nixlore.dev>
-References: <9757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grass: 6.4.0RC6 -> 7.0.1
+Date: Wed, 21 Oct 2015 13:48:09 +0000
+Message-ID: <9931.c149901447@nixpkgs.nixlore.dev>
+In-Reply-To: <9931@nixpkgs.nixlore.dev>
+References: <9931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9757#issuecomment-148524994
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9931#issuecomment-149901447
+X-GitHub-Login: mucaho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat: While we wait, maybe we can merge the `sed`-related patch? It would be needed anyway I believe.
+Thanks again for your effort @vbgl !
+Your nix expression compiles fine, however `subversion` and a `gcc` are missing as run-time dependencies on my system.
+Unfortunately I wasn't able to call `Grass` geo-algorithms from `QGis`, but that's not a blocking issue.
