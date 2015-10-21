@@ -1,18 +1,35 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build-fhs-chrootenv: add /etc/mtab -> /proc/mounts symlink
-Date: Wed, 21 Oct 2015 19:36:46 +0000
-Message-ID: <10520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-fhs-chrootenv: add /etc/mtab -> /proc/mounts symlink
+Date: Wed, 21 Oct 2015 19:36:47 +0000
+Message-ID: <10520.patch.ad49db64da90@nixpkgs.nixlore.dev>
+In-Reply-To: <10520@nixpkgs.nixlore.dev>
+References: <10520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10520/commits/ad49db64da904bf408a9f5b54764c8649f54629a
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Needed to be able to run some programs (e.g. tune2fs) in the chroot.
-AFAIK, using /etc/mtab is deprecated, but programs still use it.
 
+AFAIK, /etc/mtab is deprecated, but programs still use it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/10520
-base-commit: 6f156db45bf00766408c3631bedd447b7eabcdf1
+ pkgs/build-support/build-fhs-chrootenv/env.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/build-support/build-fhs-chrootenv/env.nix b/pkgs/build-support/build-fhs-chrootenv/env.nix
+index a245778bf386..4c307a77d126 100644
+--- a/pkgs/build-support/build-fhs-chrootenv/env.nix
++++ b/pkgs/build-support/build-fhs-chrootenv/env.nix
+@@ -98,6 +98,9 @@ let
+       # symlink SSL certs
+       mkdir -p ssl
+       ln -s /host-etc/ssl/certs ssl/certs
++
++      # symlink /etc/mtab -> /proc/mounts (compat for old userspace progs)
++      ln -s /proc/mounts mtab
+     '';
+   };
+ 
