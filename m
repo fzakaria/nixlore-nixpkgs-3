@@ -1,30 +1,33 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] plasma-workspace: use impure wrappers
-Date: Wed, 21 Oct 2015 14:31:00 +0000
-Message-ID: <10514.patch.175e158419d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] nixos/environment: don't set Qt 5 paths
+Date: Wed, 21 Oct 2015 14:31:01 +0000
+Message-ID: <10514.patch.b0ed4fa3aaf5@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/175e158419d75345937574f603b378168ae6e895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/b0ed4fa3aaf5907d10d7747d0b298522a6e5b312
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5.4/plasma-workspace/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/programs/environment.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5.4/plasma-workspace/default.nix b/pkgs/desktops/plasma-5.4/plasma-workspace/default.nix
-index 6ecc56cdb301..a2843a192907 100644
---- a/pkgs/desktops/plasma-5.4/plasma-workspace/default.nix
-+++ b/pkgs/desktops/plasma-5.4/plasma-workspace/default.nix
-@@ -40,6 +40,7 @@ plasmaPackage {
-   '';
-   postInstall = ''
-     export QT_WRAPPER_IMPURE=1
-+    export KDE_WRAPPER_IMPURE=1
-     wrapKDEProgram "$out/bin/ksmserver"
-     wrapKDEProgram "$out/bin/plasmawindowed"
-     wrapKDEProgram "$out/bin/kcminit_startup"
+diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
+index 52f6cc221119..a35b5cc9513e 100644
+--- a/nixos/modules/programs/environment.nix
++++ b/nixos/modules/programs/environment.nix
+@@ -38,9 +38,7 @@ in
+         PERL5LIB = [ "/lib/perl5/site_perl" ];
+         KDEDIRS = [ "" ];
+         STRIGI_PLUGIN_PATH = [ "/lib/strigi/" ];
+-        QT_PLUGIN_PATH = [ "/lib/qt4/plugins" "/lib/kde4/plugins" "/lib/qt5/plugins" ];
+-        QML_IMPORT_PATH = [ "/lib/qt5/imports" ];
+-        QML2_IMPORT_PATH = [ "/lib/qt5/qml" ];
++        QT_PLUGIN_PATH = [ "/lib/qt4/plugins" "/lib/kde4/plugins" ];
+         QTWEBKIT_PLUGIN_PATH = [ "/lib/mozilla/plugins/" ];
+         GTK_PATH = [ "/lib/gtk-2.0" "/lib/gtk-3.0" ];
+         XDG_CONFIG_DIRS = [ "/etc/xdg" ];
