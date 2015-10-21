@@ -1,104 +1,63 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] propagate sonnet dependencies
-Date: Wed, 21 Oct 2015 14:30:35 +0000
-Message-ID: <10514.patch.7fbbffc98f94@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] propagate kwin dependencies
+Date: Wed, 21 Oct 2015 14:30:36 +0000
+Message-ID: <10514.patch.1f7948ee7a2f@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/7fbbffc98f9439a148320ccc9fc6817835f471af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/1f7948ee7a2f399153da304bafd2d4e357149e22
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5.4/kmenuedit.nix                       | 4 ++--
- .../libraries/kde-frameworks-5.14/kdesignerplugin.nix        | 4 ++--
- pkgs/development/libraries/kde-frameworks-5.14/khtml.nix     | 5 +++--
- .../libraries/kde-frameworks-5.14/ktexteditor/default.nix    | 4 ++--
- pkgs/development/libraries/kde-frameworks-5.14/kxmlgui.nix   | 4 ++--
- 5 files changed, 11 insertions(+), 10 deletions(-)
+ pkgs/desktops/plasma-5.4/plasma-desktop/default.nix   | 4 ++--
+ pkgs/desktops/plasma-5.4/plasma-workspace/default.nix | 9 ++++-----
+ 2 files changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5.4/kmenuedit.nix b/pkgs/desktops/plasma-5.4/kmenuedit.nix
-index 51e370562c1a..673a56c9513e 100644
---- a/pkgs/desktops/plasma-5.4/kmenuedit.nix
-+++ b/pkgs/desktops/plasma-5.4/kmenuedit.nix
-@@ -9,9 +9,9 @@ plasmaPackage {
-     kdoctools
+diff --git a/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix b/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix
+index 3a226a6976d7..53b53ec3100c 100644
+--- a/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix
++++ b/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix
+@@ -17,14 +17,14 @@ plasmaPackage {
    ];
    buildInputs = [
--    kxmlgui kdbusaddons kiconthemes sonnet
-+    kxmlgui kdbusaddons kiconthemes
-   ];
--  propagatedBuildInputs = [ kdelibs4support ki18n kio ];
-+  propagatedBuildInputs = [ kdelibs4support ki18n kio sonnet ];
-   postInstall = ''
-     wrapKDEProgram "$out/bin/kmenuedit"
-   '';
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kdesignerplugin.nix b/pkgs/development/libraries/kde-frameworks-5.14/kdesignerplugin.nix
-index dea0e8e896d3..28df24153208 100644
---- a/pkgs/development/libraries/kde-frameworks-5.14/kdesignerplugin.nix
-+++ b/pkgs/development/libraries/kde-frameworks-5.14/kdesignerplugin.nix
-@@ -22,9 +22,9 @@ kdeFramework {
-   buildInputs = [
-     kcompletion kconfig kconfigwidgets kcoreaddons kdewebkit
-     kiconthemes kitemviews kplotting ktextwidgets kwidgetsaddons
--    kxmlgui sonnet
-+    kxmlgui
-   ];
--  propagatedBuildInputs = [ kio ];
-+  propagatedBuildInputs = [ kio sonnet ];
-   meta = {
-     maintainers = [ lib.maintainers.ttuegel ];
-   };
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/khtml.nix b/pkgs/development/libraries/kde-frameworks-5.14/khtml.nix
-index c7ac8f8b3b44..d40df466ebbd 100644
---- a/pkgs/development/libraries/kde-frameworks-5.14/khtml.nix
-+++ b/pkgs/development/libraries/kde-frameworks-5.14/khtml.nix
-@@ -9,10 +9,11 @@ kdeFramework {
-   nativeBuildInputs = [ extra-cmake-modules perl ];
-   buildInputs = [
-     giflib karchive kiconthemes knotifications kwallet kwidgetsaddons
--    kxmlgui phonon qtx11extras sonnet
-+    kxmlgui phonon
+     attica boost fontconfig kcmutils kdbusaddons kded kitemmodels
+-    knewstuff knotifications knotifyconfig kwallet kwin
++    knewstuff knotifications knotifyconfig kwallet
+     libcanberra_kde libXcursor libpulseaudio libXft libxkbfile phonon
+     plasma-workspace qtdeclarative qtx11extras qtsvg
+     xf86inputevdev xf86inputsynaptics xkeyboard_config xinput
    ];
    propagatedBuildInputs = [
--    kcodecs kglobalaccel ki18n kio kjs kparts ktextwidgets kwindowsystem
-+    kcodecs kglobalaccel ki18n kio kjs kparts ktextwidgets
-+    kwindowsystem qtx11extras sonnet
+     baloo kactivities kauth kdeclarative kdelibs4support kemoticons
+-    kglobalaccel ki18n kpeople krunner plasma-framework
++    kglobalaccel ki18n kpeople krunner kwin plasma-framework
    ];
-   meta = {
-     maintainers = [ lib.maintainers.ttuegel ];
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/ktexteditor/default.nix b/pkgs/development/libraries/kde-frameworks-5.14/ktexteditor/default.nix
-index ca43495159d4..39092fbb2784 100644
---- a/pkgs/development/libraries/kde-frameworks-5.14/ktexteditor/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks-5.14/ktexteditor/default.nix
-@@ -8,9 +8,9 @@ kdeFramework {
-   nativeBuildInputs = [ extra-cmake-modules perl ];
+   patches = [
+     (substituteAll {
+diff --git a/pkgs/desktops/plasma-5.4/plasma-workspace/default.nix b/pkgs/desktops/plasma-5.4/plasma-workspace/default.nix
+index 5c4d6f63ddce..b240302ace94 100644
+--- a/pkgs/desktops/plasma-5.4/plasma-workspace/default.nix
++++ b/pkgs/desktops/plasma-5.4/plasma-workspace/default.nix
+@@ -18,14 +18,13 @@ plasmaPackage {
+   ];
    buildInputs = [
-     karchive kconfig kguiaddons kiconthemes kparts qtscript
--    qtxmlpatterns sonnet
-+    qtxmlpatterns
+     kcmutils kcrash kdbusaddons kdesu kdewebkit kjsembed knewstuff
+-    knotifyconfig kpackage ktextwidgets kwallet
+-    kwayland kwin kxmlrpcclient libdbusmenu libkscreen libSM
+-    libXcursor networkmanager-qt pam phonon qtquick1
+-    qtscript qtx11extras solid wayland
++    knotifyconfig kpackage ktextwidgets kwallet kwayland kxmlrpcclient
++    libdbusmenu libkscreen libSM libXcursor networkmanager-qt pam
++    phonon qtquick1 qtscript qtx11extras solid wayland
    ];
--  propagatedBuildInputs = [ ki18n kio ];
-+  propagatedBuildInputs = [ ki18n kio sonnet ];
-   patches = [ ./0001-no-qcoreapplication.patch ];
-   meta = {
-     maintainers = [ lib.maintainers.ttuegel ];
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kxmlgui.nix b/pkgs/development/libraries/kde-frameworks-5.14/kxmlgui.nix
-index 51a38c2688b1..b3b8b39932de 100644
---- a/pkgs/development/libraries/kde-frameworks-5.14/kxmlgui.nix
-+++ b/pkgs/development/libraries/kde-frameworks-5.14/kxmlgui.nix
-@@ -8,9 +8,9 @@ kdeFramework {
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [
-     attica kconfig kconfigwidgets kiconthemes kitemviews
--    ktextwidgets sonnet
-+    ktextwidgets
+   propagatedBuildInputs = [
+     baloo kactivities kdeclarative kdelibs4support kglobalaccel
+-    kidletime krunner ktexteditor libksysguard plasma-framework
++    kidletime krunner ktexteditor kwin libksysguard plasma-framework
    ];
--  propagatedBuildInputs = [ kglobalaccel ki18n kwindowsystem ];
-+  propagatedBuildInputs = [ kglobalaccel ki18n kwindowsystem sonnet ];
-   meta = {
-     maintainers = [ lib.maintainers.ttuegel ];
-   };
+   patches = [ ./0001-startkde-NixOS-patches.patch ];
+ 
