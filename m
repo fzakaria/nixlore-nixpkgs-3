@@ -1,45 +1,34 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] propagate kpeople dependencies
-Date: Wed, 21 Oct 2015 14:30:29 +0000
-Message-ID: <10514.patch.3d18c3ea7241@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] propagated kross dependencies
+Date: Wed, 21 Oct 2015 14:30:30 +0000
+Message-ID: <10514.patch.ed959f5f8393@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/3d18c3ea7241434b1a4e2e9f9e7b6db597f0ab7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/ed959f5f839315799fe6875f5a6994114f1f2ed5
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5.4/plasma-desktop/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/desktops/plasma-5.4/kdeplasma-addons.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix b/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix
-index 83f1d0c0d06c..4b4617164374 100644
---- a/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix
-+++ b/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix
-@@ -16,16 +16,15 @@ plasmaPackage {
-     kdoctools
+diff --git a/pkgs/desktops/plasma-5.4/kdeplasma-addons.nix b/pkgs/desktops/plasma-5.4/kdeplasma-addons.nix
+index 0d11a29c4231..a6f574d9d662 100644
+--- a/pkgs/desktops/plasma-5.4/kdeplasma-addons.nix
++++ b/pkgs/desktops/plasma-5.4/kdeplasma-addons.nix
+@@ -12,7 +12,9 @@ plasmaPackage {
    ];
    buildInputs = [
--    attica boost fontconfig kcmutils kdbusaddons kded
--    kitemmodels knewstuff knotifications
--    knotifyconfig kpeople krunner kwallet kwin libcanberra_kde
--    libXcursor libpulseaudio libXft libxkbfile phonon plasma-framework
--    plasma-workspace qtdeclarative qtx11extras qtsvg xf86inputevdev
--    xf86inputsynaptics xkeyboard_config xinput
-+    attica boost fontconfig kcmutils kdbusaddons kded kitemmodels
-+    knewstuff knotifications knotifyconfig krunner kwallet kwin
-+    libcanberra_kde libXcursor libpulseaudio libXft libxkbfile phonon
-+    plasma-framework plasma-workspace qtdeclarative qtx11extras qtsvg
-+    xf86inputevdev xf86inputsynaptics xkeyboard_config xinput
+     ibus kconfig kconfigwidgets kcoreaddons kcmutils
+-    knewstuff kross krunner kservice kunitconversion plasma-framework
++    knewstuff krunner kservice kunitconversion plasma-framework
++  ];
++  propagatedBuildInputs = [
++    kdelibs4support kio kross qtdeclarative qtx11extras
    ];
-   propagatedBuildInputs = [
-     baloo kactivities kauth kdeclarative kdelibs4support kemoticons
--    kglobalaccel ki18n
-+    kglobalaccel ki18n kpeople
-   ];
-   patches = [
-     (substituteAll {
+-  propagatedBuildInputs = [ kdelibs4support kio qtdeclarative qtx11extras ];
+ }
