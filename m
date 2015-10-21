@@ -1,57 +1,51 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] kgpg: wrap with path to gpg
-Date: Wed, 21 Oct 2015 14:31:47 +0000
-Message-ID: <10514.patch.6884033ffbf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] ark: wrap with paths to wrapper programs
+Date: Wed, 21 Oct 2015 14:31:48 +0000
+Message-ID: <10514.patch.0e19b8f1f050@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/6884033ffbf1bcfcc898716a39f2cc280c6b800f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/0e19b8f1f0500f58c6996ecd899031e9428ee493
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #5697.
 ---
- pkgs/applications/kde-apps-15.08/kgpg.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/applications/kde-apps-15.08/ark.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/applications/kde-apps-15.08/kgpg.nix b/pkgs/applications/kde-apps-15.08/kgpg.nix
-index cf3fe20d5d7e..3ee925197189 100644
---- a/pkgs/applications/kde-apps-15.08/kgpg.nix
-+++ b/pkgs/applications/kde-apps-15.08/kgpg.nix
-@@ -2,12 +2,14 @@
- , lib
- , automoc4
- , cmake
-+, makeWrapper
- , perl
- , pkgconfig
- , boost
- , gpgme
- , kdelibs
- , kdepimlibs
-+, gnupg
+diff --git a/pkgs/applications/kde-apps-15.08/ark.nix b/pkgs/applications/kde-apps-15.08/ark.nix
+index ce984f951f14..36a1ca7cfbd7 100644
+--- a/pkgs/applications/kde-apps-15.08/ark.nix
++++ b/pkgs/applications/kde-apps-15.08/ark.nix
+@@ -14,8 +14,17 @@
+ , kpty
+ , kwidgetsaddons
+ , libarchive
++, p7zip
++, unrar
++, unzipNLS
++, zip
  }:
  
++let PATH = lib.makeSearchPath "bin" [
++      p7zip unrar unzipNLS zip
++    ];
++in
++
  kdeApp {
-@@ -15,6 +17,7 @@ kdeApp {
+   name = "ark";
    nativeBuildInputs = [
-     automoc4
-     cmake
-+    makeWrapper
-     perl
-     pkgconfig
-   ];
-@@ -24,6 +27,10 @@ kdeApp {
-     kdelibs
-     kdepimlibs
+@@ -38,6 +47,10 @@ kdeApp {
+     ki18n
+     kio
    ];
 +  postInstall = ''
-+    wrapProgram "$out/bin/kgpg" \
-+        --prefix PATH : "${gnupg}/bin"
++    wrapQtProgram "$out/bin/ark" \
++        --prefix PATH : "${PATH}"
 +  '';
    meta = {
-     license = [ lib.licenses.gpl2 ];
+     license = with lib.licenses; [ gpl2 lgpl3 ];
      maintainers = [ lib.maintainers.ttuegel ];
