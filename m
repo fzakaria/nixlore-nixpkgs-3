@@ -1,85 +1,115 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] kconfigwidgets: update patches
-Date: Wed, 21 Oct 2015 14:30:45 +0000
-Message-ID: <10514.patch.c30c47261c7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] kpackage: update patches
+Date: Wed, 21 Oct 2015 14:30:46 +0000
+Message-ID: <10514.patch.db6adfe5ab0d@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/c30c47261c7d15c6e2693ec4ac0d8885cfe58313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/db6adfe5ab0d711f7fa66a98d072abc8fc40977e
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../0001-qdiriterator-follow-symlinks.patch   | 25 +++++++++++++++++++
- .../kconfigwidgets/default.nix                |  2 +-
- ...igwidgets-helpclient-follow-symlinks.patch | 13 ----------
- 3 files changed, 26 insertions(+), 14 deletions(-)
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kconfigwidgets/0001-qdiriterator-follow-symlinks.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kconfigwidgets/kconfigwidgets-helpclient-follow-symlinks.patch
+ .../kpackage/0001-allow-external-paths.patch  | 10 ++---
+ .../0002-qdiriterator-follow-symlinks.patch   | 39 +++++++++++++++++++
+ .../kde-frameworks-5.15/kpackage/default.nix  |  5 ++-
+ 3 files changed, 48 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kpackage/0002-qdiriterator-follow-symlinks.patch
 
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kconfigwidgets/0001-qdiriterator-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.15/kconfigwidgets/0001-qdiriterator-follow-symlinks.patch
+diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kpackage/0001-allow-external-paths.patch b/pkgs/development/libraries/kde-frameworks-5.15/kpackage/0001-allow-external-paths.patch
+index 440e979c0086..beede4d7ccb5 100644
+--- a/pkgs/development/libraries/kde-frameworks-5.15/kpackage/0001-allow-external-paths.patch
++++ b/pkgs/development/libraries/kde-frameworks-5.15/kpackage/0001-allow-external-paths.patch
+@@ -1,17 +1,17 @@
+-From fbf10d2059fa1f19a0f0cfa2fda0abb6c435fa78 Mon Sep 17 00:00:00 2001
++From a92ac391b4e6ca335bd7fa78f1addd23c9467931 Mon Sep 17 00:00:00 2001
+ From: Thomas Tuegel <ttuegel@gmail.com>
+ Date: Wed, 28 Jan 2015 07:15:30 -0600
+-Subject: [PATCH] allow external paths
++Subject: [PATCH 1/2] allow external paths
+ 
+ ---
+  src/kpackage/package.cpp | 2 +-
+  1 file changed, 1 insertion(+), 1 deletion(-)
+ 
+ diff --git a/src/kpackage/package.cpp b/src/kpackage/package.cpp
+-index eb4a09b..f70f1a1 100644
++index 539b21a..977a026 100644
+ --- a/src/kpackage/package.cpp
+ +++ b/src/kpackage/package.cpp
+-@@ -758,7 +758,7 @@ PackagePrivate::PackagePrivate()
++@@ -789,7 +789,7 @@ PackagePrivate::PackagePrivate()
+      : QSharedData(),
+        fallbackPackage(0),
+        metadata(0),
+@@ -21,5 +21,5 @@ index eb4a09b..f70f1a1 100644
+        checkedValid(false)
+  {
+ -- 
+-2.1.4
++2.5.2
+ 
+diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kpackage/0002-qdiriterator-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.15/kpackage/0002-qdiriterator-follow-symlinks.patch
 new file mode 100644
-index 000000000000..7a6c0ee90534
+index 000000000000..6e93fca9b21d
 --- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kconfigwidgets/0001-qdiriterator-follow-symlinks.patch
-@@ -0,0 +1,25 @@
-+From 4f84780893d505b2d62a14633dd983baa8ec6e28 Mon Sep 17 00:00:00 2001
++++ b/pkgs/development/libraries/kde-frameworks-5.15/kpackage/0002-qdiriterator-follow-symlinks.patch
+@@ -0,0 +1,39 @@
++From 9fc26c3c0478eb7cb0a531836ba2e3a85d820c88 Mon Sep 17 00:00:00 2001
 +From: Thomas Tuegel <ttuegel@gmail.com>
-+Date: Wed, 14 Oct 2015 06:47:01 -0500
-+Subject: [PATCH] qdiriterator follow symlinks
++Date: Wed, 14 Oct 2015 06:50:28 -0500
++Subject: [PATCH 2/2] qdiriterator follow symlinks
 +
 +---
-+ src/khelpclient.cpp | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
++ src/kpackage/packageloader.cpp            | 2 +-
++ src/kpackage/private/packagejobthread.cpp | 2 +-
++ 2 files changed, 2 insertions(+), 2 deletions(-)
 +
-+diff --git a/src/khelpclient.cpp b/src/khelpclient.cpp
-+index 53a331e..80fbb01 100644
-+--- a/src/khelpclient.cpp
-++++ b/src/khelpclient.cpp
-+@@ -48,7 +48,7 @@ void KHelpClient::invokeHelp(const QString &anchor, const QString &_appname)
-+     QString docPath;
-+     const QStringList desktopDirs = QStandardPaths::standardLocations(QStandardPaths::ApplicationsLocation);
-+     Q_FOREACH (const QString &dir, desktopDirs) {
-+-        QDirIterator it(dir, QStringList() << appname + QLatin1String(".desktop"), QDir::NoFilter, QDirIterator::Subdirectories);
-++        QDirIterator it(dir, QStringList() << appname + QLatin1String(".desktop"), QDir::NoFilter, QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
-+         while (it.hasNext()) {
-+             const QString desktopPath(it.next());
-+             KDesktopFile desktopFile(desktopPath);
++diff --git a/src/kpackage/packageloader.cpp b/src/kpackage/packageloader.cpp
++index eb5ed47..94217f6 100644
++--- a/src/kpackage/packageloader.cpp
+++++ b/src/kpackage/packageloader.cpp
++@@ -241,7 +241,7 @@ QList<KPluginMetaData> PackageLoader::listPackages(const QString &packageFormat,
++         } else {
++             //qDebug() << "Not cached";
++             // If there's no cache file, fall back to listing the directory
++-            const QDirIterator::IteratorFlags flags = QDirIterator::Subdirectories;
+++            const QDirIterator::IteratorFlags flags = QDirIterator::Subdirectories | QDirIterator::FollowSymlinks;
++             const QStringList nameFilters = QStringList(QStringLiteral("metadata.desktop"));
++ 
++             QDirIterator it(plugindir, nameFilters, QDir::Files, flags);
++diff --git a/src/kpackage/private/packagejobthread.cpp b/src/kpackage/private/packagejobthread.cpp
++index ca523b3..1cfa792 100644
++--- a/src/kpackage/private/packagejobthread.cpp
+++++ b/src/kpackage/private/packagejobthread.cpp
++@@ -145,7 +145,7 @@ bool indexDirectory(const QString& dir, const QString& dest)
++     QJsonArray plugins;
++ 
++     int i = 0;
++-    QDirIterator it(dir, QStringList()<<QStringLiteral("*.desktop"), QDir::Files, QDirIterator::Subdirectories);
+++    QDirIterator it(dir, QStringList()<<QStringLiteral("*.desktop"), QDir::Files, QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
++     while (it.hasNext()) {
++         it.next();
++         const QString path = it.fileInfo().absoluteFilePath();
 +-- 
 +2.5.2
 +
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kconfigwidgets/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/kconfigwidgets/default.nix
-index 580914934b67..39315d9616bd 100644
---- a/pkgs/development/libraries/kde-frameworks-5.15/kconfigwidgets/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kconfigwidgets/default.nix
-@@ -7,7 +7,7 @@ kdeFramework {
+diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kpackage/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/kpackage/default.nix
+index 7c3a1afee72a..4e4c2412ced5 100644
+--- a/pkgs/development/libraries/kde-frameworks-5.15/kpackage/default.nix
++++ b/pkgs/development/libraries/kde-frameworks-5.15/kpackage/default.nix
+@@ -12,7 +12,10 @@ kdeFramework {
    nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [ kguiaddons ];
-   propagatedBuildInputs = [ kauth kconfig kcodecs ki18n kwidgetsaddons ];
--  patches = [ ./kconfigwidgets-helpclient-follow-symlinks.patch ];
-+  patches = [ ./0001-qdiriterator-follow-symlinks.patch ];
+   buildInputs = [ karchive kconfig ];
+   propagatedBuildInputs = [ kcoreaddons ki18n ];
+-  patches = [ ./0001-allow-external-paths.patch ];
++  patches = [
++    ./0001-allow-external-paths.patch
++    ./0002-qdiriterator-follow-symlinks.patch
++  ];
    postInstall = ''
-     wrapKDEProgram "$out/bin/preparetips5"
+     wrapKDEProgram "$out/bin/kpackagetool5"
    '';
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kconfigwidgets/kconfigwidgets-helpclient-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.15/kconfigwidgets/kconfigwidgets-helpclient-follow-symlinks.patch
-deleted file mode 100644
-index 3bd946cbd842..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.15/kconfigwidgets/kconfigwidgets-helpclient-follow-symlinks.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/src/khelpclient.cpp b/src/khelpclient.cpp
--index 53a331e..80fbb01 100644
----- a/src/khelpclient.cpp
--+++ b/src/khelpclient.cpp
--@@ -48,7 +48,7 @@ void KHelpClient::invokeHelp(const QString &anchor, const QString &_appname)
--     QString docPath;
--     const QStringList desktopDirs = QStandardPaths::standardLocations(QStandardPaths::ApplicationsLocation);
--     Q_FOREACH (const QString &dir, desktopDirs) {
---        QDirIterator it(dir, QStringList() << appname + QLatin1String(".desktop"), QDir::NoFilter, QDirIterator::Subdirectories);
--+        QDirIterator it(dir, QStringList() << appname + QLatin1String(".desktop"), QDir::NoFilter, QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
--         while (it.hasNext()) {
--             const QString desktopPath(it.next());
--             KDesktopFile desktopFile(desktopPath);
