@@ -1,55 +1,56 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] plasma-desktop: propagate runtime dependencies
-Date: Wed, 21 Oct 2015 14:30:53 +0000
-Message-ID: <10514.patch.7308a158abfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] plasma-workspace: propagate runtime dependencies
+Date: Wed, 21 Oct 2015 14:30:54 +0000
+Message-ID: <10514.patch.761b8f8046ed@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/7308a158abfca400a4d4c0efcf95bf964c31225a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/761b8f8046ed7115f7d4bd947f06ed7817dff817
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../desktops/plasma-5.4/plasma-desktop/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/desktops/plasma-5.4/plasma-workspace/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix b/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix
-index f0271e876874..77dfe3d91820 100644
---- a/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix
-+++ b/pkgs/desktops/plasma-5.4/plasma-desktop/default.nix
-@@ -19,14 +19,14 @@ plasmaPackage {
+diff --git a/pkgs/desktops/plasma-5.4/plasma-workspace/default.nix b/pkgs/desktops/plasma-5.4/plasma-workspace/default.nix
+index 6ccce9dec0ec..6ecc56cdb301 100644
+--- a/pkgs/desktops/plasma-5.4/plasma-workspace/default.nix
++++ b/pkgs/desktops/plasma-5.4/plasma-workspace/default.nix
+@@ -7,7 +7,7 @@
+ , pam, phonon, plasma-framework, qtquick1, qtscript, qtx11extras, wayland
+ , libksysguard, bash, coreutils, gnused, gnugrep, socat, kconfig
+ , kinit, kservice, makeKDEWrapper, qttools, dbus_tools, mkfontdir, xmessage
+-, xprop, xrdb, xset, xsetroot, solid
++, xprop, xrdb, xset, xsetroot, solid, qtquickcontrols
+ }:
+ 
+ plasmaPackage {
+@@ -20,13 +20,13 @@ plasmaPackage {
    buildInputs = [
-     attica boost fontconfig kcmutils kdbusaddons kded kitemmodels
-     knewstuff knotifications knotifyconfig kwallet libcanberra_kde
--    libXcursor libpulseaudio libXft libxkbfile phonon qtdeclarative
--    qtx11extras qtsvg xf86inputevdev xf86inputsynaptics
-+    libXcursor libpulseaudio libXft libxkbfile phonon
-+    qtsvg xf86inputevdev xf86inputsynaptics
-     xkeyboard_config xinput
+     kcmutils kcrash kdbusaddons kdesu kdewebkit kjsembed knewstuff
+     knotifyconfig kpackage ktextwidgets kwallet kwayland kxmlrpcclient
+-    libdbusmenu libSM libXcursor networkmanager-qt pam phonon qtquick1
+-    qtscript qtx11extras solid wayland
++    libdbusmenu libSM libXcursor networkmanager-qt pam phonon
++    qtscript wayland
    ];
    propagatedBuildInputs = [
-     baloo kactivities kauth kdeclarative kdelibs4support kemoticons
-     kglobalaccel ki18n kpeople krunner kwin plasma-framework
--    plasma-workspace
-+    plasma-workspace qtdeclarative qtx11extras
+     baloo kactivities kdeclarative kdelibs4support kglobalaccel
+     kidletime krunner ktexteditor kwin libkscreen libksysguard
+-    plasma-framework
++    plasma-framework qtquick1 qtquickcontrols qtx11extras solid
    ];
-   patches = [
-     (substituteAll {
-@@ -41,6 +41,14 @@ plasmaPackage {
-     "-DSynaptics_INCLUDE_DIRS=${xf86inputsynaptics}/include/xorg"
-   ];
+   patches = [ ./0001-startkde-NixOS-patches.patch ];
+ 
+@@ -39,6 +39,7 @@ plasmaPackage {
+       --replace kdostartupconfig5 $out/bin/kdostartupconfig5
+   '';
    postInstall = ''
-+    # These files are installed in the wrong location.
-+    cd "$out/share/plasma/plasmoids/org.kde.desktopcontainment/contents"
-+    mv "code/LayoutManager.js" "ui/LayoutManager.js"
-+    cd "$out/share/plasma/plasmoids/org.kde.panel/contents"
-+    mv "code/LayoutManager.js" "ui/LayoutManager.js"
-+
-+    cd "$NIX_BUILD_TOP"
-+
-     wrapKDEProgram "$out/bin/kaccess"
-     wrapKDEProgram "$out/bin/solid-action-desktop-gen"
-     wrapKDEProgram "$out/bin/knetattach"
++    export QT_WRAPPER_IMPURE=1
+     wrapKDEProgram "$out/bin/ksmserver"
+     wrapKDEProgram "$out/bin/plasmawindowed"
+     wrapKDEProgram "$out/bin/kcminit_startup"
