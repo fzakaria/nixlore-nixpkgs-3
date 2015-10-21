@@ -1,50 +1,56 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] kwin: remove obsolete patch
-Date: Wed, 21 Oct 2015 14:31:15 +0000
-Message-ID: <10514.patch.fe21b4cdbf16@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] kdoctools: set XDG_DATA_DIRS in setupHook
+Date: Wed, 21 Oct 2015 14:31:16 +0000
+Message-ID: <10514.patch.59d9b721340f@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/fe21b4cdbf1664143e0fed1a6d924285ddb071f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/59d9b721340f73ce62ac0194853a34ba50aa73ee
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plasma-5.4/kwin/libinput-0.8.patch        | 25 -------------------
- 1 file changed, 25 deletions(-)
- delete mode 100644 pkgs/desktops/plasma-5.4/kwin/libinput-0.8.patch
+ .../libraries/kde-frameworks-5.15/kdoctools/default.nix      | 1 +
+ .../libraries/kde-frameworks-5.15/kdoctools/setup-hook.sh    | 5 +++++
+ pkgs/development/libraries/qt-5/5.5/make-qt-wrapper.sh       | 1 -
+ 3 files changed, 6 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kdoctools/setup-hook.sh
 
-diff --git a/pkgs/desktops/plasma-5.4/kwin/libinput-0.8.patch b/pkgs/desktops/plasma-5.4/kwin/libinput-0.8.patch
-deleted file mode 100644
-index d0b9658b3bfc..000000000000
---- a/pkgs/desktops/plasma-5.4/kwin/libinput-0.8.patch
-+++ /dev/null
-@@ -1,25 +0,0 @@
--commit a93a2ab1918630c6d571b5a24379c15a0458d1fa
--Author: Martin Gräßlin <mgraesslin@kde.org>
--Date:   Wed Jan 28 16:20:57 2015 +0100
--
--    Disable libinput integration if >= 0.8 is found
--    
--    libinput 0.8 is incompatible causing the build to fail. As we are in
--    dependency freeze the only option is to disable the build.
--    
--    BUG: 342893
--    FIXED-IN: 5.2.1
--
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 550ef57..8d9c593 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -145,7 +145,7 @@ set_package_properties(UDev PROPERTIES  URL "http://www.freedesktop.org/software
--                                         PURPOSE "Required for input handling on Wayland."
--                         )
-- set(HAVE_INPUT FALSE)
---if (Libinput_FOUND AND UDEV_FOUND)
--+if (Libinput_FOUND AND UDEV_FOUND AND Libinput_VERSION VERSION_LESS 0.8)
--     set(HAVE_INPUT TRUE)
-- endif()
-- 
+diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kdoctools/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/kdoctools/default.nix
+index f67c19f42395..138c3fc33b94 100644
+--- a/pkgs/development/libraries/kde-frameworks-5.15/kdoctools/default.nix
++++ b/pkgs/development/libraries/kde-frameworks-5.15/kdoctools/default.nix
+@@ -4,6 +4,7 @@
+ 
+ kdeFramework {
+   name = "kdoctools";
++  setupHook = ./setup-hook.sh;
+   nativeBuildInputs = [ extra-cmake-modules ];
+   buildInputs = [ karchive ];
+   propagatedBuildInputs = [ ki18n ];
+diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kdoctools/setup-hook.sh b/pkgs/development/libraries/kde-frameworks-5.15/kdoctools/setup-hook.sh
+new file mode 100644
+index 000000000000..5cfffbd622d1
+--- /dev/null
++++ b/pkgs/development/libraries/kde-frameworks-5.15/kdoctools/setup-hook.sh
+@@ -0,0 +1,5 @@
++addXdgData() {
++    addToSearchPath XDG_DATA_DIRS "$1/share"
++}
++
++envHooks+=(addXdgData)
+diff --git a/pkgs/development/libraries/qt-5/5.5/make-qt-wrapper.sh b/pkgs/development/libraries/qt-5/5.5/make-qt-wrapper.sh
+index 156d794af7ff..4eda9f82faa2 100644
+--- a/pkgs/development/libraries/qt-5/5.5/make-qt-wrapper.sh
++++ b/pkgs/development/libraries/qt-5/5.5/make-qt-wrapper.sh
+@@ -2,7 +2,6 @@ addQtDependency() {
+     addToSearchPath QT_PLUGIN_PATH "$1/lib/qt5/plugins"
+     addToSearchPath QML_IMPORT_PATH "$1/lib/qt5/imports"
+     addToSearchPath QML2_IMPORT_PATH "$1/lib/qt5/qml"
+-    addToSearchPath XDG_DATA_DIRS "$1/share"
+ }
+ 
+ wrapQtProgram() {
