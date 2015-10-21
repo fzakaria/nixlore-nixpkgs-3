@@ -1,5626 +1,3004 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] kde-frameworks: 5.14 -> 5.15
-Date: Wed, 21 Oct 2015 14:30:41 +0000
-Message-ID: <10514.patch.240489809580@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] kde-apps: 15.08.1 -> 15.08.2
+Date: Wed, 21 Oct 2015 14:30:42 +0000
+Message-ID: <10514.patch.464b9977a5c2@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/2404898095809ad55ef06b94c245fa540716a4d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/464b9977a5c2c231cfc9f6f97b19c33e86e22956
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde-apps-15.08/default.nix  |   2 +-
- .../libraries/kde-frameworks-5.14/attica.nix  |  11 -
- .../libraries/kde-frameworks-5.14/baloo.nix   |  26 -
- .../kde-frameworks-5.14/bluez-qt.nix          |  17 -
- .../libraries/kde-frameworks-5.14/default.nix | 112 ----
- .../0001-extra-cmake-modules-paths.patch      |  74 ---
- .../extra-cmake-modules/default.nix           |  17 -
- .../extra-cmake-modules/setup-hook.sh         |  15 -
- .../kde-frameworks-5.14/fetchsrcs.sh          |  57 --
- .../frameworkintegration.nix                  |  17 -
- .../kde-frameworks-5.14/kactivities.nix       |  22 -
- .../libraries/kde-frameworks-5.14/kapidox.nix |  12 -
- .../kde-frameworks-5.14/karchive.nix          |  11 -
- .../kde-frameworks-5.14/kauth/default.nix     |  16 -
- .../kauth/kauth-policy-install.patch          |  13 -
- .../kde-frameworks-5.14/kbookmarks.nix        |  25 -
- .../kde-frameworks-5.14/kcmutils/default.nix  |  17 -
- ...utils-pluginselector-follow-symlinks.patch |  13 -
- .../libraries/kde-frameworks-5.14/kcodecs.nix |  11 -
- .../kde-frameworks-5.14/kcompletion.nix       |  14 -
- .../libraries/kde-frameworks-5.14/kconfig.nix |  15 -
- .../kconfigwidgets/default.nix                |  17 -
- ...igwidgets-helpclient-follow-symlinks.patch |  13 -
- .../kde-frameworks-5.14/kcoreaddons.nix       |  13 -
- .../libraries/kde-frameworks-5.14/kcrash.nix  |  16 -
- .../kde-frameworks-5.14/kdbusaddons.nix       |  16 -
- .../kde-frameworks-5.14/kdeclarative.nix      |  21 -
- .../libraries/kde-frameworks-5.14/kded.nix    |  19 -
- .../kde-frameworks-5.14/kdelibs4support.nix   |  32 -
- .../kde-frameworks-5.14/kdesignerplugin.nix   |  31 -
- .../libraries/kde-frameworks-5.14/kdesu.nix   |  13 -
- .../kde-frameworks-5.14/kdewebkit.nix         |  13 -
- .../libraries/kde-frameworks-5.14/kdnssd.nix  |  13 -
- .../kde-frameworks-5.14/kdoctools/default.nix |  19 -
- .../kdoctools-no-find-docbook-xml.patch       |  12 -
- .../kde-frameworks-5.14/kemoticons.nix        |  17 -
- .../kde-frameworks-5.14/kfilemetadata.nix     |  13 -
- .../kde-frameworks-5.14/kglobalaccel.nix      |  22 -
- .../kde-frameworks-5.14/kguiaddons.nix        |  13 -
- .../libraries/kde-frameworks-5.14/khtml.nix   |  21 -
- .../libraries/kde-frameworks-5.14/ki18n.nix   |  16 -
- .../kde-frameworks-5.14/kiconthemes.nix       |  13 -
- .../kde-frameworks-5.14/kidletime.nix         |  15 -
- .../kde-frameworks-5.14/kimageformats.nix     |  13 -
- .../kinit/0001-kinit-libpath.patch            |  42 --
- .../kde-frameworks-5.14/kinit/default.nix     |  17 -
- .../libraries/kde-frameworks-5.14/kio.nix     |  30 -
- .../kde-frameworks-5.14/kitemmodels.nix       |  11 -
- .../kde-frameworks-5.14/kitemviews.nix        |  11 -
- .../kde-frameworks-5.14/kjobwidgets.nix       |  16 -
- .../libraries/kde-frameworks-5.14/kjs.nix     |  15 -
- .../kde-frameworks-5.14/kjsembed.nix          |  17 -
- .../kde-frameworks-5.14/kmediaplayer.nix      |  15 -
- .../kde-frameworks-5.14/knewstuff.nix         |  17 -
- .../kde-frameworks-5.14/knotifications.nix    |  21 -
- .../kde-frameworks-5.14/knotifyconfig.nix     |  13 -
- .../kpackage/0001-allow-external-paths.patch  |  25 -
- .../kde-frameworks-5.14/kpackage/default.nix  |  22 -
- .../libraries/kde-frameworks-5.14/kparts.nix  |  17 -
- .../libraries/kde-frameworks-5.14/kpeople.nix |  15 -
- .../kde-frameworks-5.14/kplotting.nix         |  11 -
- .../libraries/kde-frameworks-5.14/kpty.nix    |  10 -
- .../libraries/kde-frameworks-5.14/kross.nix   |  14 -
- .../libraries/kde-frameworks-5.14/krunner.nix |  16 -
- .../kde-frameworks-5.14/kservice/default.nix  |  18 -
- ...service-kbuildsycoca-follow-symlinks.patch |  13 -
- ...ce-kbuildsycoca-no-canonicalize-path.patch |  13 -
- .../kservice/setup-hook.sh                    |  13 -
- .../0001-no-qcoreapplication.patch            |  48 --
- .../ktexteditor/default.nix                   |  18 -
- .../kde-frameworks-5.14/ktextwidgets.nix      |  16 -
- .../kde-frameworks-5.14/kunitconversion.nix   |  10 -
- .../libraries/kde-frameworks-5.14/kwallet.nix |  21 -
- .../kde-frameworks-5.14/kwidgetsaddons.nix    |  11 -
- .../kde-frameworks-5.14/kwindowsystem.nix     |  13 -
- .../libraries/kde-frameworks-5.14/kxmlgui.nix |  17 -
- .../kde-frameworks-5.14/kxmlrpcclient.nix     |  10 -
- .../kde-frameworks-5.14/modemmanager-qt.nix   |  13 -
- .../kde-frameworks-5.14/networkmanager-qt.nix |  13 -
- .../plasma-framework/default.nix              |  25 -
- .../libraries/kde-frameworks-5.14/solid.nix   |  14 -
- .../libraries/kde-frameworks-5.14/sonnet.nix  |  13 -
- .../libraries/kde-frameworks-5.14/srcs.nix    | 549 ------------------
- .../kde-frameworks-5.14/threadweaver.nix      |  11 -
- .../libraries/kde-frameworks-5.15/attica.nix  |  11 +
- .../libraries/kde-frameworks-5.15/baloo.nix   |  26 +
- .../kde-frameworks-5.15/bluez-qt.nix          |  17 +
- .../libraries/kde-frameworks-5.15/default.nix | 112 ++++
- .../0001-extra-cmake-modules-paths.patch      |  74 +++
- .../extra-cmake-modules/default.nix           |  17 +
- .../extra-cmake-modules/setup-hook.sh         |  15 +
- .../kde-frameworks-5.15/fetchsrcs.sh          |  57 ++
- .../frameworkintegration.nix                  |  17 +
- .../kde-frameworks-5.15/kactivities.nix       |  22 +
- .../libraries/kde-frameworks-5.15/kapidox.nix |  12 +
- .../kde-frameworks-5.15/karchive.nix          |  11 +
- .../kde-frameworks-5.15/kauth/default.nix     |  16 +
- .../kauth/kauth-policy-install.patch          |  13 +
- .../kde-frameworks-5.15/kbookmarks.nix        |  25 +
- .../kde-frameworks-5.15/kcmutils/default.nix  |  17 +
- ...utils-pluginselector-follow-symlinks.patch |  13 +
- .../libraries/kde-frameworks-5.15/kcodecs.nix |  11 +
- .../kde-frameworks-5.15/kcompletion.nix       |  14 +
- .../libraries/kde-frameworks-5.15/kconfig.nix |  15 +
- .../kconfigwidgets/default.nix                |  17 +
- ...igwidgets-helpclient-follow-symlinks.patch |  13 +
- .../kde-frameworks-5.15/kcoreaddons.nix       |  13 +
- .../libraries/kde-frameworks-5.15/kcrash.nix  |  16 +
- .../kde-frameworks-5.15/kdbusaddons.nix       |  16 +
- .../kde-frameworks-5.15/kdeclarative.nix      |  21 +
- .../libraries/kde-frameworks-5.15/kded.nix    |  19 +
- .../kde-frameworks-5.15/kdelibs4support.nix   |  32 +
- .../kde-frameworks-5.15/kdesignerplugin.nix   |  31 +
- .../libraries/kde-frameworks-5.15/kdesu.nix   |  13 +
- .../kde-frameworks-5.15/kdewebkit.nix         |  13 +
- .../libraries/kde-frameworks-5.15/kdnssd.nix  |  13 +
- .../kde-frameworks-5.15/kdoctools/default.nix |  19 +
- .../kdoctools-no-find-docbook-xml.patch       |  12 +
- .../kde-frameworks-5.15/kemoticons.nix        |  17 +
- .../kde-frameworks-5.15/kfilemetadata.nix     |  13 +
- .../kde-frameworks-5.15/kglobalaccel.nix      |  22 +
- .../kde-frameworks-5.15/kguiaddons.nix        |  13 +
- .../libraries/kde-frameworks-5.15/khtml.nix   |  21 +
- .../libraries/kde-frameworks-5.15/ki18n.nix   |  16 +
- .../kde-frameworks-5.15/kiconthemes.nix       |  13 +
- .../kde-frameworks-5.15/kidletime.nix         |  15 +
- .../kde-frameworks-5.15/kimageformats.nix     |  13 +
- .../kinit/0001-kinit-libpath.patch            |  42 ++
- .../kde-frameworks-5.15/kinit/default.nix     |  17 +
- .../libraries/kde-frameworks-5.15/kio.nix     |  30 +
- .../kde-frameworks-5.15/kitemmodels.nix       |  11 +
- .../kde-frameworks-5.15/kitemviews.nix        |  11 +
- .../kde-frameworks-5.15/kjobwidgets.nix       |  16 +
- .../libraries/kde-frameworks-5.15/kjs.nix     |  15 +
- .../kde-frameworks-5.15/kjsembed.nix          |  17 +
- .../kde-frameworks-5.15/kmediaplayer.nix      |  15 +
- .../kde-frameworks-5.15/knewstuff.nix         |  17 +
- .../kde-frameworks-5.15/knotifications.nix    |  21 +
- .../kde-frameworks-5.15/knotifyconfig.nix     |  13 +
- .../kpackage/0001-allow-external-paths.patch  |  25 +
- .../kde-frameworks-5.15/kpackage/default.nix  |  22 +
- .../libraries/kde-frameworks-5.15/kparts.nix  |  17 +
- .../libraries/kde-frameworks-5.15/kpeople.nix |  15 +
- .../kde-frameworks-5.15/kplotting.nix         |  11 +
- .../libraries/kde-frameworks-5.15/kpty.nix    |  10 +
- .../libraries/kde-frameworks-5.15/kross.nix   |  14 +
- .../libraries/kde-frameworks-5.15/krunner.nix |  16 +
- .../kde-frameworks-5.15/kservice/default.nix  |  18 +
- ...service-kbuildsycoca-follow-symlinks.patch |  13 +
- ...ce-kbuildsycoca-no-canonicalize-path.patch |  13 +
- .../kservice/setup-hook.sh                    |  13 +
- .../0001-no-qcoreapplication.patch            |  48 ++
- .../ktexteditor/default.nix                   |  18 +
- .../kde-frameworks-5.15/ktextwidgets.nix      |  16 +
- .../kde-frameworks-5.15/kunitconversion.nix   |  10 +
- .../libraries/kde-frameworks-5.15/kwallet.nix |  21 +
- .../kde-frameworks-5.15/kwidgetsaddons.nix    |  11 +
- .../kde-frameworks-5.15/kwindowsystem.nix     |  13 +
- .../libraries/kde-frameworks-5.15/kxmlgui.nix |  17 +
- .../kde-frameworks-5.15/kxmlrpcclient.nix     |  10 +
- .../kde-frameworks-5.15/modemmanager-qt.nix   |  13 +
- .../kde-frameworks-5.15/networkmanager-qt.nix |  13 +
- .../plasma-framework/default.nix              |  25 +
- .../libraries/kde-frameworks-5.15/solid.nix   |  14 +
- .../libraries/kde-frameworks-5.15/sonnet.nix  |  13 +
- .../libraries/kde-frameworks-5.15/srcs.nix    | 549 ++++++++++++++++++
- .../kde-frameworks-5.15/threadweaver.nix      |  11 +
- pkgs/top-level/all-packages.nix               |   8 +-
- 168 files changed, 2125 insertions(+), 2125 deletions(-)
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/attica.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/baloo.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/bluez-qt.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/extra-cmake-modules/0001-extra-cmake-modules-paths.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/extra-cmake-modules/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/extra-cmake-modules/setup-hook.sh
- delete mode 100755 pkgs/development/libraries/kde-frameworks-5.14/fetchsrcs.sh
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/frameworkintegration.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kactivities.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kapidox.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/karchive.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kauth/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kauth/kauth-policy-install.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kbookmarks.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kcmutils/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kcmutils/kcmutils-pluginselector-follow-symlinks.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kcodecs.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kcompletion.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kconfig.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kconfigwidgets/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kconfigwidgets/kconfigwidgets-helpclient-follow-symlinks.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kcoreaddons.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kcrash.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kdbusaddons.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kdeclarative.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kded.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kdelibs4support.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kdesignerplugin.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kdesu.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kdewebkit.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kdnssd.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kdoctools/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kdoctools/kdoctools-no-find-docbook-xml.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kemoticons.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kfilemetadata.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kglobalaccel.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kguiaddons.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/khtml.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/ki18n.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kiconthemes.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kidletime.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kimageformats.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kinit/0001-kinit-libpath.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kinit/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kio.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kitemmodels.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kitemviews.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kjobwidgets.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kjs.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kjsembed.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kmediaplayer.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/knewstuff.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/knotifications.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/knotifyconfig.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kpackage/0001-allow-external-paths.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kpackage/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kparts.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kpeople.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kplotting.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kpty.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kross.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/krunner.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kservice/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kservice/kservice-kbuildsycoca-follow-symlinks.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kservice/kservice-kbuildsycoca-no-canonicalize-path.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kservice/setup-hook.sh
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/ktexteditor/0001-no-qcoreapplication.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/ktexteditor/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/ktextwidgets.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kunitconversion.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kwallet.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kwidgetsaddons.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kwindowsystem.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kxmlgui.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/kxmlrpcclient.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/modemmanager-qt.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/networkmanager-qt.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/plasma-framework/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/solid.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/sonnet.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/srcs.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.14/threadweaver.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/attica.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/baloo.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/bluez-qt.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/default.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/extra-cmake-modules/0001-extra-cmake-modules-paths.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/extra-cmake-modules/default.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/extra-cmake-modules/setup-hook.sh
- create mode 100755 pkgs/development/libraries/kde-frameworks-5.15/fetchsrcs.sh
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/frameworkintegration.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kactivities.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kapidox.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/karchive.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kauth/default.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kauth/kauth-policy-install.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kbookmarks.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kcmutils/default.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kcmutils/kcmutils-pluginselector-follow-symlinks.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kcodecs.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kcompletion.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kconfig.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kconfigwidgets/default.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kconfigwidgets/kconfigwidgets-helpclient-follow-symlinks.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kcoreaddons.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kcrash.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kdbusaddons.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kdeclarative.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kded.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kdelibs4support.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kdesignerplugin.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kdesu.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kdewebkit.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kdnssd.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kdoctools/default.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kdoctools/kdoctools-no-find-docbook-xml.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kemoticons.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kfilemetadata.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kglobalaccel.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kguiaddons.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/khtml.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/ki18n.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kiconthemes.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kidletime.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kimageformats.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kinit/0001-kinit-libpath.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kinit/default.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kio.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kitemmodels.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kitemviews.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kjobwidgets.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kjs.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kjsembed.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kmediaplayer.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/knewstuff.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/knotifications.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/knotifyconfig.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kpackage/0001-allow-external-paths.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kpackage/default.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kparts.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kpeople.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kplotting.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kpty.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kross.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/krunner.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kservice/default.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kservice/kservice-kbuildsycoca-follow-symlinks.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kservice/kservice-kbuildsycoca-no-canonicalize-path.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kservice/setup-hook.sh
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/ktexteditor/0001-no-qcoreapplication.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/ktexteditor/default.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/ktextwidgets.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kunitconversion.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kwallet.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kwidgetsaddons.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kwindowsystem.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kxmlgui.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/kxmlrpcclient.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/modemmanager-qt.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/networkmanager-qt.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/plasma-framework/default.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/solid.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/sonnet.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/srcs.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.15/threadweaver.nix
+ pkgs/applications/kde-apps-15.08/fetchsrcs.sh |    2 +-
+ pkgs/applications/kde-apps-15.08/srcs.nix     | 1976 ++++++++---------
+ 2 files changed, 989 insertions(+), 989 deletions(-)
 
-diff --git a/pkgs/applications/kde-apps-15.08/default.nix b/pkgs/applications/kde-apps-15.08/default.nix
-index 3d1049f8d5b9..f5a815903208 100644
---- a/pkgs/applications/kde-apps-15.08/default.nix
-+++ b/pkgs/applications/kde-apps-15.08/default.nix
-@@ -63,6 +63,6 @@ let
-     print-manager = callPackage ./print-manager.nix {};
+diff --git a/pkgs/applications/kde-apps-15.08/fetchsrcs.sh b/pkgs/applications/kde-apps-15.08/fetchsrcs.sh
+index aa7adc49123a..e739cc9b1e47 100755
+--- a/pkgs/applications/kde-apps-15.08/fetchsrcs.sh
++++ b/pkgs/applications/kde-apps-15.08/fetchsrcs.sh
+@@ -4,7 +4,7 @@
+ set -x
+ 
+ # The trailing slash at the end is necessary!
+-RELEASE_URL="http://download.kde.org/stable/applications/15.08.1/"
++RELEASE_URL="http://download.kde.org/stable/applications/15.08.2/"
+ EXTRA_WGET_ARGS='-A *.tar.xz'
+ 
+ mkdir tmp; cd tmp
+diff --git a/pkgs/applications/kde-apps-15.08/srcs.nix b/pkgs/applications/kde-apps-15.08/srcs.nix
+index 3c89c39b5edb..d23a21f4add4 100644
+--- a/pkgs/applications/kde-apps-15.08/srcs.nix
++++ b/pkgs/applications/kde-apps-15.08/srcs.nix
+@@ -3,1979 +3,1979 @@
+ 
+ {
+   akonadi = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/akonadi-15.08.1.tar.xz";
+-      sha256 = "19222mzvi34lqdaxavcpx0d1mxfnfynvhv5562rw3d7iqmhvbms6";
+-      name = "akonadi-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/akonadi-15.08.2.tar.xz";
++      sha256 = "1fqv767396ymm57yaqzhvxxcv2rr07m14h41vh7y3xq8n880wx90";
++      name = "akonadi-15.08.2.tar.xz";
+     };
    };
- 
--  newScope = scope: pkgs.kf514.newScope ({ inherit kdeApp; } // scope);
-+  newScope = scope: pkgs.kf515.newScope ({ inherit kdeApp; } // scope);
- 
- in lib.makeScope newScope packages
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/attica.nix b/pkgs/development/libraries/kde-frameworks-5.14/attica.nix
-deleted file mode 100644
-index 98721876c120..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/attica.nix
-+++ /dev/null
-@@ -1,11 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--}:
--
--kdeFramework {
--  name = "attica";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/baloo.nix b/pkgs/development/libraries/kde-frameworks-5.14/baloo.nix
-deleted file mode 100644
-index ce8a7a40e3d7..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/baloo.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kauth, kconfig
--, kcoreaddons, kcrash, kdbusaddons, kfilemetadata, ki18n, kidletime
--, kio, lmdb, qtbase, qtquick1, solid
--}:
--
--kdeFramework {
--  name = "baloo";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [
--    kconfig kcrash kdbusaddons lmdb qtquick1 solid
--  ];
--  propagatedBuildInputs = [
--    kauth kcoreaddons kfilemetadata ki18n kio kidletime qtbase
--  ];
--  postInstall = ''
--    wrapKDEProgram "$out/bin/baloo_file"
--    wrapKDEProgram "$out/bin/baloo_file_extractor"
--    wrapKDEProgram "$out/bin/balooctl"
--    wrapKDEProgram "$out/bin/baloosearch"
--    wrapKDEProgram "$out/bin/balooshow"
--    wrapKDEProgram "$out/bin/baloo-monitor"
--  '';
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/bluez-qt.nix b/pkgs/development/libraries/kde-frameworks-5.14/bluez-qt.nix
-deleted file mode 100644
-index f981b0516f72..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/bluez-qt.nix
-+++ /dev/null
-@@ -1,17 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, qtdeclarative
--}:
--
--kdeFramework {
--  name = "bluez-qt";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ qtdeclarative ];
--  preConfigure = ''
--    substituteInPlace CMakeLists.txt \
--      --replace /lib/udev/rules.d "$out/lib/udev/rules.d"
--  '';
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/default.nix b/pkgs/development/libraries/kde-frameworks-5.14/default.nix
-deleted file mode 100644
-index 1ff433c13c8e..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/default.nix
-+++ /dev/null
-@@ -1,112 +0,0 @@
--# Maintainer's Notes:
--#
--# How To Update
--#  1. Edit the URL in ./manifest.sh
--#  2. Run ./manifest.sh
--#  3. Fix build errors.
--
--{ pkgs, debug ? false }:
--
--let
--
--  inherit (pkgs) lib stdenv;
--
--  mirror = "mirror://kde";
--  srcs = import ./srcs.nix { inherit (pkgs) fetchurl; inherit mirror; };
--
--  kdeFramework = args:
--    let
--      inherit (args) name;
--      inherit (srcs."${name}") src version;
--    in stdenv.mkDerivation (args // {
--      name = "${name}-${version}";
--      inherit src;
--
--      cmakeFlags =
--        (args.cmakeFlags or [])
--        ++ [ "-DBUILD_TESTING=OFF" ]
--        ++ lib.optional debug "-DCMAKE_BUILD_TYPE=Debug";
--
--      meta = {
--        license = with lib.licenses; [
--          lgpl21Plus lgpl3Plus bsd2 mit gpl2Plus gpl3Plus fdl12
--        ];
--        platforms = lib.platforms.linux;
--        homepage = "http://www.kde.org";
--      } // (args.meta or {});
--    });
--
--  addPackages = self: with self; {
--    attica = callPackage ./attica.nix {};
--    baloo = callPackage ./baloo.nix {};
--    bluez-qt = callPackage ./bluez-qt.nix {};
--    extra-cmake-modules = callPackage ./extra-cmake-modules {};
--    frameworkintegration = callPackage ./frameworkintegration.nix {};
--    kactivities = callPackage ./kactivities.nix {};
--    kapidox = callPackage ./kapidox.nix {};
--    karchive = callPackage ./karchive.nix {};
--    kauth = callPackage ./kauth {};
--    kbookmarks = callPackage ./kbookmarks.nix {};
--    kcmutils = callPackage ./kcmutils {};
--    kcodecs = callPackage ./kcodecs.nix {};
--    kcompletion = callPackage ./kcompletion.nix {};
--    kconfig = callPackage ./kconfig.nix {};
--    kconfigwidgets = callPackage ./kconfigwidgets {};
--    kcoreaddons = callPackage ./kcoreaddons.nix {};
--    kcrash = callPackage ./kcrash.nix {};
--    kdbusaddons = callPackage ./kdbusaddons.nix {};
--    kdeclarative = callPackage ./kdeclarative.nix {};
--    kded = callPackage ./kded.nix {};
--    kdelibs4support = callPackage ./kdelibs4support.nix {};
--    kdesignerplugin = callPackage ./kdesignerplugin.nix {};
--    kdewebkit = callPackage ./kdewebkit.nix {};
--    kdesu = callPackage ./kdesu.nix {};
--    kdnssd = callPackage ./kdnssd.nix {};
--    kdoctools = callPackage ./kdoctools {};
--    kemoticons = callPackage ./kemoticons.nix {};
--    kfilemetadata = callPackage ./kfilemetadata.nix {};
--    kglobalaccel = callPackage ./kglobalaccel.nix {};
--    kguiaddons = callPackage ./kguiaddons.nix {};
--    khtml = callPackage ./khtml.nix {};
--    ki18n = callPackage ./ki18n.nix {};
--    kiconthemes = callPackage ./kiconthemes.nix {};
--    kidletime = callPackage ./kidletime.nix {};
--    kimageformats = callPackage ./kimageformats.nix {};
--    kinit = callPackage ./kinit {};
--    kio = callPackage ./kio.nix {};
--    kitemmodels = callPackage ./kitemmodels.nix {};
--    kitemviews = callPackage ./kitemviews.nix {};
--    kjobwidgets = callPackage ./kjobwidgets.nix {};
--    kjs = callPackage ./kjs.nix {};
--    kjsembed = callPackage ./kjsembed.nix {};
--    kmediaplayer = callPackage ./kmediaplayer.nix {};
--    knewstuff = callPackage ./knewstuff.nix {};
--    knotifications = callPackage ./knotifications.nix {};
--    knotifyconfig = callPackage ./knotifyconfig.nix {};
--    kpackage = callPackage ./kpackage {};
--    kparts = callPackage ./kparts.nix {};
--    kpeople = callPackage ./kpeople.nix {};
--    kplotting = callPackage ./kplotting.nix {};
--    kpty = callPackage ./kpty.nix {};
--    kross = callPackage ./kross.nix {};
--    krunner = callPackage ./krunner.nix {};
--    kservice = callPackage ./kservice {};
--    ktexteditor = callPackage ./ktexteditor {};
--    ktextwidgets = callPackage ./ktextwidgets.nix {};
--    kunitconversion = callPackage ./kunitconversion.nix {};
--    kwallet = callPackage ./kwallet.nix {};
--    kwidgetsaddons = callPackage ./kwidgetsaddons.nix {};
--    kwindowsystem = callPackage ./kwindowsystem.nix {};
--    kxmlgui = callPackage ./kxmlgui.nix {};
--    kxmlrpcclient = callPackage ./kxmlrpcclient.nix {};
--    modemmanager-qt = callPackage ./modemmanager-qt.nix {};
--    networkmanager-qt = callPackage ./networkmanager-qt.nix {};
--    plasma-framework = callPackage ./plasma-framework {};
--    solid = callPackage ./solid.nix {};
--    sonnet = callPackage ./sonnet.nix {};
--    threadweaver = callPackage ./threadweaver.nix {};
--  };
--
--  newScope = scope: pkgs.qt55Libs.newScope ({ inherit kdeFramework; } // scope);
--
--in lib.makeScope newScope addPackages
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/extra-cmake-modules/0001-extra-cmake-modules-paths.patch b/pkgs/development/libraries/kde-frameworks-5.14/extra-cmake-modules/0001-extra-cmake-modules-paths.patch
-deleted file mode 100644
-index 9717716faf5b..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/extra-cmake-modules/0001-extra-cmake-modules-paths.patch
-+++ /dev/null
-@@ -1,74 +0,0 @@
--From 3cc148e878b69fc3e0228f3e3bf1bbe689dad87c Mon Sep 17 00:00:00 2001
--From: Thomas Tuegel <ttuegel@gmail.com>
--Date: Fri, 20 Feb 2015 23:17:39 -0600
--Subject: [PATCH] extra-cmake-modules paths
--
-----
-- kde-modules/KDEInstallDirs.cmake | 37 ++++---------------------------------
-- 1 file changed, 4 insertions(+), 33 deletions(-)
--
--diff --git a/kde-modules/KDEInstallDirs.cmake b/kde-modules/KDEInstallDirs.cmake
--index b7cd34d..2f868ac 100644
----- a/kde-modules/KDEInstallDirs.cmake
--+++ b/kde-modules/KDEInstallDirs.cmake
--@@ -193,37 +193,8 @@
-- # (To distribute this file outside of extra-cmake-modules, substitute the full
-- #  License text for the above reference.)
-- 
---# Figure out what the default install directory for libraries should be.
---# This is based on the logic in GNUInstallDirs, but simplified (the
---# GNUInstallDirs code deals with re-configuring, but that is dealt with
---# by the _define_* macros in this module).
--+# The default library directory on NixOS is *always* /lib.
-- set(_LIBDIR_DEFAULT "lib")
---# Override this default 'lib' with 'lib64' iff:
---#  - we are on a Linux, kFreeBSD or Hurd system but NOT cross-compiling
---#  - we are NOT on debian
---#  - we are on a 64 bits system
---# reason is: amd64 ABI: http://www.x86-64.org/documentation/abi.pdf
---# For Debian with multiarch, use 'lib/${CMAKE_LIBRARY_ARCHITECTURE}' if
---# CMAKE_LIBRARY_ARCHITECTURE is set (which contains e.g. "i386-linux-gnu"
---# See http://wiki.debian.org/Multiarch
---if((CMAKE_SYSTEM_NAME MATCHES "Linux|kFreeBSD" OR CMAKE_SYSTEM_NAME STREQUAL "GNU")
---   AND NOT CMAKE_CROSSCOMPILING)
---  if (EXISTS "/etc/debian_version") # is this a debian system ?
---    if(CMAKE_LIBRARY_ARCHITECTURE)
---      set(_LIBDIR_DEFAULT "lib/${CMAKE_LIBRARY_ARCHITECTURE}")
---    endif()
---  else() # not debian, rely on CMAKE_SIZEOF_VOID_P:
---    if(NOT DEFINED CMAKE_SIZEOF_VOID_P)
---      message(AUTHOR_WARNING
---        "Unable to determine default LIB_INSTALL_LIBDIR directory because no target architecture is known. "
---        "Please enable at least one language before including KDEInstallDirs.")
---    else()
---      if("${CMAKE_SIZEOF_VOID_P}" EQUAL "8")
---        set(_LIBDIR_DEFAULT "lib64")
---      endif()
---    endif()
---  endif()
---endif()
-- 
-- set(_gnu_install_dirs_vars
--     BINDIR
--@@ -445,15 +416,15 @@ if(KDE_INSTALL_USE_QT_SYS_PATHS)
--         "QtQuick2 imports"
--         QML_INSTALL_DIR)
-- else()
---    _define_relative(QTPLUGINDIR LIBDIR "plugins"
--+    _define_relative(QTPLUGINDIR LIBDIR "qt5/plugins"
--         "Qt plugins"
--         QT_PLUGIN_INSTALL_DIR)
-- 
---    _define_relative(QTQUICKIMPORTSDIR QTPLUGINDIR "imports"
--+    _define_relative(QTQUICKIMPORTSDIR QTPLUGINDIR "qt5/imports"
--         "QtQuick1 imports"
--         IMPORTS_INSTALL_DIR)
-- 
---    _define_relative(QMLDIR LIBDIR "qml"
--+    _define_relative(QMLDIR LIBDIR "qt5/qml"
--         "QtQuick2 imports"
--         QML_INSTALL_DIR)
-- endif()
---- 
--2.3.0
--
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/extra-cmake-modules/default.nix b/pkgs/development/libraries/kde-frameworks-5.14/extra-cmake-modules/default.nix
-deleted file mode 100644
-index 4d669b72a896..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/extra-cmake-modules/default.nix
-+++ /dev/null
-@@ -1,17 +0,0 @@
--{ kdeFramework, lib, stdenv, cmake, pkgconfig, qttools }:
--
--kdeFramework {
--  name = "extra-cmake-modules";
--  setupHook = ./setup-hook.sh;
--  patches = [ ./0001-extra-cmake-modules-paths.patch ];
--
--  # It is OK to propagate these inputs as long as
--  # extra-cmake-modules is never a propagated input
--  # of some other derivation.
--  propagatedNativeBuildInputs = [ cmake pkgconfig qttools ];
--
--  meta = {
--    license = stdenv.lib.licenses.bsd2;
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/extra-cmake-modules/setup-hook.sh b/pkgs/development/libraries/kde-frameworks-5.14/extra-cmake-modules/setup-hook.sh
-deleted file mode 100644
-index 83ffcc93935a..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/extra-cmake-modules/setup-hook.sh
-+++ /dev/null
-@@ -1,15 +0,0 @@
--makeKDEWrapper() {
--    KSERVICE_BUILD_KDESYCOCA=${KDESYCOCA:+1}
--    local old="$1"
--    local new="$2"
--    shift
--    shift
--    makeQtWrapper "$old" "$new" ${KDESYCOCA:+--set KDESYCOCA "$KDESYCOCA"} "$@"
--}
--
--wrapKDEProgram() {
--    KSERVICE_BUILD_KDESYCOCA=${KDESYCOCA:+1}
--    local prog="$1"
--    shift
--    wrapQtProgram "$prog" ${KDESYCOCA:+--set KDESYCOCA "$KDESYCOCA"} "$@"
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/fetchsrcs.sh b/pkgs/development/libraries/kde-frameworks-5.14/fetchsrcs.sh
-deleted file mode 100755
-index a402d406b8aa..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/fetchsrcs.sh
-+++ /dev/null
-@@ -1,57 +0,0 @@
--#! /usr/bin/env nix-shell
--#! nix-shell -i bash -p coreutils findutils gnused nix wget
--
--set -x
--
--# The trailing slash at the end is necessary!
--RELEASE_URL="http://download.kde.org/stable/frameworks/5.14/"
--EXTRA_WGET_ARGS='-A *.tar.xz'
--
--mkdir tmp; cd tmp
--
--rm -f ../srcs.csv
--
--wget -nH -r -c --no-parent $RELEASE_URL $EXTRA_WGET_ARGS
--
--find . | while read src; do
--    if [[ -f "${src}" ]]; then
--        # Sanitize file name
--        filename=$(basename "$src" | tr '@' '_')
--        nameVersion="${filename%.tar.*}"
--        name=$(echo "$nameVersion" | sed -e 's,-[[:digit:]].*,,' | sed -e 's,-opensource-src$,,')
--        version=$(echo "$nameVersion" | sed -e 's,^\([[:alpha:]][[:alnum:]]*-\)\+,,')
--        echo "$name,$version,$src,$filename" >>../srcs.csv
--    fi
--done
--
--cat >../srcs.nix <<EOF
--# DO NOT EDIT! This file is generated automatically by fetchsrcs.sh
--{ fetchurl, mirror }:
--
--{
--EOF
--
--gawk -F , "{ print \$1 }" ../srcs.csv | sort | uniq | while read name; do
--    versions=$(gawk -F , "/^$name,/ { print \$2 }" ../srcs.csv)
--    latestVersion=$(echo "$versions" | sort -rV | head -n 1)
--    src=$(gawk -F , "/^$name,$latestVersion,/ { print \$3 }" ../srcs.csv)
--    filename=$(gawk -F , "/^$name,$latestVersion,/ { print \$4 }" ../srcs.csv)
--    url="${src:2}"
--    sha256=$(nix-hash --type sha256 --base32 --flat "$src")
--    cat >>../srcs.nix <<EOF
--  $name = {
--    version = "$latestVersion";
--    src = fetchurl {
--      url = "\${mirror}/$url";
--      sha256 = "$sha256";
--      name = "$filename";
--    };
--  };
--EOF
--done
--
--echo "}" >>../srcs.nix
--
--rm -f ../srcs.csv
--
--cd ..
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/frameworkintegration.nix b/pkgs/development/libraries/kde-frameworks-5.14/frameworkintegration.nix
-deleted file mode 100644
-index 26987c385ad5..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/frameworkintegration.nix
-+++ /dev/null
-@@ -1,17 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kbookmarks, kcompletion
--, kconfig, kconfigwidgets, ki18n, kiconthemes, kio, knotifications
--, kwidgetsaddons, libXcursor, qtx11extras
--}:
--
--kdeFramework {
--  name = "frameworkintegration";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [
--    kbookmarks kcompletion kconfig knotifications kwidgetsaddons
--    libXcursor
--  ];
--  propagatedBuildInputs = [ kconfigwidgets ki18n kio kiconthemes qtx11extras ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kactivities.nix b/pkgs/development/libraries/kde-frameworks-5.14/kactivities.nix
-deleted file mode 100644
-index 3cdc3c4144d2..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kactivities.nix
-+++ /dev/null
-@@ -1,22 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, boost, kcmutils, kconfig
--, kcoreaddons, kdbusaddons, kdeclarative, kglobalaccel, ki18n
--, kio, kservice, kwindowsystem, kxmlgui, qtdeclarative
--}:
--
--kdeFramework {
--  name = "kactivities";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [
--    boost kcmutils kconfig kcoreaddons kdbusaddons kservice
--    kxmlgui
--  ];
--  propagatedBuildInputs = [
--    kdeclarative kglobalaccel ki18n kio kwindowsystem qtdeclarative
--  ];
--  postInstall = ''
--    wrapKDEProgram "$out/bin/kactivitymanagerd"
--  '';
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kapidox.nix b/pkgs/development/libraries/kde-frameworks-5.14/kapidox.nix
-deleted file mode 100644
-index 647be8f052c3..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kapidox.nix
-+++ /dev/null
-@@ -1,12 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, python
--}:
--
--kdeFramework {
--  name = "kapidox";
--  nativeBuildInputs = [ extra-cmake-modules python ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/karchive.nix b/pkgs/development/libraries/kde-frameworks-5.14/karchive.nix
-deleted file mode 100644
-index a8d9a0003c3b..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/karchive.nix
-+++ /dev/null
-@@ -1,11 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--}:
--
--kdeFramework {
--  name = "karchive";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kauth/default.nix b/pkgs/development/libraries/kde-frameworks-5.14/kauth/default.nix
-deleted file mode 100644
-index 42a100193340..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kauth/default.nix
-+++ /dev/null
-@@ -1,16 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, kcoreaddons
--, polkitQt
--}:
--
--kdeFramework {
--  name = "kauth";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ polkitQt ];
--  propagatedBuildInputs = [ kcoreaddons ];
--  patches = [ ./kauth-policy-install.patch ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kauth/kauth-policy-install.patch b/pkgs/development/libraries/kde-frameworks-5.14/kauth/kauth-policy-install.patch
-deleted file mode 100644
-index 340155256f28..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kauth/kauth-policy-install.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/KF5AuthConfig.cmake.in b/KF5AuthConfig.cmake.in
--index e859ec7..9a8ab18 100644
----- a/KF5AuthConfig.cmake.in
--+++ b/KF5AuthConfig.cmake.in
--@@ -4,7 +4,7 @@ set(KAUTH_STUB_FILES_DIR "${PACKAGE_PREFIX_DIR}/@KF5_DATA_INSTALL_DIR@/kauth/")
-- 
-- set(KAUTH_BACKEND_NAME "@KAUTH_BACKEND_NAME@")
-- set(KAUTH_HELPER_BACKEND_NAME "@KAUTH_HELPER_BACKEND_NAME@")
---set(KAUTH_POLICY_FILES_INSTALL_DIR "@KAUTH_POLICY_FILES_INSTALL_DIR@")
--+set(KAUTH_POLICY_FILES_INSTALL_DIR "\${CMAKE_INSTALL_PREFIX}/share/polkit-1/actions")
-- set(KAUTH_HELPER_INSTALL_DIR "@KAUTH_HELPER_INSTALL_DIR@")
-- 
-- find_dependency(KF5CoreAddons "@KF5_DEP_VERSION@")
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kbookmarks.nix b/pkgs/development/libraries/kde-frameworks-5.14/kbookmarks.nix
-deleted file mode 100644
-index 1a469ab4db6d..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kbookmarks.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, kcodecs
--, kconfig
--, kconfigwidgets
--, kcoreaddons
--, kiconthemes
--, kxmlgui
--}:
--
--kdeFramework {
--  name = "kbookmarks";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [
--    kcodecs
--    kconfig
--    kconfigwidgets
--    kcoreaddons
--    kiconthemes
--    kxmlgui
--  ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kcmutils/default.nix b/pkgs/development/libraries/kde-frameworks-5.14/kcmutils/default.nix
-deleted file mode 100644
-index a0eb805e62b5..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kcmutils/default.nix
-+++ /dev/null
-@@ -1,17 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kconfigwidgets
--, kcoreaddons, kdeclarative, ki18n, kiconthemes, kitemviews
--, kpackage, kservice, kxmlgui
--}:
--
--kdeFramework {
--  name = "kcmutils";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [
--    kcoreaddons kiconthemes kitemviews kpackage kxmlgui
--  ];
--  propagatedBuildInputs = [ kconfigwidgets kdeclarative ki18n kservice ];
--  patches = [ ./kcmutils-pluginselector-follow-symlinks.patch ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kcmutils/kcmutils-pluginselector-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.14/kcmutils/kcmutils-pluginselector-follow-symlinks.patch
-deleted file mode 100644
-index 47b8dfad1800..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kcmutils/kcmutils-pluginselector-follow-symlinks.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/src/kpluginselector.cpp b/src/kpluginselector.cpp
--index c63241b..2243f94 100644
----- a/src/kpluginselector.cpp
--+++ b/src/kpluginselector.cpp
--@@ -304,7 +304,7 @@ void KPluginSelector::addPlugins(const QString &componentName,
--     QStringList desktopFileNames;
--     const QStringList dirs = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, componentName + QStringLiteral("/kpartplugins"), QStandardPaths::LocateDirectory);
--     Q_FOREACH (const QString &dir, dirs) {
---        QDirIterator it(dir, QStringList() << QStringLiteral("*.desktop"), QDir::NoFilter, QDirIterator::Subdirectories);
--+        QDirIterator it(dir, QStringList() << QStringLiteral("*.desktop"), QDir::NoFilter, QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
--         while (it.hasNext()) {
--             desktopFileNames.append(it.next());
--         }
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kcodecs.nix b/pkgs/development/libraries/kde-frameworks-5.14/kcodecs.nix
-deleted file mode 100644
-index 53a69a69b69c..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kcodecs.nix
-+++ /dev/null
-@@ -1,11 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--}:
--
--kdeFramework {
--  name = "kcodecs";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kcompletion.nix b/pkgs/development/libraries/kde-frameworks-5.14/kcompletion.nix
-deleted file mode 100644
-index e393774f16a5..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kcompletion.nix
-+++ /dev/null
-@@ -1,14 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, kconfig
--, kwidgetsaddons
--}:
--
--kdeFramework {
--  name = "kcompletion";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ kconfig kwidgetsaddons ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kconfig.nix b/pkgs/development/libraries/kde-frameworks-5.14/kconfig.nix
-deleted file mode 100644
-index ce890745767c..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kconfig.nix
-+++ /dev/null
-@@ -1,15 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--}:
--
--kdeFramework {
--  name = "kconfig";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  postInstall = ''
--    wrapKDEProgram "$out/bin/kreadconfig5"
--    wrapKDEProgram "$out/bin/kwriteconfig5"
--  '';
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kconfigwidgets/default.nix b/pkgs/development/libraries/kde-frameworks-5.14/kconfigwidgets/default.nix
-deleted file mode 100644
-index 580914934b67..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kconfigwidgets/default.nix
-+++ /dev/null
-@@ -1,17 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kauth, kcodecs, kconfig
--, kdoctools, kguiaddons, ki18n, kwidgetsaddons
--}:
--
--kdeFramework {
--  name = "kconfigwidgets";
--  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
--  buildInputs = [ kguiaddons ];
--  propagatedBuildInputs = [ kauth kconfig kcodecs ki18n kwidgetsaddons ];
--  patches = [ ./kconfigwidgets-helpclient-follow-symlinks.patch ];
--  postInstall = ''
--    wrapKDEProgram "$out/bin/preparetips5"
--  '';
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kconfigwidgets/kconfigwidgets-helpclient-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.14/kconfigwidgets/kconfigwidgets-helpclient-follow-symlinks.patch
-deleted file mode 100644
-index 3bd946cbd842..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kconfigwidgets/kconfigwidgets-helpclient-follow-symlinks.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/src/khelpclient.cpp b/src/khelpclient.cpp
--index 53a331e..80fbb01 100644
----- a/src/khelpclient.cpp
--+++ b/src/khelpclient.cpp
--@@ -48,7 +48,7 @@ void KHelpClient::invokeHelp(const QString &anchor, const QString &_appname)
--     QString docPath;
--     const QStringList desktopDirs = QStandardPaths::standardLocations(QStandardPaths::ApplicationsLocation);
--     Q_FOREACH (const QString &dir, desktopDirs) {
---        QDirIterator it(dir, QStringList() << appname + QLatin1String(".desktop"), QDir::NoFilter, QDirIterator::Subdirectories);
--+        QDirIterator it(dir, QStringList() << appname + QLatin1String(".desktop"), QDir::NoFilter, QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
--         while (it.hasNext()) {
--             const QString desktopPath(it.next());
--             KDesktopFile desktopFile(desktopPath);
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kcoreaddons.nix b/pkgs/development/libraries/kde-frameworks-5.14/kcoreaddons.nix
-deleted file mode 100644
-index 43c21bb51ef5..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kcoreaddons.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, shared_mime_info
--}:
--
--kdeFramework {
--  name = "kcoreaddons";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ shared_mime_info ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kcrash.nix b/pkgs/development/libraries/kde-frameworks-5.14/kcrash.nix
-deleted file mode 100644
-index bbab78ccb409..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kcrash.nix
-+++ /dev/null
-@@ -1,16 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, kcoreaddons
--, kwindowsystem
--, qtx11extras
--}:
--
--kdeFramework {
--  name = "kcrash";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ kcoreaddons ];
--  propagatedBuildInputs = [ kwindowsystem qtx11extras ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kdbusaddons.nix b/pkgs/development/libraries/kde-frameworks-5.14/kdbusaddons.nix
-deleted file mode 100644
-index ed046e582627..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kdbusaddons.nix
-+++ /dev/null
-@@ -1,16 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, qtx11extras
--}:
--
--kdeFramework {
--  name = "kdbusaddons";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  propagatedBuildInputs = [ qtx11extras ];
--  postInstall = ''
--    wrapKDEProgram "$out/bin/kquitapp5"
--  '';
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kdeclarative.nix b/pkgs/development/libraries/kde-frameworks-5.14/kdeclarative.nix
-deleted file mode 100644
-index aaeb97a067b1..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kdeclarative.nix
-+++ /dev/null
-@@ -1,21 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, epoxy, kconfig
--, kglobalaccel, kguiaddons, ki18n, kiconthemes, kio, kpackage
--, kwidgetsaddons, kwindowsystem, pkgconfig, qtdeclarative
--}:
--
--kdeFramework {
--  name = "kdeclarative";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [
--    epoxy kguiaddons kiconthemes kwidgetsaddons
--  ];
--  propagatedBuildInputs = [
--    kconfig kglobalaccel ki18n kio kpackage kwindowsystem qtdeclarative
--  ];
--  postInstall = ''
--    wrapKDEProgram "$out/bin/kpackagelauncherqml"
--  '';
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kded.nix b/pkgs/development/libraries/kde-frameworks-5.14/kded.nix
-deleted file mode 100644
-index 47ae2d68c68e..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kded.nix
-+++ /dev/null
-@@ -1,19 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, kconfig
--, kcoreaddons
--, kcrash
--, kdbusaddons
--, kdoctools
--, kinit
--, kservice
--}:
--
--kdeFramework {
--  name = "kded";
--  buildInputs = [ kconfig kcoreaddons kcrash kdbusaddons kinit kservice ];
--  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kdelibs4support.nix b/pkgs/development/libraries/kde-frameworks-5.14/kdelibs4support.nix
-deleted file mode 100644
-index 0dd5c4157612..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kdelibs4support.nix
-+++ /dev/null
-@@ -1,32 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, docbook_xml_dtd_45, kauth
--, karchive, kcompletion, kconfig, kconfigwidgets, kcoreaddons
--, kcrash, kdbusaddons, kdesignerplugin, kdoctools, kemoticons
--, kglobalaccel, kguiaddons, ki18n, kiconthemes, kio, kitemmodels
--, kinit, knotifications, kparts, kservice, ktextwidgets
--, kunitconversion, kwidgetsaddons, kwindowsystem, kxmlgui
--, networkmanager, qtsvg, qtx11extras, xlibs
--}:
--
--# TODO: debug docbook detection
--
--kdeFramework {
--  name = "kdelibs4support";
--  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
--  buildInputs = [
--    kcompletion kconfig kservice kwidgetsaddons
--    kxmlgui networkmanager qtsvg qtx11extras xlibs.libSM
--  ];
--  propagatedBuildInputs = [
--    kauth karchive kconfigwidgets kcoreaddons kcrash kdbusaddons
--    kdesignerplugin kemoticons kglobalaccel kguiaddons ki18n kio
--    kiconthemes kitemmodels kinit knotifications kparts ktextwidgets
--    kunitconversion kwindowsystem
--  ];
--  cmakeFlags = [
--    "-DDocBookXML4_DTD_DIR=${docbook_xml_dtd_45}/xml/dtd/docbook"
--    "-DDocBookXML4_DTD_VERSION=4.5"
--  ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kdesignerplugin.nix b/pkgs/development/libraries/kde-frameworks-5.14/kdesignerplugin.nix
-deleted file mode 100644
-index 28df24153208..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kdesignerplugin.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, kcompletion
--, kconfig
--, kconfigwidgets
--, kcoreaddons
--, kdewebkit
--, kdoctools
--, kiconthemes
--, kio
--, kitemviews
--, kplotting
--, ktextwidgets
--, kwidgetsaddons
--, kxmlgui
--, sonnet
--}:
--
--kdeFramework {
--  name = "kdesignerplugin";
--  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
--  buildInputs = [
--    kcompletion kconfig kconfigwidgets kcoreaddons kdewebkit
--    kiconthemes kitemviews kplotting ktextwidgets kwidgetsaddons
--    kxmlgui
--  ];
--  propagatedBuildInputs = [ kio sonnet ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kdesu.nix b/pkgs/development/libraries/kde-frameworks-5.14/kdesu.nix
-deleted file mode 100644
-index 364fbd6a720b..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kdesu.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kcoreaddons, ki18n, kpty
--, kservice
--}:
--
--kdeFramework {
--  name = "kdesu";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ kcoreaddons kservice ];
--  propagatedBuildInputs = [ ki18n kpty ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kdewebkit.nix b/pkgs/development/libraries/kde-frameworks-5.14/kdewebkit.nix
-deleted file mode 100644
-index d361313d1d49..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kdewebkit.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kconfig, kcoreaddons
--, ki18n, kio, kjobwidgets, kparts, kservice, kwallet, qtwebkit
--}:
--
--kdeFramework {
--  name = "kdewebkit";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ kconfig kcoreaddons kjobwidgets kparts kservice kwallet ];
--  propagatedBuildInputs = [ ki18n kio qtwebkit ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kdnssd.nix b/pkgs/development/libraries/kde-frameworks-5.14/kdnssd.nix
-deleted file mode 100644
-index f00432b0c9ce..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kdnssd.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, avahi
--}:
--
--kdeFramework {
--  name = "kdnssd";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ avahi ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kdoctools/default.nix b/pkgs/development/libraries/kde-frameworks-5.14/kdoctools/default.nix
-deleted file mode 100644
-index 0eeaf89c58bb..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kdoctools/default.nix
-+++ /dev/null
-@@ -1,19 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, docbook_xml_dtd_45
--, docbook5_xsl, karchive, ki18n, perl, perlPackages
--}:
--
--kdeFramework {
--  name = "kdoctools";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ karchive ];
--  propagatedBuildInputs = [ ki18n ];
--  propagatedNativeBuildInputs = [ perl perlPackages.URI ];
--  cmakeFlags = [
--    "-DDocBookXML4_DTD_DIR=${docbook_xml_dtd_45}/xml/dtd/docbook"
--    "-DDocBookXSL_DIR=${docbook5_xsl}/xml/xsl/docbook"
--  ];
--  patches = [ ./kdoctools-no-find-docbook-xml.patch ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kdoctools/kdoctools-no-find-docbook-xml.patch b/pkgs/development/libraries/kde-frameworks-5.14/kdoctools/kdoctools-no-find-docbook-xml.patch
-deleted file mode 100644
-index 4e3a33efab32..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kdoctools/kdoctools-no-find-docbook-xml.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 5c4863c..f731775 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -46,7 +46,6 @@ set_package_properties(LibXml2 PROPERTIES
--                       )
-- 
-- 
---find_package(DocBookXML4 "4.5")
-- 
-- set_package_properties(DocBookXML4 PROPERTIES
--                        TYPE REQUIRED
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kemoticons.nix b/pkgs/development/libraries/kde-frameworks-5.14/kemoticons.nix
-deleted file mode 100644
-index d165f84e3a2d..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kemoticons.nix
-+++ /dev/null
-@@ -1,17 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, karchive
--, kconfig
--, kcoreaddons
--, kservice
--}:
--
--kdeFramework {
--  name = "kemoticons";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ karchive kconfig kcoreaddons ];
--  propagatedBuildInputs = [ kservice ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kfilemetadata.nix b/pkgs/development/libraries/kde-frameworks-5.14/kfilemetadata.nix
-deleted file mode 100644
-index 92ca1f26b93b..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kfilemetadata.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, attr, ebook_tools, exiv2
--, ffmpeg, karchive, ki18n, popplerQt, qtbase, taglib
--}:
--
--kdeFramework {
--  name = "kfilemetadata";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ attr ebook_tools exiv2 ffmpeg karchive popplerQt taglib ];
--  propagatedBuildInputs = [ qtbase ki18n ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kglobalaccel.nix b/pkgs/development/libraries/kde-frameworks-5.14/kglobalaccel.nix
-deleted file mode 100644
-index 32f71a7e3dcd..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kglobalaccel.nix
-+++ /dev/null
-@@ -1,22 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, kconfig
--, kcoreaddons
--, kcrash
--, kdbusaddons
--, kwindowsystem
--, qtx11extras
--}:
--
--kdeFramework {
--  name = "kglobalaccel";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ kconfig kcoreaddons kcrash kdbusaddons ];
--  propagatedBuildInputs = [ kwindowsystem qtx11extras ];
--  postInstall = ''
--    wrapKDEProgram "$out/bin/kglobalaccel5"
--  '';
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kguiaddons.nix b/pkgs/development/libraries/kde-frameworks-5.14/kguiaddons.nix
-deleted file mode 100644
-index bc4e9ab11843..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kguiaddons.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, qtx11extras
--}:
--
--kdeFramework {
--  name = "kguiaddons";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ qtx11extras ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/khtml.nix b/pkgs/development/libraries/kde-frameworks-5.14/khtml.nix
-deleted file mode 100644
-index d40df466ebbd..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/khtml.nix
-+++ /dev/null
-@@ -1,21 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, giflib, karchive
--, kcodecs, kglobalaccel, ki18n, kiconthemes, kio, kjs
--, knotifications, kparts, ktextwidgets, kwallet, kwidgetsaddons
--, kwindowsystem, kxmlgui, perl, phonon, qtx11extras, sonnet
--}:
--
--kdeFramework {
--  name = "khtml";
--  nativeBuildInputs = [ extra-cmake-modules perl ];
--  buildInputs = [
--    giflib karchive kiconthemes knotifications kwallet kwidgetsaddons
--    kxmlgui phonon
--  ];
--  propagatedBuildInputs = [
--    kcodecs kglobalaccel ki18n kio kjs kparts ktextwidgets
--    kwindowsystem qtx11extras sonnet
--  ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/ki18n.nix b/pkgs/development/libraries/kde-frameworks-5.14/ki18n.nix
-deleted file mode 100644
-index 915e3294b465..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/ki18n.nix
-+++ /dev/null
-@@ -1,16 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, gettext
--, python
--, qtscript
--}:
--
--kdeFramework {
--  name = "ki18n";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ qtscript ];
--  propagatedNativeBuildInputs = [ gettext python ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kiconthemes.nix b/pkgs/development/libraries/kde-frameworks-5.14/kiconthemes.nix
-deleted file mode 100644
-index 02b516afedc6..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kiconthemes.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kconfigwidgets, ki18n
--, kitemviews, qtsvg
--}:
--
--kdeFramework {
--  name = "kiconthemes";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ kconfigwidgets kitemviews qtsvg ];
--  propagatedBuildInputs = [ ki18n ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kidletime.nix b/pkgs/development/libraries/kde-frameworks-5.14/kidletime.nix
-deleted file mode 100644
-index fc0865600239..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kidletime.nix
-+++ /dev/null
-@@ -1,15 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, qtbase
--, qtx11extras
--}:
--
--kdeFramework {
--  name = "kidletime";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ qtx11extras ];
--  propagatedBuildInputs = [ qtbase ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kimageformats.nix b/pkgs/development/libraries/kde-frameworks-5.14/kimageformats.nix
-deleted file mode 100644
-index 49d66bbcc2c6..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kimageformats.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, ilmbase
--}:
--
--kdeFramework {
--  name = "kimageformats";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  NIX_CFLAGS_COMPILE = "-I${ilmbase}/include/OpenEXR";
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kinit/0001-kinit-libpath.patch b/pkgs/development/libraries/kde-frameworks-5.14/kinit/0001-kinit-libpath.patch
-deleted file mode 100644
-index 9c76079a382a..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kinit/0001-kinit-libpath.patch
-+++ /dev/null
-@@ -1,42 +0,0 @@
--From 723c9b1268a04127647a1c20eebe9804150566dd Mon Sep 17 00:00:00 2001
--From: Thomas Tuegel <ttuegel@gmail.com>
--Date: Sat, 13 Jun 2015 08:57:55 -0500
--Subject: [PATCH] kinit libpath
--
-----
-- src/kdeinit/kinit.cpp | 18 ++++++++++--------
-- 1 file changed, 10 insertions(+), 8 deletions(-)
--
--diff --git a/src/kdeinit/kinit.cpp b/src/kdeinit/kinit.cpp
--index 9e775b6..0ac5646 100644
----- a/src/kdeinit/kinit.cpp
--+++ b/src/kdeinit/kinit.cpp
--@@ -660,15 +660,17 @@ static pid_t launch(int argc, const char *_name, const char *args,
--         if (!libpath.isEmpty()) {
--             if (!l.load()) {
--                 if (libpath_relative) {
---                    // NB: Because Qt makes the actual dlopen() call, the
---                    //     RUNPATH of kdeinit is *not* respected - see
---                    //     https://sourceware.org/bugzilla/show_bug.cgi?id=13945
---                    //     - so we try hacking it in ourselves
---                    QString install_lib_dir = QFile::decodeName(
---                            CMAKE_INSTALL_PREFIX "/" LIB_INSTALL_DIR "/");
---                    libpath = install_lib_dir + libpath;
---                    l.setFileName(libpath);
--+                  // Use QT_PLUGIN_PATH to find shared library directories
--+                  // For KF5, the plugin path is /lib/qt5/plugins/, so kdeinit5
--+                  // shared libraries should be in /lib/qt5/plugins/../../
--+                  const QRegExp pathSepRegExp(QString::fromLatin1("[:\b]"));
--+                  const QString up = QString::fromLocal8Bit("/../../");
--+                  const QStringList paths = QString::fromLocal8Bit(qgetenv("QT_PLUGIN_PATH")).split(pathSepRegExp, QString::KeepEmptyParts);
--+                  Q_FOREACH (const QString &path, paths) {
--+                    l.setFileName(path + up + libpath);
--                     l.load();
--+                    if (l.isLoaded()) break;
--+                  }
--                 }
--             }
--             if (!l.isLoaded()) {
---- 
--2.4.2
--
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kinit/default.nix b/pkgs/development/libraries/kde-frameworks-5.14/kinit/default.nix
-deleted file mode 100644
-index 5f644d7c424e..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kinit/default.nix
-+++ /dev/null
-@@ -1,17 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kconfig, kcrash
--, kdoctools, ki18n, kio, kservice, kwindowsystem, libcap
--, libcap_progs
--}:
--
--# TODO: setuid wrapper
--
--kdeFramework {
--  name = "kinit";
--  nativeBuildInputs = [ extra-cmake-modules kdoctools libcap_progs ];
--  buildInputs = [ kconfig kcrash kservice libcap ];
--  propagatedBuildInputs = [ ki18n kio kwindowsystem ];
--  patches = [ ./0001-kinit-libpath.patch ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kio.nix b/pkgs/development/libraries/kde-frameworks-5.14/kio.nix
-deleted file mode 100644
-index 58d5667a50e0..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kio.nix
-+++ /dev/null
-@@ -1,30 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, acl, karchive
--, kbookmarks, kcompletion, kconfig, kconfigwidgets, kcoreaddons
--, kdbusaddons, kdoctools, ki18n, kiconthemes, kitemviews
--, kjobwidgets, knotifications, kservice, ktextwidgets, kwallet
--, kwidgetsaddons, kwindowsystem, kxmlgui, qtscript, qtx11extras
--, solid
--}:
--
--kdeFramework {
--  name = "kio";
--  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
--  buildInputs = [
--    acl karchive kconfig kcoreaddons kdbusaddons kiconthemes
--    knotifications ktextwidgets kwallet kwidgetsaddons
--    qtscript
--  ];
--  propagatedBuildInputs = [
--    kbookmarks kcompletion kconfigwidgets ki18n kitemviews kjobwidgets
--    kservice kwindowsystem kxmlgui solid qtx11extras
--  ];
--  postInstall = ''
--    wrapKDEProgram "$out/bin/kcookiejar5"
--    wrapKDEProgram "$out/bin/ktelnetservice5"
--    wrapKDEProgram "$out/bin/ktrash5"
--    wrapKDEProgram "$out/bin/kmailservice5"
--  '';
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kitemmodels.nix b/pkgs/development/libraries/kde-frameworks-5.14/kitemmodels.nix
-deleted file mode 100644
-index a9024d771cc3..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kitemmodels.nix
-+++ /dev/null
-@@ -1,11 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--}:
--
--kdeFramework {
--  name = "kitemmodels";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kitemviews.nix b/pkgs/development/libraries/kde-frameworks-5.14/kitemviews.nix
-deleted file mode 100644
-index 931019ce495d..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kitemviews.nix
-+++ /dev/null
-@@ -1,11 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--}:
--
--kdeFramework {
--  name = "kitemviews";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kjobwidgets.nix b/pkgs/development/libraries/kde-frameworks-5.14/kjobwidgets.nix
-deleted file mode 100644
-index 746edf12eea0..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kjobwidgets.nix
-+++ /dev/null
-@@ -1,16 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, kcoreaddons
--, kwidgetsaddons
--, qtx11extras
--}:
--
--kdeFramework {
--  name = "kjobwidgets";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ kcoreaddons kwidgetsaddons ];
--  propagatedBuildInputs = [ qtx11extras ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kjs.nix b/pkgs/development/libraries/kde-frameworks-5.14/kjs.nix
-deleted file mode 100644
-index 902674d49b76..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kjs.nix
-+++ /dev/null
-@@ -1,15 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, kdoctools
--}:
--
--kdeFramework {
--  name = "kjs";
--  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
--  postInstall = ''
--    wrapKDEProgram "$out/bin/kjs5"
--  '';
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kjsembed.nix b/pkgs/development/libraries/kde-frameworks-5.14/kjsembed.nix
-deleted file mode 100644
-index 6997e48d07b7..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kjsembed.nix
-+++ /dev/null
-@@ -1,17 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kdoctools, ki18n, kjs
--, qtsvg
--}:
--
--kdeFramework {
--  name = "kjsembed";
--  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
--  buildInputs = [ qtsvg ];
--  propagatedBuildInputs = [ ki18n kjs ];
--  postInstall = ''
--    wrapKDEProgram "$out/bin/kjscmd5"
--    wrapKDEProgram "$out/bin/kjsconsole"
--  '';
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kmediaplayer.nix b/pkgs/development/libraries/kde-frameworks-5.14/kmediaplayer.nix
-deleted file mode 100644
-index 460458b22323..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kmediaplayer.nix
-+++ /dev/null
-@@ -1,15 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, kparts
--, kxmlgui
--}:
--
--kdeFramework {
--  name = "kmediaplayer";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ kxmlgui ];
--  propagatedBuildInputs = [ kparts ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/knewstuff.nix b/pkgs/development/libraries/kde-frameworks-5.14/knewstuff.nix
-deleted file mode 100644
-index 5bcd6f301462..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/knewstuff.nix
-+++ /dev/null
-@@ -1,17 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, attica, karchive
--, kcompletion, kconfig, kcoreaddons, ki18n, kiconthemes, kio
--, kitemviews, kservice, ktextwidgets, kwidgetsaddons, kxmlgui
--}:
--
--kdeFramework {
--  name = "knewstuff";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [
--    karchive kcompletion kconfig kcoreaddons kiconthemes
--    kitemviews ktextwidgets kwidgetsaddons
--  ];
--  propagatedBuildInputs = [ attica ki18n kio kservice kxmlgui ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/knotifications.nix b/pkgs/development/libraries/kde-frameworks-5.14/knotifications.nix
-deleted file mode 100644
-index 7e301dd0f268..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/knotifications.nix
-+++ /dev/null
-@@ -1,21 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, kcodecs
--, kconfig
--, kcoreaddons
--, kwindowsystem
--, phonon
--, qtx11extras
--}:
--
--kdeFramework {
--  name = "knotifications";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [
--    kcodecs kconfig kcoreaddons phonon
--  ];
--  propagatedBuildInputs = [ kwindowsystem qtx11extras ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/knotifyconfig.nix b/pkgs/development/libraries/kde-frameworks-5.14/knotifyconfig.nix
-deleted file mode 100644
-index dd99d2d4f1e5..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/knotifyconfig.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kcompletion, kconfig
--, ki18n, kio, phonon
--}:
--
--kdeFramework {
--  name = "knotifyconfig";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ kcompletion kconfig phonon ];
--  propagatedBuildInputs = [ ki18n kio ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kpackage/0001-allow-external-paths.patch b/pkgs/development/libraries/kde-frameworks-5.14/kpackage/0001-allow-external-paths.patch
-deleted file mode 100644
-index 440e979c0086..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kpackage/0001-allow-external-paths.patch
-+++ /dev/null
-@@ -1,25 +0,0 @@
--From fbf10d2059fa1f19a0f0cfa2fda0abb6c435fa78 Mon Sep 17 00:00:00 2001
--From: Thomas Tuegel <ttuegel@gmail.com>
--Date: Wed, 28 Jan 2015 07:15:30 -0600
--Subject: [PATCH] allow external paths
--
-----
-- src/kpackage/package.cpp | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/src/kpackage/package.cpp b/src/kpackage/package.cpp
--index eb4a09b..f70f1a1 100644
----- a/src/kpackage/package.cpp
--+++ b/src/kpackage/package.cpp
--@@ -758,7 +758,7 @@ PackagePrivate::PackagePrivate()
--     : QSharedData(),
--       fallbackPackage(0),
--       metadata(0),
---      externalPaths(false),
--+      externalPaths(true),
--       valid(false),
--       checkedValid(false)
-- {
---- 
--2.1.4
--
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kpackage/default.nix b/pkgs/development/libraries/kde-frameworks-5.14/kpackage/default.nix
-deleted file mode 100644
-index 7c3a1afee72a..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kpackage/default.nix
-+++ /dev/null
-@@ -1,22 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, karchive
--, kconfig
--, kcoreaddons
--, kdoctools
--, ki18n
--}:
--
--kdeFramework {
--  name = "kpackage";
--  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
--  buildInputs = [ karchive kconfig ];
--  propagatedBuildInputs = [ kcoreaddons ki18n ];
--  patches = [ ./0001-allow-external-paths.patch ];
--  postInstall = ''
--    wrapKDEProgram "$out/bin/kpackagetool5"
--  '';
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kparts.nix b/pkgs/development/libraries/kde-frameworks-5.14/kparts.nix
-deleted file mode 100644
-index 1c3e0b2cbc51..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kparts.nix
-+++ /dev/null
-@@ -1,17 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kconfig, kcoreaddons
--, ki18n, kiconthemes, kio, kjobwidgets, knotifications, kservice
--, ktextwidgets, kwidgetsaddons, kxmlgui
--}:
--
--kdeFramework {
--  name = "kparts";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [
--    kconfig kcoreaddons kiconthemes kjobwidgets knotifications
--    kservice kwidgetsaddons
--  ];
--  propagatedBuildInputs = [ ki18n kio ktextwidgets kxmlgui ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kpeople.nix b/pkgs/development/libraries/kde-frameworks-5.14/kpeople.nix
-deleted file mode 100644
-index 4c3877e7efd2..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kpeople.nix
-+++ /dev/null
-@@ -1,15 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kcoreaddons, ki18n
--, kitemviews, kservice, kwidgetsaddons, qtdeclarative
--}:
--
--kdeFramework {
--  name = "kpeople";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [
--    kcoreaddons kitemviews kservice kwidgetsaddons
--  ];
--  propagatedBuildInputs = [ ki18n qtdeclarative ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kplotting.nix b/pkgs/development/libraries/kde-frameworks-5.14/kplotting.nix
-deleted file mode 100644
-index c16f51b5ac3c..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kplotting.nix
-+++ /dev/null
-@@ -1,11 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--}:
--
--kdeFramework {
--  name = "kplotting";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kpty.nix b/pkgs/development/libraries/kde-frameworks-5.14/kpty.nix
-deleted file mode 100644
-index 2e34e6f674ce..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kpty.nix
-+++ /dev/null
-@@ -1,10 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kcoreaddons, ki18n }:
--
--kdeFramework {
--  name = "kpty";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  propagatedBuildInputs = [ kcoreaddons ki18n ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kross.nix b/pkgs/development/libraries/kde-frameworks-5.14/kross.nix
-deleted file mode 100644
-index 7c6f079feaa7..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kross.nix
-+++ /dev/null
-@@ -1,14 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kcompletion, kcoreaddons
--, kdoctools, ki18n, kiconthemes, kio, kparts, kwidgetsaddons
--, kxmlgui, qtscript
--}:
--
--kdeFramework {
--  name = "kross";
--  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
--  buildInputs = [ kcompletion kcoreaddons kxmlgui ];
--  propagatedBuildInputs = [ ki18n kiconthemes kio kparts kwidgetsaddons qtscript ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/krunner.nix b/pkgs/development/libraries/kde-frameworks-5.14/krunner.nix
-deleted file mode 100644
-index 12d2b54d0eb3..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/krunner.nix
-+++ /dev/null
-@@ -1,16 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kconfig, kcoreaddons
--, ki18n, kio, kservice, plasma-framework, qtquick1, solid
--, threadweaver
--}:
--
--kdeFramework {
--  name = "krunner";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [
--    kconfig kcoreaddons kservice qtquick1 solid threadweaver
--  ];
--  propagatedBuildInputs = [ ki18n kio plasma-framework ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kservice/default.nix b/pkgs/development/libraries/kde-frameworks-5.14/kservice/default.nix
-deleted file mode 100644
-index ba1bd03f9df6..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kservice/default.nix
-+++ /dev/null
-@@ -1,18 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kconfig, kcoreaddons
--, kcrash, kdbusaddons, kdoctools, ki18n, kwindowsystem
--}:
--
--kdeFramework {
--  name = "kservice";
--  setupHook = ./setup-hook.sh;
--  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
--  buildInputs = [ kcoreaddons kcrash kdbusaddons ];
--  propagatedBuildInputs = [ kconfig ki18n kwindowsystem ];
--  patches = [
--    ./kservice-kbuildsycoca-follow-symlinks.patch
--    ./kservice-kbuildsycoca-no-canonicalize-path.patch
--  ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kservice/kservice-kbuildsycoca-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.14/kservice/kservice-kbuildsycoca-follow-symlinks.patch
-deleted file mode 100644
-index e9bc418544ab..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kservice/kservice-kbuildsycoca-follow-symlinks.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/src/kbuildsycoca/kbuildsycoca.cpp b/src/kbuildsycoca/kbuildsycoca.cpp
--index 69b1427..9c37a49 100644
----- a/src/kbuildsycoca/kbuildsycoca.cpp
--+++ b/src/kbuildsycoca/kbuildsycoca.cpp
--@@ -227,7 +227,7 @@ bool KBuildSycoca::build()
--         QStringList relFiles;
--         const QStringList dirs = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, g_resourceSubdir, QStandardPaths::LocateDirectory);
--         Q_FOREACH (const QString &dir, dirs) {
---            QDirIterator it(dir, QDirIterator::Subdirectories);
--+            QDirIterator it(dir, QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
--             while (it.hasNext()) {
--                 const QString filePath = it.next();
--                 Q_ASSERT(filePath.startsWith(dir)); // due to the line below...
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kservice/kservice-kbuildsycoca-no-canonicalize-path.patch b/pkgs/development/libraries/kde-frameworks-5.14/kservice/kservice-kbuildsycoca-no-canonicalize-path.patch
-deleted file mode 100644
-index 7e21ebfe86f2..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kservice/kservice-kbuildsycoca-no-canonicalize-path.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/src/kbuildsycoca/vfolder_menu.cpp b/src/kbuildsycoca/vfolder_menu.cpp
--index 2eb1275..e39a36f 100644
----- a/src/kbuildsycoca/vfolder_menu.cpp
--+++ b/src/kbuildsycoca/vfolder_menu.cpp
--@@ -412,7 +412,7 @@ VFolderMenu::absoluteDir(const QString &_dir, const QString &baseDir, bool keepR
--     }
-- 
--     if (!relative) {
---        QString resolved = QDir(dir).canonicalPath();
--+        QString resolved = QDir::cleanPath(dir);
--         if (!resolved.isEmpty()) {
--             dir = resolved;
--         }
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kservice/setup-hook.sh b/pkgs/development/libraries/kde-frameworks-5.14/kservice/setup-hook.sh
-deleted file mode 100644
-index 007876a0b309..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kservice/setup-hook.sh
-+++ /dev/null
-@@ -1,13 +0,0 @@
--export KDESYCOCA="$out/var/cache/kservices5/$name.sycoca"
--
--KSERVICE_BUILD_KDESYCOCA=
--
--buildKdeSycoca() {
--    if [[ -n "$KSERVICE_BUILD_KDESYCOCA" ]]; then
--        echo "building kdesycoca database in $KDESYCOCA"
--        mkdir -p "$(dirname $KDESYCOCA)"
--        kbuildsycoca5 --nosignal
--    fi
--}
--
--preFixupPhases+=" buildKdeSycoca"
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/ktexteditor/0001-no-qcoreapplication.patch b/pkgs/development/libraries/kde-frameworks-5.14/ktexteditor/0001-no-qcoreapplication.patch
-deleted file mode 100644
-index c2e77a537c5a..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/ktexteditor/0001-no-qcoreapplication.patch
-+++ /dev/null
-@@ -1,48 +0,0 @@
--From 71e28c7c6fdd1142f04c662f45cc8f779e457cda Mon Sep 17 00:00:00 2001
--From: Thomas Tuegel <ttuegel@gmail.com>
--Date: Sun, 15 Feb 2015 19:09:17 -0600
--Subject: [PATCH] no qcoreapplication
--
-----
-- src/syntax/data/katehighlightingindexer.cpp | 11 ++++-------
-- 1 file changed, 4 insertions(+), 7 deletions(-)
--
--diff --git a/src/syntax/data/katehighlightingindexer.cpp b/src/syntax/data/katehighlightingindexer.cpp
--index 3f02e8c..d1a865b 100644
----- a/src/syntax/data/katehighlightingindexer.cpp
--+++ b/src/syntax/data/katehighlightingindexer.cpp
--@@ -49,19 +49,16 @@ QStringList readListing(const QString &fileName)
-- 
-- int main(int argc, char *argv[])
-- {
---    // get app instance
---    QCoreApplication app(argc, argv);
---    
--     // ensure enough arguments are passed
---    if (app.arguments().size() < 3)
--+    if (argc < 3)
--         return 1;
-- 
--     // open schema
--     QXmlSchema schema;
---    if (!schema.load(QUrl::fromLocalFile(app.arguments().at(2))))
--+    if (!schema.load(QUrl::fromLocalFile(QString::fromLocal8Bit(argv[2]))))
--         return 2;
-- 
---    const QString hlFilenamesListing = app.arguments().value(3);
--+    const QString hlFilenamesListing = QString::fromLocal8Bit(argv[3]);
--     if (hlFilenamesListing.isEmpty()) {
--         return 1;
--     }
--@@ -127,7 +124,7 @@ int main(int argc, char *argv[])
--         return anyError;
--     
--     // create outfile, after all has worked!
---    QFile outFile(app.arguments().at(1));
--+    QFile outFile(QString::fromLocal8Bit(argv[1]));
--     if (!outFile.open(QIODevice::WriteOnly | QIODevice::Truncate))
--         return 7;
-- 
---- 
--2.1.4
--
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/ktexteditor/default.nix b/pkgs/development/libraries/kde-frameworks-5.14/ktexteditor/default.nix
-deleted file mode 100644
-index 39092fbb2784..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/ktexteditor/default.nix
-+++ /dev/null
-@@ -1,18 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, karchive, kconfig
--, kguiaddons, ki18n, kio, kiconthemes, kparts, perl, qtscript
--, qtxmlpatterns, sonnet
--}:
--
--kdeFramework {
--  name = "ktexteditor";
--  nativeBuildInputs = [ extra-cmake-modules perl ];
--  buildInputs = [
--    karchive kconfig kguiaddons kiconthemes kparts qtscript
--    qtxmlpatterns
--  ];
--  propagatedBuildInputs = [ ki18n kio sonnet ];
--  patches = [ ./0001-no-qcoreapplication.patch ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/ktextwidgets.nix b/pkgs/development/libraries/kde-frameworks-5.14/ktextwidgets.nix
-deleted file mode 100644
-index e332d4ff9a83..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/ktextwidgets.nix
-+++ /dev/null
-@@ -1,16 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kcompletion, kconfig
--, kconfigwidgets, ki18n, kiconthemes, kservice, kwindowsystem
--, sonnet
--}:
--
--kdeFramework {
--  name = "ktextwidgets";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [
--    kcompletion kconfig kconfigwidgets kiconthemes kservice
--  ];
--  propagatedBuildInputs = [ ki18n kwindowsystem sonnet ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kunitconversion.nix b/pkgs/development/libraries/kde-frameworks-5.14/kunitconversion.nix
-deleted file mode 100644
-index 3cf0f847d83d..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kunitconversion.nix
-+++ /dev/null
-@@ -1,10 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, ki18n }:
--
--kdeFramework {
--  name = "kunitconversion";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  propagatedBuildInputs = [ ki18n ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kwallet.nix b/pkgs/development/libraries/kde-frameworks-5.14/kwallet.nix
-deleted file mode 100644
-index 77f1c5d05e68..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kwallet.nix
-+++ /dev/null
-@@ -1,21 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kconfig, kcoreaddons
--, kdbusaddons, kdoctools, ki18n, kiconthemes, knotifications
--, kservice, kwidgetsaddons, kwindowsystem, libgcrypt
--}:
--
--kdeFramework {
--  name = "kwallet";
--  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
--  buildInputs = [
--    kconfig kcoreaddons kdbusaddons kiconthemes knotifications
--    kservice kwidgetsaddons libgcrypt
--  ];
--  propagatedBuildInputs = [ ki18n kwindowsystem ];
--  postInstall = ''
--    wrapKDEProgram "$out/bin/kwalletd5"
--    wrapKDEProgram "$out/bin/kwallet-query"
--  '';
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kwidgetsaddons.nix b/pkgs/development/libraries/kde-frameworks-5.14/kwidgetsaddons.nix
-deleted file mode 100644
-index d95f44d3fecf..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kwidgetsaddons.nix
-+++ /dev/null
-@@ -1,11 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--}:
--
--kdeFramework {
--  name = "kwidgetsaddons";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kwindowsystem.nix b/pkgs/development/libraries/kde-frameworks-5.14/kwindowsystem.nix
-deleted file mode 100644
-index 09ab1f2200de..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kwindowsystem.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, qtx11extras
--}:
--
--kdeFramework {
--  name = "kwindowsystem";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ qtx11extras ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kxmlgui.nix b/pkgs/development/libraries/kde-frameworks-5.14/kxmlgui.nix
-deleted file mode 100644
-index b3b8b39932de..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kxmlgui.nix
-+++ /dev/null
-@@ -1,17 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, attica, kconfig
--, kconfigwidgets, kglobalaccel, ki18n, kiconthemes, kitemviews
--, ktextwidgets, kwindowsystem, sonnet
--}:
--
--kdeFramework {
--  name = "kxmlgui";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [
--    attica kconfig kconfigwidgets kiconthemes kitemviews
--    ktextwidgets
--  ];
--  propagatedBuildInputs = [ kglobalaccel ki18n kwindowsystem sonnet ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/kxmlrpcclient.nix b/pkgs/development/libraries/kde-frameworks-5.14/kxmlrpcclient.nix
-deleted file mode 100644
-index 20a300b68bc8..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/kxmlrpcclient.nix
-+++ /dev/null
-@@ -1,10 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, ki18n, kio }:
--
--kdeFramework {
--  name = "kxmlrpcclient";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  propagatedBuildInputs = [ ki18n kio ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/modemmanager-qt.nix b/pkgs/development/libraries/kde-frameworks-5.14/modemmanager-qt.nix
-deleted file mode 100644
-index 7d7f769d6a9b..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/modemmanager-qt.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, modemmanager
--}:
--
--kdeFramework {
--  name = "modemmanager-qt";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  propagatedBuildInputs = [ modemmanager ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/networkmanager-qt.nix b/pkgs/development/libraries/kde-frameworks-5.14/networkmanager-qt.nix
-deleted file mode 100644
-index 333378bd1431..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/networkmanager-qt.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, networkmanager
--}:
--
--kdeFramework {
--  name = "networkmanager-qt";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  propagatedBuildInputs = [ networkmanager ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/plasma-framework/default.nix b/pkgs/development/libraries/kde-frameworks-5.14/plasma-framework/default.nix
-deleted file mode 100644
-index a47b904d25d4..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/plasma-framework/default.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{ kdeFramework, lib, extra-cmake-modules, kactivities, karchive
--, kconfig, kconfigwidgets, kcoreaddons, kdbusaddons, kdeclarative
--, kdoctools, kglobalaccel, kguiaddons, ki18n, kiconthemes, kio
--, knotifications, kpackage, kservice, kwindowsystem, kxmlgui
--, qtscript, qtx11extras
--}:
--
--kdeFramework {
--  name = "plasma-framework";
--  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
--  buildInputs = [
--    karchive kconfig kconfigwidgets kcoreaddons kdbusaddons kguiaddons
--    kiconthemes knotifications kxmlgui qtscript
--  ];
--  propagatedBuildInputs = [
--    kactivities kdeclarative kglobalaccel ki18n kio kpackage kservice kwindowsystem
--    qtx11extras
--  ];
--  postInstall = ''
--    wrapKDEProgram "$out/bin/plasmapkg2"
--  '';
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/solid.nix b/pkgs/development/libraries/kde-frameworks-5.14/solid.nix
-deleted file mode 100644
-index 06b0797cbc1b..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/solid.nix
-+++ /dev/null
-@@ -1,14 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--}:
--
--kdeFramework {
--  name = "solid";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  postInstall = ''
--    wrapKDEProgram "$out/bin/solid-hardware5"
--  '';
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/sonnet.nix b/pkgs/development/libraries/kde-frameworks-5.14/sonnet.nix
-deleted file mode 100644
-index 943fe04a1c92..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/sonnet.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--, hunspell
--}:
--
--kdeFramework {
--  name = "sonnet";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ hunspell ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/srcs.nix b/pkgs/development/libraries/kde-frameworks-5.14/srcs.nix
-deleted file mode 100644
-index f9923e3645f5..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/srcs.nix
-+++ /dev/null
-@@ -1,549 +0,0 @@
--# DO NOT EDIT! This file is generated automatically by fetchsrcs.sh
--{ fetchurl, mirror }:
--
--{
--  attica = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/attica-5.14.0.tar.xz";
--      sha256 = "0n5znf19112i1j2mwvyzc3g75bc83fdr1p7vljw670fjy2wm1fjy";
--      name = "attica-5.14.0.tar.xz";
--    };
--  };
--  baloo = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/baloo-5.14.0.tar.xz";
--      sha256 = "0q72ij44r827259mw26q9f6518nj6jbawa94m8m2vrqdhcfjn25d";
--      name = "baloo-5.14.0.tar.xz";
--    };
--  };
--  bluez-qt = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/bluez-qt-5.14.0.tar.xz";
--      sha256 = "136kjw4d91k85pkj90hs01nnqq51apppzbhjl7mx3xjqd2f15ljz";
--      name = "bluez-qt-5.14.0.tar.xz";
--    };
--  };
--  extra-cmake-modules = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/extra-cmake-modules-5.14.0.tar.xz";
--      sha256 = "1c6frrvs8j56fyj0d9gcbqq3phhxmvn5ciy6bvj8vch3lynxrvyg";
--      name = "extra-cmake-modules-5.14.0.tar.xz";
--    };
--  };
--  frameworkintegration = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/frameworkintegration-5.14.0.tar.xz";
--      sha256 = "194vhbjbjpdc8v69g1i08qcm8ywxfxm4ryc75dpp20117jfy9xy8";
--      name = "frameworkintegration-5.14.0.tar.xz";
--    };
--  };
--  kactivities = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kactivities-5.14.0.tar.xz";
--      sha256 = "0q6c06qjypg3iy8x60wvyhm5n8fvdkcw5ibvns0zxxa8vw13l6z9";
--      name = "kactivities-5.14.0.tar.xz";
--    };
--  };
--  kapidox = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kapidox-5.14.0.tar.xz";
--      sha256 = "14ai2n5ajm8sqdv0yy5hr0fg1ks9mvkf3diij7zjfzqi315wav6q";
--      name = "kapidox-5.14.0.tar.xz";
--    };
--  };
--  karchive = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/karchive-5.14.0.tar.xz";
--      sha256 = "1sary49lwp09vrgwndaz3lhp6j3zkllxklbvm5s05i9mjxzgqww4";
--      name = "karchive-5.14.0.tar.xz";
--    };
--  };
--  kauth = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kauth-5.14.0.tar.xz";
--      sha256 = "1kfqp6jrgx1wlznplr29spi08927cmiln718wzpzvzy8h3sfjc0l";
--      name = "kauth-5.14.0.tar.xz";
--    };
--  };
--  kbookmarks = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kbookmarks-5.14.0.tar.xz";
--      sha256 = "12kv62ykys5rvmsia955nxv7m4xd551z762bjvvwjq3zds8pj5p3";
--      name = "kbookmarks-5.14.0.tar.xz";
--    };
--  };
--  kcmutils = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kcmutils-5.14.0.tar.xz";
--      sha256 = "0c71b8gqja1qv8lkb7yn0z7qrgvnmhvhb751k9xsiabp306apx5f";
--      name = "kcmutils-5.14.0.tar.xz";
--    };
--  };
--  kcodecs = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kcodecs-5.14.0.tar.xz";
--      sha256 = "0prhj43h7dh4811f3kfp6n0wvskczg42q17lbfn6p0d5qa0bz07y";
--      name = "kcodecs-5.14.0.tar.xz";
--    };
--  };
--  kcompletion = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kcompletion-5.14.0.tar.xz";
--      sha256 = "14ba77fmcf4ldqbwc86frai9hz9jsz9663b0v8r3aca0mg7k096v";
--      name = "kcompletion-5.14.0.tar.xz";
--    };
--  };
--  kconfig = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kconfig-5.14.0.tar.xz";
--      sha256 = "1c2rw3blgc7rmkaybr9jc3dfc1vzhvskrll7bc8xdm82b5m1850x";
--      name = "kconfig-5.14.0.tar.xz";
--    };
--  };
--  kconfigwidgets = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kconfigwidgets-5.14.0.tar.xz";
--      sha256 = "103c2vd05ccmyzqf7yznz8d0vhd94c1381p5ajvibvzfv9cs4djg";
--      name = "kconfigwidgets-5.14.0.tar.xz";
--    };
--  };
--  kcoreaddons = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kcoreaddons-5.14.0.tar.xz";
--      sha256 = "0xm2n7gvzq674cwi8gb8zkawj9pkaiv1qi63a76hl9vylidrm26q";
--      name = "kcoreaddons-5.14.0.tar.xz";
--    };
--  };
--  kcrash = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kcrash-5.14.0.tar.xz";
--      sha256 = "18cc444wwfdfbr0m1064l34azl6f560f5npcz5spvz0yydlh0fs4";
--      name = "kcrash-5.14.0.tar.xz";
--    };
--  };
--  kdbusaddons = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kdbusaddons-5.14.0.tar.xz";
--      sha256 = "009rzlr5a8znn4f31gz6zwi93mla09jy3rs336i7f6b111ha4yqy";
--      name = "kdbusaddons-5.14.0.tar.xz";
--    };
--  };
--  kdeclarative = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kdeclarative-5.14.0.tar.xz";
--      sha256 = "1d87s26crv94w0g88xkqand3a1d02dcr9glbvpx1xxpz64mybvr4";
--      name = "kdeclarative-5.14.0.tar.xz";
--    };
--  };
--  kded = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kded-5.14.0.tar.xz";
--      sha256 = "03s95pq283vjng106bs9lrj1i2fcb1pnp58cnk1fr6w3w8fp6daq";
--      name = "kded-5.14.0.tar.xz";
--    };
--  };
--  kdelibs4support = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/portingAids/kdelibs4support-5.14.0.tar.xz";
--      sha256 = "1qdw5alnf643bw0pzq3yjwajl87000xpbs8h4k2c1872rmqq1m8r";
--      name = "kdelibs4support-5.14.0.tar.xz";
--    };
--  };
--  kdesignerplugin = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kdesignerplugin-5.14.0.tar.xz";
--      sha256 = "1bb79szygplysckx7p4x66inbn9i2hmf6p7ikynbvkzph33zm375";
--      name = "kdesignerplugin-5.14.0.tar.xz";
--    };
--  };
--  kdesu = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kdesu-5.14.0.tar.xz";
--      sha256 = "1l232jhl6x7b6xqw21qw0s342c6n2gnldsdd5fmh6grx4vv556nn";
--      name = "kdesu-5.14.0.tar.xz";
--    };
--  };
--  kdewebkit = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kdewebkit-5.14.0.tar.xz";
--      sha256 = "0pz0z43mgcp4m5kdcqjl6x0cwafl0j2nidayj3vhaxcj40kn4k8l";
--      name = "kdewebkit-5.14.0.tar.xz";
--    };
--  };
--  kdnssd = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kdnssd-5.14.0.tar.xz";
--      sha256 = "0cc0adzn4pc0s6mdv71bv6h8k7x0q941f6xdmj7jpcz2q6lycav1";
--      name = "kdnssd-5.14.0.tar.xz";
--    };
--  };
--  kdoctools = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kdoctools-5.14.0.tar.xz";
--      sha256 = "06477pk0wni40c88c1v6rcl1yy91msfs399djb0i0ipkjnbj8gbs";
--      name = "kdoctools-5.14.0.tar.xz";
--    };
--  };
--  kemoticons = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kemoticons-5.14.0.tar.xz";
--      sha256 = "1dsr9hbqjrwn44zm9i5anm8sy8jb90yjyv4s219kll5rkrbxk0zr";
--      name = "kemoticons-5.14.0.tar.xz";
--    };
--  };
--  kfilemetadata = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kfilemetadata-5.14.0.tar.xz";
--      sha256 = "1ixn5yc7j4s3nvn03h7whkxsg15gf1cqnd3z2qxngvyvchzqhsd2";
--      name = "kfilemetadata-5.14.0.tar.xz";
--    };
--  };
--  kglobalaccel = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kglobalaccel-5.14.0.tar.xz";
--      sha256 = "0cr62as4n3k34dbdcarmhkxkcznnkp65q57sy6k29a68jxgxq6c3";
--      name = "kglobalaccel-5.14.0.tar.xz";
--    };
--  };
--  kguiaddons = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kguiaddons-5.14.0.tar.xz";
--      sha256 = "0658nn4lb59vzn6b9kmasl2a4g58c81cran6kz0fwc82d2310ncn";
--      name = "kguiaddons-5.14.0.tar.xz";
--    };
--  };
--  khtml = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/portingAids/khtml-5.14.0.tar.xz";
--      sha256 = "1hj406v06isggbzvsw47ws510iz128jv5ggxw64p9pcibs3wb5j2";
--      name = "khtml-5.14.0.tar.xz";
--    };
--  };
--  ki18n = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/ki18n-5.14.0.tar.xz";
--      sha256 = "0pwpxda5k7hl6njzzaj68brm1slfffprncgwknhaxksizprdh1qz";
--      name = "ki18n-5.14.0.tar.xz";
--    };
--  };
--  kiconthemes = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kiconthemes-5.14.0.tar.xz";
--      sha256 = "0mhykdhzab112h5pb2s2sma821x57mnr3ydwq96qjr7xhdib8dwr";
--      name = "kiconthemes-5.14.0.tar.xz";
--    };
--  };
--  kidletime = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kidletime-5.14.0.tar.xz";
--      sha256 = "07qhmyld01xcidbhkwscz5x8xvnnbphz7hfiqkn20d0n6kmlfbr8";
--      name = "kidletime-5.14.0.tar.xz";
--    };
--  };
--  kimageformats = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kimageformats-5.14.0.tar.xz";
--      sha256 = "13s25pxxjddbbzvf9l0pcrjcwkkc108318v7yglqrm58ankq8pyy";
--      name = "kimageformats-5.14.0.tar.xz";
--    };
--  };
--  kinit = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kinit-5.14.0.tar.xz";
--      sha256 = "1g6wvpd7kzmnayfax2ph7sng1blaa91fclzfxpvwnxqpayzj2z6a";
--      name = "kinit-5.14.0.tar.xz";
--    };
--  };
--  kio = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kio-5.14.0.tar.xz";
--      sha256 = "1brirg53khh8wyyd3sbnas82924idxbbc81wqk8433ryv645i8ra";
--      name = "kio-5.14.0.tar.xz";
--    };
--  };
--  kitemmodels = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kitemmodels-5.14.0.tar.xz";
--      sha256 = "0phf2278fpiyippz347l18gw3kgfvmdm2mv2wx56rsfy5inih8qf";
--      name = "kitemmodels-5.14.0.tar.xz";
--    };
--  };
--  kitemviews = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kitemviews-5.14.0.tar.xz";
--      sha256 = "1yk8djnrw4z5dw7xmwwsgz3fw1n3c1yjkggkgjy75659656psac1";
--      name = "kitemviews-5.14.0.tar.xz";
--    };
--  };
--  kjobwidgets = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kjobwidgets-5.14.0.tar.xz";
--      sha256 = "0ibxbhh335b8j5603z500fw4mnk776jj364ha9c1n4qdd7ar5yi0";
--      name = "kjobwidgets-5.14.0.tar.xz";
--    };
--  };
--  kjs = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/portingAids/kjs-5.14.0.tar.xz";
--      sha256 = "1xwp9jpwmkc5h1rab6bda6ffib064qn1wpmz6hdhrgzp77v5ljw4";
--      name = "kjs-5.14.0.tar.xz";
--    };
--  };
--  kjsembed = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/portingAids/kjsembed-5.14.0.tar.xz";
--      sha256 = "09vlq2d0nzhw1fiy7nww0ixa15ciwc6i9f4xqay746xy9f5i30vl";
--      name = "kjsembed-5.14.0.tar.xz";
--    };
--  };
--  kmediaplayer = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/portingAids/kmediaplayer-5.14.0.tar.xz";
--      sha256 = "1mcvrffg9lfvhy6qs9v1caxf523zh2jy1mhd88m34p7sfdxp8azm";
--      name = "kmediaplayer-5.14.0.tar.xz";
--    };
--  };
--  knewstuff = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/knewstuff-5.14.0.tar.xz";
--      sha256 = "0yprn590g5y0gcvmlk5p79v2svn29zyhgq9lmp5qzhh7wgz8jp26";
--      name = "knewstuff-5.14.0.tar.xz";
--    };
--  };
--  knotifications = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/knotifications-5.14.0.tar.xz";
--      sha256 = "0w0b9wb5zpwjhzph5cqfvcgxz2dafi33f3jgwmdw9sm2cgmwavgb";
--      name = "knotifications-5.14.0.tar.xz";
--    };
--  };
--  knotifyconfig = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/knotifyconfig-5.14.0.tar.xz";
--      sha256 = "04872agypbnj3kc6q0xa5ndzd7lzny5zp1llad0x10k7spvwk0rb";
--      name = "knotifyconfig-5.14.0.tar.xz";
--    };
--  };
--  kpackage = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kpackage-5.14.0.tar.xz";
--      sha256 = "0rvm9vwlirk38wbjyp8kkvs2m03mb1bby63zakbd7y2x5l26hyd5";
--      name = "kpackage-5.14.0.tar.xz";
--    };
--  };
--  kparts = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kparts-5.14.0.tar.xz";
--      sha256 = "149mck84rlbvw0am7jqbs6irhhabp8xd49m1b5avgdqfrkjsrrz5";
--      name = "kparts-5.14.0.tar.xz";
--    };
--  };
--  kpeople = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kpeople-5.14.0.tar.xz";
--      sha256 = "08khnnywj7f3xkgr7yclz7wdhq4lyi9xfm7f7lzsfk6vpvzn84p5";
--      name = "kpeople-5.14.0.tar.xz";
--    };
--  };
--  kplotting = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kplotting-5.14.0.tar.xz";
--      sha256 = "1d3fii89ziqnjv864qp7v9r5wd9v2qb56n6m5v9j0pz8gysc2fyp";
--      name = "kplotting-5.14.0.tar.xz";
--    };
--  };
--  kpty = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kpty-5.14.0.tar.xz";
--      sha256 = "0lyayl4z6a1fn1lr1plikx22crdalnr1sv66nwhld7dh9j3lgd6j";
--      name = "kpty-5.14.0.tar.xz";
--    };
--  };
--  kross = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/portingAids/kross-5.14.0.tar.xz";
--      sha256 = "1s7icj7xsnj8sxg99ahv3h8rbv6xnkyqpybxgaj9xs6k738rjclv";
--      name = "kross-5.14.0.tar.xz";
--    };
--  };
--  krunner = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/portingAids/krunner-5.14.0.tar.xz";
--      sha256 = "0lxsbg4r0hxq9cgj2c8bs5yyzaxbpn73nsxhh1a9ivjcdbdz52x3";
--      name = "krunner-5.14.0.tar.xz";
--    };
--  };
--  kservice = {
--    version = "5.14.3";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kservice-5.14.3.tar.xz";
--      sha256 = "0x3lbzs39vxyndh3v3kcwbp9127llfxyjgbm6yga1mff29ld57g7";
--      name = "kservice-5.14.3.tar.xz";
--    };
--  };
--  ktexteditor = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/ktexteditor-5.14.0.tar.xz";
--      sha256 = "1r3zshqn7f7z81i2zzswc0a4158q21jgk5ydlx82v5w41lgsng9z";
--      name = "ktexteditor-5.14.0.tar.xz";
--    };
--  };
--  ktextwidgets = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/ktextwidgets-5.14.0.tar.xz";
--      sha256 = "0nm6jaqx2jrwmqds3hdpkxmzl03vz46f147q0q659gashq9i6nlr";
--      name = "ktextwidgets-5.14.0.tar.xz";
--    };
--  };
--  kunitconversion = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kunitconversion-5.14.0.tar.xz";
--      sha256 = "080y8lxggb1dm4hjv0qb6baklb42mngz7ic3fdp9nc7jrsfbn4qq";
--      name = "kunitconversion-5.14.0.tar.xz";
--    };
--  };
--  kwallet = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kwallet-5.14.0.tar.xz";
--      sha256 = "1sk1mami15wygx7rmq2p445qdvx7yq10rhvbxgwclmvd4lj8vnly";
--      name = "kwallet-5.14.0.tar.xz";
--    };
--  };
--  kwidgetsaddons = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kwidgetsaddons-5.14.0.tar.xz";
--      sha256 = "0vqrz54f57qz2jls7iw3hsfgglidfjhk88rkpr0sam449hmqxw2v";
--      name = "kwidgetsaddons-5.14.0.tar.xz";
--    };
--  };
--  kwindowsystem = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kwindowsystem-5.14.0.tar.xz";
--      sha256 = "0fgqbrm1ngisjz11ccwvjb05v9v8fy85hvxaqnak0xysmvsw4sq1";
--      name = "kwindowsystem-5.14.0.tar.xz";
--    };
--  };
--  kxmlgui = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kxmlgui-5.14.0.tar.xz";
--      sha256 = "1j3m37h6lxkk3bs2klqqlqlpnrlqvc1a3yd1hn8sr5sn279src30";
--      name = "kxmlgui-5.14.0.tar.xz";
--    };
--  };
--  kxmlrpcclient = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/kxmlrpcclient-5.14.0.tar.xz";
--      sha256 = "13s1np7sjjkmnih5r6rszqs3pvq0m4wq9za73cwhwnmlha7m3q0s";
--      name = "kxmlrpcclient-5.14.0.tar.xz";
--    };
--  };
--  modemmanager-qt = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/modemmanager-qt-5.14.0.tar.xz";
--      sha256 = "1njg0gmzmj6g1w6d7id44g6dw7bki8xsq3sk0p7jqh1lcnsww4ck";
--      name = "modemmanager-qt-5.14.0.tar.xz";
--    };
--  };
--  networkmanager-qt = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/networkmanager-qt-5.14.0.tar.xz";
--      sha256 = "1j2srgz4z2jd6b0iyb1rj979k0jz9hk8k7wx23146cvgrr4h4s86";
--      name = "networkmanager-qt-5.14.0.tar.xz";
--    };
--  };
--  plasma-framework = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/plasma-framework-5.14.0.tar.xz";
--      sha256 = "16yghp353l9apndwqcaa310cxhm6vn0c2amggzvpr5fdwa3jb6mh";
--      name = "plasma-framework-5.14.0.tar.xz";
--    };
--  };
--  solid = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/solid-5.14.0.tar.xz";
--      sha256 = "0znrmpw9nr2yccqs1xr0kai3sfhi175gfr006h4h88kfr0gc9s4i";
--      name = "solid-5.14.0.tar.xz";
--    };
--  };
--  sonnet = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/sonnet-5.14.0.tar.xz";
--      sha256 = "06nn9zxxvj7sf6pdg35vay1f022c2binhl8p7i29w7vmxnxdg4w9";
--      name = "sonnet-5.14.0.tar.xz";
--    };
--  };
--  threadweaver = {
--    version = "5.14.0";
--    src = fetchurl {
--      url = "${mirror}/stable/frameworks/5.14/threadweaver-5.14.0.tar.xz";
--      sha256 = "01vdqhlg5jp14dhalpggy359hw9620309zbssp0pdv7bflnwl0n3";
--      name = "threadweaver-5.14.0.tar.xz";
--    };
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.14/threadweaver.nix b/pkgs/development/libraries/kde-frameworks-5.14/threadweaver.nix
-deleted file mode 100644
-index 52817921cc72..000000000000
---- a/pkgs/development/libraries/kde-frameworks-5.14/threadweaver.nix
-+++ /dev/null
-@@ -1,11 +0,0 @@
--{ kdeFramework, lib
--, extra-cmake-modules
--}:
--
--kdeFramework {
--  name = "threadweaver";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  meta = {
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/attica.nix b/pkgs/development/libraries/kde-frameworks-5.15/attica.nix
-new file mode 100644
-index 000000000000..98721876c120
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/attica.nix
-@@ -0,0 +1,11 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+}:
-+
-+kdeFramework {
-+  name = "attica";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/baloo.nix b/pkgs/development/libraries/kde-frameworks-5.15/baloo.nix
-new file mode 100644
-index 000000000000..ce8a7a40e3d7
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/baloo.nix
-@@ -0,0 +1,26 @@
-+{ kdeFramework, lib, extra-cmake-modules, kauth, kconfig
-+, kcoreaddons, kcrash, kdbusaddons, kfilemetadata, ki18n, kidletime
-+, kio, lmdb, qtbase, qtquick1, solid
-+}:
-+
-+kdeFramework {
-+  name = "baloo";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [
-+    kconfig kcrash kdbusaddons lmdb qtquick1 solid
-+  ];
-+  propagatedBuildInputs = [
-+    kauth kcoreaddons kfilemetadata ki18n kio kidletime qtbase
-+  ];
-+  postInstall = ''
-+    wrapKDEProgram "$out/bin/baloo_file"
-+    wrapKDEProgram "$out/bin/baloo_file_extractor"
-+    wrapKDEProgram "$out/bin/balooctl"
-+    wrapKDEProgram "$out/bin/baloosearch"
-+    wrapKDEProgram "$out/bin/balooshow"
-+    wrapKDEProgram "$out/bin/baloo-monitor"
-+  '';
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/bluez-qt.nix b/pkgs/development/libraries/kde-frameworks-5.15/bluez-qt.nix
-new file mode 100644
-index 000000000000..f981b0516f72
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/bluez-qt.nix
-@@ -0,0 +1,17 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, qtdeclarative
-+}:
-+
-+kdeFramework {
-+  name = "bluez-qt";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ qtdeclarative ];
-+  preConfigure = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace /lib/udev/rules.d "$out/lib/udev/rules.d"
-+  '';
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/default.nix
-new file mode 100644
-index 000000000000..1ff433c13c8e
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/default.nix
-@@ -0,0 +1,112 @@
-+# Maintainer's Notes:
-+#
-+# How To Update
-+#  1. Edit the URL in ./manifest.sh
-+#  2. Run ./manifest.sh
-+#  3. Fix build errors.
-+
-+{ pkgs, debug ? false }:
-+
-+let
-+
-+  inherit (pkgs) lib stdenv;
-+
-+  mirror = "mirror://kde";
-+  srcs = import ./srcs.nix { inherit (pkgs) fetchurl; inherit mirror; };
-+
-+  kdeFramework = args:
-+    let
-+      inherit (args) name;
-+      inherit (srcs."${name}") src version;
-+    in stdenv.mkDerivation (args // {
-+      name = "${name}-${version}";
-+      inherit src;
-+
-+      cmakeFlags =
-+        (args.cmakeFlags or [])
-+        ++ [ "-DBUILD_TESTING=OFF" ]
-+        ++ lib.optional debug "-DCMAKE_BUILD_TYPE=Debug";
-+
-+      meta = {
-+        license = with lib.licenses; [
-+          lgpl21Plus lgpl3Plus bsd2 mit gpl2Plus gpl3Plus fdl12
-+        ];
-+        platforms = lib.platforms.linux;
-+        homepage = "http://www.kde.org";
-+      } // (args.meta or {});
-+    });
-+
-+  addPackages = self: with self; {
-+    attica = callPackage ./attica.nix {};
-+    baloo = callPackage ./baloo.nix {};
-+    bluez-qt = callPackage ./bluez-qt.nix {};
-+    extra-cmake-modules = callPackage ./extra-cmake-modules {};
-+    frameworkintegration = callPackage ./frameworkintegration.nix {};
-+    kactivities = callPackage ./kactivities.nix {};
-+    kapidox = callPackage ./kapidox.nix {};
-+    karchive = callPackage ./karchive.nix {};
-+    kauth = callPackage ./kauth {};
-+    kbookmarks = callPackage ./kbookmarks.nix {};
-+    kcmutils = callPackage ./kcmutils {};
-+    kcodecs = callPackage ./kcodecs.nix {};
-+    kcompletion = callPackage ./kcompletion.nix {};
-+    kconfig = callPackage ./kconfig.nix {};
-+    kconfigwidgets = callPackage ./kconfigwidgets {};
-+    kcoreaddons = callPackage ./kcoreaddons.nix {};
-+    kcrash = callPackage ./kcrash.nix {};
-+    kdbusaddons = callPackage ./kdbusaddons.nix {};
-+    kdeclarative = callPackage ./kdeclarative.nix {};
-+    kded = callPackage ./kded.nix {};
-+    kdelibs4support = callPackage ./kdelibs4support.nix {};
-+    kdesignerplugin = callPackage ./kdesignerplugin.nix {};
-+    kdewebkit = callPackage ./kdewebkit.nix {};
-+    kdesu = callPackage ./kdesu.nix {};
-+    kdnssd = callPackage ./kdnssd.nix {};
-+    kdoctools = callPackage ./kdoctools {};
-+    kemoticons = callPackage ./kemoticons.nix {};
-+    kfilemetadata = callPackage ./kfilemetadata.nix {};
-+    kglobalaccel = callPackage ./kglobalaccel.nix {};
-+    kguiaddons = callPackage ./kguiaddons.nix {};
-+    khtml = callPackage ./khtml.nix {};
-+    ki18n = callPackage ./ki18n.nix {};
-+    kiconthemes = callPackage ./kiconthemes.nix {};
-+    kidletime = callPackage ./kidletime.nix {};
-+    kimageformats = callPackage ./kimageformats.nix {};
-+    kinit = callPackage ./kinit {};
-+    kio = callPackage ./kio.nix {};
-+    kitemmodels = callPackage ./kitemmodels.nix {};
-+    kitemviews = callPackage ./kitemviews.nix {};
-+    kjobwidgets = callPackage ./kjobwidgets.nix {};
-+    kjs = callPackage ./kjs.nix {};
-+    kjsembed = callPackage ./kjsembed.nix {};
-+    kmediaplayer = callPackage ./kmediaplayer.nix {};
-+    knewstuff = callPackage ./knewstuff.nix {};
-+    knotifications = callPackage ./knotifications.nix {};
-+    knotifyconfig = callPackage ./knotifyconfig.nix {};
-+    kpackage = callPackage ./kpackage {};
-+    kparts = callPackage ./kparts.nix {};
-+    kpeople = callPackage ./kpeople.nix {};
-+    kplotting = callPackage ./kplotting.nix {};
-+    kpty = callPackage ./kpty.nix {};
-+    kross = callPackage ./kross.nix {};
-+    krunner = callPackage ./krunner.nix {};
-+    kservice = callPackage ./kservice {};
-+    ktexteditor = callPackage ./ktexteditor {};
-+    ktextwidgets = callPackage ./ktextwidgets.nix {};
-+    kunitconversion = callPackage ./kunitconversion.nix {};
-+    kwallet = callPackage ./kwallet.nix {};
-+    kwidgetsaddons = callPackage ./kwidgetsaddons.nix {};
-+    kwindowsystem = callPackage ./kwindowsystem.nix {};
-+    kxmlgui = callPackage ./kxmlgui.nix {};
-+    kxmlrpcclient = callPackage ./kxmlrpcclient.nix {};
-+    modemmanager-qt = callPackage ./modemmanager-qt.nix {};
-+    networkmanager-qt = callPackage ./networkmanager-qt.nix {};
-+    plasma-framework = callPackage ./plasma-framework {};
-+    solid = callPackage ./solid.nix {};
-+    sonnet = callPackage ./sonnet.nix {};
-+    threadweaver = callPackage ./threadweaver.nix {};
-+  };
-+
-+  newScope = scope: pkgs.qt55Libs.newScope ({ inherit kdeFramework; } // scope);
-+
-+in lib.makeScope newScope addPackages
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/extra-cmake-modules/0001-extra-cmake-modules-paths.patch b/pkgs/development/libraries/kde-frameworks-5.15/extra-cmake-modules/0001-extra-cmake-modules-paths.patch
-new file mode 100644
-index 000000000000..9717716faf5b
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/extra-cmake-modules/0001-extra-cmake-modules-paths.patch
-@@ -0,0 +1,74 @@
-+From 3cc148e878b69fc3e0228f3e3bf1bbe689dad87c Mon Sep 17 00:00:00 2001
-+From: Thomas Tuegel <ttuegel@gmail.com>
-+Date: Fri, 20 Feb 2015 23:17:39 -0600
-+Subject: [PATCH] extra-cmake-modules paths
-+
-+---
-+ kde-modules/KDEInstallDirs.cmake | 37 ++++---------------------------------
-+ 1 file changed, 4 insertions(+), 33 deletions(-)
-+
-+diff --git a/kde-modules/KDEInstallDirs.cmake b/kde-modules/KDEInstallDirs.cmake
-+index b7cd34d..2f868ac 100644
-+--- a/kde-modules/KDEInstallDirs.cmake
-++++ b/kde-modules/KDEInstallDirs.cmake
-+@@ -193,37 +193,8 @@
-+ # (To distribute this file outside of extra-cmake-modules, substitute the full
-+ #  License text for the above reference.)
-+ 
-+-# Figure out what the default install directory for libraries should be.
-+-# This is based on the logic in GNUInstallDirs, but simplified (the
-+-# GNUInstallDirs code deals with re-configuring, but that is dealt with
-+-# by the _define_* macros in this module).
-++# The default library directory on NixOS is *always* /lib.
-+ set(_LIBDIR_DEFAULT "lib")
-+-# Override this default 'lib' with 'lib64' iff:
-+-#  - we are on a Linux, kFreeBSD or Hurd system but NOT cross-compiling
-+-#  - we are NOT on debian
-+-#  - we are on a 64 bits system
-+-# reason is: amd64 ABI: http://www.x86-64.org/documentation/abi.pdf
-+-# For Debian with multiarch, use 'lib/${CMAKE_LIBRARY_ARCHITECTURE}' if
-+-# CMAKE_LIBRARY_ARCHITECTURE is set (which contains e.g. "i386-linux-gnu"
-+-# See http://wiki.debian.org/Multiarch
-+-if((CMAKE_SYSTEM_NAME MATCHES "Linux|kFreeBSD" OR CMAKE_SYSTEM_NAME STREQUAL "GNU")
-+-   AND NOT CMAKE_CROSSCOMPILING)
-+-  if (EXISTS "/etc/debian_version") # is this a debian system ?
-+-    if(CMAKE_LIBRARY_ARCHITECTURE)
-+-      set(_LIBDIR_DEFAULT "lib/${CMAKE_LIBRARY_ARCHITECTURE}")
-+-    endif()
-+-  else() # not debian, rely on CMAKE_SIZEOF_VOID_P:
-+-    if(NOT DEFINED CMAKE_SIZEOF_VOID_P)
-+-      message(AUTHOR_WARNING
-+-        "Unable to determine default LIB_INSTALL_LIBDIR directory because no target architecture is known. "
-+-        "Please enable at least one language before including KDEInstallDirs.")
-+-    else()
-+-      if("${CMAKE_SIZEOF_VOID_P}" EQUAL "8")
-+-        set(_LIBDIR_DEFAULT "lib64")
-+-      endif()
-+-    endif()
-+-  endif()
-+-endif()
-+ 
-+ set(_gnu_install_dirs_vars
-+     BINDIR
-+@@ -445,15 +416,15 @@ if(KDE_INSTALL_USE_QT_SYS_PATHS)
-+         "QtQuick2 imports"
-+         QML_INSTALL_DIR)
-+ else()
-+-    _define_relative(QTPLUGINDIR LIBDIR "plugins"
-++    _define_relative(QTPLUGINDIR LIBDIR "qt5/plugins"
-+         "Qt plugins"
-+         QT_PLUGIN_INSTALL_DIR)
-+ 
-+-    _define_relative(QTQUICKIMPORTSDIR QTPLUGINDIR "imports"
-++    _define_relative(QTQUICKIMPORTSDIR QTPLUGINDIR "qt5/imports"
-+         "QtQuick1 imports"
-+         IMPORTS_INSTALL_DIR)
-+ 
-+-    _define_relative(QMLDIR LIBDIR "qml"
-++    _define_relative(QMLDIR LIBDIR "qt5/qml"
-+         "QtQuick2 imports"
-+         QML_INSTALL_DIR)
-+ endif()
-+-- 
-+2.3.0
-+
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/extra-cmake-modules/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/extra-cmake-modules/default.nix
-new file mode 100644
-index 000000000000..4d669b72a896
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/extra-cmake-modules/default.nix
-@@ -0,0 +1,17 @@
-+{ kdeFramework, lib, stdenv, cmake, pkgconfig, qttools }:
-+
-+kdeFramework {
-+  name = "extra-cmake-modules";
-+  setupHook = ./setup-hook.sh;
-+  patches = [ ./0001-extra-cmake-modules-paths.patch ];
-+
-+  # It is OK to propagate these inputs as long as
-+  # extra-cmake-modules is never a propagated input
-+  # of some other derivation.
-+  propagatedNativeBuildInputs = [ cmake pkgconfig qttools ];
-+
-+  meta = {
-+    license = stdenv.lib.licenses.bsd2;
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/extra-cmake-modules/setup-hook.sh b/pkgs/development/libraries/kde-frameworks-5.15/extra-cmake-modules/setup-hook.sh
-new file mode 100644
-index 000000000000..83ffcc93935a
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/extra-cmake-modules/setup-hook.sh
-@@ -0,0 +1,15 @@
-+makeKDEWrapper() {
-+    KSERVICE_BUILD_KDESYCOCA=${KDESYCOCA:+1}
-+    local old="$1"
-+    local new="$2"
-+    shift
-+    shift
-+    makeQtWrapper "$old" "$new" ${KDESYCOCA:+--set KDESYCOCA "$KDESYCOCA"} "$@"
-+}
-+
-+wrapKDEProgram() {
-+    KSERVICE_BUILD_KDESYCOCA=${KDESYCOCA:+1}
-+    local prog="$1"
-+    shift
-+    wrapQtProgram "$prog" ${KDESYCOCA:+--set KDESYCOCA "$KDESYCOCA"} "$@"
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/fetchsrcs.sh b/pkgs/development/libraries/kde-frameworks-5.15/fetchsrcs.sh
-new file mode 100755
-index 000000000000..e7f6d9e00e5c
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/fetchsrcs.sh
-@@ -0,0 +1,57 @@
-+#! /usr/bin/env nix-shell
-+#! nix-shell -i bash -p coreutils findutils gnused nix wget
-+
-+set -x
-+
-+# The trailing slash at the end is necessary!
-+RELEASE_URL="http://download.kde.org/stable/frameworks/5.15/"
-+EXTRA_WGET_ARGS='-A *.tar.xz'
-+
-+mkdir tmp; cd tmp
-+
-+rm -f ../srcs.csv
-+
-+wget -nH -r -c --no-parent $RELEASE_URL $EXTRA_WGET_ARGS
-+
-+find . | while read src; do
-+    if [[ -f "${src}" ]]; then
-+        # Sanitize file name
-+        filename=$(basename "$src" | tr '@' '_')
-+        nameVersion="${filename%.tar.*}"
-+        name=$(echo "$nameVersion" | sed -e 's,-[[:digit:]].*,,' | sed -e 's,-opensource-src$,,')
-+        version=$(echo "$nameVersion" | sed -e 's,^\([[:alpha:]][[:alnum:]]*-\)\+,,')
-+        echo "$name,$version,$src,$filename" >>../srcs.csv
-+    fi
-+done
-+
-+cat >../srcs.nix <<EOF
-+# DO NOT EDIT! This file is generated automatically by fetchsrcs.sh
-+{ fetchurl, mirror }:
-+
-+{
-+EOF
-+
-+gawk -F , "{ print \$1 }" ../srcs.csv | sort | uniq | while read name; do
-+    versions=$(gawk -F , "/^$name,/ { print \$2 }" ../srcs.csv)
-+    latestVersion=$(echo "$versions" | sort -rV | head -n 1)
-+    src=$(gawk -F , "/^$name,$latestVersion,/ { print \$3 }" ../srcs.csv)
-+    filename=$(gawk -F , "/^$name,$latestVersion,/ { print \$4 }" ../srcs.csv)
-+    url="${src:2}"
-+    sha256=$(nix-hash --type sha256 --base32 --flat "$src")
-+    cat >>../srcs.nix <<EOF
-+  $name = {
-+    version = "$latestVersion";
-+    src = fetchurl {
-+      url = "\${mirror}/$url";
-+      sha256 = "$sha256";
-+      name = "$filename";
-+    };
-+  };
-+EOF
-+done
-+
-+echo "}" >>../srcs.nix
-+
-+rm -f ../srcs.csv
-+
-+cd ..
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/frameworkintegration.nix b/pkgs/development/libraries/kde-frameworks-5.15/frameworkintegration.nix
-new file mode 100644
-index 000000000000..26987c385ad5
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/frameworkintegration.nix
-@@ -0,0 +1,17 @@
-+{ kdeFramework, lib, extra-cmake-modules, kbookmarks, kcompletion
-+, kconfig, kconfigwidgets, ki18n, kiconthemes, kio, knotifications
-+, kwidgetsaddons, libXcursor, qtx11extras
-+}:
-+
-+kdeFramework {
-+  name = "frameworkintegration";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [
-+    kbookmarks kcompletion kconfig knotifications kwidgetsaddons
-+    libXcursor
-+  ];
-+  propagatedBuildInputs = [ kconfigwidgets ki18n kio kiconthemes qtx11extras ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kactivities.nix b/pkgs/development/libraries/kde-frameworks-5.15/kactivities.nix
-new file mode 100644
-index 000000000000..3cdc3c4144d2
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kactivities.nix
-@@ -0,0 +1,22 @@
-+{ kdeFramework, lib, extra-cmake-modules, boost, kcmutils, kconfig
-+, kcoreaddons, kdbusaddons, kdeclarative, kglobalaccel, ki18n
-+, kio, kservice, kwindowsystem, kxmlgui, qtdeclarative
-+}:
-+
-+kdeFramework {
-+  name = "kactivities";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [
-+    boost kcmutils kconfig kcoreaddons kdbusaddons kservice
-+    kxmlgui
-+  ];
-+  propagatedBuildInputs = [
-+    kdeclarative kglobalaccel ki18n kio kwindowsystem qtdeclarative
-+  ];
-+  postInstall = ''
-+    wrapKDEProgram "$out/bin/kactivitymanagerd"
-+  '';
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kapidox.nix b/pkgs/development/libraries/kde-frameworks-5.15/kapidox.nix
-new file mode 100644
-index 000000000000..647be8f052c3
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kapidox.nix
-@@ -0,0 +1,12 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, python
-+}:
-+
-+kdeFramework {
-+  name = "kapidox";
-+  nativeBuildInputs = [ extra-cmake-modules python ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/karchive.nix b/pkgs/development/libraries/kde-frameworks-5.15/karchive.nix
-new file mode 100644
-index 000000000000..a8d9a0003c3b
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/karchive.nix
-@@ -0,0 +1,11 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+}:
-+
-+kdeFramework {
-+  name = "karchive";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kauth/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/kauth/default.nix
-new file mode 100644
-index 000000000000..42a100193340
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kauth/default.nix
-@@ -0,0 +1,16 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, kcoreaddons
-+, polkitQt
-+}:
-+
-+kdeFramework {
-+  name = "kauth";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ polkitQt ];
-+  propagatedBuildInputs = [ kcoreaddons ];
-+  patches = [ ./kauth-policy-install.patch ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kauth/kauth-policy-install.patch b/pkgs/development/libraries/kde-frameworks-5.15/kauth/kauth-policy-install.patch
-new file mode 100644
-index 000000000000..340155256f28
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kauth/kauth-policy-install.patch
-@@ -0,0 +1,13 @@
-+diff --git a/KF5AuthConfig.cmake.in b/KF5AuthConfig.cmake.in
-+index e859ec7..9a8ab18 100644
-+--- a/KF5AuthConfig.cmake.in
-++++ b/KF5AuthConfig.cmake.in
-+@@ -4,7 +4,7 @@ set(KAUTH_STUB_FILES_DIR "${PACKAGE_PREFIX_DIR}/@KF5_DATA_INSTALL_DIR@/kauth/")
-+ 
-+ set(KAUTH_BACKEND_NAME "@KAUTH_BACKEND_NAME@")
-+ set(KAUTH_HELPER_BACKEND_NAME "@KAUTH_HELPER_BACKEND_NAME@")
-+-set(KAUTH_POLICY_FILES_INSTALL_DIR "@KAUTH_POLICY_FILES_INSTALL_DIR@")
-++set(KAUTH_POLICY_FILES_INSTALL_DIR "\${CMAKE_INSTALL_PREFIX}/share/polkit-1/actions")
-+ set(KAUTH_HELPER_INSTALL_DIR "@KAUTH_HELPER_INSTALL_DIR@")
-+ 
-+ find_dependency(KF5CoreAddons "@KF5_DEP_VERSION@")
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kbookmarks.nix b/pkgs/development/libraries/kde-frameworks-5.15/kbookmarks.nix
-new file mode 100644
-index 000000000000..1a469ab4db6d
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kbookmarks.nix
-@@ -0,0 +1,25 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, kcodecs
-+, kconfig
-+, kconfigwidgets
-+, kcoreaddons
-+, kiconthemes
-+, kxmlgui
-+}:
-+
-+kdeFramework {
-+  name = "kbookmarks";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [
-+    kcodecs
-+    kconfig
-+    kconfigwidgets
-+    kcoreaddons
-+    kiconthemes
-+    kxmlgui
-+  ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kcmutils/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/kcmutils/default.nix
-new file mode 100644
-index 000000000000..a0eb805e62b5
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kcmutils/default.nix
-@@ -0,0 +1,17 @@
-+{ kdeFramework, lib, extra-cmake-modules, kconfigwidgets
-+, kcoreaddons, kdeclarative, ki18n, kiconthemes, kitemviews
-+, kpackage, kservice, kxmlgui
-+}:
-+
-+kdeFramework {
-+  name = "kcmutils";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [
-+    kcoreaddons kiconthemes kitemviews kpackage kxmlgui
-+  ];
-+  propagatedBuildInputs = [ kconfigwidgets kdeclarative ki18n kservice ];
-+  patches = [ ./kcmutils-pluginselector-follow-symlinks.patch ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kcmutils/kcmutils-pluginselector-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.15/kcmutils/kcmutils-pluginselector-follow-symlinks.patch
-new file mode 100644
-index 000000000000..47b8dfad1800
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kcmutils/kcmutils-pluginselector-follow-symlinks.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/kpluginselector.cpp b/src/kpluginselector.cpp
-+index c63241b..2243f94 100644
-+--- a/src/kpluginselector.cpp
-++++ b/src/kpluginselector.cpp
-+@@ -304,7 +304,7 @@ void KPluginSelector::addPlugins(const QString &componentName,
-+     QStringList desktopFileNames;
-+     const QStringList dirs = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, componentName + QStringLiteral("/kpartplugins"), QStandardPaths::LocateDirectory);
-+     Q_FOREACH (const QString &dir, dirs) {
-+-        QDirIterator it(dir, QStringList() << QStringLiteral("*.desktop"), QDir::NoFilter, QDirIterator::Subdirectories);
-++        QDirIterator it(dir, QStringList() << QStringLiteral("*.desktop"), QDir::NoFilter, QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
-+         while (it.hasNext()) {
-+             desktopFileNames.append(it.next());
-+         }
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kcodecs.nix b/pkgs/development/libraries/kde-frameworks-5.15/kcodecs.nix
-new file mode 100644
-index 000000000000..53a69a69b69c
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kcodecs.nix
-@@ -0,0 +1,11 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+}:
-+
-+kdeFramework {
-+  name = "kcodecs";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kcompletion.nix b/pkgs/development/libraries/kde-frameworks-5.15/kcompletion.nix
-new file mode 100644
-index 000000000000..e393774f16a5
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kcompletion.nix
-@@ -0,0 +1,14 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, kconfig
-+, kwidgetsaddons
-+}:
-+
-+kdeFramework {
-+  name = "kcompletion";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ kconfig kwidgetsaddons ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kconfig.nix b/pkgs/development/libraries/kde-frameworks-5.15/kconfig.nix
-new file mode 100644
-index 000000000000..ce890745767c
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kconfig.nix
-@@ -0,0 +1,15 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+}:
-+
-+kdeFramework {
-+  name = "kconfig";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  postInstall = ''
-+    wrapKDEProgram "$out/bin/kreadconfig5"
-+    wrapKDEProgram "$out/bin/kwriteconfig5"
-+  '';
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kconfigwidgets/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/kconfigwidgets/default.nix
-new file mode 100644
-index 000000000000..580914934b67
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kconfigwidgets/default.nix
-@@ -0,0 +1,17 @@
-+{ kdeFramework, lib, extra-cmake-modules, kauth, kcodecs, kconfig
-+, kdoctools, kguiaddons, ki18n, kwidgetsaddons
-+}:
-+
-+kdeFramework {
-+  name = "kconfigwidgets";
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+  buildInputs = [ kguiaddons ];
-+  propagatedBuildInputs = [ kauth kconfig kcodecs ki18n kwidgetsaddons ];
-+  patches = [ ./kconfigwidgets-helpclient-follow-symlinks.patch ];
-+  postInstall = ''
-+    wrapKDEProgram "$out/bin/preparetips5"
-+  '';
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kconfigwidgets/kconfigwidgets-helpclient-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.15/kconfigwidgets/kconfigwidgets-helpclient-follow-symlinks.patch
-new file mode 100644
-index 000000000000..3bd946cbd842
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kconfigwidgets/kconfigwidgets-helpclient-follow-symlinks.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/khelpclient.cpp b/src/khelpclient.cpp
-+index 53a331e..80fbb01 100644
-+--- a/src/khelpclient.cpp
-++++ b/src/khelpclient.cpp
-+@@ -48,7 +48,7 @@ void KHelpClient::invokeHelp(const QString &anchor, const QString &_appname)
-+     QString docPath;
-+     const QStringList desktopDirs = QStandardPaths::standardLocations(QStandardPaths::ApplicationsLocation);
-+     Q_FOREACH (const QString &dir, desktopDirs) {
-+-        QDirIterator it(dir, QStringList() << appname + QLatin1String(".desktop"), QDir::NoFilter, QDirIterator::Subdirectories);
-++        QDirIterator it(dir, QStringList() << appname + QLatin1String(".desktop"), QDir::NoFilter, QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
-+         while (it.hasNext()) {
-+             const QString desktopPath(it.next());
-+             KDesktopFile desktopFile(desktopPath);
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kcoreaddons.nix b/pkgs/development/libraries/kde-frameworks-5.15/kcoreaddons.nix
-new file mode 100644
-index 000000000000..43c21bb51ef5
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kcoreaddons.nix
-@@ -0,0 +1,13 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, shared_mime_info
-+}:
-+
-+kdeFramework {
-+  name = "kcoreaddons";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ shared_mime_info ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kcrash.nix b/pkgs/development/libraries/kde-frameworks-5.15/kcrash.nix
-new file mode 100644
-index 000000000000..bbab78ccb409
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kcrash.nix
-@@ -0,0 +1,16 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, kcoreaddons
-+, kwindowsystem
-+, qtx11extras
-+}:
-+
-+kdeFramework {
-+  name = "kcrash";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ kcoreaddons ];
-+  propagatedBuildInputs = [ kwindowsystem qtx11extras ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kdbusaddons.nix b/pkgs/development/libraries/kde-frameworks-5.15/kdbusaddons.nix
-new file mode 100644
-index 000000000000..ed046e582627
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kdbusaddons.nix
-@@ -0,0 +1,16 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, qtx11extras
-+}:
-+
-+kdeFramework {
-+  name = "kdbusaddons";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  propagatedBuildInputs = [ qtx11extras ];
-+  postInstall = ''
-+    wrapKDEProgram "$out/bin/kquitapp5"
-+  '';
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kdeclarative.nix b/pkgs/development/libraries/kde-frameworks-5.15/kdeclarative.nix
-new file mode 100644
-index 000000000000..aaeb97a067b1
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kdeclarative.nix
-@@ -0,0 +1,21 @@
-+{ kdeFramework, lib, extra-cmake-modules, epoxy, kconfig
-+, kglobalaccel, kguiaddons, ki18n, kiconthemes, kio, kpackage
-+, kwidgetsaddons, kwindowsystem, pkgconfig, qtdeclarative
-+}:
-+
-+kdeFramework {
-+  name = "kdeclarative";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [
-+    epoxy kguiaddons kiconthemes kwidgetsaddons
-+  ];
-+  propagatedBuildInputs = [
-+    kconfig kglobalaccel ki18n kio kpackage kwindowsystem qtdeclarative
-+  ];
-+  postInstall = ''
-+    wrapKDEProgram "$out/bin/kpackagelauncherqml"
-+  '';
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kded.nix b/pkgs/development/libraries/kde-frameworks-5.15/kded.nix
-new file mode 100644
-index 000000000000..47ae2d68c68e
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kded.nix
-@@ -0,0 +1,19 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, kconfig
-+, kcoreaddons
-+, kcrash
-+, kdbusaddons
-+, kdoctools
-+, kinit
-+, kservice
-+}:
-+
-+kdeFramework {
-+  name = "kded";
-+  buildInputs = [ kconfig kcoreaddons kcrash kdbusaddons kinit kservice ];
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kdelibs4support.nix b/pkgs/development/libraries/kde-frameworks-5.15/kdelibs4support.nix
-new file mode 100644
-index 000000000000..0dd5c4157612
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kdelibs4support.nix
-@@ -0,0 +1,32 @@
-+{ kdeFramework, lib, extra-cmake-modules, docbook_xml_dtd_45, kauth
-+, karchive, kcompletion, kconfig, kconfigwidgets, kcoreaddons
-+, kcrash, kdbusaddons, kdesignerplugin, kdoctools, kemoticons
-+, kglobalaccel, kguiaddons, ki18n, kiconthemes, kio, kitemmodels
-+, kinit, knotifications, kparts, kservice, ktextwidgets
-+, kunitconversion, kwidgetsaddons, kwindowsystem, kxmlgui
-+, networkmanager, qtsvg, qtx11extras, xlibs
-+}:
-+
-+# TODO: debug docbook detection
-+
-+kdeFramework {
-+  name = "kdelibs4support";
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+  buildInputs = [
-+    kcompletion kconfig kservice kwidgetsaddons
-+    kxmlgui networkmanager qtsvg qtx11extras xlibs.libSM
-+  ];
-+  propagatedBuildInputs = [
-+    kauth karchive kconfigwidgets kcoreaddons kcrash kdbusaddons
-+    kdesignerplugin kemoticons kglobalaccel kguiaddons ki18n kio
-+    kiconthemes kitemmodels kinit knotifications kparts ktextwidgets
-+    kunitconversion kwindowsystem
-+  ];
-+  cmakeFlags = [
-+    "-DDocBookXML4_DTD_DIR=${docbook_xml_dtd_45}/xml/dtd/docbook"
-+    "-DDocBookXML4_DTD_VERSION=4.5"
-+  ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kdesignerplugin.nix b/pkgs/development/libraries/kde-frameworks-5.15/kdesignerplugin.nix
-new file mode 100644
-index 000000000000..28df24153208
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kdesignerplugin.nix
-@@ -0,0 +1,31 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, kcompletion
-+, kconfig
-+, kconfigwidgets
-+, kcoreaddons
-+, kdewebkit
-+, kdoctools
-+, kiconthemes
-+, kio
-+, kitemviews
-+, kplotting
-+, ktextwidgets
-+, kwidgetsaddons
-+, kxmlgui
-+, sonnet
-+}:
-+
-+kdeFramework {
-+  name = "kdesignerplugin";
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+  buildInputs = [
-+    kcompletion kconfig kconfigwidgets kcoreaddons kdewebkit
-+    kiconthemes kitemviews kplotting ktextwidgets kwidgetsaddons
-+    kxmlgui
-+  ];
-+  propagatedBuildInputs = [ kio sonnet ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kdesu.nix b/pkgs/development/libraries/kde-frameworks-5.15/kdesu.nix
-new file mode 100644
-index 000000000000..364fbd6a720b
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kdesu.nix
-@@ -0,0 +1,13 @@
-+{ kdeFramework, lib, extra-cmake-modules, kcoreaddons, ki18n, kpty
-+, kservice
-+}:
-+
-+kdeFramework {
-+  name = "kdesu";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ kcoreaddons kservice ];
-+  propagatedBuildInputs = [ ki18n kpty ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kdewebkit.nix b/pkgs/development/libraries/kde-frameworks-5.15/kdewebkit.nix
-new file mode 100644
-index 000000000000..d361313d1d49
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kdewebkit.nix
-@@ -0,0 +1,13 @@
-+{ kdeFramework, lib, extra-cmake-modules, kconfig, kcoreaddons
-+, ki18n, kio, kjobwidgets, kparts, kservice, kwallet, qtwebkit
-+}:
-+
-+kdeFramework {
-+  name = "kdewebkit";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ kconfig kcoreaddons kjobwidgets kparts kservice kwallet ];
-+  propagatedBuildInputs = [ ki18n kio qtwebkit ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kdnssd.nix b/pkgs/development/libraries/kde-frameworks-5.15/kdnssd.nix
-new file mode 100644
-index 000000000000..f00432b0c9ce
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kdnssd.nix
-@@ -0,0 +1,13 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, avahi
-+}:
-+
-+kdeFramework {
-+  name = "kdnssd";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ avahi ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kdoctools/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/kdoctools/default.nix
-new file mode 100644
-index 000000000000..0eeaf89c58bb
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kdoctools/default.nix
-@@ -0,0 +1,19 @@
-+{ kdeFramework, lib, extra-cmake-modules, docbook_xml_dtd_45
-+, docbook5_xsl, karchive, ki18n, perl, perlPackages
-+}:
-+
-+kdeFramework {
-+  name = "kdoctools";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ karchive ];
-+  propagatedBuildInputs = [ ki18n ];
-+  propagatedNativeBuildInputs = [ perl perlPackages.URI ];
-+  cmakeFlags = [
-+    "-DDocBookXML4_DTD_DIR=${docbook_xml_dtd_45}/xml/dtd/docbook"
-+    "-DDocBookXSL_DIR=${docbook5_xsl}/xml/xsl/docbook"
-+  ];
-+  patches = [ ./kdoctools-no-find-docbook-xml.patch ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kdoctools/kdoctools-no-find-docbook-xml.patch b/pkgs/development/libraries/kde-frameworks-5.15/kdoctools/kdoctools-no-find-docbook-xml.patch
-new file mode 100644
-index 000000000000..4e3a33efab32
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kdoctools/kdoctools-no-find-docbook-xml.patch
-@@ -0,0 +1,12 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 5c4863c..f731775 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -46,7 +46,6 @@ set_package_properties(LibXml2 PROPERTIES
-+                       )
-+ 
-+ 
-+-find_package(DocBookXML4 "4.5")
-+ 
-+ set_package_properties(DocBookXML4 PROPERTIES
-+                        TYPE REQUIRED
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kemoticons.nix b/pkgs/development/libraries/kde-frameworks-5.15/kemoticons.nix
-new file mode 100644
-index 000000000000..d165f84e3a2d
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kemoticons.nix
-@@ -0,0 +1,17 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, karchive
-+, kconfig
-+, kcoreaddons
-+, kservice
-+}:
-+
-+kdeFramework {
-+  name = "kemoticons";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ karchive kconfig kcoreaddons ];
-+  propagatedBuildInputs = [ kservice ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kfilemetadata.nix b/pkgs/development/libraries/kde-frameworks-5.15/kfilemetadata.nix
-new file mode 100644
-index 000000000000..92ca1f26b93b
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kfilemetadata.nix
-@@ -0,0 +1,13 @@
-+{ kdeFramework, lib, extra-cmake-modules, attr, ebook_tools, exiv2
-+, ffmpeg, karchive, ki18n, popplerQt, qtbase, taglib
-+}:
-+
-+kdeFramework {
-+  name = "kfilemetadata";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ attr ebook_tools exiv2 ffmpeg karchive popplerQt taglib ];
-+  propagatedBuildInputs = [ qtbase ki18n ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kglobalaccel.nix b/pkgs/development/libraries/kde-frameworks-5.15/kglobalaccel.nix
-new file mode 100644
-index 000000000000..32f71a7e3dcd
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kglobalaccel.nix
-@@ -0,0 +1,22 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, kconfig
-+, kcoreaddons
-+, kcrash
-+, kdbusaddons
-+, kwindowsystem
-+, qtx11extras
-+}:
-+
-+kdeFramework {
-+  name = "kglobalaccel";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ kconfig kcoreaddons kcrash kdbusaddons ];
-+  propagatedBuildInputs = [ kwindowsystem qtx11extras ];
-+  postInstall = ''
-+    wrapKDEProgram "$out/bin/kglobalaccel5"
-+  '';
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kguiaddons.nix b/pkgs/development/libraries/kde-frameworks-5.15/kguiaddons.nix
-new file mode 100644
-index 000000000000..bc4e9ab11843
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kguiaddons.nix
-@@ -0,0 +1,13 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, qtx11extras
-+}:
-+
-+kdeFramework {
-+  name = "kguiaddons";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ qtx11extras ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/khtml.nix b/pkgs/development/libraries/kde-frameworks-5.15/khtml.nix
-new file mode 100644
-index 000000000000..d40df466ebbd
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/khtml.nix
-@@ -0,0 +1,21 @@
-+{ kdeFramework, lib, extra-cmake-modules, giflib, karchive
-+, kcodecs, kglobalaccel, ki18n, kiconthemes, kio, kjs
-+, knotifications, kparts, ktextwidgets, kwallet, kwidgetsaddons
-+, kwindowsystem, kxmlgui, perl, phonon, qtx11extras, sonnet
-+}:
-+
-+kdeFramework {
-+  name = "khtml";
-+  nativeBuildInputs = [ extra-cmake-modules perl ];
-+  buildInputs = [
-+    giflib karchive kiconthemes knotifications kwallet kwidgetsaddons
-+    kxmlgui phonon
-+  ];
-+  propagatedBuildInputs = [
-+    kcodecs kglobalaccel ki18n kio kjs kparts ktextwidgets
-+    kwindowsystem qtx11extras sonnet
-+  ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/ki18n.nix b/pkgs/development/libraries/kde-frameworks-5.15/ki18n.nix
-new file mode 100644
-index 000000000000..915e3294b465
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/ki18n.nix
-@@ -0,0 +1,16 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, gettext
-+, python
-+, qtscript
-+}:
-+
-+kdeFramework {
-+  name = "ki18n";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ qtscript ];
-+  propagatedNativeBuildInputs = [ gettext python ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes.nix b/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes.nix
-new file mode 100644
-index 000000000000..02b516afedc6
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kiconthemes.nix
-@@ -0,0 +1,13 @@
-+{ kdeFramework, lib, extra-cmake-modules, kconfigwidgets, ki18n
-+, kitemviews, qtsvg
-+}:
-+
-+kdeFramework {
-+  name = "kiconthemes";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ kconfigwidgets kitemviews qtsvg ];
-+  propagatedBuildInputs = [ ki18n ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kidletime.nix b/pkgs/development/libraries/kde-frameworks-5.15/kidletime.nix
-new file mode 100644
-index 000000000000..fc0865600239
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kidletime.nix
-@@ -0,0 +1,15 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, qtbase
-+, qtx11extras
-+}:
-+
-+kdeFramework {
-+  name = "kidletime";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ qtx11extras ];
-+  propagatedBuildInputs = [ qtbase ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kimageformats.nix b/pkgs/development/libraries/kde-frameworks-5.15/kimageformats.nix
-new file mode 100644
-index 000000000000..49d66bbcc2c6
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kimageformats.nix
-@@ -0,0 +1,13 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, ilmbase
-+}:
-+
-+kdeFramework {
-+  name = "kimageformats";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  NIX_CFLAGS_COMPILE = "-I${ilmbase}/include/OpenEXR";
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kinit/0001-kinit-libpath.patch b/pkgs/development/libraries/kde-frameworks-5.15/kinit/0001-kinit-libpath.patch
-new file mode 100644
-index 000000000000..9c76079a382a
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kinit/0001-kinit-libpath.patch
-@@ -0,0 +1,42 @@
-+From 723c9b1268a04127647a1c20eebe9804150566dd Mon Sep 17 00:00:00 2001
-+From: Thomas Tuegel <ttuegel@gmail.com>
-+Date: Sat, 13 Jun 2015 08:57:55 -0500
-+Subject: [PATCH] kinit libpath
-+
-+---
-+ src/kdeinit/kinit.cpp | 18 ++++++++++--------
-+ 1 file changed, 10 insertions(+), 8 deletions(-)
-+
-+diff --git a/src/kdeinit/kinit.cpp b/src/kdeinit/kinit.cpp
-+index 9e775b6..0ac5646 100644
-+--- a/src/kdeinit/kinit.cpp
-++++ b/src/kdeinit/kinit.cpp
-+@@ -660,15 +660,17 @@ static pid_t launch(int argc, const char *_name, const char *args,
-+         if (!libpath.isEmpty()) {
-+             if (!l.load()) {
-+                 if (libpath_relative) {
-+-                    // NB: Because Qt makes the actual dlopen() call, the
-+-                    //     RUNPATH of kdeinit is *not* respected - see
-+-                    //     https://sourceware.org/bugzilla/show_bug.cgi?id=13945
-+-                    //     - so we try hacking it in ourselves
-+-                    QString install_lib_dir = QFile::decodeName(
-+-                            CMAKE_INSTALL_PREFIX "/" LIB_INSTALL_DIR "/");
-+-                    libpath = install_lib_dir + libpath;
-+-                    l.setFileName(libpath);
-++                  // Use QT_PLUGIN_PATH to find shared library directories
-++                  // For KF5, the plugin path is /lib/qt5/plugins/, so kdeinit5
-++                  // shared libraries should be in /lib/qt5/plugins/../../
-++                  const QRegExp pathSepRegExp(QString::fromLatin1("[:\b]"));
-++                  const QString up = QString::fromLocal8Bit("/../../");
-++                  const QStringList paths = QString::fromLocal8Bit(qgetenv("QT_PLUGIN_PATH")).split(pathSepRegExp, QString::KeepEmptyParts);
-++                  Q_FOREACH (const QString &path, paths) {
-++                    l.setFileName(path + up + libpath);
-+                     l.load();
-++                    if (l.isLoaded()) break;
-++                  }
-+                 }
-+             }
-+             if (!l.isLoaded()) {
-+-- 
-+2.4.2
-+
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kinit/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/kinit/default.nix
-new file mode 100644
-index 000000000000..5f644d7c424e
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kinit/default.nix
-@@ -0,0 +1,17 @@
-+{ kdeFramework, lib, extra-cmake-modules, kconfig, kcrash
-+, kdoctools, ki18n, kio, kservice, kwindowsystem, libcap
-+, libcap_progs
-+}:
-+
-+# TODO: setuid wrapper
-+
-+kdeFramework {
-+  name = "kinit";
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools libcap_progs ];
-+  buildInputs = [ kconfig kcrash kservice libcap ];
-+  propagatedBuildInputs = [ ki18n kio kwindowsystem ];
-+  patches = [ ./0001-kinit-libpath.patch ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kio.nix b/pkgs/development/libraries/kde-frameworks-5.15/kio.nix
-new file mode 100644
-index 000000000000..58d5667a50e0
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kio.nix
-@@ -0,0 +1,30 @@
-+{ kdeFramework, lib, extra-cmake-modules, acl, karchive
-+, kbookmarks, kcompletion, kconfig, kconfigwidgets, kcoreaddons
-+, kdbusaddons, kdoctools, ki18n, kiconthemes, kitemviews
-+, kjobwidgets, knotifications, kservice, ktextwidgets, kwallet
-+, kwidgetsaddons, kwindowsystem, kxmlgui, qtscript, qtx11extras
-+, solid
-+}:
-+
-+kdeFramework {
-+  name = "kio";
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+  buildInputs = [
-+    acl karchive kconfig kcoreaddons kdbusaddons kiconthemes
-+    knotifications ktextwidgets kwallet kwidgetsaddons
-+    qtscript
-+  ];
-+  propagatedBuildInputs = [
-+    kbookmarks kcompletion kconfigwidgets ki18n kitemviews kjobwidgets
-+    kservice kwindowsystem kxmlgui solid qtx11extras
-+  ];
-+  postInstall = ''
-+    wrapKDEProgram "$out/bin/kcookiejar5"
-+    wrapKDEProgram "$out/bin/ktelnetservice5"
-+    wrapKDEProgram "$out/bin/ktrash5"
-+    wrapKDEProgram "$out/bin/kmailservice5"
-+  '';
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kitemmodels.nix b/pkgs/development/libraries/kde-frameworks-5.15/kitemmodels.nix
-new file mode 100644
-index 000000000000..a9024d771cc3
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kitemmodels.nix
-@@ -0,0 +1,11 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+}:
-+
-+kdeFramework {
-+  name = "kitemmodels";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kitemviews.nix b/pkgs/development/libraries/kde-frameworks-5.15/kitemviews.nix
-new file mode 100644
-index 000000000000..931019ce495d
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kitemviews.nix
-@@ -0,0 +1,11 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+}:
-+
-+kdeFramework {
-+  name = "kitemviews";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kjobwidgets.nix b/pkgs/development/libraries/kde-frameworks-5.15/kjobwidgets.nix
-new file mode 100644
-index 000000000000..746edf12eea0
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kjobwidgets.nix
-@@ -0,0 +1,16 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, kcoreaddons
-+, kwidgetsaddons
-+, qtx11extras
-+}:
-+
-+kdeFramework {
-+  name = "kjobwidgets";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ kcoreaddons kwidgetsaddons ];
-+  propagatedBuildInputs = [ qtx11extras ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kjs.nix b/pkgs/development/libraries/kde-frameworks-5.15/kjs.nix
-new file mode 100644
-index 000000000000..902674d49b76
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kjs.nix
-@@ -0,0 +1,15 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, kdoctools
-+}:
-+
-+kdeFramework {
-+  name = "kjs";
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+  postInstall = ''
-+    wrapKDEProgram "$out/bin/kjs5"
-+  '';
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kjsembed.nix b/pkgs/development/libraries/kde-frameworks-5.15/kjsembed.nix
-new file mode 100644
-index 000000000000..6997e48d07b7
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kjsembed.nix
-@@ -0,0 +1,17 @@
-+{ kdeFramework, lib, extra-cmake-modules, kdoctools, ki18n, kjs
-+, qtsvg
-+}:
-+
-+kdeFramework {
-+  name = "kjsembed";
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+  buildInputs = [ qtsvg ];
-+  propagatedBuildInputs = [ ki18n kjs ];
-+  postInstall = ''
-+    wrapKDEProgram "$out/bin/kjscmd5"
-+    wrapKDEProgram "$out/bin/kjsconsole"
-+  '';
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kmediaplayer.nix b/pkgs/development/libraries/kde-frameworks-5.15/kmediaplayer.nix
-new file mode 100644
-index 000000000000..460458b22323
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kmediaplayer.nix
-@@ -0,0 +1,15 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, kparts
-+, kxmlgui
-+}:
-+
-+kdeFramework {
-+  name = "kmediaplayer";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ kxmlgui ];
-+  propagatedBuildInputs = [ kparts ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/knewstuff.nix b/pkgs/development/libraries/kde-frameworks-5.15/knewstuff.nix
-new file mode 100644
-index 000000000000..5bcd6f301462
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/knewstuff.nix
-@@ -0,0 +1,17 @@
-+{ kdeFramework, lib, extra-cmake-modules, attica, karchive
-+, kcompletion, kconfig, kcoreaddons, ki18n, kiconthemes, kio
-+, kitemviews, kservice, ktextwidgets, kwidgetsaddons, kxmlgui
-+}:
-+
-+kdeFramework {
-+  name = "knewstuff";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [
-+    karchive kcompletion kconfig kcoreaddons kiconthemes
-+    kitemviews ktextwidgets kwidgetsaddons
-+  ];
-+  propagatedBuildInputs = [ attica ki18n kio kservice kxmlgui ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/knotifications.nix b/pkgs/development/libraries/kde-frameworks-5.15/knotifications.nix
-new file mode 100644
-index 000000000000..7e301dd0f268
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/knotifications.nix
-@@ -0,0 +1,21 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, kcodecs
-+, kconfig
-+, kcoreaddons
-+, kwindowsystem
-+, phonon
-+, qtx11extras
-+}:
-+
-+kdeFramework {
-+  name = "knotifications";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [
-+    kcodecs kconfig kcoreaddons phonon
-+  ];
-+  propagatedBuildInputs = [ kwindowsystem qtx11extras ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/knotifyconfig.nix b/pkgs/development/libraries/kde-frameworks-5.15/knotifyconfig.nix
-new file mode 100644
-index 000000000000..dd99d2d4f1e5
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/knotifyconfig.nix
-@@ -0,0 +1,13 @@
-+{ kdeFramework, lib, extra-cmake-modules, kcompletion, kconfig
-+, ki18n, kio, phonon
-+}:
-+
-+kdeFramework {
-+  name = "knotifyconfig";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ kcompletion kconfig phonon ];
-+  propagatedBuildInputs = [ ki18n kio ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kpackage/0001-allow-external-paths.patch b/pkgs/development/libraries/kde-frameworks-5.15/kpackage/0001-allow-external-paths.patch
-new file mode 100644
-index 000000000000..440e979c0086
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kpackage/0001-allow-external-paths.patch
-@@ -0,0 +1,25 @@
-+From fbf10d2059fa1f19a0f0cfa2fda0abb6c435fa78 Mon Sep 17 00:00:00 2001
-+From: Thomas Tuegel <ttuegel@gmail.com>
-+Date: Wed, 28 Jan 2015 07:15:30 -0600
-+Subject: [PATCH] allow external paths
-+
-+---
-+ src/kpackage/package.cpp | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/src/kpackage/package.cpp b/src/kpackage/package.cpp
-+index eb4a09b..f70f1a1 100644
-+--- a/src/kpackage/package.cpp
-++++ b/src/kpackage/package.cpp
-+@@ -758,7 +758,7 @@ PackagePrivate::PackagePrivate()
-+     : QSharedData(),
-+       fallbackPackage(0),
-+       metadata(0),
-+-      externalPaths(false),
-++      externalPaths(true),
-+       valid(false),
-+       checkedValid(false)
-+ {
-+-- 
-+2.1.4
-+
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kpackage/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/kpackage/default.nix
-new file mode 100644
-index 000000000000..7c3a1afee72a
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kpackage/default.nix
-@@ -0,0 +1,22 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, karchive
-+, kconfig
-+, kcoreaddons
-+, kdoctools
-+, ki18n
-+}:
-+
-+kdeFramework {
-+  name = "kpackage";
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+  buildInputs = [ karchive kconfig ];
-+  propagatedBuildInputs = [ kcoreaddons ki18n ];
-+  patches = [ ./0001-allow-external-paths.patch ];
-+  postInstall = ''
-+    wrapKDEProgram "$out/bin/kpackagetool5"
-+  '';
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kparts.nix b/pkgs/development/libraries/kde-frameworks-5.15/kparts.nix
-new file mode 100644
-index 000000000000..1c3e0b2cbc51
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kparts.nix
-@@ -0,0 +1,17 @@
-+{ kdeFramework, lib, extra-cmake-modules, kconfig, kcoreaddons
-+, ki18n, kiconthemes, kio, kjobwidgets, knotifications, kservice
-+, ktextwidgets, kwidgetsaddons, kxmlgui
-+}:
-+
-+kdeFramework {
-+  name = "kparts";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [
-+    kconfig kcoreaddons kiconthemes kjobwidgets knotifications
-+    kservice kwidgetsaddons
-+  ];
-+  propagatedBuildInputs = [ ki18n kio ktextwidgets kxmlgui ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kpeople.nix b/pkgs/development/libraries/kde-frameworks-5.15/kpeople.nix
-new file mode 100644
-index 000000000000..4c3877e7efd2
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kpeople.nix
-@@ -0,0 +1,15 @@
-+{ kdeFramework, lib, extra-cmake-modules, kcoreaddons, ki18n
-+, kitemviews, kservice, kwidgetsaddons, qtdeclarative
-+}:
-+
-+kdeFramework {
-+  name = "kpeople";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [
-+    kcoreaddons kitemviews kservice kwidgetsaddons
-+  ];
-+  propagatedBuildInputs = [ ki18n qtdeclarative ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kplotting.nix b/pkgs/development/libraries/kde-frameworks-5.15/kplotting.nix
-new file mode 100644
-index 000000000000..c16f51b5ac3c
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kplotting.nix
-@@ -0,0 +1,11 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+}:
-+
-+kdeFramework {
-+  name = "kplotting";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kpty.nix b/pkgs/development/libraries/kde-frameworks-5.15/kpty.nix
-new file mode 100644
-index 000000000000..2e34e6f674ce
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kpty.nix
-@@ -0,0 +1,10 @@
-+{ kdeFramework, lib, extra-cmake-modules, kcoreaddons, ki18n }:
-+
-+kdeFramework {
-+  name = "kpty";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  propagatedBuildInputs = [ kcoreaddons ki18n ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kross.nix b/pkgs/development/libraries/kde-frameworks-5.15/kross.nix
-new file mode 100644
-index 000000000000..7c6f079feaa7
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kross.nix
-@@ -0,0 +1,14 @@
-+{ kdeFramework, lib, extra-cmake-modules, kcompletion, kcoreaddons
-+, kdoctools, ki18n, kiconthemes, kio, kparts, kwidgetsaddons
-+, kxmlgui, qtscript
-+}:
-+
-+kdeFramework {
-+  name = "kross";
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+  buildInputs = [ kcompletion kcoreaddons kxmlgui ];
-+  propagatedBuildInputs = [ ki18n kiconthemes kio kparts kwidgetsaddons qtscript ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/krunner.nix b/pkgs/development/libraries/kde-frameworks-5.15/krunner.nix
-new file mode 100644
-index 000000000000..12d2b54d0eb3
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/krunner.nix
-@@ -0,0 +1,16 @@
-+{ kdeFramework, lib, extra-cmake-modules, kconfig, kcoreaddons
-+, ki18n, kio, kservice, plasma-framework, qtquick1, solid
-+, threadweaver
-+}:
-+
-+kdeFramework {
-+  name = "krunner";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [
-+    kconfig kcoreaddons kservice qtquick1 solid threadweaver
-+  ];
-+  propagatedBuildInputs = [ ki18n kio plasma-framework ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kservice/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/kservice/default.nix
-new file mode 100644
-index 000000000000..ba1bd03f9df6
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kservice/default.nix
-@@ -0,0 +1,18 @@
-+{ kdeFramework, lib, extra-cmake-modules, kconfig, kcoreaddons
-+, kcrash, kdbusaddons, kdoctools, ki18n, kwindowsystem
-+}:
-+
-+kdeFramework {
-+  name = "kservice";
-+  setupHook = ./setup-hook.sh;
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+  buildInputs = [ kcoreaddons kcrash kdbusaddons ];
-+  propagatedBuildInputs = [ kconfig ki18n kwindowsystem ];
-+  patches = [
-+    ./kservice-kbuildsycoca-follow-symlinks.patch
-+    ./kservice-kbuildsycoca-no-canonicalize-path.patch
-+  ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kservice/kservice-kbuildsycoca-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.15/kservice/kservice-kbuildsycoca-follow-symlinks.patch
-new file mode 100644
-index 000000000000..e9bc418544ab
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kservice/kservice-kbuildsycoca-follow-symlinks.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/kbuildsycoca/kbuildsycoca.cpp b/src/kbuildsycoca/kbuildsycoca.cpp
-+index 69b1427..9c37a49 100644
-+--- a/src/kbuildsycoca/kbuildsycoca.cpp
-++++ b/src/kbuildsycoca/kbuildsycoca.cpp
-+@@ -227,7 +227,7 @@ bool KBuildSycoca::build()
-+         QStringList relFiles;
-+         const QStringList dirs = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, g_resourceSubdir, QStandardPaths::LocateDirectory);
-+         Q_FOREACH (const QString &dir, dirs) {
-+-            QDirIterator it(dir, QDirIterator::Subdirectories);
-++            QDirIterator it(dir, QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
-+             while (it.hasNext()) {
-+                 const QString filePath = it.next();
-+                 Q_ASSERT(filePath.startsWith(dir)); // due to the line below...
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kservice/kservice-kbuildsycoca-no-canonicalize-path.patch b/pkgs/development/libraries/kde-frameworks-5.15/kservice/kservice-kbuildsycoca-no-canonicalize-path.patch
-new file mode 100644
-index 000000000000..7e21ebfe86f2
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kservice/kservice-kbuildsycoca-no-canonicalize-path.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/kbuildsycoca/vfolder_menu.cpp b/src/kbuildsycoca/vfolder_menu.cpp
-+index 2eb1275..e39a36f 100644
-+--- a/src/kbuildsycoca/vfolder_menu.cpp
-++++ b/src/kbuildsycoca/vfolder_menu.cpp
-+@@ -412,7 +412,7 @@ VFolderMenu::absoluteDir(const QString &_dir, const QString &baseDir, bool keepR
-+     }
-+ 
-+     if (!relative) {
-+-        QString resolved = QDir(dir).canonicalPath();
-++        QString resolved = QDir::cleanPath(dir);
-+         if (!resolved.isEmpty()) {
-+             dir = resolved;
-+         }
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kservice/setup-hook.sh b/pkgs/development/libraries/kde-frameworks-5.15/kservice/setup-hook.sh
-new file mode 100644
-index 000000000000..007876a0b309
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kservice/setup-hook.sh
-@@ -0,0 +1,13 @@
-+export KDESYCOCA="$out/var/cache/kservices5/$name.sycoca"
-+
-+KSERVICE_BUILD_KDESYCOCA=
-+
-+buildKdeSycoca() {
-+    if [[ -n "$KSERVICE_BUILD_KDESYCOCA" ]]; then
-+        echo "building kdesycoca database in $KDESYCOCA"
-+        mkdir -p "$(dirname $KDESYCOCA)"
-+        kbuildsycoca5 --nosignal
-+    fi
-+}
-+
-+preFixupPhases+=" buildKdeSycoca"
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/ktexteditor/0001-no-qcoreapplication.patch b/pkgs/development/libraries/kde-frameworks-5.15/ktexteditor/0001-no-qcoreapplication.patch
-new file mode 100644
-index 000000000000..c2e77a537c5a
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/ktexteditor/0001-no-qcoreapplication.patch
-@@ -0,0 +1,48 @@
-+From 71e28c7c6fdd1142f04c662f45cc8f779e457cda Mon Sep 17 00:00:00 2001
-+From: Thomas Tuegel <ttuegel@gmail.com>
-+Date: Sun, 15 Feb 2015 19:09:17 -0600
-+Subject: [PATCH] no qcoreapplication
-+
-+---
-+ src/syntax/data/katehighlightingindexer.cpp | 11 ++++-------
-+ 1 file changed, 4 insertions(+), 7 deletions(-)
-+
-+diff --git a/src/syntax/data/katehighlightingindexer.cpp b/src/syntax/data/katehighlightingindexer.cpp
-+index 3f02e8c..d1a865b 100644
-+--- a/src/syntax/data/katehighlightingindexer.cpp
-++++ b/src/syntax/data/katehighlightingindexer.cpp
-+@@ -49,19 +49,16 @@ QStringList readListing(const QString &fileName)
-+ 
-+ int main(int argc, char *argv[])
-+ {
-+-    // get app instance
-+-    QCoreApplication app(argc, argv);
-+-    
-+     // ensure enough arguments are passed
-+-    if (app.arguments().size() < 3)
-++    if (argc < 3)
-+         return 1;
-+ 
-+     // open schema
-+     QXmlSchema schema;
-+-    if (!schema.load(QUrl::fromLocalFile(app.arguments().at(2))))
-++    if (!schema.load(QUrl::fromLocalFile(QString::fromLocal8Bit(argv[2]))))
-+         return 2;
-+ 
-+-    const QString hlFilenamesListing = app.arguments().value(3);
-++    const QString hlFilenamesListing = QString::fromLocal8Bit(argv[3]);
-+     if (hlFilenamesListing.isEmpty()) {
-+         return 1;
-+     }
-+@@ -127,7 +124,7 @@ int main(int argc, char *argv[])
-+         return anyError;
-+     
-+     // create outfile, after all has worked!
-+-    QFile outFile(app.arguments().at(1));
-++    QFile outFile(QString::fromLocal8Bit(argv[1]));
-+     if (!outFile.open(QIODevice::WriteOnly | QIODevice::Truncate))
-+         return 7;
-+ 
-+-- 
-+2.1.4
-+
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/ktexteditor/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/ktexteditor/default.nix
-new file mode 100644
-index 000000000000..39092fbb2784
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/ktexteditor/default.nix
-@@ -0,0 +1,18 @@
-+{ kdeFramework, lib, extra-cmake-modules, karchive, kconfig
-+, kguiaddons, ki18n, kio, kiconthemes, kparts, perl, qtscript
-+, qtxmlpatterns, sonnet
-+}:
-+
-+kdeFramework {
-+  name = "ktexteditor";
-+  nativeBuildInputs = [ extra-cmake-modules perl ];
-+  buildInputs = [
-+    karchive kconfig kguiaddons kiconthemes kparts qtscript
-+    qtxmlpatterns
-+  ];
-+  propagatedBuildInputs = [ ki18n kio sonnet ];
-+  patches = [ ./0001-no-qcoreapplication.patch ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/ktextwidgets.nix b/pkgs/development/libraries/kde-frameworks-5.15/ktextwidgets.nix
-new file mode 100644
-index 000000000000..e332d4ff9a83
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/ktextwidgets.nix
-@@ -0,0 +1,16 @@
-+{ kdeFramework, lib, extra-cmake-modules, kcompletion, kconfig
-+, kconfigwidgets, ki18n, kiconthemes, kservice, kwindowsystem
-+, sonnet
-+}:
-+
-+kdeFramework {
-+  name = "ktextwidgets";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [
-+    kcompletion kconfig kconfigwidgets kiconthemes kservice
-+  ];
-+  propagatedBuildInputs = [ ki18n kwindowsystem sonnet ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kunitconversion.nix b/pkgs/development/libraries/kde-frameworks-5.15/kunitconversion.nix
-new file mode 100644
-index 000000000000..3cf0f847d83d
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kunitconversion.nix
-@@ -0,0 +1,10 @@
-+{ kdeFramework, lib, extra-cmake-modules, ki18n }:
-+
-+kdeFramework {
-+  name = "kunitconversion";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  propagatedBuildInputs = [ ki18n ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kwallet.nix b/pkgs/development/libraries/kde-frameworks-5.15/kwallet.nix
-new file mode 100644
-index 000000000000..77f1c5d05e68
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kwallet.nix
-@@ -0,0 +1,21 @@
-+{ kdeFramework, lib, extra-cmake-modules, kconfig, kcoreaddons
-+, kdbusaddons, kdoctools, ki18n, kiconthemes, knotifications
-+, kservice, kwidgetsaddons, kwindowsystem, libgcrypt
-+}:
-+
-+kdeFramework {
-+  name = "kwallet";
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+  buildInputs = [
-+    kconfig kcoreaddons kdbusaddons kiconthemes knotifications
-+    kservice kwidgetsaddons libgcrypt
-+  ];
-+  propagatedBuildInputs = [ ki18n kwindowsystem ];
-+  postInstall = ''
-+    wrapKDEProgram "$out/bin/kwalletd5"
-+    wrapKDEProgram "$out/bin/kwallet-query"
-+  '';
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kwidgetsaddons.nix b/pkgs/development/libraries/kde-frameworks-5.15/kwidgetsaddons.nix
-new file mode 100644
-index 000000000000..d95f44d3fecf
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kwidgetsaddons.nix
-@@ -0,0 +1,11 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+}:
-+
-+kdeFramework {
-+  name = "kwidgetsaddons";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kwindowsystem.nix b/pkgs/development/libraries/kde-frameworks-5.15/kwindowsystem.nix
-new file mode 100644
-index 000000000000..09ab1f2200de
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kwindowsystem.nix
-@@ -0,0 +1,13 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, qtx11extras
-+}:
-+
-+kdeFramework {
-+  name = "kwindowsystem";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ qtx11extras ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kxmlgui.nix b/pkgs/development/libraries/kde-frameworks-5.15/kxmlgui.nix
-new file mode 100644
-index 000000000000..b3b8b39932de
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kxmlgui.nix
-@@ -0,0 +1,17 @@
-+{ kdeFramework, lib, extra-cmake-modules, attica, kconfig
-+, kconfigwidgets, kglobalaccel, ki18n, kiconthemes, kitemviews
-+, ktextwidgets, kwindowsystem, sonnet
-+}:
-+
-+kdeFramework {
-+  name = "kxmlgui";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [
-+    attica kconfig kconfigwidgets kiconthemes kitemviews
-+    ktextwidgets
-+  ];
-+  propagatedBuildInputs = [ kglobalaccel ki18n kwindowsystem sonnet ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/kxmlrpcclient.nix b/pkgs/development/libraries/kde-frameworks-5.15/kxmlrpcclient.nix
-new file mode 100644
-index 000000000000..20a300b68bc8
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/kxmlrpcclient.nix
-@@ -0,0 +1,10 @@
-+{ kdeFramework, lib, extra-cmake-modules, ki18n, kio }:
-+
-+kdeFramework {
-+  name = "kxmlrpcclient";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  propagatedBuildInputs = [ ki18n kio ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/modemmanager-qt.nix b/pkgs/development/libraries/kde-frameworks-5.15/modemmanager-qt.nix
-new file mode 100644
-index 000000000000..7d7f769d6a9b
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/modemmanager-qt.nix
-@@ -0,0 +1,13 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, modemmanager
-+}:
-+
-+kdeFramework {
-+  name = "modemmanager-qt";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  propagatedBuildInputs = [ modemmanager ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/networkmanager-qt.nix b/pkgs/development/libraries/kde-frameworks-5.15/networkmanager-qt.nix
-new file mode 100644
-index 000000000000..333378bd1431
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/networkmanager-qt.nix
-@@ -0,0 +1,13 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, networkmanager
-+}:
-+
-+kdeFramework {
-+  name = "networkmanager-qt";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  propagatedBuildInputs = [ networkmanager ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/plasma-framework/default.nix b/pkgs/development/libraries/kde-frameworks-5.15/plasma-framework/default.nix
-new file mode 100644
-index 000000000000..a47b904d25d4
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/plasma-framework/default.nix
-@@ -0,0 +1,25 @@
-+{ kdeFramework, lib, extra-cmake-modules, kactivities, karchive
-+, kconfig, kconfigwidgets, kcoreaddons, kdbusaddons, kdeclarative
-+, kdoctools, kglobalaccel, kguiaddons, ki18n, kiconthemes, kio
-+, knotifications, kpackage, kservice, kwindowsystem, kxmlgui
-+, qtscript, qtx11extras
-+}:
-+
-+kdeFramework {
-+  name = "plasma-framework";
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+  buildInputs = [
-+    karchive kconfig kconfigwidgets kcoreaddons kdbusaddons kguiaddons
-+    kiconthemes knotifications kxmlgui qtscript
-+  ];
-+  propagatedBuildInputs = [
-+    kactivities kdeclarative kglobalaccel ki18n kio kpackage kservice kwindowsystem
-+    qtx11extras
-+  ];
-+  postInstall = ''
-+    wrapKDEProgram "$out/bin/plasmapkg2"
-+  '';
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/solid.nix b/pkgs/development/libraries/kde-frameworks-5.15/solid.nix
-new file mode 100644
-index 000000000000..06b0797cbc1b
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/solid.nix
-@@ -0,0 +1,14 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+}:
-+
-+kdeFramework {
-+  name = "solid";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  postInstall = ''
-+    wrapKDEProgram "$out/bin/solid-hardware5"
-+  '';
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/sonnet.nix b/pkgs/development/libraries/kde-frameworks-5.15/sonnet.nix
-new file mode 100644
-index 000000000000..943fe04a1c92
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/sonnet.nix
-@@ -0,0 +1,13 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+, hunspell
-+}:
-+
-+kdeFramework {
-+  name = "sonnet";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  buildInputs = [ hunspell ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/srcs.nix b/pkgs/development/libraries/kde-frameworks-5.15/srcs.nix
-new file mode 100644
-index 000000000000..fd4998c49ba8
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/srcs.nix
-@@ -0,0 +1,549 @@
-+# DO NOT EDIT! This file is generated automatically by fetchsrcs.sh
-+{ fetchurl, mirror }:
-+
-+{
-+  attica = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/attica-5.15.0.tar.xz";
-+      sha256 = "0gddapcl2m5gds8f341z0954qlllx22xbd51649lri429aw2ijcl";
-+      name = "attica-5.15.0.tar.xz";
-+    };
-+  };
-+  baloo = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/baloo-5.15.0.tar.xz";
-+      sha256 = "10qwxljzhl8wagfmvdbrmqlzk68jkrp703d232fr7gvz3qrmdpbz";
-+      name = "baloo-5.15.0.tar.xz";
-+    };
-+  };
-+  bluez-qt = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/bluez-qt-5.15.0.tar.xz";
-+      sha256 = "15k242ifj3mfy0g0v7h504zn07cvahc70whc6n9yr0091j1azf5f";
-+      name = "bluez-qt-5.15.0.tar.xz";
-+    };
-+  };
-+  extra-cmake-modules = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/extra-cmake-modules-5.15.0.tar.xz";
-+      sha256 = "1g02dcbx1r0n2skrhmc6d3pckqvbii7ai91chlkwcdd8vzd4lgcg";
-+      name = "extra-cmake-modules-5.15.0.tar.xz";
-+    };
-+  };
-+  frameworkintegration = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/frameworkintegration-5.15.0.tar.xz";
-+      sha256 = "06sacinx3g3hrs11v67k7j8ddp5swasjrw6x36ng3mr81i2ksyia";
-+      name = "frameworkintegration-5.15.0.tar.xz";
-+    };
-+  };
-+  kactivities = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kactivities-5.15.0.tar.xz";
-+      sha256 = "0h9f78f8r5z5jarxph168h1m0zvz2zhd8iq6gc9sg09044xn1lnq";
-+      name = "kactivities-5.15.0.tar.xz";
-+    };
-+  };
-+  kapidox = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kapidox-5.15.0.tar.xz";
-+      sha256 = "1342j7459rafz1ns0nnlh1i65c05cd6l3c4sh1j75qgl0pjnrvcq";
-+      name = "kapidox-5.15.0.tar.xz";
-+    };
-+  };
-+  karchive = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/karchive-5.15.0.tar.xz";
-+      sha256 = "1s5mggi0vydg9w589qk4fp4qbhj7h9wcczn6k7j41bcqdapxzdfh";
-+      name = "karchive-5.15.0.tar.xz";
-+    };
-+  };
-+  kauth = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kauth-5.15.0.tar.xz";
-+      sha256 = "1nhrfbfasmg8a9gj94ri5qcvrdhhb204miv3i5y59ma09hd1xag2";
-+      name = "kauth-5.15.0.tar.xz";
-+    };
-+  };
-+  kbookmarks = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kbookmarks-5.15.0.tar.xz";
-+      sha256 = "1y21679a37lspwf02vy687k5najap18x7hxd8k8hssdivjvg43z8";
-+      name = "kbookmarks-5.15.0.tar.xz";
-+    };
-+  };
-+  kcmutils = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kcmutils-5.15.0.tar.xz";
-+      sha256 = "0syk030b89z90aa85d1mlag613yaajipgfxxfxnp3f488s54qn6z";
-+      name = "kcmutils-5.15.0.tar.xz";
-+    };
-+  };
-+  kcodecs = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kcodecs-5.15.0.tar.xz";
-+      sha256 = "1kz8vbxblzf0lxcn6c2433lhgi2iyvqsm65qxsvf5zgxckq5277p";
-+      name = "kcodecs-5.15.0.tar.xz";
-+    };
-+  };
-+  kcompletion = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kcompletion-5.15.0.tar.xz";
-+      sha256 = "1mq110fg30y3xdmjicckysz3k5ylz92hz609ffjnm2svk56w5cny";
-+      name = "kcompletion-5.15.0.tar.xz";
-+    };
-+  };
-+  kconfig = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kconfig-5.15.0.tar.xz";
-+      sha256 = "083g4pr5sbqvpdn3ic3afbjzvczxl095rj0pi34g2b28anpwhjvn";
-+      name = "kconfig-5.15.0.tar.xz";
-+    };
-+  };
-+  kconfigwidgets = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kconfigwidgets-5.15.0.tar.xz";
-+      sha256 = "0gkq7ifgyf7865ypxf4cwqkndn4qrp07k8wxp8fl0xa15d74nrj3";
-+      name = "kconfigwidgets-5.15.0.tar.xz";
-+    };
-+  };
-+  kcoreaddons = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kcoreaddons-5.15.0.tar.xz";
-+      sha256 = "1v06bblxrxcwj9sbsz7xvqq6yg231m939pms8w0bbmyidsq4vpdm";
-+      name = "kcoreaddons-5.15.0.tar.xz";
-+    };
-+  };
-+  kcrash = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kcrash-5.15.0.tar.xz";
-+      sha256 = "1631wmg895bb4ls2mfxnlnffmzl1mjm82ad8fk361gv0s9g0xb3y";
-+      name = "kcrash-5.15.0.tar.xz";
-+    };
-+  };
-+  kdbusaddons = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kdbusaddons-5.15.0.tar.xz";
-+      sha256 = "1w32ra4ifhb2k2k2j3dfqrrc65w0rsmj9yr34k0flqiqs0mq1pfx";
-+      name = "kdbusaddons-5.15.0.tar.xz";
-+    };
-+  };
-+  kdeclarative = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kdeclarative-5.15.0.tar.xz";
-+      sha256 = "06xv552v52zp9qb5v6w3cps9nm3wpacpjvm8s08zmij1y7by0z32";
-+      name = "kdeclarative-5.15.0.tar.xz";
-+    };
-+  };
-+  kded = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kded-5.15.0.tar.xz";
-+      sha256 = "144lfjx6gmbhqqwdv4ll1ab4rj3pcyn8bp9yp4snzh6v2a2hncwq";
-+      name = "kded-5.15.0.tar.xz";
-+    };
-+  };
-+  kdelibs4support = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/portingAids/kdelibs4support-5.15.0.tar.xz";
-+      sha256 = "1091nc3rrcq360sillynvmxwvmd209cnlql6g9x249zdxjpv62qy";
-+      name = "kdelibs4support-5.15.0.tar.xz";
-+    };
-+  };
-+  kdesignerplugin = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kdesignerplugin-5.15.0.tar.xz";
-+      sha256 = "0my6x0fx72dk65z6lajn1faxifc622msvll6jab0rk50x8ws9dwq";
-+      name = "kdesignerplugin-5.15.0.tar.xz";
-+    };
-+  };
-+  kdesu = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kdesu-5.15.0.tar.xz";
-+      sha256 = "0cnqd0gm5xyqsqngl0x6rs0f01bilcfv8xx1ry9hfnqffv9amr9y";
-+      name = "kdesu-5.15.0.tar.xz";
-+    };
-+  };
-+  kdewebkit = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kdewebkit-5.15.0.tar.xz";
-+      sha256 = "1cgwhb5nr6g6y3azp2ii0hdjlvwacdr94ldlsirqmzl7rymkgkqa";
-+      name = "kdewebkit-5.15.0.tar.xz";
-+    };
-+  };
-+  kdnssd = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kdnssd-5.15.0.tar.xz";
-+      sha256 = "1z5d26pmc9vmf30zz35kcl585fpjfrp8xf5r13lfwnnbfr6pnh0k";
-+      name = "kdnssd-5.15.0.tar.xz";
-+    };
-+  };
-+  kdoctools = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kdoctools-5.15.0.tar.xz";
-+      sha256 = "0vci37val64ixcz7zr99gzdqlb0ff04gdj2kad5dj32295iixhva";
-+      name = "kdoctools-5.15.0.tar.xz";
-+    };
-+  };
-+  kemoticons = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kemoticons-5.15.0.tar.xz";
-+      sha256 = "0a3izq6w3w37qd6b6w2g179w9nrh5pwh8hnc4iggyr2wwf2hfw9c";
-+      name = "kemoticons-5.15.0.tar.xz";
-+    };
-+  };
-+  kfilemetadata = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kfilemetadata-5.15.0.tar.xz";
-+      sha256 = "1y90azm27mnw2wfilwmg1gls21fpnd2nzvdl26vrhpsvnclf8rqn";
-+      name = "kfilemetadata-5.15.0.tar.xz";
-+    };
-+  };
-+  kglobalaccel = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kglobalaccel-5.15.0.tar.xz";
-+      sha256 = "1ii7bd1rf038zjimz7nd2snfi76drqdnyrkivwd6np4fdvcsyhjr";
-+      name = "kglobalaccel-5.15.0.tar.xz";
-+    };
-+  };
-+  kguiaddons = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kguiaddons-5.15.0.tar.xz";
-+      sha256 = "0pfcns136i0ghk32gyr7nnq7wnk2j8rmcr3jr18f1y9pkk3ih6q8";
-+      name = "kguiaddons-5.15.0.tar.xz";
-+    };
-+  };
-+  khtml = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/portingAids/khtml-5.15.0.tar.xz";
-+      sha256 = "01gx1qd7hhvyhzndin8kw9yg3jlz8rz7i8kxbl6wpab9sc270a70";
-+      name = "khtml-5.15.0.tar.xz";
-+    };
-+  };
-+  ki18n = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/ki18n-5.15.0.tar.xz";
-+      sha256 = "0qy7nv4ssjbyskjhnx8sr6vg9jwg183f6zd759rzp56pz5j79qdd";
-+      name = "ki18n-5.15.0.tar.xz";
-+    };
-+  };
-+  kiconthemes = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kiconthemes-5.15.0.tar.xz";
-+      sha256 = "0ab9iki3jl4izzjph9bps04w7grimyyaaxsna6j0dzg90izg1zg2";
-+      name = "kiconthemes-5.15.0.tar.xz";
-+    };
-+  };
-+  kidletime = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kidletime-5.15.0.tar.xz";
-+      sha256 = "0gp6grv6a9zb14yfrznwn5ih1946v500zlj5g9s8f1xw5p0792i2";
-+      name = "kidletime-5.15.0.tar.xz";
-+    };
-+  };
-+  kimageformats = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kimageformats-5.15.0.tar.xz";
-+      sha256 = "0q66w91khj4xax4nzak5r9wmr0qny5cq7dapv11zdzn7rf90bpvv";
-+      name = "kimageformats-5.15.0.tar.xz";
-+    };
-+  };
-+  kinit = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kinit-5.15.0.tar.xz";
-+      sha256 = "0ccf2rg6m74xj7mq4i0fsl09l2wkwyhmlfp3lvrn4714w19bj5yf";
-+      name = "kinit-5.15.0.tar.xz";
-+    };
-+  };
-+  kio = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kio-5.15.0.tar.xz";
-+      sha256 = "0ld56arcjms5kiz9zj3g7hgd6xq05zg2bx0qpr4aaihl3hgp6888";
-+      name = "kio-5.15.0.tar.xz";
-+    };
-+  };
-+  kitemmodels = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kitemmodels-5.15.0.tar.xz";
-+      sha256 = "112a8mdxabzv7lhpxfnnz2jrib972lz6ww7gd92lqziprz78fyga";
-+      name = "kitemmodels-5.15.0.tar.xz";
-+    };
-+  };
-+  kitemviews = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kitemviews-5.15.0.tar.xz";
-+      sha256 = "1112x7lf0wvwsizcr2ij0w463cssg0ahcav872g39gzirf67lqyi";
-+      name = "kitemviews-5.15.0.tar.xz";
-+    };
-+  };
-+  kjobwidgets = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kjobwidgets-5.15.0.tar.xz";
-+      sha256 = "12r3j1bwvmacj70dng4g5yrgjgj4v8nizk4yf22dfy858k8v8zda";
-+      name = "kjobwidgets-5.15.0.tar.xz";
-+    };
-+  };
-+  kjs = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/portingAids/kjs-5.15.0.tar.xz";
-+      sha256 = "1aj9w8009q8bdq17ckjr1z219qy4wkjwc5xggl1879haqxn1pfg3";
-+      name = "kjs-5.15.0.tar.xz";
-+    };
-+  };
-+  kjsembed = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/portingAids/kjsembed-5.15.0.tar.xz";
-+      sha256 = "099m6k6m6imy7jdia822i1g6c61gp955w21m4bb5nndwdy580mj4";
-+      name = "kjsembed-5.15.0.tar.xz";
-+    };
-+  };
-+  kmediaplayer = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/portingAids/kmediaplayer-5.15.0.tar.xz";
-+      sha256 = "1rli98klmizwmmwwn6lcna7vxihd7b5yrvshisw6ivb21ygjgrxm";
-+      name = "kmediaplayer-5.15.0.tar.xz";
-+    };
-+  };
-+  knewstuff = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/knewstuff-5.15.0.tar.xz";
-+      sha256 = "0s8ha0qqy007kq1k55mii5msbqxnczb57xici3in1idxjd83fjnw";
-+      name = "knewstuff-5.15.0.tar.xz";
-+    };
-+  };
-+  knotifications = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/knotifications-5.15.0.tar.xz";
-+      sha256 = "1189xx9a5i932lfyniqnz43gl3hhjlg962j996zy0g9yasc2r3cm";
-+      name = "knotifications-5.15.0.tar.xz";
-+    };
-+  };
-+  knotifyconfig = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/knotifyconfig-5.15.0.tar.xz";
-+      sha256 = "0b279z1qwfhj2mnpil0jd3xs8yn4i8mvib8dws6q4nygl941b8sa";
-+      name = "knotifyconfig-5.15.0.tar.xz";
-+    };
-+  };
-+  kpackage = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kpackage-5.15.0.tar.xz";
-+      sha256 = "03zcnqly2pb67pza9xm9n0asjixqicxwj5vnv25yvki02cgwmvn3";
-+      name = "kpackage-5.15.0.tar.xz";
-+    };
-+  };
-+  kparts = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kparts-5.15.0.tar.xz";
-+      sha256 = "0pjfmb97387kvvn7c4xzmxdja2jghx946ima5g8jnfw0zacsd2mw";
-+      name = "kparts-5.15.0.tar.xz";
-+    };
-+  };
-+  kpeople = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kpeople-5.15.0.tar.xz";
-+      sha256 = "11frmba6rqn2bmqp28wrwrqw8lpkdg27v5fa5lg47vrdp4ih0rgs";
-+      name = "kpeople-5.15.0.tar.xz";
-+    };
-+  };
-+  kplotting = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kplotting-5.15.0.tar.xz";
-+      sha256 = "0wwqlza0qfd25p9d5gfrs0ymwzg5b0lnb4b8slfw2znazvi03krj";
-+      name = "kplotting-5.15.0.tar.xz";
-+    };
-+  };
-+  kpty = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kpty-5.15.0.tar.xz";
-+      sha256 = "03yl4kwhwma0nwbgww95z4853waxrq4xipy41k7224n3gvd62c30";
-+      name = "kpty-5.15.0.tar.xz";
-+    };
-+  };
-+  kross = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/portingAids/kross-5.15.0.tar.xz";
-+      sha256 = "1mlvs0ra3ngrmrmqb4qjg3nkw5hqscdd1p3cdh94mpcwk330svq0";
-+      name = "kross-5.15.0.tar.xz";
-+    };
-+  };
-+  krunner = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/portingAids/krunner-5.15.0.tar.xz";
-+      sha256 = "0kyb135a45b9si4xh7pml7aiigs3j5077dgjfrghhz0ci3ibmn0v";
-+      name = "krunner-5.15.0.tar.xz";
-+    };
-+  };
-+  kservice = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kservice-5.15.0.tar.xz";
-+      sha256 = "13yfg99s7k7y2npj8jn12iikan95dsf8hdmqfjb59n5qg4a6h253";
-+      name = "kservice-5.15.0.tar.xz";
-+    };
-+  };
-+  ktexteditor = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/ktexteditor-5.15.0.tar.xz";
-+      sha256 = "161kkssai0lwssy6l4mxgclx7229bgfkfgsf973i94p6hanaymb8";
-+      name = "ktexteditor-5.15.0.tar.xz";
-+    };
-+  };
-+  ktextwidgets = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/ktextwidgets-5.15.0.tar.xz";
-+      sha256 = "1r9drjjlag5v7y8inswbrj2fmkzkranrnzyrwl4bl7v0l1dir2l8";
-+      name = "ktextwidgets-5.15.0.tar.xz";
-+    };
-+  };
-+  kunitconversion = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kunitconversion-5.15.0.tar.xz";
-+      sha256 = "1qbps67w3ii2797q967wvy56zclsm9l6vcrwnylx9rfqygcs5ixf";
-+      name = "kunitconversion-5.15.0.tar.xz";
-+    };
-+  };
-+  kwallet = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kwallet-5.15.0.tar.xz";
-+      sha256 = "1b97v4vad7lzrjmf04zikm4q9czyzbzkk3vdhcd2mi47vizrj392";
-+      name = "kwallet-5.15.0.tar.xz";
-+    };
-+  };
-+  kwidgetsaddons = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kwidgetsaddons-5.15.0.tar.xz";
-+      sha256 = "1nbgsf5dfz0f12azw19ir7791y6ykkkj7y96ln0k81d3cbcgxq63";
-+      name = "kwidgetsaddons-5.15.0.tar.xz";
-+    };
-+  };
-+  kwindowsystem = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kwindowsystem-5.15.0.tar.xz";
-+      sha256 = "1x8pagby6j7k2ns3davbmyysggril0kp9ccn3326qm89l70zrf8x";
-+      name = "kwindowsystem-5.15.0.tar.xz";
-+    };
-+  };
-+  kxmlgui = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kxmlgui-5.15.0.tar.xz";
-+      sha256 = "1d5mm2fkzk92q9gfh76a83mbzqw2pcagkg6s51i5ax3zqb7jnzdm";
-+      name = "kxmlgui-5.15.0.tar.xz";
-+    };
-+  };
-+  kxmlrpcclient = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/kxmlrpcclient-5.15.0.tar.xz";
-+      sha256 = "03ckqn33djzyg0ik9g1jk4dj33incsxwvvdc7g5k8wjgjcdkp433";
-+      name = "kxmlrpcclient-5.15.0.tar.xz";
-+    };
-+  };
-+  modemmanager-qt = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/modemmanager-qt-5.15.0.tar.xz";
-+      sha256 = "1sxi32jxsz3d51nkcx7wxjyjvr2fg3qay3s3nzrpdzm0pa79drr9";
-+      name = "modemmanager-qt-5.15.0.tar.xz";
-+    };
-+  };
-+  networkmanager-qt = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/networkmanager-qt-5.15.0.tar.xz";
-+      sha256 = "0l0396c9fgwxdv1h33p7y8w0ylvm4pa3a53yv7jckkc49nygk38p";
-+      name = "networkmanager-qt-5.15.0.tar.xz";
-+    };
-+  };
-+  plasma-framework = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/plasma-framework-5.15.0.tar.xz";
-+      sha256 = "0v36i64jb3n6lq964417lzbdm6m57nvg83kjli4wqlc17dywjp8s";
-+      name = "plasma-framework-5.15.0.tar.xz";
-+    };
-+  };
-+  solid = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/solid-5.15.0.tar.xz";
-+      sha256 = "0118bynfqcgvg333ljbb80k7bkam6skc7vygwvy7fr7y4dzmlwfa";
-+      name = "solid-5.15.0.tar.xz";
-+    };
-+  };
-+  sonnet = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/sonnet-5.15.0.tar.xz";
-+      sha256 = "18qs5szdyvjzwlbid62g3qs7cs4fdb46n25aw49saq7drf567gm0";
-+      name = "sonnet-5.15.0.tar.xz";
-+    };
-+  };
-+  threadweaver = {
-+    version = "5.15.0";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.15/threadweaver-5.15.0.tar.xz";
-+      sha256 = "19ha9r6wjm93w4kh5rjaal0r91vxhsr9q82dw5b9j927zrqwb7pq";
-+      name = "threadweaver-5.15.0.tar.xz";
-+    };
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.15/threadweaver.nix b/pkgs/development/libraries/kde-frameworks-5.15/threadweaver.nix
-new file mode 100644
-index 000000000000..52817921cc72
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.15/threadweaver.nix
-@@ -0,0 +1,11 @@
-+{ kdeFramework, lib
-+, extra-cmake-modules
-+}:
-+
-+kdeFramework {
-+  name = "threadweaver";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  meta = {
-+    maintainers = [ lib.maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 491c8a1cd372..54314f3cbfbb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6763,9 +6763,9 @@ let
+   akonadi-calendar = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/akonadi-calendar-15.08.1.tar.xz";
+-      sha256 = "00iyv123s18157v46y3xdg56lyfr0w6f0zz8qsp6js7vn0fa468j";
+-      name = "akonadi-calendar-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/akonadi-calendar-15.08.2.tar.xz";
++      sha256 = "0gl2i7qd16ibfg4m8vcvn6lkja1jn5ba7d0mpxmv3rx41i7ppcfi";
++      name = "akonadi-calendar-15.08.2.tar.xz";
+     };
    };
- 
-   kf510 = recurseIntoAttrs (callPackage ../development/libraries/kde-frameworks-5.10 { });
--  kf514 = recurseIntoAttrs (import ../development/libraries/kde-frameworks-5.14 { inherit pkgs; });
-+  kf515 = recurseIntoAttrs (import ../development/libraries/kde-frameworks-5.15 { inherit pkgs; });
-   kf5_stable = kf510;
--  kf5_latest = kf514;
-+  kf5_latest = kf515;
- 
-   kf5PackagesFun = self: with self; {
- 
-@@ -6805,8 +6805,8 @@ let
- 
+   akonadi-search = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/akonadi-search-15.08.1.tar.xz";
+-      sha256 = "0mzhil4ihs2b7k6dg29d5igpwsiwiv6awzvj6b5xn76i4xax1jk1";
+-      name = "akonadi-search-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/akonadi-search-15.08.2.tar.xz";
++      sha256 = "1a0lzbiz2f2i35q6safmqkgi2pplmf9x20p8xvd6crfwgd1af2f8";
++      name = "akonadi-search-15.08.2.tar.xz";
+     };
    };
- 
--  kf514Packages = lib.makeScope kf514.newScope kf5PackagesFun;
--  kf5Packages = kf514Packages;
-+  kf515Packages = lib.makeScope kf515.newScope kf5PackagesFun;
-+  kf5Packages = kf515Packages;
- 
-   kinetic-cpp-client = callPackage ../development/libraries/kinetic-cpp-client { };
- 
+   amor = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/amor-15.08.1.tar.xz";
+-      sha256 = "125s9hsj4s3h21khgri9p52abkaa78a9yz7fnw5ij4i0ivhbks6a";
+-      name = "amor-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/amor-15.08.2.tar.xz";
++      sha256 = "0ddv5b9an4hlgwbacga7xds1kdlbf9n9l7abxvz3nl2vhxnpfic6";
++      name = "amor-15.08.2.tar.xz";
+     };
+   };
+   analitza = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/analitza-15.08.1.tar.xz";
+-      sha256 = "0zxkpsccnp0m8r7z1p243h5vh4fz4dzq2dz932vfac8hs45lcaki";
+-      name = "analitza-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/analitza-15.08.2.tar.xz";
++      sha256 = "11rcqaxynqrngzqb079901m0kkx90ixlabijf1yqwjwjwjm5dv70";
++      name = "analitza-15.08.2.tar.xz";
+     };
+   };
+   ark = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ark-15.08.1.tar.xz";
+-      sha256 = "0lmqi9qdf46v9yap6f7s5favx4y66w3sixhplby4q1cm085yg5hl";
+-      name = "ark-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ark-15.08.2.tar.xz";
++      sha256 = "0569m5yldp5mgwixjg4l7vxgkm4q3n4skyf1ixb59zg40xxvmalv";
++      name = "ark-15.08.2.tar.xz";
+     };
+   };
+   artikulate = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/artikulate-15.08.1.tar.xz";
+-      sha256 = "0pz66hrnd89519ivk1cw8gzddjv6043x59nbkhmnlk8f5hvvkk2k";
+-      name = "artikulate-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/artikulate-15.08.2.tar.xz";
++      sha256 = "1bqzqbj6qfacdqm4g7agv3zxdjd213yvbvk1p32726qif5fxd0qv";
++      name = "artikulate-15.08.2.tar.xz";
+     };
+   };
+   audiocd-kio = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/audiocd-kio-15.08.1.tar.xz";
+-      sha256 = "0sqh21x12za743xqmyfyd8h4z0wz0nzd2zjp6fzga76xfcryci5j";
+-      name = "audiocd-kio-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/audiocd-kio-15.08.2.tar.xz";
++      sha256 = "1w8227sircqz61k6xgy9ccr387zra4plq2zx97l68ia4ynnwyrwh";
++      name = "audiocd-kio-15.08.2.tar.xz";
+     };
+   };
+   baloo-widgets = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/baloo-widgets-15.08.1.tar.xz";
+-      sha256 = "021lgivqmahad2b5mwdg4vngyyfi6gcsk3xgn9rbzkxg67k2ivbc";
+-      name = "baloo-widgets-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/baloo-widgets-15.08.2.tar.xz";
++      sha256 = "1r9np98cf9mvmih0ixxzq8sv6c41lrw0mxca49k9g0gxcxgfk4zj";
++      name = "baloo-widgets-15.08.2.tar.xz";
+     };
+   };
+   blinken = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/blinken-15.08.1.tar.xz";
+-      sha256 = "0yh5ay2cpgb45y4any6sanzpwcngfxl98x3gnc5n81zl2kzb9y8m";
+-      name = "blinken-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/blinken-15.08.2.tar.xz";
++      sha256 = "0b80kdkh1373z1qrcf18yp92w256jv2mlzchvv5smhhcwpl1ddrk";
++      name = "blinken-15.08.2.tar.xz";
+     };
+   };
+   bomber = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/bomber-15.08.1.tar.xz";
+-      sha256 = "08l8ksqzap8hyza7mmf1wwddj8xkl03hsrc0mwvxsvyp7h7v3rxq";
+-      name = "bomber-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/bomber-15.08.2.tar.xz";
++      sha256 = "1x005q258v8p7d31prh2jy32qrxnw2yy14cn0dffbcnkk1vz1v9q";
++      name = "bomber-15.08.2.tar.xz";
+     };
+   };
+   bovo = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/bovo-15.08.1.tar.xz";
+-      sha256 = "1lj2hwjdwkn70gfgyk3v0r8wdrdlpqkx9n17fd15x0jm8xjxc7wj";
+-      name = "bovo-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/bovo-15.08.2.tar.xz";
++      sha256 = "06cmfdha4cwc0kiy5spn7kq58mykwal9n21ak4pp2rqcv93zp5hk";
++      name = "bovo-15.08.2.tar.xz";
+     };
+   };
+   cantor = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/cantor-15.08.1.tar.xz";
+-      sha256 = "0qcx077khzzjs8gaz2m1dph1r4ql3gpfsq536626fd94cb5is83x";
+-      name = "cantor-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/cantor-15.08.2.tar.xz";
++      sha256 = "08faiysviy0c1pr50001wpgz0xkkjjim9cl5ix81kvsqnnv2d1v5";
++      name = "cantor-15.08.2.tar.xz";
+     };
+   };
+   cervisia = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/cervisia-15.08.1.tar.xz";
+-      sha256 = "0cha7j0769ib8hc2jjgdxm1pv81cqwii721ww94dd4d614isv4pk";
+-      name = "cervisia-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/cervisia-15.08.2.tar.xz";
++      sha256 = "0fgc6fvipbmaiza5vd0h7mihiwg2vyh3lb4k1ngxkl2p1vryyg25";
++      name = "cervisia-15.08.2.tar.xz";
+     };
+   };
+   dolphin = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/dolphin-15.08.1.tar.xz";
+-      sha256 = "09mr54zbyyq4kd3ddi054c86ji63b0k5fjd3y8x44vnd3id8jpjs";
+-      name = "dolphin-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/dolphin-15.08.2.tar.xz";
++      sha256 = "1zd127k56zx80jqkr5j1rafnfccahj1wvggaia0l281d1jw6572d";
++      name = "dolphin-15.08.2.tar.xz";
+     };
+   };
+   dolphin-plugins = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/dolphin-plugins-15.08.1.tar.xz";
+-      sha256 = "1fpsbxcds2wzivcpc6vf6bqwi658mw4jrlpwd52w2nlsjpmgr31x";
+-      name = "dolphin-plugins-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/dolphin-plugins-15.08.2.tar.xz";
++      sha256 = "16n9xnfj7kmhmj0xpggr64bvgqvz0ggprj9raxdyx0ijg7alsiy2";
++      name = "dolphin-plugins-15.08.2.tar.xz";
+     };
+   };
+   dragon = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/dragon-15.08.1.tar.xz";
+-      sha256 = "0ffb0jspckwp8alis70akhrv7kkjq69zba34y61axm67f65izh9l";
+-      name = "dragon-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/dragon-15.08.2.tar.xz";
++      sha256 = "071pq9rysqm1n2cgkb1mrnpl4w6mpq5vrkbprh192qgjwl5yzbzf";
++      name = "dragon-15.08.2.tar.xz";
+     };
+   };
+   ffmpegthumbs = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ffmpegthumbs-15.08.1.tar.xz";
+-      sha256 = "00bk11zq5hkdkwxj7d4fydslh2gybhzxz2gyldjfdd8agjcl1rfm";
+-      name = "ffmpegthumbs-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ffmpegthumbs-15.08.2.tar.xz";
++      sha256 = "1cszm4fszg8574xap2f8kp0ibarx65y7nc6grpba55y2yylq83ma";
++      name = "ffmpegthumbs-15.08.2.tar.xz";
+     };
+   };
+   filelight = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/filelight-15.08.1.tar.xz";
+-      sha256 = "085n071j5mpzh2yr4035bdxgfay782g4zx386lr2s03ywc5icsw2";
+-      name = "filelight-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/filelight-15.08.2.tar.xz";
++      sha256 = "10chmx0kl0vhxwc84yghk3wb8sb8n623fwn0yayk4im3cnr50lan";
++      name = "filelight-15.08.2.tar.xz";
+     };
+   };
+   gpgmepp = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/gpgmepp-15.08.1.tar.xz";
+-      sha256 = "1nr4k3k34cmmvn4mznnr4kgvbi4raan96phbiqzgh6mzkq2rc8yr";
+-      name = "gpgmepp-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/gpgmepp-15.08.2.tar.xz";
++      sha256 = "1d93vlkqzjyj2xmiq9l46qd6lbyhkl08y7gl1sq63n2dd1ix5209";
++      name = "gpgmepp-15.08.2.tar.xz";
+     };
+   };
+   granatier = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/granatier-15.08.1.tar.xz";
+-      sha256 = "1ngdjgf3imdbv1hmp88fhnpvpspjgl2zpaig3d96fjlhxh0bgng1";
+-      name = "granatier-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/granatier-15.08.2.tar.xz";
++      sha256 = "12ckzd8yhxxz3jknz4xzhgw7ml40pqax3bkibqhw3clhwgbr5874";
++      name = "granatier-15.08.2.tar.xz";
+     };
+   };
+   gwenview = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/gwenview-15.08.1.tar.xz";
+-      sha256 = "0lks7chyd8bylz1m3nv3bfch5jcffkv52aawxv9r5www9wd7jq69";
+-      name = "gwenview-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/gwenview-15.08.2.tar.xz";
++      sha256 = "0han5gz4rlv33wd6r3hjirjgigr6xlwwqfcpr98v906d09ra4mf3";
++      name = "gwenview-15.08.2.tar.xz";
+     };
+   };
+   jovie = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/jovie-15.08.1.tar.xz";
+-      sha256 = "021j7rxbbv5p2jjp4d7m7vsdy5117myng2min42bn6vfz4g6s5rx";
+-      name = "jovie-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/jovie-15.08.2.tar.xz";
++      sha256 = "0mza97q8d34g9lr9z6d6hbwp5p3rd1v1hnlcgqcql9p6jiwkapm8";
++      name = "jovie-15.08.2.tar.xz";
+     };
+   };
+   juk = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/juk-15.08.1.tar.xz";
+-      sha256 = "0l6zq90jvhkhppjq0djmj1ij1c1yjjvhh5ss4czqn39bay33r2a7";
+-      name = "juk-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/juk-15.08.2.tar.xz";
++      sha256 = "100wpi39jp243551ihfi062lpvskwczwbazjwpak6x7bgdy1dzac";
++      name = "juk-15.08.2.tar.xz";
+     };
+   };
+   kaccessible = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kaccessible-15.08.1.tar.xz";
+-      sha256 = "10crgqpiqkbrb0hil1660cy4dcywiljicqhnhr3nns0ncllvw2vi";
+-      name = "kaccessible-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kaccessible-15.08.2.tar.xz";
++      sha256 = "0b3mk7xc1kmp9jczl669zrq1qr5bkmyylxaw5h46i49r0pkjy9m8";
++      name = "kaccessible-15.08.2.tar.xz";
+     };
+   };
+   kaccounts-integration = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kaccounts-integration-15.08.1.tar.xz";
+-      sha256 = "07kryp71xq2zwfdm05g8mcmkmxhlj2wb2l9fi2sxbhsr360z33mx";
+-      name = "kaccounts-integration-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kaccounts-integration-15.08.2.tar.xz";
++      sha256 = "1i09w5xsnv6gny036d45nyh478550yh8h2ykz1gf9j8wddampnvm";
++      name = "kaccounts-integration-15.08.2.tar.xz";
+     };
+   };
+   kaccounts-providers = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kaccounts-providers-15.08.1.tar.xz";
+-      sha256 = "15sl3rwwpshqvzjrkfiray3gg3ja84awsyk3y5n9jbf97rw47v3k";
+-      name = "kaccounts-providers-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kaccounts-providers-15.08.2.tar.xz";
++      sha256 = "1h7a4mvp6419rfvjkx0kpsv7iqvv0l4wq1w51jzf3xxa52hims25";
++      name = "kaccounts-providers-15.08.2.tar.xz";
+     };
+   };
+   kajongg = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kajongg-15.08.1.tar.xz";
+-      sha256 = "1ialza77fc0a6541yg71b8qbjvq78sww7l0g3s1rn30pj1j1r3rx";
+-      name = "kajongg-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kajongg-15.08.2.tar.xz";
++      sha256 = "0p311pqp84lr0k9iy38a942f53yp60yxpxi616v689d8m9v5f88w";
++      name = "kajongg-15.08.2.tar.xz";
+     };
+   };
+   kalarmcal = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kalarmcal-15.08.1.tar.xz";
+-      sha256 = "02m2fd98jdacr7hm71dl6hsshil152c09p1daaa9b58yrgb9dqd9";
+-      name = "kalarmcal-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kalarmcal-15.08.2.tar.xz";
++      sha256 = "1qiws5l2wl31mf51zhmxlf4h7gljwcbxbii53v8j8cmafi6v2jsy";
++      name = "kalarmcal-15.08.2.tar.xz";
+     };
+   };
+   kalgebra = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kalgebra-15.08.1.tar.xz";
+-      sha256 = "1an9lc9h1178d94pq2a60pnw9wadxdni3drbx40w1l1kfaa38ghy";
+-      name = "kalgebra-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kalgebra-15.08.2.tar.xz";
++      sha256 = "1sna3bb6vp069k1d4a3z27bqz1j5akabwl34q8q3rfw8p2j57bjy";
++      name = "kalgebra-15.08.2.tar.xz";
+     };
+   };
+   kalzium = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kalzium-15.08.1.tar.xz";
+-      sha256 = "0jhfv5cw5vhgy13ld5km664r7ydqv52nwd4k450x2d62rvq63nfp";
+-      name = "kalzium-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kalzium-15.08.2.tar.xz";
++      sha256 = "1a1vfz6bg7qcc9k7lgkr9768n2lrwava9hb7md8qlyn2gmigp43v";
++      name = "kalzium-15.08.2.tar.xz";
+     };
+   };
+   kamera = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kamera-15.08.1.tar.xz";
+-      sha256 = "0czpr3wb3irlbczrx0dczph6l9dwhz3wv9amrz2lvb8p9c8j4nmd";
+-      name = "kamera-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kamera-15.08.2.tar.xz";
++      sha256 = "04c1r0aadnrjiadd57qg2xz42xy08wi14nbnpqpx3npcdlg7fvw4";
++      name = "kamera-15.08.2.tar.xz";
+     };
+   };
+   kanagram = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kanagram-15.08.1.tar.xz";
+-      sha256 = "0bchwvr87wj9p82v1vgdmfw0a8d1gax08ccq24lzigrny6ljlizr";
+-      name = "kanagram-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kanagram-15.08.2.tar.xz";
++      sha256 = "0blrill882l4spl4abgvs6b4jbqcjk9dq0lz7x4li34d9yik6n34";
++      name = "kanagram-15.08.2.tar.xz";
+     };
+   };
+   kapman = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kapman-15.08.1.tar.xz";
+-      sha256 = "070zckasm7bm1g01rvp55gbilyzxqs5gsrp56zp3lyids0ycjfgz";
+-      name = "kapman-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kapman-15.08.2.tar.xz";
++      sha256 = "19a36hicxndhra5vczv4p38dv30nyjr6c6v8kp64hm57wdw2r8y1";
++      name = "kapman-15.08.2.tar.xz";
+     };
+   };
+   kapptemplate = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kapptemplate-15.08.1.tar.xz";
+-      sha256 = "1pc3dq3h30lx7d51zan52mnz5zwb70g6r84cskkgc2dmws7mrl0k";
+-      name = "kapptemplate-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kapptemplate-15.08.2.tar.xz";
++      sha256 = "1rl87ikk7qbscfzfk613ky5nz3sjv519laj1xkz4nww14m3j9d98";
++      name = "kapptemplate-15.08.2.tar.xz";
+     };
+   };
+   kate = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kate-15.08.1.tar.xz";
+-      sha256 = "0hrbr4lnmz0hgs856kfb966k85p8ccdzva8h4f6ifvacgxppb5iz";
+-      name = "kate-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kate-15.08.2.tar.xz";
++      sha256 = "03s3j5f1clgiq2hl97s751pd6rixwbnx9sdwm9whg5k76rqfw168";
++      name = "kate-15.08.2.tar.xz";
+     };
+   };
+   katomic = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/katomic-15.08.1.tar.xz";
+-      sha256 = "0rj6sgh8v8x57fqbjvhik9xcw563nx0dvv8rin05nr22hlid8l9y";
+-      name = "katomic-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/katomic-15.08.2.tar.xz";
++      sha256 = "0p6f28bs61pnabgyc6nnpqfcbr38akcv0gzbd2f2d196vnfrjk98";
++      name = "katomic-15.08.2.tar.xz";
+     };
+   };
+   kblackbox = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kblackbox-15.08.1.tar.xz";
+-      sha256 = "1hnxsjdp9gbjc0049jx7bnzx0cykyc7qf6f2z3mrir8knin0fmi5";
+-      name = "kblackbox-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kblackbox-15.08.2.tar.xz";
++      sha256 = "05kx9k5bikqb81z4x2rp6lxm3iklw5b7zlsk8w4g166pp7fxmjwd";
++      name = "kblackbox-15.08.2.tar.xz";
+     };
+   };
+   kblocks = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kblocks-15.08.1.tar.xz";
+-      sha256 = "1vvlxna5dmnf7igr53p3m5z224zj1ni92qifjnnblwr55gqqwsva";
+-      name = "kblocks-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kblocks-15.08.2.tar.xz";
++      sha256 = "1yaqwsjr4jy673vpkl574h95mzqbwjxi7mch74r2xxjz3mbwzi7s";
++      name = "kblocks-15.08.2.tar.xz";
+     };
+   };
+   kblog = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kblog-15.08.1.tar.xz";
+-      sha256 = "0a5ycnk0ljw8k4m5pm7cn37ijjq9x1p2hxf4k77jb7aw1apyqv15";
+-      name = "kblog-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kblog-15.08.2.tar.xz";
++      sha256 = "0dpdkyks7q3fr1gwxz4q300n1k0asfa470rbh6j2fz50rnrc6fxp";
++      name = "kblog-15.08.2.tar.xz";
+     };
+   };
+   kbounce = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kbounce-15.08.1.tar.xz";
+-      sha256 = "127b7c4rpkz04nihqyl7d594k9vwjcvlq0758jfmkxijsgpjc334";
+-      name = "kbounce-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kbounce-15.08.2.tar.xz";
++      sha256 = "0g9g7m0wizs3kpil6j13v4ixfyjnfdniwhv1bjdwyinarmq4dq47";
++      name = "kbounce-15.08.2.tar.xz";
+     };
+   };
+   kbreakout = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kbreakout-15.08.1.tar.xz";
+-      sha256 = "1l83iy6iad6npykl4dyh45s5z8pgamdp7aqi2r5c9r4awg16iq48";
+-      name = "kbreakout-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kbreakout-15.08.2.tar.xz";
++      sha256 = "1sazg6qs0lr3z4b9mmw033wlpbzcgsm3451dy77c6wfmg0a3w2hs";
++      name = "kbreakout-15.08.2.tar.xz";
+     };
+   };
+   kbruch = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kbruch-15.08.1.tar.xz";
+-      sha256 = "1mdbrfj7g92v5yzpdi0cccmhf5vdy7y5blbnk50p56qaq8w8avm2";
+-      name = "kbruch-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kbruch-15.08.2.tar.xz";
++      sha256 = "112dlaxp80m0hhsdjkh7514fhf24q805mxnilj3wv01w2z12i20k";
++      name = "kbruch-15.08.2.tar.xz";
+     };
+   };
+   kcachegrind = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kcachegrind-15.08.1.tar.xz";
+-      sha256 = "1nmyw0nld1qasd2zz8dg854br8nqn3kby2xd2afr9a8frhzzmiv2";
+-      name = "kcachegrind-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kcachegrind-15.08.2.tar.xz";
++      sha256 = "04kvm1ylsjj8s8d740zz30csz18acw5pag9zvq72q844gshqzx4d";
++      name = "kcachegrind-15.08.2.tar.xz";
+     };
+   };
+   kcalc = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kcalc-15.08.1.tar.xz";
+-      sha256 = "02xj9n6zv3f3m35g38gsmqnrshbswqkya930sc5nqc0mlyflli6m";
+-      name = "kcalc-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kcalc-15.08.2.tar.xz";
++      sha256 = "0qv55yp3bn88r6d3yhgalwzcfsnzp7glnb7qc7yf8qay4vj8mrc6";
++      name = "kcalc-15.08.2.tar.xz";
+     };
+   };
+   kcalcore = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kcalcore-15.08.1.tar.xz";
+-      sha256 = "0dpip8hbc5fb8yw876lig19kp2wi71dkwcb1mj8k49lph09k3460";
+-      name = "kcalcore-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kcalcore-15.08.2.tar.xz";
++      sha256 = "1d7c7gprqszrdl9k1zy7ibk9bjafqrn612y72j78v8jpfasglz43";
++      name = "kcalcore-15.08.2.tar.xz";
+     };
+   };
+   kcalutils = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kcalutils-15.08.1.tar.xz";
+-      sha256 = "0l8kzz092wz93j58h52q4icpvhvl2djgagdbx12yl7qlwin7wnd3";
+-      name = "kcalutils-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kcalutils-15.08.2.tar.xz";
++      sha256 = "008srl4y53mzq178nzn7k6jlfng6pafvhcbsfpijq6gax3dwx1gw";
++      name = "kcalutils-15.08.2.tar.xz";
+     };
+   };
+   kcharselect = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kcharselect-15.08.1.tar.xz";
+-      sha256 = "0g785ab5iclv1db2dwwlzf14a2l6n9yznw6pb8hx589za7yc46v2";
+-      name = "kcharselect-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kcharselect-15.08.2.tar.xz";
++      sha256 = "0sqnr8h3kq4hg1dd3jd5ri53p1yqsmx2xp5d052pybn4fg40aaz7";
++      name = "kcharselect-15.08.2.tar.xz";
+     };
+   };
+   kcolorchooser = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kcolorchooser-15.08.1.tar.xz";
+-      sha256 = "1ig03dg4baf29hhim1m77bzwnm6mqqyzbmyhk6g92mj5883nnfb7";
+-      name = "kcolorchooser-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kcolorchooser-15.08.2.tar.xz";
++      sha256 = "1mp0774jdpn647fkmlpds4379ac1pdwwp3anid5rbwg9vxzajbpa";
++      name = "kcolorchooser-15.08.2.tar.xz";
+     };
+   };
+   kcontacts = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kcontacts-15.08.1.tar.xz";
+-      sha256 = "1a9ww08m3k7sdqnkb2dpi2c0fpfihjschyzwx82kcp1z613agx1c";
+-      name = "kcontacts-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kcontacts-15.08.2.tar.xz";
++      sha256 = "1bf60w2w360wbvmn3mhdmabfhixsrd8lrwy4djy6slssa5h312i1";
++      name = "kcontacts-15.08.2.tar.xz";
+     };
+   };
+   kcron = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kcron-15.08.1.tar.xz";
+-      sha256 = "1s90bmlfbhcfiq6iizp4sq0z3ds8nrqghckcx9zrbyyj852llh0f";
+-      name = "kcron-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kcron-15.08.2.tar.xz";
++      sha256 = "0b3ryp3g6x449p31awh4w42w1np3x7b1bl3i7acgnyflid1l723x";
++      name = "kcron-15.08.2.tar.xz";
+     };
+   };
+   kdeartwork = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kdeartwork-15.08.1.tar.xz";
+-      sha256 = "0j37pzih616fv1k6i3hll6qkxh42v9gkhy5vl57ancx7a5kxikyc";
+-      name = "kdeartwork-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kdeartwork-15.08.2.tar.xz";
++      sha256 = "0053mv2209rdmgb3vs4wfp1mfc3wgas3g5pm2aa5yghf4cwjjlsm";
++      name = "kdeartwork-15.08.2.tar.xz";
+     };
+   };
+   kde-baseapps = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-baseapps-15.08.1.tar.xz";
+-      sha256 = "1ngi571gs62qnpz1ph106ard13pfh9f1ljg4y4cyv77nv90x4a2k";
+-      name = "kde-baseapps-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-baseapps-15.08.2.tar.xz";
++      sha256 = "00zrki5q9mkszv58vk0mj3wqrhxnsbmdy76px1gqlmrpchdlln2c";
++      name = "kde-baseapps-15.08.2.tar.xz";
+     };
+   };
+   kde-base-artwork = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-base-artwork-15.08.1.tar.xz";
+-      sha256 = "081mrc0s2lnbzwmmy9hwqas28cl6jzdycwxx3vfn4rvsgw4cgrp2";
+-      name = "kde-base-artwork-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-base-artwork-15.08.2.tar.xz";
++      sha256 = "13dxl0fjf8zkwp1zv0dlsrvy659fmdgvgdjjcyahzcll6z8zlwaq";
++      name = "kde-base-artwork-15.08.2.tar.xz";
+     };
+   };
+   kdebugsettings = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kdebugsettings-15.08.1.tar.xz";
+-      sha256 = "1h5wn6ilhkrygjacb592nmdv31791y9r0rx6m3l7xx3nbj9hy12c";
+-      name = "kdebugsettings-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kdebugsettings-15.08.2.tar.xz";
++      sha256 = "1rf4p593nqg8w5ax39hqciv4fhn6mrj2ycx4krfnc703fz18sxgg";
++      name = "kdebugsettings-15.08.2.tar.xz";
+     };
+   };
+   kde-dev-scripts = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-dev-scripts-15.08.1.tar.xz";
+-      sha256 = "01s13qwji4d2sgbg85kj0ggg4mnl2vggangi8fpvaps03fpq7571";
+-      name = "kde-dev-scripts-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-dev-scripts-15.08.2.tar.xz";
++      sha256 = "06rjhix56nb36sx91nfgbahjym2s62zl9jiqi5hsmfkh4p3ijr7l";
++      name = "kde-dev-scripts-15.08.2.tar.xz";
+     };
+   };
+   kde-dev-utils = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-dev-utils-15.08.1.tar.xz";
+-      sha256 = "0jashpk1gjcf74b4vpkyrab2izp18ddwi0xky4v47micicl7wm5n";
+-      name = "kde-dev-utils-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-dev-utils-15.08.2.tar.xz";
++      sha256 = "1vz6w2ypgl20yqglnvzgir9q8c16day52xzd33hq2f9asbhjjvm2";
++      name = "kde-dev-utils-15.08.2.tar.xz";
+     };
+   };
+   kdeedu-data = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kdeedu-data-15.08.1.tar.xz";
+-      sha256 = "1yfx8526i753ifmcyh9r481cqiqzs4wh3xm1ys5x8pspg9rpn0wi";
+-      name = "kdeedu-data-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kdeedu-data-15.08.2.tar.xz";
++      sha256 = "08w0n6apm2rqcwph74lpfsdmfzfxhks01z3wp982vgj4dl47nk5x";
++      name = "kdeedu-data-15.08.2.tar.xz";
+     };
+   };
+   kdegraphics-mobipocket = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kdegraphics-mobipocket-15.08.1.tar.xz";
+-      sha256 = "0fnrd2za98plc8aw2gmn83yar0m7ix5rg84lpfm0vnshkhrslqg6";
+-      name = "kdegraphics-mobipocket-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kdegraphics-mobipocket-15.08.2.tar.xz";
++      sha256 = "1i2d4m1vci78wnwrn1pxfp30pzlm72isjxb9lz0l7gk6fwzhf25f";
++      name = "kdegraphics-mobipocket-15.08.2.tar.xz";
+     };
+   };
+   kdegraphics-strigi-analyzer = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kdegraphics-strigi-analyzer-15.08.1.tar.xz";
+-      sha256 = "12yby24k5crsyz6mhm2r0wnl306gp7422yj1nrl6yqi16wd37rbs";
+-      name = "kdegraphics-strigi-analyzer-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kdegraphics-strigi-analyzer-15.08.2.tar.xz";
++      sha256 = "192iprh66cp6dc9y14sk8022phdxcclliwv07i5hzby08c7p2llm";
++      name = "kdegraphics-strigi-analyzer-15.08.2.tar.xz";
+     };
+   };
+   kdegraphics-thumbnailers = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kdegraphics-thumbnailers-15.08.1.tar.xz";
+-      sha256 = "1qavbvczjikad4kg28lq6zbb7dvllfw5nggilrs0s2qar7jqlrkw";
+-      name = "kdegraphics-thumbnailers-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kdegraphics-thumbnailers-15.08.2.tar.xz";
++      sha256 = "1126xlh064djl50i4sb4bgdv34ypijlf4hbdcsyq1jh2i4c1h0zq";
++      name = "kdegraphics-thumbnailers-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-ar = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-ar-15.08.1.tar.xz";
+-      sha256 = "101c1316wwxl3pf38fb9ch2h5nyra8h2cf79w9l1krdcp6s4776w";
+-      name = "kde-l10n-ar-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-ar-15.08.2.tar.xz";
++      sha256 = "0dyylzwvnssg0nh0pk6ll7zilnn6543a29fcfrr0spfsr0z8b08w";
++      name = "kde-l10n-ar-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-bg = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-bg-15.08.1.tar.xz";
+-      sha256 = "1r515r3c03328ivwqkm7ijj2264l21liblzllgvjy6zmg7n8ilsp";
+-      name = "kde-l10n-bg-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-bg-15.08.2.tar.xz";
++      sha256 = "081y0v23apsgbhfi2n4lfqa5868j8yl246z551crcmskwpdyhzd5";
++      name = "kde-l10n-bg-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-bs = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-bs-15.08.1.tar.xz";
+-      sha256 = "0wyk547g8k3j6lcl1wipw4jwd0wqi8zrnb2h59g55il9rj7782q3";
+-      name = "kde-l10n-bs-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-bs-15.08.2.tar.xz";
++      sha256 = "1ybnayqkb543sm8ql7m6hj8d8jzxggsghw46q2zxajgcg2p7mlsl";
++      name = "kde-l10n-bs-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-ca = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-ca-15.08.1.tar.xz";
+-      sha256 = "0ql4b550wasf31vkvha1kjyv7d0svyxk7wc77v39fbly0agxwbap";
+-      name = "kde-l10n-ca-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-ca-15.08.2.tar.xz";
++      sha256 = "13akidgwm90754i085r7nxm27fq7wyw6h2rzfz13wh9azqlv9xrr";
++      name = "kde-l10n-ca-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-ca_valencia = {
+-    version = "ca_valencia-15.08.1";
++    version = "ca_valencia-15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-ca@valencia-15.08.1.tar.xz";
+-      sha256 = "075j5zbn9fy510bf278j3184niwf8dkdpzihvjsram8xrggl4whl";
+-      name = "kde-l10n-ca_valencia-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-ca@valencia-15.08.2.tar.xz";
++      sha256 = "1fxxfsa857y689qxvv3bry8djah70wp3iympq4ki84sgs4sj1fr3";
++      name = "kde-l10n-ca_valencia-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-cs = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-cs-15.08.1.tar.xz";
+-      sha256 = "1lmln0q9r7cvkvs0qz2ky01rj8rjbrwl7g3vkz2zyr64gxgnjilz";
+-      name = "kde-l10n-cs-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-cs-15.08.2.tar.xz";
++      sha256 = "031p9wdx762ysb0w29gbkhm2c4axdlk1kflhd0fzff9s5sxjlykh";
++      name = "kde-l10n-cs-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-da = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-da-15.08.1.tar.xz";
+-      sha256 = "10sxs45bvs5qw02pj2qhykymm3ddl6ij3gvwgxj7r1kl84lfkil6";
+-      name = "kde-l10n-da-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-da-15.08.2.tar.xz";
++      sha256 = "1mvb3jdp2vi3plq2c5cpqydbfzhahwvfpw7rh0ysii1c9hj9gva7";
++      name = "kde-l10n-da-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-de = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-de-15.08.1.tar.xz";
+-      sha256 = "11ayw3n392qz1dyblw4gsw4pbdp3wll11z76cawhbmj2jscjd1yb";
+-      name = "kde-l10n-de-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-de-15.08.2.tar.xz";
++      sha256 = "0pc2653wfmf3znfbqzgzzi9k7rwwv6hm3q2chhd6mc29y5q8ay4s";
++      name = "kde-l10n-de-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-el = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-el-15.08.1.tar.xz";
+-      sha256 = "0qznnbk6mgbdjz4mm7rpmr04b6i9fya1yjhnmv8hpwlicl8n9sd6";
+-      name = "kde-l10n-el-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-el-15.08.2.tar.xz";
++      sha256 = "1k9wsrcw73dvnwj2kwg1aqcvvac4gbw7a6zb9cygkngrawl6llf7";
++      name = "kde-l10n-el-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-en_GB = {
+-    version = "en_GB-15.08.1";
++    version = "en_GB-15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-en_GB-15.08.1.tar.xz";
+-      sha256 = "0rb4pjxds75x84ylc71ci2sj75l5p8vr2hmnrlddmj39j22c3mcj";
+-      name = "kde-l10n-en_GB-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-en_GB-15.08.2.tar.xz";
++      sha256 = "0vgpl1kky8zbxq93sgrkwkky06s8ad0v5m2yvp72blkg04maja0q";
++      name = "kde-l10n-en_GB-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-eo = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-eo-15.08.1.tar.xz";
+-      sha256 = "07rns0a5bb2sq13hcndvq79zg451lc3rj2cldmdxdyj5axl0c955";
+-      name = "kde-l10n-eo-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-eo-15.08.2.tar.xz";
++      sha256 = "0bfrqgmzxasfsh0n3rb5bbjlzv54hygk3vc796zlm89rygxf9lr5";
++      name = "kde-l10n-eo-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-es = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-es-15.08.1.tar.xz";
+-      sha256 = "1bb1vp8k6f323q2rjclxpja9yykfgm2di6wn0qhr787swr6qrxjb";
+-      name = "kde-l10n-es-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-es-15.08.2.tar.xz";
++      sha256 = "172m68cbhg1nln99nzg5srzaf2givfdjhkbhkwv83l1gya9r0p1j";
++      name = "kde-l10n-es-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-et = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-et-15.08.1.tar.xz";
+-      sha256 = "027vpybfrm6zdmglwlhmyrh6157gmv8i5x1hx5d8f57m8jnh3nfq";
+-      name = "kde-l10n-et-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-et-15.08.2.tar.xz";
++      sha256 = "1zwfs1vz75k980256x6kjxydhf3cvbhq9gyz1af20xmm11pmmzpl";
++      name = "kde-l10n-et-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-eu = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-eu-15.08.1.tar.xz";
+-      sha256 = "01jcykc8d7nzlsfjp2xcbf7bkld7skf7mmrig7dllgl0igdkx1qm";
+-      name = "kde-l10n-eu-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-eu-15.08.2.tar.xz";
++      sha256 = "13ml8mja8fnrvamlrglg9gpv8afji91ayjk11w3iiknr4ml4ra38";
++      name = "kde-l10n-eu-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-fa = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-fa-15.08.1.tar.xz";
+-      sha256 = "1bai66j03khb6f6y8v72axan6aggdlbwgv3bi91mxwlzhy8ycjxx";
+-      name = "kde-l10n-fa-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-fa-15.08.2.tar.xz";
++      sha256 = "11xgyk0jnv36vk4jd6l2dx9q5dydr9ldaq8fcmdgcwlcyi2ngbwd";
++      name = "kde-l10n-fa-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-fi = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-fi-15.08.1.tar.xz";
+-      sha256 = "0ajgy01p22h1c2dsarsq7ximwp3blvmxnf9217szikkf5yky2w9m";
+-      name = "kde-l10n-fi-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-fi-15.08.2.tar.xz";
++      sha256 = "12v92y0sgw77l15vg61vmzdh4gx3455awaai8ywffvsxgl2plsbg";
++      name = "kde-l10n-fi-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-fr = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-fr-15.08.1.tar.xz";
+-      sha256 = "1mclsk410ir9y6xvy8j8dswpa3k7hmjng232annq05fzapw7bda6";
+-      name = "kde-l10n-fr-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-fr-15.08.2.tar.xz";
++      sha256 = "1dqrd8vr3i1kdkckd6i6vai40i61l6pahg2rrjgxdxgq2vbd0hzm";
++      name = "kde-l10n-fr-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-ga = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-ga-15.08.1.tar.xz";
+-      sha256 = "06l39s9d6y33f4vvcxvry7cxw2m431xgvcz1wcmf6zhlpi5wwlmr";
+-      name = "kde-l10n-ga-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-ga-15.08.2.tar.xz";
++      sha256 = "1jfbshfrqlsw6ai1iajkf3qy5cgw8glk928slw8j7mlnqpl0adjf";
++      name = "kde-l10n-ga-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-gl = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-gl-15.08.1.tar.xz";
+-      sha256 = "0fapj4gmm4pp5bf3gj6xwnzjxw9094mal7njb0nisshvdfbpgr37";
+-      name = "kde-l10n-gl-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-gl-15.08.2.tar.xz";
++      sha256 = "198zb8v1bl2syypnk21hcdfk4a26rx3hc8clv01llyjh1x69ardb";
++      name = "kde-l10n-gl-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-he = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-he-15.08.1.tar.xz";
+-      sha256 = "1fgxnm6l45kcjrgjg19z2fg6fnsbpdy0agllj6rw0ffbcp68l863";
+-      name = "kde-l10n-he-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-he-15.08.2.tar.xz";
++      sha256 = "0vv8hl400vsn0vdag4ya20gxdzj15lfg2jbmp7yphna0l54ac6cv";
++      name = "kde-l10n-he-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-hi = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-hi-15.08.1.tar.xz";
+-      sha256 = "0ys05gxcj6vkx4a8xjhwfym6faz6ifh50i5si175rynb6igyydnh";
+-      name = "kde-l10n-hi-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-hi-15.08.2.tar.xz";
++      sha256 = "07p4f98p68cjmni5abvzks1jm7y00s392ysbjpfg9x5nbfswza08";
++      name = "kde-l10n-hi-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-hr = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-hr-15.08.1.tar.xz";
+-      sha256 = "0jlnig5rsmdxv3ng352hd8n0vqd020bf00xnjbdihcnvdwq625lv";
+-      name = "kde-l10n-hr-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-hr-15.08.2.tar.xz";
++      sha256 = "04rq8m4cipnn9a88h8mfr0sphdqd7vrd1iywsrg2dcbimbjnq9jr";
++      name = "kde-l10n-hr-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-hu = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-hu-15.08.1.tar.xz";
+-      sha256 = "0jysfqb9pmhcw2kd48n6asmkci56mgk1jcsx8gxn9lcfrqnpc52g";
+-      name = "kde-l10n-hu-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-hu-15.08.2.tar.xz";
++      sha256 = "12g79klwjn5vfv1hyb0ly2576cp79zhp68rxansy3mk1sdwywdcl";
++      name = "kde-l10n-hu-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-ia = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-ia-15.08.1.tar.xz";
+-      sha256 = "1mgzpzy1s45v6nf2wbqgsam7bdg1x0fkmggnwy8k8f7kx5yxfcw4";
+-      name = "kde-l10n-ia-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-ia-15.08.2.tar.xz";
++      sha256 = "0b5hxrhp292hg0lhq9fqzhcdc045j7qzjg7j715b9r26c89n8g56";
++      name = "kde-l10n-ia-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-id = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-id-15.08.1.tar.xz";
+-      sha256 = "13lls8w18c8zrfrqfaz2yjn7jcjrv6dsax09l8wda5144xhbsxw3";
+-      name = "kde-l10n-id-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-id-15.08.2.tar.xz";
++      sha256 = "1azmhrk42j1kk88v9i7343qpah39cfpqa9ikpzbnj7jzc269i951";
++      name = "kde-l10n-id-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-is = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-is-15.08.1.tar.xz";
+-      sha256 = "0n3ws9imns4jzvnnrkrm8dk8yzlfjcbxl7ip36m7a09lnnskc4zw";
+-      name = "kde-l10n-is-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-is-15.08.2.tar.xz";
++      sha256 = "1l8nwzjqiqqa7l5w1d62simhrcgdvf0qg93wzsgp5ph8ycldkggh";
++      name = "kde-l10n-is-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-it = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-it-15.08.1.tar.xz";
+-      sha256 = "04blm19llvm2n885p9in4iicaj81ap9vvxsqmfnz7rwb93bsy4wl";
+-      name = "kde-l10n-it-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-it-15.08.2.tar.xz";
++      sha256 = "0al6mv1kx2shpg7052p51kcccvpyzi8252k5c4hbab4jxhvbhcxm";
++      name = "kde-l10n-it-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-ja = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-ja-15.08.1.tar.xz";
+-      sha256 = "0ir82yc2jmy7ijn02y9f2vxnv1cd5a92pjji3fzriqfg6dlgyiw9";
+-      name = "kde-l10n-ja-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-ja-15.08.2.tar.xz";
++      sha256 = "0z3lv3pv0mz9dgii3hv6fl4m22mc29qjrr6nann0y3yalsqhps01";
++      name = "kde-l10n-ja-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-kk = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-kk-15.08.1.tar.xz";
+-      sha256 = "13zi7yh9hsxmb8v6x2jqlyh4wdb4waj653py27g91rbznsp1fjzp";
+-      name = "kde-l10n-kk-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-kk-15.08.2.tar.xz";
++      sha256 = "1x8j2a2cxck7shsr2l4yz8d4lanhl6y4x4xdv7c7l2pwchnki9by";
++      name = "kde-l10n-kk-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-km = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-km-15.08.1.tar.xz";
+-      sha256 = "1yjckfma9dj8li9whwfa6bid289z05vllxqigbsjfy12721ahrc6";
+-      name = "kde-l10n-km-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-km-15.08.2.tar.xz";
++      sha256 = "0c450yfiavm7wy3yr01idczg6svhsrjsi1jnd10nnc79w5iw8k13";
++      name = "kde-l10n-km-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-ko = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-ko-15.08.1.tar.xz";
+-      sha256 = "19w7z4j7463lg0yzkf8ndfvf3664hk524qfcrdygf61f03hkp22l";
+-      name = "kde-l10n-ko-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-ko-15.08.2.tar.xz";
++      sha256 = "0wkq67baydd17gn1zb7mi27grddgpxf9rfx6kcrkj50b610680wm";
++      name = "kde-l10n-ko-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-lt = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-lt-15.08.1.tar.xz";
+-      sha256 = "03g7l9yyw6wajjpkqss16kfyg6piv50xjrzdy8611asdfabhccjs";
+-      name = "kde-l10n-lt-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-lt-15.08.2.tar.xz";
++      sha256 = "1zvsh03vmpyp63fg00gm46d4rpmi7lm6i2b3xl3i8k1zr8s1c99v";
++      name = "kde-l10n-lt-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-lv = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-lv-15.08.1.tar.xz";
+-      sha256 = "105lq8q97dg9y9j5p5zqf78gvk28qn4axr3ppk1j698576l1ihxl";
+-      name = "kde-l10n-lv-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-lv-15.08.2.tar.xz";
++      sha256 = "0d84ljb9c2na1zfdq5qxk6bmdqfi0r6vqbsy8jz9qrnizqac3zg2";
++      name = "kde-l10n-lv-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-mr = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-mr-15.08.1.tar.xz";
+-      sha256 = "0ga55szsi9kbvjdcc2cjl8m15jzcfrpiryak1m78s46p056lfs7n";
+-      name = "kde-l10n-mr-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-mr-15.08.2.tar.xz";
++      sha256 = "0w1lx06ncbvyvwl9mq33hafy0n94aahym80dcapbgb1mhvscac8v";
++      name = "kde-l10n-mr-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-nb = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-nb-15.08.1.tar.xz";
+-      sha256 = "1y51kdmgnirfjsc5ka75rjvbqjbxxchqj2j4430h8jncjgvjvw6d";
+-      name = "kde-l10n-nb-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-nb-15.08.2.tar.xz";
++      sha256 = "1faynqp07nvz8q5m4pcvbh01xys9zfrxbrqj3l45ihjq04461zwi";
++      name = "kde-l10n-nb-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-nds = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-nds-15.08.1.tar.xz";
+-      sha256 = "0ifndqj0d58g6k71qw9n4xhd0a90fqba3xsk2qyd6yhnmygd48xd";
+-      name = "kde-l10n-nds-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-nds-15.08.2.tar.xz";
++      sha256 = "1azap1ixrngri98my4ln9zva4xy6bhs9ybj6mwadwa8x97cpzawr";
++      name = "kde-l10n-nds-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-nl = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-nl-15.08.1.tar.xz";
+-      sha256 = "11jzaf5dbyl52s61031lygn8xf6qjjqaldlyqgljz1scpp13f75b";
+-      name = "kde-l10n-nl-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-nl-15.08.2.tar.xz";
++      sha256 = "1gcgncmg6m0vc672sy9034cwd9mpgy9q0pxhc4wfgbf0r4phiy7c";
++      name = "kde-l10n-nl-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-nn = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-nn-15.08.1.tar.xz";
+-      sha256 = "01h9xysa8vghaghqpfp7gvps3rymiypb52ffz50srhrhjyh1zq0y";
+-      name = "kde-l10n-nn-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-nn-15.08.2.tar.xz";
++      sha256 = "0fdd83a6xmxx2vixs1l4fcrndyhwjpjxvk3v6zcp0yih464d1dl9";
++      name = "kde-l10n-nn-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-pa = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-pa-15.08.1.tar.xz";
+-      sha256 = "05n9kaalsdx8nvn0p29wf33barhkhb64xxr3xg8cc0d3x21kmhx1";
+-      name = "kde-l10n-pa-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-pa-15.08.2.tar.xz";
++      sha256 = "0dnni5k1gv7r7nd7pxd4dbhajw160z4g0wsjihijyxdg5j07lk3x";
++      name = "kde-l10n-pa-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-pl = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-pl-15.08.1.tar.xz";
+-      sha256 = "0ifjvbvzm5qks35z54i5mdz151347690zg4rn8y033lag81c7ir1";
+-      name = "kde-l10n-pl-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-pl-15.08.2.tar.xz";
++      sha256 = "0b4x81pfk6448jirwj81nd4dh1kxj1k77xj566s6cwv2wym2wqhb";
++      name = "kde-l10n-pl-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-pt = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-pt-15.08.1.tar.xz";
+-      sha256 = "0z5lginm78i6wrxhcdarv660sszybjih02ra3j4wghflzhwrgrhw";
+-      name = "kde-l10n-pt-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-pt-15.08.2.tar.xz";
++      sha256 = "0r5qw93lnghn69zji26dncpa0mc631jr67sk9hp5fnxjaayxll20";
++      name = "kde-l10n-pt-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-pt_BR = {
+-    version = "pt_BR-15.08.1";
++    version = "pt_BR-15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-pt_BR-15.08.1.tar.xz";
+-      sha256 = "0dr0h5bxw462mpirzsnvxcy3s14nlk3a2gh5h9r2wis5fii364da";
+-      name = "kde-l10n-pt_BR-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-pt_BR-15.08.2.tar.xz";
++      sha256 = "1svx6576dkn4md2vmvif7zngn32jqc5zk857qbfm7asz1dil80gi";
++      name = "kde-l10n-pt_BR-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-ro = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-ro-15.08.1.tar.xz";
+-      sha256 = "0j3qccfwarb9azsvm2pf0ikc12dsbywzfi7hv2xd244qcnjpp289";
+-      name = "kde-l10n-ro-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-ro-15.08.2.tar.xz";
++      sha256 = "0swxxl92djdac9afr3yxn0y47jyljaaqqixd70krlx4fijzkrzg8";
++      name = "kde-l10n-ro-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-ru = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-ru-15.08.1.tar.xz";
+-      sha256 = "1qdgh3y8q7hnkhjfbid35fxy4xjl1hj800kljhif7q4kg4ish86m";
+-      name = "kde-l10n-ru-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-ru-15.08.2.tar.xz";
++      sha256 = "1nawl89fygbyd6fyrja6syzc6i63sd29ixsyalm2n995m6vp73d6";
++      name = "kde-l10n-ru-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-sk = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-sk-15.08.1.tar.xz";
+-      sha256 = "13fcfrsdn0q7z0p2cxkcl54g597ix17327lyxz0ns4xn9ada198s";
+-      name = "kde-l10n-sk-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-sk-15.08.2.tar.xz";
++      sha256 = "1bcbj359spx705zsc33mqzkj70r3afbp9inwslnz6irizif5bbd8";
++      name = "kde-l10n-sk-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-sl = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-sl-15.08.1.tar.xz";
+-      sha256 = "12gg889lhq6l1h5bv6hlcwsq2zkqdfxgicxhkjnm3i7ly5laij4f";
+-      name = "kde-l10n-sl-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-sl-15.08.2.tar.xz";
++      sha256 = "16c9z7y54fm1w1r8x74wnamp1c1yxq6nkf9rjm4hqdi0nzk21l0c";
++      name = "kde-l10n-sl-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-sr = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-sr-15.08.1.tar.xz";
+-      sha256 = "1ag5fj3iy5kycwgwhxiwcp4xl19j1q1lbk07b6nz69jm12kpsy6i";
+-      name = "kde-l10n-sr-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-sr-15.08.2.tar.xz";
++      sha256 = "0xq91qc979h0cp94hjkkn8r45da5z33c4isrxk0y70i068rxakq7";
++      name = "kde-l10n-sr-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-sv = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-sv-15.08.1.tar.xz";
+-      sha256 = "0dvgqf39xiz1fkfxvfn9232j454377d92c72dd0h3yl7mf9nndd7";
+-      name = "kde-l10n-sv-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-sv-15.08.2.tar.xz";
++      sha256 = "0vh2kmw87likz3r4p7wjgg1yjpwm4c3qy4g45fbds028d7hlsjs5";
++      name = "kde-l10n-sv-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-tr = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-tr-15.08.1.tar.xz";
+-      sha256 = "1bca3scdg4ma6k6957pq45dmjxgp8hx3bm9jql2rqp0knqf9dwl8";
+-      name = "kde-l10n-tr-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-tr-15.08.2.tar.xz";
++      sha256 = "08na2a7a4j74i15yayds21a53qbkkdq0jksam59ls6ckxnmqdpxn";
++      name = "kde-l10n-tr-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-ug = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-ug-15.08.1.tar.xz";
+-      sha256 = "1brnbjnpwqhh52g058s2hqh77a6p2c81sygdfsjgngc0griahl4q";
+-      name = "kde-l10n-ug-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-ug-15.08.2.tar.xz";
++      sha256 = "1d0jzfm7y8abfxikls8v7pw50pzxyil23p3bacyi1v10mgzpl27g";
++      name = "kde-l10n-ug-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-uk = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-uk-15.08.1.tar.xz";
+-      sha256 = "00f6mjs7nalg8q87ix7h66kqicy7xb9pgkghldbhpal0rqgzscph";
+-      name = "kde-l10n-uk-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-uk-15.08.2.tar.xz";
++      sha256 = "1c8vdj2m2j3zphvhxxv0w72p67iq56krisi172j92ryixpy8d9rp";
++      name = "kde-l10n-uk-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-wa = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-wa-15.08.1.tar.xz";
+-      sha256 = "0z9s118fc0wj2dg2ha7mv0rldvsa3rr8mhwjdgawkmfr9ns82w64";
+-      name = "kde-l10n-wa-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-wa-15.08.2.tar.xz";
++      sha256 = "0q0a9lnbq30arpwzdn2qn294x660fcdjnh7mlya99bvmdlqgxqbk";
++      name = "kde-l10n-wa-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-zh_CN = {
+-    version = "zh_CN-15.08.1";
++    version = "zh_CN-15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-zh_CN-15.08.1.tar.xz";
+-      sha256 = "0j88zjxihddgi4a53034i5br3jf8v61wp5mcbclci59i4p4cwrh7";
+-      name = "kde-l10n-zh_CN-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-zh_CN-15.08.2.tar.xz";
++      sha256 = "0dkh2lw60ykc9p1dj2iqww9bhz90c3jichbfhsskk6gxzlvxnfsm";
++      name = "kde-l10n-zh_CN-15.08.2.tar.xz";
+     };
+   };
+   kde-l10n-zh_TW = {
+-    version = "zh_TW-15.08.1";
++    version = "zh_TW-15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-l10n/kde-l10n-zh_TW-15.08.1.tar.xz";
+-      sha256 = "1w4f8wr9c132z4kmqcjknrgp1hh33s08qvyjxysns6ncj6izpaaz";
+-      name = "kde-l10n-zh_TW-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-l10n/kde-l10n-zh_TW-15.08.2.tar.xz";
++      sha256 = "0lg0cx5h6jqa6rscp891chvazngf83y6q2chzb97ywgbz8w7qmx5";
++      name = "kde-l10n-zh_TW-15.08.2.tar.xz";
+     };
+   };
+   kdelibs = {
+-    version = "4.14.12";
++    version = "4.14.13";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kdelibs-4.14.12.tar.xz";
+-      sha256 = "1s4p3x5si0mx64rhfqplgpyqm04c84wj4mpmbmi86wxwyr5d65rg";
+-      name = "kdelibs-4.14.12.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kdelibs-4.14.13.tar.xz";
++      sha256 = "1ba0nbhqf5yin8n2fwf3cj5yvln72g5yprfgfrgdqd7ybk21l4v1";
++      name = "kdelibs-4.14.13.tar.xz";
+     };
+   };
+   kdenetwork-filesharing = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kdenetwork-filesharing-15.08.1.tar.xz";
+-      sha256 = "03w78qf8sgwypzgwpyl5cfb5441787j6vzzhlddsbmkrl4vnhnff";
+-      name = "kdenetwork-filesharing-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kdenetwork-filesharing-15.08.2.tar.xz";
++      sha256 = "1rqihra8ssajqb6m596gf4dnvdm8p0wfdrj9krvslsijx58pm7wv";
++      name = "kdenetwork-filesharing-15.08.2.tar.xz";
+     };
+   };
+   kdenetwork-strigi-analyzers = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kdenetwork-strigi-analyzers-15.08.1.tar.xz";
+-      sha256 = "0w3jlg9idsxi1pwxh97s9iawjyq8m2z51kz5mm0d0irwslkwaygk";
+-      name = "kdenetwork-strigi-analyzers-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kdenetwork-strigi-analyzers-15.08.2.tar.xz";
++      sha256 = "1a2hnpsm5842y2kra7lqc6v9hh0d6wn7kgnmahnb5sjw9n0xrry3";
++      name = "kdenetwork-strigi-analyzers-15.08.2.tar.xz";
+     };
+   };
+   kdenlive = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kdenlive-15.08.1.tar.xz";
+-      sha256 = "03rbkl3jblzprwb6sd7wycizpnpk65551ji53i2h7rxwsns53hig";
+-      name = "kdenlive-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kdenlive-15.08.2.tar.xz";
++      sha256 = "1ykv8w0zhfbx3f3hcjc8qajv95bgjpr9965fjnzbmix8r7r76bwa";
++      name = "kdenlive-15.08.2.tar.xz";
+     };
+   };
+   kdepim = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kdepim-15.08.1.tar.xz";
+-      sha256 = "06j6zmizkc8yg59dvnbcla82jb4csrwrvzzk3al18j6js0sdjnqr";
+-      name = "kdepim-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kdepim-15.08.2.tar.xz";
++      sha256 = "1i9f6q0a7si0wv9hdxfni07kvqvm587af5b1fcc100vwlambhqhl";
++      name = "kdepim-15.08.2.tar.xz";
+     };
+   };
+   kdepimlibs = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kdepimlibs-15.08.1.tar.xz";
+-      sha256 = "0sjh4n2hgcfd3ngbvzk051yzglkchcjhx0nnn12li0lw2bg7l9w3";
+-      name = "kdepimlibs-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kdepimlibs-15.08.2.tar.xz";
++      sha256 = "1lg8l7a6lfphrlygvpq6cr13zw6gq6nf7hrdlx1qps54wksf5ak2";
++      name = "kdepimlibs-15.08.2.tar.xz";
+     };
+   };
+   kdepim-runtime = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kdepim-runtime-15.08.1.tar.xz";
+-      sha256 = "1hcg900bnjryxii3f1c2yjj2nr3z4pn7yigdxclmwpfk6gvlkqm4";
+-      name = "kdepim-runtime-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kdepim-runtime-15.08.2.tar.xz";
++      sha256 = "15za5ggfha20ibiihjsh0qq51jgps65lw34a1bv2gwyhh8nw6n8x";
++      name = "kdepim-runtime-15.08.2.tar.xz";
+     };
+   };
+   kde-runtime = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-runtime-15.08.1.tar.xz";
+-      sha256 = "04vx2v9m5dz5jihvmqvcd6pvk312hdhgj7pkzv8q0lg3z81fqgyi";
+-      name = "kde-runtime-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-runtime-15.08.2.tar.xz";
++      sha256 = "0inwb29y5r2641g4qgahizk9znf1bgvbbvv8j43wif894a7xcddv";
++      name = "kde-runtime-15.08.2.tar.xz";
+     };
+   };
+   kdesdk-kioslaves = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kdesdk-kioslaves-15.08.1.tar.xz";
+-      sha256 = "161885bzayf804pdci5n1xh1n4zw3pddk2j53icn573gzpvczwla";
+-      name = "kdesdk-kioslaves-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kdesdk-kioslaves-15.08.2.tar.xz";
++      sha256 = "1pmkfkqpd61y8ydgbb0f12xqgz63z7pnxjrc11iig1hkm5qfggkq";
++      name = "kdesdk-kioslaves-15.08.2.tar.xz";
+     };
+   };
+   kdesdk-strigi-analyzers = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kdesdk-strigi-analyzers-15.08.1.tar.xz";
+-      sha256 = "1g2c511ba42mxg955yyh8w45ga5313mvvpkdl7yvbz7ikb2z6ji5";
+-      name = "kdesdk-strigi-analyzers-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kdesdk-strigi-analyzers-15.08.2.tar.xz";
++      sha256 = "02ndnm19p71v678kb8357l3i8dmwy121pw6b7vxj35ymg9knbzil";
++      name = "kdesdk-strigi-analyzers-15.08.2.tar.xz";
+     };
+   };
+   kdesdk-thumbnailers = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kdesdk-thumbnailers-15.08.1.tar.xz";
+-      sha256 = "0719qaw9whp1aa15cxcz7axfhmcm30iwwrr78xypzcy097f63q4v";
+-      name = "kdesdk-thumbnailers-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kdesdk-thumbnailers-15.08.2.tar.xz";
++      sha256 = "07cqfk0f64n2dk2rnfc6zmsvg29m7s1zvj4vhxa0w3di65zlcjlj";
++      name = "kdesdk-thumbnailers-15.08.2.tar.xz";
+     };
+   };
+   kde-wallpapers = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kde-wallpapers-15.08.1.tar.xz";
+-      sha256 = "01q5yh4q7kjjryab3jc8g4qwi4w18la6na0ra2mf0cf637xnlh83";
+-      name = "kde-wallpapers-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kde-wallpapers-15.08.2.tar.xz";
++      sha256 = "0iz5j0xhwnyab8l6384mnd3a6v6mfcg84161aszi1qsvr4qlv3zl";
++      name = "kde-wallpapers-15.08.2.tar.xz";
+     };
+   };
+   kdewebdev = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kdewebdev-15.08.1.tar.xz";
+-      sha256 = "00q25xp28m9sfgs7h4g89gyh34v36zwmliz1jvsq18aja45f5hpm";
+-      name = "kdewebdev-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kdewebdev-15.08.2.tar.xz";
++      sha256 = "0p7pwdzr0gjhjaabh4202r334xwmz0gxpncbgffydriwl9sckv88";
++      name = "kdewebdev-15.08.2.tar.xz";
+     };
+   };
+   kdf = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kdf-15.08.1.tar.xz";
+-      sha256 = "062rz8syp7kxc9xyl4ldcqx66fdrjh5fhgdqgdjdgpn273n5v447";
+-      name = "kdf-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kdf-15.08.2.tar.xz";
++      sha256 = "124zsl1w93d5f4b5g01cv38ykj4k5w73lb464a65dk3v2sb1fm82";
++      name = "kdf-15.08.2.tar.xz";
+     };
+   };
+   kdiamond = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kdiamond-15.08.1.tar.xz";
+-      sha256 = "1f81l6pnwrpirb5v0npcd2452dkdh0llpmzh57gfd8cik0n1agzm";
+-      name = "kdiamond-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kdiamond-15.08.2.tar.xz";
++      sha256 = "05waxcpri7qaik69fwbcmqqzskvic2jms8ja4s9x3a6s1fpzdgi8";
++      name = "kdiamond-15.08.2.tar.xz";
+     };
+   };
+   kfloppy = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kfloppy-15.08.1.tar.xz";
+-      sha256 = "0yg94p5gj9xazl9kk503mblawyndv2j6m0scf6na68xksgx0yplv";
+-      name = "kfloppy-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kfloppy-15.08.2.tar.xz";
++      sha256 = "1vakzrky94j8z54b1m337m389s7ykm1vsqbfbqad1j2zajn2wms8";
++      name = "kfloppy-15.08.2.tar.xz";
+     };
+   };
+   kfourinline = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kfourinline-15.08.1.tar.xz";
+-      sha256 = "19rssc5mf8hn6fv9pm91pbhdcxp123z9c1wrmay1wmja7fmnyv9s";
+-      name = "kfourinline-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kfourinline-15.08.2.tar.xz";
++      sha256 = "0xwgnnydbmcskqi289knnaq31l8bhw6r3h1dkfjfwhdmbwdfpmdc";
++      name = "kfourinline-15.08.2.tar.xz";
+     };
+   };
+   kgeography = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kgeography-15.08.1.tar.xz";
+-      sha256 = "1ilb9l6v8pf7aq9dzs29bbdqb60fzf7a0dwjjdfvjq8jbnhcxa9v";
+-      name = "kgeography-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kgeography-15.08.2.tar.xz";
++      sha256 = "0p3i97qpny1gv0h97vh9n0cl2gr6q95wa7krpc99mk1dnvw7fsxm";
++      name = "kgeography-15.08.2.tar.xz";
+     };
+   };
+   kget = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kget-15.08.1.tar.xz";
+-      sha256 = "02npfzdk283930jywhjch6sscnj16w2n3nn4ik04bx8hxv74br74";
+-      name = "kget-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kget-15.08.2.tar.xz";
++      sha256 = "11z7vxfx1f11k8izrmwnqfiqm3kbq3x009yv4klsga7fn73gbfzz";
++      name = "kget-15.08.2.tar.xz";
+     };
+   };
+   kgoldrunner = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kgoldrunner-15.08.1.tar.xz";
+-      sha256 = "18xs36g9gmhzlwyg2gl9cc3842dzwc196dpfp0xshja2f1rlr6fp";
+-      name = "kgoldrunner-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kgoldrunner-15.08.2.tar.xz";
++      sha256 = "1al9fv62aj07mnv041g1dg1q46mkf996037g6xyxvnssbgqp5pn7";
++      name = "kgoldrunner-15.08.2.tar.xz";
+     };
+   };
+   kgpg = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kgpg-15.08.1.tar.xz";
+-      sha256 = "0728pb6d70qfrbmd1d16lwxshy3ifb8snx5bi8vp9rrs7ncy8r4a";
+-      name = "kgpg-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kgpg-15.08.2.tar.xz";
++      sha256 = "0q32s1yk1z5cf0zn5wvc8js1ms4dbzbmmc1ykjfqc1wy5bl0rybk";
++      name = "kgpg-15.08.2.tar.xz";
+     };
+   };
+   khangman = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/khangman-15.08.1.tar.xz";
+-      sha256 = "1g60s028b08vd34l7n8m4sd7d9zl419kz8f1hvdgs2z9zacd5zqg";
+-      name = "khangman-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/khangman-15.08.2.tar.xz";
++      sha256 = "14yrxs7wrlyi74da88mzlrxnnq7b4psk4y5q525f5rns3r46hjzc";
++      name = "khangman-15.08.2.tar.xz";
+     };
+   };
+   kholidays = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kholidays-15.08.1.tar.xz";
+-      sha256 = "1i875c7wpp5vlzjyw78bsxgyhmhv2y9846xbv6xi5y4b211iw6lf";
+-      name = "kholidays-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kholidays-15.08.2.tar.xz";
++      sha256 = "0wgvrcic43ml8cdwsniqsx2f3livzc01zfwi14jnfmqrjq1l02w0";
++      name = "kholidays-15.08.2.tar.xz";
+     };
+   };
+   kidentitymanagement = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kidentitymanagement-15.08.1.tar.xz";
+-      sha256 = "0aslniqzp8bgayvvrxkdfb9ihvz57n6zf3rh99dsv34z20mfyc59";
+-      name = "kidentitymanagement-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kidentitymanagement-15.08.2.tar.xz";
++      sha256 = "0sq6sjrk4rlyyzd7shyjx8w34mpiag01gnqg6966jh8qflm0ll6g";
++      name = "kidentitymanagement-15.08.2.tar.xz";
+     };
+   };
+   kig = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kig-15.08.1.tar.xz";
+-      sha256 = "0wyvqfsgr1101vmzmsixribvd9plys91dvrx6cj9ji7mf4k5875g";
+-      name = "kig-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kig-15.08.2.tar.xz";
++      sha256 = "0wnnn4d1lam2fzqa5g791c86nmdkww60alqgq0qb1njnn53d4hrl";
++      name = "kig-15.08.2.tar.xz";
+     };
+   };
+   kigo = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kigo-15.08.1.tar.xz";
+-      sha256 = "1l1l0yxc6kz1y74pvr5nl5rdmynbzm5izrh412g30nzs30rj2hiw";
+-      name = "kigo-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kigo-15.08.2.tar.xz";
++      sha256 = "08l5585sgyq6z8mwv7djfgijfzfz8v5jr7f8qd4l7915s51522g1";
++      name = "kigo-15.08.2.tar.xz";
+     };
+   };
+   killbots = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/killbots-15.08.1.tar.xz";
+-      sha256 = "1p7lxi3rh8ghashy04252wc086kxz1crdxgnisfw4dv4kr17qmb2";
+-      name = "killbots-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/killbots-15.08.2.tar.xz";
++      sha256 = "01bv5vfiq6cnbb856akrikfg5fpaq4yvnafjj2j0g8wdq7pblghs";
++      name = "killbots-15.08.2.tar.xz";
+     };
+   };
+   kimap = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kimap-15.08.1.tar.xz";
+-      sha256 = "07q4z16jfddh17khdd39dzasjfmnvd2zgdnph24s171815c2x2ps";
+-      name = "kimap-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kimap-15.08.2.tar.xz";
++      sha256 = "1dh90acl2ib6jyyg23nd2swp0mdbm32mfm7a7320r9v0nyx74m0h";
++      name = "kimap-15.08.2.tar.xz";
+     };
+   };
+   kio-extras = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kio-extras-15.08.1.tar.xz";
+-      sha256 = "06vnr10a3m4gs5bjz3dqx1bv1sqz3q69ihq1hlih4c8lyy9wd26q";
+-      name = "kio-extras-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kio-extras-15.08.2.tar.xz";
++      sha256 = "0r90lb6823nrbq5mzdjxs53sgnj98bnz1fy80q5py3wwckmq715s";
++      name = "kio-extras-15.08.2.tar.xz";
+     };
+   };
+   kiriki = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kiriki-15.08.1.tar.xz";
+-      sha256 = "1ighd4bmvgn84misb7zldjg5z75k1i7z8l7yjb0qybh1cc2bw3b3";
+-      name = "kiriki-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kiriki-15.08.2.tar.xz";
++      sha256 = "04524q3pnvasnvdfq0zn4aysliwwcq06kdd6233ql5pqr2fnzxgr";
++      name = "kiriki-15.08.2.tar.xz";
+     };
+   };
+   kiten = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kiten-15.08.1.tar.xz";
+-      sha256 = "1pz9frvf23hi2hy7g040prcgjvjssgv3yya2kvapafpmbwnd38dv";
+-      name = "kiten-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kiten-15.08.2.tar.xz";
++      sha256 = "0d3jskqgjffsr3mkpviyhkp5wqfg44nf9scscl2d3hixda32bjf1";
++      name = "kiten-15.08.2.tar.xz";
+     };
+   };
+   kjumpingcube = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kjumpingcube-15.08.1.tar.xz";
+-      sha256 = "1b0mqf9rhbdz4dfd0gbps59zzjqdif30zz642v4yi6mqnc002yv9";
+-      name = "kjumpingcube-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kjumpingcube-15.08.2.tar.xz";
++      sha256 = "1hp4xmdi6swsygqrpxchrkmj2q7xdykcp4maqkjpkwsb7iimldqc";
++      name = "kjumpingcube-15.08.2.tar.xz";
+     };
+   };
+   kldap = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kldap-15.08.1.tar.xz";
+-      sha256 = "13mn0zkyd8qkp2rlcd75g821k3xpvwrj6xwjwvllfn25zsng32yw";
+-      name = "kldap-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kldap-15.08.2.tar.xz";
++      sha256 = "1pq3wcixnmizfk5zakn5dzc4nzyvqv7ixlj8mixp0aa3d06pcmg4";
++      name = "kldap-15.08.2.tar.xz";
+     };
+   };
+   klettres = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/klettres-15.08.1.tar.xz";
+-      sha256 = "0ykb5pfawiyby2xshfdq2gy7w66dw5vhqdd4vjkix6nyb87n703z";
+-      name = "klettres-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/klettres-15.08.2.tar.xz";
++      sha256 = "1lqhyifrdwfymw69aj8pbimmw3qc6zly326gwrsg05xyk3qw2x6y";
++      name = "klettres-15.08.2.tar.xz";
+     };
+   };
+   klickety = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/klickety-15.08.1.tar.xz";
+-      sha256 = "1prbr2401jy4pifcyn8dy6q34f1nrhvhh8gm8p5jbr1jkzxmm1k1";
+-      name = "klickety-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/klickety-15.08.2.tar.xz";
++      sha256 = "0dwzddygnhynib2qp8csbacdi2h0l3jsgscax2k0c4q67jlld59c";
++      name = "klickety-15.08.2.tar.xz";
+     };
+   };
+   klines = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/klines-15.08.1.tar.xz";
+-      sha256 = "17vnbk0qbiynyjycj5nda9w38ija5cvhlfhji1f580hq156qzsgl";
+-      name = "klines-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/klines-15.08.2.tar.xz";
++      sha256 = "15gaz611vanz8jpp5hi57rg06q7l9hashs7izh5ffbixw1h8cnyv";
++      name = "klines-15.08.2.tar.xz";
+     };
+   };
+   kmag = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kmag-15.08.1.tar.xz";
+-      sha256 = "02bhjmmqb28qyacqzikrkxgh1zf4v1012kdjpdczsmnrgb1nmpgl";
+-      name = "kmag-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kmag-15.08.2.tar.xz";
++      sha256 = "1zc8kjldvry96gm1334w27s0g579sfgxmxc1nxra56b1c6gvslgs";
++      name = "kmag-15.08.2.tar.xz";
+     };
+   };
+   kmahjongg = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kmahjongg-15.08.1.tar.xz";
+-      sha256 = "193ynx3da2nyaf2ixq7gc93nv8p9djslh8m666kdnqcxarlxd2qn";
+-      name = "kmahjongg-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kmahjongg-15.08.2.tar.xz";
++      sha256 = "1v21zs6hb3r4ms8lfxxmfl0yhwkb8xks2813711gqs9fkff326sl";
++      name = "kmahjongg-15.08.2.tar.xz";
+     };
+   };
+   kmailtransport = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kmailtransport-15.08.1.tar.xz";
+-      sha256 = "18gnhw49df0f7j0n0nzfnr5v6wvl37mf82slwbsrjqvhj60b2xsg";
+-      name = "kmailtransport-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kmailtransport-15.08.2.tar.xz";
++      sha256 = "1g235pv3lrwl2smwg4f3f4sbc6ail31b5f98kbipqlpcxg3rdx9d";
++      name = "kmailtransport-15.08.2.tar.xz";
+     };
+   };
+   kmbox = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kmbox-15.08.1.tar.xz";
+-      sha256 = "1b4b9kk99kvcz4krixnzwvwf7ydkpbsrzza74f8ljbl40ldn94jn";
+-      name = "kmbox-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kmbox-15.08.2.tar.xz";
++      sha256 = "0csnbzi4xwrdzar060qgzl2w2rysil09asv5z4njh1rwhk8l8s4w";
++      name = "kmbox-15.08.2.tar.xz";
+     };
+   };
+   kmime = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kmime-15.08.1.tar.xz";
+-      sha256 = "1rz9nmx01rd4asv8iggh47m7snm0fdvlc9f59jpkbch1wxf70vqc";
+-      name = "kmime-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kmime-15.08.2.tar.xz";
++      sha256 = "1skq9csf08bc7g0s145ga5z8amiaimvff8rnwg2f8mafh59hbdmk";
++      name = "kmime-15.08.2.tar.xz";
+     };
+   };
+   kmines = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kmines-15.08.1.tar.xz";
+-      sha256 = "12n4im9vqyym5jr0chs4g3wjlr2d2a3i35jhm52j8ibdx7fnpmw6";
+-      name = "kmines-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kmines-15.08.2.tar.xz";
++      sha256 = "1jbgr0nmh3bw0qi29z5lff1n25rdnyi50kfxk542ld1wqp97nmij";
++      name = "kmines-15.08.2.tar.xz";
+     };
+   };
+   kmix = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kmix-15.08.1.tar.xz";
+-      sha256 = "1lpzghasljw07kq9a94lw61l4qlvhif6cd7jypg0vici65lz8k7d";
+-      name = "kmix-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kmix-15.08.2.tar.xz";
++      sha256 = "0vaja9yw12gwif53vj6hsm11k2p7rj0ndkk6sfv5nlhrid3h541q";
++      name = "kmix-15.08.2.tar.xz";
+     };
+   };
+   kmousetool = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kmousetool-15.08.1.tar.xz";
+-      sha256 = "0snyqp2410bjkc5krxhkk08i3lyd5724513vs48lxdasv24jc0nz";
+-      name = "kmousetool-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kmousetool-15.08.2.tar.xz";
++      sha256 = "0j1hlp7fk1j3g2p408wm3biy4ac6jfk7f107pyxspwqkcd0d2pb1";
++      name = "kmousetool-15.08.2.tar.xz";
+     };
+   };
+   kmouth = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kmouth-15.08.1.tar.xz";
+-      sha256 = "1w6jgs9skis1y8g07hdzwpdsa7dmzfi5dw82wx0wnnmdm076vg41";
+-      name = "kmouth-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kmouth-15.08.2.tar.xz";
++      sha256 = "0vrpv1r88wqm66bakssnirn8c7pi0lndkp9lvv9wpxw1g3rkw652";
++      name = "kmouth-15.08.2.tar.xz";
+     };
+   };
+   kmplot = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kmplot-15.08.1.tar.xz";
+-      sha256 = "1a1b6vcxp1wkp6qfidwj42vqkh6wm4m64q0hm7zv6h01l10fzdm2";
+-      name = "kmplot-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kmplot-15.08.2.tar.xz";
++      sha256 = "03q0691060a8x9kxwb33b44cac6difxs435r349jf1mcj34dz157";
++      name = "kmplot-15.08.2.tar.xz";
+     };
+   };
+   knavalbattle = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/knavalbattle-15.08.1.tar.xz";
+-      sha256 = "1j235kdnb0qx1dkq89gqcwk0qjj16m0iyf502d6p1mz8cskz7fkp";
+-      name = "knavalbattle-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/knavalbattle-15.08.2.tar.xz";
++      sha256 = "1m8y094fymiiqninv7nvgibq96kpfa1srzqfka8j64a4zp0zw7m3";
++      name = "knavalbattle-15.08.2.tar.xz";
+     };
+   };
+   knetwalk = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/knetwalk-15.08.1.tar.xz";
+-      sha256 = "0biis3gz943s09dzdxxdpkpizy3qzp9csi72njbm3bapxwmcflr2";
+-      name = "knetwalk-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/knetwalk-15.08.2.tar.xz";
++      sha256 = "0hz98w0animdcmrzwsv5qiajwm9i1agz3qmalispq7hxnsss36wm";
++      name = "knetwalk-15.08.2.tar.xz";
+     };
+   };
+   kolf = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kolf-15.08.1.tar.xz";
+-      sha256 = "05xldbfkbbvmq743029cksgdcsfn20xadn91sw1yp9146k0bd97h";
+-      name = "kolf-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kolf-15.08.2.tar.xz";
++      sha256 = "0afqdsymsgp5gkhghlmdxvk4z2mxpcfyhlxcj92070w1idm537jd";
++      name = "kolf-15.08.2.tar.xz";
+     };
+   };
+   kollision = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kollision-15.08.1.tar.xz";
+-      sha256 = "03bm9ydrfq0kicf7j2bmrvjgcffciq7ys0fz0xpcllkwglidsnar";
+-      name = "kollision-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kollision-15.08.2.tar.xz";
++      sha256 = "13zxmjhj8wf4qjp9nzgrc4i5hfdyh23y8hq29v2pycls9m5crv79";
++      name = "kollision-15.08.2.tar.xz";
+     };
+   };
+   kolourpaint = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kolourpaint-15.08.1.tar.xz";
+-      sha256 = "1m0dwv2wxf5nsisg4zc6h1cqbnzv4187il7y45rbkxli430jh43d";
+-      name = "kolourpaint-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kolourpaint-15.08.2.tar.xz";
++      sha256 = "0m4vcjkaprlkv5lhvin88m3yfnnkd3vp839fz0m7f8nsrgr1lxsz";
++      name = "kolourpaint-15.08.2.tar.xz";
+     };
+   };
+   kompare = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kompare-15.08.1.tar.xz";
+-      sha256 = "0n474f1nvbkxj1ryyv2x0yqm9qg3crdzmr30l2fbagi2fxmjxkli";
+-      name = "kompare-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kompare-15.08.2.tar.xz";
++      sha256 = "0s7w2x4j420vs7sqpm6i52c30wxwvmrz8skhlk8fnypz5mldbqda";
++      name = "kompare-15.08.2.tar.xz";
+     };
+   };
+   konquest = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/konquest-15.08.1.tar.xz";
+-      sha256 = "0ss7gvr8ihk7ip4dhxyps8h1137i5m20m6sf0rv10c2h0y9cy0zk";
+-      name = "konquest-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/konquest-15.08.2.tar.xz";
++      sha256 = "1m6zd1a4s8593rsqk4six664ajlfn5izgc3n04xiyqsxyjq73gsr";
++      name = "konquest-15.08.2.tar.xz";
+     };
+   };
+   konsole = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/konsole-15.08.1.tar.xz";
+-      sha256 = "15d401xxqhd8sfjc6gpn7f1zcs5w8l6y2bjvjvidmpzmr24xky1j";
+-      name = "konsole-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/konsole-15.08.2.tar.xz";
++      sha256 = "195m7is6lwhdh644isqcyfq57q78nslwb572jpyp77wp1vhvyl78";
++      name = "konsole-15.08.2.tar.xz";
+     };
+   };
+   kontactinterface = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kontactinterface-15.08.1.tar.xz";
+-      sha256 = "1axsixl5yvawrczpgfbrcyax9d9mmc8yjvkxi0hi26mq8zzxkxnm";
+-      name = "kontactinterface-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kontactinterface-15.08.2.tar.xz";
++      sha256 = "0rdpncmb1jrsh3s4zc94b5sml6a1xj0pxfpb06zcvrn1cz90laap";
++      name = "kontactinterface-15.08.2.tar.xz";
+     };
+   };
+   kopete = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kopete-15.08.1.tar.xz";
+-      sha256 = "0949m4xw94hnw79c6ar8m9qjcx7r14qs6jww3pcnab7r0ax4xahb";
+-      name = "kopete-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kopete-15.08.2.tar.xz";
++      sha256 = "0c4h2g22wiyw2qdpdr2d3wchcbd0n289v2jlw8qfblzr0xcb6wzk";
++      name = "kopete-15.08.2.tar.xz";
+     };
+   };
+   kpat = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kpat-15.08.1.tar.xz";
+-      sha256 = "0cw17agpx23fsmnnvwkjn3xvq59d6hpppgydalnhrqka9321qy2d";
+-      name = "kpat-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kpat-15.08.2.tar.xz";
++      sha256 = "0jsvljvx8qf85gibxc8yb1p54z26yfixh04gx02sfkr66mz4jbrg";
++      name = "kpat-15.08.2.tar.xz";
+     };
+   };
+   kpimtextedit = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kpimtextedit-15.08.1.tar.xz";
+-      sha256 = "1djk0gyfdxsqjwhrqf4rnkjvy7hz1rysdm3idjqrnjhnlrjwsiwc";
+-      name = "kpimtextedit-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kpimtextedit-15.08.2.tar.xz";
++      sha256 = "1yq8fg1fasfw7nsndav6yhd6ig885z6pm1l6yimlfig1z114047i";
++      name = "kpimtextedit-15.08.2.tar.xz";
+     };
+   };
+   kppp = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kppp-15.08.1.tar.xz";
+-      sha256 = "1v2dqb9bdi1yl4fpyn98iq8pg69r9pfy7z1wbq6b37nwlhlapva8";
+-      name = "kppp-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kppp-15.08.2.tar.xz";
++      sha256 = "14svvk3nkxmj6rl6gz0204blh0m5j05glklan2ph179sd4x84sv0";
++      name = "kppp-15.08.2.tar.xz";
+     };
+   };
+   kqtquickcharts = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kqtquickcharts-15.08.1.tar.xz";
+-      sha256 = "0jjn8nrxqjpsg9cwfazqz7v4lacl99wxhdh9mclqxk4xy54ydxqc";
+-      name = "kqtquickcharts-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kqtquickcharts-15.08.2.tar.xz";
++      sha256 = "0x946bc0zczxvc56ichbwb4ib2s7b222cmxq77f1dzyjpwi22jz1";
++      name = "kqtquickcharts-15.08.2.tar.xz";
+     };
+   };
+   krdc = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/krdc-15.08.1.tar.xz";
+-      sha256 = "1gx3vhl8w64ya71894lgy2i3kkggr84r1c5sx8nbwvapw5v4ngiz";
+-      name = "krdc-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/krdc-15.08.2.tar.xz";
++      sha256 = "0ldjf77svdl8qfr9nm4g34jfzpg7nzsc3pc960q4c2k1jwzywh76";
++      name = "krdc-15.08.2.tar.xz";
+     };
+   };
+   kremotecontrol = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kremotecontrol-15.08.1.tar.xz";
+-      sha256 = "01fck27b3ilni2h78lmhq27aq4sw89060bh69xhw8z80iad2bxyy";
+-      name = "kremotecontrol-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kremotecontrol-15.08.2.tar.xz";
++      sha256 = "08n63nj35x5vswaa61vdnlss27bqr3n979r79rrrmvnksjzpw1kx";
++      name = "kremotecontrol-15.08.2.tar.xz";
+     };
+   };
+   kreversi = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kreversi-15.08.1.tar.xz";
+-      sha256 = "0clxm23a0m5j8aj3cp1va5s38y0y5wr7akwmigpk37xjylzp1xdd";
+-      name = "kreversi-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kreversi-15.08.2.tar.xz";
++      sha256 = "180qh06cjxf0nilhism9lkl1qk24hxpva8ikk68yzm3fajskaiy4";
++      name = "kreversi-15.08.2.tar.xz";
+     };
+   };
+   krfb = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/krfb-15.08.1.tar.xz";
+-      sha256 = "0cpypajr483iwch385240zi5l0vf4j28k0sng0kszhizspkhvp35";
+-      name = "krfb-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/krfb-15.08.2.tar.xz";
++      sha256 = "0p8h6b5rz2mh38y8gfx70c2ga7hpz5dxs86fm8jk696g1g4knq7l";
++      name = "krfb-15.08.2.tar.xz";
+     };
+   };
+   kross-interpreters = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kross-interpreters-15.08.1.tar.xz";
+-      sha256 = "1lqkmxxw1kz23q4pmmvrwqgi9vkxp0pw6g3zpr0x4zkzsj62q2ff";
+-      name = "kross-interpreters-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kross-interpreters-15.08.2.tar.xz";
++      sha256 = "19jnh25kzfi2bf85pm0wdy1wv6csgk55gm97ccc80306frncyman";
++      name = "kross-interpreters-15.08.2.tar.xz";
+     };
+   };
+   kruler = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kruler-15.08.1.tar.xz";
+-      sha256 = "06qlvdyd1cbw8vr2qcqs7q8jylj7kl0y218agp8b60h03nri9psj";
+-      name = "kruler-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kruler-15.08.2.tar.xz";
++      sha256 = "1amn9h7fz3ywrw7xazrdxh0apsgn2gpql35wih8zpq4pznmcxs7j";
++      name = "kruler-15.08.2.tar.xz";
+     };
+   };
+   ksaneplugin = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ksaneplugin-15.08.1.tar.xz";
+-      sha256 = "0fx0y4js4nbbky342ly3aw59rbzz25mjb1da0hkykky9kxrcwnxk";
+-      name = "ksaneplugin-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ksaneplugin-15.08.2.tar.xz";
++      sha256 = "1b0hcv3w2h7pqdi3liwvahfn2y853b74xnx6rq92scrsk4grlri2";
++      name = "ksaneplugin-15.08.2.tar.xz";
+     };
+   };
+   kscd = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kscd-15.08.1.tar.xz";
+-      sha256 = "0alf1088p32spwlpjjj91wpgk48ahzqphvag8adgvh9cp8ij7m7j";
+-      name = "kscd-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kscd-15.08.2.tar.xz";
++      sha256 = "1n1l25a74kdrdz426gn3mk7kdwflg5xq1rjf9c0mfh7h6jqic4vx";
++      name = "kscd-15.08.2.tar.xz";
+     };
+   };
+   kshisen = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kshisen-15.08.1.tar.xz";
+-      sha256 = "1lrn5l4jscbn0ppppshpkh62plskzwy2km9dqp1hp5czpq5zvwk8";
+-      name = "kshisen-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kshisen-15.08.2.tar.xz";
++      sha256 = "0fnjjaf6q04snd0la89hgvijcm3kckh3c47w9a7ih0524331jlkb";
++      name = "kshisen-15.08.2.tar.xz";
+     };
+   };
+   ksirk = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ksirk-15.08.1.tar.xz";
+-      sha256 = "00zlmjyxf31hl910kickgxcc3sh5g2j9grg2mlps8qxdv9m4g1d5";
+-      name = "ksirk-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ksirk-15.08.2.tar.xz";
++      sha256 = "1934qwcbcmghz7iwjc2nimbyl0wv1lvpc8r45c8xwwdbsz0mvkwc";
++      name = "ksirk-15.08.2.tar.xz";
+     };
+   };
+   ksnakeduel = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ksnakeduel-15.08.1.tar.xz";
+-      sha256 = "1q0hcya6dl2lfahqnwx18hl6cwmibsvlyf25x41d42669f7vm1zz";
+-      name = "ksnakeduel-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ksnakeduel-15.08.2.tar.xz";
++      sha256 = "1nx3ac1vjfck7nhnyx5rf42rhjlq4gp3sairxm9ad3lrm885wg3v";
++      name = "ksnakeduel-15.08.2.tar.xz";
+     };
+   };
+   ksnapshot = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ksnapshot-15.08.1.tar.xz";
+-      sha256 = "19z3rbvkn55waig6dm1lvan6wlndshhjbiqwwdlc9nh2wng8dcd0";
+-      name = "ksnapshot-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ksnapshot-15.08.2.tar.xz";
++      sha256 = "1sf9sshqnpnszvzix76k7swxiwgik9gw7rkpahwgq9vyczyjq3v8";
++      name = "ksnapshot-15.08.2.tar.xz";
+     };
+   };
+   kspaceduel = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kspaceduel-15.08.1.tar.xz";
+-      sha256 = "0anviqhcmyfnyq9zz6hh8cka75hy5ydxq5yvz7q0g6c3flj34fq2";
+-      name = "kspaceduel-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kspaceduel-15.08.2.tar.xz";
++      sha256 = "1k2nvlvm1s5hs4568h7f10mlc2yj3zdnnlzb8zff93j9ydh4rng8";
++      name = "kspaceduel-15.08.2.tar.xz";
+     };
+   };
+   ksquares = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ksquares-15.08.1.tar.xz";
+-      sha256 = "17qx89q594w22nd2qhqcmb1wc291b89zs22jh62xrm62yr6h9ijj";
+-      name = "ksquares-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ksquares-15.08.2.tar.xz";
++      sha256 = "0ba95qjkv2wh3g74384lgvk5vq4xc8q59cdiv8vcxllgpgh6hk4p";
++      name = "ksquares-15.08.2.tar.xz";
+     };
+   };
+   kstars = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kstars-15.08.1.tar.xz";
+-      sha256 = "049pnbqn1ddmqd663vc181yh5z204klbs255w41k7p1z1vl5zszr";
+-      name = "kstars-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kstars-15.08.2.tar.xz";
++      sha256 = "0x39djm78bafxxk1n36w7kp0a7jmwsxhbpap6k44awb9mdnd0410";
++      name = "kstars-15.08.2.tar.xz";
+     };
+   };
+   ksudoku = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ksudoku-15.08.1.tar.xz";
+-      sha256 = "1l6dgackab9k1rnzbwwz3rfpxlqvydp5q632ibpqs449c6pk3kww";
+-      name = "ksudoku-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ksudoku-15.08.2.tar.xz";
++      sha256 = "1v0c1dflz8sj1fqkqca1dhs4cb4ijy4nyg9i7ngqqw4pp9pdb2ks";
++      name = "ksudoku-15.08.2.tar.xz";
+     };
+   };
+   ksystemlog = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ksystemlog-15.08.1.tar.xz";
+-      sha256 = "1v18f6dcirr6rayaxy8h85swj04g5giafs67h64g9flq5gacykji";
+-      name = "ksystemlog-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ksystemlog-15.08.2.tar.xz";
++      sha256 = "1p5xlsll68jb02mg16fyy3jvfk20pf4nw6gn9ar0s7hvmk11p8zv";
++      name = "ksystemlog-15.08.2.tar.xz";
+     };
+   };
+   kteatime = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kteatime-15.08.1.tar.xz";
+-      sha256 = "0bsy22dgfpsibkpi0nv4245mxaf0xnh8rpaia8mzrh0d72gf2syb";
+-      name = "kteatime-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kteatime-15.08.2.tar.xz";
++      sha256 = "1bgliai4y4b6ci8rr53yfdaw09am4db2zydf7v60qvc0lqaas8gx";
++      name = "kteatime-15.08.2.tar.xz";
+     };
+   };
+   ktimer = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ktimer-15.08.1.tar.xz";
+-      sha256 = "07882zpgalf2yzqplg3mzl6sxh84zfkbk1jwlw8kwkr7pr7lmfvv";
+-      name = "ktimer-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ktimer-15.08.2.tar.xz";
++      sha256 = "05l46bbn7m67ncsm8bi283pdwixwqm85r51hi7fvqih6dwkc0143";
++      name = "ktimer-15.08.2.tar.xz";
+     };
+   };
+   ktnef = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ktnef-15.08.1.tar.xz";
+-      sha256 = "04jq60qpbgaclscgpwx3sj0l67sqzk9zr01zr6fx127apqzc2xmh";
+-      name = "ktnef-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ktnef-15.08.2.tar.xz";
++      sha256 = "0wqhj8a496zf0nns7jsncm9d21pd4qibrmqi5lsnvc3dj20ijrxm";
++      name = "ktnef-15.08.2.tar.xz";
+     };
+   };
+   ktouch = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ktouch-15.08.1.tar.xz";
+-      sha256 = "1hlg1l1xpmpwvzz47vmif395pw9szjy93p8yxhqsdhkh1f4mdssq";
+-      name = "ktouch-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ktouch-15.08.2.tar.xz";
++      sha256 = "1wwqq52mwc1bnia05zf5pmrqd1ii537n8z72f99jgbvgnq6xyph1";
++      name = "ktouch-15.08.2.tar.xz";
+     };
+   };
+   ktp-accounts-kcm = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ktp-accounts-kcm-15.08.1.tar.xz";
+-      sha256 = "1qk25v0ivxkv8cyq4y44ixz9rx28djfxk06zcvn2m1rwjqhrx204";
+-      name = "ktp-accounts-kcm-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ktp-accounts-kcm-15.08.2.tar.xz";
++      sha256 = "1ikbaqgavah175s936n69j0na09jgmfk8vr0kb5g41zwabza58g8";
++      name = "ktp-accounts-kcm-15.08.2.tar.xz";
+     };
+   };
+   ktp-approver = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ktp-approver-15.08.1.tar.xz";
+-      sha256 = "0qdax2zby93xc694s3s6s21y4bfjbfxsd292ag544cwazcjz8zp5";
+-      name = "ktp-approver-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ktp-approver-15.08.2.tar.xz";
++      sha256 = "0nib7c95aq2ij9sbpkf7rxynnqcdfk5ib9yrxqrh640cqb4ifbx6";
++      name = "ktp-approver-15.08.2.tar.xz";
+     };
+   };
+   ktp-auth-handler = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ktp-auth-handler-15.08.1.tar.xz";
+-      sha256 = "0dwpaw2pvigc0lyqa29gxq49fp6rp5hh2wg6ysr1d00s54lr2qgw";
+-      name = "ktp-auth-handler-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ktp-auth-handler-15.08.2.tar.xz";
++      sha256 = "0b4vnvhxj2j8lmd7lglbhzibwqag0pf2clhv50mvyc3mrp5l80r4";
++      name = "ktp-auth-handler-15.08.2.tar.xz";
+     };
+   };
+   ktp-common-internals = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ktp-common-internals-15.08.1.tar.xz";
+-      sha256 = "13alrk7zn3vq6khackdbyqbk209ivvcfza9mpqaxxll8sg9r3i3k";
+-      name = "ktp-common-internals-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ktp-common-internals-15.08.2.tar.xz";
++      sha256 = "0ny9z1xwprkn7ckx809i2zi4n1bjrniigif0wbyfdmbyp7dz7sgi";
++      name = "ktp-common-internals-15.08.2.tar.xz";
+     };
+   };
+   ktp-contact-list = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ktp-contact-list-15.08.1.tar.xz";
+-      sha256 = "0x8fvfqjjrhdnfaa9ybagf33lv1r21bywkipvkp2f81dalsd1sv0";
+-      name = "ktp-contact-list-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ktp-contact-list-15.08.2.tar.xz";
++      sha256 = "03c0h801zwjqkb9d58v5nk5nmkkhq3517d170pppx9cxza87nzm9";
++      name = "ktp-contact-list-15.08.2.tar.xz";
+     };
+   };
+   ktp-contact-runner = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ktp-contact-runner-15.08.1.tar.xz";
+-      sha256 = "1m8jc39l9d394x3hqlqvc5msy7wi1aki9q8nd4bg6nmdz8v5dxz9";
+-      name = "ktp-contact-runner-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ktp-contact-runner-15.08.2.tar.xz";
++      sha256 = "1pjc7sjiq4s96x0dyyc5kv7r00jmy1gi67y7y71vlxf9mccgi1fv";
++      name = "ktp-contact-runner-15.08.2.tar.xz";
+     };
+   };
+   ktp-desktop-applets = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ktp-desktop-applets-15.08.1.tar.xz";
+-      sha256 = "16nan7vb2gzpll2fnc4li23sjjxhgy7ijzfp6zcp5gc1bxn86jj4";
+-      name = "ktp-desktop-applets-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ktp-desktop-applets-15.08.2.tar.xz";
++      sha256 = "0y1zm57smjr6ww89797bgwbrpm16yksscl3p5vhm0fapr0pw2g76";
++      name = "ktp-desktop-applets-15.08.2.tar.xz";
+     };
+   };
+   ktp-filetransfer-handler = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ktp-filetransfer-handler-15.08.1.tar.xz";
+-      sha256 = "135zpcl0g81xd9hljch05cjngs6x05cnzngzx5h5hsjf13fgz9cn";
+-      name = "ktp-filetransfer-handler-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ktp-filetransfer-handler-15.08.2.tar.xz";
++      sha256 = "06s1ibbgplafca6kwn44fyf36w8ygn17hg6c8wighg3603m72n0z";
++      name = "ktp-filetransfer-handler-15.08.2.tar.xz";
+     };
+   };
+   ktp-kded-module = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ktp-kded-module-15.08.1.tar.xz";
+-      sha256 = "0l2s07z87q2j92q4w6n16rbvd7xm8k4zgchlk06djb5d9gwdgvl0";
+-      name = "ktp-kded-module-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ktp-kded-module-15.08.2.tar.xz";
++      sha256 = "1hqrlb82fgsrdna1sinxl1dnx22dfb7j98bmrfvn6cxxkay866sq";
++      name = "ktp-kded-module-15.08.2.tar.xz";
+     };
+   };
+   ktp-send-file = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ktp-send-file-15.08.1.tar.xz";
+-      sha256 = "07pk6d1rzz0hwfsw7nk4grixvvjja219jvr56j50vpnlmlza29xs";
+-      name = "ktp-send-file-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ktp-send-file-15.08.2.tar.xz";
++      sha256 = "0kwamr99aj78v816gxiyr3bxivl6sy6dc29q59x03bkpdqdnn87n";
++      name = "ktp-send-file-15.08.2.tar.xz";
+     };
+   };
+   ktp-text-ui = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ktp-text-ui-15.08.1.tar.xz";
+-      sha256 = "1f7r47rbcciq12c5531qb9wr7xqz7nvsy04jk8gaxwdsr9a97ayf";
+-      name = "ktp-text-ui-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ktp-text-ui-15.08.2.tar.xz";
++      sha256 = "074cj52h2admwl8xpjj36jjjlpf199fpasylpga0xval6362vrln";
++      name = "ktp-text-ui-15.08.2.tar.xz";
+     };
+   };
+   ktuberling = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ktuberling-15.08.1.tar.xz";
+-      sha256 = "1y9ifgg2086zz45pj32xxjrgnbsgiq7ajbjl8cybjxcx624j66ic";
+-      name = "ktuberling-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ktuberling-15.08.2.tar.xz";
++      sha256 = "136wnpn04zahmk4q8yymjqix5q6h4w5ibfgp19kr1b2qm721g0p4";
++      name = "ktuberling-15.08.2.tar.xz";
+     };
+   };
+   kturtle = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kturtle-15.08.1.tar.xz";
+-      sha256 = "0n6vbj2kvcby62cn8i65dq2rl5jv1zfp9xbg827s6vz681an2sqk";
+-      name = "kturtle-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kturtle-15.08.2.tar.xz";
++      sha256 = "00wknl5z38jpvsh5zji4v4hf0077c6sl9fvwj5zyb0l033l3sqd4";
++      name = "kturtle-15.08.2.tar.xz";
+     };
+   };
+   ktux = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/ktux-15.08.1.tar.xz";
+-      sha256 = "1vw0ybkvrcqcng6sz0hw12bhsspig98m0wjn8phlyljfd5d8p4h3";
+-      name = "ktux-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/ktux-15.08.2.tar.xz";
++      sha256 = "0y6brihalwm6v96lin3fbakljgbk5ns2wcwr2bliy3y3g322b5p0";
++      name = "ktux-15.08.2.tar.xz";
+     };
+   };
+   kubrick = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kubrick-15.08.1.tar.xz";
+-      sha256 = "1sanlaz70m1jpaxjwlx2gljh57gg4gdcz7y9g2w191667yk0kq8g";
+-      name = "kubrick-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kubrick-15.08.2.tar.xz";
++      sha256 = "1h7idvf3dn68cfzlsgjbrn8yn1ykdyh9hp9400slb4m4d0qhhlk4";
++      name = "kubrick-15.08.2.tar.xz";
+     };
+   };
+   kuser = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kuser-15.08.1.tar.xz";
+-      sha256 = "0qgvjfh1r4ri227zbcb2v9dg7njg1wq3pi189y0l3jzgfa4h1aph";
+-      name = "kuser-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kuser-15.08.2.tar.xz";
++      sha256 = "0cj60nhsvxqng6q32dzqb9ybns942wvqsa11r52f537v1z5csn6m";
++      name = "kuser-15.08.2.tar.xz";
+     };
+   };
+   kwalletmanager = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kwalletmanager-15.08.1.tar.xz";
+-      sha256 = "1ibfiaglwgqxnsmx1f8pcylv0kzywpd2mvyawcdhcl3yqdpyw4v7";
+-      name = "kwalletmanager-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kwalletmanager-15.08.2.tar.xz";
++      sha256 = "0b7krm8g7r4wmm792rshmxpp2jx6ln323cnk1iqxy3dnfs0wb7zc";
++      name = "kwalletmanager-15.08.2.tar.xz";
+     };
+   };
+   kwordquiz = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/kwordquiz-15.08.1.tar.xz";
+-      sha256 = "0b20n7k8ging2gw6l0k09r71ww1dg0fh5y5lqzlzcl8vqhdwkwpp";
+-      name = "kwordquiz-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/kwordquiz-15.08.2.tar.xz";
++      sha256 = "032lrfxq6izhxmlg9d1jwz6sakvy2nidgjhaznlzaspag96jhgzv";
++      name = "kwordquiz-15.08.2.tar.xz";
+     };
+   };
+   libkcddb = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/libkcddb-15.08.1.tar.xz";
+-      sha256 = "1x26dpr26d6xc73203dbk3vni7hcn1w6jdk94ffs0aaf3bmifal2";
+-      name = "libkcddb-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/libkcddb-15.08.2.tar.xz";
++      sha256 = "0kmxxcbjvd2iw0vhypm686pw3whnw14hc3xz224md76cr6wwmizm";
++      name = "libkcddb-15.08.2.tar.xz";
+     };
+   };
+   libkcompactdisc = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/libkcompactdisc-15.08.1.tar.xz";
+-      sha256 = "19b6zjzdmjagz9d9x1bb46cc59r92qm9g0pbvim9br603crwsasd";
+-      name = "libkcompactdisc-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/libkcompactdisc-15.08.2.tar.xz";
++      sha256 = "10ikmqjj9yjmd1knr7nq51fi3khp38p819qarszwlqj43kfbl61d";
++      name = "libkcompactdisc-15.08.2.tar.xz";
+     };
+   };
+   libkdcraw = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/libkdcraw-15.08.1.tar.xz";
+-      sha256 = "0kshhch81sqjlashbh3ww3nz9ahv99f1bsxlrly39rvfa8yg6vpv";
+-      name = "libkdcraw-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/libkdcraw-15.08.2.tar.xz";
++      sha256 = "1msfcafj6dj4j2sxrwnlbs1lb4987cffpsqiiwg9imzfgq3c2nwy";
++      name = "libkdcraw-15.08.2.tar.xz";
+     };
+   };
+   libkdeedu = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/libkdeedu-15.08.1.tar.xz";
+-      sha256 = "09fv1fbxlf6n4k0fyiy49avykpnxbmvi833i6ibm90v9csrfv6hf";
+-      name = "libkdeedu-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/libkdeedu-15.08.2.tar.xz";
++      sha256 = "1s1jn80i5jrdz1rpl6m5y3kq1hb51wynxh67garlfch056dlcyfp";
++      name = "libkdeedu-15.08.2.tar.xz";
+     };
+   };
+   libkdegames = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/libkdegames-15.08.1.tar.xz";
+-      sha256 = "0khr3rih3yv2vh9q2dkvdc2r1lpxhky5hmh7gachhyjh0296i9nq";
+-      name = "libkdegames-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/libkdegames-15.08.2.tar.xz";
++      sha256 = "020m58lbjnh8h87jp3vdcd3w410d2sl1spc0j9amgjhaq6p5bpmr";
++      name = "libkdegames-15.08.2.tar.xz";
+     };
+   };
+   libkeduvocdocument = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/libkeduvocdocument-15.08.1.tar.xz";
+-      sha256 = "0fz8fkcai1zdmqhvcic689sbwm07zg69z7jw4m6wgk7yqls8mkvq";
+-      name = "libkeduvocdocument-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/libkeduvocdocument-15.08.2.tar.xz";
++      sha256 = "0yql1yg550q6jcjjsywrg5a0wdd7cwaaci87az75jq6b9mxf5il2";
++      name = "libkeduvocdocument-15.08.2.tar.xz";
+     };
+   };
+   libkexiv2 = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/libkexiv2-15.08.1.tar.xz";
+-      sha256 = "0cgbh6g5kqi8lzlnidd19yxlyzid71pncpxikmhqfmnwhdgrqq2f";
+-      name = "libkexiv2-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/libkexiv2-15.08.2.tar.xz";
++      sha256 = "03fcd7fk4jxnbadm0v59swvfm5cvsylvf4fgz8m6v1rqk5z5sw10";
++      name = "libkexiv2-15.08.2.tar.xz";
+     };
+   };
+   libkface = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/libkface-15.08.1.tar.xz";
+-      sha256 = "0k2rsmnzfyab1x1nyirlhs48c19b2i2f0x60w1igp7b66n6819kd";
+-      name = "libkface-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/libkface-15.08.2.tar.xz";
++      sha256 = "1jnfg77nvppzvkas9bik5ciq57qdvjzqwxpk773zzx870bp6n3mi";
++      name = "libkface-15.08.2.tar.xz";
+     };
+   };
+   libkgeomap = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/libkgeomap-15.08.1.tar.xz";
+-      sha256 = "18y3pas4bx16ykf50jlwry7fbrx34cz1s0qflirxyrx6n8kh9lgm";
+-      name = "libkgeomap-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/libkgeomap-15.08.2.tar.xz";
++      sha256 = "1qpkffs8hyz2ax7xhxy6r5mvm2kndzlis2vwwm2mca5ac5gi10hj";
++      name = "libkgeomap-15.08.2.tar.xz";
+     };
+   };
+   libkipi = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/libkipi-15.08.1.tar.xz";
+-      sha256 = "0mmk8zfwffns7gacdjhjh45ki762wpd21nwvgbjclf3rjzgbyxz8";
+-      name = "libkipi-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/libkipi-15.08.2.tar.xz";
++      sha256 = "1ryck2mzzy5v50sbs3xzw5g8kxpcj444fizq2bjnn1ffijkrific";
++      name = "libkipi-15.08.2.tar.xz";
+     };
+   };
+   libkmahjongg = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/libkmahjongg-15.08.1.tar.xz";
+-      sha256 = "1jpcj2kj9wn6988gzz4csrwy4c2pwbnyi184iq6c39fmbvrv4f2r";
+-      name = "libkmahjongg-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/libkmahjongg-15.08.2.tar.xz";
++      sha256 = "0hj9qk9pwqvmrrrs0qq053vz4xw3m9fszvlz9289mqla93xm9kx7";
++      name = "libkmahjongg-15.08.2.tar.xz";
+     };
+   };
+   libkomparediff2 = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/libkomparediff2-15.08.1.tar.xz";
+-      sha256 = "1g8j5idy18a4fnc2m9cjg3xzq6kck070yq5ki4l9lbjinrhl3jpr";
+-      name = "libkomparediff2-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/libkomparediff2-15.08.2.tar.xz";
++      sha256 = "1myc4fa9nrrszjfl9mg5yxa26pmc0fk2bygbjmsm0glxbvj3yn32";
++      name = "libkomparediff2-15.08.2.tar.xz";
+     };
+   };
+   libksane = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/libksane-15.08.1.tar.xz";
+-      sha256 = "0ih4axq0pcpvmgs8x12ad22bxixcccqpkqs160vxl7a29327rbdm";
+-      name = "libksane-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/libksane-15.08.2.tar.xz";
++      sha256 = "05c71hkivr14z1gmd2967d3d0r2cccgh7krqra209pyk83xnax7a";
++      name = "libksane-15.08.2.tar.xz";
+     };
+   };
+   lokalize = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/lokalize-15.08.1.tar.xz";
+-      sha256 = "15xsx430a9w3kr1abvlh4h3spn063992mc76rq17c7a8n1n7zr4b";
+-      name = "lokalize-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/lokalize-15.08.2.tar.xz";
++      sha256 = "15jilc5z3rd6ivaaw1hibsdv367n9zy163xi0b0m9szij5yzbcwd";
++      name = "lokalize-15.08.2.tar.xz";
+     };
+   };
+   lskat = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/lskat-15.08.1.tar.xz";
+-      sha256 = "13vhfpi34qcv6q56qaxwk89apss8l921a59qvlmadmw999h7ms0s";
+-      name = "lskat-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/lskat-15.08.2.tar.xz";
++      sha256 = "178yl7iwfv8j2kr89m3j4h9advr6sw4kb902hn62gdabp6p695s6";
++      name = "lskat-15.08.2.tar.xz";
+     };
+   };
+   marble = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/marble-15.08.1.tar.xz";
+-      sha256 = "0dx0r1hjcfn3mvmsw0wgaw57jkn42166aj97ky0zdhdavkqv4j3j";
+-      name = "marble-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/marble-15.08.2.tar.xz";
++      sha256 = "00hv6vvwhw8d2z5zy19iqp2jniknjh75013wxraaz32rpw7n7i53";
++      name = "marble-15.08.2.tar.xz";
+     };
+   };
+   mplayerthumbs = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/mplayerthumbs-15.08.1.tar.xz";
+-      sha256 = "01l063iply1d4bfdb04agj11imha4fpnv131dcfd39ixi1icv8yb";
+-      name = "mplayerthumbs-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/mplayerthumbs-15.08.2.tar.xz";
++      sha256 = "1i3aqfn8y8nwlwpyg0bi640p6ig4y9fk42m4x62cv8zw3gfq4fyc";
++      name = "mplayerthumbs-15.08.2.tar.xz";
+     };
+   };
+   okteta = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/okteta-15.08.1.tar.xz";
+-      sha256 = "14mbfqc61rw2g89shh0ad38ph24c6nrj76qx9g1diazvr3p9sf1j";
+-      name = "okteta-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/okteta-15.08.2.tar.xz";
++      sha256 = "0c29linn7i8dx0cf1cr3l69h3galys50hh4fqyskr19c1c1l1nlb";
++      name = "okteta-15.08.2.tar.xz";
+     };
+   };
+   okular = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/okular-15.08.1.tar.xz";
+-      sha256 = "0nicpz25srpn9zmwjxrnz8h2ba597ixsqcyhymki465dv5hgx5x7";
+-      name = "okular-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/okular-15.08.2.tar.xz";
++      sha256 = "15qn7wsqnc4b8klj1ld7j1xczdrhq66f1xwhcb87v3bccqn4b7zf";
++      name = "okular-15.08.2.tar.xz";
+     };
+   };
+   palapeli = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/palapeli-15.08.1.tar.xz";
+-      sha256 = "09sbyw25ngvcg6inhh7ig0x5yyhsi3gw2il1p98sfdabjk2f8736";
+-      name = "palapeli-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/palapeli-15.08.2.tar.xz";
++      sha256 = "1izpy143zrzc19gsyl1bgvhxhy83b2cl38qqkrf1jxcynjwy7j33";
++      name = "palapeli-15.08.2.tar.xz";
+     };
+   };
+   parley = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/parley-15.08.1.tar.xz";
+-      sha256 = "0f88ia58f9lw8rpz1mgr21hslkmwnwwf2ac0affm81b17nxx8zpc";
+-      name = "parley-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/parley-15.08.2.tar.xz";
++      sha256 = "18jmls6il3j7kxhd7zv02r6zk834m4avjq28k0z4j6z9k8paf2a4";
++      name = "parley-15.08.2.tar.xz";
+     };
+   };
+   picmi = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/picmi-15.08.1.tar.xz";
+-      sha256 = "16sa0w3bhxbj8f8nl0wh5b639gzi6y45167g3mh62a7di6llw1rm";
+-      name = "picmi-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/picmi-15.08.2.tar.xz";
++      sha256 = "168vn7yjkg1cngqb7crfrqz1mjciz0zznd60w38gws0rfdrk2dkr";
++      name = "picmi-15.08.2.tar.xz";
+     };
+   };
+   poxml = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/poxml-15.08.1.tar.xz";
+-      sha256 = "076ksfa9pdjbs8xk38j5z1ysryqcq68fgk5zw157cmxjaxv4ahqm";
+-      name = "poxml-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/poxml-15.08.2.tar.xz";
++      sha256 = "0ar61p52qikdv403nbfj0bpvzv17zbfskii25bxs3mq46basi6hx";
++      name = "poxml-15.08.2.tar.xz";
+     };
+   };
+   print-manager = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/print-manager-15.08.1.tar.xz";
+-      sha256 = "0cy5ga11kk11ca4nzpr6wjb4a342ziaflilc9pz6l3b7r8vhjv09";
+-      name = "print-manager-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/print-manager-15.08.2.tar.xz";
++      sha256 = "02fr7h4nym7h6j6kvhcxl51g08fgbda678irx0i81a00i0qzqpph";
++      name = "print-manager-15.08.2.tar.xz";
+     };
+   };
+   rocs = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/rocs-15.08.1.tar.xz";
+-      sha256 = "1s3mdi9hqhajryax4yg074dn0h5yq9fq4a8j6ksgg7a2ggl4l8kv";
+-      name = "rocs-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/rocs-15.08.2.tar.xz";
++      sha256 = "03h07f2c20gl9yyiqz1mf285dxmc74ifrvg60pp601xwavg4khcv";
++      name = "rocs-15.08.2.tar.xz";
+     };
+   };
+   signon-kwallet-extension = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/signon-kwallet-extension-15.08.1.tar.xz";
+-      sha256 = "1pb73zqs34kygvaphgrvvl08hj882znsws1nzwbyyskyn6gjsw2n";
+-      name = "signon-kwallet-extension-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/signon-kwallet-extension-15.08.2.tar.xz";
++      sha256 = "1p22vqr5bgjvwjjc2n8xdw71ksvgw6cbykigh3i0cnz3l8sj6xf0";
++      name = "signon-kwallet-extension-15.08.2.tar.xz";
+     };
+   };
+   step = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/step-15.08.1.tar.xz";
+-      sha256 = "15capfa297s4shrr6xwbpg62rn8pimwpmjm11p160g6lqdspwacm";
+-      name = "step-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/step-15.08.2.tar.xz";
++      sha256 = "1j9kb9mc7byqy3qq4bbcd7cx98dppvpq8k8j1gi4fm71q5jmdhdj";
++      name = "step-15.08.2.tar.xz";
+     };
+   };
+   superkaramba = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/superkaramba-15.08.1.tar.xz";
+-      sha256 = "0pk7kr2bcj2yasf9af3bdqg207pidkg5m2yafmvp83dz2anyxad9";
+-      name = "superkaramba-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/superkaramba-15.08.2.tar.xz";
++      sha256 = "0xwf040xw0hnd4ky07xi59597mrwh10fkfcpygrb52ai1hjqm8yn";
++      name = "superkaramba-15.08.2.tar.xz";
+     };
+   };
+   svgpart = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/svgpart-15.08.1.tar.xz";
+-      sha256 = "10vvnsm7xlgy5fia8l8cz6cgj4xsjshiqkiiwkzlmyzzx081zi57";
+-      name = "svgpart-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/svgpart-15.08.2.tar.xz";
++      sha256 = "10kqh2i74a7hyx2vj1bb0zk13sp0hn1jb95bp71gwszyfrg207ky";
++      name = "svgpart-15.08.2.tar.xz";
+     };
+   };
+   sweeper = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/sweeper-15.08.1.tar.xz";
+-      sha256 = "08vk9yq7py576irkg34d3rzkdrzi6bb6zhynbyziyx097sqj5khj";
+-      name = "sweeper-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/sweeper-15.08.2.tar.xz";
++      sha256 = "1hzscn0d317a41z30qb04xpkgx6iramj2zinrjga53cdsmgjgpq7";
++      name = "sweeper-15.08.2.tar.xz";
+     };
+   };
+   syndication = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/syndication-15.08.1.tar.xz";
+-      sha256 = "1kklbw77iiiqfcv8sydy9jkc8g630xw551y6r1jp1wbvrdkjwq47";
+-      name = "syndication-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/syndication-15.08.2.tar.xz";
++      sha256 = "07ivknrhc253pcngwqjv6rjixcxc2b3kgwp9nzyiylxd7yp2qlf8";
++      name = "syndication-15.08.2.tar.xz";
+     };
+   };
+   umbrello = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/umbrello-15.08.1.tar.xz";
+-      sha256 = "0pq2d4iz1dmxb7cdmcja65703qlsakp590v5yjvhjsnlasnk8anj";
+-      name = "umbrello-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/umbrello-15.08.2.tar.xz";
++      sha256 = "15nqd5b340dn6lv1l6whr0bn5hjfw4bh77y7zvji3sgmlzim4vll";
++      name = "umbrello-15.08.2.tar.xz";
+     };
+   };
+   zeroconf-ioslave = {
+-    version = "15.08.1";
++    version = "15.08.2";
+     src = fetchurl {
+-      url = "${mirror}/stable/applications/15.08.1/src/zeroconf-ioslave-15.08.1.tar.xz";
+-      sha256 = "1h8v78b6fb82brpxkhlwyphb830ndzlq4z5llgav1dy7i0v8pd7r";
+-      name = "zeroconf-ioslave-15.08.1.tar.xz";
++      url = "${mirror}/stable/applications/15.08.2/src/zeroconf-ioslave-15.08.2.tar.xz";
++      sha256 = "1q16xd6k8ps7zjpsjygpfkx0nqzfplfmn58363598fbvmiq7wq79";
++      name = "zeroconf-ioslave-15.08.2.tar.xz";
+     };
+   };
+ }
