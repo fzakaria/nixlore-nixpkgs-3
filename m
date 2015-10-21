@@ -1,85 +1,121 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] kwin: update patches
-Date: Wed, 21 Oct 2015 14:30:47 +0000
-Message-ID: <10514.patch.806f26e56434@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] libksysguard: follow symlinks
+Date: Wed, 21 Oct 2015 14:30:48 +0000
+Message-ID: <10514.patch.faa6202da77f@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/806f26e56434ecdcfbdab3133689eef43f595bac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/faa6202da77ff39f648ed7bee7059436dfa09485
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
+ pkgs/desktops/plasma-5.4/default.nix          |  2 +-
+ pkgs/desktops/plasma-5.4/libksysguard.nix     | 20 ---------------
  .../0001-qdiriterator-follow-symlinks.patch   | 25 +++++++++++++++++++
- pkgs/desktops/plasma-5.4/kwin/default.nix     |  2 +-
- .../kwin-import-plugin-follow-symlinks.patch  | 13 ----------
- 3 files changed, 26 insertions(+), 14 deletions(-)
- create mode 100644 pkgs/desktops/plasma-5.4/kwin/0001-qdiriterator-follow-symlinks.patch
- delete mode 100644 pkgs/desktops/plasma-5.4/kwin/kwin-import-plugin-follow-symlinks.patch
+ .../plasma-5.4/libksysguard/default.nix       | 21 ++++++++++++++++
+ 4 files changed, 47 insertions(+), 21 deletions(-)
+ delete mode 100644 pkgs/desktops/plasma-5.4/libksysguard.nix
+ create mode 100644 pkgs/desktops/plasma-5.4/libksysguard/0001-qdiriterator-follow-symlinks.patch
+ create mode 100644 pkgs/desktops/plasma-5.4/libksysguard/default.nix
 
-diff --git a/pkgs/desktops/plasma-5.4/kwin/0001-qdiriterator-follow-symlinks.patch b/pkgs/desktops/plasma-5.4/kwin/0001-qdiriterator-follow-symlinks.patch
+diff --git a/pkgs/desktops/plasma-5.4/default.nix b/pkgs/desktops/plasma-5.4/default.nix
+index af2602c9afd0..61a06421c3dd 100644
+--- a/pkgs/desktops/plasma-5.4/default.nix
++++ b/pkgs/desktops/plasma-5.4/default.nix
+@@ -66,7 +66,7 @@ let
+     kwin = callPackage ./kwin {};
+     kwrited = callPackage ./kwrited.nix {};
+     libkscreen = callPackage ./libkscreen {};
+-    libksysguard = callPackage ./libksysguard.nix {};
++    libksysguard = callPackage ./libksysguard {};
+     milou = callPackage ./milou.nix {};
+     oxygen = callPackage ./oxygen.nix {};
+     oxygen-fonts = callPackage ./oxygen-fonts.nix {};
+diff --git a/pkgs/desktops/plasma-5.4/libksysguard.nix b/pkgs/desktops/plasma-5.4/libksysguard.nix
+deleted file mode 100644
+index 81e59975db2e..000000000000
+--- a/pkgs/desktops/plasma-5.4/libksysguard.nix
++++ /dev/null
+@@ -1,20 +0,0 @@
+-{ plasmaPackage, extra-cmake-modules, kauth, kcompletion
+-, kconfigwidgets, kcoreaddons, kservice, kwidgetsaddons
+-, kwindowsystem, plasma-framework, qtscript, qtwebkit, qtx11extras
+-, kconfig, ki18n, kiconthemes
+-}:
+-
+-plasmaPackage {
+-  name = "libksysguard";
+-  nativeBuildInputs = [
+-    extra-cmake-modules
+-  ];
+-  buildInputs = [
+-    kcompletion kconfigwidgets kcoreaddons kservice
+-    kwidgetsaddons qtscript qtwebkit
+-  ];
+-  propagatedBuildInputs = [
+-    kauth kconfig ki18n kiconthemes kwindowsystem plasma-framework
+-    qtx11extras
+-  ];
+-}
+diff --git a/pkgs/desktops/plasma-5.4/libksysguard/0001-qdiriterator-follow-symlinks.patch b/pkgs/desktops/plasma-5.4/libksysguard/0001-qdiriterator-follow-symlinks.patch
 new file mode 100644
-index 000000000000..797a32fc5f83
+index 000000000000..fbbb11ae7556
 --- /dev/null
-+++ b/pkgs/desktops/plasma-5.4/kwin/0001-qdiriterator-follow-symlinks.patch
++++ b/pkgs/desktops/plasma-5.4/libksysguard/0001-qdiriterator-follow-symlinks.patch
 @@ -0,0 +1,25 @@
-+From 78a4b554187c18fd86b62089f7730c4273fadd4c Mon Sep 17 00:00:00 2001
++From 46164a50de4102d02ae9d1d480acdd4b12303db8 Mon Sep 17 00:00:00 2001
 +From: Thomas Tuegel <ttuegel@gmail.com>
-+Date: Wed, 14 Oct 2015 07:05:22 -0500
++Date: Wed, 14 Oct 2015 07:07:22 -0500
 +Subject: [PATCH] qdiriterator follow symlinks
 +
 +---
-+ clients/aurorae/src/aurorae.cpp | 2 +-
++ processui/scripting.cpp | 2 +-
 + 1 file changed, 1 insertion(+), 1 deletion(-)
 +
-+diff --git a/clients/aurorae/src/aurorae.cpp b/clients/aurorae/src/aurorae.cpp
-+index 781c960..ad5f420 100644
-+--- a/clients/aurorae/src/aurorae.cpp
-++++ b/clients/aurorae/src/aurorae.cpp
-+@@ -211,7 +211,7 @@ void Helper::init()
-+     // so let's try to locate our plugin:
-+     QString pluginPath;
-+     for (const QString &path : m_engine->importPathList()) {
-+-        QDirIterator it(path, QDirIterator::Subdirectories);
-++        QDirIterator it(path, QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
++diff --git a/processui/scripting.cpp b/processui/scripting.cpp
++index efed8ff..841761a 100644
++--- a/processui/scripting.cpp
+++++ b/processui/scripting.cpp
++@@ -167,7 +167,7 @@ void Scripting::loadContextMenu() {
++     QStringList scripts;
++     const QStringList dirs = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, "ksysguard/scripts/", QStandardPaths::LocateDirectory);
++     Q_FOREACH (const QString& dir, dirs) {
++-        QDirIterator it(dir, QStringList() << QStringLiteral("*.desktop"), QDir::NoFilter, QDirIterator::Subdirectories);
+++        QDirIterator it(dir, QStringList() << QStringLiteral("*.desktop"), QDir::NoFilter, QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
 +         while (it.hasNext()) {
-+             it.next();
-+             QFileInfo fileInfo = it.fileInfo();
++             scripts.append(it.next());
++         }
 +-- 
 +2.5.2
 +
-diff --git a/pkgs/desktops/plasma-5.4/kwin/default.nix b/pkgs/desktops/plasma-5.4/kwin/default.nix
-index 626859e6e23e..6afdf33e1bba 100644
---- a/pkgs/desktops/plasma-5.4/kwin/default.nix
-+++ b/pkgs/desktops/plasma-5.4/kwin/default.nix
-@@ -23,7 +23,7 @@ plasmaPackage {
-     kactivities kdeclarative kglobalaccel ki18n kio kwindowsystem
-     plasma-framework qtdeclarative qtx11extras
-   ];
--  patches = [ ./kwin-import-plugin-follow-symlinks.patch ];
+diff --git a/pkgs/desktops/plasma-5.4/libksysguard/default.nix b/pkgs/desktops/plasma-5.4/libksysguard/default.nix
+new file mode 100644
+index 000000000000..373221b2b305
+--- /dev/null
++++ b/pkgs/desktops/plasma-5.4/libksysguard/default.nix
+@@ -0,0 +1,21 @@
++{ plasmaPackage, extra-cmake-modules, kauth, kcompletion
++, kconfigwidgets, kcoreaddons, kservice, kwidgetsaddons
++, kwindowsystem, plasma-framework, qtscript, qtwebkit, qtx11extras
++, kconfig, ki18n, kiconthemes
++}:
++
++plasmaPackage {
++  name = "libksysguard";
 +  patches = [ ./0001-qdiriterator-follow-symlinks.patch ];
-   postInstall = ''
-     wrapKDEProgram "$out/bin/kwin_x11"
-     wrapKDEProgram "$out/bin/kwin_wayland"
-diff --git a/pkgs/desktops/plasma-5.4/kwin/kwin-import-plugin-follow-symlinks.patch b/pkgs/desktops/plasma-5.4/kwin/kwin-import-plugin-follow-symlinks.patch
-deleted file mode 100644
-index fd1f35d717e3..000000000000
---- a/pkgs/desktops/plasma-5.4/kwin/kwin-import-plugin-follow-symlinks.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/clients/aurorae/src/aurorae.cpp b/clients/aurorae/src/aurorae.cpp
--index 26b44a9..d14e226 100644
----- a/clients/aurorae/src/aurorae.cpp
--+++ b/clients/aurorae/src/aurorae.cpp
--@@ -73,7 +73,7 @@ void AuroraeFactory::init()
--     // so let's try to locate our plugin:
--     QString pluginPath;
--     for (const QString &path : m_engine->importPathList()) {
---        QDirIterator it(path, QDirIterator::Subdirectories);
--+        QDirIterator it(path, QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
--         while (it.hasNext()) {
--             it.next();
--             QFileInfo fileInfo = it.fileInfo();
++  nativeBuildInputs = [
++    extra-cmake-modules
++  ];
++  buildInputs = [
++    kcompletion kconfigwidgets kcoreaddons kservice
++    kwidgetsaddons qtscript qtwebkit
++  ];
++  propagatedBuildInputs = [
++    kauth kconfig ki18n kiconthemes kwindowsystem plasma-framework
++    qtx11extras
++  ];
++}
