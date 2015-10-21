@@ -1,12 +1,12 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] perl-CatalystPluginStatusMessage: init at 1.002000
-Date: Wed, 21 Oct 2015 14:31:34 +0000
-Message-ID: <10514.patch.940daf494dae@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] perl-UnicodeCaseFold: init at 1.00
+Date: Wed, 21 Oct 2015 14:31:35 +0000
+Message-ID: <10514.patch.1fee6423cfcf@nixpkgs.nixlore.dev>
 In-Reply-To: <10514@nixpkgs.nixlore.dev>
 References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/940daf494dae21ae3bf8dc628f7b9a3665aa6bfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514/commits/1fee6423cfcf8478c10f5d45e097454bfe1567a6
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,27 +17,27 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c749441c098c..06f79195a674 100644
+index 06f79195a674..b706818cfc65 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -1254,6 +1254,20 @@ let self = _self // overrides; _self = with self; {
+@@ -12119,6 +12119,20 @@ let self = _self // overrides; _self = with self; {
      };
    };
  
-+  CatalystPluginStatusMessage = buildPerlPackage rec {
-+    name = "Catalyst-Plugin-StatusMessage-1.002000";
++  UnicodeCaseFold = buildPerlModule rec {
++    name = "Unicode-CaseFold-1.00";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/H/HK/HKCLARK/${name}.tar.gz";
-+      sha256 = "649c894ab16f9f48ada8f9cc599a7ecbb8891ab3761ff6fd510520c6de407c1f";
++      url = "mirror://cpan/authors/id/A/AR/ARODLAND/${name}.tar.gz";
++      sha256 = "c489b5a440e84b0554e866d3fe4077fa1956eeed473e203588e0c24acce1f016";
 +    };
-+    propagatedBuildInputs = [ CatalystRuntime SubName strictures ];
 +    meta = {
-+      description = "Handle passing of status messages between screens of a web application";
++      homepage = http://metacpan.org/release/Unicode-CaseFold;
++      description = "Unicode case-folding for case-insensitive lookups";
 +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 +      maintainers = [ stdenv.lib.maintainers.rycee ];
 +    };
 +  };
 +
-   CatalystViewDownload = buildPerlPackage rec {
-     name = "Catalyst-View-Download-0.09";
+   UnicodeCheckUTF8 = buildPerlPackage {
+     name = "Unicode-CheckUTF8-1.03";
      src = fetchurl {
