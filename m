@@ -1,29 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: add services.jenkins.jobBuilder option
-Date: Thu, 22 Oct 2015 20:40:29 +0000
-Message-ID: <10551.c150350014@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2015 20:44:31 +0000
+Message-ID: <10551.c150350962@nixpkgs.nixlore.dev>
 In-Reply-To: <10551@nixpkgs.nixlore.dev>
 References: <10551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10551#issuecomment-150350014
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10551#issuecomment-150350962
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested builtins.toJSON, it works fine:
+@bjornfor I don't have a strong opinion about any of your questions, I'll just prefer using nix instead of string concatenation when generating jenkins jobs (for example, for using real functions instead of weird yaml macros).
 
-```
-        jsonJobs = builtins.toJSON [
-          { job = {
-              name = "nix-test1";
-              builders = [
-                { shell = "echo 'Hello world 1!'"; }
-              ];
-            };
-          }
-        ];
-```
+But if your "builtins.toJSON" example works, it'll also suit my needs :).
 
-I agree it's not as clean to use YAML and JSON instead of Nix, when already in a Nix file, but I think I still prefer it, because then users can lookup the official documentation and not having to deal with nix, unless they want. It isn't difficult to add that builtins.toJSON for those who know nix.
+Either way, it'll be very useful to me, thanks!
