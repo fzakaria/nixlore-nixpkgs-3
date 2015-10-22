@@ -1,15 +1,18 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "aborsu" <aborsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gplaycli: init at 0.1.2
-Date: Thu, 22 Oct 2015 06:02:58 +0000
-Message-ID: <10522.merged.1445493778@nixpkgs.nixlore.dev>
-In-Reply-To: <10522@nixpkgs.nixlore.dev>
-References: <10522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Owncloud latest
+Date: Thu, 22 Oct 2015 06:55:18 +0000
+Message-ID: <10514.c150124874@nixpkgs.nixlore.dev>
+In-Reply-To: <10514@nixpkgs.nixlore.dev>
+References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10522
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514#issuecomment-150124874
+X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac9397593d74af29c8c5ce7e1c9fa50f3f8c53ec.
+@lethalman I updated to 8.2.0
+@jagajaga  Like this?
+
+Updating to 8.2.0 seems to work but I now have a bug where I need to restart the httpd server after the initial update to be able to use my password.
