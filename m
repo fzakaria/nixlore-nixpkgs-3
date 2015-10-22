@@ -1,15 +1,15 @@
-From: "bdimcheff" <bdimcheff@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: include WideVine patch to get NetFlix
-Date: Thu, 22 Oct 2015 14:20:34 +0000
-Message-ID: <10444.c150239084@nixpkgs.nixlore.dev>
-In-Reply-To: <10444@nixpkgs.nixlore.dev>
-References: <10444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP: python xray: 0.6.0 -> 0.6.1
+Date: Thu, 22 Oct 2015 14:26:56 +0000
+Message-ID: <10538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10444#issuecomment-150239084
-X-GitHub-Login: bdimcheff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10538
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works for me too.  I'd love to see this on hydra because my laptop doesn't particularly like compiling chromium. ;)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10538
+base-commit: 45d8f62886b59b55210eab05b4fecc14a7964388
