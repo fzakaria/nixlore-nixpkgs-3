@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spurious downloads/NixOS manual rebuilds during rebuild-switch on trivial changes
-Date: Thu, 22 Oct 2015 23:31:03 +0000
-Message-ID: <10490.c150383843@nixpkgs.nixlore.dev>
-In-Reply-To: <10490@nixpkgs.nixlore.dev>
-References: <10490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vino: updated the dependencies
+Date: Thu, 22 Oct 2015 23:48:16 +0000
+Message-ID: <10552.merged.1445557696@nixpkgs.nixlore.dev>
+In-Reply-To: <10552@nixpkgs.nixlore.dev>
+References: <10552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10490#issuecomment-150383843
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10552
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Picked and tested that tarball and manual still build.
+Merged into release-15.09 as d676196a11b7425876aff197a227d8ebb7b0a5be.
