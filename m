@@ -1,38 +1,40 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python tables: 3.1.1 -> 3.2.2
-Date: Thu, 22 Oct 2015 14:53:43 +0000
-Message-ID: <10540.patch.631e7af69873@nixpkgs.nixlore.dev>
-In-Reply-To: <10540@nixpkgs.nixlore.dev>
-References: <10540@nixpkgs.nixlore.dev>
+Subject: ghc has perl in closure
+Date: Thu, 22 Oct 2015 15:15:45 +0000
+Message-ID: <10541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10540/commits/631e7af698734c7eacda6675a098d97388adaa4b
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10541
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tables/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+```
+$ nix-store -qR `nix-build -A ghc`
+/nix/store/5l472kj6h5zvccpzp0zcdpc1w2njfd58-linux-headers-3.12.32
+/nix/store/hd6km3hscbgl2yw8nx7lr5z9s8h89p04-glibc-2.21
+/nix/store/31w31mc8immhpnmxvcl4l0fvc3i5iwh0-zlib-1.2.8
+/nix/store/xag5ayq906w9zhlxs8wayv4kvpiyqphq-bash-4.3-p42
+/nix/store/4i01mpa2s194m44xrz41wmf4yr49jysq-ncurses-5.9
+/nix/store/8z667vv1agvpd3iknmk94j0ix6bv413i-attr-2.4.47
+/nix/store/sk0b1r840b686zc2m8mzyw8yyq1aymqh-acl-2.2.52
+/nix/store/8xfxnm4a7jvyh0i1sd967z6rws8lh21a-coreutils-8.24
+/nix/store/i9nn1fkcy95dzf0hb9wi8gbkid3iw1sa-gcc-4.9.3
+/nix/store/kxf1p7l7lgm6j5mjzkiwcwzc98s9f1az-binutils-2.23.1
+/nix/store/4n9yj90rdggqcx34ylbshryg3rf9cqpj-gcc-wrapper-4.9.3
+/nix/store/a3x9hggwq83f3fk88lqvgh6jvlklhk36-perl-5.20.2
+/nix/store/i4g323b60pskbayk4awl3ffz8m365264-gmp-5.1.3
+/nix/store/7hnlpxpmpka84zrhyq7z11bs0q3vgak1-ghc-7.10.2
+```
 
-diff --git a/pkgs/development/python-modules/tables/default.nix b/pkgs/development/python-modules/tables/default.nix
-index 7c897e9531fb..f1551f41ae53 100644
---- a/pkgs/development/python-modules/tables/default.nix
-+++ b/pkgs/development/python-modules/tables/default.nix
-@@ -2,12 +2,12 @@
- , cython, bzip2, lzo, numpy, numexpr, hdf5 }:
- 
- buildPythonPackage rec {
--  version = "3.1.1";
-+  version = "3.2.2";
-   name = "tables-${version}";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/pytables/${name}.tar.gz";
--    sha256 = "18rdzv9xwiapb5c8y47rk2fi3fdm2dpjf68wfycma67ifrih7f9r";
-+    url = "https://pypi.python.org/packages/source/t/tables/${name}.tar.gz";
-+    sha256 = "3564b351a71ec1737b503b001eb7ceae1f65d5d6e3ffe1ea75aafba10f37fa84";
-   };
- 
-   buildInputs = [ hdf5 cython bzip2 lzo ];
+```
+$ grep -R /nix/store/a3x9hggwq83f3fk88lqvgh6jvlklhk36-perl-5.20.2 /nix/store/7hnlpxpmpka84zrhyq7z11bs0q3vgak1-ghc-7.10.2
+/nix/store/7hnlpxpmpka84zrhyq7z11bs0q3vgak1-ghc-7.10.2/lib/ghc-7.10.2/ghc-split:#!/nix/store/a3x9hggwq83f3fk88lqvgh6jvlklhk36-perl-5.20.2/bin/perl
+/nix/store/7hnlpxpmpka84zrhyq7z11bs0q3vgak1-ghc-7.10.2/lib/ghc-7.10.2/settings: ("perl command", "/nix/store/a3x9hggwq83f3fk88lqvgh6jvlklhk36-perl-5.20.2/bin/perl"),
+```
+
+cc @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10541
