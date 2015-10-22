@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python packages updates: numpy, scipy, scikit-learn, pyflakes
-Date: Thu, 22 Oct 2015 14:02:51 +0000
-Message-ID: <10255.c150233902@nixpkgs.nixlore.dev>
-In-Reply-To: <10255@nixpkgs.nixlore.dev>
-References: <10255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python pyflakes: 0.9.2 -> 1.0.0
+Date: Thu, 22 Oct 2015 14:03:53 +0000
+Message-ID: <10500.c150234548@nixpkgs.nixlore.dev>
+In-Reply-To: <10500@nixpkgs.nixlore.dev>
+References: <10500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10255#issuecomment-150233902
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10500#issuecomment-150234548
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh sure, open a nother PR for Pandas, pytables and xray. We can disable scikit-learn for now.
+Merged in #10255
