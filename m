@@ -2,14 +2,14 @@ From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_ndg-httpsclient:_attribute_=E2=80=98bsd=E2=80=99_missing?=
 Date: Thu, 22 Oct 2015 10:01:07 +0000
-Message-ID: <10530.c150167244@nixpkgs.nixlore.dev>
+Message-ID: <10530.closed.1445508067@nixpkgs.nixlore.dev>
 In-Reply-To: <10530@nixpkgs.nixlore.dev>
 References: <10530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10530#issuecomment-150167244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10530
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed now, thanks!
+Closed.
