@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] release-15.09 asterisk: fix service installation and upgrade to 13.6.0
-Date: Thu, 22 Oct 2015 12:23:44 +0000
-Message-ID: <10486.merged.1445516624@nixpkgs.nixlore.dev>
-In-Reply-To: <10486@nixpkgs.nixlore.dev>
-References: <10486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Slic3r: 1.2.7 -> 1.2.9
+Date: Thu, 22 Oct 2015 12:26:44 +0000
+Message-ID: <10533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10486
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10533
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-15.09 as af3774a319f72947316fc687432bcc94d9e14989.
+Upgrades Slic3r to latest version. Encode-Locale 1.05 was required, so this package was also upgraded. I have not tested whether other packages break due to Encode-Locale 1.03 -> 1.05. Let me know if there are practical ways to do so.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10533
+base-commit: 2b71fdbbc36e560b73da5a6a6c10505f82decc80
