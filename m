@@ -1,15 +1,19 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taskwarrior: 2.4.4 -> 2.5.0
-Date: Fri, 23 Oct 2015 15:04:40 +0000
-Message-ID: <10560.merged.1445612680@nixpkgs.nixlore.dev>
-In-Reply-To: <10560@nixpkgs.nixlore.dev>
-References: <10560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "chromium: 45.0.2454.101 -> 46.0.2490.71"
+Date: Fri, 23 Oct 2015 15:42:55 +0000
+Message-ID: <10562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10560
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10562
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a23fb0ffc803c1340c4d79ec902093d6c1ad09e.
+This reverts commit 0ad0fbdf8aebeb01b10d71117eab7aaccbe01849.
+
+See https://github.com/NixOS/nixpkgs/issues/10555
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10562
+base-commit: 8a23fb0ffc803c1340c4d79ec902093d6c1ad09e
