@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "wedens" <wedens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "chromium: 45.0.2454.101 -> 46.0.2490.71"
-Date: Fri, 23 Oct 2015 16:02:58 +0000
-Message-ID: <10562.c150618749@nixpkgs.nixlore.dev>
-In-Reply-To: <10562@nixpkgs.nixlore.dev>
-References: <10562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kbdd: init
+Date: Fri, 23 Oct 2015 16:08:47 +0000
+Message-ID: <10563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10562#issuecomment-150618749
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10563
+X-GitHub-Login: wedens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor: fixed, thanks.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10563
+base-commit: 063c27ec77454909bb50dbdfafffe41aff725f92
