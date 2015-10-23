@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.splot fails to build
-Date: Fri, 23 Oct 2015 08:53:03 +0000
-Message-ID: <10519.c150517013@nixpkgs.nixlore.dev>
-In-Reply-To: <10519@nixpkgs.nixlore.dev>
-References: <10519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] OpenStack (Liberty): Nova, Glance, Neutron, Keystone
+Date: Fri, 23 Oct 2015 08:53:23 +0000
+Message-ID: <10399.c150517089@nixpkgs.nixlore.dev>
+In-Reply-To: <10399@nixpkgs.nixlore.dev>
+References: <10399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10519#issuecomment-150517013
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10399#issuecomment-150517089
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uhm, right, I guess I don't know. It was just a "reflex" to create the issue here. Are you implying that it is the upstream dependency info that is to blame? If so, I can make an upstream issue.
+I think the last outstanding bug breaking tests is http://bugs.python.org/issue25320, will check.
