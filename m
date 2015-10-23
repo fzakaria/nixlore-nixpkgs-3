@@ -1,15 +1,19 @@
-From: "fuzzy-id" <fuzzy-id@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pidgin: Voice and video not working
-Date: Fri, 23 Oct 2015 12:39:31 +0000
-Message-ID: <10556.c150560302@nixpkgs.nixlore.dev>
-In-Reply-To: <10556@nixpkgs.nixlore.dev>
-References: <10556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taskwarrior: 2.4.4 -> 2.5.0
+Date: Fri, 23 Oct 2015 14:21:35 +0000
+Message-ID: <10560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10556#issuecomment-150560302
-X-GitHub-Login: fuzzy-id
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10560
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #10559 on how to resolve this issue by setting `GST_PLUGIN_PATH`. I'd recommend to document this in the wiki as a first fix.
+Update came out yesterday or something.
+
+Commit message contains the changelog from the website.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10560
+base-commit: ebfcbee7c7cf3ba766ca84c2e2d96da8e25d1fee
