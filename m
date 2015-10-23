@@ -1,15 +1,15 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yi-fuzzy-open: fix missing -XFlexibleContexts on ghc-7.10.x
-Date: Sun, 11 Oct 2015 18:46:54 +0000
-Message-ID: <9503.closed.1444589214@nixpkgs.nixlore.dev>
-In-Reply-To: <9503@nixpkgs.nixlore.dev>
-References: <9503@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager: Error: Failed to add '<ssid>' connection: Insufficient privileges.
+Date: Fri, 23 Oct 2015 13:21:58 +0000
+Message-ID: <9532.c150569134@nixpkgs.nixlore.dev>
+In-Reply-To: <9532@nixpkgs.nixlore.dev>
+References: <9532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9503
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9532#issuecomment-150569134
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It happend to me on 15.09
