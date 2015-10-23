@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "aborsu" <aborsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Slic3r: 1.2.7 -> 1.2.9
-Date: Fri, 23 Oct 2015 03:44:41 +0000
-Message-ID: <10533.merged.1445571881@nixpkgs.nixlore.dev>
-In-Reply-To: <10533@nixpkgs.nixlore.dev>
-References: <10533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Owncloud latest
+Date: Fri, 23 Oct 2015 06:09:44 +0000
+Message-ID: <10514.c150485880@nixpkgs.nixlore.dev>
+In-Reply-To: <10514@nixpkgs.nixlore.dev>
+References: <10514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10533
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514#issuecomment-150485880
+X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1923d79c96c07cdf31e314dcbf73fd94250408d.
+I tried a few things last night but unfortunately I haven't been able to get it to work reliably.
+I've changed my pull request to only add an option for urlPrefix and the default is set to "" so there is no behavior change from the current situation.
+I'll work some more on the update part when I have time and will let you know how it goes.
