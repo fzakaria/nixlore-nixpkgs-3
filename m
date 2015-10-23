@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] OpenStack (Liberty): Nova, Glance, Neutron, Keystone
-Date: Fri, 23 Oct 2015 08:53:23 +0000
-Message-ID: <10399.c150517089@nixpkgs.nixlore.dev>
-In-Reply-To: <10399@nixpkgs.nixlore.dev>
-References: <10399@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.splot fails to build
+Date: Fri, 23 Oct 2015 08:54:53 +0000
+Message-ID: <10519.c150517651@nixpkgs.nixlore.dev>
+In-Reply-To: <10519@nixpkgs.nixlore.dev>
+References: <10519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10399#issuecomment-150517089
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10519#issuecomment-150517651
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the last outstanding bug breaking tests is http://bugs.python.org/issue25320, will check.
+I don't see any reason to assume that Nixpkgs might cause that error, so it's probably best to report it upstream. IMHO, the package can't cope with recent versions of `bytestring-builder`.
