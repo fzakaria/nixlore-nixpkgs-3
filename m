@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fixes for NixOps issue #350
-Date: Thu, 22 Oct 2015 23:49:34 +0000
-Message-ID: <10546.c150389675@nixpkgs.nixlore.dev>
-In-Reply-To: <10546@nixpkgs.nixlore.dev>
-References: <10546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add libstdc++.dylib to pure-darwin system deps
+Date: Fri, 23 Oct 2015 00:01:50 +0000
+Message-ID: <10553.c150391224@nixpkgs.nixlore.dev>
+In-Reply-To: <10553@nixpkgs.nixlore.dev>
+References: <10553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10546#issuecomment-150389675
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10553#issuecomment-150391224
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @edolstra
+By the way, I couldn't try this patch, since my poor computer is trying to compile everything for hours, and  I don't expect it to complete soon.
