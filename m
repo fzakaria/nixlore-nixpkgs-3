@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: owncloud: We still ship 7.0.*, today 8.2 came out
-Date: Fri, 23 Oct 2015 14:33:24 +0000
-Message-ID: <10561.closed.1445610804@nixpkgs.nixlore.dev>
-In-Reply-To: <10561@nixpkgs.nixlore.dev>
-References: <10561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskwarrior: 2.4.4 -> 2.5.0
+Date: Fri, 23 Oct 2015 15:04:40 +0000
+Message-ID: <10560.merged.1445612680@nixpkgs.nixlore.dev>
+In-Reply-To: <10560@nixpkgs.nixlore.dev>
+References: <10560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10561
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10560
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 8a23fb0ffc803c1340c4d79ec902093d6c1ad09e.
