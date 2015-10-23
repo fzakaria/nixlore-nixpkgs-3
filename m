@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] network-manager 1.0.2 -> 1.0.6
-Date: Fri, 23 Oct 2015 10:06:56 +0000
-Message-ID: <10116.c150533926@nixpkgs.nixlore.dev>
-In-Reply-To: <10116@nixpkgs.nixlore.dev>
-References: <10116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jackmix: add to nixpkgs
+Date: Fri, 23 Oct 2015 10:22:03 +0000
+Message-ID: <10152.c150536810@nixpkgs.nixlore.dev>
+In-Reply-To: <10152@nixpkgs.nixlore.dev>
+References: <10152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10116#issuecomment-150533926
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10152#issuecomment-150536810
+X-GitHub-Login: kampfschlaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, next week.
+Hi @lethalman,
+
+I checked again and found that with jack2, its actually lash including the uuid.h in its own header, so the propagated build input should be there. I opened #10549 for this, maybe you can take a look?
