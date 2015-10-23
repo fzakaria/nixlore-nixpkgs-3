@@ -1,15 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Backport FHS chrootenv improvements to release-15.09
-Date: Fri, 23 Oct 2015 16:07:37 +0000
-Message-ID: <10536.merged.1445616457@nixpkgs.nixlore.dev>
-In-Reply-To: <10536@nixpkgs.nixlore.dev>
-References: <10536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librecad: remove old 1.x, make 2.x default
+Date: Fri, 23 Oct 2015 16:11:28 +0000
+Message-ID: <10511.c150621395@nixpkgs.nixlore.dev>
+In-Reply-To: <10511@nixpkgs.nixlore.dev>
+References: <10511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10511#issuecomment-150621395
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-15.09 as 2e089e6b7c29ffe51357c937c60238566f38ffa9.
+Pushed to master (10c07911428563236b5248cbef4948baac610a42).
