@@ -1,15 +1,22 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mfcj470dw: init at 3.0.0-1
-Date: Sat, 24 Oct 2015 20:23:46 +0000
-Message-ID: <10564.merged.1445718226@nixpkgs.nixlore.dev>
-In-Reply-To: <10564@nixpkgs.nixlore.dev>
-References: <10564@nixpkgs.nixlore.dev>
+Subject: unzip: appears broken on unstable
+Date: Sat, 24 Oct 2015 21:33:49 +0000
+Message-ID: <10585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10564
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10585
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55d80762125dd6922157ea166de9ed0a55ccb96f.
+```
+$ unzip almir-0.1.8.zip                                                                                                                                                                                                                                     
+bash: /run/current-system/sw/bin/unzip: cannot execute binary file: Exec format error  
+
+$ nixos-version                                                                                                                                                                                                                                             
+16.03pre70725.763ad33 (Emu)
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10585
