@@ -1,22 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: unzip: appears broken on unstable
-Date: Sat, 24 Oct 2015 21:33:49 +0000
-Message-ID: <10585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Added NL tax application for individuals and entrepreneurs
+Date: Sat, 24 Oct 2015 21:49:26 +0000
+Message-ID: <10583.merged.1445723366@nixpkgs.nixlore.dev>
+In-Reply-To: <10583@nixpkgs.nixlore.dev>
+References: <10583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10585
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10583
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ unzip almir-0.1.8.zip                                                                                                                                                                                                                                     
-bash: /run/current-system/sw/bin/unzip: cannot execute binary file: Exec format error  
-
-$ nixos-version                                                                                                                                                                                                                                             
-16.03pre70725.763ad33 (Emu)
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/10585
+Merged into master as bf1d8f0b7508b740e7c1a60e1df13158f2f3918b.
