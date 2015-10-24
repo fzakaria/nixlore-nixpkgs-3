@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-packages statsmodels: init at 0.6.1
-Date: Fri, 23 Oct 2015 14:25:34 +0000
-Message-ID: <8637.c150589249@nixpkgs.nixlore.dev>
-In-Reply-To: <8637@nixpkgs.nixlore.dev>
-References: <8637@nixpkgs.nixlore.dev>
+Subject: Re: xfce4-power-man crash on resume from suspend
+Date: Sat, 24 Oct 2015 19:05:36 +0000
+Message-ID: <8595.c150841579@nixpkgs.nixlore.dev>
+In-Reply-To: <8595@nixpkgs.nixlore.dev>
+References: <8595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8637#issuecomment-150589249
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8595#issuecomment-150841579
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar I just had a look at it again, and with the updates of numpy and such even more tests are failing. Because this version is already quite old and there haven't been any releases since then I suggest disabling the tests for now as I've done and just merging it.
+This is fixed after updating to 16.03pre70421.e57024f (Emu).
