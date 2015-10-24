@@ -1,15 +1,22 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "TTimTT" <TTimTT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dell XPS 13 9333 touchpad doesn't work on kernel 3.18
-Date: Fri, 23 Oct 2015 18:10:50 +0000
-Message-ID: <9133.c150651419@nixpkgs.nixlore.dev>
-In-Reply-To: <9133@nixpkgs.nixlore.dev>
-References: <9133@nixpkgs.nixlore.dev>
+Subject: Re: NixOS UEFI installation instructions incomplete
+Date: Sat, 24 Oct 2015 17:50:09 +0000
+Message-ID: <9096.c150837057@nixpkgs.nixlore.dev>
+In-Reply-To: <9096@nixpkgs.nixlore.dev>
+References: <9096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9133#issuecomment-150651419
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9096#issuecomment-150837057
+X-GitHub-Login: TTimTT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On NixOS live CD 15.09, touchpad doesn't work on Eurocom P7. However the touchpad is detected according to `xinput --list`. It shows `SynPS/2 Synaptics Touchpad`. A normal mouse connected via USB works though. The left and right buttons work, but you can't move the mouse.
+ I have been hanging around in irc but didn't found any help though,
+
+I realised that there is a boot.loader.grub.efiSupport option existing, Although when calling nixos-install, grub_legay is used and not grub_efi.
+
+This can be force by overriding pkgs: grub = grub_efi.
+Though it seems dirty.
+
+Is it a new feature? I have spent few days now on booting NixOs with grub efi in an easy way without any success and was wondering if there was any "in progress" documentation?
