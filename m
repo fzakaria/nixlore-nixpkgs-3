@@ -1,36 +1,36 @@
 From: "leenaars" <michiel.ml@nlnet.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Dutch tax office software for entrepreneurs version 2013
-Date: Sat, 24 Oct 2015 20:13:44 +0000
-Message-ID: <10583.patch.84ed3efc2fbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Dutch tax office (Belastingdienst) software for entrepreneurs version 2014
+Date: Sat, 24 Oct 2015 20:13:45 +0000
+Message-ID: <10583.patch.753f61f846fe@nixpkgs.nixlore.dev>
 In-Reply-To: <10583@nixpkgs.nixlore.dev>
 References: <10583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10583/commits/84ed3efc2fbbc465c3c68f58ca5db7b4cbe14287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10583/commits/753f61f846fe93563fd36c10f2e14f7b56b98054
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../taxes/aangifte-2013-wa/default.nix        | 41 +++++++++++++++++++
+ .../taxes/aangifte-2014-wa/default.nix        | 41 +++++++++++++++++++
  1 file changed, 41 insertions(+)
- create mode 100644 pkgs/applications/taxes/aangifte-2013-wa/default.nix
+ create mode 100644 pkgs/applications/taxes/aangifte-2014-wa/default.nix
 
-diff --git a/pkgs/applications/taxes/aangifte-2013-wa/default.nix b/pkgs/applications/taxes/aangifte-2013-wa/default.nix
+diff --git a/pkgs/applications/taxes/aangifte-2014-wa/default.nix b/pkgs/applications/taxes/aangifte-2014-wa/default.nix
 new file mode 100644
-index 000000000000..5ee0edb4b5e5
+index 000000000000..78bb8214257f
 --- /dev/null
-+++ b/pkgs/applications/taxes/aangifte-2013-wa/default.nix
++++ b/pkgs/applications/taxes/aangifte-2014-wa/default.nix
 @@ -0,0 +1,41 @@
 +{ stdenv, fetchurl, makeWrapper, xdg_utils, libX11, libXext, libSM }:
 +
 +stdenv.mkDerivation {
-+  name = "aangifte2013-wa";
++  name = "aangifte2014-wa";
 +
 +  src = fetchurl {
-+    url = http://download.belastingdienst.nl/belastingdienst/apps/linux/wa2013_linux.tar.gz;
-+    sha256 = "1bx6qnxikzpzrn8r66qxcind3k9yznwgp05dm549ph0w4rjbhgc9";
++    url = http://download.belastingdienst.nl/belastingdienst/apps/linux/wa2014_linux.tar.gz;
++    sha256 = "0ckwk190vyvwgv8kq0xxsxvm1kniv3iip4l5aycjx1wcyic2289x";
 +  };
 +
 +  dontStrip = true;
@@ -52,13 +52,13 @@ index 000000000000..5ee0edb4b5e5
 +    ''
 +      mkdir -p $out
 +      cp -prvd * $out/
-+      wrapProgram $out/bin/wa2013ux --prefix PATH : ${xdg_utils}/bin \
++      wrapProgram $out/bin/wa2014ux --prefix PATH : ${xdg_utils}/bin \
 +                                    --prefix LD_PRELOAD : $(cat $NIX_CC/nix-support/orig-cc)/lib/libgcc_s.so.1
 +    '';
 +
 +  meta = {
-+    description = "Elektronische aangifte WA 2013 (Dutch Tax Return Program)";
-+    url = http://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/programmas_en_formulieren/aangifteprogramma_2013_linux;
++    description = "Elektronische aangifte WA 2014 (Dutch Tax Return Program)";
++    url = http://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/programmas_en_formulieren/aangifteprogramma_2014_linux;
 +    license = stdenv.lib.licenses.unfree;
 +    platforms = stdenv.lib.platforms.linux;
 +    hydraPlatforms = [];
