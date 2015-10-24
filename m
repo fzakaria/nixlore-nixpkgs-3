@@ -1,35 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cc-wrapper: buggy cflags and ldflags
-Date: Sat, 24 Oct 2015 14:03:58 +0000
-Message-ID: <10574@nixpkgs.nixlore.dev>
+Subject: add libreoffice dictionaries to hunspell
+Date: Sat, 24 Oct 2015 15:36:38 +0000
+Message-ID: <10575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10574
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10575
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a fallout from gcc -> cc rename &ndash;  we do
+LibreOffice has many dictionaries. These are hunspell dictionaries. By packaging these as hunspell dictionaries, firefox and thunderbird would also benefit. Only a few languages are currenlty packaged.
 
-``` bash
-echo "$ccLDFlags" > $out/nix-support/cc-ldflags
-echo "$ccCFlags" > $out/nix-support/cc-cflags
-```
+git tree of the dictionaries;
+http://cgit.freedesktop.org/libreoffice/dictionaries/tree/
 
-but then we
+link to packaged dictionaries sources:
+http://download.documentfoundation.org/libreoffice/src/5.0.2/libreoffice-dictionaries-5.0.2.2.tar.xz
 
-``` bash
-if [ -e @out@/nix-support/gcc-cflags ]; then
-    export NIX_CFLAGS_COMPILE="$(cat @out@/nix-support/cc-cflags) $NIX_CFLAGS_COMPILE"
-fi
-
-if [ -e @out@/nix-support/gcc-ldflags ]; then
-    export NIX_LDFLAGS+=" $(cat @out@/nix-support/cc-ldflags)"
-fi
-```
-
-This affects all active branches, including 15.09. I'm not sure yet about the implications of this bug, and it might be small ATM, as in default setting I only see `-L${gcc}/lib` in cc-ldflags and cc-clfags is empty. (My context is bad linking of libstdc++ after splitting gcc.)
+The files are packaged like this:
+libreoffice-5.0.2.2/dictionaries/nl_NL/
+libreoffice-5.0.2.2/dictionaries/nl_NL/hyph_nl_NL.dic
+libreoffice-5.0.2.2/dictionaries/nl_NL/OpenTaal.png
+libreoffice-5.0.2.2/dictionaries/nl_NL/nl_NL.dic
+libreoffice-5.0.2.2/dictionaries/nl_NL/META-INF/
+libreoffice-5.0.2.2/dictionaries/nl_NL/META-INF/manifest.xml
+libreoffice-5.0.2.2/dictionaries/nl_NL/description.xml
+libreoffice-5.0.2.2/dictionaries/nl_NL/README_NL.txt
+libreoffice-5.0.2.2/dictionaries/nl_NL/license_en_EN.txt
+libreoffice-5.0.2.2/dictionaries/nl_NL/nl_NL.aff
+libreoffice-5.0.2.2/dictionaries/nl_NL/dictionaries.xcu
+libreoffice-5.0.2.2/dictionaries/nl_NL/desc_nl_NL.txt
+libreoffice-5.0.2.2/dictionaries/nl_NL/licentie_nl_NL.txt
+libreoffice-5.0.2.2/dictionaries/nl_NL/desc_en_US.txt
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/10574
+GitHub: https://github.com/NixOS/nixpkgs/issues/10575
