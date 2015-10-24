@@ -1,31 +1,32 @@
 From: "wedens" <wedens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adobe flash player installer resource missing
-Date: Sat, 24 Oct 2015 09:24:49 +0000
-Message-ID: <10571.c150778928@nixpkgs.nixlore.dev>
-In-Reply-To: <10571@nixpkgs.nixlore.dev>
-References: <10571@nixpkgs.nixlore.dev>
+Subject: missing zsh completions
+Date: Sat, 24 Oct 2015 09:30:30 +0000
+Message-ID: <10572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10571#issuecomment-150778928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10572
 X-GitHub-Login: wedens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-workaround:
+Some derivations install completions for zsh to `${out}/share/zsh/site-functions/` but there is no common place where they're linked (like default `/usr/local/share/zsh/site-functions` or `/usr/share/zsh/site-functions`).
+As workaround I've added:
 
 ``` nix
-  nixpkgs.config = {
-    allowUnfree = true;
-    firefox.enableAdobeFlash = true;
-    packageOverrides = pkgs: rec {
-       flashplayer = pkgs.stdenv.lib.overrideDerivation pkgs.flashplayer (oldAttrs: {
-        name = "flashplayer-11.2.202.535";
-        src = pkgs.fetchurl {
-          url = "http://fpdownload.adobe.com/get/flashplayer/pdc/11.2.202.535/install_flash_player_11_linux.x86_64.tar.gz";
-          sha256 = "13fy842plbnv4w081sbhga0jrpbwz8yydg49c2v96l2marmzw9zp";
-        };
-      });
-    };
-  };
+    zsh.interactiveShellInit = ''
+      fpath=(
+       ${pkgs.systemd}/share/zsh/site-functions/
+       ${pkgs.mpv}/share/zsh/site-functions/
+       ${pkgs.pulseaudioLight}/share/zsh/site-functions/
+       $fpath
+      )
+    '';
 ```
+
+Another problem is: there is no completion for `man` command.
+
+`nixos-version: 15.09.615.af3774a (Dingo)`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10572
