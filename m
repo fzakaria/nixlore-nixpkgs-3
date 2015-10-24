@@ -1,23 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sbcl and mkcl fixes
-Date: Sat, 24 Oct 2015 11:19:43 +0000
-Message-ID: <10414.c150785395@nixpkgs.nixlore.dev>
-In-Reply-To: <10414@nixpkgs.nixlore.dev>
-References: <10414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] network-manager 1.0.2 -> 1.0.6
+Date: Sat, 24 Oct 2015 13:48:37 +0000
+Message-ID: <10116.merged.1445694517@nixpkgs.nixlore.dev>
+In-Reply-To: <10116@nixpkgs.nixlore.dev>
+References: <10116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10414#issuecomment-150785395
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10116
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The travis log ends with:
-
-```
-The log length has exceeded the limit of 4 Megabytes (this usually means that test suite is raising the same exception over and over).
-
-The build has been terminated.
-```
-
-But it just looks like the output is quite verbose, so maybe it's fine.
+Merged into master as d85ae6138eb3d246cbf82702c7cfaf7857d45835.
