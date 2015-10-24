@@ -1,38 +1,17 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "simonvandel" <simonvandel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: add libreoffice dictionaries to hunspell
-Date: Sat, 24 Oct 2015 15:36:38 +0000
-Message-ID: <10575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tvheadend: 4.0.6 -> 4.0.7
+Date: Sat, 24 Oct 2015 15:52:52 +0000
+Message-ID: <10576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10575
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10576
+X-GitHub-Login: simonvandel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LibreOffice has many dictionaries. These are hunspell dictionaries. By packaging these as hunspell dictionaries, firefox and thunderbird would also benefit. Only a few languages are currenlty packaged.
-
-git tree of the dictionaries;
-http://cgit.freedesktop.org/libreoffice/dictionaries/tree/
-
-link to packaged dictionaries sources:
-http://download.documentfoundation.org/libreoffice/src/5.0.2/libreoffice-dictionaries-5.0.2.2.tar.xz
-
-The files are packaged like this:
-libreoffice-5.0.2.2/dictionaries/nl_NL/
-libreoffice-5.0.2.2/dictionaries/nl_NL/hyph_nl_NL.dic
-libreoffice-5.0.2.2/dictionaries/nl_NL/OpenTaal.png
-libreoffice-5.0.2.2/dictionaries/nl_NL/nl_NL.dic
-libreoffice-5.0.2.2/dictionaries/nl_NL/META-INF/
-libreoffice-5.0.2.2/dictionaries/nl_NL/META-INF/manifest.xml
-libreoffice-5.0.2.2/dictionaries/nl_NL/description.xml
-libreoffice-5.0.2.2/dictionaries/nl_NL/README_NL.txt
-libreoffice-5.0.2.2/dictionaries/nl_NL/license_en_EN.txt
-libreoffice-5.0.2.2/dictionaries/nl_NL/nl_NL.aff
-libreoffice-5.0.2.2/dictionaries/nl_NL/dictionaries.xcu
-libreoffice-5.0.2.2/dictionaries/nl_NL/desc_nl_NL.txt
-libreoffice-5.0.2.2/dictionaries/nl_NL/licentie_nl_NL.txt
-libreoffice-5.0.2.2/dictionaries/nl_NL/desc_en_US.txt
+Also patches a file that would cause a runtime error otherwise
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/10575
+GitHub: https://github.com/NixOS/nixpkgs/pull/10576
+base-commit: f93b52b8ae9af54489c7ccc1b0d6ae274740bedf
