@@ -1,36 +1,41 @@
-From: "Asko Soukka" <asko.soukka@iki.fi>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darwin: graphviz: remove -lstdc++ on darwin
-Date: Sat, 24 Oct 2015 00:49:29 +0000
-Message-ID: <10568.patch.d8cb19b22e8e@nixpkgs.nixlore.dev>
-In-Reply-To: <10568@nixpkgs.nixlore.dev>
-References: <10568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darwin: argh: disable tests on darwin
+Date: Sat, 24 Oct 2015 01:06:06 +0000
+Message-ID: <10569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10568/commits/d8cb19b22e8ead867f968c87aed561181b2caa00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10569
 X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/graphviz/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+The test error looked like:
+```
+test/test_interaction.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+argh/interaction.py:72: in confirm
+    choice = safe_input(prompt)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-diff --git a/pkgs/tools/graphics/graphviz/default.nix b/pkgs/tools/graphics/graphviz/default.nix
-index fbf1c114d0a6..f9fbf1f88ea7 100644
---- a/pkgs/tools/graphics/graphviz/default.nix
-+++ b/pkgs/tools/graphics/graphviz/default.nix
-@@ -38,6 +38,13 @@ stdenv.mkDerivation rec {
-     ]
-     ++ stdenv.lib.optional (xorg == null) "--without-x";
- 
-+  prePatch = stdenv.lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace cmd/dot/Makefile.in --replace "-lstdc++" ""
-+    substituteInPlace cmd/edgepaint/Makefile.in --replace "-lstdc++" ""
-+    substituteInPlace cmd/mingle/Makefile.in --replace "-lstdc++" ""
-+    substituteInPlace plugin/gdiplus/Makefile.in --replace "-lstdc++" ""
-+  '';
-+
-   preBuild = ''
-     sed -e 's@am__append_5 *=.*@am_append_5 =@' -i lib/gvc/Makefile
-   '';
+prompt = '\u043f\u0440\u0438\u0432\u0435\u0442? (y/n)'
+
+    def safe_input(prompt):
+        """
+        Prompts user for input. Correctly handles prompt message encoding.
+        """
+
+        if sys.version_info < (3,0):
+            if isinstance(prompt, compat.text_type):
+                # Python 2.x: unicode →  bytes
+                encoding = locale.getpreferredencoding() or 'utf-8'
+>               prompt = prompt.encode(encoding)
+E               UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-5: ordinal not i
+n range(128)
+
+argh/io.py:41: UnicodeEncodeError
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10569
+base-commit: 4f07c88d467216d9692fefc951deb5cd3c4cc722
