@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add saws python package
-Date: Fri, 23 Oct 2015 13:54:09 +0000
-Message-ID: <10007.c150579205@nixpkgs.nixlore.dev>
-In-Reply-To: <10007@nixpkgs.nixlore.dev>
-References: <10007@nixpkgs.nixlore.dev>
+Subject: Re: buildEnv (breaking texlive): allow very big lists to be passed
+Date: Sat, 24 Oct 2015 08:17:56 +0000
+Message-ID: <9757.c150774991@nixpkgs.nixlore.dev>
+In-Reply-To: <9757@nixpkgs.nixlore.dev>
+References: <9757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10007#issuecomment-150579205
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9757#issuecomment-150774991
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah we need to move `pkgs/tools/admin/awscli/default.nix:` into `pkgs/top-level/python-packages.nix`
+@vcunat Now that #10506 is pushed into `staging` it would be nice to push the patch above -- would you?
