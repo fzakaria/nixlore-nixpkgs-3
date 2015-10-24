@@ -1,18 +1,15 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "simonvandel" <simonvandel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KDE Menu Favourites - Entries not updated when there's an updated to the programs
-Date: Sat, 24 Oct 2015 17:27:32 +0000
-Message-ID: <10579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] elementary-icon-theme: init at 3.2.2
+Date: Sat, 24 Oct 2015 18:01:01 +0000
+Message-ID: <10580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10579
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10580
+X-GitHub-Login: simonvandel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A really annoying thing about Nixos is that in KDE you have a favourites menu where you can put the  favourite appications in so you can access the quickly.
-
-However on upgrades, they all break. They are still there but not working anymore. So everytime I need to delete them again and readd them.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/10579
+GitHub: https://github.com/NixOS/nixpkgs/pull/10580
+base-commit: 5c34563cda4fbb8b61464f89a4e8b96c7203bfd6
