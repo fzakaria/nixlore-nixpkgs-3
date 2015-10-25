@@ -1,21 +1,60 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python: h5py update and new package pkgconfig
-Date: Sun, 25 Oct 2015 12:27:38 +0000
-Message-ID: <10601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python pkgconfig: init at 1.1.0
+Date: Sun, 25 Oct 2015 12:27:39 +0000
+Message-ID: <10601.patch.b42223f4dc9f@nixpkgs.nixlore.dev>
+In-Reply-To: <10601@nixpkgs.nixlore.dev>
+References: <10601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10601/commits/b42223f4dc9f53ab842db13ceecf5eed5bec5109
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since I think 2.4 h5py introduced a new way to configure mpi. Therefore,
-the BuildFlags are removed.
-
-I built h5py and h5py-mpi packages successfully. Not sure though whether
-the mpi version does actually work correctly since I don't use it.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/10601
-base-commit: 354ae976b6f0ca06861953540454f3c84cdcf412
+ pkgs/top-level/python-packages.nix | 31 ++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 54ac6f06a85c..fbd6477eb545 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10784,6 +10784,37 @@ let
+     };
+   };
+ 
++  pkgconfig = buildPythonPackage rec {
++    name = "pkgconfig-${version}";
++    version = "1.1.0";
++
++    # pypy: SyntaxError: __future__ statements must appear at beginning of file
++    disabled = isPyPy;
++
++    src = pkgs.fetchurl {
++      url = "https://pypi.python.org/packages/source/p/pkgconfig/${name}.tar.gz";
++      sha256 = "709daaf077aa2b33bedac12706373412c3683576a43013bbaa529fc2769d80df";
++    };
++
++    buildInputs = with self; [ nose ];
++
++    propagatedBuildInputs = with self; [pkgs.pkgconfig];
++
++    meta = {
++      description = "Interface Python with pkg-config";
++      homepage = http://github.com/matze/pkgconfig;
++      license = licenses.mit;
++    };
++
++    # nosetests needs to be run explicitly.
++    # Note that the distributed archive does not actually contain any tests.
++    # https://github.com/matze/pkgconfig/issues/9
++    checkPhase = ''
++      nosetests
++    '';
++
++  };
++
+   plumbum = buildPythonPackage rec {
+     name = "plumbum-1.5.0";
+ 
