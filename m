@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mucaho" <mucaho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install unstable 16.03pre69762 fails
-Date: Sun, 25 Oct 2015 21:53:17 +0000
-Message-ID: <10230.c150977534@nixpkgs.nixlore.dev>
-In-Reply-To: <10230@nixpkgs.nixlore.dev>
-References: <10230@nixpkgs.nixlore.dev>
+Subject: Re: Steam Aberoth libGL problem
+Date: Sun, 25 Oct 2015 22:58:07 +0000
+Message-ID: <10526.c150984868@nixpkgs.nixlore.dev>
+In-Reply-To: <10526@nixpkgs.nixlore.dev>
+References: <10526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10230#issuecomment-150977534
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10526#issuecomment-150984868
+X-GitHub-Login: mucaho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can run /nix/store/xag5ayq906w9zhlxs8wayv4kvpiyqphq-bash-4.3-p42/bin/bash without problems so the rights are fine.  DerivationGoal::runChild method has 378 lines so it is not clear what should I be focusing on.
+I don't believe this is stupid issue, I had the same one, but figured it out eventually (had I just searched for recent steam issues in this repository, I would have found the solution faster).
+
+Could this be documented somewhere or an error message thrown if you are on 64 bit PC trying to install steam without `hardware.opengl.driSupport32Bit = true` set?
