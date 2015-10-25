@@ -1,41 +1,15 @@
-From: "devhell" <^@regexmail.net>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libstrophe: 0.8.7 -> 0.8.8
-Date: Sun, 25 Oct 2015 17:02:19 +0000
-Message-ID: <10608.patch.ffb565c5c013@nixpkgs.nixlore.dev>
-In-Reply-To: <10608@nixpkgs.nixlore.dev>
-References: <10608@nixpkgs.nixlore.dev>
+Subject: Re: Default kernel hard-locks on unstable
+Date: Sun, 25 Oct 2015 17:10:56 +0000
+Message-ID: <10607.c150945884@nixpkgs.nixlore.dev>
+In-Reply-To: <10607@nixpkgs.nixlore.dev>
+References: <10607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10608/commits/ffb565c5c0139a919d909ee0e7bb2aa3c96bf2c9
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10607#issuecomment-150945884
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the Changelog:
-  - XML namespace support
-  - XEP-0114 support
----
- pkgs/development/libraries/libstrophe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libstrophe/default.nix b/pkgs/development/libraries/libstrophe/default.nix
-index b47578318990..b5eb2ae7dd7e 100644
---- a/pkgs/development/libraries/libstrophe/default.nix
-+++ b/pkgs/development/libraries/libstrophe/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "libstrophe-${version}";
--  version = "0.8.7";
-+  version = "0.8.8";
- 
-   src = fetchFromGitHub {
-     owner = "strophe";
-     repo = "libstrophe";
-     rev = version;
--    sha256 = "1iic8xbcxh21dzns8m9kkz0cj5f3ppn414gnhyh4y2wcjsz6hp8l";
-+    sha256 = "1xzyqqf99r0jfd0g3v0zwc68sac6y25v1d4m365zpc14l02midis";
-   };
- 
-   buildInputs = [ automake autoconf openssl expat libtool pkgconfig check ];
+Was that all with 4.1.10 then? There's 4.1.11 on kernel.org (for a few days already).
