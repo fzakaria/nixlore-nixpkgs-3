@@ -1,15 +1,26 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unzip: appears broken on unstable
-Date: Sun, 25 Oct 2015 07:16:33 +0000
-Message-ID: <10585.closed.1445757393@nixpkgs.nixlore.dev>
-In-Reply-To: <10585@nixpkgs.nixlore.dev>
-References: <10585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darwin: cryptography: add needed inputs and fix darwin builtools check
+Date: Sun, 25 Oct 2015 07:32:37 +0000
+Message-ID: <10594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10585
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10594
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This may not pass on 10.11 without updating impure deps for frameworks.
+
+@pikajude I had to add the following impure-desp to make this build for pythonPackages.cryptography pass on 10.11 (otherwise it failed during tests):
+
+```
+    "/usr/lib/libOpenScriptingUtil.dylib"
+    "/usr/lib/libenergytrace.dylib"
+```
+
+Not sure, into which framework those belong to.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10594
+base-commit: 84903a4846a6bac7ae1264d105bcd1658b24b148
