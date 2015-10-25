@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Default kernel hard-locks on unstable
-Date: Sun, 25 Oct 2015 17:10:56 +0000
-Message-ID: <10607.c150945884@nixpkgs.nixlore.dev>
-In-Reply-To: <10607@nixpkgs.nixlore.dev>
-References: <10607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Bump Google Drive client and deps in go-packages.nix
+Date: Sun, 25 Oct 2015 17:20:01 +0000
+Message-ID: <10602.merged.1445793601@nixpkgs.nixlore.dev>
+In-Reply-To: <10602@nixpkgs.nixlore.dev>
+References: <10602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10607#issuecomment-150945884
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10602
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was that all with 4.1.10 then? There's 4.1.11 on kernel.org (for a few days already).
+Merged into master as b531022cfa017c743930e6b514f8ffa3e38379e5.
