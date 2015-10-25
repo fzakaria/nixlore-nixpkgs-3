@@ -1,15 +1,15 @@
-From: "blueberry" <blueberry@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ati-drivers - nix store collision /lib/xorg/modules/extensions/libglx.so
-Date: Sat, 24 Oct 2015 18:14:56 +0000
-Message-ID: <9993.c150838911@nixpkgs.nixlore.dev>
-In-Reply-To: <9993@nixpkgs.nixlore.dev>
-References: <9993@nixpkgs.nixlore.dev>
+Subject: Re: Python 3.4 is broken in Darwin Pure-Stdenv
+Date: Sun, 25 Oct 2015 16:43:57 +0000
+Message-ID: <9952.c150940676@nixpkgs.nixlore.dev>
+In-Reply-To: <9952@nixpkgs.nixlore.dev>
+References: <9952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9993#issuecomment-150838911
-X-GitHub-Login: blueberry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9952#issuecomment-150940676
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much. That is clarifies much. I'll report what happens on my machine for future reference.
+I think, both Python 3.4 and 3.5 work on darwin (pure) stdenv.
