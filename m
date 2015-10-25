@@ -1,133 +1,72 @@
-From: "Chris Double" <chris.double@double.co.nz>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update freenet to build 1470.
-Date: Sun, 25 Oct 2015 05:48:18 +0000
-Message-ID: <10593.patch.2756b088d8a4@nixpkgs.nixlore.dev>
-In-Reply-To: <10593@nixpkgs.nixlore.dev>
-References: <10593@nixpkgs.nixlore.dev>
+Subject: Re: unzip: appears broken on unstable
+Date: Sun, 25 Oct 2015 07:11:26 +0000
+Message-ID: <10585.c150898128@nixpkgs.nixlore.dev>
+In-Reply-To: <10585@nixpkgs.nixlore.dev>
+References: <10585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10593/commits/2756b088d8a499151a533c0a5fef05a60e6687f7
-X-GitHub-Login: doublec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10585#issuecomment-150898128
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This stores freenet data files in ~/.local/share/freenet by default,
-or $XDG_DATA_HOME/freenet if set.
----
- .../networking/p2p/freenet/default.nix        | 45 ++++++++++++-------
- .../networking/p2p/freenet/freenetWrapper     | 16 +++++++
- 2 files changed, 44 insertions(+), 17 deletions(-)
- create mode 100755 pkgs/applications/networking/p2p/freenet/freenetWrapper
+It's indeed `x86_64-linux`, but on VirtualBox if that might matter.
+Different hash is returned:
+```
+$ nix-hash /nix/store/n1wvncb0g4054fb3sxd3bnaamxjhblym-unzip-6.0
+4454510f77eb15eae19ecec690056267
+```
+On another machine I do get the hash you shown.
 
-diff --git a/pkgs/applications/networking/p2p/freenet/default.nix b/pkgs/applications/networking/p2p/freenet/default.nix
-index 4e7057116773..80f8eb840f13 100644
---- a/pkgs/applications/networking/p2p/freenet/default.nix
-+++ b/pkgs/applications/networking/p2p/freenet/default.nix
-@@ -1,56 +1,67 @@
--{ stdenv, fetchurl, ant, jdk }:
-+{ stdenv, fetchurl, fetchgit, ant, jdk, makeWrapper }:
- 
- let
--  # The .gitmodules in freenet-official-20130413-eccc9b3198
--  # points to freenet-contrib-staging-ce3b7d5
-   freenet_ext = fetchurl {
-     url = https://downloads.freenetproject.org/latest/freenet-ext.jar;
--    sha1 = "507ab3f6ee91f47c187149136fb6d6e98f9a8c7f";
-+    sha256 = "17ypljdvazgx2z6hhswny1lxfrknysz3x6igx8vl3xgdpvbb7wij";
-   };
- 
-   bcprov = fetchurl {
--    url = http://www.bouncycastle.org/download/bcprov-jdk15on-148.jar;
--    sha256 = "12129q8rmqwlvj6z4j0gc3w0hq5ccrkf2gdlsggp3iws7cp7wjw0";
-+    url = https://downloads.freenetproject.org/latest/bcprov-jdk15on-152.jar;
-+    sha256 = "0wqpdcvcfh939fk8yr033ijzr1vjbp6ydlnv5ly8jiykwj0x3i0d";
-   };
-+  seednodes = fetchurl {
-+    url = https://downloads.freenetproject.org/alpha/opennet/seednodes.fref;
-+    sha256 = "109zn9w8axdkjwhkkcm2s8dvib0mq0n8imjgs3r8hvi128cjsmg9";
-+  };
-+  version = "build01470";
- in
- stdenv.mkDerivation {
--  name = "freenet-20130413-eccc9b3198";
-+  name = "freenet-${version}";
-+
- 
--  src = fetchurl {
--    url = https://github.com/freenet/fred-official/tarball/eccc9b3198;
--    name = "freenet-official-eccc9b3198.tar.gz";
--    sha256 = "0x0s8gmb95770l7968r99sq0588vf0n1687ivc2hixar19cw620y";
-+  src = fetchgit {
-+    url = https://github.com/freenet/fred;
-+    rev = "refs/tags/${version}";
-+    sha256 = "1b6e6fec2b9a729d4a25605fa142df9ea42e59b379ff665f580e32c6178c9746";
-   };
- 
-   patchPhase = ''
-     cp ${freenet_ext} lib/freenet/freenet-ext.jar
--    cp ${bcprov} lib/bcprov.jar
-+    cp ${bcprov} lib/bcprov-jdk15on-152.jar
- 
-     sed '/antcall.*-ext/d' -i build.xml
-+    sed 's/@unknown@/${version}/g' -i build-clean.xml
-   '';
- 
--  buildInputs = [ ant jdk ];
-+  buildInputs = [ ant jdk makeWrapper ];
- 
-   buildPhase = "ant package-only";
- 
-+  freenetWrapper = ./freenetWrapper;
-+
-   installPhase = ''
-     mkdir -p $out/share/freenet $out/bin
--    cp lib/bcprov.jar $out/share/freenet
-+    cp lib/bcprov-jdk15on-152.jar $out/share/freenet
-     cp lib/freenet/freenet-ext.jar $out/share/freenet
-     cp dist/freenet.jar $out/share/freenet
- 
--    cat <<EOF > $out/bin/freenet
-+    cat <<EOF > $out/bin/freenet.wrapped
-     #!${stdenv.shell}
--    ${jdk.jre}/bin/java -cp $out/share/freenet/bcprov.jar:$out/share/freenet/freenet-ext.jar:$out/share/freenet/freenet.jar \\
-+    ${jdk.jre}/bin/java -cp $out/share/freenet/bcprov-jdk15on-152.jar:$out/share/freenet/freenet-ext.jar:$out/share/freenet/freenet.jar \\
-       -Xmx1024M freenet.node.NodeStarter
-     EOF
--    chmod +x $out/bin/freenet
-+    chmod +x $out/bin/freenet.wrapped
-+    makeWrapper $freenetWrapper $out/bin/freenet \
-+      --set FREENET_ROOT "$out" \
-+      --set FREENET_SEEDNODES "${seednodes}"
-   '';
- 
-   meta = {
-     description = "Decentralised and censorship-resistant network";
-     homepage = https://freenetproject.org/;
-     license = stdenv.lib.licenses.gpl2Plus;
-+    maintainers = [ stdenv.lib.maintainers.doublec ];
-     platforms = with stdenv.lib.platforms; linux;
-   };
- }
-diff --git a/pkgs/applications/networking/p2p/freenet/freenetWrapper b/pkgs/applications/networking/p2p/freenet/freenetWrapper
-new file mode 100755
-index 000000000000..c1667f158b97
---- /dev/null
-+++ b/pkgs/applications/networking/p2p/freenet/freenetWrapper
-@@ -0,0 +1,16 @@
-+#! /usr/bin/env bash
-+
-+export FREENET_HOME="$HOME/.local/share/freenet"
-+if [ -n "$XDG_DATA_HOME" ]
-+  then export FREENET_HOME="$XDG_DATA_HOME/freenet"
-+fi
-+
-+if [ ! -d $FREENET_HOME ]; then
-+  mkdir -p $FREENET_HOME
-+fi
-+
-+cp -u $FREENET_SEEDNODES $FREENET_HOME/seednodes.fref
-+chmod u+rw $FREENET_HOME/seednodes.fref
-+
-+cd $FREENET_HOME
-+exec $FREENET_ROOT/bin/freenet.wrapped "$@"
+I ran `nix-build  '<nixpkgs>' -A pkgs.unzip --check` hoping it would `fix` the build if mine is indeed broken. The tail of the log is given below. The hash is still the same as before though.
+```
+make[1]: Leaving directory '/tmp/nix-build-unzip-6.0.drv-0/unzip60'
+installing
+install flags: install SHELL=/nix/store/xag5ayq906w9zhlxs8wayv4kvpiyqphq-bash-4.3-p42/bin/bash   prefix=$(out)
+mkdir -p /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/bin
+cp unzip funzip unzipsfx /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/bin
+cp unix/zipgrep /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/bin
+rm -f /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/bin/zipinfo
+ln /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/bin/unzip /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/bin/zipinfo
+mkdir -p /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/man/man1
+cp man/funzip.1 /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/man/man1/funzip.1
+cp man/unzip.1 /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/man/man1/unzip.1
+cp man/unzipsfx.1 /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/man/man1/unzipsfx.1
+cp man/zipgrep.1 /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/man/man1/zipgrep.1
+cp man/zipinfo.1 /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/man/man1/zipinfo.1
+chmod 755 /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/bin/funzip /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/bin/unzip /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/bin/unzipsfx /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/bin/zipgrep /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/bin/zipinfo
+chmod 644 /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/man/man1/funzip.1 /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/man/man1/unzip.1 /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/man/man1/unzipsfx.1 /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/man/man1/zipgrep.1 /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/man/man1/zipinfo.1
+post-installation fixup
+moving /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/man to /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/share/man
+patching ELF executables and libraries in /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0
+/nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/bin/zipgrep
+not an ELF executable
+/nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/bin/zipinfo
+/nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/bin/unzip
+/nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/bin/unzipsfx
+/nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/bin/funzip
+gzipping man pages in /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0
+stripping (with flags -S) in /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/bin
+strip:/nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/bin/zipgrep: File format not recognized
+patching script interpreter paths in /nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0
+/nix/store/0gz3sjwll5fa27cj11pa3r2p70330x5p-unzip-6.0/bin/zipgrep: interpreter directive changed from "/bin/sh" to "/nix/store/xag5ayq906w9zhlxs8wayv4kvpiyqphq-bash-4.3-p42/bin/sh  "
+warning: rewriting hashes in ‘/nix/store/n1wvncb0g4054fb3sxd3bnaamxjhblym-unzip-6.0’; cross fingers
+/nix/store/n1wvncb0g4054fb3sxd3bnaamxjhblym-unzip-6.0
+```
+Edit:
+
+also,
+```
+nix-store --verify-path /nix/store/n1wvncb0g4054fb3sxd3bnaamxjhblym-unzip-6.0
+path ‘/nix/store/n1wvncb0g4054fb3sxd3bnaamxjhblym-unzip-6.0’ was modified! expected hash ‘4a3284cbe2a6e26cfde9da57f65bb2e1666d40860b239b0365a57d6a90e170f2’, got ‘cfb677a156eb3d709382cbbaa4738c47d91ed119728d99f43c8b4c7ed5b995c8’
+```
+Edit 2:
+
+ahh,, --repair did the trick:
+```
+nix-build '<nixpkgs>' -A pkgs.unzip --check --repair
+nix-hash /nix/store/n1wvncb0g4054fb3sxd3bnaamxjhblym-unzip-6.0
+ab481347dd53e6edc13f795cb987ac87
+```
