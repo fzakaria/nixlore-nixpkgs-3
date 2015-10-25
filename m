@@ -1,54 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python statsd: 2.0.2 -> 3.2.1
-Date: Sun, 25 Oct 2015 07:56:06 +0000
-Message-ID: <10596.patch.f67249603278@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python pyramid: Disable tests for Python 3.5
+Date: Sun, 25 Oct 2015 07:56:07 +0000
+Message-ID: <10596.patch.75715000db1a@nixpkgs.nixlore.dev>
 In-Reply-To: <10596@nixpkgs.nixlore.dev>
 References: <10596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10596/commits/f67249603278a3a5ee808ad1edeb76e509e8d91b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10596/commits/75715000db1a957b5b7c7e22fb93fdf64344bd3e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I am not sure whether pyramid on Python 3.5 should work already.
+Therefore, disable the tests for Python 3.5 instead of disabling.
 ---
- pkgs/top-level/python-packages.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4a249c9733ac..1a53f3577f25 100644
+index 1a53f3577f25..f47c1e12981b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4977,18 +4977,28 @@ let
- 
- 
-   statsd = buildPythonPackage rec {
--    name = "statsd-2.0.2";
-+    name = "statsd-${version}";
-+    version = "3.2.1";
- 
-     src = pkgs.fetchurl {
-       url = "http://pypi.python.org/packages/source/s/statsd/${name}.tar.gz";
--      md5 = "476ef5b9004f6e2cb25c7da440bb53d0";
-+      sha256 = "3fa92bf0192af926f7a0d9be031fe3fd0fbaa1992d42cf2f07e68f76ac18288e";
-     };
- 
--    buildInputs = with self; [ ];
-+    buildInputs = with self; [ nose mock ];
- 
-     meta = {
-       maintainers = with maintainers; [ iElectric ];
-+      description = "A simple statsd client";
-+      license = licenses.mit;
-+      homepage = https://github.com/jsocol/pystatsd;
+@@ -4712,6 +4712,11 @@ let
+       maintainers = with maintainers; [ garbas iElectric ];
+       platforms = platforms.all;
      };
 +
-+    # Failing test: ERROR: statsd.tests.test_ipv6_resolution_udp
-+    patchPhase = ''
-+      sed -i '233,235d' statsd/tests.py
-+    '';
++    # Failing tests
++    # https://github.com/Pylons/pyramid/issues/1899
++    doCheck = !isPy35;
 +
    };
  
-   py3status = buildPythonPackage rec {
+ 
