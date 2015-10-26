@@ -1,17 +1,18 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "annejan" <annejan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python: can not use imperatively installed packages as libraries
-Date: Mon, 26 Oct 2015 15:28:39 +0000
-Message-ID: <10597.c151174774@nixpkgs.nixlore.dev>
-In-Reply-To: <10597@nixpkgs.nixlore.dev>
-References: <10597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] QtPass 1.0.1 to 1.0.3
+Date: Mon, 26 Oct 2015 15:56:41 +0000
+Message-ID: <10626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10597#issuecomment-151174774
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10626
+X-GitHub-Login: annejan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general (as said before) I'm against this.
+Please double check the hash . .
+I'm guessing the sha256 wasn't correct for 1.0.1 or I'm doing something wrong here myself . .
 
-But I do understand there is a need/expectation it works this way, so I'll think about it. The main problem is there is just one $PYTHONPATH so setting it for a profile might lead to weird side-effects.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10626
+base-commit: dc71104e3aeaf90b714807c16548dbda555a2395
