@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "voidref" <voidref@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Default kernel hard-locks on unstable
-Date: Mon, 26 Oct 2015 00:48:54 +0000
-Message-ID: <10607.c150994319@nixpkgs.nixlore.dev>
-In-Reply-To: <10607@nixpkgs.nixlore.dev>
-References: <10607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] transcrypt: init at 0.9.7
+Date: Mon, 26 Oct 2015 01:20:42 +0000
+Message-ID: <10614.c150997893@nixpkgs.nixlore.dev>
+In-Reply-To: <10614@nixpkgs.nixlore.dev>
+References: <10614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10607#issuecomment-150994319
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10614#issuecomment-150997893
+X-GitHub-Login: voidref
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, all the lockups have been with kernel 4.1.10.
++1
