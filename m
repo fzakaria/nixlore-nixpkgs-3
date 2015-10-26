@@ -1,54 +1,45 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] ocaml-ocp-indent: 1.4.2b -> 1.5.2
-Date: Mon, 26 Oct 2015 18:15:38 +0000
-Message-ID: <10629.patch.92e2e18fbb33@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] ocaml-cmdliner: 0.9.7 -> 0.9.8
+Date: Mon, 26 Oct 2015 18:15:39 +0000
+Message-ID: <10629.patch.0da6fb5fa5a1@nixpkgs.nixlore.dev>
 In-Reply-To: <10629@nixpkgs.nixlore.dev>
 References: <10629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/92e2e18fbb3348f52c7ecb27b221142d3b088671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/0da6fb5fa5a1cc8181996fbfa447c0754b8b9fca
 X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/tools/ocaml/ocp-indent/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/development/ocaml-modules/cmdliner/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/ocp-indent/default.nix b/pkgs/development/tools/ocaml/ocp-indent/default.nix
-index 9ad2976adbfc..224ce57808f9 100644
---- a/pkgs/development/tools/ocaml/ocp-indent/default.nix
-+++ b/pkgs/development/tools/ocaml/ocp-indent/default.nix
-@@ -1,23 +1,25 @@
--{ stdenv, fetchurl, ocaml, findlib, ocpBuild, opam, cmdliner }:
-+{ stdenv, fetchzip, ocaml, findlib, ocpBuild, opam, cmdliner }:
+diff --git a/pkgs/development/ocaml-modules/cmdliner/default.nix b/pkgs/development/ocaml-modules/cmdliner/default.nix
+index e90e7c4571c7..ba955061740a 100644
+--- a/pkgs/development/ocaml-modules/cmdliner/default.nix
++++ b/pkgs/development/ocaml-modules/cmdliner/default.nix
+@@ -2,11 +2,11 @@
  
- let inherit (stdenv.lib) getVersion versionAtLeast; in
+ let
+   pname = "cmdliner";
+-  version = "0.9.7";
++  version = "0.9.8";
+   ocaml_version = (builtins.parseDrvName ocaml.name).version;
+ in
  
- assert versionAtLeast (getVersion ocaml) "3.12.1";
--assert versionAtLeast (getVersion ocpBuild) "1.99.3-beta";
-+assert versionAtLeast (getVersion ocpBuild) "1.99.6-beta";
+-assert stdenv.lib.versionAtLeast ocaml_version "4.00";
++assert stdenv.lib.versionAtLeast ocaml_version "3.12";
  
  stdenv.mkDerivation {
  
--  name = "ocp-indent-1.4.2b";
-+  name = "ocp-indent-1.5.2";
+@@ -14,7 +14,7 @@ stdenv.mkDerivation {
  
--  src = fetchurl {
--    url = "https://github.com/OCamlPro/ocp-indent/archive/1.4.2b.tar.gz";
--    sha256 = "1p0n2zcl5kf543x2xlqrz1aa51f0dqal8l392sa41j6wx82j0gpb";
-+  src = fetchzip {
-+    url = "https://github.com/OCamlPro/ocp-indent/archive/1.5.2.tar.gz";
-+    sha256 = "0ynv2yhm7akpvqp72pdabhddwr352s1k85q8m1khsvspgg1mkiqz";
+   src = fetchurl {
+     url = "http://erratique.ch/software/${pname}/releases/${pname}-${version}.tbz";
+-    sha256 = "0ymzy1l6z85b6779lfxk179igfpf7rgfik70kr3c7lxmzwy8j6cw";
++    sha256 = "0hdxlkgiwjml9dpaa80282a8350if7mc1m6yz2mrd7gci3fszykx";
    };
  
-   buildInputs = [ ocaml findlib ocpBuild opam cmdliner ];
- 
-   createFindlibDestdir = true;
- 
-+  preConfigure = "patchShebangs ./install.sh";
-+
-   postInstall = ''
-     mv $out/lib/{ocp-indent,ocaml/${getVersion ocaml}/site-lib/}
-   '';
+   unpackCmd = "tar xjf $src";
