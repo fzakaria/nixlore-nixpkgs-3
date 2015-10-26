@@ -1,38 +1,32 @@
-From: "Pascal Wittmann" <mail@pascal-wittmann.de>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] perl-Test-Pod: 1.48 -> 1.51
-Date: Mon, 26 Oct 2015 18:15:25 +0000
-Message-ID: <10629.patch.af75246b21f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] syslinux: Strip static libraries
+Date: Mon, 26 Oct 2015 18:15:26 +0000
+Message-ID: <10629.patch.013cf1b4f26b@nixpkgs.nixlore.dev>
 In-Reply-To: <10629@nixpkgs.nixlore.dev>
 References: <10629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/af75246b21f36bb1be9154696b81cdc971310f0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/013cf1b4f26b0a0fb6191cd562e5c5424af5610d
 X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This prevents a retained dependency on gcc.
 ---
- pkgs/top-level/perl-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/syslinux/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 0886fc4a5ba9..c38652235542 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -10996,11 +10996,11 @@ let self = _self // overrides; _self = with self; {
-     propagatedBuildInputs = [ PerlCritic ];
-   };
+diff --git a/pkgs/os-specific/linux/syslinux/default.nix b/pkgs/os-specific/linux/syslinux/default.nix
+index 3c01516b0815..150b2b447298 100644
+--- a/pkgs/os-specific/linux/syslinux/default.nix
++++ b/pkgs/os-specific/linux/syslinux/default.nix
+@@ -21,6 +21,8 @@ stdenv.mkDerivation rec {
+     substituteInPlace gpxe/src/Makefile --replace /usr/bin/perl $(type -P perl)
+   '';
  
--  TestPod = buildPerlPackage {
--    name = "Test-Pod-1.48";
-+  TestPod = buildPerlPackage rec {
-+    name = "Test-Pod-1.51";
-     src = fetchurl {
--      url = mirror://cpan/authors/id/D/DW/DWHEELER/Test-Pod-1.48.tar.gz;
--      sha256 = "1hmwwhabyng4jrnll926b4ab73r40w3pfchlrvs0yx6kh6kwwy14";
-+      url = "mirror://cpan/authors/id/E/ET/ETHER/${name}.tar.gz";
-+      sha256 = "1yvy5mc4j3s2h4aizryvark2nm58g2c6zhw9mlx9wmsavz7d78f1";
-     };
-     meta = {
-       homepage = http://search.cpan.org/dist/Test-Pod/;
++  stripDebugList = "bin sbin share/syslinux/com32";
++
+   makeFlags = [
+     "BINDIR=$(out)/bin"
+     "SBINDIR=$(out)/sbin"
