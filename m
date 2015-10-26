@@ -1,39 +1,35 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] steam-fonts: use for chrootenv
-Date: Mon, 26 Oct 2015 18:16:06 +0000
-Message-ID: <10629.patch.18ddcd284739@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] pythonPackages.buttersink 0.6.6 -> 0.6.7
+Date: Mon, 26 Oct 2015 18:16:07 +0000
+Message-ID: <10629.patch.2252268ee946@nixpkgs.nixlore.dev>
 In-Reply-To: <10629@nixpkgs.nixlore.dev>
 References: <10629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/18ddcd28473953bfe4f416f5c0882f2040280fb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/2252268ee946edf87aace55e3a7ce8091a622288
 X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/steam/chrootenv.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
-index 5cc050f9401e..6028883c3633 100644
---- a/pkgs/games/steam/chrootenv.nix
-+++ b/pkgs/games/steam/chrootenv.nix
-@@ -8,6 +8,7 @@ buildFHSUserEnv {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 293a655eb9af..d7bedaec8d45 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1080,10 +1080,10 @@ let
+   };
  
-   targetPkgs = pkgs: with pkgs; [
-       steamPackages.steam
-+      steamPackages.steam-fonts
-       # Errors in output without those
-       pciutils
-       python2
-@@ -16,8 +17,6 @@ buildFHSUserEnv {
-       which
-       # Needed by gdialog, including in the steam-runtime
-       perl
--      # Problems with text visibility in some games
--      corefonts
-     ]
-     ++ lib.optional withJava   jdk
-     ++ lib.optional withPrimus primus
+   buttersink = buildPythonPackage rec {
+-    name = "buttersink-0.6.6";
++    name = "buttersink-0.6.7";
+ 
+     src = pkgs.fetchurl {
+-      sha256 = "1vi0pz8r3d17bsn5g7clkyph7sc0rjzbzqk6rwglaxcah7sfj2mj";
++      sha256 = "1azd0g0p9qk9wp344jmvqp4wk5f3wpsz3lb750xvnmd7qzf6v377";
+       url = "https://pypi.python.org/packages/source/b/buttersink/${name}.tar.gz";
+     };
+ 
