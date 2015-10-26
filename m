@@ -1,12 +1,12 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python ipykernel: 4.0.3 -> 4.1.1
-Date: Mon, 26 Oct 2015 15:11:34 +0000
-Message-ID: <10625.patch.9db2927f31aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python jupyter_client: 4.0.0 -> 4.1.1
+Date: Mon, 26 Oct 2015 15:11:35 +0000
+Message-ID: <10625.patch.e5e3d6bb15b7@nixpkgs.nixlore.dev>
 In-Reply-To: <10625@nixpkgs.nixlore.dev>
 References: <10625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10625/commits/9db2927f31aa6ffd18612f00ce498a2d95c436dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10625/commits/e5e3d6bb15b7f3cd9579dc56e42d6de30bcdb553
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index de4da60515e4..6dd9884f03ac 100644
+index 6dd9884f03ac..a39bf58e0e53 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7480,12 +7480,12 @@ let
+@@ -7789,12 +7789,12 @@ let
    };
  
-   ipykernel = buildPythonPackage rec {
--    version = "4.0.3";
+   jupyter_client = buildPythonPackage rec {
+-    version = "4.0.0";
 +    version = "4.1.1";
-     name = "ipykernel-${version}";
+     name = "jupyter_client-${version}";
  
      src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/i/ipykernel/${name}.tar.gz";
--      sha256 = "a4d7d2d35a0af432c8391872cb4dae727d77031212f32ca858b5c84cd0ea821f";
-+      sha256 = "d8c5555386d0f18f1336dea9800f9f0fe96dcecc9757c0f980e11fdfadb661ff";
+       url = "https://pypi.python.org/packages/source/j/jupyter_client/${name}.tar.gz";
+-      sha256 = "a39a4181ea2021daf6e821acae836999ef6e0fefe603813a7a7d4658d2ffa2ac";
++      sha256 = "ff1ef5c6c3031a62db46ec6329867b4cb1595e6102a7819b3b5252b0c524bdb8";
      };
  
-     buildInputs = with self; [] ++ optionals isPy27 [mock];
+     propagatedBuildInputs = with self; [traitlets jupyter_core pyzmq] ++ optional isPyPy py;
