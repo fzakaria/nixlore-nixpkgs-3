@@ -1,38 +1,36 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] android-udev-rules: 20150821 -> 20150920
-Date: Mon, 26 Oct 2015 18:16:26 +0000
-Message-ID: <10629.patch.a0343c371173@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] uwsgi: 2.0.11.1 -> 2.0.11.2
+Date: Mon, 26 Oct 2015 18:16:27 +0000
+Message-ID: <10629.patch.8dec927f460d@nixpkgs.nixlore.dev>
 In-Reply-To: <10629@nixpkgs.nixlore.dev>
 References: <10629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/a0343c3711733a16c79e645db2f1f14c955e98ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/8dec927f460dcae34c0f2d9f83283b1abc042581
 X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/android-udev-rules/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/uwsgi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/android-udev-rules/default.nix b/pkgs/os-specific/linux/android-udev-rules/default.nix
-index 3f763e917e34..137a362bcd8c 100644
---- a/pkgs/os-specific/linux/android-udev-rules/default.nix
-+++ b/pkgs/os-specific/linux/android-udev-rules/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchgit }:
+diff --git a/pkgs/servers/uwsgi/default.nix b/pkgs/servers/uwsgi/default.nix
+index e7e7502665fb..89260109e269 100644
+--- a/pkgs/servers/uwsgi/default.nix
++++ b/pkgs/servers/uwsgi/default.nix
+@@ -24,11 +24,11 @@ in
+ assert builtins.filter (x: lib.all (y: y.name != x) available) plugins == [];
  
- stdenv.mkDerivation {
--  name = "android-udev-rules-20150821";
-+  name = "android-udev-rules-20150920";
+ stdenv.mkDerivation rec {
+-  name = "uwsgi-2.0.11.1";
++  name = "uwsgi-2.0.11.2";
  
-   src = fetchgit {
-     url = "https://github.com/M0Rf30/android-udev-rules";
--    rev = "07ccded2a89c2bb6da984e596c015c5e9546e497";
--    sha256 = "953fc10bd0de46afef999dc1c1b20801b3d6e289af48d18fa96b1cac3ac54518";
-+    rev = "d2e89a3f6deb096071b15e18b9e3608a02d62437";
-+    sha256 = "bdc553a1eb4efc4e85866f61f50f2c2f7b8d09d2eb5122afad7c9b38e0fdc4fb";
+   src = fetchurl {
+     url = "http://projects.unbit.it/downloads/${name}.tar.gz";
+-    sha256 = "11v2j9n204hlvi1p1wp4r3nn22fqyd1qlbqcfqddi77sih9x79vm";
++    sha256 = "0p482j4yi48bmpgx1qpdfk86hjn4dswb137jbmigdlrd9l5rp20b";
    };
  
-   installPhase = ''
+   nativeBuildInputs = [ python3 pkgconfig ];
