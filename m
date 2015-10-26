@@ -1,15 +1,19 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "nullie" <nullie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin: R: add needed inputs and flags
-Date: Mon, 26 Oct 2015 13:16:34 +0000
-Message-ID: <10623.c151130051@nixpkgs.nixlore.dev>
-In-Reply-To: <10623@nixpkgs.nixlore.dev>
-References: <10623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vlc: live555 library for streaming
+Date: Mon, 26 Oct 2015 13:43:19 +0000
+Message-ID: <10624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10623#issuecomment-151130051
-X-GitHub-Login: datakurre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10624
+X-GitHub-Login: nullie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti Thanks for comments. Might take some time for me to get time to check if tzdate is required for chroot-build on Linux.
+I've tested this on my system.
+
+I've added live555 library to make vlc support rtsp streams.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10624
+base-commit: 43147bedaba012a970dfcd22948b99d1d833ecfa
