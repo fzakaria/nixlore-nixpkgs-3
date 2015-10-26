@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python packages updates
-Date: Mon, 26 Oct 2015 14:59:14 +0000
-Message-ID: <10296.merged.1445871554@nixpkgs.nixlore.dev>
-In-Reply-To: <10296@nixpkgs.nixlore.dev>
-References: <10296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 7.4.2 -> 8.0.5
+Date: Mon, 26 Oct 2015 16:03:39 +0000
+Message-ID: <10535.c151187042@nixpkgs.nixlore.dev>
+In-Reply-To: <10535@nixpkgs.nixlore.dev>
+References: <10535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10535#issuecomment-151187042
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1703d4dc5da22f6fbb483977b71a273b93c54004.
+@offlinehacker @fmap @cstrahan @abbradar @teh anyone of you using gitlab 7.4.x and would like to try out these migrations?
