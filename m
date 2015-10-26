@@ -1,31 +1,36 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Utku Demir" <utdemir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] ocp-index: requires OCaml >= 4
-Date: Mon, 26 Oct 2015 18:15:40 +0000
-Message-ID: <10629.patch.37d731790b07@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] jenkins: 1.631 -> 1.633
+Date: Mon, 26 Oct 2015 18:15:41 +0000
+Message-ID: <10629.patch.57ad847982e3@nixpkgs.nixlore.dev>
 In-Reply-To: <10629@nixpkgs.nixlore.dev>
 References: <10629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/37d731790b071403502e5eb636d4cfe7ba967c90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/57ad847982e37dfffd59c27290dbd8794175c8d5
 X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/ocp-index/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/ocp-index/default.nix b/pkgs/development/tools/ocaml/ocp-index/default.nix
-index c901d676b90e..76be5f8bd47d 100644
---- a/pkgs/development/tools/ocaml/ocp-index/default.nix
-+++ b/pkgs/development/tools/ocaml/ocp-index/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+index ee18d297d430..c68874cf2313 100644
+--- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
++++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+@@ -2,11 +2,11 @@
  
- let inherit (stdenv.lib) getVersion versionAtLeast optional; in
+ stdenv.mkDerivation rec {
+   name = "jenkins-${version}";
+-  version = "1.631";
++  version = "1.633";
  
--assert versionAtLeast (getVersion ocaml) "3.12.1";
-+assert versionAtLeast (getVersion ocaml) "4";
- assert versionAtLeast (getVersion ocpBuild) "1.99.6-beta";
- assert versionAtLeast (getVersion ocpIndent) "1.4.2";
- 
+   src = fetchurl {
+     url = "http://mirrors.jenkins-ci.org/war/${version}/jenkins.war";
+-    sha256 = "0bfh5gv3yk9awkzf660jxf9vzzdcr6qa9hl0hkivaj4gmp5f9sp8";
++    sha256 = "1s5jihq9shscsdazb1c393qab0djms4by5zn3ciylcgvif431n8m";
+   };
+   meta = with stdenv.lib; {
+     description = "An extendable open source continuous integration server";
