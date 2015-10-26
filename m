@@ -1,36 +1,42 @@
-From: "Utku Demir" <utdemir@gmail.com>
+From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] jenkins: 1.631 -> 1.633
-Date: Mon, 26 Oct 2015 18:15:41 +0000
-Message-ID: <10629.patch.57ad847982e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] neovim: 2015-10-08 -> 2015-10-12
+Date: Mon, 26 Oct 2015 18:15:42 +0000
+Message-ID: <10629.patch.d5a364cf8fee@nixpkgs.nixlore.dev>
 In-Reply-To: <10629@nixpkgs.nixlore.dev>
 References: <10629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/57ad847982e37dfffd59c27290dbd8794175c8d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/d5a364cf8feeab84e4de106950f0820f8c084d68
 X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/neovim/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-index ee18d297d430..c68874cf2313 100644
---- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
-+++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+index f9f1921a176c..be0a00482f3d 100644
+--- a/pkgs/applications/editors/neovim/default.nix
++++ b/pkgs/applications/editors/neovim/default.nix
+@@ -14,7 +14,7 @@ with stdenv.lib;
  
- stdenv.mkDerivation rec {
-   name = "jenkins-${version}";
--  version = "1.631";
-+  version = "1.633";
+ let
  
-   src = fetchurl {
-     url = "http://mirrors.jenkins-ci.org/war/${version}/jenkins.war";
--    sha256 = "0bfh5gv3yk9awkzf660jxf9vzzdcr6qa9hl0hkivaj4gmp5f9sp8";
-+    sha256 = "1s5jihq9shscsdazb1c393qab0djms4by5zn3ciylcgvif431n8m";
-   };
-   meta = with stdenv.lib; {
-     description = "An extendable open source continuous integration server";
+-  version = "2015-10-08";
++  version = "2015-10-12";
+ 
+   # Note: this is NOT the libvterm already in nixpkgs, but some NIH silliness:
+   neovimLibvterm = let version = "2015-02-23"; in stdenv.mkDerivation {
+@@ -58,8 +58,8 @@ let
+     name = "neovim-${version}";
+ 
+     src = fetchFromGitHub {
+-      sha256 = "1kx4jsajl09klg0h0gzsv7mjz2kr09q4glznxwf8f5cncahgldfc";
+-      rev = "57d3a2a52fea57874d08472d0f8ee8f1bcee87c1";
++      sha256 = "1rlybdldz708pz7k0qs2rpm0cjk8ywwyj5s38hyq4mzsswqszdsc";
++      rev = "a3f048ee06dea15490d7b874d295c3fc850cdc51";
+       repo = "neovim";
+       owner = "neovim";
+     };
