@@ -1,31 +1,45 @@
 From: "Arseniy Seroka" <ars.seroka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] djmount: init at 0.71
-Date: Mon, 26 Oct 2015 18:15:35 +0000
-Message-ID: <10629.patch.e2a58a6a03ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] djmount: add missing file
+Date: Mon, 26 Oct 2015 18:15:36 +0000
+Message-ID: <10629.patch.91202fd475d7@nixpkgs.nixlore.dev>
 In-Reply-To: <10629@nixpkgs.nixlore.dev>
 References: <10629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/e2a58a6a03ace0c8c8d8b2bb9652c9e226d77b15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/91202fd475d78472342b0cdda4a2f9b856202ebd
 X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/filesystems/djmount/default.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+ create mode 100644 pkgs/tools/filesystems/djmount/default.nix
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6564a15cad2f..037030f97947 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -602,6 +602,8 @@ let
- 
-   bonnie = callPackage ../tools/filesystems/bonnie { };
- 
-+  djmount = callPackage ../tools/filesystems/djmount { };
+diff --git a/pkgs/tools/filesystems/djmount/default.nix b/pkgs/tools/filesystems/djmount/default.nix
+new file mode 100644
+index 000000000000..7010a60bcbc0
+--- /dev/null
++++ b/pkgs/tools/filesystems/djmount/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, fetchurl, pkgconfig, fuse }:
 +
-   grc = callPackage ../tools/misc/grc { };
- 
-   lastpass-cli = callPackage ../tools/security/lastpass-cli { };
++stdenv.mkDerivation rec {
++  name = "djmount-${version}";
++  version = "0.71";
++  src = fetchurl {
++    url = "mirror://sourceforge/djmount/${version}/${name}.tar.gz";
++    sha256 = "0kqf0cy3h4cfiy5a2sigmisx0lvvsi1n0fbyb9ll5gacmy1b8nxa";
++  };
++
++  buildInputs = [ pkgconfig fuse];
++
++  meta = {
++    homepage = http://djmount.sourceforge.net/;
++    description = "UPnP AV client, mounts as a Linux filesystem the media content of compatible UPnP AV devices";
++    platforms = stdenv.lib.platforms.linux;
++    maintainers = [ stdenv.lib.maintainers.jagajaga ];
++    license = stdenv.lib.licenses.gpl2;
++  };
++}
