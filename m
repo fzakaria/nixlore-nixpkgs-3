@@ -1,15 +1,15 @@
-From: "adnelson" <adnelson@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin: gfortran: add needed inputs, patches, flags and other fixes
-Date: Mon, 26 Oct 2015 19:43:25 +0000
-Message-ID: <10532.c151261868@nixpkgs.nixlore.dev>
-In-Reply-To: <10532@nixpkgs.nixlore.dev>
-References: <10532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-iscsi: save the staticly linked binary in its own output for use in the initrd
+Date: Mon, 26 Oct 2015 21:57:29 +0000
+Message-ID: <10503.merged.1445896649@nixpkgs.nixlore.dev>
+In-Reply-To: <10503@nixpkgs.nixlore.dev>
+References: <10503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10532#issuecomment-151261868
-X-GitHub-Login: adnelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10503
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, this works for me... LGTM if anyone was wondering.
+Merged into master as 12277d2a38705f5eade2783c1d0bee4724dd6757.
