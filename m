@@ -1,42 +1,36 @@
 From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] neovim: 2015-10-08 -> 2015-10-12
-Date: Mon, 26 Oct 2015 18:15:42 +0000
-Message-ID: <10629.patch.d5a364cf8fee@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] libtermkey: 0.17 -> 0.18
+Date: Mon, 26 Oct 2015 18:15:43 +0000
+Message-ID: <10629.patch.bb15c81597ef@nixpkgs.nixlore.dev>
 In-Reply-To: <10629@nixpkgs.nixlore.dev>
 References: <10629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/d5a364cf8feeab84e4de106950f0820f8c084d68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/bb15c81597efceb615a276a97a678406dd36b8a8
 X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/neovim/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libtermkey/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
-index f9f1921a176c..be0a00482f3d 100644
---- a/pkgs/applications/editors/neovim/default.nix
-+++ b/pkgs/applications/editors/neovim/default.nix
-@@ -14,7 +14,7 @@ with stdenv.lib;
+diff --git a/pkgs/development/libraries/libtermkey/default.nix b/pkgs/development/libraries/libtermkey/default.nix
+index c59542fdfed4..bbc7c9a6094a 100644
+--- a/pkgs/development/libraries/libtermkey/default.nix
++++ b/pkgs/development/libraries/libtermkey/default.nix
+@@ -3,11 +3,11 @@
+ stdenv.mkDerivation rec {
+   name = "libtermkey-${version}";
  
- let
+-  version = "0.17";
++  version = "0.18";
  
--  version = "2015-10-08";
-+  version = "2015-10-12";
+   src = fetchzip {
+     url = "http://www.leonerd.org.uk/code/libtermkey/libtermkey-${version}.tar.gz";
+-    sha256 = "085mdshgqsn76gfnnzfns7awv6lals9mgv5a6bybd9f9aj7lvrm5";
++    sha256 = "0a0ih1a114phzmyq6jzgbp03x97463fwvrp1cgnl26awqw3f8sbf";
+   };
  
-   # Note: this is NOT the libvterm already in nixpkgs, but some NIH silliness:
-   neovimLibvterm = let version = "2015-02-23"; in stdenv.mkDerivation {
-@@ -58,8 +58,8 @@ let
-     name = "neovim-${version}";
- 
-     src = fetchFromGitHub {
--      sha256 = "1kx4jsajl09klg0h0gzsv7mjz2kr09q4glznxwf8f5cncahgldfc";
--      rev = "57d3a2a52fea57874d08472d0f8ee8f1bcee87c1";
-+      sha256 = "1rlybdldz708pz7k0qs2rpm0cjk8ywwyj5s38hyq4mzsswqszdsc";
-+      rev = "a3f048ee06dea15490d7b874d295c3fc850cdc51";
-       repo = "neovim";
-       owner = "neovim";
-     };
+   makeFlags = [ "PREFIX=$(out)" ]
