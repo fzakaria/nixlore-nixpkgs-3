@@ -1,49 +1,33 @@
-From: "Andraz Brodnik" <brodul@brodul.org>
+From: "Florian Paul Schmidt" <mista.tapas@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] scrolls: 2014-03-08 -> 2015-10-13
-Date: Mon, 26 Oct 2015 18:15:29 +0000
-Message-ID: <10629.patch.a6011bb606bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] ardour: fix the git revision and hash to _really_ pull the latest 4.2 version
+Date: Mon, 26 Oct 2015 18:15:30 +0000
+Message-ID: <10629.patch.8b847ce3d6d6@nixpkgs.nixlore.dev>
 In-Reply-To: <10629@nixpkgs.nixlore.dev>
 References: <10629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/a6011bb606bc6e285f1dbe742e6de1887984d7e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/8b847ce3d6d6dcb3ea3b8772fd2be21b1394ecdd
 X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/scrolls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/ardour/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/scrolls/default.nix b/pkgs/games/scrolls/default.nix
-index 0f252a5043ff..5fa7410ef938 100644
---- a/pkgs/games/scrolls/default.nix
-+++ b/pkgs/games/scrolls/default.nix
-@@ -2,7 +2,7 @@
- , mesa_glu, libX11, libXext, libXcursor, libpulseaudio
- }:
- stdenv.mkDerivation {
--  name = "scrolls-2014-03-08";
-+  name = "scrolls-2015-10-13";
- 
-   meta = {
-     description = "A strategy collectible card game";
-@@ -16,7 +16,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "http://download.scrolls.com/client/linux.tar.gz";
--    sha256 = "164d13ce5b81b215a58bae5a0d024b4cf6e32c986ca57a2c9d4e80326edb5004";
-+    sha256 = "ead1fd14988aa07041fedfa7f845c756cd5077a5a402d85bfb749cb669ececec";
+diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
+index e47dbfb856bf..56ba68df70b4 100644
+--- a/pkgs/applications/audio/ardour/default.nix
++++ b/pkgs/applications/audio/ardour/default.nix
+@@ -25,8 +25,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "Ardour";
+     repo = "ardour";
+-    rev = "fe672c827cb2c08c94b1fa7e527d884c522a1af7";
+-    sha256 = "12yfy9l5mnl96ix4s2qicp3m2zscli1a4bd50nk9v035pgf77s3f";
++    rev = "05e3a00b7e3a52a838bc5ec9ee7b3b9e6a271feb";
++    sha256 = "1j8zw0bvh16qwyy8qrqynpak9nghl9j3qhjjcdl7wh9raafjqc00";
    };
  
-   libPath = stdenv.lib.makeLibraryPath [
-@@ -39,7 +39,7 @@ stdenv.mkDerivation {
-       --set-rpath "$libPath" "$out/opt/Scrolls/Scrolls"
- 
-     mkdir "$out/bin"
--    ln -s "$out/opt/Scrolls/Scrolls" "$out/bin/Scrolls" 
-+    ln -s "$out/opt/Scrolls/Scrolls" "$out/bin/Scrolls"
-   '';
- 
- }
+   buildInputs =
