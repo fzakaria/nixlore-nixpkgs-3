@@ -1,33 +1,44 @@
-From: "Florian Paul Schmidt" <mista.tapas@gmx.net>
+From: "Arseniy Seroka" <ars.seroka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] ardour: fix the git revision and hash to _really_ pull the latest 4.2 version
-Date: Mon, 26 Oct 2015 18:15:30 +0000
-Message-ID: <10629.patch.8b847ce3d6d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] yandex-disk: update 0.1.5.905 -> 0.1.5.940
+Date: Mon, 26 Oct 2015 18:15:31 +0000
+Message-ID: <10629.patch.88cba6d8b576@nixpkgs.nixlore.dev>
 In-Reply-To: <10629@nixpkgs.nixlore.dev>
 References: <10629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/8b847ce3d6d6dcb3ea3b8772fd2be21b1394ecdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/88cba6d8b576495143ea3d1293a65d10a97bddf5
 X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/ardour/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/filesystems/yandex-disk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
-index e47dbfb856bf..56ba68df70b4 100644
---- a/pkgs/applications/audio/ardour/default.nix
-+++ b/pkgs/applications/audio/ardour/default.nix
-@@ -25,8 +25,8 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "Ardour";
-     repo = "ardour";
--    rev = "fe672c827cb2c08c94b1fa7e527d884c522a1af7";
--    sha256 = "12yfy9l5mnl96ix4s2qicp3m2zscli1a4bd50nk9v035pgf77s3f";
-+    rev = "05e3a00b7e3a52a838bc5ec9ee7b3b9e6a271feb";
-+    sha256 = "1j8zw0bvh16qwyy8qrqynpak9nghl9j3qhjjcdl7wh9raafjqc00";
-   };
+diff --git a/pkgs/tools/filesystems/yandex-disk/default.nix b/pkgs/tools/filesystems/yandex-disk/default.nix
+index 97d70d1a45b9..42308947c07b 100644
+--- a/pkgs/tools/filesystems/yandex-disk/default.nix
++++ b/pkgs/tools/filesystems/yandex-disk/default.nix
+@@ -6,18 +6,18 @@ let
+   p = if stdenv.is64bit then {
+       arch = "x86_64";
+       gcclib = "${stdenv.cc.cc}/lib64";
+-      sha256 = "08mmjz061b0hrqp8zg31w089n5bk3sq4r3w84zr33d8pnvkgq2wk";
++      sha256 = "1dr976z0zgg5jk477hrnfmpcx4llh5xi1493k0pkp28m6ypbxy2q";
+     }
+     else {
+       arch = "i386";
+       gcclib = "${stdenv.cc.cc}/lib";
+-      sha256 = "1zb6cnldd43nr4k2qg9hnrkgj0iik2gpxqrjypbhwv75hnvjma93";
++      sha256 = "01v0caf194y6yb0zc0d3ywx3y0rwb7sxkav4ickd4l968jpi8p91";
+     };
+ in 
+ stdenv.mkDerivation rec {
  
-   buildInputs =
+   name = "yandex-disk-${version}";
+-  version = "0.1.5.905";
++  version = "0.1.5.940";
+ 
+   src = fetchurl {
+     url = "http://repo.yandex.ru/yandex-disk/rpm/stable/${p.arch}/${name}-1.fedora.${p.arch}.rpm";
