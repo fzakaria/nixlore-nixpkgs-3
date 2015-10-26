@@ -1,50 +1,90 @@
-From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] eid-mw 4.1.6 -> 4.1.7
-Date: Mon, 26 Oct 2015 18:16:09 +0000
-Message-ID: <10629.patch.5d5a03f190aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] emacs-markdown-mode: add version 2.0-82-gfe30ef7
+Date: Mon, 26 Oct 2015 18:16:10 +0000
+Message-ID: <10629.patch.7fb7fafe0ff4@nixpkgs.nixlore.dev>
 In-Reply-To: <10629@nixpkgs.nixlore.dev>
 References: <10629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/5d5a03f190aae60b739561f8571b95165f27ce4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/7fb7fafe0ff47e1edc225fe2001327c1f70f9481
 X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/eid-mw/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../emacs-modes/markdown-mode/default.nix     | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  7 +++--
+ 2 files changed, 32 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/applications/editors/emacs-modes/markdown-mode/default.nix
 
-diff --git a/pkgs/tools/security/eid-mw/default.nix b/pkgs/tools/security/eid-mw/default.nix
-index fbb8f0321ef9..cdafb560565a 100644
---- a/pkgs/tools/security/eid-mw/default.nix
-+++ b/pkgs/tools/security/eid-mw/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchFromGitHub, autoreconfHook, gtk2, nssTools, pcsclite
- , pkgconfig }:
+diff --git a/pkgs/applications/editors/emacs-modes/markdown-mode/default.nix b/pkgs/applications/editors/emacs-modes/markdown-mode/default.nix
+new file mode 100644
+index 000000000000..032a2417c208
+--- /dev/null
++++ b/pkgs/applications/editors/emacs-modes/markdown-mode/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchFromGitHub, emacs }:
++
++let
++  version = "2.0-82-gfe30ef7";
++in
++stdenv.mkDerivation {
++  name = "markdown-mode-${version}";
++
++  src = fetchFromGitHub {
++    owner  = "defunkt";
++    repo   = "markdown-mode";
++    rev    = "v${version}";
++    sha256 = "14a6r05j0g2ppq2q4kd14qyxwr6yv5jwndavbwzkmp6qhmm9k8nz";
++  };
++
++  buildInputs = [ emacs ];
++
++  buildPhase = ''
++    emacs -L . --batch -f batch-byte-compile *.el
++  '';
++
++  installPhase = ''
++    install -d $out/share/emacs/site-lisp
++    install *.el *.elc $out/share/emacs/site-lisp
++  '';
++
++  meta.license = stdenv.lib.license.gpl3Plus;
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 361061ba0a0c..befdae14113f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10453,7 +10453,7 @@ let
+   coreclr = callPackage ../development/compilers/coreclr { };
  
--let version = "4.1.6"; in
-+let version = "4.1.7"; in
- stdenv.mkDerivation {
-   name = "eid-mw-${version}";
+   corefonts = callPackage ../data/fonts/corefonts { };
+-  
++
+   culmus = callPackage ../data/fonts/culmus { };
  
-   src = fetchFromGitHub {
--    sha256 = "006s7093wqmk36mrlakjv89bqddyh599rvmgv0zgsp15vf9160zi";
-+    sha256 = "1m44s8mzz8gg97xdmbng40279hc4i7q7i7yd45hbagacny0wxi1k";
-     rev = "v${version}";
-     repo = "eid-mw";
-     owner = "Fedict";
-@@ -29,10 +29,11 @@ stdenv.mkDerivation {
-       --replace "modutil" "${nssTools}/bin/modutil"
+   wrapFonts = paths : (callPackage ../data/fonts/fontWrap { inherit paths; });
+@@ -11244,6 +11244,8 @@ let
  
-     # Only provides a useless "about-eid-mw.desktop" that segfaults anyway:
--    rm -rf $out/share/applications $out/bin/about-eid-mw
-+    rm -r $out/share/applications $out/bin/about-eid-mw
-   '';
+     magit = callPackage ../applications/editors/emacs-modes/magit { };
  
-   meta = with stdenv.lib; {
-+    inherit version;
-     description = "Belgian electronic identity card (eID) middleware";
-     homepage = http://eid.belgium.be/en/using_your_eid/installing_the_eid_software/linux/;
-     license = licenses.lgpl3;
++    markdownMode = callPackage ../applications/editors/emacs-modes/markdown-mode { };
++
+     maudeMode = callPackage ../applications/editors/emacs-modes/maude { };
+ 
+     metaweblog = callPackage ../applications/editors/emacs-modes/metaweblog { };
+@@ -12392,7 +12394,7 @@ let
+ 
+   pencil = callPackage ../applications/graphics/pencil { };
+ 
+-  perseus = callPackage ../applications/science/math/perseus {};  
++  perseus = callPackage ../applications/science/math/perseus {};
+ 
+   petrifoo = callPackage ../applications/audio/petrifoo {
+     inherit (gnome) libgnomecanvas;
+@@ -15207,4 +15209,3 @@ tweakAlias = _n: alias: with lib;
+   else alias;
+ 
+ in lib.mapAttrs tweakAlias aliases // self; in pkgs
+-
