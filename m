@@ -1,37 +1,40 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] sdl-jstest: 20150625 -> 20150806
-Date: Mon, 26 Oct 2015 18:16:28 +0000
-Message-ID: <10629.patch.0645e6b43f88@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] tlp: 0.7 -> 0.8
+Date: Mon, 26 Oct 2015 18:16:29 +0000
+Message-ID: <10629.patch.43930f40571c@nixpkgs.nixlore.dev>
 In-Reply-To: <10629@nixpkgs.nixlore.dev>
 References: <10629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/0645e6b43f88c07536788f8aeea72f737d31f52f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/43930f40571c98ebd07b492b6def4a4e7bc5a587
 X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/sdl-jstest/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/tlp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/sdl-jstest/default.nix b/pkgs/tools/misc/sdl-jstest/default.nix
-index cf62039fc036..677f52c2c328 100644
---- a/pkgs/tools/misc/sdl-jstest/default.nix
-+++ b/pkgs/tools/misc/sdl-jstest/default.nix
-@@ -1,11 +1,11 @@
- { fetchgit, stdenv, cmake, pkgconfig, SDL, SDL2, ncurses, docbook_xsl }:
+diff --git a/pkgs/tools/misc/tlp/default.nix b/pkgs/tools/misc/tlp/default.nix
+index 1e90ecfee328..4f90b432d047 100644
+--- a/pkgs/tools/misc/tlp/default.nix
++++ b/pkgs/tools/misc/tlp/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchFromGitHub, makeWrapper, perl, systemd, iw, rfkill, hdparm, ethtool, inetutils, kmod
+ , enableRDW ? true, networkmanager }:
  
- stdenv.mkDerivation rec {
--  name = "sdl-jstest-20150625";
-+  name = "sdl-jstest-20150806";
-   src = fetchgit {
-     url = "https://github.com/Grumbel/sdl-jstest";
--    rev = "3f54b86ebe0d2f95e9c1d034bc4ed02d6d2b6409";
--    sha256 = "d33e0a2c66b551ecf333590f1a6e1730093af31cee1be8757748624d42e14df1";
-+    rev = "7b792376178c9656c851ddf106c7d57b2495e8b9";
-+    sha256 = "3aa9a002de9c9999bd7c6248b94148f15dba6106489e418b2a1a410324f75eb8";
-   };
+-let version = "0.7";
++let version = "0.8";
+ in stdenv.mkDerivation {
+   inherit enableRDW;
  
-   buildInputs = [ SDL SDL2 ncurses ];
+@@ -11,7 +11,7 @@ in stdenv.mkDerivation {
+         owner = "linrunner";
+         repo = "TLP";
+         rev = "${version}";
+-        sha256 = "0vgx2jnk9gp41fw992l9dmv462jpcrnwqkzsa8z0lh0l77ax2jcg";
++        sha256 = "19fvk0xz6i2ryf41akk4jg1c4sb4rcyxdl9fr0w4lja7g76d5zww";
+       };
+ 
+   makeFlags = [ "DESTDIR=$(out)"
