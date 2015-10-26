@@ -1,15 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python scipy: 0.16.0 -> 0.16.1
-Date: Mon, 26 Oct 2015 10:43:10 +0000
-Message-ID: <10600.c151096838@nixpkgs.nixlore.dev>
-In-Reply-To: <10600@nixpkgs.nixlore.dev>
-References: <10600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postfix: 2.11.5 -> 3.0.3
+Date: Mon, 26 Oct 2015 10:59:58 +0000
+Message-ID: <10620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10600#issuecomment-151096838
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10620
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A few packages fail, if you can get a chance and check: http://hydra.nixos.org/eval/1227907#tabs-still-fail
+There have been a few backwards-incompatible changes in the configuration options.  I have updated the nixos module to generate config files for the new version.  I have tested it both on a clean VM, and one that was running postfix 2.11 before.
+
+Given that the nixos module doesn't work with postfix 2.8 and 2.11 anymore, is there any reason to keep the old versions?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10620
+base-commit: faa7561a664cec5d846315120b181802c9428d5c
