@@ -1,45 +1,31 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] ocaml-cmdliner: 0.9.7 -> 0.9.8
-Date: Mon, 26 Oct 2015 18:15:39 +0000
-Message-ID: <10629.patch.0da6fb5fa5a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] ocp-index: requires OCaml >= 4
+Date: Mon, 26 Oct 2015 18:15:40 +0000
+Message-ID: <10629.patch.37d731790b07@nixpkgs.nixlore.dev>
 In-Reply-To: <10629@nixpkgs.nixlore.dev>
 References: <10629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/0da6fb5fa5a1cc8181996fbfa447c0754b8b9fca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/37d731790b071403502e5eb636d4cfe7ba967c90
 X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/cmdliner/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/ocaml/ocp-index/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/cmdliner/default.nix b/pkgs/development/ocaml-modules/cmdliner/default.nix
-index e90e7c4571c7..ba955061740a 100644
---- a/pkgs/development/ocaml-modules/cmdliner/default.nix
-+++ b/pkgs/development/ocaml-modules/cmdliner/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/tools/ocaml/ocp-index/default.nix b/pkgs/development/tools/ocaml/ocp-index/default.nix
+index c901d676b90e..76be5f8bd47d 100644
+--- a/pkgs/development/tools/ocaml/ocp-index/default.nix
++++ b/pkgs/development/tools/ocaml/ocp-index/default.nix
+@@ -2,7 +2,7 @@
  
- let
-   pname = "cmdliner";
--  version = "0.9.7";
-+  version = "0.9.8";
-   ocaml_version = (builtins.parseDrvName ocaml.name).version;
- in
+ let inherit (stdenv.lib) getVersion versionAtLeast optional; in
  
--assert stdenv.lib.versionAtLeast ocaml_version "4.00";
-+assert stdenv.lib.versionAtLeast ocaml_version "3.12";
+-assert versionAtLeast (getVersion ocaml) "3.12.1";
++assert versionAtLeast (getVersion ocaml) "4";
+ assert versionAtLeast (getVersion ocpBuild) "1.99.6-beta";
+ assert versionAtLeast (getVersion ocpIndent) "1.4.2";
  
- stdenv.mkDerivation {
- 
-@@ -14,7 +14,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "http://erratique.ch/software/${pname}/releases/${pname}-${version}.tbz";
--    sha256 = "0ymzy1l6z85b6779lfxk179igfpf7rgfik70kr3c7lxmzwy8j6cw";
-+    sha256 = "0hdxlkgiwjml9dpaa80282a8350if7mc1m6yz2mrd7gci3fszykx";
-   };
- 
-   unpackCmd = "tar xjf $src";
