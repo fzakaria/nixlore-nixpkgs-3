@@ -1,36 +1,46 @@
 From: "Spencer Janssen" <spencerjanssen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kodi: 15.1 -> 15.2
-Date: Mon, 26 Oct 2015 04:09:11 +0000
-Message-ID: <10616.patch.9d288f0b808a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kodiPlugins.svtplay: 4.0.14 -> 4.0.15
+Date: Mon, 26 Oct 2015 04:09:12 +0000
+Message-ID: <10616.patch.0e59efc7d9c3@nixpkgs.nixlore.dev>
 In-Reply-To: <10616@nixpkgs.nixlore.dev>
 References: <10616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10616/commits/9d288f0b808a92d77b95b6b84b843e2c0e1401d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10616/commits/0e59efc7d9c387c0126497ce97a5997f197e1f74
 X-GitHub-Login: spencerjanssen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/kodi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/video/kodi/plugins.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
-index 142822023fb9..e1dc182ba0b9 100644
---- a/pkgs/applications/video/kodi/default.nix
-+++ b/pkgs/applications/video/kodi/default.nix
-@@ -43,11 +43,11 @@ let
-   };
- in stdenv.mkDerivation rec {
-     name = "kodi-" + version;
--    version = "15.1";
-+    version = "15.2";
+diff --git a/pkgs/applications/video/kodi/plugins.nix b/pkgs/applications/video/kodi/plugins.nix
+index f41d0e839ac1..62ba317650c7 100644
+--- a/pkgs/applications/video/kodi/plugins.nix
++++ b/pkgs/applications/video/kodi/plugins.nix
+@@ -81,13 +81,13 @@ in
  
-     src = fetchurl {
-       url = "https://github.com/xbmc/xbmc/archive/${version}-${rel}.tar.gz";
--      sha256 = "0187qxzyq4nhzbcwbhi71j4bl5k7pwjryhklil90gy5ziw6n3ckj";
-+      sha256 = "043i0f1crx9glwxil4xm45z5kxpkrx316gi4ir4d3rbd5safp2nx";
+     plugin = "svtplay";
+     namespace = "plugin.video.svtplay";
+-    version = "4.0.14";
++    version = "4.0.15";
+ 
+     src = fetchFromGitHub {
+       owner = "nilzen";
+       repo = "xbmc-" + plugin;
+-      rev = "a6041aa6cf8f8461c0ebb093d901320822539094";
+-      sha256 = "1nxa2855i1if4vsflhb88i9s12flp2yzgan2wzdv2117cmll4pvd";
++      rev = "3b926898b7007827b469ecb1c27ede4238fd26f6";
++      sha256 = "1bx2c3z8rbkk75hykpmls956hfkwvsm4d8gvlrh53s8zimlwgv7k";
      };
  
-     buildInputs = [
+     meta = with stdenv.lib; {
+@@ -105,4 +105,4 @@ in
+ 
+   };
+ 
+-}
+\ No newline at end of file
++}
