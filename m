@@ -1,30 +1,15 @@
-From: "Perry Barnoy" <pjbarnoy@gmail.com>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] - Added myself as a maintainer - Boilerplate whiskermenu expression
-Date: Mon, 26 Oct 2015 18:15:45 +0000
-Message-ID: <10629.patch.79321fbecdf9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_025/100]_Merge_remote-tracking_branch_'upstream/master'_?= =?utf-8?q?into_xfce4-whiskermenu=E2=80=A6?=
+Date: Mon, 26 Oct 2015 18:15:46 +0000
+Message-ID: <10629.patch.3d087ed3b174@nixpkgs.nixlore.dev>
 In-Reply-To: <10629@nixpkgs.nixlore.dev>
 References: <10629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/79321fbecdf9c20c83f2275a8162455ceda2159e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/3d087ed3b1745a591bf54bbef847b9902961e625
 X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 1b02bd371301..ce9e8f39d66b 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -216,6 +216,7 @@
-   phreedom = "Evgeny Egorochkin <phreedom@yandex.ru>";
-   pierron = "Nicolas B. Pierron <nixos@nbp.name>";
-   piotr = "Piotr Pietraszkiewicz <ppietrasa@gmail.com>";
-+  pjbarnoy = "Perry Barnoy <pjbarnoy@gmail.com>";
-   pjones = "Peter Jones <pjones@devalot.com>";
-   pkmx = "Chih-Mao Chen <pkmx.tw@gmail.com>";
-   plcplc = "Philip Lykke Carlsen <plcplc@gmail.com>";
+[nixlore: commit 3d087ed3b1745a591bf54bbef847b9902961e625 is a merge and has no patch of its own.]
