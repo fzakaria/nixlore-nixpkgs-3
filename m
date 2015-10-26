@@ -1,49 +1,15 @@
-From: "Ricardo M. Correia" <rcorreia@wizy.org>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] flashplayer: 11.2.202.521 -> 11.2.202.535
-Date: Mon, 26 Oct 2015 18:15:56 +0000
-Message-ID: <10629.patch.18cad45480e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] Merge pull request #10397 from teh/master
+Date: Mon, 26 Oct 2015 18:15:57 +0000
+Message-ID: <10629.patch.b3bce93ab2cb@nixpkgs.nixlore.dev>
 In-Reply-To: <10629@nixpkgs.nixlore.dev>
 References: <10629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/18cad45480e70bd10a2a59a6ab9b0dd3e264f359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/b3bce93ab2cb65aa0d22b0ea4e7725e30b30881e
 X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../browsers/mozilla-plugins/flashplayer-11/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
-index 2a554c5b3f69..4b94ecdcf5fa 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
-@@ -36,7 +36,7 @@
- 
- let
-   # -> http://get.adobe.com/flashplayer/
--  version = "11.2.202.521";
-+  version = "11.2.202.535";
- 
-   src =
-     if stdenv.system == "x86_64-linux" then
-@@ -47,7 +47,7 @@ let
-       else rec {
-         inherit version;
-         url = "http://fpdownload.adobe.com/get/flashplayer/pdc/${version}/install_flash_player_11_linux.x86_64.tar.gz";
--        sha256 = "1fckmapjy7rvy1g5jr71x69j7vviy9262wwpwk6cipym2fi7zvid";
-+        sha256 = "13fy842plbnv4w081sbhga0jrpbwz8yydg49c2v96l2marmzw9zp";
-       }
-     else if stdenv.system == "i686-linux" then
-       if debug then
-@@ -60,7 +60,7 @@ let
-       else rec {
-         inherit version;
-         url = "http://fpdownload.adobe.com/get/flashplayer/pdc/${version}/install_flash_player_11_linux.i386.tar.gz";
--        sha256 = "1483bi34ymchv1cqg57whxhlrhhvwhcw33zjgwzmy7bacxbkj9ia";
-+        sha256 = "0z99nz1k0cf86dgs367ddxfnf05m32psidpmdzi5qiqaj10h6j6s";
-       }
-     else throw "Flash Player is not supported on this platform";
- 
+[nixlore: commit b3bce93ab2cb65aa0d22b0ea4e7725e30b30881e is a merge and has no patch of its own.]
