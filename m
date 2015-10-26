@@ -1,36 +1,15 @@
-From: "Pascal Wittmann" <mail@pascal-wittmann.de>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] calibre: 2.40.0 -> 2.41.0
-Date: Mon, 26 Oct 2015 18:17:01 +0000
-Message-ID: <10629.patch.fccef131cd7e@nixpkgs.nixlore.dev>
-In-Reply-To: <10629@nixpkgs.nixlore.dev>
-References: <10629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] QtPass 1.0.1 to 1.0.3
+Date: Mon, 26 Oct 2015 18:32:04 +0000
+Message-ID: <10626.merged.1445884324@nixpkgs.nixlore.dev>
+In-Reply-To: <10626@nixpkgs.nixlore.dev>
+References: <10626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629/commits/fccef131cd7e744abb1b7458a9c3f82b9cff5748
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10626
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/calibre/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index 9b1a6c6ad35a..9d967e839f30 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "calibre-${version}";
--  version = "2.40.0";
-+  version = "2.41.0";
- 
-   src = fetchurl {
-     url = "https://github.com/kovidgoyal/calibre/releases/download/v${version}/${name}.tar.xz";
--    sha256 = "1xzf910w3c15vajnlra32xzi0gwb4z7a9m9w5nfj0by2wss3fv7n";
-+    sha256 = "069fkcsx7kaazs7f095nkz4jw9jrm0k9zq16ayx41lxjbd1r97ik";
-   };
- 
-   inherit python;
+Merged into master as 4d15fc8383994f473cab8387a5f5365bda051d7f.
