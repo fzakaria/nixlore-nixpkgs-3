@@ -1,15 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python qtconsole: 4.0.1 -> 4.1.0
-Date: Tue, 27 Oct 2015 10:31:19 +0000
-Message-ID: <10643.merged.1445941879@nixpkgs.nixlore.dev>
-In-Reply-To: <10643@nixpkgs.nixlore.dev>
-References: <10643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3wm: Add debug & logging options
+Date: Tue, 27 Oct 2015 10:38:51 +0000
+Message-ID: <10635.c151451285@nixpkgs.nixlore.dev>
+In-Reply-To: <10635@nixpkgs.nixlore.dev>
+References: <10635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10643
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10635#issuecomment-151451285
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a226db29935f9ee7572ca3cca289ac62daf0168.
+Has this been tested? I'm getting errors without adapting my configuration, unless this is the intended behaviour, in which case a warning would probably be better.
+The [error](https://headcounter.org/hydra/jobset/hellbuilds/buildit#tabs-errors) in question.
