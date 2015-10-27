@@ -1,22 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC is too big
-Date: Thu, 22 Oct 2015 16:48:52 +0000
-Message-ID: <8390.c150286402@nixpkgs.nixlore.dev>
-In-Reply-To: <8390@nixpkgs.nixlore.dev>
-References: <8390@nixpkgs.nixlore.dev>
+Subject: Re: Cannot connect with updated wpa_supplicant
+Date: Tue, 27 Oct 2015 10:15:58 +0000
+Message-ID: <8332.c151443199@nixpkgs.nixlore.dev>
+In-Reply-To: <8332@nixpkgs.nixlore.dev>
+References: <8332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8390#issuecomment-150286402
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8332#issuecomment-151443199
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, the current numbers on 15.09 &ndash; ghc has ~1001 MB, consisting of:
-- 133 MB of HTML docs which can be split easily and immediately,
-- 100 MB of `*.so` libs (only!),
-- 628 MB of `*.a` libs,
-- 133 MB of `*hi` (`*.{hi,p_hi,dyn_hi}`) where I'm not certain about their role.
-- _It's funny that the source tarball takes 52 MB unpacked..._
+my university had a radius-server update, still nothing... because the semerster has started, i have no time to debug this now, but i'll play around with it every now and then..
 
-Apart from docs, `*.so` seem worth splitting, assuming that we do have stuff dynamically linked against them not needing the other parts. I can't see a separate option for the paths of `*.so` (in `./.configure --help`), so it's likely we will have to move them manually and then somehow make ghc find those files. Maybe putting `-L/foo/bar` somewhere would be enough. _Any ideas about this stuff?_ (I don't much use Haskell libs myself.)
+btw: i looked up the wpa-supplicant version for most other big distros - only gentoo uses 2.4 by default (and the fedora master branch) - all others stick with 2.3 or earlier, so maybe there is a much bigger issue at hand and i'll just have to sit it out.
