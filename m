@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] googleplaydownloader: init at 1.8
-Date: Tue, 27 Oct 2015 05:53:04 +0000
-Message-ID: <10636.c151382692@nixpkgs.nixlore.dev>
-In-Reply-To: <10636@nixpkgs.nixlore.dev>
-References: <10636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocaml-ppx_tools: init at 0.99.2
+Date: Tue, 27 Oct 2015 05:56:37 +0000
+Message-ID: <10637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10636#issuecomment-151382692
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10637
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Github says that the branch can be merged automatically, but Travis says the opposite.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10637
+base-commit: 86805242ac8253432bc87a7fac184dc14c4723bc
