@@ -1,59 +1,17 @@
-From: "Guillaume Maudoux" <layus.on@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3wm: Add debug & logging options
-Date: Mon, 26 Oct 2015 21:52:02 +0000
-Message-ID: <10635.patch.eb46e0fc7249@nixpkgs.nixlore.dev>
-In-Reply-To: <10635@nixpkgs.nixlore.dev>
-References: <10635@nixpkgs.nixlore.dev>
+Subject: Re: python: can not use imperatively installed packages as libraries
+Date: Tue, 27 Oct 2015 05:22:55 +0000
+Message-ID: <10597.c151378306@nixpkgs.nixlore.dev>
+In-Reply-To: <10597@nixpkgs.nixlore.dev>
+References: <10597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10635/commits/eb46e0fc7249e304dd6d4b3bdec2d7a07c7a9b84
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10597#issuecomment-151378306
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/x11/window-managers/i3.nix       | 23 ++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+TL;DR: the general reason against this is that you add (impurely) things to scope, which isn't always a good thing.
 
-diff --git a/nixos/modules/services/x11/window-managers/i3.nix b/nixos/modules/services/x11/window-managers/i3.nix
-index e85c3bce591d..510997e76af8 100644
---- a/nixos/modules/services/x11/window-managers/i3.nix
-+++ b/nixos/modules/services/x11/window-managers/i3.nix
-@@ -23,6 +23,23 @@ in
-           If left at the default value, $HOME/.i3/config will be used.
-         '';
-       };
-+
-+      debug = mkOption {
-+        default = false;
-+        example = true;
-+        type = types.bool;
-+        description = "Enable debug/verbose logging (see -V option)";
-+      };
-+
-+      logFile = mkOption {
-+        default = null;
-+        example = "$HOME/.i3/i3log";
-+        type = types.string;
-+        description = ''
-+          Path to a logfile for i3.
-+          If left at the default value, logs will appear in display-manager.service's logs.
-+        '';
-+      };
-     };
-   };
- 
-@@ -32,7 +49,11 @@ in
-         name = "i3";
-         start = ''
-           ${pkgs.i3}/bin/i3 ${optionalString (cfg.configFile != null)
--            "-c \"${cfg.configFile}\""
-+            ''-c "${cfg.configFile}"''
-+          } ${optionalString cfg.debug
-+            ''-V''
-+          } ${optionalString (cfg.logFile != null)
-+            ''>> "${cfg.logFile}"''
-           } &
-           waitPID=$!
-         '';
+Would all python stuff would now magically "see" what you have in your profile? What would happen if it would now have multiple different versions of the same things in scope (e.g. built with a differently configured python)? On a standard distro all versions on a system are "kept consistent" but with nix we impose no such restrictions, and some packages don't handle well if you attempt to plug-in "incompatible versions".
