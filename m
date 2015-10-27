@@ -1,15 +1,15 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "pmahoney" <pmahoney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xfce4-power-man crash on resume from suspend
-Date: Sat, 24 Oct 2015 19:05:36 +0000
-Message-ID: <8595.closed.1445713536@nixpkgs.nixlore.dev>
-In-Reply-To: <8595@nixpkgs.nixlore.dev>
-References: <8595@nixpkgs.nixlore.dev>
+Subject: Re: `fetchgit` with `leaveDotGit = true` is still not completely deterministic
+Date: Tue, 27 Oct 2015 19:20:36 +0000
+Message-ID: <8567.c151615956@nixpkgs.nixlore.dev>
+In-Reply-To: <8567@nixpkgs.nixlore.dev>
+References: <8567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8595
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8567#issuecomment-151615956
+X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is more or less what I had in mind: https://github.com/NixOS/nixpkgs/pull/10652
