@@ -1,15 +1,15 @@
-From: "brodul" <brodul@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [NixOS] Xfce and i3 combination broken
-Date: Tue, 27 Oct 2015 18:58:57 +0000
-Message-ID: <10634.closed.1445972337@nixpkgs.nixlore.dev>
-In-Reply-To: <10634@nixpkgs.nixlore.dev>
-References: <10634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python packages fixes
+Date: Tue, 27 Oct 2015 18:58:59 +0000
+Message-ID: <10651.merged.1445972339@nixpkgs.nixlore.dev>
+In-Reply-To: <10651@nixpkgs.nixlore.dev>
+References: <10651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10634
-X-GitHub-Login: brodul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10651
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as a0cb0318e134de30f26505ff582be45dd31b9605.
