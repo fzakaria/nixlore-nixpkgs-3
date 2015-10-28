@@ -1,15 +1,28 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 3.4 is broken in Darwin Pure-Stdenv
-Date: Sun, 25 Oct 2015 16:43:57 +0000
-Message-ID: <9952.c150940676@nixpkgs.nixlore.dev>
-In-Reply-To: <9952@nixpkgs.nixlore.dev>
-References: <9952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grass: 6.4.0RC6 -> 7.0.1
+Date: Wed, 28 Oct 2015 17:04:17 +0000
+Message-ID: <9931.c151910980@nixpkgs.nixlore.dev>
+In-Reply-To: <9931@nixpkgs.nixlore.dev>
+References: <9931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9952#issuecomment-150940676
-X-GitHub-Login: datakurre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9931#issuecomment-151910980
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think, both Python 3.4 and 3.5 work on darwin (pure) stdenv.
+> however `subversion` and a `gcc` are missing as run-time dependencies on my system.
+
+Does it work if these dependencies are installed by other means (e.g.,
+separate invocations of `nix-env -i`)?
+
+> Unfortunately I wasn't able to call `Grass` geo-algorithms from `QGis`, but that's not a blocking issue.
+
+I don’t really know how to test that…
+
+I’ve updated this PR to enable GRASS support into QGIS: some more
+libraries are built. But it does not seem to be enough: nothing related
+to GRASS show up in the plug-in menu.
+
+Thanks.
