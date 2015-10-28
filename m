@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-dateutil -> 2.4.2
-Date: Wed, 28 Oct 2015 07:52:29 +0000
-Message-ID: <10236.c151755474@nixpkgs.nixlore.dev>
-In-Reply-To: <10236@nixpkgs.nixlore.dev>
-References: <10236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] OpenStack (Liberty): Nova, Glance, Neutron, Keystone
+Date: Wed, 28 Oct 2015 08:30:28 +0000
+Message-ID: <10399.c151763406@nixpkgs.nixlore.dev>
+In-Reply-To: <10399@nixpkgs.nixlore.dev>
+References: <10399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10236#issuecomment-151755474
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10399#issuecomment-151763406
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR @risicle . This update has been merged: e1520f85fded2c543427e6feaffbfb21ccab1f78
+So if I want to have a devstack lookalike, I just enable all 4 services or are there still things missing?
