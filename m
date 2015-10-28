@@ -1,18 +1,20 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tmp.mount should not be started on `nixos-rebuild switch`
-Date: Wed, 28 Oct 2015 14:44:27 +0000
-Message-ID: <10670@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_vdirsyncer:_0.6.0_=E2=86=92_0.7.0?=
+Date: Wed, 28 Oct 2015 15:40:17 +0000
+Message-ID: <10671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10670
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10671
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After adding `boot.tmpOnTmpfs = true;` to my configuration and running `nixos-rebuild switch`, my /tmp was mounted with a tmpfs by starting the new systemd mount.
+also, add 2 news dependencies of vdirsyncer:
 
-I think this should not be a done at runtime, but instead be activated on next boot.
+click-log: init at 0.1.1
+click-threading: init at 0.1.2
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/10670
+GitHub: https://github.com/NixOS/nixpkgs/pull/10671
+base-commit: f084bd55827a9ddafc965d1cd972f437dbe9f235
