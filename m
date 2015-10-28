@@ -1,19 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_vdirsyncer:_0.6.0_=E2=86=92_0.7.0?=
-Date: Wed, 28 Oct 2015 15:52:06 +0000
-Message-ID: <10671.c151889927@nixpkgs.nixlore.dev>
-In-Reply-To: <10671@nixpkgs.nixlore.dev>
-References: <10671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rr: 3.0.0 -> 4.0.0
+Date: Wed, 28 Oct 2015 15:56:08 +0000
+Message-ID: <10672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10671#issuecomment-151889927
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10672
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh, nice!
+cc @nbp @thoughtpolice
 
-For the next time: Can you please add each package in one commit? So you'd have three commits for an package update like this, two introducing new packages, one doing the update.
-
-Anyways: Great! Will checkout the changelog now! :+1:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10672
+base-commit: c4325afeedd2596ddbc84dc7de378c36ae13c3a5
