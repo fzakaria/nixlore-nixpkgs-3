@@ -1,19 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-packages markupsafe: 0.15 -> 0.23
-Date: Wed, 28 Oct 2015 16:37:50 +0000
-Message-ID: <10673.c151903515@nixpkgs.nixlore.dev>
-In-Reply-To: <10673@nixpkgs.nixlore.dev>
-References: <10673@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_vdirsyncer:_0.6.0_=E2=86=92_0.7.0?=
+Date: Wed, 28 Oct 2015 16:40:56 +0000
+Message-ID: <10671.c151904393@nixpkgs.nixlore.dev>
+In-Reply-To: <10671@nixpkgs.nixlore.dev>
+References: <10671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10673#issuecomment-151903515
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10671#issuecomment-151904393
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can use following trick to see how what packages changed:
-- `$ nix-env -f . -qaP --drv-path > before`
-- make changes
-- `$ nix-env -f . -qaP --drv-path > after`
-- `$ diff before after`
+Tests releated to timezones fail.
