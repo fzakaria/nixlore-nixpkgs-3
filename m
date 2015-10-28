@@ -1,15 +1,15 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin: cryptography: add needed inputs and fix darwin builtools check
-Date: Wed, 28 Oct 2015 19:57:44 +0000
-Message-ID: <10594.c151972134@nixpkgs.nixlore.dev>
-In-Reply-To: <10594@nixpkgs.nixlore.dev>
-References: <10594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin: wxmac: add needed inputs
+Date: Wed, 28 Oct 2015 20:04:16 +0000
+Message-ID: <10677.c151974313@nixpkgs.nixlore.dev>
+In-Reply-To: <10677@nixpkgs.nixlore.dev>
+References: <10677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10594#issuecomment-151972134
-X-GitHub-Login: datakurre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10677#issuecomment-151974313
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pikajude Ping. Would you know, in which framework those missing impure-deps would belong to? (Or is there some generic way to figure it out?)
+I wonder how it's happened that so many darwin fixes are suddenly done/needed.
