@@ -1,15 +1,15 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "aflatter" <aflatter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Switch stdenvs to pure-darwin
-Date: Thu, 29 Oct 2015 21:53:10 +0000
-Message-ID: <10187.c152338974@nixpkgs.nixlore.dev>
-In-Reply-To: <10187@nixpkgs.nixlore.dev>
-References: <10187@nixpkgs.nixlore.dev>
+Subject: Re: Heroku toolbelt core plugins don't work
+Date: Thu, 29 Oct 2015 22:44:39 +0000
+Message-ID: <10298.c152348536@nixpkgs.nixlore.dev>
+In-Reply-To: <10298@nixpkgs.nixlore.dev>
+References: <10298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10187#issuecomment-152338974
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10298#issuecomment-152348536
+X-GitHub-Login: aflatter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra I'd be fine with leaving it until Apple stops distributing Xcode 6, but the users need to be made aware it won't work on OSes newer than 10.9 or with Xcode 7.
+There's a PR that lets us set the node path via an environment variable: https://github.com/heroku/heroku-cli/pull/104
