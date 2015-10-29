@@ -1,15 +1,15 @@
 From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_vdirsyncer:_0.6.0_=E2=86=92_0.7.0?=
-Date: Thu, 29 Oct 2015 07:46:40 +0000
-Message-ID: <10671.merged.1446104800@nixpkgs.nixlore.dev>
-In-Reply-To: <10671@nixpkgs.nixlore.dev>
-References: <10671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mates: init at 0.1.0
+Date: Thu, 29 Oct 2015 07:49:46 +0000
+Message-ID: <10661.c152105249@nixpkgs.nixlore.dev>
+In-Reply-To: <10661@nixpkgs.nixlore.dev>
+References: <10661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10661#issuecomment-152105249
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b08f180940c8a736b05a4bb4b698b2af051333d2.
+/cc @wizeman This problem is related to rust. The package builds fine on my computer. Can you please help me?
