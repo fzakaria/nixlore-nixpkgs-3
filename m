@@ -1,29 +1,15 @@
-From: "cschomburg" <cschomburg@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/apache-httpd: SSL requests fail in PHP because of missing certificates
-Date: Thu, 29 Oct 2015 21:29:12 +0000
-Message-ID: <10703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dropbox: 3.8.9 -> 3.10.9
+Date: Thu, 29 Oct 2015 21:42:21 +0000
+Message-ID: <10697.merged.1446154941@nixpkgs.nixlore.dev>
+In-Reply-To: <10697@nixpkgs.nixlore.dev>
+References: <10697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10703
-X-GitHub-Login: cschomburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10697
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using simple PHP in Apache, all SSL functions fail at certificate verification (e.g. `file_get_contents("https://google.com")` or `stream_socket_client()`). Looks like Apache does not find the system root certificates.
-
-`OpenSSL Error messages: error:14090086:SSL routines:SSL3_GET_SERVER_CERTIFICATE:certificate verify failed`
-
-``` nix
-{
-  services.httpd = {
-    enable = true;
-    enablePHP = true;
-  };
-}
-```
-
-Adding `{ systemd.services.httpd.environment.SSL_CERT_FILE = "/etc/ssl/certs/ca-bundle.crt"; }` fixes this. Looks like it's related to #8247.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/10703
+Merged into master as 6e44f0710a1b715f8855805251c123f39d8e549e.
