@@ -1,17 +1,19 @@
-From: "henrytill" <henrytill@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.v8_3_16_14 fails to build on OSX (Mavricks) because GCC fails to build.
-Date: Thu, 29 Oct 2015 02:43:13 +0000
-Message-ID: <10168.c152056131@nixpkgs.nixlore.dev>
-In-Reply-To: <10168@nixpkgs.nixlore.dev>
-References: <10168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: include WideVine patch to get NetFlix
+Date: Thu, 29 Oct 2015 05:31:45 +0000
+Message-ID: <10444.c152080510@nixpkgs.nixlore.dev>
+In-Reply-To: <10444@nixpkgs.nixlore.dev>
+References: <10444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10168#issuecomment-152056131
-X-GitHub-Login: henrytill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10444#issuecomment-152080510
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you check this again with a current clone of nixpkgs? Everything should be fine there.
+Bumping - building Chromium is really not fun for people:
 
-Instructions here: https://nixos.org/wiki/Nix_on_OS_X
+https://twitter.com/chris__martin/status/659594313895161856
+
+Would be great if we had this on Hydra.
