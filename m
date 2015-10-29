@@ -1,15 +1,16 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "zeroware" <zeroware@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin: python multiprocessing broken with sandboxed build
-Date: Thu, 29 Oct 2015 19:57:48 +0000
-Message-ID: <10092.closed.1446148668@nixpkgs.nixlore.dev>
-In-Reply-To: <10092@nixpkgs.nixlore.dev>
-References: <10092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gyp: Fix sandboxed build on stdenvDarwinPure
+Date: Thu, 29 Oct 2015 21:36:11 +0000
+Message-ID: <10140.c152335169@nixpkgs.nixlore.dev>
+In-Reply-To: <10140@nixpkgs.nixlore.dev>
+References: <10140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10092
-X-GitHub-Login: datakurre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10140#issuecomment-152335169
+X-GitHub-Login: zeroware
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@datakurre Thanks for your answer.
+Sandboxed builds are broken for the moment on nix 1.10. Will try with HEAD.
