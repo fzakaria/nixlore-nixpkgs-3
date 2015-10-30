@@ -1,24 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskell: do not override mkDerivation
-Date: Fri, 30 Oct 2015 17:58:20 +0000
-Message-ID: <10727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Racing game Armagetron Advanced added
+Date: Fri, 30 Oct 2015 17:59:56 +0000
+Message-ID: <10589.c152603193@nixpkgs.nixlore.dev>
+In-Reply-To: <10589@nixpkgs.nixlore.dev>
+References: <10589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10727
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10589#issuecomment-152603193
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-``` nix
-  haskellPackages = self:
-    let
-      mkDerivation = pkgs.callPackage ./generic-builder.nix {
-```
-
-I think it is very bad style to shadow a basic symbol with your own local definition. It is also highly irritating and confusing.
-
-The Python infrastructure uses `buildPythonPackage`, Ruby `bundlerEnv`,  golang `buildGoPackage`, Lua `buildLuaPackage`, and we should comply.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/10727
+Thanks for the style suggestions, I removed the empty lines in default.nix and the period in the description.
