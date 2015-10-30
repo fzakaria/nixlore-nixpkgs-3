@@ -1,33 +1,40 @@
 From: "Asko Soukka" <asko.soukka@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] darwin: ipython: fix build inputs for darwin
-Date: Fri, 30 Oct 2015 00:16:41 +0000
-Message-ID: <10706.patch.8ba089c5ae1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] darwin: appnope: init at 0.1.0
+Date: Fri, 30 Oct 2015 00:16:42 +0000
+Message-ID: <10706.patch.e8daff21576a@nixpkgs.nixlore.dev>
 In-Reply-To: <10706@nixpkgs.nixlore.dev>
 References: <10706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10706/commits/8ba089c5ae1b0bba53629318bc4480dec99f4925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10706/commits/e8daff21576a98c3c2977b20518cb1c1e26c8705
 X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/top-level/python-packages.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f9c9a6698f1d..116751155fd9 100644
+index 116751155fd9..7d097b71edf7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7932,6 +7932,10 @@ let
-       sha256 = "2fd276c407fb0b29e5d4884a7029a2c27fef0a06fd7a34924cce69b7cc43f4da";
+@@ -523,10 +523,15 @@ let
+ 
+     src = pkgs.fetchurl {
+       url = "https://pypi.python.org/packages/source/a/appnope/${name}.tar.gz";
+-      sha256 = "0wgdwp5v7r4g2bss8vbdxah12hsy2mvzxh3sil9s4iskjbz5z6cb";
++      sha256 = "8b995ffe925347a2138d7ac0fe77155e4311a0ea6d6da4f5128fe4b3cbe5ed71";
      };
  
-+    prePatch = stdenv.lib.optionalString stdenv.isDarwin ''
-+      substituteInPlace setup.py --replace "'gnureadline'" " "
-+    '';
-+
-     buildInputs = with self; [nose] ++ optionals isPy27 [mock];
+-    meta.platforms = platforms.darwin;
++    meta = {
++      description = "Disable App Nap on OS X";
++      homepage    = https://pypi.python.org/pypi/appnope;
++      platforms   = platforms.darwin;
++      license     = licenses.bsd3;
++    };
+   };
  
-     propagatedBuildInputs = with self;
+   apsw = buildPythonPackage rec {
