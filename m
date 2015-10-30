@@ -1,23 +1,19 @@
-From: "Pitometsu" <Pitometsu@users.noreply.github.com>
+From: "henrytill" <henrytill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: build gtkstyle support for qt with runtime enable/disable
-Date: Fri, 09 Oct 2015 19:17:09 +0000
-Message-ID: <7306.c146965053@nixpkgs.nixlore.dev>
-In-Reply-To: <7306@nixpkgs.nixlore.dev>
-References: <7306@nixpkgs.nixlore.dev>
+Subject: Re: Building gfortran fails on darwin
+Date: Fri, 30 Oct 2015 09:16:18 +0000
+Message-ID: <7261.c152467222@nixpkgs.nixlore.dev>
+In-Reply-To: <7261@nixpkgs.nixlore.dev>
+References: <7261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7306#issuecomment-146965053
-X-GitHub-Login: Pitometsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7261#issuecomment-152467222
+X-GitHub-Login: henrytill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any option to use gtk style for qt apps in NixOS at all?
-With
+Could we close this?
 
-```
-      qt48Full = pkgs.qt48Full.override { gtkStyle = true; };
-      qt53 = pkgs.qt53.override { gtkStyle = true; };
-```
+`gfortran` should build with a current clone of nixpkgs.
 
-some applications wouldn''t compile (e.g. LibreOffice).
+Instructions for using a clone of nixpkgs here: https://nixos.org/wiki/Nix_on_OS_X
