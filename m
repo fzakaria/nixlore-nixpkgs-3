@@ -2,14 +2,14 @@ From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Racing game Armagetron Advanced added
 Date: Fri, 30 Oct 2015 23:38:17 +0000
-Message-ID: <10589.c152674123@nixpkgs.nixlore.dev>
+Message-ID: <10589.closed.1446248297@nixpkgs.nixlore.dev>
 In-Reply-To: <10589@nixpkgs.nixlore.dev>
 References: <10589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10589#issuecomment-152674123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10589
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created new pull atomic request.
+Closed without merging.
