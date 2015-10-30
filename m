@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "pmahoney" <pmahoney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fetchgit: add record-playback
-Date: Fri, 30 Oct 2015 16:36:37 +0000
-Message-ID: <10652.c152580582@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2015 16:47:52 +0000
+Message-ID: <10652.c152583839@nixpkgs.nixlore.dev>
 In-Reply-To: <10652@nixpkgs.nixlore.dev>
 References: <10652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10652#issuecomment-152580582
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10652#issuecomment-152583839
+X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMHO this is layering more complexity on top of `fetchgit`, which is just fundamentally broken. For those cases where you absolutely must have a `.git` tree, there is a much simpler solution: just tar the git repository (optionally pruned down to the commits you need), and use fetchurl to download it.
+@edolstra I've got builds that incorporate dozens of (private and public) ruby gems from git repos, and in many cases the gems run `git` commands during build. Some of these change frequently during heavy development cycles. At first glance, it seems more complicated to setup the infrastructure and scripts to create the tarballs, but I'll think about that some more.
