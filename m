@@ -1,15 +1,21 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bump go 1.4.2 to 1.4.3
-Date: Thu, 29 Oct 2015 23:23:28 +0000
-Message-ID: <10702.c152355252@nixpkgs.nixlore.dev>
-In-Reply-To: <10702@nixpkgs.nixlore.dev>
-References: <10702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darwin: pyqt4: add needed inputs
+Date: Fri, 30 Oct 2015 00:06:34 +0000
+Message-ID: <10705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10702#issuecomment-152355252
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10705
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OOM killed the build :-1:
+Requires qt4 to be fixed for darwin, but @pikajude is working on one.
+
+Could be that needed darwin framework could be propagated from Qt, but that could also be fixed later.
+
+Required new impure host paths was weird, because "/usr/lib/libiconv.2.dylib" was already in impore paths for CoreServices framework (and inherited for required ApplicationServices). Possibly those should be moved there. Not sure.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10705
+base-commit: 6e44f0710a1b715f8855805251c123f39d8e549e
