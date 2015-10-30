@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/swap: refactor, add randomEncryption option
-Date: Fri, 30 Oct 2015 08:49:46 +0000
-Message-ID: <10464.merged.1446194986@nixpkgs.nixlore.dev>
-In-Reply-To: <10464@nixpkgs.nixlore.dev>
-References: <10464@nixpkgs.nixlore.dev>
+Subject: Re: error on nix-env -u after channel update
+Date: Fri, 30 Oct 2015 13:49:20 +0000
+Message-ID: <10337.c152530757@nixpkgs.nixlore.dev>
+In-Reply-To: <10337@nixpkgs.nixlore.dev>
+References: <10337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10464
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10337#issuecomment-152530757
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00f79aab90e7a713a5e23f1d9035613d2c5da238.
+This went to release-15.09: 729ec1ece247741687282b211bee5661b9d670ce
+
+Should really nixpkgs 15.09 require nix 1.10? Wasn't this intended for master alone?
