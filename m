@@ -1,15 +1,17 @@
-From: "pmahoney" <pmahoney@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchgit: add record-playback
-Date: Fri, 30 Oct 2015 17:32:24 +0000
-Message-ID: <10652.c152595543@nixpkgs.nixlore.dev>
-In-Reply-To: <10652@nixpkgs.nixlore.dev>
-References: <10652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dragon-drop: init at git-2014-08-14
+Date: Fri, 30 Oct 2015 17:44:01 +0000
+Message-ID: <10725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10652#issuecomment-152595543
-X-GitHub-Login: pmahoney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10725
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well this throws a wrench into things, record-playback can't even solve this type of issue: https://github.com/NixOS/nixpkgs/pull/10661#issuecomment-152246516
+handy drag and drop source/sink for X
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10725
+base-commit: 21e2d0b2646126568d2990504eba9c055d439769
