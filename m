@@ -1,50 +1,71 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] qtbase: remove redundant directory checks
-Date: Fri, 30 Oct 2015 21:46:32 +0000
-Message-ID: <10731.patch.ebb9c071685c@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] plasma54.libksysguard: clean up expression
+Date: Fri, 30 Oct 2015 21:46:33 +0000
+Message-ID: <10731.patch.b9b5b69f114f@nixpkgs.nixlore.dev>
 In-Reply-To: <10731@nixpkgs.nixlore.dev>
 References: <10731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10731/commits/ebb9c071685cd92fc5148c3f4da898b1235caee0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10731/commits/b9b5b69f114fc3cd97ff9023dc4a6a9d5ad9c2a3
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addToSearchPath already checks if the directory exists before adding it
-to the path; it's not necessary to check it again.
 ---
- .../libraries/qt-5/5.5/qtbase/setup-hook.sh   | 19 ++++---------------
- 1 file changed, 4 insertions(+), 15 deletions(-)
+ pkgs/desktops/plasma-5.4/libksysguard.nix | 36 +++++------------------
+ 1 file changed, 7 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/5.5/qtbase/setup-hook.sh b/pkgs/development/libraries/qt-5/5.5/qtbase/setup-hook.sh
-index 15d4818ccc73..5bfc672559cb 100644
---- a/pkgs/development/libraries/qt-5/5.5/qtbase/setup-hook.sh
-+++ b/pkgs/development/libraries/qt-5/5.5/qtbase/setup-hook.sh
-@@ -19,21 +19,10 @@ addQtModule() {
-         done
-     fi
+diff --git a/pkgs/desktops/plasma-5.4/libksysguard.nix b/pkgs/desktops/plasma-5.4/libksysguard.nix
+index d36eadb3b4f8..73cb38d89da5 100644
+--- a/pkgs/desktops/plasma-5.4/libksysguard.nix
++++ b/pkgs/desktops/plasma-5.4/libksysguard.nix
+@@ -1,19 +1,7 @@
+-{ plasmaPackage
+-, extra-cmake-modules
+-, kauth
+-, kcompletion
+-, kconfigwidgets
+-, kcoreaddons
+-, kservice
+-, kwidgetsaddons
+-, kwindowsystem
+-, plasma-framework
+-, qtscript
+-, qtwebkit
+-, qtx11extras
+-, kconfig
+-, ki18n
+-, kiconthemes
++{ plasmaPackage, extra-cmake-modules, kauth, kcompletion
++, kconfigwidgets, kcoreaddons, kservice, kwidgetsaddons
++, kwindowsystem, plasma-framework, qtscript, qtwebkit, qtx11extras
++, kconfig, ki18n, kiconthemes
+ }:
  
--    if [[ -d "$1/lib/qt5/plugins" ]]; then
--        addToSearchPath QT_PLUGIN_PATH "$1/lib/qt5/plugins"
--    fi
--
--    if [[ -d "$1/lib/qt5/imports" ]]; then
--        addToSearchPath QML_IMPORT_PATH "$1/lib/qt5/imports"
--    fi
--
--    if [[ -d "$1/lib/qt5/qml" ]]; then
--        addToSearchPath QML2_IMPORT_PATH "$1/lib/qt5/qml"
--    fi
--
--    if [[ -d "$1/share" ]]; then
--        addToSearchPath XDG_DATA_DIRS "$1/share"
--    fi
-+    addToSearchPath QT_PLUGIN_PATH "$1/lib/qt5/plugins"
-+    addToSearchPath QML_IMPORT_PATH "$1/lib/qt5/imports"
-+    addToSearchPath QML2_IMPORT_PATH "$1/lib/qt5/qml"
-+    addToSearchPath XDG_DATA_DIRS "$1/share"
+ plasmaPackage {
+@@ -22,21 +10,11 @@ plasmaPackage {
+     extra-cmake-modules
+   ];
+   buildInputs = [
+-    kauth
+-    kcompletion
+-    kconfigwidgets
+-    kcoreaddons
+-    kservice
+-    kwidgetsaddons
+-    kwindowsystem
+-    plasma-framework
+-    qtscript
+-    qtwebkit
++    kauth kcompletion kconfigwidgets kcoreaddons kservice
++    kwidgetsaddons kwindowsystem plasma-framework qtscript qtwebkit
+     qtx11extras
+   ];
+   propagatedBuildInputs = [
+-    kconfig
+-    ki18n
+-    kiconthemes
++    kconfig ki18n kiconthemes
+   ];
  }
- 
- rmQtModules() {
