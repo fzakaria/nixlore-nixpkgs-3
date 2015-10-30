@@ -1,15 +1,15 @@
-From: "henrytill" <henrytill@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin: package(s) fail trying to move to /share/man/man
-Date: Fri, 30 Oct 2015 09:07:38 +0000
-Message-ID: <10691.c152465716@nixpkgs.nixlore.dev>
-In-Reply-To: <10691@nixpkgs.nixlore.dev>
-References: <10691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin: R: add needed inputs and flags
+Date: Fri, 30 Oct 2015 09:43:45 +0000
+Message-ID: <10623.c152474375@nixpkgs.nixlore.dev>
+In-Reply-To: <10623@nixpkgs.nixlore.dev>
+References: <10623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10691#issuecomment-152465716
-X-GitHub-Login: henrytill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10623#issuecomment-152474375
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, the "continuing" threw me.  Glad to hear it!
+This on hold. @pikajude is working on alternative fix, and he knows darwin better (and has direct commit rights). I'll close this once his fix is complete and I've confirmed it also working for me.
