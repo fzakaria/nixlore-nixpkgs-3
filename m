@@ -1,16 +1,28 @@
 From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: busybox installs all applets as symlinks by default
-Date: Fri, 30 Oct 2015 12:17:43 +0000
-Message-ID: <10716@nixpkgs.nixlore.dev>
+Subject: Re: busybox installs all applets as symlinks by default
+Date: Fri, 30 Oct 2015 12:40:58 +0000
+Message-ID: <10716.c152513110@nixpkgs.nixlore.dev>
+In-Reply-To: <10716@nixpkgs.nixlore.dev>
+References: <10716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10716#issuecomment-152513110
 X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When busybox is installed it installs all applets as symlinks by default. This includes less and other important system utilities, which breaks tools that rely on the full-fledged versions of these. To name an example: nix-env can't display query results anymore.
+As a workaround in the user-environment it helps to use the following in the ~/.nixpkgs/config.nix file
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/10716
+``` nix
+{
+ packageOverrides = pkgs: rec {
+   busybox = pkgs.busybox.override {
+     extraConfig = ''
+       CONFIG_INSTALL_APPLET_DONT y
+       CONFIG_INSTALL_APPLET_SYMLINKS n
+     '';
+   };
+ };
+}
+```
