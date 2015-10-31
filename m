@@ -1,49 +1,71 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] nixos/tests/virtualbox: Don't parallelize VM boot.
-Date: Sat, 31 Oct 2015 13:00:58 +0000
-Message-ID: <10748.patch.310c30089e40@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] release-notes/15.09: Use <option/> for options.
+Date: Sat, 31 Oct 2015 13:00:59 +0000
+Message-ID: <10748.patch.b6d0e5abe5d8@nixpkgs.nixlore.dev>
 In-Reply-To: <10748@nixpkgs.nixlore.dev>
 References: <10748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/310c30089e4088865c6af4e5177fabadf19f93f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/b6d0e5abe5d8d822e7b9ef149a7427145470b767
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not quite sure why the official Hydra gets a kernel panic in one of
-two VMs using the exact same kernels:
-
-https://hydra.nixos.org/build/26339384
-
-Because the kernel panic happens before stage 1, let's wait for the
-first VM to boot up and after the bootup is done, start the second one
-in hope that it won't trigger the panic.
-
-Oddly enough, whenever I run the test on my own Hydra and on my local
-machines, I don't get anything like that.
+There were quite a few configuration options which were tagged via
+<literal/>, so in order to keep consistency with other docbook manuals
+in the source tree, let's use <option/> here.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
-(cherry picked from commit baf1d1dcd77a66450adb54e22b5748566b06a8d7)
+(cherry picked from commit 02c25001953eaebbdea13fb28a865c958860ce97)
 ---
- nixos/tests/virtualbox.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-1509.xml | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/tests/virtualbox.nix b/nixos/tests/virtualbox.nix
-index 5a6c5a6ad0dc..acb2da3f18fb 100644
---- a/nixos/tests/virtualbox.nix
-+++ b/nixos/tests/virtualbox.nix
-@@ -430,11 +430,10 @@ in {
+diff --git a/nixos/doc/manual/release-notes/rl-1509.xml b/nixos/doc/manual/release-notes/rl-1509.xml
+index 93c75aa6269b..336d94c0e574 100644
+--- a/nixos/doc/manual/release-notes/rl-1509.xml
++++ b/nixos/doc/manual/release-notes/rl-1509.xml
+@@ -104,18 +104,18 @@ which contains the latest Elm platform.</para></listitem>
  
-       vbm("startvm test1");
-       waitForStartup_test1;
-+      waitForVMBoot_test1;
+   <para>Local printers are no longer shared or advertised by
+   default. This behavior can be changed by enabling
+-  <literal>services.printing.defaultShared</literal> or
+-  <literal>services.printing.browsing</literal> respectively.</para>
++  <option>services.printing.defaultShared</option> or
++  <option>services.printing.browsing</option> respectively.</para>
+ </listitem>
  
-       vbm("startvm test2");
-       waitForStartup_test2;
--
--      waitForVMBoot_test1;
-       waitForVMBoot_test2;
+ <listitem>
+   <para>
+     The VirtualBox host and guest options have been named more
+     consistently. They can now found in
+-    <literal>virtualisation.virtualbox.host.*</literal> instead of
+-    <literal>services.virtualboxHost.*</literal> and
+-    <literal>virtualisation.virtualbox.guest.*</literal> instead of
+-    <literal>services.virtualboxGuest.*</literal>.
++    <option>virtualisation.virtualbox.host.*</option> instead of
++    <option>services.virtualboxHost.*</option> and
++    <option>virtualisation.virtualbox.guest.*</option> instead of
++    <option>services.virtualboxGuest.*</option>.
+   </para>
+ </listitem>
  
-       $machine->screenshot("net_booted");
+@@ -203,7 +203,7 @@ nix-env -f &quot;&lt;nixpkgs&gt;&quot; -iA haskellPackages.cabal-install
+     The <literal>locate</literal> service no longer indexes the Nix store
+     by default, preventing packages with potentially numerous versions from
+     cluttering the output. Indexing the store can be activated by setting
+-    <literal>services.locate.includeStore = true</literal>.
++    <option>services.locate.includeStore = true</option>.
+   </para>
+ </listitem>
+ 
+@@ -239,7 +239,7 @@ nix-env -f &quot;&lt;nixpkgs&gt;&quot; -iA haskellPackages.cabal-install
+       discovered in the Diffie-Hellman key exchange</link> can now
+       replace OpenSSH's default version with one they generated
+       themselves using the new
+-      <literal>services.openssh.moduliFile</literal> option.
++      <option>services.openssh.moduliFile</option> option.
+       </para>
+   </listitem>
+ 
