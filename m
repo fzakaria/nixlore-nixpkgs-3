@@ -1,36 +1,48 @@
 From: =?utf-8?q?St=C3=A9phane_Jourdois?= <sjourdois@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] pythonPackages{cairocffi}: Hardcode cairo library path
-Date: Sat, 31 Oct 2015 10:19:42 +0000
-Message-ID: <10741.patch.1b44d3bacb87@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] pythonPackages{cairosvg}: add to repo
+Date: Sat, 31 Oct 2015 10:19:43 +0000
+Message-ID: <10741.patch.2974fc8751cd@nixpkgs.nixlore.dev>
 In-Reply-To: <10741@nixpkgs.nixlore.dev>
 References: <10741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10741/commits/1b44d3bacb878c732cf6c1da665a48c96ff817d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10741/commits/2974fc8751cd132acdd3a7e34c6d8c0b0c023aab
 X-GitHub-Login: sjourdois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7ca1b919e556..d71f14062f91 100644
+index d71f14062f91..fa6c1fb0af7d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1854,7 +1854,12 @@ let
-       md5 = "e26d06a8d8b16c7210414ce15d453636";
-     };
+@@ -1869,6 +1869,25 @@ let
+   };
  
--    propagatedBuildInputs = with self; [ cffi ];
-+    propagatedBuildInputs = with self; [ pkgs.cairo cffi ];
+ 
++  cairosvg = buildPythonPackage rec {
++    version = "1.0.18";
++    name = "cairosvg-${version}";
 +
-+    patchPhase = ''
-+      # Hardcode cairo library path
-+      sed -e 's,ffi\.dlopen(,&"${pkgs.cairo}/lib/" + ,' -i cairocffi/__init__.py
-+    '';
++    src = pkgs.fetchurl {
++      url = "http://pypi.python.org/packages/source/C/CairoSVG/CairoSVG-${version}.tar.gz";
++      sha256 = "01lpm38qp7xlnv8jv7qg48j44p5088dwfsrcllgs5fz355lrfds1";
++    };
++
++    propagatedBuildInputs = with self; [ cairocffi ];
++
++    meta = {
++      homepage = https://cairosvg.org;
++      license = "LGPLv3";
++      description = "SVG converter based on Cairo";
++    };
++  };
++
++
+   carrot = buildPythonPackage rec {
+     name = "carrot-0.10.7";
  
-     meta = {
-       homepage = https://github.com/SimonSapin/cairocffi;
