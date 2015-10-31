@@ -1,61 +1,65 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] gitinspector: init at 0.4.1
-Date: Sat, 31 Oct 2015 13:00:15 +0000
-Message-ID: <10748.patch.52a88113a71c@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] swig2: Enable on Darwin
+Date: Sat, 31 Oct 2015 13:00:16 +0000
+Message-ID: <10748.patch.1bcda85e8d12@nixpkgs.nixlore.dev>
 In-Reply-To: <10748@nixpkgs.nixlore.dev>
 References: <10748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/52a88113a71c77bdab956eeea41ca3e1926fe58f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/1bcda85e8d127cd0f9bff4e2ee85d9a439a0a3a3
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 452ebd19879e626dc95329d5f1bee56b9154950e)
----
- .../gitinspector/default.nix                  | 21 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/applications/version-management/gitinspector/default.nix
+(cherry picked from commit fbaaa9cccc868bd9cb33b97c08997ca37e9a66b8)
 
-diff --git a/pkgs/applications/version-management/gitinspector/default.nix b/pkgs/applications/version-management/gitinspector/default.nix
-new file mode 100644
-index 000000000000..43df0e5b885f
---- /dev/null
-+++ b/pkgs/applications/version-management/gitinspector/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, fetchzip, buildPythonPackage }:
-+
-+buildPythonPackage rec {
-+  name = "gitinspector-${version}";
-+  version = "0.4.1";
-+  namePrefix = "";
-+
-+  src = fetchzip {
-+    url = "https://github.com/ejwa/gitinspector/archive/v${version}.tar.gz";
-+    sha256 = "07kjvf9cj6g6gvjgnnas5facm3nhxppf0l0fcxyd4vq6xhdb3swp";
-+    name = name + "-src";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/ejwa/gitinspector;
-+    description = "Statistical analysis tool for git repositories";
-+    license = licenses.gpl3;
-+    platforms = platforms.all;
-+    maintainers = [ maintainers.bjornfor ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cb07cddcc47d..f2e99cb3789e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1640,6 +1640,8 @@ let
+Conflicts:
+	pkgs/development/tools/misc/swig/3.x.nix
+---
+ pkgs/development/tools/misc/swig/2.x.nix | 6 +++---
+ pkgs/development/tools/misc/swig/3.x.nix | 7 +++----
+ 2 files changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/swig/2.x.nix b/pkgs/development/tools/misc/swig/2.x.nix
+index 5cfc39a5254a..48ba12ccd9c9 100644
+--- a/pkgs/development/tools/misc/swig/2.x.nix
++++ b/pkgs/development/tools/misc/swig/2.x.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, autoconf, automake, libtool, bison, pcre }:
++{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, bison, pcre }:
  
-   gitfs = callPackage ../tools/filesystems/gitfs { };
+ stdenv.mkDerivation rec {
+   name = "swig-${version}";
+@@ -41,8 +41,8 @@ stdenv.mkDerivation rec {
+     # Licensing is a mess: http://www.swig.org/Release/LICENSE .
+     license = "BSD-style";
  
-+  gitinspector = callPackage ../applications/version-management/gitinspector { };
-+
-   gitlab = callPackage ../applications/version-management/gitlab {
-     ruby = ruby_2_1_3;
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+ 
+-    maintainers = with stdenv.lib.maintainers; [ urkud ];
++    maintainers = [ lib.maintainers.urkud ];
    };
+ }
+diff --git a/pkgs/development/tools/misc/swig/3.x.nix b/pkgs/development/tools/misc/swig/3.x.nix
+index 88e73276a77f..30ba50eb19da 100644
+--- a/pkgs/development/tools/misc/swig/3.x.nix
++++ b/pkgs/development/tools/misc/swig/3.x.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, autoconf, automake, libtool, bison, pcre }:
++{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, bison, pcre }:
+ 
+ stdenv.mkDerivation rec {
+   name = "swig-${version}";
+@@ -41,8 +41,7 @@ stdenv.mkDerivation rec {
+     # Licensing is a mess: http://www.swig.org/Release/LICENSE .
+     license = "BSD-style";
+ 
+-    platforms = stdenv.lib.platforms.linux;
+-
+-    maintainers = with stdenv.lib.maintainers; [ urkud ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    maintainers = [ lib.maintainers.urkud ];
+   };
+ }
