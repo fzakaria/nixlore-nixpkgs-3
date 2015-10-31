@@ -1,39 +1,37 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] ec2-ami-tools: Update to 1.5.7
-Date: Sat, 31 Oct 2015 13:00:43 +0000
-Message-ID: <10748.patch.f1f5181f4cf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] ec2-api-tools: Update to 1.7.5.1
+Date: Sat, 31 Oct 2015 13:00:44 +0000
+Message-ID: <10748.patch.f01ac81a8f3f@nixpkgs.nixlore.dev>
 In-Reply-To: <10748@nixpkgs.nixlore.dev>
 References: <10748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/f1f5181f4cf3de7ac8ba02132c9bbbc0d316b34c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/f01ac81a8f3ff2183ea6126cf3088469d3c06d0b
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b3d4b1bef278987103c2258148d5f4b05a6776a6)
+(cherry picked from commit 5ab7a37febe3acce36bf659bbbc430fb572c73d8)
 ---
- pkgs/tools/virtualization/ec2-ami-tools/default.nix | 4 ++--
+ pkgs/tools/virtualization/ec2-api-tools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/virtualization/ec2-ami-tools/default.nix b/pkgs/tools/virtualization/ec2-ami-tools/default.nix
-index dad581c93d06..dee14db46bcf 100644
---- a/pkgs/tools/virtualization/ec2-ami-tools/default.nix
-+++ b/pkgs/tools/virtualization/ec2-ami-tools/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/tools/virtualization/ec2-api-tools/default.nix b/pkgs/tools/virtualization/ec2-api-tools/default.nix
+index 5ffba07087ad..86ad36886c9f 100644
+--- a/pkgs/tools/virtualization/ec2-api-tools/default.nix
++++ b/pkgs/tools/virtualization/ec2-api-tools/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, unzip, makeWrapper, jre }:
+ 
  stdenv.mkDerivation rec {
-   name = "ec2-ami-tools-${version}";
- 
--  version = "1.5.6";
-+  version = "1.5.7";
- 
-   buildInputs = [ unzip makeWrapper ];
+-  name = "ec2-api-tools-1.6.5.1";
++  name = "ec2-api-tools-1.7.5.1";
  
    src = fetchurl {
-     url = "http://s3.amazonaws.com/ec2-downloads/${name}.zip";
--    sha256 = "0227370qbm26qaqvscqxv6002bqwy2i5fdhbhpwfnbymh7jz59ks";
-+    sha256 = "17xj7xmdbcwdbzalhfs6yyiwa64978mk3li39l949qfjjgrxjias";
+     url = "http://tarballs.nixos.org/${name}.zip";
+-    sha256 = "1j2pc20vggi4hv950999mhh7dl6475yma76nyj6k0hzkd1lf5hda";
++    sha256 = "0figmvcm82ghmpz3018ihysz8zpxpysgbpdx7rmciq9y80qbw6l5";
    };
  
-   # Amazon EC2 requires that disk images are writable.  If they're
+   buildInputs = [ unzip makeWrapper ];
