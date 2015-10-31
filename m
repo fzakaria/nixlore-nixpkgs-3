@@ -1,179 +1,190 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] cabal2nix: update to version 20150922
-Date: Sat, 31 Oct 2015 13:00:29 +0000
-Message-ID: <10748.patch.496a5e44c350@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] lambdabot: rework custom modules and configuration
+Date: Sat, 31 Oct 2015 13:00:30 +0000
+Message-ID: <10748.patch.c20724a35041@nixpkgs.nixlore.dev>
 In-Reply-To: <10748@nixpkgs.nixlore.dev>
 References: <10748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/496a5e44c35050b0803f07a7320637ebf3106457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/c20724a350416dc570384530908ea3159a2cba9a
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5c1afdd5f60989f533a62ba5b4b898680afad693)
+(cherry picked from commit 57c33c1c54dba43c52b0e2d488dd4a77b3a896e2)
 ---
- .../tools/haskell/cabal2nix/cabal2nix.nix     | 13 +++++-----
- .../cabal2nix/distribution-nixpkgs.nix        | 24 ++++++++++--------
- .../tools/haskell/cabal2nix/hackage2nix.nix   | 18 +++++++------
- .../tools/haskell/cabal2nix/language-nix.nix  | 25 -------------------
- 4 files changed, 31 insertions(+), 49 deletions(-)
- delete mode 100644 pkgs/development/tools/haskell/cabal2nix/language-nix.nix
+ .../haskell/lambdabot/custom-config.patch     | 49 +++++++++++++++++++
+ .../tools/haskell/lambdabot/default.nix       | 37 ++++++--------
+ .../tools/haskell/mueval/default.nix          |  6 +--
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 4 files changed, 69 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/development/tools/haskell/lambdabot/custom-config.patch
 
-diff --git a/pkgs/development/tools/haskell/cabal2nix/cabal2nix.nix b/pkgs/development/tools/haskell/cabal2nix/cabal2nix.nix
-index c7cc21a823c0..89a56f1dbada 100644
---- a/pkgs/development/tools/haskell/cabal2nix/cabal2nix.nix
-+++ b/pkgs/development/tools/haskell/cabal2nix/cabal2nix.nix
-@@ -1,16 +1,17 @@
--{ mkDerivation, ansi-wl-pprint, base, Cabal, containers, distribution-nixpkgs
--, fetchFromGitHub, language-nix, lens, optparse-applicative, pretty, pretty-show
--, stdenv, nix-prefetch-scripts, makeWrapper
-+{ mkDerivation, ansi-wl-pprint, base, Cabal, containers
-+, distribution-nixpkgs, language-nix, lens, optparse-applicative
-+, pretty, pretty-show, stdenv, text, yaml
-+, nix-prefetch-scripts, makeWrapper, fetchFromGitHub
+diff --git a/pkgs/development/tools/haskell/lambdabot/custom-config.patch b/pkgs/development/tools/haskell/lambdabot/custom-config.patch
+new file mode 100644
+index 000000000000..db467f8dd29b
+--- /dev/null
++++ b/pkgs/development/tools/haskell/lambdabot/custom-config.patch
+@@ -0,0 +1,49 @@
++diff --git a/src/Main.hs b/src/Main.hs
++index 61da2f3..39e5c9b 100644
++--- a/src/Main.hs
+++++ b/src/Main.hs
++@@ -73,11 +73,14 @@ main = do
++     config' <- sequence config
++     dir <- P.getDataDir
++     exitWith <=< lambdabotMain modulesInfo $
++-        [dataDir ==> dir, lbVersion ==> P.version] ++ config'
+++        [dataDir ==> dir, lbVersion ==> P.version] ++ configInfo ++ config'
++ 
++ -- special online target for ghci use
++ online :: [String] -> IO ()
++ online strs = do
++     dir <- P.getDataDir
++-    void $ lambdabotMain modulesInfo
++-        [dataDir ==> dir, lbVersion ==> P.version, onStartupCmds ==> strs]
+++    void $ lambdabotMain modulesInfo $
+++        [dataDir ==> dir, lbVersion ==> P.version, onStartupCmds ==> strs] ++ configInfo
+++
+++configInfo :: [DSum Config Identity]
+++configInfo = @config@
++diff --git a/src/Modules.hs b/src/Modules.hs
++index 036ea1f..eaafa50 100644
++--- a/src/Modules.hs
+++++ b/src/Modules.hs
++@@ -14,10 +14,15 @@ import Lambdabot.Plugin.Reference
++ import Lambdabot.Plugin.Social
++ 
++ modulesInfo :: Modules
++-modulesInfo = $(modules $ corePlugins
++-    ++ haskellPlugins
++-    ++ ["irc", "localtime", "topic"] -- ircPlugins
++-    ++ ["dummy", "fresh", "todo"] -- miscPlugins
++-    ++ ["bf", "dice", "elite", "filter", "quote", "slap", "unlambda", "vixen"] -- noveltyPlugins
++-    ++ referencePlugins
++-    ++ socialPlugins)
+++modulesInfo =
+++  $(modules $
+++    let oldDefaultModules =
+++          corePlugins
+++          ++ haskellPlugins
+++          ++ ["irc", "localtime", "topic"] -- ircPlugins
+++          ++ ["dummy", "fresh", "todo"] -- miscPlugins
+++          ++ ["bf", "dice", "elite", "filter", "quote", "slap", "unlambda", "vixen"] -- noveltyPlugins
+++          ++ referencePlugins
+++          ++ socialPlugins
+++    in @modules@
+++   )
+diff --git a/pkgs/development/tools/haskell/lambdabot/default.nix b/pkgs/development/tools/haskell/lambdabot/default.nix
+index f2462ed54e17..01dfe339d141 100644
+--- a/pkgs/development/tools/haskell/lambdabot/default.nix
++++ b/pkgs/development/tools/haskell/lambdabot/default.nix
+@@ -1,16 +1,9 @@
+-{ lib, makeWrapper, haskellngPackages
++{ lib, haskell-lib, fetchpatch, makeWrapper, haskellPackages
+ , mueval
+ , withDjinn ? true
+ , aspell ? null
+ , packages ? (pkgs: [])
+-, modules ? ''
+-    haskellPlugins
+-    ++ ["irc", "localtime", "topic"]
+-    ++ ["dummy", "fresh", "todo"]
+-    ++ ["bf", "dice", "elite", "filter", "quote", "slap", "unlambda", "vixen"]
+-    ++ referencePlugins
+-    ++ socialPlugins
+-''
++, modules ? "oldDefaultModules"
+ , configuration ? "[]"
  }:
  
- mkDerivation rec {
-   pname = "cabal2nix";
--  version = "20150903";
-+  version = "20150922";
-   src = fetchFromGitHub {
-     owner = "nixos";
-     repo = "cabal2nix";
-     rev = "v${version}";
--    sha256 = "1cniaymgwz96bjchan49jv627wjbymc3vs48w1p19qj2k9rly6q7";
-+    sha256 = "17s800yd8mm48yjjqiayvycaf8z0y1giwp8jp271875wdrx3p75a";
-   };
-   postUnpack = "sourceRoot+=/${pname}";
-   isLibrary = false;
-@@ -18,7 +19,7 @@ mkDerivation rec {
-   enableSharedExecutables = false;
-   executableHaskellDepends = [
-     ansi-wl-pprint base Cabal containers distribution-nixpkgs
--    language-nix lens optparse-applicative pretty pretty-show
-+    language-nix lens optparse-applicative pretty pretty-show text yaml
-   ];
-   executableToolDepends = [ makeWrapper ];
-   postInstall = ''
-diff --git a/pkgs/development/tools/haskell/cabal2nix/distribution-nixpkgs.nix b/pkgs/development/tools/haskell/cabal2nix/distribution-nixpkgs.nix
-index 694b452dd816..6c2243628daa 100644
---- a/pkgs/development/tools/haskell/cabal2nix/distribution-nixpkgs.nix
-+++ b/pkgs/development/tools/haskell/cabal2nix/distribution-nixpkgs.nix
-@@ -1,31 +1,33 @@
- { mkDerivation, aeson, base, bytestring, Cabal, containers, deepseq
--, deepseq-generics, directory, doctest, fetchFromGitHub, filepath
--, hackage-db, hspec, language-nix, lens, pretty, process, SHA
--, split, stdenv, transformers, utf8-string
-+, deepseq-generics, directory, doctest, filepath, hackage-db
-+, hashable, hspec, language-nix, lens, pretty, process, QuickCheck
-+, SHA, split, stdenv, text, transformers, unordered-containers
-+, utf8-string, yaml, fetchFromGitHub
+@@ -18,34 +11,32 @@
+ 
+ let allPkgs = pkgs: mueval.defaultPkgs pkgs ++ [ pkgs.lambdabot-trusted ] ++ packages pkgs;
+     mueval' = mueval.override {
+-      inherit haskellngPackages;
++      inherit haskellPackages;
+       packages = allPkgs;
+     };
+     bins = lib.makeSearchPath "bin" ([ mueval'
+-                                       (haskellngPackages.ghcWithPackages allPkgs)
+-                                       haskellngPackages.unlambda
+-                                       haskellngPackages.brainfuck
++                                       (haskellPackages.ghcWithPackages allPkgs)
++                                       haskellPackages.unlambda
++                                       haskellPackages.brainfuck
+                                      ]
+-                                     ++ lib.optional withDjinn haskellngPackages.djinn
++                                     ++ lib.optional withDjinn haskellPackages.djinn
+                                      ++ lib.optional (aspell != null) aspell
+                                     );
+-    modulesStr = lib.replaceChars ["\n"] [" "] ("corePlugins ++ " + modules);
++    modulesStr = lib.replaceChars ["\n"] [" "] modules;
+     configStr = lib.replaceChars ["\n"] [" "] configuration;
+ 
+-in lib.overrideDerivation haskellngPackages.lambdabot (self: {
++in haskell-lib.overrideCabal haskellPackages.lambdabot (self: {
++  patches = (self.patches or []) ++ [ ./custom-config.patch ];
+   postPatch = (self.postPatch or "") + ''
+-    sed -i 's/\(\$(modules \$ \).*/\1@modules@)/; /@modules@/q' src/Modules.hs
+-    # not via sed to avoid escaping issues
+-    substituteInPlace src/Modules.hs \
+-      --replace '@modules@' '${modulesStr}'
+-    sed -i 's/\[dataDir :=> dir\]/@config@ ++ \0/' src/Main.hs
+     substituteInPlace src/Main.hs \
+       --replace '@config@' '${configStr}'
++    substituteInPlace src/Modules.hs \
++      --replace '@modules@' '${modulesStr}'
+   '';
+ 
+-  buildInputs = self.buildInputs ++ [ makeWrapper ];
++  buildTools = (self.buildTools or []) ++ [ makeWrapper ];
+ 
+-  postInstall = (self.postInstall or "") + lib.optionalString (bins != "") ''
++  postInstall = (self.postInstall or "") + ''
+     wrapProgram $out/bin/lambdabot \
+       --prefix PATH ":" '${bins}'
+   '';
+diff --git a/pkgs/development/tools/haskell/mueval/default.nix b/pkgs/development/tools/haskell/mueval/default.nix
+index aa445238f225..3b4a6406f703 100644
+--- a/pkgs/development/tools/haskell/mueval/default.nix
++++ b/pkgs/development/tools/haskell/mueval/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, makeWrapper, haskellngPackages, packages ? (pkgs: [])
++{ stdenv, makeWrapper, haskellPackages, packages ? (pkgs: [])
  }:
  
- mkDerivation rec {
-   pname = "distribution-nixpkgs";
--  version = "20150903";
-+  version = "20150922";
-   src = fetchFromGitHub {
-     owner = "nixos";
-     repo = "cabal2nix";
-     rev = "v${version}";
--    sha256 = "1cniaymgwz96bjchan49jv627wjbymc3vs48w1p19qj2k9rly6q7";
-+    sha256 = "17s800yd8mm48yjjqiayvycaf8z0y1giwp8jp271875wdrx3p75a";
-   };
-   postUnpack = "sourceRoot+=/${pname}";
-   libraryHaskellDepends = [
--    aeson base bytestring Cabal containers deepseq deepseq-generics
--    directory doctest filepath hackage-db hspec language-nix lens
--    pretty process SHA split transformers utf8-string
-+    aeson base bytestring Cabal containers deepseq-generics directory
-+    filepath hackage-db hashable language-nix lens pretty process SHA
-+    split text transformers unordered-containers utf8-string yaml
-   ];
-   testHaskellDepends = [
-     aeson base bytestring Cabal containers deepseq deepseq-generics
--    directory doctest filepath hackage-db hspec language-nix lens
--    pretty process SHA split transformers utf8-string
-+    directory doctest filepath hackage-db hashable hspec language-nix
-+    lens pretty process QuickCheck SHA split text transformers
-+    unordered-containers utf8-string yaml
-   ];
-   homepage = "https://github.com/nixos/cabal2nix#readme";
--  description = "Convert Cabal files into Nix build instructions";
-+  description = "Data types and functions to manipulate the Nixpkgs distribution";
-   license = stdenv.lib.licenses.bsd3;
-   maintainers = with stdenv.lib.maintainers; [ simons ];
- }
-diff --git a/pkgs/development/tools/haskell/cabal2nix/hackage2nix.nix b/pkgs/development/tools/haskell/cabal2nix/hackage2nix.nix
-index 0f7a31652da9..422ab0fb18f1 100644
---- a/pkgs/development/tools/haskell/cabal2nix/hackage2nix.nix
-+++ b/pkgs/development/tools/haskell/cabal2nix/hackage2nix.nix
-@@ -1,24 +1,28 @@
--{ mkDerivation, base, Cabal, containers, distribution-nixpkgs
--, fetchFromGitHub, filepath, language-nix, lens, monad-par
--, monad-par-extras, mtl, optparse-applicative, pretty, stdenv
-+{ mkDerivation, aeson, base, bytestring, Cabal, containers
-+, deepseq-generics, directory, distribution-nixpkgs, filepath
-+, language-nix, lens, monad-par, monad-par-extras, mtl
-+, optparse-applicative, pretty, SHA, split, stackage-types, stdenv
-+, text, time, utf8-string, yaml, fetchFromGitHub
- }:
+ let defaultPkgs = pkgs: [ pkgs.show
+@@ -6,14 +6,14 @@ let defaultPkgs = pkgs: [ pkgs.show
+                           pkgs.QuickCheck
+                           pkgs.mtl
+                         ];
+-    env = haskellngPackages.ghcWithPackages
++    env = haskellPackages.ghcWithPackages
+            (pkgs: defaultPkgs pkgs ++ packages pkgs);
+     libDir = "${env}/lib/ghc-${env.version}";
  
- mkDerivation rec {
-   pname = "hackage2nix";
--  version = "20150903";
-+  version = "20150922";
-   src = fetchFromGitHub {
-     owner = "nixos";
-     repo = "cabal2nix";
-     rev = "v${version}";
--    sha256 = "1cniaymgwz96bjchan49jv627wjbymc3vs48w1p19qj2k9rly6q7";
-+    sha256 = "17s800yd8mm48yjjqiayvycaf8z0y1giwp8jp271875wdrx3p75a";
-   };
-   postUnpack = "sourceRoot+=/${pname}";
-   isLibrary = false;
-   isExecutable = true;
-   enableSharedExecutables = false;
-   executableHaskellDepends = [
--    base Cabal containers distribution-nixpkgs filepath language-nix
--    lens monad-par monad-par-extras mtl optparse-applicative pretty
-+    aeson base bytestring Cabal containers deepseq-generics directory
-+    distribution-nixpkgs filepath language-nix lens monad-par
-+    monad-par-extras mtl optparse-applicative pretty SHA split
-+    stackage-types text time utf8-string yaml
-   ];
-   postInstall = ''
-     exe=$out/bin/${pname}
-diff --git a/pkgs/development/tools/haskell/cabal2nix/language-nix.nix b/pkgs/development/tools/haskell/cabal2nix/language-nix.nix
-deleted file mode 100644
-index b1034cb0a6c7..000000000000
---- a/pkgs/development/tools/haskell/cabal2nix/language-nix.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{ mkDerivation, base, deepseq, doctest, fetchFromGitHub, lens
--, pretty, QuickCheck, regex-posix, stdenv
--}:
--
--mkDerivation rec {
--  pname = "language-nix";
--  version = "20150903";
--  src = fetchFromGitHub {
--    owner = "nixos";
--    repo = "cabal2nix";
--    rev = "v${version}";
--    sha256 = "1cniaymgwz96bjchan49jv627wjbymc3vs48w1p19qj2k9rly6q7";
--  };
--  postUnpack = "sourceRoot+=/${pname}";
--  libraryHaskellDepends = [
--    base deepseq doctest lens pretty QuickCheck regex-posix
--  ];
--  testHaskellDepends = [
--    base deepseq doctest lens pretty QuickCheck regex-posix
--  ];
--  homepage = "https://github.com/nixos/cabal2nix#readme";
--  description = "Data types and useful functions to represent and manipulate the Nix language";
--  license = stdenv.lib.licenses.bsd3;
--  maintainers = with stdenv.lib.maintainers; [ simons ];
--}
+ in stdenv.mkDerivation {
+   name = "mueval-env";
+ 
+-  inherit (haskellngPackages) mueval;
++  inherit (haskellPackages) mueval;
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eb8aef925b63..ea5eea3e69f9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8035,7 +8035,9 @@ let
+ 
+   readosm = callPackage ../development/libraries/readosm { };
+ 
+-  lambdabot = callPackage ../development/tools/haskell/lambdabot { };
++  lambdabot = callPackage ../development/tools/haskell/lambdabot {
++    haskell-lib = haskell.lib;
++  };
+ 
+   leksah = callPackage ../development/tools/haskell/leksah {
+     inherit (haskellPackages) ghcWithPackages;
