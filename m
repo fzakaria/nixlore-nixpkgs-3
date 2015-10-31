@@ -1,44 +1,35 @@
-From: "Demin Dmitriy" <demindf@gmail.com>
+From: "leenaars" <michiel.ml@nlnet.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] sublime3: add myself as a maintainer
-Date: Sat, 31 Oct 2015 14:19:15 +0000
-Message-ID: <10749.patch.8a1e5d9a27f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] Add Dutch tax programme for 2014 + also the one for entrepreneurs for 2013 and 2014
+Date: Sat, 31 Oct 2015 14:19:16 +0000
+Message-ID: <10749.patch.36383190bce1@nixpkgs.nixlore.dev>
 In-Reply-To: <10749@nixpkgs.nixlore.dev>
 References: <10749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/8a1e5d9a27f8ff6f4c2f245fa3ffddc573fee341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/36383190bce189f5043e5acdfaedc2714c482b99
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix                            | 1 +
- pkgs/applications/editors/sublime3/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index b64c236bde35..6589f2ef35fd 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -76,6 +76,7 @@
-   dbohdan = "Danyil Bohdan <danyil.bohdan@gmail.com>";
-   DerGuteMoritz = "Moritz Heidkamp <moritz@twoticketsplease.de>";
-   deepfire = "Kosyrev Serge <_deepfire@feelingofgreen.ru>";
-+  demin-dmitriy = "Dmitriy Demin <demindf@gmail.com>";
-   desiderius = "Didier J. Devroye <didier@devroye.name>";
-   devhell = "devhell <\"^\"@regexmail.net>";
-   dezgeg = "Tuomas Tynkkynen <tuomas.tynkkynen@iki.fi>";
-diff --git a/pkgs/applications/editors/sublime3/default.nix b/pkgs/applications/editors/sublime3/default.nix
-index aa5492dbe7ad..49c30a1f6d60 100644
---- a/pkgs/applications/editors/sublime3/default.nix
-+++ b/pkgs/applications/editors/sublime3/default.nix
-@@ -76,7 +76,7 @@ in stdenv.mkDerivation {
-   meta = with stdenv.lib; {
-     description = "Sophisticated text editor for code, markup and prose";
-     homepage = https://www.sublimetext.com/;
--    maintainers = with maintainers; [ wmertens ];
-+    maintainers = with maintainers; [ wmertens demin-dmitriy ];
-     license = licenses.unfree;
-     platforms = platforms.linux;
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d4c2c2da0f49..3ec52c693d8e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10775,6 +10775,12 @@ let
+ 
+   aangifte2013 = callPackage_i686 ../applications/taxes/aangifte-2013 { };
+ 
++  aangifte2014 = callPackage_i686 ../applications/taxes/aangifte-2014 { };
++
++  aangifte2013wa = callPackage_i686 ../applications/taxes/aangifte-2013-wa { };
++
++  aangifte2014wa = callPackage_i686 ../applications/taxes/aangifte-2014-wa { };
++
+   abcde = callPackage ../applications/audio/abcde {
+     inherit (perlPackages) DigestSHA MusicBrainz MusicBrainzDiscID;
+     inherit (pythonPackages) eyeD3;
