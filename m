@@ -1,51 +1,54 @@
-From: "Enrico Fasoli" <fazius2009@gmail.com>
+From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] ogre: replace broken hg clone url with http url (to speed up download)
-Date: Sat, 31 Oct 2015 13:01:08 +0000
-Message-ID: <10748.patch.bfef25de6130@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] idea-{community,ultimate}: 14.1.4 -> 14.1.5
+Date: Sat, 31 Oct 2015 13:01:09 +0000
+Message-ID: <10748.patch.92f2a1ca7eae@nixpkgs.nixlore.dev>
 In-Reply-To: <10748@nixpkgs.nixlore.dev>
 References: <10748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/bfef25de613093963a8e0f680292f1e71a22d118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/92f2a1ca7eae78c80885b95a50bf6ddae7c67195
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Old package expression had two problems:
-
-* source download link was broken
-* when working, it downloaded almost 400 MB of data because it cloned
-  the entire mercurial repo, via http it's only about 140 MB.
-
-[Bjørn: extend commit message]
-
-(cherry picked from commit fb6403aeaac2392b4de0d5508d161bd22dcff0e6)
 ---
- pkgs/development/libraries/ogre/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/applications/editors/idea/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/ogre/default.nix b/pkgs/development/libraries/ogre/default.nix
-index 93803b61fb14..51782449a252 100644
---- a/pkgs/development/libraries/ogre/default.nix
-+++ b/pkgs/development/libraries/ogre/default.nix
-@@ -1,4 +1,4 @@
--{ fetchhg, stdenv
-+{ fetchurl, stdenv
- , cmake, mesa
- , freetype, freeimage, zziplib, randrproto, libXrandr
- , libXaw, freeglut, libXt, libpng, boost, ois
-@@ -10,10 +10,9 @@
- stdenv.mkDerivation {
-   name = "ogre-1.9.0";
+diff --git a/pkgs/applications/editors/idea/default.nix b/pkgs/applications/editors/idea/default.nix
+index e394ae4d6a38..edf9559baafe 100644
+--- a/pkgs/applications/editors/idea/default.nix
++++ b/pkgs/applications/editors/idea/default.nix
+@@ -237,25 +237,25 @@ in
  
--  src = fetchhg {
--    url = "https://bitbucket.org/sinbad/ogre/src/";
--    rev = "v1-9-0";
--    sha256 = "06hnf4c2kpycm3mglwdyywvj931k8ym808c15xighpyd8h9j4xdi";
-+  src = fetchurl {
-+     url = "https://bitbucket.org/sinbad/ogre/get/v1-9-0.tar.gz";
-+     sha256 = "0p8gyn293qn3iyiy1smfmjd9zpnjb8h2zgvff8778fwh0ylbmlpa";
+   idea-community = buildIdea rec {
+     name = "idea-community-${version}";
+-    version = "14.1.4";
+-    build = "IC-141.1532.4";
++    version = "14.1.5";
++    build = "IC-141.2735.5";
+     description = "Integrated Development Environment (IDE) by Jetbrains, community edition";
+     license = stdenv.lib.licenses.asl20;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/idea/ideaIC-${version}.tar.gz";
+-      sha256 = "1yx93dfbajk2icm2jkfp5s5jnr1czyk179va3n5zndzzhzags4xx";
++      sha256 = "196rijl2k24ysjihdsisfy8hjl21wcn98fn8wagvxsvjf7anyg9k";
+     };
    };
  
-   cmakeFlags = [ "-DOGRE_INSTALL_SAMPLES=yes" ]
+   idea-ultimate = buildIdea rec {
+     name = "idea-ultimate-${version}";
+-    version = "14.1.4";
+-    build = "IU-141.1532.4";
++    version = "14.1.5";
++    build = "IU-141.2735.5";
+     description = "Integrated Development Environment (IDE) by Jetbrains, requires paid license";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/idea/ideaIU-${version}.tar.gz";
+-      sha256 = "1hxs0mh35r43iqd1i1s2g1ha91q2wnb6xs95w572khzjm5dznvaw";
++      sha256 = "0wxb7m0k3kbjnr42rwzsk4g09qxqsmnpsdj769azamvsr4p904k9";
+     };
+   };
+ 
