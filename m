@@ -1,81 +1,75 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] openjdk7: u80b32 -> u85b02
-Date: Sat, 31 Oct 2015 14:19:20 +0000
-Message-ID: <10749.patch.55a4156389fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] openjdk8: u60b24 -> u72b04
+Date: Sat, 31 Oct 2015 14:19:21 +0000
+Message-ID: <10749.patch.be63d58974d4@nixpkgs.nixlore.dev>
 In-Reply-To: <10749@nixpkgs.nixlore.dev>
 References: <10749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/55a4156389fb2a82a319c53652ef03a6de169ccf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/be63d58974d4a7490c73df4fccce8e5823f7d980
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/7.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ pkgs/development/compilers/openjdk/8.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/7.nix b/pkgs/development/compilers/openjdk/7.nix
-index 19dec917bf82..8acd7f69cbb8 100644
---- a/pkgs/development/compilers/openjdk/7.nix
-+++ b/pkgs/development/compilers/openjdk/7.nix
-@@ -17,9 +17,9 @@ let
+diff --git a/pkgs/development/compilers/openjdk/8.nix b/pkgs/development/compilers/openjdk/8.nix
+index 0e9184e1c628..845aebdc2505 100644
+--- a/pkgs/development/compilers/openjdk/8.nix
++++ b/pkgs/development/compilers/openjdk/8.nix
+@@ -17,42 +17,42 @@ let
      else
        throw "openjdk requires i686-linux or x86_64 linux";
  
--  update = "80";
-+  update = "85";
- 
--  build = "32";
-+  build = "02";
- 
-   # On x86 for heap sizes over 700MB disable SEGMEXEC and PAGEEXEC as well.
+-  update = "60";
+-  build = "24";
++  update = "72";
++  build = "04";
+   baseurl = "http://hg.openjdk.java.net/jdk8u/jdk8u";
+   repover = "jdk8u${update}-b${build}";
    paxflags = if stdenv.isi686 then "msp" else "m";
-@@ -33,31 +33,31 @@ let
-   repover = "jdk7u${update}-b${build}";
-   jdk7 = fetchurl {
-     url = "${baseurl}/archive/${repover}.tar.gz";
--    sha256 = "1r8xnn87nmqaq2f8i3cp3i9ngq66k0c0wgkdq5cf59lkgs8wkcdi";
-+    sha256 = "1fs0vphf0z2hi51hzlw3ix80b9byah1mzhy5csh9j5f200q3ykk5";
-   };
+   jdk8 = fetchurl {
+              url = "${baseurl}/archive/${repover}.tar.gz";
+-             sha256 = "1gxfyz5kdl3xgfmn6gr65hj66zh5p67y1g0hxdbps1h8gcc6iqwp";
++             sha256 = "07akz911xr1x28apxpk4vf9d5d76q3kzayjzdmg5czpd25fq122f";
+           };
    langtools = fetchurl {
-     url = "${baseurl}/langtools/archive/${repover}.tar.gz";
--    sha256 = "01alj6pfrjqyf4irll9wg34h4w9nmb3973lvbacs528qm1nxgh9r";
-+    sha256 = "0n2cp0az2fyhaf34fmhiy57mdyp78596z7426alrww0jrv5491az";
-   };
+              url = "${baseurl}/langtools/archive/${repover}.tar.gz";
+-             sha256 = "0a8kmfcnw92hvhivmpa9g22k1lvcr64zjw7x1gjj1j6zx7r579ck";
++             sha256 = "0d6b213phkrl8mcfydiv1lp9xifwb36rpxlkpkjnamzk4dxsvwwc";
+           };
    hotspot = fetchurl {
-     url = "${baseurl}/hotspot/archive/${repover}.tar.gz";
--    sha256 = "14zla8axmg5344zf45i4cj7yyli0kmdjsh9yalmzqaphpkqjqpf2";
-+    sha256 = "1l38wniq69vqlfk2rz8bmwly9wxrvlizf95x3wm2d0m5fsqsxhri";
-   };
+              url = "${baseurl}/hotspot/archive/${repover}.tar.gz";
+-             sha256 = "0k68wqwg5fz8i2za9dg2zfx4db5zcbls31vk2abrqrwp31ik0y4y";
++             sha256 = "12hzkwy0rhpqkj9imh90x6qi6hdg19mib1vnpb76w27p3yfr7x3j";
+           };
    corba = fetchurl {
-     url = "${baseurl}/corba/archive/${repover}.tar.gz";
--    sha256 = "19z3ay3f2q7r2ra03c6wy8b5rbdbrkq5g2dzhrqcg0n4iydd3c40";
-+    sha256 = "0wys2zs1wvfiggvmqfmmgfamdqm5jln1sflc18w7bfzn4i77yy5j";
-   };
+              url = "${baseurl}/corba/archive/${repover}.tar.gz";
+-             sha256 = "0rc8m5jrwjzrbxnzbhxjm265z23ky6v11g8sgcb6flr0l636fwvn";
++             sha256 = "1qxs34wl3pm99ryy9hvxhl8dyrsj5cj21ci9rf94x8agmbxrjlak";
+           };
    jdk = fetchurl {
-     url = "${baseurl}/jdk/archive/${repover}.tar.gz";
--    sha256 = "1q0r2l9bz2cyx4fq79x6cb2f5xycw83hl5cn1d1mazgsckp590lb";
-+    sha256 = "094fdj3vlfgd6v8y0x03l6p5byvrskxcdw62xpp2bdp4z41ag79m";
-   };
+              url = "${baseurl}/jdk/archive/${repover}.tar.gz";
+-             sha256 = "11c90zz728p30zc6zas9ip67n9sd09i0v6afxs608k9s451057wr";
++             sha256 = "0hcf9azgr7p2ry7n117ba5k4q4h15gjh8nx7n8p45h3rr0a0ixh5";
+           };
    jaxws = fetchurl {
-     url = "${baseurl}/jaxws/archive/${repover}.tar.gz";
--    sha256 = "1lp0mww2x3b6xavb7idrzckh6iw8jd6s1fvqgfvzs853z4ifksqj";
-+    sha256 = "0bh61mxxxj8pvg6yjs4w53an6zjyrg242b8j0w4mlsjldrrv1wy4";
-   };
+              url = "${baseurl}/jaxws/archive/${repover}.tar.gz";
+-             sha256 = "15pzczqwrr47qv51bsisjylilhljban8938n1436hsjd5k1dhhwn";
++             sha256 = "0kymcfk3khaj7j0jpbgcbadkhm82mllm7l7nzrilg4kynf2jrxhr";
+           };
    jaxp = fetchurl {
-     url = "${baseurl}/jaxp/archive/${repover}.tar.gz";
--    sha256 = "0pd874dkgxkb7frxg4n9py61kkhhck4x33dcynynwb3vl6k6iy79";
-+    sha256 = "054qwx67z6ailrr5gx6zhp3090zc607bak7wlfpqbvvqr1dqqq5x";
-   };
-   openjdk = stdenv.mkDerivation rec {
-     name = "openjdk-7u${update}b${build}";
-@@ -100,7 +100,6 @@ let
-       ./paxctl.patch
-       ./read-truststore-from-env.patch
-       ./currency-date-range.patch
--      ./linux-4.0.patch
-     ];
- 
-     NIX_NO_SELF_RPATH = true;
+              url = "${baseurl}/jaxp/archive/${repover}.tar.gz";
+-             sha256 = "0gcc7pb07yl76drcynpz5gjjv3y6s1c0k4kfp9fayha5f624k1fb";
++             sha256 = "1a51qdgam0pmbhaiwvj3p21nlv32q3jw62fjddbjpz0jfx72124p";
+           };
+   nashorn = fetchurl {
+              url = "${baseurl}/nashorn/archive/${repover}.tar.gz";
+-             sha256 = "00g849wwqxljqpml6r7rv3pscj0ma0jaamyvxsxlfxbqvwid93ai";
++             sha256 = "1spjlmm0plcg7s9fyrsyf3pljfm5855w3i3yqgp73lgnhn3ihfsd";
+           };
+   openjdk8 = stdenv.mkDerivation {
+     name = "openjdk-8u${update}b${build}";
