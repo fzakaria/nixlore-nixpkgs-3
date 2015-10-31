@@ -1,15 +1,15 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "sjourdois" <sjourdois@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: busybox installs all applets as symlinks by default
-Date: Sat, 31 Oct 2015 20:12:49 +0000
-Message-ID: <10716.c152767647@nixpkgs.nixlore.dev>
-In-Reply-To: <10716@nixpkgs.nixlore.dev>
-References: <10716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gptfdisk: darwin fixes
+Date: Sat, 31 Oct 2015 20:27:16 +0000
+Message-ID: <10761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10716#issuecomment-152767647
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10761
+X-GitHub-Login: sjourdois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat thanks, that works! Do you really think the default behavior is a good default? I'd find it better to set an override for the needed config in the initrd expression(s). It's not fun to try out busybox and suddenly have a broken environment.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10761
+base-commit: a9254356d163af27ede1b5ee3b05bb5eb093776f
