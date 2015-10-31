@@ -1,48 +1,47 @@
 From: =?utf-8?q?St=C3=A9phane_Jourdois?= <sjourdois@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python cairosvg: init at 1.0.18
-Date: Sat, 31 Oct 2015 11:31:36 +0000
-Message-ID: <10743.patch.5aba0536c755@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python tinycss: init at 0.3
+Date: Sat, 31 Oct 2015 11:31:37 +0000
+Message-ID: <10743.patch.e6c6b4a765ae@nixpkgs.nixlore.dev>
 In-Reply-To: <10743@nixpkgs.nixlore.dev>
 References: <10743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10743/commits/5aba0536c75560956a5e8e62a7bc4802d47c8786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10743/commits/e6c6b4a765aed6c2fac53dd11f842641aec10631
 X-GitHub-Login: sjourdois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ff8397aed953..f3abf63ad7f2 100644
+index f3abf63ad7f2..e2b5bc87db6c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1888,6 +1888,25 @@ let
+@@ -2999,6 +2999,24 @@ let
+     };
    };
  
- 
-+  cairosvg = buildPythonPackage rec {
-+    version = "1.0.18";
-+    name = "cairosvg-${version}";
++
++  tinycss = buildPythonPackage rec {
++    name = "tinycss-${version}";
++    version = "0.3";
 +
 +    src = pkgs.fetchurl {
-+      url = "http://pypi.python.org/packages/source/C/CairoSVG/CairoSVG-${version}.tar.gz";
-+      sha256 = "01lpm38qp7xlnv8jv7qg48j44p5088dwfsrcllgs5fz355lrfds1";
++      url = "http://pypi.python.org/packages/source/t/tinycss/${name}.tar.gz";
++      sha256 = "1pichqra4wk86142hqgvy9s5x6c5k5zhy8l9qxr0620pqk8spbd4";
 +    };
 +
-+    propagatedBuildInputs = with self; [ cairocffi ];
-+
 +    meta = {
-+      homepage = https://cairosvg.org;
-+      license = licenses.lgpl3;
-+      description = "SVG converter based on Cairo";
++      description = "complete yet simple CSS parser for Python";
++      license = licenses.bsd3;
++      homepage = http://pythonhosted.org/tinycss/;
 +    };
 +  };
 +
 +
-   carrot = buildPythonPackage rec {
-     name = "carrot-0.10.7";
- 
+   cssselect = buildPythonPackage rec {
+     name = "cssselect-${version}";
+     version = "0.9.1";
