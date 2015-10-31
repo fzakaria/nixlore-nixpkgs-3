@@ -1,75 +1,46 @@
-From: "devhell" <^@regexmail.net>
+From: "Erik Rybakken" <erik.rybakken@math.ntnu.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] mp3val: init at 0.1.8
-Date: Sat, 31 Oct 2015 14:20:48 +0000
-Message-ID: <10749.patch.6e1ef1352368@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] rofi: 0.15.8 -> 0.15.10
+Date: Sat, 31 Oct 2015 14:20:49 +0000
+Message-ID: <10749.patch.c8f4c7575ea9@nixpkgs.nixlore.dev>
 In-Reply-To: <10749@nixpkgs.nixlore.dev>
 References: <10749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/6e1ef1352368d1d5773f3e2b64acb0b9393e4bb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/c8f4c7575ea96ad650e489ba9ad43e548f560247
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built and tested locally.
 ---
- pkgs/applications/audio/mp3val/default.nix | 35 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/applications/audio/mp3val/default.nix
+ pkgs/applications/misc/rofi/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/audio/mp3val/default.nix b/pkgs/applications/audio/mp3val/default.nix
-new file mode 100644
-index 000000000000..dda24c943fe8
---- /dev/null
-+++ b/pkgs/applications/audio/mp3val/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  version = "0.1.8";
-+  name = "mp3val-${version}";
-+  src = fetchurl {
-+    url = "http://downloads.sourceforge.net/mp3val/${name}-src.tar.gz";
-+    sha256 = "17y3646ghr38r620vkrxin3dksxqig5yb3nn4cfv6arm7kz6x8cm";
-+  };
-+
-+  makefile = "Makefile.linux";
-+
-+  installPhase = ''
-+    mkdir -p $out/bin/
-+    cp mp3val $out/bin/
-+  '';
-+
-+  meta = {
-+    description = "A tool for validating and repairing MPEG audio streams";
-+    longDescription = ''
-+      MP3val is a small, high-speed, free software tool for checking MPEG audio
-+      files' integrity. It can be useful for finding corrupted files (e.g.
-+      incompletely downloaded, truncated, containing garbage). MP3val is
-+      also able to fix most of the problems. Being a multiplatform application,
-+      MP3val can be runned both under Windows and under Linux (or BSD). The most
-+      common MPEG audio file type is MPEG 1 Layer III (mp3), but MP3val supports
-+      also other MPEG versions and layers. The tool is also aware of the most
-+      common types of tags (ID3v1, ID3v2, APEv2).
-+    '';
-+    homepage = http://mp3val.sourceforge.net/index.shtml;
-+    license = stdenv.lib.licenses.gpl2;
-+    platforms = stdenv.lib.platforms.linux;
-+    maintainers = [ stdenv.lib.maintainers.devhell ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fb449a5835ae..270889fecec6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12253,6 +12253,8 @@ let
+diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
+index 454bc48afe9b..5899708a6825 100644
+--- a/pkgs/applications/misc/rofi/default.nix
++++ b/pkgs/applications/misc/rofi/default.nix
+@@ -1,18 +1,19 @@
+ { stdenv, fetchurl, autoconf, automake, pkgconfig
+-, libX11, libXinerama, libXft, pango
+-, i3Support ? false, i3
++, libX11, libXinerama, libXft, pango, cairo
++, libstartup_notification, i3Support ? false, i3
+ }:
  
-   mp3splt = callPackage ../applications/audio/mp3splt { };
+ stdenv.mkDerivation rec {
+   name = "rofi-${version}";
+-  version = "0.15.8";
++  version = "0.15.10";
  
-+  mp3val = callPackage ../applications/audio/mp3val { };
-+
-   mpc123 = callPackage ../applications/audio/mpc123 { };
+   src = fetchurl {
+     url = "https://github.com/DaveDavenport/rofi/archive/${version}.tar.gz";
+-    sha256 = "1qhj8xrxfnzy16g577w0zxg1cy885rbqydlbbxgfk0dpjvq70lq6";
++    sha256 = "0wwdc9dj8qfmqv4pcllq78h38hqmz9s3hqf71fsk71byiid69ln9";
+   };
  
-   mpg123 = callPackage ../applications/audio/mpg123 { };
+   buildInputs = [ autoconf automake pkgconfig libX11 libXinerama libXft pango
++                  cairo libstartup_notification
+                 ] ++ stdenv.lib.optional i3Support i3;
+ 
+   preConfigure = ''
