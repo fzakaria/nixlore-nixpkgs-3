@@ -1,36 +1,36 @@
 From: =?utf-8?q?Cillian_de_R=C3=B3iste?= <cillian.deroiste@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] movit: update from 1.1.3 to 1.2.0
-Date: Sat, 31 Oct 2015 14:20:41 +0000
-Message-ID: <10749.patch.1550c173223b@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] rosegarden: update from 14.12 to 15.08
+Date: Sat, 31 Oct 2015 14:20:42 +0000
+Message-ID: <10749.patch.eaf888cab69d@nixpkgs.nixlore.dev>
 In-Reply-To: <10749@nixpkgs.nixlore.dev>
 References: <10749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/1550c173223bf32f27cf101573b8e7864623dc93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/eaf888cab69da630102ffa619c78e5fa97013445
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/movit/default.nix | 4 ++--
+ pkgs/applications/audio/rosegarden/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/movit/default.nix b/pkgs/development/libraries/movit/default.nix
-index df084f0cc209..fdb31293f378 100644
---- a/pkgs/development/libraries/movit/default.nix
-+++ b/pkgs/development/libraries/movit/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/audio/rosegarden/default.nix b/pkgs/applications/audio/rosegarden/default.nix
+index 5ee15a925821..00d7559cd58c 100644
+--- a/pkgs/applications/audio/rosegarden/default.nix
++++ b/pkgs/applications/audio/rosegarden/default.nix
+@@ -4,11 +4,11 @@
+   withLirc ? false, lirc ? null } :
  
- stdenv.mkDerivation rec {
-   name = "movit-${version}";
--  version = "1.1.3";
-+  version = "1.2.0";
- 
+ stdenv.mkDerivation (rec {
+-  version = "14.12";
++  version = "15.08";
+   name = "rosegarden-${version}";
    src = fetchurl {
-     url = "http://movit.sesse.net/${name}.tar.gz";
--    sha256 = "0q33h3gfw16gd9k6s3isd7ili2mifw7j1723xpdlc516gggsazw9";
-+    sha256 = "0wyl5xl4pkw17pkxsdg8idqvsgm4fxapd0r4dw9wlxw250915nmf";
+     url  = "mirror://sourceforge/rosegarden/${name}.tar.bz2";
+-    sha256 = "0zhlxr1njyy6837f09l6p75js0j5mxmls6m02bqafv9j32wgnxpq";
++    sha256 = "1pk24bhpsmvn6rkqgll31na44w03banra1y7kiqd0gajlnw7wlls";
    };
  
-   GTEST_DIR = "${gtest}";
+   QTDIR=qt4;
