@@ -1,77 +1,90 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Chris Double" <chris.double@double.co.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] kde: add glib include paths to NIX_CFLAGS_COMPILE
-Date: Sat, 31 Oct 2015 14:20:45 +0000
-Message-ID: <10749.patch.7477a7cdda2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] Package for Pony programming language compiler 0.2.1.
+Date: Sat, 31 Oct 2015 14:20:46 +0000
+Message-ID: <10749.patch.e261492bb033@nixpkgs.nixlore.dev>
 In-Reply-To: <10749@nixpkgs.nixlore.dev>
 References: <10749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/7477a7cdda2ad9bd016f1f75875c855a7a680a93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/e261492bb03398a137ea4ea6644c7865df191651
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 350ffdcc8434f668f49e06eaf4d5cd685d42965d)
-Signed-off-by: Domen Kožar <domen@dev.si>
+Pony is an open-source, object-oriented, actor-model,
+capabilities-secure, high performance programming language.
 ---
- pkgs/applications/kde-apps-15.04/default.nix | 2 +-
- pkgs/desktops/kde-4.14/kde-runtime.nix       | 4 ++--
- pkgs/tools/networking/plasma-nm/default.nix  | 4 +++-
- 3 files changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/ponyc/default.nix | 47 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  4 ++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/compilers/ponyc/default.nix
 
-diff --git a/pkgs/applications/kde-apps-15.04/default.nix b/pkgs/applications/kde-apps-15.04/default.nix
-index 4bae82976af2..b10cca0e7bcb 100644
---- a/pkgs/applications/kde-apps-15.04/default.nix
-+++ b/pkgs/applications/kde-apps-15.04/default.nix
-@@ -281,7 +281,7 @@ let
-         buildInputs = [ scope.canberra ];
-         nativeBuildInputs = [ scope.pkgconfig ];
-         # cmake does not detect path to `ilmbase`
--        NIX_CFLAGS_COMPILE = "-I${scope.ilmbase}/include/OpenEXR";
-+        NIX_CFLAGS_COMPILE = "-I${scope.ilmbase}/include/OpenEXR -I${pkgs.glib}/include/glib-2.0 -I${pkgs.glib}/lib/glib-2.0/include";
-         # some components of this package have been replaced in other packages
-         meta = { priority = 10; };
-       };
-diff --git a/pkgs/desktops/kde-4.14/kde-runtime.nix b/pkgs/desktops/kde-4.14/kde-runtime.nix
-index e1a2f20e1043..655555cd140a 100644
---- a/pkgs/desktops/kde-4.14/kde-runtime.nix
-+++ b/pkgs/desktops/kde-4.14/kde-runtime.nix
-@@ -8,7 +8,7 @@ kde {
- 
-   buildInputs = [
-     kdelibs attica xz bzip2 libssh libjpeg exiv2 ntrack
--    qca2 samba libcanberra libpulseaudio gpgme glib
-+    qca2 samba libcanberra libpulseaudio gpgme
-     networkmanager kactivities kdepimlibs openexr
- #todo: add openslp
- #todo: gpgme can't be found because cmake module is provided by kdepimlibs which are found too late
-@@ -16,7 +16,7 @@ kde {
- 
-   nativeBuildInputs = [ shared_mime_info ];
- 
--  NIX_CFLAGS_COMPILE = "-I${ilmbase}/include/OpenEXR";
-+  NIX_CFLAGS_COMPILE = "-I${ilmbase}/include/OpenEXR -I${glib}/include/glib-2.0 -I${glib}/lib/glib-2.0/include";
- 
-   passthru.propagatedUserEnvPackages = [ virtuoso ];
- 
-diff --git a/pkgs/tools/networking/plasma-nm/default.nix b/pkgs/tools/networking/plasma-nm/default.nix
-index 1b94ed6fe8f3..0c10e6655b8e 100644
---- a/pkgs/tools/networking/plasma-nm/default.nix
-+++ b/pkgs/tools/networking/plasma-nm/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, automoc4, cmake, gettext, perl, pkgconfig
--, kdelibs, networkmanager, libnm-qt }:
-+, kdelibs, networkmanager, libnm-qt, glib }:
- 
- let
-   pname = "plasma-nm";
-@@ -14,6 +14,8 @@ stdenv.mkDerivation {
-     sha256 = "0xj14isvjq8ll70b6q66n8adm8ff4j9ng195ndk2gmavjf6bb751";
-   };
- 
-+  NIX_CFLAGS_COMPILE = "-I${glib}/include/glib-2.0 -I${glib}/lib/glib-2.0/include";
+diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
+new file mode 100644
+index 000000000000..c94ba203c0ff
+--- /dev/null
++++ b/pkgs/development/compilers/ponyc/default.nix
+@@ -0,0 +1,47 @@
++{stdenv, glibc, fetchFromGitHub, llvm, makeWrapper, openssl, pcre2 }:
 +
-   nativeBuildInputs = [ automoc4 cmake gettext perl pkgconfig ];
++stdenv.mkDerivation {
++  name = "ponyc-0.2.1";
++
++  src = fetchFromGitHub {
++    owner = "CausalityLtd";
++    repo = "ponyc";
++    rev = "0.2.1";
++    sha256 = "1wmvqrj9v2kjqha9fcs10vfnhdxhc3rf67wpn36ldhs1hq0k25jy";
++  };
++
++  buildInputs = [ llvm makeWrapper ];
++
++  makeFlags = [ "config=release" ];
++  doCheck = true;
++  checkTarget = "test";
++
++  patchPhase = ''
++    sed 's|/usr/lib/x86_64-linux-gnu/|${glibc}/lib/|g' -i src/libponyc/codegen/genexe.c
++    sed 's|/lib/x86_64-linux-gnu/|${stdenv.cc.cc}/lib/|g' -i src/libponyc/codegen/genexe.c
++  '';
++
++  preBuild = ''
++      export LLVM_CONFIG=${llvm}/bin/llvm-config
++    '';
++
++  preCheck = ''
++    export LIBRARY_PATH="$out/lib:${openssl}/lib:${pcre2}/lib"
++  '';
++
++  installPhase = ''
++    make config=release prefix=$out install
++    mv $out/bin/ponyc $out/bin/ponyc.wrapped
++    makeWrapper $out/bin/ponyc.wrapped $out/bin/ponyc \
++      --prefix LIBRARY_PATH : "$out/lib" \
++      --prefix LIBRARY_PATH : "${openssl}/lib" \
++      --prefix LIBRARY_PATH : "${pcre2}/lib"
++  '';
++
++  meta = {
++    description = "Pony is an Object-oriented, actor-model, capabilities-secure, high performance programming language";
++    homepage = http://www.ponylang.org;
++    license = stdenv.lib.licenses.bsd2;
++    maintainers = [ stdenv.lib.maintainers.doublec ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fb449a5835ae..edf3f8d76b69 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4729,6 +4729,10 @@ let
  
-   buildInputs = [ kdelibs networkmanager libnm-qt ];
+   ocamlnat = newScope pkgs.ocamlPackages_3_12_1 ../development/ocaml-modules/ocamlnat { };
+ 
++  ponyc = callPackage ../development/compilers/ponyc {
++    llvm = llvm_36;
++  };
++
+   qcmm = callPackage ../development/compilers/qcmm {
+     lua   = lua4;
+     ocaml = ocaml_3_08_0;
