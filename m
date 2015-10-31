@@ -1,68 +1,36 @@
-From: "Simon Vandel Sillesen" <simon.vandel@gmail.com>
+From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] elementary-icon-theme: init at 3.2.2
-Date: Sat, 31 Oct 2015 14:19:25 +0000
-Message-ID: <10749.patch.03c248ce5458@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] dysnomia: bump to version 0.4.1
+Date: Sat, 31 Oct 2015 14:19:26 +0000
+Message-ID: <10749.patch.644dd145c974@nixpkgs.nixlore.dev>
 In-Reply-To: <10749@nixpkgs.nixlore.dev>
 References: <10749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/03c248ce5458313a827501a973624da0b8f019e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/644dd145c9742435ef68b18fb3b5ff4530e79d9d
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../icons/elementary-icon-theme/default.nix   | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/data/icons/elementary-icon-theme/default.nix
+ pkgs/tools/package-management/disnix/dysnomia/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/data/icons/elementary-icon-theme/default.nix b/pkgs/data/icons/elementary-icon-theme/default.nix
-new file mode 100644
-index 000000000000..19b2230eaa8d
---- /dev/null
-+++ b/pkgs/data/icons/elementary-icon-theme/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchzip }:
-+
-+stdenv.mkDerivation rec {
-+  version = "3.2.2";
-+
-+  package-name = "elementary-icon-theme";
-+
-+  name = "${package-name}-${version}";
-+
-+  src = fetchzip {
-+    url = "https://launchpad.net/elementaryicons/3.x/${version}/+download/elementary-icon-theme-${version}.tar.xz";
-+    sha256 = "0b6sgvkzc5h9zm3la6f0ngs9pfjrsj318qcynxd3yydb50cd3hnf";
-+  };
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    install -dm 755 $out/share/icons
-+    cp -dr --no-preserve='ownership' . $out/share/icons/Elementary/
-+  '';
-+
-+  meta = with stdenv.lib; {
-+  description = "Elementary icon theme";
-+  homepage = "https://launchpad.net/elementaryicons";
-+  license = licenses.gpl3;
-+  platforms = platforms.all;
-+  maintainers = with maintainers; [ simonvandel ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6564a15cad2f..5d491cbd27b7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -832,6 +832,8 @@ let
+diff --git a/pkgs/tools/package-management/disnix/dysnomia/default.nix b/pkgs/tools/package-management/disnix/dysnomia/default.nix
+index 275c4b6e61f1..b5969aa327d0 100644
+--- a/pkgs/tools/package-management/disnix/dysnomia/default.nix
++++ b/pkgs/tools/package-management/disnix/dysnomia/default.nix
+@@ -20,10 +20,10 @@ assert enableEjabberdDump -> ejabberd != null;
+ assert enableMongoDatabase -> (mongodb != null && mongodb-tools != null);
  
-   edac-utils = callPackage ../os-specific/linux/edac-utils { };
- 
-+  elementary-icon-theme = callPackage ../data/icons/elementary-icon-theme { };
-+
-   eggdrop = callPackage ../tools/networking/eggdrop { };
- 
-   enca = callPackage ../tools/text/enca { };
+ stdenv.mkDerivation {
+-  name = "dysnomia-0.4";
++  name = "dysnomia-0.4.1";
+   src = fetchurl {
+-    url = http://hydra.nixos.org/build/23484767/download/1/dysnomia-0.4.tar.gz;
+-    sha256 = "1xyd1gzsy4nlbv2l2lrrs964vvb74yhmb8snr4chf7hcyaybb6cq";
++    url = http://hydra.nixos.org/build/26970202/download/1/dysnomia-0.4.1.tar.gz;
++    sha256 = "03ljlsmdpglimvql2qnr4wj8ci2hj7wcc8bqipndqcahcpcc8k0f";
+   };
+   
+   preConfigure = if enableEjabberdDump then "export PATH=$PATH:${ejabberd}/sbin" else "";
