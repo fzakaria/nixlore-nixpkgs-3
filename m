@@ -1,63 +1,37 @@
-From: "Spencer Janssen" <spencerjanssen@gmail.com>
+From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] cockatrice: init at 2015-09-24
-Date: Sat, 31 Oct 2015 14:19:37 +0000
-Message-ID: <10749.patch.0ebe4b615e47@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] ckbcomp: 1.131 -> 1.133
+Date: Sat, 31 Oct 2015 14:19:38 +0000
+Message-ID: <10749.patch.a4e417d42886@nixpkgs.nixlore.dev>
 In-Reply-To: <10749@nixpkgs.nixlore.dev>
 References: <10749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/0ebe4b615e47c9739adce956f5e3d202b67caf14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/a4e417d42886614771d7d2e769ae67c898c0eeea
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/cockatrice/default.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/games/cockatrice/default.nix
+ pkgs/tools/X11/ckbcomp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/cockatrice/default.nix b/pkgs/games/cockatrice/default.nix
-new file mode 100644
-index 000000000000..53aab088da01
---- /dev/null
-+++ b/pkgs/games/cockatrice/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchurl, cmake, qtbase, qtmultimedia, protobuf, qttools
-+}:
-+
-+stdenv.mkDerivation rec {
-+    name = "${pname}-${version}";
-+    pname = "cockatrice";
-+    version = "2015-09-24";
-+
-+    src = fetchurl {
-+        url = "https://github.com/Cockatrice/Cockatrice/archive/${version}-Release.tar.gz";
-+        sha256 = "068f93k3bg4cmdm0iyh2vfmk51nnzf3d6g6cvlm5q8dz1zk5nwzf";
-+    };
-+
-+    buildInputs = [
-+        cmake qtbase qtmultimedia protobuf qttools
-+    ];
-+
-+    meta = {
-+        repositories.git = git://github.com/Cockatrice/Cockatrice.git;
-+        description = "A cross-platform virtual tabletop for multiplayer card games";
-+        license = stdenv.lib.licenses.gpl2;
-+        maintainers = with stdenv.lib.maintainers; [ spencerjanssen ];
-+    };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3d3b6f157407..c44409cbb9ca 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13653,6 +13653,8 @@ let
+diff --git a/pkgs/tools/X11/ckbcomp/default.nix b/pkgs/tools/X11/ckbcomp/default.nix
+index 6495b2de7f37..474486b6d6ce 100644
+--- a/pkgs/tools/X11/ckbcomp/default.nix
++++ b/pkgs/tools/X11/ckbcomp/default.nix
+@@ -2,12 +2,12 @@
  
-   chessdb = callPackage ../games/chessdb { };
+ stdenv.mkDerivation rec {
+   name = "ckbcomp-${version}";
+-  version = "1.131";
++  version = "1.133";
  
-+  cockatrice = qt5Libs.callPackage ../games/cockatrice {  };
-+
-   confd = goPackages.confd.bin // { outputs = [ "bin" ]; };
+   src = fetchgit {
+     url = "git://anonscm.debian.org/d-i/console-setup.git";
+     rev = "refs/tags/${version}";
+-    sha256 = "0xmdnzhm1wsdpjb0wsi24xzk1xpv5h2bxgwm9f4awb7aj7wv59ma";
++    sha256 = "0za7y5v5rsl9da67rfiwzyfaia4xgnavqdadq0l6v8blc2kcsxr7";
+   };
  
-   construoBase = lowPrio (callPackage ../games/construo {
+   buildInputs = [ perl ];
