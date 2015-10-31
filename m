@@ -1,36 +1,36 @@
 From: =?utf-8?q?Cillian_de_R=C3=B3iste?= <cillian.deroiste@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] mlt-qt5: update from 0.9.6 to 0.9.8
-Date: Sat, 31 Oct 2015 14:20:40 +0000
-Message-ID: <10749.patch.9b0c75994abd@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] movit: update from 1.1.3 to 1.2.0
+Date: Sat, 31 Oct 2015 14:20:41 +0000
+Message-ID: <10749.patch.1550c173223b@nixpkgs.nixlore.dev>
 In-Reply-To: <10749@nixpkgs.nixlore.dev>
 References: <10749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/9b0c75994abdc551286e79b17f80d07d7c3818c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/1550c173223bf32f27cf101573b8e7864623dc93
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mlt/qt-5.4.nix | 4 ++--
+ pkgs/development/libraries/movit/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/mlt/qt-5.4.nix b/pkgs/development/libraries/mlt/qt-5.4.nix
-index d3d8f6c6b86d..6f308a20fdc0 100644
---- a/pkgs/development/libraries/mlt/qt-5.4.nix
-+++ b/pkgs/development/libraries/mlt/qt-5.4.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/libraries/movit/default.nix b/pkgs/development/libraries/movit/default.nix
+index df084f0cc209..fdb31293f378 100644
+--- a/pkgs/development/libraries/movit/default.nix
++++ b/pkgs/development/libraries/movit/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   name = "mlt-${version}";
--  version = "0.9.6";
-+  version = "0.9.8";
+   name = "movit-${version}";
+-  version = "1.1.3";
++  version = "1.2.0";
  
    src = fetchurl {
-     url = "https://github.com/mltframework/mlt/archive/v${version}.tar.gz";
--    sha256 = "0s8ypg0q50zfcmq527y8cbdvzxhiqidm1923k28ar8jqmjp45ssh";
-+    sha256 = "0x0hsb05i7g70dh3jll41qlvcylailfgsr0y1dpx7hyigynxc50j";
+     url = "http://movit.sesse.net/${name}.tar.gz";
+-    sha256 = "0q33h3gfw16gd9k6s3isd7ili2mifw7j1723xpdlc516gggsazw9";
++    sha256 = "0wyl5xl4pkw17pkxsdg8idqvsgm4fxapd0r4dw9wlxw250915nmf";
    };
  
-   buildInputs = [
+   GTEST_DIR = "${gtest}";
