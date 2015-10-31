@@ -1,31 +1,36 @@
 From: =?utf-8?q?St=C3=A9phane_Jourdois?= <sjourdois@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] ascii: allow build on darwin
-Date: Sat, 31 Oct 2015 10:19:41 +0000
-Message-ID: <10741.patch.d69b1d8eebdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] pythonPackages{cairocffi}: Hardcode cairo library path
+Date: Sat, 31 Oct 2015 10:19:42 +0000
+Message-ID: <10741.patch.1b44d3bacb87@nixpkgs.nixlore.dev>
 In-Reply-To: <10741@nixpkgs.nixlore.dev>
 References: <10741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10741/commits/d69b1d8eebdb304b59723d4b7cf0cce343afd1e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10741/commits/1b44d3bacb878c732cf6c1da665a48c96ff817d3
 X-GitHub-Login: sjourdois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/ascii/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/text/ascii/default.nix b/pkgs/tools/text/ascii/default.nix
-index 455791645133..c441c8beb5ef 100644
---- a/pkgs/tools/text/ascii/default.nix
-+++ b/pkgs/tools/text/ascii/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-     description = "Interactive ASCII name and synonym chart";
-     homepage = "http://www.catb.org/~esr/ascii/";
-     license = licenses.bsd3;
--    platforms = platforms.linux;
-+    platforms = stdenv.lib.platforms.all;
-     maintainers = [ maintainers.bjornfor ];
-   };
- }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7ca1b919e556..d71f14062f91 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1854,7 +1854,12 @@ let
+       md5 = "e26d06a8d8b16c7210414ce15d453636";
+     };
+ 
+-    propagatedBuildInputs = with self; [ cffi ];
++    propagatedBuildInputs = with self; [ pkgs.cairo cffi ];
++
++    patchPhase = ''
++      # Hardcode cairo library path
++      sed -e 's,ffi\.dlopen(,&"${pkgs.cairo}/lib/" + ,' -i cairocffi/__init__.py
++    '';
+ 
+     meta = {
+       homepage = https://github.com/SimonSapin/cairocffi;
