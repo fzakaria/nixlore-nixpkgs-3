@@ -1,74 +1,53 @@
-From: "Andreas Wagner" <andreas.wagner@lowfatcomputing.org>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] urjtag: enable various features
-Date: Sat, 31 Oct 2015 13:00:36 +0000
-Message-ID: <10748.patch.96a155bc8ce1@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] firefox: Update to 41.0
+Date: Sat, 31 Oct 2015 13:00:37 +0000
+Message-ID: <10748.patch.dc18f39bfb2f@nixpkgs.nixlore.dev>
 In-Reply-To: <10748@nixpkgs.nixlore.dev>
 References: <10748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/96a155bc8ce1bb3dcd1ae9991c4f169430f282e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/dc18f39bfb2f9d1ba62c7e8ad98544bb15cb26b2
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Bjørn: commit message: enabled -> enable]
-
-(cherry picked from commit 23ed438d5a474ff17593693213c94d71826fce3f)
+(cherry picked from commit f46fe7b909a4385c576e1ac612b5b8e076a3b338)
 ---
- pkgs/tools/misc/urjtag/default.nix | 16 ++++++++++------
- pkgs/top-level/all-packages.nix    |  4 +++-
- 2 files changed, 13 insertions(+), 7 deletions(-)
+ .../applications/networking/browsers/firefox/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/urjtag/default.nix b/pkgs/tools/misc/urjtag/default.nix
-index 7b7d52bcb3fa..59153e68a56c 100644
---- a/pkgs/tools/misc/urjtag/default.nix
-+++ b/pkgs/tools/misc/urjtag/default.nix
-@@ -1,8 +1,10 @@
- { stdenv, autoconf, automake, pkgconfig, gettext, intltool, libtool, bison
--, flex, which, subversion, fetchsvn, makeWrapper
-+, flex, which, subversion, fetchsvn, makeWrapper, libftdi, libusb, readline
-+, python3
-+, svfSupport ? false
-+, bsdlSupport ? false
-+, staplSupport ? false
- , jedecSupport ? false
--, pythonBindings ? false
--, python3 ? null
- }:
+diff --git a/pkgs/applications/networking/browsers/firefox/default.nix b/pkgs/applications/networking/browsers/firefox/default.nix
+index 6ca36f504d36..e9b10395298e 100644
+--- a/pkgs/applications/networking/browsers/firefox/default.nix
++++ b/pkgs/applications/networking/browsers/firefox/default.nix
+@@ -22,7 +22,9 @@ common = { pname, version, sha1 }: stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
  
- stdenv.mkDerivation rec {
-@@ -15,12 +17,14 @@ stdenv.mkDerivation rec {
-     sha256 = "0pyl0y27136nr8mmjdml7zjnfnpbjmgqzkjk99j3hvj38k10wq7f";
+   src = fetchurl {
+-    url = "http://ftp.mozilla.org/pub/mozilla.org/firefox/releases/${version}/source/firefox-${version}.source.tar.bz2";
++    url =
++      let ext = if lib.versionAtLeast version "41.0" then "xz" else "bz2";
++      in "http://ftp.mozilla.org/pub/mozilla.org/firefox/releases/${version}/source/firefox-${version}.source.tar.${ext}";
+     inherit sha1;
    };
  
--  buildInputs = [ gettext pkgconfig autoconf automake libtool bison flex which subversion makeWrapper ]
--    ++ stdenv.lib.optional pythonBindings python3;
-+  buildInputs = [ gettext pkgconfig autoconf automake libtool bison flex which
-+    subversion makeWrapper readline libftdi libusb python3 ];
+@@ -77,6 +79,7 @@ common = { pname, version, sha1 }: stdenv.mkDerivation rec {
+       "--disable-installer"
+       "--disable-updater"
+       "--enable-jemalloc"
++      "--disable-gconf"
+     ]
+     ++ lib.optional enableGTK3 "--enable-default-toolkit=cairo-gtk3"
+     ++ (if debugBuild then [ "--enable-debug" "--enable-profiling" ]
+@@ -137,8 +140,8 @@ in {
  
-   configureFlags = ''
-+    ${if svfSupport then "--enable-svf" else "--disable-svf"}
-+    ${if bsdlSupport then "--enable-bsdl" else "--disable-bsdl"}
-+    ${if staplSupport then "--enable-stapl" else "--disable-stapl"}
-     ${if jedecSupport then "--enable-jedec-exp" else "--disable-jedec-exp"}
--    ${if pythonBindings then "--enable-python" else "--disable-python"}
-   '';
- 
-   preConfigure = "./autogen.sh";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3bf811fb9b3f..2ad21b55069a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3469,8 +3469,10 @@ let
-   uptimed = callPackage ../tools/system/uptimed { };
- 
-   urjtag = callPackage ../tools/misc/urjtag {
-+    svfSupport = true;
-+    bsdlSupport = true;
-+    staplSupport = true;
-     jedecSupport = true;
--    pythonBindings = true;
+   firefox = common {
+     pname = "firefox";
+-    version = "40.0.3";
+-    sha1 = "6ddda46bd6540ab3ae932fbb5ffec8e9a85cab13";
++    version = "41.0";
++    sha1 = "0ce7a5ccdf671a6c98eaac07d06d49a895a99449";
    };
  
-   urlwatch = callPackage ../tools/networking/urlwatch { };
+   firefox-esr = common {
