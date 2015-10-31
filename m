@@ -1,42 +1,39 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] xgd-utils: update p7 -> p46 (close #9851)
-Date: Sat, 31 Oct 2015 13:00:03 +0000
-Message-ID: <10748.patch.e8f9260e2e52@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] beast: switch to a working src location, fixes #9936
+Date: Sat, 31 Oct 2015 13:00:04 +0000
+Message-ID: <10748.patch.7d6868eaba3e@nixpkgs.nixlore.dev>
 In-Reply-To: <10748@nixpkgs.nixlore.dev>
 References: <10748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/e8f9260e2e528cbacb3d97adacb557587335b534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/7d6868eaba3e0f8494676a1bf1707802530da11f
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update probably contains a fix for CVE-2014-9622.
-Thanks to @jb55 for the PR. We take even newer version.
+It also needs an update, it seems, but I don't know this SW.
 
-(cherry picked from commit aaa985e31740f9b806dc20709bbd6e0d005c4373)
+(cherry picked from commit ccce09a396fb6945eebb30ae820db45aee3487e4)
 ---
- pkgs/tools/X11/xdg-utils/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/beast/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
-index 170539b3805c..a8915e38d375 100644
---- a/pkgs/tools/X11/xdg-utils/default.nix
-+++ b/pkgs/tools/X11/xdg-utils/default.nix
-@@ -15,12 +15,12 @@ let
- in
+diff --git a/pkgs/applications/audio/beast/default.nix b/pkgs/applications/audio/beast/default.nix
+index 3997855a75b6..7113a169e808 100644
+--- a/pkgs/applications/audio/beast/default.nix
++++ b/pkgs/applications/audio/beast/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, zlib, guile, libart_lgpl, pkgconfig, intltool
+ , gtk, glib, libogg, libvorbis, libgnomecanvas, gettext, perl }:
  
- stdenv.mkDerivation rec {
--  name = "xdg-utils-1.1.0-rc3p7";
-+  name = "xdg-utils-1.1.0-rc3p46";
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   name = "beast-0.7.1";
  
-   src = fetchzip {
-     name = "${name}.tar.gz";
--    url = "http://cgit.freedesktop.org/xdg/xdg-utils/snapshot/e8ee3b18d16e4.tar.gz";
--    sha256 = "1hz6rv45blcii1a8n1j45rg8vzm98vh4fvlca3zmay1kp57yr4jl";
-+    url = "http://cgit.freedesktop.org/xdg/xdg-utils/snapshot/03577f987730.tar.gz";
-+    sha256 = "1fs0kxalmpqv6x0rv4xg65w8r26sk464xisrbwp4p6a033y5x34l";
+   src = fetchurl {
+-    url = ftp://beast.gtk.org/pub/beast/v0.7/beast-0.7.1.tar.bz2;
++    url = "http://ftp.gtk.org/pub/beast/v0.7/${name}.tar.bz2";
+     sha256 = "0jyl1i1918rsn4296w07fsf6wx3clvad522m3bzgf8ms7gxivg5l";
    };
  
-   # just needed when built from git
