@@ -1,36 +1,36 @@
 From: =?utf-8?q?Cillian_de_R=C3=B3iste?= <cillian.deroiste@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] dcraw: update from 9.22 to 9.26.0
-Date: Sat, 31 Oct 2015 14:20:37 +0000
-Message-ID: <10749.patch.1ee82805433e@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] gnuradio: update from 3.7.7.1 to 3.7.8
+Date: Sat, 31 Oct 2015 14:20:38 +0000
+Message-ID: <10749.patch.5e3b0e4c4376@nixpkgs.nixlore.dev>
 In-Reply-To: <10749@nixpkgs.nixlore.dev>
 References: <10749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/1ee82805433eed89fcaae7ef38490cbca4ae5719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/5e3b0e4c437640d534ce2d50958a92b850a3ce07
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/dcraw/default.nix | 4 ++--
+ pkgs/applications/misc/gnuradio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/graphics/dcraw/default.nix b/pkgs/tools/graphics/dcraw/default.nix
-index 5dcac6a02159..b8cdb64da878 100644
---- a/pkgs/tools/graphics/dcraw/default.nix
-+++ b/pkgs/tools/graphics/dcraw/default.nix
-@@ -1,11 +1,11 @@
- {stdenv, fetchurl, libjpeg, lcms2, gettext, jasper }:
+diff --git a/pkgs/applications/misc/gnuradio/default.nix b/pkgs/applications/misc/gnuradio/default.nix
+index a5cc1ae09328..e7817dc5b524 100644
+--- a/pkgs/applications/misc/gnuradio/default.nix
++++ b/pkgs/applications/misc/gnuradio/default.nix
+@@ -23,11 +23,11 @@
  
  stdenv.mkDerivation rec {
--  name = "dcraw-9.22";
-+  name = "dcraw-9.26.0";
+   name = "gnuradio-${version}";
+-  version = "3.7.7.1";
++  version = "3.7.8";
  
    src = fetchurl {
-     url = "http://www.cybercom.net/~dcoffin/dcraw/archive/${name}.tar.gz";
--    sha256 = "00dz85fr5r9k3nlwdbdi30fpqr8wihamzpyair7l7zk0vkrax402";
-+    sha256 = "18zvzaxjq1yaj90xm8bwb30lqbjyjyp002bp175dayh3kr91syc5";
+     url = "http://gnuradio.org/releases/gnuradio/${name}.tar.gz";
+-    sha256 = "0kjqav1rdyi60vq85djmigyrgh606ga625icwj15iarlqwzv29rb";
++    sha256 = "0wj1rp8fdrmsfqbcaicvfxk71vkd9hcczmb1vrnvfzypnmacn6gy";
    };
  
-   buildInputs = [ libjpeg lcms2 gettext jasper ];
+   buildInputs = [
