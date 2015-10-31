@@ -1,74 +1,74 @@
 From: "Andreas Wagner" <andreas.wagner@lowfatcomputing.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] urjtag: path fixes, use svn to get version string
-Date: Sat, 31 Oct 2015 13:00:35 +0000
-Message-ID: <10748.patch.4130b67d93ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] urjtag: enable various features
+Date: Sat, 31 Oct 2015 13:00:36 +0000
+Message-ID: <10748.patch.96a155bc8ce1@nixpkgs.nixlore.dev>
 In-Reply-To: <10748@nixpkgs.nixlore.dev>
 References: <10748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/4130b67d93ae94b11f0331902e01b0bbce4d3bc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/96a155bc8ce1bb3dcd1ae9991c4f169430f282e9
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If built from svn:
+[Bjørn: commit message: enabled -> enable]
 
-  $ jtag --version
-  UrJTAG 0.10 #2051
-
-If built from git:
-  $ jtag --version
-  UrJTAG 0.10 #
-
-Also, with svn we don't need to download the web/ subdirectory because
-svn supports partial repository clones.
-
-[Bjørn: extend commit message]
-
-(cherry picked from commit 52379183e15fffa8fb2e0f138110d00a0e4e3be5)
+(cherry picked from commit 23ed438d5a474ff17593693213c94d71826fce3f)
 ---
- pkgs/tools/misc/urjtag/default.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ pkgs/tools/misc/urjtag/default.nix | 16 ++++++++++------
+ pkgs/top-level/all-packages.nix    |  4 +++-
+ 2 files changed, 13 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/tools/misc/urjtag/default.nix b/pkgs/tools/misc/urjtag/default.nix
-index 589f7d9a94b7..7b7d52bcb3fa 100644
+index 7b7d52bcb3fa..59153e68a56c 100644
 --- a/pkgs/tools/misc/urjtag/default.nix
 +++ b/pkgs/tools/misc/urjtag/default.nix
-@@ -1,5 +1,5 @@
+@@ -1,8 +1,10 @@
  { stdenv, autoconf, automake, pkgconfig, gettext, intltool, libtool, bison
--, flex, fetchgit, makeWrapper
-+, flex, which, subversion, fetchsvn, makeWrapper
+-, flex, which, subversion, fetchsvn, makeWrapper
++, flex, which, subversion, fetchsvn, makeWrapper, libftdi, libusb, readline
++, python3
++, svfSupport ? false
++, bsdlSupport ? false
++, staplSupport ? false
  , jedecSupport ? false
- , pythonBindings ? false
- , python3 ? null
-@@ -9,23 +9,21 @@ stdenv.mkDerivation rec {
-   version = "0.10";
-   name = "urjtag-${version}";
+-, pythonBindings ? false
+-, python3 ? null
+ }:
  
--  src = fetchgit {
--    url = "git://git.code.sf.net/p/urjtag/git";
--    rev = "7ba12da7845af7601e014a2a107670edc5d6997d";
--    sha256 = "834401d851728c48f1c055d24dc83b6173c701bf352d3a964ec7ff1aff3abf6a";
-+  src = fetchsvn {
-+    url = "svn://svn.code.sf.net/p/urjtag/svn/trunk/urjtag";
-+    rev = "2051";
-+    sha256 = "0pyl0y27136nr8mmjdml7zjnfnpbjmgqzkjk99j3hvj38k10wq7f";
+ stdenv.mkDerivation rec {
+@@ -15,12 +17,14 @@ stdenv.mkDerivation rec {
+     sha256 = "0pyl0y27136nr8mmjdml7zjnfnpbjmgqzkjk99j3hvj38k10wq7f";
    };
  
--  buildInputs = [ gettext pkgconfig autoconf automake libtool makeWrapper ]
-+  buildInputs = [ gettext pkgconfig autoconf automake libtool bison flex which subversion makeWrapper ]
-     ++ stdenv.lib.optional pythonBindings python3;
+-  buildInputs = [ gettext pkgconfig autoconf automake libtool bison flex which subversion makeWrapper ]
+-    ++ stdenv.lib.optional pythonBindings python3;
++  buildInputs = [ gettext pkgconfig autoconf automake libtool bison flex which
++    subversion makeWrapper readline libftdi libusb python3 ];
  
    configureFlags = ''
--    --prefix=/
++    ${if svfSupport then "--enable-svf" else "--disable-svf"}
++    ${if bsdlSupport then "--enable-bsdl" else "--disable-bsdl"}
++    ${if staplSupport then "--enable-stapl" else "--disable-stapl"}
      ${if jedecSupport then "--enable-jedec-exp" else "--disable-jedec-exp"}
-     ${if pythonBindings then "--enable-python" else "--disable-python"}
+-    ${if pythonBindings then "--enable-python" else "--disable-python"}
    '';
--  preConfigure = "cd urjtag; ./autogen.sh";
  
--  makeFlags = [ "DESTDIR=$(out)" ];
-+  preConfigure = "./autogen.sh";
+   preConfigure = "./autogen.sh";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3bf811fb9b3f..2ad21b55069a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3469,8 +3469,10 @@ let
+   uptimed = callPackage ../tools/system/uptimed { };
  
-   meta = {
-     description = "Enhanced, modern tool for communicating over JTAG with flash chips, CPUs,and many more";
+   urjtag = callPackage ../tools/misc/urjtag {
++    svfSupport = true;
++    bsdlSupport = true;
++    staplSupport = true;
+     jedecSupport = true;
+-    pythonBindings = true;
+   };
+ 
+   urlwatch = callPackage ../tools/networking/urlwatch { };
