@@ -1,71 +1,49 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] release-notes/15.09: Use <option/> for options.
-Date: Sat, 31 Oct 2015 13:00:59 +0000
-Message-ID: <10748.patch.b6d0e5abe5d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] release-notes/15.09: Document changes for vboxsf.
+Date: Sat, 31 Oct 2015 13:01:00 +0000
+Message-ID: <10748.patch.c512b78f1fd5@nixpkgs.nixlore.dev>
 In-Reply-To: <10748@nixpkgs.nixlore.dev>
 References: <10748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/b6d0e5abe5d8d822e7b9ef149a7427145470b767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/c512b78f1fd55be10f0cde123ee8260ed9c78680
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There were quite a few configuration options which were tagged via
-<literal/>, so in order to keep consistency with other docbook manuals
-in the source tree, let's use <option/> here.
+Since 74209a4 we have initial support for the "vboxsf" (VirtualBox
+shared folder) file system support. This will be cherry-picked to
+release-15.09 so we need to notice people about the change.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
-(cherry picked from commit 02c25001953eaebbdea13fb28a865c958860ce97)
+(cherry picked from commit 39a03b679ab3ab02c99824d9ec4c6723aaa1a137)
 ---
- nixos/doc/manual/release-notes/rl-1509.xml | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ nixos/doc/manual/release-notes/rl-1509.xml | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/nixos/doc/manual/release-notes/rl-1509.xml b/nixos/doc/manual/release-notes/rl-1509.xml
-index 93c75aa6269b..336d94c0e574 100644
+index 336d94c0e574..b814426dbe8a 100644
 --- a/nixos/doc/manual/release-notes/rl-1509.xml
 +++ b/nixos/doc/manual/release-notes/rl-1509.xml
-@@ -104,18 +104,18 @@ which contains the latest Elm platform.</para></listitem>
- 
-   <para>Local printers are no longer shared or advertised by
-   default. This behavior can be changed by enabling
--  <literal>services.printing.defaultShared</literal> or
--  <literal>services.printing.browsing</literal> respectively.</para>
-+  <option>services.printing.defaultShared</option> or
-+  <option>services.printing.browsing</option> respectively.</para>
+@@ -117,6 +117,20 @@ which contains the latest Elm platform.</para></listitem>
+     <option>virtualisation.virtualbox.guest.*</option> instead of
+     <option>services.virtualboxGuest.*</option>.
+   </para>
++
++  <para>
++    Also, there now is support for the <literal>vboxsf</literal> file
++    system using the <option>fileSystems</option> configuration
++    attribute. An example of how this can be used in a configuration:
++
++<programlisting>
++fileSystems."/shiny" = {
++  device = "myshinysharedfolder";
++  fsType = "vboxsf";
++};
++</programlisting>
++
++  </para>
  </listitem>
  
  <listitem>
-   <para>
-     The VirtualBox host and guest options have been named more
-     consistently. They can now found in
--    <literal>virtualisation.virtualbox.host.*</literal> instead of
--    <literal>services.virtualboxHost.*</literal> and
--    <literal>virtualisation.virtualbox.guest.*</literal> instead of
--    <literal>services.virtualboxGuest.*</literal>.
-+    <option>virtualisation.virtualbox.host.*</option> instead of
-+    <option>services.virtualboxHost.*</option> and
-+    <option>virtualisation.virtualbox.guest.*</option> instead of
-+    <option>services.virtualboxGuest.*</option>.
-   </para>
- </listitem>
- 
-@@ -203,7 +203,7 @@ nix-env -f &quot;&lt;nixpkgs&gt;&quot; -iA haskellPackages.cabal-install
-     The <literal>locate</literal> service no longer indexes the Nix store
-     by default, preventing packages with potentially numerous versions from
-     cluttering the output. Indexing the store can be activated by setting
--    <literal>services.locate.includeStore = true</literal>.
-+    <option>services.locate.includeStore = true</option>.
-   </para>
- </listitem>
- 
-@@ -239,7 +239,7 @@ nix-env -f &quot;&lt;nixpkgs&gt;&quot; -iA haskellPackages.cabal-install
-       discovered in the Diffie-Hellman key exchange</link> can now
-       replace OpenSSH's default version with one they generated
-       themselves using the new
--      <literal>services.openssh.moduliFile</literal> option.
-+      <option>services.openssh.moduliFile</option> option.
-       </para>
-   </listitem>
- 
