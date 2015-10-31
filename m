@@ -1,37 +1,72 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] Blacklist the xen_fbfront kernel module
-Date: Sat, 31 Oct 2015 13:01:28 +0000
-Message-ID: <10748.patch.373000cba614@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] wget: Reduce closure size
+Date: Sat, 31 Oct 2015 13:01:29 +0000
+Message-ID: <10748.patch.7adab119b3ce@nixpkgs.nixlore.dev>
 In-Reply-To: <10748@nixpkgs.nixlore.dev>
 References: <10748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/373000cba614ee2d6b05830041c2a447a3567579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/7adab119b3ce0f04efc53b4352a66b149b47d1a8
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This gets rid of a 30 second delay during boot. See e.g
-https://github.com/coreos/bugs/issues/208.
+This reduces the wget closure from 377 MiB to 49 MiB, which is in
+particular good for EC2 images, since they include wget. The main
+changes:
 
-(cherry picked from commit cab1483a95fc916a01d287b39669023934678d75)
+* Disable libpsl - this isn't very big itself, but it pulls in libicu,
+  which is 36 MiB. It also adds build-time dependencies on packages
+  like gtk-doc, dblatex, tetex etc.
+
+* Replace gnutls with openssl. The former pulls in runtime
+  dependencies like guile, python, binutils, gcc, ncurses, etc.
+
+(cherry picked from commit 9e38b81af856cd69f3f8d62b52b68e81d6356c33)
 ---
- nixos/modules/virtualisation/amazon-image.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/tools/networking/wget/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix        | 1 +
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
-index 165109f20b50..bf2364a0459d 100644
---- a/nixos/modules/virtualisation/amazon-image.nix
-+++ b/nixos/modules/virtualisation/amazon-image.nix
-@@ -26,7 +26,9 @@ let cfg = config.ec2; in
+diff --git a/pkgs/tools/networking/wget/default.nix b/pkgs/tools/networking/wget/default.nix
+index 196bcd024d95..f7fcfdf0f26e 100644
+--- a/pkgs/tools/networking/wget/default.nix
++++ b/pkgs/tools/networking/wget/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, gettext, libidn, pkgconfig
+ , perl, perlPackages, LWP, python3
+-, libiconv, libpsl, gnutls ? null }:
++, libiconv, libpsl, openssl ? null }:
  
-     # Prevent the nouveau kernel module from being loaded, as it
-     # interferes with the nvidia/nvidia-uvm modules needed for CUDA.
--    boot.blacklistedKernelModules = [ "nouveau" ];
-+    # Also blacklist xen_fbfront to prevent a 30 second delay during
-+    # boot.
-+    boot.blacklistedKernelModules = [ "nouveau" "xen_fbfront" ];
+ stdenv.mkDerivation rec {
+   name = "wget-1.16.3";
+@@ -27,13 +27,13 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ gettext pkgconfig ];
+   buildInputs = [ libidn libiconv libpsl ]
+     ++ stdenv.lib.optionals doCheck [ perl perlPackages.IOSocketSSL LWP python3 ]
+-    ++ stdenv.lib.optional (gnutls != null) gnutls
++    ++ stdenv.lib.optional (openssl != null) openssl
+     ++ stdenv.lib.optional stdenv.isDarwin perl;
  
-     # Generate a GRUB menu.  Amazon's pv-grub uses this to boot our kernel/initrd.
-     boot.loader.grub.version = if cfg.hvm then 2 else 1;
+   configureFlags =
+-    if gnutls != null then "--with-ssl=gnutls" else "--without-ssl";
++    if openssl != null then "--with-ssl=openssl" else "--without-ssl";
+ 
+-  doCheck = (perl != null && python3 != null && !stdenv.isDarwin);
++  doCheck = false;
+ 
+   meta = with stdenv.lib; {
+     description = "Tool for retrieving files using HTTP, HTTPS, and FTP";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2905154863e9..63fd4931ee2f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3510,6 +3510,7 @@ let
+ 
+   wget = callPackage ../tools/networking/wget {
+     inherit (perlPackages) LWP;
++    libpsl = null;
+   };
+ 
+   which = callPackage ../tools/system/which { };
