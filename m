@@ -1,41 +1,39 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] jitsi: fix meta.license and refactor meta
-Date: Sat, 31 Oct 2015 13:00:22 +0000
-Message-ID: <10748.patch.d3bdd8f4613b@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] separateDebugInfo: pick changes from master
+Date: Sat, 31 Oct 2015 13:00:23 +0000
+Message-ID: <10748.patch.62f68203ccf1@nixpkgs.nixlore.dev>
 In-Reply-To: <10748@nixpkgs.nixlore.dev>
 References: <10748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/d3bdd8f4613b848da93eadc5b9ff4efb995f8fdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/62f68203ccf16010cc7350219b79bdd2bca22ace
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And take the maintainer from master.
-
-(cherry picked from commit 68bd8e4a9dc247726ae89cc8739574261718e328)
 ---
- .../networking/instant-messengers/jitsi/default.nix        | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/build-support/setup-hooks/separate-debug-info.sh | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/jitsi/default.nix b/pkgs/applications/networking/instant-messengers/jitsi/default.nix
-index 195c95884780..c64690d77b31 100644
---- a/pkgs/applications/networking/instant-messengers/jitsi/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/jitsi/default.nix
-@@ -37,11 +37,12 @@ stdenv.mkDerivation rec {
-     patchShebangs $out
-   '';
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = https://jitsi.org/;
-     description = "Open Source Video Calls and Chat";
--    license = stdenv.lib.licenses.lgpl21Plus.shortName;
--    platforms = stdenv.lib.platforms.linux;
-+    license = licenses.lgpl21Plus;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.khumba ];
-   };
- 
+diff --git a/pkgs/build-support/setup-hooks/separate-debug-info.sh b/pkgs/build-support/setup-hooks/separate-debug-info.sh
+index 317f13beffdd..dc6de05bb69a 100644
+--- a/pkgs/build-support/setup-hooks/separate-debug-info.sh
++++ b/pkgs/build-support/setup-hooks/separate-debug-info.sh
+@@ -30,7 +30,15 @@ _separateDebugInfo() {
+         # Extract the debug info.
+         header "separating debug info from $i (build ID $id)"
+         mkdir -p "$dst/${id:0:2}"
+-        objcopy --only-keep-debug "$i" "$dst/${id:0:2}/${id:2}.debug"
++        objcopy --only-keep-debug "$i" "$dst/${id:0:2}/${id:2}.debug" --compress-debug-sections
+         strip --strip-debug "$i"
+     done
  }
++
++# - We might prefer to compress the debug info during link-time already,
++#   but our ld doesn't support --compress-debug-sections=zlib (yet).
++# - Debug info may cause problems due to excessive memory usage during linking.
++#   Using -Wa,--compress-debug-sections should help with that;
++#   further interesting information: https://gcc.gnu.org/wiki/DebugFission
++# - Another related tool: https://fedoraproject.org/wiki/Features/DwarfCompressor
++
