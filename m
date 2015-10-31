@@ -1,99 +1,38 @@
-From: =?utf-8?q?Cillian_de_R=C3=B3iste?= <cillian.deroiste@gmail.com>
+From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] all-packages tidy-up: fix the sorting for a few packages
-Date: Sat, 31 Oct 2015 14:20:22 +0000
-Message-ID: <10749.patch.9a4adc8e92ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] nixos/postgresql: Fix execution of initialScript.
+Date: Sat, 31 Oct 2015 14:20:23 +0000
+Message-ID: <10749.patch.60d407b2094c@nixpkgs.nixlore.dev>
 In-Reply-To: <10749@nixpkgs.nixlore.dev>
 References: <10749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/9a4adc8e92ca1de4238f1600f49fd2864162ade1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/60d407b2094cd718b86de1360c9a44d92638d182
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 23 +++++++++++------------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+Regression introduced by b21fd5d066baadb06ca8e9a2accfcb4e94c60a09.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1519ec50ddee..fb449a5835ae 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5418,6 +5418,8 @@ let
+The initialScript is only executed whenever there is a .first-startup in
+the dataDir, so silently dropping the file essentially breaks
+initialScript functionality.
+
+Signed-off-by: aszlig <aszlig@redmoonstudios.org>
+---
+ nixos/modules/services/databases/postgresql.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+index bae088c6610e..06b9c3fbf4ca 100644
+--- a/nixos/modules/services/databases/postgresql.nix
++++ b/nixos/modules/services/databases/postgresql.nix
+@@ -202,6 +202,8 @@ in
+                   # For non-root operation.
+                   initdb
+                 fi
++                # See postStart!
++                touch "${cfg.dataDir}/.first_startup"
+             fi
  
-   cfr = callPackage ../development/tools/java/cfr { };
- 
-+  checkstyle = callPackage ../development/tools/analysis/checkstyle { };
-+
-   chromedriver = callPackage ../development/tools/selenium/chromedriver { gconf = gnome.GConf; };
- 
-   chrpath = callPackage ../development/tools/misc/chrpath { };
-@@ -5452,8 +5454,6 @@ let
- 
-   coccinelle = callPackage ../development/tools/misc/coccinelle { };
- 
--  framac = callPackage ../development/tools/analysis/frama-c { };
--
-   cpptest = callPackage ../development/libraries/cpptest { };
- 
-   cppi = callPackage ../development/tools/misc/cppi { };
-@@ -5537,9 +5537,11 @@ let
- 
-   elfutils = callPackage ../development/tools/misc/elfutils { };
- 
-+  emma = callPackage ../development/tools/analysis/emma { };
-+
-   epm = callPackage ../development/tools/misc/epm { };
- 
--  emma = callPackage ../development/tools/analysis/emma { };
-+  eweb = callPackage ../development/tools/literate-programming/eweb { };
- 
-   eztrace = callPackage ../development/tools/profiling/EZTrace { };
- 
-@@ -5547,16 +5549,18 @@ let
- 
-   flow = callPackage ../development/tools/analysis/flow { };
- 
--  fswatch = callPackage ../development/tools/misc/fswatch { };
-+  framac = callPackage ../development/tools/analysis/frama-c { };
- 
-   frame = callPackage ../development/libraries/frame { };
- 
-+  fswatch = callPackage ../development/tools/misc/fswatch { };
-+
-+  funnelweb = callPackage ../development/tools/literate-programming/funnelweb { };
-+
-   pmd = callPackage ../development/tools/analysis/pmd { };
- 
-   jdepend = callPackage ../development/tools/analysis/jdepend { };
- 
--  checkstyle = callPackage ../development/tools/analysis/checkstyle { };
--
-   flex_2_5_35 = callPackage ../development/tools/parsing/flex/2.5.35.nix { };
-   flex_2_5_39 = callPackage ../development/tools/parsing/flex/2.5.39.nix { };
-   flex = flex_2_5_39;
-@@ -5692,14 +5696,9 @@ let
-     gconf = pkgs.gnome.GConf;
-   };
- 
--  eweb = callPackage ../development/tools/literate-programming/eweb { };
--
-   noweb = callPackage ../development/tools/literate-programming/noweb { };
-   nuweb = callPackage ../development/tools/literate-programming/nuweb { tex = texlive.combined.scheme-small; };
- 
--  funnelweb = callPackage ../development/tools/literate-programming/funnelweb { };
--
--
-   omake = callPackage ../development/tools/ocaml/omake { };
-   omake_rc1 = callPackage ../development/tools/ocaml/omake/0.9.8.6-rc1.nix { };
- 
-@@ -15017,7 +15016,7 @@ let
-   sails = callPackage ../misc/sails { };
- 
-   canon-cups-ufr2 = callPackage ../misc/cups/drivers/canon { };
--  
-+
-   mfcj470dw = callPackage_i686 ../misc/cups/drivers/mfcj470dw { };
- 
-   samsungUnifiedLinuxDriver = callPackage ../misc/cups/drivers/samsung {
+             ln -sfn "${configFile}" "${cfg.dataDir}/postgresql.conf"
