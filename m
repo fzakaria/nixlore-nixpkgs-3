@@ -1,39 +1,39 @@
-From: "Austin Seipp" <aseipp@pobox.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] nixpkgs: plex 0.9.12.11.1406 -> 0.9.12.13.1464
-Date: Sat, 31 Oct 2015 14:20:09 +0000
-Message-ID: <10749.patch.0939e6f613dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] kde4.kde_runtime: depend on glib due to networkmanager
+Date: Sat, 31 Oct 2015 14:20:10 +0000
+Message-ID: <10749.patch.87b4bdfa24bd@nixpkgs.nixlore.dev>
 In-Reply-To: <10749@nixpkgs.nixlore.dev>
 References: <10749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/0939e6f613dd26b6faecc63a1854b15fd154cca0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/87b4bdfa24bd334597b97cd0f3668c53b77788af
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- pkgs/servers/plex/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/kde-4.14/kde-runtime.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/plex/default.nix b/pkgs/servers/plex/default.nix
-index 7194e0994aad..a94330243978 100644
---- a/pkgs/servers/plex/default.nix
-+++ b/pkgs/servers/plex/default.nix
-@@ -4,12 +4,12 @@
+diff --git a/pkgs/desktops/kde-4.14/kde-runtime.nix b/pkgs/desktops/kde-4.14/kde-runtime.nix
+index ae4959662626..e1a2f20e1043 100644
+--- a/pkgs/desktops/kde-4.14/kde-runtime.nix
++++ b/pkgs/desktops/kde-4.14/kde-runtime.nix
+@@ -1,6 +1,6 @@
+ { kde, kdelibs, bzip2, libssh, exiv2, attica, qca2, shared_mime_info
+ , libcanberra, virtuoso, samba, libjpeg, ntrack, pkgconfig, xz, libpulseaudio
+-, networkmanager, kactivities, kdepimlibs, openexr, ilmbase, gpgme
++, networkmanager, kactivities, kdepimlibs, openexr, ilmbase, gpgme, glib
+ }:
  
- stdenv.mkDerivation rec {
-   name = "plex-${version}";
--  version = "0.9.12.11.1406";
--  vsnHash = "8403350";
-+  version = "0.9.12.13.1464";
-+  vsnHash = "4ccd2ca";
+ kde {
+@@ -8,7 +8,7 @@ kde {
  
-   src = fetchurl {
-     url = "https://downloads.plex.tv/plex-media-server/${version}-${vsnHash}/plexmediaserver-${version}-${vsnHash}.x86_64.rpm";
--    sha256 = "295174b3617d699f11ecc22bc603a579e2291fe6ba55a536711acafd64455390";
-+    sha256 = "1gzq3ik3b23pl6i85d4abh3aqq710z5x258mjm7xai8rpyhvdp26";
-   };
- 
-   buildInputs = [ rpmextract glibc ];
+   buildInputs = [
+     kdelibs attica xz bzip2 libssh libjpeg exiv2 ntrack
+-    qca2 samba libcanberra libpulseaudio gpgme
++    qca2 samba libcanberra libpulseaudio gpgme glib
+     networkmanager kactivities kdepimlibs openexr
+ #todo: add openslp
+ #todo: gpgme can't be found because cmake module is provided by kdepimlibs which are found too late
