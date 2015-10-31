@@ -1,71 +1,179 @@
-From: "Renzo Carbonara" <gnuk0001@gmail.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] bump ghcjs, ghcjs-boot, ghcjs-shims
-Date: Sat, 31 Oct 2015 13:00:28 +0000
-Message-ID: <10748.patch.d4f4bed45feb@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] cabal2nix: update to version 20150922
+Date: Sat, 31 Oct 2015 13:00:29 +0000
+Message-ID: <10748.patch.496a5e44c350@nixpkgs.nixlore.dev>
 In-Reply-To: <10748@nixpkgs.nixlore.dev>
 References: <10748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/d4f4bed45feb00ca7ddbdcfc054ee8efb0a2e747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/496a5e44c35050b0803f07a7320637ebf3106457
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8ce1f6efcd261912a826fccdc3713cbbf3e15380)
+(cherry picked from commit 5c1afdd5f60989f533a62ba5b4b898680afad693)
 ---
- pkgs/development/compilers/ghcjs/default.nix | 28 +++++++++++---------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+ .../tools/haskell/cabal2nix/cabal2nix.nix     | 13 +++++-----
+ .../cabal2nix/distribution-nixpkgs.nix        | 24 ++++++++++--------
+ .../tools/haskell/cabal2nix/hackage2nix.nix   | 18 +++++++------
+ .../tools/haskell/cabal2nix/language-nix.nix  | 25 -------------------
+ 4 files changed, 31 insertions(+), 49 deletions(-)
+ delete mode 100644 pkgs/development/tools/haskell/cabal2nix/language-nix.nix
 
-diff --git a/pkgs/development/compilers/ghcjs/default.nix b/pkgs/development/compilers/ghcjs/default.nix
-index 5423c41f25ba..0c270bfc0997 100644
---- a/pkgs/development/compilers/ghcjs/default.nix
-+++ b/pkgs/development/compilers/ghcjs/default.nix
-@@ -29,7 +29,7 @@
- , lens
- , parallel, safe, shelly, split, stringsearch, syb
- , tar, terminfo
--, vector, yaml, fetchgit, Cabal
-+, vector, yaml, fetchgit, fetchFromGitHub, Cabal
- , alex, happy, git, gnumake, autoconf, patch
- , automake, libtool
- , cryptohash
-@@ -40,23 +40,27 @@
- let
-   version = "0.1.0";
-   ghcjsBoot = fetchgit {
--    url = git://github.com/ghcjs/ghcjs-boot.git;
--    rev = "d435c60b62d24b7a4117493f7aaecbfa09968fe6"; # 7.10 branch
--    sha256 = "07vhmjz21ccnqccms003550xacmwb08pjdkhnjcwcbl2603v4na1";
-+    url = "git://github.com/ghcjs/ghcjs-boot.git";
-+    rev = "ec9f795b42b40fd24933d1672db153df5a29cc00"; # master branch
-+    sha256 = "0bkvqlsgb9n0faayi4k1dlkn9cbm99a66m9nnx1kykb44qcl40yg";
-     fetchSubmodules = true;
+diff --git a/pkgs/development/tools/haskell/cabal2nix/cabal2nix.nix b/pkgs/development/tools/haskell/cabal2nix/cabal2nix.nix
+index c7cc21a823c0..89a56f1dbada 100644
+--- a/pkgs/development/tools/haskell/cabal2nix/cabal2nix.nix
++++ b/pkgs/development/tools/haskell/cabal2nix/cabal2nix.nix
+@@ -1,16 +1,17 @@
+-{ mkDerivation, ansi-wl-pprint, base, Cabal, containers, distribution-nixpkgs
+-, fetchFromGitHub, language-nix, lens, optparse-applicative, pretty, pretty-show
+-, stdenv, nix-prefetch-scripts, makeWrapper
++{ mkDerivation, ansi-wl-pprint, base, Cabal, containers
++, distribution-nixpkgs, language-nix, lens, optparse-applicative
++, pretty, pretty-show, stdenv, text, yaml
++, nix-prefetch-scripts, makeWrapper, fetchFromGitHub
+ }:
+ 
+ mkDerivation rec {
+   pname = "cabal2nix";
+-  version = "20150903";
++  version = "20150922";
+   src = fetchFromGitHub {
+     owner = "nixos";
+     repo = "cabal2nix";
+     rev = "v${version}";
+-    sha256 = "1cniaymgwz96bjchan49jv627wjbymc3vs48w1p19qj2k9rly6q7";
++    sha256 = "17s800yd8mm48yjjqiayvycaf8z0y1giwp8jp271875wdrx3p75a";
    };
--  shims = fetchgit {
--    url = git://github.com/ghcjs/shims.git;
--    rev = "0b670ca27fff3f0bad515c37e56ccb8b4d6758fb"; # master branch
--    sha256 = "19zq79f2y59lw7c8m100awh3rcra5yhbsvpb5xmp3mq6grac7h08";
-+  shims = fetchFromGitHub {
-+    owner = "ghcjs";
-+    repo = "shims";
-+    rev = "01e01dee31a4786b3d01092e72350b0859a9f8c9"; # master branch
-+    sha256 = "01m1yhq6l71azx0zqbpzmqc6rxxf654hgjibc0lz2cg5942wh1hf";
+   postUnpack = "sourceRoot+=/${pname}";
+   isLibrary = false;
+@@ -18,7 +19,7 @@ mkDerivation rec {
+   enableSharedExecutables = false;
+   executableHaskellDepends = [
+     ansi-wl-pprint base Cabal containers distribution-nixpkgs
+-    language-nix lens optparse-applicative pretty pretty-show
++    language-nix lens optparse-applicative pretty pretty-show text yaml
+   ];
+   executableToolDepends = [ makeWrapper ];
+   postInstall = ''
+diff --git a/pkgs/development/tools/haskell/cabal2nix/distribution-nixpkgs.nix b/pkgs/development/tools/haskell/cabal2nix/distribution-nixpkgs.nix
+index 694b452dd816..6c2243628daa 100644
+--- a/pkgs/development/tools/haskell/cabal2nix/distribution-nixpkgs.nix
++++ b/pkgs/development/tools/haskell/cabal2nix/distribution-nixpkgs.nix
+@@ -1,31 +1,33 @@
+ { mkDerivation, aeson, base, bytestring, Cabal, containers, deepseq
+-, deepseq-generics, directory, doctest, fetchFromGitHub, filepath
+-, hackage-db, hspec, language-nix, lens, pretty, process, SHA
+-, split, stdenv, transformers, utf8-string
++, deepseq-generics, directory, doctest, filepath, hackage-db
++, hashable, hspec, language-nix, lens, pretty, process, QuickCheck
++, SHA, split, stdenv, text, transformers, unordered-containers
++, utf8-string, yaml, fetchFromGitHub
+ }:
+ 
+ mkDerivation rec {
+   pname = "distribution-nixpkgs";
+-  version = "20150903";
++  version = "20150922";
+   src = fetchFromGitHub {
+     owner = "nixos";
+     repo = "cabal2nix";
+     rev = "v${version}";
+-    sha256 = "1cniaymgwz96bjchan49jv627wjbymc3vs48w1p19qj2k9rly6q7";
++    sha256 = "17s800yd8mm48yjjqiayvycaf8z0y1giwp8jp271875wdrx3p75a";
    };
- in mkDerivation (rec {
-   pname = "ghcjs";
-   inherit version;
--  src = fetchgit {
--    url = git://github.com/ghcjs/ghcjs.git;
--    rev = "39c1cb6d5d2551b306a7957a0e7f682f4a048490"; # master branch
--    sha256 = "1v2hpmhdssgf1jmchiwkvp5j8j6rw3k0hpkf326vb8l1b0kbmibr";
-+  # `src` is ghcjs's a3157072c2593debf2e45e751e9a8aa90b860b4d plus this
-+  # additional dependency bump: https://github.com/ghcjs/ghcjs/pull/408
-+  src = fetchFromGitHub {
-+    owner = "k0001";
-+    repo = "ghcjs";
-+    rev = "1b767e0b3dabdd1561bd17314d472651bfd9b97c";
-+    sha256 = "0j4vj47qljbcbrp3md3jwxwl2kz9k85visq6yi1x8wdch4wb2kgy";
+   postUnpack = "sourceRoot+=/${pname}";
+   libraryHaskellDepends = [
+-    aeson base bytestring Cabal containers deepseq deepseq-generics
+-    directory doctest filepath hackage-db hspec language-nix lens
+-    pretty process SHA split transformers utf8-string
++    aeson base bytestring Cabal containers deepseq-generics directory
++    filepath hackage-db hashable language-nix lens pretty process SHA
++    split text transformers unordered-containers utf8-string yaml
+   ];
+   testHaskellDepends = [
+     aeson base bytestring Cabal containers deepseq deepseq-generics
+-    directory doctest filepath hackage-db hspec language-nix lens
+-    pretty process SHA split transformers utf8-string
++    directory doctest filepath hackage-db hashable hspec language-nix
++    lens pretty process QuickCheck SHA split text transformers
++    unordered-containers utf8-string yaml
+   ];
+   homepage = "https://github.com/nixos/cabal2nix#readme";
+-  description = "Convert Cabal files into Nix build instructions";
++  description = "Data types and functions to manipulate the Nixpkgs distribution";
+   license = stdenv.lib.licenses.bsd3;
+   maintainers = with stdenv.lib.maintainers; [ simons ];
+ }
+diff --git a/pkgs/development/tools/haskell/cabal2nix/hackage2nix.nix b/pkgs/development/tools/haskell/cabal2nix/hackage2nix.nix
+index 0f7a31652da9..422ab0fb18f1 100644
+--- a/pkgs/development/tools/haskell/cabal2nix/hackage2nix.nix
++++ b/pkgs/development/tools/haskell/cabal2nix/hackage2nix.nix
+@@ -1,24 +1,28 @@
+-{ mkDerivation, base, Cabal, containers, distribution-nixpkgs
+-, fetchFromGitHub, filepath, language-nix, lens, monad-par
+-, monad-par-extras, mtl, optparse-applicative, pretty, stdenv
++{ mkDerivation, aeson, base, bytestring, Cabal, containers
++, deepseq-generics, directory, distribution-nixpkgs, filepath
++, language-nix, lens, monad-par, monad-par-extras, mtl
++, optparse-applicative, pretty, SHA, split, stackage-types, stdenv
++, text, time, utf8-string, yaml, fetchFromGitHub
+ }:
+ 
+ mkDerivation rec {
+   pname = "hackage2nix";
+-  version = "20150903";
++  version = "20150922";
+   src = fetchFromGitHub {
+     owner = "nixos";
+     repo = "cabal2nix";
+     rev = "v${version}";
+-    sha256 = "1cniaymgwz96bjchan49jv627wjbymc3vs48w1p19qj2k9rly6q7";
++    sha256 = "17s800yd8mm48yjjqiayvycaf8z0y1giwp8jp271875wdrx3p75a";
    };
-   isLibrary = true;
+   postUnpack = "sourceRoot+=/${pname}";
+   isLibrary = false;
    isExecutable = true;
+   enableSharedExecutables = false;
+   executableHaskellDepends = [
+-    base Cabal containers distribution-nixpkgs filepath language-nix
+-    lens monad-par monad-par-extras mtl optparse-applicative pretty
++    aeson base bytestring Cabal containers deepseq-generics directory
++    distribution-nixpkgs filepath language-nix lens monad-par
++    monad-par-extras mtl optparse-applicative pretty SHA split
++    stackage-types text time utf8-string yaml
+   ];
+   postInstall = ''
+     exe=$out/bin/${pname}
+diff --git a/pkgs/development/tools/haskell/cabal2nix/language-nix.nix b/pkgs/development/tools/haskell/cabal2nix/language-nix.nix
+deleted file mode 100644
+index b1034cb0a6c7..000000000000
+--- a/pkgs/development/tools/haskell/cabal2nix/language-nix.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ mkDerivation, base, deepseq, doctest, fetchFromGitHub, lens
+-, pretty, QuickCheck, regex-posix, stdenv
+-}:
+-
+-mkDerivation rec {
+-  pname = "language-nix";
+-  version = "20150903";
+-  src = fetchFromGitHub {
+-    owner = "nixos";
+-    repo = "cabal2nix";
+-    rev = "v${version}";
+-    sha256 = "1cniaymgwz96bjchan49jv627wjbymc3vs48w1p19qj2k9rly6q7";
+-  };
+-  postUnpack = "sourceRoot+=/${pname}";
+-  libraryHaskellDepends = [
+-    base deepseq doctest lens pretty QuickCheck regex-posix
+-  ];
+-  testHaskellDepends = [
+-    base deepseq doctest lens pretty QuickCheck regex-posix
+-  ];
+-  homepage = "https://github.com/nixos/cabal2nix#readme";
+-  description = "Data types and useful functions to represent and manipulate the Nix language";
+-  license = stdenv.lib.licenses.bsd3;
+-  maintainers = with stdenv.lib.maintainers; [ simons ];
+-}
