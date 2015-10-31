@@ -1,53 +1,83 @@
-From: "aszlig" <aszlig@redmoonstudios.org>
+From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] tests/virtualbox: Add a subtest for host USB.
-Date: Sat, 31 Oct 2015 13:00:52 +0000
-Message-ID: <10748.patch.4da90c0dbeed@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] virtualbox service: add support for vboxsf guest filesystem
+Date: Sat, 31 Oct 2015 13:00:53 +0000
+Message-ID: <10748.patch.32e768770b41@nixpkgs.nixlore.dev>
 In-Reply-To: <10748@nixpkgs.nixlore.dev>
 References: <10748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/4da90c0dbeedc48e51f614bde9cddff69cbe5463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/32e768770b415af463181a55e1f36590fa20aa61
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, we can't test whether USB is really working, but we can
-make sure that VirtualBox has access to the USB devices.
+Closes #9358
 
-This is essentially testing #9736, which I haven't yet been able to
-reproduce though, but it makes sense to test it so it won't happen in
-future releases.
-
+Signed-off-by: Jaka Hudoklin <jakahudoklin@gmail.com>
+Fix reference to bin/mount.vboxsf.
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
-(cherry picked from commit 9a39c2e9434b848175a8763c9d5a5f544603e16d)
----
- nixos/tests/virtualbox.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
 
-diff --git a/nixos/tests/virtualbox.nix b/nixos/tests/virtualbox.nix
-index d75834049846..bd2dbf2632e6 100644
---- a/nixos/tests/virtualbox.nix
-+++ b/nixos/tests/virtualbox.nix
-@@ -395,6 +395,21 @@ in {
+(cherry picked from commit 74209a4ca8baedb7bf1b3e3720a9abf132f8c05e)
+---
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/tasks/filesystems/vboxsf.nix    | 23 +++++++++++++++++++
+ .../virtualisation/virtualbox-guest.nix       |  3 ++-
+ 3 files changed, 26 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/modules/tasks/filesystems/vboxsf.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 8ee54ce7ef4b..4188d4940b31 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -468,6 +468,7 @@
+   ./tasks/filesystems/ntfs.nix
+   ./tasks/filesystems/reiserfs.nix
+   ./tasks/filesystems/unionfs-fuse.nix
++  ./tasks/filesystems/vboxsf.nix
+   ./tasks/filesystems/vfat.nix
+   ./tasks/filesystems/xfs.nix
+   ./tasks/filesystems/zfs.nix
+diff --git a/nixos/modules/tasks/filesystems/vboxsf.nix b/nixos/modules/tasks/filesystems/vboxsf.nix
+new file mode 100644
+index 000000000000..87f1984f084f
+--- /dev/null
++++ b/nixos/modules/tasks/filesystems/vboxsf.nix
+@@ -0,0 +1,23 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++
++  inInitrd = any (fs: fs == "vboxsf") config.boot.initrd.supportedFilesystems;
++
++  package = pkgs.runCommand "mount.vboxsf" {} ''
++    mkdir -p $out/bin
++    cp ${pkgs.linuxPackages.virtualboxGuestAdditions}/bin/mount.vboxsf $out/bin
++  '';
++in
++
++{
++  config = mkIf (any (fs: fs == "vboxsf") config.boot.supportedFilesystems) {
++
++    system.fsPackages = [ package ];
++
++    boot.initrd.kernelModules = mkIf inInitrd [ "vboxsf" ];
++
++  };
++}
+diff --git a/nixos/modules/virtualisation/virtualbox-guest.nix b/nixos/modules/virtualisation/virtualbox-guest.nix
+index 642ea3154b1b..a025aee7cfeb 100644
+--- a/nixos/modules/virtualisation/virtualbox-guest.nix
++++ b/nixos/modules/virtualisation/virtualbox-guest.nix
+@@ -32,7 +32,8 @@ in
  
-     destroyVM_simple;
+     boot.extraModulePackages = [ kernel.virtualboxGuestAdditions ];
  
-+    sub removeUUIDs {
-+      return join("\n", grep { $_ !~ /^UUID:/ } split(/\n/, $_[0]))."\n";
-+    }
-+
-+    subtest "host-usb-permissions", sub {
-+      my $userUSB = removeUUIDs vbm("list usbhost");
-+      print STDERR $userUSB;
-+      my $rootUSB = removeUUIDs $machine->succeed("VBoxManage list usbhost");
-+      print STDERR $rootUSB;
-+
-+      die "USB host devices differ for root and normal user"
-+        if $userUSB ne $rootUSB;
-+      die "No USB host devices found" if $userUSB =~ /<none>/;
-+    };
-+
-     subtest "systemd-detect-virt", sub {
-       createVM_detectvirt;
-       vbm("startvm detectvirt");
+-    boot.kernelModules = [ "vboxsf" ];
++    boot.supportedFilesystems = [ "vboxsf" ];
++    boot.initrd.supportedFilesystems = [ "vboxsf" ];
+ 
+     users.extraGroups.vboxsf.gid = config.ids.gids.vboxsf;
+ 
