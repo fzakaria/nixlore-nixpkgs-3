@@ -1,49 +1,41 @@
-From: "mucaho" <mkucko@gmail.com>
+From: "devhell" <^@regexmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] rstudio: add run-time dependency gnumake
-Date: Sat, 31 Oct 2015 14:20:24 +0000
-Message-ID: <10749.patch.d0d953d91091@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] libstrophe: 0.8.7 -> 0.8.8
+Date: Sat, 31 Oct 2015 14:20:25 +0000
+Message-ID: <10749.patch.ffb565c5c013@nixpkgs.nixlore.dev>
 In-Reply-To: <10749@nixpkgs.nixlore.dev>
 References: <10749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/d0d953d910913e50f4246519597cbd86908f29db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/ffb565c5c0139a919d909ee0e7bb2aa3c96bf2c9
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #9163.
+From the Changelog:
+  - XML namespace support
+  - XEP-0114 support
 ---
- pkgs/applications/editors/rstudio/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libstrophe/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
-index fda51dc24019..8f0c560f47d1 100644
---- a/pkgs/applications/editors/rstudio/default.nix
-+++ b/pkgs/applications/editors/rstudio/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, cmake, boost155, zlib, openssl, R, qt4, libuuid, hunspellDicts, unzip, ant, jdk }:
-+{ stdenv, fetchurl, cmake, boost155, zlib, openssl, R, qt4, libuuid, hunspellDicts, unzip, ant, jdk, gnumake, makeWrapper }:
+diff --git a/pkgs/development/libraries/libstrophe/default.nix b/pkgs/development/libraries/libstrophe/default.nix
+index b47578318990..b5eb2ae7dd7e 100644
+--- a/pkgs/development/libraries/libstrophe/default.nix
++++ b/pkgs/development/libraries/libstrophe/default.nix
+@@ -2,13 +2,13 @@
  
- let
-   version = "0.98.110";
-@@ -8,7 +8,7 @@ in
- stdenv.mkDerivation {
-   name = "RStudio-${version}";
+ stdenv.mkDerivation rec {
+   name = "libstrophe-${version}";
+-  version = "0.8.7";
++  version = "0.8.8";
  
--  buildInputs = [ cmake boost155 zlib openssl R qt4 libuuid unzip ant jdk ];
-+  buildInputs = [ cmake boost155 zlib openssl R qt4 libuuid unzip ant jdk makeWrapper ];
+   src = fetchFromGitHub {
+     owner = "strophe";
+     repo = "libstrophe";
+     rev = version;
+-    sha256 = "1iic8xbcxh21dzns8m9kkz0cj5f3ppn414gnhyh4y2wcjsz6hp8l";
++    sha256 = "1xzyqqf99r0jfd0g3v0zwc68sac6y25v1d4m365zpc14l02midis";
+   };
  
-   src = fetchurl {
-     url = "https://github.com/rstudio/rstudio/archive/v${version}.tar.gz";
-@@ -61,6 +61,10 @@ stdenv.mkDerivation {
- 
-   cmakeFlags = [ "-DRSTUDIO_TARGET=Desktop" ];
- 
-+  postInstall = ''
-+      wrapProgram $out/bin/rstudio --suffix PATH : ${gnumake}/bin
-+  '';
-+
-   meta = with stdenv.lib;
-     { description = "Set of integrated tools for the R language";
-       homepage = http://www.rstudio.com/;
+   buildInputs = [ automake autoconf openssl expat libtool pkgconfig check ];
