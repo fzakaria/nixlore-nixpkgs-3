@@ -1,35 +1,31 @@
 From: =?utf-8?q?St=C3=A9phane_Jourdois?= <sjourdois@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ssdeep: only run patchelf on linux
-Date: Sat, 31 Oct 2015 14:23:35 +0000
-Message-ID: <10750.patch.4e6e8e5efe49@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ascii: allow build on darwin
+Date: Sat, 31 Oct 2015 14:23:36 +0000
+Message-ID: <10750.patch.65c613f0cfc3@nixpkgs.nixlore.dev>
 In-Reply-To: <10750@nixpkgs.nixlore.dev>
 References: <10750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10750/commits/4e6e8e5efe49ebbc9e5fd0392e0989b607a329a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10750/commits/65c613f0cfc3ef73943a59db26142cc48a2d08a0
 X-GitHub-Login: sjourdois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/ssdeep/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/tools/text/ascii/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/ssdeep/default.nix b/pkgs/tools/security/ssdeep/default.nix
-index a17fc36b013c..4f2cf551816b 100644
---- a/pkgs/tools/security/ssdeep/default.nix
-+++ b/pkgs/tools/security/ssdeep/default.nix
-@@ -9,9 +9,11 @@ stdenv.mkDerivation rec {
-     sha256 = "1igqy0j7jrklb8fdlrm6ald4cyl1fda5ipfl8crzyl6bax2ajk3f";
+diff --git a/pkgs/tools/text/ascii/default.nix b/pkgs/tools/text/ascii/default.nix
+index 455791645133..1dde1638b81d 100644
+--- a/pkgs/tools/text/ascii/default.nix
++++ b/pkgs/tools/text/ascii/default.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     description = "Interactive ASCII name and synonym chart";
+     homepage = "http://www.catb.org/~esr/ascii/";
+     license = licenses.bsd3;
+-    platforms = platforms.linux;
++    platforms = platforms.all;
+     maintainers = [ maintainers.bjornfor ];
    };
- 
-+  buildInputs = stdenv.lib.optional (!stdenv.isDarwin) [ patchelf ];
-+
-   # For some reason (probably a build system bug), the binary isn't
-   # properly linked to $out/lib to find libfuzzy.so
--  postFixup = ''
-+  postFixup = stdenv.lib.optionalString (!stdenv.isDarwin) ''
-     rp=$(patchelf --print-rpath $out/bin/ssdeep)
-     patchelf --set-rpath $rp:$out/lib $out/bin/ssdeep
-   '';
+ }
