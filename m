@@ -1,51 +1,18 @@
-From: =?utf-8?q?St=C3=A9phane_Jourdois?= <sjourdois@gmail.com>
+From: "jgertm" <jgertm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] t1utils: use github cache and allow build on darwin
-Date: Sat, 31 Oct 2015 11:54:12 +0000
-Message-ID: <10745.patch.9b2bff7097e4@nixpkgs.nixlore.dev>
-In-Reply-To: <10745@nixpkgs.nixlore.dev>
-References: <10745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fixed wrong documentation for Wake-On-LAN feature
+Date: Sat, 31 Oct 2015 12:01:40 +0000
+Message-ID: <10746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10745/commits/9b2bff7097e47fa956e642c2f630b998ce9aef38
-X-GitHub-Login: sjourdois
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10746
+X-GitHub-Login: jgertm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/t1utils/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+The documentation for the wake-on-lan feature described the method "magickey", whilst the code expected "magicpacket".
+This commit aligns the documentation and code.
 
-diff --git a/pkgs/tools/misc/t1utils/default.nix b/pkgs/tools/misc/t1utils/default.nix
-index c00db07ed1f4..8046cea3cc5c 100644
---- a/pkgs/tools/misc/t1utils/default.nix
-+++ b/pkgs/tools/misc/t1utils/default.nix
-@@ -1,11 +1,14 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchFromGitHub }:
- 
- stdenv.mkDerivation rec {
--  name = "t1utils-1.39";
-+  version = "1.39";
-+  name = "t1utils-${version}";
- 
--  src = fetchurl {
--    url = "http://www.lcdf.org/type/${name}.tar.gz";
--    sha256 = "1i6ln194ns2g4j5zjlj4bfzxpkfpnxvy37n9baq3hywjqkjz7bhg";
-+  src = fetchFromGitHub {
-+    owner = "kohler";
-+    repo = "t1utils";
-+    rev = "v${version}";
-+    sha256 = "02n4dzxa8fz0dbxari7xh6cq66x3az6g55fq8ix2bfmww42s4v2r";
-   };
- 
-   meta = with stdenv.lib; {
-@@ -22,7 +25,7 @@ stdenv.mkDerivation rec {
-     # README from tarball says "BSD-like" and points to non-existing LICENSE
-     # file...
-     license = "Click"; # MIT with extra clause, https://github.com/kohler/t1utils/blob/master/LICENSE
--    platforms = platforms.linux;
-+    platforms = platforms.all;
-     maintainers = [ maintainers.bjornfor ];
-   };
- }
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10746
+base-commit: 7eea66cabeaaefa0961cf38630a17aee0e2dd536
