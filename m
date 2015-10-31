@@ -1,38 +1,49 @@
-From: "aszlig" <aszlig@redmoonstudios.org>
+From: "mucaho" <mkucko@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] nixos/postgresql: Fix execution of initialScript.
-Date: Sat, 31 Oct 2015 14:20:23 +0000
-Message-ID: <10749.patch.60d407b2094c@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] rstudio: add run-time dependency gnumake
+Date: Sat, 31 Oct 2015 14:20:24 +0000
+Message-ID: <10749.patch.d0d953d91091@nixpkgs.nixlore.dev>
 In-Reply-To: <10749@nixpkgs.nixlore.dev>
 References: <10749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/60d407b2094cd718b86de1360c9a44d92638d182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/d0d953d910913e50f4246519597cbd86908f29db
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regression introduced by b21fd5d066baadb06ca8e9a2accfcb4e94c60a09.
-
-The initialScript is only executed whenever there is a .first-startup in
-the dataDir, so silently dropping the file essentially breaks
-initialScript functionality.
-
-Signed-off-by: aszlig <aszlig@redmoonstudios.org>
+fixes #9163.
 ---
- nixos/modules/services/databases/postgresql.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/editors/rstudio/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-index bae088c6610e..06b9c3fbf4ca 100644
---- a/nixos/modules/services/databases/postgresql.nix
-+++ b/nixos/modules/services/databases/postgresql.nix
-@@ -202,6 +202,8 @@ in
-                   # For non-root operation.
-                   initdb
-                 fi
-+                # See postStart!
-+                touch "${cfg.dataDir}/.first_startup"
-             fi
+diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
+index fda51dc24019..8f0c560f47d1 100644
+--- a/pkgs/applications/editors/rstudio/default.nix
++++ b/pkgs/applications/editors/rstudio/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, cmake, boost155, zlib, openssl, R, qt4, libuuid, hunspellDicts, unzip, ant, jdk }:
++{ stdenv, fetchurl, cmake, boost155, zlib, openssl, R, qt4, libuuid, hunspellDicts, unzip, ant, jdk, gnumake, makeWrapper }:
  
-             ln -sfn "${configFile}" "${cfg.dataDir}/postgresql.conf"
+ let
+   version = "0.98.110";
+@@ -8,7 +8,7 @@ in
+ stdenv.mkDerivation {
+   name = "RStudio-${version}";
+ 
+-  buildInputs = [ cmake boost155 zlib openssl R qt4 libuuid unzip ant jdk ];
++  buildInputs = [ cmake boost155 zlib openssl R qt4 libuuid unzip ant jdk makeWrapper ];
+ 
+   src = fetchurl {
+     url = "https://github.com/rstudio/rstudio/archive/v${version}.tar.gz";
+@@ -61,6 +61,10 @@ stdenv.mkDerivation {
+ 
+   cmakeFlags = [ "-DRSTUDIO_TARGET=Desktop" ];
+ 
++  postInstall = ''
++      wrapProgram $out/bin/rstudio --suffix PATH : ${gnumake}/bin
++  '';
++
+   meta = with stdenv.lib;
+     { description = "Set of integrated tools for the R language";
+       homepage = http://www.rstudio.com/;
