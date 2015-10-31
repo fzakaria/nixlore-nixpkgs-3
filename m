@@ -1,35 +1,49 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] nixos/tests/virtualbox: Destroy detectvirt VM.
-Date: Sat, 31 Oct 2015 13:00:57 +0000
-Message-ID: <10748.patch.e1841ac3ec22@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] nixos/tests/virtualbox: Don't parallelize VM boot.
+Date: Sat, 31 Oct 2015 13:00:58 +0000
+Message-ID: <10748.patch.310c30089e40@nixpkgs.nixlore.dev>
 In-Reply-To: <10748@nixpkgs.nixlore.dev>
 References: <10748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/e1841ac3ec22b6af6ce4434d775973ec23a34319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/310c30089e4088865c6af4e5177fabadf19f93f7
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot to do this in da0e642. It shouldn't be a big problem but it's
-more clean to destroy the VM once we're done testing.
+I'm not quite sure why the official Hydra gets a kernel panic in one of
+two VMs using the exact same kernels:
+
+https://hydra.nixos.org/build/26339384
+
+Because the kernel panic happens before stage 1, let's wait for the
+first VM to boot up and after the bootup is done, start the second one
+in hope that it won't trigger the panic.
+
+Oddly enough, whenever I run the test on my own Hydra and on my local
+machines, I don't get anything like that.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
-(cherry picked from commit 764a767d5f263e97406c07e6341b387643e1c7ac)
+(cherry picked from commit baf1d1dcd77a66450adb54e22b5748566b06a8d7)
 ---
- nixos/tests/virtualbox.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/tests/virtualbox.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/nixos/tests/virtualbox.nix b/nixos/tests/virtualbox.nix
-index 707bb0be5844..5a6c5a6ad0dc 100644
+index 5a6c5a6ad0dc..acb2da3f18fb 100644
 --- a/nixos/tests/virtualbox.nix
 +++ b/nixos/tests/virtualbox.nix
-@@ -419,6 +419,7 @@ in {
-       shutdownVM_detectvirt;
-       my $result = $machine->succeed("cat '$detectvirt_sharepath/result'");
-       chomp $result;
-+      destroyVM_detectvirt;
-       die "systemd-detect-virt returned \"$result\" instead of \"oracle\""
-         if $result ne "oracle";
-     };
+@@ -430,11 +430,10 @@ in {
+ 
+       vbm("startvm test1");
+       waitForStartup_test1;
++      waitForVMBoot_test1;
+ 
+       vbm("startvm test2");
+       waitForStartup_test2;
+-
+-      waitForVMBoot_test1;
+       waitForVMBoot_test2;
+ 
+       $machine->screenshot("net_booted");
