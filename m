@@ -1,100 +1,118 @@
-From: "Charles Strahan" <charles.c.strahan@gmail.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] broadcom-sta: fix build on kernel >= 4.2 (close #9953)
-Date: Sat, 31 Oct 2015 13:00:01 +0000
-Message-ID: <10748.patch.8e92a8e1d25a@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] djview: update 4.8 -> 4.10.3
+Date: Sat, 31 Oct 2015 13:00:02 +0000
+Message-ID: <10748.patch.16d4251cf56a@nixpkgs.nixlore.dev>
 In-Reply-To: <10748@nixpkgs.nixlore.dev>
 References: <10748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/8e92a8e1d25aa78102b37b56b1403b95a94101aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/16d4251cf56a9353d98e82a06534ebca2ff39e78
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also cherry-pick a licensing fix from torvalds/linux@7d3e2eb1786
-necessary for building broadcom-sta on kernel 4.2.
+Also kill tabs, remove unneeded (and failing) patch.
+No qt5 yet, unfortunately.
 
-For more details, see:
-https://github.com/longsleep/bcmwl-ubuntu/issues/6
-
-Fixes #9948.
-
-(cherry picked from commit f08fb6e6c7de77c8133dc4f8ae86a1f61206d07c)
+(cherry picked from commit a4d721efd7633db39ebb9fa434044e8af77f837a)
 ---
- .../linux/broadcom-sta/linux-recent.patch        | 16 ++++++++++++++--
- .../linux/kernel/flush_workqueue-export.patch    | 13 +++++++++++++
- pkgs/os-specific/linux/kernel/linux-4.2.nix      |  8 ++++++++
- 3 files changed, 35 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/os-specific/linux/kernel/flush_workqueue-export.patch
+ pkgs/applications/graphics/djview/default.nix | 34 +++++++++--------
+ .../graphics/djview/djview4-qt-4.8.patch      | 38 -------------------
+ 2 files changed, 18 insertions(+), 54 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/djview/djview4-qt-4.8.patch
 
-diff --git a/pkgs/os-specific/linux/broadcom-sta/linux-recent.patch b/pkgs/os-specific/linux/broadcom-sta/linux-recent.patch
-index 81d27204b4e0..a690558eb5b8 100644
---- a/pkgs/os-specific/linux/broadcom-sta/linux-recent.patch
-+++ b/pkgs/os-specific/linux/broadcom-sta/linux-recent.patch
-@@ -79,7 +79,19 @@
-  
-  	if (unlikely(!cbss))
-  		return -ENOMEM;
--@@ -2071,7 +2096,26 @@
-+@@ -2047,7 +2072,11 @@
-+ 		}
-+ 		else if ((event == WLC_E_LINK && ~(flags & WLC_EVENT_MSG_LINK)) ||
-+ 			event == WLC_E_DEAUTH_IND || event == WLC_E_DISASSOC_IND) {
-++#if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 2, 0)
-++			cfg80211_disconnected(ndev, 0, NULL, 0, false, GFP_KERNEL);
-++#else
-+ 			cfg80211_disconnected(ndev, 0, NULL, 0, GFP_KERNEL);
-++#endif
-+ 			clear_bit(WL_STATUS_CONNECTED, &wl->status);
-+ 			wl_link_down(wl);
-+ 			wl_init_prof(wl->profile);
-+@@ -2071,7 +2100,26 @@
-  			wl_get_assoc_ies(wl);
-  			memcpy(&wl->bssid, &e->addr, ETHER_ADDR_LEN);
-  			wl_update_bss_info(wl);
-@@ -106,7 +118,7 @@
-  			set_bit(WL_STATUS_CONNECTED, &wl->status);
-  			wl->profile->active = true;
-  		}
--@@ -2629,7 +2673,15 @@
-+@@ -2629,7 +2677,15 @@
-  
-  void wl_cfg80211_detach(struct net_device *ndev)
-  {
-diff --git a/pkgs/os-specific/linux/kernel/flush_workqueue-export.patch b/pkgs/os-specific/linux/kernel/flush_workqueue-export.patch
-new file mode 100644
-index 000000000000..17583e317306
---- /dev/null
-+++ b/pkgs/os-specific/linux/kernel/flush_workqueue-export.patch
-@@ -0,0 +1,13 @@
-+diff --git a/kernel/workqueue.c b/kernel/workqueue.c
-+index 4c4f061..a413acb 100644
-+--- a/kernel/workqueue.c
-++++ b/kernel/workqueue.c
-+@@ -2614,7 +2614,7 @@ void flush_workqueue(struct workqueue_struct *wq)
-+ out_unlock:
-+ 	mutex_unlock(&wq->mutex);
-+ }
-+-EXPORT_SYMBOL_GPL(flush_workqueue);
-++EXPORT_SYMBOL(flush_workqueue);
-+ 
-+ /**
-+  * drain_workqueue - drain a workqueue
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.2.nix b/pkgs/os-specific/linux/kernel/linux-4.2.nix
-index fc44c6f1dbb8..25d4405fc6f7 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.2.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.2.nix
-@@ -15,4 +15,12 @@ import ./generic.nix (args // rec {
-   features.needsCifsUtils = true;
-   features.canDisableNetfilterConntrackHelpers = true;
-   features.netfilterRPFilter = true;
-+
-+  # cherry-pick from upstream to resolve a licensing problem that prevents
-+  # compiling the broadcom-sta wireless driver on kernels >= 4.2
-+  # see: https://github.com/longsleep/bcmwl-ubuntu/issues/6
-+  kernelPatches = [ {
-+    name = "flush-workqueue-export";
-+    patch = ./flush_workqueue-export.patch;
-+  } ];
- } // (args.argsOverride or {}))
+diff --git a/pkgs/applications/graphics/djview/default.nix b/pkgs/applications/graphics/djview/default.nix
+index 4ded807cb29a..e5c49846b23c 100644
+--- a/pkgs/applications/graphics/djview/default.nix
++++ b/pkgs/applications/graphics/djview/default.nix
+@@ -1,27 +1,29 @@
+-{stdenv, fetchurl, djvulibre, qt4, pkgconfig }:
++{ stdenv, fetchurl, pkgconfig, djvulibre, qt4, xorg, libtiff }:
+ 
++let
++  qt = qt4;
++  # TODO: qt = qt5.base; # should work but there's a mysterious "-silent" error
++in
+ stdenv.mkDerivation rec {
+-	name = "djview-4.8";
+-	src = fetchurl {
+-		url = "mirror://sourceforge/djvu/${name}.tar.gz";
+-		sha256 = "17y8jvbvj98h25qwsr93v24x75famv8d0jbb0h46xjj555y6wx4c";
+-	};
+-
+-	buildInputs = [djvulibre qt4];
++  name = "djview-4.10.3";
++  src = fetchurl {
++    url = "mirror://sourceforge/djvu/${name}.tar.gz";
++    sha256 = "09dbws0k8giizc0xqpad8plbyaply8x1pjc2k3207v2svk6hxf2h";
++  };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+ 
+-  patches = [ ./djview4-qt-4.8.patch ];
++  buildInputs = [ djvulibre qt xorg.libXt libtiff ];
+ 
+   passthru = {
+     mozillaPlugin = "/lib/netscape/plugins";
+   };
+ 
+-	meta = {
+-		homepage = http://djvu.sourceforge.net/djview4.html;
+-		description = "A new portable DjVu viewer and browser plugin";
+-		license = stdenv.lib.licenses.gpl2;
+-    inherit (qt4.meta) platforms;
+-    maintainers = [ stdenv.lib.maintainers.urkud ];
+-	};
++  meta = with stdenv.lib; {
++    homepage = http://djvu.sourceforge.net/djview4.html;
++    description = "A portable DjVu viewer and browser plugin";
++    license = licenses.gpl2;
++    inherit (qt.meta) platforms;
++    maintainers = [ maintainers.urkud ];
++  };
+ }
+diff --git a/pkgs/applications/graphics/djview/djview4-qt-4.8.patch b/pkgs/applications/graphics/djview/djview4-qt-4.8.patch
+deleted file mode 100644
+index ce3694197f60..000000000000
+--- a/pkgs/applications/graphics/djview/djview4-qt-4.8.patch
++++ /dev/null
+@@ -1,38 +0,0 @@
+-Origin: OpenSUSE
+-Index: djview-4.8/src/qdjvuwidget.cpp
+-===================================================================
+---- djview-4.8.orig/src/qdjvuwidget.cpp
+-+++ djview-4.8/src/qdjvuwidget.cpp
+-@@ -153,7 +153,7 @@ all_numbers(const char *s)
+- }
+- 
+- template<class T> static inline void 
+--swap(T& x, T& y)
+-+myswap(T& x, T& y)
+- {
+-   T tmp;
+-   tmp = x;
+-@@ -173,11 +173,11 @@ ksmallest(T *v, int n, int k)
+-       /* Sort v[lo], v[m], v[hi] by insertion */
+-       m = (lo+hi)/2;
+-       if (v[lo]>v[m])
+--        swap(v[lo],v[m]);
+-+        myswap(v[lo],v[m]);
+-       if (v[m]>v[hi]) {
+--        swap(v[m],v[hi]);
+-+        myswap(v[m],v[hi]);
+-         if (v[lo]>v[m])
+--          swap(v[lo],v[m]);
+-+          myswap(v[lo],v[m]);
+-       }
+-       /* Extract pivot, place sentinel */
+-       pivot = v[m];
+-@@ -191,7 +191,7 @@ ksmallest(T *v, int n, int k)
+-       do ++l; while (v[l]<pivot);
+-       do --h; while (v[h]>pivot);
+-       if (l < h) { 
+--        swap(v[l],v[h]); 
+-+        myswap(v[l],v[h]); 
+-         goto loop; 
+-       }
+-       /* Finish up */
