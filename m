@@ -1,37 +1,74 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] llvm_33: backport patch from LLVM 3.5
-Date: Sat, 31 Oct 2015 12:59:55 +0000
-Message-ID: <10748.patch.ce6c83e38fc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] julia03: use system LLVM
+Date: Sat, 31 Oct 2015 12:59:56 +0000
+Message-ID: <10748.patch.bdd6248e1afa@nixpkgs.nixlore.dev>
 In-Reply-To: <10748@nixpkgs.nixlore.dev>
 References: <10748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/ce6c83e38fc4dd32570a17969b770b61cb01c80e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10748/commits/bdd6248e1afa980afb00f3641f5bbb890b072dc6
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch was backported from LLVM 3.5 by the Julia project.
+It should be safe to use the Nixpkgs LLVM again, now that the approriate
+patches have been backported. Hopefully, this will also fix the i686
+build.
 
-(cherry picked from 4a8fbb789a827e0251c7ba61ce45d5463177e722)
+(cherry picked from 1daa0b39f658bce468c16e8438c7b06649aeb6ea)
 ---
- pkgs/development/compilers/llvm/3.3/llvm.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/compilers/julia/0.3.nix | 21 +++++++++------------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/3.3/llvm.nix b/pkgs/development/compilers/llvm/3.3/llvm.nix
-index d0f8fcb3bf8f..8dca8b43bc2c 100644
---- a/pkgs/development/compilers/llvm/3.3/llvm.nix
-+++ b/pkgs/development/compilers/llvm/3.3/llvm.nix
-@@ -12,6 +12,11 @@ in stdenv.mkDerivation rec {
-   patches = [
-     ./more-memory-for-bugpoint.patch # The default rlimits in 3.3 are too low for shared libraries.
-     ./no-rule-aarch64.patch          # http://llvm.org/bugs/show_bug.cgi?id=16625
-+    # Patch needed for Julia, backports fixes from LLVM 3.5
-+    (fetchurl {
-+      url = "https://raw.githubusercontent.com/JuliaLang/julia/3bdda3750efc4ebf8ce7eda8a0888ffef3851605/deps/llvm-3.3.patch";
-+      sha256 = "0j6chyx4k8zr1qha5dks8lqlcraqrj4q1hwnk2kj3qi6cajsd8k3";
-+    })
-   ];
+diff --git a/pkgs/development/compilers/julia/0.3.nix b/pkgs/development/compilers/julia/0.3.nix
+index 456ae591f4c2..955a99aaba68 100644
+--- a/pkgs/development/compilers/julia/0.3.nix
++++ b/pkgs/development/compilers/julia/0.3.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+         md5 = "cb61be3be7254eae39684612c524740d";
+       };
  
-   buildInputs = [ perl groff cmake python libffi ];
+-    in [ dsfmt_src llvm.src ];
++    in [ dsfmt_src ];
+ 
+   prePatch = ''
+     copy_kill_hash(){
+@@ -59,22 +59,18 @@ stdenv.mkDerivation rec {
+     sed -e "s@/sbin/ldconfig@true@" -i src/ccall.*
+   '';
+ 
+-  buildInputs =
+-    [ libunwind readline utf8proc zlib
+-      double_conversion fftw fftwSinglePrec glpk gmp mpfr pcre
+-      openblas arpack suitesparse
+-    ];
++  buildInputs = [
++    arpack double_conversion fftw fftwSinglePrec glpk gmp libunwind
++    llvm mpfr pcre openblas readline suitesparse utf8proc zlib
++  ];
+ 
+-  nativeBuildInputs = [ gfortran git m4 patchelf perl which python2 ];
++  nativeBuildInputs = [ gfortran git m4 patchelf perl python2 which ];
+ 
+   makeFlags =
+     let
+       arch = head (splitString "-" stdenv.system);
+-      march =
+-        { "x86_64-linux" = "x86-64";
+-          "x86_64-darwin" = "x86-64";
+-          "i686-linux" = "i686";
+-        }."${stdenv.system}" or (throw "unsupported system: ${stdenv.system}");
++      march = { "x86_64" = "x86-64"; "i686" = "i686"; }."${arch}"
++              or (throw "unsupported architecture: ${arch}");
+     in [
+       "ARCH=${arch}"
+       "MARCH=${march}"
+@@ -97,6 +93,7 @@ stdenv.mkDerivation rec {
+       "USE_SYSTEM_GMP=1"
+       "USE_SYSTEM_GRISU=1"
+       "USE_SYSTEM_LIBUNWIND=1"
++      "USE_SYSTEM_LLVM=1"
+       "USE_SYSTEM_MPFR=1"
+       "USE_SYSTEM_PATCHELF=1"
+       "USE_SYSTEM_PCRE=1"
