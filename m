@@ -1,8 +1,8 @@
 From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Improvement: Cleanup of the games in all-packages.nix, moved all to GAMES section
-Date: Sat, 31 Oct 2015 00:05:06 +0000
-Message-ID: <10733.closed.1446249906@nixpkgs.nixlore.dev>
+Date: Sat, 31 Oct 2015 00:07:53 +0000
+Message-ID: <10733.reopened.1446250073@nixpkgs.nixlore.dev>
 In-Reply-To: <10733@nixpkgs.nixlore.dev>
 References: <10733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
