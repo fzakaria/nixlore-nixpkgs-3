@@ -1,15 +1,30 @@
-From: "sjourdois" <sjourdois@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phane_Jourdois?= <sjourdois@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xdg-utils: allow build on darwin
-Date: Sat, 31 Oct 2015 14:36:56 +0000
-Message-ID: <10753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xdg-utils: allow build on darwin
+Date: Sat, 31 Oct 2015 14:36:57 +0000
+Message-ID: <10753.patch.a39832a12c04@nixpkgs.nixlore.dev>
+In-Reply-To: <10753@nixpkgs.nixlore.dev>
+References: <10753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10753/commits/a39832a12c0420a8c96a8e093e6e88c12a04f0eb
 X-GitHub-Login: sjourdois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/10753
-base-commit: 22392d8134bdab37c1c20cc61e7af78cceeced04
+ pkgs/tools/X11/xdg-utils/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
+index a8915e38d375..23b406c2d43f 100644
+--- a/pkgs/tools/X11/xdg-utils/default.nix
++++ b/pkgs/tools/X11/xdg-utils/default.nix
+@@ -47,6 +47,6 @@ stdenv.mkDerivation rec {
+     description = "A set of command line tools that assist applications with a variety of desktop integration tasks";
+     license = if mimiSupport then licenses.gpl2 else licenses.free;
+     maintainers = [ maintainers.eelco ];
+-    platforms = platforms.linux;
++    platforms = platforms.all;
+   };
+ }
