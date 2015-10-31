@@ -1,36 +1,15 @@
-From: "Spencer Janssen" <spencerjanssen@gmail.com>
+From: "sjourdois" <sjourdois@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] kodi: 15.1 -> 15.2
-Date: Sat, 31 Oct 2015 14:20:53 +0000
-Message-ID: <10749.patch.9d288f0b808a@nixpkgs.nixlore.dev>
-In-Reply-To: <10749@nixpkgs.nixlore.dev>
-References: <10749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Some darwin fixes
+Date: Sat, 31 Oct 2015 14:22:49 +0000
+Message-ID: <10744.closed.1446301369@nixpkgs.nixlore.dev>
+In-Reply-To: <10744@nixpkgs.nixlore.dev>
+References: <10744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10749/commits/9d288f0b808a92d77b95b6b84b843e2c0e1401d4
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10744
+X-GitHub-Login: sjourdois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/kodi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
-index 142822023fb9..e1dc182ba0b9 100644
---- a/pkgs/applications/video/kodi/default.nix
-+++ b/pkgs/applications/video/kodi/default.nix
-@@ -43,11 +43,11 @@ let
-   };
- in stdenv.mkDerivation rec {
-     name = "kodi-" + version;
--    version = "15.1";
-+    version = "15.2";
- 
-     src = fetchurl {
-       url = "https://github.com/xbmc/xbmc/archive/${version}-${rel}.tar.gz";
--      sha256 = "0187qxzyq4nhzbcwbhi71j4bl5k7pwjryhklil90gy5ziw6n3ckj";
-+      sha256 = "043i0f1crx9glwxil4xm45z5kxpkrx316gi4ir4d3rbd5safp2nx";
-     };
- 
-     buildInputs = [
+Closed without merging.
