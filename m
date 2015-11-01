@@ -1,15 +1,20 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "aaronlevin" <aaronlevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svtplay-dl: 0.20.2015.10.08 -> 0.20.2015.10.25
-Date: Sun, 01 Nov 2015 14:46:22 +0000
-Message-ID: <10780.c152831229@nixpkgs.nixlore.dev>
-In-Reply-To: <10780@nixpkgs.nixlore.dev>
-References: <10780@nixpkgs.nixlore.dev>
+Subject: Re: Cannot install Nix on Mac OS X (10.10.5 or 10.11.1) - dyld error
+Date: Sun, 01 Nov 2015 14:57:07 +0000
+Message-ID: <10765.c152832541@nixpkgs.nixlore.dev>
+In-Reply-To: <10765@nixpkgs.nixlore.dev>
+References: <10765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10780#issuecomment-152831229
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10765#issuecomment-152832541
+X-GitHub-Login: aaronlevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Vassågod :-)
+Also:
+
+```
+☭ ls -al /usr/lib/libSystem.B.dylib
+-rwxr-xr-x  1 root  wheel  52464 Aug  5 05:44 /usr/lib/libSystem.B.dylib
+```
