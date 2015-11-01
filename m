@@ -1,149 +1,115 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] longview: Linode metrics collector
-Date: Sun, 01 Nov 2015 11:00:16 +0000
-Message-ID: <10773.patch.96f81e3be57b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] longview nixos module: init
+Date: Sun, 01 Nov 2015 11:00:17 +0000
+Message-ID: <10773.patch.bc3fb7961976@nixpkgs.nixlore.dev>
 In-Reply-To: <10773@nixpkgs.nixlore.dev>
 References: <10773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10773/commits/96f81e3be57bb46858496edc07fd4bdcc6ce1704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10773/commits/bc3fb7961976ce4d8c1df731f8cff1f97c14c27a
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Longview is a perl script used for sending server metrics to Linode
-virtual private server hosting.
 ---
- pkgs/servers/monitoring/longview/default.nix  | 62 +++++++++++++++++++
- .../monitoring/longview/log-stdout.patch      | 38 ++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 102 insertions(+)
- create mode 100644 pkgs/servers/monitoring/longview/default.nix
- create mode 100644 pkgs/servers/monitoring/longview/log-stdout.patch
+ nixos/modules/module-list.nix                 |  1 +
+ .../modules/services/monitoring/longview.nix  | 77 +++++++++++++++++++
+ 2 files changed, 78 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/longview.nix
 
-diff --git a/pkgs/servers/monitoring/longview/default.nix b/pkgs/servers/monitoring/longview/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index ecdf2264d698..c4cea424c607 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -240,6 +240,7 @@
+   ./services/monitoring/grafana.nix
+   ./services/monitoring/graphite.nix
+   ./services/monitoring/heapster.nix
++  ./services/monitoring/longview.nix
+   ./services/monitoring/monit.nix
+   ./services/monitoring/munin.nix
+   ./services/monitoring/nagios.nix
+diff --git a/nixos/modules/services/monitoring/longview.nix b/nixos/modules/services/monitoring/longview.nix
 new file mode 100644
-index 000000000000..3c08f48e4101
+index 000000000000..b55f43b437bc
 --- /dev/null
-+++ b/pkgs/servers/monitoring/longview/default.nix
-@@ -0,0 +1,62 @@
-+{stdenv, fetchFromGitHub, perl, perlPackages, makeWrapper, glibc }:
++++ b/nixos/modules/services/monitoring/longview.nix
+@@ -0,0 +1,77 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  version = "1.1.5pre";
-+  name = "longview-${version}";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "linode";
-+    repo = "longview";
-+    rev = "5bcc9b60896b72de2d14f046f911477c26eb70ba";
-+    sha256 = "1i6va44bx2zfgbld7znf1slph0iqidlahq2xh3kd8q4lhvbrjn02";
-+  };
++let
++  cfg = config.services.longview;
 +
-+  patches =
-+    [ # log to systemd journal
-+      ./log-stdout.patch
-+    ];
++  pidFile = "/run/longview.pid";
 +
-+  postPatch =
-+    ''
-+      substituteInPlace Linode/Longview/Util.pm --replace /var/run/longview.pid /run/longview.pid
-+    '';
-+
-+  buildInputs = [ perl makeWrapper glibc ]
-+    ++ (with perlPackages; [
-+      LWPUserAgent
-+      LWPProtocolHttps
-+      MozillaCA
-+      CryptSSLeay
-+      IOSocketInet6
-+      LinuxDistribution
-+      JSONPP
-+      JSON
-+      LogLogLite
-+      TryTiny
-+      DBI
-+      DBDmysql
-+    ]);
-+
-+  buildPhase = "true";
-+  installPhase = ''
-+    mkdir -p $out/bin $out/usr
-+    mv Linode $out
-+    ln -s ../Linode/Longview.pl $out/bin/longview
-+    for h in syscall.h sys/syscall.h asm/unistd.h asm/unistd_32.h asm/unistd_64.h bits/wordsize.h bits/syscall.h; do
-+        ${perl}/bin/h2ph -d $out ${glibc}/include/$h
-+        mkdir -p $out/usr/include/$(dirname $h)
-+        mv $out${glibc}/include/''${h%.h}.ph $out/usr/include/$(dirname $h)
-+    done
-+    wrapProgram $out/Linode/Longview.pl --prefix PATH : ${perl}/bin:$out/bin \
-+     --suffix PERL5LIB : $out/Linode --suffix PERL5LIB : $PERL5LIB \
-+     --suffix PERL5LIB : $out --suffix INC : $out
++  apacheConf =  ''
++    #location http://127.0.0.1/server-status?auto
++  '';
++  mysqlConf = ''
++    #username root
++    #password example_password
++  '';
++  nginxConf = ''
++    #location http://127.0.0.1/nginx_status
 +  '';
 +
-+  meta = with stdenv.lib; {
-+    homepage = https://www.linode.com/longview;
-+    description = "Longview collects all of your system-level metrics and sends them to Linode.";
-+    license = licenses.gpl2Plus;
-+    maintainers = [ maintainers.rvl ];
-+    inherit version;
++in
++
++{
++  options = {
++
++    services.longview = {
++
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          If enabled, system metrics will be sent to Linode LongView.
++        '';
++      };
++
++      apiKey = mkOption {
++        type = types.str;
++        description = ''
++          Longview API key. To get this, look in Longview settings which
++          are found at https://manager.linode.com/longview/.
++        '';
++      };
++
++    };
++
++  };
++
++  config = mkIf cfg.enable {
++    systemd.services.longview =
++      { description = "Longview Metrics Collection";
++        after = [ "network.target" ];
++        wantedBy = [ "multi-user.target" ];
++        serviceConfig.Type = "forking";
++        serviceConfig.ExecStop = "-${pkgs.coreutils}/bin/kill -TERM $MAINPID";
++        serviceConfig.ExecReload = "-${pkgs.coreutils}/bin/kill -HUP $MAINPID";
++        serviceConfig.PIDFile = pidFile;
++        serviceConfig.ExecStart = "${pkgs.longview}/bin/longview";
++      };
++
++    environment.etc."linode/longview.key" = {
++      mode = "0400";
++      text = cfg.apiKey;
++    };
++    environment.etc."linode/longview.d/Apache.conf" = {
++      mode = "0400";
++      text = apacheConf;
++    };
++    environment.etc."linode/longview.d/MySQL.conf" = {
++      mode = "0400";
++      text = mysqlConf;
++    };
++    environment.etc."linode/longview.d/Nginx.conf" = {
++      mode = "0400";
++      text = nginxConf;
++    };
 +  };
 +}
-diff --git a/pkgs/servers/monitoring/longview/log-stdout.patch b/pkgs/servers/monitoring/longview/log-stdout.patch
-new file mode 100644
-index 000000000000..3e009254bcad
---- /dev/null
-+++ b/pkgs/servers/monitoring/longview/log-stdout.patch
-@@ -0,0 +1,38 @@
-+diff -ru longview-5bcc9b60896b72de2d14f046f911477c26eb70ba-src.orig/Linode/Longview/Logger.pm longview-5bcc9b60896b72de2d14f046f911477c26eb70ba-src/Linode/Longview/Logger.pm
-+--- longview-5bcc9b60896b72de2d14f046f911477c26eb70ba-src.orig/Linode/Longview/Logger.pm	2015-10-28 17:15:32.816515318 +0000
-++++ longview-5bcc9b60896b72de2d14f046f911477c26eb70ba-src/Linode/Longview/Logger.pm	2015-10-28 18:00:50.760332026 +0000
-+@@ -26,9 +26,7 @@
-+         my ( $self, $message ) = @_;
-+ 
-+         my $ts = strftime( '%m/%d %T', localtime );
-+-        $self->{logger}->write(
-+-            sprintf( '%s %s Longview[%i] - %s', $ts, uc($level), $$, $message ),
-+-            $levels->{$level} );
-++        printf( "%s %s Longview[%i] - %s\n", $ts, uc($level), $$, $message );
-+         die "$message" if $level eq 'logdie';
-+     };
-+ }
-+@@ -37,12 +35,6 @@
-+     my ( $class, $level ) = @_;
-+     my $self = {};
-+ 
-+-    mkpath($LOGDIR) unless (-d $LOGDIR);
-+-    $self->{logger}
-+-        = Log::LogLite->new( $LOGDIR . 'longview.log', $level )
-+-        or die "Couldn't create logger object: $!";
-+-    $self->{logger}->template("<message>\n");
-+-
-+     return bless $self, $class;
-+ }
-+ 
-+diff -ru longview-5bcc9b60896b72de2d14f046f911477c26eb70ba-src.orig/Linode/Longview/Util.pm longview-5bcc9b60896b72de2d14f046f911477c26eb70ba-src/Linode/Longview/Util.pm
-+--- longview-5bcc9b60896b72de2d14f046f911477c26eb70ba-src.orig/Linode/Longview/Util.pm	2015-10-28 17:15:32.816515318 +0000
-++++ longview-5bcc9b60896b72de2d14f046f911477c26eb70ba-src/Linode/Longview/Util.pm	2015-10-28 19:20:30.894314658 +0000
-+@@ -225,7 +225,6 @@
-+  	#<<<   perltidy ignore
-+  	chdir '/'                      or $logger->logdie("Can't chdir to /: $!");
-+  	open STDIN, '<', '/dev/null'   or $logger->logdie("Can't read /dev/null: $!");
-+- 	open STDOUT, '>>', '/dev/null' or $logger->logdie("Can't write to /dev/null: $!");
-+  	open STDERR, '>>', '/dev/null' or $logger->logdie("Can't write to /dev/null: $!");
-+ 	tie *STDERR, "Linode::Longview::STDERRLogger";
-+  	defined( my $pid = fork )      or $logger->logdie("Can't fork: $!");
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a17bf44e9c58..b2f9d208be23 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2150,6 +2150,8 @@ let
- 
-   logstalgia = callPackage ../tools/graphics/logstalgia {};
- 
-+  longview = callPackage ../servers/monitoring/longview { };
-+
-   lout = callPackage ../tools/typesetting/lout { };
- 
-   lrzip = callPackage ../tools/compression/lrzip { };
