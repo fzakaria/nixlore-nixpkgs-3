@@ -1,36 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hydra.nixos.org serves broken manifests
-Date: Sun, 01 Nov 2015 13:42:05 +0000
-Message-ID: <10783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] refind: 0.8.4 -> 0.9.2
+Date: Sun, 01 Nov 2015 14:20:41 +0000
+Message-ID: <10775.c152829282@nixpkgs.nixlore.dev>
+In-Reply-To: <10775@nixpkgs.nixlore.dev>
+References: <10775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10783
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10775#issuecomment-152829282
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix-channel --list
-hydra http://hydra.nixos.org/jobset/hydra/trunk/channel/latest
-nixos http://nixos.org/channels/nixos-unstable
+In fact, the documentation says version is an attribute from meta:
+https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes
 
-$ nix-channel --update
-downloading Nix expressions from ‘http://hydra.nixos.org/jobset/hydra/trunk/channel/latest/nixexprs.tar.xz’...
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   357  100   357    0     0   2345      0 --:--:-- --:--:-- --:--:--  2364
-100  9020  100  9020    0     0  27964      0 --:--:-- --:--:-- --:--:-- 7654k
-downloading Nix expressions from ‘http://nixos.org/releases/nixos/unstable/nixos-16.03pre71056.c44a593//nixexprs.tar.xz’...
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100 6925k  100 6925k    0     0  5175k      0  0:00:01  0:00:01 --:--:-- 5180k
-unpacking channels...
-error: syntax error, unexpected UPDATE, at (string):1:177
-cannot unpack the channels at /run/current-system/sw/bin/nix-channel line 169.
-```
-
-Is this a known problem?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/10783
+In fact, after an old pull request on mksh, I discussed why the packager modified the expression to put "version" outside mkDerivation. He indicated me the true location of version attribute, and particularly I prefer that way.
