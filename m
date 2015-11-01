@@ -1,18 +1,20 @@
-From: "mboes" <mboes@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC 7.10.3 (and later) don't compile on NixOS
-Date: Sun, 01 Nov 2015 20:39:09 +0000
-Message-ID: <10752.c152861589@nixpkgs.nixlore.dev>
-In-Reply-To: <10752@nixpkgs.nixlore.dev>
-References: <10752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ipfs: 0.3.8 -> 0.3.9
+Date: Sun, 01 Nov 2015 20:41:48 +0000
+Message-ID: <10786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10752#issuecomment-152861589
-X-GitHub-Login: mboes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10786
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah! I think I got it...
-```
-$ nix-shell '<nixpkgs>' -A haskell.packages.ghcHEAD.ghc -I nixpkgs=~/nixpkgs
-```
+Built and tested locally.
+
+The changelog is quite large, so I'm going to link it instead:
+https://github.com/ipfs/go-ipfs/blob/master/CHANGELOG.md
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10786
+base-commit: 8f4a0003ae86a4def69b81638186bba601ca6856
