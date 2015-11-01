@@ -1,15 +1,24 @@
-From: "aaronlevin" <aaronlevin@users.noreply.github.com>
+From: "krgn" <krgn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot install Nix on Mac OS X (10.10.5 or 10.11.1) - dyld error
-Date: Sun, 01 Nov 2015 16:25:15 +0000
-Message-ID: <10765.closed.1446395115@nixpkgs.nixlore.dev>
-In-Reply-To: <10765@nixpkgs.nixlore.dev>
-References: <10765@nixpkgs.nixlore.dev>
+Subject: limit on max number of groups
+Date: Sun, 01 Nov 2015 17:00:19 +0000
+Message-ID: <10784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10765
-X-GitHub-Login: aaronlevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10784
+X-GitHub-Login: krgn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Currently, it is not possible to part of more than 10 groups without causing trouble for yourself. I for one, am in 
+
+`users wheel disk audio lp video networkmanager systemd-journal vboxusers nixbld`
+
+and that exhausts that limit already. The relevant bit of code is in
+
+https://github.com/NixOS/nix/blob/master/src/libstore/build.cc#L551
+
+As suggested by @the-kenny on IRC it should be upped to 256, and maybe conditionally bumped to NGROUPS_MAX if the previous invocation fails.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10784
