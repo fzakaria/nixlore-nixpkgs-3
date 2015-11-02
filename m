@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Armagetronad: init at version 0.2.8.3.3
-Date: Mon, 02 Nov 2015 14:33:39 +0000
-Message-ID: <10732.c153032518@nixpkgs.nixlore.dev>
-In-Reply-To: <10732@nixpkgs.nixlore.dev>
-References: <10732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: enable hsparql checks again
+Date: Mon, 02 Nov 2015 14:37:22 +0000
+Message-ID: <10793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10732#issuecomment-153032518
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10793
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broke eval, fixed in 2d02727
+ref #10729
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10793
+base-commit: 2d027273836c918c255c73ed959040b8cbc73418
