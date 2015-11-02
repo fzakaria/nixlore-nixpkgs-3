@@ -1,15 +1,17 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update vobject 0.8.3
-Date: Mon, 02 Nov 2015 14:07:15 +0000
-Message-ID: <10789.c153025594@nixpkgs.nixlore.dev>
-In-Reply-To: <10789@nixpkgs.nixlore.dev>
-References: <10789@nixpkgs.nixlore.dev>
+Subject: Re: hydra.nixos.org serves broken manifests
+Date: Mon, 02 Nov 2015 14:07:48 +0000
+Message-ID: <10783.c153025831@nixpkgs.nixlore.dev>
+In-Reply-To: <10783@nixpkgs.nixlore.dev>
+References: <10783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10789#issuecomment-153025594
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10783#issuecomment-153025831
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm discussing it upstream already https://github.com/tBaxter/vobject/issues/12#issuecomment-152946479
+Hydra has been fixed.
+
+However, there is the separate issue that nix-channel should not ignore HTTP errors.
