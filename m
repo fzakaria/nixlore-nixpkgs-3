@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] indicator libraries: init at 12.10
-Date: Mon, 02 Nov 2015 13:38:02 +0000
-Message-ID: <10629.c153018605@nixpkgs.nixlore.dev>
-In-Reply-To: <10629@nixpkgs.nixlore.dev>
-References: <10629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Added msteen to the list of maintainers.
+Date: Mon, 02 Nov 2015 13:40:02 +0000
+Message-ID: <10791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10629#issuecomment-153018605
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10791
+X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You have to add yourself as maintainer to `lib/maintainers.nix`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10791
+base-commit: 2bb705da152a5213cbc879b425498f22d86ff341
