@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl522: update darwin patch
-Date: Sun, 01 Nov 2015 23:59:26 +0000
-Message-ID: <10785.c152879136@nixpkgs.nixlore.dev>
-In-Reply-To: <10785@nixpkgs.nixlore.dev>
-References: <10785@nixpkgs.nixlore.dev>
+Subject: Re: hydra.nixos.org serves broken manifests
+Date: Mon, 02 Nov 2015 01:34:18 +0000
+Message-ID: <10783.c152886738@nixpkgs.nixlore.dev>
+In-Reply-To: <10783@nixpkgs.nixlore.dev>
+References: <10783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10785#issuecomment-152879136
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10783#issuecomment-152886738
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar that's only a mass-rebuild on darwin, right?
+i had similar problems when setting up my own channel, strace revealed that it was pasting the html of a 404 error right into a nix expression, without any escaping, so the strings in the html caused syntax errors
