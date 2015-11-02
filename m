@@ -1,15 +1,17 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] IDEA Community/Ultimate v. 14.1.5 -> 15.0
-Date: Mon, 02 Nov 2015 21:14:20 +0000
-Message-ID: <10796.c153158390@nixpkgs.nixlore.dev>
-In-Reply-To: <10796@nixpkgs.nixlore.dev>
-References: <10796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnome-encfs-manager: init at 1.8.15
+Date: Mon, 02 Nov 2015 22:08:22 +0000
+Message-ID: <10798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10796#issuecomment-153158390
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10798
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please update your commit message to be inline with previous updates and don't use base-16 encoding for hashes.
+A Gnome EncFS GUI. It uses a deprecated version of libgee which made addition of a libgee-1 library alternative necessary. Fixed calls to gappsWrapHook and integrated libgee-1 into core/libgee/.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10798
+base-commit: 75ee351e18d4ec71a8ceff5b5b9adf257b5bdcb0
