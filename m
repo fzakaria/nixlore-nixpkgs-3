@@ -1,15 +1,15 @@
-From: "a1russell" <a1russell@users.noreply.github.com>
+From: "Emm" <Emm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwarf-fortress: add dfhack
-Date: Tue, 03 Nov 2015 04:38:54 +0000
-Message-ID: <10082.c153236765@nixpkgs.nixlore.dev>
-In-Reply-To: <10082@nixpkgs.nixlore.dev>
-References: <10082@nixpkgs.nixlore.dev>
+Subject: Re: firmware-linux-nonfree has no `iwlwifi-ucode-6000-6.ucode`
+Date: Tue, 03 Nov 2015 05:30:57 +0000
+Message-ID: <10491.c153245734@nixpkgs.nixlore.dev>
+In-Reply-To: <10491@nixpkgs.nixlore.dev>
+References: <10491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10082#issuecomment-153236765
-X-GitHub-Login: a1russell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10491#issuecomment-153245734
+X-GitHub-Login: Emm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since it was quite a bit of difference, and I wanted to be able to see this version as a reference, I did the work to build dfhack from source in a new branch and put it into #10800. I'll close this PR if you end up liking #10800.
+I'm not sure if it's due to this commit (haven't done a --upgrade since a week or two), but it now complains about not finding iwlwifi-ucode-6000-4.ucode, which breaks the wifi even more on my laptop.
