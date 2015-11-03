@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase: 0.7.8 -> 0.8.22
-Date: Tue, 03 Nov 2015 16:50:53 +0000
-Message-ID: <10777.merged.1446569453@nixpkgs.nixlore.dev>
-In-Reply-To: <10777@nixpkgs.nixlore.dev>
-References: <10777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update vobject 0.8.3
+Date: Tue, 03 Nov 2015 17:01:24 +0000
+Message-ID: <10789.c153418011@nixpkgs.nixlore.dev>
+In-Reply-To: <10789@nixpkgs.nixlore.dev>
+References: <10789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10777
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10789#issuecomment-153418011
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75ee351e18d4ec71a8ceff5b5b9adf257b5bdcb0.
+For me, vobject '0.8.1c' breaks khard '0.6.0'.
