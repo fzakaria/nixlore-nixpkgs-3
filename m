@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma's Breeze icon theme does not work in some applications
-Date: Tue, 03 Nov 2015 13:11:26 +0000
-Message-ID: <10758.c153347815@nixpkgs.nixlore.dev>
-In-Reply-To: <10758@nixpkgs.nixlore.dev>
-References: <10758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openjdk: add infinality patch to improve font-rendering
+Date: Tue, 03 Nov 2015 13:24:20 +0000
+Message-ID: <10806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10758#issuecomment-153347815
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10806
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It affects (at least) Firefox, too. I think there is something wrong with the theme itself.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10806
+base-commit: 137cadb66bbe23459e3e2b051c8d24a9351db1b7
