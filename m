@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `fetchgit` with `leaveDotGit = true` is still not completely deterministic
-Date: Tue, 03 Nov 2015 19:24:32 +0000
-Message-ID: <8567.c153461333@nixpkgs.nixlore.dev>
+Date: Tue, 03 Nov 2015 19:28:25 +0000
+Message-ID: <8567.c153462294@nixpkgs.nixlore.dev>
 In-Reply-To: <8567@nixpkgs.nixlore.dev>
 References: <8567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8567#issuecomment-153461333
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8567#issuecomment-153462294
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe https://packages.debian.org/sid/strip-nondeterminism supports making git deterministic
+@domenkozar Last time I looked (last week?), it didn't...
