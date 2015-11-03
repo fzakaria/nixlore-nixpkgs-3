@@ -1,15 +1,16 @@
-From: "Jomik" <Jomik@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] IDEA Community/Ultimate v. 14.1.5 -> 15.0
-Date: Tue, 03 Nov 2015 11:10:19 +0000
-Message-ID: <10796.closed.1446549019@nixpkgs.nixlore.dev>
-In-Reply-To: <10796@nixpkgs.nixlore.dev>
-References: <10796@nixpkgs.nixlore.dev>
+Subject: goPackages.buildFromGitHub missing
+Date: Tue, 03 Nov 2015 12:35:00 +0000
+Message-ID: <10805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10796
-X-GitHub-Login: Jomik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10805
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hey, go users, is there a reason why `buildFromGitHub` isn't exported? I would like to have an externally defined/overridden package and this is missing for me. I'll push it in a few days...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10805
