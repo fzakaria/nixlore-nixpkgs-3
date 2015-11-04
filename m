@@ -1,15 +1,15 @@
-From: "Pitometsu" <Pitometsu@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add ruby bundler support
-Date: Thu, 22 Oct 2015 10:51:11 +0000
-Message-ID: <852.c150178665@nixpkgs.nixlore.dev>
-In-Reply-To: <852@nixpkgs.nixlore.dev>
-References: <852@nixpkgs.nixlore.dev>
+Subject: Re: Chromium is not adequately sandboxed on Linux 3.4
+Date: Wed, 04 Nov 2015 13:19:49 +0000
+Message-ID: <895.c153717417@nixpkgs.nixlore.dev>
+In-Reply-To: <895@nixpkgs.nixlore.dev>
+References: <895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/852#issuecomment-150178665
-X-GitHub-Login: Pitometsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/895#issuecomment-153717417
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it still not implemented yet?
+Not much has changed since, right? (#10809)
