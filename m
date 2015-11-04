@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Don't fail if env-vars cannot be written to
-Date: Wed, 04 Nov 2015 15:36:49 +0000
-Message-ID: <10824.merged.1446651409@nixpkgs.nixlore.dev>
-In-Reply-To: <10824@nixpkgs.nixlore.dev>
-References: <10824@nixpkgs.nixlore.dev>
+Subject: Re: ATLAS build fail on darwin
+Date: Wed, 04 Nov 2015 15:57:41 +0000
+Message-ID: <10808.c153772885@nixpkgs.nixlore.dev>
+In-Reply-To: <10808@nixpkgs.nixlore.dev>
+References: <10808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10824
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10808#issuecomment-153772885
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4aea876913ceeb266a5d475626098c372ff95b93.
+It has no platforms set. We might put in some list where it works sensibly (the two Linux platforms?), or perhaps better set `broken = true;` to express it shan't be supported?
