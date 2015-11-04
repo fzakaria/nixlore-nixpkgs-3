@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "ysangkok" <ysangkok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] KDE Plasma 5.4, Frameworks 5.15, and Applications 15.08
-Date: Wed, 04 Nov 2015 16:06:28 +0000
-Message-ID: <10731.merged.1446653188@nixpkgs.nixlore.dev>
-In-Reply-To: <10731@nixpkgs.nixlore.dev>
-References: <10731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] FreeBSD support
+Date: Wed, 04 Nov 2015 16:06:55 +0000
+Message-ID: <10816.c153776147@nixpkgs.nixlore.dev>
+In-Reply-To: <10816@nixpkgs.nixlore.dev>
+References: <10816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10731
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10816#issuecomment-153776147
+X-GitHub-Login: ysangkok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90cc190db2b37aca0ce57de42e7af19aee51dc4c.
+@AndersonTorres Maybe we could merge the NetBSD and FreeBSD porting efforts, I guess it is mostly just replacing "isFreeBSD" with "isFreeBSD || isNetBSD". You could take the FreeBSD patch for nix and use it with this nixpkgs, and it might work. Then we could merge it together.
