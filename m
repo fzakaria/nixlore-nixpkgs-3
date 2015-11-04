@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Network Manager vs wpa_supplicant
-Date: Wed, 04 Nov 2015 16:38:34 +0000
-Message-ID: <10804.c153786106@nixpkgs.nixlore.dev>
-In-Reply-To: <10804@nixpkgs.nixlore.dev>
-References: <10804@nixpkgs.nixlore.dev>
+Subject: Re: hexchat and xchat both dont seem to talk to spell checking thats installed?
+Date: Wed, 04 Nov 2015 16:39:56 +0000
+Message-ID: <10825.c153786446@nixpkgs.nixlore.dev>
+In-Reply-To: <10825@nixpkgs.nixlore.dev>
+References: <10825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10804#issuecomment-153786106
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10825#issuecomment-153786446
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this by design?
-
-Actually it's possible that `wpa_supplicant` (standalone) is disabled on the **graphical** liveCD intentionally in exchange for NM instead (by default). I don't have a clue how those two go well together.
+soemeone in #nixos suggested it might be trying hunspell, i tried that as well and it also did not work.
