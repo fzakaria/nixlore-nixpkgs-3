@@ -1,17 +1,15 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Owncloud latest
-Date: Thu, 05 Nov 2015 14:31:03 +0000
-Message-ID: <10514.c154076168@nixpkgs.nixlore.dev>
-In-Reply-To: <10514@nixpkgs.nixlore.dev>
-References: <10514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] OpenStack (Liberty): Nova, Glance, Neutron, Keystone
+Date: Thu, 05 Nov 2015 18:54:32 +0000
+Message-ID: <10399.c154151826@nixpkgs.nixlore.dev>
+In-Reply-To: <10399@nixpkgs.nixlore.dev>
+References: <10399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514#issuecomment-154076168
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10399#issuecomment-154151826
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aborsu yes, lets update to 7.0.10 for now. I think that WebDav issue is related only to Nix/NixOS, some paths are probably not set correctly in the owncloud code.
-
-and again, @aborsu nice work! I will merge when I test things on my server, but this might take some time. If someone beats me to it, do merge.
+@wmertens I've added most basic NixOS modules at https://github.com/NixOS/nixpkgs/pull/10839, but I've still not setup the whole cluster yet to be able to give any instructions.
