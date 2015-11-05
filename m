@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl522: update darwin patch
-Date: Thu, 05 Nov 2015 15:42:11 +0000
-Message-ID: <10785.c154097405@nixpkgs.nixlore.dev>
-In-Reply-To: <10785@nixpkgs.nixlore.dev>
-References: <10785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vlc: live555 library for streaming
+Date: Thu, 05 Nov 2015 15:58:39 +0000
+Message-ID: <10624.c154102023@nixpkgs.nixlore.dev>
+In-Reply-To: <10624@nixpkgs.nixlore.dev>
+References: <10624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10785#issuecomment-154097405
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10624#issuecomment-154102023
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pikajude feel free to cherry-pick this into staging
+It's static libs... but I suppose that's fine when we only have a single package using it.
