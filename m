@@ -1,37 +1,33 @@
 From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/20] snabbswitch: add missing diffutils dependency
-Date: Thu, 05 Nov 2015 18:47:02 +0000
-Message-ID: <10839.patch.a80b5ed53566@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/20] add makeBinPath function for abstracting away pkg/bin:pkg2/bin..
+Date: Thu, 05 Nov 2015 18:47:03 +0000
+Message-ID: <10839.patch.c15e6057c874@nixpkgs.nixlore.dev>
 In-Reply-To: <10839@nixpkgs.nixlore.dev>
 References: <10839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10839/commits/a80b5ed5356610a7be3fc1da3db3574d406839a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10839/commits/c15e6057c8742c1795d0f9876adc2b42d4529391
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/snabbswitch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ lib/strings.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/tools/networking/snabbswitch/default.nix b/pkgs/tools/networking/snabbswitch/default.nix
-index 7c4563e53977..f7cd1a4300ac 100644
---- a/pkgs/tools/networking/snabbswitch/default.nix
-+++ b/pkgs/tools/networking/snabbswitch/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, bash, makeWrapper, git, mariadb }:
-+{ stdenv, lib, fetchurl, bash, makeWrapper, git, mariadb, diffutils }:
+diff --git a/lib/strings.nix b/lib/strings.nix
+index bf6cbd2cbfa8..ce2c4132bbca 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -52,6 +52,10 @@ rec {
+   # libraries for a set of packages, e.g. "${pkg1}/lib:${pkg2}/lib:...".
+   makeLibraryPath = makeSearchPath "lib";
  
- stdenv.mkDerivation rec {
-   name = "snabb-${version}";
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/bin
-     cp src/snabb $out/bin
++  # Construct a binary search path (such as $PATH) containing the
++  # binaries for a set of packages, e.g. "${pkg1}/bin:${pkg2}/bin:...".
++  makeBinPath = makeSearchPath "bin";
++
  
--    wrapProgram $out/bin/snabb --prefix PATH : "${ lib.makeBinPath [ git mariadb ]}"
-+    wrapProgram $out/bin/snabb --prefix PATH : "${ lib.makeBinPath [ git mariadb diffutils ]}"
-   '';
- 
-   meta = with stdenv.lib; {
+   # Idem for Perl search paths.
+   makePerlPath = makeSearchPath "lib/perl5/site_perl";
