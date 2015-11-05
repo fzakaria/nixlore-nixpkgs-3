@@ -1,107 +1,47 @@
 From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/20] add numad: daemon that manages application locality
-Date: Thu, 05 Nov 2015 18:46:57 +0000
-Message-ID: <10839.patch.9453ec53e626@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/20] qemu: enable numa
+Date: Thu, 05 Nov 2015 18:46:58 +0000
+Message-ID: <10839.patch.c2473d5f7887@nixpkgs.nixlore.dev>
 In-Reply-To: <10839@nixpkgs.nixlore.dev>
 References: <10839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10839/commits/9453ec53e626893e6645818267c6b112929bfe4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10839/commits/c2473d5f7887f6e4c44bc8258e3bd0d221c0682f
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/numad/default.nix      | 27 +++++++++++++++
- .../linux/numad/numad-linker-flags.patch      | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 62 insertions(+)
- create mode 100644 pkgs/os-specific/linux/numad/default.nix
- create mode 100644 pkgs/os-specific/linux/numad/numad-linker-flags.patch
+ pkgs/applications/virtualization/qemu/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/numad/default.nix b/pkgs/os-specific/linux/numad/default.nix
-new file mode 100644
-index 000000000000..2e88e2c794e7
---- /dev/null
-+++ b/pkgs/os-specific/linux/numad/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  name = "numad-0.5";
-+
-+  src = fetchurl {
-+    url = "https://git.fedorahosted.org/cgit/numad.git/snapshot/${name}.tar.xz";
-+    sha256 = "08zd1yc3w00yv4mvvz5sq1gf91f6p2s9ljcd72m33xgnkglj60v4";
-+  };
-+
-+  patches = [
-+    ./numad-linker-flags.patch
-+  ];
-+  postPatch = ''
-+    substituteInPlace Makefile --replace "install -m" "install -Dm"
-+  '';
-+
-+  makeFlags = "prefix=$(out)";
-+
-+  meta = with stdenv.lib; {
-+    description = "A user-level daemon that monitors NUMA topology and processes resource consumption to facilitate good NUMA resource access";
-+    homepage = https://fedoraproject.org/wiki/Features/numad;
-+    license = licenses.lgpl21;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ iElectric ];
-+  };
-+}
-diff --git a/pkgs/os-specific/linux/numad/numad-linker-flags.patch b/pkgs/os-specific/linux/numad/numad-linker-flags.patch
-new file mode 100644
-index 000000000000..97f3dc8b6cf7
---- /dev/null
-+++ b/pkgs/os-specific/linux/numad/numad-linker-flags.patch
-@@ -0,0 +1,33 @@
-+From 9eb3cc5c51d846c8c8b750a4eb55545d7b5fea6c Mon Sep 17 00:00:00 2001
-+From: Mike Frysinger <vapier@gentoo.org>
-+Date: Wed, 23 Apr 2014 15:41:26 -0400
-+Subject: [PATCH] use LDLIBS for linker flags
-+
-+When you put -lfoo into the dependency line of make, it forces it to
-+search /lib and /usr/lib for files to link against.  This can cause
-+problems when trying to cross-compile or build for different ABIs.
-+Use the standard LDLIBS variable instead.
-+
-+URL: https://bugs.gentoo.org/505760
-+Reported-by: Georgi Georgiev <chutzimir@gmail.com>
-+Signed-off-by: Mike Frysinger <vapier@gentoo.org>
-+---
-+ Makefile | 3 ++-
-+ 1 file changed, 2 insertions(+), 1 deletion(-)
-+
-+diff --git a/Makefile b/Makefile
-+index f3838b4..f2e9a6e 100644
-+--- a/Makefile
-++++ b/Makefile
-+@@ -31,7 +31,8 @@ docdir := ${prefix}/share/doc
-+ 
-+ all: numad
-+ 
-+-numad: numad.o -lpthread
-++LDLIBS := -lpthread
-++numad: numad.o
-+ 
-+ AR ?= ar
-+ RANLIB ?= ranlib
-+-- 
-+1.9.2
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fe50da49b0ec..9459090a42bc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10292,6 +10292,8 @@ let
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 13cb7df34795..77903aa95897 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, python, zlib, pkgconfig, glib, ncurses, perl, pixman
+ , attr, libcap, vde2, alsaLib, texinfo, libuuid, flex, bison, lzo, snappy
+-, libseccomp, libaio, libcap_ng, gnutls, nettle
++, libseccomp, libaio, libcap_ng, gnutls, nettle, numactl
+ , makeWrapper
+ , pulseSupport ? true, libpulseaudio
+ , sdlSupport ? true, SDL
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+   buildInputs =
+     [ python zlib pkgconfig glib ncurses perl pixman attr libcap
+       vde2 texinfo libuuid flex bison makeWrapper lzo snappy libseccomp
+-      libcap_ng gnutls nettle
++      libcap_ng gnutls nettle numactl
+     ]
+     ++ optionals pulseSupport [ libpulseaudio ]
+     ++ optionals sdlSupport [ SDL ]
+@@ -42,6 +42,7 @@ stdenv.mkDerivation rec {
  
-   numactl = callPackage ../os-specific/linux/numactl { };
- 
-+  numad = callPackage ../os-specific/linux/numad { };
-+
-   open-vm-tools = callPackage ../applications/virtualization/open-vm-tools {
-     inherit (gnome) gtk gtkmm;
-   };
+   configureFlags =
+     [ "--enable-seccomp"
++      "--enable-numa"
+       "--smbd=smbd" # use `smbd' from $PATH
+       "--audio-drv-list=${audio}"
+       "--sysconfdir=/etc"
