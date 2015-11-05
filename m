@@ -1,31 +1,15 @@
-From: "makefu" <github@syntax-fehler.de>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.python_magic: fix hardcode find_library("magic")
-Date: Thu, 05 Nov 2015 15:04:19 +0000
-Message-ID: <10836.patch.58585de213a7@nixpkgs.nixlore.dev>
-In-Reply-To: <10836@nixpkgs.nixlore.dev>
-References: <10836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.python_magic: 0.4.6 -> 0.4.10
+Date: Thu, 05 Nov 2015 15:04:59 +0000
+Message-ID: <10837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10836/commits/58585de213a7e2293ff2cec9660ff6e23445a437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10837
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6382f9290c6f..7408206bdd7b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8663,7 +8663,7 @@ let
-     propagatedBuildInputs = with self; [ pkgs.file ];
- 
-     patchPhase = ''
--      substituteInPlace magic.py --replace "ctypes.CDLL(dll)" "ctypes.CDLL('${pkgs.file}/lib/libmagic.so')"
-+      substituteInPlace magic.py --replace "ctypes.util.find_library('magic')" "'${pkgs.file}/lib/libmagic.so'"
-     '';
- 
-     doCheck = false;
+GitHub: https://github.com/NixOS/nixpkgs/pull/10837
+base-commit: 13a379cfa2620369aeadd15993e5ba12c87df089
