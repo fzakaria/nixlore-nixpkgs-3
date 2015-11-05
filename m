@@ -1,33 +1,23 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skip broken pandas test when on python 3.5
-Date: Thu, 05 Nov 2015 08:09:36 +0000
-Message-ID: <10826.c153983286@nixpkgs.nixlore.dev>
-In-Reply-To: <10826@nixpkgs.nixlore.dev>
-References: <10826@nixpkgs.nixlore.dev>
+Subject: Re: Network Manager vs wpa_supplicant
+Date: Thu, 05 Nov 2015 08:21:42 +0000
+Message-ID: <10804.c153985062@nixpkgs.nixlore.dev>
+In-Reply-To: <10804@nixpkgs.nixlore.dev>
+References: <10804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10826#issuecomment-153983286
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10804#issuecomment-153985062
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-/bin/sh: 1: /usr/lib//tcl8.6/tclConfig.sh: dpkg-architecture: not found
-             gtk3cairo: no  [Requires cairocffi or pycairo to be installed.]
-                gtkagg: no  [Requires pygtk]
-Traceback (most recent call last):
-  File "setup.py", line 271, in <module>
-    result = package.check()
-  File "/tmp/nix-build-python3.5-matplotlib-1.5.0.drv-0/matplotlib-1.5.0/setupext.py", line 520, in check
-    additional_info = self.check_requirements()
-  File "/tmp/nix-build-python3.5-matplotlib-1.5.0.drv-0/matplotlib-1.5.0/setupext.py", line 1319, in check_requirements
-    ext = self.get_extension()
-  File "/tmp/nix-build-python3.5-matplotlib-1.5.0.drv-0/matplotlib-1.5.0/setupext.py", line 1339, in get_extension
-    self.add_flags(ext)
-  File "/tmp/nix-build-python3.5-matplotlib-1.5.0.drv-0/matplotlib-1.5.0/setupext.py", line 1576, in add_flags
-    result = self.parse_tcl_config(tcl_lib_dir, tk_lib_dir)
-  File "/tmp/nix-build-python3.5-matplotlib-1.5.0.drv-0/matplotlib-1.5.0/setupext.py", line 1432, in parse_tcl_config
-    tcl_config, 'TCL_LIB_SPEC').split()[0][2:].strip()
-IndexError: list index out of range
-```
+@ianweatherhogg No characters that can expand shell just `#`. And that's already put in double quotes. I checked the successful wpa_cli association in Ubuntu and compared it's PSK and it's the same.
+
+Are you sure you followed the same path? You need to get the 15.09 LiveCD and boot from the CD/USB, and try using `wpa_cli` immediately without any other changes. My OP shows what `systemctl status wpa_supplicant.service` returns, and it appears that it's stuck on starting.
+
+Since it successfully connected in Ubuntu using wpa_cli, no rfkill issues, and no interface issues. I don't understand what p2p-dev-wlp6s0 (it seems to get detected) is all about, but I'm not using that, I always select wlp6s0.
+
+Please note that I'm not talking about a fully installed NixOS instance and having everything installed and manipulable. I'm just talking about the user-experience of LiveCD usage. And it meets this wifi problem at boot, which is not good when people are following guides on the internet talking about wpa_supplicant.
+
+My opinion is that if wpa_supplicant is something that's supposed to be running upon boot in an unmodified LiveCD instance, then if the user types in `wpa_cli` it should automatically connect to the daemon with no problems. Preferably auto-selecting the correct interface. (Mine in Ubuntu selected `p2p-dev-wlp6s0` even when such an interface did not exist).
