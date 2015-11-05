@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: R and OpenBLAS not buildable on MacOS X
-Date: Thu, 05 Nov 2015 11:35:40 +0000
-Message-ID: <10834.c154037182@nixpkgs.nixlore.dev>
-In-Reply-To: <10834@nixpkgs.nixlore.dev>
-References: <10834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiofile: fix CVE-2015-7747
+Date: Thu, 05 Nov 2015 11:53:10 +0000
+Message-ID: <10829.c154039893@nixpkgs.nixlore.dev>
+In-Reply-To: <10829@nixpkgs.nixlore.dev>
+References: <10829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10834#issuecomment-154037182
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10829#issuecomment-154039893
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't quite follow. You're saying there is an error in OpenBLAS that breaks the build on Darwin. But you also seem to say that this error is not present any more in the version of OpenBLAS shipped by Nixpkgs. Don't these two statement contradict each other?
-
-Anyway, work on fixing R for Darwin is well underway in https://github.com/NixOS/nixpkgs/pull/10623.
+It's basically only used in mpd and SDL*, which doesn't sound critical to me and can go through staging (SDL\* have nontrivial reverse dep tree).
