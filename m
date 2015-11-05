@@ -1,17 +1,18 @@
-From: "a1russell" <a1russell@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] package Citrix Receiver 13.1
-Date: Thu, 05 Nov 2015 04:18:17 +0000
-Message-ID: <8458.c153951379@nixpkgs.nixlore.dev>
-In-Reply-To: <8458@nixpkgs.nixlore.dev>
-References: <8458@nixpkgs.nixlore.dev>
+Subject: Re: Cannot connect with updated wpa_supplicant
+Date: Thu, 05 Nov 2015 10:32:13 +0000
+Message-ID: <8332.c154022330@nixpkgs.nixlore.dev>
+In-Reply-To: <8332@nixpkgs.nixlore.dev>
+References: <8332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8458#issuecomment-153951379
-X-GitHub-Login: a1russell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8332#issuecomment-154022330
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now it's just a segmentation fault. I'm working off my branch _<deleted>_ although you should know I force push there.
+ok, i don't know what happened, but now it just works.. either you lot fixed it, or my university did something. 
+thanks for all your help, it was (and still is) very much appreciated.
 
-_Edit (after this pull request was closed): I deleted my branch._
+cheers, iker
