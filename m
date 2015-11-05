@@ -1,39 +1,38 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nspr: 4.10.9 -> 4.10.10
-Date: Thu, 05 Nov 2015 15:21:02 +0000
-Message-ID: <10838.patch.4327130d126b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nss: 3.20 -> 3.20.1
+Date: Thu, 05 Nov 2015 15:21:03 +0000
+Message-ID: <10838.patch.f7ec9e9dff41@nixpkgs.nixlore.dev>
 In-Reply-To: <10838@nixpkgs.nixlore.dev>
 References: <10838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10838/commits/4327130d126b835909df7a4fb3c69aaf7425de2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10838/commits/f7ec9e9dff41a25f7f200df0616ab433101a02f3
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d80f4c49b0c8a0f35b6c0bc61517e794d0db0761)
+(cherry picked from commit e8cbf833efb53c5699f1119eabe2207f6ea5a601)
 ---
- pkgs/development/libraries/nspr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/nss/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
-index 03558817fce8..bbcf49329d0a 100644
---- a/pkgs/development/libraries/nspr/default.nix
-+++ b/pkgs/development/libraries/nspr/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl }:
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index 0a25e24fc543..d01d97a85ab1 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -11,11 +11,11 @@ let
  
--let version = "4.10.9"; in
-+let version = "4.10.10"; in
- 
- stdenv.mkDerivation {
-   name = "nspr-${version}";
+ in stdenv.mkDerivation rec {
+   name = "nss-${version}";
+-  version = "3.20";
++  version = "3.20.1";
  
    src = fetchurl {
-     url = "http://ftp.mozilla.org/pub/mozilla.org/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
--    sha256 = "4112ff6ad91d32696ca0c6c3d4abef6367b5dc0127fa172fcb3c3ab81bb2d881";
-+    sha256 = "343614971c30520d0fa55f4af0a72578e2d8674bb71caf7187490c3379523107";
+-    url = "http://ftp.mozilla.org/pub/mozilla.org/security/nss/releases/NSS_3_20_RTM/src/${name}.tar.gz";
+-    sha256 = "5e38d4b9837ca338af966b97fc91c07f67ad647fb38dc4af3cfd0d84e477d15c";
++    url = "http://ftp.mozilla.org/pub/mozilla.org/security/nss/releases/NSS_3_20_1_RTM/src/${name}.tar.gz";
++    sha256 = "ad3c8f11dfd9570c2d04a6140d5ef7c2bdd0fe30d6c9e5548721a4251a5e8c97";
    };
  
-   preConfigure = ''
+   buildInputs = [ nspr perl zlib sqlite ];
