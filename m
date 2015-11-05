@@ -1,47 +1,62 @@
 From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/20] qemu: enable numa
-Date: Thu, 05 Nov 2015 18:46:58 +0000
-Message-ID: <10839.patch.c2473d5f7887@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/20] libvirt: add numa support
+Date: Thu, 05 Nov 2015 18:46:59 +0000
+Message-ID: <10839.patch.72507d95177b@nixpkgs.nixlore.dev>
 In-Reply-To: <10839@nixpkgs.nixlore.dev>
 References: <10839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10839/commits/c2473d5f7887f6e4c44bc8258e3bd0d221c0682f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10839/commits/72507d95177ba9c6cab7ebade38891d82404f671
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/qemu/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libvirt/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 13cb7df34795..77903aa95897 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, python, zlib, pkgconfig, glib, ncurses, perl, pixman
- , attr, libcap, vde2, alsaLib, texinfo, libuuid, flex, bison, lzo, snappy
--, libseccomp, libaio, libcap_ng, gnutls, nettle
-+, libseccomp, libaio, libcap_ng, gnutls, nettle, numactl
- , makeWrapper
- , pulseSupport ? true, libpulseaudio
- , sdlSupport ? true, SDL
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-   buildInputs =
-     [ python zlib pkgconfig glib ncurses perl pixman attr libcap
-       vde2 texinfo libuuid flex bison makeWrapper lzo snappy libseccomp
--      libcap_ng gnutls nettle
-+      libcap_ng gnutls nettle numactl
-     ]
-     ++ optionals pulseSupport [ libpulseaudio ]
-     ++ optionals sdlSupport [ SDL ]
-@@ -42,6 +42,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+index e946f27791b6..27e67866fe38 100644
+--- a/pkgs/development/libraries/libvirt/default.nix
++++ b/pkgs/development/libraries/libvirt/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, pkgconfig, libxml2, gnutls, devicemapper, perl, python
+ , iproute, iptables, readline, lvm2, utillinux, udev, libpciaccess, gettext
+ , libtasn1, ebtables, libgcrypt, yajl, makeWrapper, pmutils, libcap_ng
+-, dnsmasq, libnl, libpcap, libxslt, xhtml1
++, dnsmasq, libnl, libpcap, libxslt, xhtml1, numad, numactl
+ , pythonPackages, perlPackages
+ }:
  
-   configureFlags =
-     [ "--enable-seccomp"
-+      "--enable-numa"
-       "--smbd=smbd" # use `smbd' from $PATH
-       "--audio-drv-list=${audio}"
-       "--sysconfdir=/etc"
+@@ -20,11 +20,12 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     pkgconfig libxml2 gnutls devicemapper perl python readline lvm2
+     utillinux udev libpciaccess gettext libtasn1 libgcrypt yajl makeWrapper
+-    libcap_ng libnl libxslt xhtml1 perlPackages.XMLXPath
++    libcap_ng libnl libxslt xhtml1 perlPackages.XMLXPath numad numactl
+   ];
+ 
+   preConfigure = ''
+     PATH=${iproute}/sbin:${iptables}/sbin:${ebtables}/sbin:${lvm2}/sbin:${udev}/sbin:${dnsmasq}/bin:$PATH
++    substituteInPlace configure --replace 'as_dummy="/bin:/usr/bin:/usr/sbin"' 'as_dummy="${numad}/bin"'
+     patchShebangs . # fixes /usr/bin/python references
+   '';
+ 
+@@ -35,6 +36,7 @@ stdenv.mkDerivation rec {
+     "--with-macvtap"
+     "--with-virtualport"
+     "--with-libpcap"
++    "--with-numad"
+   ];
+ 
+   installFlags = [
+@@ -47,7 +49,7 @@ stdenv.mkDerivation rec {
+     substituteInPlace $out/libexec/libvirt-guests.sh \
+       --replace "$out/bin" "${gettext}/bin"
+     wrapProgram $out/sbin/libvirtd \
+-      --prefix PATH : ${iptables}/sbin:${iproute}/sbin:${pmutils}/bin
++      --prefix PATH : ${iptables}/sbin:${iproute}/sbin:${pmutils}/bin:${numad}/bin:${numactl}/bin
+   '';
+ 
+   enableParallelBuilding = true;
