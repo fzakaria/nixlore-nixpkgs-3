@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] di: 4.35 -> 4.36
-Date: Thu, 05 Nov 2015 09:33:08 +0000
-Message-ID: <10776.merged.1446715988@nixpkgs.nixlore.dev>
-In-Reply-To: <10776@nixpkgs.nixlore.dev>
-References: <10776@nixpkgs.nixlore.dev>
+Subject: Re: Network Manager vs wpa_supplicant
+Date: Thu, 05 Nov 2015 11:02:11 +0000
+Message-ID: <10804.c154030898@nixpkgs.nixlore.dev>
+In-Reply-To: <10804@nixpkgs.nixlore.dev>
+References: <10804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10776
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10804#issuecomment-154030898
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81e78face8315b457fa1496387416ea6ac56d94a.
+On graphical CD you might need to disable networkmanager service to allow your wpa_service to function properly.
