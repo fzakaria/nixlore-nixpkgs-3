@@ -1,46 +1,30 @@
 From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/20] snabbswitch: properly patch neutron_sync* scripts
-Date: Thu, 05 Nov 2015 18:47:05 +0000
-Message-ID: <10839.patch.31bb545b33ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/20] make-disk-image.nix: build locally as image may be big
+Date: Thu, 05 Nov 2015 18:47:06 +0000
+Message-ID: <10839.patch.f3849e244513@nixpkgs.nixlore.dev>
 In-Reply-To: <10839@nixpkgs.nixlore.dev>
 References: <10839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10839/commits/31bb545b33acfd7fceb43892b952144d9b4c9ddc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10839/commits/f3849e2445139b9f3269a70009c118bc8d670b0d
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/snabbswitch/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ nixos/lib/make-disk-image.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/networking/snabbswitch/default.nix b/pkgs/tools/networking/snabbswitch/default.nix
-index f7cd1a4300ac..c4cd9a92b313 100644
---- a/pkgs/tools/networking/snabbswitch/default.nix
-+++ b/pkgs/tools/networking/snabbswitch/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, bash, makeWrapper, git, mariadb, diffutils }:
-+{ stdenv, lib, fetchurl, bash, makeWrapper, git, mariadb, diffutils, which, coreutils, procps, nettools }:
- 
- stdenv.mkDerivation rec {
-   name = "snabb-${version}";
-@@ -18,13 +18,15 @@ stdenv.mkDerivation rec {
-     for f in $(find src/program/snabbnfv/ -type f); do
-       substituteInPlace $f --replace "/bin/bash" "${bash}/bin/bash"
-     done
-+   
-+    # We need a way to pass $PATH to the scripts
-+    sed -i '2iexport PATH=${git}/bin:${mariadb}/bin:${which}/bin:${procps}/bin:${coreutils}/bin' src/program/snabbnfv/neutron_sync_master/neutron_sync_master.sh.inc
-+    sed -i '2iexport PATH=${git}/bin:${coreutils}/bin:${diffutils}/bin:${nettools}/bin' src/program/snabbnfv/neutron_sync_agent/neutron_sync_agent.sh.inc
-   '';
- 
-   installPhase = ''
-     mkdir -p $out/bin
-     cp src/snabb $out/bin
--
--    wrapProgram $out/bin/snabb --prefix PATH : "${ lib.makeBinPath [ git mariadb diffutils ]}"
-   '';
- 
-   meta = with stdenv.lib; {
+diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+index 62728c8ac761..6a3ee897ae21 100644
+--- a/nixos/lib/make-disk-image.nix
++++ b/nixos/lib/make-disk-image.nix
+@@ -36,6 +36,7 @@ pkgs.vmTools.runInLinuxVM (
+           mv closure xchg/
+         '';
+       buildInputs = [ pkgs.utillinux pkgs.perl pkgs.e2fsprogs pkgs.parted ];
++      allowSubstitutes = false;
+       exportReferencesGraph =
+         [ "closure" config.system.build.toplevel ];
+       inherit postVM;
