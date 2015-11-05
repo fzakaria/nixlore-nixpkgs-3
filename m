@@ -1,33 +1,31 @@
 From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/20] add makeBinPath function for abstracting away pkg/bin:pkg2/bin..
-Date: Thu, 05 Nov 2015 18:47:03 +0000
-Message-ID: <10839.patch.c15e6057c874@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/20] nova: use qemu instead of kvm
+Date: Thu, 05 Nov 2015 18:47:04 +0000
+Message-ID: <10839.patch.e075a957436e@nixpkgs.nixlore.dev>
 In-Reply-To: <10839@nixpkgs.nixlore.dev>
 References: <10839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10839/commits/c15e6057c8742c1795d0f9876adc2b42d4529391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10839/commits/e075a957436ea7976952b0e9a8a60365ce82d5cc
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/strings.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ nixos/modules/virtualisation/nova.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/strings.nix b/lib/strings.nix
-index bf6cbd2cbfa8..ce2c4132bbca 100644
---- a/lib/strings.nix
-+++ b/lib/strings.nix
-@@ -52,6 +52,10 @@ rec {
-   # libraries for a set of packages, e.g. "${pkg1}/lib:${pkg2}/lib:...".
-   makeLibraryPath = makeSearchPath "lib";
+diff --git a/nixos/modules/virtualisation/nova.nix b/nixos/modules/virtualisation/nova.nix
+index 7b12d064a52b..84e52eff7b5f 100644
+--- a/nixos/modules/virtualisation/nova.nix
++++ b/nixos/modules/virtualisation/nova.nix
+@@ -89,7 +89,7 @@ let
+     lock_path = /var/lock/nova
  
-+  # Construct a binary search path (such as $PATH) containing the
-+  # binaries for a set of packages, e.g. "${pkg1}/bin:${pkg2}/bin:...".
-+  makeBinPath = makeSearchPath "bin";
-+
+     [libvirt]
+-    virt_type = qemu
++    virt_type = kvm
  
-   # Idem for Perl search paths.
-   makePerlPath = makeSearchPath "lib/perl5/site_perl";
+     [oslo_messaging_rabbit]
+     rabbit_host = localhost
