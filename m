@@ -1,15 +1,19 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpsbabel: 1.4.3 -> 1.5.2
-Date: Fri, 06 Nov 2015 14:40:15 +0000
-Message-ID: <10656.merged.1446820815@nixpkgs.nixlore.dev>
-In-Reply-To: <10656@nixpkgs.nixlore.dev>
-References: <10656@nixpkgs.nixlore.dev>
+Subject: Re: Eclipse SDK doesn't contain JUnit anymore
+Date: Fri, 06 Nov 2015 14:45:10 +0000
+Message-ID: <10844.c154427436@nixpkgs.nixlore.dev>
+In-Reply-To: <10844@nixpkgs.nixlore.dev>
+References: <10844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10656
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10844#issuecomment-154427436
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b3d97a9368d69a2248dec4fd2691806aebef0a9.
+When I go to `Help`, `About`, `Installation Details`, `Plugins`, I see 4 lines related to Junit:
+- JDT JUnit Runtime Support
+- JDT Junit 4 Runtime Support
+- JUnit Testing Framework
+- PDE JUnit Runtime Support
