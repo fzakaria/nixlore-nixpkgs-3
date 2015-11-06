@@ -1,16 +1,15 @@
-From: "YPares" <YPares@users.noreply.github.com>
+From: "samuelrivas" <samuelrivas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: R and OpenBLAS not buildable on MacOS X
-Date: Fri, 06 Nov 2015 08:22:07 +0000
-Message-ID: <10834.c154342358@nixpkgs.nixlore.dev>
-In-Reply-To: <10834@nixpkgs.nixlore.dev>
-References: <10834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fish: fix use hostname from the store instead of from the environment
+Date: Fri, 06 Nov 2015 08:57:10 +0000
+Message-ID: <10841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10834#issuecomment-154342358
-X-GitHub-Login: YPares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10841
+X-GitHub-Login: samuelrivas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently I was wrong, it seems to come from the differences in PATH: Lauching a non-pure shell and setting the PATH like it is set in a pure shell makes it fail too when I call `buildPhase`. So it's something on my machine (a very fresh install of OS X El Capitan) that needs to be accessed so the build succeeds.
-Although, the error didn't look like a missing executable...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10841
+base-commit: 5a162cd06891c23a05a4b3070d89d8e78821e4e8
