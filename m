@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: update to 227
-Date: Wed, 04 Nov 2015 14:43:25 +0000
-Message-ID: <6671.c153747957@nixpkgs.nixlore.dev>
-In-Reply-To: <6671@nixpkgs.nixlore.dev>
-References: <6671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update docker-py to 1.2.2
+Date: Fri, 06 Nov 2015 16:26:29 +0000
+Message-ID: <6908.c154458890@nixpkgs.nixlore.dev>
+In-Reply-To: <6908@nixpkgs.nixlore.dev>
+References: <6908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6671#issuecomment-153747957
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6908#issuecomment-154458890
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:beers: to all involved, thanks!
+@np are you still interested in this?
