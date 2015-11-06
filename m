@@ -1,15 +1,17 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "fgsfds1" <fgsfds1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xscreensaver: 5.33 -> 5.34
-Date: Fri, 06 Nov 2015 19:06:36 +0000
-Message-ID: <10845.c154503060@nixpkgs.nixlore.dev>
-In-Reply-To: <10845@nixpkgs.nixlore.dev>
-References: <10845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add imgur-screenshot package
+Date: Fri, 06 Nov 2015 20:54:21 +0000
+Message-ID: <10849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10845#issuecomment-154503060
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10849
+X-GitHub-Login: fgsfds1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do I need to do anything to push this into the other branches or is that handled by someone else.
+cc @abbradar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10849
+base-commit: 7df8515bb517a9bc4d87f5b7e5ac5668d17e6982
