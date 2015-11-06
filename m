@@ -1,255 +1,235 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] Add a static analysis to report security issues.
-Date: Fri, 06 Nov 2015 22:10:51 +0000
-Message-ID: <10851.patch.0b4d9b13126c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] Add a test case to verify that security fixes are correctly applied.
+Date: Fri, 06 Nov 2015 22:10:52 +0000
+Message-ID: <10851.patch.2cc9534f0ec8@nixpkgs.nixlore.dev>
 In-Reply-To: <10851@nixpkgs.nixlore.dev>
 References: <10851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10851/commits/0b4d9b13126cdbe127206514b7d9fcd6c6060d3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10851/commits/2cc9534f0ec877b2742f460549d94c1476d5f523
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This static analysis unroll the fix-point of Nixpkgs and number each
-iteration of the fix-point. This numbering is then used to verify the
-assumption made by the applyAbiCompatiblePatches function of
-top=level/default.nix.
-
-This static analysis reports 2 kinds of errors, and 1 warning.
-
-Errors:
-
- - Alias Original: A package defined in Nixpkgs is directly defined as a
-   value taken from the fix-point. This can happen for overriden packages.
-
-   This is a security issue because fixes can be ignored.
-
- - Unpatched Inputs: An input which provided in buildInputs or
-   nativeBuildInputs is taken from more than one generation of Nixpkgs. This
-   can be caused by the Alias Original issue, or can be caused by the
-   function which fills the input used in buildInputs.
-
-   This is a security issue, because fixes of the dependency will not cause
-   this package to be recompiled.
-
-Warning:
-
- - Static Linking: A package dependent directly on a version of a package
-   which has the same generation as it-self.
-
-   This is not a security issue, but if this is not expected then this would
-   cause extra recompilation on the buildfarm and add delays until the fixed
-   versions are available.
+The test case create a serie of 5 test packages which are forming a chain.
+It verifies that:
+ - Hashes are identical if the packages have no need to be recompiled nor patched.
+ - Packages with fixes are recompiled.
+ - Packages with updated dependencies are patched, including the recompiled one.
+ - Hashes are correct and consistent in the final version.
+ - Version numbers are not updated. (abi compatible hypothesis)
+ - Patches carry indirect dependencies modifications.
+ - 2 fixed dependencies can be updates at once.
 ---
- pkgs/test/security/static-analaysis.nix | 200 ++++++++++++++++++++++++
- 1 file changed, 200 insertions(+)
- create mode 100644 pkgs/test/security/static-analaysis.nix
+ pkgs/test/security/check-quickfix.nix | 201 ++++++++++++++++++++++++++
+ 1 file changed, 201 insertions(+)
+ create mode 100644 pkgs/test/security/check-quickfix.nix
 
-diff --git a/pkgs/test/security/static-analaysis.nix b/pkgs/test/security/static-analaysis.nix
+diff --git a/pkgs/test/security/check-quickfix.nix b/pkgs/test/security/check-quickfix.nix
 new file mode 100644
-index 000000000000..4462c6e91cd4
+index 000000000000..6d4a3699a6f7
 --- /dev/null
-+++ b/pkgs/test/security/static-analaysis.nix
-@@ -0,0 +1,200 @@
-+# ABI compatible patches are made based on one assumption, which is that
-+# Nixpkgs is a function which provide a set of derivation, where all the
-+# dependencies are taken from its argument. This hypothesis has to hold,
-+# in order to make it possible to override packages.
-+#
-+# Unfortunately, they are many ways in which a dependency can be defined,
-+# and it could be defined after multiple iterations through the Nixpkgs
-+# function, or at the same iteration.
-+#
-+# This file is made to analyze and report issues in the resolutions of
-+# dependencies such that we can generate safe security updates.
-+
++++ b/pkgs/test/security/check-quickfix.nix
+@@ -0,0 +1,201 @@
 +let
-+  # Load Nixpkgs without any additional wrapping.
-+  pkgs = import ../../../. {
++  testDrv = stdenv: name: rec {
++      inherit name;
++      buildInputs = [ ];
++      buildCommand = ''
++        mkdir -p $out
++        touch $out/installed
++        echo ${name} >> $out/installed
++        touch $out/dependency
++        echo $out >> $out/dependency
++      '';
++
++      meta = with stdenv.lib; {
++        homepage = https://nixos.org/;
++        description = "Test case";
++        longDescription = "Test case";
++        license = licenses.mit;
++        maintainers = [ maintainers.pierron ];
++        platforms = platforms.all;
++      };
++    };
++
++  testDrvWithDep = stdenv: name: dep:
++    let drv = testDrv stdenv name; in drv // {
++      buildInputs = [ dep ];
++      buildCommand = drv.buildCommand + ''
++        cat ${dep}/installed >> $out/installed
++        cat ${dep}/dependency >> $out/dependency
++      '';
++    };
++
++  testPkg = stdenv: name:
++    stdenv.mkDerivation (testDrv stdenv name);
++
++  testPkgWithDep = stdenv: name: dep:
++    stdenv.mkDerivation (testDrvWithDep stdenv name dep);
++
++  pkgTestDead = { stdenv, name ? "dead-1.0.0" }:
++    testPkg stdenv name;
++  pkgTestBeef = { stdenv, name ? "beef-1.0.0", test-dead }:
++    testPkgWithDep stdenv name test-dead;
++  pkgTestAte = { stdenv, name ? "ate-1.0.0", test-beef }:
++    testPkgWithDep stdenv name test-beef;
++  pkgTestBad = { stdenv, name ? "bad-1.0.0", test-ate }:
++    testPkgWithDep stdenv name test-ate;
++  pkgTestFood = { stdenv, name ? "food-1.0.0", test-bad }:
++    testPkgWithDep stdenv name test-bad;
++
++  originalPackages = {
++    adapters = import ../../../pkgs/stdenv/adapters.nix;
++    builders = import ../../../pkgs/build-support/trivial-builders.nix;
++    stdenv = import ../../../pkgs/top-level/stdenv.nix;
++    all = import ../../../pkgs/top-level/all-packages.nix;
++    aliases = import ../../../pkgs/top-level/aliases.nix;
++  };
++
++  defaultPackages = originalPackages // {
++    all = top: self: pkgs: originalPackages.all top self pkgs // (
++      let callPackage = top.lib.callPackageWith pkgs; in {
++        test-dead = callPackage pkgTestDead { };
++        test-beef = callPackage pkgTestBeef { };
++        test-ate  = callPackage pkgTestAte  { };
++        test-bad  = callPackage pkgTestBad  { };
++        test-food = callPackage pkgTestFood { };
++      });
++  };
++
++  # Only change the foo package which is used explicitly by bar, and
++  # indirectly by baz.
++  quickfixPackages = originalPackages // {
++    all = top: self: pkgs: originalPackages.all top self pkgs // (
++      let callPackage = top.lib.callPackageWith pkgs; in {
++        test-dead = callPackage pkgTestDead { };
++        test-beef = callPackage pkgTestBeef { name = "beef-1.0.2"; };
++        test-ate  = callPackage pkgTestAte  { };
++        test-bad  = callPackage pkgTestBad  { name = "bad-1.0.51"; };
++        test-food = callPackage pkgTestFood { };
++      });
++  };
++
++  withoutFix = import ../../../. {
++    inherit defaultPackages;
 +    quickfixPackages = null;
-+    doPatchWithDependencies = false;
-+  };
-+  pkgsFun = pkgs.__unfix__;
-+
-+  lib = pkgs.lib;
-+
-+  # These attributes are unrolling the fix-point of Nixpkgs over a few
-+  # numbers of iteration, and all derivations of each iteration are annotated
-+  # with their generation number.
-+  #
-+  # Such annotations are useful to analyze the data-flow of the derivations,
-+  # and to find issues which are not safe for applying ABI compatible
-+  # patches.
-+  rangeMax = 10;
-+  genPkgs = with lib;
-+    let generations = range 0 rangeMax; in
-+      fold (gen: pkgs: annotatePkgs gen (pkgsFun pkgs)) pkgs generations;
-+
-+  # Annotate all derivations with an extra attribute, named `_generation`.
-+  # This extra attribute identify all packages coming from this layer of
-+  # Nixpkgs. This is used to track attributes which are not handled by the
-+  # applyAbiCompatiblePatches function.
-+  annotatePkgs = generation: pkgs: with lib;
-+    let
-+      recursiveAnnotateValue = attrs:
-+        mapAttrsRecursiveCond
-+          (as: !isDerivation as) (path: maybeAnnotateValue path)
-+          attrs;
-+
-+      # We don't want to patch callPackages, but the override function
-+      # returned by it.
-+      validFunctionName = path:
-+        let funName = elemAt path (length path - 1); in
-+          ! elem funName [ "newScope" "callPackage" "callPackages" "callPackage_i686" "mkDerivation" ];
-+
-+      annotateValue = path: value:
-+        if isDerivation value then
-+          # assert __trace (strict ["annotatePkgs::" generation] ++ path) true;
-+          (mapAttrs (name: maybeAnnotateValue (path ++ [".drv" name])) value)
-+          // {
-+            _generation =
-+              if value ? _generation then value._generation
-+              else
-+                # assert __trace (strict ["annotatePkgs>>" generation] ++ path) true;
-+                generation;
-+          }
-+        else if isFunction value && validFunctionName path then
-+          x: maybeAnnotateValue (path ++ [">"]) (value x)
-+        else
-+          value;
-+
-+      maybeAnnotateValue = path: value:
-+        let res = builtins.tryEval (annotateValue path value); in
-+        if res.success then res.value
-+        else value;
-+    in
-+      recursiveAnnotateValue pkgs;
-+
-+  # This is a clone of the recursive update function, which is made lazier,
-+  # by not evaluating the left-hand-side. Thus, avoid being strict on
-+  # derivations.
-+  recursiveUpdate = lhs: rhs: with lib;
-+    recursiveUpdateUntil (path: lhs: rhs: !isAttrs rhs) lhs rhs;
-+
-+  # Do not waste time looking for derivations which might cause us trouble,
-+  # either by causing infinite loops or simply by taking too much time to
-+  # visit.
-+  filteredPkgs = recursiveUpdate genPkgs {
-+
-+    # Prevent infinite recursions within the following attributes:
-+    allStdenvs = null;
-+    pkgs = null;
-+    pkgsi686Linux = null;
-+    gnome3.gnome3 = null;
-+    lispPackages.pkgs = null;
-+
-+    # Prevent errors not caught by builtins.tryEval.
-+    darwin.CF_new = null;
-+    darwin.Libc_new = null;
-+    darwin.Libnotify_new = null;
-+    darwin.Libsystem_new = null;
-+    darwin.cctools_cross = null;
-+    darwin.libdispatch_new = null;
-+    darwin.libiconv_new = null;
-+    darwin.objc4_new = null;
-+    darwin.xnu_new = null;
-+
-+    linuxPackages_3_10_tuxonice = null;
-+    nodePackages.by-spec.pure-css = null;
-+
-+    # Call me lazy...
-+    recurseForDerivations = true;
 +  };
 +
-+  # This is the same as the `collectWithPath` function of Nixpkgs's library,
-+  # except that it uses `tryEval` to ignore invalid evaluations, such as
-+  # broken and unfree packages.
-+  #
-+  # Example:
-+  #   maybeCollectWithPath (x: x ? outPath)
-+  #      { a = { outPath = "a/"; }; b = { outPath = "b/"; }; }
-+  #   => [ { path = ["a"]; value = { outPath = "a/"; }; }
-+  #        { path = ["b"]; value = { outPath = "b/"; }; }
-+  #      ]
-+  #
-+  maybeCollectWithPath = pred: attrs: with lib;
-+    let
-+      collectInternal = path: attrs:
-+        # assert __trace (["maybeCollectWithPath::"] ++ path) true;
-+        addErrorContext "while collecting derivations under ${concatStringsSep "." path}:" (
-+        if pred attrs then
-+          [ { path = concatStringsSep "." path; value = attrs; } ]
-+        else if isAttrs attrs && attrs.recurseForDerivations or false then
-+          concatMap (name: maybeCollectInternal (path ++ [name]) attrs.${name})
-+            (attrNames attrs)
-+        else
-+          []);
-+
-+       maybeCollectInternal = path: attrs:
-+         # Some evaluation of isAttrs might raise an assertion while
-+         # evaluating Nixpkgs, tryEval is used to work-around this issue.
-+         let res = builtins.tryEval (collectInternal path attrs); in
-+         if res.success then res.value
-+         else [];
-+
-+    in
-+      maybeCollectInternal [] attrs;
-+
-+  # Collect all derivations.
-+  collectDerivations = with lib; pkgs:
-+    maybeCollectWithPath (drv: isDerivation drv && drv.outPath != "") pkgs;
-+
-+  # Look at the collected derivations, and annotate each derivation with
-+  # some errors/warnings that should be considered. Filter out any
-+  # derivation which does not represent a risk for applying security
-+  # updates.
-+  analyzePackages = with lib;
-+    let
-+      getGeneration = dft: drv: drv._generation or dft;
-+      inputsByGeneration = dft: gen: drv:
-+        filter (d: isDerivation d && getGeneration dft d == gen) (drv.nativeBuildInputs or []);
-+      inputsOlderThanGeneration = dft: gen: drv:
-+        filter (d: isDerivation d && getGeneration dft d > gen) (drv.nativeBuildInputs or []);
-+
-+      analyze = {path, value}@elem:
-+        rec {
-+          generation = getGeneration rangeMax value;
-+          inputs-by-generations = {
-+            gen0 = inputsByGeneration generation 0 value;
-+            gen1 = inputsByGeneration generation 1 value;
-+            old = inputsOlderThanGeneration generation 1 value;
-+          };
-+          messages = []
-+          ++ optional (generation != 0) "alias-original: generation ${toString generation}"
-+          ++ optional (inputs-by-generations.old != []) ''unpatched-inputs: generation ${toString generation}, inputs: ${
-+               concatStringsSep ", " (map (d: "(${toString (getGeneration generation d)}, ${d.outPath})") inputs-by-generations.old)
-+             }''
-+          ++ optional (inputs-by-generations.gen0 != []) ''static-linking: generation ${toString generation}, inputs: ${
-+               concatStringsSep ", " (map (d: "(${toString (getGeneration generation d)}, ${d.outPath})") inputs-by-generations.gen0)
-+             }'';
-+        };
-+
-+      addMessages = e: e // analyze e;
-+    in
-+      filter (e: e.messages != []) (
-+        map addMessages (collectDerivations filteredPkgs));
-+
-+  # Debug function which prints the list of known issues which can be
-+  # checked statically.
-+  displayAnalysis = issues: with lib;
-+    let
-+      displayMessages = e:
-+        map (m: "${e.path}: ${m}") e.messages;
-+      allMessages =
-+        concatMap displayMessages issues;
-+    in
-+    assert __trace (''List of ${toString (length allMessages)} potential issues:
-+
-+    '' + concatStringsSep "\n" allMessages
-+    ) true;
-+    null;
-+
++  withFix = import ../../../. {
++    inherit defaultPackages quickfixPackages;
++  };
 +in
-+  displayAnalysis analyzePackages
++
++  withoutFix.stdenv.mkDerivation {
++    name = "check-quickfix";
++    buildInputs = [];
++    buildCommand = ''
++      length() {
++        local arg="$1";
++        echo ''${#arg};
++      }
++      set -x;
++
++      : Check that fixes are correctly applies.
++      test    ${withoutFix.test-dead} = ${withFix.test-dead}
++      test \! ${withoutFix.test-beef} = ${withFix.test-beef} # recompiled
++      test \! ${withoutFix.test-ate } = ${withFix.test-ate } # patched
++      test \! ${withoutFix.test-bad } = ${withFix.test-bad } # recompiled & patched
++      test \! ${withoutFix.test-food} = ${withFix.test-food} # patched
++
++      : Check output paths have identical length.
++      test $(length ${withoutFix.test-dead}) -eq $(length ${withFix.test-dead})
++      test $(length ${withoutFix.test-beef}) -eq $(length ${withFix.test-beef})
++      test $(length ${withoutFix.test-ate }) -eq $(length ${withFix.test-ate })
++      test $(length ${withoutFix.test-bad }) -eq $(length ${withFix.test-bad }) # renamed
++      test $(length ${withoutFix.test-food}) -eq $(length ${withFix.test-food})
++
++      : Check compiled packages names.
++      grep -q "dead-1.0.0" ${withoutFix.test-dead}/installed
++      grep -q "beef-1.0.0" ${withoutFix.test-beef}/installed
++      grep -q "ate-1.0.0"  ${withoutFix.test-ate }/installed
++      grep -q "bad-1.0.0"  ${withoutFix.test-bad }/installed
++      grep -q "food-1.0.0" ${withoutFix.test-food}/installed
++
++      grep -q "dead-1.0.0" ${withoutFix.test-beef}/installed
++      grep -q "beef-1.0.0" ${withoutFix.test-ate }/installed
++      grep -q "ate-1.0.0"  ${withoutFix.test-bad }/installed
++      grep -q "bad-1.0.0"  ${withoutFix.test-food}/installed
++
++      grep -q "dead-1.0.0" ${withoutFix.test-ate }/installed
++      grep -q "beef-1.0.0" ${withoutFix.test-bad }/installed
++      grep -q "ate-1.0.0"  ${withoutFix.test-food}/installed
++
++      grep -q "dead-1.0.0" ${withoutFix.test-bad }/installed
++      grep -q "beef-1.0.0" ${withoutFix.test-food}/installed
++
++      grep -q "dead-1.0.0" ${withoutFix.test-food}/installed
++
++      grep -q "dead-1.0.0" ${withFix.test-dead}/installed
++      grep -q "beef-1.0.2" ${withFix.test-beef}/installed
++      grep -q "ate-1.0.0"  ${withFix.test-ate }/installed
++      grep -q "bad-1.0.51" ${withFix.test-bad }/installed # not renamed
++      grep -q "food-1.0.0" ${withFix.test-food}/installed
++
++      grep -q "dead-1.0.0" ${withFix.test-beef}/installed
++      grep -q "beef-1.0.0" ${withFix.test-ate }/installed # not updated
++      grep -q "ate-1.0.0"  ${withFix.test-bad }/installed
++      grep -q "bad-1.0.0"  ${withFix.test-food}/installed # not updated
++
++      grep -q "dead-1.0.0" ${withFix.test-ate }/installed
++      grep -q "beef-1.0.0" ${withFix.test-bad }/installed # not updated
++      grep -q "ate-1.0.0"  ${withFix.test-food}/installed
++
++      grep -q "dead-1.0.0" ${withFix.test-bad }/installed
++      grep -q "beef-1.0.0" ${withFix.test-food}/installed # not updated
++
++      grep -q "dead-1.0.0" ${withFix.test-food}/installed
++
++       : Check dependencies hashes.
++      grep -q ${withoutFix.test-dead} ${withoutFix.test-dead}/dependency
++      grep -q ${withoutFix.test-beef} ${withoutFix.test-beef}/dependency
++      grep -q ${withoutFix.test-ate } ${withoutFix.test-ate }/dependency
++      grep -q ${withoutFix.test-bad } ${withoutFix.test-bad }/dependency
++      grep -q ${withoutFix.test-food} ${withoutFix.test-food}/dependency
++
++      grep -q ${withoutFix.test-dead} ${withoutFix.test-beef}/dependency
++      grep -q ${withoutFix.test-beef} ${withoutFix.test-ate }/dependency
++      grep -q ${withoutFix.test-ate } ${withoutFix.test-bad }/dependency
++      grep -q ${withoutFix.test-bad } ${withoutFix.test-food}/dependency
++
++      grep -q ${withoutFix.test-dead} ${withoutFix.test-ate }/dependency
++      grep -q ${withoutFix.test-beef} ${withoutFix.test-bad }/dependency
++      grep -q ${withoutFix.test-ate } ${withoutFix.test-food}/dependency
++
++      grep -q ${withoutFix.test-dead} ${withoutFix.test-bad }/dependency
++      grep -q ${withoutFix.test-beef} ${withoutFix.test-food}/dependency
++
++      grep -q ${withoutFix.test-dead} ${withoutFix.test-food}/dependency
++
++      grep -q ${withFix.test-dead} ${withFix.test-dead}/dependency
++      grep -q ${withFix.test-beef} ${withFix.test-beef}/dependency # recompiled
++      grep -q ${withFix.test-ate } ${withFix.test-ate }/dependency
++      grep -q ${withFix.test-bad } ${withFix.test-bad }/dependency # recompiled
++      grep -q ${withFix.test-food} ${withFix.test-food}/dependency
++
++      grep -q ${withFix.test-dead} ${withFix.test-beef}/dependency
++      grep -q ${withFix.test-beef} ${withFix.test-ate }/dependency # patched
++      grep -q ${withFix.test-ate } ${withFix.test-bad }/dependency
++      grep -q ${withFix.test-bad } ${withFix.test-food}/dependency # patched
++
++      grep -q ${withFix.test-dead} ${withFix.test-ate }/dependency
++      grep -q ${withFix.test-beef} ${withFix.test-bad }/dependency # patched
++      grep -q ${withFix.test-ate } ${withFix.test-food}/dependency
++
++      grep -q ${withFix.test-dead} ${withFix.test-bad }/dependency
++      grep -q ${withFix.test-beef} ${withFix.test-food}/dependency # patched
++
++      grep -q ${withFix.test-dead} ${withFix.test-food}/dependency
++
++      mkdir -p $out
++      echo success > $out/result
++      set +x
++    '';
++  }
