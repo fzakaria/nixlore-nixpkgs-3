@@ -1,15 +1,21 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t1utils: use github cache and allow build on darwin
-Date: Fri, 06 Nov 2015 15:25:34 +0000
-Message-ID: <10745.c154437247@nixpkgs.nixlore.dev>
-In-Reply-To: <10745@nixpkgs.nixlore.dev>
-References: <10745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xscreensaver: 5.33 -> 5.34
+Date: Fri, 06 Nov 2015 16:00:48 +0000
+Message-ID: <10845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10745#issuecomment-154437247
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10845
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverted in http://hydra.nixos.org/build/27428175/nixlog/2/raw
+fairly important update.  It allows for exploit of a locked system.
+Changelog:
+    Fixed a crash when hot-swapping monitors while locked.
+    Fixed some incorrect output from xscreensaver-command -watch.
+    Various OSX and iOS performance improvements.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10845
+base-commit: d9cd10d3aa16c1836bdb3eecee0c508ab414bb87
