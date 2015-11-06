@@ -1,15 +1,15 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibcLocales: fix tarball on Darwin
-Date: Fri, 06 Nov 2015 18:50:11 +0000
-Message-ID: <10069.c154499424@nixpkgs.nixlore.dev>
-In-Reply-To: <10069@nixpkgs.nixlore.dev>
-References: <10069@nixpkgs.nixlore.dev>
+Subject: Re: build-fhs-userenv: possibly map all UIDs?
+Date: Fri, 06 Nov 2015 20:46:08 +0000
+Message-ID: <10496.c154528008@nixpkgs.nixlore.dev>
+In-Reply-To: <10496@nixpkgs.nixlore.dev>
+References: <10496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10069#issuecomment-154499424
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10496#issuecomment-154528008
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think #6561 can be that issue, as it is strongly related.
+Regardless of upstream comments, we cannot map all UIDs so we can close this I suppose.
