@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch to systemd-networkd
-Date: Fri, 06 Nov 2015 16:11:14 +0000
-Message-ID: <10001.c154452211@nixpkgs.nixlore.dev>
-In-Reply-To: <10001@nixpkgs.nixlore.dev>
-References: <10001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add gradle 2.5.
+Date: Fri, 06 Nov 2015 16:17:29 +0000
+Message-ID: <9980.merged.1446826649@nixpkgs.nixlore.dev>
+In-Reply-To: <9980@nixpkgs.nixlore.dev>
+References: <9980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10001#issuecomment-154452211
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9980
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A good article explaining the benefits and path to migration https://tlhp.cf/systemd-networkd-migration-and-benchmarks/
+Merged into master as fcb46276958398245b46cbc6c3f315e5e6c944c0.
