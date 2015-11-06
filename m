@@ -1,24 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Preview: add NixOS modules for OpenStack Nova, Keystone, Neutron, Glance
-Date: Fri, 06 Nov 2015 15:19:27 +0000
-Message-ID: <10839.c154435788@nixpkgs.nixlore.dev>
-In-Reply-To: <10839@nixpkgs.nixlore.dev>
-References: <10839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t1utils: use github cache and allow build on darwin
+Date: Fri, 06 Nov 2015 15:24:32 +0000
+Message-ID: <10745.c154437016@nixpkgs.nixlore.dev>
+In-Reply-To: <10745@nixpkgs.nixlore.dev>
+References: <10745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10839#issuecomment-154435788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10745#issuecomment-154437016
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently to enable all four services you just do:
-
-```
-  virtualisation.keystone.enableSingleNode = true;
-  virtualisation.glance.enableSingleNode = true;
-  virtualisation.neutron.enableSingleNode = true;
-  virtualisation.nova.enableSingleNode = true;
-```
-
-this will soon change when I'll factor out hardcoded settings.
+This fails to build: http://hydra.nixos.org/build/27428175/nixlog/2/raw I'll revert the commit.
