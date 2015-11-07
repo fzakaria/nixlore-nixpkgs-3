@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ktosiek" <ktosiek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: add 2.2.2 and update alias
-Date: Fri, 06 Nov 2015 10:26:51 +0000
-Message-ID: <7905.closed.1446805611@nixpkgs.nixlore.dev>
-In-Reply-To: <7905@nixpkgs.nixlore.dev>
-References: <7905@nixpkgs.nixlore.dev>
+Subject: Re: networkmanager shows virtual interfaces
+Date: Sat, 07 Nov 2015 12:51:29 +0000
+Message-ID: <7912.c154697964@nixpkgs.nixlore.dev>
+In-Reply-To: <7912@nixpkgs.nixlore.dev>
+References: <7912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7905
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7912#issuecomment-154697964
+X-GitHub-Login: ktosiek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I can still see vboxnet0 in 1.0.6 (and I'm not even sure it's a bug with a sensible fix - I think we should tell NM to hide the interfaces we create ;-)). Looking at https://bugzilla.gnome.org/show_bug.cgi?id=731014 the fix is targeted for NM 1.2
