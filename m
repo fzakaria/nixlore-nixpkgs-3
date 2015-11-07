@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add gradle 2.5.
-Date: Fri, 06 Nov 2015 16:17:29 +0000
-Message-ID: <9980.merged.1446826649@nixpkgs.nixlore.dev>
-In-Reply-To: <9980@nixpkgs.nixlore.dev>
-References: <9980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Tidy up: remove old Kdenlive and mlt-qt4
+Date: Sat, 07 Nov 2015 11:19:57 +0000
+Message-ID: <9837.c154691969@nixpkgs.nixlore.dev>
+In-Reply-To: <9837@nixpkgs.nixlore.dev>
+References: <9837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9980
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9837#issuecomment-154691969
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcb46276958398245b46cbc6c3f315e5e6c944c0.
+I'll have another shot at this soon, but I'll close the PR for now since it's very outdated.
