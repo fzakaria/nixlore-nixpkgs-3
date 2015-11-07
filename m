@@ -1,15 +1,22 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs: 0.3.8 -> 0.3.9
-Date: Sat, 07 Nov 2015 17:17:23 +0000
-Message-ID: <10786.c154724975@nixpkgs.nixlore.dev>
-In-Reply-To: <10786@nixpkgs.nixlore.dev>
-References: <10786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mousepad: fix the `Using the 'memory' GSettings backend` issue.
+Date: Sat, 07 Nov 2015 17:17:36 +0000
+Message-ID: <10867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10786#issuecomment-154724975
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10867
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds fine with Go 1.5. Fails with Go 1.4. Dunno why.
+It means that settings couldn't be saved. The issue appeared
+since upgrade to nixos 15.09 and fall as part of #4415.
+
+Tested on nixos.
+-  No longer has a stderr when running the application.
+-  Settings are effectively saved.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10867
+base-commit: b77502cea2435cb4ff0ae2723762d8d85db59be5
