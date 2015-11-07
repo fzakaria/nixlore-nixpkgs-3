@@ -1,18 +1,17 @@
-From: "ysangkok" <ysangkok@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] FreeBSD support
-Date: Sat, 07 Nov 2015 08:33:48 +0000
-Message-ID: <10816.c154656785@nixpkgs.nixlore.dev>
-In-Reply-To: <10816@nixpkgs.nixlore.dev>
-References: <10816@nixpkgs.nixlore.dev>
+Subject: Re: core packages: long interpreter lines with long nix store path prefix
+Date: Sat, 07 Nov 2015 08:57:36 +0000
+Message-ID: <10854.c154660728@nixpkgs.nixlore.dev>
+In-Reply-To: <10854@nixpkgs.nixlore.dev>
+References: <10854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10816#issuecomment-154656785
-X-GitHub-Login: ysangkok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10854#issuecomment-154660728
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres 
-Currently there is incomplete support for FreeBSD in Nix, but I am expecting mjacob's patch to get merged.
+No, we just use C++ and perl for some relatively simple wrappers (and slowly getting rid of perl https://github.com/NixOS/nix/issues/341).
 
-Build farm sounds like a good idea, but what exactly needs to be designed? I can sponsor a jail if needed.
+@martinvahi: note the related report I linked now.
