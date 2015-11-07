@@ -1,25 +1,153 @@
-From: "muradu" <muradu@users.noreply.github.com>
+From: "Murad Ulityonok" <mooooorad@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] eclipse: modularized buildEclipse
-Date: Sat, 07 Nov 2015 00:03:57 +0000
-Message-ID: <10852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] modularized Eclipse package
+Date: Sat, 07 Nov 2015 00:03:58 +0000
+Message-ID: <10852.patch.5b4fa99f1d5c@nixpkgs.nixlore.dev>
+In-Reply-To: <10852@nixpkgs.nixlore.dev>
+References: <10852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10852/commits/5b4fa99f1d5c035f1ccfa4f8d08694edb3523888
 X-GitHub-Login: muradu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I modularized the Eclipse packages so that custom versions can easily be defined in, say, _~/.nixpkgs/config.nix_. I also added the latest version of the SDK (4.5.1) since that was my original requirement anyway.
-
-I tried to do this in the most obviously equivalent way I could think of.
-
-I **did not** change the _eclipse-platform_ version or even add the 4.5.1 platform release. Perhaps we should provide different versions like we do for the SDK. Something like:
--  rename _eclipse-platform_ to _eclipse_platform_45_
-- add  _eclipse_platform_451_
-
-But, I am unsure of the proper protocol and etiquette for renaming derivations, and I suspect that may be too much for this pull request.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/10852
-base-commit: 080420676bdda83806aa095e59fb4d81786781c2
+ .../editors/eclipse/buildEclipse.nix          | 54 ++++++++++++++++++
+ pkgs/applications/editors/eclipse/default.nix | 56 +------------------
+ 2 files changed, 56 insertions(+), 54 deletions(-)
+ create mode 100644 pkgs/applications/editors/eclipse/buildEclipse.nix
+
+diff --git a/pkgs/applications/editors/eclipse/buildEclipse.nix b/pkgs/applications/editors/eclipse/buildEclipse.nix
+new file mode 100644
+index 000000000000..558c9fa3de5f
+--- /dev/null
++++ b/pkgs/applications/editors/eclipse/buildEclipse.nix
+@@ -0,0 +1,54 @@
++{ stdenv, makeDesktopItem, freetype, fontconfig, libX11, libXrender, zlib, jre, glib, gtk, libXtst, webkitgtk2, makeWrapper, ... }:
++
++{ name, src ? builtins.getAttr stdenv.system sources, sources ? null, description }:
++
++stdenv.mkDerivation rec {
++  inherit name src;
++
++  desktopItem = makeDesktopItem {
++    name = "Eclipse";
++    exec = "eclipse";
++    icon = "eclipse";
++    comment = "Integrated Development Environment";
++    desktopName = "Eclipse IDE";
++    genericName = "Integrated Development Environment";
++    categories = "Application;Development;";
++  };
++
++  buildInputs = [ makeWrapper ];
++
++  buildCommand = ''
++    # Unpack tarball.
++    mkdir -p $out
++    tar xfvz $src -C $out
++
++    # Patch binaries.
++    interpreter=$(echo ${stdenv.glibc}/lib/ld-linux*.so.2)
++    libCairo=$out/eclipse/libcairo-swt.so
++    patchelf --set-interpreter $interpreter $out/eclipse/eclipse
++    [ -f $libCairo ] && patchelf --set-rpath ${freetype}/lib:${fontconfig}/lib:${libX11}/lib:${libXrender}/lib:${zlib}/lib $libCairo
++
++    # Create wrapper script.  Pass -configuration to store
++    # settings in ~/.eclipse/org.eclipse.platform_<version> rather
++    # than ~/.eclipse/org.eclipse.platform_<version>_<number>.
++    productId=$(sed 's/id=//; t; d' $out/eclipse/.eclipseproduct)
++    productVersion=$(sed 's/version=//; t; d' $out/eclipse/.eclipseproduct)
++
++    makeWrapper $out/eclipse/eclipse $out/bin/eclipse \
++      --prefix PATH : ${jre}/bin \
++      --prefix LD_LIBRARY_PATH : ${glib}/lib:${gtk}/lib:${libXtst}/lib${stdenv.lib.optionalString (webkitgtk2 != null) ":${webkitgtk2}/lib"} \
++      --add-flags "-configuration \$HOME/.eclipse/''${productId}_$productVersion/configuration"
++
++    # Create desktop item.
++    mkdir -p $out/share/applications
++    cp ${desktopItem}/share/applications/* $out/share/applications
++    mkdir -p $out/share/pixmaps
++    ln -s $out/eclipse/icon.xpm $out/share/pixmaps/eclipse.xpm
++  ''; # */
++
++  meta = {
++    homepage = http://www.eclipse.org/;
++    inherit description;
++  };
++
++}
+diff --git a/pkgs/applications/editors/eclipse/default.nix b/pkgs/applications/editors/eclipse/default.nix
+index 7d543c4ed55f..693e2b9babec 100644
+--- a/pkgs/applications/editors/eclipse/default.nix
++++ b/pkgs/applications/editors/eclipse/default.nix
+@@ -4,66 +4,14 @@
+ , webkitgtk2 ? null  # for internal web browser
+ , buildEnv, writeText, runCommand
+ , callPackage
+-}:
++} @ args:
+ 
+ assert stdenv ? glibc;
+ 
+ let
+ 
+-  buildEclipse =
+-    { name, src ? builtins.getAttr stdenv.system sources, sources ? null, description }:
++  buildEclipse = import ./buildEclipse.nix args;
+ 
+-    stdenv.mkDerivation rec {
+-      inherit name src;
+-
+-      desktopItem = makeDesktopItem {
+-        name = "Eclipse";
+-        exec = "eclipse";
+-        icon = "eclipse";
+-        comment = "Integrated Development Environment";
+-        desktopName = "Eclipse IDE";
+-        genericName = "Integrated Development Environment";
+-        categories = "Application;Development;";
+-      };
+-
+-      buildInputs = [ makeWrapper ];
+-
+-      buildCommand = ''
+-        # Unpack tarball.
+-        mkdir -p $out
+-        tar xfvz $src -C $out
+-
+-        # Patch binaries.
+-        interpreter=$(echo ${stdenv.glibc}/lib/ld-linux*.so.2)
+-        libCairo=$out/eclipse/libcairo-swt.so
+-        patchelf --set-interpreter $interpreter $out/eclipse/eclipse
+-        [ -f $libCairo ] && patchelf --set-rpath ${freetype}/lib:${fontconfig}/lib:${libX11}/lib:${libXrender}/lib:${zlib}/lib $libCairo
+-
+-        # Create wrapper script.  Pass -configuration to store
+-        # settings in ~/.eclipse/org.eclipse.platform_<version> rather
+-        # than ~/.eclipse/org.eclipse.platform_<version>_<number>.
+-        productId=$(sed 's/id=//; t; d' $out/eclipse/.eclipseproduct)
+-        productVersion=$(sed 's/version=//; t; d' $out/eclipse/.eclipseproduct)
+-        
+-        makeWrapper $out/eclipse/eclipse $out/bin/eclipse \
+-          --prefix PATH : ${jre}/bin \
+-          --prefix LD_LIBRARY_PATH : ${glib}/lib:${gtk}/lib:${libXtst}/lib${stdenv.lib.optionalString (webkitgtk2 != null) ":${webkitgtk2}/lib"} \
+-          --add-flags "-configuration \$HOME/.eclipse/''${productId}_$productVersion/configuration"
+-
+-        # Create desktop item.
+-        mkdir -p $out/share/applications
+-        cp ${desktopItem}/share/applications/* $out/share/applications
+-        mkdir -p $out/share/pixmaps
+-        ln -s $out/eclipse/icon.xpm $out/share/pixmaps/eclipse.xpm
+-      ''; # */
+-
+-      meta = {
+-        homepage = http://www.eclipse.org/;
+-        inherit description;
+-      };
+-
+-    };
+-    
+ in {
+ 
+   eclipse_sdk_35 = buildEclipse {
