@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jq: build with oniguruma for regex support
-Date: Sat, 07 Nov 2015 19:01:19 +0000
-Message-ID: <10855.merged.1446922879@nixpkgs.nixlore.dev>
-In-Reply-To: <10855@nixpkgs.nixlore.dev>
-References: <10855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tidy-html5: fix missing dependency
+Date: Sat, 07 Nov 2015 19:03:08 +0000
+Message-ID: <10870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10855
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10870
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f44172f4914308f4f6541eb55ffa875dcdb27b2.
+xsltproc is used during the build
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10870
+base-commit: 6110f1c94416beaebba09c1671ffdde59d2928cd
