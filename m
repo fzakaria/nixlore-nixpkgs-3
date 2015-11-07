@@ -1,18 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: R and OpenBLAS not buildable on MacOS X
-Date: Sat, 07 Nov 2015 16:46:48 +0000
-Message-ID: <10834.c154722607@nixpkgs.nixlore.dev>
-In-Reply-To: <10834@nixpkgs.nixlore.dev>
-References: <10834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux-cssh: init at 21750733c5b6fa2fe23b9e50ce69d8564f2f742a
+Date: Sat, 07 Nov 2015 16:49:15 +0000
+Message-ID: <10860.c154722892@nixpkgs.nixlore.dev>
+In-Reply-To: <10860@nixpkgs.nixlore.dev>
+References: <10860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10834#issuecomment-154722607
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10860#issuecomment-154722892
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ok, we found it!
-> It's the Makefile of OpenBLAS that supposes the command which exists, when it calls which gfortran. But on OSX (contrary to Linux) which is not transitively in the dependencies.
-
-I cannot find any reference to `which` in the Makefile. Could you show me where this is the case? The package should be patched to use the absolute path to `gfortran` anyway, instead of calling `which`.
+@pSub : addressed all your comments and rebased in c46bc1f7e40f70b0dbd2d42f2b0c399881ec694e
