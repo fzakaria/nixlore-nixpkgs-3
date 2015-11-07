@@ -1,17 +1,19 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin: openblass 0.2.14 -> 0.2.15 broke build on darwin
-Date: Sat, 07 Nov 2015 18:21:16 +0000
-Message-ID: <10866.c154733769@nixpkgs.nixlore.dev>
-In-Reply-To: <10866@nixpkgs.nixlore.dev>
-References: <10866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openblas: 0.2.15 -> 0.2.14 on darwin
+Date: Sat, 07 Nov 2015 18:21:27 +0000
+Message-ID: <10869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10866#issuecomment-154733769
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10869
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@datakurre It's better to make a separate expression for the older version, e.g. `pkgs/development/libraries/science/math/openblas/0.2.14.nix`, and put the conditional in `all-packages.nix`.
+@ttuegel Please, just say, if there's a better convention to do the condition.
 
-Can we hold off on that for the moment? I think I fixed the problem in [this branch](https://github.com/ttuegel/nixpkgs/tree/openblas). I don't have a Darwin machine; could you test the build for me?
+Temporary fix for https://github.com/NixOS/nixpkgs/issues/10866
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10869
+base-commit: 819a375382dc86bcc3ee685bb54eafbf449f0c1f
