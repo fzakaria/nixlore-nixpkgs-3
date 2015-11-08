@@ -1,24 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: TeXLive pygmentex package has a Python 2 script that does not work
-Date: Sun, 08 Nov 2015 13:19:29 +0000
-Message-ID: <10885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ntp: 4.2.8p3 -> 4.2.8p4
+Date: Sun, 08 Nov 2015 13:45:17 +0000
+Message-ID: <10886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10885
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10886
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have installed the TeXLive `pygmentex` package on my system, but its binary script `pygmentex.py` fails to run because:
-- its directory is not found in `$PATH`
-- it does not have an explicitly dependency on `python2`
-- it does not have an explicitly dependency on `pygments`
-- the `pygments` module for Python 2 cannot be found.
+Cc maintainer: @edolstra 
 
-Please fix this issues so that the script can be run.
-
-(Maybe @vcunat  can take a look at this.)
+Successfully built locally.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/10885
+GitHub: https://github.com/NixOS/nixpkgs/pull/10886
+base-commit: 3cd1e728e43801403186b6569f5ddfab0a537de1
