@@ -1,37 +1,17 @@
-From: "Eric Sagnes" <eric.sagnes@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goaccess: added geoip db
-Date: Sun, 08 Nov 2015 03:40:20 +0000
-Message-ID: <10878.patch.9a97dc8f6310@nixpkgs.nixlore.dev>
-In-Reply-To: <10878@nixpkgs.nixlore.dev>
-References: <10878@nixpkgs.nixlore.dev>
+Subject: Re: fetchgitLocal uses an incorrect way to get the git directory
+Date: Sun, 08 Nov 2015 05:41:48 +0000
+Message-ID: <10873.c154776930@nixpkgs.nixlore.dev>
+In-Reply-To: <10873@nixpkgs.nixlore.dev>
+References: <10873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10878/commits/9a97dc8f631037a01b6b7f26f50845663fd183cd
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10873#issuecomment-154776930
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/goaccess/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+OK see https://github.com/NixOS/nixpkgs/compare/master...Ericson2314:fetchgitLocal and the division of labor of each commits. Though I don't think this will actually fix your problem as the `git write-tree` needs write access to `.git`---and that is the backbone of my original change :(.
 
-diff --git a/pkgs/tools/misc/goaccess/default.nix b/pkgs/tools/misc/goaccess/default.nix
-index 8ce93f6bb664..b9310db0ee86 100644
---- a/pkgs/tools/misc/goaccess/default.nix
-+++ b/pkgs/tools/misc/goaccess/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, geoip, ncurses, glib }:
-+{ stdenv, fetchurl, pkgconfig, geoipWithDatabase, ncurses, glib }:
- 
- let
-   version = "0.9.4";
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     pkgconfig
--    geoip
-+    geoipWithDatabase
-     ncurses
-     glib
-   ];
+Furthermore, even the original fetchgitlocal (before any of my changes) breaks if the build user doesn't have read access. This makes me think we really should be running the first derivation under the current user. Not sure how to do this, maybe https://github.com/shlevy/nix-exec ? It's do that, or copy the entire repo into the store and then prune the junk.
