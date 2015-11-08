@@ -1,15 +1,15 @@
-From: "krgn" <krgn@users.noreply.github.com>
+From: "sjourdois" <sjourdois@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update fsharp to 4.0.0.4
-Date: Sun, 08 Nov 2015 23:18:21 +0000
-Message-ID: <10900.c154885879@nixpkgs.nixlore.dev>
-In-Reply-To: <10900@nixpkgs.nixlore.dev>
-References: <10900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python: jinja2: 2.7.3 -> 2.8
+Date: Sun, 08 Nov 2015 23:29:53 +0000
+Message-ID: <10907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10900#issuecomment-154885879
-X-GitHub-Login: krgn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10907
+X-GitHub-Login: sjourdois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This failure seems to be unrelated to the fsharp build (which completes fine). Why samba gets built at all is a mystery to me :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10907
+base-commit: 6fa6ff9e2517dbc28fd0744b493c8a6b672dfa2c
