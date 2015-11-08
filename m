@@ -1,15 +1,20 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "sjourdois" <sjourdois@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-generate-from-cpan: large refactor
-Date: Sun, 08 Nov 2015 22:58:20 +0000
-Message-ID: <10768.c154884163@nixpkgs.nixlore.dev>
-In-Reply-To: <10768@nixpkgs.nixlore.dev>
-References: <10768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python: pygal: 2.0.8 -> 2.0.10
+Date: Sun, 08 Nov 2015 22:58:30 +0000
+Message-ID: <10906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10768#issuecomment-154884163
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10906
+X-GitHub-Login: sjourdois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pSub, believe it or not but it really is in scope since `maintainers` is [inherited from stdenv](https://github.com/NixOS/nixpkgs/blob/499be4736fdcb17ab5f70c9610a7b7df623e9c60/pkgs/top-level/perl-packages.nix#L14).
+Update and remove patches (my patches got pulled by upstream).
+Also some style fixes (fetchurl -> fetchFromGitHub, unneeded parenthesis).
+Add myself as maintainer.
+Disable pypy checks (one check is failing sometimes).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10906
+base-commit: 6fa6ff9e2517dbc28fd0744b493c8a6b672dfa2c
