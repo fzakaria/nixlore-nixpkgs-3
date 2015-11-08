@@ -1,20 +1,30 @@
-From: "sjourdois" <sjourdois@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phane_Jourdois?= <sjourdois@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python: pygal: 2.0.8 -> 2.0.10
-Date: Sun, 08 Nov 2015 22:58:30 +0000
-Message-ID: <10906@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_maintainers:_add_St=C3=A9phane_Jourdois_<sjourdois@?= =?utf-8?q?gmail.com>?=
+Date: Sun, 08 Nov 2015 22:58:31 +0000
+Message-ID: <10906.patch.1c6e207082e4@nixpkgs.nixlore.dev>
+In-Reply-To: <10906@nixpkgs.nixlore.dev>
+References: <10906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10906/commits/1c6e207082e427c6b80a47b4270de3b71da506c0
 X-GitHub-Login: sjourdois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update and remove patches (my patches got pulled by upstream).
-Also some style fixes (fetchurl -> fetchFromGitHub, unneeded parenthesis).
-Add myself as maintainer.
-Disable pypy checks (one check is failing sometimes).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/10906
-base-commit: 6fa6ff9e2517dbc28fd0744b493c8a6b672dfa2c
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index a0b6031ae857..bf054ef7fd59 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -264,6 +264,7 @@
+   simonvandel = "Simon Vandel Sillesen <simon.vandel@gmail.com>";
+   sjagoe = "Simon Jagoe <simon@simonjagoe.com>";
+   sjmackenzie = "Stewart Mackenzie <setori88@gmail.com>";
++  sjourdois = "Stéphane ‘kwisatz’ Jourdois <sjourdois@gmail.com>";
+   skeidel = "Sven Keidel <svenkeidel@gmail.com>";
+   smironov = "Sergey Mironov <ierton@gmail.com>";
+   spacefrogg = "Michael Raitza <spacefrogg-nixos@meterriblecrew.net>";
