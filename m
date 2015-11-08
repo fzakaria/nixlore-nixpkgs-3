@@ -1,21 +1,37 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goaccess: added geoip db
-Date: Sun, 08 Nov 2015 03:40:19 +0000
-Message-ID: <10878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goaccess: added geoip db
+Date: Sun, 08 Nov 2015 03:40:20 +0000
+Message-ID: <10878.patch.9a97dc8f6310@nixpkgs.nixlore.dev>
+In-Reply-To: <10878@nixpkgs.nixlore.dev>
+References: <10878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10878/commits/9a97dc8f631037a01b6b7f26f50845663fd183cd
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes the following error:
-
-```
-Error Opening file /nix/store/l45z6kjxncrc40rhgkbpgqhi4xvfcjjj-geoip-1.6.2/share/GeoIP/GeoIP.dat
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/10878
-base-commit: b2b568d782b95001f3bec5ddfbbed5461355c6b3
+ pkgs/tools/misc/goaccess/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/goaccess/default.nix b/pkgs/tools/misc/goaccess/default.nix
+index 8ce93f6bb664..b9310db0ee86 100644
+--- a/pkgs/tools/misc/goaccess/default.nix
++++ b/pkgs/tools/misc/goaccess/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, geoip, ncurses, glib }:
++{ stdenv, fetchurl, pkgconfig, geoipWithDatabase, ncurses, glib }:
+ 
+ let
+   version = "0.9.4";
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     pkgconfig
+-    geoip
++    geoipWithDatabase
+     ncurses
+     glib
+   ];
