@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update strings.nix
-Date: Sun, 08 Nov 2015 11:43:28 +0000
-Message-ID: <10877.c154809586@nixpkgs.nixlore.dev>
-In-Reply-To: <10877@nixpkgs.nixlore.dev>
-References: <10877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpd: 0.19.9 -> 0.19.11
+Date: Sun, 08 Nov 2015 12:01:20 +0000
+Message-ID: <10883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10877#issuecomment-154809586
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10883
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Specifically: regular strings have an empty context, and context isn't "visible" in the string.
+Cc maintainers: @astsmtl @Fuuzetsu 
+
+Successfully built locally.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10883
+base-commit: 3cd1e728e43801403186b6569f5ddfab0a537de1
