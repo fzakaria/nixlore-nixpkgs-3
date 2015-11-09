@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: cross build improvement
-Date: Mon, 09 Nov 2015 19:53:22 +0000
-Message-ID: <10790.merged.1447098802@nixpkgs.nixlore.dev>
-In-Reply-To: <10790@nixpkgs.nixlore.dev>
-References: <10790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Backport Qt 5.5 improvements to release-15.09
+Date: Mon, 09 Nov 2015 20:01:01 +0000
+Message-ID: <10918.c155174599@nixpkgs.nixlore.dev>
+In-Reply-To: <10918@nixpkgs.nixlore.dev>
+References: <10918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10790
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10918#issuecomment-155174599
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0435fe715c130fc0de81db5d5c0f9912a98ce129.
+I added qtdeclarative to qtcreator in ff4d8513b435cbb9858a6e714f5e50e0d9ae069a. CC @ttuegel.
