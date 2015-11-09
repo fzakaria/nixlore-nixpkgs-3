@@ -1,76 +1,34 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] makeQtWrapper: always wrap impurely
-Date: Mon, 09 Nov 2015 12:43:39 +0000
-Message-ID: <10918.patch.22471e4979ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] kdoctools: set XDG_DATA_DIRS in setupHook
+Date: Mon, 09 Nov 2015 12:43:40 +0000
+Message-ID: <10918.patch.aa7b051c415e@nixpkgs.nixlore.dev>
 In-Reply-To: <10918@nixpkgs.nixlore.dev>
 References: <10918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10918/commits/22471e4979ee948ad95c39accf0a7ff64be7d267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10918/commits/aa7b051c415ecae7661391c0fb8417d3d94e3cb1
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5a2c45427b391a6ac4431db8cb49563d2dc624ca)
+(cherry picked from commit 9fa17aa2933cb1e5048d6de3713cb65f562d81f6)
 
-Resolve plasma-5.4/plasma-workspace conflict by dropping the change
-(doesn't exist in release-15.09 branch).
+Resolve conflicts in kde-frameworks by removing the change (that
+package/version doesn't exist in release-15.09).
 ---
- .../libraries/qt-5/5.5/make-qt-wrapper.sh     | 36 ++++++-------------
- 1 file changed, 10 insertions(+), 26 deletions(-)
+ pkgs/development/libraries/qt-5/5.5/make-qt-wrapper.sh | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/qt-5/5.5/make-qt-wrapper.sh b/pkgs/development/libraries/qt-5/5.5/make-qt-wrapper.sh
-index f4f13833b8d0..156d794af7ff 100644
+index 156d794af7ff..4eda9f82faa2 100644
 --- a/pkgs/development/libraries/qt-5/5.5/make-qt-wrapper.sh
 +++ b/pkgs/development/libraries/qt-5/5.5/make-qt-wrapper.sh
-@@ -8,19 +8,11 @@ addQtDependency() {
+@@ -2,7 +2,6 @@ addQtDependency() {
+     addToSearchPath QT_PLUGIN_PATH "$1/lib/qt5/plugins"
+     addToSearchPath QML_IMPORT_PATH "$1/lib/qt5/imports"
+     addToSearchPath QML2_IMPORT_PATH "$1/lib/qt5/qml"
+-    addToSearchPath XDG_DATA_DIRS "$1/share"
+ }
+ 
  wrapQtProgram() {
-     local prog="$1"
-     shift
--    if [[ -n "$QT_WRAPPER_IMPURE" ]]; then
--        wrapProgram "$prog" \
--            --prefix QT_PLUGIN_PATH : "$QT_PLUGIN_PATH" \
--            --prefix QML_IMPORT_PATH : "$QML_IMPORT_PATH" \
--            --prefix QML2_IMPORT_PATH : "$QML2_IMPORT_PATH" \
--            "$@"
--    else
--        wrapProgram "$prog" \
--            --set QT_PLUGIN_PATH "$QT_PLUGIN_PATH" \
--            --set QML_IMPORT_PATH "$QML_IMPORT_PATH" \
--            --set QML2_IMPORT_PATH "$QML2_IMPORT_PATH" \
--            "$@"
--    fi
-+    wrapProgram "$prog" \
-+        --prefix QT_PLUGIN_PATH : "$QT_PLUGIN_PATH" \
-+        --prefix QML_IMPORT_PATH : "$QML_IMPORT_PATH" \
-+        --prefix QML2_IMPORT_PATH : "$QML2_IMPORT_PATH" \
-+        "$@"
- }
- 
- makeQtWrapper() {
-@@ -28,19 +20,11 @@ makeQtWrapper() {
-     local new="$2"
-     shift
-     shift
--    if [[ -n "$QT_WRAPPER_IMPURE" ]]; then
--        makeWrapper "$old" "$new" \
--            --prefix QT_PLUGIN_PATH : "$QT_PLUGIN_PATH" \
--            --prefix QML_IMPORT_PATH : "$QML_IMPORT_PATH" \
--            --prefix QML2_IMPORT_PATH : "$QML2_IMPORT_PATH" \
--            "$@"
--    else
--        makeWrapper "$old" "$new" \
--            --set QT_PLUGIN_PATH "$QT_PLUGIN_PATH" \
--            --set QML_IMPORT_PATH "$QML_IMPORT_PATH" \
--            --set QML2_IMPORT_PATH "$QML2_IMPORT_PATH" \
--            "$@"
--    fi
-+    makeWrapper "$old" "$new" \
-+        --prefix QT_PLUGIN_PATH : "$QT_PLUGIN_PATH" \
-+        --prefix QML_IMPORT_PATH : "$QML_IMPORT_PATH" \
-+        --prefix QML2_IMPORT_PATH : "$QML2_IMPORT_PATH" \
-+        "$@"
- }
- 
- # cannot use addToSearchPath because these directories may not exist yet
