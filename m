@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parse-cli-bin: init at 3.0.1
-Date: Mon, 09 Nov 2015 09:26:55 +0000
-Message-ID: <10641.merged.1447061215@nixpkgs.nixlore.dev>
-In-Reply-To: <10641@nixpkgs.nixlore.dev>
-References: <10641@nixpkgs.nixlore.dev>
+Subject: Re: Qt 5.5 qtmultimedia has missing plugins (gstreamer)
+Date: Mon, 09 Nov 2015 09:43:46 +0000
+Message-ID: <10879.c155011883@nixpkgs.nixlore.dev>
+In-Reply-To: <10879@nixpkgs.nixlore.dev>
+References: <10879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10641
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10879#issuecomment-155011883
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b93a6836ddccd6aac50baff3f5cf68460f57343.
+Doh! Thanks! :-)
+
+Passing "GST_VERSION=1.0" to qmake fixes it. Will send PR soon.
