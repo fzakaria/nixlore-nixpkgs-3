@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt 5.5 qtmultimedia has missing plugins (gstreamer)
-Date: Mon, 09 Nov 2015 11:50:48 +0000
-Message-ID: <10879.closed.1447069848@nixpkgs.nixlore.dev>
-In-Reply-To: <10879@nixpkgs.nixlore.dev>
-References: <10879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wkhtmltopdf: 0.12.1 -> 0.12.2.4
+Date: Mon, 09 Nov 2015 12:32:30 +0000
+Message-ID: <10659.c155051724@nixpkgs.nixlore.dev>
+In-Reply-To: <10659@nixpkgs.nixlore.dev>
+References: <10659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10879
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10659#issuecomment-155051724
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Builds fine locally.Thanks
