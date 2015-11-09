@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Darkcoin 0.10.99.99 -> Dash 0.12.0.55
-Date: Mon, 09 Nov 2015 17:46:35 +0000
-Message-ID: <10772.c155137356@nixpkgs.nixlore.dev>
-In-Reply-To: <10772@nixpkgs.nixlore.dev>
-References: <10772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Linode Longview package and module
+Date: Mon, 09 Nov 2015 18:01:04 +0000
+Message-ID: <10773.c155141129@nixpkgs.nixlore.dev>
+In-Reply-To: <10773@nixpkgs.nixlore.dev>
+References: <10773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10772#issuecomment-155137356
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10773#issuecomment-155141129
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, we already have that shell called "dash", so nix-env might replace one with the other. Hmm, I forgot: it would perhaps even attempt to "upgrade" from one to the other. We should better change the name, I think.
-
-Any ideas for a better name? Other distros use "dash" for the shell, so we should keep that one for it.
+@rvl `environment.etc` are symlinked to `/nix/store` so they are not writable. You have to expose configuration files through `options` to be settable in `configuration.nix`
