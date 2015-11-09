@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Linode Longview package and module
-Date: Mon, 09 Nov 2015 18:01:04 +0000
-Message-ID: <10773.c155141129@nixpkgs.nixlore.dev>
-In-Reply-To: <10773@nixpkgs.nixlore.dev>
-References: <10773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update fsharp to 4.0.0.4
+Date: Mon, 09 Nov 2015 18:20:09 +0000
+Message-ID: <10900.c155145678@nixpkgs.nixlore.dev>
+In-Reply-To: <10900@nixpkgs.nixlore.dev>
+References: <10900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10773#issuecomment-155141129
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10900#issuecomment-155145678
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rvl `environment.etc` are symlinked to `/nix/store` so they are not writable. You have to expose configuration files through `options` to be settable in `configuration.nix`
+`nox-review` will rebuild all packages that depend on your modifications, which includes but is not limited to the package you’ve modified.
+
+In particular, the package `dotnetPackages.MonoDevelopFSharpBinding` which depends on `fsharp` is rebuilt and it fails. Maybe it should be updated as well. cc maintainer @obadz
