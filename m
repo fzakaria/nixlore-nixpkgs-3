@@ -1,15 +1,15 @@
-From: "mjhoy" <mjhoy@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin: matplotlib: add needed inputs and set framework flag for darwin
-Date: Mon, 09 Nov 2015 03:43:03 +0000
-Message-ID: <10542.c154910970@nixpkgs.nixlore.dev>
-In-Reply-To: <10542@nixpkgs.nixlore.dev>
-References: <10542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leksah: add the appropriate deps (don't merge)
+Date: Mon, 09 Nov 2015 14:20:14 +0000
+Message-ID: <10351.c155076664@nixpkgs.nixlore.dev>
+In-Reply-To: <10351@nixpkgs.nixlore.dev>
+References: <10351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10542#issuecomment-154910970
-X-GitHub-Login: mjhoy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10351#issuecomment-155076664
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just want to report this fixed matplotlib build for me! (10.9, python34)
+I staged a change that should avoid running the hook multiple times.
