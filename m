@@ -1,15 +1,26 @@
 From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tlp: Missing x86_energy_perf_policy
-Date: Mon, 09 Nov 2015 13:42:36 +0000
-Message-ID: <10922.c155066042@nixpkgs.nixlore.dev>
-In-Reply-To: <10922@nixpkgs.nixlore.dev>
-References: <10922@nixpkgs.nixlore.dev>
+Subject: Re: tlp says bluetooth is on
+Date: Mon, 09 Nov 2015 13:44:01 +0000
+Message-ID: <10921.c155066346@nixpkgs.nixlore.dev>
+In-Reply-To: <10921@nixpkgs.nixlore.dev>
+References: <10921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10922#issuecomment-155066042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10921#issuecomment-155066346
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to [webupd8](http://www.webupd8.org/2015/02/advanced-power-management-tool-tlp-sees.html), `tlp` now requires `kernel modules msr and x86_energy_perf_policy from linux-tools`
+Agrees with tlp:
+
+```
+$ rfkill list
+$ rfkill list
+0: phy0: Wireless LAN
+    Soft blocked: no
+    Hard blocked: no
+1: hci0: Bluetooth
+    Soft blocked: no
+    Hard blocked: no
+```
