@@ -1,20 +1,15 @@
-From: "YPares" <YPares@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: biber isn't packaged in texlive (-new)
-Date: Mon, 09 Nov 2015 18:49:48 +0000
-Message-ID: <10926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python numtraits: init at 0.2
+Date: Mon, 09 Nov 2015 19:00:04 +0000
+Message-ID: <10927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10926
-X-GitHub-Login: YPares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10927
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When running
-`nix-shell -p 'texlive.combine {inherit (texlive) biber scheme-small; }' --pure`
-the `biber` executable cannot be found.
-
-I'm using `nixpkgs-16.03pre71332.f490186`
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/10926
+GitHub: https://github.com/NixOS/nixpkgs/pull/10927
+base-commit: 0d19f68d2b278842adc4613f4bb4effa9658b758
