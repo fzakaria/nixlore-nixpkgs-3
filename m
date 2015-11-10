@@ -1,15 +1,15 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix id mismatches
-Date: Sun, 08 Nov 2015 19:14:23 +0000
-Message-ID: <6722.c154858936@nixpkgs.nixlore.dev>
-In-Reply-To: <6722@nixpkgs.nixlore.dev>
-References: <6722@nixpkgs.nixlore.dev>
+Subject: Re: NixOS and changing nameservers in configuration.nix
+Date: Tue, 10 Nov 2015 04:45:00 +0000
+Message-ID: <6830.c155286230@nixpkgs.nixlore.dev>
+In-Reply-To: <6830@nixpkgs.nixlore.dev>
+References: <6830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6722#issuecomment-154858936
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6830#issuecomment-155286230
+X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. Thanks for the quick answer.
+I just ran into this one as well.
