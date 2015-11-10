@@ -1,15 +1,15 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xscreensaver: 5.33 -> 5.34
-Date: Tue, 10 Nov 2015 19:59:15 +0000
-Message-ID: <10845.c155549016@nixpkgs.nixlore.dev>
-In-Reply-To: <10845@nixpkgs.nixlore.dev>
-References: <10845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tini: init at 0.8.3
+Date: Tue, 10 Nov 2015 20:08:07 +0000
+Message-ID: <10945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10845#issuecomment-155549016
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10945
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what is going on with ci?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10945
+base-commit: d8c5f4dd561e81ff2d9a7ec7e6672f5e33b7ef8b
