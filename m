@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Backport steam chrootenv improvements
-Date: Wed, 11 Nov 2015 12:20:52 +0000
-Message-ID: <10966.c155762923@nixpkgs.nixlore.dev>
-In-Reply-To: <10966@nixpkgs.nixlore.dev>
-References: <10966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Linode Longview package and module
+Date: Wed, 11 Nov 2015 12:22:44 +0000
+Message-ID: <10773.c155763434@nixpkgs.nixlore.dev>
+In-Reply-To: <10773@nixpkgs.nixlore.dev>
+References: <10773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10966#issuecomment-155762923
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10773#issuecomment-155763434
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I'm afraid this would be too serious a change for 15.09 -- Steam is essentially redone anew, with its own bugs (see for example https://github.com/NixOS/nixpkgs/issues/10950).
-
-I can backport the patch without all the Steam changes (it should be simple) but now I see another hypothetical problem of some user relying on current behavior of `lib -> lib32`. What do you think?
+OK thanks @domenkozar. I am still trying to understand how module configuration corresponds to `/etc`. Anyway, these config files are now built from the module options.
