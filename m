@@ -1,15 +1,17 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Merge staging into master
-Date: Wed, 11 Nov 2015 11:29:32 +0000
-Message-ID: <10925.c155740759@nixpkgs.nixlore.dev>
-In-Reply-To: <10925@nixpkgs.nixlore.dev>
-References: <10925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] menhir: refactor to generic; init at 20151110 for OCaml >= 4.02
+Date: Wed, 11 Nov 2015 11:32:31 +0000
+Message-ID: <10964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10925#issuecomment-155740759
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10964
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, thanks.
+Tested on linux-x86_64
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10964
+base-commit: 1e39eb4e00c262aa003868aed5d027a588fc28d6
