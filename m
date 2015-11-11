@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: shared libs must be enabled for new ghcs
-Date: Wed, 11 Nov 2015 14:38:56 +0000
-Message-ID: <10170.closed.1447252736@nixpkgs.nixlore.dev>
-In-Reply-To: <10170@nixpkgs.nixlore.dev>
-References: <10170@nixpkgs.nixlore.dev>
+Subject: Re: Idris won't find libgmp when linking compiled binaries
+Date: Wed, 11 Nov 2015 17:06:33 +0000
+Message-ID: <10450.c155848154@nixpkgs.nixlore.dev>
+In-Reply-To: <10450@nixpkgs.nixlore.dev>
+References: <10450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10170
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10450#issuecomment-155848154
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+As far as I know these issues should be fixed in Idris version 0.9.20.
