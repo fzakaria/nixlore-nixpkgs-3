@@ -1,15 +1,20 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-udev-rules: 20150920 -> 20151108
-Date: Wed, 11 Nov 2015 08:53:26 +0000
-Message-ID: <10959.merged.1447232006@nixpkgs.nixlore.dev>
-In-Reply-To: <10959@nixpkgs.nixlore.dev>
-References: <10959@nixpkgs.nixlore.dev>
+Subject: Re: [Found workaround] Steam broken with radeon foss drivers on unstable (16.03pre71289.7ae05ed)
+Date: Wed, 11 Nov 2015 08:56:51 +0000
+Message-ID: <10950.c155708044@nixpkgs.nixlore.dev>
+In-Reply-To: <10950@nixpkgs.nixlore.dev>
+References: <10950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10959
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10950#issuecomment-155708044
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10cbe8a016579fe7d7d93a6d83a6e46f4515997a.
+The setup never worked since this is a new install (I'm new to nixos). 
+My home is pretty standard:
+
+```
+/dev/mapper/lvm-philipphome on /home/philipp type ext4 (rw,relatime,data=ordered)
+```
