@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs-24.5-mac-5.11 installation problem
-Date: Wed, 11 Nov 2015 14:21:41 +0000
-Message-ID: <10445.closed.1447251701@nixpkgs.nixlore.dev>
-In-Reply-To: <10445@nixpkgs.nixlore.dev>
-References: <10445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: shared libs must be enabled for new ghcs
+Date: Wed, 11 Nov 2015 14:38:56 +0000
+Message-ID: <10170.c155799523@nixpkgs.nixlore.dev>
+In-Reply-To: <10170@nixpkgs.nixlore.dev>
+References: <10170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10170#issuecomment-155799523
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I conclude this PR wouldn't be used as it is...
