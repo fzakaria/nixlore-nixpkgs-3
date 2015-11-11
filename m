@@ -1,17 +1,17 @@
-From: "aloiscochard" <aloiscochard@users.noreply.github.com>
+From: "couchemar" <couchemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim: 1 dependencies couldn't be built
-Date: Wed, 11 Nov 2015 10:37:53 +0000
-Message-ID: <10961.c155730552@nixpkgs.nixlore.dev>
-In-Reply-To: <10961@nixpkgs.nixlore.dev>
-References: <10961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.isort: 3.9.6 -> 4.2.2
+Date: Wed, 11 Nov 2015 10:38:49 +0000
+Message-ID: <10963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10961#issuecomment-155730552
-X-GitHub-Login: aloiscochard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10963
+X-GitHub-Login: couchemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat awesome to know it was fixed, I'll just be patient then!
+Also added myself to maintainers.
 
-Thanks
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10963
+base-commit: 39a996731e5b7268937a30a15606e8dedda8263a
