@@ -1,56 +1,56 @@
 From: =?utf-8?q?St=C3=A9phane_Jourdois?= <sjourdois@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] darwin: libdc1394: add missing darwin deps
-Date: Wed, 11 Nov 2015 22:02:19 +0000
-Message-ID: <10977.patch.00da78070eb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] darwin: libsndfile: add missing darwin deps
+Date: Wed, 11 Nov 2015 22:02:20 +0000
+Message-ID: <10977.patch.eed349522f7d@nixpkgs.nixlore.dev>
 In-Reply-To: <10977@nixpkgs.nixlore.dev>
 References: <10977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10977/commits/00da78070eb55a494f70395151415362686d4a24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10977/commits/eed349522f7d6440da04da4996d407f06c019fb4
 X-GitHub-Login: sjourdois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libdc1394/default.nix | 7 +++++--
- pkgs/top-level/all-packages.nix                  | 4 +++-
+ pkgs/development/libraries/libsndfile/default.nix | 7 +++++--
+ pkgs/top-level/all-packages.nix                   | 4 +++-
  2 files changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdc1394/default.nix b/pkgs/development/libraries/libdc1394/default.nix
-index 1d6b00abe539..c96a2b7f051a 100644
---- a/pkgs/development/libraries/libdc1394/default.nix
-+++ b/pkgs/development/libraries/libdc1394/default.nix
+diff --git a/pkgs/development/libraries/libsndfile/default.nix b/pkgs/development/libraries/libsndfile/default.nix
+index 1fac43fa2a97..48a2999e7af9 100644
+--- a/pkgs/development/libraries/libsndfile/default.nix
++++ b/pkgs/development/libraries/libsndfile/default.nix
 @@ -1,4 +1,6 @@
--{ stdenv, fetchurl, libraw1394, libusb1 }:
-+{ stdenv, fetchurl, libraw1394, libusb1
-+, CoreServices
+-{ stdenv, fetchurl, flac, libogg, libvorbis, pkgconfig }:
++{ stdenv, fetchurl, flac, libogg, libvorbis, pkgconfig
++, Carbon
 +}:
  
  stdenv.mkDerivation rec {
-   name = "libdc1394-2.2.3";
-@@ -9,7 +11,8 @@ stdenv.mkDerivation rec {
+   name = "libsndfile-1.0.25";
+@@ -8,7 +10,8 @@ stdenv.mkDerivation rec {
+     sha256 = "10j8mbb65xkyl0kfy0hpzpmrp0jkr12c7mfycqipxgka6ayns0ar";
    };
  
-   buildInputs = [ libusb1 ]
--    ++ stdenv.lib.optional stdenv.isLinux [ libraw1394 ];
-+    ++ stdenv.lib.optional stdenv.isLinux libraw1394
-+    ++ stdenv.lib.optional stdenv.isDarwin CoreServices;
+-  buildInputs = [ pkgconfig flac libogg libvorbis ];
++  buildInputs = [ pkgconfig flac libogg libvorbis ]
++    ++ stdenv.lib.optional stdenv.isDarwin Carbon;
  
-   meta = {
-     homepage = http://sourceforge.net/projects/libdc1394/;
+   # need headers from the Carbon.framework in /System/Library/Frameworks to
+   # compile this on darwin -- not sure how to handle
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dd12387c1cc6..eee8e528fbbd 100644
+index eee8e528fbbd..4fa3bfeb29ef 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6959,7 +6959,9 @@ let
+@@ -7433,7 +7433,9 @@ let
+   # To bootstrap SBCL, I need CLisp 2.44.1; it needs libsigsegv 2.5
+   libsigsegv_25 = callPackage ../development/libraries/libsigsegv/2.5.nix { };
  
-   libdbusmenu_qt5 = callPackage ../development/libraries/libdbusmenu-qt/qt-5.4.nix { };
- 
--  libdc1394 = callPackage ../development/libraries/libdc1394 { };
-+  libdc1394 = callPackage ../development/libraries/libdc1394 {
-+    inherit (darwin.apple_sdk.frameworks) CoreServices;
+-  libsndfile = callPackage ../development/libraries/libsndfile { };
++  libsndfile = callPackage ../development/libraries/libsndfile {
++    inherit (darwin.apple_sdk.frameworks) Carbon;
 +  };
  
-   libdc1394avt = callPackage ../development/libraries/libdc1394avt { };
+   libsodium = callPackage ../development/libraries/libsodium { };
  
