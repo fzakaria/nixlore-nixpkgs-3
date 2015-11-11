@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add fuse-7z-ng package
-Date: Wed, 11 Nov 2015 14:47:15 +0000
-Message-ID: <8207.closed.1447253235@nixpkgs.nixlore.dev>
-In-Reply-To: <8207@nixpkgs.nixlore.dev>
-References: <8207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] package Citrix Receiver 13.1
+Date: Wed, 11 Nov 2015 21:20:52 +0000
+Message-ID: <8458.c155913824@nixpkgs.nixlore.dev>
+In-Reply-To: <8458@nixpkgs.nixlore.dev>
+References: <8458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8207
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8458#issuecomment-155913824
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+looks good to me!
