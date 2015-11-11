@@ -1,17 +1,15 @@
-From: "a1russell" <a1russell@users.noreply.github.com>
+From: "cyraxjoe" <cyraxjoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium is not adequately sandboxed on Linux 3.4
-Date: Wed, 04 Nov 2015 16:44:39 +0000
-Message-ID: <895.c153787864@nixpkgs.nixlore.dev>
-In-Reply-To: <895@nixpkgs.nixlore.dev>
-References: <895@nixpkgs.nixlore.dev>
+Subject: Re: Add ruby bundler support
+Date: Wed, 11 Nov 2015 22:47:55 +0000
+Message-ID: <852.c155933642@nixpkgs.nixlore.dev>
+In-Reply-To: <852@nixpkgs.nixlore.dev>
+References: <852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/895#issuecomment-153787864
-X-GitHub-Login: a1russell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/852#issuecomment-155933642
+X-GitHub-Login: cyraxjoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, without CONFIG_USER_NS in particular. Perhaps those users would be happy enough to run without sandboxing?
-
-As one of those users, yes, I'd be happy enough to run it without sandboxing when I'm on CentOS 6.
+I think this is no longer the case @Pitometsu [manual](https://nixos.org/nixpkgs/manual/#sec-language-ruby) and [bundix](https://github.com/cstrahan/bundix).
