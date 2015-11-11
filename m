@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: build-fhs-env: upgrade path from "pkgs" to "targetPkgs"?
-Date: Wed, 11 Nov 2015 00:55:51 +0000
-Message-ID: <10944.c155616710@nixpkgs.nixlore.dev>
-In-Reply-To: <10944@nixpkgs.nixlore.dev>
-References: <10944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Bump versions of some Perl packages
+Date: Wed, 11 Nov 2015 01:24:09 +0000
+Message-ID: <10953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10944#issuecomment-155616710
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10953
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, if you don't really need a multiarch environment, you can pass `multiPkgs = null`.
+Bumps the version of a number of Perl packages. Also adds the new package `perl-Catalyst-View-CSV`. Built successfully locally using nox-review against f490186a6c66ecfc4f200c0bfe999d66fe2105c9.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10953
+base-commit: 383e41188bd4cdabad12b3ae16a3b93257e78b4e
