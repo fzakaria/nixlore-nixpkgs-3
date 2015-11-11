@@ -1,19 +1,31 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Yochai" <yochai@titat.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] Backport steam chrootenv improvements
-Date: Wed, 11 Nov 2015 12:13:10 +0000
-Message-ID: <10966@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] steam: added libdrm to chrootenv.
+Date: Wed, 11 Nov 2015 12:13:11 +0000
+Message-ID: <10966.patch.e8fea1e82ffd@nixpkgs.nixlore.dev>
+In-Reply-To: <10966@nixpkgs.nixlore.dev>
+References: <10966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10966/commits/e8fea1e82ffd827d84f8ea9d04a204261a00a4e8
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The goal for me was actually just to backport ef5c05234569d984d24244a2d885a2744be59e26 ("fhs-env: symlink /usr/lib to libs for the main architecture"), but due to dependencies on several steam commits in master, I ended up with this PR.
-
-I have build tested with nox-review, but not run-tested. I have no idea if these steam changes are stable enough for the release-15.09 branch. Hopefully some steam users can give some feedback.
-
+(cherry picked from commit 0684ac10c81db63d2d26ed802b0c8b9b4580f03f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/10966
-base-commit: 45128deb40788b95a58f3c34bd1ed9829a9ba95e
+ pkgs/games/steam/chrootenv.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
+index 8caf3a270d10..ffd68562dee8 100644
+--- a/pkgs/games/steam/chrootenv.nix
++++ b/pkgs/games/steam/chrootenv.nix
+@@ -51,6 +51,7 @@ buildFHSUserEnv {
+       pkgs.mesa
+       pkgs.SDL
+       pkgs.SDL2
++      pkgs.libdrm
+ 
+       pkgs.libgcrypt
+       pkgs.zlib
