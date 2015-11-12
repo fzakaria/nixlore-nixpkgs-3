@@ -1,23 +1,74 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Neverwinter Nights: add the game
-Date: Thu, 12 Nov 2015 01:55:27 +0000
-Message-ID: <10981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] binkplayer: init
+Date: Thu, 12 Nov 2015 01:55:28 +0000
+Message-ID: <10981.patch.492f9c878f5e@nixpkgs.nixlore.dev>
+In-Reply-To: <10981@nixpkgs.nixlore.dev>
+References: <10981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10981/commits/492f9c878f5ea8bf05738cc81aed09657deda400
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a native Linux version of Neverwinter Nights, with data files extracted from the GOG distribution and Linux client taken from official BioWare server. The packaging script was greatly inspired by https://aur.archlinux.org/packages/nwn-gog/ , but changed to patch necessary things for NixOS and also to improve several things.
-
-NWN also requires `binkplayer` which was added too. Unfortunately, RAD Game Tools disallowed redistribution or automated download of the player (via e-mail), so a user needs to download it by himself.
-
-The main concern of this (so this is a PR) is that this package may be too specific for Nixpkgs. On one hand, it's a native Linux (albeit proprietary) application with a very non-trivial building script. On the other, it's an old game which may be needed by only a few people, of not only by myself. What policy do we have to decide whether a particular package is suited for Nixpkgs?
-
-P.S.: The build sequence is indeed very non-trivial, with very few documentation from BioWare on how actually to build a native distribution. Also the work done by the author of `nwmovies`, `nwuser` etc is enormous, he does a lot of binary patching of the game in memory, dynamically searching for key places using a disassembler library (!). Both the authors of those binary patches and of the source `nwn-gog` AUR package deserve credits ^_^.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/10981
-base-commit: 16790fe2f37c4f6a2173ff8c77859540dfe1e280
+ .../applications/video/binkplayer/default.nix | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/applications/video/binkplayer/default.nix
+
+diff --git a/pkgs/applications/video/binkplayer/default.nix b/pkgs/applications/video/binkplayer/default.nix
+new file mode 100644
+index 000000000000..40357ecd75d9
+--- /dev/null
++++ b/pkgs/applications/video/binkplayer/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, requireFile, p7zip, SDL, openalSoft }:
++
++let
++  deps = stdenv.lib.makeLibraryPath [ SDL openalSoft ];
++
++in stdenv.mkDerivation {
++  name = "BinkPlayer";
++
++  src = requireFile {
++    url = "http://www.radgametools.com/down/Bink/BinkLinuxPlayer.7z";
++    name = "BinkLinuxPlayer.7z";
++    sha256 = "04pa2bad81hw5nx6a5zh6ab0rmcdwfqh3ifh5n7fbly90hm9vfwh";
++  };
++
++  buildCommand = ''
++    mkdir -p $out/bin
++    cd $out/bin
++    7z x $src
++    chmod +x BinkPlayer
++    patchelf \
++      --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) \
++      --set-rpath ${deps} \
++      BinkPlayer
++  '';
++
++  nativeBuildInputs = [ p7zip ];
++
++  meta = with stdenv.lib; {
++    description = "Play Bink files (or compiled Bink EXE files) from the command line";
++    homepage = "http://www.radgametools.com/bnkmain.htm";
++    license = licenses.unfree;
++    platforms = [ "i686-linux" ];
++    maintainers = with maintainers; [ abbradar ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dd12387c1cc6..9500a553a4cc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11013,6 +11013,8 @@ let
+ 
+   bibletime = callPackage ../applications/misc/bibletime { };
+ 
++  binkplayer = callPackage_i686 ../applications/video/binkplayer { };
++
+   bitlbee = callPackage ../applications/networking/instant-messengers/bitlbee { };
+   bitlbee-plugins = callPackage ../applications/networking/instant-messengers/bitlbee/plugins.nix { };
+ 
