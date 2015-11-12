@@ -1,17 +1,21 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwm: 6.0 -> 6.1
-Date: Thu, 12 Nov 2015 11:39:15 +0000
-Message-ID: <10972.c156080866@nixpkgs.nixlore.dev>
-In-Reply-To: <10972@nixpkgs.nixlore.dev>
-References: <10972@nixpkgs.nixlore.dev>
+Subject: python scikitlearn: fails to build since openblas update
+Date: Thu, 12 Nov 2015 12:33:31 +0000
+Message-ID: <10983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10972#issuecomment-156080866
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10983
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, seems it did the same thing locally.
+Since [openblas 2.14 -> 2.15](3d87c5f9c3104739c5c47c2d387101afba2b0089) scikitlearn [fails](http://hydra.nixos.org/build/27432158/nixlog/1/raw) with a segmentation fault. While I am not entirely sure it is due to openblas it seems the most likely cause. 
 
-Hash is now updated and new dependency is added. Please test build as well, so we can be sure I didn't mess up again! :-)
+The log shows a failure with scikit-learn 0.17b1, the same occurs when using the final 0.17.0.  Upstream tests using Travis with openblas 2.14 that is provided via conda. 
+
+Could the issue be on our side, or would this be an upstream issue? (None such issues reported there yet). 
+Any ideas what is causing this? @ttuegel @datakurre
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10983
