@@ -1,32 +1,89 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nsd: check config and zone files before start
-Date: Thu, 12 Nov 2015 18:51:22 +0000
-Message-ID: <10991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] services.nsd.zones.<name>.data: Do not interpret '$' sign.
+Date: Thu, 12 Nov 2015 18:51:23 +0000
+Message-ID: <10991.patch.ec8ffab80217@nixpkgs.nixlore.dev>
+In-Reply-To: <10991@nixpkgs.nixlore.dev>
+References: <10991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10991/commits/ec8ffab80217d0c6878710f732f5ffd6c7a78cf7
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request is a followup and replacement to #9284. If this patch gets merged #9284 can be closed without merging. This patch is not squashed into one commit to preserve authorship.
-
-The commit from #9284 makes the use of escaping in front of variable names unnecessary. This is how it should have been from the beginning, sadly the patch will break every NSD config out there.
-The commit uses nsd-checkconf and nsd-checkzone to validate zone and config files before the systemd unit gets started. This will
-
-1) make NSD fail on any errors. Till now it still started when errors where present in some zone files which made it possible to end up with a non working config without noticing it.
-2) make deployments via nixops fail on zone errors.
-3) fail if the old config style was detected. There is a special check to find out if escaped dollar signs are being used, in this case it shows an extra explanation besides NSDs error message.
-4) give you a nice overview of you zone/config files and there check result in the journal.
-
-I have also redone the deletion of old state files. The old way led to errors in some special cases.
-All patches are tested and already integrated in my production systems without any problems.
-
-@nbp @aszlig 
-
-Update: The latest commit from https://github.com/NixOS/nixpkgs/pull/9284 which adds documentation of the new config behavior has now been added as well.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/10991
-base-commit: a70efc1ecd9753b15c8b3022a249f4fe697c51d1
+ nixos/modules/services/networking/nsd.nix | 17 +++++------------
+ nixos/tests/nsd.nix                       |  2 ++
+ pkgs/build-support/trivial-builders.nix   | 17 +++++++++++++++++
+ 3 files changed, 24 insertions(+), 12 deletions(-)
+
+diff --git a/nixos/modules/services/networking/nsd.nix b/nixos/modules/services/networking/nsd.nix
+index e85f26811257..d556a283d6dd 100644
+--- a/nixos/modules/services/networking/nsd.nix
++++ b/nixos/modules/services/networking/nsd.nix
+@@ -17,18 +17,11 @@ let
+     zoneStats  = length (collect (x: (x.zoneStats or null) != null) cfg.zones) > 0;
+   };
+ 
+-  zoneFiles = pkgs.stdenv.mkDerivation {
+-    preferLocalBuild = true;
+-    name = "nsd-env";
+-    buildCommand = concatStringsSep "\n"
+-      [ "mkdir -p $out"
+-        (concatStrings (mapAttrsToList (zoneName: zoneOptions: ''
+-          cat > "$out/${zoneName}" <<_EOF_
+-          ${zoneOptions.data}
+-          _EOF_
+-        '') zoneConfigs))
+-      ];
+-  };
++  # Create a directory which contains all zone files named `zoneName`.
++  zoneFiles = pkgs.copyJoin "nsd-env"
++    (flip mapAttrsToList zoneConfigs (zoneName: zoneOptions:
++       pkgs.writeTextDir zoneName zoneOptions.data
++    ));
+ 
+   configFile = pkgs.writeText "nsd.conf" ''
+     server:
+diff --git a/nixos/tests/nsd.nix b/nixos/tests/nsd.nix
+index 0b1082056f6f..c15132b8c99a 100644
+--- a/nixos/tests/nsd.nix
++++ b/nixos/tests/nsd.nix
+@@ -45,6 +45,8 @@ in import ./make-test.nix ({ pkgs, ...} : {
+         ns AAAA dead:beef::1
+       '';
+       services.nsd.zones."deleg.example.com.".data = ''
++        $ORIGIN deleg.example.com.
++        $TTL 3600
+         @ SOA ns.example.com noc.example.com 666 7200 3600 1209600 3600
+         @ A 9.8.7.6
+         @ AAAA fedc::bbaa
+diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+index 9203425b20ae..0ff963ce4630 100644
+--- a/pkgs/build-support/trivial-builders.nix
++++ b/pkgs/build-support/trivial-builders.nix
+@@ -55,6 +55,23 @@ rec {
+       '';
+ 
+ 
++  # This is identical to symlinkJoin, except that in some cases program do
++  # not trust symbolic links for security reasons, so we have to copy files.
++  copyJoin = name: paths:
++    runCommand name { inherit paths; }
++      ''
++        set -x
++        mkdir -p $out
++        for i in $paths; do
++          (cd $i; find . -type d) | while read d; do
++            mkdir -p $out/$dir
++          done
++          (cd $i; find . \! -type d) | while read f; do
++            cp $i/$f $out/$f
++          done
++        done
++      '';
++
+   # Make a package that just contains a setup hook with the given contents.
+   makeSetupHook = { deps ? [], substitutions ? {} }: script:
+     runCommand "hook" substitutions
