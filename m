@@ -1,66 +1,65 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libminc: init at 2.3.00
-Date: Thu, 12 Nov 2015 00:33:26 +0000
-Message-ID: <10980.patch.c49c384e202f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] minc-tools: init at 2.3.00
+Date: Thu, 12 Nov 2015 00:33:27 +0000
+Message-ID: <10980.patch.69c628e1ffb5@nixpkgs.nixlore.dev>
 In-Reply-To: <10980@nixpkgs.nixlore.dev>
 References: <10980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10980/commits/c49c384e202fce876c2aa73f479c168d7fa63a24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10980/commits/69c628e1ffb54503b425d5fea4c69cba72f81ef6
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/libminc/default.nix | 27 +++++++++++++++++++
+ .../science/biology/minc-tools/default.nix    | 26 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/libraries/libminc/default.nix
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/minc-tools/default.nix
 
-diff --git a/pkgs/development/libraries/libminc/default.nix b/pkgs/development/libraries/libminc/default.nix
+diff --git a/pkgs/applications/science/biology/minc-tools/default.nix b/pkgs/applications/science/biology/minc-tools/default.nix
 new file mode 100644
-index 000000000000..217ce20c6cfb
+index 000000000000..41813dcda149
 --- /dev/null
-+++ b/pkgs/development/libraries/libminc/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchurl, cmake, zlib, netcdf, hdf5 }:
++++ b/pkgs/applications/science/biology/minc-tools/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchurl, perl, cmake, flex, bison, libminc }:
 +
 +stdenv.mkDerivation rec {
-+  _name = "libminc";
++  _name = "minc-tools";
 +  name  = "${_name}-2.3.00";
 +
 +  src = fetchurl {
 +    url = "https://github.com/BIC-MNI/${_name}/archive/${_name}-2-3-00.tar.gz";
-+    sha256 = "04ngqx4wkssxs9qqcgq2bvfs1cldcycmpcx587wy3b3m6lwf004c";
++    sha256 = "1d457vrwy2fl6ga2axnwn1cchkx2rmgixfzyb1zjxb06cxkfj1dm";
 +  };
 +
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ zlib netcdf hdf5 ];
++  nativeBuildInputs = [ cmake flex bison ] ++ (if doCheck then [ perl ] else [ ]);
++  buildInputs = [ libminc ];
 +
-+  cmakeFlags = [ "-DBUILD_TESTING=${if doCheck then "ON" else "OFF"}"
-+                 "-DLIBMINC_MINC1_SUPPORT=ON" ];
++  cmakeFlags = [ "-DLIBMINC_DIR=${libminc}/lib/" ];
 +
 +  checkPhase = "ctest";
 +  doCheck = true;
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/BIC-MNI/libminc;
-+    description = "Medical imaging library based on HDF5";
++    homepage = https://github.com/BIC-MNI/minc-tools;
++    description = "Command-line utilities for working with MINC files";
 +    maintainers = with maintainers; [ bcdarwin ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dd7d2b607808..c7af2126a864 100644
+index c7af2126a864..ffc27d76da5d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7668,6 +7668,8 @@ let
+@@ -15181,6 +15181,8 @@ let
  
-   libmilter = callPackage ../development/libraries/libmilter { };
+   mrbayes = callPackage ../applications/science/biology/mrbayes { };
  
-+  libminc = callPackage ../development/libraries/libminc { };
++  minc_tools = callPackage ../applications/science/biology/minc-tools { };
 +
-   libmkv = callPackage ../development/libraries/libmkv { };
+   ncbi_tools = callPackage ../applications/science/biology/ncbi-tools { };
  
-   libmms = callPackage ../development/libraries/libmms { };
+   paml = callPackage ../applications/science/biology/paml { };
