@@ -1,38 +1,46 @@
 From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] flow: 0.17.0 -> 0.18.1
-Date: Thu, 12 Nov 2015 15:15:34 +0000
-Message-ID: <10986.patch.14efaba4c89e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] codesearch: init at master
+Date: Thu, 12 Nov 2015 15:15:35 +0000
+Message-ID: <10986.patch.23fd8f8cdf66@nixpkgs.nixlore.dev>
 In-Reply-To: <10986@nixpkgs.nixlore.dev>
 References: <10986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10986/commits/14efaba4c89e0c4ad87d4917cc0ae28daf94f1af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10986/commits/23fd8f8cdf660c49fb513694640c8d39a5787ca9
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/flow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/go-packages.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index 3dcc9a87572e..938f6e9c2b96 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -3,13 +3,13 @@
- with lib;
- 
- stdenv.mkDerivation rec {
--  version = "0.17.0";
-+  version = "0.18.1";
-   name = "flow-${version}";
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "flow";
-     rev = "v${version}";
--    sha256 = "1hc4gspxp43svr36l4fn4fpd7d9myg8hf5hph5y1lq9ihqaiymsp";
-+    sha256 = "00pmrk577p6ngqif4rvhwybb4gyw70vsgxcxxwj995dg4hf196s1";
+diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
+index a69d361db619..5027946f73b6 100644
+--- a/pkgs/top-level/go-packages.nix
++++ b/pkgs/top-level/go-packages.nix
+@@ -39,6 +39,14 @@ let
+     sha256 = "1nr2q0vas0a2f395f4shjxqpas18mjsf8yhgndsav7svngpbbpg8";
    };
  
-   installPhase = ''
++  codesearch = buildFromGitHub {
++    rev    = "a45d81b686e85d01f2838439deaf72126ccd5a96";
++    date   = "2015-06-17";
++    owner  = "google";
++    repo   = "codesearch";
++    sha256 = "12bv3yz0l3bmsxbasfgv7scm9j719ch6pmlspv4bd4ix7wjpyhny";
++  };
++
+   image = buildFromGitHub {
+     rev = "8ab1ac6834edd43d91cbe24272897a87ce7e835e";
+     date = "2015-08-23";
+@@ -585,7 +593,7 @@ let
+     repo = "pretty-words";
+     sha256 = "1466wjhrg9lhqmzil1vf8qj16fxk32b5kxlcccyw2x6dybqa6pkl";
+   };
+-  
++
+   meddler = buildFromGitHub {
+     rev = "d2b51d2b40e786ab5f810d85e65b96404cf33570";
+     owner = "odeke-em";
