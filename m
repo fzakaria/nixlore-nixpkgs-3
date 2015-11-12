@@ -1,27 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dwm: 6.0 -> 6.1
-Date: Thu, 12 Nov 2015 11:08:02 +0000
-Message-ID: <10972.c156075799@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2015 11:39:15 +0000
+Message-ID: <10972.c156080866@nixpkgs.nixlore.dev>
 In-Reply-To: <10972@nixpkgs.nixlore.dev>
 References: <10972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10972#issuecomment-156075799
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10972#issuecomment-156080866
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even odder is that it appears travis is not actually building version 6.1:
+Okay, seems it did the same thing locally.
 
-```
-unpacking source archive /nix/store/s0f8fl3rqg329lwsbmds34zs5sfbwy90-dwm-6.1.tar.gz
-source root is dwm-6.0
-[...]
-dwm build options:
-CFLAGS   = -std=c99 -pedantic -Wall -Os -I. -I/usr/include -I/usr/X11R6/include -DVERSION="6.0" -DXINERAMA
-```
-
-Note that it says `source root is dwm-6.0` and `-DVERSION="6.0"`.
-
-EDIT: not so odd, really: cached tarballs are resolved by src checksum, not src name, so if you don't change the checksum you get the old 6.0 archive.
+Hash is now updated and new dependency is added. Please test build as well, so we can be sure I didn't mess up again! :-)
