@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python scikitlearn: fails to build since openblas update
-Date: Thu, 12 Nov 2015 13:36:51 +0000
-Message-ID: <10983.c156104624@nixpkgs.nixlore.dev>
-In-Reply-To: <10983@nixpkgs.nixlore.dev>
-References: <10983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nsd: 4.13 -> 4.16
+Date: Thu, 12 Nov 2015 13:53:40 +0000
+Message-ID: <10985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10983#issuecomment-156104624
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10985
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Segmentation faults with OpenBLAS are usually caused by using `openblas` instead of `openblasCompat` or vice versa. Packages that can use any BLAS implementation usually need `openblasCompat`, whereas packages that need OpenBLAS specifically usually need `openblas`. The first thing I would try is switching out the OpenBLAS build.
+Updates NSD to its latest version. Tested & working.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10985
+base-commit: 30313d5c6ea1e850860fd968ff7dcb2b9e37064f
