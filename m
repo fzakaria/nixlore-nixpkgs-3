@@ -1,15 +1,17 @@
-From: "mcmtroffaes" <mcmtroffaes@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libssh2: fix shared library build under mingw
-Date: Thu, 12 Nov 2015 15:35:46 +0000
-Message-ID: <10987.c156140278@nixpkgs.nixlore.dev>
-In-Reply-To: <10987@nixpkgs.nixlore.dev>
-References: <10987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rsnapshot service: Avoid package rebuild, create+use /etc/rsnapshot.conf
+Date: Thu, 12 Nov 2015 16:05:49 +0000
+Message-ID: <10988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10987#issuecomment-156140278
-X-GitHub-Login: mcmtroffaes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10988
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @urkud (maintainer)
+Doing things this way seems a lot more sensible to me - it avoids an unnecessary package rebuild, and you can use commands like `rsnapshot configtest` and `rsnapshot du` without having to refer to `/etc/crontab` to determine the correct `rsnapshot` binary to use to do so...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10988
+base-commit: 300e495101245ac3b711415aa8fbb278573cd278
