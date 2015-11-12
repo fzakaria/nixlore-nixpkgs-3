@@ -1,74 +1,51 @@
-From: "Christoph Hrdinka" <c.github@hrdinka.at>
+From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nsd: check config and zone files before start
-Date: Thu, 12 Nov 2015 18:51:24 +0000
-Message-ID: <10991.patch.08efa846d767@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] services.nsd: Add non-backward compatible release note entry.
+Date: Thu, 12 Nov 2015 18:51:25 +0000
+Message-ID: <10991.patch.a93beabfb7c3@nixpkgs.nixlore.dev>
 In-Reply-To: <10991@nixpkgs.nixlore.dev>
 References: <10991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10991/commits/08efa846d7674194d4507e1faa84ffadcfe5b686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10991/commits/a93beabfb7c38e02e98dcf831f1f240748ee11e7
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this patch NSD will use nsd-checkconf and nsd-checkzone in its
-systemd ExecStartPre script. This makes sure that NSD won't start
-if any errors are present. Further on failure it explicitly checks
-if dollar signs are escaped which is not needed/allowed anymore since
-pull #9284 and explains how to upgrade.
 ---
- nixos/modules/services/networking/nsd.nix | 27 ++++++++++++++++++++---
- 1 file changed, 24 insertions(+), 3 deletions(-)
+ .../doc/manual/release-notes/rl-unstable.xml  | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/nixos/modules/services/networking/nsd.nix b/nixos/modules/services/networking/nsd.nix
-index d556a283d6dd..045f6f390798 100644
---- a/nixos/modules/services/networking/nsd.nix
-+++ b/nixos/modules/services/networking/nsd.nix
-@@ -683,15 +683,15 @@ in
-       };
+diff --git a/nixos/doc/manual/release-notes/rl-unstable.xml b/nixos/doc/manual/release-notes/rl-unstable.xml
+index cf6e4ace4139..49318e425a7d 100644
+--- a/nixos/doc/manual/release-notes/rl-unstable.xml
++++ b/nixos/doc/manual/release-notes/rl-unstable.xml
+@@ -113,6 +113,28 @@ nginx.override {
+     extra X11 options for nvidia and nouveau drivers, respectively.
+     </para>
+   </listitem>
++
++  <listitem>
++    <para>
++    The option <option>services.nsd.zones.&lt;name&gt;.data</option> no
++    longer interpret the dollar sign ($) as a shell variable, as such it
++    should not be escaped anymore.  Thus the following zone data:
++    </para>
++    <programlisting>
++\$ORIGIN example.com.
++\$TTL 1800
++@       IN      SOA     ns1.vpn.nbp.name.      admin.example.com. (
++    </programlisting>
++    <para>
++    Should modified to look like the actual file expected by nsd:
++    </para>
++    <programlisting>
++$ORIGIN example.com.
++$TTL 1800
++@       IN      SOA     ns1.vpn.nbp.name.      admin.example.com. (
++    </programlisting>
++  </listitem>
++
+ </itemizedlist>
  
-       preStart = ''
-+        ${pkgs.coreutils}/bin/rm -Rf "${stateDir}/private/"
-+        ${pkgs.coreutils}/bin/rm -Rf "${stateDir}/tmp/"
-+
-         ${pkgs.coreutils}/bin/mkdir -m 0700 -p "${stateDir}/private"
-         ${pkgs.coreutils}/bin/mkdir -m 0700 -p "${stateDir}/tmp"
-         ${pkgs.coreutils}/bin/mkdir -m 0700 -p "${stateDir}/var"
- 
-         ${pkgs.coreutils}/bin/touch "${stateDir}/don't touch anything in here"
- 
--        ${pkgs.coreutils}/bin/rm -f "${stateDir}/private/"*
--        ${pkgs.coreutils}/bin/rm -f "${stateDir}/tmp/"*
--
-         ${pkgs.coreutils}/bin/chown nsd:nsd -R "${stateDir}/private"
-         ${pkgs.coreutils}/bin/chown nsd:nsd -R "${stateDir}/tmp"
-         ${pkgs.coreutils}/bin/chown nsd:nsd -R "${stateDir}/var"
-@@ -700,6 +700,27 @@ in
-         ${pkgs.coreutils}/bin/cp -r  "${zoneFiles}" "${stateDir}/zones"
- 
-         ${copyKeys}
-+
-+
-+        echo  "checking zone files"
-+        pushd "${stateDir}/zones" > /dev/null
-+
-+        for zoneFile in *; do
-+          ${nsdPkg}/sbin/nsd-checkzone "$zoneFile" "$zoneFile" || {
-+            if grep -q \\\\\\$ "$zoneFile"; then
-+              echo zone "$zoneFile" contains escaped dollar signes \\\$
-+              echo Escaping them is not needed any more. Please make shure \
-+                   to unescape them where they prefix a variable name
-+            fi
-+
-+            exit 1
-+          }
-+        done
-+
-+        popd > /dev/null
-+
-+        echo "checking configuration files"
-+        ${nsdPkg}/sbin/nsd-checkconf ${configFile}
-       '';
-     };
- 
+ </section>
