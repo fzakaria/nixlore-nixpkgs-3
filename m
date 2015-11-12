@@ -1,67 +1,32 @@
-From: "rnhmjoj" <micheleguerinirocco@me.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imv: init at 1.0.0
-Date: Thu, 12 Nov 2015 18:41:15 +0000
-Message-ID: <10990.patch.03121cd5aca1@nixpkgs.nixlore.dev>
-In-Reply-To: <10990@nixpkgs.nixlore.dev>
-References: <10990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nsd: check config and zone files before start
+Date: Thu, 12 Nov 2015 18:51:22 +0000
+Message-ID: <10991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10990/commits/03121cd5aca1ad06abb918d2344b68f5f491deed
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10991
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/imv/default.nix | 28 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/applications/graphics/imv/default.nix
+This pull request is a followup and replacement to #9284. If this patch gets merged #9284 can be closed without merging. This patch is not squashed into one commit to preserve authorship.
 
-diff --git a/pkgs/applications/graphics/imv/default.nix b/pkgs/applications/graphics/imv/default.nix
-new file mode 100644
-index 000000000000..b5d44eb4ccef
---- /dev/null
-+++ b/pkgs/applications/graphics/imv/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, fetchFromGitHub,
-+  SDL2, freeimage
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "imv";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "eXeC64";
-+    repo  = "imv";
-+    rev = "f2ce793d628e88825eff3364b293104cb0bdb582";
-+    sha256 = "1xqaqbfjgksbjmy1yy7q4sv5bak7w8va60xa426jzscy9cib2sgh";
-+  };
-+
-+  buildInputs = [ SDL2 freeimage ];
-+
-+  configurePhase = "substituteInPlace Makefile --replace /usr $out";
-+
-+  meta = with stdenv.lib; {
-+    description = "A command line image viewer for tiling window managers";
-+    homepage    = https://github.com/eXeC64/imv; 
-+    license     = licenses.mit;
-+    maintainers = with maintainers; [ rnhmjoj ];
-+    platforms   = platforms.unix;
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b83861392faa..18acf4f8ac9d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6589,6 +6589,8 @@ let
-     libpng = libpng12;
-   };
- 
-+  imv = callPackage ../applications/graphics/imv/default.nix { };
-+
-   imlib2 = callPackage ../development/libraries/imlib2 { };
- 
-   ijs = callPackage ../development/libraries/ijs { };
+The commit from #9284 makes the use of escaping in front of variable names unnecessary. This is how it should have been from the beginning, sadly the patch will break every NSD config out there.
+The commit uses nsd-checkconf and nsd-checkzone to validate zone and config files before the systemd unit gets started. This will
+
+1) make NSD fail on any errors. Till now it still started when errors where present in some zone files which made it possible to end up with a non working config without noticing it.
+2) make deployments via nixops fail on zone errors.
+3) fail if the old config style was detected. There is a special check to find out if escaped dollar signs are being used, in this case it shows an extra explanation besides NSDs error message.
+4) give you a nice overview of you zone/config files and there check result in the journal.
+
+I have also redone the deletion of old state files. The old way led to errors in some special cases.
+All patches are tested and already integrated in my production systems without any problems.
+
+@nbp @aszlig 
+
+Update: The latest commit from https://github.com/NixOS/nixpkgs/pull/9284 which adds documentation of the new config behavior has now been added as well.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10991
+base-commit: a70efc1ecd9753b15c8b3022a249f4fe697c51d1
