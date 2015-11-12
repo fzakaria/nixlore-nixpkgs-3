@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHCJS LTS package sets
-Date: Thu, 12 Nov 2015 22:41:27 +0000
-Message-ID: <10215.c156260290@nixpkgs.nixlore.dev>
-In-Reply-To: <10215@nixpkgs.nixlore.dev>
-References: <10215@nixpkgs.nixlore.dev>
+Subject: Re: Syncthing doesn't work anymore on unstable-small
+Date: Thu, 12 Nov 2015 22:50:06 +0000
+Message-ID: <10431.c156262016@nixpkgs.nixlore.dev>
+In-Reply-To: <10431@nixpkgs.nixlore.dev>
+References: <10431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10215#issuecomment-156260290
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10431#issuecomment-156262016
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, I opened https://github.com/ghcjs/ghcjs/issues/442 which I believe should assist with this.
+Can confirm. Discovery stopped working on both unstable and stable, therefore no synchronization is possible.
+
+cc @ctheune
