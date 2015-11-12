@@ -1,34 +1,21 @@
-From: "ku1ik" <ku1ik@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: weechat fails to build on OS X
-Date: Wed, 11 Nov 2015 09:40:33 +0000
-Message-ID: <9156.c155716967@nixpkgs.nixlore.dev>
-In-Reply-To: <9156@nixpkgs.nixlore.dev>
-References: <9156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] services.nsd.zones.<name>.data: Do not interpret '$' sign.
+Date: Thu, 12 Nov 2015 18:54:13 +0000
+Message-ID: <9284.c156200502@nixpkgs.nixlore.dev>
+In-Reply-To: <9284@nixpkgs.nixlore.dev>
+References: <9284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9156#issuecomment-155716967
-X-GitHub-Login: ku1ik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9284#issuecomment-156200502
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It built successfully but... when I quit weechat I'm getting:
+@nbp I have included your patch in this pull request: https://github.com/NixOS/nixpkgs/pull/10991
 
-```
-~ % weechat
+With this new patch NSD will check its config/zone files before starting. This pull request can be closed in favor of the new one.
 
-*** Very bad! WeeChat is crashing (SIGSEGV received)
-*** Full crash dump was saved to /Users/sickill/.weechat/weechat_crash_20151111_51815.log file.
-***
-*** Please help WeeChat developers to fix this bug:
-***   1. If you have a core file, please run:  gdb /path/to/weechat core
-***      then issue command: "bt full" and send result to developers
-***      (see user's guide for more info about report of crashes).
-***   2. Otherwise send backtrace (below), only if it is a complete trace.
-***      Keep the crash log file, just in case developers ask you some info
-***      (be careful, private info like passwords may be in this file).
+Oh, I have just noticed that my pull does not include your second commit (looks like I have checked out the wrong branch version).
 
-======= WeeChat backtrace =======
-(written by WeeChat 1.3, compiled on Jan 01 1970 00:00:01)
-======= End of  backtrace =======
-```
+Update: I have just added it.
