@@ -1,15 +1,29 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] menhir: refactor to generic; init at 20151110 for OCaml >= 4.02
-Date: Thu, 12 Nov 2015 00:15:26 +0000
-Message-ID: <10964.merged.1447287326@nixpkgs.nixlore.dev>
-In-Reply-To: <10964@nixpkgs.nixlore.dev>
-References: <10964@nixpkgs.nixlore.dev>
+Subject: KDE Plasma widget installer needs GPG
+Date: Thu, 12 Nov 2015 00:17:36 +0000
+Message-ID: <10979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10964
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10979
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3d2a2874af5740f8394035650d3fa53a2f39d52.
+Using KDE4 on NixOS 15.09:
+- Right-click on the desktop
+- "Add Widgets..."
+- "Get new widgets"
+- "Download New Plasma Widgets"
+- Install any widget
+
+Error:
+
+> Cannot start gpg and retrieve the available keys. Make sure that gpg is installed, otherwise verification of downloaded resources will not be possible.
+
+![2015-11-11t16 12 14-0800](https://cloud.githubusercontent.com/assets/399718/11107095/3f6845f0-888f-11e5-8743-fa83d4d18a2a.png)
+
+A missing build dependency?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/10979
