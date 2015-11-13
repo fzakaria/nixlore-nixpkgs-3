@@ -1,72 +1,54 @@
 From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/64] docker-gc: init at b0cc52aa3da2e2ac0080794e0be6e674b1f063fc
-Date: Fri, 13 Nov 2015 03:11:21 +0000
-Message-ID: <11001.patch.a42d2e439b7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/64] docker: 1.8.1 -> 1.9.0
+Date: Fri, 13 Nov 2015 03:11:22 +0000
+Message-ID: <11001.patch.c79e22edbfc4@nixpkgs.nixlore.dev>
 In-Reply-To: <11001@nixpkgs.nixlore.dev>
 References: <11001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11001/commits/a42d2e439b7ce3579cd53c2e47d2bcbcde679ff8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11001/commits/c79e22edbfc42f4983d2bc1da7a4611d857b1296
 X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/virtualization/docker/gc.nix | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/applications/virtualization/docker/gc.nix
+ pkgs/applications/virtualization/docker/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/docker/gc.nix b/pkgs/applications/virtualization/docker/gc.nix
-new file mode 100644
-index 000000000000..f9fb6311fc3a
---- /dev/null
-+++ b/pkgs/applications/virtualization/docker/gc.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, lib, fetchFromGitHub, makeWrapper, docker, coreutils, procps, gnused, findutils, gnugrep }:
-+
-+with lib;
-+
-+stdenv.mkDerivation rec {
-+  name = "docker-gc-${rev}";
-+  rev = "b0cc52aa3da2e2ac0080794e0be6e674b1f063fc";
-+
-+  src = fetchFromGitHub {
-+    inherit rev;
-+    owner = "spotify";
-+    repo = "docker-gc";
-+    sha256 = "07wf9yn0f771xkm3x12946x5rp83hxjkd70xgfgy35zvj27wskzm";
-+  };
-+
-+  buildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp docker-gc $out/bin
-+    chmod +x $out/bin/docker-gc
-+    wrapProgram $out/bin/docker-gc \
-+        --prefix PATH : "${docker}/bin:${coreutils}/bin:${procps}/bin:${gnused}/bin:${findutils}/bin:${gnugrep}/bin"
-+  '';
-+
-+  meta = {
-+    description = "Docker garbage collection of containers and images";
-+    license = licenses.asl20;
-+    homepage = https://github.com/spotify/docker-gc;
-+    maintainers = with maintainers; [offline];
-+    platforms = docker.meta.platforms;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 66382269ebaa..197d899bd746 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11243,6 +11243,8 @@ let
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index 2363ccd910b1..841f82adf0e1 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -5,28 +5,23 @@ btrfsProgs, iptables, bash, e2fsprogs, xz, utillinux}:
  
-   docker = callPackage ../applications/virtualization/docker { go = go_1_4; };
+ stdenv.mkDerivation rec {
+   name = "docker-${version}";
+-  version = "1.8.1";
++  version = "1.9.0";
  
-+  docker-gc = callPackage ../applications/virtualization/docker/gc.nix { };
-+
-   doodle = callPackage ../applications/search/doodle { };
+   src = fetchFromGitHub {
+     owner = "docker";
+     repo = "docker";
+     rev = "v${version}";
+-    sha256 = "0nwd5wsw9f50jh4s5c5sfd6hnyh3g2kmxcrid36y1phabh30yrcz";
++    sha256 = "1a1ss210i712fs9mp5hcljb8bdx93lss91sxj9zay0vrmdb84zn2";
+   };
  
-   drumgizmo = callPackage ../applications/audio/drumgizmo { };
+   buildInputs = [ makeWrapper go sqlite lxc iproute bridge-utils devicemapper btrfsProgs iptables e2fsprogs ];
+ 
+   dontStrip = true;
+ 
+-  preConfigure = ''
+-    mv vendor/src/github.com/opencontainers/runc/libcontainer/seccomp/{jump_amd64.go,jump_linux.go}
+-    sed -i 's/,amd64//' vendor/src/github.com/opencontainers/runc/libcontainer/seccomp/jump_linux.go
+-  '';
+-
+   buildPhase = ''
+     patchShebangs .
+     export AUTO_GOPATH=1
+-    export DOCKER_GITCOMMIT="786b29d4"
++    export DOCKER_GITCOMMIT="76d6bc9a"
+     ./hack/make.sh dynbinary
+   '';
+ 
