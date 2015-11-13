@@ -1,52 +1,72 @@
 From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/64] systemd module: Add OnFailure to systemd common unit options
-Date: Fri, 13 Nov 2015 03:11:20 +0000
-Message-ID: <11001.patch.b9291616a6d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/64] docker-gc: init at b0cc52aa3da2e2ac0080794e0be6e674b1f063fc
+Date: Fri, 13 Nov 2015 03:11:21 +0000
+Message-ID: <11001.patch.a42d2e439b7c@nixpkgs.nixlore.dev>
 In-Reply-To: <11001@nixpkgs.nixlore.dev>
 References: <11001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11001/commits/b9291616a6d7c3747f45c7d519a4da03a17a514e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11001/commits/a42d2e439b7ce3579cd53c2e47d2bcbcde679ff8
 X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/systemd-unit-options.nix | 9 +++++++++
- nixos/modules/system/boot/systemd.nix              | 2 ++
- 2 files changed, 11 insertions(+)
+ .../applications/virtualization/docker/gc.nix | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/applications/virtualization/docker/gc.nix
 
-diff --git a/nixos/modules/system/boot/systemd-unit-options.nix b/nixos/modules/system/boot/systemd-unit-options.nix
-index a7a334dec285..d4cab93b26b8 100644
---- a/nixos/modules/system/boot/systemd-unit-options.nix
-+++ b/nixos/modules/system/boot/systemd-unit-options.nix
-@@ -170,6 +170,15 @@ in rec {
-       '';
-     };
- 
-+    onFailure = mkOption {
-+      default = [];
-+      type = types.listOf types.str;
-+      description = ''
-+        A list of one or more units that are activated when
-+        this unit enters the "failed" state.
-+      '';
-+    };
+diff --git a/pkgs/applications/virtualization/docker/gc.nix b/pkgs/applications/virtualization/docker/gc.nix
+new file mode 100644
+index 000000000000..f9fb6311fc3a
+--- /dev/null
++++ b/pkgs/applications/virtualization/docker/gc.nix
+@@ -0,0 +1,33 @@
++{ stdenv, lib, fetchFromGitHub, makeWrapper, docker, coreutils, procps, gnused, findutils, gnugrep }:
 +
-   };
++with lib;
++
++stdenv.mkDerivation rec {
++  name = "docker-gc-${rev}";
++  rev = "b0cc52aa3da2e2ac0080794e0be6e674b1f063fc";
++
++  src = fetchFromGitHub {
++    inherit rev;
++    owner = "spotify";
++    repo = "docker-gc";
++    sha256 = "07wf9yn0f771xkm3x12946x5rp83hxjkd70xgfgy35zvj27wskzm";
++  };
++
++  buildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp docker-gc $out/bin
++    chmod +x $out/bin/docker-gc
++    wrapProgram $out/bin/docker-gc \
++        --prefix PATH : "${docker}/bin:${coreutils}/bin:${procps}/bin:${gnused}/bin:${findutils}/bin:${gnugrep}/bin"
++  '';
++
++  meta = {
++    description = "Docker garbage collection of containers and images";
++    license = licenses.asl20;
++    homepage = https://github.com/spotify/docker-gc;
++    maintainers = with maintainers; [offline];
++    platforms = docker.meta.platforms;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 66382269ebaa..197d899bd746 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11243,6 +11243,8 @@ let
  
+   docker = callPackage ../applications/virtualization/docker { go = go_1_4; };
  
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 0b7647093e0f..d145baeebe93 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -199,6 +199,8 @@ let
-           { X-Restart-Triggers = toString config.restartTriggers; }
-         // optionalAttrs (config.description != "") {
-           Description = config.description;
-+        } // optionalAttrs (config.onFailure != []) {
-+          OnFailure = toString config.onFailure;
-         };
-     };
-   };
++  docker-gc = callPackage ../applications/virtualization/docker/gc.nix { };
++
+   doodle = callPackage ../applications/search/doodle { };
+ 
+   drumgizmo = callPackage ../applications/audio/drumgizmo { };
