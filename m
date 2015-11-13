@@ -1,17 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python scikitlearn: fails to build since openblas update
-Date: Fri, 13 Nov 2015 17:07:32 +0000
-Message-ID: <10983.c156489897@nixpkgs.nixlore.dev>
-In-Reply-To: <10983@nixpkgs.nixlore.dev>
-References: <10983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix: ihaskell's and xmonad's dependence on haskell-ng
+Date: Fri, 13 Nov 2015 18:23:02 +0000
+Message-ID: <11011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10983#issuecomment-156489897
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11011
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I took master and reverted 3d87c5f9c3104739c5c47c2d387101afba2b0089 and the segmentation fault did not occur. Let's see what upstream thinks about this.
+services weren't fixed by 2c296db845eef13a687ea8aae8f349592d56e45e, or at an earlier commit
 
-For now scikitlearn can be fixed by overriding openblas to 0.2.14.
+these were the last remainders, as
+`grep -ir haskellng .`
+or
+`grep -ir haskell-ng .`
+didn't return anything else
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11011
+base-commit: 3087ef37bb35a2382c6d70829d406ab640f54c37
