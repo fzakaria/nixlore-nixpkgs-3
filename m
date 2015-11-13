@@ -1,15 +1,15 @@
 From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitlbee-steam: init at 2015-09-10
-Date: Fri, 13 Nov 2015 14:37:06 +0000
-Message-ID: <11006.merged.1447425426@nixpkgs.nixlore.dev>
-In-Reply-To: <11006@nixpkgs.nixlore.dev>
-References: <11006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zscroll: init at 1.0
+Date: Fri, 13 Nov 2015 14:38:02 +0000
+Message-ID: <10999.c156449646@nixpkgs.nixlore.dev>
+In-Reply-To: <10999@nixpkgs.nixlore.dev>
+References: <10999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10999#issuecomment-156449646
 X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 653143b4b14ed766bf1f0ec672f49c01147e1da4.
+Please don't forget to squash commits and properly name as is said in `CONTRIBUTING.md`
