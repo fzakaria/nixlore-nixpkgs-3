@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Natron: init at 1.2.1
-Date: Wed, 11 Nov 2015 14:50:55 +0000
-Message-ID: <9846.c155802591@nixpkgs.nixlore.dev>
-In-Reply-To: <9846@nixpkgs.nixlore.dev>
-References: <9846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redshift: build user service file
+Date: Fri, 13 Nov 2015 08:39:45 +0000
+Message-ID: <10018.c156362847@nixpkgs.nixlore.dev>
+In-Reply-To: <10018@nixpkgs.nixlore.dev>
+References: <10018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9846#issuecomment-155802591
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10018#issuecomment-156362847
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's what `fetchgit` from github does &ndash; the stuff served changes slightly over time. `fetchzip` and `fetchFromGitHub` were introduced exactly to fight that.
+@Profpatsch this looks as if it would enable redshift even when `enable = false`
