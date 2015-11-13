@@ -1,36 +1,52 @@
-From: "Ozan Sener" <ozan@ozansener.com>
+From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/64] closure-compiler: 20150609 -> 20151015
-Date: Fri, 13 Nov 2015 03:11:19 +0000
-Message-ID: <11001.patch.6d1d7301ca76@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/64] systemd module: Add OnFailure to systemd common unit options
+Date: Fri, 13 Nov 2015 03:11:20 +0000
+Message-ID: <11001.patch.b9291616a6d7@nixpkgs.nixlore.dev>
 In-Reply-To: <11001@nixpkgs.nixlore.dev>
 References: <11001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11001/commits/6d1d7301ca76cf67522325b8f0f9dd9b7290ad0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11001/commits/b9291616a6d7c3747f45c7d519a4da03a17a514e
 X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/closure/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/system/boot/systemd-unit-options.nix | 9 +++++++++
+ nixos/modules/system/boot/systemd.nix              | 2 ++
+ 2 files changed, 11 insertions(+)
 
-diff --git a/pkgs/development/compilers/closure/default.nix b/pkgs/development/compilers/closure/default.nix
-index 9d9eb42b0649..e94cbeae37f4 100644
---- a/pkgs/development/compilers/closure/default.nix
-+++ b/pkgs/development/compilers/closure/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/nixos/modules/system/boot/systemd-unit-options.nix b/nixos/modules/system/boot/systemd-unit-options.nix
+index a7a334dec285..d4cab93b26b8 100644
+--- a/nixos/modules/system/boot/systemd-unit-options.nix
++++ b/nixos/modules/system/boot/systemd-unit-options.nix
+@@ -170,6 +170,15 @@ in rec {
+       '';
+     };
  
- stdenv.mkDerivation rec {
-   name = "closure-compiler-${version}";
--  version = "20150609";
-+  version = "20151015";
- 
-   src = fetchurl {
-     url = "http://dl.google.com/closure-compiler/compiler-${version}.tar.gz";
--    sha256 = "0347j50kg41agrvpb29vp69ra912ljhp206z9kbrk84lxpmx19rp";
-+    sha256 = "0idb0qrzca8j2nj0zxfpnsspmdkmda864rr5m05xxgcvn7150x0h";
++    onFailure = mkOption {
++      default = [];
++      type = types.listOf types.str;
++      description = ''
++        A list of one or more units that are activated when
++        this unit enters the "failed" state.
++      '';
++    };
++
    };
  
-   phases = [ "installPhase" ];
+ 
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 0b7647093e0f..d145baeebe93 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -199,6 +199,8 @@ let
+           { X-Restart-Triggers = toString config.restartTriggers; }
+         // optionalAttrs (config.description != "") {
+           Description = config.description;
++        } // optionalAttrs (config.onFailure != []) {
++          OnFailure = toString config.onFailure;
+         };
+     };
+   };
