@@ -1,54 +1,60 @@
 From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/64] docker: 1.8.1 -> 1.9.0
-Date: Fri, 13 Nov 2015 03:11:22 +0000
-Message-ID: <11001.patch.c79e22edbfc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/64] docker: make lxc optional
+Date: Fri, 13 Nov 2015 03:11:23 +0000
+Message-ID: <11001.patch.02fc10ce2533@nixpkgs.nixlore.dev>
 In-Reply-To: <11001@nixpkgs.nixlore.dev>
 References: <11001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11001/commits/c79e22edbfc42f4983d2bc1da7a4611d857b1296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11001/commits/02fc10ce2533d60436399d6bbd16cfb71588bdd7
 X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/docker/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ .../virtualization/docker/default.nix           | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 2363ccd910b1..841f82adf0e1 100644
+index 2363ccd910b1..e8ef445c61d9 100644
 --- a/pkgs/applications/virtualization/docker/default.nix
 +++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -5,28 +5,23 @@ btrfsProgs, iptables, bash, e2fsprogs, xz, utillinux}:
+@@ -1,8 +1,13 @@
+-{ stdenv, fetchFromGitHub, makeWrapper, go, lxc, sqlite, iproute, bridge-utils, devicemapper,
+-btrfsProgs, iptables, bash, e2fsprogs, xz, utillinux}:
++{ stdenv, fetchFromGitHub, makeWrapper
++, go, sqlite, iproute, bridge-utils, devicemapper
++, btrfsProgs, iptables, e2fsprogs, xz, utillinux
++, enableLxc ? false, lxc
++}:
  
+ # https://github.com/docker/docker/blob/master/project/PACKAGERS.md
+ 
++with stdenv.lib;
++
  stdenv.mkDerivation rec {
    name = "docker-${version}";
--  version = "1.8.1";
-+  version = "1.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "docker";
-     repo = "docker";
-     rev = "v${version}";
--    sha256 = "0nwd5wsw9f50jh4s5c5sfd6hnyh3g2kmxcrid36y1phabh30yrcz";
-+    sha256 = "1a1ss210i712fs9mp5hcljb8bdx93lss91sxj9zay0vrmdb84zn2";
+   version = "1.8.1";
+@@ -14,7 +19,10 @@ stdenv.mkDerivation rec {
+     sha256 = "0nwd5wsw9f50jh4s5c5sfd6hnyh3g2kmxcrid36y1phabh30yrcz";
    };
  
-   buildInputs = [ makeWrapper go sqlite lxc iproute bridge-utils devicemapper btrfsProgs iptables e2fsprogs ];
+-  buildInputs = [ makeWrapper go sqlite lxc iproute bridge-utils devicemapper btrfsProgs iptables e2fsprogs ];
++  buildInputs = [
++    makeWrapper go sqlite iproute bridge-utils devicemapper btrfsProgs
++    iptables e2fsprogs
++  ];
  
    dontStrip = true;
  
--  preConfigure = ''
--    mv vendor/src/github.com/opencontainers/runc/libcontainer/seccomp/{jump_amd64.go,jump_linux.go}
--    sed -i 's/,amd64//' vendor/src/github.com/opencontainers/runc/libcontainer/seccomp/jump_linux.go
--  '';
--
-   buildPhase = ''
-     patchShebangs .
-     export AUTO_GOPATH=1
--    export DOCKER_GITCOMMIT="786b29d4"
-+    export DOCKER_GITCOMMIT="76d6bc9a"
-     ./hack/make.sh dynbinary
-   '';
+@@ -33,7 +41,8 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     install -Dm755 ./bundles/${version}/dynbinary/docker-${version} $out/libexec/docker/docker
+     install -Dm755 ./bundles/${version}/dynbinary/dockerinit-${version} $out/libexec/docker/dockerinit
+-    makeWrapper $out/libexec/docker/docker $out/bin/docker --prefix PATH : "${iproute}/sbin:sbin:${lxc}/bin:${iptables}/sbin:${e2fsprogs}/sbin:${xz}/bin:${utillinux}/bin"
++    makeWrapper $out/libexec/docker/docker $out/bin/docker \
++      --prefix PATH : "${iproute}/sbin:sbin:${iptables}/sbin:${e2fsprogs}/sbin:${xz}/bin:${utillinux}/bin:${optionalString enableLxc "${lxc}/bin"}"
  
+     # systemd
+     install -Dm644 ./contrib/init/systemd/docker.service $out/etc/systemd/system/docker.service
