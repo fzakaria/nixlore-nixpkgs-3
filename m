@@ -1,43 +1,38 @@
-From: "Luca Bruno" <lethalman88@gmail.com>
+From: "Danny Wilson" <danny@prime.vc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/64] gnome3_16: mark gnome-screenshot as broken
-Date: Fri, 13 Nov 2015 03:11:27 +0000
-Message-ID: <11001.patch.1f27976e03c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/64] boot: 2.2.0 -> 2.4.2
+Date: Fri, 13 Nov 2015 03:11:28 +0000
+Message-ID: <11001.patch.1ebc5bfa215f@nixpkgs.nixlore.dev>
 In-Reply-To: <11001@nixpkgs.nixlore.dev>
 References: <11001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11001/commits/1f27976e03c15183191d1b4aa1a40d1f14666cd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11001/commits/1ebc5bfa215f6c63300ae4dd4345c342651820df
 X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/3.16/core/gnome-screenshot/default.nix | 1 +
- pkgs/desktops/gnome-3/3.16/default.nix                       | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/tools/build-managers/boot/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.16/core/gnome-screenshot/default.nix b/pkgs/desktops/gnome-3/3.16/core/gnome-screenshot/default.nix
-index c36e1b87d668..76993d80bab9 100644
---- a/pkgs/desktops/gnome-3/3.16/core/gnome-screenshot/default.nix
-+++ b/pkgs/desktops/gnome-3/3.16/core/gnome-screenshot/default.nix
-@@ -32,5 +32,6 @@ stdenv.mkDerivation rec {
-     maintainers = gnome3.maintainers;
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/desktops/gnome-3/3.16/default.nix b/pkgs/desktops/gnome-3/3.16/default.nix
-index 53a2aaaa0fc3..a54c42262f89 100644
---- a/pkgs/desktops/gnome-3/3.16/default.nix
-+++ b/pkgs/desktops/gnome-3/3.16/default.nix
-@@ -26,7 +26,7 @@ let
+diff --git a/pkgs/development/tools/build-managers/boot/default.nix b/pkgs/development/tools/build-managers/boot/default.nix
+index 99a11e9fbf75..cd5cf5d070ae 100644
+--- a/pkgs/development/tools/build-managers/boot/default.nix
++++ b/pkgs/development/tools/build-managers/boot/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, makeWrapper, jdk }:
  
-   optionalPackages = with gnome3; [ baobab empathy eog epiphany evince
-     gucharmap nautilus totem vino yelp gnome-bluetooth
--    gnome-calculator gnome-contacts gnome-font-viewer gnome-screenshot
-+    gnome-calculator gnome-contacts gnome-font-viewer
-     gnome-system-log gnome-system-monitor
-     gnome_terminal gnome-user-docs bijiben evolution file-roller gedit
-     gnome-clocks gnome-music gnome-tweak-tool gnome-photos
+ stdenv.mkDerivation rec {
+-  version = "2.2.0";
++  version = "2.4.2";
+   name = "boot-${version}";
+ 
+   src = fetchurl {
+-    url = "https://github.com/boot-clj/boot/releases/download/${version}/boot.sh";
+-    sha256 = "0czavpdhmpgp20vywf326ix1f94dky51mqiwyblrmrd33d89qz9f";
++    url = "https://github.com/boot-clj/boot-bin/releases/download/${version}/boot.sh";
++    sha256 = "18d7dks6vvpwpw30jffzy7qqpypw6vhlp2sj838i5rj2q0imh14c";
+   };
+ 
+   inherit jdk;
