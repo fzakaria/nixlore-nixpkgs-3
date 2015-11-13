@@ -1,87 +1,43 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/64] webfs: init at 1.21
-Date: Fri, 13 Nov 2015 03:11:24 +0000
-Message-ID: <11001.patch.6a0ed9361b56@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/64] wine: 1.7.53 -> 1.7.55
+Date: Fri, 13 Nov 2015 03:11:25 +0000
+Message-ID: <11001.patch.ec73ef4c2f6d@nixpkgs.nixlore.dev>
 In-Reply-To: <11001@nixpkgs.nixlore.dev>
 References: <11001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11001/commits/6a0ed9361b560ba198fc3d1df7e60cfcf3140f9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11001/commits/ec73ef4c2f6d603fe0b78750b20c123012b193f5
 X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/webfs/default.nix | 27 +++++++++++++++++++++++++++
- pkgs/servers/http/webfs/ls.c.patch  | 13 +++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 3 files changed, 42 insertions(+)
- create mode 100644 pkgs/servers/http/webfs/default.nix
- create mode 100644 pkgs/servers/http/webfs/ls.c.patch
+ pkgs/misc/emulators/wine/versions.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/http/webfs/default.nix b/pkgs/servers/http/webfs/default.nix
-new file mode 100644
-index 000000000000..b306c73f4a50
---- /dev/null
-+++ b/pkgs/servers/http/webfs/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchurl, openssl, shared_mime_info }:
-+stdenv.mkDerivation rec {
-+  name = "webfs-${version}";
-+  version = "1.21";
-+
-+  src = fetchurl {
-+    url = "https://www.kraxel.org/releases/webfs/${name}.tar.gz";
-+    sha256 = "98c1cb93473df08e166e848e549f86402e94a2f727366925b1c54ab31064a62a";
-+  };
-+
-+  patches = [ ./ls.c.patch ];
-+
-+  buildInputs = [ openssl ];
-+
-+  makeFlags = [
-+    "mimefile=${shared_mime_info}/share/mime/globs"
-+    "prefix=$(out)"
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "HTTP server for purely static content";
-+    homepage    = http://linux.bytesex.org/misc/webfs.html;
-+    license     = licenses.gpl2;
-+    platforms   = platforms.all;
-+    maintainers = with maintainers; [ zimbatm ];
-+  };
-+}
-diff --git a/pkgs/servers/http/webfs/ls.c.patch b/pkgs/servers/http/webfs/ls.c.patch
-new file mode 100644
-index 000000000000..78b83b725887
---- /dev/null
-+++ b/pkgs/servers/http/webfs/ls.c.patch
-@@ -0,0 +1,13 @@
-+# Source: homebrew
-+# https://raw.githubusercontent.com/Homebrew/patches/0518a6d1/webfs/patch-ls.c
-+--- ./ls.c.orig	Fri Oct 15 14:20:50 2004
-++++ ./ls.c	Fri Oct 15 14:21:13 2004
-+@@ -160,7 +160,7 @@
-+     return buf;
-+ }
-+ 
-+-#if !defined(__FreeBSD__) && !defined(__OpenBSD__)
-++#if !defined(__FreeBSD__) && !defined(__OpenBSD__) && !defined(__APPLE__)
-+ static void strmode(mode_t mode, char *dest)
-+ {
-+     static const char *rwx[] = {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dc912375cbc8..4586405eaef4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15351,6 +15351,8 @@ let
- 
-   wcalc = callPackage ../applications/misc/wcalc { };
- 
-+  webfs = callPackage ../servers/http/webfs { };
-+
-   wine = callPackage ../misc/emulators/wine {
-     wineRelease = config.wine.release or "stable";
-     wineBuild = config.wine.build or "wine32";
+diff --git a/pkgs/misc/emulators/wine/versions.nix b/pkgs/misc/emulators/wine/versions.nix
+index b939e6d2f50b..fa74e014fa19 100644
+--- a/pkgs/misc/emulators/wine/versions.nix
++++ b/pkgs/misc/emulators/wine/versions.nix
+@@ -1,7 +1,7 @@
+ {
+   unstable = {
+-    wineVersion = "1.7.53";
+-    wineSha256  = "18y6q8nc3z3si75qjdhs57y8y3wh7pgl47sb1ajq7rnd0sqp1fpg";
++    wineVersion = "1.7.55";
++    wineSha256  = "06b1sgjxycbr1qsy33z5w22ykz12kkdsfq2yl7qmx9s5rg4zcj51";
+     geckoVersion = "2.36";
+     geckoSha256 = "12hjks32yz9jq4w3xhk3y1dy2g3iakqxd7aldrdj51cqiz75g95g";
+     gecko64Version = "2.36";
+@@ -20,8 +20,8 @@
+     monoSha256 = "09dwfccvfdp3walxzp6qvnyxdj2bbyw9wlh6cxw2sx43gxriys5c";
+   };
+   staging = {
+-    version = "1.7.53";
+-    sha256 = "1p1vqvs5imc8yfcznj55zb29fq2q3qzr7ms1h54ck70hgwpyki1c";
++    version = "1.7.55";
++    sha256 = "16hs1q2ff7frja36pnriprxrpvk22bacjbigbscayshhlj958a8m";
+   };
+   winetricks = {
+     version = "20151110";
