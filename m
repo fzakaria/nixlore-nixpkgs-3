@@ -1,66 +1,36 @@
-From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
+From: "Ozan Sener" <ozan@ozansener.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/64] add support for auto format, format options
-Date: Fri, 13 Nov 2015 03:11:18 +0000
-Message-ID: <11001.patch.8a63ae526f25@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/64] closure-compiler: 20150609 -> 20151015
+Date: Fri, 13 Nov 2015 03:11:19 +0000
+Message-ID: <11001.patch.6d1d7301ca76@nixpkgs.nixlore.dev>
 In-Reply-To: <11001@nixpkgs.nixlore.dev>
 References: <11001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11001/commits/8a63ae526f259795c2dcc5eb28f0648293baedcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11001/commits/6d1d7301ca76cf67522325b8f0f9dd9b7290ad0f
 X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/tasks/filesystems.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/closure/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-index 9dd250f140ce..5f21e668f7ed 100644
---- a/nixos/modules/tasks/filesystems.nix
-+++ b/nixos/modules/tasks/filesystems.nix
-@@ -58,6 +58,15 @@ let
-         '';
-       };
+diff --git a/pkgs/development/compilers/closure/default.nix b/pkgs/development/compilers/closure/default.nix
+index 9d9eb42b0649..e94cbeae37f4 100644
+--- a/pkgs/development/compilers/closure/default.nix
++++ b/pkgs/development/compilers/closure/default.nix
+@@ -2,11 +2,11 @@
  
-+      formatOptions = mkOption {
-+        default = "";
-+        type = types.str;
-+        description = ''
-+          If <option>autoFormat</option> option is set specifies
-+          extra options passed to mkfs.
-+        '';
-+      };
-+
-       autoResize = mkOption {
-         default = false;
-         type = types.bool;
-@@ -81,6 +90,9 @@ let
-       mountPoint = mkDefault name;
-       device = mkIf (config.fsType == "tmpfs") (mkDefault config.fsType);
-       options = mkIf config.autoResize "x-nixos.autoresize";
-+
-+      # -F needed to allow bare block device without partitions
-+      formatOptions = mkIf ((builtins.substring 0 3 config.fsType) == "ext") (mkDefault "-F");
-     };
+ stdenv.mkDerivation rec {
+   name = "closure-compiler-${version}";
+-  version = "20150609";
++  version = "20151015";
  
+   src = fetchurl {
+     url = "http://dl.google.com/closure-compiler/compiler-${version}.tar.gz";
+-    sha256 = "0347j50kg41agrvpb29vp69ra912ljhp206z9kbrk84lxpmx19rp";
++    sha256 = "0idb0qrzca8j2nj0zxfpnsspmdkmda864rr5m05xxgcvn7150x0h";
    };
-@@ -192,8 +204,6 @@ in
-           let
-             mountPoint' = escapeSystemdPath fs.mountPoint;
-             device' = escapeSystemdPath fs.device;
--            # -F needed to allow bare block device without partitions
--            mkfsOpts = optional ((builtins.substring 0 3 fs.fsType) == "ext") "-F";
-           in nameValuePair "mkfs-${device'}"
-           { description = "Initialisation of Filesystem ${fs.device}";
-             wantedBy = [ "${mountPoint'}.mount" ];
-@@ -208,7 +218,7 @@ in
-                 type=$(blkid -p -s TYPE -o value "${fs.device}" || true)
-                 if [ -z "$type" ]; then
-                   echo "creating ${fs.fsType} filesystem on ${fs.device}..."
--                  mkfs.${fs.fsType} ${concatStringsSep " " mkfsOpts} "${fs.device}"
-+                  mkfs.${fs.fsType} ${fs.formatOptions} "${fs.device}"
-                 fi
-               '';
-             unitConfig.RequiresMountsFor = [ "${dirOf fs.device}" ];
+ 
+   phases = [ "installPhase" ];
