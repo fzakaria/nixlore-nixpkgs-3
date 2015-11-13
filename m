@@ -1,31 +1,15 @@
-From: "Anne Jan Brouwer" <brouwer@annejan.com>
+From: "pikajude" <pikajude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/64] Update default.nix
-Date: Fri, 13 Nov 2015 03:12:09 +0000
-Message-ID: <11001.patch.bef79676302e@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/64] Merge pull request #11152 from annejan/patch-1
+Date: Fri, 13 Nov 2015 03:12:10 +0000
+Message-ID: <11001.patch.f462e032c5b6@nixpkgs.nixlore.dev>
 In-Reply-To: <11001@nixpkgs.nixlore.dev>
 References: <11001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11001/commits/bef79676302ea3858af4cdf7106f9f0460f66fb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11001/commits/f462e032c5b6421982837b495478995f4f4761ff
 X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/qtpass/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/misc/qtpass/default.nix b/pkgs/applications/misc/qtpass/default.nix
-index b1ada554514d..50f31e96e30f 100644
---- a/pkgs/applications/misc/qtpass/default.nix
-+++ b/pkgs/applications/misc/qtpass/default.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0c07bd1eb9e5336c0225f891e5b9a9df103f218619cf7ec6311edf654e8db281";
-   };
- 
--  buildInputs = [ git gnupg makeWrapper pass qt5.base ];
-+  buildInputs = [ git gnupg makeWrapper pass qt5.base qt5.tools];
- 
-   configurePhase = "qmake CONFIG+=release PREFIX=$out DESTDIR=$out";
- 
+[nixlore: commit f462e032c5b6421982837b495478995f4f4761ff is a merge and has no patch of its own.]
