@@ -1,16 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] w3m and ranger fixes
-Date: Sat, 14 Nov 2015 21:59:15 +0000
-Message-ID: <10995.c156748827@nixpkgs.nixlore.dev>
-In-Reply-To: <10995@nixpkgs.nixlore.dev>
-References: <10995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: 0.10.38 -> 0.10.40
+Date: Sat, 14 Nov 2015 22:23:20 +0000
+Message-ID: <11014.merged.1447539800@nixpkgs.nixlore.dev>
+In-Reply-To: <11014@nixpkgs.nixlore.dev>
+References: <11014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10995#issuecomment-156748827
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11014
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is a good time to merge this because KDE depends on w3m and everything in master is being rebuilt anyway. Just saying.
-/cc @edolstra @jagajaga
+Merged into master as 20024205d3f6e3fe060b85f58a233ba057302935.
