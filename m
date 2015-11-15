@@ -1,15 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "musteresel" <musteresel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update deprecated.nix
-Date: Sun, 15 Nov 2015 08:04:07 +0000
-Message-ID: <11025.merged.1447574647@nixpkgs.nixlore.dev>
-In-Reply-To: <11025@nixpkgs.nixlore.dev>
-References: <11025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] (x3270): packaged x3270 IBM terminal emulator
+Date: Sun, 15 Nov 2015 08:29:33 +0000
+Message-ID: <11031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11025
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11031
+X-GitHub-Login: musteresel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 084e37ec7b34bffecaddaf881ca0b096eb137056.
+I added a nix expression to build the x3270 IBM 3270 terminal emulator, to be found there:
+
+http://x3270.bgp.nu/index.html
+
+I packaged the current stable version (3.4ga9 stable (23. October 2015), according to their downloads page). Though I pull the source code from the git repository instead of the provided tar balls. A small patch to fix the interpreter of an utility bash script was needed.
+
+Actually this package now provides multiple binaries. One could add support to only build a subset of these binaries (and thus removing tcl, x dependencies). Also there are no man pages, because the respective install target fails and I don't have the time to investigate further.
+
+As for testing I'm successfully running the applications on my laptop (NixOS on x86_64), using them to participate in the IBM Master the Mainframe contest. No further testing than this was done, though.
+
+Please let me know if there's something that needs to be changed (this is my first to be contributed package).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11031
+base-commit: 7bf45676134bb12a8155b9b03a9bda5873a82198
