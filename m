@@ -1,21 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpgstats: don't build on darwin
-Date: Sun, 15 Nov 2015 13:33:09 +0000
-Message-ID: <10943.c156812319@nixpkgs.nixlore.dev>
-In-Reply-To: <10943@nixpkgs.nixlore.dev>
-References: <10943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg 2.8: init at 2.8.1
+Date: Sun, 15 Nov 2015 14:23:11 +0000
+Message-ID: <10876.c156814650@nixpkgs.nixlore.dev>
+In-Reply-To: <10876@nixpkgs.nixlore.dev>
+References: <10876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10943#issuecomment-156812319
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10876#issuecomment-156814650
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar i can install it on NixOS 15.09 from cache.nixos.org
-
-https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.gpgstats.x86_64-linux
-
-where have you tied it?
-
-@copumpkin how can i do that?
+Weird. Feel free to close this if it has already been done before. @peti might be right, but when I did this PR there was no 2.8 in master. Either way, no biggie.
