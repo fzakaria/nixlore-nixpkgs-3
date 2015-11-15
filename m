@@ -1,19 +1,15 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rsnapshot service: Avoid package rebuild, create+use /etc/rsnapshot.conf
-Date: Sun, 15 Nov 2015 22:00:20 +0000
-Message-ID: <10988.c156859360@nixpkgs.nixlore.dev>
-In-Reply-To: <10988@nixpkgs.nixlore.dev>
-References: <10988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imv: add version in the package name
+Date: Sun, 15 Nov 2015 22:39:19 +0000
+Message-ID: <11016.merged.1447627159@nixpkgs.nixlore.dev>
+In-Reply-To: <11016@nixpkgs.nixlore.dev>
+References: <11016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10988#issuecomment-156859360
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11016
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebuilding the rsnapshot package is pretty trivial, as it's just a Perl script.
-
-Furthermore, rsnapshot du should work without referring to the crontab, as it is also added to environment.systemPackages. If it doesn't work for you, it might be because you added an unpatched rsnapshot to your user profile?
-
-To be honest, I forgot why I exactly I did it this way, though. Maybe because I disliked the impurity of /etc?
+Merged into master as ee5f7d4c16725008d3f6964975ebdfa6afb8ad9f.
