@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add whois from Debian and generalize mkpasswd build
-Date: Wed, 11 Nov 2015 14:29:42 +0000
-Message-ID: <7979.c155797337@nixpkgs.nixlore.dev>
-In-Reply-To: <7979@nixpkgs.nixlore.dev>
-References: <7979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [WIP] Add services file for taskwarrior server service
+Date: Sun, 15 Nov 2015 13:42:43 +0000
+Message-ID: <7771.c156812651@nixpkgs.nixlore.dev>
+In-Reply-To: <7771@nixpkgs.nixlore.dev>
+References: <7771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7979#issuecomment-155797337
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7771#issuecomment-156812651
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems fine to me; pushed. I'm sorry for the long delays on PRs. There are really many coming every day.
+TIL you can `nix-build` the test.
