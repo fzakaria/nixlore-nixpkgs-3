@@ -1,31 +1,31 @@
-From: "Danny Wilson" <danny@prime.vc>
+From: "Danny Wilson" <danny@decube.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/29] Fix hardcoded target platform.
-Date: Mon, 16 Nov 2015 15:26:20 +0000
-Message-ID: <11066.patch.d5264617532c@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/29] Fix glib build on SmartOS
+Date: Mon, 16 Nov 2015 15:26:21 +0000
+Message-ID: <11066.patch.63b326f9c8e6@nixpkgs.nixlore.dev>
 In-Reply-To: <11066@nixpkgs.nixlore.dev>
 References: <11066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11066/commits/d5264617532c7a6e639576df15ed301acc32588f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11066/commits/63b326f9c8e65fd0d882b9c34c999eea266fb68e
 X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/haproxy/default.nix | 2 +-
+ pkgs/development/libraries/glib/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
-index de8488ab3a8e..6f02648f6661 100644
---- a/pkgs/tools/networking/haproxy/default.nix
-+++ b/pkgs/tools/networking/haproxy/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index fb9c361c5306..c7a770b3fe45 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -65,7 +65,7 @@ stdenv.mkDerivation rec {
  
-   # TODO: make it work on darwin/bsd as well
-   preConfigure = ''
--    export makeFlags="TARGET=linux2628 PREFIX=$out USE_OPENSSL=yes"
-+    export makeFlags="TARGET=${if stdenv.isSunOS then "solaris" else "linux2628"} PREFIX=$out USE_OPENSSL=yes"
-   '';
+   configureFlags =
+     optional stdenv.isDarwin "--disable-compile-warnings"
+-    ++ optional stdenv.isSunOS "--disable-modular-tests";
++    ++ optional stdenv.isSunOS ["--disable-modular-tests" "--with-libiconv"];
  
-   meta = {
+   NIX_CFLAGS_COMPILE = optionalString stdenv.isDarwin " -lintl"
+     + optionalString stdenv.isSunOS " -DBSD_COMP";
