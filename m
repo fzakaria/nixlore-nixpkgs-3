@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipelight: Add support for 32 bit linux.
-Date: Mon, 16 Nov 2015 11:50:28 +0000
-Message-ID: <9000.c157007017@nixpkgs.nixlore.dev>
-In-Reply-To: <9000@nixpkgs.nixlore.dev>
-References: <9000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-packages statsmodels: init at 0.6.1
+Date: Mon, 16 Nov 2015 11:58:17 +0000
+Message-ID: <8637.merged.1447675097@nixpkgs.nixlore.dev>
+In-Reply-To: <8637@nixpkgs.nixlore.dev>
+References: <8637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9000#issuecomment-157007017
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8637
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if it's better to replace stdenv with stdenv_32bit rather than passing in both. I'll try building it like that.
+Merged into master as 88f5cfc1268dfd75556f8d890d841efe56243fd4.
