@@ -1,15 +1,15 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "rickynils" <rickynils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Example in "NixOS VM Tests" wiki page not working
-Date: Mon, 16 Nov 2015 11:40:27 +0000
-Message-ID: <11026.c157004609@nixpkgs.nixlore.dev>
-In-Reply-To: <11026@nixpkgs.nixlore.dev>
-References: <11026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Linode Longview package and module
+Date: Mon, 16 Nov 2015 11:40:48 +0000
+Message-ID: <10773.c157004765@nixpkgs.nixlore.dev>
+In-Reply-To: <10773@nixpkgs.nixlore.dev>
+References: <10773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11026#issuecomment-157004609
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10773#issuecomment-157004765
+X-GitHub-Login: rickynils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar I'm working on the running the tests right now, a stdenv change seems to have caused some havok, though..
+@rvl From your last comment, I'm not sure if you still consider this work-in-progress or not?
