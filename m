@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] llvmPackages_git: 24.0.0-unstable-2026-11-22 -> 24.0.0-unstable-2026-12-06
-Date: Mon, 14 Dec 2026 19:04:39 +0000
-Message-ID: <602149.merged.1797275079@nixpkgs.nixlore.dev>
-In-Reply-To: <602149@nixpkgs.nixlore.dev>
-References: <602149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd module: Add OnFailure to systemd common unit options
+Date: Mon, 16 Nov 2015 14:09:08 +0000
+Message-ID: <11056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602149
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11056
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 061c5f4e2952aa56e9e85ade840b03373283ef45.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11056
+base-commit: 61402311cc49b746f5992d4cbadfd960904dca6c
