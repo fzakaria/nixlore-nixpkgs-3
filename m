@@ -1,15 +1,15 @@
-From: "Pamelloes" <Pamelloes@users.noreply.github.com>
+From: "mucaho" <mucaho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added CoreServices as a dependency for mariadb.
-Date: Mon, 16 Nov 2015 22:28:27 +0000
-Message-ID: <10933.closed.1447712907@nixpkgs.nixlore.dev>
-In-Reply-To: <10933@nixpkgs.nixlore.dev>
-References: <10933@nixpkgs.nixlore.dev>
+Subject: Re: KDE Plasma widget installer needs GPG
+Date: Mon, 16 Nov 2015 23:45:55 +0000
+Message-ID: <10979.c157211124@nixpkgs.nixlore.dev>
+In-Reply-To: <10979@nixpkgs.nixlore.dev>
+References: <10979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10933
-X-GitHub-Login: Pamelloes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10979#issuecomment-157211124
+X-GitHub-Login: mucaho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Looks like runtime dependency to my inexperienced eye. Does it work if you install pgp in the user environment, e.g. `nix-env -i gnupg`?
