@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Example in "NixOS VM Tests" wiki page not working
-Date: Mon, 16 Nov 2015 11:45:43 +0000
-Message-ID: <11026.c157005835@nixpkgs.nixlore.dev>
-In-Reply-To: <11026@nixpkgs.nixlore.dev>
-References: <11026@nixpkgs.nixlore.dev>
+Subject: Re: gpgstats: don't build on darwin
+Date: Mon, 16 Nov 2015 11:47:08 +0000
+Message-ID: <10943.c157006075@nixpkgs.nixlore.dev>
+In-Reply-To: <10943@nixpkgs.nixlore.dev>
+References: <10943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11026#issuecomment-157005835
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10943#issuecomment-157006075
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jcumming are you saying tests broke or that it's taking a long time to build the closure?
+@domenkozar: it builds for me on x86_64-linux on staging (tried two different machines, chrooted builds).
