@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Disable haddock from hnn
-Date: Mon, 16 Nov 2015 12:20:02 +0000
-Message-ID: <10128.c157011410@nixpkgs.nixlore.dev>
-In-Reply-To: <10128@nixpkgs.nixlore.dev>
-References: <10128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa_noglu: Bump LLVM version
+Date: Mon, 16 Nov 2015 12:21:35 +0000
+Message-ID: <10304.c157011671@nixpkgs.nixlore.dev>
+In-Reply-To: <10304@nixpkgs.nixlore.dev>
+References: <10304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10128#issuecomment-157011410
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10304#issuecomment-157011671
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @peti
+`llvmPackages_37` is the default `llvmPackages` already.
