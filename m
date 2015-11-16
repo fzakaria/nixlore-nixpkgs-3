@@ -1,35 +1,30 @@
 From: "Danny Wilson" <danny@decube.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/29] SmartOS: Make pkgconfig use proper i18n.
-Date: Mon, 16 Nov 2015 15:26:18 +0000
-Message-ID: <11066.patch.0327a849f75b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_11/29]_Fix_non-chrooted_(stdenv-native)_builds_that_have?= =?utf-8?q?_`man`_on_path_enabling_building_of_built-in_manual,_while_chro?= =?utf-8?q?oted_builds_(hydra)_will_not=E2=80=A6?=
+Date: Mon, 16 Nov 2015 15:26:19 +0000
+Message-ID: <11066.patch.9ce025e9368c@nixpkgs.nixlore.dev>
 In-Reply-To: <11066@nixpkgs.nixlore.dev>
 References: <11066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11066/commits/0327a849f75b54f9dad551ef08c3a0385dc96c12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11066/commits/9ce025e9368c31ff78b2c68e29fa6046be020ce4
 X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/pkgconfig/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/curl/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/misc/pkgconfig/default.nix b/pkgs/development/tools/misc/pkgconfig/default.nix
-index f1471d51e1fa..830a63569bfb 100644
---- a/pkgs/development/tools/misc/pkgconfig/default.nix
-+++ b/pkgs/development/tools/misc/pkgconfig/default.nix
-@@ -10,9 +10,10 @@ stdenv.mkDerivation (rec {
-     sha256 = "0igqq5m204w71m11y0nipbdf5apx87hwfll6axs12hn4dqfb6vkb";
-   };
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index f9f638ec8136..bdee2d45f78f 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -47,6 +47,7 @@ stdenv.mkDerivation rec {
+   '';
  
--  buildInputs = stdenv.lib.optional (stdenv.isCygwin || stdenv.isDarwin) libiconv;
-+  buildInputs = stdenv.lib.optional (stdenv.isCygwin || stdenv.isDarwin || stdenv.isSunOS) libiconv;
- 
--  configureFlags = [ "--with-internal-glib" ];
-+  configureFlags = [ "--with-internal-glib" ]
-+    ++ stdenv.lib.optional (stdenv.isSunOS) "--with-libiconv=gnu";
- 
-   patches = (if vanilla then [] else [
-     # Process Requires.private properly, see
+   configureFlags = [
++      "--disable-manual"
+       ( if sslSupport then "--with-ssl=${openssl}" else "--without-ssl" )
+       ( if scpSupport then "--with-libssh2=${libssh2}" else "--without-libssh2" )
+       ( if ldapSupport then "--enable-ldap" else "--disable-ldap" )
