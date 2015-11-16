@@ -1,40 +1,30 @@
 From: "Danny Wilson" <danny@prime.vc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/29] Texinfo requires GNU awk, mainly during make check. This fixes build on SmartOS.
-Date: Mon, 16 Nov 2015 15:26:34 +0000
-Message-ID: <11066.patch.62bb78b18f7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/29] Dummy SBCL property to allow other derivations to build.
+Date: Mon, 16 Nov 2015 15:26:35 +0000
+Message-ID: <11066.patch.fa51f1c33dd0@nixpkgs.nixlore.dev>
 In-Reply-To: <11066@nixpkgs.nixlore.dev>
 References: <11066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11066/commits/62bb78b18f7e9ebf0c3b65afbfd4e9c7f936a186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11066/commits/fa51f1c33dd0484949d5928b9d32df9cd927dd84
 X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/texinfo/6.0.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/sbcl/bootstrap.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/misc/texinfo/6.0.nix b/pkgs/development/tools/misc/texinfo/6.0.nix
-index ffeae17eb57d..7a5601c03575 100644
---- a/pkgs/development/tools/misc/texinfo/6.0.nix
-+++ b/pkgs/development/tools/misc/texinfo/6.0.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, ncurses, perl, xz, interactive ? false }:
-+{ stdenv, fetchurl, ncurses, perl, xz, libiconv, gawk, interactive ? false }:
- 
- stdenv.mkDerivation rec {
-   name = "texinfo-6.0";
-@@ -9,8 +9,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/compilers/sbcl/bootstrap.nix b/pkgs/development/compilers/sbcl/bootstrap.nix
+index 6e9124af6116..f893c0823616 100644
+--- a/pkgs/development/compilers/sbcl/bootstrap.nix
++++ b/pkgs/development/compilers/sbcl/bootstrap.nix
+@@ -23,6 +23,7 @@ let
+       sha256 = "0sp5445rbvms6qvzhld0kwwvydw51vq5iaf4kdqsf2d9jvaz3yx5";
+     };
+     armv6l-linux = armv7l-linux;
++    x86_64-solaris = x86_64-linux;
    };
- 
-   buildInputs = [ perl xz ]
-+    ++ stdenv.lib.optional stdenv.isSunOS libiconv
-     ++ stdenv.lib.optional interactive ncurses;
- 
-+  configureFlags = "AWK=${gawk}/bin/awk";
-+
-   preInstall = ''
-     installFlags="TEXMF=$out/texmf-dist";
-     installTargets="install install-tex";
+   cfg = options.${stdenv.system};
+ in
