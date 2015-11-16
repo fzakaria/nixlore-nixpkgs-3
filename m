@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] 4 new audio derivations
-Date: Mon, 16 Nov 2015 10:58:54 +0000
-Message-ID: <10006.c156992618@nixpkgs.nixlore.dev>
-In-Reply-To: <10006@nixpkgs.nixlore.dev>
-References: <10006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add mpdscribble service
+Date: Mon, 16 Nov 2015 15:13:25 +0000
+Message-ID: <9940.c157062870@nixpkgs.nixlore.dev>
+In-Reply-To: <9940@nixpkgs.nixlore.dev>
+References: <9940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10006#issuecomment-156992618
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9940#issuecomment-157062870
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra: ping. There is also e.g. #10981, which seems to fall into the same class.
+Please rebase and rename commits.
