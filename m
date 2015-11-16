@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xscreensaver: 5.33 -> 5.34
-Date: Mon, 16 Nov 2015 07:39:54 +0000
-Message-ID: <10845.c156947440@nixpkgs.nixlore.dev>
-In-Reply-To: <10845@nixpkgs.nixlore.dev>
-References: <10845@nixpkgs.nixlore.dev>
+Subject: Re: libpng is vulnerable, CVE-2015-8126
+Date: Mon, 16 Nov 2015 08:07:56 +0000
+Message-ID: <11030.c156951526@nixpkgs.nixlore.dev>
+In-Reply-To: <11030@nixpkgs.nixlore.dev>
+References: <11030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10845#issuecomment-156947440
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11030#issuecomment-156951526
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was on a revision that required travis to do lots of rebuilds, and this free service is limited to 4 MB of logs per build which was exceeded...
+:+1:
