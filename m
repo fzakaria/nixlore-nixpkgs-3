@@ -1,37 +1,31 @@
 From: "Danny Wilson" <danny@decube.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/29] Fix bison build on Illumos.
-Date: Mon, 16 Nov 2015 15:26:12 +0000
-Message-ID: <11066.patch.28c94f3fc4e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/29] Fix libelf build on Illumos
+Date: Mon, 16 Nov 2015 15:26:13 +0000
+Message-ID: <11066.patch.ed284284835b@nixpkgs.nixlore.dev>
 In-Reply-To: <11066@nixpkgs.nixlore.dev>
 References: <11066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11066/commits/28c94f3fc4e3b8d0575081a3ea0b883e3a8f5267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11066/commits/ed284284835b97a08850dc35c6f5343a21e852d3
 X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/parsing/bison/3.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libelf/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/tools/parsing/bison/3.x.nix b/pkgs/development/tools/parsing/bison/3.x.nix
-index b38751ba99e4..8e7d65b81ff0 100644
---- a/pkgs/development/tools/parsing/bison/3.x.nix
-+++ b/pkgs/development/tools/parsing/bison/3.x.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, m4, perl }:
-+{ stdenv, fetchurl, m4, perl, help2man }:
- 
- stdenv.mkDerivation rec {
-   name = "bison-3.0.4";
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-     sha256 = "b67fd2daae7a64b5ba862c66c07c1addb9e6b1b05c5f2049392cfd8a2172952e";
+diff --git a/pkgs/development/libraries/libelf/default.nix b/pkgs/development/libraries/libelf/default.nix
+index 4a34ac6bdec7..048902f4fc49 100644
+--- a/pkgs/development/libraries/libelf/default.nix
++++ b/pkgs/development/libraries/libelf/default.nix
+@@ -15,6 +15,8 @@ stdenv.mkDerivation (rec {
+     nativeBuildInputs = [ glibc ];
    };
  
--  nativeBuildInputs = [ m4 perl ];
-+  nativeBuildInputs = [ m4 perl help2man ];
-   propagatedBuildInputs = [ m4 ];
- 
++  buildInputs = [ gettext ];
++
    meta = {
+     description = "ELF object file access library";
+ 
