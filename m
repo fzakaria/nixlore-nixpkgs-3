@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission service: `mkdir -p` and `chmod` the download and incomplete dirs provided by users
-Date: Mon, 16 Nov 2015 11:55:52 +0000
-Message-ID: <10158.c157007877@nixpkgs.nixlore.dev>
-In-Reply-To: <10158@nixpkgs.nixlore.dev>
-References: <10158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixes for NixOps issue #350
+Date: Mon, 16 Nov 2015 11:58:53 +0000
+Message-ID: <10546.c157008328@nixpkgs.nixlore.dev>
+In-Reply-To: <10546@nixpkgs.nixlore.dev>
+References: <10546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10158#issuecomment-157007877
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10546#issuecomment-157008328
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just for the record. I'm a bit unsure whether I like the idea that transmission should be able to create directories outside of /var/lib/transmission ($HOME). I guess there are good arguments both for and against it. But if a working patch is sent, I can merge.
+cc @rbvermaa
