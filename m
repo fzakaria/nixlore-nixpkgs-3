@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] update flow + new go binary (codesearch)
-Date: Mon, 16 Nov 2015 19:45:14 +0000
-Message-ID: <10986.c157148381@nixpkgs.nixlore.dev>
-In-Reply-To: <10986@nixpkgs.nixlore.dev>
-References: <10986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webfs: init at 1.21
+Date: Mon, 16 Nov 2015 21:30:35 +0000
+Message-ID: <11034.c157176688@nixpkgs.nixlore.dev>
+In-Reply-To: <11034@nixpkgs.nixlore.dev>
+References: <11034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10986#issuecomment-157148381
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11034#issuecomment-157176688
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built locally, thanks.
+I think that it was only a transient failure. It's the same source in homebrew.
