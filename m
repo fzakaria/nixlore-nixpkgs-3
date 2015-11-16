@@ -1,41 +1,31 @@
 From: "Danny Wilson" <danny@prime.vc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/31] Make sure optionalAttrs are set before actually building a derivation.
-Date: Mon, 16 Nov 2015 16:26:16 +0000
-Message-ID: <11067.patch.340375f42111@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_18/31]_Disable_inotify_support_on_SunOS:_it=E2=80=99s_Li?= =?utf-8?q?nux-specific._This_amazingly_fixes_the_coreutils_build_on_Smart?= =?utf-8?q?OS.?=
+Date: Mon, 16 Nov 2015 16:26:17 +0000
+Message-ID: <11067.patch.caaded371351@nixpkgs.nixlore.dev>
 In-Reply-To: <11067@nixpkgs.nixlore.dev>
 References: <11067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11067/commits/340375f42111310a5401a644d12f987fe0a61252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11067/commits/caaded37135131d9a282d66fd44591caf5b169c7
 X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/coreutils/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/coreutils/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index 35e9e3828d93..bd0d1b928570 100644
+index bd0d1b928570..9f763115f9a9 100644
 --- a/pkgs/tools/misc/coreutils/default.nix
 +++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -11,7 +11,7 @@ assert selinuxSupport -> libselinux != null && libsepol != null;
- with { inherit (stdenv.lib) optional optionals optionalString optionalAttrs; };
+@@ -36,6 +36,8 @@ let
+          touch -r src/stat.c src/tail.c
+        '';
  
- let
--  self = stdenv.mkDerivation rec {
-+  self = rec {
-     name = "coreutils-8.24";
- 
-     src = fetchurl {
-@@ -102,7 +102,7 @@ let
-     };
-   };
- in
--  self
-+  stdenv.mkDerivation (self
-   // stdenv.lib.optionalAttrs (stdenv.system == "armv7l-linux" || stdenv.isSunOS) {
-     FORCE_UNSAFE_CONFIGURE = 1;
--  }
-+  })
++    configureFlags = optionalString stdenv.isSunOS "ac_cv_func_inotify_init=no";
++
+     nativeBuildInputs = [ perl ];
+     buildInputs = [ gmp ]
+       ++ optional aclSupport acl
