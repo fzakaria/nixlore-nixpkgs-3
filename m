@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webfs: init at 1.21
-Date: Mon, 16 Nov 2015 10:01:46 +0000
-Message-ID: <11034.c156976141@nixpkgs.nixlore.dev>
-In-Reply-To: <11034@nixpkgs.nixlore.dev>
-References: <11034@nixpkgs.nixlore.dev>
+Subject: Re: Unable to run tests for neovim
+Date: Mon, 16 Nov 2015 10:02:43 +0000
+Message-ID: <11009.c156976315@nixpkgs.nixlore.dev>
+In-Reply-To: <11009@nixpkgs.nixlore.dev>
+References: <11009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11034#issuecomment-156976141
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11009#issuecomment-156976315
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm Travis complains "install: cannot create regular file '/usr/local/bin/webfsd': Permission denied", have you tried building with chroot enabled for nix? Maybe that helps to reproduce the issue.
+I'm not sure what you mean. The expression doesn't run tests. I assume you want to run tests by default, or perhaps as an option?
