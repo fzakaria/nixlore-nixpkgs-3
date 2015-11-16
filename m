@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scikit-image: init at 0.11.3
-Date: Mon, 16 Nov 2015 12:19:48 +0000
-Message-ID: <10881.c157011370@nixpkgs.nixlore.dev>
-In-Reply-To: <10881@nixpkgs.nixlore.dev>
-References: <10881@nixpkgs.nixlore.dev>
+Subject: Haskell "pkg.env" attributes don't contain propagated build inputs
+Date: Mon, 16 Nov 2015 12:20:42 +0000
+Message-ID: <11049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10881#issuecomment-157011370
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11049
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe it would be better to use dashes to unify regular and attribute names. I haven't changed anything (yet), as we have `scikitlearn` in there already...
+The generic builder constructs a `nix-shell` environment that contains the build inputs specified directly for `pkg`, but it does not include those dependencies that are propagated by the dependencies of `pkg`. This causes inconsistent behavior i.e. when building `taffybar`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11049
