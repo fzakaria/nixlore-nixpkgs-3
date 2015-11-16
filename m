@@ -1,15 +1,17 @@
 From: "vizanto" <vizanto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Nix on SmartOS updates (pre nixconf)
-Date: Mon, 16 Nov 2015 16:07:44 +0000
-Message-ID: <11066.closed.1447690064@nixpkgs.nixlore.dev>
-In-Reply-To: <11066@nixpkgs.nixlore.dev>
-References: <11066@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/31] Nix on SmartOS updates
+Date: Mon, 16 Nov 2015 16:25:59 +0000
+Message-ID: <11067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11067
 X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This time on staging :+1:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11067
+base-commit: db995a95ee5f9861cac3bd6bdc510810de68da62
