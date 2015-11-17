@@ -1,17 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: it seems jack1 cannot be used
-Date: Tue, 17 Nov 2015 14:31:48 +0000
-Message-ID: <11079.c157386575@nixpkgs.nixlore.dev>
-In-Reply-To: <11079@nixpkgs.nixlore.dev>
-References: <11079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] faust: add version 2 and make it the default
+Date: Tue, 17 Nov 2015 14:32:37 +0000
+Message-ID: <11096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11079#issuecomment-157386575
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11096
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also from that page: "Programs compiled against Jack 1 will work with Jack 2 without recompile (and vice versa)."
+@pmahoney: Does this look right to you?
 
-Working without recompiling everything seems a rather important property to me.
+@cillianderoiste: Thanks a lot for helping me getting it to work!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11096
+base-commit: fd1ffbf806670fce573763dd39939b19af153da6
