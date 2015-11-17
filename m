@@ -1,15 +1,15 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plugin "fancy" in Claws Mail is not working
-Date: Tue, 17 Nov 2015 10:59:43 +0000
-Message-ID: <10421.c157336987@nixpkgs.nixlore.dev>
-In-Reply-To: <10421@nixpkgs.nixlore.dev>
-References: <10421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysdig: 0.1.102 -> 0.2.0
+Date: Tue, 17 Nov 2015 16:31:15 +0000
+Message-ID: <10207.c157422091@nixpkgs.nixlore.dev>
+In-Reply-To: <10207@nixpkgs.nixlore.dev>
+References: <10207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10421#issuecomment-157336987
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10207#issuecomment-157422091
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@khumba thanks
+Well it builds for me on linux, and i have it deployed to several servers. @7c6f434c can you try this change and tell if it works for you?
