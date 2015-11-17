@@ -1,15 +1,17 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grafana: 2.0.0-beta1 -> 2.5.0
-Date: Tue, 17 Nov 2015 16:14:23 +0000
-Message-ID: <11055.merged.1447776863@nixpkgs.nixlore.dev>
-In-Reply-To: <11055@nixpkgs.nixlore.dev>
-References: <11055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Neverwinter Nights: add the game
+Date: Tue, 17 Nov 2015 16:16:51 +0000
+Message-ID: <10981.c157417947@nixpkgs.nixlore.dev>
+In-Reply-To: <10981@nixpkgs.nixlore.dev>
+References: <10981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11055
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10981#issuecomment-157417947
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69a1b3977b2b48a1e23d4892e0e68bd5ae014c97.
+One notable difference from #10006 is that this derivation uses only resources from Windows packages (extracting them). However, it does use `requireFile`, both for the source Windows package and for `binkplayer` which was disallowed to be downloaded automatically by authors.
+
+cc @edolstra : what's your opinion on this?
