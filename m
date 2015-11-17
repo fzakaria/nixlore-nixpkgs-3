@@ -1,16 +1,23 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: unstable channel hasn't updated for 14+ days
-Date: Tue, 17 Nov 2015 15:52:45 +0000
-Message-ID: <11097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] buildPythonPackage: use wheels internally
+Date: Tue, 17 Nov 2015 16:10:02 +0000
+Message-ID: <11086.c157416062@nixpkgs.nixlore.dev>
+In-Reply-To: <11086@nixpkgs.nixlore.dev>
+References: <11086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11097
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11086#issuecomment-157416062
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nixos/nixpkgs-channels has been stuck at 7ae05edcdd14f6ace83ead9bf0d114e97c89a83a for two weeks. According to https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents, kde4 tests fail, but there might be other reasons why the channel is blocked.
+I've written a python script for checking conflicts in the closure, does following output/message make sense:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11097
+```
+Found duplicated packages for dependency 'requests': 
+  requests 2.8.1 (/nix/store/56l5v7n13in432m6gr8qhlxzs1pbmwyd-python2.7-requests-2.8.1/lib/python2.7/site-packages)
+  requests 1.2.3 (/nix/store/n8mzyqm706mf9n5pxpyr9z1nqxscgm49-python2.7-requests-1.2.3/lib/python2.7/site-packages)
+
+Package duplicates found in closure, see above. Usually happens if two packages depend on different version of the same dependency.
+```
