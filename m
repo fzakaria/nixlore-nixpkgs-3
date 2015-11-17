@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make mkDerivation lazier
-Date: Tue, 17 Nov 2015 20:43:48 +0000
-Message-ID: <11094.c157500648@nixpkgs.nixlore.dev>
-In-Reply-To: <11094@nixpkgs.nixlore.dev>
-References: <11094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vanilla-dmz: init at 0.4.4
+Date: Tue, 17 Nov 2015 21:05:27 +0000
+Message-ID: <11102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11094#issuecomment-157500648
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11102
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It shouldn't rebuild because after canonization the same *.drv files should be produced.
+Vanilla DMZ cursor theme
+
+/cc @devhell
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11102
+base-commit: 7fd2796e994842e7c7998ad81d7815838b0226fe
