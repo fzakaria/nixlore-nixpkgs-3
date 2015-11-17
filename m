@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "mucaho" <mucaho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bzip2: fix cross build on mingw by using autoconf patch
-Date: Tue, 17 Nov 2015 16:25:48 +0000
-Message-ID: <10820.c157420526@nixpkgs.nixlore.dev>
-In-Reply-To: <10820@nixpkgs.nixlore.dev>
-References: <10820@nixpkgs.nixlore.dev>
+Subject: Re: KDE Plasma widget installer needs GPG
+Date: Tue, 17 Nov 2015 16:36:07 +0000
+Message-ID: <10979.c157424501@nixpkgs.nixlore.dev>
+In-Reply-To: <10979@nixpkgs.nixlore.dev>
+References: <10979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10820#issuecomment-157420526
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10979#issuecomment-157424501
+X-GitHub-Login: mucaho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any way to download that patch from some other place? It would be nice if we wouldn't have to check that (large'ish) patch into the Nixpkgs repository.
+Then a [runtime wrapper](https://nixos.org/wiki/Nix_Runtime_Environment_Wrapper) could be introduced to add this as a runtime dependency as well. Should work after that without issues.
