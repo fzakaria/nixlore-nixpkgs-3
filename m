@@ -1,46 +1,17 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskellPackages documentation recursive dependency example simplification
-Date: Tue, 17 Nov 2015 19:16:08 +0000
-Message-ID: <11101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make mkDerivation lazier
+Date: Tue, 17 Nov 2015 20:42:38 +0000
+Message-ID: <11094.c157500380@nixpkgs.nixlore.dev>
+In-Reply-To: <11094@nixpkgs.nixlore.dev>
+References: <11094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11094#issuecomment-157500380
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The example seems to be overly complicated. So is the `super` argument shadowed once and the outer `self` is not even used.
+Ah, it doesn’t rebuild because that part is in the topmost layer, not the innermost, right?
 
-``` nix
-# old
-  {
-    packageOverrides = super: let self = super.pkgs; in
-    {
-      haskellPackages = super.haskellPackages.override {
-        overrides = self: super: {
-          foo = self.callPackage ../src/foo {};
-          bar = self.callPackage ../src/bar {};
-        };
-      };
-    };
-  }
-
-# new
-  {
-    packageOverrides = oldPkgs:
-    {
-      haskellPackages = oldPkgs.haskellPackages.override {
-        overrides = self: super: {
-          foo = self.callPackage ../src/foo {};
-          bar = self.callPackage ../src/bar {};
-        };
-      };
-    };
-  }
-```
-
-@peti
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11101
+@vcunat As you said, we need to know the reverse dependencies to filter invalid packages. For reference, [here](https://hackage.haskell.org/package/packdeps-0.4.1/docs/src/Distribution-PackDeps.html#getReverses) is the algorithm that does it for Hackage on http://packdeps.haskellers.com/.
