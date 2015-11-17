@@ -1,92 +1,137 @@
 From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/39] buildPythonPackage: catch_conflicts should ignore pip
-Date: Tue, 17 Nov 2015 10:53:29 +0000
-Message-ID: <11086.patch.6ba529277a7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/39] buildPythonPackage: sadly, checkPhase is too often installPhase in python
+Date: Tue, 17 Nov 2015 10:53:30 +0000
+Message-ID: <11086.patch.127a20f8da1b@nixpkgs.nixlore.dev>
 In-Reply-To: <11086@nixpkgs.nixlore.dev>
 References: <11086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11086/commits/6ba529277a7f3d07a8182d94205197fbb256b144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11086/commits/127a20f8da1b6ff50fcc273edee1570bf5eff428
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/generic/catch_conflicts.py | 30 +++++++++++++++++++
- .../python-modules/generic/do_conflict.py     | 29 ------------------
- 2 files changed, 30 insertions(+), 29 deletions(-)
- create mode 100644 pkgs/development/python-modules/generic/catch_conflicts.py
- delete mode 100644 pkgs/development/python-modules/generic/do_conflict.py
+ .../python-modules/generic/default.nix        | 17 +++++++------
+ pkgs/top-level/python-packages.nix            | 25 +++++--------------
+ 2 files changed, 15 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/development/python-modules/generic/catch_conflicts.py b/pkgs/development/python-modules/generic/catch_conflicts.py
-new file mode 100644
-index 000000000000..35512bb44d35
---- /dev/null
-+++ b/pkgs/development/python-modules/generic/catch_conflicts.py
-@@ -0,0 +1,30 @@
-+import pkg_resources
-+import collections
-+import sys
-+
-+do_abort = False
-+packages = collections.defaultdict(list)
-+
-+for f in sys.path:
-+    for req in pkg_resources.find_distributions(f):
-+        if req not in packages[req.project_name]:
-+            # some exceptions inside buildPythonPackage
-+            if req.project_name in ['setuptools', 'pip']:
-+                continue
-+            packages[req.project_name].append(req)
-+
-+
-+for name, duplicates in packages.items():
-+    if len(duplicates) > 1:
-+        do_abort = True
-+        print("Found duplicated packages in closure for dependency '{}': ".format(name))
-+        for dup in duplicates:
-+            print("  " + repr(dup))
-+
-+if do_abort:
-+    print("")
-+    print(
-+        'Package duplicates found in closure, see above. Usually this '
-+        'happens if two packages depend on different version '
-+        'of the same dependency.')
-+    sys.exit(1)
-diff --git a/pkgs/development/python-modules/generic/do_conflict.py b/pkgs/development/python-modules/generic/do_conflict.py
-deleted file mode 100644
-index 092bba4df237..000000000000
---- a/pkgs/development/python-modules/generic/do_conflict.py
-+++ /dev/null
-@@ -1,29 +0,0 @@
--import pkg_resources
--import collections
--import sys
+diff --git a/pkgs/development/python-modules/generic/default.nix b/pkgs/development/python-modules/generic/default.nix
+index acdcc7233cdb..d820e0f30ac3 100644
+--- a/pkgs/development/python-modules/generic/default.nix
++++ b/pkgs/development/python-modules/generic/default.nix
+@@ -53,7 +53,6 @@ let
+   setuppy = ./run_setup.py;
+ in
+ python.stdenv.mkDerivation (builtins.removeAttrs attrs ["disabled"] // {
+-  inherit doCheck;
+ 
+   name = namePrefix + name;
+ 
+@@ -82,12 +81,6 @@ python.stdenv.mkDerivation (builtins.removeAttrs attrs ["disabled"] // {
+     runHook postBuild
+   '';
+ 
+-  checkPhase = attrs.checkPhase or ''
+-    runHook preCheck
+-    ${python.interpreter} nix_run_setup.py test
+-    runHook postCheck
+-  '';
 -
--do_abort = False
--packages = collections.defaultdict(list)
--
--for f in sys.path:
--    for req in pkg_resources.find_distributions(f):
--        if req not in packages[req.project_name]:
--            if req.project_name == 'setuptools':
--                continue
--            packages[req.project_name].append(req)
--
--
--for name, duplicates in packages.items():
--    if len(duplicates) > 1:
--        do_abort = True
--        print("Found duplicated packages in closure for dependency '{}': ".format(name))
--        for dup in duplicates:
--            print("  " + repr(dup))
--
--if do_abort:
--    print("")
--    print(
--        'Package duplicates found in closure, see above. Usually this '
--        'happens if two packages depend on different version '
--        'of the same dependency.')
--    sys.exit(1)
+   installPhase = attrs.installPhase or ''
+     runHook preInstall
+ 
+@@ -101,12 +94,20 @@ python.stdenv.mkDerivation (builtins.removeAttrs attrs ["disabled"] // {
+     runHook postInstall
+   '';
+ 
++  doInstallCheck = doCheck;
++  doCheck = false;
++  installCheckPhase = attrs.checkPhase or ''
++    runHook preCheck
++    ${python.interpreter} nix_run_setup.py test
++    runHook postCheck
++  '';
++
+   postFixup = attrs.postFixup or ''
+     wrapPythonPrograms
+ 
+     # check if we have two packagegs with the same name in closure and fail
+     # this shouldn't happen, something went wrong with dependencies specs
+-    ${python.interpreter} ${./do_conflict.py}
++    ${python.interpreter} ${./catch_conflicts.py}
+   '';
+ 
+   shellHook = attrs.shellHook or ''
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index da07409e376e..2d1d10060a02 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10988,10 +10988,7 @@ let
+       sed -i 's@python@${python.interpreter}@' os_testr/tests/files/testr-conf
+     '';
+ 
+-    # since tests depend on install results, let's do it so
+-    doInstallCheck = true;
+-    doCheck = false;
+-    installCheckPhase = ''
++    checkPhase = ''
+       export PATH=$PATH:$out/bin
+       ${python.interpreter} setup.py test
+     '';
+@@ -11560,9 +11557,7 @@ let
+       sha256 = "1nw827iz5g9jlfnfbdi8kva565v0kdjzba2lccziimj09r71w900";
+     };
+ 
+-    doInstallCheck = true;
+-    doCheck = false;
+-    installCheckPhase = ''
++    checkPhase = ''
+       # remove turbogears tests as we don't have it packaged
+       rm tests/test_tg*
+       # remove flask since we don't have flask-restful
+@@ -11604,9 +11599,7 @@ let
+       rm taskflow/tests/unit/test_engines.py
+     '';
+ 
+-    doInstallCheck = true;
+-    doCheck = false;
+-    installCheckPhase = ''
++    checkPhase = ''
+       sed -i '/doc8/d' test-requirements.txt
+       ${python.interpreter} setup.py test
+     '';
+@@ -15998,9 +15991,7 @@ let
+       sha256 = "05qf0m32isflln1zjgxlpw0wf469lj86vdwwqyizp1h94x5l22ji";
+     };
+ 
+-    doInstallCheck = true;
+-    doCheck = false;
+-    installCheckPhase = ''
++    checkPhase = ''
+       # this test takes too long
+       sed -i 's/test_big_file/noop/' test/test_sendfile.py
+       ${self.python.executable} test/test_sendfile.py
+@@ -16908,9 +16899,7 @@ let
+         --replace '/usr/' '${pkgs.bash}/'
+     '';
+ 
+-    doInstallCheck = !isPyPy;
+-    doCheck = false;
+-    installCheckPhase = ''
++    checkPhase = ''
+       python test_subprocess32.py
+     '';
+ 
+@@ -17149,9 +17138,7 @@ let
+     buildInputs = with self; [ unittest2 scripttest pytz pkgs.pylint tempest-lib mock testtools ];
+     propagatedBuildInputs = with self; [ pbr tempita decorator sqlalchemy_1_0 six sqlparse ];
+ 
+-    doInstallCheck = true;
+-    doCheck = false;
+-    installCheckPhase = ''
++    checkPhase = ''
+       export PATH=$PATH:$out/bin
+       echo sqlite:///__tmp__ > test_db.cfg
+       # depends on ibm_db_sa
