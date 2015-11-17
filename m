@@ -1,15 +1,15 @@
-From: "musteresel" <musteresel@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (x3270): packaged x3270 IBM terminal emulator
-Date: Tue, 17 Nov 2015 00:40:57 +0000
-Message-ID: <11031.closed.1447720857@nixpkgs.nixlore.dev>
-In-Reply-To: <11031@nixpkgs.nixlore.dev>
-References: <11031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] replace-dependency.nix: new feature
+Date: Tue, 17 Nov 2015 12:10:11 +0000
+Message-ID: <11041.merged.1447762211@nixpkgs.nixlore.dev>
+In-Reply-To: <11041@nixpkgs.nixlore.dev>
+References: <11041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11031
-X-GitHub-Login: musteresel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11041
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as fb683211dcbcc4ad81a575ebfb7bf0b382dcdf46.
