@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python llvmlite: fix by using llvm_36
-Date: Tue, 17 Nov 2015 12:49:03 +0000
-Message-ID: <11087.c157362723@nixpkgs.nixlore.dev>
-In-Reply-To: <11087@nixpkgs.nixlore.dev>
-References: <11087@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild switch on LiveCD needs CI
+Date: Tue, 17 Nov 2015 12:51:34 +0000
+Message-ID: <11091.c157363148@nixpkgs.nixlore.dev>
+In-Reply-To: <11091@nixpkgs.nixlore.dev>
+References: <11091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11087#issuecomment-157362723
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11091#issuecomment-157363148
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gladly, thanks!
+Sounds like the same underlying issue as #10367
