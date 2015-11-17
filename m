@@ -1,16 +1,16 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "johbo" <johbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emscripten: add platforms
-Date: Tue, 17 Nov 2015 11:02:21 +0000
-Message-ID: <11068.c157338061@nixpkgs.nixlore.dev>
-In-Reply-To: <11068@nixpkgs.nixlore.dev>
-References: <11068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] buildPythonPackage: use wheels internally
+Date: Tue, 17 Nov 2015 11:13:45 +0000
+Message-ID: <11086.c157340206@nixpkgs.nixlore.dev>
+In-Reply-To: <11086@nixpkgs.nixlore.dev>
+References: <11086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11068#issuecomment-157338061
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11086#issuecomment-157340206
+X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer 
-sure. should I also add it to emscripten-fastcomp?
+Had a first quick look, from just reading it looks good to me. Did not manage to spot if both patch files are needed.
+I'll try to test this soon on our packages, to find out if the change is smooth.
