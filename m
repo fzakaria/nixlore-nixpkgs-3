@@ -1,17 +1,17 @@
-From: "philandstuff" <philandstuff@users.noreply.github.com>
+From: "svend" <svend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Package for certificate-transparency
-Date: Wed, 18 Nov 2015 17:59:20 +0000
-Message-ID: <11122.c157802683@nixpkgs.nixlore.dev>
-In-Reply-To: <11122@nixpkgs.nixlore.dev>
-References: <11122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ipmitool: Fix build on darwin
+Date: Wed, 18 Nov 2015 18:32:23 +0000
+Message-ID: <11131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11122#issuecomment-157802683
-X-GitHub-Login: philandstuff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11131
+X-GitHub-Login: svend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated PR based on feedback, thanks @fpletz!
+s6_addr16 is not available on Mac OS X.
 
-I've also bumped the version of certificate-transparency this builds; that required some updates to one of the patches.  (I have a separate PR at google/certificate-transparency#1040 to push this patch upstream.)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11131
+base-commit: e9c31d9368eae4070800a22400af731e51ca26ae
