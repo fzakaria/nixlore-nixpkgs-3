@@ -1,15 +1,20 @@
-From: "frlan" <frlan@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc-4.9.3: Failed to link on AMD64
-Date: Tue, 17 Nov 2015 23:42:59 +0000
-Message-ID: <11104.closed.1447803779@nixpkgs.nixlore.dev>
-In-Reply-To: <11104@nixpkgs.nixlore.dev>
-References: <11104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add a way to pin a NixOS version within the module system.
+Date: Wed, 18 Nov 2015 00:34:07 +0000
+Message-ID: <11106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11104
-X-GitHub-Login: frlan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11106
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This modification add a way to re-evaluate the module system with a
+different version of NixOS, or with a different set of arguments.
+
+cc @garbas
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11106
+base-commit: 4e3ab37e061f55be310c4b303ada88504dcdcd0e
