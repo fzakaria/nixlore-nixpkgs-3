@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "dlukes" <dlukes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Kernel build: copy vmlinux to $out
-Date: Mon, 16 Nov 2015 13:10:23 +0000
-Message-ID: <8228.c157023919@nixpkgs.nixlore.dev>
-In-Reply-To: <8228@nixpkgs.nixlore.dev>
-References: <8228@nixpkgs.nixlore.dev>
+Subject: Re: Too slow downloads from cache
+Date: Wed, 18 Nov 2015 16:28:30 +0000
+Message-ID: <8502.c157768372@nixpkgs.nixlore.dev>
+In-Reply-To: <8502@nixpkgs.nixlore.dev>
+References: <8502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8228#issuecomment-157023919
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8502#issuecomment-157768372
+X-GitHub-Login: dlukes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we can simply copy it to the dev output, since this is only for debugging anyway.
+I'm in Prague, Czech Republic, running the NixOS installer, and I can't confirm that the issue has been resolved :( I keep restarting `nixos-install`, every now and then a few packages get downloaded at the expected speed, followed by several attempts where the first download on the list slows to a crawl or stalls. Anything I can do to help? My public IP is 195.113.53.126.
