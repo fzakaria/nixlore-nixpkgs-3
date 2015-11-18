@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig: 0.1.102 -> 0.2.0
-Date: Tue, 17 Nov 2015 16:31:15 +0000
-Message-ID: <10207.c157422091@nixpkgs.nixlore.dev>
-In-Reply-To: <10207@nixpkgs.nixlore.dev>
-References: <10207@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install unstable 16.03pre69762 fails
+Date: Wed, 18 Nov 2015 14:43:20 +0000
+Message-ID: <10230.c157733797@nixpkgs.nixlore.dev>
+In-Reply-To: <10230@nixpkgs.nixlore.dev>
+References: <10230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10207#issuecomment-157422091
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10230#issuecomment-157733797
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well it builds for me on linux, and i have it deployed to several servers. @7c6f434c can you try this change and tell if it works for you?
+It fails for me too on generating `users-groups.json` but for another reason. It says that the directory `/run/users` does not exist but in fact it's right there.
