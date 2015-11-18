@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add a way to pin a NixOS version within the module system.
-Date: Wed, 18 Nov 2015 22:51:50 +0000
-Message-ID: <11106.c157890673@nixpkgs.nixlore.dev>
-In-Reply-To: <11106@nixpkgs.nixlore.dev>
-References: <11106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update erlang so both 18.0 and 18.1 can be generated
+Date: Wed, 18 Nov 2015 23:46:07 +0000
+Message-ID: <11124.c157900769@nixpkgs.nixlore.dev>
+In-Reply-To: <11124@nixpkgs.nixlore.dev>
+References: <11124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11106#issuecomment-157890673
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11124#issuecomment-157900769
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp Nice approach, looks good to me.
+Please properly name commits following our guide in `CONTRIBUTING.md`.
