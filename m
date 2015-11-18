@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbox: 3.10.9 -> 3.10.11
-Date: Wed, 18 Nov 2015 20:34:30 +0000
-Message-ID: <11116.merged.1447878870@nixpkgs.nixlore.dev>
-In-Reply-To: <11116@nixpkgs.nixlore.dev>
-References: <11116@nixpkgs.nixlore.dev>
+Subject: Re: unstable channel hasn't updated for 14+ days
+Date: Wed, 18 Nov 2015 20:41:44 +0000
+Message-ID: <11097.c157857006@nixpkgs.nixlore.dev>
+In-Reply-To: <11097@nixpkgs.nixlore.dev>
+References: <11097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11116
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11097#issuecomment-157857006
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36226002c5a7ed1c7b9169a2e60ef05a8f0dc29a.
+Yes, that sounds exactly like that problem. However I have no idea how to fix it properly.
+
+@ttuegel You do most of the kde stuff, do you have an idea?
