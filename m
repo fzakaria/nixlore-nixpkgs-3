@@ -1,19 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add a way to pin a NixOS version within the module system.
-Date: Wed, 18 Nov 2015 22:00:51 +0000
-Message-ID: <11106.c157878500@nixpkgs.nixlore.dev>
-In-Reply-To: <11106@nixpkgs.nixlore.dev>
-References: <11106@nixpkgs.nixlore.dev>
+Subject: Re: wrapProgram & friends depend on linux kernel shebang feature
+Date: Wed, 18 Nov 2015 22:02:24 +0000
+Message-ID: <11133.c157878857@nixpkgs.nixlore.dev>
+In-Reply-To: <11133@nixpkgs.nixlore.dev>
+References: <11133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11106#issuecomment-157878500
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11133#issuecomment-157878857
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I tested the test case locally, and it works.
-I did not do a VM test as this only check the evaluation of the module system.
-
-review? @shlevy 
-feedback? @garbas
+Related: https://github.com/NixOS/nixpkgs/issues/2146. I attempted to make patchShebangs change "/usr/bin/env prog" into "/nix/store/.../env /nix/store/.../prog", but that hit the default kernel shebang size limit. (See discussion in the mentioned issue.)
