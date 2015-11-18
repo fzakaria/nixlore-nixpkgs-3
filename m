@@ -1,27 +1,15 @@
-From: "vizanto" <vizanto@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrapProgram & friends depend on linux kernel shebang feature
-Date: Wed, 18 Nov 2015 21:28:39 +0000
-Message-ID: <11133.c157870148@nixpkgs.nixlore.dev>
-In-Reply-To: <11133@nixpkgs.nixlore.dev>
-References: <11133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd module: Add OnFailure to systemd common unit options
+Date: Wed, 18 Nov 2015 21:30:04 +0000
+Message-ID: <11056.c157870480@nixpkgs.nixlore.dev>
+In-Reply-To: <11056@nixpkgs.nixlore.dev>
+References: <11056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11133#issuecomment-157870148
-X-GitHub-Login: vizanto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11056#issuecomment-157870480
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related is `patchShebang`, because it removes `/usr/bin/env` which is a binary that makes the original scripts work.
-
-In other words, originally `gem` starts with 
-
-```
-#!/usr/bin/env jruby
-```
-
-After `patchShebang`
-
-```
-#!/nix/store/5cxwjdd1izi7gk0i3csl1ifb2y6m69p1-jruby-9.0.4.0/bin/jruby
-```
+I'm merging this as this is non intrusive change that works.
