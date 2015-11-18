@@ -1,15 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypy: 2.6.0 -> 4.0.0
-Date: Wed, 18 Nov 2015 10:51:16 +0000
-Message-ID: <11118.c157677413@nixpkgs.nixlore.dev>
-In-Reply-To: <11118@nixpkgs.nixlore.dev>
-References: <11118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-fonts: new package
+Date: Wed, 18 Nov 2015 11:05:19 +0000
+Message-ID: <11121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11118#issuecomment-157677413
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11121
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I built it and then built a version of https://github.com/pixie-lang/pixie with it. No other tests.
+Built and tested against the nixos-unstable channel.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11121
+base-commit: 1f27976e03c15183191d1b4aa1a40d1f14666cd2
