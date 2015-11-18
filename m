@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "frlan" <frlan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update net-tools home page
-Date: Wed, 18 Nov 2015 07:31:02 +0000
-Message-ID: <11111.merged.1447831862@nixpkgs.nixlore.dev>
-In-Reply-To: <11111@nixpkgs.nixlore.dev>
-References: <11111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geany: 1.25 -> 1.26
+Date: Wed, 18 Nov 2015 07:35:06 +0000
+Message-ID: <11112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11111
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11112
+X-GitHub-Login: frlan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 648265e020f9853f606ce290bde1e2dc26ceba26.
+This PR will update Geany to its latest stable release.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11112
+base-commit: 648265e020f9853f606ce290bde1e2dc26ceba26
