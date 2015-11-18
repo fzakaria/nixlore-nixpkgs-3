@@ -1,27 +1,31 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ibus: fix dconf dependency
-Date: Wed, 18 Nov 2015 02:41:07 +0000
-Message-ID: <11108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ibus: fix dconf dependency
+Date: Wed, 18 Nov 2015 02:41:08 +0000
+Message-ID: <11108.patch.7cead2e990e7@nixpkgs.nixlore.dev>
+In-Reply-To: <11108@nixpkgs.nixlore.dev>
+References: <11108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11108/commits/7cead2e990e7a83b3365b269ab682f9eb583abc1
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes problem of ibus settings that are not saved on an environment where `dconf` is not installed, by automatically installing `gnome3.dconf` if `programs.ibus.enable` is set to `true`.
-
-Details:
-
-Running `ibus-setup` on an environment where `gnome3.dconf` is not explicitly installed (like xmonad) give the following error and settings are not saved:
-
-```
-dconf-WARNING **: failed to commit changes to dconf: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name ca.desrt.dconf was not provided by any .service files
-```
-
-cc ibus maintainer @gebner
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/11108
-base-commit: 2b694c237b5a19594774420a6929a9470ad81a28
+ nixos/modules/programs/ibus.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/ibus.nix b/nixos/modules/programs/ibus.nix
+index b8702a743d8a..a42753a292b2 100644
+--- a/nixos/modules/programs/ibus.nix
++++ b/nixos/modules/programs/ibus.nix
+@@ -27,7 +27,7 @@ in
+   };
+ 
+   config = mkIf cfg.enable {
+-    environment.systemPackages = [ pkgs.ibus ];
++    environment.systemPackages = [ pkgs.ibus pkgs.gnome3.dconf ];
+ 
+     gtkPlugins = [ pkgs.ibus ];
+     qtPlugins = [ pkgs.ibus-qt ];
