@@ -1,32 +1,17 @@
-From: "David Rusu" <davidrusu.me@gmail.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] update net-tools home page
-Date: Wed, 18 Nov 2015 05:37:37 +0000
-Message-ID: <11111.patch.c46ffb05ff0f@nixpkgs.nixlore.dev>
-In-Reply-To: <11111@nixpkgs.nixlore.dev>
-References: <11111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] WIP: Refactor fixpoints and overriding in all-packages
+Date: Wed, 18 Nov 2015 07:13:00 +0000
+Message-ID: <11110.c157628799@nixpkgs.nixlore.dev>
+In-Reply-To: <11110@nixpkgs.nixlore.dev>
+References: <11110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11111/commits/c46ffb05ff0f32659aff7fc9c8301a1298c7b77c
-X-GitHub-Login: davidrusu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11110#issuecomment-157628799
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous domain had expired
----
- pkgs/os-specific/linux/net-tools/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I am sorry to say so, but there is already a work-in-progress on these files which goes a bit further, see #10851 which is based on #9400 from @Mathnerd314 .
 
-diff --git a/pkgs/os-specific/linux/net-tools/default.nix b/pkgs/os-specific/linux/net-tools/default.nix
-index 76f4661ecfc1..ac3cad414799 100644
---- a/pkgs/os-specific/linux/net-tools/default.nix
-+++ b/pkgs/os-specific/linux/net-tools/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   makeFlags = "BASEDIR=$(out) mandir=/share/man";
- 
-   meta = {
--    homepage = http://www.tazenda.demon.co.uk/phil/net-tools/;
-+    homepage = http://net-tools.sourceforge.net/;
-     description = "A set of tools for controlling the network subsystem in Linux";
-     license = stdenv.lib.licenses.gpl2Plus;
-     platforms = stdenv.lib.platforms.linux;
+I suggest you close this pull request, and help by reviewing the work done in #10851.
