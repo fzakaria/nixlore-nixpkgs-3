@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] buildPythonPackage: use wheels internally
-Date: Thu, 19 Nov 2015 15:52:10 +0000
-Message-ID: <11086.c158097936@nixpkgs.nixlore.dev>
-In-Reply-To: <11086@nixpkgs.nixlore.dev>
-References: <11086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darkhttpd: init at 1.11
+Date: Thu, 19 Nov 2015 16:10:06 +0000
+Message-ID: <11154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11086#issuecomment-158097936
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11154
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've fixed most of the failures on `python*Packages` attrset, I've now expanded the job to test all uses of `buildPythonPackage` in nixpkgs.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11154
+base-commit: aab90653af4b85ed4f85078d7069c5ee33ada4ae
