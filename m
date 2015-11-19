@@ -1,72 +1,98 @@
-From: "Markus Wotringer" <markus@wotringer.de>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] radamsa added
-Date: Thu, 19 Nov 2015 00:17:40 +0000
-Message-ID: <11137.patch.dc6d4fbb722a@nixpkgs.nixlore.dev>
-In-Reply-To: <11137@nixpkgs.nixlore.dev>
-References: <11137@nixpkgs.nixlore.dev>
+Subject: Standardize input method management
+Date: Thu, 19 Nov 2015 00:47:02 +0000
+Message-ID: <11138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11137/commits/dc6d4fbb722af490c5dce7a034574d671dda81a6
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11138
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/radamsa/default.nix | 33 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/applications/misc/radamsa/default.nix
+This issue's goal is in a first time to gather input methods users and maintainers feedback to standardize input method management in NixOS. 
+Everybody input is welcomed.
 
-diff --git a/pkgs/applications/misc/radamsa/default.nix b/pkgs/applications/misc/radamsa/default.nix
-new file mode 100644
-index 000000000000..97c3730ffe5b
---- /dev/null
-+++ b/pkgs/applications/misc/radamsa/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  name = "radamsa-0.4";
-+
-+  src = fetchurl {
-+    url = "http://haltp.org/download/radamsa-0.4.tar.gz";
-+    sha256 = "1xs9dsrq6qrf104yi9x21scpr73crfikbi8q9njimiw5c1y6alrv";
-+  };
-+
-+  buildInputs = [ stdenv.cc ];
-+
-+  buildPhase = ''
-+    substitute Makefile Makefile \
-+      --replace /usr $out
-+    make bin/radamsa
-+  '';
-+
-+  /*
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp ./bin/radamsa $out/bin
-+    mkdir -p $out/share/
-+  '';
-+*/
-+ 
-+  meta = {
-+    description = "A general purpose fuzzer";
-+    homepage = https://github.com/aoh/radamsa.git;
-+    maintainers = [ stdenv.lib.maintainers.markWot ];
-+    platforms = stdenv.lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c7337e8a2713..e81c4f58b5f0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2822,6 +2822,8 @@ let
- 
-   quilt = callPackage ../development/tools/quilt { };
- 
-+  radamsa = callPackage ../applications/misc/radamsa { };
-+  
-   radvd = callPackage ../tools/networking/radvd { };
- 
-   ranger = callPackage ../applications/misc/ranger { };
+After that, sub-issues could be generated for related tasks, and this issue could be used to track the overall process.
+
+---
+
+Currently, input methods are managed in different ways:
+- [ibus](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/ibus.nix) is using `programs.ibus.enable` and `programs.ibus.plugins` modules.
+- [uim](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/uim.nix) is using `uim.enable` module and has no particular way to manage plugins.
+- [fcitx](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/inputmethods/fcitx/wrapper.nix) use a wrapper package where plugins can be specified by overriding the derivation.
+- [nabi](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/inputmethods/nabi/default.nix) is a standard package.
+
+Propositions:
+#### 1. Use a consistent module namespace
+
+input methods in:
+- `programs` namespace: `uim.enable` would change to `programs.uim.enable`.
+- root: `programs.ibus.enable` would change to `ibus.enable`.
+- a new dedicated namespace, eg `i18n.inputMethod.ibus.enable`.
+
+**Currently chosen implementation: new `i18n.inputMethod` namespace.**
+#### 2. Provide modules for every input method
+
+Input methods usually require a few tweaks, like gtk and qt modules to be set in the environment, to work.
+As NixOS modules are a user-friendly way to manage this problem, modules should be provided for every input method if possible.
+In current state that would translate in adding modules for `nabi` and `fcitx`.
+#### 3. Factorize pkgs hierarchy
+
+Currently there is one folder per input method and per engine. As we add engines, `pkgs/tools/inputmethods` will get crowded. This has no undesirable effect, but it might be a good idea to keep the directory clean and structured.
+
+Propositions:
+a. do like pidgin, have a `{input-method}-engines` folder for each input method and put each engine in a sub directory:
+
+```
+./pkgs/tools/inputmethods/fcitx-engines
+├── fcitx-anthy
+│   └── default.nix
+├── fcitx-hangul
+│   └── default.nix
+├── fcitx-mozc
+│   └── default.nix
+└── fcitx-skk
+    └── default.nix
+```
+
+b. create a sub-folder `engines` in each input method:
+
+```
+./pkgs/tools/inputmethods/fcitx/engines
+├── fcitx-anthy
+│   └── default.nix
+├── fcitx-hangul
+│   └── default.nix
+├── fcitx-mozc
+│   └── default.nix
+└── fcitx-skk
+    └── default.nix
+```
+
+c. or keep the status quo and keep adding every engine under `pkgs/tools/inputmethods`
+
+**Currently chosen implementation: a.**
+
+---
+
+update: 
+- added "3. Factorize pkgs hierarchy"
+- updated "1. Use a consistent module namespace" dedicated namespace to `i18n.inputMethod`
+- added status
+
+---
+#### Status
+
+see work in progress PR #11254
+
+---
+
+cc 
+@gebner ibus maintainer
+@iyzsong fcitx maintainer
+@wavewave nabi maintainer
+@taku0 uim main commiter
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11138
