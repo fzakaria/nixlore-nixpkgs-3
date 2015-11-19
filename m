@@ -1,37 +1,30 @@
 From: "Markus Wotringer" <markus@wotringer.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] prettier
-Date: Thu, 19 Nov 2015 00:17:37 +0000
-Message-ID: <11137.patch.60c8cc52dd9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] Added myself to the maintainers list
+Date: Thu, 19 Nov 2015 00:17:38 +0000
+Message-ID: <11137.patch.332f5f088366@nixpkgs.nixlore.dev>
 In-Reply-To: <11137@nixpkgs.nixlore.dev>
 References: <11137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11137/commits/60c8cc52dd9e0787e9d2c0d41d6275825d601d38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11137/commits/332f5f088366f298c974e9806a4bf98b5b947ced
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/cntlm/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/networking/cntlm/default.nix b/pkgs/tools/networking/cntlm/default.nix
-index 8ef5be8db531..69f65856cbb3 100644
---- a/pkgs/tools/networking/cntlm/default.nix
-+++ b/pkgs/tools/networking/cntlm/default.nix
-@@ -19,8 +19,12 @@ stdenv.mkDerivation {
-   meta = with stdenv.lib; {
-     description = "NTLM/NTLMv2 authenticating HTTP proxy";
-     homepage = http://cntlm.sourceforge.net/;
--    license = stdenv.lib.licenses.gpl2;
--    maintainers = [ stdenv.lib.maintainers.qknight stdenv.lib.maintainers.markWot ];
-+    license = licenses.gpl2;
-+    maintainers =
-+      [
-+        maintainers.qknight
-+        maintainers.markWot
-+      ];
-     platforms = platforms.linux;
-   };
- }
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 14a7de594aa2..e11630a77420 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -180,6 +180,7 @@
+   malyn = "Michael Alyn Miller <malyn@strangeGizmo.com>";
+   manveru = "Michael Fellinger <m.fellinger@gmail.com>";
+   marcweber = "Marc Weber <marco-oweber@gmx.de>";
++  markWot = "Markus Wotringer <markus@wotringer.de>";
+   maurer = "Matthew Maurer <matthew.r.maurer+nix@gmail.com>";
+   matejc = "Matej Cotman <cotman.matej@gmail.com>";
+   mathnerd314 = "Mathnerd314 <mathnerd314.gph+hs@gmail.com>";
