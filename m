@@ -1,16 +1,15 @@
-From: "fkz" <fkz@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add a wrapper to gdb which adds gcc (or other paths) as safe path
-Date: Thu, 19 Nov 2015 12:55:04 +0000
-Message-ID: <11139.c158048961@nixpkgs.nixlore.dev>
-In-Reply-To: <11139@nixpkgs.nixlore.dev>
-References: <11139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python memory_profiler: 0.27 -> 0.39
+Date: Thu, 19 Nov 2015 12:55:09 +0000
+Message-ID: <11148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11139#issuecomment-158048961
-X-GitHub-Login: fkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11148
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you're right, I thought the propagatedBuildInput would magically do the trick when in fact we need propagatedUserEnvPkgs and then you also have to run the default builder...
-Anyway, now it seems to work. Alternatively, we could also create a symlink tree with buildEnv
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11148
+base-commit: de2eae33b767ace75084a40201aecefa74dec4fb
