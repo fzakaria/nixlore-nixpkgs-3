@@ -1,17 +1,78 @@
-From: "zagy" <zagy@users.noreply.github.com>
+From: "Christian Zagrodnick" <cz@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresql: fix initialScript option
-Date: Thu, 19 Nov 2015 11:54:15 +0000
-Message-ID: <11146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresql: fix initialScript option
+Date: Thu, 19 Nov 2015 11:54:16 +0000
+Message-ID: <11146.patch.9e9fdaa4ec58@nixpkgs.nixlore.dev>
+In-Reply-To: <11146@nixpkgs.nixlore.dev>
+References: <11146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11146/commits/9e9fdaa4ec5899621a5f841e429ef3d830fd6fc9
 X-GitHub-Login: zagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using nixstore for initial config, as per #11083
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/11146
-base-commit: a779b5715357bf863684a84a5f56d3947846860b
+ lib/maintainers.nix        |  1 +
+ nixos/release.nix          |  1 +
+ nixos/tests/postgresql.nix | 27 +++++++++++++++++++++++++++
+ 3 files changed, 29 insertions(+)
+ create mode 100644 nixos/tests/postgresql.nix
+
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 14a7de594aa2..e024910913ad 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -313,6 +313,7 @@
+   wscott = "Wayne Scott <wsc9tt@gmail.com>";
+   wyvie = "Elijah Rum <elijahrum@gmail.com>";
+   yarr = "Dmitry V. <savraz@gmail.com>";
++  zagy = "Christian Zagrodnick <cz@flyingcircus.io>";
+   z77z = "Marco Maggesi <maggesi@math.unifi.it>";
+   zef = "Zef Hemel <zef@zef.me>";
+   zimbatm = "zimbatm <zimbatm@zimbatm.com>";
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 1a1ed4bca410..ee4a428734cf 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -280,6 +280,7 @@ in rec {
+   tests.openssh = callTest tests/openssh.nix {};
+   tests.panamax = hydraJob (import tests/panamax.nix { system = "x86_64-linux"; });
+   tests.peerflix = callTest tests/peerflix.nix {};
++  tests.postgresql = callTest tests/postgresql.nix {};
+   tests.printing = callTest tests/printing.nix {};
+   tests.proxy = callTest tests/proxy.nix {};
+   tests.quake3 = callTest tests/quake3.nix {};
+diff --git a/nixos/tests/postgresql.nix b/nixos/tests/postgresql.nix
+new file mode 100644
+index 000000000000..9f72a63db284
+--- /dev/null
++++ b/nixos/tests/postgresql.nix
+@@ -0,0 +1,27 @@
++import ./make-test.nix ({ pkgs, ...} : {
++  name = "postgresql";
++  meta = with pkgs.stdenv.lib.maintainers; {
++    maintainers = [ zagy ];
++  };
++
++  nodes = {
++    master =
++      { pkgs, config, ... }:
++
++      {
++        services.postgresql.enable = true;
++        services.postgresql.initialScript =  pkgs.writeText "postgresql-init.sql"
++          ''
++          CREATE ROLE postgres WITH superuser login createdb;
++          '';
++      };
++  };
++
++  testScript = ''
++    startAll;
++
++    $master->waitForUnit("postgresql");
++    $master->sleep(10); # Hopefully this is long enough!!
++    $master->succeed("echo 'select 1' | sudo -u postgres psql");
++  '';
++})
