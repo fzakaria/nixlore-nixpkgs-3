@@ -1,31 +1,29 @@
-From: "Marcus Crestani" <marcus@crestani.de>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] html2text: Enable on OS X.
-Date: Thu, 19 Nov 2015 07:49:09 +0000
-Message-ID: <11143.patch.64ef239c0244@nixpkgs.nixlore.dev>
-In-Reply-To: <11143@nixpkgs.nixlore.dev>
-References: <11143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] buildPythonPackage: use wheels internally
+Date: Thu, 19 Nov 2015 08:32:59 +0000
+Message-ID: <11086.c157988574@nixpkgs.nixlore.dev>
+In-Reply-To: <11086@nixpkgs.nixlore.dev>
+References: <11086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11143/commits/64ef239c0244a72b216f0f2f31d8c36489bd7b61
-X-GitHub-Login: cresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11086#issuecomment-157988574
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/html2text/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This seems to occur quite often:
 
-diff --git a/pkgs/tools/text/html2text/default.nix b/pkgs/tools/text/html2text/default.nix
-index 4f2eeb4be205..586b34621a92 100644
---- a/pkgs/tools/text/html2text/default.nix
-+++ b/pkgs/tools/text/html2text/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation {
-     description = "Convert HTML to plain text";
-     homepage = http://www.mbayer.de/html2text/;
-     license = stdenv.lib.licenses.gpl2Plus;
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = stdenv.lib.platforms.unix;
-     maintainers = [ stdenv.lib.maintainers.eikek ];
-   };
- }
+Found duplicated packages in closure for dependency 'pip':
+  pip 7.1.2 (/nix/store/disif394n3vhf4fylnd187347hgdbqlj-python-3.4.3-bootstrapped-pip-7.1.2/lib/python3.4/site-packages)
+  pip 6.0.8 (/nix/store/yryhm9ca2jd8h6iyqvw7xclbisvp7wkz-python3-3.4.3/lib/python3.4/site-packages)
+
+On Thu, Nov 19, 2015 at 8:46 AM, Domen Kožar notifications@github.com
+wrote:
+
+> About 2k packages fail to build, this is going to take a while :)
+> https://headcounter.org/hydra/jobset/iElectric/python-wip
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/11086#issuecomment-157978217.
