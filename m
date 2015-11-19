@@ -1,15 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "ericbmerritt" <ericbmerritt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using emacs24WithPackages with overrides
-Date: Thu, 19 Nov 2015 22:49:36 +0000
-Message-ID: <11004.c158225311@nixpkgs.nixlore.dev>
-In-Reply-To: <11004@nixpkgs.nixlore.dev>
-References: <11004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trv: init at 0.1.3
+Date: Thu, 19 Nov 2015 22:55:11 +0000
+Message-ID: <10971.c158226451@nixpkgs.nixlore.dev>
+In-Reply-To: <10971@nixpkgs.nixlore.dev>
+References: <10971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11004#issuecomment-158225311
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10971#issuecomment-158226451
+X-GitHub-Login: ericbmerritt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DamienCassou Did @oxij answered help?  Can we close this bug, should we open a new bug to improve the documentation?
+I have no idea why this failed @pSub. Any insights?
