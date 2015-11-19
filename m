@@ -1,15 +1,19 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "krgn" <krgn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Composable docker images with Nix
-Date: Thu, 19 Nov 2015 21:54:06 +0000
-Message-ID: <11156.c158209672@nixpkgs.nixlore.dev>
-In-Reply-To: <11156@nixpkgs.nixlore.dev>
-References: <11156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add Paket2Nix-1.0.2.0
+Date: Thu, 19 Nov 2015 22:06:06 +0000
+Message-ID: <11158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11156#issuecomment-158209672
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11158
+X-GitHub-Login: krgn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@datakurre can you explain better? I didn't understand the image version with Nix profiles...
+Adds a command to create `nix` expressions for `.NET` packages managed with `Paket`. See the project page here: 
+
+https://github.com/krgn/Paket2Nix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11158
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
