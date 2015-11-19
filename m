@@ -1,15 +1,15 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Owncloud latest
-Date: Wed, 18 Nov 2015 22:27:22 +0000
-Message-ID: <10514.c157885138@nixpkgs.nixlore.dev>
-In-Reply-To: <10514@nixpkgs.nixlore.dev>
-References: <10514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Support network in initrd and entering LUKS passphrase via SSH
+Date: Thu, 19 Nov 2015 16:27:00 +0000
+Message-ID: <10460.c158108642@nixpkgs.nixlore.dev>
+In-Reply-To: <10460@nixpkgs.nixlore.dev>
+References: <10460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10514#issuecomment-157885138
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10460#issuecomment-158108642
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ps: I hope I am not too demanding :)
+Awesome, I was looking for this. Have you seen this variant: http://blog.hintcafe.com/post/85987577654/encrypting-linux-root-disk-in-ec2cloud it allows a more automated way of getting keys too.
