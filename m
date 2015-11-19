@@ -1,51 +1,37 @@
 From: "Markus Wotringer" <markus@wotringer.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] CNTLM package update
-Date: Thu, 19 Nov 2015 00:17:36 +0000
-Message-ID: <11137.patch.f3c1ed92a3f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] prettier
+Date: Thu, 19 Nov 2015 00:17:37 +0000
+Message-ID: <11137.patch.60c8cc52dd9e@nixpkgs.nixlore.dev>
 In-Reply-To: <11137@nixpkgs.nixlore.dev>
 References: <11137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11137/commits/f3c1ed92a3f4e858f8bc2597b052907921f7537a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11137/commits/60c8cc52dd9e0787e9d2c0d41d6275825d601d38
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/cntlm/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/tools/networking/cntlm/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/networking/cntlm/default.nix b/pkgs/tools/networking/cntlm/default.nix
-index f890bdddb693..8ef5be8db531 100644
+index 8ef5be8db531..69f65856cbb3 100644
 --- a/pkgs/tools/networking/cntlm/default.nix
 +++ b/pkgs/tools/networking/cntlm/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, which}:
- 
- stdenv.mkDerivation {
--  name = "cntlm-0.35.1";
-+  name = "cntlm-0.92.3";
- 
-   src = fetchurl {
--    url = mirror://sourceforge/cntlm/cntlm-0.35.1.tar.gz;
--    sha256 = "7b3fb7184e72cc3f1743bb8e503a5305e96458bc630a7e1ebfc9f3c07ffa6c5e";
-+    url = mirror://sourceforge/cntlm/cntlm-0.92.3.tar.gz;
-+    sha256 = "1632szz849wasvh5sm6rm1zbvbrkq35k7kcyvx474gyl4h4x2flw";
-   };
- 
-   buildInputs = [ which ];
-@@ -16,10 +16,11 @@ stdenv.mkDerivation {
-     mkdir -p $out/man/; cp doc/cntlm.1 $out/man/;
-   '';
- 
--  meta = {
-+  meta = with stdenv.lib; {
+@@ -19,8 +19,12 @@ stdenv.mkDerivation {
+   meta = with stdenv.lib; {
      description = "NTLM/NTLMv2 authenticating HTTP proxy";
      homepage = http://cntlm.sourceforge.net/;
-     license = stdenv.lib.licenses.gpl2;
--    maintainers = [ stdenv.lib.maintainers.qknight ];
-+    maintainers = [ stdenv.lib.maintainers.qknight stdenv.lib.maintainers.markWot ];
-+    platforms = platforms.linux;
+-    license = stdenv.lib.licenses.gpl2;
+-    maintainers = [ stdenv.lib.maintainers.qknight stdenv.lib.maintainers.markWot ];
++    license = licenses.gpl2;
++    maintainers =
++      [
++        maintainers.qknight
++        maintainers.markWot
++      ];
+     platforms = platforms.linux;
    };
  }
