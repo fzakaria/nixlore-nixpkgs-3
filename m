@@ -1,19 +1,26 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "YPares" <YPares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Composable docker images with Nix
-Date: Fri, 20 Nov 2015 14:21:05 +0000
-Message-ID: <11156.c158413653@nixpkgs.nixlore.dev>
-In-Reply-To: <11156@nixpkgs.nixlore.dev>
-References: <11156@nixpkgs.nixlore.dev>
+Subject: DYLD_LIBRARY_PATH removed when set in the shell.nix
+Date: Fri, 20 Nov 2015 15:12:32 +0000
+Message-ID: <11171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11156#issuecomment-158413653
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11171
+X-GitHub-Login: YPares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Docker is taking up so much disk space (like over 2gb...) that I'm thinking of implementing the packing format of the images by myself. It's quite simple, and there will be no need of `runInLinuxVM`, completely pure.
+If on OSX I have a shell.nix with:
+``` nix
+with (import <nixpkgs> {});
+stdenv.mkDerivation {
+   name = "something";
+   buildInputs = [R];
+   SOME_VAR = ''${R}/lib/R/lib'';
+   DYLD_LIBRARY_PATH = ''${R}/lib/R/lib'';
+}
+```
+and start the shell, $SOME_VAR exists but not $DYLD_LIBRARY_PATH. It is handled specifically and removed before the shell is launched?
 
-https://github.com/docker/docker/blob/master/image/spec/v1.md
-
-And they even reimplemented nix-hash: https://github.com/docker/docker/blob/master/pkg/tarsum/tarsum_spec.md
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11171
