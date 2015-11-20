@@ -1,15 +1,15 @@
-From: "svenkeidel" <svenkeidel@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to find Latex packages with the new TexLive integration in nix.
-Date: Fri, 20 Nov 2015 13:32:09 +0000
-Message-ID: <11170.closed.1448026329@nixpkgs.nixlore.dev>
-In-Reply-To: <11170@nixpkgs.nixlore.dev>
-References: <11170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Composable docker images with Nix
+Date: Fri, 20 Nov 2015 13:52:52 +0000
+Message-ID: <11156.c158408128@nixpkgs.nixlore.dev>
+In-Reply-To: <11156@nixpkgs.nixlore.dev>
+References: <11156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11170
-X-GitHub-Login: svenkeidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11156#issuecomment-158408128
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@edolstra do you feel we can merge this? It's just tools, no harm for the build farm.
