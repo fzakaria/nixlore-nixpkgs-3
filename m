@@ -1,31 +1,19 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Composable docker images with Nix
-Date: Fri, 20 Nov 2015 12:33:01 +0000
-Message-ID: <11156.c158385958@nixpkgs.nixlore.dev>
-In-Reply-To: <11156@nixpkgs.nixlore.dev>
-References: <11156@nixpkgs.nixlore.dev>
+Subject: Re: How to find Latex packages with the new TexLive integration in nix.
+Date: Fri, 20 Nov 2015 12:40:00 +0000
+Message-ID: <11170.c158387299@nixpkgs.nixlore.dev>
+In-Reply-To: <11170@nixpkgs.nixlore.dev>
+References: <11170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11156#issuecomment-158385958
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11170#issuecomment-158387299
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright. For now I've workarounded that issue, and we can only deal with layered images that have a name, because we cannot know easily the image id of the loaded image.
+I wonder how other TeX/Linux distributions do this. I think I actually saw one which automagically downloaded missing files during compilation (after asking for confirmation).
 
-So we can stack as many layers as we want from independent images:
-``` nix
-with import <nixpkgs> {};
+ATM the easiest way occurring to me is to search in ftp://tug.ctan.org/pub/tex/historic/systems/texlive/2015/tlnet-final/tlpkg/texlive.tlpdb . In `tikz.sty` case it looks like `pgf`.
 
-rec {
-  image1 = dockerTools.createImage { drv = bash; };
-  image2 = dockerTools.createImage { drv = python; };
-  image3 = dockerTools.createImage { drv = perl; };
-  bash-python = dockerTools.mergeImages { name = "bash-python"; baseImage = image1; image = image2; };
-  bash-python-perl = dockerTools.mergeImages { name = "bash-python-perl"; baseImage = bash-python; image = image3; };
-}
-```
-Do `nix-build -A bash-python-perl; docker load -i result` et voila!
-
-Going to add also some other useful tools, like converting a flattened image to an image with one layer, and viceversa.
+Of course, having a database of produced files is an issue independent of TeX. We currently have it only for `bin/*` stuff, accessible via the `command-not-found` hook.
