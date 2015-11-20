@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix scrolling with UTF-8 characters in Conky
-Date: Mon, 16 Nov 2015 16:53:06 +0000
-Message-ID: <9417.closed.1447692786@nixpkgs.nixlore.dev>
-In-Reply-To: <9417@nixpkgs.nixlore.dev>
-References: <9417@nixpkgs.nixlore.dev>
+Subject: Re: buildPythonPackage uses postFixup for itself
+Date: Fri, 20 Nov 2015 12:59:51 +0000
+Message-ID: <9204.c158392832@nixpkgs.nixlore.dev>
+In-Reply-To: <9204@nixpkgs.nixlore.dev>
+References: <9204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9417
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9204#issuecomment-158392832
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Agreed, we can't use `fixup` phase itself since it proves to be useful. We should probably define our own phase where wrappers are generated.
