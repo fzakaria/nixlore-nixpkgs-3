@@ -1,15 +1,16 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "Pitometsu" <Pitometsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add Paket2Nix-1.0.2.0
-Date: Fri, 20 Nov 2015 12:08:59 +0000
-Message-ID: <11158.c158378537@nixpkgs.nixlore.dev>
-In-Reply-To: <11158@nixpkgs.nixlore.dev>
-References: <11158@nixpkgs.nixlore.dev>
+Subject: MOC: (81!) Resampling not supported!
+Date: Fri, 20 Nov 2015 12:14:36 +0000
+Message-ID: <11169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11158#issuecomment-158378537
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11169
+X-GitHub-Login: Pitometsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please name commit in a proper way following our `CONTRIBUTING.md`.
+When use `mocp` over `jack` it can't change sample rate. Should use `libresamplerate` for this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11169
