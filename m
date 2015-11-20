@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "rohitasva" <rohitasva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildPythonPackage uses postFixup for itself
-Date: Fri, 20 Nov 2015 12:59:51 +0000
-Message-ID: <9204.c158392832@nixpkgs.nixlore.dev>
-In-Reply-To: <9204@nixpkgs.nixlore.dev>
-References: <9204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dd-agent: added pg8000 python module as dependency
+Date: Fri, 20 Nov 2015 22:58:25 +0000
+Message-ID: <9222.closed.1448060305@nixpkgs.nixlore.dev>
+In-Reply-To: <9222@nixpkgs.nixlore.dev>
+References: <9222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9204#issuecomment-158392832
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9222
+X-GitHub-Login: rohitasva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed, we can't use `fixup` phase itself since it proves to be useful. We should probably define our own phase where wrappers are generated.
+Closed without merging.
