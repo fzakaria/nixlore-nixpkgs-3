@@ -1,15 +1,17 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs Upstream Dependencies are Offline or Their Declared hash Differs from Actual hash
-Date: Fri, 20 Nov 2015 22:16:17 +0000
-Message-ID: <11177.closed.1448057777@nixpkgs.nixlore.dev>
-In-Reply-To: <11177@nixpkgs.nixlore.dev>
-References: <11177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Composable docker images with Nix
+Date: Fri, 20 Nov 2015 22:47:21 +0000
+Message-ID: <11156.c158547977@nixpkgs.nixlore.dev>
+In-Reply-To: <11156@nixpkgs.nixlore.dev>
+References: <11156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11177
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11156#issuecomment-158547977
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+There is a problem with this approach however... it's not possible to change ownership of the files.
+
+How couldn't I think of that :( So for the cases where, e.g., root files are needed in docker or anything special, one might still `runInLinuxVM`. So that's still something possible, except it will need kvm.
