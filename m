@@ -1,50 +1,91 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] dunst service: Add test
-Date: Fri, 20 Nov 2015 11:56:23 +0000
-Message-ID: <11167.patch.f111cb755160@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] fixup! Add: dunst service
+Date: Fri, 20 Nov 2015 11:56:24 +0000
+Message-ID: <11167.patch.050ebe1752cb@nixpkgs.nixlore.dev>
 In-Reply-To: <11167@nixpkgs.nixlore.dev>
 References: <11167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11167/commits/f111cb755160631b84d5692798d46f8828f529a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11167/commits/050ebe1752cb1e792ed4a054b6f38cc6ea35c34e
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/dunst.nix | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
- create mode 100644 nixos/tests/dunst.nix
+ nixos/modules/services/desktops/dunst.nix | 33 +++++++++++++----------
+ 1 file changed, 19 insertions(+), 14 deletions(-)
 
-diff --git a/nixos/tests/dunst.nix b/nixos/tests/dunst.nix
-new file mode 100644
-index 000000000000..0ad4ce70a72b
---- /dev/null
-+++ b/nixos/tests/dunst.nix
-@@ -0,0 +1,25 @@
-+import ./make-test.nix (
-+    { pkgs, ... } : {
-+        name = "dunst";
-+        meta = with pkgs.stdenv.lib.maintainers; {
-+            maintainers = [ matthiasbeyer ];
-+        };
-+
-+        nodes = {
-+            dunst = { config, pkgs, ... }: {
-+                services.xserver.enable = true;
-+                services.dunst.enable   = true;
-+                environment.systemPackages = [ pkgs.libnotify ];
-+            };
-+        };
-+
-+        testScript = ''
-+            startAll;
-+
-+            $dunst->execute("echo Waiting for dunst now");
-+            $dunst->waitForUnit("dunst.service");
-+
-+            $dunst->succeed("notify-send 'HelloWorld'");
-+        '';
-+    }
-+)
+diff --git a/nixos/modules/services/desktops/dunst.nix b/nixos/modules/services/desktops/dunst.nix
+index faf824c8f931..5141e9628a9f 100644
+--- a/nixos/modules/services/desktops/dunst.nix
++++ b/nixos/modules/services/desktops/dunst.nix
+@@ -106,12 +106,12 @@ with lib;
+                     default = false;
+                     description = ''
+                         Allow a small subset of html markup:
+-                          <b>bold</b>
+-                          <i>italic</i>
+-                          <s>strikethrough</s>
+-                          <u>underline</u>
++                          <literal><b>bold</b></literal>
++                          <literal><i>italic</i></literal>
++                          <literal><s>strikethrough</s></literal>
++                          <literal><u>underline</u></literal>
+                         For a complete reference see
+-                        <http://developer.gnome.org/pango/stable/PangoMarkupFormat.html>.
++                        <link xlink:href="http://developer.gnome.org/pango/stable/PangoMarkupFormat.html"/>.
+                         If markup is not allowed, those tags will be stripped
+                         out of the message.
+                     '';
+@@ -122,12 +122,12 @@ with lib;
+                     default = ''<b>%s</b>\n%b'';
+                     description = ''
+                         The format of the message.  Possible variables are:
+-                          %a  appname
+-                          %s  summary
+-                          %b  body
+-                          %i  iconname (including its path)
+-                          %I  iconname (without its path)
+-                          %p  progress value if set ([  0%] to [100%]) or nothing
++                          <literal>%a</literal> appname
++                          <literal>%s</literal> summary
++                          <literal>%b</literal> body
++                          <literal>%i</literal> iconname (including its path)
++                          <literal>%I</literal> iconname (without its path)
++                          <literal>%p</literal> progress value if set ([  0%] to [100%]) or nothing
+                         Markup is allowed
+                     '';
+                 };
+@@ -154,7 +154,10 @@ with lib;
+                     default = "right";
+                     description = ''
+                         Alignment of message text.
+-                        Possible values are "left", "center" and "right".
++                        Possible values are
++                        <literal>"left"</literal>,
++                        <literal>"center</literal>" and
++                        <literal>"right</literal>".
+                     '';
+                 };
+ 
+@@ -164,7 +167,8 @@ with lib;
+                     description = ''
+                         The frequency with wich text that is longer than the
+                         notification window allows bounces back and forth.
+-                        This option conflicts with "word_wrap".
++                        This option conflicts with
++                        <literal>"word_wrap"</literal>.
+                         Set to 0 to disable.
+                     '';
+                 };
+@@ -192,7 +196,8 @@ with lib;
+                     type = types.bool;
+                     default = false;
+                     description = ''
+-                        Ignore newlines '\n' in notifications.
++                        Ignore newlines <literal>'\n'</literal> in
++                        notifications.
+                     '';
+                 };
+ 
