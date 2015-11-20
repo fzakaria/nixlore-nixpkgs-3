@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: adds Net::Netmask and String::Random perl modules
-Date: Mon, 16 Nov 2015 12:11:55 +0000
-Message-ID: <7477.c157010237@nixpkgs.nixlore.dev>
-In-Reply-To: <7477@nixpkgs.nixlore.dev>
-References: <7477@nixpkgs.nixlore.dev>
+Subject: Re: A mechanism to run containers on different "channels" from their hosts
+Date: Fri, 20 Nov 2015 20:24:15 +0000
+Message-ID: <7467.c158515061@nixpkgs.nixlore.dev>
+In-Reply-To: <7467@nixpkgs.nixlore.dev>
+References: <7467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7477#issuecomment-157010237
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7467#issuecomment-158515061
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping
+Close as this issue is solved by #11106.
