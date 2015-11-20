@@ -1,17 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Automatically mention potential reviewers on pull-requests using mention-bot
-Date: Fri, 20 Nov 2015 00:04:54 +0000
-Message-ID: <11160.c158239172@nixpkgs.nixlore.dev>
-In-Reply-To: <11160@nixpkgs.nixlore.dev>
-References: <11160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zkfuse: init
+Date: Fri, 20 Nov 2015 00:56:04 +0000
+Message-ID: <11161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11160#issuecomment-158239172
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11161
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas mentioned it in his talk at http://youtu.be/PjAmr22FZts?t=27m42s
+This packages `zkfuse`, which allows for mounting a Zookeeper instance as a file-system.
 
-from a quick look this seams to be great. we should try it out!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11161
+base-commit: af79c2ac59a0e9c16054f1836beb87f5e74141b2
