@@ -1,30 +1,18 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] Start after the multi-user target
-Date: Fri, 20 Nov 2015 11:56:32 +0000
-Message-ID: <11167.patch.cb9be85ebc56@nixpkgs.nixlore.dev>
-In-Reply-To: <11167@nixpkgs.nixlore.dev>
-References: <11167@nixpkgs.nixlore.dev>
+Subject: Replace magic sed for Python argv[0] with a python wrapper.
+Date: Fri, 20 Nov 2015 11:58:42 +0000
+Message-ID: <11168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11167/commits/cb9be85ebc569cc79e7bbafb8adb1da7921ab3ca
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11168
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/desktops/dunst.nix | 1 +
- 1 file changed, 1 insertion(+)
+[Magic sed line](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/python-packages.nix#L46-L77) is something that probably just @aszlig can maintain, so I propose a simplification.
 
-diff --git a/nixos/modules/services/desktops/dunst.nix b/nixos/modules/services/desktops/dunst.nix
-index 2d11b6f408b2..dc69f041b224 100644
---- a/nixos/modules/services/desktops/dunst.nix
-+++ b/nixos/modules/services/desktops/dunst.nix
-@@ -427,6 +427,7 @@ with lib;
- 
-         systemd.services.dunst = {
-             description = "Dunst Daemon";
-+            after       = [ "multi-user.target" ];
-             wants       = [ "graphical.target" ];
- 
-             serviceConfig = {
+Not sure what the best approach would be, but current `exec -a bla` also doesn't work.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11168
