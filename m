@@ -1,15 +1,15 @@
-From: "mixis" <mixis@users.noreply.github.com>
+From: "spwhitt" <spwhitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen: 4.5.1 -> 4.5.2
-Date: Fri, 20 Nov 2015 16:09:21 +0000
-Message-ID: <11173.c158445554@nixpkgs.nixlore.dev>
-In-Reply-To: <11173@nixpkgs.nixlore.dev>
-References: <11173@nixpkgs.nixlore.dev>
+Subject: Re: Replace magic sed for Python argv[0] with a python wrapper.
+Date: Fri, 20 Nov 2015 16:11:49 +0000
+Message-ID: <11168.c158446188@nixpkgs.nixlore.dev>
+In-Reply-To: <11168@nixpkgs.nixlore.dev>
+References: <11168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11173#issuecomment-158445554
-X-GitHub-Login: mixis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11168#issuecomment-158446188
+X-GitHub-Login: spwhitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please note: xen 4.5.0 is still vulnerable and used for "xen_xenServer". @ts468 likely knows better what to do about that.
+Is my approach missing something? https://github.com/NixOS/nixpkgs/pull/7931
