@@ -1,17 +1,21 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installation of "hello" fails on Raspberry Pi
-Date: Fri, 20 Nov 2015 10:53:22 +0000
-Message-ID: <11018.c158357730@nixpkgs.nixlore.dev>
-In-Reply-To: <11018@nixpkgs.nixlore.dev>
-References: <11018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trv: init at 0.1.3
+Date: Fri, 20 Nov 2015 13:06:57 +0000
+Message-ID: <10971.c158396519@nixpkgs.nixlore.dev>
+In-Reply-To: <10971@nixpkgs.nixlore.dev>
+References: <10971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11018#issuecomment-158357730
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10971#issuecomment-158396519
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`The /nix is actually a 16GiB USB stick, mounted to the /nix,`
+Travis fails because of
 
-which filesystem is it formatted with?
+```
+The log length has exceeded the limit of 4 MB (this usually means that the test suite is raising the same exception over and over).
+```
+
+I will build this locally.
