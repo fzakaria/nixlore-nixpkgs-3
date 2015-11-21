@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python memory_profiler: 0.27 -> 0.39
-Date: Sat, 21 Nov 2015 13:16:29 +0000
-Message-ID: <11148.c158639504@nixpkgs.nixlore.dev>
-In-Reply-To: <11148@nixpkgs.nixlore.dev>
-References: <11148@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs Upstream Dependencies are Offline or Their Declared hash Differs from Actual hash
+Date: Sat, 21 Nov 2015 13:26:47 +0000
+Message-ID: <11177.c158640282@nixpkgs.nixlore.dev>
+In-Reply-To: <11177@nixpkgs.nixlore.dev>
+References: <11177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11148#issuecomment-158639504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11177#issuecomment-158640282
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`licenses.bsd` doesn't exist, causing an evaluation error. We have various variants in there.
+That's what the `outputHash` grep is for, I believe. Only fixed-output derivations can access network and thus download http://nixos.org/nix/manual/#fixed-output-drvs. Usage of them for anything but fetches is rare in our nixpkgs, I think, except for the recently added `texlive` packages (all of them, i.e. thousands).
