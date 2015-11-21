@@ -1,38 +1,125 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] libpng: security and maintenance 1.6.18 -> 1.6.19
-Date: Sat, 21 Nov 2015 19:17:50 +0000
-Message-ID: <11192.patch.cc86857601da@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] bzip2: Get rid of the custom builder.sh.
+Date: Sat, 21 Nov 2015 19:17:51 +0000
+Message-ID: <11192.patch.96648a8526e8@nixpkgs.nixlore.dev>
 In-Reply-To: <11192@nixpkgs.nixlore.dev>
 References: <11192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11192/commits/cc86857601da5685a30da76665914af0cd744530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11192/commits/96648a8526e8e9a8dc7d56a1572cea717ec20403
 X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #11030, CVE-2015-{7981,8126}.
----
- pkgs/development/libraries/libpng/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Everything the builder.sh did can be done with the generic builder which
+makes it easier to override attributes and also easier to read.
 
-diff --git a/pkgs/development/libraries/libpng/default.nix b/pkgs/development/libraries/libpng/default.nix
-index 53777a0c56f0..a2454aa02f04 100644
---- a/pkgs/development/libraries/libpng/default.nix
-+++ b/pkgs/development/libraries/libpng/default.nix
-@@ -3,11 +3,11 @@
- assert zlib != null;
+The reason I've done this is because of #10820, which tries to override
+the preBuild hook, but the latter is hardcoded in the builder.sh of
+bzip2.
+
+I have compared the output of this against the previous version and the
+only things that were different were timestamps in libbz2.a.
+
+Signed-off-by: aszlig <aszlig@redmoonstudios.org>
+---
+ pkgs/tools/compression/bzip2/builder.sh  | 24 --------------
+ pkgs/tools/compression/bzip2/default.nix | 42 +++++++++++++++++++-----
+ 2 files changed, 33 insertions(+), 33 deletions(-)
+ delete mode 100644 pkgs/tools/compression/bzip2/builder.sh
+
+diff --git a/pkgs/tools/compression/bzip2/builder.sh b/pkgs/tools/compression/bzip2/builder.sh
+deleted file mode 100644
+index a598dfcf808c..000000000000
+--- a/pkgs/tools/compression/bzip2/builder.sh
++++ /dev/null
+@@ -1,24 +0,0 @@
+-source $stdenv/setup
+-installFlags="PREFIX=$out"
+-
+-if test -n "$sharedLibrary"; then
+-
+-    preBuild() {
+-        make -f Makefile-libbz2_so
+-    }
+-
+-    preInstall() {
+-        mkdir -p $out/lib
+-        mv libbz2.so* $out/lib
+-        (cd $out/lib && ln -s libbz2.so.1.0.? libbz2.so && ln -s libbz2.so.1.0.? libbz2.so.1);
+-    }
+-    
+-fi
+-
+-postInstall() {
+-    rm $out/bin/bunzip2* $out/bin/bzcat*
+-    ln -s bzip2 $out/bin/bunzip2
+-    ln -s bzip2 $out/bin/bzcat
+-}
+-
+-genericBuild
+diff --git a/pkgs/tools/compression/bzip2/default.nix b/pkgs/tools/compression/bzip2/default.nix
+index 74da91431a43..a485bf5eab68 100644
+--- a/pkgs/tools/compression/bzip2/default.nix
++++ b/pkgs/tools/compression/bzip2/default.nix
+@@ -1,11 +1,13 @@
+ { stdenv, fetchurl, linkStatic ? false }:
  
- let
--  version = "1.6.18";
--  sha256 = "0qq96rf31483kxz32h6l6921hy6p2v2pfqfvc74km229g4xw241f";
-+  version = "1.6.19";
-+  sha256 = "1s1mmkl79ghiczi2x2rbnp6y70v4c5pr8g3icxn9h5imymbmc71i";
-   patch_src = fetchurl {
-     url = "mirror://sourceforge/libpng-apng/libpng-${version}-apng.patch.gz";
--    sha256 = "0g2ljh2vhclas1hacys1c4gk6l6hyy6sngb2yvdsnjz50nyq16kv";
-+    sha256 = "0bgqkac16yhl0zwjzq2zwkixg2l2x3a6blbk3k0wqz0lza2a6jrh";
+-let version = "1.0.6"; in
++let
++  version = "1.0.6";
+ 
+-stdenv.mkDerivation {
+-  name = "bzip2-${version}";
++  sharedLibrary = !stdenv.isDarwin && !(stdenv ? isStatic)
++               && stdenv.system != "i686-cygwin" && !linkStatic;
+ 
+-  builder = ./builder.sh;
++in stdenv.mkDerivation {
++  name = "bzip2-${version}";
+ 
+   src = fetchurl {
+     url = "http://www.bzip.org/${version}/bzip2-${version}.tar.gz";
+@@ -23,14 +25,36 @@ stdenv.mkDerivation {
+     '';
    };
-   whenPatched = stdenv.lib.optionalString apngSupport;
+ 
+-  sharedLibrary =
+-    !stdenv.isDarwin && !(stdenv ? isStatic) && stdenv.system != "i686-cygwin" && !linkStatic;
++  preBuild = stdenv.lib.optionalString sharedLibrary ''
++    make -f Makefile-libbz2_so
++  '';
++
++  preInstall = stdenv.lib.optionalString sharedLibrary ''
++    mkdir -p $out/lib
++    mv libbz2.so* $out/lib
++    ( cd $out/lib &&
++      ln -s libbz2.so.1.0.? libbz2.so &&
++      ln -s libbz2.so.1.0.? libbz2.so.1
++    )
++  '';
++
++  installFlags = [ "PREFIX=$(out)" ];
++
++  postInstall = ''
++    rm $out/bin/bunzip2* $out/bin/bzcat*
++    ln -s bzip2 $out/bin/bunzip2
++    ln -s bzip2 $out/bin/bzcat
++  '';
+ 
+-  patchPhase = stdenv.lib.optionalString stdenv.isDarwin "substituteInPlace Makefile --replace 'CC=gcc' 'CC=clang'";
++  patchPhase = stdenv.lib.optionalString stdenv.isDarwin ''
++    substituteInPlace Makefile --replace 'CC=gcc' 'CC=clang'
++  '';
+ 
+-  preConfigure = "substituteInPlace Makefile --replace '$(PREFIX)/man' '$(PREFIX)/share/man'";
++  preConfigure = ''
++    substituteInPlace Makefile --replace '$(PREFIX)/man' '$(PREFIX)/share/man'
++  '';
+ 
+-  makeFlags = if linkStatic then "LDFLAGS=-static" else "";
++  makeFlags = stdenv.lib.optional linkStatic "LDFLAGS=-static";
+ 
+   inherit linkStatic;
  
