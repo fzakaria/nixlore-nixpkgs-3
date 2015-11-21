@@ -1,15 +1,15 @@
 From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fixed hostId on installation media
-Date: Sat, 21 Nov 2015 14:14:51 +0000
-Message-ID: <11085.c158645490@nixpkgs.nixlore.dev>
-In-Reply-To: <11085@nixpkgs.nixlore.dev>
-References: <11085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Change the preset networking.hostId to use `mkDefault` so it can be easily changed by the user later.
+Date: Sat, 21 Nov 2015 14:15:14 +0000
+Message-ID: <11185.c158645505@nixpkgs.nixlore.dev>
+In-Reply-To: <11185@nixpkgs.nixlore.dev>
+References: <11185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11085#issuecomment-158645490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11185#issuecomment-158645505
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@CMCDragonkai Thanks, as you know more about the details, it would be good to provide additional documentation, such that users do not keep the default value when they use it the same way as you did, in order to avoid surprises.
+I would add it next to the ZFS documentation if we have any.
