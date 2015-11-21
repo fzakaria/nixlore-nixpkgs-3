@@ -1,15 +1,19 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add a way to pin a NixOS version within the module system.
-Date: Sat, 21 Nov 2015 00:05:33 +0000
-Message-ID: <11106.c158563440@nixpkgs.nixlore.dev>
-In-Reply-To: <11106@nixpkgs.nixlore.dev>
-References: <11106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Bumps version of some Perl packages related to e-mail
+Date: Sat, 21 Nov 2015 00:06:59 +0000
+Message-ID: <11178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11106#issuecomment-158563440
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11178
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nice, thanks :)
+Verfied using nox-review to build under latest nixpkgs release (3087ef3).
+
+CC @ocharles as maintainer of a few of these packages (I also added myself as maintainer, hope you don't mind)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11178
+base-commit: a6c42b59459ad08a76fa13fc4019f93ae8d75335
