@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC 7.10 isn't built with a GHC bindist
-Date: Sat, 21 Nov 2015 11:11:13 +0000
-Message-ID: <11179.c158628437@nixpkgs.nixlore.dev>
-In-Reply-To: <11179@nixpkgs.nixlore.dev>
-References: <11179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Emem 0.2.11
+Date: Sat, 21 Nov 2015 11:34:02 +0000
+Message-ID: <11181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11179#issuecomment-158628437
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11181
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supporting a post 7.8.x binary snapshot is complicated and I didn't bother to pursue the issue because it's a build-time only dependency. If you want to give it a shot, then I am all for it of course!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11181
+base-commit: 373da3b815bd9512ed96abe51e8fd94e7cdab276
