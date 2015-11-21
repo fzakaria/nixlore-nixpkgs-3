@@ -1,23 +1,30 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Modemmanager systemd service missing?
-Date: Sat, 21 Nov 2015 23:03:24 +0000
-Message-ID: <11197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Composable docker images with Nix
+Date: Sat, 21 Nov 2015 23:20:13 +0000
+Message-ID: <11156.c158690018@nixpkgs.nixlore.dev>
+In-Reply-To: <11156@nixpkgs.nixlore.dev>
+References: <11156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11197
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11156#issuecomment-158690018
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm on 16.03pre71289.7ae05ed, amd64.
+Alright... I've finally managed to get something from the docker library hub written in nix. I started from something simple, redis.
 
-I wanted to use 4g modem but have some problems with it. I added modemmanager to system packages in /etc/nixos, the package is installed but looks like service is missing, there is no configuration option to enable it and there is no systemd service despite the fact that service provides systemd service file.
+So this is the dockerfile: https://github.com/docker-library/redis/blob/8929846148513a1e35e4212003965758112f8b55/3.0/Dockerfile
+And this is our nix expression (still missing the gosu entrypoint): https://github.com/NixOS/nixpkgs/blob/f5412cfc12d93c4bf9a8750bba90e4fcd7f3552f/pkgs/top-level/docker-library.nix#L29
 
-Am I missing something?
+Also it's possible to `redis.override { fromImage = utils; }`, which makes it easy to create containers for production or for development.
 
-Similar problem I have with geoclue2 package, but this is even more fun.
-The geoclue2 package provides systemd serivce and provides configuration option: `services.geoclue2.enable`. Despite the fact I enabled it and added manually to system packages as well I don't have geoclue2 service in my system :(
+That opens up to `pkgs/top-level/docker-library.nix`, hence `pkgs.dockerLibrary`. However we probably won't enable those for hydra.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11197
+Note that `runAsRoot` runs in a linux vm, so it requires kvm, and uses overlayfs, which is the only simple "union" fs available by default in our kernel. It's still not complete as the instrumentation doesn't take in account deleted files, but that's easy to do.
+
+**TODO**:
+- [x] Short term: use `tarsum` instead of our `nix-hash`. Our `nix-hash` works on directory but we need to sum the layer.tar.
+- [x] Short term: export an image to a single tarball, i.e. `docker export` -> `exportImage`.
+- [x] Short term: take in account deleted files when using overlayfs.
+- [ ] Long term: add instrumentation to manipulate tarballs. Most of docker impure commands are useradd, creating root files, ecc., which with some tooling they may be done by tweaking directly the layer.tar instead of the filesystem, thus avoiding even the kvm, making it fully pure.
