@@ -1,15 +1,79 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam Controller unable to pair
-Date: Sat, 21 Nov 2015 22:49:14 +0000
-Message-ID: <10646.c158688618@nixpkgs.nixlore.dev>
-In-Reply-To: <10646@nixpkgs.nixlore.dev>
-References: <10646@nixpkgs.nixlore.dev>
+Subject: Re: Naming of packages
+Date: Sat, 21 Nov 2015 22:57:49 +0000
+Message-ID: <11052.c158688936@nixpkgs.nixlore.dev>
+In-Reply-To: <11052@nixpkgs.nixlore.dev>
+References: <11052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10646#issuecomment-158688618
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11052#issuecomment-158688936
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to buy and use a Steam controller, so I'll assign this to myself. I'll probably have to wait a week or so for the controller to arrive, though.
+or maybe allow nix to use that "crazy" names and keep original names for all packages?
+
+Small comment from person who is testing nixos for 2 months as user/admin. It's a little crazy that there are 3 names for packages which gives me a lot of headaches and I waste time because of this. 
+
+For most user/admin tasks you need one name, the package name. In certain situations you need source package name which can generate few different packages (in nix it's attribute name).
+1. that's crazy that in nixos source package and package names are completely different even it it's 1:1 mapping (for example vimPlugins.ipython -> vimplugin-vim-ipython-2015-06-23)
+2. names of packages are very inconsistent, example: 
+
+```
+nixos.pythonDocs.pdf_letter.python31                            python31-docs-pdf-letter-3.1.5
+nixos.python34Packages.sip                                      sip-4.14.7
+```
+
+that's cool that python libraries are prefixed with `python-` and "programs" are not, but why attribute name is not following that pattern?
+Also, some packages are not even following prefix pattern, for example syncthing is a program and in nixos its name is:
+
+```
+nixpkgs.go14Packages.syncthing                                  go1.4-syncthing-v0.11.25
+nixpkgs.go14Packages.syncthing-lib                              go1.4-syncthing-v0.11.25
+nixpkgs.syncthing                                               go1.4-syncthing-v0.11.25
+```
+
+?? It's confusing.
+3. There is third name in nixos, in nixpkgs in top-packages.nix:
+
+```
+  googleAuthenticator = callPackage ../os-specific/linux/google-authenticator { };
+```
+
+For some packages the same name is used and that very nice, but what's a huge duplication, so much writing:
+
+```
+  dnstop = callPackage ../tools/networking/dnstop { };
+  dhcp = callPackage ../tools/networking/dhcp { };
+  dhcpdump = callPackage ../tools/networking/dhcpdump { };
+  dhcpcd = callPackage ../tools/networking/dhcpcd { };
+  di = callPackage ../tools/system/di { };
+  diffoscope = callPackage ../tools/misc/diffoscope { };
+  diffstat = callPackage ../tools/text/diffstat { };
+  diffutils = callPackage ../tools/text/diffutils { };
+```
+
+What do you think guys about just keeping nix files with packages in directories and import them all during build time? This will simplify a lot from management point of view, adding packages, updating them will be much easier which can as well be on of the factors to attract users. That's what happened to Arch, it's extremely easy to build a package, write a file, put it and go!
+
+I know that sometimes there is a need to pass environment or arguments to callPackage function, but maybe that can be done "automatically" or by some injection mechanism?
+
+As well, the default.nix for packages is a little redundant, if I understand correctly nixos don't want to keep all versions like for example gentoo is doing, it wants to roll :-) There are of course special packages like python, gcc and few others and then you are using more nix files per package, but woulnd't be simples just instead of:
+
+```
+package1/default.nix
+package2/default.nix
+package3/1.0.nix
+package3/2.0.nix
+```
+
+just have
+
+```
+package1.nix
+package2.nix
+package3-1.0.nix
+package3-2.0.nix
+```
+
+?
