@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs Upstream Dependencies are Offline or Their Declared hash Differs from Actual hash
-Date: Sat, 21 Nov 2015 16:04:30 +0000
-Message-ID: <11177.c158658908@nixpkgs.nixlore.dev>
-In-Reply-To: <11177@nixpkgs.nixlore.dev>
-References: <11177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipelight: Add support for 32 bit linux via #9000
+Date: Sat, 21 Nov 2015 16:05:42 +0000
+Message-ID: <11060.c158658975@nixpkgs.nixlore.dev>
+In-Reply-To: <11060@nixpkgs.nixlore.dev>
+References: <11060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11177#issuecomment-158658908
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11060#issuecomment-158658975
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Second question: you can code an arbitrary fetcher &ndash; we have fetchgit, fetchzip, fetchsvn, ... it's an arbitrary builder that is given access to network because the hash of output is specified in advance.
+If you followed the instructions about deleting the plugin registration cache your should see your
+plugin in the `about:plugins` listing. Mine is:
+
+_Silverlight Plug-In_ and refers to: `Path: /nix/store/jpqpwc7nnwpwbsa3w6wpiazwdlzrnz4y-pipelight-0.2.8/lib/pipelight/libpipelight-silverlight5.1.so`.
+
+I'm a bit outdated on my 32 bit computer. I should upgrade soon. I will definitely try this out after
+the upgrade.
