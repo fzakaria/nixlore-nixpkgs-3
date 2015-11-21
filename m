@@ -1,40 +1,36 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/19] gtk: 3.18.4 -> 3.18.5
-Date: Sat, 21 Nov 2015 19:17:52 +0000
-Message-ID: <11192.patch.6e9f0df8bdde@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/19] libinput: 1.0.1 -> 1.1.1
+Date: Sat, 21 Nov 2015 19:17:53 +0000
+Message-ID: <11192.patch.b809f886c0bd@nixpkgs.nixlore.dev>
 In-Reply-To: <11192@nixpkgs.nixlore.dev>
 References: <11192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11192/commits/6e9f0df8bdde24bee4a18235ed64f47c580c45d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11192/commits/b809f886c0bdbd4665fc65a4c308d38a30c368d8
 X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gtk+/3.x.nix | 4 ++--
+ pkgs/development/libraries/libinput/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
-index 174f12fc68ca..248c4fa385e1 100644
---- a/pkgs/development/libraries/gtk+/3.x.nix
-+++ b/pkgs/development/libraries/gtk+/3.x.nix
-@@ -10,7 +10,7 @@ assert cupsSupport -> cups != null;
+diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
+index ed97952940a9..430743af96ad 100644
+--- a/pkgs/development/libraries/libinput/default.nix
++++ b/pkgs/development/libraries/libinput/default.nix
+@@ -15,11 +15,11 @@ in
  
- let
-   ver_maj = "3.18";
--  ver_min = "4";
-+  ver_min = "5";
-   version = "${ver_maj}.${ver_min}";
- in
+ with stdenv.lib;
  stdenv.mkDerivation rec {
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+-  name = "libinput-1.0.2";
++  name = "libinput-1.1.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gtk+/${ver_maj}/gtk+-${version}.tar.xz";
--    sha256 = "5400dcf280d28d24606f33d59ed48c717f7d3db425d4b6fb52e8002f0c76c7eb";
-+    sha256 = "107aeb9a4244ce3c044becdd6dffc32d83202595181597180d4c736302a71852";
+     url = "http://www.freedesktop.org/software/libinput/${name}.tar.xz";
+-    sha256 = "1fggbi8w8r7mayyk7zwqrqf3ni95y2703vcpggxqq7yjdgw0bld3";
++    sha256 = "05yxz3cds65zmzj98yhsrwvnkv8c7n3zs2fksjzs2fy7vlrv9qid";
    };
  
-   nativeBuildInputs = [ pkgconfig gettext gobjectIntrospection perl ];
+   configureFlags = [
