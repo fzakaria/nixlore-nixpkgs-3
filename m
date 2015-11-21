@@ -1,18 +1,17 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GHC 7.10 isn't built with a GHC bindist
-Date: Sat, 21 Nov 2015 07:09:33 +0000
-Message-ID: <11179@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs Upstream Dependencies are Offline or Their Declared hash Differs from Actual hash
+Date: Sat, 21 Nov 2015 08:38:10 +0000
+Message-ID: <11177.c158613036@nixpkgs.nixlore.dev>
+In-Reply-To: <11177@nixpkgs.nixlore.dev>
+References: <11177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11179
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11177#issuecomment-158613036
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As someone who generally works with master, it's not the most convenient thing to need to build two copies of GHC (40+ minutes on my 8-core i7) to do any dev work.
+> Strange, I can not find it, but the link that You provided was very useful.
 
-Has someone tried to add the GHC 7.8 bindist to nixpkgs and it ended up being complicated, or has this issue just not been noticed yet?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11179
+IIRC the mailer doesn't send messages to people that are known to already have the message, e.g. the sender or additional recipients.
