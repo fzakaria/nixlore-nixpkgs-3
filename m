@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager and dnsmasq binary
-Date: Fri, 06 Nov 2015 10:17:28 +0000
-Message-ID: <7593.closed.1446805048@nixpkgs.nixlore.dev>
-In-Reply-To: <7593@nixpkgs.nixlore.dev>
-References: <7593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] WIP: splitting packages into multiple outputs
+Date: Sat, 21 Nov 2015 16:07:03 +0000
+Message-ID: <7701.c158659039@nixpkgs.nixlore.dev>
+In-Reply-To: <7701@nixpkgs.nixlore.dev>
+References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7593
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701#issuecomment-158659039
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hmm, after merging staging and resolving lots of conflicts (as pushed), my system builds fine but X won't start. It fails to detect any screens, and logs don't show anything else (tried both nvidia and nouveau) :-/
