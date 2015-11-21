@@ -1,125 +1,40 @@
-From: "aszlig" <aszlig@redmoonstudios.org>
+From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] bzip2: Get rid of the custom builder.sh.
-Date: Sat, 21 Nov 2015 19:17:51 +0000
-Message-ID: <11192.patch.96648a8526e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] gtk: 3.18.4 -> 3.18.5
+Date: Sat, 21 Nov 2015 19:17:52 +0000
+Message-ID: <11192.patch.6e9f0df8bdde@nixpkgs.nixlore.dev>
 In-Reply-To: <11192@nixpkgs.nixlore.dev>
 References: <11192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11192/commits/96648a8526e8e9a8dc7d56a1572cea717ec20403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11192/commits/6e9f0df8bdde24bee4a18235ed64f47c580c45d7
 X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Everything the builder.sh did can be done with the generic builder which
-makes it easier to override attributes and also easier to read.
-
-The reason I've done this is because of #10820, which tries to override
-the preBuild hook, but the latter is hardcoded in the builder.sh of
-bzip2.
-
-I have compared the output of this against the previous version and the
-only things that were different were timestamps in libbz2.a.
-
-Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/tools/compression/bzip2/builder.sh  | 24 --------------
- pkgs/tools/compression/bzip2/default.nix | 42 +++++++++++++++++++-----
- 2 files changed, 33 insertions(+), 33 deletions(-)
- delete mode 100644 pkgs/tools/compression/bzip2/builder.sh
+ pkgs/development/libraries/gtk+/3.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/compression/bzip2/builder.sh b/pkgs/tools/compression/bzip2/builder.sh
-deleted file mode 100644
-index a598dfcf808c..000000000000
---- a/pkgs/tools/compression/bzip2/builder.sh
-+++ /dev/null
-@@ -1,24 +0,0 @@
--source $stdenv/setup
--installFlags="PREFIX=$out"
--
--if test -n "$sharedLibrary"; then
--
--    preBuild() {
--        make -f Makefile-libbz2_so
--    }
--
--    preInstall() {
--        mkdir -p $out/lib
--        mv libbz2.so* $out/lib
--        (cd $out/lib && ln -s libbz2.so.1.0.? libbz2.so && ln -s libbz2.so.1.0.? libbz2.so.1);
--    }
--    
--fi
--
--postInstall() {
--    rm $out/bin/bunzip2* $out/bin/bzcat*
--    ln -s bzip2 $out/bin/bunzip2
--    ln -s bzip2 $out/bin/bzcat
--}
--
--genericBuild
-diff --git a/pkgs/tools/compression/bzip2/default.nix b/pkgs/tools/compression/bzip2/default.nix
-index 74da91431a43..a485bf5eab68 100644
---- a/pkgs/tools/compression/bzip2/default.nix
-+++ b/pkgs/tools/compression/bzip2/default.nix
-@@ -1,11 +1,13 @@
- { stdenv, fetchurl, linkStatic ? false }:
+diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
+index 174f12fc68ca..248c4fa385e1 100644
+--- a/pkgs/development/libraries/gtk+/3.x.nix
++++ b/pkgs/development/libraries/gtk+/3.x.nix
+@@ -10,7 +10,7 @@ assert cupsSupport -> cups != null;
  
--let version = "1.0.6"; in
-+let
-+  version = "1.0.6";
- 
--stdenv.mkDerivation {
--  name = "bzip2-${version}";
-+  sharedLibrary = !stdenv.isDarwin && !(stdenv ? isStatic)
-+               && stdenv.system != "i686-cygwin" && !linkStatic;
- 
--  builder = ./builder.sh;
-+in stdenv.mkDerivation {
-+  name = "bzip2-${version}";
+ let
+   ver_maj = "3.18";
+-  ver_min = "4";
++  ver_min = "5";
+   version = "${ver_maj}.${ver_min}";
+ in
+ stdenv.mkDerivation rec {
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "http://www.bzip.org/${version}/bzip2-${version}.tar.gz";
-@@ -23,14 +25,36 @@ stdenv.mkDerivation {
-     '';
+     url = "mirror://gnome/sources/gtk+/${ver_maj}/gtk+-${version}.tar.xz";
+-    sha256 = "5400dcf280d28d24606f33d59ed48c717f7d3db425d4b6fb52e8002f0c76c7eb";
++    sha256 = "107aeb9a4244ce3c044becdd6dffc32d83202595181597180d4c736302a71852";
    };
  
--  sharedLibrary =
--    !stdenv.isDarwin && !(stdenv ? isStatic) && stdenv.system != "i686-cygwin" && !linkStatic;
-+  preBuild = stdenv.lib.optionalString sharedLibrary ''
-+    make -f Makefile-libbz2_so
-+  '';
-+
-+  preInstall = stdenv.lib.optionalString sharedLibrary ''
-+    mkdir -p $out/lib
-+    mv libbz2.so* $out/lib
-+    ( cd $out/lib &&
-+      ln -s libbz2.so.1.0.? libbz2.so &&
-+      ln -s libbz2.so.1.0.? libbz2.so.1
-+    )
-+  '';
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  postInstall = ''
-+    rm $out/bin/bunzip2* $out/bin/bzcat*
-+    ln -s bzip2 $out/bin/bunzip2
-+    ln -s bzip2 $out/bin/bzcat
-+  '';
- 
--  patchPhase = stdenv.lib.optionalString stdenv.isDarwin "substituteInPlace Makefile --replace 'CC=gcc' 'CC=clang'";
-+  patchPhase = stdenv.lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace Makefile --replace 'CC=gcc' 'CC=clang'
-+  '';
- 
--  preConfigure = "substituteInPlace Makefile --replace '$(PREFIX)/man' '$(PREFIX)/share/man'";
-+  preConfigure = ''
-+    substituteInPlace Makefile --replace '$(PREFIX)/man' '$(PREFIX)/share/man'
-+  '';
- 
--  makeFlags = if linkStatic then "LDFLAGS=-static" else "";
-+  makeFlags = stdenv.lib.optional linkStatic "LDFLAGS=-static";
- 
-   inherit linkStatic;
- 
+   nativeBuildInputs = [ pkgconfig gettext gobjectIntrospection perl ];
