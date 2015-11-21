@@ -1,16 +1,15 @@
-From: "Pitometsu" <Pitometsu@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wanna have some audio packages
-Date: Sat, 21 Nov 2015 18:53:58 +0000
-Message-ID: <11190.c158672162@nixpkgs.nixlore.dev>
-In-Reply-To: <11190@nixpkgs.nixlore.dev>
-References: <11190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd module: Add OnFailure to systemd common unit options
+Date: Sat, 21 Nov 2015 18:55:27 +0000
+Message-ID: <11056.c158672238@nixpkgs.nixlore.dev>
+In-Reply-To: <11056@nixpkgs.nixlore.dev>
+References: <11056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11190#issuecomment-158672162
-X-GitHub-Login: Pitometsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11056#issuecomment-158672238
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp thank you for reference, just leave it here for now.
-Will implement it as soon as became strong enough for this.
+@offlinehacker Shouldn't we make a change-log entry for this change?
