@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] buildPythonPackage: use wheels internally
-Date: Sat, 21 Nov 2015 21:17:24 +0000
-Message-ID: <11086.c158682500@nixpkgs.nixlore.dev>
-In-Reply-To: <11086@nixpkgs.nixlore.dev>
-References: <11086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libressl: 2.2.4 -> 2.3.1
+Date: Sat, 21 Nov 2015 21:40:41 +0000
+Message-ID: <11196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11086#issuecomment-158682500
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11196
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also updated docs, all set now.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11196
+base-commit: b13c7186d6c840d45c260227ec8c7c79e1877b4b
