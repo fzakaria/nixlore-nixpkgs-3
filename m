@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amazonGlacierCmdInterface: add expression
-Date: Sun, 22 Nov 2015 09:15:07 +0000
-Message-ID: <6295.c158738592@nixpkgs.nixlore.dev>
-In-Reply-To: <6295@nixpkgs.nixlore.dev>
-References: <6295@nixpkgs.nixlore.dev>
+Subject: Re: Spidermonkey fails to compile on ARMv7
+Date: Sun, 22 Nov 2015 10:21:46 +0000
+Message-ID: <6257.c158743422@nixpkgs.nixlore.dev>
+In-Reply-To: <6257@nixpkgs.nixlore.dev>
+References: <6257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6295#issuecomment-158738592
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6257#issuecomment-158743422
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lovek323 ping, this is almost ready :-)
+This problem doesn't exist anymore at least on my boards.
