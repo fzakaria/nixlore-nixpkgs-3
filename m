@@ -1,44 +1,47 @@
 From: "Mitch Tishmack" <mitch.tishmack@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pythonPackages.jdatetime: init at 1.7.1
-Date: Sun, 22 Nov 2015 21:00:36 +0000
-Message-ID: <11216.patch.3af9cc1d9931@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pythonPackages.dateparser: init at 1.3.1
+Date: Sun, 22 Nov 2015 21:00:37 +0000
+Message-ID: <11216.patch.59959d001265@nixpkgs.nixlore.dev>
 In-Reply-To: <11216@nixpkgs.nixlore.dev>
 References: <11216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11216/commits/3af9cc1d9931a3f9fab775e5530e26a07c2f4426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11216/commits/59959d00126583b5cae91e8993728ffbd86c112c
 X-GitHub-Login: mitchty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/top-level/python-packages.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b9101caa5a31..0421f17c4909 100644
+index 0421f17c4909..80e0ea9bd633 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3323,6 +3323,24 @@ let
+@@ -3341,6 +3341,27 @@ let
      };
    });
  
-+  jdatetime = buildPythonPackage (rec {
-+    name = "jdatetime-${version}";
-+    version = "1.7.1";
++  dateparser = buildPythonPackage (rec {
++    name = "dateparser-${version}";
++    version = "0.3.1";
++    disabled = isPy3k;
 +
 +    src = pkgs.fetchurl {
-+      url = "http://pypi.python.org/packages/source/j/jdatetime/${name}.tar.gz";
-+      sha256 = "c08ba5791c2350b26e87ddf478bf223108146e241b6c949538221b54afd633ac";
++      url = "http://pypi.python.org/packages/source/d/dateparser/${name}.tar.gz";
++      sha256 = "56c291a45398e9172d53201ac213226989295749191c1f02d8f3b593b6f88e48";
 +    };
 +
-+    propagatedBuildInputs = with self; [ self.six ];
++    buildInputs = with self; [ nose nose-parameterized mock ];
++
++    propagatedBuildInputs = with self; [ self.six jdatetime pyyaml dateutil ];
 +
 +    meta = {
-+      description = "Jalali datetime binding for python";
-+      homepage = http://pypi.python.org/pypi/jdatetime;
-+      license = licenses.psfl;
++      description = "Date parsing library designed to parse dates from HTML pages";
++      homepage = http://pypi.python.org/pypi/dateparser;
++      license = licenses.bsd3;
 +    };
 +  });
 +
