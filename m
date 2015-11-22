@@ -1,32 +1,21 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [RFC] libssl abstraction, default to libressl instead of openssl
-Date: Sun, 22 Nov 2015 19:02:50 +0000
-Message-ID: <10468.c158789741@nixpkgs.nixlore.dev>
-In-Reply-To: <10468@nixpkgs.nixlore.dev>
-References: <10468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin: matplotlib: add needed inputs and set framework flag for darwin
+Date: Sun, 22 Nov 2015 19:21:56 +0000
+Message-ID: <10542.c158790962@nixpkgs.nixlore.dev>
+In-Reply-To: <10542@nixpkgs.nixlore.dev>
+References: <10542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10468#issuecomment-158789741
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10542#issuecomment-158790962
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Void Linux sounds as a Linux distribution, though
+Ok. But not sure, what would be the proper fix at upstream.
 
-Also see Gentoo's [overlay](https://github.com/gentoo/libressl/).
+Matplotlib has OS X specific check that some features only work when it's installed on a "darwin framework python". Here I disable that check with patch, because Nixpkgs python does build "darwin framework".
 
-> How do we prevent package authors to link openssl instead of libssl when creating new packages ?
+@pikajude What would you think? Should Nix build a such Python on darwin that matplotlib's framework check passes, or should be request a flag from upstream to disable that check?
 
-This seems impossible; `openssl` is what is in all the documentation etc., NixOS is not powerful enough to make everyone switch to using `libssl` instead.
-
-Here's how I would allow libressl:
-```
-openssl-official = <current openssl>
-openssl = if config.useLibressl or false then libressl else openssl-official;
-```
-`openssl` is a generic[1] term for both the official OpenSSL library and its forks, and `openssl-official` can be used for packages that don't work with libressl, like so:
-```
-mypkg = callPackage ../development/mypkg { openssl = openssl-official; };
-```
-[1] Generic terms are generic, not the first user owns them -- Kay Sievers
+https://github.com/matplotlib/matplotlib/blob/master/src/_macosx.m#L6264
