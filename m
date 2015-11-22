@@ -1,28 +1,17 @@
-From: "kalebo" <kalebo@users.noreply.github.com>
+From: "Pitometsu" <Pitometsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firefox-with-plugins wrapper fails to make MOZ_PLUGIN_PATH exports
-Date: Sun, 22 Nov 2015 01:52:03 +0000
-Message-ID: <11199@nixpkgs.nixlore.dev>
+Subject: collisions
+Date: Sun, 22 Nov 2015 02:22:39 +0000
+Message-ID: <11200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11199
-X-GitHub-Login: kalebo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11200
+X-GitHub-Login: Pitometsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My last nixos-rebuild broke the flash and googletalk plugins for both firefox 41.0.2 and 42.0. The problem can be seen in the wrapper for firefox, where in previous working versions the wrapper script included lines like this:
-
-```
-export MOZ_PLUGIN_PATH=$MOZ_PLUGIN_PATH${MOZ_PLUGIN_PATH:+:}/nix/store/ ... -flashplayer-11.2.202.508/lib/mozilla/plugins
-export MOZ_PLUGIN_PATH=$MOZ_PLUGIN_PATH${MOZ_PLUGIN_PATH:+:}/nix/store/ ... -google-talk-plugin-5.4.2.0/lib/mozilla/plugins
-
-```
-
-However, these export lines are no longer present in builds downloaded from the unstable channel and consequently firefox has no plugins. 
-
-I have built firefox 42.0 from source by cherry-picking the relevant commits with the same results. The nix expressions I used can be seen here: https://github.com/NixOS/nixpkgs/compare/master...kalebo:moz_plugins . 
-
-I am running NixOS unstable version 16.03pre69762.e916273 (Emu). Please let me know if I've missed something obvious.
+I got something like "collision between `/nix/store/cviz20jv8f1vs9pi9md64cvw39z5a85z-util-linux-2.26.2/bin/mount` and `/nix/store/vh8554xqwr9aip4l0r2q9q0712mip237-util-linux-2.26.2/bin/mount`'" on each time I install something by nixos-rebuild switch.
+I have `utillinuxCurses` in `systemPackages`.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/11199
+GitHub: https://github.com/NixOS/nixpkgs/issues/11200
