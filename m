@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add sikulix
-Date: Wed, 18 Nov 2015 21:49:58 +0000
-Message-ID: <6463.closed.1447883398@nixpkgs.nixlore.dev>
-In-Reply-To: <6463@nixpkgs.nixlore.dev>
-References: <6463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amazonGlacierCmdInterface: add expression
+Date: Sun, 22 Nov 2015 09:15:07 +0000
+Message-ID: <6295.c158738592@nixpkgs.nixlore.dev>
+In-Reply-To: <6295@nixpkgs.nixlore.dev>
+References: <6295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6463
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6295#issuecomment-158738592
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@lovek323 ping, this is almost ready :-)
