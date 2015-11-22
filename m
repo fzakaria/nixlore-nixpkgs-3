@@ -1,136 +1,27 @@
-From: "Nicole Angel" <nikki@mailbox.org>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] keepass: load plugins from store paths
-Date: Sun, 22 Nov 2015 19:19:18 +0000
-Message-ID: <11206.patch.fe44835067bb@nixpkgs.nixlore.dev>
-In-Reply-To: <11206@nixpkgs.nixlore.dev>
-References: <11206@nixpkgs.nixlore.dev>
+Subject: darwin: libdevil: build fails on darwin, because of gcc specific flag
+Date: Sun, 22 Nov 2015 19:23:46 +0000
+Message-ID: <11207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11206/commits/fe44835067bbf64ad18c34cc2ffa50e40b5c8162
-X-GitHub-Login: anicole
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11207
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/keepass/default.nix    | 37 +++++++++++++++++--
- .../misc/keepass/keepass-plugins-load.patch   |  1 +
- .../misc/keepass/keepass-plugins.patch        | 14 +++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 4 files changed, 50 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/applications/misc/keepass/keepass-plugins-load.patch
- create mode 100644 pkgs/applications/misc/keepass/keepass-plugins.patch
+```
+libtool: compile:  clang++ -DHAVE_CONFIG_H -I. -I../include/IL -I ./../src-IL/include -I ./../include -fgnu89-inline -msse -msse2 -msse3 -D_THREAD_SAFE -I/nix/store/z88jfdirmcfwlbig8rdhl39jaji828fi-openexr-2.2.0/include/OpenEXR -I/nix/store/fnm2irdhsw15hfqd9ldvjc90vn3qbnn9-ilmbase-2.2.0/include/OpenEXR -O3 -c ./../src-IL/src/il_exr.cpp  -fno-common -DPIC -o .libs/libIL_la-il_exr.o
+error: invalid argument '-fgnu89-inline' not allowed with 'C++/ObjC++'
+Makefile:1365: recipe for target 'libIL_la-il_exr.lo' failed
+make[1]: *** [libIL_la-il_exr.lo] Error 1
+make[1]: Leaving directory '/private/var/folders/y6/2zdynm9x3nv6sq5p6780dwdc0000gn/T/nix-build-libdevil-1.7.8.drv-0/devil-1.7.8/lib'
+Makefile:322: recipe for target 'all-recursive' failed
+make: *** [all-recursive] Error 1
+builder for ‘/nix/store/8rmcqcbwghy199qz0qh1yyp4gx0jja2v-libdevil-1.7.8.drv’ failed with exit code 2
+cannot build derivation ‘/nix/store/xgpqac16nipcjnrkkarf2cyqz3wp6rzn-graphviz-2.38.0.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/xgpqac16nipcjnrkkarf2cyqz3wp6rzn-graphviz-2.38.0.drv’ failed
+```
 
-diff --git a/pkgs/applications/misc/keepass/default.nix b/pkgs/applications/misc/keepass/default.nix
-index 950d16eeac8a..6914120f2967 100644
---- a/pkgs/applications/misc/keepass/default.nix
-+++ b/pkgs/applications/misc/keepass/default.nix
-@@ -1,6 +1,12 @@
--{ stdenv, fetchurl, buildDotnetPackage, makeWrapper, unzip, makeDesktopItem }:
-+{ stdenv, lib, fetchurl, buildDotnetPackage, makeWrapper, unzip, makeDesktopItem, plugins ? [] }:
- 
--buildDotnetPackage rec {
-+# KeePass looks for plugins in under directory in which KeePass.exe is
-+# located. It follows symlinks where looking for that directory, so
-+# buildEnv is not enough to bring KeePass and plugins together.
-+#
-+# This derivation patches KeePass to search for plugins in specified
-+# plugin derivations in the Nix store and nowhere else.
-+with builtins; buildDotnetPackage rec {
-   baseName = "keepass";
-   version = "2.30";
- 
-@@ -11,10 +17,26 @@ buildDotnetPackage rec {
- 
-   sourceRoot = ".";
- 
--  buildInputs = [ unzip ];
-+  buildInputs = [ unzip makeWrapper ];
- 
-   patches = [ ./keepass.patch ];
- 
-+  pluginLoadPathsPatch =
-+    let outputLc = toString (add 8 (length plugins));
-+        patchTemplate = readFile ./keepass-plugins.patch;
-+        loadTemplate  = readFile ./keepass-plugins-load.patch;
-+        loads =
-+          lib.concatStrings
-+            (map
-+              (p: replaceStrings ["$PATH$"] [ (unsafeDiscardStringContext (toString p)) ] loadTemplate)
-+              plugins);
-+    in replaceStrings ["$OUTPUT_LC$" "$DO_LOADS$"] [outputLc loads] patchTemplate;
-+
-+  passAsFile = [ "pluginLoadPathsPatch" ];
-+  postPatch = ''
-+    patch --binary -p1 <$pluginLoadPathsPatchPath
-+  '';
-+
-   preConfigure = "rm -rvf Build/*";
- 
-   desktopItem = makeDesktopItem {
-@@ -22,7 +44,7 @@ buildDotnetPackage rec {
-     exec = "keepass";
-     comment = "Password manager";
-     desktopName = "Keepass";
--    genericName = "Password manager";    
-+    genericName = "Password manager";
-     categories = "Application;Other;";
-   };
- 
-@@ -30,9 +52,16 @@ buildDotnetPackage rec {
-   dllFiles = [ "KeePassLib.dll" ];
-   exeFiles = [ "KeePass.exe" ];
- 
-+  # plgx plugin like keefox requires mono to compile at runtime
-+  # after loading. It is brought into plugins bin/ directory using
-+  # buildEnv in the plugin derivation. Wrapper below makes sure it
-+  # is found and does not pollute output path.
-+  binPaths = lib.concatStrings (lib.intersperse ":" (map (x: x + "/bin") plugins));
-+
-   postInstall = ''
-     mkdir -p "$out/share/applications"
-     cp ${desktopItem}/share/applications/* $out/share/applications
-+    wrapProgram $out/bin/keepass --prefix PATH : "$binPaths"
-   '';
- 
-   meta = {
-diff --git a/pkgs/applications/misc/keepass/keepass-plugins-load.patch b/pkgs/applications/misc/keepass/keepass-plugins-load.patch
-new file mode 100644
-index 000000000000..2988c71e02e0
---- /dev/null
-+++ b/pkgs/applications/misc/keepass/keepass-plugins-load.patch
-@@ -0,0 +1 @@
-++				m_pluginManager.LoadAllPlugins("$PATH$/lib/dotnet/keepass");
-diff --git a/pkgs/applications/misc/keepass/keepass-plugins.patch b/pkgs/applications/misc/keepass/keepass-plugins.patch
-new file mode 100644
-index 000000000000..094ea3ac7703
---- /dev/null
-+++ b/pkgs/applications/misc/keepass/keepass-plugins.patch
-@@ -0,0 +1,14 @@
-+--- old/KeePass/Forms/MainForm.cs
-++++ new/KeePass/Forms/MainForm.cs
-+@@ -384,9 +384,$OUTPUT_LC$ @@ namespace KeePass.Forms
-+ 			m_pluginManager.Initialize(m_pluginDefaultHost);
-+ 
-+ 			m_pluginManager.UnloadAllPlugins();
-+-			if(AppPolicy.Current.Plugins)
-+-				m_pluginManager.LoadAllPlugins(UrlUtil.GetFileDirectory(
-+-					WinUtil.GetExecutable(), false, true));
-++			if(AppPolicy.Current.Plugins) {
-+$DO_LOADS$+			}
-+ 
-+ 			// Delete old files *after* loading plugins (when timestamps
-+ 			// of loaded plugins have been updated already)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c728843286be..74bef82105d5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11706,6 +11706,8 @@ let
- 
-   keepass = callPackage ../applications/misc/keepass { };
- 
-+  keepass-keefox = callPackage ../applications/misc/keepass-plugins/keefox { };
-+
-   exrdisplay = callPackage ../applications/graphics/exrdisplay {
-     fltk = fltk20;
-   };
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11207
