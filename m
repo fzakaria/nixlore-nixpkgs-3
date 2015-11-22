@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Pitometsu" <Pitometsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsl: 1.16 -> 2.1
-Date: Sun, 22 Nov 2015 14:53:24 +0000
-Message-ID: <11113.c158764933@nixpkgs.nixlore.dev>
-In-Reply-To: <11113@nixpkgs.nixlore.dev>
-References: <11113@nixpkgs.nixlore.dev>
+Subject: Re: bcrypt for hashedPassword(?)
+Date: Sun, 22 Nov 2015 14:57:36 +0000
+Message-ID: <11201.c158765092@nixpkgs.nixlore.dev>
+In-Reply-To: <11201@nixpkgs.nixlore.dev>
+References: <11201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11113#issuecomment-158764933
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11201#issuecomment-158765092
+X-GitHub-Login: Pitometsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks `orpie`. There are apparently some API changes.
+Is it outdated: http://serverfault.com/questions/378093/changing-shadow-hash-algorithm-to-bcrypt-how-to-rehash ?
