@@ -1,15 +1,15 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "volhovm" <volhovm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idea.pycharm-{community,professional}: 5.0 -> 5.0.1
-Date: Sun, 22 Nov 2015 09:36:56 +0000
-Message-ID: <11186.c158740205@nixpkgs.nixlore.dev>
-In-Reply-To: <11186@nixpkgs.nixlore.dev>
-References: <11186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle: refactor
+Date: Sun, 22 Nov 2015 09:47:25 +0000
+Message-ID: <11191.c158740955@nixpkgs.nixlore.dev>
+In-Reply-To: <11191@nixpkgs.nixlore.dev>
+References: <11191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11186#issuecomment-158740205
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11191#issuecomment-158740955
+X-GitHub-Login: volhovm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Fixed double declaration
