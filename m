@@ -1,24 +1,38 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wanna have some audio packages
-Date: Sun, 22 Nov 2015 19:46:40 +0000
-Message-ID: <11190.c158793132@nixpkgs.nixlore.dev>
-In-Reply-To: <11190@nixpkgs.nixlore.dev>
-References: <11190@nixpkgs.nixlore.dev>
+Subject: chromium.nix test failure
+Date: Sun, 22 Nov 2015 19:46:56 +0000
+Message-ID: <11208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11190#issuecomment-158793132
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11208
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was curious so I looked at baudline and what other distros have done:
-- Debian examined it and wontfix'd it after finding out it wasn't GPL
-- Gentoo has had an [ebuild](https://gitweb.gentoo.org/repo/gentoo.git/tree/media-sound/baudline/baudline-1.08-r1.ebuild) for some time
-- Arch has had a [PKGBUILD](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=baudline-bin) for some time
-- OpenSUSE has had various people write specfiles, most recent seems to be [this](https://build.opensuse.org/package/view_file/home:mnhauke:sdr/baudline/baudline.spec?expand=1)
-- Slackware has some [user repo](http://packages.slackonly.com/pub/packages/14.1-x86_64/ham/baudline/) in flagrant violation of the license, also a [Slackbuild](http://slackbuilds.org/slackbuilds/14.1/ham/baudline/baudline.SlackBuild)
-- FreeBSD has a [distfile](https://svnweb.freebsd.org/ports/head/audio/baudline/)
-- Other distros don't exist as far as baudline is concerned
+Newbie user bug report:
 
-Of these, only Gentoo, Arch, and Slackware provide .desktop files, and only Gentoo&Arch provide a baudline-jack.desktop file. In general the Gentoo build seems cleaner, although it does install into /opt/baudline rather than /usr. So now I know which repository to focus on for my package conversion script...
+I am experimenting with the NixOS test suite and I found that one of the standard tests is failing:
+```
+$ nix-build '<nixpkgs/nixos/tests/chromium.nix>' 
+...
+trying http://tesseract-ocr.googlecode.com/files/tesseract-ocr-3.02.eng.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0        0 --:--:-- --:--:-- -  0    0     0-:--:--     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (22) The requested URL returned error: 404 Not Found
+error: cannot download nixos.svg from any mirror
+builder for ‘/nix/store/jgis2if9p0p8cb4mhvlpdpi6b6d45hjw-nixos.svg.drv’ failed with exit code 1
+cannot build derivation ‘/nix/store/0026wmbiakn5n6rrmm0h5qj60finia8z-chromium-startup.html.drv’: 1 dependencies couldn't be built
+...
+```
+Questions:
+1. How can I see whether this test is running/passing/failing on the upstream Hydra?
+2. How do I find the root cause?
+3. How do I fix it?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11208
