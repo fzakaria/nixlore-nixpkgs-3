@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python pykafka: init at 2.0.3
-Date: Sun, 22 Nov 2015 09:22:21 +0000
-Message-ID: <11134.c158738822@nixpkgs.nixlore.dev>
-In-Reply-To: <11134@nixpkgs.nixlore.dev>
-References: <11134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idea.pycharm-{community,professional}: 5.0 -> 5.0.1
+Date: Sun, 22 Nov 2015 09:36:51 +0000
+Message-ID: <11186.merged.1448185011@nixpkgs.nixlore.dev>
+In-Reply-To: <11186@nixpkgs.nixlore.dev>
+References: <11186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11134#issuecomment-158738822
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11186
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aloiscochard you also need to package https://pypi.python.org/pypi/testinstances for tests
+Merged into master as c22b0ae323c7b93aad0225822c360473e83a36df.
