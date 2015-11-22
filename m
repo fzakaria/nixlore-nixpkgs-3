@@ -1,38 +1,15 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: chromium.nix test failure
-Date: Sun, 22 Nov 2015 19:46:56 +0000
-Message-ID: <11208@nixpkgs.nixlore.dev>
+Subject: Re: GHC 7.10 isn't built with a GHC bindist
+Date: Sun, 22 Nov 2015 19:50:53 +0000
+Message-ID: <11179.c158793359@nixpkgs.nixlore.dev>
+In-Reply-To: <11179@nixpkgs.nixlore.dev>
+References: <11179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11208
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11179#issuecomment-158793359
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Newbie user bug report:
-
-I am experimenting with the NixOS test suite and I found that one of the standard tests is failing:
-```
-$ nix-build '<nixpkgs/nixos/tests/chromium.nix>' 
-...
-trying http://tesseract-ocr.googlecode.com/files/tesseract-ocr-3.02.eng.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0        0 --:--:-- --:--:-- -  0    0     0-:--:--     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (22) The requested URL returned error: 404 Not Found
-error: cannot download nixos.svg from any mirror
-builder for ‘/nix/store/jgis2if9p0p8cb4mhvlpdpi6b6d45hjw-nixos.svg.drv’ failed with exit code 1
-cannot build derivation ‘/nix/store/0026wmbiakn5n6rrmm0h5qj60finia8z-chromium-startup.html.drv’: 1 dependencies couldn't be built
-...
-```
-Questions:
-1. How can I see whether this test is running/passing/failing on the upstream Hydra?
-2. How do I find the root cause?
-3. How do I fix it?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11208
+The binary distribution was built with shared library support enabled, so there were over a dozen `.so` files littered all over the source hierarchy that needed non-trivial `patchelf` logic to find each other. I tried to make the compiler work on NixOS for a while and eventually just gave up. It's not a hard problem to solve, it's just tedious.
