@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixuser: declarative user environments
-Date: Sat, 21 Nov 2015 08:49:00 +0000
-Message-ID: <9250.c158613384@nixpkgs.nixlore.dev>
-In-Reply-To: <9250@nixpkgs.nixlore.dev>
-References: <9250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-packages: Add dynect python package
+Date: Sun, 22 Nov 2015 09:14:37 +0000
+Message-ID: <9380.c158738577@nixpkgs.nixlore.dev>
+In-Reply-To: <9380@nixpkgs.nixlore.dev>
+References: <9380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9250#issuecomment-158613384
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9380#issuecomment-158738577
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would prefer the directory to be named `.nix`, and on OS X it would be best to put it at `~/Library/Nix`.
+@thedebugger ping
