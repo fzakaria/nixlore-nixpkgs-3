@@ -1,15 +1,17 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdf-tools: init at v0.70
-Date: Mon, 23 Nov 2015 18:50:06 +0000
-Message-ID: <11220.merged.1448304606@nixpkgs.nixlore.dev>
-In-Reply-To: <11220@nixpkgs.nixlore.dev>
-References: <11220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: reenable tests, allow override of configureFlags
+Date: Mon, 23 Nov 2015 18:53:46 +0000
+Message-ID: <11155.c159026885@nixpkgs.nixlore.dev>
+In-Reply-To: <11155@nixpkgs.nixlore.dev>
+References: <11155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11220
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11155#issuecomment-159026885
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cebb730a7f0e687f6ee9b093a64b68c02e3d4ca6.
+https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=environment.pathsToLink
+https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=%2Fshare%2Fzsh%2Fsite-functions
+--enable-additional-fpath http://sourceforge.net/p/zsh/code/ci/zsh-5.1.1/tree/INSTALL
