@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: define defaut state dir (/var...) prefix
-Date: Fri, 02 Oct 2015 23:19:32 +0000
-Message-ID: <1773.closed.1443827972@nixpkgs.nixlore.dev>
-In-Reply-To: <1773@nixpkgs.nixlore.dev>
-References: <1773@nixpkgs.nixlore.dev>
+Subject: Re: Document usage and purpose of (propagated)nativeBuildInputs in nixpkgs manual
+Date: Mon, 23 Nov 2015 03:32:36 +0000
+Message-ID: <1915.c158843789@nixpkgs.nixlore.dev>
+In-Reply-To: <1915@nixpkgs.nixlore.dev>
+References: <1915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1773
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1915#issuecomment-158843789
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+How does this interact with #4855?
