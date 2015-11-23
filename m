@@ -1,61 +1,19 @@
-From: "Matthias C. M. Troffaes" <matthias.troffaes@gmail.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bzip2: fix cross build on mingw by using autoconf patch
-Date: Mon, 23 Nov 2015 11:29:33 +0000
-Message-ID: <11221.patch.aeb3d8ce4c9f@nixpkgs.nixlore.dev>
-In-Reply-To: <11221@nixpkgs.nixlore.dev>
-References: <11221@nixpkgs.nixlore.dev>
+Subject: Re: Modemmanager systemd service missing?
+Date: Mon, 23 Nov 2015 11:32:45 +0000
+Message-ID: <11197.c158910345@nixpkgs.nixlore.dev>
+In-Reply-To: <11197@nixpkgs.nixlore.dev>
+References: <11197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11221/commits/aeb3d8ce4c9fcb26e18b96d90f5d4bdb7a1cc230
-X-GitHub-Login: mcmtroffaes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11197#issuecomment-158910345
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/compression/bzip2/default.nix | 26 +++++++++++++++++-------
- 1 file changed, 19 insertions(+), 7 deletions(-)
+@lethalman thank you for clarification. It looks like there are no proper dbus/udev rules to support my modem and that's why it's not activated.
 
-diff --git a/pkgs/tools/compression/bzip2/default.nix b/pkgs/tools/compression/bzip2/default.nix
-index a485bf5eab68..3e835c30e3d7 100644
---- a/pkgs/tools/compression/bzip2/default.nix
-+++ b/pkgs/tools/compression/bzip2/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, linkStatic ? false }:
-+{ stdenv, fetchurl, libtool, autoconf, automake, gnum4, linkStatic ? false }:
- 
- let
-   version = "1.0.6";
-@@ -15,14 +15,26 @@ in stdenv.mkDerivation {
-   };
- 
-   crossAttrs = {
--    patchPhase = ''
-+    buildInputs = [ libtool autoconf automake gnum4 ];
-+    patches = [
-+      # original upstream for the autoconf patch is here:
-+      # http://ftp.suse.com/pub/people/sbrabec/bzip2/for_downstream/bzip2-1.0.6-autoconfiscated.patch
-+      # but we get the mingw-builds version of the patch, which fixes
-+      # a few more issues
-+      (fetchurl {
-+        url = "https://raw.githubusercontent.com/niXman/mingw-builds/17ae841dcf6e72badad7941a06d631edaf687436/patches/bzip2/bzip2-1.0.6-autoconfiscated.patch";
-+        sha256 = "1flbd3i8vg9kzq0a712qcg9j2c4ymnqvgd0ldyafpzvbqj1iicnp";
-+      })
-+    ];
-+    patchFlags = "-p0";
-+    postPatch = ''
-       sed -i -e '/<sys\\stat\.h>/s|\\|/|' bzip2.c
--      sed -i -e 's/CC=gcc/CC=${stdenv.cross.config}-gcc/' \
--        -e 's/AR=ar/AR=${stdenv.cross.config}-ar/' \
--        -e 's/RANLIB=ranlib/RANLIB=${stdenv.cross.config}-ranlib/' \
--        -e 's/bzip2recover test/bzip2recover/' \
--        Makefile*
-     '';
-+    preConfigure = "sh ./autogen.sh";
-+    # clear native hooks that are not needed with autoconf
-+    preBuild = "";
-+    preInstall = "";
-+    postInstall = "";
-   };
- 
-   preBuild = stdenv.lib.optionalString sharedLibrary ''
+btw, geoclue2 is not working but I use redshift which requires dbus for geoclue2 and is says geoclue2 is not present instead of activating it, so looks like somehing is broken here.
+
+@gebner I was looking in manual for modem (for ModemManager) but looks like it was added in new version and that's why I couldn't find it :(, I'll add this as well, thank you for tip.
