@@ -1,15 +1,15 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "andrewrynhard" <andrewrynhard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing 0.11.25 -> 0.12.2
-Date: Mon, 23 Nov 2015 14:27:21 +0000
-Message-ID: <10952.c158949203@nixpkgs.nixlore.dev>
-In-Reply-To: <10952@nixpkgs.nixlore.dev>
-References: <10952@nixpkgs.nixlore.dev>
+Subject: Re: Rustc not supported on OS X?
+Date: Mon, 23 Nov 2015 15:21:43 +0000
+Message-ID: <10864.c158966539@nixpkgs.nixlore.dev>
+In-Reply-To: <10864@nixpkgs.nixlore.dev>
+References: <10864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10952#issuecomment-158949203
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10864#issuecomment-158966539
+X-GitHub-Login: andrewrynhard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, so as long 0.11 is working (I wasn't sure about the own discovery servers) I stick with the plan to keep both. I'll try to amend the pull request later today.
+@pikajude: I think I can wait for the merge into master. Got caught up with something else for now. Thanks for the fixes!
