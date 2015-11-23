@@ -1,15 +1,19 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Nix on SmartOS updates
-Date: Mon, 23 Nov 2015 09:22:44 +0000
-Message-ID: <11067.c158884902@nixpkgs.nixlore.dev>
-In-Reply-To: <11067@nixpkgs.nixlore.dev>
-References: <11067@nixpkgs.nixlore.dev>
+Subject: Re: Modemmanager systemd service missing?
+Date: Mon, 23 Nov 2015 09:27:24 +0000
+Message-ID: <11197.c158885868@nixpkgs.nixlore.dev>
+In-Reply-To: <11197@nixpkgs.nixlore.dev>
+References: <11197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11067#issuecomment-158884902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11197#issuecomment-158885868
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- I went again through the diff and it seems safe to me. Going to merge this in staging unless somebody doesn't agree. cc @vcunat @edolstra
+@spinus the modemmanager service is activated when someones tries to use `org.freedesktop.ModemManager1` in dbus. 
+
+geoclue2 works the same way, the service is auto activated only when `org.freedesktop.GeoClue2` is used.
+
+See http://dbus.freedesktop.org/doc/system-activation.txt
