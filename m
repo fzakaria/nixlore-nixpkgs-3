@@ -1,28 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "AudriusButkevicius" <AudriusButkevicius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] syncthing 0.11.25 -> 0.12.2
-Date: Mon, 23 Nov 2015 18:02:27 +0000
-Message-ID: <10952.c159013168@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2015 18:18:34 +0000
+Message-ID: <10952.c159017459@nixpkgs.nixlore.dev>
 In-Reply-To: <10952@nixpkgs.nixlore.dev>
 References: <10952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10952#issuecomment-159013168
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10952#issuecomment-159017459
+X-GitHub-Login: AudriusButkevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are not, but we are testing to make sure that doesnt happen.
-On Mon, Nov 23, 2015 at 9:37 AM Audrius Butkevicius <
-notifications@github.com> wrote:
-
-> Are you pointing GOPATH at Godeps?
-> If not, why? I wouldn't be surprised if it will fail to build at some
-> point someone changes some API we are using.
->
-> If you are pointing it at godeps, you shouldn't have any issues regardless
-> of the version
->
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/10952#issuecomment-159006240.
+The fact that it builds, runs and passes the tests doesn't mean its tested. There are many platform specific hacks all over the place, potentially ones which were removed in later versions of the package we are depending on, so I'd still like to know why. By the end of the day, users of your package end up on our forums/issue tracker looking for support when it breaks, so using unsupported deps just increases the support workload we have, and increases the complexity of actually building it.
