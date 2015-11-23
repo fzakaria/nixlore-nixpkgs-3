@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libressl: 2.2.4 -> 2.3.1
-Date: Mon, 23 Nov 2015 17:26:34 +0000
-Message-ID: <11196.c159002888@nixpkgs.nixlore.dev>
-In-Reply-To: <11196@nixpkgs.nixlore.dev>
-References: <11196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saga: 2.2.1 -> 2.2.2
+Date: Mon, 23 Nov 2015 17:30:44 +0000
+Message-ID: <11225.merged.1448299844@nixpkgs.nixlore.dev>
+In-Reply-To: <11225@nixpkgs.nixlore.dev>
+References: <11225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11196#issuecomment-159002888
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11225
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's quite an important information wrt. #10468.
+Merged into master as 33292cd618c5e50eab38cd50fce48565709e93ab.
