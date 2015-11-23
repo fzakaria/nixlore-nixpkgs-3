@@ -1,15 +1,26 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "cheecheeo" <cheecheeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam cannot be installed (master)
-Date: Mon, 23 Nov 2015 18:23:38 +0000
-Message-ID: <11227.c159018766@nixpkgs.nixlore.dev>
-In-Reply-To: <11227@nixpkgs.nixlore.dev>
-References: <11227@nixpkgs.nixlore.dev>
+Subject: libopus doesn't compile
+Date: Mon, 23 Nov 2015 18:29:35 +0000
+Message-ID: <11232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11227#issuecomment-159018766
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11232
+X-GitHub-Login: cheecheeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @wkennington (I was too lazy to check `git blame` before and assumed I've left it broken) -- what have you tried to fix? My fix (above) should work for you, but it would be nice if you test it for yourself.
+On commit 33292cd618c5e50eab38cd50fce48565709e93ab
+
+```
+% nix-env --file $NIXPKGS -iA libopus
+...
+checking for C99 variable-size arrays... yes
+checking for cos in -lm... yes
+./configure: 12810: ./configure.lineno: Bad substitution
+builder for ‘/nix/store/rpv9jqpbfgnnpb8vqpysbd71dqxdr6nw-libopus-1.1.drv’ failed with exit code 2
+error: build of ‘/nix/store/rpv9jqpbfgnnpb8vqpysbd71dqxdr6nw-libopus-1.1.drv’ failed
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11232
