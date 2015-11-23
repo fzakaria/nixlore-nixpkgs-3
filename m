@@ -1,15 +1,17 @@
-From: "AudriusButkevicius" <AudriusButkevicius@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] syncthing 0.11.25 -> 0.12.2
-Date: Mon, 23 Nov 2015 18:18:34 +0000
-Message-ID: <10952.c159017459@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2015 18:29:01 +0000
+Message-ID: <10952.c159020713@nixpkgs.nixlore.dev>
 In-Reply-To: <10952@nixpkgs.nixlore.dev>
 References: <10952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10952#issuecomment-159017459
-X-GitHub-Login: AudriusButkevicius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10952#issuecomment-159020713
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fact that it builds, runs and passes the tests doesn't mean its tested. There are many platform specific hacks all over the place, potentially ones which were removed in later versions of the package we are depending on, so I'd still like to know why. By the end of the day, users of your package end up on our forums/issue tracker looking for support when it breaks, so using unsupported deps just increases the support workload we have, and increases the complexity of actually building it.
+The point is that we can build using identical deps, but we need to provide them through the nix mechanism for stuff to work reliably. 
+
+The current way this is done is a maintenance issue as many go utilities may depend on various versions. We need to fix that.
