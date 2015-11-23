@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add some python packages
-Date: Mon, 23 Nov 2015 20:59:09 +0000
-Message-ID: <11216.c159062370@nixpkgs.nixlore.dev>
-In-Reply-To: <11216@nixpkgs.nixlore.dev>
-References: <11216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dar: 2.4.17 -> 2.5.2
+Date: Mon, 23 Nov 2015 21:04:22 +0000
+Message-ID: <11234.c159063660@nixpkgs.nixlore.dev>
+In-Reply-To: <11234@nixpkgs.nixlore.dev>
+References: <11234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11216#issuecomment-159062370
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11234#issuecomment-159063660
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please name commits following our guide in `CONTRIBUTING.md`.
+Looks fine. :+1:
