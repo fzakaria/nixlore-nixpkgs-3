@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtile should not use LD_LIBRARY_PATH
-Date: Mon, 23 Nov 2015 14:53:34 +0000
-Message-ID: <11219.reopened.1448290414@nixpkgs.nixlore.dev>
-In-Reply-To: <11219@nixpkgs.nixlore.dev>
-References: <11219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] Nix on SmartOS updates
+Date: Mon, 23 Nov 2015 15:01:08 +0000
+Message-ID: <11067.c158961003@nixpkgs.nixlore.dev>
+In-Reply-To: <11067@nixpkgs.nixlore.dev>
+References: <11067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11219
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11067#issuecomment-158961003
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+My estimate: it could take weeks, actually, in the current situation.
