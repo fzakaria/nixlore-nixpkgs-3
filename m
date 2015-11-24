@@ -1,81 +1,97 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/43] setserial: reimplement using mkDerivation
-Date: Tue, 24 Nov 2015 14:07:04 +0000
-Message-ID: <11248.patch.2a752ac760be@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/43] vncrec: reimplement using mkDerivation
+Date: Tue, 24 Nov 2015 14:07:05 +0000
+Message-ID: <11248.patch.f40e36d213a8@nixpkgs.nixlore.dev>
 In-Reply-To: <11248@nixpkgs.nixlore.dev>
 References: <11248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/2a752ac760be873b114c714580aa9f65608d03c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/f40e36d213a813420735701e10b723ae1e3e4ab7
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/setserial/default.nix | 31 +++++++++----------------
- pkgs/top-level/all-packages.nix         |  2 +-
- 2 files changed, 12 insertions(+), 21 deletions(-)
+ pkgs/tools/video/vncrec/default.nix | 42 ++++++++++-------------------
+ pkgs/top-level/all-packages.nix     |  6 ++++-
+ 2 files changed, 19 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/tools/system/setserial/default.nix b/pkgs/tools/system/setserial/default.nix
-index a35c0d249185..2efd0baed894 100644
---- a/pkgs/tools/system/setserial/default.nix
-+++ b/pkgs/tools/system/setserial/default.nix
-@@ -1,33 +1,24 @@
--a @ { groff, ... } :
+diff --git a/pkgs/tools/video/vncrec/default.nix b/pkgs/tools/video/vncrec/default.nix
+index e37d1c6f11ff..4654d5902cb0 100644
+--- a/pkgs/tools/video/vncrec/default.nix
++++ b/pkgs/tools/video/vncrec/default.nix
+@@ -1,42 +1,28 @@
+-a @ {imake, libX11, xproto, gccmakedep, libXt
+-, libXmu, libXaw, libXext, xextproto, libSM, libICE, libXpm
+-, libXp, ...} :
 -let
 -  fetchurl = a.fetchurl;
-+{ stdenv, fetchurl, groff }:
++{ stdenv, fetchurl, libX11, xproto, imake, gccmakedep, libXt, libXmu
++, libXaw, libXext, xextproto, libSM, libICE, libXpm, libXp
++}:
 +
 +stdenv.mkDerivation rec {
-+  name = "setserial-${version}";
-+  version = "2.17";
++  name = "vncrec-0.2"; # version taken from Arch AUR
  
--  version = a.lib.attrByPath ["version"] "2.17" a;
 -  buildInputs = with a; [
--    groff
+-    libX11 xproto imake gccmakedep libXt libXmu libXaw
+-    libXext xextproto libSM libICE libXpm libXp
 -  ];
 -in
 -rec {
    src = fetchurl {
--    url = "mirror://sourceforge/setserial/setserial-${version}.tar.gz";
-+    url = "mirror://sourceforge/setserial/${name}.tar.gz";
-     sha256 = "0jkrnn3i8gbsl48k3civjmvxyv9rbm1qjha2cf2macdc439qfi3y";
+     url = "http://ronja.twibright.com/utils/vncrec-twibright.tgz";
+     sha256 = "1yp6r55fqpdhc8cgrgh9i0mzxmkls16pgf8vfcpng1axr7cigyhc";
    };
  
 -  inherit buildInputs;
--  configureFlags = [];
--
--  installFlags = "DESTDIR=$out";
-+  buildInputs = [ groff ];
+-  makeFlags = [
+-    "World"
+-    ];
+-  installFlags=[
+-    "BINDIR=/bin/"
+-    "MANDIR=/share/man/man1"
+-    "DESTDIR=$out"
+-    "install.man"
+-    ];
++  buildInputs = [
++    libX11 xproto imake gccmakedep libXt libXmu libXaw
++    libXext xextproto libSM libICE libXpm libXp
++  ];
  
--  /* doConfigure should be removed if not needed */
--  phaseNames = ["doConfigure" "patchPath" "doMakeInstall"];
-+  installFlags = ''DESTDIR=$(out)'';
+-  phaseNames = ["doXMKMF" "doMakeInstall"];
++  buildPhase = ''xmkmf && make World'';
  
--  patchPath = a.fullDepEntry (''
-+  postConfigure = ''
-     sed -e s@/usr/man/@/share/man/@ -i Makefile
--  '') ["minInit" "doUnpack" "doConfigure"];
+-  doXMKMF = a.fullDepEntry (''
+-    xmkmf
+-  '') ["doUnpack" "minInit" "addInputs"];
++  installPhase = ''
++    make DESTDIR=$out BINDIR=/bin MANDIR=/share/man/man1 install install.man
 +  '';
  
--  neededDirs = ["$out/bin" "$out/share/man/man8"];
-+  preInstall = ''mkdir -p "$out/bin" "$out/share/man/man8"'';
- 
--  name = "setserial-" + version;
+-  name = "vncrec-0.2"; # version taken from Arch AUR
    meta = {
-     description = "Serial port configuration utility";
+     description = "VNC recorder";
+     homepage = http://ronja.twibright.com/utils/vncrec/;
+-    maintainers = [
+-    ];
    };
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d84ac49021b4..587836edd1ca 100644
+index 587836edd1ca..337959e3141c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2972,7 +2972,7 @@ let
+@@ -3342,7 +3342,11 @@ let
  
-   seccure = callPackage ../tools/security/seccure { };
+   vnc2flv = callPackage ../tools/video/vnc2flv {};
  
--  setserial = builderDefsPackage (callPackage ../tools/system/setserial) { };
-+  setserial = callPackage ../tools/system/setserial { };
+-  vncrec = builderDefsPackage (callPackage ../tools/video/vncrec) {};
++  vncrec = callPackage ../tools/video/vncrec {
++    inherit (xlibs) imake libX11 xproto gccmakedep libXt
++      libXmu libXaw libXext xextproto libSM libICE libXpm
++      libXp;
++  };
  
-   seqdiag = pythonPackages.seqdiag;
+   vobcopy = callPackage ../tools/cd-dvd/vobcopy { };
  
