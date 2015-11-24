@@ -1,90 +1,88 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/43] ripmime: reimplement using mkDerivation
-Date: Tue, 24 Nov 2015 14:06:52 +0000
-Message-ID: <11248.patch.e532271089de@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/43] udftools: reimplement using mkDerivation
+Date: Tue, 24 Nov 2015 14:06:53 +0000
+Message-ID: <11248.patch.5ddd4812a906@nixpkgs.nixlore.dev>
 In-Reply-To: <11248@nixpkgs.nixlore.dev>
 References: <11248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/e532271089de48893738f07e21583c35da07c2f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/5ddd4812a906aba4294c14c03672a2f7b7268c94
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/ripmime/default.nix | 56 +++++++----------------
- 1 file changed, 17 insertions(+), 39 deletions(-)
+ pkgs/tools/filesystems/udftools/default.nix | 57 ++++++---------------
+ 1 file changed, 15 insertions(+), 42 deletions(-)
 
-diff --git a/pkgs/tools/networking/ripmime/default.nix b/pkgs/tools/networking/ripmime/default.nix
-index fd5964cb55fc..a0a0efa85baf 100644
---- a/pkgs/tools/networking/ripmime/default.nix
-+++ b/pkgs/tools/networking/ripmime/default.nix
-@@ -1,51 +1,29 @@
+diff --git a/pkgs/tools/filesystems/udftools/default.nix b/pkgs/tools/filesystems/udftools/default.nix
+index fae14102e513..88153f7cb39c 100644
+--- a/pkgs/tools/filesystems/udftools/default.nix
++++ b/pkgs/tools/filesystems/udftools/default.nix
+@@ -1,51 +1,24 @@
 -x@{builderDefsPackage
--  
+-  , ncurses, readline
 -  , ...}:
 -builderDefsPackage
 -(a :  
 -let 
 -  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++ 
 -    [];
-+{ stdenv, fetchurl }:
++{ stdenv, fetchurl, ncurses, readline }:
  
 -  buildInputs = map (n: builtins.getAttr n x)
 -    (builtins.attrNames (builtins.removeAttrs x helperArgNames));
 -  sourceInfo = rec {
--    baseName="ripmime";
--    version="1.4.0.10";
+-    baseName="udftools";
+-    version="1.0.0b3";
 -    name="${baseName}-${version}";
--    url="http://www.pldaniels.com/${baseName}/${name}.tar.gz";
--    hash="0sj06ibmlzy34n8v0mnlq2gwidy7n2aqcwgjh0xssz3vi941aqc9";
-+stdenv.mkDerivation rec {
-+  name = "${pname}-${version}";
-+  pname = "ripmime";
-+  version = "1.4.0.10";
-+  src = fetchurl {
-+    url = "http://www.pldaniels.com/${pname}/${name}.tar.gz";
-+    sha256 = "0sj06ibmlzy34n8v0mnlq2gwidy7n2aqcwgjh0xssz3vi941aqc9";
-   };
+-    project="linux-udf";
+-    url="mirror://sourceforge/${project}/${baseName}/${version}/${name}.tar.gz";
+-    hash="180414z7jblby64556i8p24rcaas937zwnyp1zg073jdin3rw1y5";
+-  };
 -in
 -rec {
 -  src = a.fetchurl {
 -    url = sourceInfo.url;
 -    sha256 = sourceInfo.hash;
--  };
--
++stdenv.mkDerivation rec {
++  name = "udftools-${version}";
++  version = "1.0.0b3";
++  src = fetchurl {
++    url = "mirror://sourceforge/linux-udf/udftools/${version}/${name}.tar.gz";
++    sha256 = "180414z7jblby64556i8p24rcaas937zwnyp1zg073jdin3rw1y5";
+   };
+ 
 -  inherit (sourceInfo) name version;
 -  inherit buildInputs;
++  buildInputs = [ ncurses readline ];
  
 -  /* doConfigure should be removed if not needed */
--  phaseNames = ["fixTarget" "doMakeInstall"];
--  fixTarget = a.fullDepEntry (''
-+  preInstall = ''
-     sed -i Makefile -e "s@LOCATION=.*@LOCATION=$out@" -e "s@man/man1@share/&@"
-     mkdir -p "$out/bin" "$out/share/man/man1"
--  '') ["doUnpack" "minInit" "defEnsureDir"];
+-  phaseNames = ["fixIncludes" "doConfigure" "doMakeInstall"];
 -      
--  meta = {
+-  fixIncludes = a.fullDepEntry ''
++  preConfigure = ''
+     sed -e '1i#include <limits.h>' -i cdrwtool/cdrwtool.c -i pktsetup/pktsetup.c
+     sed -e 's@[(]char[*][)]spm [+]=@spm = ((char*) spm) + @' -i wrudf/wrudf.c
+-  '' ["doUnpack" "minInit"];
 +  '';
-+
+ 
+-  meta = {
 +  meta = with stdenv.lib; {
-     description = "Attachment extractor for MIME messages";
+     description = "UDF tools";
 -    maintainers = with a.lib.maintainers;
 -    [
 -      raskin
 -    ];
 -    platforms = with a.lib.platforms;
 -      linux;
+-    license = a.lib.licenses.gpl2Plus;
+-  };
+-  passthru = {
 +    maintainers = with maintainers; [ raskin ];
-+    homepage = http://www.pldaniels.com/ripmime/;
 +    platforms = with platforms; linux;
-   };
-+
-   passthru = {
-     updateInfo = {
-       downloadPage = "http://www.pldaniels.com/ripmime/";
-     };
++    license = licenses.gpl2Plus;
    };
 -}) x
 -
