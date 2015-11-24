@@ -1,15 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services/misc/bepasty: init at 2015-10-21
-Date: Mon, 23 Nov 2015 21:14:34 +0000
-Message-ID: <10512.c159065968@nixpkgs.nixlore.dev>
-In-Reply-To: <10512@nixpkgs.nixlore.dev>
-References: <10512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunar: improvements
+Date: Tue, 24 Nov 2015 08:52:24 +0000
+Message-ID: <10306.closed.1448355144@nixpkgs.nixlore.dev>
+In-Reply-To: <10306@nixpkgs.nixlore.dev>
+References: <10306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10512#issuecomment-159065968
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10306
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga ping
+Closed without merging.
