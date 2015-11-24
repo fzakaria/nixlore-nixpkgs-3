@@ -1,90 +1,31 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/43] bmrsa: reimplement using mkDerivation
-Date: Tue, 24 Nov 2015 14:06:57 +0000
-Message-ID: <11248.patch.8b3c02c14ce0@nixpkgs.nixlore.dev>
-In-Reply-To: <11248@nixpkgs.nixlore.dev>
-References: <11248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add Paket2Nix-1.0.2.0
+Date: Tue, 24 Nov 2015 14:06:58 +0000
+Message-ID: <11158.c159277225@nixpkgs.nixlore.dev>
+In-Reply-To: <11158@nixpkgs.nixlore.dev>
+References: <11158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/8b3c02c14ce0fd3d298cf8e6cbee259247f9f1e4
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11158#issuecomment-159277225
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also set homepage & license (GPL according to the README,
-no license is actually included in the source repo).
----
- pkgs/tools/security/bmrsa/11.nix | 36 ++++++++++++--------------------
- pkgs/top-level/all-packages.nix  |  2 +-
- 2 files changed, 14 insertions(+), 24 deletions(-)
+I'd like to suggest that you put the version information of the packages you add into an extra variable, so updates become more simple.
 
-diff --git a/pkgs/tools/security/bmrsa/11.nix b/pkgs/tools/security/bmrsa/11.nix
-index 745f2a04cd37..343d48f91d72 100644
---- a/pkgs/tools/security/bmrsa/11.nix
-+++ b/pkgs/tools/security/bmrsa/11.nix
-@@ -1,38 +1,28 @@
--args @ {unzip, ... } :
--let
--  lib = args.lib;
--  fetchurl = args.fetchurl;
--  fullDepEntry = args.fullDepEntry;
-+{ stdenv, fetchurl, unzip }:
-+
-+stdenv.mkDerivation rec {
-+  name = "bmrsa-${version}";
-+  version = "11";
- 
--  version = "11"; 
--  buildInputs = with args; [
--    unzip
--  ];
--in
--rec {
-   src = fetchurl {
-     url = "mirror://sourceforge/bmrsa/bmrsa${version}.zip";
-     sha256 = "0ksd9xkvm9lkvj4yl5sl0zmydp1wn3xhc55b28gj70gi4k75kcl4";
-   };
- 
--  inherit buildInputs;
--  configureFlags = [];
--
--  /* doConfigure should be specified separately */
--  phaseNames = ["doMakeInstall"];
-+  buildInputs = [ unzip ];
- 
--  doUnpack = fullDepEntry (''
-+  unpackPhase = ''
-     mkdir bmrsa
--    cd bmrsa 
-+    cd bmrsa
-     unzip ${src}
-     sed -e 's/gcc/g++/' -i Makefile
-     mkdir -p $out/bin
-     echo -e 'install:\n\tcp bmrsa '$out'/bin' >> Makefile
--  '') ["minInit" "addInputs" "defEnsureDir"];
--      
--  name = "bmrsa-"+version;
--  meta = {
-+  '';
-+
-+  meta = with stdenv.lib; {
-     description = "RSA utility";
-+    homepage = http://bmrsa.sourceforge.net/;
-+    license = licenses.gpl1;
-   };
- }
--
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a7b72ca5b0e0..0cbf0e104a38 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -974,7 +974,7 @@ let
-     inherit (pythonPackages) notify;
-   };
- 
--  bmrsa = builderDefsPackage (callPackage ../tools/security/bmrsa/11.nix) { };
-+  bmrsa = callPackage ../tools/security/bmrsa/11.nix { };
- 
-   bogofilter = callPackage ../tools/misc/bogofilter { };
- 
+For example, you have:
+
+``` nix
+#...
+name = "foo-1.2.3"
+src = fetchurl { url = ".../foo/1.2.3..."; # ...
+```
+
+but better would be
+
+``` nix
+version = "1.2.3";
+name = "foo-${version}"
+src = fetchurl { url = ".../foo/${version}..."; # ...
+```
