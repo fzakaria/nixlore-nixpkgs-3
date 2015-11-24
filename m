@@ -1,74 +1,68 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/43] xmpppy: reimplement using buildPythonPackage
-Date: Tue, 24 Nov 2015 14:07:08 +0000
-Message-ID: <11248.patch.502d21a835a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/43] ode: reimplement using mkDerivation
+Date: Tue, 24 Nov 2015 14:07:09 +0000
+Message-ID: <11248.patch.a1e397c4fbc7@nixpkgs.nixlore.dev>
 In-Reply-To: <11248@nixpkgs.nixlore.dev>
 References: <11248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/502d21a835a3c3b4e970c47afbd243f0c0713f20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/a1e397c4fbc7a5c47077d1f386f7bb8bed3ac205
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/xmpppy/default.nix         | 24 +++++++------------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 9 insertions(+), 17 deletions(-)
+ pkgs/development/libraries/ode/default.nix | 22 +++++-----------------
+ pkgs/top-level/all-packages.nix            |  2 +-
+ 2 files changed, 6 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xmpppy/default.nix b/pkgs/development/python-modules/xmpppy/default.nix
-index 46e81c588452..b1500b01972f 100644
---- a/pkgs/development/python-modules/xmpppy/default.nix
-+++ b/pkgs/development/python-modules/xmpppy/default.nix
-@@ -1,29 +1,21 @@
--a @ {python, setuptools, ... } :
--let
--  fetchurl = a.fetchurl;
-+{ buildPythonPackage, fetchurl, setuptools }:
+diff --git a/pkgs/development/libraries/ode/default.nix b/pkgs/development/libraries/ode/default.nix
+index 7c9c9304f77e..e7d2f2984fbe 100644
+--- a/pkgs/development/libraries/ode/default.nix
++++ b/pkgs/development/libraries/ode/default.nix
+@@ -1,26 +1,14 @@
+-args :  
+-let 
+-  lib = args.lib;
+-  fetchurl = args.fetchurl;
++{ stdenv, fetchurl }:
 +
-+buildPythonPackage rec {
-+  name = "xmpp.py-${version}";
-+  version = "0.5.0rc1";
++stdenv.mkDerivation rec {
++  name = "ode-${version}";
++  version = "0.12";
  
--  version = a.lib.attrByPath ["version"] "0.5.0rc1" a;
--  buildInputs = with a; [
--    python setuptools
+-  version = lib.attrByPath ["version"] "0.12" args;
+-  buildInputs = with args; [
+-    
 -  ];
 -in
 -rec {
    src = fetchurl {
-     url = "mirror://sourceforge/xmpppy/xmpppy-${version}.tar.gz";
-     sha256 = "16hbh8kwc5n4qw2rz1mrs8q17rh1zq9cdl05b1nc404n7idh56si";
+     url = "mirror://sourceforge/opende/ode-${version}.tar.bz2";
+     sha256 = "0l63ymlkgfp5cb0ggqwm386lxmc3al21nb7a07dd49f789d33ib5";
    };
  
 -  inherit buildInputs;
 -  configureFlags = [];
-+  buildInputs = [ setuptools ];
- 
--  /* doConfigure should be removed if not needed */
--  phaseNames = ["mkDirs" "installPythonPackage"];
--  mkDirs = a.fullDepEntry(''
-+  preInstall = ''
-     mkdir -p $out/bin $out/lib $out/share $(toPythonPath $out)
-     export PYTHONPATH=$PYTHONPATH:$(toPythonPath $out)
--  '') ["defEnsureDir" "addInputs"];
-+  '';
- 
--  name = "xmpp.py-" + version;
+-
+-  /* doConfigure should be specified separately */
+-  phaseNames = ["doConfigure" "doMakeInstall"];
+-      
+-  name = "ode-" + version;
    meta = {
-     description = "XMPP python library";
+     description = "Open Dynamics Engine";
    };
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 14342fb762ea..565b91f93def 100644
+index 565b91f93def..cf920f7e64d7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3611,7 +3611,7 @@ let
+@@ -7881,7 +7881,7 @@ let
  
-   xmltv = callPackage ../tools/misc/xmltv { };
+   nvidia-texture-tools = callPackage ../development/libraries/nvidia-texture-tools { };
  
--  xmpppy = builderDefsPackage (callPackage ../development/python-modules/xmpppy) {};
-+  xmpppy = callPackage ../development/python-modules/xmpppy { };
+-  ode = builderDefsPackage (callPackage ../development/libraries/ode) { };
++  ode = callPackage ../development/libraries/ode { };
  
-   xorriso = callPackage ../tools/cd-dvd/xorriso { };
+   ogre = callPackage ../development/libraries/ogre {};
  
