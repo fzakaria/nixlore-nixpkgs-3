@@ -1,45 +1,44 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/43] gl117: reimplement using mkDerivation
-Date: Tue, 24 Nov 2015 14:07:20 +0000
-Message-ID: <11248.patch.bfbb866d41a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/43] iprover: reimplement using mkDerivation
+Date: Tue, 24 Nov 2015 14:07:21 +0000
+Message-ID: <11248.patch.c6d645803ab0@nixpkgs.nixlore.dev>
 In-Reply-To: <11248@nixpkgs.nixlore.dev>
 References: <11248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/bfbb866d41a9c81eb624b3c1ac572a920e4abb60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/c6d645803ab0a0854e30b93783446a4449298dfe
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/gl-117/default.nix | 45 +++++++++++------------------------
- 1 file changed, 14 insertions(+), 31 deletions(-)
+ .../science/logic/iprover/default.nix         | 60 ++++++-------------
+ 1 file changed, 19 insertions(+), 41 deletions(-)
 
-diff --git a/pkgs/games/gl-117/default.nix b/pkgs/games/gl-117/default.nix
-index e37f474b5974..49f61a2f2bca 100644
---- a/pkgs/games/gl-117/default.nix
-+++ b/pkgs/games/gl-117/default.nix
-@@ -1,41 +1,24 @@
+diff --git a/pkgs/applications/science/logic/iprover/default.nix b/pkgs/applications/science/logic/iprover/default.nix
+index e03b33fa43cc..fe906fbe3578 100644
+--- a/pkgs/applications/science/logic/iprover/default.nix
++++ b/pkgs/applications/science/logic/iprover/default.nix
+@@ -1,35 +1,19 @@
 -x@{builderDefsPackage
--  , mesa, SDL, freeglut, SDL_mixer, autoconf, automake, libtool
+-  , ocaml, eprover
 -  , ...}:
 -builderDefsPackage
--(a :  
--let 
--  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++ 
+-(a :
+-let
+-  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++
 -    [];
-+{ stdenv, fetchurl
-+, mesa, SDL, freeglut, SDL_mixer, autoconf, automake, libtool
-+}:
++{ stdenv, fetchurl, ocaml, eprover }:
  
 -  buildInputs = map (n: builtins.getAttr n x)
 -    (builtins.attrNames (builtins.removeAttrs x helperArgNames));
 -  sourceInfo = rec {
--    version = "1.3.2";
--    name = "gl-117-1.3.2";
--    url = "mirror://sourceforge/project/gl-117/gl-117/GL-117%20Source/gl-117-1.3.2-src.tar.bz2";
--    hash = "1yvg1rp1yijv0b45cz085b29x5x0g5fkm654xdv5qwh2l6803gb4";
+-    baseName="iprover";
+-    version="0.8.1";
+-    name="${baseName}_v${version}";
+-    url="http://${baseName}.googlecode.com/files/${name}.tar.gz";
+-    hash="15qn523w4l296np5rnkwi50a5x2xqz0kaza7bsh9bkazph7jma7w";
 -  };
 -in
 -rec {
@@ -47,32 +46,55 @@ index e37f474b5974..49f61a2f2bca 100644
 -    url = sourceInfo.url;
 -    sha256 = sourceInfo.hash;
 +stdenv.mkDerivation rec {
-+  name = "gl-117-${version}";
-+  version = "1.3.2";
++  name = "iprover-${version}";
++  version = "0.8.1";
 +
 +  src = fetchurl {
-+    url = "mirror://sourceforge/project/gl-117/gl-117/GL-117%20Source/${name}.tar.bz2";
-+    sha256 = "1yvg1rp1yijv0b45cz085b29x5x0g5fkm654xdv5qwh2l6803gb4";
++    url = "http://iprover.googlecode.com/files/iprover_v${version}.tar.gz";
++    sha256 = "15qn523w4l296np5rnkwi50a5x2xqz0kaza7bsh9bkazph7jma7w";
    };
  
--  inherit (sourceInfo) name version;
+-  name = "${sourceInfo.baseName}-${sourceInfo.version}";
 -  inherit buildInputs;
-+  buildInputs = [ mesa SDL freeglut SDL_mixer autoconf automake libtool ];
++  buildInputs = [ ocaml eprover ];
  
 -  /* doConfigure should be removed if not needed */
--  phaseNames = ["doConfigure" "doMakeInstall"];
--      
-   meta = {
-     description = "An air combat simulator";
+-  phaseNames = ["doConfigure" "doMake" "doDeploy"];
+-  configureCommand = "sh configure";
+-  doDeploy = a.fullDepEntry (''
++  preConfigure = ''patchShebangs .'';
++
++  installPhase = ''
+     mkdir -p "$out/bin"
+     cp iproveropt "$out/bin"
+ 
+@@ -37,22 +21,16 @@ rec {
+     cp *.p "$out/share/${name}"
+     echo -e "#! /bin/sh\\n$out/bin/iproveropt --clausifier \"${eprover}/bin/eprover\" --clausifier_options \" --tstp-format --silent --cnf \" \"\$@\"" > "$out"/bin/iprover
+     chmod a+x  "$out"/bin/iprover
+-  '') ["defEnsureDir" "minInit" "doMake"];
++  '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "An automated first-order logic theorem prover";
 -    maintainers = with a.lib.maintainers;
-+    maintainers = with stdenv.lib.maintainers;
++    maintainers = with maintainers;
      [
        raskin
      ];
 -    platforms = with a.lib.platforms;
 -      linux;
-+    platforms = stdenv.lib.platforms.linux;
+-    license = with a.lib.licenses;
+-      gpl3;
+-  };
+-  passthru = {
+-    updateInfo = {
+-      downloadPage = "http://code.google.com/p/iprover/downloads/list";
+-    };
++    platforms = platforms.linux;
++    license = licenses.gpl3;
++    downloadPage = "http://code.google.com/p/iprover/downloads/list";
    };
 -}) x
--
 +}
