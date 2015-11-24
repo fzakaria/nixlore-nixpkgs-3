@@ -1,46 +1,51 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/43] cvc3: reimplement using mkDerivation
-Date: Tue, 24 Nov 2015 14:07:16 +0000
-Message-ID: <11248.patch.a228252b69b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/43] warmux: reimplement using mkDerivation
+Date: Tue, 24 Nov 2015 14:07:17 +0000
+Message-ID: <11248.patch.3e21aaeb8e55@nixpkgs.nixlore.dev>
 In-Reply-To: <11248@nixpkgs.nixlore.dev>
 References: <11248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/a228252b69b5edb088de87e0a03e98880c59d01d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/3e21aaeb8e5597dec94591735d51e24e2cec6a48
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/logic/cvc3/default.nix            | 57 ++++++-------------
- pkgs/top-level/all-packages.nix               |  4 +-
- 2 files changed, 21 insertions(+), 40 deletions(-)
+ pkgs/games/warmux/default.nix | 67 +++++++++++++----------------------
+ 1 file changed, 24 insertions(+), 43 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/cvc3/default.nix b/pkgs/applications/science/logic/cvc3/default.nix
-index ce6e039c5b1b..505d09ef3903 100644
---- a/pkgs/applications/science/logic/cvc3/default.nix
-+++ b/pkgs/applications/science/logic/cvc3/default.nix
-@@ -1,48 +1,27 @@
+diff --git a/pkgs/games/warmux/default.nix b/pkgs/games/warmux/default.nix
+index ad633d15a8c2..7bf277a7f9e2 100644
+--- a/pkgs/games/warmux/default.nix
++++ b/pkgs/games/warmux/default.nix
+@@ -1,55 +1,36 @@
 -x@{builderDefsPackage
--  , flex, bison, gmp, perl
+-  , zlib
+-  , curl, gnutls, fribidi, libpng, SDL, SDL_gfx, SDL_image, SDL_mixer
+-  , SDL_net, SDL_ttf, libunwind, libX11, xproto, libxml2, pkgconfig
+-  , gettext, intltool, libtool, perl
 -  , ...}:
 -builderDefsPackage
--(a :
--let
--  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++
--    ["gmp"];
-+{ stdenv, fetchurl, flex, bison, gmp, perl }:
+-(a :  
+-let 
+-  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++ 
+-    [];
++{ stdenv, fetchurl
++, zlib, curl, gnutls, fribidi, libpng, SDL, SDL_gfx, SDL_image, SDL_mixer
++, SDL_net, SDL_ttf, libunwind, libX11, xproto, libxml2, pkgconfig
++, gettext, intltool, libtool, perl
++}:
  
--  buildInputs = (map (n: builtins.getAttr n x)
--    (builtins.attrNames (builtins.removeAttrs x helperArgNames)))
--    ++ [(a.lib.overrideDerivation x.gmp (y: {dontDisableStatic=true;}))];
+-  buildInputs = map (n: builtins.getAttr n x)
+-    (builtins.attrNames (builtins.removeAttrs x helperArgNames));
 -  sourceInfo = rec {
--    baseName="cvc3";
--    version="2.4.1";
+-    baseName="warmux";
+-    version="11.04.1";
 -    name="${baseName}-${version}";
--    url="http://www.cs.nyu.edu/acsys/cvc3/releases/${version}/${name}.tar.gz";
--    hash="1xxcwhz3y6djrycw8sm6xz83wb4hb12rd1n0skvc7fng0rh1snym";
+-    url="http://download.gna.org/${baseName}/${name}.tar.bz2";
+-    hash="1vp44wdpnb1g6cddmn3nphc543pxsdhjis52mfif0p2c7qslz73q";
 -  };
 -in
 -rec {
@@ -49,62 +54,49 @@ index ce6e039c5b1b..505d09ef3903 100644
 -    sha256 = sourceInfo.hash;
 -  };
 +stdenv.mkDerivation rec {
-+    name = "cvc3-${version}";
-+    version = "2.4.1";
-+
-+    src = fetchurl {
-+      url = "http://www.cs.nyu.edu/acsys/cvc3/releases/${version}/${name}.tar.gz";
-+      sha256 = "1xxcwhz3y6djrycw8sm6xz83wb4hb12rd1n0skvc7fng0rh1snym";
-+    };
++  name = "warmux-${version}";
++  version = "11.04.1";
  
 -  inherit (sourceInfo) name version;
 -  inherit buildInputs;
-+  buildInputs = [ gmp flex bison perl ];
++  src = fetchurl {
++    url = "http://download.gna.org/warmux/${name}.tar.bz2";
++    sha256 = "1vp44wdpnb1g6cddmn3nphc543pxsdhjis52mfif0p2c7qslz73q";
++  };
  
 -  /* doConfigure should be removed if not needed */
--  phaseNames = ["fixPaths" "doConfigure" "doMakeInstall"];
--  fixPaths = a.fullDepEntry (''
-+  preConfigure = ''
-     sed -e "s@ /bin/bash@bash@g" -i Makefile.std
-     find . -exec sed -e "s@/usr/bin/perl@${perl}/bin/perl@g" -i '{}' ';'
--  '') ["minInit" "doUnpack"];
-+  '';
+-  phaseNames = ["doPatch" "doConfigure" "doMakeInstall"];
++  buildInputs =
++    [ zlib curl gnutls fribidi libpng SDL SDL_gfx SDL_image SDL_mixer
++      SDL_net SDL_ttf libunwind libX11 xproto libxml2 pkgconfig
++      gettext intltool libtool perl
++    ];
+ 
+-  configureFlags = "CFLAGS=\"-include ${zlib}/include/zlib.h\"";
++  configureFlagsArray = ("CFLAGS=-include ${zlib}/include/zlib.h");
+ 
+   patches = [ ./gcc-fix.patch ];
  
 -  meta = {
 +  meta = with stdenv.lib; {
-     description = "A prover for satisfiability modulo theory (SMT)";
+     description = "Ballistics turn-based battle game between teams";
 -    maintainers = with a.lib.maintainers;
--    [
--      raskin
--    ];
++    maintainers = with maintainers;
+     [
+       raskin
+     ];
 -    platforms = with a.lib.platforms;
 -      linux;
--    license = a.lib.licenses.free;
-+    maintainers = with maintainers;
-+      [ raskin ];
+-    license = a.lib.licenses.gpl2;
+-  };
+-  passthru = {
+-    updateInfo = {
+-      downloadPage = "http://download.gna.org/warmux/";
+-    };
 +    platforms = platforms.linux;
-+    license = licenses.free;
-     homepage = "http://www.cs.nyu.edu/acsys/cvc3/index.html";
-   };
-   passthru = {
-@@ -50,4 +29,4 @@ rec {
-       downloadPage = "http://www.cs.nyu.edu/acsys/cvc3/download.html";
-     };
++    license = licenses.gpl2;
++    downloadPage = "http://download.gna.org/warmux/";
    };
 -}) x
+-
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 679b155ccd5c..0cac671bdf61 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14809,7 +14809,9 @@ let
-   coqPackages = recurseIntoAttrs (mkCoqPackages_8_4 coqPackages);
-   coqPackages_8_5 = recurseIntoAttrs (mkCoqPackages_8_5 coqPackages_8_5);
- 
--  cvc3 = callPackage ../applications/science/logic/cvc3 {};
-+  cvc3 = callPackage ../applications/science/logic/cvc3 {
-+    gmp = lib.overrideDerivation gmp (a: { dontDisableStatic = true; });
-+  };
-   cvc4 = callPackage ../applications/science/logic/cvc4 {};
- 
-   ekrhyper = callPackage ../applications/science/logic/ekrhyper {};
