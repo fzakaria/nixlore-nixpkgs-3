@@ -1,88 +1,101 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/43] bam: reimplement using mkDerivation
-Date: Tue, 24 Nov 2015 14:07:26 +0000
-Message-ID: <11248.patch.6ccf87defe25@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/43] gap: reimplement using mkDerivation
+Date: Tue, 24 Nov 2015 14:07:27 +0000
+Message-ID: <11248.patch.6d4ff9020793@nixpkgs.nixlore.dev>
 In-Reply-To: <11248@nixpkgs.nixlore.dev>
 References: <11248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/6ccf87defe2599c7f6d8dc729c4cc7aa0c97352e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/6d4ff9020793c43fe5994afef31d21a92895e0ab
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/build-managers/bam/default.nix      | 65 ++++++-------------
- 1 file changed, 19 insertions(+), 46 deletions(-)
+ .../applications/science/math/gap/default.nix | 66 +++++++------------
+ 1 file changed, 24 insertions(+), 42 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/bam/default.nix b/pkgs/development/tools/build-managers/bam/default.nix
-index b01d22b524b7..c20431c5e7e0 100644
---- a/pkgs/development/tools/build-managers/bam/default.nix
-+++ b/pkgs/development/tools/build-managers/bam/default.nix
-@@ -1,62 +1,35 @@
+diff --git a/pkgs/applications/science/math/gap/default.nix b/pkgs/applications/science/math/gap/default.nix
+index e810879eba60..dcd0734d85d9 100644
+--- a/pkgs/applications/science/math/gap/default.nix
++++ b/pkgs/applications/science/math/gap/default.nix
+@@ -1,68 +1,50 @@
 -x@{builderDefsPackage
--  , lua5, python
+-  , pari ? null
 -  , ...}:
 -builderDefsPackage
 -(a :
--let
++{ stdenv, fetchurl, pari ? null }:
++
+ let
 -  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++
 -    [];
-+{ stdenv, fetchurl, lua5, python }:
++  baseName = "gap";
++  version = "4r4p12";
  
 -  buildInputs = map (n: builtins.getAttr n x)
 -    (builtins.attrNames (builtins.removeAttrs x helperArgNames));
 -  sourceInfo = rec {
--    baseName="bam";
--    version="0.4.0";
+-    baseName="gap";
+-    version="4r4p12";
 -    name="${baseName}-${version}";
--    url="http://github.com/downloads/matricks/bam/${name}.tar.bz2";
--    hash="0z90wvyd4nfl7mybdrv9dsd4caaikc6fxw801b72gqi1m9q0c0sn";
--  };
--in
+-    url="ftp://ftp.gap-system.org/pub/gap/gap4/tar.gz/${baseName}${version}.tar.gz";
+-    hash="0flap5lbkvpms3zznq1zwxyxyj0ax3fk7m24f3bvhvr37vyxnf40";
+-    pkgVer="2012_01_12-10_47_UTC";
+-    pkgURL="ftp://ftp.gap-system.org/pub/gap/gap4/tar.bz2/packages-${pkgVer}.tar.bz2";
+-    pkgHash="0z9ncy1m5gvv4llkclxd1vpcgpb0b81a2pfmnhzvw8x708frhmnb";
++  pkgVer = "2012_01_12-10_47_UTC";
++  pkgSrc = fetchurl {
++    url = "ftp://ftp.gap-system.org/pub/gap/gap4/tar.bz2/packages-${pkgVer}.tar.bz2";
++    sha256 = "0z9ncy1m5gvv4llkclxd1vpcgpb0b81a2pfmnhzvw8x708frhmnb";
+   };
+ in
 -rec {
 -  src = a.fetchurl {
 -    url = sourceInfo.url;
 -    sha256 = sourceInfo.hash;
 -  };
+ 
+-  pkgSrc = a.fetchurl {
+-    url=sourceInfo.pkgURL;
+-    sha256=sourceInfo.pkgHash;
+-  };
 +stdenv.mkDerivation rec {
-+  name = "bam-${version}";
-+  version = "0.4.0";
++  name = "${baseName}-${version}";
  
 -  inherit (sourceInfo) name version;
 -  inherit buildInputs;
 +  src = fetchurl {
-+    url = "http://github.com/downloads/matricks/bam/${name}.tar.bz2";
-+    sha256 = "0z90wvyd4nfl7mybdrv9dsd4caaikc6fxw801b72gqi1m9q0c0sn";
++    url = "ftp://ftp.gap-system.org/pub/gap/gap4/tar.gz/${baseName}${version}.tar.gz";
++    sha256 = "0flap5lbkvpms3zznq1zwxyxyj0ax3fk7m24f3bvhvr37vyxnf40";
 +  };
  
 -  /* doConfigure should be removed if not needed */
--  phaseNames = ["check" "doDeploy"];
-+  buildInputs = [ lua5 python ];
- 
--  build = a.fullDepEntry ''
--    sh make_unix.sh
--  '' ["minInit" "doUnpack" "addInputs"];
-+  buildPhase = ''${stdenv.shell} make_unix.sh'';
- 
--  check = a.fullDepEntry ''
--    python scripts/test.py
--  '' ["build" "addInputs"];
-+  checkPhase = ''${python.interpreter} scripts/test.py'';
+-  phaseNames = ["doConfigure" "doMake" "doDeploy"];
++  buildInputs = [ pari ];
  
 -  doDeploy = a.fullDepEntry ''
 +  installPhase = ''
-     mkdir -p "$out/share/bam"
-     cp -r docs examples tests  "$out/share/bam"
-     mkdir -p "$out/bin"
-     cp bam "$out/bin"
--  '' ["minInit" "defEnsureDir" "build"];
+     mkdir -p "$out/bin" "$out/share/gap/"
+ 
+     cp -r . "$out/share/gap/build-dir"
+ 
+     tar xf "${pkgSrc}" -C "$out/share/gap/build-dir/pkg"
+ 
+-    ${if a.pari != null then
++    ${if pari != null then
+       ''sed -e '2iexport PATH=$PATH:${pari}/bin' -i "$out/share/gap/build-dir/bin/gap.sh" ''
+     else ""}
+     sed -e "/GAP_DIR=/aGAP_DIR='$out/share/gap/build-dir/'" -i "$out/share/gap/build-dir/bin/gap.sh"
+ 
+     ln -s "$out/share/gap/build-dir/bin/gap.sh" "$out/bin"
+-  '' ["doMake" "minInit" "defEnsureDir"];
 +  '';
  
 -  meta = {
 +  meta = with stdenv.lib; {
-     description = "Yet another build manager";
+     description = "Computational discrete algebra system";
 -    maintainers = with a.lib.maintainers;
 +    maintainers = with maintainers;
      [
@@ -90,15 +103,13 @@ index b01d22b524b7..c20431c5e7e0 100644
      ];
 -    platforms = with a.lib.platforms;
 -      linux;
--    license = a.lib.licenses.free;
--  };
--  passthru = {
--    updateInfo = {
--      downloadPage = "http://matricks.github.com/bam/";
--    };
+-    license = with a.lib.licenses;
+-      gpl2;
+-    homepage = "http://gap-system.org/";
 +    platforms = platforms.linux;
-+    license = licenses.free;
-+    downloadPage = "http://matricks.github.com/bam/";
++    license = licenses.gpl2;
++    homepage = http://gap-system.org/;
+     broken = true;
    };
 -}) x
 +}
