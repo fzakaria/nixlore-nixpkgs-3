@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] thunar: improvements
-Date: Tue, 24 Nov 2015 08:52:24 +0000
-Message-ID: <10306.closed.1448355144@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2015 08:53:27 +0000
+Message-ID: <10306.c159198774@nixpkgs.nixlore.dev>
 In-Reply-To: <10306@nixpkgs.nixlore.dev>
 References: <10306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10306#issuecomment-159198774
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The new expression is slightly messy, but it seems to work well. I'm sorry for the delays.
