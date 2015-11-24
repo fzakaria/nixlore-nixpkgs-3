@@ -1,95 +1,96 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/43] gphoto2fs: reimplement using mkDerivation
-Date: Tue, 24 Nov 2015 14:07:00 +0000
-Message-ID: <11248.patch.43a1582ef365@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/43] cfdg: reimplement using mkDerivation
+Date: Tue, 24 Nov 2015 14:07:01 +0000
+Message-ID: <11248.patch.34fda4cbe293@nixpkgs.nixlore.dev>
 In-Reply-To: <11248@nixpkgs.nixlore.dev>
 References: <11248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/43a1582ef3655f77c13bac961b17b607fa8e6d38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/34fda4cbe2936caa619e51454464bf32f5f76996
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/gphoto2/gphotofs.nix   | 33 +++++++------------
- .../misc/gphoto2/src-info-for-gphotofs.nix    |  6 ----
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 12 insertions(+), 29 deletions(-)
- delete mode 100644 pkgs/applications/misc/gphoto2/src-info-for-gphotofs.nix
+ pkgs/tools/graphics/cfdg/default.nix | 48 ++++++++++++----------------
+ pkgs/top-level/all-packages.nix      |  2 +-
+ 2 files changed, 22 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/applications/misc/gphoto2/gphotofs.nix b/pkgs/applications/misc/gphoto2/gphotofs.nix
-index 1e6d924b63a5..230e0ff74142 100644
---- a/pkgs/applications/misc/gphoto2/gphotofs.nix
-+++ b/pkgs/applications/misc/gphoto2/gphotofs.nix
-@@ -1,33 +1,22 @@
--a @ { libgphoto2, fuse, pkgconfig, glib, libtool, ... } :
--let
--  fetchurl = a.fetchurl;
--  s = import ./src-info-for-gphotofs.nix;
-+{ stdenv, fetchurl, libtool, pkgconfig, libgphoto2, fuse, glib }:
- 
--  version = a.lib.attrByPath ["version"] s.version a;
+diff --git a/pkgs/tools/graphics/cfdg/default.nix b/pkgs/tools/graphics/cfdg/default.nix
+index 9376ad6a709c..2b88ada21aa7 100644
+--- a/pkgs/tools/graphics/cfdg/default.nix
++++ b/pkgs/tools/graphics/cfdg/default.nix
+@@ -1,38 +1,32 @@
+-a @ {libpng, bison, flex, ffmpeg, fullDepEntry, ...} :  
+-let 
+-  s = import ./src-for-default.nix;
 -  buildInputs = with a; [
--    libgphoto2 fuse pkgconfig glib libtool
+-    libpng bison flex ffmpeg
 -  ];
 -in
 -rec {
-+stdenv.mkDerivation rec {
-+  name = "gphoto2fs-${version}";
-+  version = "0.5.0";
-   src = fetchurl {
--    url = s.url;
--    sha256 = s.hash;
-+    url="mirror://sourceforge/gphoto/gphotofs/${version}/gphotofs-0.5.tar.bz2";
-+    sha256 = "1k23ncbsbh64r7kz050bg31jqamchyswgg9izhzij758d7gc8vk7";
-   };
+-  src = a.fetchUrlFromSrcInfo s;
++{ stdenv, fetchurl, libpng, bison, flex, ffmpeg }:
  
+-  inherit (s) name;
 -  inherit buildInputs;
 -  configureFlags = [];
--
--  /* doConfigure should be removed if not needed */
--  phaseNames = ["doConfigure" "doMakeInstall"];
-+  buildInputs = [
-+    libgphoto2 fuse pkgconfig glib libtool
-+  ];
++stdenv.mkDerivation rec {
++  name = "cfdg-${version}";
++  version = "3.0.2";
++  src = fetchurl {
++    sha256 = "1pd1hjippbhad8l4s4lsglykh22i24qfrgmnxrsx71bvcqbr356p";
++    url = "http://www.contextfreeart.org/download/ContextFreeSource${version}.tgz";
++  };
++
++  buildInputs = [ libpng bison flex ffmpeg ];
  
--  name = "gphoto2fs-" + version;
-   meta = {
-     description = "Fuse FS to mount a digital camera";
-     maintainers = [
+-  /* doConfigure should be removed if not needed */
+-  phaseNames = ["doFixInc" "doMake" "copyFiles"];
+- 
+-  doFixInc = a.fullDepEntry ''
++  postPatch = ''
+     sed -e "/YY_NO_UNISTD/a#include <stdio.h>" -i src-common/cfdg.l
+-  '' ["doUnpack" "minInit"];
+- 
+-  copyFiles = a.fullDepEntry ''
++  '';
++
++  installPhase = ''
+     mkdir -p $out/bin
+     cp cfdg $out/bin/
+ 
+     mkdir -p $out/share/doc/${name}
+     cp *.txt $out/share/doc/${name}
+-  '' ["defEnsureDir" "doMake"];
+-      
+-  meta = {
++  '';
++
++  meta = with stdenv.lib; {
+     description = "Context-free design grammar - a tool for graphics generation";
+-    maintainers = [
 -      a.lib.maintainers.raskin
 -    ];
--    platforms = [
--      "i686-linux" "x86_64-linux"
-+      stdenv.lib.maintainers.raskin
-     ];
-+    platforms = stdenv.lib.platforms.linux;
+-    platforms = with a.lib.platforms; 
+-      linux;
++    maintainers = with maintainers; [ raskin ];
++    platforms = platforms.linux;
++    homepage = http://contextfreeart.org/;
++    downloadPage = "http://contextfreeart.org/mediawiki/index.php/Download_page";
    };
  }
-diff --git a/pkgs/applications/misc/gphoto2/src-info-for-gphotofs.nix b/pkgs/applications/misc/gphoto2/src-info-for-gphotofs.nix
-deleted file mode 100644
-index 1a4cceb6279b..000000000000
---- a/pkgs/applications/misc/gphoto2/src-info-for-gphotofs.nix
-+++ /dev/null
-@@ -1,6 +0,0 @@
--rec {
--  advertisedUrl="mirror://sourceforge/gphoto/gphotofs/0.5.0/gphotofs-0.5.tar.bz2";
--  version = "0.5.0";
--  url="mirror://sourceforge/gphoto/gphotofs/0.5.0/gphotofs-0.5.tar.bz2";
--  hash = "1k23ncbsbh64r7kz050bg31jqamchyswgg9izhzij758d7gc8vk7";
--}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8198fd675bc5..90ef487f557d 100644
+index 90ef487f557d..63ce5e0f22e0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11882,7 +11882,7 @@ let
+@@ -1034,7 +1034,7 @@ let
+   ceph-dev = ceph;
+   #ceph-dev = lowPrio (callPackage ../tools/filesystems/ceph/dev.nix { });
  
-   gphoto2 = callPackage ../applications/misc/gphoto2 { };
+-  cfdg = builderDefsPackage (callPackage ../tools/graphics/cfdg) {};
++  cfdg = callPackage ../tools/graphics/cfdg { };
  
--  gphoto2fs = builderDefsPackage (callPackage ../applications/misc/gphoto2/gphotofs.nix) {};
-+  gphoto2fs = callPackage ../applications/misc/gphoto2/gphotofs.nix { };
- 
-   gramps = callPackage ../applications/misc/gramps { };
+   checkinstall = callPackage ../tools/package-management/checkinstall { };
  
