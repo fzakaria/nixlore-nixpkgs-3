@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "cheecheeo" <cheecheeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtile should not use LD_LIBRARY_PATH
-Date: Tue, 24 Nov 2015 17:45:08 +0000
-Message-ID: <11219.c159353128@nixpkgs.nixlore.dev>
-In-Reply-To: <11219@nixpkgs.nixlore.dev>
-References: <11219@nixpkgs.nixlore.dev>
+Subject: Re: libopus doesn't compile
+Date: Tue, 24 Nov 2015 18:20:47 +0000
+Message-ID: <11232.c159361634@nixpkgs.nixlore.dev>
+In-Reply-To: <11232@nixpkgs.nixlore.dev>
+References: <11232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11219#issuecomment-159353128
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11232#issuecomment-159361634
+X-GitHub-Login: cheecheeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I don't think anybody wanted to unset `LD_LIBRARY_PATH`, rather qtile not to set it. Of course also for PATH and PYTHONPATH, it's probably best to store somewhere the original env and reset in qtile.
+Yes, `x86_64-linux`. Is there some documentation on how to use chrooted builds? I'm using nix as my package manager on Ubuntu with my configuration stored in $HOME/.nixpkgs/config.nix.
