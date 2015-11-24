@@ -1,79 +1,75 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/43] directvnc: reimplement using mkDerivation
-Date: Tue, 24 Nov 2015 14:07:06 +0000
-Message-ID: <11248.patch.b3144ea2873c@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/43] pythonIRClib: reimplement using buildPythonPackage
+Date: Tue, 24 Nov 2015 14:07:07 +0000
+Message-ID: <11248.patch.809b3803b94c@nixpkgs.nixlore.dev>
 In-Reply-To: <11248@nixpkgs.nixlore.dev>
 References: <11248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/b3144ea2873cc1487a3d5e0d633df38474adcb2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/809b3803b94c81a73a694fe2e703dccfb8de8559
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/directvnc/default.nix | 33 +++++++++-----------
- pkgs/top-level/all-packages.nix              |  4 ++-
- 2 files changed, 17 insertions(+), 20 deletions(-)
+ .../python-modules/irclib/default.nix         | 23 ++++++-------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 8 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/directvnc/default.nix b/pkgs/os-specific/linux/directvnc/default.nix
-index b6f221b8ea4c..4c47104c5b67 100644
---- a/pkgs/os-specific/linux/directvnc/default.nix
-+++ b/pkgs/os-specific/linux/directvnc/default.nix
-@@ -1,26 +1,21 @@
--a @ { libjpeg, pkgconfig, zlib, directfb, xproto, ... } :
+diff --git a/pkgs/development/python-modules/irclib/default.nix b/pkgs/development/python-modules/irclib/default.nix
+index 4fdf93e126b6..38ae5949229f 100644
+--- a/pkgs/development/python-modules/irclib/default.nix
++++ b/pkgs/development/python-modules/irclib/default.nix
+@@ -1,31 +1,22 @@
+-a @ {python, ...} :
 -let
--  s = import ./src-for-default.nix;
+-  fetchurl = a.fetchurl;
++{ buildPythonPackage, fetchurl }:
++
++buildPythonPackage rec {
++  name = "irclib-${version}";
++  version = "0.4.8";
+ 
+-  version = a.lib.attrByPath ["version"] "0.4.8" a;
 -  buildInputs = with a; [
--    directfb zlib libjpeg pkgconfig xproto
+-    python
 -  ];
 -in
 -rec {
--  src = a.fetchUrlFromSrcInfo s;
-+{ stdenv, fetchurl, pkgconfig, directfb, zlib, libjpeg, xproto }:
+   src = fetchurl {
+     url = "mirror://sourceforge/python-irclib/python-irclib-${version}.tar.gz";
+     sha256 = "1x5456y4rbxmnw4yblhb4as5791glcw394bm36px3x6l05j3mvl1";
+   };
++
+   patches = [(fetchurl {
+     url = "http://trac.uwc.ac.za/trac/python_tools/browser/xmpp/resources/irc-transport/irclib.py.diff?rev=387&format=raw";
+     name = "irclib.py.diff";
+     sha256 = "5fb8d95d6c95c93eaa400b38447c63e7a176b9502bc49b2f9b788c9905f4ec5e";
+   })];
+-  patchFlags = "irclib.py";
  
--  inherit (s) name;
 -  inherit buildInputs;
 -  configureFlags = [];
-+stdenv.mkDerivation rec {
-+  name="directvnc-${version}";
-+  version="0.7.5-test-051207";
- 
+-
 -  /* doConfigure should be removed if not needed */
--  phaseNames = ["doConfigure" "doMakeInstall"];
-+  src = fetchurl {
-+    url = "http://directvnc-rev.googlecode.com/files/directvnc-${version}.tar.gz";
-+    sha256 = "1is9hca8an1b1n8436wkv7s08ml5lb95f7h9vznx9br597f106w9";
-+  };
+-  phaseNames = ["doPatch" "installPythonPackage"];
++  patchFlags = "irclib.py";
  
-+  buildInputs = [
-+    pkgconfig directfb zlib libjpeg xproto
-+  ];
-+      
+-  name = "python-irclib-" + version;
    meta = {
-     description = "DirectFB VNC client";
--    maintainers = [
--      a.lib.maintainers.raskin
--    ];
--    platforms = with a.lib.platforms;
--      linux;
-+    maintainers = [ stdenv.lib.maintainers.raskin ];
-+    platforms = with stdenv.lib.platforms; linux;
+     description = "Python IRC library";
    };
- }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 337959e3141c..9dedd8c3bd5e 100644
+index 9dedd8c3bd5e..14342fb762ea 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9742,7 +9742,9 @@ let
+@@ -2780,7 +2780,7 @@ let
  
-   dietlibc = callPackage ../os-specific/linux/dietlibc { };
+   pythonDBus = dbus_python;
  
--  directvnc = builderDefsPackage (callPackage ../os-specific/linux/directvnc) {};
-+  directvnc = callPackage ../os-specific/linux/directvnc {
-+    inherit (xlibs) xproto;
-+  };
+-  pythonIRClib = builderDefsPackage (callPackage ../development/python-modules/irclib) { };
++  pythonIRClib = callPackage ../development/python-modules/irclib { };
  
-   dmraid = callPackage ../os-specific/linux/dmraid {
-     devicemapper = devicemapper.override {enable_dmeventd = true;};
+   pythonSexy = builderDefsPackage (callPackage ../development/python-modules/libsexy) { };
+ 
