@@ -1,30 +1,34 @@
-From: "flosse" <flosse@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: build rust package with non crates.io dependencies
-Date: Tue, 24 Nov 2015 02:01:44 +0000
-Message-ID: <11237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipelight: Add support for 32 bit linux via #9000
+Date: Tue, 24 Nov 2015 05:25:59 +0000
+Message-ID: <11060.c159152954@nixpkgs.nixlore.dev>
+In-Reply-To: <11060@nixpkgs.nixlore.dev>
+References: <11060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11237
-X-GitHub-Login: flosse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11060#issuecomment-159152954
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@madjar @cstrahan @wizeman @globin @Havvy @wkennington 
+I built it on my 64 bits machine. Still work well here.
 
-I'm trying to use `buildRustPackage` with non crates.io dependencies without success.
-In my `Cargo.toml` there are dependencies that point to repositories, e.g.
+Maybe you need to start anew?:
 
-``` toml
-[dependencies.rusted_cypher]
-version = "0.7.1"
-git = "git://github.com/livioribeiro/rusted-cypher.git"
-branch = "feature/rustc-serialize"
-features = ["rustc-serialize"]  
-```
+In order to start anew (remove all pipelight plugins and pipelight data):
+-  Open the _profile directory_ by clicking on the _Open Directory_
+  button.
+-  Close the browser.
+-  Manually delete the `pluginreg.dat` file you will find there.
+-  `rm ~/.mozilla/plugins/libpipelight-*`
+-  `rm -r ~/.cache/pipelight`
+-  `rm -r ~/.wine-pipelight`
 
-This leads to `fatal: Not a git repository (or any of the parent directories): .git` :(
-How can I fix this problem?
+After these steps, my previous version of the silverlight plugin was no longer detected.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11237
+Afterward I perform the steps I previously listed.
+
+I however noticed that the `~/.wine-pipelight` gets created on first firefox lauch and that the
+silverlight plugin is not detected at this point. In order to make it work, I closed firefox
+a second time, deleted the `pluginreg.dat` again (not sure if required) and lauched firefox and now I see the plugin which I use to watch netflix movies.
