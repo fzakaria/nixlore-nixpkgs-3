@@ -1,15 +1,30 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "flosse" <flosse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libressl: 2.2.4 -> 2.3.1
-Date: Mon, 23 Nov 2015 23:07:17 +0000
-Message-ID: <11196.c159096402@nixpkgs.nixlore.dev>
-In-Reply-To: <11196@nixpkgs.nixlore.dev>
-References: <11196@nixpkgs.nixlore.dev>
+Subject: build rust package with non crates.io dependencies
+Date: Tue, 24 Nov 2015 02:01:44 +0000
+Message-ID: <11237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11196#issuecomment-159096402
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11237
+X-GitHub-Login: flosse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just changed the PR to incorporate these feedbacks ^^
+@madjar @cstrahan @wizeman @globin @Havvy @wkennington 
+
+I'm trying to use `buildRustPackage` with non crates.io dependencies without success.
+In my `Cargo.toml` there are dependencies that point to repositories, e.g.
+
+``` toml
+[dependencies.rusted_cypher]
+version = "0.7.1"
+git = "git://github.com/livioribeiro/rusted-cypher.git"
+branch = "feature/rustc-serialize"
+features = ["rustc-serialize"]  
+```
+
+This leads to `fatal: Not a git repository (or any of the parent directories): .git` :(
+How can I fix this problem?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11237
