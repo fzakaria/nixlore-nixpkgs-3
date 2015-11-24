@@ -1,22 +1,24 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ibus: fix dconf dependency
-Date: Tue, 24 Nov 2015 11:39:56 +0000
-Message-ID: <11108.c159239889@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2015 11:42:05 +0000
+Message-ID: <11108.c159240381@nixpkgs.nixlore.dev>
 In-Reply-To: <11108@nixpkgs.nixlore.dev>
 References: <11108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11108#issuecomment-159239889
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11108#issuecomment-159240381
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging!
+@lethalman 
+I now see that propagating dconf for the dbus service is useless.  thanks the explanation.
 
-As a side note, my first comment was not very clear but without dconf, ibus is **not** functional.
+but in the case of gedit, as it dosen't wrapped with dconf in GIO_EXTRA_MODULES,
+and only gnome3  module set it globally.  so, for wm and non-NixOS users,
+just install dconf into profile is not enough, this variable have to be set manually.
+(and I guess this gio module may having ABI issue with different version of glib)
 
-The reason being that there is no default input engine set in ibus.
-To set one and to make the setting persistent, dconf is required.
-
-Short version, without dconf ibus is useless as input engines cannot be set.
+How about split dconf into multiple outputs like debian does, eg: out (dconf-service), giomodules (libdconfsettings.so), then wrap all gsettings using apps with dconf:giomodules?
+Also, in debian, gedit does depend on dconf-gsettings-backend through gsettings-desktop-schemas.
