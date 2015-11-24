@@ -1,31 +1,95 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add Paket2Nix-1.0.2.0
+Subject: [PATCH 14/43] geoclue: reimplement using mkDerivation
 Date: Tue, 24 Nov 2015 14:06:58 +0000
-Message-ID: <11158.c159277225@nixpkgs.nixlore.dev>
-In-Reply-To: <11158@nixpkgs.nixlore.dev>
-References: <11158@nixpkgs.nixlore.dev>
+Message-ID: <11248.patch.048f00a9dceb@nixpkgs.nixlore.dev>
+In-Reply-To: <11248@nixpkgs.nixlore.dev>
+References: <11248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11158#issuecomment-159277225
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/048f00a9dceb2e1098d8309c9378e1aae55bf7d4
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to suggest that you put the version information of the packages you add into an extra variable, so updates become more simple.
+---
+ .../development/libraries/geoclue/default.nix | 59 ++++++-------------
+ 1 file changed, 17 insertions(+), 42 deletions(-)
 
-For example, you have:
-
-``` nix
-#...
-name = "foo-1.2.3"
-src = fetchurl { url = ".../foo/1.2.3..."; # ...
-```
-
-but better would be
-
-``` nix
-version = "1.2.3";
-name = "foo-${version}"
-src = fetchurl { url = ".../foo/${version}..."; # ...
-```
+diff --git a/pkgs/development/libraries/geoclue/default.nix b/pkgs/development/libraries/geoclue/default.nix
+index 4c5d17eca997..1b703e2fdba8 100644
+--- a/pkgs/development/libraries/geoclue/default.nix
++++ b/pkgs/development/libraries/geoclue/default.nix
+@@ -1,55 +1,30 @@
+-x@{builderDefsPackage
+-  , dbus, dbus_glib, glib, pkgconfig, libxml2, gnome, libxslt
+-  , ...}:
+-builderDefsPackage
+-(a :  
+-let 
+-  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++ 
+-    ["gnome"];
++{ stdenv, fetchurl, dbus, dbus_glib, glib, pkgconfig, libxml2, gnome, libxslt }:
+ 
+-  buildInputs = map (n: builtins.getAttr n x)
+-    (builtins.attrNames (builtins.removeAttrs x helperArgNames))
+-    ++ [gnome.GConf];
+-  sourceInfo = rec {
+-    baseName="geoclue";
+-    version="0.12.0";
+-    name="${baseName}-${version}";
+-    url="https://launchpad.net/geoclue/trunk/0.12/+download/${name}.tar.gz";
+-    hash="15j619kvmdgj2hpma92mkxbzjvgn8147a7500zl3bap9g8bkylqg";
+-  };
+-in
+-rec {
+-  src = a.fetchurl {
+-    url = sourceInfo.url;
+-    sha256 = sourceInfo.hash;
++stdenv.mkDerivation rec {
++  name = "geoclue-0.12.0";
++  src = fetchurl {
++    url = "https://launchpad.net/geoclue/trunk/0.12/+download/${name}.tar.gz";
++    sha256 = "15j619kvmdgj2hpma92mkxbzjvgn8147a7500zl3bap9g8bkylqg";
+   };
+ 
+-  inherit (sourceInfo) name version;
+-  inherit buildInputs;
++  buildInputs = [ pkgconfig libxml2 gnome.GConf libxslt ];
+ 
+-  propagatedBuildInputs = [a.dbus a.glib a.dbus_glib];
++  propagatedBuildInputs = [dbus glib dbus_glib];
+ 
+-  /* doConfigure should be removed if not needed */
+-  phaseNames = ["fixConfigure" "doConfigure" "doMakeInstall"];
+-      
+-  fixConfigure = a.fullDepEntry ''
+-    sed -e 's@-Werror@@' -i configure
+-  '' ["minInit" "doUnpack"];
++  preConfigure = ''
++    sed -e '/-Werror/d' -i configure
++  '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Geolocation framework and some data providers";
+-    maintainers = with a.lib.maintainers;
+-    [
+-      raskin
+-    ];
+-    platforms = with a.lib.platforms;
+-      linux;
+-    license = a.lib.licenses.lgpl2;
++    maintainers = with maintainers; [ raskin ];
++    platforms = platforms.linux;
++    license = licenses.lgpl2;
+   };
++
+   passthru = {
+     updateInfo = {
+       downloadPage = "http://folks.o-hand.com/jku/geoclue-releases/";
+     };
+   };
+-}) x
+-
++}
