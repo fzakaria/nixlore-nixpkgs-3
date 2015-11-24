@@ -1,15 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "tilmans" <tilmans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pbzip2 embeds g++ for compilation in Makefile
-Date: Tue, 24 Nov 2015 09:09:26 +0000
-Message-ID: <11212.c159202636@nixpkgs.nixlore.dev>
-In-Reply-To: <11212@nixpkgs.nixlore.dev>
-References: <11212@nixpkgs.nixlore.dev>
+Subject: Mounting vboxsf filesystem always mounts for root, ignores uid option
+Date: Tue, 24 Nov 2015 09:10:18 +0000
+Message-ID: <11238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11212#issuecomment-159202636
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11238
+X-GitHub-Login: tilmans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, our gcc does contain the `c++` symlink, so that name should work everywhere. I pushed that for simplicity.
+I am trying to mount a Virtualbox shared folder into my NixOS with the following settings:
+
+```
+fileSystems."/virtualbox" = {
+  fsType = "vboxsf";
+  device = "tschlenk";
+  options = "rw,uid=1000,gid=100";
+};
+```
+
+As a result I get a mount at `/virtualbox` with 700 for root/root. Trying the same via mount gives me the expected result:
+
+```
+sudo mount -t vboxsf -o rw,uid=1000,gid=100 tschlenk /mnt
+```
+
+This will mount to `/mnt` with 700 for tschlenk/users (user id 1000, group id 100).
+
+These are my first tests of NixOS an maybe I'm just missing a dependency here between user definition and permission?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11238
