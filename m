@@ -1,96 +1,86 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/43] qrdecode: reimplement using mkDerivation
-Date: Tue, 24 Nov 2015 14:07:10 +0000
-Message-ID: <11248.patch.8aa63b34dafb@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/43] xaos: reimplement using mkDerivation
+Date: Tue, 24 Nov 2015 14:07:11 +0000
+Message-ID: <11248.patch.ddb9c3b7013d@nixpkgs.nixlore.dev>
 In-Reply-To: <11248@nixpkgs.nixlore.dev>
 References: <11248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/8aa63b34dafb4de1ee60ab345a809814344f7fb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/ddb9c3b7013d25293c684e989422e6f343ea6d04
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also mark as broken; I have verified that the build fails with
-the original build recipe.
 ---
- pkgs/tools/graphics/qrdecode/default.nix | 41 ++++++++----------------
- pkgs/top-level/all-packages.nix          |  2 +-
- 2 files changed, 14 insertions(+), 29 deletions(-)
+ pkgs/applications/graphics/xaos/default.nix | 34 +++++++++------------
+ pkgs/top-level/all-packages.nix             |  3 +-
+ 2 files changed, 16 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/tools/graphics/qrdecode/default.nix b/pkgs/tools/graphics/qrdecode/default.nix
-index f84780ab3c39..308183d7ae11 100644
---- a/pkgs/tools/graphics/qrdecode/default.nix
-+++ b/pkgs/tools/graphics/qrdecode/default.nix
-@@ -1,44 +1,29 @@
--args :  
--let 
--  lib = args.lib;
--  fetchurl = args.fetchurl;
--  fullDepEntry = args.fullDepEntry;
-+{ stdenv, fetchurl, libpng, opencv }:
+diff --git a/pkgs/applications/graphics/xaos/default.nix b/pkgs/applications/graphics/xaos/default.nix
+index 7e01d3847d56..44c8313d9c3a 100644
+--- a/pkgs/applications/graphics/xaos/default.nix
++++ b/pkgs/applications/graphics/xaos/default.nix
+@@ -1,34 +1,28 @@
+-a @ { libXt, libX11, libXext, xextproto, xproto, gsl, aalib, zlib, intltool, gettext, perl, ... }:
+-let
+-  fetchurl = a.fetchurl;
++{ stdenv, fetchurl, aalib, gsl, libpng, libX11, xproto, libXext
++, xextproto, libXt, zlib, gettext, intltool, perl }:
 +
 +stdenv.mkDerivation rec {
-+  name = "libdecodeqr-${version}";
-+  version = "0.9.3";
++  name = "xaos-${version}";
++  version = "3.6";
  
--  version = lib.attrByPath ["version"] "0.9.3" args; 
--  buildInputs = with args; [
--    libpng opencv
+-  version = a.lib.attrByPath ["version"] "3.6" a;
+-  buildInputs = with a; [
+-    aalib gsl libpng libX11 xproto libXext xextproto
+-    libXt zlib gettext intltool perl
 -  ];
 -in
 -rec {
    src = fetchurl {
-     url = "mirror://debian/pool/main/libd/libdecodeqr/libdecodeqr_${version}.orig.tar.gz";
-     sha256 = "1kmljwx69h7zq6zlp2j19bbpz11px45z1abw03acrxjyzz5f1f13";
+-    url = "mirror://sourceforge/xaos/xaos-${version}.tar.gz";
++    url = "mirror://sourceforge/xaos/${name}.tar.gz";
+     sha256 = "15cd1cx1dyygw6g2nhjqq3bsfdj8sj8m4va9n75i0f3ryww3x7wq";
    };
  
 -  inherit buildInputs;
 -  configureFlags = [];
 -
--  /* doConfigure should be specified separately */
--  phaseNames = ["preConfigure" "doConfigure" "doMake" 
--  "createDirs"  "doMakeInstall" "postInstall"];
-+  buildInputs = [ libpng opencv ];
+-  /* doConfigure should be removed if not needed */
+-  phaseNames = ["preConfigure" "doConfigure" "doMakeInstall"];
++  buildInputs = [
++    aalib gsl libpng libX11 xproto libXext xextproto
++    libXt zlib gettext intltool perl
++  ];
  
--  preConfigure = fullDepEntry ''
+-  preConfigure = a.fullDepEntry (''
 +  preConfigure = ''
-     cd src
-     sed -e /LDCONFIG/d -i libdecodeqr/Makefile.in
-     sed -e '/#include <cv.h>/a#include <ml.h>' -i libdecodeqr/imagereader.h
--    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${args.opencv}/include/opencv"
-+    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${opencv}/include/opencv"
-     export NIX_LDFLAGS="$NIX_LDFLAGS -lcxcore"
--  '' ["doUnpack"];
--  postInstall = fullDepEntry ''
--    cp sample/simple/simpletest $out/bin/qrdecode 
--    cd ..
--  '' ["doMake"];
--  createDirs = fullDepEntry ''
--    mkdir -p $out/bin $out/lib $out/include $out/share
--  '' ["defEnsureDir"];
+     sed -e s@/usr/@"$out/"@g -i configure $(find . -name 'Makefile*')
+     mkdir -p $out/share/locale
+-  '') ["doUnpack" "minInit" "defEnsureDir"];
 +  '';
-+
-+  preInstall = "mkdir -p $out/bin $out/lib $out/include $out/share";
-+  postInstall = "cp sample/simple/simpletest $out/bin/qrdecode";
  
--  name = "libdecodeqr-" + version;
+-  name = "xaos-" + version;
    meta = {
-     description = "QR code decoder library";
-+    broken = true;
+     homepage = http://xaos.sourceforge.net/;
+     description = "Fractal viewer";
+-    license = a.stdenv.lib.licenses.gpl2Plus;
++    license = stdenv.lib.licenses.gpl2Plus;
    };
  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cf920f7e64d7..139959427977 100644
+index 139959427977..20afb6d585d5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11908,7 +11908,7 @@ let
-     java = if stdenv.isLinux then jre else jdk;
+@@ -13564,7 +13564,8 @@ let
+ 
+   x42-plugins = callPackage ../applications/audio/x42-plugins { };
+ 
+-  xaos = builderDefsPackage (callPackage ../applications/graphics/xaos) {
++  xaos = callPackage ../applications/graphics/xaos {
++    inherit (xlibs) libXt libX11 libXext xextproto xproto;
+     libpng = libpng12;
    };
  
--  qrdecode = builderDefsPackage (callPackage ../tools/graphics/qrdecode) {
-+  qrdecode = callPackage ../tools/graphics/qrdecode {
-     libpng = libpng12;
-     opencv = opencv_2_1;
-   };
