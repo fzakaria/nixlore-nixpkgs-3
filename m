@@ -1,73 +1,76 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/43] spass: reimplement using mkDerivation
-Date: Tue, 24 Nov 2015 14:07:23 +0000
-Message-ID: <11248.patch.4229525eac9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/43] dssi: reimplement using mkDerivation
+Date: Tue, 24 Nov 2015 14:07:24 +0000
+Message-ID: <11248.patch.e9fd07c70672@nixpkgs.nixlore.dev>
 In-Reply-To: <11248@nixpkgs.nixlore.dev>
 References: <11248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/4229525eac9ef51d758e95ea9bcd125979c0affa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/e9fd07c706723b89b8b454ada6fda2c1b8a621ab
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/logic/spass/default.nix           | 58 ++++++-------------
- 1 file changed, 18 insertions(+), 40 deletions(-)
+ pkgs/development/libraries/dssi/default.nix | 61 +++++++--------------
+ 1 file changed, 20 insertions(+), 41 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/spass/default.nix b/pkgs/applications/science/logic/spass/default.nix
-index 5327ed6a42aa..24da52b9d07c 100644
---- a/pkgs/applications/science/logic/spass/default.nix
-+++ b/pkgs/applications/science/logic/spass/default.nix
-@@ -1,49 +1,27 @@
+diff --git a/pkgs/development/libraries/dssi/default.nix b/pkgs/development/libraries/dssi/default.nix
+index a544baf7d6d9..49d570c8896a 100644
+--- a/pkgs/development/libraries/dssi/default.nix
++++ b/pkgs/development/libraries/dssi/default.nix
+@@ -1,50 +1,29 @@
 -x@{builderDefsPackage
+-  , ladspaH, libjack2, liblo, alsaLib, qt4, libX11, libsndfile, libSM
+-  , libsamplerate, libtool, autoconf, automake, xproto, libICE, pkgconfig
 -  , ...}:
 -builderDefsPackage
 -(a :  
 -let 
 -  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++ 
 -    [];
-+{ stdenv, fetchurl }:
++{ stdenv, fetchurl, ladspaH, libjack2, liblo, alsaLib, qt4, libX11, libsndfile, libSM
++, libsamplerate, libtool, autoconf, automake, xproto, libICE, pkgconfig
++}:
  
 -  buildInputs = map (n: builtins.getAttr n x)
 -    (builtins.attrNames (builtins.removeAttrs x helperArgNames));
 -  sourceInfo = rec {
--    baseName="spass";
--    baseVersion="3";
--    minorVersion="7";
--    version="${baseVersion}.${minorVersion}";
+-    baseName="dssi";
+-    version="1.1.1";
+-    project="${baseName}";
 -    name="${baseName}-${version}";
--    url="http://www.spass-prover.org/download/sources/${baseName}${baseVersion}${minorVersion}.tgz";
--    hash="1k5a98kr3vzga54zs7slwwaaf6v6agk1yfcayd8bl55q15g7xihk";
+-    url="mirror://sourceforge/project/${project}/${baseName}/${version}/${name}.tar.gz";
+-    hash="0kl1hzhb7cykzkrqcqgq1dk4xcgrcxv0jja251aq4z4l783jpj7j";
 -  };
-+let
-+  baseVersion="3";
-+  minorVersion="7";
- in
+-in
 -rec {
 -  src = a.fetchurl {
 -    url = sourceInfo.url;
 -    sha256 = sourceInfo.hash;
--  };
++stdenv.mkDerivation rec {
++  name = "dssi-${version}";
++  version = "1.1.1";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/project/dssi/dssi/${version}/${name}.tar.gz";
++    sha256 = "0kl1hzhb7cykzkrqcqgq1dk4xcgrcxv0jja251aq4z4l783jpj7j";
+   };
  
 -  inherit (sourceInfo) name version;
 -  inherit buildInputs;
-+stdenv.mkDerivation rec {
-+  name = "spass-${version}";
-+  version = "${baseVersion}.${minorVersion}";
-+
-+  src = fetchurl {
-+    url = "http://www.spass-prover.org/download/sources/spass${baseVersion}${minorVersion}.tgz";
-+    sha256 = "1k5a98kr3vzga54zs7slwwaaf6v6agk1yfcayd8bl55q15g7xihk";
-+  };
++  buildInputs =
++    [ ladspaH libjack2 liblo alsaLib qt4 libX11 libsndfile libSM
++      libsamplerate libtool autoconf automake xproto libICE pkgconfig
++    ];
  
 -  /* doConfigure should be removed if not needed */
 -  phaseNames = ["doConfigure" "doMakeInstall"];
 -      
 -  meta = {
 +  meta = with stdenv.lib; {
-     description = "An automated theorem preover for FOL";
+     description = "A plugin SDK for virtual instruments";
 -    maintainers = with a.lib.maintainers;
 +    maintainers = with maintainers;
      [
@@ -75,16 +78,16 @@ index 5327ed6a42aa..24da52b9d07c 100644
      ];
 -    platforms = with a.lib.platforms;
 -      linux;
--    license = a.lib.licenses.bsd2;
--  };
+-    license = a.lib.licenses.lgpl21;
++    platforms = platforms.linux;
++    license = licenses.lgpl21;
++    downloadPage = "http://sourceforge.net/projects/dssi/files/dssi/";
+   };
 -  passthru = {
 -    updateInfo = {
--      downloadPage = "http://www.spass-prover.org/download/index.html";
+-      downloadPage = "http://sourceforge.net/projects/dssi/files/dssi/";
 -    };
-+    platforms = platforms.linux;
-+    license = licenses.bsd2;
-+    downloadPage = "http://www.spass-prover.org/download/index.html";
-   };
+-  };
 -}) x
 -
 +}
