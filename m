@@ -1,34 +1,17 @@
-From: "tilmans" <tilmans@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mounting vboxsf filesystem always mounts for root, ignores uid option
-Date: Tue, 24 Nov 2015 09:10:18 +0000
-Message-ID: <11238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus: fix dconf dependency
+Date: Tue, 24 Nov 2015 09:15:56 +0000
+Message-ID: <11108.c159203773@nixpkgs.nixlore.dev>
+In-Reply-To: <11108@nixpkgs.nixlore.dev>
+References: <11108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11238
-X-GitHub-Login: tilmans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11108#issuecomment-159203773
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am trying to mount a Virtualbox shared folder into my NixOS with the following settings:
+@gebner "not functional" is hard to say. It should work, that's only a warning about settings not being saved.
 
-```
-fileSystems."/virtualbox" = {
-  fsType = "vboxsf";
-  device = "tschlenk";
-  options = "rw,uid=1000,gid=100";
-};
-```
-
-As a result I get a mount at `/virtualbox` with 700 for root/root. Trying the same via mount gives me the expected result:
-
-```
-sudo mount -t vboxsf -o rw,uid=1000,gid=100 tschlenk /mnt
-```
-
-This will mount to `/mnt` with 700 for tschlenk/users (user id 1000, group id 100).
-
-These are my first tests of NixOS an maybe I'm just missing a dependency here between user definition and permission?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11238
+I'm accepting this PR only because I hope to add a `services.dconf.enable`, so that all such services can add a `services.dconf.enable = mkDefault true;` which is overridable by the user, and it will also add the gio module in the user env instead of putting it in the packages.
