@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libopus doesn't compile
-Date: Tue, 24 Nov 2015 07:26:38 +0000
-Message-ID: <11232.c159182098@nixpkgs.nixlore.dev>
-In-Reply-To: <11232@nixpkgs.nixlore.dev>
-References: <11232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PAM: reorganize the way pam_ecryptfs and pam_mount get their password
+Date: Tue, 24 Nov 2015 08:49:42 +0000
+Message-ID: <11195.c159198158@nixpkgs.nixlore.dev>
+In-Reply-To: <11195@nixpkgs.nixlore.dev>
+References: <11195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11232#issuecomment-159182098
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11195#issuecomment-159198158
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume `x86_64-linux`, right? On that exact commit it builds on Hydra, and also `--check` locally succeeds for me. I suspect the problem is worked around by using chrooted builds.
+@obadz Thanks for finding that security issue and bringing it forward! We should get that fixed.
