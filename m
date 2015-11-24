@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotwell: fix failure to configure
-Date: Tue, 24 Nov 2015 13:58:38 +0000
-Message-ID: <11246.c159275344@nixpkgs.nixlore.dev>
-In-Reply-To: <11246@nixpkgs.nixlore.dev>
-References: <11246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] swm: init at 2015-07-07
+Date: Tue, 24 Nov 2015 14:02:43 +0000
+Message-ID: <11204.c159276275@nixpkgs.nixlore.dev>
+In-Reply-To: <11204@nixpkgs.nixlore.dev>
+References: <11204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11246#issuecomment-159275344
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11204#issuecomment-159276275
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @lethalman, @domenkozar and @edolstra to be potential reviewers.
+Why are there two commits with the same commit message but different contents? I guess this should be fixed before merging.
