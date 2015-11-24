@@ -1,17 +1,22 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rPackages.MASS: download error
-Date: Tue, 24 Nov 2015 11:38:54 +0000
-Message-ID: <11230.c159239658@nixpkgs.nixlore.dev>
-In-Reply-To: <11230@nixpkgs.nixlore.dev>
-References: <11230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus: fix dconf dependency
+Date: Tue, 24 Nov 2015 11:39:56 +0000
+Message-ID: <11108.c159239889@nixpkgs.nixlore.dev>
+In-Reply-To: <11108@nixpkgs.nixlore.dev>
+References: <11108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11230#issuecomment-159239658
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11108#issuecomment-159239889
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, there's an awesome MRAN (Managed R...) with daily complete CRAN snapshots available from Revolution Analytics [1]. I've sent them an e-mail asking for permission to use their mirror as our main source of package sources nearly two months ago, but got no answer. All the rhetoric on the website suggest that this mirror is "open" and "available to the R community" but I don't know if we should use it without a permission...
+Thanks for merging!
 
-1: https://mran.revolutionanalytics.com/snapshot/
+As a side note, my first comment was not very clear but without dconf, ibus is **not** functional.
+
+The reason being that there is no default input engine set in ibus.
+To set one and to make the setting persistent, dconf is required.
+
+Short version, without dconf ibus is useless as input engines cannot be set.
