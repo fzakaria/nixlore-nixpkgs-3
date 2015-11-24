@@ -1,15 +1,20 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "dlukes" <dlukes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fixed typo.
-Date: Tue, 24 Nov 2015 09:45:46 +0000
-Message-ID: <11218.c159210742@nixpkgs.nixlore.dev>
-In-Reply-To: <11218@nixpkgs.nixlore.dev>
-References: <11218@nixpkgs.nixlore.dev>
+Subject: kde5 plasma segfaults when using slim dm
+Date: Tue, 24 Nov 2015 10:00:35 +0000
+Message-ID: <11241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11218#issuecomment-159210742
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11241
+X-GitHub-Login: dlukes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverted in https://github.com/NixOS/nixpkgs/commit/ae1560ff0cc256be9d6d83282c9b2e24af9aa037.
+What the title says :) Mouse works, the errors are reported in GUI windows, but there's no shell. I know sddm is recommended, so perhaps slim is not even expected to work? In that case, it might be useful to just state it for the record here and close the issue.
+
+Tested using both channels/nixos-15.09 and channels/unstable (`16.03.git.7ae05edM (Emu)`). Here's my [`configuration.nix`](https://github.com/dlukes/dotfiles/blob/master/configuration.nix), in case it's of any help. I've manually added a few packages to my nixpkgs, but that shouldn't be the issue, they aren't related to Qt or the GUI at all.
+
+Anticipating a possible follow-up question: I thought the `kde4.*` packages in my config might be to blame, so I tested the whole setup without them; same story.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11241
