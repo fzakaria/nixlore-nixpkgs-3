@@ -1,96 +1,89 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/43] cfdg: reimplement using mkDerivation
-Date: Tue, 24 Nov 2015 14:07:01 +0000
-Message-ID: <11248.patch.34fda4cbe293@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/43] gvpe: reimpleemnt using mkDerivation
+Date: Tue, 24 Nov 2015 14:07:02 +0000
+Message-ID: <11248.patch.685717091611@nixpkgs.nixlore.dev>
 In-Reply-To: <11248@nixpkgs.nixlore.dev>
 References: <11248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/34fda4cbe2936caa619e51454464bf32f5f76996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11248/commits/685717091611d52b7ca7dd1a8d305db1fa601231
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/cfdg/default.nix | 48 ++++++++++++----------------
- pkgs/top-level/all-packages.nix      |  2 +-
- 2 files changed, 22 insertions(+), 28 deletions(-)
+ pkgs/tools/networking/gvpe/default.nix | 41 ++++++++++++--------------
+ pkgs/top-level/all-packages.nix        |  2 +-
+ 2 files changed, 20 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/tools/graphics/cfdg/default.nix b/pkgs/tools/graphics/cfdg/default.nix
-index 9376ad6a709c..2b88ada21aa7 100644
---- a/pkgs/tools/graphics/cfdg/default.nix
-+++ b/pkgs/tools/graphics/cfdg/default.nix
-@@ -1,38 +1,32 @@
--a @ {libpng, bison, flex, ffmpeg, fullDepEntry, ...} :  
--let 
+diff --git a/pkgs/tools/networking/gvpe/default.nix b/pkgs/tools/networking/gvpe/default.nix
+index 1c83e08fc3e0..fe5581039256 100644
+--- a/pkgs/tools/networking/gvpe/default.nix
++++ b/pkgs/tools/networking/gvpe/default.nix
+@@ -1,33 +1,30 @@
+-a @ { openssl, gmp, nettools, iproute, zlib, ... } :
+-let
 -  s = import ./src-for-default.nix;
 -  buildInputs = with a; [
--    libpng bison flex ffmpeg
+-    openssl gmp zlib
 -  ];
 -in
 -rec {
 -  src = a.fetchUrlFromSrcInfo s;
-+{ stdenv, fetchurl, libpng, bison, flex, ffmpeg }:
++{ stdenv, fetchurl, openssl, gmp, zlib, iproute, nettools }:
++
++stdenv.mkDerivation rec {
++  name = "gvpe-${version}";
++  version = "2.25";
++
++  src = fetchurl {
++    url = "http://ftp.gnu.org/gnu/gvpe/gvpe-${version}.tar.gz";
++    sha256 = "1gsipcysvsk80gvyn9jnk9g0xg4ng9yd5zp066jnmpgs52d2vhvk";
++  };
++
++  buildInputs = [ openssl gmp zlib ];
  
 -  inherit (s) name;
 -  inherit buildInputs;
--  configureFlags = [];
-+stdenv.mkDerivation rec {
-+  name = "cfdg-${version}";
-+  version = "3.0.2";
-+  src = fetchurl {
-+    sha256 = "1pd1hjippbhad8l4s4lsglykh22i24qfrgmnxrsx71bvcqbr356p";
-+    url = "http://www.contextfreeart.org/download/ContextFreeSource${version}.tgz";
-+  };
-+
-+  buildInputs = [ libpng bison flex ffmpeg ];
+   configureFlags = [
+     "--enable-tcp"
+     "--enable-http-proxy"
+     "--enable-dns"
+     ];
  
 -  /* doConfigure should be removed if not needed */
--  phaseNames = ["doFixInc" "doMake" "copyFiles"];
-- 
--  doFixInc = a.fullDepEntry ''
-+  postPatch = ''
-     sed -e "/YY_NO_UNISTD/a#include <stdio.h>" -i src-common/cfdg.l
--  '' ["doUnpack" "minInit"];
-- 
--  copyFiles = a.fullDepEntry ''
+-  phaseNames = ["doConfigure" "preBuild" "doMakeInstall"];
+-  preBuild = a.fullDepEntry (''
+-    sed -e 's@"/sbin/ifconfig.*"@"${a.iproute}/sbin/ip link set $IFNAME address $MAC mtu $MTU"@' -i src/device-linux.C
+-    sed -e 's@/sbin/ifconfig@${a.nettools}/sbin/ifconfig@g' -i src/device-*.C
+-  '') ["minInit" "doUnpack"];
++  preBuild = ''
++    sed -e 's@"/sbin/ifconfig.*"@"${iproute}/sbin/ip link set $IFNAME address $MAC mtu $MTU"@' -i src/device-linux.C
++    sed -e 's@/sbin/ifconfig@${nettools}/sbin/ifconfig@g' -i src/device-*.C
 +  '';
-+
-+  installPhase = ''
-     mkdir -p $out/bin
-     cp cfdg $out/bin/
  
-     mkdir -p $out/share/doc/${name}
-     cp *.txt $out/share/doc/${name}
--  '' ["defEnsureDir" "doMake"];
--      
--  meta = {
-+  '';
-+
-+  meta = with stdenv.lib; {
-     description = "Context-free design grammar - a tool for graphics generation";
+   meta = {
+-    description = "A proteted multinode virtual network";
 -    maintainers = [
 -      a.lib.maintainers.raskin
 -    ];
--    platforms = with a.lib.platforms; 
--      linux;
-+    maintainers = with maintainers; [ raskin ];
-+    platforms = platforms.linux;
-+    homepage = http://contextfreeart.org/;
-+    downloadPage = "http://contextfreeart.org/mediawiki/index.php/Download_page";
+-    platforms = with a.lib.platforms; linux ++ freebsd;
++    description = "A protected multinode virtual network";
++    maintainers = [ stdenv.lib.maintainers.raskin ];
++    platforms = with stdenv.lib.platforms; linux ++ freebsd;
    };
  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 90ef487f557d..63ce5e0f22e0 100644
+index 63ce5e0f22e0..71cb845c53d0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1034,7 +1034,7 @@ let
-   ceph-dev = ceph;
-   #ceph-dev = lowPrio (callPackage ../tools/filesystems/ceph/dev.nix { });
+@@ -1780,7 +1780,7 @@ let
  
--  cfdg = builderDefsPackage (callPackage ../tools/graphics/cfdg) {};
-+  cfdg = callPackage ../tools/graphics/cfdg { };
+   gupnptools = callPackage ../tools/networking/gupnp-tools {};
  
-   checkinstall = callPackage ../tools/package-management/checkinstall { };
+-  gvpe = builderDefsPackage (callPackage ../tools/networking/gvpe) {};
++  gvpe = callPackage ../tools/networking/gvpe { };
+ 
+   gvolicon = callPackage ../tools/audio/gvolicon {};
  
