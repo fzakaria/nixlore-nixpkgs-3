@@ -1,15 +1,75 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bump ghcjs, ghcjs-boot, ghcjs-shims
-Date: Wed, 25 Nov 2015 07:59:12 +0000
-Message-ID: <11252.c159528504@nixpkgs.nixlore.dev>
-In-Reply-To: <11252@nixpkgs.nixlore.dev>
-References: <11252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Upgrade Davmail to 4.7.0.
+Date: Wed, 25 Nov 2015 08:29:44 +0000
+Message-ID: <11255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11252#issuecomment-159528504
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11255
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@luigy Just what we wanted.
+Upgrade message: http://sourceforge.net/p/davmail/mailman/message/34597887/
+
+This new release contains a lot of fixes from user feedback, a new
+-notray command line
+option to force window mode and avoid tricky tray icon issues on Linux
+and native
+smartcard support on Windows.
+
+Caldav:
+- Caldav: Map additional priority levels
+- Caldav: fix missing LAST-MODIFIED in events
+
+Enhancements:
+- Improved tray icon with alpha blend
+- Fix imports
+- Prepare mutual SSL authentication between client and DavMail
+  implementation
+- Implement -notray command line option as a workaround for broken SWT
+  and Unity issues
+- Change warning messages to debug in close method
+- Improve client certificate dialog, build description from certificate
+- Exclude client certificates not issued by server provided issuers list
+
+IMAP:
+- IMAP: Additional translations and doc for new IMAP setting
+- IMAP: Merge patch by Mauro Cicognini, add a new setting to always send
+  approximate message in RFC822.SIZE to avoid downloading full message body
+- IMAP: fix regression with quotes inside folder names
+- IMAP: handle quotes inside folder names correctly
+
+OSX:
+- OSX link local address on loopback interface
+- Exclude arguments starting with dash to avoid patch 38 regression on OSX
+
+Documentation:
+- Doc: Document -notray option
+- Switch to OpenHub instead of Ohloh
+
+EWS:
+- EWS: prepare distribution list implementation
+- Fix #254 davmail.exchange.ews.EWSException:
+  ErrorIncorrectUpdatePropertyCount
+
+Linux:
+- Refresh davmail.spec, make RPM noarch
+- Handle missing or broken SWT library
+
+Windows:
+- Windows: Make MSCAPI keystore type available in Settings for Windows
+  native smartcard support
+- Instantiate MSCAPI explicitly to access Windows Smartcards
+- Enable native Windows SmartCard access through MSCAPI (no PKCS11
+  config required)
+
+Carddav:
+- Carddav: Test case for comma in ADR field
+- Carddav: Do not replace comma on ADR field, see support request 255
+- Caldav: Ignore missing END:VCALENDAR line on modified occurrences
+- CardDav: Add empty property test case
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11255
+base-commit: c6b5f5bdb0cf59715e2961058a64c42766b764c3
