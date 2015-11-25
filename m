@@ -1,21 +1,29 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Question: how to install scikitimage?
-Date: Wed, 25 Nov 2015 14:55:37 +0000
-Message-ID: <11260.c159631747@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2015 14:59:40 +0000
+Message-ID: <11260.c159633114@nixpkgs.nixlore.dev>
 In-Reply-To: <11260@nixpkgs.nixlore.dev>
 References: <11260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11260#issuecomment-159631747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11260#issuecomment-159633114
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aragnon If I am correct you are now using nixos-unstable. To be more precise, you are using the nixos-unstable channel. If you look at the Git repository, on master, then you can indeed see scikitimage. However, this update is not yet available in nixos-unstable.
+@aragnon if you still want to get `scikitimage`, then what you can do is clone this repository, and run
 
-It always takes some time before the channels, in this case nixos-unstable, are updated with the changes that have been merged into the Git master branch. A nice overview of how old the channels are can bee seen at http://howoldis.herokuapp.com/
+```
+nix-shell -I nixpkgs=/path/to/nixpkgs -p python27Packages.scikitimage
+```
 
-How does it know how old the channels are? Well, you can check the repository [nixpkgs-channels](https://github.com/NixOS/nixpkgs-channels/commits/nixos-unstable).
+Doing this results in a shell where you can run `python` and which can access scikitimage.
 
-Often it takes only a few days before the channel is updated, sometimes a bit longer, like now (#11097).
+On a sidenote, if you like living on the edge, and are running NixOS, then what you could do is
+
+```
+nixos-rebuild switch --upgrade -I nixpkgs=/path/to/nixpkgs
+```
+
+Note however that often you will have to compile a lot then.
