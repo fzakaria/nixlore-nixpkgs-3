@@ -1,26 +1,15 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixuser: declarative user environments
-Date: Wed, 25 Nov 2015 01:10:59 +0000
-Message-ID: <9250.c159453510@nixpkgs.nixlore.dev>
-In-Reply-To: <9250@nixpkgs.nixlore.dev>
-References: <9250@nixpkgs.nixlore.dev>
+Subject: Re: Reduce default value for "binary-caches-parallel-connections" from 150 to 40
+Date: Wed, 25 Nov 2015 17:12:47 +0000
+Message-ID: <9453.c159676599@nixpkgs.nixlore.dev>
+In-Reply-To: <9453@nixpkgs.nixlore.dev>
+References: <9453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9250#issuecomment-159453510
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9453#issuecomment-159676599
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An updated version of NixUP ready to be tested :)
-
-That is included:
-- [✓] Generate an activation script.
-- [✓] Abstract the creation of resource files.
-- [✓] Option to list installed packages.
-- [✓] Command line tool to manage profiles generations and updates.
-- [✓] Command line tool to install / remove packages without using an editor. 
-
-Please have a look at NIXUP_README.md for the commands to set up and run a NixOS container with NixUP included.
-
-Feedback is very welcome!
+Fixed in https://github.com/NixOS/nix/commit/c0d4173263a3077905643d5a044e982fc830f7ff.
