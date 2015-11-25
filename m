@@ -1,15 +1,27 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "a1russell" <a1russell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heroku: Update to 4.27.6. Fixes #10298
-Date: Wed, 25 Nov 2015 20:29:50 +0000
-Message-ID: <11249.c159723984@nixpkgs.nixlore.dev>
-In-Reply-To: <11249@nixpkgs.nixlore.dev>
-References: <11249@nixpkgs.nixlore.dev>
+Subject: krb5.kdc option should accept an array
+Date: Wed, 25 Nov 2015 20:32:08 +0000
+Message-ID: <11268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11249#issuecomment-159723984
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11268
+X-GitHub-Login: a1russell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I saw over [here](https://blog.heroku.com/archives/2015/3/19/making_cli_plugins_better_with_a_new_architecture#discovery-and-installation) that they mention papertrail as a logging plugin for the new cli. I wonder if that's intended to replace the `heroku logs` command.
+The `krb5.kdc` NixOS option should accept an array so that multiple kdc entries can be specified for a realm. The output would look similar to the snippet at http://web.mit.edu/kerberos/krb5-devel/doc/admin/install_kdc.html#krb5-conf : 
+
+```
+[realms]
+    ATHENA.MIT.EDU = {
+        kdc = kerberos.mit.edu
+        kdc = kerberos-1.mit.edu
+        admin_server = kerberos.mit.edu
+    }
+```
+
+I believe `krb5.kerberosAdminServer` should also support the same, although I'm not certain of this one. An example of multiple admin_server lines is at: https://help.ubuntu.com/lts/serverguide/kerberos-ldap.html
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11268
