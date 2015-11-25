@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "telotortium" <telotortium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to ease/improve PR reviewing process
-Date: Wed, 25 Nov 2015 17:29:01 +0000
-Message-ID: <11166.c159681567@nixpkgs.nixlore.dev>
-In-Reply-To: <11166@nixpkgs.nixlore.dev>
-References: <11166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] subsonic: 5.2.1 -> 5.3
+Date: Wed, 25 Nov 2015 17:44:10 +0000
+Message-ID: <11266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11166#issuecomment-159681567
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11266
+X-GitHub-Login: telotortium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis-ci for darwin? Is that even possible? I thought there are licensing problems with such things.
+Update Subsonic from 5.2.1 to 5.3. Tested by building and running server -- I've already upgraded to it on my machine without incident.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11266
+base-commit: 451858bd34afa5aef36c945db3f00e41e5a0d999
