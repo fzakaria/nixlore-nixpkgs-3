@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cgonyeo" <cgonyeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: collisions with (python?) buildEnv
-Date: Wed, 25 Nov 2015 22:13:25 +0000
-Message-ID: <11261.c159743435@nixpkgs.nixlore.dev>
-In-Reply-To: <11261@nixpkgs.nixlore.dev>
-References: <11261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ykpers: 1.15.0 -> 1.17.2
+Date: Wed, 25 Nov 2015 22:17:38 +0000
+Message-ID: <11269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11261#issuecomment-159743435
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11269
+X-GitHub-Login: cgonyeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Clearly, two different parts depend on different libraries of requests, but I don't know which parts
+The version bump was required to work with my yubikey 4 nano.
 
-You can find out by `nix-store -q --graph /nix/store/gsnxjynihklp6ca3k81y7kzidg0cy65z-python-2.7.10-env.drv` (or with `--tree` instead of `--graph`).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11269
+base-commit: 6d25c0f1b3e1f1b514d5d071ca4e954188ee5d84
