@@ -1,29 +1,37 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Question: how to install scikitimage?
-Date: Wed, 25 Nov 2015 14:59:40 +0000
-Message-ID: <11260.c159633114@nixpkgs.nixlore.dev>
-In-Reply-To: <11260@nixpkgs.nixlore.dev>
-References: <11260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Improve and standardize input methods
+Date: Wed, 25 Nov 2015 15:12:32 +0000
+Message-ID: <11254.c159636614@nixpkgs.nixlore.dev>
+In-Reply-To: <11254@nixpkgs.nixlore.dev>
+References: <11254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11260#issuecomment-159633114
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11254#issuecomment-159636614
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aragnon if you still want to get `scikitimage`, then what you can do is clone this repository, and run
+the `preInstall` hook of fcitx-qt5:
 
 ```
-nix-shell -I nixpkgs=/path/to/nixpkgs -p python27Packages.scikitimage
+    substituteInPlace platforminputcontext/cmake_install.cmake \
+       --replace ${qt5.base} $out
 ```
 
-Doing this results in a shell where you can run `python` and which can access scikitimage.
+fails for me.
 
-On a sidenote, if you like living on the edge, and are running NixOS, then what you could do is
+it seems that in the generated cmake_install.cmake file,
+a qtbase path refered by `extra-cmake-modules` is used,
+but it is different with qt5.base from buildInputs.
+
+And:
 
 ```
-nixos-rebuild switch --upgrade -I nixpkgs=/path/to/nixpkgs
+$ nix-store -qR /nix/store/*extra-cmake-module*/ | grep qtbase
+ /nix/store/52zc0n2m872yjr2zs6janc6v26ggb62l-qtbase-5.5.1
+$ nix-build -A qt5.base`, show:
+ /nix/store/h11crcgkl89v3pixrdbp65syc3qpz2na-qtbase-5.4.2
 ```
 
-Note however that often you will have to compile a lot then.
+@ttuegel , how to get the qtbase that ECM using?
