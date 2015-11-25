@@ -1,28 +1,17 @@
-From: "aragnon" <aragnon@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: collisions with (python?) buildEnv
-Date: Wed, 25 Nov 2015 22:01:38 +0000
-Message-ID: <11261.c159741388@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2015 22:13:25 +0000
+Message-ID: <11261.c159743435@nixpkgs.nixlore.dev>
 In-Reply-To: <11261@nixpkgs.nixlore.dev>
 References: <11261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11261#issuecomment-159741388
-X-GitHub-Login: aragnon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11261#issuecomment-159743435
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am trying to build a fully featured Python 2.7 kernel for Jupyter. If you remove all the Python 2.7 expressions, it does work, but the 2.7 part is the important bit. 
+> Clearly, two different parts depend on different libraries of requests, but I don't know which parts
 
-It's not clear what specifically causes a problem here for me. Clearly, two different parts depend on different libraries of requests, but I don't know which parts nor why. 
-
-Clearly, there exist people who use a version of Jupyter with 2.7, so some configuration should work.  
-On Wed Nov 25 21:53:16 2015 Frederik Rietdijk notifications@github.com wrote:
-
-> Could you explain what you're trying to do here? This is no small
-> expression...
-> 
-> ---
-> 
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/issues/11261#issuecomment-159729143
+You can find out by `nix-store -q --graph /nix/store/gsnxjynihklp6ca3k81y7kzidg0cy65z-python-2.7.10-env.drv` (or with `--tree` instead of `--graph`).
