@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] WIP: splitting packages into multiple outputs
-Date: Sat, 21 Nov 2015 16:07:03 +0000
-Message-ID: <7701.c158659039@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2015 09:02:51 +0000
+Message-ID: <7701.c159540413@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701#issuecomment-158659039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701#issuecomment-159540413
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, after merging staging and resolving lots of conflicts (as pushed), my system builds fine but X won't start. It fails to detect any screens, and logs don't show anything else (tried both nvidia and nouveau) :-/
+Ah, now I'm running fine on 8a664fd. I just needed to sleep on it to get the hint from the logs.
