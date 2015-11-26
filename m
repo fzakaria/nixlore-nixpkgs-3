@@ -1,15 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-notes: add longview as a new service
-Date: Thu, 26 Nov 2015 21:52:32 +0000
-Message-ID: <11291.c159997554@nixpkgs.nixlore.dev>
-In-Reply-To: <11291@nixpkgs.nixlore.dev>
-References: <11291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weather: init at 2.0
+Date: Thu, 26 Nov 2015 22:07:12 +0000
+Message-ID: <11286.c159998589@nixpkgs.nixlore.dev>
+In-Reply-To: <11286@nixpkgs.nixlore.dev>
+References: <11286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11291#issuecomment-159997554
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11286#issuecomment-159998589
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks :)
+No, `wrapPython` does. We need to document this better.
