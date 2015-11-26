@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kde4 kile: editor component missing and crashes
-Date: Thu, 26 Nov 2015 12:13:36 +0000
-Message-ID: <11277.c159898388@nixpkgs.nixlore.dev>
-In-Reply-To: <11277@nixpkgs.nixlore.dev>
-References: <11277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xserver service: add xinitrc window manager
+Date: Thu, 26 Nov 2015 12:16:55 +0000
+Message-ID: <11273.c159898932@nixpkgs.nixlore.dev>
+In-Reply-To: <11273@nixpkgs.nixlore.dev>
+References: <11273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11277#issuecomment-159898388
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11273#issuecomment-159898932
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe kde4 apps often don't work unless you have NixOS with kde4 enabled (and same version). With kde5 @ttuegel seems to have fixed these issues.
+You can use `~/.xsession` instead of `~/.xinitrc` AFAIK.
