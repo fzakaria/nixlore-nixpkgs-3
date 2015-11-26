@@ -1,17 +1,18 @@
-From: "rickynils" <rickynils@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: Add option for building and/or deploying on a remote host
-Date: Thu, 26 Nov 2015 16:44:18 +0000
-Message-ID: <11279.c159957281@nixpkgs.nixlore.dev>
-In-Reply-To: <11279@nixpkgs.nixlore.dev>
-References: <11279@nixpkgs.nixlore.dev>
+Subject: DOC Python: python setup.py develop is not used anymore
+Date: Thu, 26 Nov 2015 16:50:18 +0000
+Message-ID: <11285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11279#issuecomment-159957281
-X-GitHub-Login: rickynils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11285
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@proger Well-spotted, that is mutually exclusive, and the implementation didn't support it either. I've fixed it so that builds are pulled from the build host if the target is local now.
+Thanks for https://github.com/NixOS/nixpkgs/pull/11086 @domenkozar 
 
-The hydra approach seems nice, thanks for bringing it to my attention.
+As I was just writing parts in the [tutorial](https://github.com/FRidh/python-on-nix/blob/master/tutorial.md) about Python development I noticed that the manual still mentions that `python setup.py develop` is used although it now uses `pip install -e`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11285
