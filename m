@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reduce default value for "binary-caches-parallel-connections" from 150 to 40
-Date: Wed, 25 Nov 2015 17:12:48 +0000
-Message-ID: <9453.closed.1448471568@nixpkgs.nixlore.dev>
-In-Reply-To: <9453@nixpkgs.nixlore.dev>
-References: <9453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixuser: declarative user environments
+Date: Thu, 26 Nov 2015 00:01:15 +0000
+Message-ID: <9250.c159761977@nixpkgs.nixlore.dev>
+In-Reply-To: <9250@nixpkgs.nixlore.dev>
+References: <9250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9453
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9250#issuecomment-159761977
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'd agree with @geerds and @edolstra on ~/.config/nix[whatever]
