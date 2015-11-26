@@ -1,18 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: DOC Python: python setup.py develop is not used anymore
-Date: Thu, 26 Nov 2015 16:50:18 +0000
-Message-ID: <11285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weather: init at 2.0
+Date: Thu, 26 Nov 2015 16:56:09 +0000
+Message-ID: <11286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11285
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11286
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for https://github.com/NixOS/nixpkgs/pull/11086 @domenkozar 
+Kinda hacky approach for copying the things to the store, but as this is shipped without a makefile, setup.py or whatever, I guess I have to do it this way, right?
 
-As I was just writing parts in the [tutorial](https://github.com/FRidh/python-on-nix/blob/master/tutorial.md) about Python development I noticed that the manual still mentions that `python setup.py develop` is used although it now uses `pip install -e`.
+Works locally, though I didn't do extensive testing.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/11285
+GitHub: https://github.com/NixOS/nixpkgs/pull/11286
+base-commit: 7a3b518d62b641f3a981b745d2eb8b0165e40316
