@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] encrypted-devices service: Fix keyed mount, clarify descriptions.
-Date: Wed, 25 Nov 2015 21:31:11 +0000
-Message-ID: <9982.c159735677@nixpkgs.nixlore.dev>
-In-Reply-To: <9982@nixpkgs.nixlore.dev>
-References: <9982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redshift: build user service file
+Date: Thu, 26 Nov 2015 10:09:54 +0000
+Message-ID: <10018.c159866902@nixpkgs.nixlore.dev>
+In-Reply-To: <10018@nixpkgs.nixlore.dev>
+References: <10018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9982#issuecomment-159735677
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10018#issuecomment-159866902
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAIK types.str is unique by definition. This line should be reverted IMHO.
+It works on my system, if you want you can test it as well. Who could we ping to take a look at this?
