@@ -1,18 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "spwhitt" <spwhitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] w3m and ranger fixes
-Date: Thu, 26 Nov 2015 00:43:59 +0000
-Message-ID: <11222.c159767856@nixpkgs.nixlore.dev>
-In-Reply-To: <11222@nixpkgs.nixlore.dev>
-References: <11222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-zsh-completions package and module support
+Date: Thu, 26 Nov 2015 00:44:57 +0000
+Message-ID: <11251.c159767939@nixpkgs.nixlore.dev>
+In-Reply-To: <11251@nixpkgs.nixlore.dev>
+References: <11251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11222#issuecomment-159767856
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11251#issuecomment-159767939
+X-GitHub-Login: spwhitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I think I fixed everything except @nbp's comments (I don't see
-this security thing being merged yet and I don't want to run in front of
-the train here), actually checked this to work without X11 (which added
-another patch :( ) and fixed nixos to use `w3m-nox` as it should.
+@abbradar thanks - it must have worked for me because my desktop environment links `/share`. The actual required path is `/share/zsh/$ZSH_VERSION/functions` so I'm guessing I should just link all of `/share/zsh` since I won't be able to use `$ZSH_VERSION` inside `pathsToLink` - is this correct?
