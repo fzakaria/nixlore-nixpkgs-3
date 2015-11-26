@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "rickynils" <rickynils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] buildPythonPackage: use wheels internally
-Date: Thu, 26 Nov 2015 16:39:50 +0000
-Message-ID: <11086.c159956268@nixpkgs.nixlore.dev>
-In-Reply-To: <11086@nixpkgs.nixlore.dev>
-References: <11086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild: Add option for building and/or deploying on a remote host
+Date: Thu, 26 Nov 2015 16:44:18 +0000
+Message-ID: <11279.c159957281@nixpkgs.nixlore.dev>
+In-Reply-To: <11279@nixpkgs.nixlore.dev>
+References: <11279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11086#issuecomment-159956268
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11279#issuecomment-159957281
+X-GitHub-Login: rickynils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've merged this, please open issues for further improvements. Thank you for feedback!
+@proger Well-spotted, that is mutually exclusive, and the implementation didn't support it either. I've fixed it so that builds are pulled from the build host if the target is local now.
+
+The hydra approach seems nice, thanks for bringing it to my attention.
