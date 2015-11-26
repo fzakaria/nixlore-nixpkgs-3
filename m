@@ -1,27 +1,31 @@
-From: "rickynils" <rickynils@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: Add option for building and/or deploying on a remote host
-Date: Thu, 26 Nov 2015 15:46:09 +0000
-Message-ID: <11279.c159945046@nixpkgs.nixlore.dev>
-In-Reply-To: <11279@nixpkgs.nixlore.dev>
-References: <11279@nixpkgs.nixlore.dev>
+Subject: Several go packages fail for lack of perl in path
+Date: Thu, 26 Nov 2015 15:51:07 +0000
+Message-ID: <11282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11279#issuecomment-159945046
-X-GitHub-Login: rickynils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11282
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To test this, build `nixos-rebuild` like this (`configuration.nix` can be an empty config, it is not really used):
+I cannot identify clear culprit, but some time in the last 48 hours or so, something seems to have changed such that a range of go packages have begun failing for want of perl (which is, incidentally, hilarious :):
+
 ```
-nix-build '<nixpkgs/nixos>' \
-  -I nixpkgs=https://github.com/rickynils/nixpkgs/archive/nixos-rebuild-remote.tar.gz \
-  -I nixos-config=./configuration.nix \
-  -A config.system.build.nixos-rebuild
+building path(s) ‘/nix/store/3j14b2xc0h3kni3c1mp4myawlk9x1raj-go1.5-govers-2015-01-09’, ‘/nix/store/695d3iyl9rr8xrs02hngvz6szgpq70ls-go1.5-govers-2015-01-09-bin’
+unpacking sources
+unpacking source archive /nix/store/sx0z80s66yq7pjfphrqfkqm7m3xj57pg-govers-3b5f175f65d601d06f48d78fcbdb0add633565b9-src
+source root is govers-3b5f175f65d601d06f48d78fcbdb0add633565b9-src
+patching sources
+configuring
+building
+sh: perl: command not found
+parallel: Error: No more processes: cannot run a single job. Something is wrong at github.com/rogpeppe/govers.
+builder for ‘/nix/store/p5w8d92gbpr5bd9c2g9iv9n8p4a6srg0-go1.5-govers-2015-01-09.drv’ failed with exit code 255
 ```
-Then (since `nixos-rebuild` re-execs itself we need to use my branch also when building NixOS):
-```
-./result/bin/nixos-rebuild \
-  -I nixpkgs=https://github.com/rickynils/nixpkgs/archive/nixos-rebuild-remote.tar.gz \
-  ...
-```
+
+I don't know how widespread the issue is.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11282
