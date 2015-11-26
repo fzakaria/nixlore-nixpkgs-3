@@ -1,18 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Improve and standardize input methods
-Date: Thu, 26 Nov 2015 09:58:29 +0000
-Message-ID: <11254.c159864590@nixpkgs.nixlore.dev>
-In-Reply-To: <11254@nixpkgs.nixlore.dev>
-References: <11254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghcjs: bump version number to 0.2.0
+Date: Thu, 26 Nov 2015 10:02:38 +0000
+Message-ID: <11270.c159865512@nixpkgs.nixlore.dev>
+In-Reply-To: <11270@nixpkgs.nixlore.dev>
+References: <11270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11254#issuecomment-159864590
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11270#issuecomment-159865512
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iyzsong As I tested so far, there are some issues with fcitx and qutebrowser that is a qt5 application using `pyqt5`.  On my dev env, I have some problems with uim and Qt applications.
-Toolkits modules seems a little tricky to make work and are quite tedious to test.
-
-I would suggest to test each input method and engine on a different set of applications (Qt, GTK, ..), and if possible gather some feedback from multiple users to be sure it is working before further merging to master.
+This patch doesn't look right. Did you test that the change actually works? I would have expected the `src` attribute to change as part of the update?
