@@ -1,316 +1,88 @@
 From: "Rickard Nilsson" <rickynils@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos-rebuild: Add option for building and/or deploying on a remote host
-Date: Thu, 26 Nov 2015 14:09:36 +0000
-Message-ID: <11279.patch.ca0c46040649@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos-rebuild: Document --build-host and --target-host options
+Date: Thu, 26 Nov 2015 14:09:37 +0000
+Message-ID: <11279.patch.448a2af041e9@nixpkgs.nixlore.dev>
 In-Reply-To: <11279@nixpkgs.nixlore.dev>
 References: <11279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11279/commits/ca0c46040649ab4a6d5d7bc838b393fdcbcae10c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11279/commits/448a2af041e940642d70271c17175edf6aea69a0
 X-GitHub-Login: rickynils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds the options --build-host and --target-host to nixos-rebuild.
-
---build-host instructs nixos-rebuild to perform all nix builds on the
-specified host (via ssh). Build results are then copied back to the
-local machine and used when activating the system.
-
---build-target instructs nixos-rebuild to activate the configuration
-not on the local machine but on the specified remote host. Build
-results are copied to the target machine and then activated there (via ssh).
-
-It is possible to combine the usage of --build-host and --target-host,
-in which case you can perform the build on one remote machine and deploy
-the configuration to another remote machine. The only requirement is that
-the build host has a working ssh connection to the target host (if the
-target is not local), and that the local machine can connect to both
-the target and the build host. Also, your user must be allowed to copy
-nix closures between the local machine and the target and host machines.
-
-At no point in time are the configuration sources (the nix files) copied
-anywhere. Instead, nix evaluation always happens locally
-(with nix-instantiate). The drv-file is then copied and realised remotely
-(with nix-store).
-
-As a convenience, if only --target-host is specified, --build-host is
-implicitly set to that host too. So if you want to build locally and deploy
-remotely you have to explicitly set "--build-host localhost".
-
-To activate (test, boot or switch) you need to have root access to the
-target host. You can specify this by "--target-host root@myhost".
-
-I have tested the obvious scenarios and they are working. Some of the
-combinations of --build-host and --target-host and the various actions might
-not make much sense, and should maybe be forbidden (like setting a remote
-target host when building a VM), and some combinations might not work at all.
 ---
- .../modules/installer/tools/nixos-rebuild.sh  | 187 +++++++++++++++---
- 1 file changed, 160 insertions(+), 27 deletions(-)
+ nixos/doc/manual/man-nixos-rebuild.xml | 52 ++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
 
-diff --git a/nixos/modules/installer/tools/nixos-rebuild.sh b/nixos/modules/installer/tools/nixos-rebuild.sh
-index 6792690b4c3b..1071460097e8 100644
---- a/nixos/modules/installer/tools/nixos-rebuild.sh
-+++ b/nixos/modules/installer/tools/nixos-rebuild.sh
-@@ -19,6 +19,8 @@ rollback=
- upgrade=
- repair=
- profile=/nix/var/nix/profiles/system
-+buildHost=
-+targetHost=
+diff --git a/nixos/doc/manual/man-nixos-rebuild.xml b/nixos/doc/manual/man-nixos-rebuild.xml
+index c529737c3bf3..a8d20c0f6579 100644
+--- a/nixos/doc/manual/man-nixos-rebuild.xml
++++ b/nixos/doc/manual/man-nixos-rebuild.xml
+@@ -281,6 +281,51 @@ $ nixos-rebuild switch -p test -I nixos-config=./test.nix
+     </listitem>
+   </varlistentry>
  
- while [ "$#" -gt 0 ]; do
-     i="$1"; shift 1
-@@ -73,6 +75,14 @@ while [ "$#" -gt 0 ]; do
-         fi
-         shift 1
-         ;;
-+      --build-host|h)
-+        buildHost="$1"
-+        shift 1
-+        ;;
-+      --target-host|t)
-+        targetHost="$1"
-+        shift 1
-+        ;;
-       *)
-         echo "$0: unknown option \`$i'"
-         exit 1
-@@ -80,6 +90,90 @@ while [ "$#" -gt 0 ]; do
-     esac
- done
++  <varlistentry>
++    <term><option>--build-host</option></term>
++    <listitem>
++      <para>Instead of building the new configuration locally, use the
++      specified host to perform the build. The host needs to be accessible
++      with ssh, and must be able to perform Nix builds. If the option
++      <option>--target-host</option> is not set, the build will be copied back
++      to the local machine when done.</para>
++
++      <para>Note that, if <option>--no-build-nix</option> is not specified,
++      Nix will be built both locally and remotely. This is because the
++      configuration will always be evaluated locally even though the building
++      might be performed remotely.</para>
++
++      <para>You can include a remote user name in
++      the host name (<replaceable>user@host</replaceable>). You can also set
++      ssh options by defining the <envar>NIX_SSHOPTS</envar> environment
++      variable.</para>
++    </listitem>
++  </varlistentry>
++
++  <varlistentry>
++    <term><option>--target-host</option></term>
++    <listitem>
++      <para>Specifies the NixOS target host. By setting this to something other
++      than <replaceable>localhost</replaceable>, the system activation will
++      happen on the remote host instead of the local machine. The remote host
++      needs to be accessible over ssh, and for the commands
++      <option>switch</option>, <option>boot</option> and <option>test</option>
++      you need root access.</para>
++
++      <para>If <option>--build-host</option> is not explicitly
++      specified, <option>--build-host</option> will implicitly be set to the
++      same value as <option>--target-host</option>. So, if you only specify
++      <option>--target-host</option> both building and activation will take
++      place remotely (and no build artifacts will be copied to the local
++      machine).</para>
++
++      <para>You can include a remote user name in
++      the host name (<replaceable>user@host</replaceable>). You can also set
++      ssh options by defining the <envar>NIX_SSHOPTS</envar> environment
++      variable.</para>
++    </listitem>
++  </varlistentry>
++
+ </variablelist>
  
-+
-+if [ -z "$buildHost" -a -n "$targetHost" ]; then
-+    buildHost="$targetHost"
-+fi
-+if [ "$targetHost" = localhost ]; then
-+    targetHost=
-+fi
-+if [ "$buildHost" = localhost ]; then
-+    buildHost=
-+fi
-+
-+buildHostCmd() {
-+    if [ -z "$buildHost" ]; then
-+        "$@"
-+    elif [ -n "$remoteNix" ]; then
-+        ssh $SSHOPTS "$buildHost" PATH="$remoteNix:$PATH" "$@"
-+    else
-+        ssh $SSHOPTS "$buildHost" "$@"
-+    fi
-+}
-+
-+targetHostCmd() {
-+    if [ -z "$targetHost" ]; then
-+        "$@"
-+    else
-+        ssh $SSHOPTS "$targetHost" "$@"
-+    fi
-+}
-+
-+copyToTarget() {
-+    if ! [ "$targetHost" = "$buildHost" ]; then
-+        if [ -z "$targetHost" ]; then
-+            NIX_SSHOPTS=$SSH_OPTS nix-copy-closure --from "$buildHost" "$1"
-+        elif [ -z "$buildHost" ]; then
-+            NIX_SSHOPTS=$SSH_OPTS nix-copy-closure --to "$targetHost" "$1"
-+        else
-+            buildHostCmd nix-copy-closure --to "$targetHost" "$1"
-+        fi
-+    fi
-+}
-+
-+nixBuild() {
-+    if [ -z "$buildHost" ]; then
-+        nix-build "$@"
-+    else
-+        local instArgs=()
-+        local buildArgs=()
-+
-+        while [ "$#" -gt 0 ]; do
-+            local i="$1"; shift 1
-+            case "$i" in
-+              -o)
-+                local out="$1"; shift 1
-+                buildArgs+=("--add-root" "$out" "--indirect")
-+                ;;
-+              -A)
-+                local j="$1"; shift 1
-+                instArgs+=("$i" "$j")
-+                ;;
-+              -I)
-+                # We don't want this in buildArgs
-+                shift 1
-+                ;;
-+              "<"*) # nix paths
-+                instArgs+=("$i")
-+                ;;
-+              *)
-+                buildArgs+=("$i")
-+                ;;
-+            esac
-+        done
-+
-+        local drv="$(nix-instantiate "${instArgs[@]}" "${extraBuildFlags[@]}")"
-+        if [ -a "$drv" ]; then
-+            NIX_SSHOPTS=$SSH_OPTS nix-copy-closure --to "$buildHost" "$drv"
-+            buildHostCmd nix-store -r "$drv" "${buildArgs[@]}"
-+        else
-+            echo "nix-instantiate failed"
-+            exit 1
-+        fi
-+  fi
-+}
-+
-+
- if [ -z "$action" ]; then showSyntax; fi
+ <para>In addition, <command>nixos-rebuild</command> accepts various
+@@ -305,6 +350,13 @@ the Nix manual for details.</para>
+     </listitem>
+   </varlistentry>
  
- # Only run shell scripts from the Nixpkgs tree if the action is
-@@ -128,7 +222,16 @@ fi
- 
- 
- tmpDir=$(mktemp -t -d nixos-rebuild.XXXXXX)
--trap 'rm -rf "$tmpDir"' EXIT
-+SSHOPTS="$NIX_SSHOPTS -o ControlMaster=auto -o ControlPath=$tmpDir/ssh-%n -o ControlPersist=60"
++  <varlistentry><term><envar>NIX_SSHOPTS</envar></term>
 +
-+cleanup() {
-+    for ctrl in "$tmpDir"/ssh-*; do
-+        ssh -o ControlPath="$ctrl" -O exit dummyhost 2>/dev/null || true
-+    done
-+    rm -rf "$tmpDir"
-+}
-+trap cleanup EXIT
++    <listitem><para>Additional options to be passed to
++    <command>ssh</command> on the command line.</para></listitem>
 +
- 
- 
- # If the Nix daemon is running, then use it.  This allows us to use
-@@ -150,30 +253,56 @@ if [ -n "$rollback" -o "$action" = dry-build ]; then
-     buildNix=
- fi
- 
-+prebuiltNix() {
-+    machine="$1"
-+    if [ "$machine" = x86_64 ]; then
-+        return /nix/store/xryr9g56h8yjddp89d6dw12anyb4ch7c-nix-1.10
-+    elif [[ "$machine" =~ i.86 ]]; then
-+        return /nix/store/2w92k5wlpspf0q2k9mnf2z42prx3bwmv-nix-1.10
-+    else
-+        echo "$0: unsupported platform"
-+        exit 1
-+    fi
-+}
++  </varlistentry>
 +
-+remotePATH=
-+
- if [ -n "$buildNix" ]; then
-     echo "building Nix..." >&2
--    if ! nix-build '<nixpkgs/nixos>' -A config.nix.package -o $tmpDir/nix "${extraBuildFlags[@]}" > /dev/null; then
--        if ! nix-build '<nixpkgs/nixos>' -A nixFallback -o $tmpDir/nix "${extraBuildFlags[@]}" > /dev/null; then
--            if ! nix-build '<nixpkgs>' -A nix -o $tmpDir/nix "${extraBuildFlags[@]}" > /dev/null; then
--                machine="$(uname -m)"
--                if [ "$machine" = x86_64 ]; then
--                    nixStorePath=/nix/store/xryr9g56h8yjddp89d6dw12anyb4ch7c-nix-1.10
--                elif [[ "$machine" =~ i.86 ]]; then
--                    nixStorePath=/nix/store/2w92k5wlpspf0q2k9mnf2z42prx3bwmv-nix-1.10
--                else
--                    echo "$0: unsupported platform"
--                    exit 1
--                fi
-+    nixDrv=
-+    if ! nixDrv="$(nix-instantiate '<nixpkgs/nixos>' --add-root $tmpDir/nixdrv --indirect -A config.nix.package "${extraBuildFlags[@]}")"; then
-+        if ! nixDrv="$(nix-instantiate '<nixpkgs/nixos>' --add-root $tmpDir/nixdrv --indirect -A nixFallback "${extraBuildFlags[@]}")"; then
-+            if ! nixDrv="$(nix-instantiate '<nixpkgs>' --add-root $tmpDir/nixdrv --indirect -A nix "${extraBuildFlags[@]}")"; then
-+                nixStorePath="$(prebuiltNix "$(uname -m)")"
-                 if ! nix-store -r $nixStorePath --add-root $tmpDir/nix --indirect \
-                     --option extra-binary-caches https://cache.nixos.org/; then
-                     echo "warning: don't know how to get latest Nix" >&2
-                 fi
-                 # Older version of nix-store -r don't support --add-root.
-                 [ -e $tmpDir/nix ] || ln -sf $nixStorePath $tmpDir/nix
-+                if [ -n "$buildHost" ]; then
-+                    remoteNixStorePath="$(prebuiltNix "$(buildHostCmd uname -m)")"
-+                    remoteNix="$remoteNixStorePath/bin"
-+                    if ! buildHostCmd nix-store -r $remoteNixStorePath \
-+                      --option extra-binary-caches https://cache.nixos.org/ >/dev/null; then
-+                        remoteNix=
-+                        echo "warning: don't know how to get latest Nix" >&2
-+                    fi
-+                fi
-             fi
-         fi
-     fi
--    PATH=$tmpDir/nix/bin:$PATH
-+    if [ -a "$nixDrv" ]; then
-+        nix-store -r "$nixDrv" --add-root $tmpDir/nix --indirect >/dev/null
-+        if [ -n "$buildHost" ]; then
-+            nix-copy-closure --to "$buildHost" "$nixDrv"
-+            # The nix build produces multiple outputs, we add them all to the remote path
-+            for p in $(buildHostCmd nix-store -r "$(readlink "$nixDrv")" "${buildArgs[@]}"); do
-+                remoteNix="$remoteNix${remoteNix:+:}$p/bin"
-+            done
-+        fi
-+    fi
-+    PATH="$tmpDir/nix/bin:$PATH"
- fi
+ </variablelist>
  
- 
-@@ -200,31 +329,35 @@ fi
- if [ -z "$rollback" ]; then
-     echo "building the system configuration..." >&2
-     if [ "$action" = switch -o "$action" = boot ]; then
--        nix-env "${extraBuildFlags[@]}" -p "$profile" -f '<nixpkgs/nixos>' --set -A system
--        pathToConfig="$profile"
-+        pathToConfig="$(nixBuild '<nixpkgs/nixos>' -A system "${extraBuildFlags[@]}")"
-+        copyToTarget "$pathToConfig"
-+        targetHostCmd nix-env -p "$profile" --set "$pathToConfig"
-     elif [ "$action" = test -o "$action" = build -o "$action" = dry-build -o "$action" = dry-activate ]; then
--        nix-build '<nixpkgs/nixos>' -A system -k "${extraBuildFlags[@]}" > /dev/null
--        pathToConfig=./result
-+        pathToConfig="$(nixBuild '<nixpkgs/nixos>' -A system -k "${extraBuildFlags[@]}")"
-     elif [ "$action" = build-vm ]; then
--        nix-build '<nixpkgs/nixos>' -A vm -k "${extraBuildFlags[@]}" > /dev/null
--        pathToConfig=./result
-+        pathToConfig="$(nixBuild '<nixpkgs/nixos>' -A vm -k "${extraBuildFlags[@]}")"
-     elif [ "$action" = build-vm-with-bootloader ]; then
--        nix-build '<nixpkgs/nixos>' -A vmWithBootLoader -k "${extraBuildFlags[@]}" > /dev/null
--        pathToConfig=./result
-+        pathToConfig="$(nixBuild '<nixpkgs/nixos>' -A vmWithBootLoader -k "${extraBuildFlags[@]}")"
-     else
-         showSyntax
-     fi
-+    # Copy build to target host if we haven't already done it
-+    if ! [ "$action" = switch -o "$action" = boot ]; then
-+        copyToTarget "$pathToConfig"
-+    fi
- else # [ -n "$rollback" ]
-     if [ "$action" = switch -o "$action" = boot ]; then
--        nix-env --rollback -p "$profile"
-+        targetHostCmd nix-env --rollback -p "$profile"
-         pathToConfig="$profile"
-     elif [ "$action" = test -o "$action" = build ]; then
-         systemNumber=$(
--            nix-env -p "$profile" --list-generations |
-+            targetHostCmd nix-env -p "$profile" --list-generations |
-             sed -n '/current/ {g; p;}; s/ *\([0-9]*\).*/\1/; h'
-         )
--        ln -sT "$profile"-${systemNumber}-link ./result
--        pathToConfig=./result
-+        pathToConfig="$profile"-${systemNumber}-link
-+        if [ -z "$targetHost" ]; then
-+            ln -sT "$pathToConfig" ./result
-+        fi
-     else
-         showSyntax
-     fi
-@@ -234,7 +367,7 @@ fi
- # If we're not just building, then make the new configuration the boot
- # default and/or activate it now.
- if [ "$action" = switch -o "$action" = boot -o "$action" = test -o "$action" = dry-activate ]; then
--    if ! $pathToConfig/bin/switch-to-configuration "$action"; then
-+    if ! targetHostCmd $pathToConfig/bin/switch-to-configuration "$action"; then
-         echo "warning: error(s) occurred while switching to the new configuration" >&2
-         exit 1
-     fi
+ </refsection>
