@@ -1,17 +1,17 @@
-From: "proger" <proger@users.noreply.github.com>
+From: "gcerar" <gcerar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: Add option for building and/or deploying on a remote host
-Date: Thu, 26 Nov 2015 16:29:17 +0000
-Message-ID: <11279.c159954613@nixpkgs.nixlore.dev>
-In-Reply-To: <11279@nixpkgs.nixlore.dev>
-References: <11279@nixpkgs.nixlore.dev>
+Subject: Re: Issue with Numix icons
+Date: Thu, 26 Nov 2015 16:34:31 +0000
+Message-ID: <11259.c159955434@nixpkgs.nixlore.dev>
+In-Reply-To: <11259@nixpkgs.nixlore.dev>
+References: <11259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11279#issuecomment-159954613
-X-GitHub-Login: proger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11259#issuecomment-159955434
+X-GitHub-Login: gcerar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nix already has the remote build hook, why do we need --build-host?
+Tnx @wedens and @bennofs for his config. The problem was missing `GDK_PIXBUF_MODULE_FILE`. 
 
-The main problem with the remote build hook is doing remote deployments unnecessarily transfers built store paths back and forth to the client machine. ("[starbucks-mode](https://github.com/zalora/upcast#remote-builds)")
+Q: Would it be good idea to set such variable inside numix icon definition? Or somewhere else? Would it affect other packages?
