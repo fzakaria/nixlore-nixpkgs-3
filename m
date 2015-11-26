@@ -1,18 +1,18 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xserver service: add xinitrc window manager
-Date: Thu, 26 Nov 2015 18:56:13 +0000
-Message-ID: <11273.c159977096@nixpkgs.nixlore.dev>
-In-Reply-To: <11273@nixpkgs.nixlore.dev>
-References: <11273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python: CommonMark and recommonmark packages
+Date: Thu, 26 Nov 2015 19:08:04 +0000
+Message-ID: <11289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11273#issuecomment-159977096
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11289
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change looks good to me.
-Also, based on what I can read [1], it seems that `~/.xinitrc` is used when the user start an `xserver` him self, while the `~/.xsession` is when the user login with a display manager.
+Two new packages. One is a commonmark parser, the other a Sphinx plugin for commonmark.
+@domenkozar
 
-[1] http://unix.stackexchange.com/a/47426
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11289
+base-commit: ce5b72e8f96c87abf2db1250bc90b7929fd22a3b
