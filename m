@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtox on master missing 99% of in-application icons
-Date: Mon, 23 Nov 2015 14:13:51 +0000
-Message-ID: <8648.c158942164@nixpkgs.nixlore.dev>
-In-Reply-To: <8648@nixpkgs.nixlore.dev>
-References: <8648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] chrony: 2.1.1 -> 2.2 & service improvements
+Date: Thu, 26 Nov 2015 12:22:33 +0000
+Message-ID: <8758.merged.1448540553@nixpkgs.nixlore.dev>
+In-Reply-To: <8758@nixpkgs.nixlore.dev>
+References: <8758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8648#issuecomment-158942164
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8758
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Icons are typically picked up from XDG dirs which typically means that also some `~/.foo` locations are searched, for example. Wrapping the executables with correct icon path is _the nix solution_ (meaning some work per package).
+Merged into master as cc63832981c2c56abee917e5fa6dd8a0d8434729.
