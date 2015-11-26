@@ -1,46 +1,30 @@
 From: "Tomas Hlavaty" <tom@logand.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] sbcl: remove obsolete dependency on which
-Date: Thu, 26 Nov 2015 07:32:10 +0000
-Message-ID: <11275.patch.540db34fff8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] add myself as a maintainer
+Date: Thu, 26 Nov 2015 07:32:11 +0000
+Message-ID: <11275.patch.2b6bd6f036e9@nixpkgs.nixlore.dev>
 In-Reply-To: <11275@nixpkgs.nixlore.dev>
 References: <11275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11275/commits/540db34fff8d27e944120749fef268115f651215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11275/commits/2b6bd6f036e958827b5079cdad005c3ad5872b51
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/sbcl/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
-index c464d9856fc3..7b2cadc31d58 100644
---- a/pkgs/development/compilers/sbcl/default.nix
-+++ b/pkgs/development/compilers/sbcl/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, sbclBootstrap, sbclBootstrapHost ? "${sbclBootstrap}/bin/sbcl --disable-debugger --no-userinit --no-sysinit", which }:
-+{ stdenv, fetchurl, sbclBootstrap, sbclBootstrapHost ? "${sbclBootstrap}/bin/sbcl --disable-debugger --no-userinit --no-sysinit" }:
- 
- stdenv.mkDerivation rec {
-   name    = "sbcl-${version}";
-@@ -9,8 +9,6 @@ stdenv.mkDerivation rec {
-     sha256 = "1cwrmvbx8m7n7wkcm16yz7qwx221giz7jskzkvy42pj919may36n";
-   };
- 
--  buildInputs = [ which ];
--
-   patchPhase = ''
-     echo '"${version}.nixos"' > version.lisp-expr
-     echo "
-@@ -40,7 +38,7 @@ stdenv.mkDerivation rec {
-       '/date defaulted-source/i(or (and (= 2208988801 (file-write-date defaulted-source-truename)) (= 2208988801 (file-write-date defaulted-fasl-truename)))'
- 
-     # Fix software version retrieval
--    sed -e "s@/bin/uname@$(which uname)@g" -i src/code/*-os.lisp
-+    sed -e "s@/bin/uname@$(command -v uname)@g" -i src/code/*-os.lisp
- 
-     # Fix the tests
-     sed -e '/deftest pwent/inil' -i contrib/sb-posix/posix-tests.lisp
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index e76de34ba60e..758d2fca6dfc 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -288,6 +288,7 @@
+   theuni = "Christian Theune <ct@flyingcircus.io>";
+   thoughtpolice = "Austin Seipp <aseipp@pobox.com>";
+   titanous = "Jonathan Rudenberg <jonathan@titanous.com>";
++  tohl = "Tomas Hlavaty <tom@logand.com>";
+   tokudan = "Daniel Frank <git@danielfrank.net>";
+   tomberek = "Thomas Bereknyei <tomberek@gmail.com>";
+   travisbhartwell = "Travis B. Hartwell <nafai@travishartwell.net>";
