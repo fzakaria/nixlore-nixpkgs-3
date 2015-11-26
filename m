@@ -1,17 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "wedens" <wedens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PAM: reorganize the way pam_ecryptfs and pam_mount get their password
-Date: Thu, 26 Nov 2015 17:05:44 +0000
-Message-ID: <11195.c159961053@nixpkgs.nixlore.dev>
-In-Reply-To: <11195@nixpkgs.nixlore.dev>
-References: <11195@nixpkgs.nixlore.dev>
+Subject: Re: Issue with Numix icons
+Date: Thu, 26 Nov 2015 17:25:27 +0000
+Message-ID: <11259.c159963619@nixpkgs.nixlore.dev>
+In-Reply-To: <11259@nixpkgs.nixlore.dev>
+References: <11259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11195#issuecomment-159961053
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11259#issuecomment-159963619
+X-GitHub-Login: wedens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ts468, thanks!
-
-As I said I don't think I deserve any praise seeing how I introduced the issue in the first place ;-)
+@GCerar I think it's part of https://github.com/NixOS/nixpkgs/issues/247#issuecomment-41255168
