@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: `licenseAllowed` -> `checkValidity`
-Date: Fri, 27 Nov 2015 19:57:24 +0000
-Message-ID: <11309.c160196532@nixpkgs.nixlore.dev>
-In-Reply-To: <11309@nixpkgs.nixlore.dev>
-References: <11309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Upgrade Davmail to 4.7.0.
+Date: Fri, 27 Nov 2015 20:07:49 +0000
+Message-ID: <11255.c160198850@nixpkgs.nixlore.dev>
+In-Reply-To: <11255@nixpkgs.nixlore.dev>
+References: <11255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11309#issuecomment-160196532
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11255#issuecomment-160198850
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch, can you please re-base this PR relative to current `master` and force-push so that Github knows how to merge this patch?
+I think we can leave it into 15.09, and just cherry-pick it into master, even if this is not ideal there is no point at making users downgrade.
