@@ -1,15 +1,21 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmtpd: 5.7.1p1 -> 5.7.3p1
-Date: Fri, 27 Nov 2015 02:08:02 +0000
-Message-ID: <11296.c160022311@nixpkgs.nixlore.dev>
-In-Reply-To: <11296@nixpkgs.nixlore.dev>
-References: <11296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sudo: 1.8.14p3 -> 1.8.15
+Date: Fri, 27 Nov 2015 02:11:35 +0000
+Message-ID: <11297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11296#issuecomment-160022311
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11297
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @wkennington, @rickynils and @k0ral to be potential reviewers
+Updating because I hit a bug in 1.8.14p3.
+
+Release notes: https://www.sudo.ws/stable.html#1.8.15
+
+cc @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11297
+base-commit: 6da921e9ddbba78cdd1d72d2badf30033f348d30
