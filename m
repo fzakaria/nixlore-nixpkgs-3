@@ -1,39 +1,15 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "mitchty" <mitchty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gcc wrapper has undeclared runtime dependency on coreutils in PATH
-Date: Fri, 27 Nov 2015 17:20:21 +0000
-Message-ID: <11307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update python Werkzeug to 0.10.4
+Date: Fri, 27 Nov 2015 17:33:15 +0000
+Message-ID: <11209.c160180387@nixpkgs.nixlore.dev>
+In-Reply-To: <11209@nixpkgs.nixlore.dev>
+References: <11209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11307
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11209#issuecomment-160180387
+X-GitHub-Login: mitchty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-while playing around with the new docker integration (https://github.com/NixOS/nixpkgs/pull/11156), I ran into an issue that the gcc wrapper isn't self contained - it depends on someone else having set the PATH to include coreutils. the wrapper should either set the path itself, or use absolute paths. Here's what I see.
-```
-[anders@gurney:~/playground/nix-docker]
-$ cat gcc.nix 
-with import <nixpkgs> { };
-with dockerTools;
-
-rec {
-  image = buildImage {
-    name = "gcc";
-    config = {
-      Cmd = [ "${gcc}/bin/gcc" ];
-    };
-  };
-}
-[anders@gurney:~/playground/nix-docker]
-$ nix-build gcc.nix -Q -A image && sudo docker load -i result && sudo docker run --rm gcc
-/nix/store/wxzm781xqshv47sz2siznwjq6jhncq7l-gcc.tar.gz
-/nix/store/4n9yj90rdggqcx34ylbshryg3rf9cqpj-gcc-wrapper-4.9.3/nix-support/add-flags.sh: line 5: cat: command not found
-/nix/store/4n9yj90rdggqcx34ylbshryg3rf9cqpj-gcc-wrapper-4.9.3/nix-support/add-flags.sh: line 17: cat: command not found
-/nix/store/4n9yj90rdggqcx34ylbshryg3rf9cqpj-gcc-wrapper-4.9.3/nix-support/add-flags.sh: line 25: cat: command not found
-gcc: fatal error: no input files
-compilation terminated.
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11307
+Still building, my nixos laptop is a chromebook, not the speediest of systems. Not sure how to pass along -j or --cores via nox-review but that would speed it up a fair bit as it seems to be rebuilding the world.
