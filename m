@@ -1,63 +1,57 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] Add with-packages wrapper for idris
-Date: Fri, 27 Nov 2015 18:35:42 +0000
-Message-ID: <11308.patch.34e8eea942e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] Add idrisPackages to all-packages.nix
+Date: Fri, 27 Nov 2015 18:35:43 +0000
+Message-ID: <11308.patch.5898c2060433@nixpkgs.nixlore.dev>
 In-Reply-To: <11308@nixpkgs.nixlore.dev>
 References: <11308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11308/commits/34e8eea942e02a5562c2391e62fd1e5cfc154dda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11308/commits/5898c2060433d803865df3a9af4408d0443de8b8
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../idris-modules/with-packages-wrapper.nix   | 38 +++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/development/idris-modules/with-packages-wrapper.nix
+ pkgs/development/idris-modules/default.nix | 18 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/idris-modules/default.nix
 
-diff --git a/pkgs/development/idris-modules/with-packages-wrapper.nix b/pkgs/development/idris-modules/with-packages-wrapper.nix
+diff --git a/pkgs/development/idris-modules/default.nix b/pkgs/development/idris-modules/default.nix
 new file mode 100644
-index 000000000000..e55fd2c3324c
+index 000000000000..d07619724fe1
 --- /dev/null
-+++ b/pkgs/development/idris-modules/with-packages-wrapper.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, idris, packages }: stdenv.mkDerivation {
-+  inherit (idris) name;
++++ b/pkgs/development/idris-modules/default.nix
+@@ -0,0 +1,18 @@
++{ pkgs, idris, overrides ? (self: super: {}) }: let
++  inherit (pkgs.lib) callPackageWith fix' extends;
 +
-+  inherit packages;
++  /* Taken from haskell-modules/default.nix, should probably abstract this away */
++  callPackageWithScope = scope: drv: args: (callPackageWith scope drv args) // {
++    overrideScope = f: callPackageWithScope (mkScope (fix' (extends f scope.__unfix__))) drv args;
++  };
 +
-+  unpackPhase = ''
-+    cat >idris.c <<EOF
-+    #include <stdlib.h>
-+    #include <unistd.h>
-+    #include <stdio.h>
++  mkScope = scope : pkgs // pkgs.xorg // pkgs.gnome // scope;
 +
-+    int main (int argc, char ** argv) {
-+      /* idris currently only supports a single library path, so respect it if the user set it */
-+      setenv("IDRIS_LIBRARY_PATH", "$out/lib/${idris.name}", 0);
-+      execv("${idris}/bin/idris", argv);
-+      perror("executing ${idris}/bin/idris");
-+      return 127;
-+    }
-+    EOF
-+  '';
++  idrisPackages = self: let
++    defaultScope = mkScope self;
 +
-+  buildPhase = ''
-+    gcc -O3 -o idris idris.c
-+  '';
++    callPackage = callPackageWithScope defaultScope;
++  in {
++    withPackages = packages: callPackage ./with-packages-wrapper.nix { inherit packages idris; };
++  };
++in fix' (extends overrides idrisPackages)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 760f3309be34..f482a74881c3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4121,6 +4121,8 @@ let
+ 
+   icedtea_web = icedtea8_web;
+ 
++  idrisPackages = callPackage ../development/idris-modules { inherit (haskellPackages) idris; };
 +
-+  installPhase = ''
-+    mkdir -p $out/lib/${idris.name}
-+    for package in $packages
-+    do
-+      ln -sv $package/lib/${idris.name}/* $out/lib/${idris.name}
-+    done
-+
-+    mkdir -p $out/bin
-+    mv idris $out/bin
-+  '';
-+
-+  stripAllList = [ "bin" ];
-+}
+   ikarus = callPackage ../development/compilers/ikarus { };
+ 
+   intercal = callPackage ../development/compilers/intercal { };
