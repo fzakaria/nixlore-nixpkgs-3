@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basex: 7.8.2 -> 8.3.1
-Date: Fri, 27 Nov 2015 21:39:35 +0000
-Message-ID: <11310.closed.1448660375@nixpkgs.nixlore.dev>
-In-Reply-To: <11310@nixpkgs.nixlore.dev>
-References: <11310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yoshimi: 1.3.6 -> 1.3.7.1
+Date: Fri, 27 Nov 2015 22:44:26 +0000
+Message-ID: <11311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11310
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11311
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+please also merge into 15.09, as the previous version did not reliably work in ardour4.4
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11311
+base-commit: dc6b4e7fdd64d1f964c3968257cb49644fa8d5b5
