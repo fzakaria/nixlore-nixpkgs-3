@@ -1,15 +1,15 @@
-From: "philandstuff" <philandstuff@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Package for certificate-transparency
-Date: Fri, 27 Nov 2015 11:20:35 +0000
-Message-ID: <11122.c160118219@nixpkgs.nixlore.dev>
-In-Reply-To: <11122@nixpkgs.nixlore.dev>
-References: <11122@nixpkgs.nixlore.dev>
+Subject: Re: github PRs: utilize nixpkgs-lint
+Date: Fri, 27 Nov 2015 11:20:40 +0000
+Message-ID: <11265.c160118233@nixpkgs.nixlore.dev>
+In-Reply-To: <11265@nixpkgs.nixlore.dev>
+References: <11265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11122#issuecomment-160118219
-X-GitHub-Login: philandstuff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11265#issuecomment-160118233
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One question I have: this derivation seems to build something which has a runtime dependency on gcc. I'm not sure why. Maybe something to do with protobuf?
+:cake: I know that @mbbx6spp might be working on a linter :)
