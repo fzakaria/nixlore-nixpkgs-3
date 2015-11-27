@@ -1,15 +1,25 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: `licenseAllowed` -> `checkValidity`
-Date: Fri, 27 Nov 2015 22:58:08 +0000
-Message-ID: <11309.c160224326@nixpkgs.nixlore.dev>
-In-Reply-To: <11309@nixpkgs.nixlore.dev>
-References: <11309@nixpkgs.nixlore.dev>
+Subject: yoshimi doesn't find it's own preset banks
+Date: Fri, 27 Nov 2015 23:04:57 +0000
+Message-ID: <11312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11309#issuecomment-160224326
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11312
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
+@cillianderoiste 
+The version of in [my PR](https://github.com/NixOS/nixpkgs/pull/11311) doesn't find it's own banks.
+They are installed in `$out/yoshimi/banks`, which is set [here](https://github.com/NixOS/nixpkgs/pull/11311/files#diff-d63ad1e88d3d015096c9ac59ed4438cdR25)*.
+The file: `$out/share/doc/yoshimi-1.3.7.1/Banks.txt` mentions:
+
+> You no longer have the concept of a default root directory, but a current one.
+
+I'm not sure what to make of that, and also not how to fix it, but it would be nice if yoshimi could find the preset banks it comes with.
+
+*PS: WIthout setting this, I'm getting a "no such file or directory" error.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11312
