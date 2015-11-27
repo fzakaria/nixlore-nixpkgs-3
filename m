@@ -1,17 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-mode: init at 20150817
-Date: Fri, 27 Nov 2015 20:49:30 +0000
-Message-ID: <11288.c160201986@nixpkgs.nixlore.dev>
-In-Reply-To: <11288@nixpkgs.nixlore.dev>
-References: <11288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: `licenseAllowed` -> `checkValidity`
+Date: Fri, 27 Nov 2015 21:05:02 +0000
+Message-ID: <11309.c160203403@nixpkgs.nixlore.dev>
+In-Reply-To: <11309@nixpkgs.nixlore.dev>
+References: <11309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11288#issuecomment-160201986
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11309#issuecomment-160203403
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
-
-:+1:
+Done. Too much git magic for my taste.
