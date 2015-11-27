@@ -1,15 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Linode Longview package and module
-Date: Thu, 26 Nov 2015 23:39:06 +0000
-Message-ID: <10773.c160005709@nixpkgs.nixlore.dev>
-In-Reply-To: <10773@nixpkgs.nixlore.dev>
-References: <10773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Preview: add NixOS modules for OpenStack Nova, Keystone, Neutron, Glance
+Date: Fri, 27 Nov 2015 09:44:10 +0000
+Message-ID: <10839.c160097318@nixpkgs.nixlore.dev>
+In-Reply-To: <10839@nixpkgs.nixlore.dev>
+References: <10839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10773#issuecomment-160005709
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10839#issuecomment-160097318
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar @rickynils @nbp Thanks for reviewing and merging.
+I've added a test that boots up the whole cluster and configures it, boots NixOS guest and verifies it's running. I can't connect to it yet as networking isn't configured correctly.
