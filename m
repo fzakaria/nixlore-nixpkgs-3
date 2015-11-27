@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: nix-shell with buildEnv is broken
-Date: Fri, 27 Nov 2015 10:53:44 +0000
-Message-ID: <11303.c160113133@nixpkgs.nixlore.dev>
-In-Reply-To: <11303@nixpkgs.nixlore.dev>
-References: <11303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update python Werkzeug to 0.10.4
+Date: Fri, 27 Nov 2015 11:01:05 +0000
+Message-ID: <11209.c160114693@nixpkgs.nixlore.dev>
+In-Reply-To: <11209@nixpkgs.nixlore.dev>
+References: <11209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11303#issuecomment-160113133
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11209#issuecomment-160114693
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What I meant was, when I ran `nix-collect-garbage -d` while I still had the `nix-shell` open. Before the fix, dependencies of the environment were `gc-ed`, while now they aren't.
-
-Anyhow, its works now :)
+ping @mitchty
