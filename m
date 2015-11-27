@@ -1,15 +1,15 @@
-From: "a1russell" <a1russell@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwarf-fortress: add phoebus
-Date: Fri, 27 Nov 2015 04:20:29 +0000
-Message-ID: <11301.c160040609@nixpkgs.nixlore.dev>
-In-Reply-To: <11301@nixpkgs.nixlore.dev>
-References: <11301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clawsMail: 3.12.0 -> 3.13.0
+Date: Fri, 27 Nov 2015 04:49:42 +0000
+Message-ID: <11298.merged.1448599782@nixpkgs.nixlore.dev>
+In-Reply-To: <11298@nixpkgs.nixlore.dev>
+References: <11298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11301#issuecomment-160040609
-X-GitHub-Login: a1russell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11298
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not able to interpret this build failure. Is it actually relevant to the package?
+Merged into master as 6b1651928e943bdb0d69a20764fdaae294e92dc1.
