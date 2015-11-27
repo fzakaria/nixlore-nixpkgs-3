@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] grsecurity: configure via sysctl
-Date: Wed, 25 Nov 2015 17:27:46 +0000
-Message-ID: <8080.closed.1448472466@nixpkgs.nixlore.dev>
-In-Reply-To: <8080@nixpkgs.nixlore.dev>
-References: <8080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add python-potr (pure Python Off-The-Record encryption) version 1.0.1
+Date: Fri, 27 Nov 2015 10:48:56 +0000
+Message-ID: <8503.c160111574@nixpkgs.nixlore.dev>
+In-Reply-To: <8503@nixpkgs.nixlore.dev>
+References: <8503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8080
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8503#issuecomment-160111574
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Indeed, potr is already in our repository. Thanks for the effort!
