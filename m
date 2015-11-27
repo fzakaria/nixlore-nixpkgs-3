@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] darwin: matplotlib: add needed inputs and set framework flag for darwin
-Date: Fri, 27 Nov 2015 11:00:26 +0000
-Message-ID: <10542.c160114586@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2015 11:00:27 +0000
+Message-ID: <10542.merged.1448622027@nixpkgs.nixlore.dev>
 In-Reply-To: <10542@nixpkgs.nixlore.dev>
 References: <10542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10542#issuecomment-160114586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10542
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a good start :)
+Merged into master as 403d088b5ce98c93ee8d2ff81152d5840bb194c7.
