@@ -1,30 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: apply wrapper to all packages in python.buildEnv extraLibs
-Date: Fri, 27 Nov 2015 10:09:36 +0000
-Message-ID: <11147.c160104324@nixpkgs.nixlore.dev>
-In-Reply-To: <11147@nixpkgs.nixlore.dev>
-References: <11147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake : darwin patch
+Date: Fri, 27 Nov 2015 10:12:17 +0000
+Message-ID: <11290.c160104758@nixpkgs.nixlore.dev>
+In-Reply-To: <11290@nixpkgs.nixlore.dev>
+References: <11290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11147#issuecomment-160104324
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11290#issuecomment-160104758
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-with import <nixpkgs> {};
+What kind of failure is it? It's possible that the patch doesn't even apply because cmake got updated to a version that contains it upstream.
 
-( pkgs.python34.buildEnv.override  {
-  extraLibs = with pkgs.python34Packages; [  toolz ipython];
-}).env
-```
-and
-```
-nix-shell --run "ipython -c 'import toolz'" --pure
-```
-or
-```
-nix-shell --run "ipython3 -c 'import toolz'" --pure
-```
-Both should be the same here.
+/cc @aszlig who introduced it in 5eb3dd8.
