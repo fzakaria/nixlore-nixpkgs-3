@@ -1,18 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: logo change isn't complete yet
-Date: Fri, 27 Nov 2015 14:08:35 +0000
-Message-ID: <11305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Composable docker images with Nix
+Date: Fri, 27 Nov 2015 14:38:27 +0000
+Message-ID: <11156.c160152049@nixpkgs.nixlore.dev>
+In-Reply-To: <11156@nixpkgs.nixlore.dev>
+References: <11156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11305
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11156#issuecomment-160152049
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are various places that still retain the old Nix logo, e.g. hydra.nixos.org, some backgrounds and most of https://github.com/NixOS/nixos-artwork. Perhaps the text part of the logo might be discussed as well, e.g. which font to use, etc.
+Very nice work :cake: 
 
-I believe all should be unified before the next release.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11305
+I'm also :+1: to add this to nixpkgs directly.
