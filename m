@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make mkDerivation lazier
-Date: Sat, 28 Nov 2015 07:56:13 +0000
-Message-ID: <11094.c160263409@nixpkgs.nixlore.dev>
-In-Reply-To: <11094@nixpkgs.nixlore.dev>
-References: <11094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-bin: 38.3.0 -> 38.4.0
+Date: Sat, 28 Nov 2015 07:56:47 +0000
+Message-ID: <11319.c160263421@nixpkgs.nixlore.dev>
+In-Reply-To: <11319@nixpkgs.nixlore.dev>
+References: <11319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11094#issuecomment-160263409
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11319#issuecomment-160263421
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems interesting: https://github.com/NixOS/nix/pull/721#issuecomment-160263390.
+cc: @Fuuzetsu
