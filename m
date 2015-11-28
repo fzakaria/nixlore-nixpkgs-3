@@ -1,49 +1,49 @@
-From: "goodwillcoding" <goodwillcoding@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nm-openvpn uid conflicts with uid standard normal user
-Date: Sat, 28 Nov 2015 07:22:54 +0000
-Message-ID: <11317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] morituri fails because of missing CDDB dependency
+Date: Sat, 28 Nov 2015 07:31:30 +0000
+Message-ID: <11318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11317
-X-GitHub-Login: goodwillcoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11318
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @domenkozar 
-I recently provisioned a new 15.09 release box which ad my own custom user on it with basic configuration and immutable users:
-
+When trying to rip a CD with morituri (at least one that is not on MusicBrainz), morituri fails with the following message:
 ```
-users = { 
-    mutableUsers = false;
-    extraGroup.me = {
-        name = "me";
-        gid = 1000;
-    };
-    extraUsers.me = {
-        isNormalUser = true;
-        uid = 1000;
-        group = "me";
-    };
-};
+$ rip cd rip -U
+WARNING: using default offset 0.
+Install pycdio and run 'rip offset find' to detect your drive's offset.
+Checking device /dev/sr0
+eject: CD-ROM tray close command failed: Input/output error
+CDDB disc id: 830a170a
+MusicBrainz disc id Sk_yjKnzHChyKzedESUFC_oj1x0-
+MusicBrainz lookup URL http://mm.musicbrainz.org/bare/cdlookup.html?toc=1+10+193942+150+15006+39353+53871+74629+87758+110028+125772+147799+166402&tracks=10&id=Sk_yjKnzHChyKzedESUFC_oj1x0-
+Disc duration: 00:43:03.893, 10 audio tracks
+Error: NotFoundException(ResponseError(),)
+Continuing without metadata
+Submit this disc to MusicBrainz at the above URL.
+
+Could not import python module 'CDDB'
+This module is part of python-CDDB.
+See http://cddb-py.sourceforge.net/ for more information.
+
+Traceback (most recent call last):
+  File "/nix/store/yzrrrp1krv3x504n208js7hrlakc2czh-morituri-0.2.3/bin/.rip-wrapped", line 41, in <module>
+    sys.exit(main.main(sys.argv[1:]))
+  File "/nix/store/yzrrrp1krv3x504n208js7hrlakc2czh-morituri-0.2.3/lib/python2.7/site-packages/morituri/rip/main.py", line 50, in main   
+    h.handleImportError(e)
+  File "/nix/store/yzrrrp1krv3x504n208js7hrlakc2czh-morituri-0.2.3/lib/python2.7/site-packages/morituri/extern/deps/deps.py", line 128, in handleImportError
+    self.handleMissingDependency(dep)
+  File "/nix/store/yzrrrp1krv3x504n208js7hrlakc2czh-morituri-0.2.3/lib/python2.7/site-packages/morituri/extern/deps/deps.py", line 148, in handleMissingDependency
+    d = distro.getDistroFromRelease()
+  File "/nix/store/yzrrrp1krv3x504n208js7hrlakc2czh-morituri-0.2.3/lib/python2.7/site-packages/morituri/extern/deps/distro.py", line 74, in getDistroFromRelease
+    raise DistroException('lsb_release binary not found')
+morituri.extern.deps.distro.DistroException: lsb_release binary not found
 ```
-
-This box's installation also included NetworkManager as part of Gnome3. An odd issue started to happen shortly, where when WiFI was to drop and reconnenct my user name would suddenly change to nm-openvpn, which I could tell when I would open a new terminal and the PS1 line showed "nm-openvpn@hostname"
-
-Upon investigation of the /etc/password using getent it became clear that both users were created with the same uid. Here is the getent return
-
-```
-$ getent passwd me nm-openvpn
-
-me:x:1000:1000::/home/me:/run/current-system/sw/bin/bash
-nm-openvpn:x:1000:65534::/var/empty:/run/current-system/sw/bin/nologin
-```
-
-After looking over https://github.com/NixOS/nixpkgs/issues/10689 and https://github.com/kamilchm/nixpkgs/commit/832c4ee7fdd79acc9cf87939f3b296881c13d8e2 it seems that nm-openvpn is not created with a specific uid (nor it's counterpart group created with a specific gid). That said users.enforceIdUniqueness is set to true so I am a bit at a loss as how this happened and might indicate bug with mutable users. I'll try to reproduce the bug this week to see if that is the case.
-
-Setting the potential user creation bug aside I would say that nm-openvpn user and group should have their own ids/gids in ids.nix. If that is the case I will be happy to do a PR, please advise on the following though: do you want 2 PRs, one against master and one against release-15.09. Also do you want me to reflect the change in release notes somewhere.
-
--- @goodwillcoding
+This PR adds the missing CDDB dependency.  Unfortunately this is not enough, there is a bug in `rip cd rip -U` which has been [fixed since the latest release](https://github.com/thomasvs/morituri/commit/01f07c5ad90563dc258eba4134a2544d192d0a49), so I have updated morituri to the latest git revision as well.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/11317
+GitHub: https://github.com/NixOS/nixpkgs/pull/11318
+base-commit: 8cd52ce5f7cc8b949c77dc83b68188af7095de10
