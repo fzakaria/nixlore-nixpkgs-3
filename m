@@ -1,16 +1,15 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FMOD libraries source unavailable
-Date: Fri, 27 Nov 2015 20:22:51 +0000
-Message-ID: <10213.c160200065@nixpkgs.nixlore.dev>
-In-Reply-To: <10213@nixpkgs.nixlore.dev>
-References: <10213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 7.4.2 -> 8.0.5
+Date: Sat, 28 Nov 2015 17:43:12 +0000
+Message-ID: <10535.c160323614@nixpkgs.nixlore.dev>
+In-Reply-To: <10535@nixpkgs.nixlore.dev>
+References: <10535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10213#issuecomment-160200065
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10535#issuecomment-160323614
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current ZDoom instructions say to use an archive.org link:
-http://zdoom.org/wiki/Compile_ZDoom_on_Linux#Download_FMOD
+bump 2
