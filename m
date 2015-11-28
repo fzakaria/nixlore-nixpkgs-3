@@ -1,15 +1,15 @@
 From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwarf-fortress: add phoebus
-Date: Sat, 28 Nov 2015 20:12:03 +0000
-Message-ID: <11301.c160332825@nixpkgs.nixlore.dev>
-In-Reply-To: <11301@nixpkgs.nixlore.dev>
-References: <11301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 0.11 -> 0.12
+Date: Sat, 28 Nov 2015 20:13:45 +0000
+Message-ID: <11329.c160332883@nixpkgs.nixlore.dev>
+In-Reply-To: <11329@nixpkgs.nixlore.dev>
+References: <11329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11301#issuecomment-160332825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11329#issuecomment-160332883
 X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@the-kenny :+1:
+Why do we need to keep `0.11`?
