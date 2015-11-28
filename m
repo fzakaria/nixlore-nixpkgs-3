@@ -1,46 +1,30 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.CDDB: init at 1.4
-Date: Sat, 28 Nov 2015 07:31:31 +0000
-Message-ID: <11318.patch.a9fc6c82f19a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] morituri: add CDDB dependency
+Date: Sat, 28 Nov 2015 07:31:32 +0000
+Message-ID: <11318.patch.50532874faa8@nixpkgs.nixlore.dev>
 In-Reply-To: <11318@nixpkgs.nixlore.dev>
 References: <11318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11318/commits/a9fc6c82f19a1d2728587f32c27bb2361d8ec07f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11318/commits/50532874faa8793cabcd7f2cda6d065c1e89415e
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/applications/audio/morituri/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f9c9a6698f1d..d39f196b40ae 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1953,6 +1953,23 @@ let
-     };
-   };
+diff --git a/pkgs/applications/audio/morituri/default.nix b/pkgs/applications/audio/morituri/default.nix
+index 4dc150d0642d..a6e02af958c5 100644
+--- a/pkgs/applications/audio/morituri/default.nix
++++ b/pkgs/applications/audio/morituri/default.nix
+@@ -15,6 +15,7 @@ stdenv.mkDerivation rec {
+   pythonPath = [
+     pygobject gst_python pythonPackages.musicbrainzngs
+     pythonPackages.pycdio pythonPackages.pyxdg setuptools
++    pythonPackages.CDDB
+   ];
  
-+  CDDB = buildPythonPackage rec {
-+    name = "CDDB-1.4";
-+
-+    disabled = !isPy27;
-+
-+    src = pkgs.fetchurl {
-+      url = "http://cddb-py.sourceforge.net/${name}.tar.gz";
-+      sha256 = "098xhd575ibvdx7i3dny3lwi851yxhjg2hn5jbbgrwj833rg5l5w";
-+    };
-+
-+    meta = {
-+      homepage = http://cddb-py.sourceforge.net/;
-+      description = "CDDB and FreeDB audio CD track info access";
-+      license = licenses.gpl2Plus;
-+    };
-+  };
-+
- 
-   celery = buildPythonPackage rec {
-     name = "celery-${version}";
+   buildInputs = [
