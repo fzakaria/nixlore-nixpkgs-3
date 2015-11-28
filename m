@@ -1,15 +1,15 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "fkz" <fkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clawsMail: 3.12.0 -> 3.13.0
-Date: Fri, 27 Nov 2015 23:12:00 +0000
-Message-ID: <11298.c160226115@nixpkgs.nixlore.dev>
-In-Reply-To: <11298@nixpkgs.nixlore.dev>
-References: <11298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smartmontools: 6.3 -> 6.4, update driverdb to r4179
+Date: Sat, 28 Nov 2015 00:02:43 +0000
+Message-ID: <11313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11298#issuecomment-160226115
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11313
+X-GitHub-Login: fkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: thanks.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11313
+base-commit: 8cd52ce5f7cc8b949c77dc83b68188af7095de10
