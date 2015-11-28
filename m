@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Enable to create hybrid ISO without UEFI boot
-Date: Sat, 28 Nov 2015 05:53:37 +0000
-Message-ID: <11172.closed.1448690017@nixpkgs.nixlore.dev>
-In-Reply-To: <11172@nixpkgs.nixlore.dev>
-References: <11172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell package sets: add profiled versions
+Date: Sat, 28 Nov 2015 06:00:11 +0000
+Message-ID: <11315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11172
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11315
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think this is a much cleaner end-user interface
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11315
+base-commit: 8cd52ce5f7cc8b949c77dc83b68188af7095de10
