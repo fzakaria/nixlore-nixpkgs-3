@@ -1,15 +1,15 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "ysangkok" <ysangkok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing 0.11.25 -> 0.12.2
-Date: Sat, 28 Nov 2015 21:06:07 +0000
-Message-ID: <10952.closed.1448744767@nixpkgs.nixlore.dev>
-In-Reply-To: <10952@nixpkgs.nixlore.dev>
-References: <10952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] FreeBSD support
+Date: Sun, 29 Nov 2015 03:13:21 +0000
+Message-ID: <10816.c160362814@nixpkgs.nixlore.dev>
+In-Reply-To: <10816@nixpkgs.nixlore.dev>
+References: <10816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10952
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10816#issuecomment-160362814
+X-GitHub-Login: ysangkok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@vcunat Bitcoin is building and runs now, I am satisfied with this and would like to get it reviewed for merging.
