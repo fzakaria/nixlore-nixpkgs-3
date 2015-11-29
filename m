@@ -1,15 +1,77 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Markus Wotringer" <markus@wotringer.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cntlm: refactor to systemd service
+Subject: [PATCH 1/1] cntlm: refactor to systemd service
 Date: Sun, 29 Nov 2015 01:14:43 +0000
-Message-ID: <11339.c160353496@nixpkgs.nixlore.dev>
+Message-ID: <11339.patch.1217b74d24a0@nixpkgs.nixlore.dev>
 In-Reply-To: <11339@nixpkgs.nixlore.dev>
 References: <11339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11339#issuecomment-160353496
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11339/commits/1217b74d24a033d9c195ea27d631326e81fc3d0a
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra and @qknight to be potential reviewers
+---
+ nixos/modules/services/networking/cntlm.nix | 34 ++++++++++-----------
+ 1 file changed, 16 insertions(+), 18 deletions(-)
+
+diff --git a/nixos/modules/services/networking/cntlm.nix b/nixos/modules/services/networking/cntlm.nix
+index a50aa4d0636b..76c0fd7d0ea3 100644
+--- a/nixos/modules/services/networking/cntlm.nix
++++ b/nixos/modules/services/networking/cntlm.nix
+@@ -73,29 +73,28 @@ in
+   ###### implementation
+ 
+   config = mkIf config.services.cntlm.enable {
+-
++    systemd.services.cntlm = {
++      description = "CNTLM is an NTLM / NTLM Session Response / NTLMv2 authenticating HTTP proxy";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        Type = "forking";
++        User = "cntlm";
++        ExecStart = ''
++          ${pkgs.cntlm}/bin/cntlm -U cntlm \
++            -c ${pkgs.writeText "cntlm_config" cfg.extraConfig}
++        '';
++      };  
++    };
++   
+     services.cntlm.netbios_hostname = mkDefault config.networking.hostName;
+   
+-    users.extraUsers = singleton { 
++    users.extraUsers.cntlm =  { 
+       name = "cntlm";
+       description = "cntlm system-wide daemon";
+       home = "/var/empty";
+     };
+ 
+-    jobs.cntlm =
+-      { description = "CNTLM is an NTLM / NTLM Session Response / NTLMv2 authenticating HTTP proxy";
+-      
+-        startOn = "started network-interfaces";
+-
+-        daemonType = "fork";
+-
+-        exec =
+-          ''
+-            ${pkgs.cntlm}/bin/cntlm -U cntlm \
+-            -c ${pkgs.writeText "cntlm_config" cfg.extraConfig}
+-          '';
+-      };
+-
+     services.cntlm.extraConfig =
+       ''
+         # Cntlm Authentication Proxy Configuration
+@@ -108,8 +107,7 @@ in
+         ${concatMapStrings (port: ''
+           Listen ${toString port}
+         '') cfg.port}
+-      '';
+-      
++      '';      
+   };
+   
+ }
