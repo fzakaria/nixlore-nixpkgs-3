@@ -1,27 +1,15 @@
-From: "wvhulle" <wvhulle@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Haskell package helm-0.7.1 fails to build in NixOS
-Date: Sun, 29 Nov 2015 13:24:04 +0000
-Message-ID: <11345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmtpd: 5.7.1p1 -> 5.7.3p1
+Date: Sun, 29 Nov 2015 13:31:36 +0000
+Message-ID: <11296.c160416793@nixpkgs.nixlore.dev>
+In-Reply-To: <11296@nixpkgs.nixlore.dev>
+References: <11296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11345
-X-GitHub-Login: wvhulle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11296#issuecomment-160416793
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My nixos version is 15.09.706.45128de (Dingo). Executing `nix-env -iA nixos.haskellPackages.helm
-` gives the following:
-
-```
-Preprocessing library helm-0.7.1...
-
-src/FRP/Helm.hs:44:18:
-    Could not find module ‘Graphics.UI.SDL’
-    Use -v to see a list of the files searched for.
-builder for ‘/nix/store/5wdg2pn5cf27n8qh6xifpspcn3xb42va-helm-0.7.1.drv’ failed with exit code 1
-error: build of ‘/nix/store/5wdg2pn5cf27n8qh6xifpspcn3xb42va-helm-0.7.1.drv’ failed
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11345
+Merged manually
