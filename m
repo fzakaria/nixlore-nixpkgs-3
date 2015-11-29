@@ -1,19 +1,15 @@
-From: "x42" <x42@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: it seems jack1 cannot be used
-Date: Sun, 29 Nov 2015 11:50:19 +0000
-Message-ID: <11079.c160409572@nixpkgs.nixlore.dev>
-In-Reply-To: <11079@nixpkgs.nixlore.dev>
-References: <11079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wordpress: 4.3 -> 4.3.1
+Date: Sun, 29 Nov 2015 11:51:29 +0000
+Message-ID: <11342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11079#issuecomment-160409572
-X-GitHub-Login: x42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11342
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"...When a jack server starts, it should setup those /run/jack\* paths and symlink the correct..."
-
-That is not an option. jack-clients can auto-start the server. The mechanism is provided by libjack.
-
-jack-client loads libjack... libjack tries to connect to server..  if the server is not running -> auto-start (libjack2 uses dbus for that, libjack1 a custom mechanism to launch the server).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11342
+base-commit: 10135e6f411b143dff4cf605ef382a6308a33675
