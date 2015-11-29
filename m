@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell package helm-0.7.1 fails to build in NixOS
-Date: Sun, 29 Nov 2015 14:37:25 +0000
-Message-ID: <11345.closed.1448807845@nixpkgs.nixlore.dev>
-In-Reply-To: <11345@nixpkgs.nixlore.dev>
-References: <11345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 0.11 -> 0.12
+Date: Sun, 29 Nov 2015 14:51:00 +0000
+Message-ID: <11329.merged.1448808660@nixpkgs.nixlore.dev>
+In-Reply-To: <11329@nixpkgs.nixlore.dev>
+References: <11329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11345
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11329
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 072aa5000fef0c71f589806d6e62e81ce40eef50.
