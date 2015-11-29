@@ -1,22 +1,15 @@
-From: "wvhulle" <wvhulle@users.noreply.github.com>
+From: "x42" <x42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ark can't find tar #nixos
-Date: Sun, 29 Nov 2015 13:18:16 +0000
-Message-ID: <11343@nixpkgs.nixlore.dev>
+Subject: Re: it seems jack1 cannot be used
+Date: Sun, 29 Nov 2015 13:19:50 +0000
+Message-ID: <11079.c160416205@nixpkgs.nixlore.dev>
+In-Reply-To: <11079@nixpkgs.nixlore.dev>
+References: <11079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11343
-X-GitHub-Login: wvhulle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11079#issuecomment-160416205
+X-GitHub-Login: x42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I installed the gnutar archiving program and ark-15.04.3 in #nixos 15.09.706.45128de (Dingo). It is not possible to select tar as a filetype for unarchiving.
-
-The tar binary is in my path.
-[wvhulle@nord:~]$ which tar
-/nix/var/nix/profiles/default/bin/tar
-
-Ark can find most other formats as rar, 7z, and so on.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11343
+jack is run as user (not as root). It's a sound-server not unlike pulseaudio which is also started by the user (or the desktop session).
