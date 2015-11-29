@@ -1,12 +1,12 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ruby_2_1: 2.1.6 -> 2.1.7
-Date: Sun, 29 Nov 2015 14:52:04 +0000
-Message-ID: <11347.patch.6cdb04022c7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ruby_2_2: 2.2.2 -> 2.2.3
+Date: Sun, 29 Nov 2015 14:52:05 +0000
+Message-ID: <11347.patch.d7817331a945@nixpkgs.nixlore.dev>
 In-Reply-To: <11347@nixpkgs.nixlore.dev>
 References: <11347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11347/commits/6cdb04022c7bb379614bfb2e8ddf7105804d8a6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11347/commits/d7817331a94578da7088611a3d81a62245c1e3b4
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,45 +18,43 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 0be983e79e21..71fca783b07b 100644
+index 71fca783b07b..2567db0736a5 100644
 --- a/pkgs/development/interpreters/ruby/default.nix
 +++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -212,6 +212,17 @@ in {
+@@ -244,4 +244,15 @@ in {
+       git = "08mw1ql2ghy483cp8xzzm78q17simn4l6phgm2gah7kjh9y3vbrn";
      };
    };
- 
-+  ruby_2_1_7 = generic {
++
++  ruby_2_2_3 = generic {
 +    majorVersion = "2";
-+    minorVersion = "1";
-+    teenyVersion = "7";
++    minorVersion = "2";
++    teenyVersion = "3";
 +    patchLevel = "0";
 +    sha256 = {
-+      src = "10fxlqmpbq9407zgsx060q22yj4zq6c3czbf29h7xk1rmjb1b77m";
-+      git = "c5ecad94558547b6a50cf64d379829fecd62f3ca175626827f435237a3c6be5c";
++      src = "1kpdf7f8pw90n5bckpl2idzggk0nn0240ah92sj4a1w6k4pmyyfz";
++      git = "a62301ca31ef23c9ae88ca68c925df5c0cbf4319265befc3a2fa27a56213cb88";
 +    };
 +  };
-+
-   ruby_2_2_0 = generic {
-     majorVersion = "2";
-     minorVersion = "2";
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1cd747a13742..077b043d3d04 100644
+index 077b043d3d04..b71f2ada6dbf 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5223,14 +5223,14 @@ let
-   inherit (callPackage ../development/interpreters/ruby {})
+@@ -5224,14 +5224,14 @@ let
      ruby_1_9_3
      ruby_2_0_0
--    ruby_2_1_0 ruby_2_1_1 ruby_2_1_2 ruby_2_1_3 ruby_2_1_6
-+    ruby_2_1_0 ruby_2_1_1 ruby_2_1_2 ruby_2_1_3 ruby_2_1_6 ruby_2_1_7
-     ruby_2_2_0 ruby_2_2_2;
+     ruby_2_1_0 ruby_2_1_1 ruby_2_1_2 ruby_2_1_3 ruby_2_1_6 ruby_2_1_7
+-    ruby_2_2_0 ruby_2_2_2;
++    ruby_2_2_0 ruby_2_2_2 ruby_2_2_3;
  
    # Ruby aliases
    ruby = ruby_2_2;
    ruby_1_9 = ruby_1_9_3;
    ruby_2_0 = ruby_2_0_0;
--  ruby_2_1 = ruby_2_1_6;
-+  ruby_2_1 = ruby_2_1_7;
-   ruby_2_2 = ruby_2_2_2;
+   ruby_2_1 = ruby_2_1_7;
+-  ruby_2_2 = ruby_2_2_2;
++  ruby_2_2 = ruby_2_2_3;
  
    rubygemsFun = ruby: builderDefsPackage (callPackage ../development/interpreters/ruby/rubygems.nix) {
+     inherit ruby;
