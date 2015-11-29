@@ -1,18 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser ":help" does not work
-Date: Sat, 28 Nov 2015 19:09:34 +0000
-Message-ID: <8568.c160329810@nixpkgs.nixlore.dev>
-In-Reply-To: <8568@nixpkgs.nixlore.dev>
-References: <8568@nixpkgs.nixlore.dev>
+Subject: Re: Disable syncthing's update notification
+Date: Sun, 29 Nov 2015 13:53:57 +0000
+Message-ID: <8910.c160417632@nixpkgs.nixlore.dev>
+In-Reply-To: <8910@nixpkgs.nixlore.dev>
+References: <8910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8568#issuecomment-160329810
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8910#issuecomment-160417632
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I asked @The-Compiler about this on irc, and it turns out the tarbal has the docs in them, whereas in the regular git release commit you have to generate them yourself.
-[Here](https://github.com/magnetophon/nixpkgs/blob/8c44b45-borknix/pkgs/applications/networking/browsers/qutebrowser/default.nix) is the solution; a different src.
+At the moment I think the update message is disabled - the current build process results in a release that thinks that it is not a real release and thus does not seem to update at all. At least I get this message (in the 0.12 branch).
 
-I'll do a PR when I also get gstreamer working.
+I found that we could also set "buildFlags = [ "-tags noupgrade" ]" in the buildFromGithub function, but I haven't been able to prove that this actually does anything: the non-release version might be  superceding this setting.
