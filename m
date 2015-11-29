@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "a1russell" <a1russell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing dependencies in Haskell environment for clash-prelude
-Date: Sun, 29 Nov 2015 22:40:11 +0000
-Message-ID: <11334.c160478527@nixpkgs.nixlore.dev>
-In-Reply-To: <11334@nixpkgs.nixlore.dev>
-References: <11334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwarf-fortress: add phoebus
+Date: Sun, 29 Nov 2015 23:34:11 +0000
+Message-ID: <11301.c160481294@nixpkgs.nixlore.dev>
+In-Reply-To: <11301@nixpkgs.nixlore.dev>
+References: <11301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11334#issuecomment-160478527
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11301#issuecomment-160481294
+X-GitHub-Login: a1russell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I had forgotten the `.env` in my `nix-shell` invocation. Out of curiosity, know why it makes such a difference? I thought the differences between the shell environment and normal derivation were minimal/uninteresting.
+@the-kenny Thanks much for the clarification. It makes quite a bit more sense now. Basically the theme code should go into phoebus.nix in another directory, which should be imported by an override.
+
+I haven't really tried splitting things into multiple files yet, so I'll contemplate to see if I can figure out exactly what you are meaning and how to accomplish it. I'll put the new approach in a new branch I think.
