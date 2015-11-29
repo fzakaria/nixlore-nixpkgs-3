@@ -1,15 +1,15 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reverse proxy nixos module for nginx
-Date: Tue, 24 Nov 2015 11:25:41 +0000
-Message-ID: <9693.c159236202@nixpkgs.nixlore.dev>
-In-Reply-To: <9693@nixpkgs.nixlore.dev>
-References: <9693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpress: use the correct mysql pidDir
+Date: Sun, 29 Nov 2015 15:10:12 +0000
+Message-ID: <9701.c160421672@nixpkgs.nixlore.dev>
+In-Reply-To: <9701@nixpkgs.nixlore.dev>
+References: <9701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9693#issuecomment-159236202
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9701#issuecomment-160421672
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin Thanks, I just think that once the abstraction over nginx and apache is really in place we just make the necessary, backward incompatible changes. I'm not really afraid of that.
+@jagajaga sorry for the delay. I totally forgot about this PR. I've now changed the commit's name.
