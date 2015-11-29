@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Ruby updates
-Date: Sun, 29 Nov 2015 14:52:13 +0000
-Message-ID: <11347.c160420529@nixpkgs.nixlore.dev>
-In-Reply-To: <11347@nixpkgs.nixlore.dev>
-References: <11347@nixpkgs.nixlore.dev>
+Subject: Re: Missing dependencies in Haskell environment for clash-prelude
+Date: Sun, 29 Nov 2015 15:02:22 +0000
+Message-ID: <11334.c160421267@nixpkgs.nixlore.dev>
+In-Reply-To: <11334@nixpkgs.nixlore.dev>
+References: <11334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11347#issuecomment-160420529
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11334#issuecomment-160421267
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @pikajude and @aespinosa to be potential reviewers
+These commands work:
+
+```
+/tmp$ git clone https://github.com/clash-lang/clash-prelude.git
+
+/tmp$ cd clash-prelude/
+
+/tmp/clash-prelude$ cabal2nix . --shell >shell.nix
+
+/tmp/clash-prelude$ nix-shell 
+
+/tmp/clash-prelude$ cabal configure 
+Resolving dependencies...
+Configuring clash-prelude-0.10.3...
+
+/tmp/clash-prelude$ 
+```
+
+It might be worthwhile to check out http://nixos.org/nixpkgs/manual/#users-guide-to-the-haskell-infrastructure, which describes these commands in great detail.
