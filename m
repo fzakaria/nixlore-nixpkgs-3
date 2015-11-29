@@ -1,21 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "x42" <x42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: it seems jack1 cannot be used
-Date: Sun, 29 Nov 2015 11:27:10 +0000
-Message-ID: <11079.c160404013@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2015 11:27:23 +0000
+Message-ID: <11079.c160404018@nixpkgs.nixlore.dev>
 In-Reply-To: <11079@nixpkgs.nixlore.dev>
 References: <11079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11079#issuecomment-160404013
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11079#issuecomment-160404018
+X-GitHub-Login: x42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm pretty certain that we should have a solution along those lines; I'm unsure about some details, such as whether it should be put into `/run/jack` or somewhere else.
+@vcunat ,  good call.  The situation is indeed not unlike  kernel-driver <> user-space-lib (openGL, ALSA).
 
-In more detail:
-- `$LD_LIBRARY_PATH` should get extended by `:/run/jack/lib:run/jack-32/lib` by NixOS, perhaps conditionally, based on whether some jack is enabled. There might not be such need as for libGL to support having both 32-bit and 64-bit version at once, but if it's possible for the jack server, it's better to be prepared to eventually support such a scenario via an option (like `hardware.opengl.driSupport32Bit`), and for that we need to have separate paths to avoid the name clash on `libjack.so`.
-- When a jack server starts, it should setup those `/run/jack*` paths and symlink the correct `libjack.so*` into it. This will ensure that newly run applications will get the correct one even if you e.g. had both jack server versions in your config and always stopped one and started the other.
+The "jack-server <> libjack" situation is exactly like "X-server  <> libX11,libxcb".  How is that handled on NixOS?
 
-I'll leave implementation and testing to you/others ;-) I've never used jack anyway... but feel free to ask.
+in case of x11/xorg the protocol (lib to server) is versioned so that different libs can communicate with a different server version, however in reality this is not always given.  (e.g Ubuntu regularly breaks this: 3rd party apps statically linked with libX11 or shipping their own libX11 fail to work).
+
+@magnetophon: The mechanism vcunat describes is the correct one. The "uncertainty" is where to put it. `/run/opengl-driver/` is definitely not the correct location. It'll work as a quick hack (since all the infrastructure and ld-paths for that are already in place).
+Even `/run/` may not be ideal, since this is a user-space/user-space communication issue and not a  kernel/use-space one. Anyway that's now down to NixOS's interpretation of the FHS.
