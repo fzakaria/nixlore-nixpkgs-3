@@ -1,15 +1,16 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpsbabel: fix build for i686
-Date: Sun, 29 Nov 2015 09:52:02 +0000
-Message-ID: <11322.merged.1448790722@nixpkgs.nixlore.dev>
-In-Reply-To: <11322@nixpkgs.nixlore.dev>
-References: <11322@nixpkgs.nixlore.dev>
+Subject: Re: The SpiderOak version in 15.09 doesn't work cause it is too old.
+Date: Sun, 29 Nov 2015 10:11:06 +0000
+Message-ID: <11229.c160396929@nixpkgs.nixlore.dev>
+In-Reply-To: <11229@nixpkgs.nixlore.dev>
+References: <11229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11322
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11229#issuecomment-160396929
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75abd4f0f9401c89366405f8a90603b3fd35a9d3.
+Maybe I was unclear, but all that is needed to fix this, is to merge the master pkg into 15.09.
+Would it help if I do a (trivial) PR?
