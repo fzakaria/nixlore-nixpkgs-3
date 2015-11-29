@@ -1,15 +1,19 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "x42" <x42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild switch on LiveCD needs CI
-Date: Sun, 29 Nov 2015 11:35:16 +0000
-Message-ID: <11091.c160405774@nixpkgs.nixlore.dev>
-In-Reply-To: <11091@nixpkgs.nixlore.dev>
-References: <11091@nixpkgs.nixlore.dev>
+Subject: Re: it seems jack1 cannot be used
+Date: Sun, 29 Nov 2015 11:50:19 +0000
+Message-ID: <11079.c160409572@nixpkgs.nixlore.dev>
+In-Reply-To: <11079@nixpkgs.nixlore.dev>
+References: <11079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11091#issuecomment-160405774
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11079#issuecomment-160409572
+X-GitHub-Login: x42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it happens on 14.12 then this means it's a pretty old bug. Perhaps we can pinpoint which version the bug was introduced?
+"...When a jack server starts, it should setup those /run/jack\* paths and symlink the correct..."
+
+That is not an option. jack-clients can auto-start the server. The mechanism is provided by libjack.
+
+jack-client loads libjack... libjack tries to connect to server..  if the server is not running -> auto-start (libjack2 uses dbus for that, libjack1 a custom mechanism to launch the server).
