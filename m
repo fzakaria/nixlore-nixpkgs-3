@@ -1,15 +1,17 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] light-locker (lockscreen for lightdm)
-Date: Sun, 29 Nov 2015 01:00:04 +0000
-Message-ID: <11338.c160353070@nixpkgs.nixlore.dev>
-In-Reply-To: <11338@nixpkgs.nixlore.dev>
-References: <11338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cntlm: refactor to systemd service
+Date: Sun, 29 Nov 2015 01:14:42 +0000
+Message-ID: <11339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11338#issuecomment-160353070
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11339
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/the-cavalry/light-locker/issues/66#issuecomment-133435272 explains a bit how light-locker works and why it's essential that we're able to run multiple X servers simultaneously.
+tested with a build-vm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11339
+base-commit: a936b602b58bffc2e0a903085fcbbb5df88850ea
