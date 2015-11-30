@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPlugins.pvr-hts: init at 2.1.18
-Date: Mon, 30 Nov 2015 22:38:35 +0000
-Message-ID: <11369.c160784345@nixpkgs.nixlore.dev>
-In-Reply-To: <11369@nixpkgs.nixlore.dev>
-References: <11369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-scripts: Split into multiple derivations
+Date: Mon, 30 Nov 2015 22:38:38 +0000
+Message-ID: <11349.c160784358@nixpkgs.nixlore.dev>
+In-Reply-To: <11349@nixpkgs.nixlore.dev>
+References: <11349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11369#issuecomment-160784345
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11349#issuecomment-160784358
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edwtjo and @spencerjanssen to be potential reviewers
+The `buildEnv` change went in #11362; rebased on top of that merge.
