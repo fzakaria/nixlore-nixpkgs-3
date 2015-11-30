@@ -1,35 +1,32 @@
 From: "Tomas Hlavaty" <tom@logand.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libpst: add myself as maintainer
-Date: Mon, 30 Nov 2015 21:54:50 +0000
-Message-ID: <11366.patch.6054d1310833@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Revert "sbcl: cleaner xc-host"
+Date: Mon, 30 Nov 2015 21:54:51 +0000
+Message-ID: <11366.patch.058cd04be485@nixpkgs.nixlore.dev>
 In-Reply-To: <11366@nixpkgs.nixlore.dev>
 References: <11366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11366/commits/6054d1310833d00b7892f4ba946c8c39a0e1976d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11366/commits/058cd04be485807513092473a4b706243a219e45
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 393f0eecaeadf1a8893a3c9c88ea4304f4a309b8.
 ---
- pkgs/development/libraries/libpst/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/sbcl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libpst/default.nix b/pkgs/development/libraries/libpst/default.nix
-index d4b602c90171..8fa781c4fdad 100644
---- a/pkgs/development/libraries/libpst/default.nix
-+++ b/pkgs/development/libraries/libpst/default.nix
-@@ -18,9 +18,10 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
+index ba4378c59351..87cb5e6fcfd2 100644
+--- a/pkgs/development/compilers/sbcl/default.nix
++++ b/pkgs/development/compilers/sbcl/default.nix
+@@ -63,7 +63,7 @@ stdenv.mkDerivation rec {
+   '';
  
-   doCheck = true;
+   buildPhase = ''
+-    sh make.sh --prefix=$out --xc-host="${sbclBootstrapHost} --disable-debugger --no-userinit --no-sysinit"
++    sh make.sh --prefix=$out --xc-host="${sbclBootstrapHost}"
+   '';
  
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = http://www.five-ten-sg.com/libpst/;
-     description = "A library to read PST (MS Outlook Personal Folders) files";
--    license = stdenv.lib.licenses.gpl2;
-+    license = licenses.gpl2;
-+    maintainers = [maintainers.tohl];
-   };
- }
+   installPhase = ''
