@@ -1,16 +1,21 @@
-From: "fkz" <fkz@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firefox/thunderbird: no applications are offered to open downloaded files
-Date: Mon, 30 Nov 2015 07:47:34 +0000
-Message-ID: <11355@nixpkgs.nixlore.dev>
+Subject: Re: File System / SSD Failures on Lenovo X250 (not kernel, not hardware)
+Date: Mon, 30 Nov 2015 08:30:56 +0000
+Message-ID: <11276.c160553925@nixpkgs.nixlore.dev>
+In-Reply-To: <11276@nixpkgs.nixlore.dev>
+References: <11276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11355
-X-GitHub-Login: fkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11276#issuecomment-160553925
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For example, if I download a .pdf file or want to open a .pdf attachment out of thunderbird, no application is available per default. I have to browse the executables and set it to something like /run/current-system/sw/bin/evince the first time I want to open a .pdf attachement (similarly with firefox). Ideally, the default applications should somehow be configurable from nix.
+I'm also seeing this issue on a SuperMicro SuperServer 5017R-WRF with Samsung 840 EVO SSDs, both a 250GB and a 500GB model. I'm running NixOS 15.09 and `ext4`. The same hardware runs Ubuntu 14.04 with no issues.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11355
+In my case, the controller resets the drive enough times that it ends up in UDMA/133 mode and appears to be stable, but I've only just managed to get `nixos-install` to finish, so I haven't taxed it much yet.
+
+I added `libata.force=noncq` on the NixOS installer grub command line and got fewer errors than without that boot parameter, but still got them.
+
+(BTW, I am not running luks in my configuration -- it's just straight `ext4`.)
