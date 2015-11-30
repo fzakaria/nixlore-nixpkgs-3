@@ -1,15 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-scripts: Split into multiple derivations
-Date: Mon, 30 Nov 2015 22:38:38 +0000
-Message-ID: <11349.c160784358@nixpkgs.nixlore.dev>
-In-Reply-To: <11349@nixpkgs.nixlore.dev>
-References: <11349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] backup: init v4
+Date: Mon, 30 Nov 2015 22:43:58 +0000
+Message-ID: <11370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11349#issuecomment-160784358
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11370
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `buildEnv` change went in #11362; rebased on top of that merge.
+I know the name sounds strange. maybe we call it backup-gem or something.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11370
+base-commit: 78d3164ff115ccac4c8833ec75231703639d321a
