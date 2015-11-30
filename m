@@ -1,15 +1,15 @@
-From: "fps" <fps@users.noreply.github.com>
+From: "keithbusch" <keithbusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renoise: fix the file name and the hash
-Date: Mon, 30 Nov 2015 17:44:06 +0000
-Message-ID: <10664.c160703072@nixpkgs.nixlore.dev>
-In-Reply-To: <10664@nixpkgs.nixlore.dev>
-References: <10664@nixpkgs.nixlore.dev>
+Subject: Re: linux>3.19.x fails to mount root ZFS on NVMe during stage 1
+Date: Mon, 30 Nov 2015 18:03:58 +0000
+Message-ID: <11003.c160708114@nixpkgs.nixlore.dev>
+In-Reply-To: <11003@nixpkgs.nixlore.dev>
+References: <11003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10664#issuecomment-160703072
-X-GitHub-Login: fps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11003#issuecomment-160708114
+X-GitHub-Login: keithbusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, go ahead :) I have moved on to GuixSD since hacking on this package. So feel free :)
+Looks like SCSI uses an async schedule where NVMe uses a work queue. I'm guessing that's the key difference based on how "wait_for_device_probe()" synchronizes.
