@@ -1,28 +1,24 @@
-From: "Pitometsu" <Pitometsu@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Outdated JRE
-Date: Mon, 30 Nov 2015 01:58:26 +0000
-Message-ID: <11353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aj-snapshot: init 0.9.6
+Date: Mon, 30 Nov 2015 02:01:12 +0000
+Message-ID: <11354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11353
-X-GitHub-Login: Pitometsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11354
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-***
-Unfortunately, we may not download file jdk-6u45-linux-x64.bin automatically.
-Please, go to http://www.oracle.com/technetwork/java/javase/downloads/jdk6downloads-1902814.html, download it yourself, and add it to the Nix store
-using either
-  nix-store --add-fixed sha256 jdk-6u45-linux-x64.bin
-or
-  nix-prefetch-url --type sha256 file://path/to/jdk-6u45-linux-x64.bin
+It's a tool to save the jack connections.
 
-***
-```
+I tested it with `nix-build -A aj-snapshot`
 
-But latest JDK is _JDK 8u66_ http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
+It's my first pull-request to the nixpkgs repository, so I'm very open for improvements.
+@magnetophon @henrytill maybe you as musnix can approve or merge the pull-request.
+
+Thanks
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/11353
+GitHub: https://github.com/NixOS/nixpkgs/pull/11354
+base-commit: fc8e28513d316c9becee85e24686b256f93f1cb8
