@@ -1,21 +1,15 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: File System / SSD Failures on Lenovo X250 (not kernel, not hardware)
-Date: Mon, 30 Nov 2015 08:30:56 +0000
-Message-ID: <11276.c160553925@nixpkgs.nixlore.dev>
-In-Reply-To: <11276@nixpkgs.nixlore.dev>
-References: <11276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: apply wrapper to all packages in python.buildEnv extraLibs
+Date: Mon, 30 Nov 2015 09:45:04 +0000
+Message-ID: <11147.c160576391@nixpkgs.nixlore.dev>
+In-Reply-To: <11147@nixpkgs.nixlore.dev>
+References: <11147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11276#issuecomment-160553925
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11147#issuecomment-160576391
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also seeing this issue on a SuperMicro SuperServer 5017R-WRF with Samsung 840 EVO SSDs, both a 250GB and a 500GB model. I'm running NixOS 15.09 and `ext4`. The same hardware runs Ubuntu 14.04 with no issues.
-
-In my case, the controller resets the drive enough times that it ends up in UDMA/133 mode and appears to be stable, but I've only just managed to get `nixos-install` to finish, so I haven't taxed it much yet.
-
-I added `libata.force=noncq` on the NixOS installer grub command line and got fewer errors than without that boot parameter, but still got them.
-
-(BTW, I am not running luks in my configuration -- it's just straight `ext4`.)
+could it be that the infinite recursion occurs because both are named postBuild, and that since I made it a recursive set, that not the argument to wrapper.nix has precedence, but in fact the postBuild that is the attribute of the recursive set? I don't know how Nix handles or should handle this
