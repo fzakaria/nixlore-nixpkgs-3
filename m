@@ -1,15 +1,21 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eclipse-plugin-anyedit: 2.5.0 -> 2.6.0 & eclipse-plugin-scala: 4.1.1.20150911 -> 4.1.1.20151201
-Date: Tue, 01 Dec 2015 23:15:47 +0000
-Message-ID: <11393.c161127974@nixpkgs.nixlore.dev>
-In-Reply-To: <11393@nixpkgs.nixlore.dev>
-References: <11393@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage is not very nix-ish
+Date: Tue, 01 Dec 2015 23:45:43 +0000
+Message-ID: <11144.c161133535@nixpkgs.nixlore.dev>
+In-Reply-To: <11144@nixpkgs.nixlore.dev>
+References: <11144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11393#issuecomment-161127974
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11144#issuecomment-161133535
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @bjornfor to be a potential reviewer
+> As far as I know, there is no way to tell cargo how to use an already-built library.
+
+I'd make these two simplish requests of them:
+- Allow configuring/building dependencies with a downstream lockfile
+- Allow an _unstable_ way to pass arbitrary flags to rustc without cargo complaining.
+
+Then we should be to do the rest ourselves.
