@@ -1,17 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make mkDerivation lazier
-Date: Tue, 01 Dec 2015 18:36:07 +0000
-Message-ID: <11094.c161057113@nixpkgs.nixlore.dev>
-In-Reply-To: <11094@nixpkgs.nixlore.dev>
-References: <11094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] morituri fails because of missing CDDB dependency
+Date: Tue, 01 Dec 2015 19:18:52 +0000
+Message-ID: <11318.c161067900@nixpkgs.nixlore.dev>
+In-Reply-To: <11318@nixpkgs.nixlore.dev>
+References: <11318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11094#issuecomment-161057113
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11318#issuecomment-161067900
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch I am generally against the proliferation of "magic attributes" too, but `__toString` is nice in that I believe we can use it to net reduce special cases, e.g. `builtins.derivation` could just return a string and `mkDerivation` leverage `__toString`.
+I guess my music taste is too mainstream since I've never run the problem of a missing MusicBrainz entry :-(
 
-I would love to go all the way on the nixpkgs side of things: stop cheating with throwing, and propagate `meta.broken` `meta.platforms` `meta.platforms` and `propagated*BuildInputs` with normal nix-expressions. But I view that as orthogonal and complementary to the `__toString` change.
+I did manage to find a CD with no entry and it did indeed fail as you described. With the code in the pull request the rip succeeded. So looks good to me! Unfortunately I cannot merge it (I really should ask for committer rights at some point).
+
+@domenkozar, @edolstra: Could any of you merge this PR?
