@@ -1,15 +1,18 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "desiderius" <desiderius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPlugins.pvr-hts: init at 2.1.18
-Date: Tue, 01 Dec 2015 08:38:38 +0000
-Message-ID: <11369.c160894575@nixpkgs.nixlore.dev>
-In-Reply-To: <11369@nixpkgs.nixlore.dev>
-References: <11369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.elasticsearch: remove dependencies
+Date: Tue, 01 Dec 2015 08:45:22 +0000
+Message-ID: <11376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11369#issuecomment-160894575
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11376
+X-GitHub-Login: desiderius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll get back to you later in the evening on this.
+Remove the pyyaml and pyaml dependencies. They are only used in
+the unit tests and pyaml is marked as Python 2 only.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11376
+base-commit: 0fd54ec333539db94477eafed3b8f878473dc428
