@@ -1,15 +1,20 @@
-From: "mbakke" <mbakke@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: File System / SSD Failures on Lenovo X250 (not kernel, not hardware)
-Date: Tue, 01 Dec 2015 20:58:46 +0000
-Message-ID: <11276.c161093881@nixpkgs.nixlore.dev>
-In-Reply-To: <11276@nixpkgs.nixlore.dev>
-References: <11276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] KeePass: add plugin support; include keefox
+Date: Tue, 01 Dec 2015 21:37:24 +0000
+Message-ID: <11206.c161103323@nixpkgs.nixlore.dev>
+In-Reply-To: <11206@nixpkgs.nixlore.dev>
+References: <11206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11276#issuecomment-161093881
-X-GitHub-Login: mbakke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11206#issuecomment-161103323
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can put `libata.force` in either kernel command line or as a module parameter, it should be picked up either way. The libata module is loaded automatically (but it's arguably more nix-y to specify it).
+@anicole yes please merge them. patch doesn't really change anything from functionality of keepass, just makes it more suitable for nix
+
+could you make default value of `plugins` argument having default value `[]`? eg. `plugins ? []` 
+it makes sense to have default empty list of plugins
+
+please make that patch being in a file. if you need help paste traceback here and i'll help you.
