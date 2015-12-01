@@ -1,15 +1,15 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renoise: fix the file name and the hash
-Date: Mon, 30 Nov 2015 18:15:35 +0000
-Message-ID: <10664.c160711159@nixpkgs.nixlore.dev>
-In-Reply-To: <10664@nixpkgs.nixlore.dev>
-References: <10664@nixpkgs.nixlore.dev>
+Subject: Re: Steam Controller unable to pair
+Date: Tue, 01 Dec 2015 11:04:29 +0000
+Message-ID: <10646.c160936186@nixpkgs.nixlore.dev>
+In-Reply-To: <10646@nixpkgs.nixlore.dev>
+References: <10646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10664#issuecomment-160711159
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10646#issuecomment-160936186
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fps please have a look at https://github.com/NixOS/nixpkgs/pull/11363
+I've also got it now and indeed it doesn't work. I'll look into it.
