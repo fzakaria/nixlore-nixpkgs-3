@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Assert when no window manager nor desktop manager are enabled.
-Date: Tue, 01 Dec 2015 09:57:55 +0000
-Message-ID: <11064.c160918660@nixpkgs.nixlore.dev>
-In-Reply-To: <11064@nixpkgs.nixlore.dev>
-References: <11064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update python Werkzeug to 0.10.4
+Date: Tue, 01 Dec 2015 10:28:32 +0000
+Message-ID: <11209.closed.1448965712@nixpkgs.nixlore.dev>
+In-Reply-To: <11209@nixpkgs.nixlore.dev>
+References: <11209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11064#issuecomment-160918660
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11209
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TimoMeijer: why not, take it. I would make you the Assignee formally, but it seems github only allows people with commit rights in there.
+Closed without merging.
