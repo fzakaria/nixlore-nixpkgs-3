@@ -1,23 +1,19 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd 227 Failing to unmount during shutdown / reboot
-Date: Mon, 30 Nov 2015 23:19:33 +0000
-Message-ID: <11059.c160794165@nixpkgs.nixlore.dev>
-In-Reply-To: <11059@nixpkgs.nixlore.dev>
-References: <11059@nixpkgs.nixlore.dev>
+Subject: Re: File System / SSD Failures on Lenovo X250 (not kernel, not hardware)
+Date: Tue, 01 Dec 2015 05:30:21 +0000
+Message-ID: <11276.c160858010@nixpkgs.nixlore.dev>
+In-Reply-To: <11276@nixpkgs.nixlore.dev>
+References: <11276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11059#issuecomment-160794165
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11276#issuecomment-160858010
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It still fails on 228
+Yes, that appears to be exactly what's happening with the newest Samsung firmware.
 
-On Mon, Nov 30, 2015, 15:02 devhell notifications@github.com wrote:
+Based on Samsung's responses to the bug, I think that, rather than upgrading my kernel, I'll just take my business elsewhere!
 
-> Any news about this?
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/11059#issuecomment-160789924.
+Thanks for the help.
