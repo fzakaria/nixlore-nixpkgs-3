@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Declarative containers broken since systemd-219
-Date: Wed, 02 Dec 2015 20:37:23 +0000
-Message-ID: <11408.c161427068@nixpkgs.nixlore.dev>
-In-Reply-To: <11408@nixpkgs.nixlore.dev>
-References: <11408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mapnik: init at 3.0.9
+Date: Wed, 02 Dec 2015 20:40:10 +0000
+Message-ID: <11411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11408#issuecomment-161427068
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11411
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is `privateNetwork = false`; containers with `privateNetwork = true` start. This is a problem for me though, as I want the container to be accessible over the network.
+This adds mapnik version 3.0.9 as well as its most recent python bindings. There hasn't been a stable release of the bindings since they have seperated them from the main repo in 3.*. That is why it downloads the latest git rev. Tested and working.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11411
+base-commit: e9e6d62c59573e250c518e59a097cdf35a471ff8
