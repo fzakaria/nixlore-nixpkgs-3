@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Declarative containers broken since systemd-219
-Date: Wed, 02 Dec 2015 18:24:23 +0000
-Message-ID: <11408.c161389387@nixpkgs.nixlore.dev>
-In-Reply-To: <11408@nixpkgs.nixlore.dev>
-References: <11408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kcov: fix issue #11399
+Date: Wed, 02 Dec 2015 18:38:19 +0000
+Message-ID: <11409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11408#issuecomment-161389387
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11409
+X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, I didn't check for a NixOS containers test because it's not on Hydra! Trying that now...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11409
+base-commit: 69b6125edfb1fac37cc805fb9e8c240bc2f18ab1
