@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Declarative containers broken since systemd-219
-Date: Wed, 02 Dec 2015 19:41:50 +0000
-Message-ID: <11408.c161410742@nixpkgs.nixlore.dev>
-In-Reply-To: <11408@nixpkgs.nixlore.dev>
-References: <11408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php70: 7.0.0RC6 -> 7.0.0
+Date: Wed, 02 Dec 2015 19:45:46 +0000
+Message-ID: <11404.merged.1449085546@nixpkgs.nixlore.dev>
+In-Reply-To: <11404@nixpkgs.nixlore.dev>
+References: <11404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11408#issuecomment-161410742
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11404
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:scream:
+Merged into master as 05b15438f3e27ac194f508e5f80f87ead95e2617.
