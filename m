@@ -1,15 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python pysoundfile: disable on 32 bit systems
-Date: Wed, 02 Dec 2015 07:27:04 +0000
-Message-ID: <11388.merged.1449041224@nixpkgs.nixlore.dev>
-In-Reply-To: <11388@nixpkgs.nixlore.dev>
-References: <11388@nixpkgs.nixlore.dev>
+Subject: kcov not working
+Date: Wed, 02 Dec 2015 07:30:03 +0000
+Message-ID: <11399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11388
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11399
+X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbd517f808eb7163ecd16aac232f6d7d505f96b3.
+The kcov package in nixpkgs is currently broken, as it is unable to find the dwarf debugging sections of executables. See this issue in kcov https://github.com/SimonKagstrom/kcov/issues/123 and notice that the problems happens whether using kcov through nixpkgs, or compiling it by hand on a nixos machine (so fixupPhase is not the culprit).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11399
