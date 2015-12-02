@@ -1,38 +1,20 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python spyder: 2.3.7 -> 2.3.8
-Date: Wed, 02 Dec 2015 12:22:30 +0000
-Message-ID: <11389.c161276197@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2015 12:26:43 +0000
+Message-ID: <11389.c161277301@nixpkgs.nixlore.dev>
 In-Reply-To: <11389@nixpkgs.nixlore.dev>
 References: <11389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11389#issuecomment-161276197
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11389#issuecomment-161277301
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar http://hydra.nixos.org/build/28408310/nixlog/2/raw
+We have the setuptools shim to inject setuptools before distutils. Our problem is different (python2.7 dependencies on python3 project):
 
 ```
-unpacking sources
-unpacking source archive /nix/store/xfa7ii0fflb2cbqz0cdj65c22j783c6w-spyder-2.3.8.zip
-source root is spyder-2.3.8
-patching sources
-configuring
-building
-WARNING: unable to build documentation because Sphinx is not installed
-usage: nix_run_setup.py [global_opts] cmd1 [cmd1_opts] [cmd2 [cmd2_opts] ...]
-   or: nix_run_setup.py --help [cmd1 cmd2 ...]
-   or: nix_run_setup.py --help-commands
-   or: nix_run_setup.py cmd --help
-
-error: invalid command 'bdist_wheel'
-builder for ‘/nix/store/shw2ishdn56klvxlab6xq62gz2azwgfm-spyder-2.3.8.drv’ failed with exit code 1
+$ nix-shell -A python3Packages.spyder --command "echo \$PYTHONPATH" -I /home/ielectric/dev                                                                                
+/nix/store/hjf8sarhrlvdjz942gs85q4vcg0dghr3-pyside-1.2.2/lib/python2.7/site-packages:/nix/store/hjf8sarhrlvdjz942gs85q4vcg0dghr3-pyside-1.2.2/lib/python2.7/site-packages:/nix/store/91jyivagg6yga9nd2znsvxd66806fbk4-pylint-1.4.1/lib/python2.7/site-packages:/nix/store/91jyivagg6yga9nd2znsvxd66806fbk4-pylint-1.4.1/lib/python2.7/site-packages:/nix/store/lwyc3qn72mm5lddbf4bl5h8hra17dz9m-python2.7-astroid-1.3.4/lib/python2.7/site-packages:/nix/store/lwyc3qn72mm5lddbf4bl5h8hra17dz9m-python2.7-astroid-1.3.4/lib/python2.7/site-packages:/nix/store/56s3fp1fh3099x067pnk37cljjcjls85-python2.7-logilab-common-0.63.2/lib/python2.7/site-packages:/nix/store/56s3fp1fh3099x067pnk37cljjcjls85-python2.7-logilab-common-0.63.2/lib/python2.7/site-packages:/nix/store/wh4wi0cl6m208h7ml8h5pv68vzqlhdj5-python2.7-unittest2-1.1.0/lib/python2.7/site-packages:/nix/store/wh4wi0cl6m208h7ml8h5pv68vzqlhdj5-python2.7-unittest2-1.1.0/lib/python2.7/site-packages:/nix/store/jhpm56qljlcwsdyhr54ncafkxh48zmgc-python2.7-six-1.9.0/lib/python2.7/site-packages:/nix/store/jhpm56qljlcwsdyhr54ncafkxh48zmgc-python2.7-six-1.9.0/lib/python2.7/site-packages:/nix/store/q04znh7k9pcagcxqmlxz0qqsdfki0scw-python-recursive-pth-loader-1.0/lib/python2.7/site-packages:/nix/store/q04znh7k9pcagcxqmlxz0qqsdfki0scw-python-recursive-pth-loader-1.0/lib/python2.7/site-packages:/nix/store/v9pq6f0s1r5fdybqc7pbv7mkb33lx9yy-python-2.7.10/lib/python2.7/site-packages:/nix/store/v9pq6f0s1r5fdybqc7pbv7mkb33lx9yy-python-2.7.10/lib/python2.7/site-packages:/nix/store/x3gfdavv38ghprna3z47grarwblgwb7f-python2.7-setuptools-18.2/lib/python2.7/site-packages:/nix/store/x3gfdavv38ghprna3z47grarwblgwb7f-python2.7-setuptools-18.2/lib/python2.7/site-packages:/nix/store/2wxmwq26ya78ydg2mxbsg53mqrvc1p9j-python2.7-argparse-1.4.0/lib/python2.7/site-packages:/nix/store/2wxmwq26ya78ydg2mxbsg53mqrvc1p9j-python2.7-argparse-1.4.0/lib/python2.7/site-packages:/nix/store/nd0zccd29gh36f909y9cd4i786qdixji-python2.7-traceback2-1.4.0/lib/python2.7/site-packages:/nix/store/nd0zccd29gh36f909y9cd4i786qdixji-python2.7-traceback2-1.4.0/lib/python2.7/site-packages:/nix/store/rg3f9fxw4nc1p5fjf6a1zzsvd5chpraq-python2.7-pbr-1.8.1/lib/python2.7/site-packages:/nix/store/rg3f9fxw4nc1p5fjf6a1zzsvd5chpraq-python2.7-pbr-1.8.1/lib/python2.7/site-packages:/nix/store/rpii6kg1i63j8p7np94p6fkdqwwwhg87-python2.7-linecache2-1.0.0/lib/python2.7/site-packages:/nix/store/rpii6kg1i63j8p7np94p6fkdqwwwhg87-python2.7-linecache2-1.0.0/lib/python2.7/site-packages
 ```
-
-If I am correct it fails because wheels are not supported by Spyder (will come with 3.0).
-I guess we're just lucky it does work with 2.7.
-
-Request for wheels support: https://github.com/spyder-ide/spyder/issues/2574
-Merged: https://github.com/spyder-ide/spyder/pull/2774
