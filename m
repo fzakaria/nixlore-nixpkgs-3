@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala: setup classpath
-Date: Wed, 02 Dec 2015 19:52:22 +0000
-Message-ID: <11357.merged.1449085942@nixpkgs.nixlore.dev>
-In-Reply-To: <11357@nixpkgs.nixlore.dev>
-References: <11357@nixpkgs.nixlore.dev>
+Subject: Re: Declarative containers broken since systemd-219
+Date: Wed, 02 Dec 2015 20:37:23 +0000
+Message-ID: <11408.c161427068@nixpkgs.nixlore.dev>
+In-Reply-To: <11408@nixpkgs.nixlore.dev>
+References: <11408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11357
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11408#issuecomment-161427068
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f35b417dc4f9031e5472ddb3dfbe80eadba0ce1d.
+The problem is `privateNetwork = false`; containers with `privateNetwork = true` start. This is a problem for me though, as I want the container to be accessible over the network.
