@@ -1,26 +1,17 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackaudio: compile without profiling
-Date: Wed, 02 Dec 2015 23:07:22 +0000
-Message-ID: <11416.c161462342@nixpkgs.nixlore.dev>
-In-Reply-To: <11416@nixpkgs.nixlore.dev>
-References: <11416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdfmod: init at 0.9.1
+Date: Wed, 02 Dec 2015 23:20:40 +0000
+Message-ID: <11417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11416#issuecomment-161462342
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11417
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lgtm
+Package pdfmod & depedency (hyena)
 
-On Wed, Dec 2, 2015, 3:03 PM Mention Bot notifications@github.com wrote:
-
-> By analyzing the blame information on this pull request, we identified
-> @wkennington https://github.com/wkennington, @cillianderoiste
-> https://github.com/cillianderoiste and @edolstra
-> https://github.com/edolstra to be potential reviewers
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/11416#issuecomment-161461679.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11417
+base-commit: b941f3b4d281f0f348e968d11f8e9b8947fe9683
