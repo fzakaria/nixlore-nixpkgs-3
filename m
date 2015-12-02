@@ -1,28 +1,21 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "mbakke" <mbakke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: closure-size: cycle in store involving fontconfig
-Date: Wed, 02 Dec 2015 14:54:09 +0000
-Message-ID: <11405@nixpkgs.nixlore.dev>
+Subject: Re: File System / SSD Failures on Lenovo X250 (not kernel, not hardware)
+Date: Wed, 02 Dec 2015 14:57:14 +0000
+Message-ID: <11276.c161323313@nixpkgs.nixlore.dev>
+In-Reply-To: <11276@nixpkgs.nixlore.dev>
+References: <11276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11405
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11276#issuecomment-161323313
+X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Branch: `closure-size`
-Commit-id: `e289717414ae4e730586563122591a68820f7c25`
+Bizarre. Can't believe this is NixOS-specific. @dhess make sure you have the latest firmware on both drives. Intel have had similar problems in the past.
 
-```
-cycle detected in the references of ‘/nix/store/7hsa6fdfmiabq97v4hxni6rbjrq29vw4-freetype-2.5.4’
-building path(s) ‘/nix/store/8v80k82yd8jmqa62nhhhcnyvrh75908p-fontconfig-2.10.2-bin’, ‘/nix/store/a2f4zka6i22rx99k50rilw8aryd1pxrw-fontconfig-2.10.2’, ‘/nix/store/hphykavp71hivb8fp1d0fxn2biy43qdr-fontconfig-2.10.2-lib’, ‘/nix/store/zbjd8sly8mk40mgc0kyb2gkhd1f3nx18-fontconfig-2.10.2-dev’
-cannot build derivation ‘/nix/store/dymqxga6v2knp9xhm5j63212zyy09apr-python2.7-reportlab-3.2.0.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/2fzfiw91z31g4qvfj3ylhndg69xjfp86-hplip-3.15.11.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/mqasw81nchxqi6spiazajf5l0qhghlkr-cups-progs.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/v0p3vhm03jaqqkh60gxcykaqg87j0vq3-etc-file.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/xmicw1fj77ycwznb6j71khk2i419kffg-etc-file.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/853q90n4dmipwc1b8j2ldbypawp82qgb-etc.drv’: 1 dependencies couldn't be built
-```
+I actually have a remote machine that "died" with similar disk errors some time during/after 3.18. It may well have been the same issue, will check on it tomorrow. Hopefully there are some earlier generations left.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11405
+At this point I would try different combinations of `[no]ncq` and `[no]ncqtrim` (latter requires kernel 4.2+) to `libata.force`.. Note you can pass them from grub/gummiboot rather than rebuild all the time. Also verify that the options are actually picked up (dmesg?).
+
+I'll have a look through the Debian kernel sources and try to find anything remotely related.
