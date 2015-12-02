@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix notmuch for darwin
-Date: Wed, 02 Dec 2015 19:00:50 +0000
-Message-ID: <11410.c161398967@nixpkgs.nixlore.dev>
-In-Reply-To: <11410@nixpkgs.nixlore.dev>
-References: <11410@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.emacs24Macport_24_3 build fails
+Date: Wed, 02 Dec 2015 19:13:59 +0000
+Message-ID: <11378.c161402202@nixpkgs.nixlore.dev>
+In-Reply-To: <11378@nixpkgs.nixlore.dev>
+References: <11378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11410#issuecomment-161398967
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11378#issuecomment-161402202
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @pmahoney, @chaoflow and @the-kenny to be potential reviewers
+Well I just enumerated the information I could extract from your log. You said it is self explanatory. I do not think so. What are you doing and why are you doing it?
