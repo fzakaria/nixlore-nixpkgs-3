@@ -1,15 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "maxxk" <maxxk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiofile: update to work on osx
-Date: Wed, 02 Dec 2015 15:01:23 +0000
-Message-ID: <11391.c161324871@nixpkgs.nixlore.dev>
-In-Reply-To: <11391@nixpkgs.nixlore.dev>
-References: <11391@nixpkgs.nixlore.dev>
+Subject: programs.sqlite for darwin
+Date: Wed, 02 Dec 2015 15:01:56 +0000
+Message-ID: <11406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11391#issuecomment-161324871
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11406
+X-GitHub-Login: maxxk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pikajude Can you review?
+Database for command-not-found is currently generated only for nixos (https://github.com/NixOS/nixos-channel-scripts/blob/master/mirror-nixos-branch.sh#L94). 
+Is it possible to generate it for nixpkgs and for darwin platform to use command-not-found there?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11406
