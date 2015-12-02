@@ -1,55 +1,69 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "Augustin Borsu" <a.borsu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] re owncloud latest
-Date: Wed, 02 Dec 2015 20:44:20 +0000
-Message-ID: <11412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] owncloud httpd-service: add urlPrefix option
+Date: Wed, 02 Dec 2015 20:44:21 +0000
+Message-ID: <11412.patch.e08ffc472c13@nixpkgs.nixlore.dev>
+In-Reply-To: <11412@nixpkgs.nixlore.dev>
+References: <11412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11412/commits/e08ffc472c136c36308f14b67b442f35f6516583
 X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the rebase went a bit wrong I decided to help @aborsu (https://github.com/NixOS/nixpkgs/pull/10514) with that
-by creating a new branch from master and cherry-picking his commits into, that how this pull request started.
-@aborsu: do check the commits if I missed something when cherry-picking commits.
-
-@aborsu: I have reviewed your code, looks solid, and specially... it works great, I will merge it as soon as travis-ci goes green and that you recheck the commits.
-I have tried with multiple versions of owncloud and this is config for `nixos-container`:
-
-```
-{ config, lib, pkgs, ... }:
-with lib;
-{ boot.isContainer = true;
-  networking.hostName = mkDefault "owncloud";
-  networking.useDHCP = false;
-  services = {
-    httpd = {
-      enable = true;
-      adminAddr="some@email.beje";
-      enablePHP = true;
-      virtualHosts = [
-        {
-          extraSubservices = [
-            {
-              serviceType = "owncloud";
-              dbUser = "owncloud";
-              dbPassword = "SECRET";
-              adminUser = "owncloud";
-              adminPassword = "SECRET";
-              package = pkgs.owncloud82;
-            }
-          ];
-        }
-      ];
-    };
-    postgresql.enable = true;
-  };
-}
-```
-
-I think there is no need for https://github.com/NixOS/nixpkgs/pull/10514 to exist anymore so it should be closed.
-
+This option allows user to specify a url prefix for owncloud.
+By default it is set to "" and the document root will be set
+to owncloud's dir.
+If a prefix is set, e.g. urlPrefix = "/owncloud"
+an alias will be created using that prefix to point to owncloud's
+dir and owncloud will be available at http://localhost/owncloud
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/11412
-base-commit: 69b6125edfb1fac37cc805fb9e8c240bc2f18ab1
+ .../web-servers/apache-httpd/owncloud.nix     | 21 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/web-servers/apache-httpd/owncloud.nix b/nixos/modules/services/web-servers/apache-httpd/owncloud.nix
+index a5e539bc9ba7..b3f47cddecc2 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/owncloud.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/owncloud.nix
+@@ -345,13 +345,12 @@ rec {
+ 
+   extraConfig =
+     ''
+-      ServerName ${config.siteName}
+-      ServerAdmin ${config.adminAddr}
+-      DocumentRoot ${documentRoot}
++      ${if config.urlPrefix != "" then "Alias ${config.urlPrefix} ${pkgs.owncloud}" else ''
+ 
+-      RewriteEngine On
+-      RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} !-f
+-      RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} !-d
++        RewriteEngine On
++        RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} !-f
++        RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} !-d
++      ''}
+ 
+       <Directory ${pkgs.owncloud}>
+         ${builtins.readFile "${pkgs.owncloud}/.htaccess"}
+@@ -362,12 +361,20 @@ rec {
+     { name = "OC_CONFIG_PATH"; value = "${config.dataDir}/config/"; }
+   ];
+ 
+-  documentRoot = pkgs.owncloud;
++  documentRoot = if config.urlPrefix == "" then pkgs.owncloud else null;
+ 
+   enablePHP = true;
+ 
+   options = {
+ 
++    urlPrefix = mkOption {
++      default = "";
++      example = "/owncloud";
++      description = ''
++        The URL prefix under which the owncloud service appears.
++      '';
++    };
++
+     id = mkOption {
+       default = "main";
+       description = ''
