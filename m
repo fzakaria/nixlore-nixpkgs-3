@@ -1,26 +1,21 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vim_configurable doesn't have ``view``
-Date: Thu, 03 Dec 2015 21:26:10 +0000
-Message-ID: <11442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] letsencrypt: 0.0.0.dev20151123 -> 0.1.0
+Date: Thu, 03 Dec 2015 21:28:45 +0000
+Message-ID: <11443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11442
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11443
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have [this vim](https://github.com/magnetophon/nixosConfig/blob/master/vim.nix) as the only vim on my system.
-When I run `view`, I get:
+cc @domenkozar 
 
-```
-The program ‘view’ is currently not installed. It is provided by
-several packages. You can install it by typing one of the following:
-  nix-env -iA nixos.qvim
-  nix-env -iA nixos.vim
-  nix-env -iA nixos.vimHugeX
-  nix-env -iA nixos.vimNox
-```
+Creating a Pull Request for this as I don't have much experience with letsencrypt itself yet.
+
+This is also a notification that LetsEncrypt is now in beta and you can get signed SSL certificates for free =)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/11442
+GitHub: https://github.com/NixOS/nixpkgs/pull/11443
+base-commit: 634c9db4c22d319462304c4a63fe7d4d88c906ce
