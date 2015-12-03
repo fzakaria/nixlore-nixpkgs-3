@@ -1,15 +1,21 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] letsencrypt: 0.0.0.dev20151123 -> 0.1.0
-Date: Thu, 03 Dec 2015 21:37:44 +0000
-Message-ID: <11443.c161792083@nixpkgs.nixlore.dev>
-In-Reply-To: <11443@nixpkgs.nixlore.dev>
-References: <11443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virt-{manager,inst}: Fix glance dependency
+Date: Thu, 03 Dec 2015 21:40:03 +0000
+Message-ID: <11445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11443#issuecomment-161792083
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11445
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How is this different from #11440?
+Since 710b350b8e012554a5fa0494571c0835223aca98 `glance` has been
+replaced in favor of `glanceclient`. This commit fixes the resulting
+eval error.
+
+Built and tested locally.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11445
+base-commit: 634c9db4c22d319462304c4a63fe7d4d88c906ce
