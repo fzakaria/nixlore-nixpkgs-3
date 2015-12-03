@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: drop LD_LIBRARY_PATH for opengl programs
-Date: Thu, 03 Dec 2015 18:37:58 +0000
-Message-ID: <11434.c161742115@nixpkgs.nixlore.dev>
-In-Reply-To: <11434@nixpkgs.nixlore.dev>
-References: <11434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yoshimi: 1.3.6 -> 1.3.7.1
+Date: Thu, 03 Dec 2015 19:05:22 +0000
+Message-ID: <11311.c161749085@nixpkgs.nixlore.dev>
+In-Reply-To: <11311@nixpkgs.nixlore.dev>
+References: <11311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11434#issuecomment-161742115
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11311#issuecomment-161749085
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not certain about all the consequences. It isn't just `libGL*` &ndash; there can also be other required things on that path, e.g. `libvdpau_*` and `libcuda.so*`. But I guess the packages that stop finding libs should be fixable easily by adding the reference explicitly somehow.
-
-What might also be a problem: during chrooted builds we have no `/run/opengl-driver*`, so if mesa is _removed_ from rpath, I think many executables wouldn't even start due to that dependency, e.g. through libcairo. That would be worked around if we only added `/run/opengl-driver*` at the beginning of rpath without removing the mesa reference.
+@cillianderoiste 
+When I tried to build locally again, I had the same error as travis had before.
+This version builds locally, and fixes  [the other bug](https://github.com/NixOS/nixpkgs/issues/11312), but travis still doesn't like it.
