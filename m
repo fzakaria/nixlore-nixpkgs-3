@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wmii.nix: fix module args
-Date: Thu, 03 Dec 2015 16:18:33 +0000
-Message-ID: <11371.merged.1449159513@nixpkgs.nixlore.dev>
-In-Reply-To: <11371@nixpkgs.nixlore.dev>
-References: <11371@nixpkgs.nixlore.dev>
+Subject: Re: unstable channel hasn't updated for 14+ days
+Date: Thu, 03 Dec 2015 16:54:32 +0000
+Message-ID: <11097.c161713422@nixpkgs.nixlore.dev>
+In-Reply-To: <11097@nixpkgs.nixlore.dev>
+References: <11097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11371
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11097#issuecomment-161713422
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33044458eb0ab9e66ce38f930cdf80e3c3f1f367.
+It appears that https://hydra.nixos.org/build/28408697 succeeded. Now all we need is a channel update!
