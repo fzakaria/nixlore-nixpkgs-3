@@ -1,19 +1,17 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "osmano807" <osmano807@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfmod: init at 0.9.1
-Date: Thu, 03 Dec 2015 19:40:07 +0000
-Message-ID: <11417.c161757837@nixpkgs.nixlore.dev>
-In-Reply-To: <11417@nixpkgs.nixlore.dev>
-References: <11417@nixpkgs.nixlore.dev>
+Subject: Re: How to set up PPPoE?
+Date: Thu, 03 Dec 2015 19:41:30 +0000
+Message-ID: <11438.c161758270@nixpkgs.nixlore.dev>
+In-Reply-To: <11438@nixpkgs.nixlore.dev>
+References: <11438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11417#issuecomment-161757837
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11438#issuecomment-161758270
+X-GitHub-Login: osmano807
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl,
+A long time ago I make a service `ppp.nix` for my home server: https://github.com/osmano807/nixpkgs/blob/9caf0f8f0e70ce37fa5ea400b722a4d44c5e4038/nixos/modules/services/networking/ppp.nix
 
-Do you run the `dbus` service? (on nixos would be `service.dbus.enable = true`) 
-
-cc @lethalman
+It worked, but I think I changed it a little and didn't update the github version (made it create a `.service` file for each connection, instead of using `ppp@.service`).
