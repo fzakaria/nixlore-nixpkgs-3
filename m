@@ -1,30 +1,18 @@
-From: "Burke Libbey" <burke@libbey.me>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] urlview: enable on darwin
-Date: Thu, 03 Dec 2015 02:39:16 +0000
-Message-ID: <11422.patch.4f05c5eb4279@nixpkgs.nixlore.dev>
-In-Reply-To: <11422@nixpkgs.nixlore.dev>
-References: <11422@nixpkgs.nixlore.dev>
+Subject: Depending on a python package without adding it to PYTHONPATH
+Date: Thu, 03 Dec 2015 03:16:43 +0000
+Message-ID: <11423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11422/commits/4f05c5eb4279e7d9a254da0d11de78900fa9a35f
-X-GitHub-Login: burke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11423
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/urlview/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I have a python package whose `bin` folder I need in my PATH, but is otherwise not imported as a python module. It also has different versions of dependencies than the rest of my things, which causes `catch_conflicts.py` to complain that I have mismatched dependency versions.
 
-diff --git a/pkgs/applications/misc/urlview/default.nix b/pkgs/applications/misc/urlview/default.nix
-index 02d26f660019..f0a48cfb8d4a 100644
---- a/pkgs/applications/misc/urlview/default.nix
-+++ b/pkgs/applications/misc/urlview/default.nix
-@@ -34,6 +34,6 @@ stdenv.mkDerivation rec {
-     description = "Extract URLs from text";
-     homepage = http://packages.qa.debian.org/u/urlview.html;
-     licencse = stdenv.lib.licenses.gpl2;
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = with stdenv.lib.platforms; linux ++ darwin;
-   };
- }
+Is it possible to achieve this?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11423
