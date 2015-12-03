@@ -1,45 +1,38 @@
-From: "Evan Danaher" <git@edanaher.net>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fvwm: add gestures option to use libstroke
-Date: Thu, 03 Dec 2015 15:31:53 +0000
-Message-ID: <11432.patch.523d6846a77f@nixpkgs.nixlore.dev>
-In-Reply-To: <11432@nixpkgs.nixlore.dev>
-References: <11432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dmd: Adding gcc runtime dependency
+Date: Thu, 03 Dec 2015 15:37:50 +0000
+Message-ID: <11327.c161678850@nixpkgs.nixlore.dev>
+In-Reply-To: <11327@nixpkgs.nixlore.dev>
+References: <11327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11432/commits/523d6846a77f14960d9541b88c24f31920c36f8a
-X-GitHub-Login: edanaher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11327#issuecomment-161678850
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/fvwm/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+OK. The wrapping improves the situation so I pushed it to both master and 15.09. I tried to run it with `$PATH` cleared, but that lead to our gcc wrapper (not this wrapper) not to find some utilities like `cat` and `dirname`, so the general situation still isn't perfect.
 
-diff --git a/pkgs/applications/window-managers/fvwm/default.nix b/pkgs/applications/window-managers/fvwm/default.nix
-index 6830e3a1c010..aded77a466da 100644
---- a/pkgs/applications/window-managers/fvwm/default.nix
-+++ b/pkgs/applications/window-managers/fvwm/default.nix
-@@ -1,8 +1,12 @@
--{ stdenv, fetchurl, pkgconfig
-+{ gestures ? false
-+, stdenv, fetchurl, pkgconfig
- , cairo, fontconfig, freetype, libXft, libXcursor, libXinerama
- , libXpm, librsvg, libpng, fribidi, perl
-+, libstroke ? null
- }:
- 
-+assert gestures -> libstroke != null;
-+
- stdenv.mkDerivation rec {
-   name = "fvwm-2.6.5";
- 
-@@ -15,7 +19,7 @@ stdenv.mkDerivation rec {
-     pkgconfig cairo fontconfig freetype
-     libXft libXcursor libXinerama libXpm
-     librsvg libpng fribidi perl
--  ];
-+  ] ++ stdenv.lib.optional gestures libstroke;
- 
-   meta = {
-     homepage = "http://fvwm.org";
+I haven't pushed the updates, as the tests have failed for me:
+
+```
+0.001s PASS release64 std.numeric
+0.000s PASS release64 std.outbuffer
+5.222s PASS release64 std.parallelism
+****** FAIL release64 std.path
+core.exception.AssertError@std/path.d(3954): ~root
+----------------
+??:? _d_unittest_msg [0xf75d98ee]
+??:? void std.path.__unittestL3917_73() [0xf659e4e7]
+??:? void std.path.__modtest() [0xf65f6486]
+??:? [0x4014c7]
+??:? runModuleUnitTests [0xf75da51e]
+??:? void rt.dmain2._d_run_main(int, char**, extern (C) int function(char[][])*).runAll() [0xf7603846]
+??:? void rt.dmain2._d_run_main(int, char**, extern (C) int function(char[][])*).tryExec(scope void delegate()) [0xf76037ef]
+??:? _d_run_main [0xf760373f]
+??:? [0x40172d]
+??:? __libc_start_main [0xf2379994]
+posix.mak:356: recipe for target 'unittest/std/path.run' failed
+make: *** [unittest/std/path.run] Error 1
+```
