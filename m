@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "burke" <burke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add coreutils-prefixed to install coreutils as gls, ggrep, etc.
-Date: Thu, 03 Dec 2015 02:38:20 +0000
-Message-ID: <11421.c161498812@nixpkgs.nixlore.dev>
-In-Reply-To: <11421@nixpkgs.nixlore.dev>
-References: <11421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] urlview works fine on darwin
+Date: Thu, 03 Dec 2015 02:39:15 +0000
+Message-ID: <11422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11421#issuecomment-161498812
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11422
+X-GitHub-Login: burke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @viric, @edolstra and @vcunat to be potential reviewers
+I'm using it on El Capitan with no issues.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11422
+base-commit: 6c2d06ca07319ff29466fa4012babd838a72b5af
