@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Fixes and improvements for cross-building to Windows
-Date: Wed, 02 Dec 2015 19:28:21 +0000
-Message-ID: <7334.c161406678@nixpkgs.nixlore.dev>
-In-Reply-To: <7334@nixpkgs.nixlore.dev>
-References: <7334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] django: add a django_gis variant which patches django to properly point ...
+Date: Thu, 03 Dec 2015 13:29:18 +0000
+Message-ID: <7170.merged.1449149358@nixpkgs.nixlore.dev>
+In-Reply-To: <7170@nixpkgs.nixlore.dev>
+References: <7170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7334#issuecomment-161406678
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7170
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, it seems you haven't fixed `bash.crossDrv` build...
+Merged into master as eca688c6d81437bb592c40b394888d3d9c020544.
