@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chefdk: 0.4.0 -> 0.10.0
-Date: Thu, 03 Dec 2015 21:35:11 +0000
-Message-ID: <11444.c161791510@nixpkgs.nixlore.dev>
-In-Reply-To: <11444@nixpkgs.nixlore.dev>
-References: <11444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] letsencrypt: 0.0.0.dev20151123 -> 0.1.0
+Date: Thu, 03 Dec 2015 21:37:44 +0000
+Message-ID: <11443.c161792083@nixpkgs.nixlore.dev>
+In-Reply-To: <11443@nixpkgs.nixlore.dev>
+References: <11443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11444#issuecomment-161791510
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11443#issuecomment-161792083
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see only `Rebase you branch against current master.`..
+How is this different from #11440?
