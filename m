@@ -1,17 +1,25 @@
-From: "osmano807" <osmano807@users.noreply.github.com>
+From: "burke" <burke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to set up PPPoE?
-Date: Thu, 03 Dec 2015 19:41:30 +0000
-Message-ID: <11438.c161758270@nixpkgs.nixlore.dev>
-In-Reply-To: <11438@nixpkgs.nixlore.dev>
-References: <11438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add coreutils-prefixed to install coreutils as gls, ggrep, etc.
+Date: Thu, 03 Dec 2015 19:41:58 +0000
+Message-ID: <11421.c161758548@nixpkgs.nixlore.dev>
+In-Reply-To: <11421@nixpkgs.nixlore.dev>
+References: <11421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11438#issuecomment-161758270
-X-GitHub-Login: osmano807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11421#issuecomment-161758548
+X-GitHub-Login: burke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A long time ago I make a service `ppp.nix` for my home server: https://github.com/osmano807/nixpkgs/blob/9caf0f8f0e70ce37fa5ea400b722a4d44c5e4038/nixos/modules/services/networking/ppp.nix
+I'm adding them to my nix-profile so that they're available globally:
 
-It worked, but I think I changed it a little and didn't update the github version (made it create a `.service` file for each connection, instead of using `ppp@.service`).
+```
+jeejah:burke * > nix-env -q | grep coreutils
+coreutils-8.24
+jeejah:burke * > which gls
+/Users/burke/.nix-profile/bin/gls
+jeejah:burke * >
+```
+
+I guess they replace the BSD coreutils inside the build sandbox or whatever, but this is a different usecase.
