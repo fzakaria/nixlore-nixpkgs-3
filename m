@@ -1,15 +1,17 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "paspanag" <paspanag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added cwm to window managers
-Date: Fri, 04 Dec 2015 16:19:30 +0000
-Message-ID: <11449.c162009510@nixpkgs.nixlore.dev>
-In-Reply-To: <11449@nixpkgs.nixlore.dev>
-References: <11449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Added cwm to window managers
+Date: Fri, 04 Dec 2015 16:19:48 +0000
+Message-ID: <11458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11449#issuecomment-162009510
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11458
+X-GitHub-Login: paspanag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You don't have to create a new pull request. Simply force-push to the branch corresponding the the pull request.
+Hi guys, I incorporated the comments from pSub into this pull request.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11458
+base-commit: 87ba86b7daf8402679683f61a9fc4574a4d91846
