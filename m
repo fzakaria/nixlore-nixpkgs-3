@@ -1,15 +1,15 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Packaging Swift
-Date: Fri, 04 Dec 2015 20:23:12 +0000
-Message-ID: <11463.c162072212@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2015 20:24:16 +0000
+Message-ID: <11463.c162072421@nixpkgs.nixlore.dev>
 In-Reply-To: <11463@nixpkgs.nixlore.dev>
 References: <11463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11463#issuecomment-162072212
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11463#issuecomment-162072421
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got it to compile, have some remaining issues compiling libs because of some [assumptions](https://github.com/apple/swift/blob/5a54c7ef2188c8e890f2b809894d3f0e5c1bb0c1/stdlib/public/Glibc/module.map#L28)
+`substituteInPlace` all the things!
