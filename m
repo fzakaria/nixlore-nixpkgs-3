@@ -1,15 +1,16 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Swift
-Date: Fri, 04 Dec 2015 18:19:59 +0000
-Message-ID: <11463.c162040193@nixpkgs.nixlore.dev>
-In-Reply-To: <11463@nixpkgs.nixlore.dev>
-References: <11463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emacs-packages: add helm-bibtex and dependencies
+Date: Fri, 04 Dec 2015 18:31:44 +0000
+Message-ID: <11466.c162044297@nixpkgs.nixlore.dev>
+In-Reply-To: <11466@nixpkgs.nixlore.dev>
+References: <11466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11463#issuecomment-162040193
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11466#issuecomment-162044297
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's compiling! PR soon hopefully.
+AFAIK, no, except, maybe for `s`. Anyway, I've been running this for a
+while now and all this works perfectly fine at those revisions.
