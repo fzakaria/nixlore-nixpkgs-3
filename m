@@ -1,15 +1,17 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] letsencrypt: 0.0.0.dev20151123 -> 0.1.0
-Date: Fri, 04 Dec 2015 14:42:48 +0000
-Message-ID: <11440.closed.1449240168@nixpkgs.nixlore.dev>
-In-Reply-To: <11440@nixpkgs.nixlore.dev>
-References: <11440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnupg21: 2.1.9 -> 2.1.10
+Date: Fri, 04 Dec 2015 14:45:04 +0000
+Message-ID: <11453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11440
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11453
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+cc @wkennington
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11453
+base-commit: ff66ac9dd089778154a8197c84a87fcd302d66fa
