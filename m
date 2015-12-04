@@ -1,34 +1,19 @@
-From: "Igor Pashev" <pashev.igor@gmail.com>
+From: "paspanag" <paspanag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Use x == null instead of builtins.isNull x
-Date: Fri, 04 Dec 2015 04:25:37 +0000
-Message-ID: <11448.patch.b078ae9c16ce@nixpkgs.nixlore.dev>
-In-Reply-To: <11448@nixpkgs.nixlore.dev>
-References: <11448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Added cwm to window managers
+Date: Fri, 04 Dec 2015 05:34:50 +0000
+Message-ID: <11449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11448/commits/b078ae9c16ce0cbb0022d7c5c59c571a8390d580
-X-GitHub-Login: ip1981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11449
+X-GitHub-Login: paspanag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/types.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi guys,
 
-diff --git a/lib/types.nix b/lib/types.nix
-index d750768335ca..b833417e73d4 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -193,9 +193,9 @@ rec {
- 
-     nullOr = elemType: mkOptionType {
-       name = "null or ${elemType.name}";
--      check = x: builtins.isNull x || elemType.check x;
-+      check = x: x == null || elemType.check x;
-       merge = loc: defs:
--        let nrNulls = count (def: isNull def.value) defs; in
-+        let nrNulls = count (def: def.value == null) defs; in
-         if nrNulls == length defs then null
-         else if nrNulls != 0 then
-           throw "The option `${showOption loc}' is defined both null and not null, in ${showFiles (getFiles defs)}."
+I'd like to add cwm to the available packages. I used the Linux port from chneukirchen/cwm and thus is only marked for Linux compatibility.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11449
+base-commit: 12de4d5cb3bdd703904cf75aa6ddb9b9eb8f9b68
