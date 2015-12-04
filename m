@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtorrent: build with fallocate support
-Date: Fri, 04 Dec 2015 17:53:57 +0000
-Message-ID: <11464.c162034518@nixpkgs.nixlore.dev>
-In-Reply-To: <11464@nixpkgs.nixlore.dev>
-References: <11464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xapian-omega: init at 1.2.21
+Date: Fri, 04 Dec 2015 17:54:19 +0000
+Message-ID: <11465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11464#issuecomment-162034518
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11465
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @petarb, @peti and @ebzzry to be potential reviewers
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11465
+base-commit: e9e6d62c59573e250c518e59a097cdf35a471ff8
