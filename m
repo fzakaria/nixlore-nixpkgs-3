@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elasticsearch: 1.7.2 -> 2.1.0
-Date: Fri, 04 Dec 2015 09:21:52 +0000
-Message-ID: <11446.c161917409@nixpkgs.nixlore.dev>
-In-Reply-To: <11446@nixpkgs.nixlore.dev>
-References: <11446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xserver: dwm as a window manager
+Date: Fri, 04 Dec 2015 10:09:12 +0000
+Message-ID: <11415.c161928246@nixpkgs.nixlore.dev>
+In-Reply-To: <11415@nixpkgs.nixlore.dev>
+References: <11415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11446#issuecomment-161917409
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11415#issuecomment-161928246
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Elasticsearch 2.x is backwards-incompatible with 1.x. It must not be replaced like that.
+Hum, so far so good. What about a fat commit changing all relevant files? I will do it now.
