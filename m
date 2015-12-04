@@ -1,37 +1,69 @@
-From: "Spencer Whitt" <me@swhitt.me>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] bumblebee: use _have not have in bash completion
-Date: Fri, 04 Dec 2015 16:19:49 +0000
-Message-ID: <11458.patch.28d2ac416eb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] tlp: use module_init_tools, avoid recompilation for nixos
+Date: Fri, 04 Dec 2015 16:19:50 +0000
+Message-ID: <11458.patch.ae7ff0208164@nixpkgs.nixlore.dev>
 In-Reply-To: <11458@nixpkgs.nixlore.dev>
 References: <11458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11458/commits/28d2ac416eb64426643d3915db81365ecae0d912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11458/commits/ae7ff0208164bee5f965ad1eb5852aa26da332b7
 X-GitHub-Login: paspanag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #10936
 ---
- pkgs/tools/X11/bumblebee/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ nixos/modules/services/hardware/tlp.nix | 5 ++++-
+ pkgs/tools/misc/tlp/default.nix         | 4 ++--
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/X11/bumblebee/default.nix b/pkgs/tools/X11/bumblebee/default.nix
-index d314c7857ea6..eaf2a8fe65e7 100644
---- a/pkgs/tools/X11/bumblebee/default.nix
-+++ b/pkgs/tools/X11/bumblebee/default.nix
-@@ -100,6 +100,13 @@ in stdenv.mkDerivation {
+diff --git a/nixos/modules/services/hardware/tlp.nix b/nixos/modules/services/hardware/tlp.nix
+index 23b6edcefd1a..6427c5be6818 100644
+--- a/nixos/modules/services/hardware/tlp.nix
++++ b/nixos/modules/services/hardware/tlp.nix
+@@ -10,7 +10,6 @@ enableRDW = config.networking.networkmanager.enable;
  
-   patches = [ ./xopts.patch ./nvidia-conf.patch];
+ tlp = pkgs.tlp.override {
+   inherit enableRDW;
+-  kmod = config.system.sbin.modprobe;
+ };
  
-+  # the have() function is deprecated and not available to bash completions the
-+  # way they are currently loaded in NixOS, so use _have. See #10936
-+  patchPhase = ''
-+    substituteInPlace scripts/bash_completion/bumblebee \
-+      --replace "have optirun" "_have optirun"
-+  '';
+ # XXX: We can't use writeTextFile + readFile here because it triggers
+@@ -69,6 +68,8 @@ in
+           ExecStart = "${tlp}/bin/tlp init start";
+           ExecStop = "${tlp}/bin/tlp init stop";
+         };
 +
-   preConfigure = ''
-     # Substitute the path to the actual modinfo program in module.c.
-     # Note: module.c also calls rmmod and modprobe, but those just have to
++        environment.MODULE_DIR="/run/current-system/kernel-modules/lib/modules/";
+       };
+ 
+       tlp-sleep = {
+@@ -87,6 +88,8 @@ in
+           ExecStart = "${tlp}/bin/tlp suspend";
+           ExecStop = "${tlp}/bin/tlp resume";
+         };
++
++        environment.MODULE_DIR="/run/current-system/kernel-modules/lib/modules/";
+       };
+     };
+ 
+diff --git a/pkgs/tools/misc/tlp/default.nix b/pkgs/tools/misc/tlp/default.nix
+index 52d79a9bd5d2..d21b4fb2f3f8 100644
+--- a/pkgs/tools/misc/tlp/default.nix
++++ b/pkgs/tools/misc/tlp/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchFromGitHub, makeWrapper, perl, systemd, iw, rfkill, hdparm, ethtool, inetutils
+-, kmod, pciutils, smartmontools, x86_energy_perf_policy
++, module_init_tools, pciutils, smartmontools, x86_energy_perf_policy
+ , enableRDW ? false, networkmanager
+ }:
+ 
+@@ -27,7 +27,7 @@ in stdenv.mkDerivation {
+   buildInputs = [ perl ];
+ 
+   paths = lib.makeSearchPath "bin"
+-          ([ iw rfkill hdparm ethtool inetutils systemd kmod pciutils smartmontools
++          ([ iw rfkill hdparm ethtool inetutils systemd module_init_tools pciutils smartmontools
+              x86_energy_perf_policy
+            ]
+            ++ lib.optional enableRDW networkmanager
