@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/almir: option for url prefix & minor changes
-Date: Wed, 18 Nov 2015 21:53:16 +0000
-Message-ID: <5554.closed.1447883596@nixpkgs.nixlore.dev>
-In-Reply-To: <5554@nixpkgs.nixlore.dev>
-References: <5554@nixpkgs.nixlore.dev>
+Subject: Re: Primusrun not working correctly
+Date: Fri, 04 Dec 2015 21:56:35 +0000
+Message-ID: <5465.c162092889@nixpkgs.nixlore.dev>
+In-Reply-To: <5465@nixpkgs.nixlore.dev>
+References: <5465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5554
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5465#issuecomment-162092889
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is this still relevant?
