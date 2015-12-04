@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Allow enum of integers (and any other type)
-Date: Fri, 04 Dec 2015 12:36:57 +0000
-Message-ID: <11448.merged.1449232617@nixpkgs.nixlore.dev>
-In-Reply-To: <11448@nixpkgs.nixlore.dev>
-References: <11448@nixpkgs.nixlore.dev>
+Subject: Re: vim_configurable doesn't have ``view``
+Date: Fri, 04 Dec 2015 12:41:58 +0000
+Message-ID: <11442.c161957930@nixpkgs.nixlore.dev>
+In-Reply-To: <11442@nixpkgs.nixlore.dev>
+References: <11442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11448
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11442#issuecomment-161957930
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b078ae9c16ce0cbb0022d7c5c59c571a8390d580.
+Because there is only one name to call your configurable vim. And it's defined by https://github.com/magnetophon/nixosConfig/blob/master/vim.nix#L7. So there is also no `gvim`, but there is `<your name of custom vim> -g`.
