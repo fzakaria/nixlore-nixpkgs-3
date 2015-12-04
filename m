@@ -1,17 +1,17 @@
-From: "whiteley" <whiteley@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chefdk: 0.4.0 -> 0.10.0
-Date: Fri, 04 Dec 2015 15:55:12 +0000
-Message-ID: <11444.c162003598@nixpkgs.nixlore.dev>
-In-Reply-To: <11444@nixpkgs.nixlore.dev>
-References: <11444@nixpkgs.nixlore.dev>
+Subject: Re: drop LD_LIBRARY_PATH for opengl programs
+Date: Fri, 04 Dec 2015 15:58:46 +0000
+Message-ID: <11434.c162004449@nixpkgs.nixlore.dev>
+In-Reply-To: <11434@nixpkgs.nixlore.dev>
+References: <11434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11444#issuecomment-162003598
-X-GitHub-Login: whiteley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11434#issuecomment-162004449
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga I missed that statement and evidently misunderstood
+@ttuegel it should be the same, need for creating `/run/opengl-driver` manually, or setting another proper `LD_LIBRARY_PATH`.
 
-> Please avoid working directly on the master branch.
+The behavior should be the same as of now, except we don't need `LD_LIBRARY_PATH` which would apply to every binary.
