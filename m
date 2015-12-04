@@ -1,44 +1,68 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] emacs-packages: parsebib: init at 20151006
-Date: Fri, 04 Dec 2015 17:57:21 +0000
-Message-ID: <11466.patch.b7fdbf1f2eac@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] emacs-packages: sort helm packages
+Date: Fri, 04 Dec 2015 17:57:22 +0000
+Message-ID: <11466.patch.f807e3338e31@nixpkgs.nixlore.dev>
 In-Reply-To: <11466@nixpkgs.nixlore.dev>
 References: <11466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11466/commits/b7fdbf1f2eac6d3ca1613d5be11ee501b29dc873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11466/commits/f807e3338e318bb38a3a5899a230ee85a74c7867
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/emacs-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/top-level/emacs-packages.nix | 32 +++++++++++++++----------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
 diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index 58196284a414..a84e8130c0bb 100644
+index a84e8130c0bb..347b250b6b97 100644
 --- a/pkgs/top-level/emacs-packages.nix
 +++ b/pkgs/top-level/emacs-packages.nix
-@@ -1461,6 +1461,21 @@ let self = _self // overrides;
+@@ -1031,22 +1031,6 @@ let self = _self // overrides;
      };
    };
  
-+  parsebib = melpaBuild rec {
-+    pname = "parsebib";
-+    version = "20151006";
+-  helm-swoop = melpaBuild rec {
+-    pname   = "helm-swoop";
+-    version = "20141224";
+-    src = fetchFromGitHub {
+-      owner  = "ShingoFukuyama";
+-      repo   = pname;
+-      rev    = "06a251f7d7fce2a5719e0862e5855972cd8ab1ae";
+-      sha256 = "0nq33ldhbvfbm6jnsxqdf3vwaqrsr2gprkzll081gcyl2s1x0l2m";
+-    };
+-    packageRequires = [ helm ];
+-    meta = {
+-      description = "An Emacs mode which constructs an editable grep for a buffer";
+-      license = gpl3Plus;
+-    };
+-  };
+-
+   helm = melpaBuild rec {
+     pname   = "helm";
+     version = "20150105";
+@@ -1063,6 +1047,22 @@ let self = _self // overrides;
+     };
+   };
+ 
++  helm-swoop = melpaBuild rec {
++    pname   = "helm-swoop";
++    version = "20141224";
 +    src = fetchFromGitHub {
-+      owner = "joostkremers";
-+      repo = pname;
-+      rev = "9a1f60bed2814dfb5cec2b92efb5951a4b465cce";
-+      sha256 = "0n91whyjnrdhb9bqfif01ygmwv5biwpz2pvjv5w5y1d4g0k1x9ml";
++      owner  = "ShingoFukuyama";
++      repo   = pname;
++      rev    = "06a251f7d7fce2a5719e0862e5855972cd8ab1ae";
++      sha256 = "0nq33ldhbvfbm6jnsxqdf3vwaqrsr2gprkzll081gcyl2s1x0l2m";
 +    };
++    packageRequires = [ helm ];
 +    meta = {
-+      description = "Emacs library for reading .bib files";
-+      license = bsd3;
++      description = "An Emacs mode which constructs an editable grep for a buffer";
++      license = gpl3Plus;
 +    };
 +  };
 +
-   perspective = melpaBuild rec {
-     pname   = "perspective";
-     version = "1.12";
+   hi2 = melpaBuild rec {
+     pname   = "hi2";
+     version = "1.0";
