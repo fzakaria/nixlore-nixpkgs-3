@@ -1,16 +1,20 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urlview works fine on darwin
-Date: Fri, 04 Dec 2015 13:35:21 +0000
-Message-ID: <11422.c161969366@nixpkgs.nixlore.dev>
-In-Reply-To: <11422@nixpkgs.nixlore.dev>
-References: <11422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Getting rid of mkOption in NixOS window manager modules
+Date: Fri, 04 Dec 2015 14:30:53 +0000
+Message-ID: <11450.c161980640@nixpkgs.nixlore.dev>
+In-Reply-To: <11450@nixpkgs.nixlore.dev>
+References: <11450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11422#issuecomment-161969366
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11450#issuecomment-161980640
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please propetly name commit following our guide in `CONTRIBUTING.md`.
-For example `urlview: enable on darwin`
+As of 6d8bb1f6294aa715662011c27c0b4a149014a559 I get the following error caused by this merge:
+
+```
+error: syntax error, unexpected $end, expecting ';', at /home/moritz/dev/nixpkgs/nixos/modules/services/x11/window-managers/fluxbox.nix:24:2
+(use ‘--show-trace’ to show detailed location information)
+```
