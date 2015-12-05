@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Rename my maintainer handle to my Github handle
-Date: Sat, 05 Dec 2015 22:13:42 +0000
-Message-ID: <11493.c162252700@nixpkgs.nixlore.dev>
-In-Reply-To: <11493@nixpkgs.nixlore.dev>
-References: <11493@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpaste:_3.16.3_=E2=86=92_3.18.2?=
+Date: Sat, 05 Dec 2015 22:13:54 +0000
+Message-ID: <11468.c162252704@nixpkgs.nixlore.dev>
+In-Reply-To: <11468@nixpkgs.nixlore.dev>
+References: <11468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11493#issuecomment-162252700
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11468#issuecomment-162252704
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I added a note in the maintainers file, some months ago, and it seems for most active people the names match.
+isn't this downgrading package from 3.18.2 to 3.18.2?
