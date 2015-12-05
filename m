@@ -1,17 +1,17 @@
 From: "spwhitt" <spwhitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ums: init at 5.3.1
-Date: Sat, 05 Dec 2015 17:18:26 +0000
-Message-ID: <11485.c162224593@nixpkgs.nixlore.dev>
-In-Reply-To: <11485@nixpkgs.nixlore.dev>
-References: <11485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mention-bot: user blacklist
+Date: Sat, 05 Dec 2015 17:24:42 +0000
+Message-ID: <11488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11485#issuecomment-162224593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11488
 X-GitHub-Login: spwhitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ip1981 @civodul Configuration format is here: https://github.com/facebook/mention-bot/blob/master/CONFIG.md We put that in a file called `.mention-bot` in the repo root.
+Introduces a configuration file for mention-bot and blacklists @civodul as requested in #11485. @ip1981
 
-So yes we can ignore users, but it looks like ignoring files is not yet implemented.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11488
+base-commit: 9688c39709d3113bcc6c34e89a55f7663cc108bf
