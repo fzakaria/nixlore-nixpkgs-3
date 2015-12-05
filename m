@@ -1,56 +1,75 @@
 From: "Jakob Gillich" <jakob@gillich.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python-packages: gmusicapi: 4.0.0 -> 7.0.0
-Date: Sat, 05 Dec 2015 03:06:41 +0000
-Message-ID: <11477.patch.9571740b1b49@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] mopidy-gmusic: init at 1.0.0
+Date: Sat, 05 Dec 2015 03:06:42 +0000
+Message-ID: <11477.patch.872d0be1a044@nixpkgs.nixlore.dev>
 In-Reply-To: <11477@nixpkgs.nixlore.dev>
 References: <11477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11477/commits/9571740b1b49c4079824bf6fb768e2c4269855a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11477/commits/872d0be1a0441d3e1071bc00feb109654a00f211
 X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ lib/maintainers.nix                           |  1 +
+ .../audio/mopidy-gmusic/default.nix           | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/audio/mopidy-gmusic/default.nix
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bde4c28ab6d7..1283263c0be9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4667,11 +4667,11 @@ in modules // {
-   };
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index d1e2b100ab87..8b3694f9a3df 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -141,6 +141,7 @@
+   jefdaj = "Jeffrey David Johnson <jefdaj@gmail.com>";
+   jfb = "James Felix Black <james@yamtime.com>";
+   jgeerds = "Jascha Geerds <jg@ekby.de>";
++  jgillich = "Jakob Gillich <jakob@gillich.me>";
+   jirkamarsik = "Jirka Marsik <jiri.marsik89@gmail.com>";
+   joachifm = "Joachim Fasting <joachifm@fastmail.fm>";
+   joamaki = "Jussi Maki <joamaki@gmail.com>";
+diff --git a/pkgs/applications/audio/mopidy-gmusic/default.nix b/pkgs/applications/audio/mopidy-gmusic/default.nix
+new file mode 100644
+index 000000000000..00468db767a2
+--- /dev/null
++++ b/pkgs/applications/audio/mopidy-gmusic/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchurl, pythonPackages, mopidy }:
++
++pythonPackages.buildPythonPackage rec {
++  name = "mopidy-gmusic-${version}";
++  version = "1.0.0";
++
++  src = fetchurl {
++    url = "https://github.com/mopidy/mopidy-gmusic/archive/v${version}.tar.gz";
++    sha256 = "0yfilzfamy1bxnmgb1xk56jrk4sz0i7vcnc0a8klrm9sc7agnm9i";
++  };
++
++  propagatedBuildInputs = [ mopidy pythonPackages.requests2 pythonPackages.gmusicapi ];
++
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    homepage = http://www.mopidy.com/;
++    description = "Mopidy extension for playing music from Google Play Music";
++    license = licenses.asl20;
++    maintainers = [ maintainers.jgillich ];
++    hydraPlatforms = [];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 142ea8d114c3..e9f6847d34fa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12489,6 +12489,8 @@ let
  
-   gmusicapi = with pkgs; buildPythonPackage rec {
--    name = "gmusicapi-4.0.0";
-+    name = "gmusicapi-7.0.0";
+   mopidy = callPackage ../applications/audio/mopidy { };
  
-     src = pkgs.fetchurl {
--      url = "https://pypi.python.org/packages/source/g/gmusicapi/gmusicapi-4.0.0.tar.gz";
--      md5 = "12ba66607531978b349c7035c9bab311";
-+      url = "https://pypi.python.org/packages/source/g/gmusicapi/gmusicapi-7.0.0.tar.gz";
-+      sha256 = "1zji4cgylyzz97cz69lywkbsn5nvvzrhk7iaqnpqpfvj9gwdchwn";
-     };
++  mopidy-gmusic = callPackage ../applications/audio/mopidy-gmusic { };
++
+   mopidy-spotify = callPackage ../applications/audio/mopidy-spotify { };
  
-     propagatedBuildInputs = with self; [
-@@ -4680,14 +4680,16 @@ in modules // {
-       mutagen
-       protobuf
-       setuptools
--      requests
-+      requests2
-       dateutil
-       proboscis
-       mock
-       appdirs
-       oauth2client
-+      pyopenssl
-+      gpsoauth
-+      MechanicalSoup
-     ];
--    doCheck = false;
- 
-     meta = {
-       description = "An unofficial API for Google Play Music";
+   mopidy-moped = callPackage ../applications/audio/mopidy-moped { };
