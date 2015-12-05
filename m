@@ -1,15 +1,15 @@
 From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpaste:_3.16.3_=E2=86=92_3.18.2?=
-Date: Sat, 05 Dec 2015 22:13:54 +0000
-Message-ID: <11468.c162252704@nixpkgs.nixlore.dev>
-In-Reply-To: <11468@nixpkgs.nixlore.dev>
-References: <11468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Owncloud: 8.2.0 -> 8.2.1
+Date: Sat, 05 Dec 2015 22:18:38 +0000
+Message-ID: <11428.closed.1449353918@nixpkgs.nixlore.dev>
+In-Reply-To: <11428@nixpkgs.nixlore.dev>
+References: <11428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11468#issuecomment-162252704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11428
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-isn't this downgrading package from 3.18.2 to 3.18.2?
+Closed without merging.
