@@ -1,15 +1,15 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "ozanvos" <ozanvos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mopidy-gmusic: init at 1.0.0
-Date: Sat, 05 Dec 2015 13:48:14 +0000
-Message-ID: <11477.c162188568@nixpkgs.nixlore.dev>
-In-Reply-To: <11477@nixpkgs.nixlore.dev>
-References: <11477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa_drivers: build with older LLVM 3.6
+Date: Sat, 05 Dec 2015 13:56:26 +0000
+Message-ID: <11367.c162189098@nixpkgs.nixlore.dev>
+In-Reply-To: <11367@nixpkgs.nixlore.dev>
+References: <11367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11477#issuecomment-162188568
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11367#issuecomment-162189098
+X-GitHub-Login: ozanvos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar Fixed, also updated mopidy, but I'm still getting the above error.
+@ttuegel I'm also affected by this. After upgrading to latest nixos-unstable my system became unusable and I had to roll back. No errors in `X.0.log`, HD6670 GPU.
