@@ -1,21 +1,17 @@
-From: "gridaphobe" <gridaphobe@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The state of Emacs
-Date: Sun, 06 Dec 2015 19:04:02 +0000
-Message-ID: <11503.c162337249@nixpkgs.nixlore.dev>
-In-Reply-To: <11503@nixpkgs.nixlore.dev>
-References: <11503@nixpkgs.nixlore.dev>
+Subject: Re: systemctl --user stopped working
+Date: Sun, 06 Dec 2015 19:08:31 +0000
+Message-ID: <11480.c162337491@nixpkgs.nixlore.dev>
+In-Reply-To: <11480@nixpkgs.nixlore.dev>
+References: <11480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11503#issuecomment-162337249
-X-GitHub-Login: gridaphobe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11480#issuecomment-162337491
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> merge emacsPackages into emacsPackagesNg?
+This might be related to https://github.com/systemd/systemd/issues/1507 as well. I am currently suffering from this bug. What it does is that it tries to unmount all mounted filesystems as soon as a user session is started. If you log in as root it will actually umount stuff, also systemds filesystems under `/run` (setuid wrappers for example). This leaves my computer in a semi broken state where many operations won't work. When trying to substitute user via `su` I get similiar error messages to yours.
 
-Yes, we should really do this. I would also go one step further and convert the `trivialBuild`s into `melpaBuild`s so they can integrate with `package.el`, but this can be done after the initial migration.
-
->  I think I'll have the ELPA packages ready today. The MELPA packages will take a bit longer; I need to make a PR upstream to correct some bugs I found in the MELPA recipes.
-
-Very exciting! Thanks for all the work you've put into this @ttuegel!
+Have a look at your journal after a fresh start and look for umounting errors. Currently I am running systemd version 228 without this problem.
