@@ -1,15 +1,15 @@
-From: "goodwillcoding" <goodwillcoding@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add gobjectIntrospection to libgtop
-Date: Sun, 06 Dec 2015 17:28:00 +0000
-Message-ID: <11507.c162330577@nixpkgs.nixlore.dev>
-In-Reply-To: <11507@nixpkgs.nixlore.dev>
-References: <11507@nixpkgs.nixlore.dev>
+Subject: Re: firefox/thunderbird: no applications are offered to open downloaded files
+Date: Sun, 06 Dec 2015 17:28:07 +0000
+Message-ID: <11355.c162330587@nixpkgs.nixlore.dev>
+In-Reply-To: <11355@nixpkgs.nixlore.dev>
+References: <11355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11507#issuecomment-162330577
-X-GitHub-Login: goodwillcoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11355#issuecomment-162330587
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ugh, bad commit
+[Mozilla](https://bugzilla.mozilla.org/show_bug.cgi?id=694870) uses a [Gnome API](https://developer.gnome.org/gio/stable/GAppInfo.html). I have Gnome installed and it seems to work OK (not great, it seems to default to using gnome applications instead of kde, even when I'm running kde). Maybe it uses a cache which is created by gnome-shell.
