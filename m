@@ -1,30 +1,57 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [WIP] systemd: enable timedated, hostnamed, localed.
-Date: Sun, 06 Dec 2015 18:46:03 +0000
-Message-ID: <11510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: enable timedated, hostnamed, localed.
+Date: Sun, 06 Dec 2015 18:46:04 +0000
+Message-ID: <11510.patch.3630deddda6b@nixpkgs.nixlore.dev>
+In-Reply-To: <11510@nixpkgs.nixlore.dev>
+References: <11510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11510/commits/3630deddda6bbf57ba942389e0248624d6bcc938
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WIP because this depends on a patch to our systemd fork: nixos/systemd#2
-
-Right now, we disable the timedated, hostnamed, and localed services because they can modify the system configuration.  But this also disables the useful timedatectl, hostnamectl, and localectl utilities.
-
-The systemd patch disables the problematic dbus methods in these services and makes them return error messages instead.  This PR then enables the services.
-
-With this PR, timedatectl, hostnamectl, and localectl work fine if you use them read-only; as soon as you try to change the system configuration you get a useful error message:
-
-```
-# timedatectl set-ntp true
-Failed to set ntp: Changing system settings via systemd is not supported on NixOS.
-```
-
-Fixes nixos/nixos#82
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/11510
-base-commit: a72ff7f4e7f439941dc81f32e0c0794b658deb20
+ nixos/modules/system/boot/systemd.nix      | 6 ++++++
+ pkgs/os-specific/linux/systemd/default.nix | 6 +++---
+ 2 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index d145baeebe93..826368e711ad 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -148,6 +148,12 @@ let
+ 
+       # Misc.
+       "systemd-sysctl.service"
++      "dbus-org.freedesktop.timedate1.service"
++      "dbus-org.freedesktop.locale1.service"
++      "dbus-org.freedesktop.hostname1.service"
++      "systemd-timedated.service"
++      "systemd-localed.service"
++      "systemd-hostnamed.service"
+     ]
+ 
+     ++ cfg.additionalUpstreamSystemUnits;
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index a78f51ddb36f..234c60a37f27 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -48,13 +48,13 @@ stdenv.mkDerivation rec {
+       "--enable-compat-libs" # get rid of this eventually
+       "--disable-tests"
+ 
+-      "--disable-hostnamed"
++      "--enable-hostnamed"
+       "--enable-networkd"
+       "--disable-sysusers"
+-      "--disable-timedated"
++      "--enable-timedated"
+       "--enable-timesyncd"
+       "--disable-firstboot"
+-      "--disable-localed"
++      "--enable-localed"
+       "--enable-resolved"
+       "--disable-split-usr"
+       "--disable-libcurl"
