@@ -1,29 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gstreamer 1.4 -> 1.6 and pitivi 0.94 -> 0.95
-Date: Sun, 06 Dec 2015 21:45:24 +0000
-Message-ID: <11491.c162350406@nixpkgs.nixlore.dev>
-In-Reply-To: <11491@nixpkgs.nixlore.dev>
-References: <11491@nixpkgs.nixlore.dev>
+Subject: Re: systemctl --user stopped working
+Date: Sun, 06 Dec 2015 22:10:49 +0000
+Message-ID: <11480.c162353384@nixpkgs.nixlore.dev>
+In-Reply-To: <11480@nixpkgs.nixlore.dev>
+References: <11480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11491#issuecomment-162350406
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11480#issuecomment-162353384
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A gstreamer pipeline for testing:
+The only machine where I have this problem is the one with `programs.ssh.startAgent = false`. However this might be a workaround but systemd 227 still is broken and shouldn't be put into a stable release.
 
-```
-gst-launch-1.0 -e webmmux name=mux ! filesink location=test.webm v4l2src ! video/x-raw,width=1280,height=720 ! videoconvert ! vp8enc ! queue ! mux. autoaudiosrc ! audio/x-raw,rate=44100 ! vorbisenc ! queue ! mux.
-```
-
-And a complete command line, with nix-shell wrapping:
-
-```
-nix-shell -p gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good gst_all_1.gst-plugins-bad gst_all_1.gst-plugins-ugly less -I nixpkgs=. --run "gst-launch-1.0 -e webmmux name=mux ! filesink location=test.webm v4l2src ! video/x-raw,width=1280,height=720 ! videoconvert ! vp8enc ! queue ! mux. autoaudiosrc ! audio/x-raw,rate=44100 ! vorbisenc ! queue ! mux."
-```
-
-The above works just fine in gstreamer 1.4, but has performance issues in gstreamer 1.6 ("Dropped N samples" after a few seconds).
-
-What do do? Ignore it and merge? I don't know what we as packagers (downstreams) can do here...
+@DamienCassou do you have unmount errors in your journal? Once systemd unmounted everything I wasn't able to `su` nor to `systemctl --user` (cause it unmounts /run/user/\* as well). That is why I don't think that this is offtopic @dezgeg. And I have got the same misleading pam errors.
