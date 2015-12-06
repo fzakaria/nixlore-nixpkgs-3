@@ -1,33 +1,19 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemctl --user stopped working
-Date: Sun, 06 Dec 2015 08:55:09 +0000
-Message-ID: <11480.c162288160@nixpkgs.nixlore.dev>
-In-Reply-To: <11480@nixpkgs.nixlore.dev>
-References: <11480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Improve and standardize input methods
+Date: Sun, 06 Dec 2015 08:56:32 +0000
+Message-ID: <11254.c162288581@nixpkgs.nixlore.dev>
+In-Reply-To: <11254@nixpkgs.nixlore.dev>
+References: <11254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11480#issuecomment-162288160
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11254#issuecomment-162288581
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ journalctl --boot | grep -i pam
-déc. 06 09:15:52 luz3 systemd[1]: systemd 227 running in system mode. (+PAM -AUDIT -SELINUX +IMA -APPARMOR -SMACK -SYSVINIT +UTMP -LIBCRYPTSETUP +GCRYPT -GNUTLS +ACL +XZ -LZ4 +SECCOMP +BLKID -ELFUTILS +KMOD -IDN)
-déc. 06 09:15:56 luz3 systemd[847]: pam_unix(systemd-user:session): session opened for user gdm by (uid=0)
-déc. 06 09:16:22 luz3 gdm-password][1071]: gkr-pam: no password is available for user
-déc. 06 09:16:26 luz3 gdm-password][1071]: pam_unix(gdm-password:session): session opened for user cassou by (unknown)(uid=0)
-déc. 06 09:16:26 luz3 systemd[1077]: pam_unix(systemd-user:session): session opened for user cassou by (uid=0)
-déc. 06 09:16:26 luz3 systemd[1078]: pam_unix(systemd-user:session): session closed for user cassou
-déc. 06 09:16:47 luz3 systemd[848]: pam_unix(systemd-user:session): session closed for user gdm
-déc. 06 09:30:32 luz3 pkexec[2046]: pam_unix(polkit-1:session): session opened for user root by (uid=1000)
-déc. 06 09:30:33 luz3 pkexec[2053]: pam_unix(polkit-1:session): session opened for user root by (uid=1000)
-déc. 06 09:30:33 luz3 pkexec[2059]: pam_unix(polkit-1:session): session opened for user root by (uid=1000)
-déc. 06 09:30:33 luz3 pkexec[2065]: pam_unix(polkit-1:session): session opened for user root by (uid=1000)
-déc. 06 09:30:34 luz3 pkexec[2071]: pam_unix(polkit-1:session): session opened for user root by (uid=1000)
-déc. 06 09:30:35 luz3 pkexec[2077]: pam_unix(polkit-1:session): session opened for user root by (uid=1000)
-déc. 06 09:53:04 luz3 gdm-password][2517]: gkr-pam: no password is available for user
-déc. 06 09:53:04 luz3 gdm-password][2517]: pam_unix(gdm-password:auth): authentication failure; logname= uid=0 euid=0 tty= ruser= rhost=  user=cassou
-déc. 06 09:53:08 luz3 gdm-password][2521]: gkr-pam: no password is available for user
-```
+@laMudri Thanks for the input. This PR might take some take to get ready as it still require some work, tests and documentation. I hope we can get some more work done during this month Tokyo NixOS meetup.
+
+I should be able to push an updated version of the PR based on current master with a few more commits for uim and ibus this week so you could use it and push your updates on that branch.
+
+But as your work is more likely to be merged in master before this PR, using the current structure  and a dedicated PR should be easier and faster (and would just require to rebase this PR on the new master).
