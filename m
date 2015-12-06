@@ -1,15 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemctl --user stopped working
-Date: Sun, 06 Dec 2015 20:25:33 +0000
-Message-ID: <11480.c162344763@nixpkgs.nixlore.dev>
-In-Reply-To: <11480@nixpkgs.nixlore.dev>
-References: <11480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] w3m: turn off mouseSupport on Darwin
+Date: Sun, 06 Dec 2015 20:45:10 +0000
+Message-ID: <11513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11480#issuecomment-162344763
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11513
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is sort-of getting offtopic wrt. the original `--user` issue, but I've noticed the everything-getting-unmounted problem on 227 as well, and 228 indeed fixed it.
+Fixes an issue reported at https://github.com/NixOS/nixpkgs/pull/11222/files#r46774825
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11513
+base-commit: 21332223ec2d0be74deb53edb640dd3d6e424f52
