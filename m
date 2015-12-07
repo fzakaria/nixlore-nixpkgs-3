@@ -1,17 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] systemd: enable timedated, hostnamed, localed.
-Date: Mon, 07 Dec 2015 09:09:32 +0000
-Message-ID: <11510.c162454719@nixpkgs.nixlore.dev>
-In-Reply-To: <11510@nixpkgs.nixlore.dev>
-References: <11510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] update libgtop to latest (2.32.0) and enable gobject introspection on it
+Date: Mon, 07 Dec 2015 09:17:36 +0000
+Message-ID: <11511.merged.1449479856@nixpkgs.nixlore.dev>
+In-Reply-To: <11511@nixpkgs.nixlore.dev>
+References: <11511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11510#issuecomment-162454719
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11511
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Where's the systemd patch?
-
-This PR: nixos/systemd#2
+Merged into master as 6d13f373f41a4fdd24de441d8eb196ba02db729a.
