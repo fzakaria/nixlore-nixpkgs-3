@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "aaronlevin" <aaronlevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtorrent, rtorrent: merge *-git into default, drop outdated *-git versions, cleanup
-Date: Mon, 07 Dec 2015 22:13:01 +0000
-Message-ID: <11531.c162683087@nixpkgs.nixlore.dev>
-In-Reply-To: <11531@nixpkgs.nixlore.dev>
-References: <11531@nixpkgs.nixlore.dev>
+Subject: Re: File System / SSD Failures on Lenovo X250 (not kernel, not hardware)
+Date: Mon, 07 Dec 2015 22:32:26 +0000
+Message-ID: <11276.c162689286@nixpkgs.nixlore.dev>
+In-Reply-To: <11276@nixpkgs.nixlore.dev>
+References: <11276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11531#issuecomment-162683087
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11276#issuecomment-162689286
+X-GitHub-Login: aaronlevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, this broke `meta` evaluations, sorry. Added to the checklist.
+Can we remove the `needs: feedbacck` tag on this?
