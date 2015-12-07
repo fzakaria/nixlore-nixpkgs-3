@@ -1,15 +1,15 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: I think fetchgit is broken
-Date: Mon, 07 Dec 2015 08:08:08 +0000
-Message-ID: <11496.c162443813@nixpkgs.nixlore.dev>
-In-Reply-To: <11496@nixpkgs.nixlore.dev>
-References: <11496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renoise_beta: init / improvment (3.1.0 beta 4)
+Date: Mon, 07 Dec 2015 08:39:45 +0000
+Message-ID: <11363.c162448781@nixpkgs.nixlore.dev>
+In-Reply-To: <11363@nixpkgs.nixlore.dev>
+References: <11363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11496#issuecomment-162443813
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11363#issuecomment-162448781
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: thanks that fixed it.
+So there's a fundamental problem, right? They won't allow changing the binaries, but we use that as the easiest way to fix linkage for nix-packaged stuff. I assume a more elaborate work-around will be needed, as upstream doesn't seem to want to allow any modification.
