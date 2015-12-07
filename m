@@ -1,15 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild fails, saying "GRUB_ENABLE_CRYPTODISK=y" is missing in grub
-Date: Mon, 07 Dec 2015 17:59:53 +0000
-Message-ID: <11521.closed.1449511193@nixpkgs.nixlore.dev>
-In-Reply-To: <11521@nixpkgs.nixlore.dev>
-References: <11521@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtorrent, rtorrent: merge *-git into default, drop outdated *-git versions, cleanup
+Date: Mon, 07 Dec 2015 18:00:10 +0000
+Message-ID: <11531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11521
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11531
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This also gives the man page (it is outdated, though).
+
+Would be nice if @codyopel could update his patch to 0.9.6.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11531
+base-commit: 9a350d5f1e1b3f983ef5adf420d56d08983be9ed
