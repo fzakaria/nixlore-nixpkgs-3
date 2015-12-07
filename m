@@ -1,21 +1,15 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shout: fix preStart
-Date: Mon, 07 Dec 2015 03:55:25 +0000
-Message-ID: <11516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shout: fix preStart
+Date: Mon, 07 Dec 2015 03:55:26 +0000
+Message-ID: <11516.c162403253@nixpkgs.nixlore.dev>
+In-Reply-To: <11516@nixpkgs.nixlore.dev>
+References: <11516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11516
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11516#issuecomment-162403253
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-preStart must be a string
-
-```
-error: The option value `containers.shout.systemd.services.shout.preStart' in `/nix/store/m2hifyqjvqnyq6p1xfy2yjmr3qfp6xa7-nixos-15.09.760.ba0d05c/nixos/nixpkgs/nixos/modules/services/networking/shout.nix' is not a string.
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/11516
-base-commit: f6754747bdf9582807c5e0efb8127885eef762e3
+By analyzing the blame information on this pull request, we identified @benley to be a potential reviewer
