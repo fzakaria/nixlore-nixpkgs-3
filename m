@@ -1,15 +1,19 @@
-From: "mcmtroffaes" <mcmtroffaes@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] partclone: fix sha256 and buildInputs
-Date: Mon, 07 Dec 2015 15:37:27 +0000
-Message-ID: <11526.c162560511@nixpkgs.nixlore.dev>
-In-Reply-To: <11526@nixpkgs.nixlore.dev>
-References: <11526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add simp_le, a simple non-interactive ACME client, with a NixOS service
+Date: Mon, 07 Dec 2015 15:58:54 +0000
+Message-ID: <11528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11526#issuecomment-162560511
-X-GitHub-Login: mcmtroffaes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11528
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just in case of doubt: there's no branch named "stable" in this repository - only a tag. But yes you would expect "stable" to be a branch indeed...
+See https://github.com/kuba/simp_le. The service supports running the client on timer with given parameters. It is much simpler than the official client, and very script-friendly.
+
+cc @domenkozar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11528
+base-commit: 9a350d5f1e1b3f983ef5adf420d56d08983be9ed
