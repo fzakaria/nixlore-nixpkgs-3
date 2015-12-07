@@ -1,15 +1,23 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shout: fix preStart
-Date: Mon, 07 Dec 2015 04:54:16 +0000
-Message-ID: <11516.c162412545@nixpkgs.nixlore.dev>
-In-Reply-To: <11516@nixpkgs.nixlore.dev>
-References: <11516@nixpkgs.nixlore.dev>
+Subject: Re: systemctl --user stopped working
+Date: Mon, 07 Dec 2015 05:26:48 +0000
+Message-ID: <11480.c162415350@nixpkgs.nixlore.dev>
+In-Reply-To: <11480@nixpkgs.nixlore.dev>
+References: <11480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11516#issuecomment-162412545
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11480#issuecomment-162415350
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me! I don't have commit access though.
+@hrdinka 
+
+```
+$ journalctl --boot | grep unmount
+déc. 06 14:59:04 luz3 systemd[5833]: Failed unmounting /home.
+déc. 06 14:59:04 luz3 systemd[5833]: Failed unmounting /dev/hugepages.
+déc. 06 14:59:04 luz3 systemd[5833]: Failed unmounting /run/keys.
+[...]
+```
