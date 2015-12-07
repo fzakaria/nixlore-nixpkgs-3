@@ -1,17 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [WIP] Add: dunst service
-Date: Mon, 07 Dec 2015 18:21:34 +0000
-Message-ID: <11167.c162613835@nixpkgs.nixlore.dev>
-In-Reply-To: <11167@nixpkgs.nixlore.dev>
-References: <11167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb: 10.1.8 -> 10.1.9
+Date: Mon, 07 Dec 2015 18:22:40 +0000
+Message-ID: <11532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11167#issuecomment-162613835
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11532
+X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bendlas : Afaik, this is not yet merged, right? Anyhow, how is the trace you provided related to what I've done in this PR? And how to reproduce?
+Fixes build on darwin; might be related to https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=777996;msg=2
 
-I will work on this asap, though atm I have not that much time.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11532
+base-commit: 8dd80d70551f87e3be48bd8f545d86a23bfbe0a0
