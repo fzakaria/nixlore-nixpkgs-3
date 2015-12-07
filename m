@@ -1,66 +1,21 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild fails, saying "GRUB_ENABLE_CRYPTODISK=y" is missing in grub
-Date: Mon, 07 Dec 2015 11:48:59 +0000
-Message-ID: <11521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib: add toposort, nixos: use toposort for fileSystems to properly support bind and move mounts
+Date: Mon, 07 Dec 2015 12:00:04 +0000
+Message-ID: <11484.c162504043@nixpkgs.nixlore.dev>
+In-Reply-To: <11484@nixpkgs.nixlore.dev>
+References: <11484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11521
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11484#issuecomment-162504043
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixos-rebuild boot` fails on my machine while trying to run grub:
+> What you've reminded me is that I didn't think about other types of
+> cycles which might hang `nix-instantiate` with current implementation.
+> I need to check this.
 
-```
-# nixos-rebuild boot
-building Nix...
-building the system configuration...
-updating GRUB 2 menu...
-installing the GRUB 2 boot loader on /dev/disk/by-id/ata-SAMSUNG_MMCQE28G8MUP-0VA_SE936B7450...
-Installing for i386-pc platform.
-You have a memory leak (not released memory pool):
- [0x1b883c0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x1b883c0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x1b883c0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x1b883c0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x1b883c0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x1b883c0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x1b883c0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x1b883c0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x1b883c0] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x1b8af20] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x1b8af20] dtree
-Internal error: Unreleased memory pool(s) found.
-You have a memory leak (not released memory pool):
- [0x1b8af20] dtree
-Internal error: Unreleased memory pool(s) found.
-/nix/store/53xshnldp06n3cqfjg586lzia9hcak2f-grub-2.x-2015-11-16/sbin/grub-install: error: attempt to install to encrypted disk without cryptodisk enabled. Set `GRUB_ENABLE_CRYPTODISK=y' in file `/nix/store/53xshnldp06n3cqfjg586lzia9hcak2f-grub-2.x-2015-11-16/etc/default/grub'.
-/nix/store/zldbbngl0f8g5iv4rslygxwp0dbg1624-install-grub.pl: installation of GRUB on /dev/disk/by-id/ata-SAMSUNG_MMCQE28G8MUP-0VA_SE936B7450 failed
-warning: error(s) occurred while switching to the new configuration
-```
+On that point, I had been thinking better than I though I was. `listDfs` ignores cycles, so current implementation `toposort`s cycles as if they start from arbitrary node.
 
-I'm using `master` at 8a0f2e7025d1682f793f67f9364564851448479e with LUKS encryption enabled for the root disk.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11521
+AFAIK, it doesn't break anything that is not already broken in user's `configuration.nix`, but I can make it into an evaluation error. Should I?
