@@ -1,15 +1,20 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemctl --user stopped working
-Date: Mon, 07 Dec 2015 11:44:55 +0000
-Message-ID: <11480.c162498880@nixpkgs.nixlore.dev>
-In-Reply-To: <11480@nixpkgs.nixlore.dev>
-References: <11480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib: add toposort, nixos: use toposort for fileSystems to properly support bind and move mounts
+Date: Mon, 07 Dec 2015 11:47:00 +0000
+Message-ID: <11484.c162499762@nixpkgs.nixlore.dev>
+In-Reply-To: <11484@nixpkgs.nixlore.dev>
+References: <11484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11480#issuecomment-162498880
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11484#issuecomment-162499762
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's the nasty endless cycle of compilation I was talking about ☺
+> Clever discovery of dependencies in this context just doesn't work.
+
+Yes, that's why I don't do it.
+
+Let's be constructive. Show me an example that current `fileSystems` can
+express and `toposort`ing it breaks something.
