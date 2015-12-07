@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] partclone: fix sha256 and buildInputs
-Date: Mon, 07 Dec 2015 15:22:16 +0000
-Message-ID: <11526.c162555762@nixpkgs.nixlore.dev>
-In-Reply-To: <11526@nixpkgs.nixlore.dev>
-References: <11526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texinfo: fix doCheck properly, cleanup
+Date: Mon, 07 Dec 2015 15:31:22 +0000
+Message-ID: <11527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11526#issuecomment-162555762
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11527
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @MarcWeber, @lethalman and @bjornfor to be potential reviewers
+Would be nice if SunOS people would check whenever they can now remove that `!stdenv.isSunOS` flakyness.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11527
+base-commit: b843e7c50a3e9793625c4ed5af890a58a9620074
