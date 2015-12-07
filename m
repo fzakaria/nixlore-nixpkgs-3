@@ -1,15 +1,15 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapnik: init at 3.0.9
-Date: Mon, 07 Dec 2015 09:50:41 +0000
-Message-ID: <11411.c162466631@nixpkgs.nixlore.dev>
-In-Reply-To: <11411@nixpkgs.nixlore.dev>
-References: <11411@nixpkgs.nixlore.dev>
+Subject: Re: mesa: some drivers have problems with llvm-3.7
+Date: Mon, 07 Dec 2015 10:13:39 +0000
+Message-ID: <11467.c162471877@nixpkgs.nixlore.dev>
+In-Reply-To: <11467@nixpkgs.nixlore.dev>
+References: <11467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11411#issuecomment-162466631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11467#issuecomment-162471877
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built locally thanks.
+Anybody else can try nixos in virtualbox? Won't update my system if it doesn't work on vbox first :P Will try tweaking some of the opengl-driver things. There must be some hidden problem in there...
