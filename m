@@ -1,17 +1,18 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib: add toposort, nixos: use toposort for fileSystems to properly support bind and move mounts
-Date: Tue, 08 Dec 2015 03:07:52 +0000
-Message-ID: <11484.c162745873@nixpkgs.nixlore.dev>
-In-Reply-To: <11484@nixpkgs.nixlore.dev>
-References: <11484@nixpkgs.nixlore.dev>
+Subject: We have two maven builders!
+Date: Tue, 08 Dec 2015 04:13:20 +0000
+Message-ID: <11546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11484#issuecomment-162745873
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11546
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxij tnx for the examples, that make it easier to understand.
+We have a [maven-build.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/release/maven-build.nix) and a [build-maven.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/build-maven.nix). Not sure if one is strictly better than the other, but it would be nice to reconcile their behaviors.
 
-i'd wait for @lethalman opinion wheather to raise an evaluation error.
+cc @edolstra, @rbvermaa, and @shlevy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11546
