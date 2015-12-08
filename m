@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Extract the names of the authors from the git log
-Date: Tue, 08 Dec 2015 19:22:05 +0000
-Message-ID: <11557.c162987872@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2015 19:32:00 +0000
+Message-ID: <11557.c162990434@nixpkgs.nixlore.dev>
 In-Reply-To: <11557@nixpkgs.nixlore.dev>
 References: <11557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11557#issuecomment-162987872
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11557#issuecomment-162990434
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eduarrrd Contributors own their individual contributions, not all of Nixpkgs. The statement "Copyright (c) 2003-2015 The NixOS contributors" does not make that clear.
+@eduarrrd why not add "Copyright Google Inc." to all of your commit messages ? That way it's clear what is owned by Google and also allows you to change jobs and keep contributing with different ownership in the future.
+
+I still think it's worth clarifying the shared ownership and licensing on the repo but maintaining a list doesn't seem very practical to me.
