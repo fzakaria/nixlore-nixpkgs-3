@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: WHERE GONE bumblebee.extraDeviceOptions ???
-Date: Tue, 08 Dec 2015 15:23:11 +0000
-Message-ID: <11543.c162913364@nixpkgs.nixlore.dev>
-In-Reply-To: <11543@nixpkgs.nixlore.dev>
-References: <11543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imv: 1.0.0 -> 1.1.0
+Date: Tue, 08 Dec 2015 15:24:33 +0000
+Message-ID: <11555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11543#issuecomment-162913364
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11555
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use `extraNvidiaDeviceOptions`; I've splitted it from `extraNouveauDeviceOptions` while adding nouveau support.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11555
+base-commit: b6c9ce9b038bf5af6e6a6bed791efbb32d2edb3f
