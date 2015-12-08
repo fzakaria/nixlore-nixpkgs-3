@@ -1,15 +1,17 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add corkscrew networking tool
-Date: Tue, 08 Dec 2015 12:00:23 +0000
-Message-ID: <11547.c162861391@nixpkgs.nixlore.dev>
-In-Reply-To: <11547@nixpkgs.nixlore.dev>
-References: <11547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python tilestache: init at 1.50.1
+Date: Tue, 08 Dec 2015 12:13:35 +0000
+Message-ID: <11551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11547#issuecomment-162861391
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11551
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rename the commit message according to CONTRIBUTING.md.
+Tested & working.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11551
+base-commit: a40e5c7e466fd796fd3615e2c2f8077e705b0b6e
