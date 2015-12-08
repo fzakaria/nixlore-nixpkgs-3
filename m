@@ -1,17 +1,15 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ddclient: fix ssl option
-Date: Tue, 08 Dec 2015 10:11:39 +0000
-Message-ID: <11550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddclient: fix ssl option
+Date: Tue, 08 Dec 2015 10:11:40 +0000
+Message-ID: <11550.c162839112@nixpkgs.nixlore.dev>
+In-Reply-To: <11550@nixpkgs.nixlore.dev>
+References: <11550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11550
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11550#issuecomment-162839112
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No idea why you would disable it, but still :p
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/11550
-base-commit: 27bea9a3aad18d3512683d5c017b851efc0dbe05
+By analyzing the blame information on this pull request, we identified @eduarrrd, @rbvermaa and @dezgeg to be potential reviewers
