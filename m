@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imv: 1.0.0 -> 1.1.0
-Date: Tue, 08 Dec 2015 21:17:30 +0000
-Message-ID: <11555.merged.1449609450@nixpkgs.nixlore.dev>
-In-Reply-To: <11555@nixpkgs.nixlore.dev>
-References: <11555@nixpkgs.nixlore.dev>
+Subject: Re: bumblebee starts xorg with log file in nix store
+Date: Tue, 08 Dec 2015 22:07:53 +0000
+Message-ID: <11530.c163033474@nixpkgs.nixlore.dev>
+In-Reply-To: <11530@nixpkgs.nixlore.dev>
+References: <11530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11555
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11530#issuecomment-163033474
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e298da511f5348cd0febfc8e301379c733369afe.
+Very strange, let's try to debug this. Please apply http://lpaste.net/146755 (you can do this via `overrideDerivation`), run `bumblebeed -vvv` from `root` manually (don't forget to run `systemctl stop bumblebeed` before this!), run `optirun` and show us the `bumblebeed` output.
