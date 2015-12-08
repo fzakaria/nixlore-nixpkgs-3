@@ -1,54 +1,52 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] mirage: use pillow instead of pil
-Date: Tue, 08 Dec 2015 14:16:58 +0000
-Message-ID: <11553.patch.60e2dced1a69@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] python mwlib: use pillow instead of pil
+Date: Tue, 08 Dec 2015 14:16:59 +0000
+Message-ID: <11553.patch.c709363e2365@nixpkgs.nixlore.dev>
 In-Reply-To: <11553@nixpkgs.nixlore.dev>
 References: <11553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11553/commits/60e2dced1a698e5d918c4b6a91778fdf5cb23c20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11553/commits/c709363e2365de8c07c47056b1a0efa7189dd215
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/mirage/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix               | 5 ++++-
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/applications/graphics/mirage/default.nix b/pkgs/applications/graphics/mirage/default.nix
-index 20f7460f7a16..c4b14388d1ba 100644
---- a/pkgs/applications/graphics/mirage/default.nix
-+++ b/pkgs/applications/graphics/mirage/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, buildPythonPackage, python, pygtk, pil, libX11, gettext }:
-+{ stdenv, fetchurl, buildPythonPackage, python, pygtk, pillow, libX11, gettext }:
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b9247fc44049..8621a8a8f115 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5083,7 +5083,7 @@ in modules // {
+       sha256 = "1dnmnkc21zdfaypskbpvkwl0wpkpn0nagj1fc338w64mbxrk8ny7";
+     };
  
- buildPythonPackage rec {
-     namePrefix = "";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-       sed -i "s@/usr/local/share/locale@$out/share/locale@" mirage.py
-     '';
- 
--    pythonPath = [ pygtk pil ];
-+    propagatedBuildInputs = [ pygtk pillow ];
+-    commonDeps = with self;
++    propagatedBuildInputs = with self;
+       [
+         apipkg
+         bottle
+@@ -5099,19 +5099,7 @@ in modules // {
+         simplejson
+         sqlite3dbm
+         timelib
+-      ];
+-
+-    pythonPath = commonDeps ++
+-      [
+-        modules.sqlite3
+-      ];
+-
+-    propagatedBuildInputs = commonDeps;
+-
+-    buildInputs = with self;
+-      [
+-        pil
+-      ] ++ propagatedBuildInputs;
++      ] ++ optionals (!isPy3k) [ modules.sqlite3 ];
  
      meta = {
-       description = "Simple image viewer written in PyGTK";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fe50da49b0ec..eefd5e96f089 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12371,7 +12371,10 @@ let
- 
-   mimms = callPackage ../applications/audio/mimms {};
- 
--  mirage = callPackage ../applications/graphics/mirage {};
-+  mirage = callPackage ../applications/graphics/mirage {
-+    inherit (pythonPackages) pygtk;
-+    inherit (pythonPackages) pillow;
-+  };
- 
-   mixxx = callPackage ../applications/audio/mixxx {
-     inherit (vamp) vampSDK;
+       description = "Library for parsing MediaWiki articles and converting them to different output formats";
