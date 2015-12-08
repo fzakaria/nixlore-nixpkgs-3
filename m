@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document OpenJDK bootstrapping process
-Date: Tue, 08 Dec 2015 10:33:20 +0000
-Message-ID: <11545.c162843193@nixpkgs.nixlore.dev>
-In-Reply-To: <11545@nixpkgs.nixlore.dev>
-References: <11545@nixpkgs.nixlore.dev>
+Subject: Re: NixOS containers don't get built
+Date: Tue, 08 Dec 2015 10:33:54 +0000
+Message-ID: <11523.c162843288@nixpkgs.nixlore.dev>
+In-Reply-To: <11523@nixpkgs.nixlore.dev>
+References: <11523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11545#issuecomment-162843193
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11523#issuecomment-162843288
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The way I did it originally was start with the jdk6 binary we had in nixpkgs at the time, use it to build openjdk7, and then trim down the result of that as much as possible without removing the ability of that version to build itself. Can't the binary of openjdk7 build openjdk8?
+Closed due https://github.com/NixOS/nixpkgs/commit/1da87d40628c99081bac0a5d8b32c27123889826
