@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i2p: 0.9.22 -> 0.9.23
-Date: Tue, 08 Dec 2015 09:34:11 +0000
-Message-ID: <11536.merged.1449567251@nixpkgs.nixlore.dev>
-In-Reply-To: <11536@nixpkgs.nixlore.dev>
-References: <11536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniupnpd: add service
+Date: Tue, 08 Dec 2015 09:41:38 +0000
+Message-ID: <11548.c162831879@nixpkgs.nixlore.dev>
+In-Reply-To: <11548@nixpkgs.nixlore.dev>
+References: <11548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11536
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11548#issuecomment-162831879
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27bea9a3aad18d3512683d5c017b851efc0dbe05.
+By analyzing the blame information on this pull request, we identified @edolstra, @bjornfor and @offlinehacker to be potential reviewers
