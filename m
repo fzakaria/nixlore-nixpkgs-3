@@ -1,60 +1,39 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] impressive: use pillow instead of pil
-Date: Tue, 08 Dec 2015 14:17:00 +0000
-Message-ID: <11553.patch.0c57716ab934@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] calibre: use pillow instead of pil
+Date: Tue, 08 Dec 2015 14:17:01 +0000
+Message-ID: <11553.patch.d9758cf3b4f0@nixpkgs.nixlore.dev>
 In-Reply-To: <11553@nixpkgs.nixlore.dev>
 References: <11553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11553/commits/0c57716ab9348d273f11dc413e82d6ae7a088cf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11553/commits/d9758cf3b4f0cdf479c4bf591b5fd05611e9ef5e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/impressive/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix                 | 1 +
- 2 files changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/calibre/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/impressive/default.nix b/pkgs/applications/office/impressive/default.nix
-index 8cc7e9b32536..75fdc703ec92 100644
---- a/pkgs/applications/office/impressive/default.nix
-+++ b/pkgs/applications/office/impressive/default.nix
-@@ -1,5 +1,5 @@
- { fetchurl, stdenv, python, makeWrapper, lib
--, xpdf, pil, pyopengl, pygame
-+, xpdf, pillow, pyopengl, pygame
- , setuptools, mesa, freeglut }:
+diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+index a967285c941f..950d7032882b 100644
+--- a/pkgs/applications/misc/calibre/default.nix
++++ b/pkgs/applications/misc/calibre/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, python, pyqt5, sip_4_16, poppler_utils, pkgconfig, libpng
+ , imagemagick, libjpeg, fontconfig, podofo, qt5, icu, sqlite
+-, pil, makeWrapper, unrar, chmlib, pythonPackages, xz, libusb1, libmtp
++, makeWrapper, unrar, chmlib, pythonPackages, xz, libusb1, libmtp
+ , xdg_utils
+ }:
  
- let version = "0.10.5";
-@@ -17,7 +17,7 @@ in
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
  
-     # Note: We need to have `setuptools' in the path to be able to use
-     # PyOpenGL.
--    buildInputs = [ makeWrapper xpdf pil pyopengl pygame ];
-+    buildInputs = [ makeWrapper xpdf pillow pyopengl pygame ];
- 
-     configurePhase = ''
-       sed -i "impressive.py" \
-@@ -44,7 +44,7 @@ in
-                   ${lib.concatStringsSep ":"
-                      (map (path:
-                             path + "/lib/${python.libPrefix}/site-packages")
--                          [ pil pyopengl pygame setuptools ])} \
-+                          [ pillow pyopengl pygame setuptools ])} \
-          --prefix LIBRARY_PATH ":" "${mesa}/lib:${freeglut}/lib"
-     '';
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eefd5e96f089..648162b0cf0b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12082,6 +12082,7 @@ let
-   impressive = callPackage ../applications/office/impressive {
-     # XXX These are the PyOpenGL dependencies, which we need here.
-     inherit (pythonPackages) pyopengl;
-+    inherit (pythonPackages) pillow;
-   };
- 
-   inferno = callPackage_i686 ../applications/inferno { };
+   buildInputs =
+     [ python pyqt5 sip_4_16 poppler_utils libpng imagemagick libjpeg
+-      fontconfig podofo qt5.base pil chmlib icu sqlite libusb1 libmtp xdg_utils
++      fontconfig podofo qt5.base chmlib icu sqlite libusb1 libmtp xdg_utils
+       pythonPackages.mechanize pythonPackages.lxml pythonPackages.dateutil
+       pythonPackages.cssutils pythonPackages.beautifulsoup pythonPackages.pillow
+       pythonPackages.sqlite3 pythonPackages.netifaces pythonPackages.apsw
