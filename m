@@ -1,16 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] WIP: remove PIL as dependency
-Date: Tue, 08 Dec 2015 15:37:58 +0000
-Message-ID: <11553.c162920637@nixpkgs.nixlore.dev>
-In-Reply-To: <11553@nixpkgs.nixlore.dev>
-References: <11553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine unstable: 1.8-rc2 -> 1.8-rc3
+Date: Tue, 08 Dec 2015 15:52:14 +0000
+Message-ID: <11541.c162924712@nixpkgs.nixlore.dev>
+In-Reply-To: <11541@nixpkgs.nixlore.dev>
+References: <11541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11553#issuecomment-162920637
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11541#issuecomment-162924712
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somehow `nox-review` wants to rebuild more than seems necessary to me.
-Anyway, it seems (correct me if I'm wrong!) that there are no packages left accidentally still depending on `pil`.
+Mentionbot, where are you? cc @abbradar
