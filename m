@@ -1,31 +1,19 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "flosse" <flosse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: IBus input methods having no effect in GTK2
-Date: Tue, 08 Dec 2015 17:42:48 +0000
-Message-ID: <11558@nixpkgs.nixlore.dev>
+Subject: Re: kde5.dolphin: QPixmap problem
+Date: Tue, 08 Dec 2015 17:55:23 +0000
+Message-ID: <11556.c162961333@nixpkgs.nixlore.dev>
+In-Reply-To: <11556@nixpkgs.nixlore.dev>
+References: <11556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11558
-X-GitHub-Login: laMudri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11556#issuecomment-162961333
+X-GitHub-Login: flosse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have IBus set up on NixOS 16.03.git.97ccbb9M as follows:
+> When you say it does not render the surface, do you mean that the window is blank?
 
-```
-programs.ibus = {
-  enable = true;
-  plugins = [
-    pkgs.ibus-anthy
-  ];
-};
-```
+no, I'm sorry, only the icons aren't rendered
 
-It has worked with this configuration a few months ago, but stopped working. The daemon still runs, showing the tray icon and allowing me to select new input methods to use (including Anthy, and I also tested Modern Greek), and those settings affect the tray menu. However, there is no change to the input behaviour. I have tested in Firefox, Terminator, and LibreOffice, so it may not affect Qt.
-
-My `/etc/nixos/configuration.nix` is [here](http://nixpaste.lbr.uno/AThzFDHA). The `programs.ibus.table` stuff is from my changes to include ibus-table (not working yet), but shouldn't affect other plugins. IBus was not working before I started this. I've tried commenting out the `xkbcomp` line, rebuilding, then restarting, but that didn't help.
-
-There are no maintainers for the ibus package, but @gebner and @ericsagnes may be interested.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11558
+![bildschirmfoto - 08 12 2015 - 18 53 27](https://cloud.githubusercontent.com/assets/276043/11663549/3667e1f0-9ddd-11e5-8e8c-e0d6a6befecf.png)
