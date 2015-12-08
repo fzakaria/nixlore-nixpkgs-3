@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "mbakke" <mbakke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protobuf: 3.0.0-alpha-3.1 -> 3.0.0-beta-2
-Date: Tue, 08 Dec 2015 17:40:25 +0000
-Message-ID: <11535.c162957118@nixpkgs.nixlore.dev>
-In-Reply-To: <11535@nixpkgs.nixlore.dev>
-References: <11535@nixpkgs.nixlore.dev>
+Subject: Re: File System / SSD Failures on Lenovo X250 (not kernel, not hardware)
+Date: Tue, 08 Dec 2015 18:47:43 +0000
+Message-ID: <11276.c162977509@nixpkgs.nixlore.dev>
+In-Reply-To: <11276@nixpkgs.nixlore.dev>
+References: <11276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11535#issuecomment-162957118
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11276#issuecomment-162977509
+X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please don't forget to properly name commit following our guides in `CONTRIBUTING.md`.
+@dhess can you try the latest unstable channel? I'm running 4.2.6 on the (Intel Atom) Supermicro and it's been stable for 30 hours.
+
+@aaronlevin the option is typically called "disable AHCI" or something like that. Since you upgraded the firmware, what does `dmidecode | grep -A1 'Vendor: LENOVO' | tail -n 1` produce?
