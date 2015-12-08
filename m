@@ -1,17 +1,21 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kde5.dolphin: QPixmap problem
-Date: Tue, 08 Dec 2015 17:06:44 +0000
-Message-ID: <11556.c162947022@nixpkgs.nixlore.dev>
-In-Reply-To: <11556@nixpkgs.nixlore.dev>
-References: <11556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Extract the names of the authors from the git log
+Date: Tue, 08 Dec 2015 17:26:56 +0000
+Message-ID: <11557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11556#issuecomment-162947022
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11557
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> dolphin in 16.03pre73106.b1dca6c (Emu) does not render the surface.
+Also point the COPYING license info to this AUTHORS file.
 
-When you say it does not render the surface, do you mean that the window is blank?
+RFC on nix-dev to happen later today.
+
+Background in #11535
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11557
+base-commit: 146784f835a6cadc65812c5adf76533c18e5be61
