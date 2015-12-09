@@ -1,42 +1,17 @@
-From: "Wei-Ming Yang" <rick68@gmail.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] softether: move package in SERVERS section
-Date: Wed, 09 Dec 2015 16:57:08 +0000
-Message-ID: <11576.patch.bf811a4dc162@nixpkgs.nixlore.dev>
-In-Reply-To: <11576@nixpkgs.nixlore.dev>
-References: <11576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Extract the names of the authors from the git log
+Date: Wed, 09 Dec 2015 17:04:57 +0000
+Message-ID: <11557.c163325696@nixpkgs.nixlore.dev>
+In-Reply-To: <11557@nixpkgs.nixlore.dev>
+References: <11557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11576/commits/bf811a4dc16294af3a110aa05545684ef710a48d
-X-GitHub-Login: rick68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11557#issuecomment-163325696
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@eduarrrd in the mean time why not mark all your commits with something like "Copyright Google Inc., licensed under the terms of the project" ?
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d6bb0070912b..c3f0ba967511 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3120,9 +3120,6 @@ let
- 
-   socat2pre = lowPrio (callPackage ../tools/networking/socat/2.x.nix { });
- 
--  softether_4_18 = callPackage ../servers/softether/4.18.nix { };
--  softether = softether_4_18;
--
-   sourceHighlight = callPackage ../tools/text/source-highlight { };
- 
-   spaceFM = callPackage ../applications/misc/spacefm { adwaita-icon-theme = gnome3.adwaita-icon-theme; };
-@@ -9418,6 +9415,9 @@ let
- 
-   oracleXE = callPackage ../servers/sql/oracle-xe { };
- 
-+  softether_4_18 = callPackage ../servers/softether/4.18.nix { };
-+  softether = softether_4_18;
-+
-   qboot = callPackage ../applications/virtualization/qboot { stdenv = stdenv_32bit; };
- 
-   OVMF = callPackage ../applications/virtualization/OVMF { seabios=false; openssl=null; };
+If there was an actual legal dispute, how would the copyright of each line be determined other than by looking at a `git blame` ? In that case it seems easier to attach copyright information to each commit anyways.
