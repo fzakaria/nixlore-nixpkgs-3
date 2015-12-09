@@ -1,37 +1,24 @@
-From: "ktosiek" <ktosiek@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Extract the names of the authors from the git log
-Date: Wed, 09 Dec 2015 07:01:20 +0000
-Message-ID: <11557.c163135595@nixpkgs.nixlore.dev>
-In-Reply-To: <11557@nixpkgs.nixlore.dev>
-References: <11557@nixpkgs.nixlore.dev>
+Subject: Re: Redmine service fails to start
+Date: Wed, 09 Dec 2015 07:59:34 +0000
+Message-ID: <11560.c163144721@nixpkgs.nixlore.dev>
+In-Reply-To: <11560@nixpkgs.nixlore.dev>
+References: <11560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11557#issuecomment-163135595
-X-GitHub-Login: ktosiek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11560#issuecomment-163144721
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it really about legal weight? The whole discussion started with wanting to enable a Google employee to contribute to nixpkgs while still meeting their contractual obligations/company guidelines.
+Exactly: `WorkingDirectory=/nix/store/w337k0r0r0n73dfgnbj9xn3cjvkvvc77-redmine-2.5.2/share/redmine`
 
-I think the important questions are:
-1. What requirements do other companies have when it comes to visibility of their contributions?
-2. Which of those requirements we want to fulfill?
+And the pre-start script does this:
 
-Authors file doesn't sound like a huge maintenance burden, so if it helps people to contribute on company time it seems beneficial :-)
-And it would be much more explicit than just extracting authors from git (saying "X Y for company A, company B, and outside" or something like that).
+```
+cd /nix/store/w337k0r0r0n73dfgnbj9xn3cjvkvvc77-redmine-2.5.2/share/redmine/
+/nix/store/zlda74jdqrxq1mw4cm7mfcxd4hrg17aa-ruby-2.2.2-p0/bin/rake db:migrate
+```
 
-Dnia 9 grudnia 2015 07:14:32 CET, Daniel Peebles notifications@github.com napisał(a):
-
-> Why does a manually updated (and often outdated) static file in the
-> repository carry more (perceived) legal weight than a simple script
-> that can generate such a list?
-> 
-> ---
-> 
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/11557#issuecomment-163121720
-
-## 
-
-Wysłane za pomocą K-9 Mail.
+This is the first time "rake" is called in the pre-start script, so I guess that is where it fails.
