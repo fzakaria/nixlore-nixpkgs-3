@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "thall" <thall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: Move packages from all-packages.nix to python-packages.nix
-Date: Wed, 09 Dec 2015 20:57:36 +0000
-Message-ID: <11567.c163389692@nixpkgs.nixlore.dev>
-In-Reply-To: <11567@nixpkgs.nixlore.dev>
-References: <11567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] colordiff: 1.0.15 -> 1.0.16
+Date: Wed, 09 Dec 2015 21:04:42 +0000
+Message-ID: <11583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11567#issuecomment-163389692
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11583
+X-GitHub-Login: thall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin thanks, I'll have a look at them as well. There are quite some Python applications/packages out there that are outside of `python-modules/` and `python-packages.nix`.
+Link to 1.0.15 is broken.
 
-Note thata it is also important to distinguish between a library and an application. In most cases, it is sufficient to have the application for only one Python version (generally 2.7), and moving it then into `python-packages.nix` is not necessary. In other cases you do want it for several versions (example: `ipython`).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11583
+base-commit: e5fca5832bb2ecaf6f2c92147ef60170646ddd9e
