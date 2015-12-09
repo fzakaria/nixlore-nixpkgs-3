@@ -1,48 +1,38 @@
-From: "Robin Gloster" <robin@loc-com.de>
+From: "Niclas Thall" <niclas.thall@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] idea.phpstorm: 9.0 -> 10.0.1
-Date: Wed, 09 Dec 2015 21:04:45 +0000
-Message-ID: <11583.patch.7a52527c3e99@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] colordiff: 1.0.15 -> 1.0.16
+Date: Wed, 09 Dec 2015 21:04:46 +0000
+Message-ID: <11583.patch.40eb73728624@nixpkgs.nixlore.dev>
 In-Reply-To: <11583@nixpkgs.nixlore.dev>
 References: <11583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11583/commits/7a52527c3e99ed18ad3b39dd772ee138ecd3e8c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11583/commits/40eb73728624a568fc8150cb986133d0972fc85d
 X-GitHub-Login: thall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/idea/default.nix | 8 ++++----
+ pkgs/tools/text/colordiff/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/idea/default.nix b/pkgs/applications/editors/idea/default.nix
-index fdf54ea662c3..5cce2416abea 100644
---- a/pkgs/applications/editors/idea/default.nix
-+++ b/pkgs/applications/editors/idea/default.nix
-@@ -297,13 +297,13 @@ in
+diff --git a/pkgs/tools/text/colordiff/default.nix b/pkgs/tools/text/colordiff/default.nix
+index 89bbd862dadd..9b041ae4b2be 100644
+--- a/pkgs/tools/text/colordiff/default.nix
++++ b/pkgs/tools/text/colordiff/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, perl /*, xmlto */}:
  
-   phpstorm = buildPhpStorm rec {
-     name = "phpstorm-${version}";
--    version = "9.0";
--    build = "PS-141.1912";
-+    version = "10.0.1";
-+    build = "PS-143.382";
-     description = "Professional IDE for Web and PHP developers";
-     license = stdenv.lib.licenses.unfree;
-     src = fetchurl {
-       url = "https://download.jetbrains.com/webide/PhpStorm-${version}.tar.gz";
--      sha256 = "1n6p8xiv0nrs6yf0250mpga291msnrfamv573dva9f17cc3df2pp";
-+      sha256 = "12bqil8pxzmbv8a7pxn2529ph2x7szr3wvkvgxaisydm463kpdk8";
-     };
+-stdenv.mkDerivation {
+-  name = "colordiff-1.0.15";
++stdenv.mkDerivation rec {
++  name = "colordiff-1.0.16";
+ 
+   src = fetchurl {
+-    url = http://www.colordiff.org/colordiff-1.0.15.tar.gz;
+-    sha256 = "0icx4v2h1gy08vhh3qqi2qfyfjp37vgj27hq1fnjz83bg7ly8pjr";
++    url = "http://www.colordiff.org/${name}.tar.gz";
++    sha256 = "12qkkw13261dra8pg7mzx4r8p9pb0ajb090bib9j1s6hgphwzwga";
    };
  
-@@ -311,7 +311,7 @@ in
-     name = "webstorm-${version}";
-     version = "10.0.4";
-     build = "141.1550";
--    description = "Professional IDE for Web and JavaScript devlopment";
-+    description = "Professional IDE for Web and JavaScript development";
-     license = stdenv.lib.licenses.unfree;
-     src = fetchurl {
-       url = "https://download.jetbrains.com/webstorm/WebStorm-${version}.tar.gz";
+   buildInputs = [ perl /* xmlto */ ];
