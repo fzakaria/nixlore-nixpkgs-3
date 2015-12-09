@@ -1,62 +1,115 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/31] python awscli: 1.9.6 -> 1.9.12
-Date: Wed, 09 Dec 2015 09:11:38 +0000
-Message-ID: <11572.patch.a82fd1730cb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/31] python ansible: move to python-packages.nix
+Date: Wed, 09 Dec 2015 09:11:39 +0000
+Message-ID: <11572.patch.14167636fc6e@nixpkgs.nixlore.dev>
 In-Reply-To: <11572@nixpkgs.nixlore.dev>
 References: <11572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11572/commits/a82fd1730cb6080d7298ba2438f1262993162de5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11572/commits/14167636fc6e3501cc27f2d25f9fcd4288f129ab
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix    |  2 +-
- pkgs/top-level/python-packages.nix | 11 ++++-------
- 2 files changed, 5 insertions(+), 8 deletions(-)
+ pkgs/tools/system/ansible/default.nix | 33 ---------------------------
+ pkgs/top-level/all-packages.nix       |  2 +-
+ pkgs/top-level/python-packages.nix    | 31 +++++++++++++++++++++++++
+ 3 files changed, 32 insertions(+), 34 deletions(-)
+ delete mode 100644 pkgs/tools/system/ansible/default.nix
 
+diff --git a/pkgs/tools/system/ansible/default.nix b/pkgs/tools/system/ansible/default.nix
+deleted file mode 100644
+index ab5cea30873d..000000000000
+--- a/pkgs/tools/system/ansible/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ windowsSupport ? true, stdenv, fetchurl, pythonPackages, python }:
+-
+-pythonPackages.buildPythonPackage rec {
+-  version = "1.9.4";
+-  name = "ansible-${version}";
+-  namePrefix = "";
+-
+-  src = fetchurl {
+-    url = "https://releases.ansible.com/ansible/${name}.tar.gz";
+-    sha256 = "1qvgzb66nlyc2ncmgmqhzdk0x0p2px09967p1yypf5czwjn2yb4p";
+-  };
+-
+-  prePatch = ''
+-    sed -i "s,/usr/,$out," lib/ansible/constants.py
+-  '';
+-
+-  doCheck = false;
+-  dontStrip = true;
+-  dontPatchELF = true;
+-  dontPatchShebangs = true;
+-
+-  pythonPath = with pythonPackages; [
+-    paramiko jinja2 pyyaml httplib2 boto six
+-  ] ++ stdenv.lib.optional windowsSupport pywinrm;
+-
+-  meta = with stdenv.lib; {
+-    homepage = "http://www.ansible.com";
+-    description = "A simple automation tool";
+-    license = licenses.gpl3;
+-    maintainers = [ maintainers.joamaki ];
+-    platforms = platforms.linux ++ [ "x86_64-darwin" ];
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 008fb0b8e79a..2893a5c43702 100644
+index 2893a5c43702..9c9f89835a2b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -577,7 +577,7 @@ let
+@@ -5379,7 +5379,7 @@ let
  
-   avfs = callPackage ../tools/filesystems/avfs { };
+   augeas = callPackage ../tools/system/augeas { };
  
--  awscli = pythonPackages.aswcli;
-+  awscli = pythonPackages.awscli;
+-  ansible = callPackage ../tools/system/ansible { };
++  ansible = pythonPackages.ansible;
  
-   ec2_api_tools = callPackage ../tools/virtualization/ec2-api-tools { };
+   ansible2 = callPackage ../tools/system/ansible/2.nix { };
  
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2b5c262a9e4d..5fa5fca5735e 100644
+index 5fa5fca5735e..971e952ef475 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -501,7 +501,6 @@ in modules // {
+@@ -556,6 +556,37 @@ in modules // {
      };
    };
  
--
-   anyjson = buildPythonPackage rec {
-     name = "anyjson-0.3.3";
-     disabled = isPy3k;
-@@ -954,13 +953,11 @@ in modules // {
- 
-   awscli = buildPythonPackage rec {
-     name = "awscli-${version}";
--    version = "1.9.6";
-+    version = "1.9.12";
- 
--    src = pkgs.fetchFromGitHub {
--      owner = "aws";
--      repo = "aws-cli";
--      rev = version;
--      sha256 = "08qclasxf8zdxwmngvynq9n5vv4nwdy68ma7wn7ji40bxmls37g2";
++  ansible = buildPythonPackage rec {
++    version = "1.9.4";
++    name = "ansible-${version}";
++
 +    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/a/awscli/${name}.tar.gz";
-+      sha256 = "0b50de084c8de70adf45c0e938b6350344d9b6acde8b7cdee02cb32964bc58fd";
-     };
++      url = "https://releases.ansible.com/ansible/${name}.tar.gz";
++      sha256 = "1qvgzb66nlyc2ncmgmqhzdk0x0p2px09967p1yypf5czwjn2yb4p";
++    };
++
++    prePatch = ''
++      sed -i "s,/usr/,$out," lib/ansible/constants.py
++    '';
++
++    doCheck = false;
++    dontStrip = true;
++    dontPatchELF = true;
++    dontPatchShebangs = true;
++    windowsSupport = true;
++
++    propagatedBuildInputs = with self; [
++      paramiko jinja2 pyyaml httplib2 boto six
++    ] ++ optional windowsSupport pywinrm;
++
++    meta = {
++      homepage = "http://www.ansible.com";
++      description = "A simple automation tool";
++      license = with licenses; [ gpl3] ;
++      maintainers = with maintainers; [ joamaki ];
++      platforms = with platforms; [ linux darwin ];
++    };
++  };
+   apipkg = buildPythonPackage rec {
+     name = "apipkg-1.4";
  
-     propagatedBuildInputs = with self; [
