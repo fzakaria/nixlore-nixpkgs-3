@@ -1,80 +1,59 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/31] python numeric: remove package
-Date: Wed, 09 Dec 2015 09:11:10 +0000
-Message-ID: <11572.patch.39b8e3808daa@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/31] python ecdsa: remove duplicate
+Date: Wed, 09 Dec 2015 09:11:11 +0000
+Message-ID: <11572.patch.0b83f714866e@nixpkgs.nixlore.dev>
 In-Reply-To: <11572@nixpkgs.nixlore.dev>
 References: <11572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11572/commits/39b8e3808daabe9ac2fd6889bfa6866fc0cd942c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11572/commits/0b83f714866ea38bd9123f06b72c86c845cad3df
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-numeric was superseded by numpy about 10 years ago. I think we can
-remove it...
+ecdsa was specified in python-modules/ and in python-packages.nix.
 ---
- .../python-modules/numeric/default.nix        | 40 -------------------
- pkgs/top-level/all-packages.nix               |  1 -
- 2 files changed, 41 deletions(-)
- delete mode 100644 pkgs/development/python-modules/numeric/default.nix
+ .../python-modules/ecdsa/default.nix           | 18 ------------------
+ pkgs/top-level/all-packages.nix                |  2 +-
+ 2 files changed, 1 insertion(+), 19 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/ecdsa/default.nix
 
-diff --git a/pkgs/development/python-modules/numeric/default.nix b/pkgs/development/python-modules/numeric/default.nix
+diff --git a/pkgs/development/python-modules/ecdsa/default.nix b/pkgs/development/python-modules/ecdsa/default.nix
 deleted file mode 100644
-index 0d6d5b0ffed6..000000000000
---- a/pkgs/development/python-modules/numeric/default.nix
+index a07eceb45aad..000000000000
+--- a/pkgs/development/python-modules/ecdsa/default.nix
 +++ /dev/null
-@@ -1,40 +0,0 @@
--{ fetchurl, stdenv, python }:
+@@ -1,18 +0,0 @@
+-{ stdenv, fetchurl, buildPythonPackage, openssl }:
 -
--let version = "24.2"; in
--  stdenv.mkDerivation {
--    name = "python-numeric-${version}";
+-buildPythonPackage rec {
+-  name = "ecdsa-0.11";
 -
--    src = fetchurl {
--      url = "mirror://sourceforge/numpy/Numeric-${version}.tar.gz";
--      sha256 = "0n2jy47n3d121pky4a3r0zjmk2vk66czr2x3y9179xbgxclyfwjz";
--    };
+-  src = fetchurl {
+-    url = "https://pypi.python.org/packages/source/e/ecdsa/${name}.tar.gz";
+-    sha256 = "134mbq5xsvx54k9xm7zrizvh9imxmcz1w9mhyfr99p4i7wcnqfwf";
+-  };
 -
--    buildInputs = [ python ];
+-  buildInputs = [ openssl ];
 -
--    buildPhase   = ''python setup.py build --build-base "$out"'';
--    installPhase = ''
--      python setup.py install --prefix "$out"
--
--      # Remove the `lib.linux-i686-2.5' and `temp.linux-i686-2.5' (or
--      # similar) directories.
--      rm -rf $out/lib.* $out/temp.*
--    '';
--
--    # FIXME: Run the tests.
--
--    meta = {
--      description = "A Python module for high-performance, numeric computing";
--
--      longDescription = ''
--        Numeric is a Python module for high-performance, numeric
--        computing.  It provides much of the functionality and
--        performance of commercial numeric software such as Matlab; it
--        some cases, it provides more functionality than commercial
--        software.
--      '';
--
--      license = "Python+LLNL";
--
--      homepage = http://people.csail.mit.edu/jrennie/python/numeric/;
--    };
--  }
+-  meta = {
+-    homepage = "http://github.com/warner/python-ecdsa";
+-    description = "Pure-python ECDSA signature/verification";
+-    license = stdenv.lib.licenses.mit;
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9272c8376ac8..9c757ae34ecc 100644
+index 9c757ae34ecc..caba5a48b54d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9017,7 +9017,6 @@ let
+@@ -9015,8 +9015,8 @@ let
  
-   ecdsa = callPackage ../development/python-modules/ecdsa { };
+   bsddb3 = callPackage ../development/python-modules/bsddb3 { };
  
--  numeric = callPackage ../development/python-modules/numeric { };
+-  ecdsa = callPackage ../development/python-modules/ecdsa { };
+ 
++  ecdsa = pythonPackages.ecdsa;
  
    psyco = callPackage ../development/python-modules/psyco { };
  
