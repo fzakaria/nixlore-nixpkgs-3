@@ -1,15 +1,17 @@
 From: "thall" <thall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] colordiff: 1.0.15 -> 1.0.16
-Date: Wed, 09 Dec 2015 21:18:08 +0000
-Message-ID: <11583.closed.1449695888@nixpkgs.nixlore.dev>
-In-Reply-To: <11583@nixpkgs.nixlore.dev>
-References: <11583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] colordiff: 1.0.15 -> 1.0.16
+Date: Wed, 09 Dec 2015 21:21:41 +0000
+Message-ID: <11585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11585
 X-GitHub-Login: thall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Link to 1.0.15 is broken.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11585
+base-commit: e5fca5832bb2ecaf6f2c92147ef60170646ddd9e
