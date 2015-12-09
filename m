@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: Move packages from all-packages.nix to python-packages.nix
-Date: Wed, 09 Dec 2015 19:05:35 +0000
-Message-ID: <11567.c163359319@nixpkgs.nixlore.dev>
-In-Reply-To: <11567@nixpkgs.nixlore.dev>
-References: <11567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idea.phpstorm: 9.0 -> 10.0.1
+Date: Wed, 09 Dec 2015 19:13:06 +0000
+Message-ID: <11580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11567#issuecomment-163359319
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11580
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'm also with @globin on 3. i would rather see smaller python-packages.nix
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11580
+base-commit: 139c25971126b668abf70fd241157d7f15f2066b
