@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workaround for missing bash patch without stdenv change
-Date: Wed, 09 Dec 2015 17:09:35 +0000
-Message-ID: <11577.c163326945@nixpkgs.nixlore.dev>
-In-Reply-To: <11577@nixpkgs.nixlore.dev>
-References: <11577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.basemap: enabled
+Date: Wed, 09 Dec 2015 17:11:41 +0000
+Message-ID: <11578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11577#issuecomment-163326945
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11578
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @copumpkin, @garbas and @edolstra to be potential reviewers
+This package was marked incompatible with python3 by mistake.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11578
+base-commit: 408001d33bc30d397047d4d34c30466a4baeee26
