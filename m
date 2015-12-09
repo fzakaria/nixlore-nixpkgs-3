@@ -1,89 +1,85 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/31] python rbtools: move expression to python-packages.nix
-Date: Wed, 09 Dec 2015 09:11:23 +0000
-Message-ID: <11572.patch.f9acc95a09b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/31] python slowaes: move expression to python-packages.nix
+Date: Wed, 09 Dec 2015 09:11:24 +0000
+Message-ID: <11572.patch.e60da70c3bed@nixpkgs.nixlore.dev>
 In-Reply-To: <11572@nixpkgs.nixlore.dev>
 References: <11572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11572/commits/f9acc95a09b09096fd3a69d6861a2c9fc9cebaf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11572/commits/e60da70c3bed490ead40c7d4a77f4b455dbd1ebd
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @domenkozar
 ---
- .../python-modules/rbtools/default.nix        | 17 ----------------
- pkgs/top-level/all-packages.nix               |  2 +-
- pkgs/top-level/python-packages.nix            | 20 +++++++++++++++++++
- 3 files changed, 21 insertions(+), 18 deletions(-)
- delete mode 100644 pkgs/development/python-modules/rbtools/default.nix
+ .../python-modules/slowaes/default.nix         | 16 ----------------
+ pkgs/top-level/all-packages.nix                |  2 +-
+ pkgs/top-level/python-packages.nix             | 18 ++++++++++++++++++
+ 3 files changed, 19 insertions(+), 17 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/slowaes/default.nix
 
-diff --git a/pkgs/development/python-modules/rbtools/default.nix b/pkgs/development/python-modules/rbtools/default.nix
+diff --git a/pkgs/development/python-modules/slowaes/default.nix b/pkgs/development/python-modules/slowaes/default.nix
 deleted file mode 100644
-index b63750815513..000000000000
---- a/pkgs/development/python-modules/rbtools/default.nix
+index e45ffdfb2e17..000000000000
+--- a/pkgs/development/python-modules/slowaes/default.nix
 +++ /dev/null
-@@ -1,17 +0,0 @@
--{ stdenv, fetchurl, pythonPackages, python }:
+@@ -1,16 +0,0 @@
+-{ stdenv, fetchurl, buildPythonPackage }:
 -
--pythonPackages.buildPythonPackage rec {
--  name = "rbtools-0.7.2";
--  namePrefix = "";
+-buildPythonPackage rec {
+-  name = "slowaes-0.1a1";
 -
 -  src = fetchurl {
--    url = "http://downloads.reviewboard.org/releases/RBTools/0.7/RBTools-0.7.2.tar.gz";
--    sha256 = "1ng8l8cx81cz23ls7fq9wz4ijs0zbbaqh4kj0mj6plzcqcf8na4i";
+-    url = "https://pypi.python.org/packages/source/s/slowaes/${name}.tar.gz";
+-    sha256 = "83658ae54cc116b96f7fdb12fdd0efac3a4e8c7c7064e3fac3f4a881aa54bf09";
 -  };
 -
--  propagatedBuildInputs = [ python.modules.sqlite3 pythonPackages.six ];
--
 -  meta = {
--    maintainers = [ stdenv.lib.maintainers.iElectric ];
+-    homepage = "http://code.google.com/p/slowaes/";
+-    description = "AES implemented in pure python";
+-    license = stdenv.lib.licenses.asl20;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a920636a3d6d..20f1faae1bb3 100644
+index 20f1faae1bb3..d183f588a8e7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9059,7 +9059,7 @@ let
- 
-   pyxml = callPackage ../development/python-modules/pyxml { };
- 
--  rbtools = callPackage ../development/python-modules/rbtools { };
-+  rbtools = pythonPackages.rbtools;
+@@ -9063,7 +9063,7 @@ let
  
    setuptools = pythonPackages.setuptools;
  
+-  slowaes = callPackage ../development/python-modules/slowaes { };
++  slowaes = pythonPackages.slowaes;
+ 
+   wxPython = pythonPackages.wxPython;
+   wxPython28 = pythonPackages.wxPython28;
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d3f2b0769026..b9db41d6ed9f 100644
+index b9db41d6ed9f..d2d1abb72385 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15618,6 +15618,26 @@ in modules // {
+@@ -16917,6 +16917,24 @@ in modules // {
      };
    };
  
-+  rbtools = buildPythonPackage rec {
-+    name = "rbtools-0.7.2";
++  slowaes = buildPythonPackage rec {
++    name = "slowaes-${version}";
++    version = "0.1a1";
 +
 +    src = pkgs.fetchurl {
-+      url = "http://downloads.reviewboard.org/releases/RBTools/0.7/RBTools-0.7.2.tar.gz";
-+      sha256 = "1ng8l8cx81cz23ls7fq9wz4ijs0zbbaqh4kj0mj6plzcqcf8na4i";
++      url = "https://pypi.python.org/packages/source/s/slowaes/${name}.tar.gz";
++      sha256 = "83658ae54cc116b96f7fdb12fdd0efac3a4e8c7c7064e3fac3f4a881aa54bf09";
 +    };
-+
-+    buildInputs = with self; [ nose ];
-+    propagatedBuildInputs = with self; [ modules.sqlite3 six ];
-+
-+    checkPhase = "nosetests";
 +
 +    disabled = isPy3k;
 +
 +    meta = {
-+      maintainers = with maintainers; [ iElectric ];
++      homepage = "http://code.google.com/p/slowaes/";
++      description = "AES implemented in pure python";
++      license = with licenses; [ asl20 ];
 +    };
 +  };
 +
-   rencode = buildPythonPackage rec {
-     name = "rencode-${version}";
-     version = "git20150810";
+   snowballstemmer = buildPythonPackage rec {
+     name = "snowballstemmer-1.2.0";
+ 
