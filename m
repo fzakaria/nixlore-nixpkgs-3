@@ -1,15 +1,15 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen: 4.5.1 -> 4.5.2
-Date: Wed, 09 Dec 2015 20:22:15 +0000
-Message-ID: <11173.c163381399@nixpkgs.nixlore.dev>
-In-Reply-To: <11173@nixpkgs.nixlore.dev>
-References: <11173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gstreamer 1.4 -> 1.6 and pitivi 0.94 -> 0.95
+Date: Wed, 09 Dec 2015 21:15:14 +0000
+Message-ID: <11491.c163393805@nixpkgs.nixlore.dev>
+In-Reply-To: <11491@nixpkgs.nixlore.dev>
+References: <11491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11173#issuecomment-163381399
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11491#issuecomment-163393805
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mixis Thanks for the confirmation, and again for your efforts! I was more or less just asking if the default nixos configuration still evaluates after the change, and apparently that seems to be the case. Unfortunately, there is no automated update mechanism for packages in NixOS so far.
+Ok, we're getting somewhere on the upstream bug: https://bugzilla.gnome.org/show_bug.cgi?id=759141
