@@ -1,90 +1,42 @@
-From: "Rick Yang" <rick68@gmail.com>
+From: "Wei-Ming Yang" <rick68@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] softether: Fixed problems with using systemd services
-Date: Wed, 09 Dec 2015 16:57:07 +0000
-Message-ID: <11576.patch.b2c2cd315327@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] softether: move package in SERVERS section
+Date: Wed, 09 Dec 2015 16:57:08 +0000
+Message-ID: <11576.patch.bf811a4dc162@nixpkgs.nixlore.dev>
 In-Reply-To: <11576@nixpkgs.nixlore.dev>
 References: <11576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11576/commits/b2c2cd31532765fb1edac71cfd9ad1c1d856a835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11576/commits/bf811a4dc16294af3a110aa05545684ef710a48d
 X-GitHub-Login: rick68
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/networking/softether.nix | 31 ++++++++++---------
- 1 file changed, 17 insertions(+), 14 deletions(-)
+ pkgs/top-level/all-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/networking/softether.nix b/nixos/modules/services/networking/softether.nix
-index a421b32f02c2..5e49efc3aa3a 100644
---- a/nixos/modules/services/networking/softether.nix
-+++ b/nixos/modules/services/networking/softether.nix
-@@ -61,11 +61,14 @@ in
-             dataDir = cfg.dataDir;
-           }))
-         ];
--      systemd.services.softether = {
--        description = "SoftEther VPN services initial job";
--        after = [ "network-interfaces.target" ];
--        wantedBy = [ "multi-user.target" ];
--        preStart = ''
-+      systemd.services."softether-init" = {
-+        description = "SoftEther VPN services initial task";
-+        wantedBy = [ "network-interfaces.target" ];
-+        serviceConfig = {
-+          Type = "oneshot";
-+          RemainAfterExit = false;
-+        };
-+        script = ''
-             for d in vpnserver vpnbridge vpnclient vpncmd; do
-                 if ! test -e ${cfg.dataDir}/$d; then
-                     ${pkgs.coreutils}/bin/mkdir -m0700 -p ${cfg.dataDir}/$d
-@@ -81,12 +84,12 @@ in
-     (mkIf (cfg.vpnserver.enable) {
-       systemd.services.vpnserver = {
-         description = "SoftEther VPN Server";
--        after = [ "network-interfaces.target" ];
--        wantedBy = [ "multi-user.target" ];
-+        after = [ "softether-init.service" ];
-+        wantedBy = [ "network-interfaces.target" ];
-         serviceConfig = {
-+          Type = "forking";
-           ExecStart = "${pkg}/bin/vpnserver start";
-           ExecStop = "${pkg}/bin/vpnserver stop";
--          Type = "forking";
-         };
-         preStart = ''
-             rm -rf ${cfg.dataDir}/vpnserver/vpnserver
-@@ -101,12 +104,12 @@ in
-     (mkIf (cfg.vpnbridge.enable) {
-       systemd.services.vpnbridge = {
-         description = "SoftEther VPN Bridge";
--        after = [ "network-interfaces.target" ];
--        wantedBy = [ "multi-user.target" ];
-+        after = [ "softether-init.service" ];
-+        wantedBy = [ "network-interfaces.target" ];
-         serviceConfig = {
-+          Type = "forking";
-           ExecStart = "${pkg}/bin/vpnbridge start";
-           ExecStop = "${pkg}/bin/vpnbridge stop";
--          Type = "forking";
-         };
-         preStart = ''
-             rm -rf ${cfg.dataDir}/vpnbridge/vpnbridge
-@@ -121,12 +124,12 @@ in
-     (mkIf (cfg.vpnclient.enable) {
-       systemd.services.vpnclient = {
-         description = "SoftEther VPN Client";
--        after = [ "network-interfaces.target" ];
--        wantedBy = [ "multi-user.target" ];
-+        after = [ "softether-init.service" ];
-+        wantedBy = [ "network-interfaces.target" ];
-         serviceConfig = {
-+          Type = "forking";
-           ExecStart = "${pkg}/bin/vpnclient start";
-           ExecStop = "${pkg}/bin/vpnclient stop";
--          Type = "forking";
-         };
-         preStart = ''
-             rm -rf ${cfg.dataDir}/vpnclient/vpnclient
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d6bb0070912b..c3f0ba967511 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3120,9 +3120,6 @@ let
+ 
+   socat2pre = lowPrio (callPackage ../tools/networking/socat/2.x.nix { });
+ 
+-  softether_4_18 = callPackage ../servers/softether/4.18.nix { };
+-  softether = softether_4_18;
+-
+   sourceHighlight = callPackage ../tools/text/source-highlight { };
+ 
+   spaceFM = callPackage ../applications/misc/spacefm { adwaita-icon-theme = gnome3.adwaita-icon-theme; };
+@@ -9418,6 +9415,9 @@ let
+ 
+   oracleXE = callPackage ../servers/sql/oracle-xe { };
+ 
++  softether_4_18 = callPackage ../servers/softether/4.18.nix { };
++  softether = softether_4_18;
++
+   qboot = callPackage ../applications/virtualization/qboot { stdenv = stdenv_32bit; };
+ 
+   OVMF = callPackage ../applications/virtualization/OVMF { seabios=false; openssl=null; };
