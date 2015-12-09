@@ -1,15 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "apatil" <apatil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Redmine service fails to start
-Date: Tue, 08 Dec 2015 23:34:46 +0000
-Message-ID: <11560.c163056820@nixpkgs.nixlore.dev>
-In-Reply-To: <11560@nixpkgs.nixlore.dev>
-References: <11560@nixpkgs.nixlore.dev>
+Subject: Additional purity patch needed in pptp package
+Date: Wed, 09 Dec 2015 01:11:20 +0000
+Message-ID: <11562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11560#issuecomment-163056820
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11562
+X-GitHub-Login: apatil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not only that but it also doesn't manage to load `bundler/setup`. Can you take a look at the unit and it's working directory ? I suspect it's running under `/nix/store/w337k0r0r0n73dfgnbj9xn3cjvkvvc77-redmine-2.5.2/share/redmine`
+This patch: https://github.com/NixOS/nixpkgs/blob/788800e437c4a0a25d95e217540bded68804b25e/pkgs/tools/networking/network-manager/pptp-purity.patch should also take care of this line in the `pptpsetup` shell script:
+
+``` shell
+anand@anand-mbp> grep which /home/anand/.nix-profile/sbin/pptpsetup                               
+    my $command = q/strings `which pppd`|grep -i mppe|wc --lines/;
+```
+
+Currently, there's an error when I try to run pptpsetup:
+
+``` shell
+sh: which: command not found
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11562
