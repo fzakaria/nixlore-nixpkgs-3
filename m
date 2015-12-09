@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Better documentation for python.buildEnv / virtualenv
-Date: Fri, 27 Nov 2015 12:49:09 +0000
-Message-ID: <5623.c160132840@nixpkgs.nixlore.dev>
-In-Reply-To: <5623@nixpkgs.nixlore.dev>
-References: <5623@nixpkgs.nixlore.dev>
+Subject: Re: texLive: use more system packages
+Date: Wed, 09 Dec 2015 18:21:25 +0000
+Message-ID: <5586.c163348173@nixpkgs.nixlore.dev>
+In-Reply-To: <5586@nixpkgs.nixlore.dev>
+References: <5586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5623#issuecomment-160132840
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5586#issuecomment-163348173
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @FRidh, really appreciated. I'll go through it and leave comments when I find some time :)
+This looks like it's been fixed in [texlive-new](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/typesetting/tex/texlive-new/bin.nix).
