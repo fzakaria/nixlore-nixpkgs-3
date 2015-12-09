@@ -1,19 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bumblebee starts xorg with log file in nix store
-Date: Wed, 09 Dec 2015 17:06:20 +0000
-Message-ID: <11530.c163326077@nixpkgs.nixlore.dev>
-In-Reply-To: <11530@nixpkgs.nixlore.dev>
-References: <11530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash-4.3: Patch 42 changed its hash
+Date: Wed, 09 Dec 2015 17:10:12 +0000
+Message-ID: <11512.c163327112@nixpkgs.nixlore.dev>
+In-Reply-To: <11512@nixpkgs.nixlore.dev>
+References: <11512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11530#issuecomment-163326077
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11512#issuecomment-163327112
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, it should have been applied if you put it in `patches`.
-
-A wild guess -- do you have `nix.chroot` enabled? Maybe something interferes with the build and the patch is not applied correctly...
-
-Also, you run `patchPhase` while being in the source root, correct?
+@fxfactorial what commit are you basing on when using `nix-build`?
