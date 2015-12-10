@@ -1,28 +1,32 @@
-From: "goodwillcoding" <goodwillcoding@webhippo.net>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] Add gobjectIntrospection to the scope
-Date: Thu, 10 Dec 2015 20:51:29 +0000
-Message-ID: <11614.patch.41f594a29981@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] w3m: turn off mouseSupport on Darwin
+Date: Thu, 10 Dec 2015 20:51:30 +0000
+Message-ID: <11614.patch.53f93b0b7e01@nixpkgs.nixlore.dev>
 In-Reply-To: <11614@nixpkgs.nixlore.dev>
 References: <11614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11614/commits/41f594a29981ca03fc5843e373ee80cfd296583c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11614/commits/53f93b0b7e0187ad8e50a10e2adf5869b434254e
 X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes an issue reported at https://github.com/NixOS/nixpkgs/pull/11222/files#r46774825
 ---
- pkgs/development/libraries/libgtop/default.nix | 2 +-
+ pkgs/applications/networking/browsers/w3m/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libgtop/default.nix b/pkgs/development/libraries/libgtop/default.nix
-index 30f3802686eb..e430dc967f89 100644
---- a/pkgs/development/libraries/libgtop/default.nix
-+++ b/pkgs/development/libraries/libgtop/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, glib, pkgconfig, perl, intltool }:
-+{ stdenv, fetchurl, glib, pkgconfig, perl, intltool, gobjectIntrospection }:
- stdenv.mkDerivation {
-   name = "libgtop-2.32.0";
+diff --git a/pkgs/applications/networking/browsers/w3m/default.nix b/pkgs/applications/networking/browsers/w3m/default.nix
+index e71a733970ee..bea74f62358a 100644
+--- a/pkgs/applications/networking/browsers/w3m/default.nix
++++ b/pkgs/applications/networking/browsers/w3m/default.nix
+@@ -3,7 +3,7 @@
+ , sslSupport ? true, openssl ? null
+ , graphicsSupport ? true, imlib2 ? null
+ , x11Support ? graphicsSupport, libX11 ? null
+-, mouseSupport ? true, gpm-ncurses ? null
++, mouseSupport ? !stdenv.isDarwin, gpm-ncurses ? null
+ }:
  
+ assert sslSupport -> openssl != null;
