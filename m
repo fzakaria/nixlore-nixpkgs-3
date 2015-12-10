@@ -1,26 +1,17 @@
-From: "fkz" <fkz@users.noreply.github.com>
+From: "silverhook" <silverhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: If you call wrapProgram twice on the same program, it breaks
-Date: Thu, 10 Dec 2015 13:36:31 +0000
-Message-ID: <11586.c163619918@nixpkgs.nixlore.dev>
-In-Reply-To: <11586@nixpkgs.nixlore.dev>
-References: <11586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Extract the names of the authors from the git log
+Date: Thu, 10 Dec 2015 13:43:49 +0000
+Message-ID: <11557.c163622136@nixpkgs.nixlore.dev>
+In-Reply-To: <11557@nixpkgs.nixlore.dev>
+References: <11557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11586#issuecomment-163619918
-X-GitHub-Login: fkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11557#issuecomment-163622136
+X-GitHub-Login: silverhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it works under Linux. https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/make-wrapper.sh#L105:
+@Mathnerd314, that wouldn’t be enough, because a contractual obligation, an actual licence and a copyright assignment are three different things. (although freedom 0, at least in civil law countries, is given already by law, unless waived in the EULA)
 
-```
-wrapProgram() {
-   local prog="$1"
-   local hidden="$(dirname "$prog")/.$(basename "$prog")"-wrapped
-   mv $prog $hidden
-   makeWrapper $hidden $prog --argv0 '"$0"' "$@"
-}
-```
-
-So the `mv` overwrites the wrapped program. Probably we should fail instead. (Use something like `mv -nT $prog $hidden && [ ! -f $prog ]`). (Or have I overlooked something?)
+I could elaborate on that a bit, but I think we’re getting quite off-topic and very deep into the bike-shed zone.
