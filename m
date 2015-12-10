@@ -1,35 +1,33 @@
 From: "Mayeu (Cast)" <Mayeu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] Owncloud 8.2.0 -> 8.2.1
-Date: Thu, 10 Dec 2015 20:50:55 +0000
-Message-ID: <11614.patch.0113161c55bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] Owncloud: 7.0.10 -> 7.0.11, fixes #11428
+Date: Thu, 10 Dec 2015 20:50:56 +0000
+Message-ID: <11614.patch.808ae1fd6999@nixpkgs.nixlore.dev>
 In-Reply-To: <11614@nixpkgs.nixlore.dev>
 References: <11614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11614/commits/0113161c55bda01340b14d5eb6ef5e946fd210f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11614/commits/808ae1fd6999bb692115a126d6d46ef91961e252
 X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Multiple bug fixes and performance improvement.
-Hash directly taken from the Owncloud changelog.
 ---
  pkgs/servers/owncloud/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/owncloud/default.nix b/pkgs/servers/owncloud/default.nix
-index 4122e940c767..5095b95285cc 100644
+index 5095b95285cc..0351df9718b4 100644
 --- a/pkgs/servers/owncloud/default.nix
 +++ b/pkgs/servers/owncloud/default.nix
-@@ -52,8 +52,8 @@ in {
+@@ -37,8 +37,8 @@ in {
    };
  
-   owncloud82 = common {
--    versiona = "8.2.0";
--    sha256 = "fcfe99cf1c3aa06ff369e5b1a602147c08dd977af11800fe06c6a661fa5f770c";
-+    versiona = "8.2.1";
-+    sha256 = "5390b2172562a5bf97a46e9a621d1dd92f9b74efaccbb77978c39eb90d6988d4";
+   owncloud70 = common {
+-    versiona = "7.0.10";
+-    sha256 = "7e77f27137f37a721a8827b0436a9e71c100406d9745c4251c37c14bcaf31d0b";
++    versiona = "7.0.11";
++    sha256 = "21dd75de4ed832f16f577eb6763d04c663ef13251153ba2e8847e3f5799d2ad2";
    };
  
- }
+   owncloud80 = common {
