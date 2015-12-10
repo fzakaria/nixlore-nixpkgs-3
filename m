@@ -1,15 +1,15 @@
-From: "tailhook" <tailhook@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanomsg: 0.4-beta -> 0.8-beta
-Date: Thu, 10 Dec 2015 18:59:36 +0000
-Message-ID: <11608.c163717757@nixpkgs.nixlore.dev>
-In-Reply-To: <11608@nixpkgs.nixlore.dev>
-References: <11608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] More strict commit policy for stable branch
+Date: Thu, 10 Dec 2015 19:13:41 +0000
+Message-ID: <11609.c163722276@nixpkgs.nixlore.dev>
+In-Reply-To: <11609@nixpkgs.nixlore.dev>
+References: <11609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11608#issuecomment-163717757
-X-GitHub-Login: tailhook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11609#issuecomment-163722276
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+:+1:
