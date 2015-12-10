@@ -1,81 +1,61 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] pythonPackages.acme: extract from letsencrypt derivation.
-Date: Thu, 10 Dec 2015 20:50:53 +0000
-Message-ID: <11614.patch.51bcfbe007ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] simp_le: init at 20151205, fixes #11479
+Date: Thu, 10 Dec 2015 20:50:54 +0000
+Message-ID: <11614.patch.7cc6e6718ced@nixpkgs.nixlore.dev>
 In-Reply-To: <11614@nixpkgs.nixlore.dev>
 References: <11614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11614/commits/51bcfbe007ca77e36a7ec63297a9072164ce55c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11614/commits/7cc6e6718ced96f59e0389b987da860b37fb5c56
 X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/letsencrypt/default.nix | 22 ++++------------------
- pkgs/top-level/python-packages.nix       | 15 +++++++++++++++
- 2 files changed, 19 insertions(+), 18 deletions(-)
+ pkgs/tools/admin/simp_le/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/tools/admin/simp_le/default.nix
 
-diff --git a/pkgs/tools/admin/letsencrypt/default.nix b/pkgs/tools/admin/letsencrypt/default.nix
-index 5481ad3aaf70..2c74a677b913 100644
---- a/pkgs/tools/admin/letsencrypt/default.nix
-+++ b/pkgs/tools/admin/letsencrypt/default.nix
-@@ -1,27 +1,13 @@
- { stdenv, pythonPackages, fetchurl, dialog }:
- 
--let
+diff --git a/pkgs/tools/admin/simp_le/default.nix b/pkgs/tools/admin/simp_le/default.nix
+new file mode 100644
+index 000000000000..5f945309aac0
+--- /dev/null
++++ b/pkgs/tools/admin/simp_le/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, fetchFromGitHub, pythonPackages }:
++
 +pythonPackages.buildPythonPackage rec {
-+  version = "0.1.0";
-+  name = "letsencrypt-${version}";
++  name = "simp_le-20151205";
 +
-   src = fetchurl {
-     url = "https://github.com/letsencrypt/letsencrypt/archive/v${version}.tar.gz";
-     sha256 = "056y5bsmpc4ya5xxals4ypzsm927j6n5kwby3bjc03sy3sscf6hw";
-   };
--  version = "0.1.0";
--  acme = pythonPackages.buildPythonPackage rec {
--    name = "acme-${version}";
--    inherit src version;
--
--    propagatedBuildInputs = with pythonPackages; [
--      cryptography pyasn1 pyopenssl pyRFC3339 pytz requests2 six werkzeug mock
--      ndg-httpsclient
--    ];
--
--    buildInputs = with pythonPackages; [ nose ];
--
--    sourceRoot = "letsencrypt-${version}/acme";
--  };
--in pythonPackages.buildPythonPackage rec {
--  name = "letsencrypt-${version}";
--  inherit src version;
- 
-   propagatedBuildInputs = with pythonPackages; [
-     zope_interface zope_component six requests2 pytz pyopenssl psutil mock acme
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c12af9efa31b..c62715593c7b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -230,6 +230,21 @@ in modules // {
-     };
-   };
- 
-+  acme = buildPythonPackage rec {
-+    inherit (pkgs.letsencrypt) src version;
-+
-+    name = "acme-${version}";
-+
-+    propagatedBuildInputs = with self; [
-+      cryptography pyasn1 pyopenssl pyRFC3339 pytz requests2 six werkzeug mock
-+      ndg-httpsclient
-+    ];
-+
-+    buildInputs = with self; [ nose ];
-+
-+    sourceRoot = "letsencrypt-${version}/acme";
++  src = fetchFromGitHub {
++    owner = "kuba";
++    repo = "simp_le";
++    rev = "976a33830759e66610970f92f6ec1a656a2c8335";
++    sha256 = "0bfa5081rmjjg9sii6pn2dskd1wh0dgrf9ic9hpisawrk0y0739i";
 +  };
 +
-   actdiag = buildPythonPackage rec {
-     name = "actdiag-0.5.3";
++  propagatedBuildInputs = with pythonPackages; [ acme cryptography pytz requests2 ];
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/kuba/simp_le;
++    description = "Simple Let's Encrypt client";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ gebner ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 81e7006419da..da628ae97ca1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8352,6 +8352,8 @@ let
  
+   simgear = callPackage ../development/libraries/simgear { };
+ 
++  simp_le = callPackage ../tools/admin/simp_le { };
++
+   sfml = callPackage ../development/libraries/sfml { };
+ 
+   signon = callPackage ../development/libraries/signon/old.nix {};
