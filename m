@@ -1,15 +1,24 @@
-From: "aragnon" <aragnon@users.noreply.github.com>
+From: "retrry" <retrry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nox is broken
-Date: Thu, 10 Dec 2015 13:09:06 +0000
-Message-ID: <11594.c163609537@nixpkgs.nixlore.dev>
-In-Reply-To: <11594@nixpkgs.nixlore.dev>
-References: <11594@nixpkgs.nixlore.dev>
+Subject: KDE5 version of kmix is missing
+Date: Thu, 10 Dec 2015 13:11:26 +0000
+Message-ID: <11598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11594#issuecomment-163609537
-X-GitHub-Login: aragnon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11598
+X-GitHub-Login: retrry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@madjar I'd argue that no locale should actually be "wrong". nox should just detect the situation and set a reasonable one with a warning to stderr along with a link to how to set it "correctly". Programs should degrade gracefully.
+I'm trying to upgrade my system, but Nix can't find kde5 version kmix. I have kde5.kmix in my configuration.nix. Kmix was available before the big changes to KDE5 packaging.
+
+```
+nix-env -qa kmix
+```
+
+Only returns returns kde4 version - kmix-4.14.3
+
+cc @ttuegel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11598
