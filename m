@@ -1,36 +1,35 @@
-From: "Pavan Rikhi" <pavan.rikhi+agit@gmail.com>
+From: "cheecheeo" <cheecheeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sassc: v3.2.4 -> v3.3.2
-Date: Thu, 10 Dec 2015 22:27:07 +0000
-Message-ID: <11616.patch.2de85bd7e536@nixpkgs.nixlore.dev>
-In-Reply-To: <11616@nixpkgs.nixlore.dev>
-References: <11616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goPackages.json2csv: init at d82e60e6dc2a7d3bcf15314d1ecbebeffaacf0c6
+Date: Thu, 10 Dec 2015 22:31:06 +0000
+Message-ID: <11617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11616/commits/2de85bd7e5369e13be7d08092ae7b0dad4a1250e
-X-GitHub-Login: prikhi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11617
+X-GitHub-Login: cheecheeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/sassc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+% nix-env --file $NIXPKGS -iA goPackages.json2csv 
+installing ‘go1.5-json2csv-d82e60e’
 
-diff --git a/pkgs/development/tools/sassc/default.nix b/pkgs/development/tools/sassc/default.nix
-index 256bd93f1ab3..1e990b0e2e90 100644
---- a/pkgs/development/tools/sassc/default.nix
-+++ b/pkgs/development/tools/sassc/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "sassc-${version}";
--  version = "3.2.4";
-+  version = "3.3.2";
- 
-   src = fetchurl {
-     url = "https://github.com/sass/sassc/archive/${version}.tar.gz";
--    sha256 = "0ksdfv9ff5smba4vbwr1wqf3bp908rnprkp6lfssj85h9ciqq896";
-+    sha256 = "15a2b2698639dfdc7bd6a5ba7a9ecdaf8ebb9f15503fb04dea1be3133308e41d";
-   };
- 
-   patchPhase = ''
+% json2csv --help
+Usage of json2csv:
+  -d string
+        delimiter used for output values (default ",")
+  -i string
+        /path/to/input.json (optional; default is stdin)
+  -k value
+        fields to output (default [])
+  -o string
+        /path/to/output.json (optional; default is stdout)
+  -p    prints header to output
+  -v    verbose output (to stderr)
+  -version
+        print version string
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11617
+base-commit: 8ec4b45dbd2992e78cec15361acff4cfa8395c6b
