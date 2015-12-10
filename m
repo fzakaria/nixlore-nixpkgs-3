@@ -1,51 +1,81 @@
-From: "Rok Garbas" <rok@garbas.si>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] neovim: update 0.1.0 -> 0.1.1
-Date: Thu, 10 Dec 2015 20:50:52 +0000
-Message-ID: <11614.patch.9d1bbf7a020f@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] pythonPackages.acme: extract from letsencrypt derivation.
+Date: Thu, 10 Dec 2015 20:50:53 +0000
+Message-ID: <11614.patch.51bcfbe007ca@nixpkgs.nixlore.dev>
 In-Reply-To: <11614@nixpkgs.nixlore.dev>
 References: <11614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11614/commits/9d1bbf7a020f46e8944b699b0897c16433819a36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11614/commits/51bcfbe007ca77e36a7ec63297a9072164ce55c6
 X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/neovim/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/tools/admin/letsencrypt/default.nix | 22 ++++------------------
+ pkgs/top-level/python-packages.nix       | 15 +++++++++++++++
+ 2 files changed, 19 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
-index 344293d3367c..a27027406e2c 100644
---- a/pkgs/applications/editors/neovim/default.nix
-+++ b/pkgs/applications/editors/neovim/default.nix
-@@ -15,15 +15,15 @@ with stdenv.lib;
+diff --git a/pkgs/tools/admin/letsencrypt/default.nix b/pkgs/tools/admin/letsencrypt/default.nix
+index 5481ad3aaf70..2c74a677b913 100644
+--- a/pkgs/tools/admin/letsencrypt/default.nix
++++ b/pkgs/tools/admin/letsencrypt/default.nix
+@@ -1,27 +1,13 @@
+ { stdenv, pythonPackages, fetchurl, dialog }:
  
- let
- 
+-let
++pythonPackages.buildPythonPackage rec {
++  version = "0.1.0";
++  name = "letsencrypt-${version}";
++
+   src = fetchurl {
+     url = "https://github.com/letsencrypt/letsencrypt/archive/v${version}.tar.gz";
+     sha256 = "056y5bsmpc4ya5xxals4ypzsm927j6n5kwby3bjc03sy3sscf6hw";
+   };
 -  version = "0.1.0";
-+  version = "0.1.1";
+-  acme = pythonPackages.buildPythonPackage rec {
+-    name = "acme-${version}";
+-    inherit src version;
+-
+-    propagatedBuildInputs = with pythonPackages; [
+-      cryptography pyasn1 pyopenssl pyRFC3339 pytz requests2 six werkzeug mock
+-      ndg-httpsclient
+-    ];
+-
+-    buildInputs = with pythonPackages; [ nose ];
+-
+-    sourceRoot = "letsencrypt-${version}/acme";
+-  };
+-in pythonPackages.buildPythonPackage rec {
+-  name = "letsencrypt-${version}";
+-  inherit src version;
  
-   # Note: this is NOT the libvterm already in nixpkgs, but some NIH silliness:
--  neovimLibvterm = let version = "2015-02-23"; in stdenv.mkDerivation {
-+  neovimLibvterm = let version = "2015-11-06"; in stdenv.mkDerivation {
-     name = "neovim-libvterm-${version}";
- 
-     src = fetchFromGitHub {
--      sha256 = "0i2h74jrx4fy90sv57xj8g4lbjjg4nhrq2rv6rz576fmqfpllcc5";
--      rev = "20ad1396c178c72873aeeb2870bd726f847acb70";
-+      sha256 = "0f9r0wnr9ajcdd6as24igmch0n8s1annycb9f4k0vg6fngwaypy9";
-+      rev = "04781d37ce5af3f580376dc721bd3b89c434966b";
-       repo = "libvterm";
-       owner = "neovim";
+   propagatedBuildInputs = with pythonPackages; [
+     zope_interface zope_component six requests2 pytz pyopenssl psutil mock acme
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c12af9efa31b..c62715593c7b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -230,6 +230,21 @@ in modules // {
      };
-@@ -63,7 +63,7 @@ let
-     name = "neovim-${version}";
+   };
  
-     src = fetchFromGitHub {
--      sha256 = "1704f3dqf5p6hicpzf0pi21n6ymylra9prsm4azvqp86allmvnfx";
-+      sha256 = "0crswjslp687yp1cpn7nmm0j2sccqhcxryzxv1s81cgpai0fzf60";
-       rev = "v${version}";
-       repo = "neovim";
-       owner = "neovim";
++  acme = buildPythonPackage rec {
++    inherit (pkgs.letsencrypt) src version;
++
++    name = "acme-${version}";
++
++    propagatedBuildInputs = with self; [
++      cryptography pyasn1 pyopenssl pyRFC3339 pytz requests2 six werkzeug mock
++      ndg-httpsclient
++    ];
++
++    buildInputs = with self; [ nose ];
++
++    sourceRoot = "letsencrypt-${version}/acme";
++  };
++
+   actdiag = buildPythonPackage rec {
+     name = "actdiag-0.5.3";
+ 
