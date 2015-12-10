@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i18n: add color scheme option
-Date: Mon, 07 Dec 2015 16:38:26 +0000
-Message-ID: <9626.c162584009@nixpkgs.nixlore.dev>
-In-Reply-To: <9626@nixpkgs.nixlore.dev>
-References: <9626@nixpkgs.nixlore.dev>
+Subject: Re: KWin missing window resize cursor
+Date: Thu, 10 Dec 2015 12:42:30 +0000
+Message-ID: <9659.c163599023@nixpkgs.nixlore.dev>
+In-Reply-To: <9659@nixpkgs.nixlore.dev>
+References: <9659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9626#issuecomment-162584009
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9659#issuecomment-163599023
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[This](http://lpaste.net/146655) is the file generated for systemd-vconsole-setup.service so there must be something wrong. The problem is I don't know how to test this kind of changes.
+This was fixed by the upgrade to Plasma 5.4.
