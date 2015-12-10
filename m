@@ -1,61 +1,35 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "Mayeu (Cast)" <Mayeu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] simp_le: init at 20151205, fixes #11479
-Date: Thu, 10 Dec 2015 20:50:54 +0000
-Message-ID: <11614.patch.7cc6e6718ced@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] Owncloud 8.2.0 -> 8.2.1
+Date: Thu, 10 Dec 2015 20:50:55 +0000
+Message-ID: <11614.patch.0113161c55bd@nixpkgs.nixlore.dev>
 In-Reply-To: <11614@nixpkgs.nixlore.dev>
 References: <11614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11614/commits/7cc6e6718ced96f59e0389b987da860b37fb5c56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11614/commits/0113161c55bda01340b14d5eb6ef5e946fd210f3
 X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Multiple bug fixes and performance improvement.
+Hash directly taken from the Owncloud changelog.
 ---
- pkgs/tools/admin/simp_le/default.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/tools/admin/simp_le/default.nix
+ pkgs/servers/owncloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/simp_le/default.nix b/pkgs/tools/admin/simp_le/default.nix
-new file mode 100644
-index 000000000000..5f945309aac0
---- /dev/null
-+++ b/pkgs/tools/admin/simp_le/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchFromGitHub, pythonPackages }:
-+
-+pythonPackages.buildPythonPackage rec {
-+  name = "simp_le-20151205";
-+
-+  src = fetchFromGitHub {
-+    owner = "kuba";
-+    repo = "simp_le";
-+    rev = "976a33830759e66610970f92f6ec1a656a2c8335";
-+    sha256 = "0bfa5081rmjjg9sii6pn2dskd1wh0dgrf9ic9hpisawrk0y0739i";
-+  };
-+
-+  propagatedBuildInputs = with pythonPackages; [ acme cryptography pytz requests2 ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/kuba/simp_le;
-+    description = "Simple Let's Encrypt client";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ gebner ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 81e7006419da..da628ae97ca1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8352,6 +8352,8 @@ let
+diff --git a/pkgs/servers/owncloud/default.nix b/pkgs/servers/owncloud/default.nix
+index 4122e940c767..5095b95285cc 100644
+--- a/pkgs/servers/owncloud/default.nix
++++ b/pkgs/servers/owncloud/default.nix
+@@ -52,8 +52,8 @@ in {
+   };
  
-   simgear = callPackage ../development/libraries/simgear { };
+   owncloud82 = common {
+-    versiona = "8.2.0";
+-    sha256 = "fcfe99cf1c3aa06ff369e5b1a602147c08dd977af11800fe06c6a661fa5f770c";
++    versiona = "8.2.1";
++    sha256 = "5390b2172562a5bf97a46e9a621d1dd92f9b74efaccbb77978c39eb90d6988d4";
+   };
  
-+  simp_le = callPackage ../tools/admin/simp_le { };
-+
-   sfml = callPackage ../development/libraries/sfml { };
- 
-   signon = callPackage ../development/libraries/signon/old.nix {};
+ }
