@@ -1,50 +1,47 @@
 From: "Louis Taylor" <louis@kragniz.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] pythonPackages.binaryornot: init at 0.4.0
-Date: Thu, 10 Dec 2015 00:57:07 +0000
-Message-ID: <11589.patch.6f94a131e8a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] pythonPackages.whichcraft: init at 0.1.1
+Date: Thu, 10 Dec 2015 00:57:08 +0000
+Message-ID: <11589.patch.84c8763a1763@nixpkgs.nixlore.dev>
 In-Reply-To: <11589@nixpkgs.nixlore.dev>
 References: <11589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11589/commits/6f94a131e8a781fc3aa681b2953a7a44a5faf535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11589/commits/84c8763a1763b5aef93f73aef67e59f6189f1436
 X-GitHub-Login: kragniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b9e1112e762b..91a617e5bd27 100644
+index 91a617e5bd27..bd8d9b554862 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1923,6 +1923,27 @@ in modules // {
+@@ -21716,6 +21716,24 @@ in modules // {
+     };
    };
  
- 
-+  binaryornot = buildPythonPackage rec {
-+    name = "binaryornot-${version}";
-+    version = "0.4.0";
++
++  whichcraft = buildPythonPackage rec {
++    name = "whichcraft-${version}";
++    version = "0.1.1";
 +
 +    src = pkgs.fetchurl {
-+      url ="https://pypi.python.org/packages/source/b/binaryornot/${name}.tar.gz";
-+      sha256 = "1j4f51dxic39mdwf6alj7gd769wy6mhk916v031wjali51xkh3xb";
++      url = "https://github.com/pydanny/whichcraft/archive/${version}.tar.gz";
++      sha256 = "1xqp66knzlb01k30qic40vzwl51jmlsb8r96iv60m2ca6623abbv";
 +    };
 +
-+    buildInputs = with self; [ hypothesis sqlite3 ];
-+
-+    propagatedBuildInputs = with self; [ chardet ];
-+
 +    meta = {
-+      homepage = https://github.com/audreyr/binaryornot;
-+      description = "Ultra-lightweight pure Python package to check if a file is binary or text";
++      homepage = https://github.com/pydanny/whichcraft;
++      description = "Cross-platform cross-python shutil.which functionality";
 +      license = licenses.bsd3;
 +    };
 +  };
 +
 +
-   bitbucket_api = buildPythonPackage rec {
-     name = "bitbucket-api-0.4.4";
- 
+   whisper = buildPythonPackage rec {
+     name = "whisper-${version}";
+     version = "0.9.12";
