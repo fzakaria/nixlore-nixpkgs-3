@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support sensible NixOS-on-EC2 startup from userdata
-Date: Sat, 05 Dec 2015 02:25:27 +0000
-Message-ID: <6662.c162132579@nixpkgs.nixlore.dev>
-In-Reply-To: <6662@nixpkgs.nixlore.dev>
-References: <6662@nixpkgs.nixlore.dev>
+Subject: Re: backintime: can't choose udev schedule
+Date: Thu, 10 Dec 2015 16:21:55 +0000
+Message-ID: <6572.c163675971@nixpkgs.nixlore.dev>
+In-Reply-To: <6572@nixpkgs.nixlore.dev>
+References: <6572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6662#issuecomment-162132579
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6572#issuecomment-163675971
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyarly it might have broken since I merged it. I had a VM test for it but it broke and got turned off, and I haven't had time to fix it. Will check again at some point. Sorry!
+Closing this because it's old. Haven't checked if it works at current unstable.
