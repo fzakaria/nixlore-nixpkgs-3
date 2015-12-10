@@ -1,17 +1,26 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "Bevaz" <Bevaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: R package download succeeding in spite of failing from cran.stat.unipd.it
-Date: Thu, 10 Dec 2015 02:23:41 +0000
-Message-ID: <11584.c163465566@nixpkgs.nixlore.dev>
-In-Reply-To: <11584@nixpkgs.nixlore.dev>
-References: <11584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: create symlinks to gcc lib & include in ccache-links directory
+Date: Thu, 10 Dec 2015 04:24:00 +0000
+Message-ID: <11566.c163484529@nixpkgs.nixlore.dev>
+In-Reply-To: <11566@nixpkgs.nixlore.dev>
+References: <11566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11584#issuecomment-163465566
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11566#issuecomment-163484529
+X-GitHub-Login: Bevaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This could be fixed in Nixpkgs' fetchurl, by checking the hash before considering the download to be successful: https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchurl/builder.sh#L36
+> Don't know how much that matters but --hide is not going to work on BSD platforms.
 
-Or there could be more work on Nix's builtin fetchurl implementation.
+`ls` from stdenv is used in this place instead of native one:
+``` bash
+~$ nix-shell "<nixpkgs>" -A ccache
+
+[nix-shell:~]$ which ls 
+/nix/store/p48nbf29nkv54vbvwqfqccwym58zf6bb-coreutils-8.24/bin/ls
+
+[nix-shell:~]$ ls --help | grep hide                                                                                                                                                                                                  
+      --hide=PATTERN         do not list implied entries matching shell PATTERN
+```
