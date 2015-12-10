@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipse-plugin-testng: 6.9.10.201511281504 -> 6.9.10.201512020421
-Date: Thu, 10 Dec 2015 21:34:31 +0000
-Message-ID: <11613.c163755992@nixpkgs.nixlore.dev>
-In-Reply-To: <11613@nixpkgs.nixlore.dev>
-References: <11613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-fhs-userenv: don't leak file descriptors
+Date: Thu, 10 Dec 2015 21:40:41 +0000
+Message-ID: <11602.merged.1449783641@nixpkgs.nixlore.dev>
+In-Reply-To: <11602@nixpkgs.nixlore.dev>
+References: <11602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11613#issuecomment-163755992
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11602
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many thanks!
+Merged into master as 8ec4b45dbd2992e78cec15361acff4cfa8395c6b.
