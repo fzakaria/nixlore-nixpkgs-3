@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSChrootEnv requires root, possibly unnecessarily
-Date: Thu, 10 Dec 2015 21:43:12 +0000
-Message-ID: <11559.c163757986@nixpkgs.nixlore.dev>
-In-Reply-To: <11559@nixpkgs.nixlore.dev>
-References: <11559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] screen: patch CVE-2015-6806
+Date: Thu, 10 Dec 2015 22:12:05 +0000
+Message-ID: <11615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11559#issuecomment-163757986
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11615
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've left `buildFHSChrootEnv` because it has somewhat different semantics -- its sandboxes persist between runs and may be entered multiple times simultaneously. I don't know if anyone has a usecase for this, though.
+Fixes a possible denial of service of the screen tool. Patch sourced from upstream GIT repository. See https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2015-6806
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11615
+base-commit: 8ec4b45dbd2992e78cec15361acff4cfa8395c6b
