@@ -1,16 +1,15 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [WIP] Add erlang modules based on Hex.pm and rebar3
-Date: Thu, 10 Dec 2015 20:53:24 +0000
-Message-ID: <11614.c163746183@nixpkgs.nixlore.dev>
-In-Reply-To: <11614@nixpkgs.nixlore.dev>
-References: <11614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pencil: v2.0.14 -> v2.0.15
+Date: Thu, 10 Dec 2015 20:54:30 +0000
+Message-ID: <11607.merged.1449780870@nixpkgs.nixlore.dev>
+In-Reply-To: <11607@nixpkgs.nixlore.dev>
+References: <11607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11614#issuecomment-163746183
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11607
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sjmackenzie FYI
-@peti FYI
+Merged into master as 248cbef4d34ec874bb44f6a825fb88421a63c640.
