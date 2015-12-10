@@ -1,21 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Python: extracting package information from PyPI (WIP)
-Date: Thu, 10 Dec 2015 13:50:36 +0000
-Message-ID: <11587.c163624070@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2015 13:59:41 +0000
+Message-ID: <11587.c163627011@nixpkgs.nixlore.dev>
 In-Reply-To: <11587@nixpkgs.nixlore.dev>
 References: <11587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11587#issuecomment-163624070
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11587#issuecomment-163627011
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas indeed, the [Readme](https://github.com/garbas/pypi2nix#design) mentions the procedure.
+@FRidh actually i think i need to update the design a bit.
 
-What I am missing is how other Python packages fit in, and most importantly, how you would deal with packages for which you still do not know all dependencies (extension types e.g.).
+stage0: i use `pip wheel` command to create wheelhouse and run `pip freeze` to create requirements.txt
 
-An example is running `python setup.py bdist_wheel` when the package imports `numpy` in `setup.py`. If `numpy` is not available you cannot generate the wheel, right?
+stage1: requirements.txt is used to get source url and md5 (i was hoping i could also get this in stage0, but without luck for now)
 
-Yes, I will give it a try.
+stage2: figure out dependencies between packages in requirements.txt (that is why haveing stage0 is so important)
+
+stage3: generate requirement.nix, requirement_generated.nix and (empty) requirement_overrides.nix (with list of dependencies from stage2 and wheelhouse from stage0) we can generate above files)
