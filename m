@@ -1,75 +1,63 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "Peter Panaguiton" <paspanag@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] conky: build the docs, fixes #11461
-Date: Thu, 10 Dec 2015 20:50:46 +0000
-Message-ID: <11614.patch.43a1cfccf55b@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] cwm: init at 5.6, fixes #11458
+Date: Thu, 10 Dec 2015 20:50:47 +0000
+Message-ID: <11614.patch.1b0edf40c32f@nixpkgs.nixlore.dev>
 In-Reply-To: <11614@nixpkgs.nixlore.dev>
 References: <11614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11614/commits/43a1cfccf55b5e4cb8a38199373087d0f3c22e2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11614/commits/1b0edf40c32f833a0ee106d798857b8add65e403
 X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/conky/default.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ .../window-managers/cwm/default.nix           | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/cwm/default.nix
 
-diff --git a/pkgs/os-specific/linux/conky/default.nix b/pkgs/os-specific/linux/conky/default.nix
-index 62c883b6ab89..46b749f55e87 100644
---- a/pkgs/os-specific/linux/conky/default.nix
-+++ b/pkgs/os-specific/linux/conky/default.nix
-@@ -8,6 +8,12 @@
- , ibmSupport          ? true # IBM/Lenovo notebooks
- 
- # optional features with extra dependencies
+diff --git a/pkgs/applications/window-managers/cwm/default.nix b/pkgs/applications/window-managers/cwm/default.nix
+new file mode 100644
+index 000000000000..b2aa4de40c02
+--- /dev/null
++++ b/pkgs/applications/window-managers/cwm/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchFromGitHub, libX11, libXinerama, libXrandr, libXft, yacc, pkgconfig }:
 +
-+# ouch, this is ugly, but this gives the man page
-+, docsSupport         ? true, docbook2x, libxslt ? null
-+                            , man ? null, less ? null
-+                            , docbook_xsl ? null , docbook_xml_dtd_44 ? null
++stdenv.mkDerivation rec {
++  name = "cwm-5.6";
 +
- , ncursesSupport      ? true      , ncurses       ? null
- , x11Support          ? true      , xlibsWrapper           ? null
- , xdamageSupport      ? x11Support, libXdamage    ? null
-@@ -27,6 +33,10 @@
- , libxml2 ? null
- }:
- 
-+assert docsSupport         -> docbook2x != null && libxslt != null
-+                           && man != null && less != null
-+                           && docbook_xsl != null && docbook_xml_dtd_44 != null;
++  src = fetchFromGitHub {
++      owner = "chneukirchen";
++      repo = "cwm";
++      rev = "b7a8c11750d11721a897fdb8442d52f15e7a24a0";
++      sha256 = "0a0x8rgqif4kxy7hj70hck7jma6c8jy4428ybl8fz9qxgxh014ml";
++  };
 +
- assert ncursesSupport      -> ncurses != null;
- 
- assert x11Support          -> xlibsWrapper != null;
-@@ -63,11 +73,20 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     sed -i -e '/include.*CheckIncludeFile)/i include(CheckIncludeFiles)' \
-       cmake/ConkyPlatformChecks.cmake
-+  '' + optionalString docsSupport ''
-+    # Drop examples, since they contain non-ASCII characters that break docbook2x :(
-+    sed -i 's/ Example: .*$//' doc/config_settings.xml
++  buildInputs = [ libX11 libXinerama libXrandr libXft yacc pkgconfig ];
 +
-+    substituteInPlace cmake/Docbook.cmake \
-+      --replace "http://docbook.sourceforge.net/release/xsl/current/html/docbook.xsl" "${docbook_xsl}/xml/xsl/docbook/html/docbook.xsl"
-+    substituteInPlace doc/docs.xml \
-+      --replace "http://www.oasis-open.org/docbook/xml/4.4/docbookx.dtd" "${docbook_xml_dtd_44}/xml/dtd/docbook/docbookx.dtd"
-   '';
++  prePatch = ''sed -i "s@/usr/local@$out@" Makefile'';
++
++  meta = with stdenv.lib; {
++    description = "A lightweight and efficient window manager for X11";
++    homepage = https://github.com/chneukirchen/cwm;
++    maintainers = [];
++    license     = licenses.isc;
++    platforms   = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 62c598795044..1e0a94fbd60d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11290,6 +11290,8 @@ let
  
-   NIX_LDFLAGS = "-lgcc_s";
+   cvs2svn = callPackage ../applications/version-management/cvs2svn { };
  
-   buildInputs = [ pkgconfig glib cmake ]
-+    ++ optionals docsSupport        [ docbook2x libxslt man less ]
-     ++ optional  ncursesSupport     ncurses
-     ++ optional  x11Support         xlibsWrapper
-     ++ optional  xdamageSupport     libXdamage
-@@ -82,6 +101,7 @@ stdenv.mkDerivation rec {
-     ;
++  cwm = callPackage ../applications/window-managers/cwm { };
++
+   cyclone = callPackage ../applications/audio/pd-plugins/cyclone  { };
  
-   cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ]
-+    ++ optional docsSupport         "-DMAINTAINER_MODE=ON"
-     ++ optional curlSupport         "-DBUILD_CURL=ON"
-     ++ optional (!ibmSupport)       "-DBUILD_IBM=OFF"
-     ++ optional imlib2Support       "-DBUILD_IMLIB2=ON"
+   d4x = callPackage ../applications/misc/d4x { };
