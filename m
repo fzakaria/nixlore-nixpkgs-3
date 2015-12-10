@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "shiftypenguin" <shiftypenguin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pencil: v2.0.14 -> v2.0.15
-Date: Thu, 10 Dec 2015 20:54:30 +0000
-Message-ID: <11607.merged.1449780870@nixpkgs.nixlore.dev>
-In-Reply-To: <11607@nixpkgs.nixlore.dev>
-References: <11607@nixpkgs.nixlore.dev>
+Subject: Re: Firefox lacks /share/applications/
+Date: Thu, 10 Dec 2015 21:24:17 +0000
+Message-ID: <11588.c163753672@nixpkgs.nixlore.dev>
+In-Reply-To: <11588@nixpkgs.nixlore.dev>
+References: <11588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11607
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11588#issuecomment-163753672
+X-GitHub-Login: shiftypenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 248cbef4d34ec874bb44f6a825fb88421a63c640.
+Oh. thanks. That hadn't occurred to me. Maybe worth putting that in the package description?
