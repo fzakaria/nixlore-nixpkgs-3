@@ -1,31 +1,15 @@
-From: "Matthias C. M. Troffaes" <matthias.troffaes@gmail.com>
+From: "gleber" <gleber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] doc/submitting-changes: mention master -> staging merge (see issue #11460)
-Date: Thu, 10 Dec 2015 20:51:42 +0000
-Message-ID: <11614.patch.e6046739cd8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] Merge pull request #11511 from goodwillcoding/libgtop-update
+Date: Thu, 10 Dec 2015 20:51:43 +0000
+Message-ID: <11614.patch.6d13f373f41a@nixpkgs.nixlore.dev>
 In-Reply-To: <11614@nixpkgs.nixlore.dev>
 References: <11614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11614/commits/e6046739cd8dbc999c507ccced64d1990d8b35ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11614/commits/6d13f373f41a4fdd24de441d8eb196ba02db729a
 X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/submitting-changes.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
-index fe331d082506..0fd1954c528b 100644
---- a/doc/submitting-changes.xml
-+++ b/doc/submitting-changes.xml
-@@ -270,7 +270,7 @@ Additional information.
- </listitem>
- 
- <listitem>
--<para>If staging is already in a broken state, please refrain from adding extra new breakages. Stabilize it for a few days, merge into master, then resume development on staging. <link xlink:href="http://hydra.nixos.org/jobset/nixpkgs/staging#tabs-evaluations">Keep an eye on the staging evaluations here</link>.</para>
-+<para>If staging is already in a broken state, please refrain from adding extra new breakages. Stabilize it for a few days, merge into master, then resume development on staging. <link xlink:href="http://hydra.nixos.org/jobset/nixpkgs/staging#tabs-evaluations">Keep an eye on the staging evaluations here</link>. If any fixes for staging happen to be already in master, then master can be merged into staging.</para>
- </listitem>
- 
- <listitem>
+[nixlore: commit 6d13f373f41a4fdd24de441d8eb196ba02db729a is a merge and has no patch of its own.]
