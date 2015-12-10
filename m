@@ -1,15 +1,34 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] acme service: letsencrypt cert auto-renewal with simp_le
-Date: Thu, 10 Dec 2015 01:35:46 +0000
-Message-ID: <11506.c163458511@nixpkgs.nixlore.dev>
-In-Reply-To: <11506@nixpkgs.nixlore.dev>
-References: <11506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gstreamer 1.4 -> 1.6 and pitivi 0.94 -> 0.95
+Date: Thu, 10 Dec 2015 02:58:22 +0000
+Message-ID: <11491.c163470496@nixpkgs.nixlore.dev>
+In-Reply-To: <11491@nixpkgs.nixlore.dev>
+References: <11491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11506#issuecomment-163458511
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11491#issuecomment-163470496
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra Let's Encrypt is also just a [ACME](https://en.wikipedia.org/wiki/Automated_Certificate_Management_Environment) provider, so we should probably just call it `acme`. Would avoid confusion down the road when (if) other CAs support the protocol.
+Thanks for the report and detailed explanation!
+
+It turn out that cheese did  specify "deadline=1" as defaults in:
+
+```
+  $gst-plugins-good/share/gstreamer-1.0/presets/GstVP8Enc.prs
+```
+
+but it can't find the vp8enc preset in gst-plugins-good, complain with:
+
+```
+(cheese:9615): cheese-WARNING **: Can't find vp8enc preset: "Profile Realtime",
+using alternate preset: "Cheese Realtime".
+If you see this, make a bug report!
+```
+
+then `~/.local/share/gstreamer-1.0/presets/GstVP8Enc.prs` is used, which has `deadline=0`.
+
+Dose cheese works fine with "Profile Realtime"?
+(copy GStVP8Enc.prs from gst-plugins-good to `~/.local/share/gstreamer-1.0/presets/`)
