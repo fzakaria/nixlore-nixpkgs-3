@@ -1,21 +1,15 @@
-From: "kragniz" <kragniz@users.noreply.github.com>
+From: "gleber" <gleber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add cookiecutter
-Date: Thu, 10 Dec 2015 23:06:34 +0000
-Message-ID: <11589.c163781551@nixpkgs.nixlore.dev>
-In-Reply-To: <11589@nixpkgs.nixlore.dev>
-References: <11589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [WIP] Add erlang modules based on Hex.pm and rebar3
+Date: Thu, 10 Dec 2015 23:07:28 +0000
+Message-ID: <11614.c163781730@nixpkgs.nixlore.dev>
+In-Reply-To: <11614@nixpkgs.nixlore.dev>
+References: <11614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11589#issuecomment-163781551
-X-GitHub-Login: kragniz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11614#issuecomment-163781730
+X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not seeing any references to flask outside of docs in:
-
-```
-$ grep -ri flask ~/git/cookiecutter
-```
-
-Is there somewhere else it could be picking it up?
+I've put registry file into repo for now, but as @obadz pointed out, this won't fly since the file is too big. I will replace it later with external git repo which would store snapshots of this file and be automatically managed by the tooling which will create .nix files for erlang packages.
