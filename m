@@ -1,15 +1,17 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "anicole" <anicole@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] More strict commit policy for stable branch
-Date: Thu, 10 Dec 2015 19:13:41 +0000
-Message-ID: <11609.c163722276@nixpkgs.nixlore.dev>
-In-Reply-To: <11609@nixpkgs.nixlore.dev>
-References: <11609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grub: fix typo in variable name (trivial)
+Date: Thu, 10 Dec 2015 19:23:21 +0000
+Message-ID: <11611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11609#issuecomment-163722276
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11611
+X-GitHub-Login: anicole
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
+Fix a typo in error message for assertion
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11611
+base-commit: 3f842516a176a8e39cbf3d1f9219a7f9e3c62dd6
