@@ -1,15 +1,21 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jekyll doesn't seem to work
-Date: Thu, 10 Dec 2015 01:12:54 +0000
-Message-ID: <11564.c163455071@nixpkgs.nixlore.dev>
-In-Reply-To: <11564@nixpkgs.nixlore.dev>
-References: <11564@nixpkgs.nixlore.dev>
+Subject: Re: pptp package contains pptpsetup, which references pptpd, but not pptpd
+Date: Thu, 10 Dec 2015 01:13:59 +0000
+Message-ID: <11563.c163455217@nixpkgs.nixlore.dev>
+In-Reply-To: <11563@nixpkgs.nixlore.dev>
+References: <11563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11564#issuecomment-163455071
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11563#issuecomment-163455217
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[v8 standalone is also listed](https://github.com/rails/execjs), so I guess it supports both?
+Yes, pptpsetup  should be patched to replace
+
+```
+`which pppd`
+```
+
+by `${pptp}/bin/pptp`
