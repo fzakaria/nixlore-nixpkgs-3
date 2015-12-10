@@ -1,27 +1,19 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] doc: Improve cherry-picked commit message example.
-Date: Thu, 10 Dec 2015 18:32:52 +0000
-Message-ID: <11609.patch.b425fc75317c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] doc: Add a note about using git cherry-pick -x.
+Date: Thu, 10 Dec 2015 18:32:53 +0000
+Message-ID: <11609.patch.ae5c6afef623@nixpkgs.nixlore.dev>
 In-Reply-To: <11609@nixpkgs.nixlore.dev>
 References: <11609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11609/commits/b425fc75317c6be09248bb06bc0acc30ab92c462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11609/commits/ae5c6afef6235adaa4c720ebbd47214d4c7b38fc
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was using Cherry-picked-from and Cherry-pick-reason because it looked
-more consistent in the commit message.
-
-But as @edolstra mentioned, git cherry-pick -x already provides a
-message, which would be inconsistent of course.
-
-However, looking at it from a more "big picture"ish perspective, the
-"(cherry picked from commit ...)" is a standard Git message so it
-probably is a better idea to leave it like that for consistency with
-other cherry picks.
+Another suggestion by @edolstra. Most of the people already did this
+when cherry-picking to stable, but with this note it's now official :-)
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
@@ -29,19 +21,19 @@ Signed-off-by: aszlig <aszlig@redmoonstudios.org>
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
-index 3996e0b2e199..c2ddce9bfb9e 100644
+index c2ddce9bfb9e..e130aade455f 100644
 --- a/doc/submitting-changes.xml
 +++ b/doc/submitting-changes.xml
-@@ -288,9 +288,9 @@ nixos: Refactor the world.
- 
- The original commit message describing the reason why the world was torn apart.
- 
--Cherry-picked-from: abcdef
--Cherry-pick-reason: I just had a gut feeling that this would also be wanted by
--                    people from the stone age.
-+(cherry picked from commit abcdef)
-+Reason: I just had a gut feeling that this would also be wanted by people from
-+        the stone age.
- </screen>
+@@ -278,9 +278,9 @@ Additional information.
  </listitem>
  
+ <listitem>
+-<para>If you're cherry-picking and/or commit to a stable release branch, add a
+-      clear description about the reason this needs to be included in the
+-      release branch.
++<para>If you're cherry-picking and/or commit to a stable release branch always
++       use <command>git cherry-pick -x</command> add a clear description about
++       the reason why this needs to be included in the release branch.
+ </para>
+ <para>An example of a cherry-picked commit would look like this:</para>
+ <screen>
