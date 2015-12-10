@@ -1,37 +1,47 @@
 From: "Louis Taylor" <louis@kragniz.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] pythonPackages.future: 0.14.3 -> 0.15.2
-Date: Thu, 10 Dec 2015 00:57:09 +0000
-Message-ID: <11589.patch.d0db3c2d52e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] pythonPackages.ruamel_yaml: init at 0.10.13
+Date: Thu, 10 Dec 2015 00:57:10 +0000
+Message-ID: <11589.patch.a5846c6c51d4@nixpkgs.nixlore.dev>
 In-Reply-To: <11589@nixpkgs.nixlore.dev>
 References: <11589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11589/commits/d0db3c2d52e754205008c9b19d9a0e66e5a24b7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11589/commits/a5846c6c51d43b2e956dcf9f77451aaf590f3def
 X-GitHub-Login: kragniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bd8d9b554862..7168f3c3294c 100644
+index 7168f3c3294c..50c1dd190f3c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8549,12 +8549,12 @@ in modules // {
+@@ -17544,6 +17544,24 @@ in modules // {
+     };
    };
  
-   future = buildPythonPackage rec {
--    version = "0.14.3";
-+    version = "0.15.2";
-     name = "future-${version}";
++  ruamel_yaml = buildPythonPackage rec {
++    name = "ruamel.yaml-${version}";
++    version = "0.10.13";
++
++    src = pkgs.fetchurl {
++      url = "https://pypi.python.org/packages/source/r/ruamel.yaml/${name}.tar.gz";
++      sha256 = "0r9mn5lm9dcxpy0wpn18cp7i5hkvjvknv3dxg8d9ca6km39m4asn";
++    };
++
++    propagatedBuildInputs = with self; [ ruamel_base ruamel_ordereddict ];
++
++    meta = {
++      description = "YAML parser/emitter that supports roundtrip preservation of comments, seq/map flow style, and map key order";
++      homepage = https://bitbucket.org/ruamel/yaml;
++      license = licenses.mit;
++    };
++  };
++
+   runsnakerun = buildPythonPackage rec {
+     name = "runsnakerun-2.0.4";
  
-     src = pkgs.fetchurl {
-       url = "http://github.com/PythonCharmers/python-future/archive/v${version}.tar.gz";
--      sha256 = "0hgp9kq7h4ipw8ax5xvvkyh3bkqw361d3rndvb9xix01h9j9mi3p";
-+      sha256 = "0vm61j5br6jiry6pgcxnwvxhki8ksnirp7k9mcbmxmgib3r60xd3";
-     };
- 
-     propagatedBuildInputs = with self; optionals isPy26 [ importlib argparse ];
