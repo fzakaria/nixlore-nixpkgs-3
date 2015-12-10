@@ -1,19 +1,33 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Extract the names of the authors from the git log
-Date: Thu, 10 Dec 2015 07:44:38 +0000
-Message-ID: <11557.c163525662@nixpkgs.nixlore.dev>
-In-Reply-To: <11557@nixpkgs.nixlore.dev>
-References: <11557@nixpkgs.nixlore.dev>
+Subject: gitlab doesn't work on non-NixOS host systems
+Date: Thu, 10 Dec 2015 07:56:42 +0000
+Message-ID: <11592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11557#issuecomment-163525662
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11592
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, because this is hosted on GitHub, it's covered by their ToS, in particular [this part](https://help.github.com/articles/github-terms-of-service/#f-copyright-and-content-ownership):
+When trying to install gitlab using `nix-env -i gitlab` on openSUSE11, the installation process crashes with the error:
 
-> By setting your repositories to be viewed publicly, you agree to allow others to view and fork your repositories.
+```
+...
+2907 /tmp/nix-build-gitlab-7.4.2.drv-0/config/environment.rb
 
-The right to fork seems to cover freedoms 1, 2, and 3 of free software; freedom 0 (the right to run) is less clear. But if it is a reasonable FOSS license, we could just point to that sentence for any licensing questions, and not bother with a CLA, CAA, or copyright file.
+* Process memory map:
+
+00400000-00401000 r-xp 00000000 00:1c 24189700                           ~/opt/nix-mnt/nix-1.10-x86_64-linux/store/i2sy75caqgk7x1yl33aaschykqqg87ax-ruby-2.1.3-p0/bin/ruby
+00600000-00601000 rwxp 00000000 00:1c 24189700                           ~/opt/nix-mnt/nix-1.10-x86_64-linux/store/i2sy75caqgk7x1yl33aaschykqqg87ax-ruby-2.1.3-p0/bin/ruby
+...
+...
+You may have encountered a bug in the Ruby interpreter or extension libraries.
+```
+
+How can I fix this problem?
+
+[crash.log.txt](https://github.com/NixOS/nixpkgs/files/57752/crash.log.txt)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11592
