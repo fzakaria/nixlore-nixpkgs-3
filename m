@@ -1,15 +1,27 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "rvlander" <rvlander@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.composer: 1.0.0-alpha10 -> 1.0.0-alpha11
-Date: Thu, 10 Dec 2015 20:02:32 +0000
-Message-ID: <11606.merged.1449777752@nixpkgs.nixlore.dev>
-In-Reply-To: <11606@nixpkgs.nixlore.dev>
-References: <11606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgres-bdr (WIP)
+Date: Thu, 10 Dec 2015 20:06:59 +0000
+Message-ID: <11612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11606
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11612
+X-GitHub-Login: rvlander
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e62a90767e8abb01bcd795f6b36fbc3f1e9cef3e.
+This PR is a WIP. Please do _NOT_ merge.
+Posgresql BDR aims at providing multi-master logical replication capabilities to Postgres.
+
+This expression is a draft. Beeing a beginner at writing nix expressions, I want to make sure I am on the right path.
+
+TODO list:
+- [x] make a expression that builds for the most recent version of Postgres + BDR
+- [ ] test the resulting build
+- [ ] add meta data (getting weird error when trying to add them)
+- [ ] try to build BDR world
+- [ ] support older versions of Postgres schema
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11612
+base-commit: a60895a9caf651cf361a9467a257d450bb8b7255
