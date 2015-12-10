@@ -1,15 +1,15 @@
-From: "kragniz" <kragniz@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildPythonPackage: fix typos
-Date: Thu, 10 Dec 2015 01:36:42 +0000
-Message-ID: <11590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPythonPackage: fix typos
+Date: Thu, 10 Dec 2015 01:36:43 +0000
+Message-ID: <11590.c163458690@nixpkgs.nixlore.dev>
+In-Reply-To: <11590@nixpkgs.nixlore.dev>
+References: <11590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11590
-X-GitHub-Login: kragniz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11590#issuecomment-163458690
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/11590
-base-commit: 98bd11125f0513e2c04ddf6a8faa06f2b6673fea
+By analyzing the blame information on this pull request, we identified @domenkozar, @civodul and @offlinehacker to be potential reviewers
