@@ -1,69 +1,162 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] tlp: use module_init_tools, avoid recompilation for nixos
-Date: Thu, 10 Dec 2015 20:50:19 +0000
-Message-ID: <11614.patch.ae7ff0208164@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] primus: 1.0.0748176 -> 20151204, add useNvidia flag
+Date: Thu, 10 Dec 2015 20:50:20 +0000
+Message-ID: <11614.patch.56ffc2ecd2d3@nixpkgs.nixlore.dev>
 In-Reply-To: <11614@nixpkgs.nixlore.dev>
 References: <11614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11614/commits/ae7ff0208164bee5f965ad1eb5852aa26da332b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11614/commits/56ffc2ecd2d37c29dfa56af7841fa31837702502
 X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/hardware/tlp.nix | 5 ++++-
- pkgs/tools/misc/tlp/default.nix         | 4 ++--
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ pkgs/tools/X11/primus/builder.sh  | 12 -----------
+ pkgs/tools/X11/primus/default.nix | 33 +++++++++--------------------
+ pkgs/tools/X11/primus/lib.nix     | 35 ++++++++++++++++++++++---------
+ pkgs/top-level/all-packages.nix   | 13 ++++++------
+ 4 files changed, 41 insertions(+), 52 deletions(-)
+ delete mode 100644 pkgs/tools/X11/primus/builder.sh
 
-diff --git a/nixos/modules/services/hardware/tlp.nix b/nixos/modules/services/hardware/tlp.nix
-index 23b6edcefd1a..6427c5be6818 100644
---- a/nixos/modules/services/hardware/tlp.nix
-+++ b/nixos/modules/services/hardware/tlp.nix
-@@ -10,7 +10,6 @@ enableRDW = config.networking.networkmanager.enable;
- 
- tlp = pkgs.tlp.override {
-   inherit enableRDW;
--  kmod = config.system.sbin.modprobe;
- };
- 
- # XXX: We can't use writeTextFile + readFile here because it triggers
-@@ -69,6 +68,8 @@ in
-           ExecStart = "${tlp}/bin/tlp init start";
-           ExecStop = "${tlp}/bin/tlp init stop";
-         };
-+
-+        environment.MODULE_DIR="/run/current-system/kernel-modules/lib/modules/";
-       };
- 
-       tlp-sleep = {
-@@ -87,6 +88,8 @@ in
-           ExecStart = "${tlp}/bin/tlp suspend";
-           ExecStop = "${tlp}/bin/tlp resume";
-         };
-+
-+        environment.MODULE_DIR="/run/current-system/kernel-modules/lib/modules/";
-       };
-     };
- 
-diff --git a/pkgs/tools/misc/tlp/default.nix b/pkgs/tools/misc/tlp/default.nix
-index 52d79a9bd5d2..d21b4fb2f3f8 100644
---- a/pkgs/tools/misc/tlp/default.nix
-+++ b/pkgs/tools/misc/tlp/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchFromGitHub, makeWrapper, perl, systemd, iw, rfkill, hdparm, ethtool, inetutils
--, kmod, pciutils, smartmontools, x86_energy_perf_policy
-+, module_init_tools, pciutils, smartmontools, x86_energy_perf_policy
- , enableRDW ? false, networkmanager
+diff --git a/pkgs/tools/X11/primus/builder.sh b/pkgs/tools/X11/primus/builder.sh
+deleted file mode 100644
+index 3c6b6afdc09f..000000000000
+--- a/pkgs/tools/X11/primus/builder.sh
++++ /dev/null
+@@ -1,12 +0,0 @@
+-source $stdenv/setup
+-
+-cp -r $src src
+-cd src
+-
+-export LIBDIR=$out/lib
+-export PRIMUS_libGLa=$nvidia/lib/libGL.so
+-export PRIMUS_libGLd=$mesa/lib/libGL.so
+-export PRIMUS_LOAD_GLOBAL=$mesa/lib/libglapi.so
+-
+-make
+-ln -s $LIBDIR/libGL.so.1 $LIBDIR/libGL.so
+diff --git a/pkgs/tools/X11/primus/default.nix b/pkgs/tools/X11/primus/default.nix
+index 1aa7909a43d6..f0a971dde18f 100644
+--- a/pkgs/tools/X11/primus/default.nix
++++ b/pkgs/tools/X11/primus/default.nix
+@@ -5,31 +5,18 @@
+ # Other distributions do the same.
+ { stdenv
+ , primusLib
+-, writeScript
++, writeScriptBin
+ , primusLib_i686 ? null
++, useNvidia ? true
  }:
+-with stdenv.lib;
++
+ let
+-  version = "1.0.0748176";
+-  ldPath = makeLibraryPath ([primusLib] ++ optional (primusLib_i686 != null) primusLib_i686);
+-  primusrun = writeScript "primusrun"
+-''
++  primus = if useNvidia then primusLib else primusLib.override { nvidia_x11 = null; };
++  primus_i686 = if useNvidia then primusLib_i686 else primusLib_i686.override { nvidia_x11 = null; };
++  ldPath = stdenv.lib.makeLibraryPath ([primus] ++ stdenv.lib.optional (primusLib_i686 != null) primus_i686);
++
++in writeScriptBin "primusrun" ''
++  #!${stdenv.shell}
+   export LD_LIBRARY_PATH=${ldPath}:$LD_LIBRARY_PATH
+   exec "$@"
+-'';
+-in
+-stdenv.mkDerivation {
+-  name = "primus-${version}";
+-  builder = writeScript "builder"
+-  ''
+-  source $stdenv/setup
+-  mkdir -p $out/bin
+-  cp ${primusrun} $out/bin/primusrun
+-  '';
+-
+-  meta = {
+-    homepage = https://github.com/amonakov/primus;
+-    description = "Faster OpenGL offloading for Bumblebee";
+-    maintainers = with maintainers; [ coconnor ];
+-  };
+-}
++''
+diff --git a/pkgs/tools/X11/primus/lib.nix b/pkgs/tools/X11/primus/lib.nix
+index 96a4ac16c9b1..ce8059331092 100644
+--- a/pkgs/tools/X11/primus/lib.nix
++++ b/pkgs/tools/X11/primus/lib.nix
+@@ -1,20 +1,35 @@
+ { stdenv, fetchgit
+ , xlibsWrapper, mesa
+-, nvidia
++, nvidia_x11 ? null
++, libX11
+ }:
+-let
+-  version = "1.0.0748176";
+-in
++
+ stdenv.mkDerivation {
+-  name = "primus-lib-${version}";
++  name = "primus-lib-20151204";
++
+   src = fetchgit {
+     url = git://github.com/amonakov/primus.git;
+-    rev = "074817614c014e3a99259388cb18fd54648b659a";
+-    sha256 = "0mrh432md6zrm16avxyk57mgszrqpgwdjahspchvlaccqxp3x82v";
++    rev = "d1afbf6fce2778c0751eddf19db9882e04f18bfd";
++    sha256 = "8f095b5e2030cdb155a42a49873832843c1e4dc3087a6fb94d198de982609923";
+   };
  
-@@ -27,7 +27,7 @@ in stdenv.mkDerivation {
-   buildInputs = [ perl ];
+-  inherit nvidia mesa;
++  buildInputs = [ libX11 mesa ];
++
++  makeFlags = [ "LIBDIR=$(out)/lib"
++                "PRIMUS_libGLa=${if nvidia_x11 == null then mesa else nvidia_x11}/lib/libGL.so"
++                "PRIMUS_libGLd=${mesa}/lib/libGL.so"
++                "PRIMUS_LOAD_GLOBAL=${mesa}/lib/libglapi.so"
++              ];
  
-   paths = lib.makeSearchPath "bin"
--          ([ iw rfkill hdparm ethtool inetutils systemd kmod pciutils smartmontools
-+          ([ iw rfkill hdparm ethtool inetutils systemd module_init_tools pciutils smartmontools
-              x86_energy_perf_policy
-            ]
-            ++ lib.optional enableRDW networkmanager
+-  buildInputs = [ xlibsWrapper mesa ];
+-  builder = ./builder.sh;
++  installPhase = ''
++    ln -s $out/lib/libGL.so.1 $out/lib/libGL.so
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Low-overhead client-side GPU offloading";
++    homepage = https://github.com/amonakov/primus;
++    platforms = platforms.linux;
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ abbradar ];
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ffeb3dd4dc0e..b5932c0d6e7c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13387,15 +13387,14 @@ let
+ 
+   virtualgl = callPackage ../tools/X11/virtualgl { };
+ 
+-  primus = callPackage ../tools/X11/primus {
+-    primusLib = callPackage ../tools/X11/primus/lib.nix {
+-      nvidia = linuxPackages.nvidia_x11;
+-    };
+ 
++  primusLib = callPackage ../tools/X11/primus/lib.nix {
++    nvidia_x11 = linuxPackages.nvidia_x11.override { libsOnly = true; };
++  };
++
++  primus = callPackage ../tools/X11/primus {
+     primusLib_i686 = if system == "x86_64-linux"
+-      then callPackage_i686 ../tools/X11/primus/lib.nix {
+-             nvidia = pkgsi686Linux.linuxPackages.nvidia_x11.override { libsOnly = true; };
+-           }
++      then pkgsi686Linux.primusLib
+       else null;
+   };
+ 
