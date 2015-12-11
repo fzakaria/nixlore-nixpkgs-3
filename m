@@ -1,31 +1,21 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "rongcuid" <rongcuid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flashplayer is not using archives
-Date: Fri, 11 Dec 2015 04:19:16 +0000
-Message-ID: <11571.c163835366@nixpkgs.nixlore.dev>
-In-Reply-To: <11571@nixpkgs.nixlore.dev>
-References: <11571@nixpkgs.nixlore.dev>
+Subject: SDDM Setup Script
+Date: Fri, 11 Dec 2015 04:53:45 +0000
+Message-ID: <11622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11571#issuecomment-163835366
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11622
+X-GitHub-Login: rongcuid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The workaround from #10571 should work:
+Is there a way to manage the setup scripts for SDDM? A custom `XSetup` script is needed to use NVIDIA Optimus driver without Bumblebee (which does not work in my case). I am using KDE plasma 5 so SDDM is preferred.
 
-``` nix
-  nixpkgs.config = {
-    allowUnfree = true;
-    firefox.enableAdobeFlash = true;
-    packageOverrides = pkgs: rec {
-       flashplayer = pkgs.stdenv.lib.overrideDerivation pkgs.flashplayer (oldAttrs: {
-        name = "flashplayer-11.2.202.554";
-        src = pkgs.fetchurl {
-          url = "http://fpdownload.adobe.com/get/flashplayer/pdc/11.2.202.554/install_flash_player_11_linux.x86_64.tar.gz";
-          sha256 = "15zziclffvsa0wpygkwzbh3v367n73pmzwsnkanhg75rv28dgl3x";
-        };
-      });
-    };
-  };
-```
+Side problem: Apparently SDDM theme "breeze" does not work as intended. I will test those on both 15.09 and unstable
+
+Reference:
+https://wiki.archlinux.org/index.php/NVIDIA_Optimus#SDDM
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11622
