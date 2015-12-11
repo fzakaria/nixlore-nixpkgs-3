@@ -1,17 +1,19 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifi:Update download location
-Date: Fri, 11 Dec 2015 11:35:46 +0000
-Message-ID: <11621.c163916488@nixpkgs.nixlore.dev>
-In-Reply-To: <11621@nixpkgs.nixlore.dev>
-References: <11621@nixpkgs.nixlore.dev>
+Subject: Re: loadlocale.c LC_COLLATE error on Fedora 23
+Date: Fri, 11 Dec 2015 11:49:38 +0000
+Message-ID: <11631.c163920080@nixpkgs.nixlore.dev>
+In-Reply-To: <11631@nixpkgs.nixlore.dev>
+References: <11631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11621#issuecomment-163916488
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11631#issuecomment-163920080
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the old link no longer works.
+seems these two are related:
+https://github.com/NamelessRom/android_build/commit/2dd3a55e3b0a6973be3550f776d5f18450c081c0
+https://code.google.com/p/android/issues/detail?id=195639
 
-...Github doesn't seem to give me a way of changing the commit message.
+seems you have to change the flex usage or down/upgrade glibc eventually. just play a bit with the different versions.
