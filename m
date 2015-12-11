@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: 3.2.2 -> 3.2.3
-Date: Fri, 11 Dec 2015 13:28:38 +0000
-Message-ID: <11629.merged.1449840518@nixpkgs.nixlore.dev>
-In-Reply-To: <11629@nixpkgs.nixlore.dev>
-References: <11629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python: new packages
+Date: Fri, 11 Dec 2015 13:28:46 +0000
+Message-ID: <11600.merged.1449840526@nixpkgs.nixlore.dev>
+In-Reply-To: <11600@nixpkgs.nixlore.dev>
+References: <11600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11629
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11600
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5e7d1411dd12df5a60a5454e06d5af1a3f0b362.
+Merged into master as 54d9db52fa38c69e26fbbc9fe3991d5db7ad81d5.
