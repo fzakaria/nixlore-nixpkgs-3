@@ -1,15 +1,15 @@
-From: "a1russell" <a1russell@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwarf-fortress: add phoebus
-Date: Fri, 11 Dec 2015 12:27:44 +0000
-Message-ID: <11301.c163926710@nixpkgs.nixlore.dev>
-In-Reply-To: <11301@nixpkgs.nixlore.dev>
-References: <11301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gstreamer 1.4 -> 1.6 and pitivi 0.94 -> 0.95
+Date: Fri, 11 Dec 2015 12:39:50 +0000
+Message-ID: <11491.c163928491@nixpkgs.nixlore.dev>
+In-Reply-To: <11491@nixpkgs.nixlore.dev>
+References: <11491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11301#issuecomment-163926710
-X-GitHub-Login: a1russell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11491#issuecomment-163928491
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@the-kenny @jagajaga I got rid of `themesThatWorkWithCurrentVersion` and `themeToUse` variables as both of you suggested.
+I open a new issue for cheese, OK to merge this one?
