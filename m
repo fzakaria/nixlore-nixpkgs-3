@@ -1,21 +1,15 @@
-From: "rongcuid" <rongcuid@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SDDM Setup Script
-Date: Fri, 11 Dec 2015 04:53:45 +0000
-Message-ID: <11622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkt: add service
+Date: Fri, 11 Dec 2015 04:55:34 +0000
+Message-ID: <11565.c163839644@nixpkgs.nixlore.dev>
+In-Reply-To: <11565@nixpkgs.nixlore.dev>
+References: <11565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11622
-X-GitHub-Login: rongcuid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11565#issuecomment-163839644
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a way to manage the setup scripts for SDDM? A custom `XSetup` script is needed to use NVIDIA Optimus driver without Bumblebee (which does not work in my case). I am using KDE plasma 5 so SDDM is preferred.
-
-Side problem: Apparently SDDM theme "breeze" does not work as intended. I will test those on both 15.09 and unstable
-
-Reference:
-https://wiki.archlinux.org/index.php/NVIDIA_Optimus#SDDM
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11622
+@jagajaga Ok now you can turn it off, configure the date and modify the options, which should make everyone happy. :)
