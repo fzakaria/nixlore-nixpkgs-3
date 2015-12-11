@@ -1,31 +1,25 @@
 From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: darwin: perl: libwww build tests fail on darwin (sandbox)
-Date: Fri, 11 Dec 2015 06:59:22 +0000
-Message-ID: <11624@nixpkgs.nixlore.dev>
+Subject: darwin: serf build fails on darwin (sandbox)
+Date: Fri, 11 Dec 2015 07:01:22 +0000
+Message-ID: <11625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11625
 X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build passes when sandbox is disabled.
+Build passes with sandbox false.
 
 ```
-Test Summary Report
--------------------
-t/local/get.t         (Wstat: 0 Tests: 1 Failed: 1)
-  Failed test:  1
-  Parse errors: Bad plan.  You planned 0 tests but ran 1.
-Files=16, Tests=130, 17 wallclock secs ( 0.11 usr  0.05 sys +  2.31 cusr  0.90 csys =  3.37 CPU)
-Result: FAIL
-Failed 1/16 test programs. 1/130 subtests failed.
-Makefile:1067: recipe for target 'test_dynamic' failed
-make: *** [test_dynamic] Error 255
-builder for ‘/nix/store/av7q9k2lx8z5w82q5dsyrjk57rlmbmy9-perl-libwww-perl-6.13.drv’ failed with exit code 2
-``
+clang-3.7: warning: argument unused during compilation: '-L/usr/lib'
+ar rc libserf-1.a context.o incoming.o outgoing.o ssltunnel.o buckets/aggregate_buckets.o buckets/allocator.o buckets/barrier_buckets.o buckets/buckets.o buckets/bwtp_buckets.o buckets/chunk_buckets.o buckets/dechunk_buckets.o buckets/deflate_buckets.o buckets/file_buckets.o buckets/headers_buckets.o buckets/iovec_buckets.o buckets/limit_buckets.o buckets/mmap_buckets.o buckets/request_buckets.o buckets/response_body_buckets.o buckets/response_buckets.o buckets/simple_buckets.o buckets/socket_buckets.o buckets/ssl_buckets.o auth/auth.o auth/auth_basic.o auth/auth_digest.o auth/auth_spnego.o auth/auth_spnego_gss.o auth/auth_spnego_sspi.o
+ar: temporary file: Operation not permitted
+scons: *** [libserf-1.a] Error 1
+scons: building terminated because of errors.
+builder for ‘/nix/store/bsh3ss7wpaajazcxlaq717d4jbmk51pp-serf-1.3.7.drv’ failed with exit code 2
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/11624
+GitHub: https://github.com/NixOS/nixpkgs/issues/11625
