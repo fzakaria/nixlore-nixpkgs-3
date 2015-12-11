@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "a1russell" <a1russell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] acme service: letsencrypt cert auto-renewal with simp_le
-Date: Fri, 11 Dec 2015 11:48:17 +0000
-Message-ID: <11506.c163919913@nixpkgs.nixlore.dev>
-In-Reply-To: <11506@nixpkgs.nixlore.dev>
-References: <11506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwarf-fortress: add phoebus
+Date: Fri, 11 Dec 2015 12:27:44 +0000
+Message-ID: <11301.c163926710@nixpkgs.nixlore.dev>
+In-Reply-To: <11301@nixpkgs.nixlore.dev>
+References: <11301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11506#issuecomment-163919913
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11301#issuecomment-163926710
+X-GitHub-Login: a1russell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar Sorry for not getting back to you sooner, will look at this later today and incorporate your changes. Thanks! :beers:
+@the-kenny @jagajaga I got rid of `themesThatWorkWithCurrentVersion` and `themeToUse` variables as both of you suggested.
