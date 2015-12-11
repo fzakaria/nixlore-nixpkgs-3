@@ -1,33 +1,53 @@
-From: "silverhook" <silverhook@users.noreply.github.com>
+From: "deeky666" <deeky666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Extract the names of the authors from the git log
-Date: Fri, 11 Dec 2015 00:12:14 +0000
-Message-ID: <11557.c163792563@nixpkgs.nixlore.dev>
-In-Reply-To: <11557@nixpkgs.nixlore.dev>
-References: <11557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Make php and phpPackages extension directory consistent
+Date: Fri, 11 Dec 2015 00:29:27 +0000
+Message-ID: <11619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11557#issuecomment-163792563
-X-GitHub-Login: silverhook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11619
+X-GitHub-Login: deeky666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hrdinka, don’t assume that there are no implications and pitfalls following the current state of the project. For starters, the way things are set up right now, if anyone looks at it outside GitHub, it looks like @edolstra holds the copyright in the whole repo – which, since no-one assigned him the rights, is not true. Also it’s not unambiguous whether the all the nix expressions that don’t mention any licence are either a) under the `COPYING` found in the root folder or b) under full copyright (of an unknown author).
+Fixes issue #11618 .
 
-One of the issues is what this pull request is trying to solve: getting the **right** of an author and a copyright holder (two different persons in this case) **to be properly attributed**. …then we – and here I have to carry much of the blame – veered off into the much broader issue of how to handle copyright and licences properly in a project.
+Extension directory in profile before:
 
-Also, don’t confuse the inbound and outbound licence. All those things about DCO, FLA, CAA, CLA etc. are **inbound licences** – under which licence the project gets and can use your contributions (i.e. it’s upstream). What you’re talking about here is the **outbound licence** – the licence that the project as a whole is being offered under to the public (i.e. its downstream). I hope it will be helpful in the future at least.
+```
+root@a4a1c46b4e9a:/# ls -ali /nix/var/nix/profiles/zosch/lib/php/extensions/                      
+total 24
+13778796 dr-xr-xr-x 2 root nixbld 4096 Jan  1  1970 .
+13778778 dr-xr-xr-x 3 root nixbld 4096 Jan  1  1970 ..
+13778797 lrwxrwxrwx 1 root nixbld   85 Jan  1  1970 apcu.so -> /nix/store/xwiamby7pbnx8zmwpa68rqbmgwal7v97-php-apcu-4.0.7/lib/php/extensions/apcu.so
+13778798 lrwxrwxrwx 1 root nixbld   95 Jan  1  1970 no-debug-zts-20131226 -> /nix/store/5bv024pmkg4p6kx49b5g3mqycbsfyz6w-php-5.6.15/lib/php/extensions/no-debug-zts-20131226
+13778799 lrwxrwxrwx 1 root nixbld   94 Jan  1  1970 pthreads.so -> /nix/store/mmi3rlnqwrjn283rcq4w79jgbvnzs0lm-php-pthreads-2.0.10/lib/php/extensions/pthreads.so
+13778800 lrwxrwxrwx 1 root nixbld   89 Jan  1  1970 xdebug.so -> /nix/store/dwbp7avnlcask7dd3a9ywhgis4y3hm2g-php-xdebug-2.3.1/lib/php/extensions/xdebug.so
 
-Personally, I think it makes a lot of sense to keep “nixpgks” under a lax licence such as MIT/BSD. We are talking about “simple” nix expressions / packaging scripts, not complex code. Also there is little damage if anyone forks those and continues to distribute them under a proprietary licence.
+root@a4a1c46b4e9a:/# ls -ali /nix/var/nix/profiles/zosch/lib/php/extensions/no-debug-zts-20131226/
+total 444
+13774978 dr-xr-xr-x 2 root nixbld   4096 Jan  1  1970 .
+13774899 dr-xr-xr-x 3 root nixbld   4096 Jan  1  1970 ..
+13778726 -r-xr-xr-x 1 root nixbld 268300 Jan  1  1970 opcache.a
+13775037 -r-xr-xr-x 1 root nixbld 175298 Jan  1  1970 opcache.so
+```
 
-IMHO, again, since we’re talking about a repository of packages in a distro and these usually have:
-- one (or few) contributor per package; and
-- a maintainer per package (or group of packages); and
-- packages (nix expressions) are very independent of each other and self-contained; and
-- one package (nix expression) spans one (or very few) file(s)
+Extension directory in profile after:
 
-it would be **easiest if everyone just adds their name into the copyright header of the nix expression file** they contribute to and that the file mentions or points to the licence.
+```
+root@a4a1c46b4e9a:/# ls -ali /nix/var/nix/profiles/zosch/lib/php/extensions/
+total 28
+13805981 dr-xr-xr-x 2 root nixbld 4096 Jan  1  1970 .
+13805963 dr-xr-xr-x 3 root nixbld 4096 Jan  1  1970 ..
+13805982 lrwxrwxrwx 1 root nixbld   85 Jan  1  1970 apcu.so -> /nix/store/9wxz0lj65sad1910wbhx6ds8csl0d88q-php-apcu-4.0.7/lib/php/extensions/apcu.so
+13805983 lrwxrwxrwx 1 root nixbld   83 Jan  1  1970 opcache.a -> /nix/store/1i8r6km3n747mjbbqn0npq805za87l8q-php-5.6.15/lib/php/extensions/opcache.a
+13805984 lrwxrwxrwx 1 root nixbld   84 Jan  1  1970 opcache.so -> /nix/store/1i8r6km3n747mjbbqn0npq805za87l8q-php-5.6.15/lib/php/extensions/opcache.so
+13805985 lrwxrwxrwx 1 root nixbld   94 Jan  1  1970 pthreads.so -> /nix/store/kpnz1zd5gfk3ffbiw9sh1l2mj4gb5f3f-php-pthreads-2.0.10/lib/php/extensions/pthreads.so
+13805986 lrwxrwxrwx 1 root nixbld   89 Jan  1  1970 xdebug.so -> /nix/store/w7p1wxmsk5lv84dicy73h1ivw57q2r1j-php-xdebug-2.3.1/lib/php/extensions/xdebug.so
+```
 
-(the whole DCO, CLA etc. stuff would make a lot more sense for Nix and/or other tools where the collaboration is much more intense and copyrights are more intertwined)
+This makes it a lot easier to configure PHP extensions from PHP build and PECL installations.
 
-P.S. I’m really sorry for the long posts – I tried really hard to summarise as shortly is possible matter that otherwise takes several articles and books.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11619
+base-commit: 8ec4b45dbd2992e78cec15361acff4cfa8395c6b
