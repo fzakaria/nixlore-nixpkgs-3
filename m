@@ -1,37 +1,31 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifi:Update download location
-Date: Fri, 11 Dec 2015 04:07:27 +0000
-Message-ID: <11621.c163834469@nixpkgs.nixlore.dev>
-In-Reply-To: <11621@nixpkgs.nixlore.dev>
-References: <11621@nixpkgs.nixlore.dev>
+Subject: Re: flashplayer is not using archives
+Date: Fri, 11 Dec 2015 04:19:16 +0000
+Message-ID: <11571.c163835366@nixpkgs.nixlore.dev>
+In-Reply-To: <11571@nixpkgs.nixlore.dev>
+References: <11571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11621#issuecomment-163834469
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11571#issuecomment-163835366
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any reason? Does the old link no longer work?
-On Thu, Dec 10, 2015 at 7:26 PM Svein Ove Aas notifications@github.com
-wrote:
+The workaround from #10571 should work:
 
-> ---
-> 
-> You can view, comment on, or merge this pull request online at:
-> 
->   https://github.com/NixOS/nixpkgs/pull/11621
-> Commit Summary
-> - Update download location
-> 
-> File Changes
-> - _M_ pkgs/servers/unifi/default.nix
->   https://github.com/NixOS/nixpkgs/pull/11621/files#diff-0 (2)
-> 
-> Patch Links:
-> - https://github.com/NixOS/nixpkgs/pull/11621.patch
-> - https://github.com/NixOS/nixpkgs/pull/11621.diff
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/11621.
+``` nix
+  nixpkgs.config = {
+    allowUnfree = true;
+    firefox.enableAdobeFlash = true;
+    packageOverrides = pkgs: rec {
+       flashplayer = pkgs.stdenv.lib.overrideDerivation pkgs.flashplayer (oldAttrs: {
+        name = "flashplayer-11.2.202.554";
+        src = pkgs.fetchurl {
+          url = "http://fpdownload.adobe.com/get/flashplayer/pdc/11.2.202.554/install_flash_player_11_linux.x86_64.tar.gz";
+          sha256 = "15zziclffvsa0wpygkwzbh3v367n73pmzwsnkanhg75rv28dgl3x";
+        };
+      });
+    };
+  };
+```
