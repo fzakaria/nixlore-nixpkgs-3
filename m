@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python FFTW bindings.
-Date: Fri, 11 Dec 2015 12:43:59 +0000
-Message-ID: <11359.c163929105@nixpkgs.nixlore.dev>
-In-Reply-To: <11359@nixpkgs.nixlore.dev>
-References: <11359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gstreamer 1.4 -> 1.6 and pitivi 0.94 -> 0.95
+Date: Fri, 11 Dec 2015 12:57:48 +0000
+Message-ID: <11491.c163931086@nixpkgs.nixlore.dev>
+In-Reply-To: <11491@nixpkgs.nixlore.dev>
+References: <11491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11359#issuecomment-163929105
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11491#issuecomment-163931086
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar and the last one for today.
+Yes, it sounds fine to me.
