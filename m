@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM Setup Script
-Date: Fri, 11 Dec 2015 14:51:53 +0000
-Message-ID: <11622.c163954411@nixpkgs.nixlore.dev>
-In-Reply-To: <11622@nixpkgs.nixlore.dev>
-References: <11622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] More strict commit policy for stable branch
+Date: Fri, 11 Dec 2015 15:23:18 +0000
+Message-ID: <11609.c163962499@nixpkgs.nixlore.dev>
+In-Reply-To: <11609@nixpkgs.nixlore.dev>
+References: <11609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11622#issuecomment-163954411
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11609#issuecomment-163962499
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Breeze SDDM theme was not installed by unstable until a few hours ago, but it should be working now.
-
-EDIT: I mean latest master, unstable hasn't updated yet.
+:+1:
