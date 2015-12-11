@@ -1,19 +1,40 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Extract the names of the authors from the git log
-Date: Fri, 11 Dec 2015 16:02:16 +0000
-Message-ID: <11557.c163974687@nixpkgs.nixlore.dev>
-In-Reply-To: <11557@nixpkgs.nixlore.dev>
-References: <11557@nixpkgs.nixlore.dev>
+Subject: Build util-linux with systemd support.
+Date: Fri, 11 Dec 2015 16:02:24 +0000
+Message-ID: <11637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11557#issuecomment-163974687
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11637
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As far as I can remember nobody opposed this particular aspect of the change so hopefully we're good.
+This is more of a question the a bug, but it would be nice to find the best solution.
 
-Let me be the first one then. (Note: I'm no lawyer and I haven't fully read this whole thread.) I was under the impression that having copyright owned by a large group of random people is really disserviceable (legally, but that's what copyright is for, isn't it?) To take any copyright action, collaboration of all copyright holders would be needed, IIRC, which would be hundreds in our case, and many aren't active anymore. It seems much better to put the rights into hands of a single entity, such as Eelco or the foundation.
+Some util-linux programs have extra features that are available when compiled with systemd support. For example `logger --journald` can be used to add structured data into the journal from the shell.
 
-BTW, we have such a weak license that it seems wasteful to spend much energy on copyright stuff...
+The hard part is that in nixos systemd depends on util-linux which creates a dependency cycle so it isn't as simple as adding `systemd pkgconfig` to the requirements.
+
+Below I have included a workaround that creates a new package with systemd support, however this isn't particularly nice because it means that you have to have two versions of util-linux.
+
+``` nix
+{
+    nixpkgs.config.packageOverrides = pkgs: rec {
+        utillinux-sd = pkgs.stdenv.lib.overrideDerivation pkgs.utillinux (old: {
+        nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.systemd pkgs.pkgconfig ];
+            configureFlags = old.configureFlags + ''
+                --with-systemd
+                --with-systemdsystemunitdir=$out/lib/systemd/system/
+            '';
+        });
+    };
+}
+```
+
+The `--with-systemd` flag isn't required but it is nice because it causes a failure if systemd isn't found.
+
+`--with-systemdsystemunitdir` is required otherwise it tries to write it's unit file into the systemd store directory.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11637
