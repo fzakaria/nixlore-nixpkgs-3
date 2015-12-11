@@ -1,41 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: some drivers have problems with llvm-3.7
-Date: Fri, 11 Dec 2015 15:00:19 +0000
-Message-ID: <11467.c163956998@nixpkgs.nixlore.dev>
-In-Reply-To: <11467@nixpkgs.nixlore.dev>
-References: <11467@nixpkgs.nixlore.dev>
+Subject: Re: closure-size: bash-4.3-p42 sha256sum wrong?
+Date: Fri, 11 Dec 2015 15:03:20 +0000
+Message-ID: <11475.c163958004@nixpkgs.nixlore.dev>
+In-Reply-To: <11475@nixpkgs.nixlore.dev>
+References: <11475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11467#issuecomment-163956998
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11475#issuecomment-163958004
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I realized it's a problem when using the vboxvideo driver, with vesa everything seems ok:
+Yeah, sorry for the tangent, but other issues (eg #11593) are closed as duplicates of this one. The zalora cache is also not up to date at the moment. ~~I couldn't find a repo with a `nixpkgs-unstable` branch similar to the `nixos-unstable` channel branch last time I looked, and I was told they were similar enough to not be worth worrying about.~~ My point really was just to point out that the delay in getting the bash fixes merged into unstable isn't preserving a good status quo at least for Darwin users, as I know you're not on Darwin and I'm not sure who else is minding the hydra and related merges.
 
-```
-services.xserver.videoDrivers = lib.mkOverride 40 [ "virtualbox" "vesa" ];
-virtualisation.virtualbox.guest.enable = true;
-```
-
-Then `systemctl start virtualbox` hangs and cannot start cc @aszlig :
-
-```
-# systemctl list-jobs
-virtualbox.service  start waiting
-multi-user.service  start waiting
-dev-vboxguest.device start running
-```
-
-On journal:
-
-```
-Job dev-vboxguest.device/start timed out.
-```
-
-Perhaps during the upgrade I had that llvm problem like it was using some old vbox driver but newer mesa maybe? Don't know. And at boot I just see a black screen because `virtualbox.service` hangs.
-
-On a side note, I don't see anymore problems about umounting stuff from systemd.
-
-EDIT: I still see an issue with systemd trying to umount `/run/user/1000` on reboot.
+Edit: I see that `nixpkgs-unstable` is now a branch in the channels repository!
