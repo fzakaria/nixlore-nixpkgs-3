@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: closure-size: bash-4.3-p42 sha256sum wrong?
-Date: Fri, 11 Dec 2015 15:31:41 +0000
-Message-ID: <11475.c163964815@nixpkgs.nixlore.dev>
-In-Reply-To: <11475@nixpkgs.nixlore.dev>
-References: <11475@nixpkgs.nixlore.dev>
+Subject: Re: mesa: some drivers have problems with llvm-3.7
+Date: Fri, 11 Dec 2015 16:11:39 +0000
+Message-ID: <11467.c163977155@nixpkgs.nixlore.dev>
+In-Reply-To: <11467@nixpkgs.nixlore.dev>
+References: <11467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11475#issuecomment-163964815
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11467#issuecomment-163977155
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#11456 is the original PR. I'm not sure but I think Darwin people here mostly just rebuild themselves &ndash; supposedly they've got strong machines. Several weeks ago on NixCon there were thoughts about using some service that offers "hiring remote Macs", but there was lots of talking in general and very little subsequent action so far.
+This is how archlinux does it by manually loading the modules: https://projects.archlinux.org/svntogit/community.git/tree/trunk/vboxservice.service?h=packages/virtualbox
+
+I wonder, why were the modules loaded automatically before our systemd 227 switch? We changed something in nixos or virtualbox service?
