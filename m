@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsl: 1.16 -> 2.1
-Date: Fri, 11 Dec 2015 01:05:56 +0000
-Message-ID: <11113.merged.1449795956@nixpkgs.nixlore.dev>
-In-Reply-To: <11113@nixpkgs.nixlore.dev>
-References: <11113@nixpkgs.nixlore.dev>
+Subject: Re: closure-size: bash-4.3-p42 sha256sum wrong?
+Date: Fri, 11 Dec 2015 02:10:59 +0000
+Message-ID: <11475.c163811531@nixpkgs.nixlore.dev>
+In-Reply-To: <11475@nixpkgs.nixlore.dev>
+References: <11475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11113
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11475#issuecomment-163811531
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 251479f89209744b7d84c9eabc072af1b54d14d0.
+This is tough on darwin users as `nixos-unstable` is currently offering neither binaries nor buildable derivations (namely, this bash issue). Is there any suggestion for how to better navigate this kind of trouble?
