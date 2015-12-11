@@ -1,16 +1,17 @@
-From: "fkz" <fkz@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: starting software in nix-shell: icon in taskbar not shown
-Date: Fri, 11 Dec 2015 21:47:08 +0000
-Message-ID: <11641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi:Update download location
+Date: Fri, 11 Dec 2015 22:24:50 +0000
+Message-ID: <11621.c164065704@nixpkgs.nixlore.dev>
+In-Reply-To: <11621@nixpkgs.nixlore.dev>
+References: <11621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11641
-X-GitHub-Login: fkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11621#issuecomment-164065704
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I started spotify with `nix-shell -p spotify --run spotify`. Instead of the spotify icon, it shows a 'txt paper'. When installing with `nix-env` or `configuration.nix` instead, the icon is correctly shown.
+Fix'd.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11641
+Do I need to do anything special for this to also make it into the 15.09 channel?
