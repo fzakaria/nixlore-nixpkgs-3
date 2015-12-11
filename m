@@ -1,15 +1,17 @@
-From: "rongcuid" <rongcuid@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flashplayer is not using archives
-Date: Fri, 11 Dec 2015 03:49:17 +0000
-Message-ID: <11571.c163831026@nixpkgs.nixlore.dev>
-In-Reply-To: <11571@nixpkgs.nixlore.dev>
-References: <11571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update libsass & sassc
+Date: Fri, 11 Dec 2015 04:03:40 +0000
+Message-ID: <11616.c163834162@nixpkgs.nixlore.dev>
+In-Reply-To: <11616@nixpkgs.nixlore.dev>
+References: <11616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11571#issuecomment-163831026
-X-GitHub-Login: rongcuid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11616#issuecomment-163834162
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am pretty new to NixOS. How would I modify locally for a temporary fix?
+Looks good, thanks!
+
++1
