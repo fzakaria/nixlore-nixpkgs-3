@@ -1,15 +1,22 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "davidar" <davidar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs.wget: 1.17 -> 1.17.1
-Date: Sat, 12 Dec 2015 10:41:56 +0000
-Message-ID: <11644.c164138427@nixpkgs.nixlore.dev>
-In-Reply-To: <11644@nixpkgs.nixlore.dev>
-References: <11644@nixpkgs.nixlore.dev>
+Subject: Re: weechat: ImportError: No module named _sysconfigdata_nd
+Date: Sat, 12 Dec 2015 10:44:28 +0000
+Message-ID: <11646.c164138511@nixpkgs.nixlore.dev>
+In-Reply-To: <11646@nixpkgs.nixlore.dev>
+References: <11646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11644#issuecomment-164138427
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11646#issuecomment-164138511
+X-GitHub-Login: davidar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
+The bit which seems to go wrong is
+
+``` python
+# This should actually reload the current module
+imp.load_module('site',stream,path,descr)
+```
+
+which, instead of reloading the module, loads the Debian python library instead of the Nix one.
