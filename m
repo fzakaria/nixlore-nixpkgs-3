@@ -1,15 +1,15 @@
-From: "aaronlevin" <aaronlevin@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: File System / SSD Failures on Lenovo X250 (not kernel, not hardware)
-Date: Sat, 12 Dec 2015 15:23:08 +0000
-Message-ID: <11276.c164160915@nixpkgs.nixlore.dev>
-In-Reply-To: <11276@nixpkgs.nixlore.dev>
-References: <11276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] acme service: letsencrypt cert auto-renewal with simp_le
+Date: Sat, 12 Dec 2015 16:05:16 +0000
+Message-ID: <11506.c164163941@nixpkgs.nixlore.dev>
+In-Reply-To: <11506@nixpkgs.nixlore.dev>
+References: <11506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11276#issuecomment-164160915
-X-GitHub-Login: aaronlevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11506#issuecomment-164163941
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I spoke to soon. Hit a weird segfault failure (perhaps unrelated), rebooted, and then after 5 hours hit the issue again. UGH.
+Awesome work. As soon as someone confirms it works I'm +1 for merging (sorry, a bit busy now but I'll use this asap)
