@@ -1,15 +1,15 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nm-openvpn uid conflicts with uid standard normal user
-Date: Sat, 12 Dec 2015 13:38:31 +0000
-Message-ID: <11317.c164151112@nixpkgs.nixlore.dev>
-In-Reply-To: <11317@nixpkgs.nixlore.dev>
-References: <11317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gosmore: r30811 -> r31801, fix sha256
+Date: Sat, 12 Dec 2015 15:04:35 +0000
+Message-ID: <11524.merged.1449932675@nixpkgs.nixlore.dev>
+In-Reply-To: <11524@nixpkgs.nixlore.dev>
+References: <11524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11317#issuecomment-164151112
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11524
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't at least `isSystemUser = true` be set? I think we should fix this issue for now and create a new one to investigate the collision.
+Merged into master as bb3c2fb246060ec01a63b9943050d586837892c3.
