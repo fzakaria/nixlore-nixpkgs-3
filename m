@@ -1,15 +1,20 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtv: 1.6.1 -> 1.7.0
-Date: Sat, 12 Dec 2015 11:04:51 +0000
-Message-ID: <11603.merged.1449918291@nixpkgs.nixlore.dev>
-In-Reply-To: <11603@nixpkgs.nixlore.dev>
-References: <11603@nixpkgs.nixlore.dev>
+Subject: usb_modeswitch-data and udev rules missing
+Date: Sat, 12 Dec 2015 11:14:22 +0000
+Message-ID: <11647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11603
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11647
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9da978b0e3190bb4ee6374849812554995dcd203.
+According to that: https://github.com/NixOS/nixpkgs/issues/11197
+
+I found that usb-modeswitch is provided with usb-modeswitch-data  (on http://www.draisberghof.de/usb_modeswitch/). usb-modeswitch-data package contains data for modems and udev rules as well to activate modems (switch usb from usb-storage mode to modem-mode).
+
+usb-modeswitch-data package is missing from nixos. I think would be nice to add this :-)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11647
