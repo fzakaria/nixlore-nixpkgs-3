@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "garrison" <garrison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zc.buildout-nix: 2.4.3 -> 2.5.0
-Date: Sat, 12 Dec 2015 19:40:05 +0000
-Message-ID: <11663.c164178285@nixpkgs.nixlore.dev>
-In-Reply-To: <11663@nixpkgs.nixlore.dev>
-References: <11663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vmtouch -> 1.0.2
+Date: Sat, 12 Dec 2015 19:48:34 +0000
+Message-ID: <11664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11663#issuecomment-164178285
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11664
+X-GitHub-Login: garrison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @cillianderoiste to be a potential reviewer
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11664
+base-commit: 60df14b4b1ae40b726b68e91c5a45f823d4a7e0e
