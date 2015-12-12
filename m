@@ -1,66 +1,61 @@
 From: "Luis Pedro Coelho" <luis@luispedro.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] chessx: init at 1.2.2
-Date: Sat, 12 Dec 2015 22:33:15 +0000
-Message-ID: <11670.patch.1e0df9e121b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] stockfish: init at 6
+Date: Sat, 12 Dec 2015 22:33:16 +0000
+Message-ID: <11670.patch.406015364dfc@nixpkgs.nixlore.dev>
 In-Reply-To: <11670@nixpkgs.nixlore.dev>
 References: <11670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11670/commits/1e0df9e121b1ff1bb9378c1bf93ae8e49fba912d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11670/commits/406015364dfcadb6d9200d99ae325374d8a99de4
 X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Chessx is a chess database GUI. If an engine such as stockfish is
-installed, it can also provide access to analysis.
 ---
- pkgs/games/chessx/default.nix   | 25 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/games/chessx/default.nix
+ pkgs/games/stockfish/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/games/stockfish/default.nix
 
-diff --git a/pkgs/games/chessx/default.nix b/pkgs/games/chessx/default.nix
+diff --git a/pkgs/games/stockfish/default.nix b/pkgs/games/stockfish/default.nix
 new file mode 100644
-index 000000000000..eea5c094ff60
+index 000000000000..5948d85ae67a
 --- /dev/null
-+++ b/pkgs/games/chessx/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, pkgconfig, pkgs, qt5, fetchurl }:
++++ b/pkgs/games/stockfish/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, pkgconfig, pkgs, fetchurl }:
 +pkgs.stdenv.mkDerivation {
-+  name = "chessx";
++  version = "6";
++  name = "stockfish";
 +  src = fetchurl {
-+    url = mirror://sourceforge/chessx/chessx-1.2.2.tgz;
-+    sha256 = "85fe797e329d8a2bb54101f602ddd00f2c19a50873492ebefd22519956641caa";
++    url = https://stockfish.s3.amazonaws.com/stockfish-6-src.zip;
++    sha256 = "a69a371d3f84338cefde4575669bd930d186b046a10fa5ab0f8d1aed6cb204c3";
 +  };
-+  preConfigure = ''
-+    qmake -spec linux-g++ chessx.pro
++  buildPhase = ''
++  cd src
++  make build ARCH=x86-64
 +  '';
 +  buildInputs = [
 +        stdenv
-+        pkgconfig
-+        qt5.base
-+        qt5.svg
-+        qt5.tools
-+
-+        pkgs.zlib
++        pkgs.unzip
 +  ];
 +  enableParallelBuilding = true;
 +  installPhase = ''
-+      mkdir -p "$out/bin"
-+      cp -pr release/chessx "$out/bin"
++  mkdir -p $out/bin
++  cp -pr stockfish $out/bin
 +  '';
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1d98c327f8ff..5233f2e461c0 100644
+index 5233f2e461c0..445db743b5a0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13971,6 +13971,8 @@ let
+@@ -14271,6 +14271,8 @@ let
  
-   chessdb = callPackage ../games/chessdb { };
+   stardust = callPackage ../games/stardust {};
  
-+  chessx = callPackage ../games/chessx { };
++  stockfish = callPackage ../games/stockfish { };
 +
-   chocolateDoom = callPackage ../games/chocolate-doom { };
- 
-   cockatrice = qt5Libs.callPackage ../games/cockatrice {  };
+   steamPackages = callPackage ../games/steam { };
+   steam = steamPackages.steam-chrootenv.override {
+     # DEPRECATED
