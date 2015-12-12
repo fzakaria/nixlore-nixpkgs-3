@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shairport-sync service: add module
-Date: Sat, 12 Dec 2015 13:33:22 +0000
-Message-ID: <11294.c164150891@nixpkgs.nixlore.dev>
-In-Reply-To: <11294@nixpkgs.nixlore.dev>
-References: <11294@nixpkgs.nixlore.dev>
+Subject: Re: nm-openvpn uid conflicts with uid standard normal user
+Date: Sat, 12 Dec 2015 13:38:31 +0000
+Message-ID: <11317.c164151112@nixpkgs.nixlore.dev>
+In-Reply-To: <11317@nixpkgs.nixlore.dev>
+References: <11317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11294#issuecomment-164150891
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11317#issuecomment-164151112
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @cillianderoiste
+Shouldn't at least `isSystemUser = true` be set? I think we should fix this issue for now and create a new one to investigate the collision.
