@@ -1,50 +1,92 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "Gleb Peregud" <gleber.p@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] Add erlang modules
-Date: Sat, 12 Dec 2015 13:16:11 +0000
-Message-ID: <11651@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] Add rebar3 package
+Date: Sat, 12 Dec 2015 13:16:12 +0000
+Message-ID: <11651.patch.bcc4ca029adf@nixpkgs.nixlore.dev>
+In-Reply-To: <11651@nixpkgs.nixlore.dev>
+References: <11651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11651/commits/bcc4ca029adfbb0e21803cfcf50c8ee8000c422d
 X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello Nix community
-
-This is rebase of #11614
-
-I am working on getting Erlang packages into Nix and here's my first stab at the problem. The approach is similar to what is done for Haskell. Here are main points:
-- use Hex.pm as a source of tarballs (that's the only reasonable package respository for Erlang AFAIK)
-- use rebar3 (beta-quality version of rebar Erlang built tool which works with Hex.pm)
-- aim at automatically importing all of newest packages on Hex (including their transitive closures) use not-yet-developed set of tools
-
-This establishes basic build functions and provides 5 Erlang packages and 1 rebar3 plugin.  Implemented features:
-- `buildHex` which automates definition of Erlang packages to be fetched from Hex.pm CDN
-- support building packages which depend on other Erlang packages
-- support adding rebar3 plugins for compilation of packages
-- support building of packages with ports (using rebar3-pc plugin)
-
-Rebar3 depends on a concept of registry, which is usually fetched from S3. I've created a separate github repo in which I plan to snapshot that single file from S3 (to be done automatically using 
-
-Rebar3 is imported separately from rebar2 since they are very different. @the-kenny 
-
-Further work:
-- automate creation of pkgs/development/erlang-modules/hex/*.nix files based on rebar.config
-- fetch all packages from hex.pm and create .nix files for them
-- figure out how to deal with conflicting dependencies and diamond dependency graph
-- figure out how if to provide multiple versions of the same package
-- implement support for Elixir
-- implement support for nix-shell using ERL_LIBS
-- instigate discussion with Erlang community about some sort of LTS package set
-- and much more along the way...
-
-I'd love to hear some initial comments on the code to get guidance. This is my first Nixpkgs contribution.
-
-Thanks!
-
-@sjmackenzie @peti @7c6f434c @pSub @copumpkin
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/11651
-base-commit: 8fb2141a69602dbb67bf75d061cd94356d2ec79e
+ lib/maintainers.nix                           |  1 +
+ .../tools/build-managers/rebar3/default.nix   | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 3 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/tools/build-managers/rebar3/default.nix
+
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 596b8a49a10d..2776f5837f3a 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -119,6 +119,7 @@
+   gebner = "Gabriel Ebner <gebner@gebner.org>";
+   gfxmonk = "Tim Cuthbertson <tim@gfxmonk.net>";
+   giogadi = "Luis G. Torres <lgtorres42@gmail.com>";
++  gleber = "Gleb Peregud <gleber.p@gmail.com>";
+   globin = "Robin Gloster <robin@glob.in>";
+   goibhniu = "Cillian de Róiste <cillian.deroiste@gmail.com>";
+   gridaphobe = "Eric Seidel <eric@seidel.io>";
+diff --git a/pkgs/development/tools/build-managers/rebar3/default.nix b/pkgs/development/tools/build-managers/rebar3/default.nix
+new file mode 100644
+index 000000000000..2e75a12bbfc6
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/rebar3/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv, fetchurl, erlang }:
++
++
++let
++  version = "3.0.0-beta.4";
++in
++stdenv.mkDerivation {
++  name = "rebar3-${version}";
++
++  src = fetchurl {
++    url = "https://github.com/rebar/rebar3/archive/${version}.tar.gz";
++    sha256 = "0px66scjdia9aaa5z36qzxb848r56m0k98g0bxw065a2narsh4xy";
++  };
++
++  buildInputs = [ erlang ];
++
++  buildPhase = ''
++    HOME=. escript bootstrap
++  '';
++  installPhase = ''
++    mkdir -p $out/bin
++    cp rebar3 $out/bin/rebar3
++  '';
++
++  meta = {
++    homepage = "https://github.com/rebar/rebar3";
++    description = "rebar 3.0 is an Erlang build tool that makes it easy to compile and test Erlang applications, port drivers and releases.";
++
++    longDescription = ''
++      rebar is a self-contained Erlang script, so it's easy to distribute or
++      even embed directly in a project. Where possible, rebar uses standard
++      Erlang/OTP conventions for project structures, thus minimizing the amount
++      of build configuration work. rebar also provides dependency management,
++      enabling application writers to easily re-use common libraries from a
++      variety of locations (hex.pm, git, hg, and so on).
++      '';
++
++    platforms = stdenv.lib.platforms.unix;
++    maintainers = [ stdenv.lib.maintainers.gleber ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a88ed84b3fc0..23dcf0c3b24c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5019,6 +5019,7 @@ let
+   erlang_odbc_javac = erlangR18_odbc_javac;
+ 
+   rebar = callPackage ../development/tools/build-managers/rebar { };
++  rebar3 = callPackage ../development/tools/build-managers/rebar3 { };
+ 
+   elixir = callPackage ../development/interpreters/elixir { };
+ 
