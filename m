@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator: 3.4.2 -> 3.5.1
-Date: Sat, 12 Dec 2015 10:52:53 +0000
-Message-ID: <11645.closed.1449917573@nixpkgs.nixlore.dev>
-In-Reply-To: <11645@nixpkgs.nixlore.dev>
-References: <11645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redir: init at 2.2.1
+Date: Sat, 12 Dec 2015 11:04:02 +0000
+Message-ID: <11579.merged.1449918242@nixpkgs.nixlore.dev>
+In-Reply-To: <11579@nixpkgs.nixlore.dev>
+References: <11579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11645
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11579
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 5a4be85b3ae70eabfdb63b90ab0c920fa13fab93.
