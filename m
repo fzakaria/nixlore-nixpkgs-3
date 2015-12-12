@@ -1,15 +1,19 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docker network / socket issues
-Date: Sat, 12 Dec 2015 05:19:27 +0000
-Message-ID: <11478.c164111331@nixpkgs.nixlore.dev>
-In-Reply-To: <11478@nixpkgs.nixlore.dev>
-References: <11478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] acme service: letsencrypt cert auto-renewal with simp_le
+Date: Sat, 12 Dec 2015 12:14:08 +0000
+Message-ID: <11506.c164145178@nixpkgs.nixlore.dev>
+In-Reply-To: <11506@nixpkgs.nixlore.dev>
+References: <11506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11478#issuecomment-164111331
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11506#issuecomment-164145178
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar It's true by default, I had to set it to false.
+@abbradar Thanks for your patches. I've rebased and updated this PR with those.
+
+Other changes:
+- `sudo` was removed and systemd will set the user and the group instead. A little hackery was needed to run the `postRun` hook as root in the `postStop` systemd hook only if the exit code is 0.
+- `services.simp_le` was renamed to `security.acme` as suggested by @edolstra & @jgillich.
