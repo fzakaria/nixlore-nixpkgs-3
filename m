@@ -1,31 +1,15 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] claws-mail: enable PGP plugin by default
-Date: Sat, 12 Dec 2015 12:53:15 +0000
-Message-ID: <11649.patch.2251af754e4c@nixpkgs.nixlore.dev>
-In-Reply-To: <11649@nixpkgs.nixlore.dev>
-References: <11649@nixpkgs.nixlore.dev>
+Subject: Re: starting software in nix-shell: icon in taskbar not shown
+Date: Sat, 12 Dec 2015 12:57:24 +0000
+Message-ID: <11641.c164147691@nixpkgs.nixlore.dev>
+In-Reply-To: <11641@nixpkgs.nixlore.dev>
+References: <11641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11649/commits/2251af754e4cbf7c66d278e14b9013992455ddd9
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11641#issuecomment-164147691
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mailreaders/claws-mail/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/claws-mail/default.nix b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-index beb21546c0c9..198a13567b26 100644
---- a/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-+++ b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-@@ -13,7 +13,7 @@
- #         python requires python
- , enableLdap ? false
- , enableNetworkManager ? false
--, enablePgp ? false
-+, enablePgp ? true
- , enablePluginArchive ? false
- , enablePluginFancy ? false
- , enablePluginNotificationDialogs ? true
+This is expected behavior. The icon must be installed to `/run/current-system/sw/share/icons/hicolor` for the taskbar, window manager, etc. to find it.
