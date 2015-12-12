@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdenlive crashes on startup
-Date: Fri, 11 Dec 2015 10:17:00 +0000
-Message-ID: <10857.c163901405@nixpkgs.nixlore.dev>
-In-Reply-To: <10857@nixpkgs.nixlore.dev>
-References: <10857@nixpkgs.nixlore.dev>
+Subject: Re: Plasma's Breeze icon theme does not work in some applications
+Date: Sat, 12 Dec 2015 00:01:25 +0000
+Message-ID: <10758.c164084641@nixpkgs.nixlore.dev>
+In-Reply-To: <10758@nixpkgs.nixlore.dev>
+References: <10758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10857#issuecomment-163901405
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10758#issuecomment-164084641
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > On GNU/Linux, the packages in Nixpkgs are ‘pure’, meaning that they have no dependencies on packages outside of the Nix store.
-> 
-> That seams to be false then. At least with the linked issue.
-
-Nothing's perfect, and note that completely pure stuff has no effect on the real world ;-) (So Haskell e.g. takes the "state of the world" as an "input" to the function.) Nixpkgs on Linux is certainly far purer than anything I've heard of.
+It _is_ an SVG issue. Installing `qtsvg` into the environment provides a plugin, and then all Qt applications can load the Breeze icons. Now, I need to figure out the equivalent for GTK 2 and GTK 3.
