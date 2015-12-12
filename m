@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Configurable SDDM scripts
-Date: Sat, 12 Dec 2015 17:37:19 +0000
-Message-ID: <11660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Configurable SDDM scripts
+Date: Sat, 12 Dec 2015 17:37:20 +0000
+Message-ID: <11660.c164170741@nixpkgs.nixlore.dev>
+In-Reply-To: <11660@nixpkgs.nixlore.dev>
+References: <11660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11660
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11660#issuecomment-164170741
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #11622.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/11660
-base-commit: f7edf63b23e25305fbe6c77d75a87fba7891beb5
+By analyzing the blame information on this pull request, we identified @bennofs, @abbradar and @wkennington to be potential reviewers
