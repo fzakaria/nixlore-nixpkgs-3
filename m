@@ -1,12 +1,12 @@
 From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerbv: new package
-Date: Sat, 12 Dec 2015 23:47:05 +0000
-Message-ID: <11074.c164202650@nixpkgs.nixlore.dev>
-In-Reply-To: <11074@nixpkgs.nixlore.dev>
-References: <11074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geda: refdes_renum called /usr/bin/perl
+Date: Sat, 12 Dec 2015 23:47:12 +0000
+Message-ID: <11073.c164202667@nixpkgs.nixlore.dev>
+In-Reply-To: <11073@nixpkgs.nixlore.dev>
+References: <11073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11074#issuecomment-164202650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11073#issuecomment-164202667
 X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
