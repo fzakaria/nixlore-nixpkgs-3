@@ -1,15 +1,15 @@
-From: "davidar" <davidar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmdstan: init at 2.9.0
-Date: Sat, 12 Dec 2015 11:32:19 +0000
-Message-ID: <11642.c164140147@nixpkgs.nixlore.dev>
-In-Reply-To: <11642@nixpkgs.nixlore.dev>
-References: <11642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [WIP] Add erlang modules based on Hex.pm and rebar3
+Date: Sat, 12 Dec 2015 11:36:40 +0000
+Message-ID: <11614.c164140332@nixpkgs.nixlore.dev>
+In-Reply-To: <11614@nixpkgs.nixlore.dev>
+References: <11614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11642#issuecomment-164140147
-X-GitHub-Login: davidar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11614#issuecomment-164140332
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pSub Thanks for the feedback, is it OK now?
+That merge should go to _master_, not to the release-15.09 branch. We can cherry-pick from master back into the release-15.09 branch later, once we're sure the code is stable, but I wouldn't do that initially.
