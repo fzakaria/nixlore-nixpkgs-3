@@ -1,34 +1,61 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] sddm: don't install empty scripts
-Date: Sat, 12 Dec 2015 17:37:21 +0000
-Message-ID: <11660.patch.73a982600187@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/sddm: fix indentation
+Date: Sat, 12 Dec 2015 17:37:22 +0000
+Message-ID: <11660.patch.fac138a2f5a7@nixpkgs.nixlore.dev>
 In-Reply-To: <11660@nixpkgs.nixlore.dev>
 References: <11660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11660/commits/73a9826001873ae5dc861fc086d6265cadf9e3e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11660/commits/fac138a2f5a784694b652f7f1f8767e7882d542c
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/display-managers/sddm/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../modules/services/x11/display-managers/sddm.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
-index d2faf465106b..b7bf5ee56640 100644
---- a/pkgs/applications/display-managers/sddm/default.nix
-+++ b/pkgs/applications/display-managers/sddm/default.nix
-@@ -45,6 +45,11 @@ let
+diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
+index 50e6a85b4f28..bcac83aa738b 100644
+--- a/nixos/modules/services/x11/display-managers/sddm.nix
++++ b/nixos/modules/services/x11/display-managers/sddm.nix
+@@ -138,7 +138,7 @@ in
+         '';
  
-     enableParallelBuilding = true;
+         type = types.submodule {
+-	  options = {
++          options = {
+             enable = mkOption {
+               type = types.bool;
+               default = false;
+@@ -163,7 +163,7 @@ in
+                 will work only the first time.
+               '';
+             };
+-	  };
++          };
+         };
+       };
  
-+    postInstall = ''
-+      # remove empty scripts
-+      rm "$out/share/sddm/scripts/Xsetup" "$out/share/sddm/scripts/Xstop"
-+    '';
-+
-     meta = with stdenv.lib; {
-       description = "QML based X11 display manager";
-       homepage = https://github.com/sddm/sddm;
+@@ -175,14 +175,16 @@ in
+ 
+     assertions = [
+       { assertion = cfg.autoLogin.enable -> cfg.autoLogin.user != null;
+-        message = "SDDM auto-login requires services.xserver.displayManager.sddm.autoLogin.user to be set";
++        message = ''
++          SDDM auto-login requires services.xserver.displayManager.sddm.autoLogin.user to be set
++        '';
+       }
+       { assertion = cfg.autoLogin.enable -> elem defaultSessionName dmcfg.session.names;
+         message = ''
+           SDDM auto-login requires that services.xserver.desktopManager.default and
+-	  services.xserver.windowMananger.default are set to valid values. The current
+-	  default session: ${defaultSessionName} is not valid.
+-	'';
++          services.xserver.windowMananger.default are set to valid values. The current
++          default session: ${defaultSessionName} is not valid.
++        '';
+       }
+     ];
+ 
