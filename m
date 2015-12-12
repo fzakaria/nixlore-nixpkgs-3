@@ -1,20 +1,15 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "davidar" <davidar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: usb_modeswitch-data and udev rules missing
-Date: Sat, 12 Dec 2015 11:14:22 +0000
-Message-ID: <11647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmdstan: init at 2.9.0
+Date: Sat, 12 Dec 2015 11:32:19 +0000
+Message-ID: <11642.c164140147@nixpkgs.nixlore.dev>
+In-Reply-To: <11642@nixpkgs.nixlore.dev>
+References: <11642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11647
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11642#issuecomment-164140147
+X-GitHub-Login: davidar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to that: https://github.com/NixOS/nixpkgs/issues/11197
-
-I found that usb-modeswitch is provided with usb-modeswitch-data  (on http://www.draisberghof.de/usb_modeswitch/). usb-modeswitch-data package contains data for modems and udev rules as well to activate modems (switch usb from usb-storage mode to modem-mode).
-
-usb-modeswitch-data package is missing from nixos. I think would be nice to add this :-)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11647
+@pSub Thanks for the feedback, is it OK now?
