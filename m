@@ -1,38 +1,29 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssl -> openssl_1_0_1
-Date: Sun, 13 Dec 2015 12:26:42 +0000
-Message-ID: <11673.patch.dc7d09f6a49f@nixpkgs.nixlore.dev>
-In-Reply-To: <11673@nixpkgs.nixlore.dev>
-References: <11673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Libressl 2.3 patches
+Date: Sun, 13 Dec 2015 12:35:15 +0000
+Message-ID: <11674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11673/commits/dc7d09f6a49ff93738b0ee5dd4af9609202e02ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11674
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This renames the current openssl to openssl_1_0_1 and defaults
-openssl back to openssl_1_0_1 essentially changing nothing currently,
-but allowing people to explicitly select openssl_1_0_1 for some software
-which needs ABI compatibility to a specific libssl implementation like
-binaries (spotify amongst others) and at the same time overriding
-openssl to another implementation like libressl.
----
- pkgs/top-level/all-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+These patches fix building some software with libressl 2.3 which removed some obsolete features from libssl (SSLv3, sha0, ...):
+- ruby
+- bind
+- qt4
+- qt5
+- qca2
+- wpa_supplicant
+- socat
+- w3m
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c728843286be..0f1e5712631f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8025,7 +8025,8 @@ let
- 
-   wolfssl = callPackage ../development/libraries/wolfssl { };
- 
--  openssl = callPackage ../development/libraries/openssl {
-+  openssl = openssl_1_0_1;
-+  openssl_1_0_1 = callPackage ../development/libraries/openssl {
-     fetchurl = fetchurlBoot;
-     cryptodevHeaders = linuxPackages.cryptodev.override {
-       fetchurl = fetchurlBoot;
+All patches don't change anything for users using old openssl versions.
+
+hydra builds using libressl 2.3 at https://hydra.mayflower.de/project/nixos
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11674
+base-commit: 77affc495f514ac81343c10c92340c64ba6a3437
