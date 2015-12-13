@@ -1,71 +1,52 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] qt55.qtbase: add patch to build with libressl 2.3
-Date: Sun, 13 Dec 2015 12:35:22 +0000
-Message-ID: <11674.patch.99b1b464b45c@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] w3m: do not always link to RAND_egd for openssl
+Date: Sun, 13 Dec 2015 12:35:23 +0000
+Message-ID: <11674.patch.f8ee267576e0@nixpkgs.nixlore.dev>
 In-Reply-To: <11674@nixpkgs.nixlore.dev>
 References: <11674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11674/commits/99b1b464b45ce84dd1b0eb8a48b75780322d8a49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11674/commits/f8ee267576e08a24080b9bf0a95935326bcf2a2b
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This fixes the build for libressl >= 2.3 as RAND_egd has been removed as
+it is insecure.
 ---
- .../libraries/qt-5/5.5/qtbase/libressl.patch  | 36 +++++++++++++++++++
- .../libraries/qt-5/5.5/qtbase/series          |  1 +
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/libraries/qt-5/5.5/qtbase/libressl.patch
+ .../networking/browsers/w3m/RAND_egd.libressl.patch   | 11 +++++++++++
+ pkgs/applications/networking/browsers/w3m/default.nix |  2 +-
+ 2 files changed, 12 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/networking/browsers/w3m/RAND_egd.libressl.patch
 
-diff --git a/pkgs/development/libraries/qt-5/5.5/qtbase/libressl.patch b/pkgs/development/libraries/qt-5/5.5/qtbase/libressl.patch
+diff --git a/pkgs/applications/networking/browsers/w3m/RAND_egd.libressl.patch b/pkgs/applications/networking/browsers/w3m/RAND_egd.libressl.patch
 new file mode 100644
-index 000000000000..e483ad14e05e
+index 000000000000..49dd417d1c39
 --- /dev/null
-+++ b/pkgs/development/libraries/qt-5/5.5/qtbase/libressl.patch
-@@ -0,0 +1,36 @@
-+From 81494e67eccba04fc3fe554d76a9ca6fe7f2250e Mon Sep 17 00:00:00 2001
-+From: hasufell <hasufell@gentoo.org>
-+Date: Sat, 10 Oct 2015 01:15:01 +0200
-+Subject: [PATCH] Fix compilation with libressl
-+
-+By additionally checking for defined(SSL_CTRL_SET_CURVES), which
-+is defined in openssl, but not in libressl.
-+---
-+ src/network/ssl/qsslcontext_openssl.cpp | 4 ++--
-+ 1 file changed, 2 insertions(+), 2 deletions(-)
-+
-+diff --git a/qtbase/src/network/ssl/qsslcontext_openssl.cpp b/qtbase/src/network/ssl/qsslcontext_openssl.cpp
-+index b88ab54..cfc4f6d 100644
-+--- a/qtbase/src/network/ssl/qsslcontext_openssl.cpp
-++++ b/qtbase/src/network/ssl/qsslcontext_openssl.cpp
-+@@ -338,7 +338,7 @@ init_context:
-+ 
-+     const QVector<QSslEllipticCurve> qcurves = sslContext->sslConfiguration.ellipticCurves();
-+     if (!qcurves.isEmpty()) {
-+-#if OPENSSL_VERSION_NUMBER >= 0x10002000L && !defined(OPENSSL_NO_EC)
-++#if OPENSSL_VERSION_NUMBER >= 0x10002000L && defined(SSL_CTRL_SET_CURVES) && !defined(OPENSSL_NO_EC)
-+         // Set the curves to be used
-+         if (q_SSLeay() >= 0x10002000L) {
-+             // SSL_CTX_ctrl wants a non-const pointer as last argument,
-+@@ -352,7 +352,7 @@ init_context:
-+                 return sslContext;
-+             }
-+         } else
-+-#endif // OPENSSL_VERSION_NUMBER >= 0x10002000L && !defined(OPENSSL_NO_EC)
-++#endif // OPENSSL_VERSION_NUMBER >= 0x10002000L && defined(SSL_CTRL_SET_CURVES) && !defined(OPENSSL_NO_EC)
-+         {
-+             // specific curves requested, but not possible to set -> error
-+             sslContext->errorStr = msgErrorSettingEllipticCurves(QSslSocket::tr("OpenSSL version too old, need at least v1.0.2"));
-+-- 
-+2.6.0
-+
-diff --git a/pkgs/development/libraries/qt-5/5.5/qtbase/series b/pkgs/development/libraries/qt-5/5.5/qtbase/series
-index 3cfa50e85b70..2196d8383752 100644
---- a/pkgs/development/libraries/qt-5/5.5/qtbase/series
-+++ b/pkgs/development/libraries/qt-5/5.5/qtbase/series
-@@ -6,3 +6,4 @@ dlopen-dbus.patch
- xdg-config-dirs.patch
- nix-profiles-library-paths.patch
- compose-search-path.patch
-+libressl.patch
++++ b/pkgs/applications/networking/browsers/w3m/RAND_egd.libressl.patch
+@@ -0,0 +1,11 @@
++--- a/url.c  2014-07-14 12:31:30.476563116 +0200
+++++ b/url.c   2014-07-14 12:32:16.364918248 +0200
++@@ -268,7 +268,7 @@ init_PRNG()
++     if (RAND_status())
++ 	return;
++     if ((file = RAND_file_name(buffer, sizeof(buffer)))) {
++-#ifdef USE_EGD
+++#if defined(USE_EGD) && defined(HAVE_SSL_RAND_EGD)
++ 	if (RAND_egd(file) > 0)
++ 	    return;
++ #endif
+diff --git a/pkgs/applications/networking/browsers/w3m/default.nix b/pkgs/applications/networking/browsers/w3m/default.nix
+index bea74f62358a..358f005a8782 100644
+--- a/pkgs/applications/networking/browsers/w3m/default.nix
++++ b/pkgs/applications/networking/browsers/w3m/default.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+ 
+   NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isSunOS "-lsocket -lnsl";
+ 
+-  patches = [ ./glibc214.patch ]
++  patches = [ ./glibc214.patch ./RAND_egd.libressl.patch ]
+     # Patch for the newer unstable boehm-gc 7.2alpha. Not all platforms use that
+     # alpha. At the time of writing this, boehm-gc-7.1 is the last stable.
+     ++ optional (boehmgc.name != "boehm-gc-7.1") [ ./newgc.patch ]
