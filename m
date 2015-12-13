@@ -1,63 +1,80 @@
-From: "mboes" <mboes@users.noreply.github.com>
+From: "Mathieu Boespflug" <m@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Add library function for building Stack projects.
-Date: Sun, 13 Dec 2015 19:25:56 +0000
-Message-ID: <11687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] haskell: add buildStackProject.
+Date: Sun, 13 Dec 2015 19:25:57 +0000
+Message-ID: <11687.patch.be63be9d0428@nixpkgs.nixlore.dev>
+In-Reply-To: <11687@nixpkgs.nixlore.dev>
+References: <11687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11687/commits/be63be9d042839f1c85de7d75ca957c9cff6be57
 X-GitHub-Login: mboes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haskell Stack now has first-class support for Nix environments. If
-a project has a `shell.nix` file, building in the environment can be
-done in one of two ways:
-
-```
-$ nix-shell
-$ buildPhase
-```
-
-or equivalently for those that are not familiar with Nix commands,
-
-```
-$ stack [--nix] build
-```
-
-See [here](www.tweag.io/blog/stack-nix-portable-reproducible-builds) and[here](https://github.com/commercialhaskell/stack/blob/master/doc/nix_integration.md) for more background.
-
-But to write a valid `shell.nix` file that works with Stack, currently
-one needs to include a few details that essentially leak
-implementation concerns, which at any rate makes it all a rather
-verbose experience.
-
-This PR proposes to add a Stack project "builder" to Nixpkgs. It's
-a single function mapped to `haskell.buildStackProject`, modeled on
-similar precedents in Nixpkgs such as `buildRustPackage` and
-`melpaBuild`. Example usage:
-
-```
-haskell.buildStackProject {
-  name = "HaskellR";
-  buildInputs = [ python34Packages.ipython R zeromq zlib ];
-}
-```
-
-The above determines an environment including the system dependencies
-needed for letting `stack` compile the whole project including its
-Haskell dependencies. Conceptually, this feature is similar to
-`python3.buildEnv`.
-
-Two things to note:
-1. the intention here is to let users manage their Haskell
-   dependencies via Stack, as Stack users normally do (so Nix only
-   handles system dependencies).
-2. stack projects are not Haskell packages. Stack's notion of
-   "project" is more closely related to the Nix notion of
-   "environment" than it is to the Nix notion of "package". Projects
-   are composed of packages. Projects can't depend on other projects.
-
+For building environments for Stack projects.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/11687
-base-commit: 247e248a4640681762d873068122cef3fbc53f7e
+ pkgs/build-support/haskell/stack.nix | 40 ++++++++++++++++++++++++++++
+ pkgs/top-level/haskell-packages.nix  |  2 ++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/build-support/haskell/stack.nix
+
+diff --git a/pkgs/build-support/haskell/stack.nix b/pkgs/build-support/haskell/stack.nix
+new file mode 100644
+index 000000000000..80b702039557
+--- /dev/null
++++ b/pkgs/build-support/haskell/stack.nix
+@@ -0,0 +1,40 @@
++{ stdenv, ghc, pkgconfig, glibcLocales }:
++
++with stdenv.lib;
++
++{ buildInputs ? []
++, extraArgs ? []
++, LD_LIBRARY_PATH ? ""
++, ...
++}@args:
++
++stdenv.mkDerivation (args // {
++
++  buildInputs =
++    buildInputs ++
++    optional stdenv.isLinux glibcLocales ++
++    [ ghc pkgconfig ];
++  
++  STACK_IN_NIX_SHELL=1;
++  STACK_IN_NIX_EXTRA_ARGS =
++    concatMap (pkg: ["--extra-lib-dirs=${pkg}/lib"
++                     "--extra-include-dirs=${pkg}/include"]) buildInputs ++
++    extraArgs;
++
++  # XXX: workaround for https://ghc.haskell.org/trac/ghc/ticket/11042.
++  LD_LIBRARY_PATH = "${makeLibraryPath buildInputs}:${LD_LIBRARY_PATH}";
++
++  preferLocalBuild = true;
++
++  configurePhase = args.configurePhase or "stack setup";
++
++  buildPhase = args.buildPhase or "stack build";
++
++  checkPhase = args.checkPhase or "stack test";
++
++  doCheck = args.doCheck or true;
++
++  installPhase = args.installPhase or ''
++    stack --local-bin-path=$out/bin build --copy-bins
++  '';
++})
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 928541cd9dfa..9b7bdd015051 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -4,6 +4,8 @@ rec {
+ 
+   lib = import ../development/haskell-modules/lib.nix { inherit pkgs; };
+ 
++  buildStackProject = callPackage ../build-support/haskell/stack.nix { };
++
+   compiler = {
+ 
+     ghc6102Binary = callPackage ../development/compilers/ghc/6.10.2-binary.nix { gmp = pkgs.gmp4; };
