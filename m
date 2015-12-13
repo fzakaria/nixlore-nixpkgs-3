@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: long boot time on NixOS 15.09
-Date: Sun, 13 Dec 2015 20:16:43 +0000
-Message-ID: <11650.c164294586@nixpkgs.nixlore.dev>
-In-Reply-To: <11650@nixpkgs.nixlore.dev>
-References: <11650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirtd: Do not overwrite existing config files
+Date: Sun, 13 Dec 2015 20:18:05 +0000
+Message-ID: <11658.c164294688@nixpkgs.nixlore.dev>
+In-Reply-To: <11658@nixpkgs.nixlore.dev>
+References: <11658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11650#issuecomment-164294586
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11658#issuecomment-164294688
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, most likely it's a XFS-specific regression in GRUB then. It hasn't always been like this, although for quite a long time (even before 15.09 release IIRC).
+`virtualisation.libvirtd.extraConfig` only allows to append additional config to libvirtd.conf but the cp command is overwriting far more. E.g. it copies the default .xml files to libvirt/qemu/networks/. This results in a running dnsmasq dhcp server (which was the initial problem that caused me to investigate).
