@@ -1,19 +1,15 @@
-From: "sigma" <sigma@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adv_cmds: fix typo in file name
-Date: Sun, 13 Dec 2015 20:06:38 +0000
-Message-ID: <11689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adv_cmds: fix typo in file name
+Date: Sun, 13 Dec 2015 20:06:39 +0000
+Message-ID: <11689.c164294024@nixpkgs.nixlore.dev>
+In-Reply-To: <11689@nixpkgs.nixlore.dev>
+References: <11689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11689
-X-GitHub-Login: sigma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11689#issuecomment-164294024
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adv_cmds archive actually contains BSDmakefile, not BSDMakefile. While
-that probably doesn't matter in default installations, it does matter
-for case-sensitive filesystems.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/11689
-base-commit: 7bb418e02cf73fa6545e605ebab5a337b43e78a1
+By analyzing the blame information on this pull request, we identified @pikajude and @copumpkin to be potential reviewers
