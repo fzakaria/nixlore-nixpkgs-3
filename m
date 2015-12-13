@@ -1,58 +1,39 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] fail2ban: update python-systemd dependency
-Date: Sun, 13 Dec 2015 17:08:32 +0000
-Message-ID: <11683.patch.201859ea188a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] fail2ban: 0.9.1 -> 0.9.3
+Date: Sun, 13 Dec 2015 17:08:33 +0000
+Message-ID: <11683.patch.75d143ae9a44@nixpkgs.nixlore.dev>
 In-Reply-To: <11683@nixpkgs.nixlore.dev>
 References: <11683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11683/commits/201859ea188a976abba64ce17a27a702ec50657c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11683/commits/75d143ae9a44306c412be09105d05044d1ac33c2
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The python module has been split off from systemd since v223.
 ---
- pkgs/tools/security/fail2ban/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix          | 6 +-----
- 2 files changed, 4 insertions(+), 8 deletions(-)
+ pkgs/tools/security/fail2ban/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/security/fail2ban/default.nix b/pkgs/tools/security/fail2ban/default.nix
-index 33638e5f4941..a0451ea63a38 100644
+index a0451ea63a38..667157978a38 100644
 --- a/pkgs/tools/security/fail2ban/default.nix
 +++ b/pkgs/tools/security/fail2ban/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchzip, python, pythonPackages, unzip, systemd, gamin }:
-+{ stdenv, fetchzip, python, pythonPackages, unzip, gamin }:
+@@ -1,6 +1,6 @@
+ { stdenv, fetchzip, python, pythonPackages, unzip, gamin }:
  
- let version = "0.9.1"; in
+-let version = "0.9.1"; in
++let version = "0.9.3"; in
  
-@@ -14,8 +14,8 @@ pythonPackages.buildPythonPackage {
+ pythonPackages.buildPythonPackage {
+   name = "fail2ban-${version}";
+@@ -9,7 +9,7 @@ pythonPackages.buildPythonPackage {
+   src = fetchzip {
+     name   = "fail2ban-${version}-src";
+     url    = "https://github.com/fail2ban/fail2ban/archive/${version}.tar.gz";
+-    sha256 = "111xvy2gxwn868kn0zy2fmdfa423z6fk57i7wsfrc0l74p1cdvs5";
++    sha256 = "1pwgr56i6l6wh2ap8b5vknxgsscfzjqy2nmd1c3vzdii5kf72j0f";
+   };
  
    buildInputs = [ unzip ];
- 
--  pythonPath = (stdenv.lib.optional stdenv.isLinux systemd)
--    ++ [ python.modules.sqlite3 gamin ];
-+  propagatedBuildInputs = [ python.modules.sqlite3 gamin ]
-+    ++ (stdenv.lib.optional stdenv.isLinux pythonPackages.systemd);
- 
-   preConfigure = ''
-     for i in fail2ban-client fail2ban-regex fail2ban-server; do
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e109024a199c..e47ce53832ed 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1432,11 +1432,7 @@ let
- 
-   fabric = pythonPackages.fabric;
- 
--  fail2ban = callPackage ../tools/security/fail2ban {
--    systemd = systemd.override {
--      pythonSupport = true;
--    };
--  };
-+  fail2ban = callPackage ../tools/security/fail2ban { };
- 
-   fakeroot = callPackage ../tools/system/fakeroot { };
- 
