@@ -1,238 +1,164 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] socat: add patch to fix build with libressl
-Date: Sun, 13 Dec 2015 12:35:16 +0000
-Message-ID: <11674.patch.861306042510@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] ruby: fix build with libressl2.3
+Date: Sun, 13 Dec 2015 12:35:17 +0000
+Message-ID: <11674.patch.d30904ea89ef@nixpkgs.nixlore.dev>
 In-Reply-To: <11674@nixpkgs.nixlore.dev>
 References: <11674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11674/commits/861306042510c2ad3e14af1782a95aadbf12d7e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11674/commits/d30904ea89ef5f920299395ea0ab60d94e6487fc
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build for libressl >= 2.3 as some legacy openssl code has
-been removed.
 ---
- pkgs/tools/networking/socat/2.x.nix           |  10 +-
- pkgs/tools/networking/socat/default.nix       |   2 +-
- .../networking/socat/libressl-fixes.patch     | 173 ++++++++++++++++++
- 3 files changed, 180 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/tools/networking/socat/libressl-fixes.patch
+ .../interpreters/ruby/patchsets.nix           | 45 ++++++++++++++-----
+ .../interpreters/ruby/ssl_v3.patch            | 16 +++++++
+ 2 files changed, 49 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/development/interpreters/ruby/ssl_v3.patch
 
-diff --git a/pkgs/tools/networking/socat/2.x.nix b/pkgs/tools/networking/socat/2.x.nix
-index 2d4438b5759d..a1cea0348367 100644
---- a/pkgs/tools/networking/socat/2.x.nix
-+++ b/pkgs/tools/networking/socat/2.x.nix
-@@ -12,12 +12,14 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/interpreters/ruby/patchsets.nix b/pkgs/development/interpreters/ruby/patchsets.nix
+index 5f270dfe9c71..286301dc0a5d 100644
+--- a/pkgs/development/interpreters/ruby/patchsets.nix
++++ b/pkgs/development/interpreters/ruby/patchsets.nix
+@@ -1,7 +1,8 @@
+ { patchSet, useRailsExpress, ops, patchLevel }:
  
-   configureFlags = stdenv.lib.optionalString stdenv.isDarwin "--disable-ip6";
- 
--  meta = {
-+  patches = stdenv.lib.singleton ./libressl-fixes.patch ;
-+
-+  meta = with stdenv.lib; {
-     description = "A utility for bidirectional data transfer between two independent data channels";
-     homepage = http://www.dest-unreach.org/socat/;
-     repositories.git = git://repo.or.cz/socat.git;
--    platforms = stdenv.lib.platforms.unix;
--    license = stdenv.lib.licenses.gpl2;
--    maintainers = [ stdenv.lib.maintainers.eelco ];
-+    platforms = platforms.unix;
-+    license = licenses.gpl2;
-+    maintainers = [ maintainers.eelco ];
-   };
- }
-diff --git a/pkgs/tools/networking/socat/default.nix b/pkgs/tools/networking/socat/default.nix
-index 65d3b01e89cf..c672801262be 100644
---- a/pkgs/tools/networking/socat/default.nix
-+++ b/pkgs/tools/networking/socat/default.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ openssl ];
- 
--  patches = [ ./enable-ecdhe.patch ];
-+  patches = [ ./enable-ecdhe.patch ./libressl-fixes.patch ];
- 
-   meta = {
-     description = "A utility for bidirectional data transfer between two independent data channels";
-diff --git a/pkgs/tools/networking/socat/libressl-fixes.patch b/pkgs/tools/networking/socat/libressl-fixes.patch
+-let self = rec {
++rec {
+   "1.9.3" = [
++    ./ssl_v3.patch
+     ./ruby19-parallel-install.patch
+     ./bitperfect-rdoc.patch
+   ] ++ ops useRailsExpress [
+@@ -25,13 +26,17 @@ let self = rec {
+     "${patchSet}/patches/ruby/1.9.3/p${patchLevel}/railsexpress/18-fix-missing-c-return-event.patch"
+     "${patchSet}/patches/ruby/1.9.3/p${patchLevel}/railsexpress/19-fix-process-daemon-call.patch"
+   ];
+-  "2.0.0" = ops useRailsExpress [
++  "2.0.0" = [
++    ./ssl_v3.patch
++  ] ++ ops useRailsExpress [
+     "${patchSet}/patches/ruby/2.0.0/p${patchLevel}/railsexpress/01-zero-broken-tests.patch"
+     "${patchSet}/patches/ruby/2.0.0/p${patchLevel}/railsexpress/02-railsexpress-gc.patch"
+     "${patchSet}/patches/ruby/2.0.0/p${patchLevel}/railsexpress/03-display-more-detailed-stack-trace.patch"
+     "${patchSet}/patches/ruby/2.0.0/p${patchLevel}/railsexpress/04-show-full-backtrace-on-stack-overflow.patch"
+   ];
+-  "2.1.0" = ops useRailsExpress [
++  "2.1.0" = [
++    ./ssl_v3.patch
++  ] ++ ops useRailsExpress [
+     "${patchSet}/patches/ruby/2.1.0/railsexpress/01-current-2.1.1-fixes.patch"
+     "${patchSet}/patches/ruby/2.1.0/railsexpress/02-zero-broken-tests.patch"
+     "${patchSet}/patches/ruby/2.1.0/railsexpress/03-improve-gc-stats.patch"
+@@ -45,7 +50,9 @@ let self = rec {
+     "${patchSet}/patches/ruby/2.1.0/railsexpress/11-funny-falcon-method-cache.patch"
+     "${patchSet}/patches/ruby/2.1.0/railsexpress/12-backport-r44370.patch"
+   ];
+-  "2.1.1" = ops useRailsExpress [
++  "2.1.1" = [
++    ./ssl_v3.patch
++  ] ++ ops useRailsExpress [
+     "${patchSet}/patches/ruby/2.1.0/railsexpress/01-zero-broken-tests.patch"
+     "${patchSet}/patches/ruby/2.1.0/railsexpress/02-improve-gc-stats.patch"
+     "${patchSet}/patches/ruby/2.1.0/railsexpress/03-display-more-detailed-stack-trace.patch"
+@@ -58,7 +65,9 @@ let self = rec {
+     "${patchSet}/patches/ruby/2.1.0/railsexpress/11-funny-falcon-method-cache.patch"
+     "${patchSet}/patches/ruby/2.1.0/railsexpress/12-backport-r44370.patch"
+   ];
+-  "2.1.2" = ops useRailsExpress [
++  "2.1.2" = [
++    ./ssl_v3.patch
++  ] ++ ops useRailsExpress [
+     "${patchSet}/patches/ruby/2.1.2/railsexpress/01-zero-broken-tests.patch"
+     "${patchSet}/patches/ruby/2.1.2/railsexpress/02-improve-gc-stats.patch"
+     "${patchSet}/patches/ruby/2.1.2/railsexpress/03-display-more-detailed-stack-trace.patch"
+@@ -70,7 +79,9 @@ let self = rec {
+     "${patchSet}/patches/ruby/2.1.2/railsexpress/09-aman-opt-aset-aref-str.patch"
+     "${patchSet}/patches/ruby/2.1.2/railsexpress/10-funny-falcon-method-cache.patch"
+   ];
+-  "2.1.3" = ops useRailsExpress [
++  "2.1.3" = [
++    ./ssl_v3.patch
++  ] ++ ops useRailsExpress [
+     "${patchSet}/patches/ruby/2.1.3/railsexpress/01-zero-broken-tests.patch"
+     "${patchSet}/patches/ruby/2.1.3/railsexpress/02-improve-gc-stats.patch"
+     "${patchSet}/patches/ruby/2.1.3/railsexpress/03-display-more-detailed-stack-trace.patch"
+@@ -80,7 +91,9 @@ let self = rec {
+     "${patchSet}/patches/ruby/2.1.3/railsexpress/07-aman-opt-aset-aref-str.patch"
+     "${patchSet}/patches/ruby/2.1.3/railsexpress/08-funny-falcon-method-cache.patch"
+   ];
+-  "2.1.6" = ops useRailsExpress [
++  "2.1.6" = [
++    ./ssl_v3.patch
++  ] ++ ops useRailsExpress [
+     "${patchSet}/patches/ruby/2.1.6/railsexpress/01-zero-broken-tests.patch"
+     "${patchSet}/patches/ruby/2.1.6/railsexpress/02-improve-gc-stats.patch"
+     "${patchSet}/patches/ruby/2.1.6/railsexpress/03-display-more-detailed-stack-trace.patch"
+@@ -91,7 +104,9 @@ let self = rec {
+     "${patchSet}/patches/ruby/2.1.6/railsexpress/08-funny-falcon-method-cache.patch"
+     "${patchSet}/patches/ruby/2.1.6/railsexpress/09-heap-dump-support.patch"
+   ];
+-  "2.1.7" = ops useRailsExpress [
++  "2.1.7" = [
++    ./ssl_v3.patch
++  ] ++ ops useRailsExpress [
+     "${patchSet}/patches/ruby/2.1.7/railsexpress/01-zero-broken-tests.patch"
+     "${patchSet}/patches/ruby/2.1.7/railsexpress/02-improve-gc-stats.patch"
+     "${patchSet}/patches/ruby/2.1.7/railsexpress/03-display-more-detailed-stack-trace.patch"
+@@ -102,22 +117,28 @@ let self = rec {
+     "${patchSet}/patches/ruby/2.1.7/railsexpress/08-funny-falcon-method-cache.patch"
+     "${patchSet}/patches/ruby/2.1.7/railsexpress/09-heap-dump-support.patch"
+   ];
+-  "2.2.0" = ops useRailsExpress [
++  "2.2.0" = [
++    ./ssl_v3.patch
++  ] ++ ops useRailsExpress [
+     "${patchSet}/patches/ruby/2.2.0/railsexpress/01-zero-broken-tests.patch"
+     "${patchSet}/patches/ruby/2.2.0/railsexpress/02-improve-gc-stats.patch"
+     "${patchSet}/patches/ruby/2.2.0/railsexpress/03-display-more-detailed-stack-trace.patch"
+     "${patchSet}/patches/ruby/2.2.0/railsexpress/04-backport-401c8bb.patch"
+     "${patchSet}/patches/ruby/2.2.0/railsexpress/05-fix-packed-bitfield-compat-warning-for-older-gccs.patch"
+   ];
+-  "2.2.2" = ops useRailsExpress [
++  "2.2.2" = [
++    ./ssl_v3.patch
++  ] ++ ops useRailsExpress [
+     "${patchSet}/patches/ruby/2.2.2/railsexpress/01-zero-broken-tests.patch"
+     "${patchSet}/patches/ruby/2.2.2/railsexpress/02-improve-gc-stats.patch"
+     "${patchSet}/patches/ruby/2.2.2/railsexpress/03-display-more-detailed-stack-trace.patch"
+     "${patchSet}/patches/ruby/2.2.2/railsexpress/04-backported-bugfixes-222.patch"
+   ];
+-  "2.2.3" = ops useRailsExpress [
++  "2.2.3" = [
++    ./ssl_v3.patch
++  ] ++ ops useRailsExpress [
+     "${patchSet}/patches/ruby/2.2.3/railsexpress/01-zero-broken-tests.patch"
+     "${patchSet}/patches/ruby/2.2.3/railsexpress/02-improve-gc-stats.patch"
+     "${patchSet}/patches/ruby/2.2.3/railsexpress/03-display-more-detailed-stack-trace.patch"
+   ];
+-}; in self
++}
+diff --git a/pkgs/development/interpreters/ruby/ssl_v3.patch b/pkgs/development/interpreters/ruby/ssl_v3.patch
 new file mode 100644
-index 000000000000..cf66033584eb
+index 000000000000..faa402165751
 --- /dev/null
-+++ b/pkgs/tools/networking/socat/libressl-fixes.patch
-@@ -0,0 +1,173 @@
-+Patch from OpenBSD
-+--- a/sslcls.c	Sat Jan 24 03:15:22 2015
-++++ b/sslcls.c	Sat Jul 18 20:01:59 2015
-+@@ -55,6 +55,7 @@ const SSL_METHOD *sycSSLv2_server_method(void) {
-+ }
++++ b/pkgs/development/interpreters/ruby/ssl_v3.patch
+@@ -0,0 +1,16 @@
++--- a/ext/openssl/ossl_ssl.c  2015-11-26 16:41:03.775058140 +0000
+++++ b/ext/openssl/ossl_ssl.c  2015-11-26 16:40:56.191907346 +0000
++@@ -138,9 +138,12 @@
++     OSSL_SSL_METHOD_ENTRY(SSLv2_server),
++     OSSL_SSL_METHOD_ENTRY(SSLv2_client),
 + #endif
-+ 
-++#ifdef HAVE_SSLv3_client_method
-+ const SSL_METHOD *sycSSLv3_client_method(void) {
-+    const SSL_METHOD *result;
-+    Debug("SSLv3_client_method()");
-+@@ -62,7 +63,9 @@ const SSL_METHOD *sycSSLv3_client_method(void) {
-+    Debug1("SSLv3_client_method() -> %p", result);
-+    return result;
-+ }
+++#if defined(HAVE_SSLV3_METHOD) && defined(HAVE_SSLV3_SERVER_METHOD) && \
+++        defined(HAVE_SSLV3_CLIENT_METHOD)
++     OSSL_SSL_METHOD_ENTRY(SSLv3),
++     OSSL_SSL_METHOD_ENTRY(SSLv3_server),
++     OSSL_SSL_METHOD_ENTRY(SSLv3_client),
 ++#endif
-+ 
-++#ifdef HAVE_SSLv3_server_method
-+ const SSL_METHOD *sycSSLv3_server_method(void) {
-+    const SSL_METHOD *result;
-+    Debug("SSLv3_server_method()");
-+@@ -70,6 +73,7 @@ const SSL_METHOD *sycSSLv3_server_method(void) {
-+    Debug1("SSLv3_server_method() -> %p", result);
-+    return result;
-+ }
-++#endif
-+ 
-+ const SSL_METHOD *sycSSLv23_client_method(void) {
-+    const SSL_METHOD *result;
-+@@ -331,14 +335,6 @@ void sycSSL_free(SSL *ssl) {
-+    return;
-+ }
-+ 
-+-int sycRAND_egd(const char *path) {
-+-   int result;
-+-   Debug1("RAND_egd(\"%s\")", path);
-+-   result = RAND_egd(path);
-+-   Debug1("RAND_egd() -> %d", result);
-+-   return result;
-+-}
-+-
-+ DH *sycPEM_read_bio_DHparams(BIO *bp, DH **x, pem_password_cb *cb, void *u) {
-+    DH *result;
-+    Debug4("PEM_read_bio_DHparams(%p, %p, %p, %p)",
-+@@ -375,7 +371,7 @@ int sycFIPS_mode_set(int onoff) {
-+ }
-+ #endif /* WITH_FIPS */
-+ 
-+-#if OPENSSL_VERSION_NUMBER >= 0x00908000L
-++#if (OPENSSL_VERSION_NUMBER >= 0x00908000L) && !defined(OPENSSL_NO_COMP)
-+ const COMP_METHOD *sycSSL_get_current_compression(SSL *ssl) {
-+    const COMP_METHOD *result;
-+    Debug1("SSL_get_current_compression(%p)", ssl);
-+--- a/sslcls.h	Sat Jan 24 11:15:22 2015
-++++ b/sslcls.h	Mon Apr 13 15:06:25 2015
-+@@ -47,7 +47,6 @@ X509 *sycSSL_get_peer_certificate(SSL *ssl);
-+ int sycSSL_shutdown(SSL *ssl);
-+ void sycSSL_CTX_free(SSL_CTX *ctx);
-+ void sycSSL_free(SSL *ssl);
-+-int sycRAND_egd(const char *path);
-+ 
-+ DH *sycPEM_read_bio_DHparams(BIO *bp, DH **x, pem_password_cb *cb, void *u);
-+ 
-+@@ -55,7 +54,7 @@ BIO *sycBIO_new_file(const char *filename, const char 
-+ 
-+ int sycFIPS_mode_set(int onoff);
-+ 
-+-#if OPENSSL_VERSION_NUMBER >= 0x00908000L
-++#if (OPENSSL_VERSION_NUMBER >= 0x00908000L) && !defined(OPENSSL_NO_COMP)
-+ const COMP_METHOD *sycSSL_get_current_compression(SSL *ssl);
-+ const COMP_METHOD *sycSSL_get_current_expansion(SSL *ssl);
-+ const char *sycSSL_COMP_get_name(const COMP_METHOD *comp);
-+@@ -98,7 +97,6 @@ const char *sycSSL_COMP_get_name(const COMP_METHOD *co
-+ #define sycSSL_shutdown(s) SSL_shutdown(s)
-+ #define sycSSL_CTX_free(c) SSL_CTX_free(c)
-+ #define sycSSL_free(s) SSL_free(s)
-+-#define sycRAND_egd(p) RAND_egd(p)
-+ 
-+ #define sycPEM_read_bio_DHparams(b,x,p,u) PEM_read_bio_DHparams(b,x,p,u)
-+ 
-+--- a/xio-openssl.c	Sat Jan 24 15:33:42 2015
-++++ b/xio-openssl.c	Mon Apr 13 14:59:12 2015
-+@@ -108,7 +108,6 @@ const struct optdesc opt_openssl_key         = { "open
-+ const struct optdesc opt_openssl_dhparam     = { "openssl-dhparam",     "dh",    OPT_OPENSSL_DHPARAM,     GROUP_OPENSSL, PH_SPEC, TYPE_FILENAME, OFUNC_SPEC };
-+ const struct optdesc opt_openssl_cafile      = { "openssl-cafile",     "cafile", OPT_OPENSSL_CAFILE,      GROUP_OPENSSL, PH_SPEC, TYPE_FILENAME, OFUNC_SPEC };
-+ const struct optdesc opt_openssl_capath      = { "openssl-capath",     "capath", OPT_OPENSSL_CAPATH,      GROUP_OPENSSL, PH_SPEC, TYPE_FILENAME, OFUNC_SPEC };
-+-const struct optdesc opt_openssl_egd         = { "openssl-egd",        "egd",    OPT_OPENSSL_EGD,         GROUP_OPENSSL, PH_SPEC, TYPE_FILENAME, OFUNC_SPEC };
-+ const struct optdesc opt_openssl_pseudo      = { "openssl-pseudo",     "pseudo", OPT_OPENSSL_PSEUDO,      GROUP_OPENSSL, PH_SPEC, TYPE_BOOL,     OFUNC_SPEC };
-+ #if OPENSSL_VERSION_NUMBER >= 0x00908000L
-+ const struct optdesc opt_openssl_compress    = { "openssl-compress",   "compress", OPT_OPENSSL_COMPRESS,  GROUP_OPENSSL, PH_SPEC, TYPE_STRING,   OFUNC_SPEC };
-+@@ -147,7 +146,7 @@ int xio_reset_fips_mode(void) {
-+ static void openssl_conn_loginfo(SSL *ssl) {
-+    Notice1("SSL connection using %s", SSL_get_cipher(ssl));
-+ 
-+-#if OPENSSL_VERSION_NUMBER >= 0x00908000L
-++#if (OPENSSL_VERSION_NUMBER >= 0x00908000L) && !defined(OPENSSL_NO_COMP)
-+    {
-+       const COMP_METHOD *comp, *expansion;
-+ 
-+@@ -722,7 +721,6 @@ int
-+    char *opt_dhparam = NULL;	/* file name of DH params */
-+    char *opt_cafile = NULL;	/* certificate authority file */
-+    char *opt_capath = NULL;	/* certificate authority directory */
-+-   char *opt_egd = NULL;	/* entropy gathering daemon socket path */
-+ #if OPENSSL_VERSION_NUMBER >= 0x00908000L
-+    char *opt_compress = NULL;	/* compression method */
-+ #endif
-+@@ -741,7 +739,6 @@ int
-+    retropt_string(opts, OPT_OPENSSL_CAPATH, &opt_capath);
-+    retropt_string(opts, OPT_OPENSSL_KEY, &opt_key);
-+    retropt_string(opts, OPT_OPENSSL_DHPARAM, &opt_dhparam);
-+-   retropt_string(opts, OPT_OPENSSL_EGD, &opt_egd);
-+    retropt_bool(opts,OPT_OPENSSL_PSEUDO, &opt_pseudo);
-+ #if OPENSSL_VERSION_NUMBER >= 0x00908000L
-+    retropt_string(opts, OPT_OPENSSL_COMPRESS, &opt_compress);
-+@@ -877,10 +874,6 @@ int
-+       }
-+    }
-+ 
-+-   if (opt_egd) {
-+-      sycRAND_egd(opt_egd);
-+-   }
-+-
-+    if (opt_pseudo) {
-+       long int randdata;
-+       /* initialize libc random from actual microseconds */
-+@@ -1098,7 +1091,7 @@ static int openssl_SSL_ERROR_SSL(int level, const char
-+       if (e == ((ERR_LIB_RAND<<24)|
-+ 		(RAND_F_SSLEAY_RAND_BYTES<<12)|
-+ 		(RAND_R_PRNG_NOT_SEEDED)) /*0x24064064*/) {
-+-	 Error("too few entropy; use options \"egd\" or \"pseudo\"");
-++	 Error("too few entropy; use option \"pseudo\"");
-+ 	 stat = STAT_NORETRY;
-+       } else {
-+ 	 Msg2(level, "%s(): %s", funcname, ERR_error_string(e, buf));
-+--- a/xio-openssl.h	Sun Jun 23 07:16:48 2013
-++++ b/xio-openssl.h	Sat Apr 19 15:58:21 2014
-+@@ -21,7 +21,6 @@ extern const struct optdesc opt_openssl_key;
-+ extern const struct optdesc opt_openssl_dhparam;
-+ extern const struct optdesc opt_openssl_cafile;
-+ extern const struct optdesc opt_openssl_capath;
-+-extern const struct optdesc opt_openssl_egd;
-+ extern const struct optdesc opt_openssl_pseudo;
-+ #if OPENSSL_VERSION_NUMBER >= 0x00908000L
-+ extern const struct optdesc opt_openssl_compress;
-+--- a/xioopts.c	Sat Jan 24 11:15:22 2015
-++++ b/xioopts.c	Mon Apr 13 15:06:25 2015
-+@@ -412,7 +412,6 @@ const struct optname optionnames[] = {
-+ #ifdef ECHOPRT
-+ 	IF_TERMIOS("echoprt",	&opt_echoprt)
-+ #endif
-+-	IF_OPENSSL("egd",	&opt_openssl_egd)
-+ 	IF_ANY    ("end-close",	&opt_end_close)
-+ 	IF_TERMIOS("eof",	&opt_veof)
-+ 	IF_TERMIOS("eol",	&opt_veol)
-+@@ -1102,7 +1101,6 @@ const struct optname optionnames[] = {
-+ 	IF_OPENSSL("openssl-compress",	&opt_openssl_compress)
-+ #endif
-+ 	IF_OPENSSL("openssl-dhparam",	&opt_openssl_dhparam)
-+-	IF_OPENSSL("openssl-egd",	&opt_openssl_egd)
-+ #if WITH_FIPS
-+ 	IF_OPENSSL("openssl-fips",	&opt_openssl_fips)
-+ #endif
-+--- a/xioopts.h	Sat Jan 24 11:15:22 2015
-++++ b/xioopts.h	Mon Apr 13 15:06:25 2015
-+@@ -478,7 +478,6 @@ enum e_optcode {
-+    OPT_OPENSSL_COMPRESS,
-+ #endif
-+    OPT_OPENSSL_DHPARAM,
-+-   OPT_OPENSSL_EGD,
-+    OPT_OPENSSL_FIPS,
-+    OPT_OPENSSL_KEY,
-+    OPT_OPENSSL_METHOD,
++     OSSL_SSL_METHOD_ENTRY(SSLv23),
++     OSSL_SSL_METHOD_ENTRY(SSLv23_server),
++     OSSL_SSL_METHOD_ENTRY(SSLv23_client),
++
