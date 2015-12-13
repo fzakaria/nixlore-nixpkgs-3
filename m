@@ -1,164 +1,146 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] ruby: fix build with libressl2.3
-Date: Sun, 13 Dec 2015 12:35:17 +0000
-Message-ID: <11674.patch.d30904ea89ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] bind: add patch to build with libressl 2.3
+Date: Sun, 13 Dec 2015 12:35:18 +0000
+Message-ID: <11674.patch.bdfc4efd670b@nixpkgs.nixlore.dev>
 In-Reply-To: <11674@nixpkgs.nixlore.dev>
 References: <11674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11674/commits/d30904ea89ef5f920299395ea0ab60d94e6487fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11674/commits/bdfc4efd670bdccba4e5f4969b72639aefdfe7d2
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/ruby/patchsets.nix           | 45 ++++++++++++++-----
- .../interpreters/ruby/ssl_v3.patch            | 16 +++++++
- 2 files changed, 49 insertions(+), 12 deletions(-)
- create mode 100644 pkgs/development/interpreters/ruby/ssl_v3.patch
+ pkgs/servers/dns/bind/default.nix    |   4 +-
+ pkgs/servers/dns/bind/libressl.patch | 102 +++++++++++++++++++++++++++
+ 2 files changed, 105 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/servers/dns/bind/libressl.patch
 
-diff --git a/pkgs/development/interpreters/ruby/patchsets.nix b/pkgs/development/interpreters/ruby/patchsets.nix
-index 5f270dfe9c71..286301dc0a5d 100644
---- a/pkgs/development/interpreters/ruby/patchsets.nix
-+++ b/pkgs/development/interpreters/ruby/patchsets.nix
-@@ -1,7 +1,8 @@
- { patchSet, useRailsExpress, ops, patchLevel }:
+diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
+index c44f507f2ead..64c461b70ea3 100644
+--- a/pkgs/servers/dns/bind/default.nix
++++ b/pkgs/servers/dns/bind/default.nix
+@@ -10,10 +10,12 @@ stdenv.mkDerivation rec {
+     sha256 = "1w4gp4hdkb452nmz91l413d1rx89isl2l6wv8kpbdd2afpc3phws";
+   };
  
--let self = rec {
-+rec {
-   "1.9.3" = [
-+    ./ssl_v3.patch
-     ./ruby19-parallel-install.patch
-     ./bitperfect-rdoc.patch
-   ] ++ ops useRailsExpress [
-@@ -25,13 +26,17 @@ let self = rec {
-     "${patchSet}/patches/ruby/1.9.3/p${patchLevel}/railsexpress/18-fix-missing-c-return-event.patch"
-     "${patchSet}/patches/ruby/1.9.3/p${patchLevel}/railsexpress/19-fix-process-daemon-call.patch"
-   ];
--  "2.0.0" = ops useRailsExpress [
-+  "2.0.0" = [
-+    ./ssl_v3.patch
-+  ] ++ ops useRailsExpress [
-     "${patchSet}/patches/ruby/2.0.0/p${patchLevel}/railsexpress/01-zero-broken-tests.patch"
-     "${patchSet}/patches/ruby/2.0.0/p${patchLevel}/railsexpress/02-railsexpress-gc.patch"
-     "${patchSet}/patches/ruby/2.0.0/p${patchLevel}/railsexpress/03-display-more-detailed-stack-trace.patch"
-     "${patchSet}/patches/ruby/2.0.0/p${patchLevel}/railsexpress/04-show-full-backtrace-on-stack-overflow.patch"
-   ];
--  "2.1.0" = ops useRailsExpress [
-+  "2.1.0" = [
-+    ./ssl_v3.patch
-+  ] ++ ops useRailsExpress [
-     "${patchSet}/patches/ruby/2.1.0/railsexpress/01-current-2.1.1-fixes.patch"
-     "${patchSet}/patches/ruby/2.1.0/railsexpress/02-zero-broken-tests.patch"
-     "${patchSet}/patches/ruby/2.1.0/railsexpress/03-improve-gc-stats.patch"
-@@ -45,7 +50,9 @@ let self = rec {
-     "${patchSet}/patches/ruby/2.1.0/railsexpress/11-funny-falcon-method-cache.patch"
-     "${patchSet}/patches/ruby/2.1.0/railsexpress/12-backport-r44370.patch"
-   ];
--  "2.1.1" = ops useRailsExpress [
-+  "2.1.1" = [
-+    ./ssl_v3.patch
-+  ] ++ ops useRailsExpress [
-     "${patchSet}/patches/ruby/2.1.0/railsexpress/01-zero-broken-tests.patch"
-     "${patchSet}/patches/ruby/2.1.0/railsexpress/02-improve-gc-stats.patch"
-     "${patchSet}/patches/ruby/2.1.0/railsexpress/03-display-more-detailed-stack-trace.patch"
-@@ -58,7 +65,9 @@ let self = rec {
-     "${patchSet}/patches/ruby/2.1.0/railsexpress/11-funny-falcon-method-cache.patch"
-     "${patchSet}/patches/ruby/2.1.0/railsexpress/12-backport-r44370.patch"
-   ];
--  "2.1.2" = ops useRailsExpress [
-+  "2.1.2" = [
-+    ./ssl_v3.patch
-+  ] ++ ops useRailsExpress [
-     "${patchSet}/patches/ruby/2.1.2/railsexpress/01-zero-broken-tests.patch"
-     "${patchSet}/patches/ruby/2.1.2/railsexpress/02-improve-gc-stats.patch"
-     "${patchSet}/patches/ruby/2.1.2/railsexpress/03-display-more-detailed-stack-trace.patch"
-@@ -70,7 +79,9 @@ let self = rec {
-     "${patchSet}/patches/ruby/2.1.2/railsexpress/09-aman-opt-aset-aref-str.patch"
-     "${patchSet}/patches/ruby/2.1.2/railsexpress/10-funny-falcon-method-cache.patch"
-   ];
--  "2.1.3" = ops useRailsExpress [
-+  "2.1.3" = [
-+    ./ssl_v3.patch
-+  ] ++ ops useRailsExpress [
-     "${patchSet}/patches/ruby/2.1.3/railsexpress/01-zero-broken-tests.patch"
-     "${patchSet}/patches/ruby/2.1.3/railsexpress/02-improve-gc-stats.patch"
-     "${patchSet}/patches/ruby/2.1.3/railsexpress/03-display-more-detailed-stack-trace.patch"
-@@ -80,7 +91,9 @@ let self = rec {
-     "${patchSet}/patches/ruby/2.1.3/railsexpress/07-aman-opt-aset-aref-str.patch"
-     "${patchSet}/patches/ruby/2.1.3/railsexpress/08-funny-falcon-method-cache.patch"
-   ];
--  "2.1.6" = ops useRailsExpress [
-+  "2.1.6" = [
-+    ./ssl_v3.patch
-+  ] ++ ops useRailsExpress [
-     "${patchSet}/patches/ruby/2.1.6/railsexpress/01-zero-broken-tests.patch"
-     "${patchSet}/patches/ruby/2.1.6/railsexpress/02-improve-gc-stats.patch"
-     "${patchSet}/patches/ruby/2.1.6/railsexpress/03-display-more-detailed-stack-trace.patch"
-@@ -91,7 +104,9 @@ let self = rec {
-     "${patchSet}/patches/ruby/2.1.6/railsexpress/08-funny-falcon-method-cache.patch"
-     "${patchSet}/patches/ruby/2.1.6/railsexpress/09-heap-dump-support.patch"
-   ];
--  "2.1.7" = ops useRailsExpress [
-+  "2.1.7" = [
-+    ./ssl_v3.patch
-+  ] ++ ops useRailsExpress [
-     "${patchSet}/patches/ruby/2.1.7/railsexpress/01-zero-broken-tests.patch"
-     "${patchSet}/patches/ruby/2.1.7/railsexpress/02-improve-gc-stats.patch"
-     "${patchSet}/patches/ruby/2.1.7/railsexpress/03-display-more-detailed-stack-trace.patch"
-@@ -102,22 +117,28 @@ let self = rec {
-     "${patchSet}/patches/ruby/2.1.7/railsexpress/08-funny-falcon-method-cache.patch"
-     "${patchSet}/patches/ruby/2.1.7/railsexpress/09-heap-dump-support.patch"
-   ];
--  "2.2.0" = ops useRailsExpress [
-+  "2.2.0" = [
-+    ./ssl_v3.patch
-+  ] ++ ops useRailsExpress [
-     "${patchSet}/patches/ruby/2.2.0/railsexpress/01-zero-broken-tests.patch"
-     "${patchSet}/patches/ruby/2.2.0/railsexpress/02-improve-gc-stats.patch"
-     "${patchSet}/patches/ruby/2.2.0/railsexpress/03-display-more-detailed-stack-trace.patch"
-     "${patchSet}/patches/ruby/2.2.0/railsexpress/04-backport-401c8bb.patch"
-     "${patchSet}/patches/ruby/2.2.0/railsexpress/05-fix-packed-bitfield-compat-warning-for-older-gccs.patch"
-   ];
--  "2.2.2" = ops useRailsExpress [
-+  "2.2.2" = [
-+    ./ssl_v3.patch
-+  ] ++ ops useRailsExpress [
-     "${patchSet}/patches/ruby/2.2.2/railsexpress/01-zero-broken-tests.patch"
-     "${patchSet}/patches/ruby/2.2.2/railsexpress/02-improve-gc-stats.patch"
-     "${patchSet}/patches/ruby/2.2.2/railsexpress/03-display-more-detailed-stack-trace.patch"
-     "${patchSet}/patches/ruby/2.2.2/railsexpress/04-backported-bugfixes-222.patch"
-   ];
--  "2.2.3" = ops useRailsExpress [
-+  "2.2.3" = [
-+    ./ssl_v3.patch
-+  ] ++ ops useRailsExpress [
-     "${patchSet}/patches/ruby/2.2.3/railsexpress/01-zero-broken-tests.patch"
-     "${patchSet}/patches/ruby/2.2.3/railsexpress/02-improve-gc-stats.patch"
-     "${patchSet}/patches/ruby/2.2.3/railsexpress/03-display-more-detailed-stack-trace.patch"
-   ];
--}; in self
-+}
-diff --git a/pkgs/development/interpreters/ruby/ssl_v3.patch b/pkgs/development/interpreters/ruby/ssl_v3.patch
-new file mode 100644
-index 000000000000..faa402165751
---- /dev/null
-+++ b/pkgs/development/interpreters/ruby/ssl_v3.patch
-@@ -0,0 +1,16 @@
-+--- a/ext/openssl/ossl_ssl.c  2015-11-26 16:41:03.775058140 +0000
-++++ b/ext/openssl/ossl_ssl.c  2015-11-26 16:40:56.191907346 +0000
-+@@ -138,9 +138,12 @@
-+     OSSL_SSL_METHOD_ENTRY(SSLv2_server),
-+     OSSL_SSL_METHOD_ENTRY(SSLv2_client),
-+ #endif
-++#if defined(HAVE_SSLV3_METHOD) && defined(HAVE_SSLV3_SERVER_METHOD) && \
-++        defined(HAVE_SSLV3_CLIENT_METHOD)
-+     OSSL_SSL_METHOD_ENTRY(SSLv3),
-+     OSSL_SSL_METHOD_ENTRY(SSLv3_server),
-+     OSSL_SSL_METHOD_ENTRY(SSLv3_client),
-++#endif
-+     OSSL_SSL_METHOD_ENTRY(SSLv23),
-+     OSSL_SSL_METHOD_ENTRY(SSLv23_server),
-+     OSSL_SSL_METHOD_ENTRY(SSLv23_client),
+-  patchPhase = ''
++  postPatchPhase = ''
+     sed -i 's/^\t.*run/\t/' Makefile.in
+   '';
+ 
++  patches = [ ./libressl.patch ];
 +
+   buildInputs = [ openssl libtool perl libxml2 ];
+ 
+   configureFlags = [
+diff --git a/pkgs/servers/dns/bind/libressl.patch b/pkgs/servers/dns/bind/libressl.patch
+new file mode 100644
+index 000000000000..b77f24ee429a
+--- /dev/null
++++ b/pkgs/servers/dns/bind/libressl.patch
+@@ -0,0 +1,102 @@
++$OpenBSD: patch-lib_dns_openssl_link_c,v 1.1 2015/09/16 15:28:16 sthen Exp $
++--- a/lib/dns/openssl_link.c	Wed Sep 16 14:01:23 2015
+++++ b/lib/dns/openssl_link.c	Wed Sep 16 14:01:46 2015
++@@ -88,7 +88,7 @@ entropy_getpseudo(unsigned char *buf, int num) {
++ 	return (result == ISC_R_SUCCESS ? 1 : -1);
++ }
++ 
++-#if OPENSSL_VERSION_NUMBER < 0x10100000L
+++#if OPENSSL_VERSION_NUMBER < 0x10100000L || defined(LIBRESSL_VERSION_NUMBER)
++ static void
++ entropy_add(const void *buf, int num, double entropy) {
++ 	/*
++@@ -121,7 +121,7 @@ lock_callback(int mode, int type, const char *file, in
++ 		UNLOCK(&locks[type]);
++ }
++ 
++-#if OPENSSL_VERSION_NUMBER < 0x10100000L
+++#if OPENSSL_VERSION_NUMBER < 0x10100000L || defined(LIBRESSL_VERSION_NUMBER)
++ static unsigned long
++ id_callback(void) {
++ 	return ((unsigned long)isc_thread_self());
++@@ -187,7 +187,7 @@ dst__openssl_init(const char *engine) {
++ 	if (result != ISC_R_SUCCESS)
++ 		goto cleanup_mutexalloc;
++ 	CRYPTO_set_locking_callback(lock_callback);
++-#if OPENSSL_VERSION_NUMBER < 0x10100000L
+++#if OPENSSL_VERSION_NUMBER < 0x10100000L || defined(LIBRESSL_VERSION_NUMBER)
++ 	CRYPTO_set_id_callback(id_callback);
++ #endif
++ 
++@@ -287,7 +287,7 @@ dst__openssl_destroy(void) {
++ 	CRYPTO_cleanup_all_ex_data();
++ #endif
++ 	ERR_clear_error();
++-#if OPENSSL_VERSION_NUMBER < 0x10100000L
+++#if OPENSSL_VERSION_NUMBER < 0x10100000L || defined(LIBRESSL_VERSION_NUMBER)
++ 	ERR_remove_state(0);
++ #endif
++ 	ERR_free_strings();
++--- a/lib/dns/dst_openssl.h	Wed Sep 16 14:00:47 2015
+++++ b/lib/dns/dst_openssl.h	Wed Sep 16 14:02:42 2015
++@@ -36,7 +36,7 @@
++ #define USE_ENGINE 1
++ #endif
++ 
++-#if OPENSSL_VERSION_NUMBER < 0x10100000L
+++#if OPENSSL_VERSION_NUMBER < 0x10100000L || defined(LIBRESSL_VERSION_NUMBER)
++ /*
++  * These are new in OpenSSL 1.1.0.  BN_GENCB _cb needs to be declared in
++  * the function like this before the BN_GENCB_new call:
++--- a/lib/dns/openssldh_link.c	Wed Sep 16 14:01:23 2015
+++++ b/lib/dns/openssldh_link.c	Wed Sep 16 14:02:06 2015
++@@ -173,7 +173,7 @@ openssldh_generate(dst_key_t *key, int generator, void
++ 	DH *dh = NULL;
++ #if OPENSSL_VERSION_NUMBER > 0x00908000L
++ 	BN_GENCB *cb;
++-#if OPENSSL_VERSION_NUMBER < 0x10100000L
+++#if OPENSSL_VERSION_NUMBER < 0x10100000L || defined(LIBRESSL_VERSION_NUMBER)
++ 	BN_GENCB _cb;
++ #endif
++ 	union {
++@@ -210,7 +210,7 @@ openssldh_generate(dst_key_t *key, int generator, void
++ 		if (dh == NULL)
++ 			return (dst__openssl_toresult(ISC_R_NOMEMORY));
++ 		cb = BN_GENCB_new();
++-#if OPENSSL_VERSION_NUMBER >= 0x10100000L
+++#if OPENSSL_VERSION_NUMBER >= 0x10100000L && !defined(LIBRESSL_VERSION_NUMBER)
++ 		if (cb == NULL) {
++ 			DH_free(dh);
++ 			return (dst__openssl_toresult(ISC_R_NOMEMORY));
++--- a/lib/dns/openssldsa_link.c	Wed Sep 16 14:01:23 2015
+++++ b/lib/dns/openssldsa_link.c	Wed Sep 16 14:02:22 2015
++@@ -359,7 +359,7 @@ openssldsa_generate(dst_key_t *key, int unused, void (
++ 	isc_result_t result;
++ #if OPENSSL_VERSION_NUMBER > 0x00908000L
++ 	BN_GENCB *cb;
++-#if OPENSSL_VERSION_NUMBER < 0x10100000L
+++#if OPENSSL_VERSION_NUMBER < 0x10100000L || defined(LIBRESSL_VERSION_NUMBER)
++ 	BN_GENCB _cb;
++ #endif
++ 	union {
++@@ -383,7 +383,7 @@ openssldsa_generate(dst_key_t *key, int unused, void (
++ 	if (dsa == NULL)
++ 		return (dst__openssl_toresult(DST_R_OPENSSLFAILURE));
++ 	cb = BN_GENCB_new();
++-#if OPENSSL_VERSION_NUMBER >= 0x10100000L
+++#if OPENSSL_VERSION_NUMBER >= 0x10100000L && !defined(LIBRESSL_VERSION_NUMBER)
++ 	if (cb == NULL) {
++ 		DSA_free(dsa);
++ 		return (dst__openssl_toresult(DST_R_OPENSSLFAILURE));
++$OpenBSD: patch-lib_dns_opensslrsa_link_c,v 1.1 2015/09/16 15:28:16 sthen Exp $
++--- a/lib/dns/opensslrsa_link.c	Wed Sep 16 14:01:23 2015
+++++ b/lib/dns/opensslrsa_link.c	Wed Sep 16 14:02:31 2015
++@@ -771,7 +771,7 @@ opensslrsa_generate(dst_key_t *key, int exp, void (*ca
++ 	} u;
++ 	RSA *rsa = RSA_new();
++ 	BIGNUM *e = BN_new();
++-#if OPENSSL_VERSION_NUMBER < 0x10100000L
+++#if OPENSSL_VERSION_NUMBER < 0x10100000L || defined(LIBRESSL_VERSION_NUMBER)
++ 	BN_GENCB _cb;
++ #endif
++ 	BN_GENCB *cb = BN_GENCB_new();
