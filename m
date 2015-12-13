@@ -1,15 +1,15 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make fish easily configurable as a default shell
-Date: Wed, 09 Dec 2015 05:49:55 +0000
-Message-ID: <5331.c163117566@nixpkgs.nixlore.dev>
-In-Reply-To: <5331@nixpkgs.nixlore.dev>
-References: <5331@nixpkgs.nixlore.dev>
+Subject: Re: Add Wayland Support
+Date: Sun, 13 Dec 2015 17:03:45 +0000
+Message-ID: <5071.c164277510@nixpkgs.nixlore.dev>
+In-Reply-To: <5071@nixpkgs.nixlore.dev>
+References: <5071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5331#issuecomment-163117566
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5071#issuecomment-164277510
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd love to see this fixed, but I'm kinda in the same boat, don't really know how to approach this.
+I don't understand what kind of API you mean; can you explain?
