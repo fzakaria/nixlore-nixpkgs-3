@@ -1,17 +1,18 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "devhell" <^@regexmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] {lib-}mediainfo{-gui}: 0.7.79 -> 0.7.80
-Date: Sun, 13 Dec 2015 14:01:17 +0000
-Message-ID: <11676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] {lib-}mediainfo{-gui}: 0.7.79 -> 0.7.80
+Date: Sun, 13 Dec 2015 14:01:18 +0000
+Message-ID: <11676.patch.ab9bf1e4fae4@nixpkgs.nixlore.dev>
+In-Reply-To: <11676@nixpkgs.nixlore.dev>
+References: <11676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11676/commits/ab9bf1e4fae4fd4bda490eb7bbcf79f8593de5af
 X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 From the changelog:
-
 ```
 Version 0.7.80, 2015-11-30
 
@@ -54,7 +55,63 @@ x MPEG-4/MOV: some hint tracks were not displayed
 + Hongkongese language added
 + Option "Full parsing"
 ```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/11676
-base-commit: e470d15423f7c202d33ee7cb11891542e298dfa3
+ pkgs/applications/misc/mediainfo-gui/default.nix    | 4 ++--
+ pkgs/applications/misc/mediainfo/default.nix        | 4 ++--
+ pkgs/development/libraries/libmediainfo/default.nix | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/mediainfo-gui/default.nix b/pkgs/applications/misc/mediainfo-gui/default.nix
+index a7dfac1eb0d0..9bed20c0c736 100644
+--- a/pkgs/applications/misc/mediainfo-gui/default.nix
++++ b/pkgs/applications/misc/mediainfo-gui/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, automake, autoconf, libtool, pkgconfig, libzen, libmediainfo, wxGTK, desktop_file_utils, libSM, imagemagick }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.7.79";
++  version = "0.7.80";
+   name = "mediainfo-gui-${version}";
+   src = fetchurl {
+     url = "http://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
+-    sha256 = "0qwb3msw9gfzdymlirpvzah0lcszc2p67jg8k5ca2camymnfcvx3";
++    sha256 = "12iwiw4vcmyi8l04j540kbqifmr1wnlfw5cway185iqia43s6c10";
+   };
+ 
+   buildInputs = [ automake autoconf libtool pkgconfig libzen libmediainfo wxGTK desktop_file_utils libSM imagemagick ];
+diff --git a/pkgs/applications/misc/mediainfo/default.nix b/pkgs/applications/misc/mediainfo/default.nix
+index 560e0ef14336..40531ea58a14 100644
+--- a/pkgs/applications/misc/mediainfo/default.nix
++++ b/pkgs/applications/misc/mediainfo/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, automake, autoconf, libtool, pkgconfig, libzen, libmediainfo, zlib }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.7.79";
++  version = "0.7.80";
+   name = "mediainfo-${version}";
+   src = fetchurl {
+     url = "http://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
+-    sha256 = "0qwb3msw9gfzdymlirpvzah0lcszc2p67jg8k5ca2camymnfcvx3";
++    sha256 = "12iwiw4vcmyi8l04j540kbqifmr1wnlfw5cway185iqia43s6c10";
+   };
+ 
+   buildInputs = [ automake autoconf libtool pkgconfig libzen libmediainfo zlib ];
+diff --git a/pkgs/development/libraries/libmediainfo/default.nix b/pkgs/development/libraries/libmediainfo/default.nix
+index d9619fd2712b..5fbc6bb1dbf0 100644
+--- a/pkgs/development/libraries/libmediainfo/default.nix
++++ b/pkgs/development/libraries/libmediainfo/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, automake, autoconf, libtool, pkgconfig, libzen, zlib }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.7.79";
++  version = "0.7.80";
+   name = "libmediainfo-${version}";
+   src = fetchurl {
+     url = "http://mediaarea.net/download/source/libmediainfo/${version}/libmediainfo_${version}.tar.xz";
+-    sha256 = "0lanhx1zg7s36wgi9ndv4zz7dbhkqz4dc99mva6x9rcj2p5p8c6d";
++    sha256 = "0v9px37qx0dkx67gqwi1rd9x4m7zm1ml8sdj5fx0isj6qymbd1z5";
+   };
+ 
+   buildInputs = [ automake autoconf libtool pkgconfig libzen zlib ];
