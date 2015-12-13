@@ -1,25 +1,17 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plugin "fancy" in Claws Mail is not working
-Date: Sun, 13 Dec 2015 06:24:19 +0000
-Message-ID: <10421.c164232466@nixpkgs.nixlore.dev>
-In-Reply-To: <10421@nixpkgs.nixlore.dev>
-References: <10421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [RFC] libssl abstraction, default to libressl instead of openssl
+Date: Sun, 13 Dec 2015 13:30:16 +0000
+Message-ID: <10468.c164258663@nixpkgs.nixlore.dev>
+In-Reply-To: <10468@nixpkgs.nixlore.dev>
+References: <10468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10421#issuecomment-164232466
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10468#issuecomment-164258663
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works after removing `wrapGAppsHook` and adding
+We have stopped using this ourselves and changed to an approach overriding `openssl` with `libressl_2_3` with the help of #11673 and #11653.
 
-```
-  postInstall = ''
-    wrapProgram $out/bin/claws-mail \
-      --prefix XDG_DATA_DIRS : "${shared_mime_info}/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
-
-    mkdir -p $out/share/applications
-    cp claws-mail.desktop $out/share/applications
-  '';
-```
+Then one can either set `openssl_1_0_1` explicitly on packages that need ABI compatibility or patching software that relies on obsolete libssl code (#11674)
