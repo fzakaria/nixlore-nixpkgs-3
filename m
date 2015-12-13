@@ -1,64 +1,68 @@
 From: "Mathieu Boespflug" <m@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] haskell: tell users to use Stack's nix support when missing system library.
-Date: Sun, 13 Dec 2015 19:26:00 +0000
-Message-ID: <11687.patch.6f09628c321e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] Move `buildStackProject` to `haskell.lib`.
+Date: Sun, 13 Dec 2015 19:26:01 +0000
+Message-ID: <11687.patch.7fedb7c9922e@nixpkgs.nixlore.dev>
 In-Reply-To: <11687@nixpkgs.nixlore.dev>
 References: <11687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11687/commits/6f09628c321e19f999eb6f2f59fde829723a5c2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11687/commits/7fedb7c9922ec3c715851c54f689c949fae14da9
 X-GitHub-Login: mboes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/haskell-users-guide.md | 20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ doc/haskell-users-guide.md               | 4 ++--
+ pkgs/development/haskell-modules/lib.nix | 2 ++
+ pkgs/top-level/haskell-packages.nix      | 2 --
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/doc/haskell-users-guide.md b/doc/haskell-users-guide.md
-index 1fc80d5b690c..da923db602d8 100644
+index da923db602d8..ce61295e5674 100644
 --- a/doc/haskell-users-guide.md
 +++ b/doc/haskell-users-guide.md
-@@ -664,7 +664,7 @@ can configure the environment variables
+@@ -363,7 +363,7 @@ instead of `packages`:
  
- in their `~/.bashrc` file to avoid the compiler error.
+ For more on how to write a `shell.nix` file see the below section. You'll need
+ to express a derivation. Note that Nixpkgs ships with a convenience wrapper
+-function around `mkDerivation` called `haskell.buildStackProject` to help you
++function around `mkDerivation` called `haskell.lib.buildStackProject` to help you
+ create this derivation in exactly the way Stack expects. All of the same inputs
+ as `mkDerivation` can be provided. For example, to build a Stack project that
+ including packages that link against a version of the R library compiled with
+@@ -373,7 +373,7 @@ special options turned on:
  
--### Using Stack together with Nix
-+### Builds using Stack complain about missing system libraries
+     let R = pkgs.R.override { enableStrictBarrier = true; };
+     in
+-	haskell.buildStackProject {
++	haskell.lib.buildStackProject {
+       name = "HaskellR";
+ 	  buildInputs = [ R zeromq zlib ];
+     }
+diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
+index a3e1b56104d3..51adb582e54f 100644
+--- a/pkgs/development/haskell-modules/lib.nix
++++ b/pkgs/development/haskell-modules/lib.nix
+@@ -81,6 +81,8 @@ rec {
  
-     --  While building package zlib-0.5.4.2 using:
-       runhaskell -package=Cabal-1.22.4.0 -clear-package-db [... lots of flags ...]
-@@ -692,13 +692,16 @@ means specific to Stack: you'll have that problem with any other
- Haskell package that's built inside of nix-shell but run outside of that
- environment.
+   buildStrictly = pkg: buildFromSdist (appendConfigureFlag pkg "--ghc-option=-Wall --ghc-option=-Werror");
  
--I suppose we could try to remedy the issue by wrapping `stack` or
--`cabal` with a script that tries to find those kind of implicit search
--paths and makes them explicit on the "cabal configure" command line. I
--don't think anyone is working on that subject yet, though, because the
--problem doesn't seem so bad in practice.
-+You can remedy this issue in several ways. The easiest is to add a `nix` section
-+to the `stack.yaml` like the following:
- 
--You can remedy that issue in several ways. First of all, run
-+    nix:
-+      enable: true
-+	  packages: [ zlib ]
++  buildStackProject = callPackage ../development/haskell-modules/generic-stack-builder.nix { };
 +
-+Stack's Nix support knows to add `${zlib}/lib` and `${zlib}/include` as an
-+`--extra-lib-dirs` and `extra-include-dirs`, respectively. Alternatively, you
-+can achieve the same effect by hand. First of all, run
+   triggerRebuild = drv: i: overrideCabal drv (drv: { postUnpack = ": trigger rebuild ${toString i}"; });
  
-     $ nix-build --no-out-link "<nixpkgs>" -A zlib
-     /nix/store/alsvwzkiw4b7ip38l4nlfjijdvg3fvzn-zlib-1.2.8
-@@ -722,7 +725,8 @@ to find out the store path of the system's zlib library. Now, you can
-    Typically, you'll need --extra-include-dirs as well. It's possible
-    to add those flag to the project's "stack.yaml" or your user's
-    global "~/.stack/global/stack.yaml" file so that you don't have to
--   specify them manually every time.
-+   specify them manually every time. But again, you're likely better off using
-+   Stack's Nix support instead.
+   #FIXME: throw this away sometime in the future. added 2015-08-18
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 540343aa02d8..928541cd9dfa 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -4,8 +4,6 @@ rec {
  
-    The same thing applies to `cabal configure`, of course, if you're
-    building with `cabal-install` instead of Stack.
+   lib = import ../development/haskell-modules/lib.nix { inherit pkgs; };
+ 
+-  buildStackProject = callPackage ../development/haskell-modules/generic-stack-builder.nix { };
+-
+   compiler = {
+ 
+     ghc6102Binary = callPackage ../development/compilers/ghc/6.10.2-binary.nix { gmp = pkgs.gmp4; };
