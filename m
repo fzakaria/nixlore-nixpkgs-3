@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: extracting package information from PyPI (WIP)
-Date: Sun, 13 Dec 2015 11:23:43 +0000
-Message-ID: <11587.c164248457@nixpkgs.nixlore.dev>
-In-Reply-To: <11587@nixpkgs.nixlore.dev>
-References: <11587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goldendict: b4bb1e9 -> ec86516
+Date: Sun, 13 Dec 2015 11:26:27 +0000
+Message-ID: <11605.c164248542@nixpkgs.nixlore.dev>
+In-Reply-To: <11605@nixpkgs.nixlore.dev>
+References: <11605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11587#issuecomment-164248457
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11605#issuecomment-164248542
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar but that doesn't help with building the final expression, right? When building those expressions it would have to download the source archives again. If we would store all the archives in the Nix store, then the cache that `pypi2nix` creates/needs could just consist of symlinks to each source archive in the store. Anyway, it's a minor thing, and likely harder to implement compared to what it is worth.
+Actually, I think it would be better to use the scheme `1.5.0.date` as before, because it compares the versions correctly.
