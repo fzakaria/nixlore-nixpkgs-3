@@ -1,65 +1,58 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] fail2ban: python packaging workaround for /etc/fail2ban installation (fixes #11534)
-Date: Sun, 13 Dec 2015 17:08:31 +0000
-Message-ID: <11683.patch.242c24c402e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] fail2ban: update python-systemd dependency
+Date: Sun, 13 Dec 2015 17:08:32 +0000
+Message-ID: <11683.patch.201859ea188a@nixpkgs.nixlore.dev>
 In-Reply-To: <11683@nixpkgs.nixlore.dev>
 References: <11683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11683/commits/242c24c402e9c00a8d3a4ffabe087b5b7e709a55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11683/commits/201859ea188a976abba64ce17a27a702ec50657c
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed path substitutions from setup.py because these should be handled
-by the setuptools install prefix.
-
-Except that the install prefix won't quite work until issue #4968 is
-resolved.
-
-In the meantime there are preInstall and postInstall scripts so that
-this package continues to work with the nix python packaging
-improvements.
+The python module has been split off from systemd since v223.
 ---
- pkgs/tools/security/fail2ban/default.nix | 20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ pkgs/tools/security/fail2ban/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix          | 6 +-----
+ 2 files changed, 4 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/tools/security/fail2ban/default.nix b/pkgs/tools/security/fail2ban/default.nix
-index 184f8a59d28c..33638e5f4941 100644
+index 33638e5f4941..a0451ea63a38 100644
 --- a/pkgs/tools/security/fail2ban/default.nix
 +++ b/pkgs/tools/security/fail2ban/default.nix
-@@ -18,14 +18,6 @@ pythonPackages.buildPythonPackage {
-     ++ [ python.modules.sqlite3 gamin ];
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchzip, python, pythonPackages, unzip, systemd, gamin }:
++{ stdenv, fetchzip, python, pythonPackages, unzip, gamin }:
+ 
+ let version = "0.9.1"; in
+ 
+@@ -14,8 +14,8 @@ pythonPackages.buildPythonPackage {
+ 
+   buildInputs = [ unzip ];
+ 
+-  pythonPath = (stdenv.lib.optional stdenv.isLinux systemd)
+-    ++ [ python.modules.sqlite3 gamin ];
++  propagatedBuildInputs = [ python.modules.sqlite3 gamin ]
++    ++ (stdenv.lib.optional stdenv.isLinux pythonPackages.systemd);
  
    preConfigure = ''
--    substituteInPlace setup.cfg \
--      --replace /usr $out
--
--    substituteInPlace setup.py \
--      --replace /usr $out \
--      --replace /etc $out/etc \
--      --replace /var $TMPDIR/var \
--
      for i in fail2ban-client fail2ban-regex fail2ban-server; do
-       substituteInPlace $i \
-         --replace /usr/share/fail2ban $out/share/fail2ban
-@@ -40,6 +32,18 @@ pythonPackages.buildPythonPackage {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e109024a199c..e47ce53832ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1432,11 +1432,7 @@ let
  
-   doCheck = false;
+   fabric = pythonPackages.fabric;
  
-+  preInstall = ''
-+    # see https://github.com/NixOS/nixpkgs/issues/4968
-+    ${python}/bin/${python.executable} setup.py install_data --install-dir=$out --root=$out
-+  '';
-+
-+  postInstall = let
-+    sitePackages = "$out/lib/${python.libPrefix}/site-packages";
-+  in ''
-+    # see https://github.com/NixOS/nixpkgs/issues/4968
-+    rm -rf ${sitePackages}/etc ${sitePackages}/usr ${sitePackages}/var;
-+  '';
-+
-   meta = with stdenv.lib; {
-     homepage    = http://www.fail2ban.org/;
-     description = "A program that scans log files for repeated failing login attempts and bans IP addresses";
+-  fail2ban = callPackage ../tools/security/fail2ban {
+-    systemd = systemd.override {
+-      pythonSupport = true;
+-    };
+-  };
++  fail2ban = callPackage ../tools/security/fail2ban { };
+ 
+   fakeroot = callPackage ../tools/system/fakeroot { };
+ 
