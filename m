@@ -1,17 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackaudio: compile without profiling
-Date: Sun, 13 Dec 2015 20:06:31 +0000
-Message-ID: <11416.c164294016@nixpkgs.nixlore.dev>
-In-Reply-To: <11416@nixpkgs.nixlore.dev>
-References: <11416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e19.efl: remove dependency on VLC
+Date: Sun, 13 Dec 2015 21:56:14 +0000
+Message-ID: <11215.merged.1450043774@nixpkgs.nixlore.dev>
+In-Reply-To: <11215@nixpkgs.nixlore.dev>
+References: <11215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11416#issuecomment-164294016
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11215
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cillianderoiste
-Thanks again.
-Could you also merge this into 15.09?
+Merged into master as 0256de74fb7af16d65c4a87ab6be6d36e2e5b9bf.
