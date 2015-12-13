@@ -1,16 +1,15 @@
-From: "stites" <stites@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package suggestion: letsencrypt
-Date: Sun, 13 Dec 2015 19:41:51 +0000
-Message-ID: <11688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniupnpd: firewall config
+Date: Sun, 13 Dec 2015 19:47:01 +0000
+Message-ID: <11681.c164291561@nixpkgs.nixlore.dev>
+In-Reply-To: <11681@nixpkgs.nixlore.dev>
+References: <11681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11688
-X-GitHub-Login: stites
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11681#issuecomment-164291561
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Let's Encrypt just went public beta last week](https://letsencrypt.org/2015/12/03/entering-public-beta.html) and I was hoping that I could set up some certificates via my NixOS instance. I'm pretty new to Nix and am a little crunched for time today, so I figured I'd file an issue.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11688
+These are rules upnpd needs to function, taken from [here](https://github.com/miniupnp/miniupnp/blob/master/miniupnpd/netfilter/iptables_init.sh).
