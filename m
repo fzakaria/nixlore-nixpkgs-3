@@ -1,15 +1,19 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Updates to ClamAV
-Date: Sun, 13 Dec 2015 15:35:36 +0000
-Message-ID: <11661.c164268347@nixpkgs.nixlore.dev>
-In-Reply-To: <11661@nixpkgs.nixlore.dev>
-References: <11661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] claws-mail: Fix fancy plugin
+Date: Sun, 13 Dec 2015 15:37:01 +0000
+Message-ID: <11680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11661#issuecomment-164268347
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11680
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. Have you tested the latest version of your improvements?
+This fixes the fancy plugin displaying HTML mails as text as suggested by @wedens.
+
+This fixes #10421.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11680
+base-commit: 548fbf612fd3ff6408ee633ae9439c2cebd314a1
