@@ -1,15 +1,16 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "stites" <stites@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniupnpd: firewall config
-Date: Sun, 13 Dec 2015 19:38:37 +0000
-Message-ID: <11681.c164290266@nixpkgs.nixlore.dev>
-In-Reply-To: <11681@nixpkgs.nixlore.dev>
-References: <11681@nixpkgs.nixlore.dev>
+Subject: Package suggestion: letsencrypt
+Date: Sun, 13 Dec 2015 19:41:51 +0000
+Message-ID: <11688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11681#issuecomment-164290266
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11688
+X-GitHub-Login: stites
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you explain the purpose?
+[Let's Encrypt just went public beta last week](https://letsencrypt.org/2015/12/03/entering-public-beta.html) and I was hoping that I could set up some certificates via my NixOS instance. I'm pretty new to Nix and am a little crunched for time today, so I figured I'd file an issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11688
