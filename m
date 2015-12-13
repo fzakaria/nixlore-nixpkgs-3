@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: some drivers have problems with llvm-3.7
-Date: Sun, 13 Dec 2015 04:41:51 +0000
-Message-ID: <11467.c164223014@nixpkgs.nixlore.dev>
-In-Reply-To: <11467@nixpkgs.nixlore.dev>
-References: <11467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geda: refdes_renum called /usr/bin/perl
+Date: Sun, 13 Dec 2015 08:25:39 +0000
+Message-ID: <11073.c164237471@nixpkgs.nixlore.dev>
+In-Reply-To: <11073@nixpkgs.nixlore.dev>
+References: <11073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11467#issuecomment-164223014
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11073#issuecomment-164237471
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus: Can you check whether fb37fc631ae299ed5f2d515b420cef13bb0e2a26 fixes this?
+Add perl to buildInputs and patchShebangs should be automatically called by the standard builder.
