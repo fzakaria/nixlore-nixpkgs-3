@@ -1,37 +1,15 @@
-From: "Eric Sagnes" <eric.sagnes@gmail.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signing-party: 2.0 -> 2.1
-Date: Mon, 14 Dec 2015 12:12:32 +0000
-Message-ID: <11703.patch.b6199833547a@nixpkgs.nixlore.dev>
-In-Reply-To: <11703@nixpkgs.nixlore.dev>
-References: <11703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: Updates.
+Date: Mon, 14 Dec 2015 12:14:12 +0000
+Message-ID: <11682.c164422223@nixpkgs.nixlore.dev>
+In-Reply-To: <11682@nixpkgs.nixlore.dev>
+References: <11682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11703/commits/b6199833547a08e550b9111b7f09fa856e144c26
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11682#issuecomment-164422223
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/signing-party/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/signing-party/default.nix b/pkgs/tools/security/signing-party/default.nix
-index 21e0bb4c4a97..dfd5cd6c7d7c 100644
---- a/pkgs/tools/security/signing-party/default.nix
-+++ b/pkgs/tools/security/signing-party/default.nix
-@@ -1,12 +1,12 @@
- {stdenv, fetchurl, gnupg, perl, automake111x, autoconf}:
- 
- stdenv.mkDerivation rec {
--  version = "2.0";
-+  version = "2.1";
-   basename = "signing-party";
-   name = "${basename}-${version}";
-   src = fetchurl {
-     url = "mirror://debian/pool/main/s/${basename}/${basename}_${version}.orig.tar.gz";
--    sha256 = "0vn15sb2yyzd57xdblw48p5hi6fnpvgy83mqyz5ygph65y5y88yc";
-+    sha256 = "0pcni3mf92503bqknwlsvv1f5gz23dmzwas2j8g2fk7afjd891ya";
-   };
- 
-   sourceRoot = ".";
+I see, the dev version fails. I may find some time to look into it, but I don't think it is a big issue (no reason to revert).
