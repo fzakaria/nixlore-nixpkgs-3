@@ -1,15 +1,15 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e19.efl: remove dependency on VLC
-Date: Sun, 13 Dec 2015 21:56:35 +0000
-Message-ID: <11215.c164301662@nixpkgs.nixlore.dev>
-In-Reply-To: <11215@nixpkgs.nixlore.dev>
-References: <11215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geda: refdes_renum called /usr/bin/perl
+Date: Mon, 14 Dec 2015 05:05:17 +0000
+Message-ID: <11073.c164343409@nixpkgs.nixlore.dev>
+In-Reply-To: <11073@nixpkgs.nixlore.dev>
+References: <11073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11215#issuecomment-164301662
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11073#issuecomment-164343409
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks! sorry for the delay
+fixed like suggested
