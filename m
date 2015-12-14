@@ -1,15 +1,15 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing man pages
-Date: Mon, 14 Dec 2015 09:05:51 +0000
-Message-ID: <11501.c164383204@nixpkgs.nixlore.dev>
-In-Reply-To: <11501@nixpkgs.nixlore.dev>
-References: <11501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python pykafka: init at 2.0.3
+Date: Mon, 14 Dec 2015 10:08:32 +0000
+Message-ID: <11134.c164397356@nixpkgs.nixlore.dev>
+In-Reply-To: <11134@nixpkgs.nixlore.dev>
+References: <11134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11501#issuecomment-164383204
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11134#issuecomment-164397356
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-chromium is also lacking man pages, they are in $out/share/share/man
+@aloiscochard friendly ping :)
