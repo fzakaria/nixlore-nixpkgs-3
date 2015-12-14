@@ -1,15 +1,15 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs:Always import from /dev/disk/by-id
-Date: Mon, 14 Dec 2015 00:50:02 +0000
-Message-ID: <11668.c164315952@nixpkgs.nixlore.dev>
-In-Reply-To: <11668@nixpkgs.nixlore.dev>
-References: <11668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashplayer: changed source origin
+Date: Mon, 14 Dec 2015 01:24:24 +0000
+Message-ID: <11648.c164318332@nixpkgs.nixlore.dev>
+In-Reply-To: <11648@nixpkgs.nixlore.dev>
+References: <11648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11668#issuecomment-164315952
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11648#issuecomment-164318332
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aristidb I don't know how to rebuild the system from a checked-out branch, is the issue. Every attempt I've made with nix-channel only results in errors.
+duplicate of #11675
