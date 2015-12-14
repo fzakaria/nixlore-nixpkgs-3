@@ -1,15 +1,42 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ragnard" <ragnard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyrr: init at 0.7.0
-Date: Mon, 14 Dec 2015 08:36:54 +0000
-Message-ID: <11697.c164378099@nixpkgs.nixlore.dev>
-In-Reply-To: <11697@nixpkgs.nixlore.dev>
-References: <11697@nixpkgs.nixlore.dev>
+Subject: Can't build working standalone executables using racket
+Date: Mon, 14 Dec 2015 09:11:35 +0000
+Message-ID: <11698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11697#issuecomment-164378099
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11698
+X-GitHub-Login: ragnard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-something seemed to have gone wrong. Can you rebase, merge all the commits, and force push?
+Creating a standalone executable using `raco exe` produces an executable that fails with a contract violation.
+
+**To reproduce**
+
+main.rkt:
+``` racket
+#lang racket
+
+(module+ main
+  (displayln "test"))
+```
+Build standalone executable:
+```
+$ raco exe main.rkt
+```
+Execute:
+```
+$ ./main 
+open-input-bytes: contract violation
+  expected: bytes?
+  given: #<eof>
+  context...:
+   embedded-load
+```
+I've verified with people on #racket irc that the above code should work and produce an executable that prints "test" to the console.
+
+I don't know nearly enough about racket to determine what the problem is, but one guess is that the way they embed racket in the executable assumes some things that nix won't guarantee.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11698
