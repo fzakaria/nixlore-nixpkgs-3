@@ -1,18 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jumanji: fixed source
-Date: Mon, 14 Dec 2015 17:48:16 +0000
-Message-ID: <11714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jumanji: fixed source
+Date: Mon, 14 Dec 2015 17:48:17 +0000
+Message-ID: <11714.c164507956@nixpkgs.nixlore.dev>
+In-Reply-To: <11714@nixpkgs.nixlore.dev>
+References: <11714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11714
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11714#issuecomment-164507956
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix source not found
-related job: http://hydra.nixos.org/build/28870788
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/11714
-base-commit: 9688c39709d3113bcc6c34e89a55f7663cc108bf
+By analyzing the blame information on this pull request, we identified @cstrahan and @pSub to be potential reviewers
