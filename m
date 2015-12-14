@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flashplayer is not using archives
-Date: Mon, 14 Dec 2015 19:15:01 +0000
-Message-ID: <11571.closed.1450120501@nixpkgs.nixlore.dev>
-In-Reply-To: <11571@nixpkgs.nixlore.dev>
-References: <11571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vips: 8.0.2 -> 8.1.1
+Date: Mon, 14 Dec 2015 19:46:30 +0000
+Message-ID: <11717.merged.1450122390@nixpkgs.nixlore.dev>
+In-Reply-To: <11717@nixpkgs.nixlore.dev>
+References: <11717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11571
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11717
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 1e5aef3451709f7a5b6d6ded232cb509c9d5ca19.
