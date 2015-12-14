@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Hydra OOM NixOS test failures
-Date: Mon, 14 Dec 2015 14:00:25 +0000
-Message-ID: <10828.c164444889@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2015 14:01:09 +0000
+Message-ID: <10828.c164445026@nixpkgs.nixlore.dev>
 In-Reply-To: <10828@nixpkgs.nixlore.dev>
 References: <10828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10828#issuecomment-164444889
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10828#issuecomment-164445026
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah okay :-)
+It runs a lot of DB migrations (that's what takes most of the startup time).
