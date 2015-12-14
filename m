@@ -1,17 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python buildPythonPackage: check and run correct test command
-Date: Mon, 14 Dec 2015 20:53:28 +0000
-Message-ID: <11715.c164556148@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2015 21:25:12 +0000
+Message-ID: <11715.c164564419@nixpkgs.nixlore.dev>
 In-Reply-To: <11715@nixpkgs.nixlore.dev>
 References: <11715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11715#issuecomment-164556148
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11715#issuecomment-164564419
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lancelotsix indeed, I was just about to write a note on that.
-If you do invoke your test runner through `python setup.py test` and do something special before the test runner runs, then that is not done.
-It's a good example, and it would indeed also be ugly if we have to set the `checkPhase` manually to `python setup.py test`. But how common is this? Actually, in your example I think the setup should be done by the test in the proper phase.
+That's my underlying question : how common is that ? I do it this way in some projects because running the entire migration history takes a lot of time when my cleanup phases can only make sure the tables are empty.
+
+Anyway, this not even that much a good example because unless I test against `sqlite`, I need a sql server running with proper credential set-up, which makes tests non reproducible since the test phase do not declare a dependency to a running service.
+
+I also use either the wrapper in the `setup.py` file or the `setup.cfg` file to add options when calling `py.test`. This can be used to activate things such as `pytest-pep8`. But once again, I am not sure how important this is from the nixpkgs perspective. That's an open question ;)
