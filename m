@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "ldesgoui" <ldesgoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra OOM NixOS test failures
-Date: Mon, 14 Dec 2015 16:50:08 +0000
-Message-ID: <10828.c164491772@nixpkgs.nixlore.dev>
-In-Reply-To: <10828@nixpkgs.nixlore.dev>
-References: <10828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-packages: aiohttp-0.18.3, http client/server for asyncio
+Date: Mon, 14 Dec 2015 17:52:02 +0000
+Message-ID: <10911.c164508936@nixpkgs.nixlore.dev>
+In-Reply-To: <10911@nixpkgs.nixlore.dev>
+References: <10911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10828#issuecomment-164491772
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10911#issuecomment-164508936
+X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing this in https://github.com/aszlig/nixpkgs/tree/fix-nixos-test-failures.
+Thanks!
