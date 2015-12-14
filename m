@@ -1,42 +1,17 @@
-From: "ragnard" <ragnard@users.noreply.github.com>
+From: "Bevaz" <Bevaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't build working standalone executables using racket
-Date: Mon, 14 Dec 2015 09:11:35 +0000
-Message-ID: <11698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: create symlinks to gcc lib & include in ccache-links directory
+Date: Mon, 14 Dec 2015 09:17:10 +0000
+Message-ID: <11566.c164385720@nixpkgs.nixlore.dev>
+In-Reply-To: <11566@nixpkgs.nixlore.dev>
+References: <11566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11698
-X-GitHub-Login: ragnard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11566#issuecomment-164385720
+X-GitHub-Login: Bevaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Creating a standalone executable using `raco exe` produces an executable that fails with a contract violation.
+> AFAIC, stdenv uses the native ls on BSD platforms; we don't have a pure stdenv on that system.
 
-**To reproduce**
-
-main.rkt:
-``` racket
-#lang racket
-
-(module+ main
-  (displayln "test"))
-```
-Build standalone executable:
-```
-$ raco exe main.rkt
-```
-Execute:
-```
-$ ./main 
-open-input-bytes: contract violation
-  expected: bytes?
-  given: #<eof>
-  context...:
-   embedded-load
-```
-I've verified with people on #racket irc that the above code should work and produce an executable that prints "test" to the console.
-
-I don't know nearly enough about racket to determine what the problem is, but one guess is that the way they embed racket in the executable assumes some things that nix won't guarantee.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11698
+Fixed using `ls | grep -vw bin`
