@@ -1,15 +1,15 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Menu Favourites - Entries not updated when there's an updated to the programs
-Date: Sat, 12 Dec 2015 23:33:34 +0000
-Message-ID: <10579.c164201873@nixpkgs.nixlore.dev>
-In-Reply-To: <10579@nixpkgs.nixlore.dev>
-References: <10579@nixpkgs.nixlore.dev>
+Subject: Re: Fish shell fails to install
+Date: Mon, 14 Dec 2015 10:01:27 +0000
+Message-ID: <11012.closed.1450087287@nixpkgs.nixlore.dev>
+In-Reply-To: <11012@nixpkgs.nixlore.dev>
+References: <11012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10579#issuecomment-164201873
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11012
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-KDE 4
+Closed.
