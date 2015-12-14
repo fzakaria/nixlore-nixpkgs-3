@@ -1,19 +1,31 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python buildPythonPackage: check and run correct test command
-Date: Mon, 14 Dec 2015 21:25:12 +0000
-Message-ID: <11715.c164564419@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2015 21:43:58 +0000
+Message-ID: <11715.c164569157@nixpkgs.nixlore.dev>
 In-Reply-To: <11715@nixpkgs.nixlore.dev>
 References: <11715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11715#issuecomment-164564419
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11715#issuecomment-164569157
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's my underlying question : how common is that ? I do it this way in some projects because running the entire migration history takes a lot of time when my cleanup phases can only make sure the tables are empty.
+Indeed, so we either
+1. try and find out how common this is before merging, 
+2. or we find out when we encounter it and it causes problems
 
-Anyway, this not even that much a good example because unless I test against `sqlite`, I need a sql server running with proper credential set-up, which makes tests non reproducible since the test phase do not declare a dependency to a running service.
+The latter we might be able to find out by doing a full rebuild.
 
-I also use either the wrapper in the `setup.py` file or the `setup.cfg` file to add options when calling `py.test`. This can be used to activate things such as `pytest-pep8`. But once again, I am not sure how important this is from the nixpkgs perspective. That's an open question ;)
+Most packages that have `pytest` as `buildInput` don't set the `checkPhase` but do succeed building.
+This can mean I think two things:
+1. in their `setup.py` they call their test suite properly.
+2. the wrong directory is called, no tests are found, and the `checkPhase` succeeds.
+
+I just randomly checked the source of a couple of packages, and quite often I've encountered also the 
+`test_suite` argument to `setup`.
+
+So actually I'm thinking now of closing this PR and keeping it the way it was.
+
+cc @domenkozar @garbas
