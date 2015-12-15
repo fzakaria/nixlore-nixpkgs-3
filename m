@@ -1,45 +1,63 @@
-From: "Pascal Wittmann" <PascalWittmann@gmx.net>
+From: "Edward Tate" <cmalune@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Merge pull request #10850 from tohl/master
-Date: Tue, 15 Dec 2015 20:44:22 +0000
-Message-ID: <11752.patch.04b5dadc6bf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Added zint barcode generation library
+Date: Tue, 15 Dec 2015 20:44:23 +0000
+Message-ID: <11752.patch.f9140e6bc275@nixpkgs.nixlore.dev>
 In-Reply-To: <11752@nixpkgs.nixlore.dev>
 References: <11752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11752/commits/04b5dadc6bf129a35b97e686a33064fa5aa61f80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11752/commits/f9140e6bc275ca754a4c0486beba0d19b900032c
 X-GitHub-Login: et4te
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-paredit: added Minor Emacs mode for performing structured editing of …
 ---
- pkgs/top-level/emacs-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/applications/misc/zint/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/misc/zint/default.nix
 
-diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index fc75417ec897..6c159a47779c 100644
---- a/pkgs/top-level/emacs-packages.nix
-+++ b/pkgs/top-level/emacs-packages.nix
-@@ -1225,6 +1225,21 @@ let self = _self // overrides;
-     };
-   };
- 
-+  paredit = trivialBuild rec {
-+    pname = "paredit-${version}";
-+    version = "25";
-+    src = fetchgit {
-+      url = http://mumble.net/~campbell/git/paredit.git/;
-+      rev = "9a696fdcce87c9d9eec4569a9929d0300ac6ae5c";
-+      sha256 = "13wjqimp2s6pwcqix8pmsrk76bq1cxlnwmj3m57bb5y60y67vp9l";
-+    };
-+    meta = {
-+      homepage = http://www.emacswiki.org/emacs/ParEdit;
-+      description = "Minor Emacs mode for structured editing of S-expression data";
-+      license = gpl3Plus;
-+    };
+diff --git a/pkgs/applications/misc/zint/default.nix b/pkgs/applications/misc/zint/default.nix
+new file mode 100644
+index 000000000000..927ee9d33a45
+--- /dev/null
++++ b/pkgs/applications/misc/zint/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchgit, libpng, zlib, cmake, qt4 }:
++
++let
++  version = "2.4.2";
++in
++stdenv.mkDerivation {
++  name = "zint-${version}";
++
++  src = fetchgit {
++    url = "https://github.com/et4te/zint/";
++    sha256 = "1ki5148iblnma8kf64pn4h6llz2fgqw44zfg99xhpic06j77ip03";
 +  };
 +
-   perspective = melpaBuild rec {
-     pname   = "perspective";
-     version = "1.12";
++  buildInputs = [ cmake stdenv libpng zlib qt4 ];
++
++  configurePhase = ''
++    cmake -DCMAKE_INSTALL_PREFIX=$out
++  '';
++
++  meta = {
++    homepage = "https://zint.github.io";
++    description = "A barcode generator library written in C.";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dfcb62d750c0..bab836b00037 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3637,6 +3637,8 @@ let
+   zile = callPackage ../applications/editors/zile { };
+ 
+   zinnia = callPackage ../tools/inputmethods/zinnia { };
++  zint = callPackage ../applications/misc/zint { };
++  
+   tegaki-zinnia-japanese = callPackage ../tools/inputmethods/tegaki-zinnia-japanese { };
+ 
+   zimreader = callPackage ../tools/text/zimreader { };
