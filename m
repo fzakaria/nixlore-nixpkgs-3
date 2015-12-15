@@ -1,15 +1,18 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dropbox fails to start
-Date: Tue, 15 Dec 2015 14:57:15 +0000
-Message-ID: <11728.c164788619@nixpkgs.nixlore.dev>
-In-Reply-To: <11728@nixpkgs.nixlore.dev>
-References: <11728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Simplified totalmem calculation for zram.nix
+Date: Tue, 15 Dec 2015 15:00:00 +0000
+Message-ID: <11737.c164789506@nixpkgs.nixlore.dev>
+In-Reply-To: <11737@nixpkgs.nixlore.dev>
+References: <11737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11728#issuecomment-164788619
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11737#issuecomment-164789506
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phunehehe if there is a libGL installed on your system, but not found by nixpkgs' dropbox, you can add a LD_LIBRARY_PATH="/usr/lib/.." to you shell profile (which would only override system libs with themselves)
+@CMCDragonkai: Could you remove the `procps` and `gnused` packages from the `PATH` in the script, since they are not needed anymore after your change?
+Also, could you change your commit message to match the format specified in: http://hydra.nixos.org/job/nixpkgs/trunk/manual/latest/download-by-type/doc/manual#chap-submitting-changes
+
+I assume you have tested this change, right?
