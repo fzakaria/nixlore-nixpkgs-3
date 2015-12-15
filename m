@@ -1,29 +1,28 @@
-From: "phunehehe" <phunehehe@users.noreply.github.com>
+From: "ip1981" <ip1981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dropbox fails to start
-Date: Tue, 15 Dec 2015 04:13:58 +0000
-Message-ID: <11728@nixpkgs.nixlore.dev>
+Subject: LXC seems fail to build with systemd
+Date: Tue, 15 Dec 2015 04:50:20 +0000
+Message-ID: <11729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11728
-X-GitHub-Login: phunehehe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11729
+X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ```
-Couldn't start Dropbox.
-This is usually because of a permissions error. Storing your home folder on a network share can also cause an error.
-
-Get more help at https://www.dropbox.com/c/help/permissions_error
-
-Please contact Dropbox support with the following info for help:
-
-/tmp/dropbox_error9KrtSh.txt
+make[4]: Entering directory '/home/pashev/tmp/nix-build-lxc-1.1.3.drv-1/lxc-lxc-1.1.3-src/config/init/systemd'
+make[5]: Entering directory '/home/pashev/tmp/nix-build-lxc-1.1.3.drv-1/lxc-lxc-1.1.3-src/config/init/systemd'
+ /nix/store/qawmaicxcljwd25gsq9dqbw7c3q7hjmi-coreutils-8.24/bin/mkdir -p '/nix/store/a8dkxar1lh5xr8n8vfrj6fpzykxcbja0-lxc-1.1.3/libexec/lxc'
+ /nix/store/qawmaicxcljwd25gsq9dqbw7c3q7hjmi-coreutils-8.24/bin/install -c lxc-devsetup lxc-apparmor-load '/nix/store/a8dkxar1lh5xr8n8vfrj6fpzykxcbja0-lxc-1.1.3/libexec/lxc'
+/nix/store/qawmaicxcljwd25gsq9dqbw7c3q7hjmi-coreutils-8.24/bin/mkdir -p /nix/store/nmvg33m7xsd687wh6figf5hgiw1bj2qc-systemd-217/lib/systemd/system
+/nix/store/qawmaicxcljwd25gsq9dqbw7c3q7hjmi-coreutils-8.24/bin/mkdir: cannot create directory '/nix/store/nmvg33m7xsd687wh6figf5hgiw1bj2qc-systemd-217/lib/systemd/system': Permission denied
+Makefile:561: recipe for target 'install-systemd' failed
+make[5]: *** [install-systemd] Error 1
 ```
 
-The log file is https://gist.github.com/phunehehe/d9a053d156f5054aecc9
-
-I suspect this has already been fixed in master, so I'm trying to reproduce, but downloading from https://dl.dropboxusercontent.com/u/17/dropbox-lnx.x86_64-3.12.4.tar.gz is taking a while. If it works, https://github.com/NixOS/nixpkgs/compare/release-15.09...phunehehe:dropbox-15.09 might be the right thing to do. I'll be back when I get more info.
+UPDATE:
+I'm running Nix store on Debian. LXC's configure detects Debian, thinks it uses systemd (it does) and tries to install systemd files... into Nix's systemd.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/11728
+GitHub: https://github.com/NixOS/nixpkgs/issues/11729
