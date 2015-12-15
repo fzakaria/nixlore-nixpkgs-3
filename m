@@ -1,15 +1,17 @@
-From: "gridaphobe" <gridaphobe@users.noreply.github.com>
+From: "et4te" <et4te@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Emacs packages
-Date: Tue, 15 Dec 2015 20:17:30 +0000
-Message-ID: <11750.c164884696@nixpkgs.nixlore.dev>
-In-Reply-To: <11750@nixpkgs.nixlore.dev>
-References: <11750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Zint package
+Date: Tue, 15 Dec 2015 20:44:20 +0000
+Message-ID: <11752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11750#issuecomment-164884696
-X-GitHub-Login: gridaphobe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11752
+X-GitHub-Login: et4te
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wondered about that, but this appears to be checking out a specific commit rather than a tag, so `git push -f` ought to have invalidated the commit itself.
+Package for the zint barcode generation library written in C.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11752
+base-commit: 038f4ce1d18d6fe3a2796a5a6cfc09d799958601
