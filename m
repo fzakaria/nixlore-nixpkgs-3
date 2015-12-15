@@ -1,15 +1,15 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plugin "fancy" in Claws Mail is not working
-Date: Sun, 13 Dec 2015 21:52:23 +0000
-Message-ID: <10421.closed.1450043543@nixpkgs.nixlore.dev>
-In-Reply-To: <10421@nixpkgs.nixlore.dev>
-References: <10421@nixpkgs.nixlore.dev>
+Subject: Re: Setting networking.firewall.checkReversePath prevents DHCP server to work
+Date: Tue, 15 Dec 2015 07:25:17 +0000
+Message-ID: <10101.c164669976@nixpkgs.nixlore.dev>
+In-Reply-To: <10101@nixpkgs.nixlore.dev>
+References: <10101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10421
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10101#issuecomment-164669976
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Why not move this option to `networking.interfaces.<name>`? Modules like libvirt and dhcp servers can then turn it off for their interfaces.
