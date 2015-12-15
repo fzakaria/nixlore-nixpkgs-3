@@ -1,15 +1,15 @@
 From: "rickynils" <rickynils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: Add option for building and/or deploying on a remote host
-Date: Tue, 15 Dec 2015 09:10:20 +0000
-Message-ID: <11279.c164694486@nixpkgs.nixlore.dev>
-In-Reply-To: <11279@nixpkgs.nixlore.dev>
-References: <11279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mopidy-gmusic: init at 1.0.0
+Date: Tue, 15 Dec 2015 09:15:51 +0000
+Message-ID: <11477.merged.1450170951@nixpkgs.nixlore.dev>
+In-Reply-To: <11477@nixpkgs.nixlore.dev>
+References: <11477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11279#issuecomment-164694486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11477
 X-GitHub-Login: rickynils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not forgotten about this, just busy with other things. I will fix the outstanding issues as soon as possible.
+Merged into master as 46905425cfcfd29da9f5bf17ae5917d3cf83f0d6.
