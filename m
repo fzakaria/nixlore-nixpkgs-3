@@ -1,15 +1,18 @@
-From: "gridaphobe" <gridaphobe@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin: add libobjc to buildInputs of pkgs.bundlerEnv
-Date: Tue, 15 Dec 2015 06:13:37 +0000
-Message-ID: <11685.c164653412@nixpkgs.nixlore.dev>
-In-Reply-To: <11685@nixpkgs.nixlore.dev>
-References: <11685@nixpkgs.nixlore.dev>
+Subject: Re: Ansible package marked as "broken" on nixos
+Date: Tue, 15 Dec 2015 07:00:26 +0000
+Message-ID: <11722.c164663470@nixpkgs.nixlore.dev>
+In-Reply-To: <11722@nixpkgs.nixlore.dev>
+References: <11722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11685#issuecomment-164653412
-X-GitHub-Login: gridaphobe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11722#issuecomment-164663470
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-travis appears to be failing because this patch triggers a mass-rebuild of ruby packages. I'm not sure how much work that would be for hydra.
+ahh, 
+`platforms = with platforms; [ linux darwin]`
+should be
+`platforms = with platforms; linux ++ darwin;`
