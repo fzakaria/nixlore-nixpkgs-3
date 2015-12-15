@@ -1,48 +1,59 @@
 From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.devpi-common: init at 2.0.8
-Date: Tue, 15 Dec 2015 20:58:08 +0000
-Message-ID: <11753.patch.e1ff5eb7daf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] devpi-client: init at 2.3.2
+Date: Tue, 15 Dec 2015 20:58:09 +0000
+Message-ID: <11753.patch.f21a65f71962@nixpkgs.nixlore.dev>
 In-Reply-To: <11753@nixpkgs.nixlore.dev>
 References: <11753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11753/commits/e1ff5eb7daf15262b2bf9e0e590939835d3dd95f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11753/commits/f21a65f719627161acc22407e9ec838893af60a9
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ .../tools/devpi-client/default.nix            | 20 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/tools/devpi-client/default.nix
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 312ede771a8f..db3d915b9818 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2218,6 +2218,25 @@ in modules // {
-     };
-   };
- 
-+  devpi-common = buildPythonPackage rec {
-+    name = "devpi-common";
-+    version = "2.0.8";
+diff --git a/pkgs/development/tools/devpi-client/default.nix b/pkgs/development/tools/devpi-client/default.nix
+new file mode 100644
+index 000000000000..5db62da06d85
+--- /dev/null
++++ b/pkgs/development/tools/devpi-client/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, fetchurl, pythonPackages, python} :
 +
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/d/devpi-common/devpi-common-${version}.tar.gz";
-+      md5 = "3739af0f59151d1aaa67035fec8f97c6";
-+    };
++pythonPackages.buildPythonPackage rec {
++  name = "devpi-client-${version}";
++  version = "2.3.2";
 +
-+    propagatedBuildInputs = [ self.requests2 self.py ];
-+
-+    meta = {
-+      homepage = https://bitbucket.org/hpk42/devpi;
-+      description = "Utilities jointly used by devpi-server and devpi-client";
-+      license = licenses.mit;
-+      maintainers = with maintainers; [ lewo ];
-+    };
++  src = fetchurl {
++    url = "https://pypi.python.org/packages/source/d/devpi-client/devpi-client-${version}.tar.gz";
++    md5= "bfc8cd768f983fd0585c347bca00c8bb";
 +  };
 +
-   # A patched version of buildout, useful for buildout based development on Nix
-   zc_buildout_nix = callPackage ../development/python-modules/buildout-nix { };
++  buildInputs = [ pythonPackages.tox pythonPackages.check-manifest pythonPackages.devpi-common pythonPackages.pkginfo ];
++  meta = {
++    homepage = http://doc.devpi.net;
++    description = "Github-style pypi index server and packaging meta tool";
++    license = stdenv.lib.licenses.mit;
++    maintainers = [stdenv.lib.maintainers.lewo];
++
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index efc59b70340f..44a4bf275555 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3835,6 +3835,8 @@ let
+   cython = pythonPackages.cython;
+   cython3 = python3Packages.cython;
  
++  devpi-client = callPackage ../development/tools/devpi-client {};
++
+   ecl = callPackage ../development/compilers/ecl { };
+ 
+   eql = callPackage ../development/compilers/eql {};
