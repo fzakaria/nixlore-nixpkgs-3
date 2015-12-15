@@ -1,37 +1,15 @@
-From: "Igor Pashev" <pashev.igor@gmail.com>
+From: "ip1981" <ip1981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] LXC: make sure configure script does not guess
-Date: Tue, 15 Dec 2015 18:35:38 +0000
-Message-ID: <11749.patch.3f4b9f8593bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Updates to git-crypt and LXC
+Date: Tue, 15 Dec 2015 18:37:00 +0000
+Message-ID: <11749.c164850768@nixpkgs.nixlore.dev>
 In-Reply-To: <11749@nixpkgs.nixlore.dev>
 References: <11749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11749/commits/3f4b9f8593bdefce8c717ec6b5083d519a13f311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11749#issuecomment-164850768
 X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do not try to install init script.
-And do not make any assumptions about the distribution.
-
-The latter is important when Nix store in not a part of NixOS.
-
-Closes #11729.
----
- pkgs/os-specific/linux/lxc/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/lxc/default.nix b/pkgs/os-specific/linux/lxc/default.nix
-index c35b6bb90e89..43a77f4c8281 100644
---- a/pkgs/os-specific/linux/lxc/default.nix
-+++ b/pkgs/os-specific/linux/lxc/default.nix
-@@ -36,6 +36,8 @@ stdenv.mkDerivation rec {
-     "--sysconfdir=/etc"
-     "--enable-doc"
-     "--disable-api-docs"
-+    "--with-init-script=none"
-+    "--with-distro=nixos" # just to be sure it is "unknown"
-   ] ++ optional (libapparmor != null) "--enable-apparmor"
-     ++ optional (libselinux != null) "--enable-selinux"
-     ++ optional (libseccomp != null) "--enable-seccomp"
+Also ensures that GnuPG from Nix store is used.
