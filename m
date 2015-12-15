@@ -1,15 +1,15 @@
-From: "rened" <rened@users.noreply.github.com>
+From: "gridaphobe" <gridaphobe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update julia to 0.4.2
-Date: Tue, 15 Dec 2015 19:39:11 +0000
-Message-ID: <11747.c164871757@nixpkgs.nixlore.dev>
-In-Reply-To: <11747@nixpkgs.nixlore.dev>
-References: <11747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] Emacs packages
+Date: Tue, 15 Dec 2015 19:48:57 +0000
+Message-ID: <11750.c164876267@nixpkgs.nixlore.dev>
+In-Reply-To: <11750@nixpkgs.nixlore.dev>
+References: <11750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11747#issuecomment-164871757
-X-GitHub-Login: rened
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11750#issuecomment-164876267
+X-GitHub-Login: gridaphobe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel thanks for looking at this! renamed.
+@ttuegel the error that travis reports (https://travis-ci.org/NixOS/nixpkgs/builds/97048155#L7803) does not look like an upstream issue to me, it looks like one of the derivations contains the wrong hash for the git commit.
