@@ -1,63 +1,60 @@
 From: "Spencer Whitt" <me@swhitt.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] mopidy-spotify-tunigo: init at 0.2.1
-Date: Tue, 15 Dec 2015 04:59:42 +0000
-Message-ID: <11730.patch.4446b078fcb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] mopidy module: use buildEnv fixes #11706
+Date: Tue, 15 Dec 2015 04:59:43 +0000
+Message-ID: <11730.patch.3bc477e2f2c6@nixpkgs.nixlore.dev>
 In-Reply-To: <11730@nixpkgs.nixlore.dev>
 References: <11730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11730/commits/4446b078fcb75d6cae991350d8c8008c2b92251e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11730/commits/3bc477e2f2c608dcc623690e378aa588a15b4c5c
 X-GitHub-Login: spwhitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../audio/mopidy-spotify-tunigo/default.nix   | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/applications/audio/mopidy-spotify-tunigo/default.nix
+ nixos/modules/services/audio/mopidy.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/audio/mopidy-spotify-tunigo/default.nix b/pkgs/applications/audio/mopidy-spotify-tunigo/default.nix
-new file mode 100644
-index 000000000000..ab07b0f1f68e
---- /dev/null
-+++ b/pkgs/applications/audio/mopidy-spotify-tunigo/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchFromGitHub, pythonPackages, mopidy, mopidy-spotify }:
-+
-+pythonPackages.buildPythonPackage rec {
-+  name = "mopidy-spotify-tunigo-${version}";
-+
-+  version = "0.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "trygveaa";
-+    repo = "mopidy-spotify-tunigo";
-+    rev = "v${version}";
-+    sha256 = "0827wghbgrscncnshz30l97hgg0g5bsnm0ad8596zh7cai0ibss0";
-+  };
-+
-+  propagatedBuildInputs = [ mopidy mopidy-spotify pythonPackages.tunigo ];
-+
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    description = "Mopidy extension for providing the browse feature of Spotify";
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.spwhitt ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3b584491b4f2..b729d6ef2a87 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12507,6 +12507,8 @@ let
+diff --git a/nixos/modules/services/audio/mopidy.nix b/nixos/modules/services/audio/mopidy.nix
+index a7a7e8ae688b..9981b065f28d 100644
+--- a/nixos/modules/services/audio/mopidy.nix
++++ b/nixos/modules/services/audio/mopidy.nix
+@@ -11,17 +11,8 @@ let
  
-   mopidy-mopify = callPackage ../applications/audio/mopidy-mopify { };
+   mopidyConf = writeText "mopidy.conf" cfg.configuration;
  
-+  mopidy-spotify-tunigo = callPackage ../applications/audio/mopidy-spotify-tunigo { };
-+
-   mopidy-youtube = callPackage ../applications/audio/mopidy-youtube { };
+-  mopidyLauncher = stdenv.mkDerivation {
+-    name = "mopidy-launcher";
+-    phases = [ "installPhase" ];
+-    buildInputs = [ makeWrapper python ];
+-    installPhase = ''
+-      mkdir -p $out/bin
+-      ln -s ${mopidy}/bin/mopidy $out/bin/mopidy
+-      wrapProgram $out/bin/mopidy \
+-        --prefix PYTHONPATH : \
+-        "${concatStringsSep ":" (map (p: "$(toPythonPath ${p})") cfg.extensionPackages)}"
+-    '';
++  mopidyEnv = python.buildEnv.override {
++    extraLibs = [ mopidy ] ++ cfg.extensionPackages;
+   };
  
-   mopidy-soundcloud = callPackage ../applications/audio/mopidy-soundcloud { };
+ in {
+@@ -86,7 +77,7 @@ in {
+       description = "mopidy music player daemon";
+       preStart = "mkdir -p ${cfg.dataDir} && chown -R mopidy:mopidy  ${cfg.dataDir}";
+       serviceConfig = {
+-        ExecStart = "${mopidyLauncher}/bin/mopidy --config ${concatStringsSep ":" ([mopidyConf] ++ cfg.extraConfigFiles)}";
++        ExecStart = "${mopidyEnv}/bin/mopidy --config ${concatStringsSep ":" ([mopidyConf] ++ cfg.extraConfigFiles)}";
+         User = "mopidy";
+         PermissionsStartOnly = true;
+       };
+@@ -96,7 +87,7 @@ in {
+       description = "mopidy local files scanner";
+       preStart = "mkdir -p ${cfg.dataDir} && chown -R mopidy:mopidy  ${cfg.dataDir}";
+       serviceConfig = {
+-        ExecStart = "${mopidyLauncher}/bin/mopidy --config ${concatStringsSep ":" ([mopidyConf] ++ cfg.extraConfigFiles)} local scan";
++        ExecStart = "${mopidyEnv}/bin/mopidy --config ${concatStringsSep ":" ([mopidyConf] ++ cfg.extraConfigFiles)} local scan";
+         User = "mopidy";
+         PermissionsStartOnly = true;
+         Type = "oneshot";
