@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs.slurm-llnl: 14-11-5-1 -> 15-08-5-1
-Date: Tue, 15 Dec 2015 22:33:23 +0000
-Message-ID: <11756.c164918661@nixpkgs.nixlore.dev>
-In-Reply-To: <11756@nixpkgs.nixlore.dev>
-References: <11756@nixpkgs.nixlore.dev>
+Subject: Re: phc-intel fails to build
+Date: Tue, 15 Dec 2015 23:23:44 +0000
+Message-ID: <11733.c164934093@nixpkgs.nixlore.dev>
+In-Reply-To: <11733@nixpkgs.nixlore.dev>
+References: <11733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11756#issuecomment-164918661
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11733#issuecomment-164934093
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But do not do pkg update in that patch until it's not necessarily due to security etc.
+Thanks! (and thanks for pointing `meta.downloadPage` too, I overlooked it)
