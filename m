@@ -1,31 +1,21 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: buildRustPackage fetch-builder.sh fails if package doesn't contain Cargo.lock
-Date: Tue, 15 Dec 2015 16:12:36 +0000
-Message-ID: <8186.c164811949@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2015 16:17:36 +0000
+Message-ID: <8186.c164814546@nixpkgs.nixlore.dev>
 In-Reply-To: <8186@nixpkgs.nixlore.dev>
 References: <8186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8186#issuecomment-164811949
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8186#issuecomment-164814546
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sjmackenzie In the case of Rust libraries that need to be a build product by themselves, because they expose a C-compatible ABI and are meant to be used by a non-Rust program, this currently presents a bit of a problem because Cargo recommends **not** to include a `Cargo.lock`, but we need it in order to provide a reproducible build.
+Thanks!
 
-My suggestion is that you create a `Cargo.lock` file yourself, add it to the same directory as the Nix file containing your `buildRustPackage` expression, and then include something like this in your `buildRustPackage` derivation:
+Given that every component is a library would it not be safe just to do this:
 
-``` nix
-  buildRustPackage {
-#   (...)
-    postPatch = "cp ${./Cargo.lock} $sourceRoot/";
-#   (...)
-  }
-```
+https://github.com/sjmackenzie/components/commit/9a57471d679f9cb670d4d5b85055d559c3e24627
 
-Please note that I haven't tested this so I might have made a mistake.
-
-An additional note: you could use instead the `patchPhase` hook, but I don't recommend it because if you later add a patch to the `patches` attribute, the patch will not be applied (because you've overriden the `patchPhase` to do something else).
-
-If someone has a better idea, please share!
+(Basically I've copied out the Rust specific stuff into a separate repo so that we can quickly bump the `rustRegistry` if we need to. (and do things like the above commit))
