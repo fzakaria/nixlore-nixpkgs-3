@@ -1,41 +1,41 @@
 From: "Spencer Whitt" <me@swhitt.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] mopidy-soundcloud: init at 2.0.1
-Date: Tue, 15 Dec 2015 04:59:39 +0000
-Message-ID: <11730.patch.7e7106851086@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] mopidy-musicbox-webclient: init at 2.0.0
+Date: Tue, 15 Dec 2015 04:59:40 +0000
+Message-ID: <11730.patch.a03b98271a7c@nixpkgs.nixlore.dev>
 In-Reply-To: <11730@nixpkgs.nixlore.dev>
 References: <11730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11730/commits/7e7106851086577cc0109bc734a755ec520fb8cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11730/commits/a03b98271a7c1ac8e7f82d6808e739d7afe80df3
 X-GitHub-Login: spwhitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../audio/mopidy-soundcloud/default.nix       | 24 +++++++++++++++++++
+ .../mopidy-musicbox-webclient/default.nix     | 24 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
  2 files changed, 26 insertions(+)
- create mode 100644 pkgs/applications/audio/mopidy-soundcloud/default.nix
+ create mode 100644 pkgs/applications/audio/mopidy-musicbox-webclient/default.nix
 
-diff --git a/pkgs/applications/audio/mopidy-soundcloud/default.nix b/pkgs/applications/audio/mopidy-soundcloud/default.nix
+diff --git a/pkgs/applications/audio/mopidy-musicbox-webclient/default.nix b/pkgs/applications/audio/mopidy-musicbox-webclient/default.nix
 new file mode 100644
-index 000000000000..c10bb00909a2
+index 000000000000..e13a1a978fdc
 --- /dev/null
-+++ b/pkgs/applications/audio/mopidy-soundcloud/default.nix
++++ b/pkgs/applications/audio/mopidy-musicbox-webclient/default.nix
 @@ -0,0 +1,24 @@
 +{ stdenv, fetchFromGitHub, pythonPackages, mopidy }:
 +
 +pythonPackages.buildPythonPackage rec {
-+  name = "mopidy-soundcloud-${version}";
++  name = "mopidy-musicbox-webclient-${version}";
 +
-+  version = "2.0.1";
++  version = "2.0.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "mopidy";
-+    repo = "mopidy-soundcloud";
++    owner = "pimusicbox";
++    repo = "mopidy-musicbox-webclient";
 +    rev = "v${version}";
-+    sha256 = "05yvjnivj26wjish7x1xrd9l5z8i14b610a8pbifnq3cq7y2m22r";
++    sha256 = "0gnw6jn55jr6q7bdp70mk3cm5f6jy8lm3s7ayfmisihhjbl3rnaq";
 +  };
 +
 +  propagatedBuildInputs = [ mopidy ];
@@ -49,14 +49,14 @@ index 000000000000..c10bb00909a2
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 802385fff487..45bbd5927aa6 100644
+index 45bbd5927aa6..3b584491b4f2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12509,6 +12509,8 @@ let
+@@ -12511,6 +12511,8 @@ let
  
-   mopidy-youtube = callPackage ../applications/audio/mopidy-youtube { };
+   mopidy-soundcloud = callPackage ../applications/audio/mopidy-soundcloud { };
  
-+  mopidy-soundcloud = callPackage ../applications/audio/mopidy-soundcloud { };
++  mopidy-musicbox-webclient = callPackage ../applications/audio/mopidy-musicbox-webclient { };
 +
    mozplugger = callPackage ../applications/networking/browsers/mozilla-plugins/mozplugger {};
  
