@@ -1,31 +1,54 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/31] elpaPackages: fix typo in midi-kbd
-Date: Tue, 15 Dec 2015 18:41:40 +0000
-Message-ID: <11750.patch.9f55d3f29f64@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/31] emacsPackagesNg: don't call `override` repeatedly
+Date: Tue, 15 Dec 2015 18:41:41 +0000
+Message-ID: <11750.patch.f7ce3cdddb9e@nixpkgs.nixlore.dev>
 In-Reply-To: <11750@nixpkgs.nixlore.dev>
 References: <11750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11750/commits/9f55d3f29f644b1a0f0aca62a06c1b48a813407c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11750/commits/f7ce3cdddb9ef7d5d5470005b2c4a481748800af
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Calling override repeatedly obfuscates how the final package set is
+actually constructed.
 ---
- pkgs/applications/editors/emacs-modes/elpa-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/emacs-packages.nix | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs-modes/elpa-packages.nix b/pkgs/applications/editors/emacs-modes/elpa-packages.nix
-index 00f127a2992f..0f92ded4043e 100644
---- a/pkgs/applications/editors/emacs-modes/elpa-packages.nix
-+++ b/pkgs/applications/editors/emacs-modes/elpa-packages.nix
-@@ -66,7 +66,7 @@ self:
-       exwm = markBroken super.exwm;
-       gnugo = markBroken super.gnugo;
-       iterators = markBroken super.iterators;
--      midi-kbd = markBroken super.mini-kbd;
-+      midi-kbd = markBroken super.midi-kbd;
-       stream = markBroken super.stream;
-       tNFA = markBroken super.tNFA;
-       trie = markBroken super.trie;
+diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
+index ebd6464de5a1..cb6da618768c 100644
+--- a/pkgs/top-level/emacs-packages.nix
++++ b/pkgs/top-level/emacs-packages.nix
+@@ -46,12 +46,7 @@ with lib.licenses;
+ 
+ let
+ 
+-  addMelpaPackages = scope: scope.override (super: melpaPackages);
+-  addMelpaStablePackages = scope: scope.override (super: melpaStablePackages);
+-  addElpaPackages = scope: scope.override (super: elpaPackages);
+-  addOverrides = scope: scope.override packagesFun;
+-
+-  packagesFun = super: self: with self; {
++  packagesFun = self: with self; {
+ 
+   inherit emacs melpaBuild trivialBuild;
+ 
+@@ -2029,8 +2024,10 @@ let
+   };
+ 
+ in
+-  addOverrides
+-  (addElpaPackages
+-  (addMelpaStablePackages
+-  (addMelpaPackages
+-  (lib.makeScope newScope (self: { inherit emacs; })))))
++  lib.makeScope newScope (self:
++    {}
++    // melpaPackages self
++    // melpaStablePackages self
++    // elpaPackages self
++    // packagesFun self
++  )
