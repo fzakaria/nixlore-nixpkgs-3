@@ -1,15 +1,15 @@
-From: "joelmo" <joelmo@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: backintime: can't choose udev schedule
-Date: Thu, 10 Dec 2015 16:21:55 +0000
-Message-ID: <6572.closed.1449764515@nixpkgs.nixlore.dev>
-In-Reply-To: <6572@nixpkgs.nixlore.dev>
-References: <6572@nixpkgs.nixlore.dev>
+Subject: Re: profile-sync-daemon: New version available and useOverlayFS?
+Date: Wed, 16 Dec 2015 10:47:14 +0000
+Message-ID: <6576.c165063778@nixpkgs.nixlore.dev>
+In-Reply-To: <6576@nixpkgs.nixlore.dev>
+References: <6576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6572
-X-GitHub-Login: joelmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6576#issuecomment-165063778
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@prikhi bamp
