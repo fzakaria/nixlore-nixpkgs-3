@@ -1,15 +1,17 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Simplified totalmem calculation for zram.nix
-Date: Wed, 16 Dec 2015 08:03:53 +0000
-Message-ID: <11737.c165027101@nixpkgs.nixlore.dev>
-In-Reply-To: <11737@nixpkgs.nixlore.dev>
-References: <11737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs.slurm-llnl: fix download URL
+Date: Wed, 16 Dec 2015 08:20:02 +0000
+Message-ID: <11761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11737#issuecomment-165027101
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11761
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated commit message.
+cc @jagajaga
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11761
+base-commit: cf0904d656a04410fb00136b1a5e8cb7c963073d
