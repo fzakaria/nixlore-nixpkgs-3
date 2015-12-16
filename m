@@ -1,17 +1,22 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Cutegram
-Date: Wed, 16 Dec 2015 14:44:24 +0000
-Message-ID: <11684.c165129890@nixpkgs.nixlore.dev>
-In-Reply-To: <11684@nixpkgs.nixlore.dev>
-References: <11684@nixpkgs.nixlore.dev>
+Subject: gcc-wrapper doesn't handle arguments specified in response files
+Date: Wed, 16 Dec 2015 14:53:15 +0000
+Message-ID: <11762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11684#issuecomment-165129890
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11762
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed the evaluation error. Please check Travis in the future; I understand that Travis _build_ frequently fail for spurious reasons, but we need to keep it clear of evaluation errors.
+According to https://gcc.gnu.org/wiki/Response_Files, `gcc` reads for every argument of the form `@path` the file `path` and inserts its contents in the command-line array as if those flags had been specified directly. This mechanism is supposed to be used to work around system limitations with regard to command-line length.
 
-@Profpatsch The version number in the derivation is still wrong. You cannot have the `v` prefix on there; please prepare another pull request to resolve this.
+The Haskell compiler GHC has [picked up the habit of using those response files](https://github.com/ghc/ghc/commit/296bc70b5ff6c853f2782e9ec5aa47a52110345e) for all its linker arguments, and it's now broken on NixOS as a result, apparently because all kinds of "rpaths" are no longer provided correctly.
+
+My theory is that before that patch, gcc-wrapper would catch the `-L/path/...` style arguments and handle them correctly, but now it no longer does, because those flags are hidden inside of a response file. Does that sound plausible?
+
+Cc: @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11762
