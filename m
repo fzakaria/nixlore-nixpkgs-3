@@ -1,15 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "spwhitt" <spwhitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eventstore: fix source hash
-Date: Wed, 16 Dec 2015 03:00:45 +0000
-Message-ID: <11732.c164971447@nixpkgs.nixlore.dev>
-In-Reply-To: <11732@nixpkgs.nixlore.dev>
-References: <11732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Mopidy Improvements
+Date: Wed, 16 Dec 2015 03:55:52 +0000
+Message-ID: <11730.c164983636@nixpkgs.nixlore.dev>
+In-Reply-To: <11730@nixpkgs.nixlore.dev>
+References: <11730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11732#issuecomment-164971447
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11730#issuecomment-164983636
+X-GitHub-Login: spwhitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin yeah, I've been hit by the problems before. I thought the .git directory was needed for this package but maybe I'm wrong.
+Rebased onto master and added commit which fixes #11706. @rickynils @jgillich
