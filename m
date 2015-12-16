@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra OOM NixOS test failures
-Date: Mon, 14 Dec 2015 21:20:54 +0000
-Message-ID: <10828.c164563290@nixpkgs.nixlore.dev>
-In-Reply-To: <10828@nixpkgs.nixlore.dev>
-References: <10828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] eclipse: modularized buildEclipse
+Date: Wed, 16 Dec 2015 13:43:55 +0000
+Message-ID: <10852.c165109741@nixpkgs.nixlore.dev>
+In-Reply-To: <10852@nixpkgs.nixlore.dev>
+References: <10852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10828#issuecomment-164563290
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10852#issuecomment-165109741
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should be pay attention to performance, since bigger `msize` was used to speed up `9p`.
++1
+
+If nobody disagrees, I will merge it.
