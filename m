@@ -1,15 +1,24 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "ellis" <ellis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3_*.libgdata: add `nss` dependency
-Date: Thu, 17 Dec 2015 19:28:15 +0000
-Message-ID: <11796.c165556322@nixpkgs.nixlore.dev>
-In-Reply-To: <11796@nixpkgs.nixlore.dev>
-References: <11796@nixpkgs.nixlore.dev>
+Subject: Re: git-annex assistant
+Date: Thu, 17 Dec 2015 19:28:31 +0000
+Message-ID: <11708.c165556380@nixpkgs.nixlore.dev>
+In-Reply-To: <11708@nixpkgs.nixlore.dev>
+References: <11708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11796#issuecomment-165556322
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11708#issuecomment-165556380
+X-GitHub-Login: ellis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
+Thanks!
+
+On Wed, Dec 16, 2015 at 11:00 PM, Peter Simons notifications@github.com
+wrote:
+
+> Closed #11708 https://github.com/NixOS/nixpkgs/issues/11708.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/11708#event-494015455.
