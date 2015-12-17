@@ -1,20 +1,15 @@
-From: "ip1981" <ip1981@users.noreply.github.com>
+From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] LXC: make sure configure script does not guess
-Date: Thu, 17 Dec 2015 10:09:31 +0000
-Message-ID: <11773.c165406848@nixpkgs.nixlore.dev>
-In-Reply-To: <11773@nixpkgs.nixlore.dev>
-References: <11773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add mahotas & imread
+Date: Thu, 17 Dec 2015 10:24:04 +0000
+Message-ID: <11699.c165410506@nixpkgs.nixlore.dev>
+In-Reply-To: <11699@nixpkgs.nixlore.dev>
+References: <11699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11773#issuecomment-165406848
-X-GitHub-Login: ip1981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11699#issuecomment-165410506
+X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/11729.
-We don't need its script anyway, do we?
-
-On Debian it also call python's setup.py with Debian's extensions, while Python from Nix store is used.
-
-In facts, I just made theses two options explicit. They were `none` and `unknown` in NixOS.
+Thanks. This is an upstream problem. Fortunately, I'm also the upstream maintainer, so I will fix it there first and then update the nixpgks version.
