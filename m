@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "TLATER" <TLATER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Cherry-pick firefox 43.0 to release-15.09
-Date: Thu, 17 Dec 2015 17:23:55 +0000
-Message-ID: <11791.c165520572@nixpkgs.nixlore.dev>
-In-Reply-To: <11791@nixpkgs.nixlore.dev>
-References: <11791@nixpkgs.nixlore.dev>
+Subject: Bash patch 42 sha checksum is wrong
+Date: Thu, 17 Dec 2015 17:52:27 +0000
+Message-ID: <11793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11791#issuecomment-165520572
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11793
+X-GitHub-Login: TLATER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds fine.
+Very new user here, so excuse me if I am just misinformed.
+
+In /pkgs/shells/bash
+
+```
+(patch "042" "06a90k0p6bqc4wk2dsmapna69124an76xvlnlj3xm497vci968dc")
+```
+
+fixes a recurring sha error when trying to install bash 43.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11793
