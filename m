@@ -1,15 +1,21 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-serve user added to nix-daemon allowed users
-Date: Thu, 17 Dec 2015 19:39:53 +0000
-Message-ID: <11784.c165559340@nixpkgs.nixlore.dev>
-In-Reply-To: <11784@nixpkgs.nixlore.dev>
-References: <11784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Extract the names of the authors from the git log
+Date: Thu, 17 Dec 2015 19:40:47 +0000
+Message-ID: <11557.c165559664@nixpkgs.nixlore.dev>
+In-Reply-To: <11557@nixpkgs.nixlore.dev>
+References: <11557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11784#issuecomment-165559340
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11557#issuecomment-165559664
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra I added an additional value constructor called mkIfUserDefined, which will only assign the value if the user defined it. This allows you to have generous defaults such as those being used in `nix.allowedUsers`, while still making it possible for modules to extend the user supplied definitions where this makes sense.
+This article (http://ben.balter.com/2015/06/03/copyright-notices-for-websites-and-open-source-projects/) suggests:
+
+```
+Copyright 2003-2015 Eelco Dolstra and the Nixpkgs/NixOS contributors
+```
+
+We should probably also add a statement to the manual or `CONTRIBUTING.md` that contributing implies licensing those contributions under the terms of `COPYING`.
