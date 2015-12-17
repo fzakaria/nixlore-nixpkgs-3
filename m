@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make fail2ban work again
-Date: Thu, 17 Dec 2015 19:01:56 +0000
-Message-ID: <11683.c165549454@nixpkgs.nixlore.dev>
-In-Reply-To: <11683@nixpkgs.nixlore.dev>
-References: <11683@nixpkgs.nixlore.dev>
+Subject: Re: qtcreator-3.4.2 is ancient
+Date: Thu, 17 Dec 2015 19:21:08 +0000
+Message-ID: <11787.c165554486@nixpkgs.nixlore.dev>
+In-Reply-To: <11787@nixpkgs.nixlore.dev>
+References: <11787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11683#issuecomment-165549454
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11787#issuecomment-165554486
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rvl looks like https://github.com/NixOS/nixpkgs/issues/4968 that provides the current workaround method
+@bjornfor Actually, Qt Creator 3.6.0 was recently released, but 3.5.1 is hardly ancient. Whether or not it works on Darwin is a separate issue.
+
+We have Qt Creator 3.5.1, Qt 5.5.1, and Qt 5.4.2 for those packages that don't yet build with Qt 5.5.
