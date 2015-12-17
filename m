@@ -1,38 +1,15 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "eborden" <eborden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecate `loaOf`
-Date: Wed, 09 Dec 2015 17:27:09 +0000
-Message-ID: <1800.c163332100@nixpkgs.nixlore.dev>
-In-Reply-To: <1800@nixpkgs.nixlore.dev>
-References: <1800@nixpkgs.nixlore.dev>
+Subject: Re: Support user-defined cgroups in NixOS
+Date: Thu, 17 Dec 2015 20:00:55 +0000
+Message-ID: <1854.c165566550@nixpkgs.nixlore.dev>
+In-Reply-To: <1854@nixpkgs.nixlore.dev>
+References: <1854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1800#issuecomment-163332100
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1854#issuecomment-165566550
+X-GitHub-Login: eborden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Usages:
-As `type = types.loaOf types.optionSet`:
-
-```
-nixos/modules/config/users-groups.nix: users.users, users.groups
-nixos/modules/security/pam.nix: security.pam.services
-nixos/modules/services/logging/logcheck.nix: ignore, ignoreCron
-nixos/modules/services/networking/i2pd.nix: outTunnels, inTunnels
-nixos/modules/services/networking/prosody.nix: virtualHosts
-nixos/modules/services/networking/tinc.nix: networks
-nixos/modules/services/web-servers/zope2.nix: services.zope2.instances
-nixos/modules/system/etc/etc.nix: environment.etc
-nixos/modules/system/upstart/upstart.nix: jobs
-nixos/modules/tasks/filesystems.nix: fileSystems
-nixos/modules/tasks/network-interfaces.nix: networking.interfaces
-nixos/modules/virtualisation/containers.nix: bindMounts
-```
-
-Others:
-
-```
-nixos/modules/programs/ssh.nix: knownHosts
-nixos/modules/services/networking/tinc.nix: hosts
-```
+Is there a status on this ticket?
