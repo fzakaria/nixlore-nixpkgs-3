@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nathanielbaxter" <nathanielbaxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add mahotas & imread
-Date: Thu, 17 Dec 2015 09:36:25 +0000
-Message-ID: <11699.c165396686@nixpkgs.nixlore.dev>
-In-Reply-To: <11699@nixpkgs.nixlore.dev>
-References: <11699@nixpkgs.nixlore.dev>
+Subject: Re: Failed to open fglrx_dri.so
+Date: Thu, 17 Dec 2015 09:39:10 +0000
+Message-ID: <11740.c165398573@nixpkgs.nixlore.dev>
+In-Reply-To: <11740@nixpkgs.nixlore.dev>
+References: <11740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11699#issuecomment-165396686
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11740#issuecomment-165398573
+X-GitHub-Login: nathanielbaxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@luispedro 
-It seems there are some tests that fail when building mahotas on 32-bit system:
-http://hydra.nixos.org/eval/1233470?filter=python&compare=1233391&full=#tabs-still-fail
+I suggest having a look at the [driver package](https://github.com/NixOS/nixpkgs/tree/master/pkgs/os-specific/linux/ati-drivers) if you haven't already, more likely to be an issue there (where the ugly hacks are) than in the module. 
+
+I haven't used these drivers for over a year, so I'm unsure what state they're in at the moment, last update was made by @dfoxfranke
