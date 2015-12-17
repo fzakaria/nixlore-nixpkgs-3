@@ -1,49 +1,62 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] calamares: fix Qt dependencies
-Date: Thu, 17 Dec 2015 11:38:14 +0000
-Message-ID: <11778.patch.97b2b05a24c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] polkit_qt5: remove
+Date: Thu, 17 Dec 2015 11:38:15 +0000
+Message-ID: <11778.patch.d69b5f953351@nixpkgs.nixlore.dev>
 In-Reply-To: <11778@nixpkgs.nixlore.dev>
 References: <11778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11778/commits/97b2b05a24c0720f9f84e376902c268cc80ce6bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11778/commits/d69b5f953351800de37ba8b1025c4863498fc27b
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The correct version is qt5Libs.polkitQt.
 ---
- pkgs/tools/misc/calamares/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../development/libraries/polkit-qt-1/old.nix | 22 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 24 deletions(-)
+ delete mode 100644 pkgs/development/libraries/polkit-qt-1/old.nix
 
-diff --git a/pkgs/tools/misc/calamares/default.nix b/pkgs/tools/misc/calamares/default.nix
-index e2b8c70c6e27..6ca007229bcd 100644
---- a/pkgs/tools/misc/calamares/default.nix
-+++ b/pkgs/tools/misc/calamares/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchgit, cmake, qt5, polkit_qt5, libyamlcpp, python, boost, parted
-+{ stdenv, fetchgit, cmake, polkitQt, libyamlcpp, python, boost, parted
- , extra-cmake-modules, kconfig, ki18n, kcoreaddons, solid, utillinux, libatasmart
--, ckbcomp, glibc, tzdata, xkeyboard_config }:
-+, ckbcomp, glibc, tzdata, xkeyboard_config, qtbase, qtquick1, qtsvg, qttools }:
+diff --git a/pkgs/development/libraries/polkit-qt-1/old.nix b/pkgs/development/libraries/polkit-qt-1/old.nix
+deleted file mode 100644
+index b887134e5b93..000000000000
+--- a/pkgs/development/libraries/polkit-qt-1/old.nix
++++ /dev/null
+@@ -1,22 +0,0 @@
+-{ stdenv, fetchurl, cmake, pkgconfig, polkit, automoc4, glib
+-, qt4 ? null, qt5 ? null, withQt5 ? false }:
+-
+-assert (withQt5 -> qt5 != null); assert (!withQt5 -> qt4 != null);
+-
+-stdenv.mkDerivation {
+-  name = "polkit-qt-1-0.112.0";
+-
+-  src = fetchurl {
+-    url = "mirror://kde/stable/apps/KDE4.x/admin/polkit-qt-1-0.112.0.tar.bz2";
+-    sha256 = "1ip78x20hjqvm08kxhp6gb8hf6k5n6sxyx6kk2yvvq53djzh7yv7";
+-  };
+-
+-  nativeBuildInputs = [ cmake automoc4 pkgconfig ];
+-
+-  propagatedBuildInputs = [ polkit glib ] ++ (if withQt5 then [qt5.base] else [qt4]);
+-
+-  meta = {
+-    description = "A Qt wrapper around PolKit";
+-    maintainers = with stdenv.lib.maintainers; [ ttuegel ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f5a5f12099fb..1877617f0165 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8059,8 +8059,6 @@ let
  
- stdenv.mkDerivation rec {
-   name = "calamares-${version}";
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   };
+   polkit_qt4 = callPackage ../development/libraries/polkit-qt-1 { };
  
-   buildInputs = [
--    cmake qt5.base qt5.tools libyamlcpp python boost polkit_qt5 parted
-+    cmake qtbase qtquick1 qtsvg qttools libyamlcpp python boost polkitQt parted
-     extra-cmake-modules kconfig ki18n kcoreaddons solid utillinux libatasmart
-   ];
+-  polkit_qt5 = callPackage ../development/libraries/polkit-qt-1/old.nix { withQt5 = true; };
+-
+   policykit = callPackage ../development/libraries/policykit { };
  
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   preInstall = ''
--    substituteInPlace cmake_install.cmake --replace "${polkit_qt5}" "$out"
-+    substituteInPlace cmake_install.cmake --replace "${polkitQt}" "$out"
-   '';
- 
-   meta = with stdenv.lib; {
+   poppler = callPackage ../development/libraries/poppler { lcms = lcms2; };
