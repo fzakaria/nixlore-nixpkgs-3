@@ -1,17 +1,21 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make fail2ban work again
-Date: Thu, 17 Dec 2015 18:54:50 +0000
-Message-ID: <11683.c165547140@nixpkgs.nixlore.dev>
-In-Reply-To: <11683@nixpkgs.nixlore.dev>
-References: <11683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] use fetchurlBoot in libressl
+Date: Thu, 17 Dec 2015 18:57:20 +0000
+Message-ID: <11653.c165547875@nixpkgs.nixlore.dev>
+In-Reply-To: <11653@nixpkgs.nixlore.dev>
+References: <11653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11683#issuecomment-165547140
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11653#issuecomment-165547875
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No prob @jeaye.
+It seems kind of ugly to leak stdenv-linux bootstrap details into all-packages.nix. Can't this be done via an override in `pkgs/stdenv/linux/default.nix`? Or actually, why doesn't the line
 
-Can I ask @domenkozar to kindly check the `preConfigure`/`postInstall` change (b61e057) for us?
+```
+overrides = pkgs: (overrides pkgs) // { fetchurl = thisStdenv.fetchurlBoot; };
+```
+
+in `pkgs/stdenv/linux/default.nix` take care of this?
