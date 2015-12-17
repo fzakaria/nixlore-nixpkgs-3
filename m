@@ -1,15 +1,15 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcb: new package
-Date: Thu, 17 Dec 2015 00:36:16 +0000
-Message-ID: <11075.c165300355@nixpkgs.nixlore.dev>
-In-Reply-To: <11075@nixpkgs.nixlore.dev>
-References: <11075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] light-locker (lockscreen for lightdm)
+Date: Thu, 17 Dec 2015 04:54:55 +0000
+Message-ID: <11338.c165336680@nixpkgs.nixlore.dev>
+In-Reply-To: <11338@nixpkgs.nixlore.dev>
+References: <11338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11075#issuecomment-165300355
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11338#issuecomment-165336680
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-got rid of the line my bad.
+Thanks Ollie!
