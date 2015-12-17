@@ -1,22 +1,15 @@
-From: "spwhitt" <spwhitt@users.noreply.github.com>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bash patch 42 sha checksum is wrong
-Date: Thu, 17 Dec 2015 19:36:08 +0000
-Message-ID: <11793.c165558365@nixpkgs.nixlore.dev>
-In-Reply-To: <11793@nixpkgs.nixlore.dev>
-References: <11793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-serve user added to nix-daemon allowed users
+Date: Thu, 17 Dec 2015 19:39:53 +0000
+Message-ID: <11784.c165559340@nixpkgs.nixlore.dev>
+In-Reply-To: <11784@nixpkgs.nixlore.dev>
+References: <11784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11793#issuecomment-165558365
-X-GitHub-Login: spwhitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11784#issuecomment-165559340
+X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm seeing this problem on Darwin master, nixos-unstable, etc. Also, your checking command gives me this:
-
-```
-nix-build -A bash.patches.41 --check
-these derivations will be built:
-  /nix/store/q87s5jf63rqs1a3vcz8g5zq043ngimxr-bash43-042.drv
-error: some outputs of ‘/nix/store/q87s5jf63rqs1a3vcz8g5zq043ngimxr-bash43-042.drv’ are not valid, so checking is not possible
-```
+@edolstra I added an additional value constructor called mkIfUserDefined, which will only assign the value if the user defined it. This allows you to have generous defaults such as those being used in `nix.allowedUsers`, while still making it possible for modules to extend the user supplied definitions where this makes sense.
