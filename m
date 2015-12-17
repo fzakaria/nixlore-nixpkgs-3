@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] services.xserver: Disable Ctrl+Alt+Backspace by default
-Date: Thu, 17 Dec 2015 10:35:51 +0000
-Message-ID: <11228.c165414674@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2015 10:49:54 +0000
+Message-ID: <11228.merged.1450349394@nixpkgs.nixlore.dev>
 In-Reply-To: <11228@nixpkgs.nixlore.dev>
 References: <11228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11228#issuecomment-165414674
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11228
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm certainly OK with the name as in PR, and also OK (but not certainly) with disabling the combination by default.
+Merged into master as b475afcf6018f8f7404664012eddcbb25e055f0f.
