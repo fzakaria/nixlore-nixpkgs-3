@@ -1,15 +1,16 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Emacs packages
-Date: Thu, 17 Dec 2015 13:23:25 +0000
-Message-ID: <11750.c165452177@nixpkgs.nixlore.dev>
-In-Reply-To: <11750@nixpkgs.nixlore.dev>
-References: <11750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add library function for building Stack projects.
+Date: Thu, 17 Dec 2015 13:25:31 +0000
+Message-ID: <11687.c165452538@nixpkgs.nixlore.dev>
+In-Reply-To: <11687@nixpkgs.nixlore.dev>
+References: <11687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11750#issuecomment-165452177
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11687#issuecomment-165452538
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have added release notes and documentation for my changes. I have not documented the Emacs infrastructure in the manual yet because that is still in flux, but the parts I have added in this PR are documented in the source tree.
+1. I believe this function should be provided by `haskell.lib` from `pkgs/development/haskell-modules/lib.nix`, where other support functions live, too. 
+2. User documentation in `doc/haskell-users-guide.md` feels highly desirable for that code.
