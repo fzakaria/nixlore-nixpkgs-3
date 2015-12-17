@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Cherry-pick firefox 43.0 to release-15.09
-Date: Thu, 17 Dec 2015 18:40:50 +0000
-Message-ID: <11791.closed.1450377650@nixpkgs.nixlore.dev>
-In-Reply-To: <11791@nixpkgs.nixlore.dev>
-References: <11791@nixpkgs.nixlore.dev>
+Subject: Re: Build util-linux with systemd support.
+Date: Thu, 17 Dec 2015 18:46:22 +0000
+Message-ID: <11637.c165544984@nixpkgs.nixlore.dev>
+In-Reply-To: <11637@nixpkgs.nixlore.dev>
+References: <11637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11791
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11637#issuecomment-165544984
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
++1 for `bikeshedMinimal` over `bikeshedFull`.
