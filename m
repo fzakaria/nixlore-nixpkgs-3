@@ -1,21 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] use fetchurlBoot in libressl
-Date: Thu, 17 Dec 2015 18:57:20 +0000
-Message-ID: <11653.c165547875@nixpkgs.nixlore.dev>
-In-Reply-To: <11653@nixpkgs.nixlore.dev>
-References: <11653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Make fail2ban work again
+Date: Thu, 17 Dec 2015 19:01:56 +0000
+Message-ID: <11683.c165549454@nixpkgs.nixlore.dev>
+In-Reply-To: <11683@nixpkgs.nixlore.dev>
+References: <11683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11653#issuecomment-165547875
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11683#issuecomment-165549454
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems kind of ugly to leak stdenv-linux bootstrap details into all-packages.nix. Can't this be done via an override in `pkgs/stdenv/linux/default.nix`? Or actually, why doesn't the line
-
-```
-overrides = pkgs: (overrides pkgs) // { fetchurl = thisStdenv.fetchurlBoot; };
-```
-
-in `pkgs/stdenv/linux/default.nix` take care of this?
+@rvl looks like https://github.com/NixOS/nixpkgs/issues/4968 that provides the current workaround method
