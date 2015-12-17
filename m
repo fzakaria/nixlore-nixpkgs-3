@@ -1,15 +1,16 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "aragnon" <aragnon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grml-zsh-config: init at 0.12.4
-Date: Thu, 17 Dec 2015 15:44:58 +0000
-Message-ID: <11783.c165488188@nixpkgs.nixlore.dev>
-In-Reply-To: <11783@nixpkgs.nixlore.dev>
-References: <11783@nixpkgs.nixlore.dev>
+Subject: qtcreator-3.4.2 is ancient
+Date: Thu, 17 Dec 2015 15:54:38 +0000
+Message-ID: <11787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11783#issuecomment-165488188
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11787
+X-GitHub-Login: aragnon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has been rebased against master, and it now indeed passes the checks.
+The most recent version is 5.5.X (and it would also be nice if it would work on MacOSX El Capitan).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11787
