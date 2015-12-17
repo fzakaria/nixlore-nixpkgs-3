@@ -1,15 +1,17 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "flosse" <flosse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] softhsm: init at 2.0.0
-Date: Thu, 17 Dec 2015 23:43:02 +0000
-Message-ID: <11797.closed.1450395782@nixpkgs.nixlore.dev>
-In-Reply-To: <11797@nixpkgs.nixlore.dev>
-References: <11797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs.zdfmediathk: 9 -> 10
+Date: Thu, 17 Dec 2015 23:54:15 +0000
+Message-ID: <11799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11797
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11799
+X-GitHub-Login: flosse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@chaoflow I just saw you added the same application some time later but with the new name. I think we should merge them some time ;-)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11799
+base-commit: 535b4279c7aafe68971527fe2ddb0dd8d2b70ec9
