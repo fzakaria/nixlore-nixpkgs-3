@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add devpi-client and its dependencies
-Date: Thu, 17 Dec 2015 15:21:46 +0000
-Message-ID: <11753.merged.1450365706@nixpkgs.nixlore.dev>
-In-Reply-To: <11753@nixpkgs.nixlore.dev>
-References: <11753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Extract the names of the authors from the git log
+Date: Thu, 17 Dec 2015 15:33:39 +0000
+Message-ID: <11557.c165485140@nixpkgs.nixlore.dev>
+In-Reply-To: <11557@nixpkgs.nixlore.dev>
+References: <11557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11753
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11557#issuecomment-165485140
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21522ede832cc6fae43d59a4a6fec7eef310f007.
+My own vote is for 2no choice.
