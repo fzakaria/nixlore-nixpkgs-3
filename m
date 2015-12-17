@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "spwhitt" <spwhitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yakuake: 2.9.8 -> 2.9.9
-Date: Thu, 17 Dec 2015 01:56:06 +0000
-Message-ID: <11772.c165312581@nixpkgs.nixlore.dev>
-In-Reply-To: <11772@nixpkgs.nixlore.dev>
-References: <11772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Mopidy Improvements
+Date: Thu, 17 Dec 2015 04:04:40 +0000
+Message-ID: <11730.c165331804@nixpkgs.nixlore.dev>
+In-Reply-To: <11730@nixpkgs.nixlore.dev>
+References: <11730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11772#issuecomment-165312581
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11730#issuecomment-165331804
+X-GitHub-Login: spwhitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @kirelagin, @urkud and @ttuegel to be potential reviewers
+`baresip` builds on my machine so it must be unrelated.
