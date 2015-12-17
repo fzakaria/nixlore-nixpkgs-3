@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to open fglrx_dri.so
-Date: Thu, 17 Dec 2015 13:49:37 +0000
-Message-ID: <11740.c165457496@nixpkgs.nixlore.dev>
-In-Reply-To: <11740@nixpkgs.nixlore.dev>
-References: <11740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix KDE packages
+Date: Thu, 17 Dec 2015 13:56:16 +0000
+Message-ID: <11778.c165458685@nixpkgs.nixlore.dev>
+In-Reply-To: <11778@nixpkgs.nixlore.dev>
+References: <11778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11740#issuecomment-165457496
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11778#issuecomment-165458685
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then I think the best step is to use patchelf to extend RPATH so that it finds those libraries, probably from packages `stdenv.cc.cc` and `xorg.libX11`.
+@ttuegel I'm sorry if calamares was causing trouble. I know that it was working when I added it, but I'm not currently using it. My plan is to build a nice graphical installer for NixOS using calamares at some point. That's why I hoped we could keep it.
