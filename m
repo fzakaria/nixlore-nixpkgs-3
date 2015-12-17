@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Set `link_power_policy_management` default to "max_performance"
-Date: Thu, 17 Dec 2015 10:26:16 +0000
-Message-ID: <11767.c165411338@nixpkgs.nixlore.dev>
-In-Reply-To: <11767@nixpkgs.nixlore.dev>
-References: <11767@nixpkgs.nixlore.dev>
+Subject: Re: LXC seems fail to build with systemd
+Date: Thu, 17 Dec 2015 10:27:09 +0000
+Message-ID: <11729.c165411705@nixpkgs.nixlore.dev>
+In-Reply-To: <11729@nixpkgs.nixlore.dev>
+References: <11729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11767#issuecomment-165411338
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11729#issuecomment-165411705
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that the solution might be to not set both `cpuFreqGovernor` and `scsiLinkPolicy` by default at all. We can't deduce proper governor anyway (for me, for instance, as a Haswell user) and `scsiLinkPolicy` can cause problems, too. Other things in `powerManagement` (and those too if set explicitly) are useful and enabled-by-default behavior is good IMHO, if not for those defaults.
-
-On the side note, we also have `tlp` service for dynamically setting power management options on ACPI events.
+Does that error still occur when `lxc` is built with `--with-distro=nixos`?
