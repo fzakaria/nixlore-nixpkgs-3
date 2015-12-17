@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "AveryLychee" <AveryLychee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Emacs packages
-Date: Thu, 17 Dec 2015 13:26:00 +0000
-Message-ID: <11750.c165452624@nixpkgs.nixlore.dev>
-In-Reply-To: <11750@nixpkgs.nixlore.dev>
-References: <11750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Manual: Fixed typo that casued a syntax error
+Date: Thu, 17 Dec 2015 13:26:05 +0000
+Message-ID: <11777.c165452645@nixpkgs.nixlore.dev>
+In-Reply-To: <11777@nixpkgs.nixlore.dev>
+References: <11777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11750#issuecomment-165452624
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11777#issuecomment-165452645
+X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to fix some merge conflicts with the release notes. This is just waiting for final feedback.
+The commits have been squashed.
