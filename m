@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aspell: improve the doc string
-Date: Fri, 18 Dec 2015 17:07:11 +0000
-Message-ID: <11814.c165841498@nixpkgs.nixlore.dev>
-In-Reply-To: <11814@nixpkgs.nixlore.dev>
-References: <11814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Extract the names of the authors from the git log
+Date: Fri, 18 Dec 2015 17:18:34 +0000
+Message-ID: <11557.closed.1450459114@nixpkgs.nixlore.dev>
+In-Reply-To: <11557@nixpkgs.nixlore.dev>
+References: <11557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11814#issuecomment-165841498
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11557
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra, @jwiegley and @pikajude to be potential reviewers
+Closed without merging.
