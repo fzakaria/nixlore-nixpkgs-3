@@ -1,42 +1,35 @@
-From: "Casey Ransom" <casey.ransom@lookout.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] nixos/docker: Include ZFS commands in PATH for ZFS storagedriver
-Date: Fri, 18 Dec 2015 08:20:48 +0000
-Message-ID: <11804.patch.b9791bbf2f21@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] nixos/modules: simplify pkgs.zfs handling
+Date: Fri, 18 Dec 2015 08:20:49 +0000
+Message-ID: <11804.patch.01906ec98a43@nixpkgs.nixlore.dev>
 In-Reply-To: <11804@nixpkgs.nixlore.dev>
 References: <11804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/b9791bbf2f2185aa97819fcfa1512371b9ec2675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/01906ec98a436ef727ee8ee274b5642cab41cd89
 X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using the ZFS storagedriver in docker, it shells out for the ZFS
-commands. The path configuration for the systemd task does not include
-ZFS, so if the driver is set to ZFS, add ZFS utilities to the PATH.
+Thanks, @lethalman.
 
-This will resolve https://github.com/NixOS/nixpkgs/issues/10127
-
-[Bjørn: prefix commit message with "nixos/docker:", remove extra space
-before ';']
-
-(cherry picked from commit 791b600aac6e230b7d536d404516e92d10b7ca65)
+(cherry picked from commit 424e6e501a44dc38c610f6d2039dda1cfafe9490)
 ---
- nixos/modules/virtualisation/docker.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/modules/virtualisation/docker.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-index ba078cc0a11f..d12ec5aee6f3 100644
+index d12ec5aee6f3..2e4f4f080e56 100644
 --- a/nixos/modules/virtualisation/docker.nix
 +++ b/nixos/modules/virtualisation/docker.nix
-@@ -129,7 +129,8 @@ in
+@@ -129,8 +129,7 @@ in
            LimitNPROC = 1048576;
          } // proxy_env;
  
--        path = [ pkgs.kmod ];
-+        path = [ pkgs.kmod ] ++
-+          (if cfg.storageDriver == "zfs" then [ pkgs.zfs ] else []);
+-        path = [ pkgs.kmod ] ++
+-          (if cfg.storageDriver == "zfs" then [ pkgs.zfs ] else []);
++        path = [ pkgs.kmod ] ++ (optional (cfg.storageDriver == "zfs") pkgs.zfs);
          environment.MODULE_DIR = "/run/current-system/kernel-modules/lib/modules";
  
          postStart = cfg.postStart;
