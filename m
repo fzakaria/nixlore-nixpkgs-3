@@ -1,38 +1,67 @@
-From: "William A. Kennington III" <william@wkennington.com>
+From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] kernel: 3.18.21 -> 3.18.22
-Date: Fri, 18 Dec 2015 08:20:57 +0000
-Message-ID: <11804.patch.f120b1d4f8a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] Making pond with GUI (gtk).
+Date: Fri, 18 Dec 2015 08:20:58 +0000
+Message-ID: <11804.patch.a1107b2bd2e8@nixpkgs.nixlore.dev>
 In-Reply-To: <11804@nixpkgs.nixlore.dev>
 References: <11804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/f120b1d4f8a61ba49e636cff199a55a4eb24eea8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/a1107b2bd2e8946c2b0ab71de5eeb0d9df30a405
 X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 62fa68e00c26683a7dcf7e744c6535a1a6070c70)
 ---
- pkgs/os-specific/linux/kernel/linux-3.18.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/go-packages.nix | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-3.18.nix b/pkgs/os-specific/linux/kernel/linux-3.18.nix
-index 02052b5d2ae3..5cf8a97ace1a 100644
---- a/pkgs/os-specific/linux/kernel/linux-3.18.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-3.18.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, ... } @ args:
- 
- import ./generic.nix (args // rec {
--  version = "3.18.21";
-+  version = "3.18.22";
-   extraMeta.branch = "3.18";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v3.x/linux-${version}.tar.xz";
--    sha256 = "0y54kh55grgbyw4k8fa9vx8b426bq9lz12bpvwvzfjs7vimachyw";
-+    sha256 = "0b6f0akcsjbybwf3r1b414k539cwnf5phz3hb2zkda9ds13bpp0w";
+diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
+index d3cb361d54df..aac9809c0c78 100644
+--- a/pkgs/top-level/go-packages.nix
++++ b/pkgs/top-level/go-packages.nix
+@@ -1086,6 +1086,20 @@ let
+     propagatedBuildInputs = [ go-querystring ];
    };
  
-   features.iwlwifi = true;
++  go-gtk-agl = buildFromGitHub {
++    rev = "6937b8d28cf70d583346220b966074cfd3a2e233";
++    owner = "agl";
++    repo = "go-gtk";
++    sha256 = "0jnhsv7ypyhprpy0fndah22v2pbbavr3db6f9wxl1vf34qkns3p4";
++    # Examples require many go libs, and gtksourceview seems ready only for
++    # gtk2
++    preConfigure = ''
++      rm -R example gtksourceview
++    '';
++    nativeBuildInputs = [ pkgs.pkgconfig ];
++    buildInputs = [ pkgs.gtk3 pkgs.gtkspell3 ];
++  };
++
+   go-gypsy = buildFromGitHub {
+     rev    = "42fc2c7ee9b8bd0ff636cd2d7a8c0a49491044c5";
+     owner  = "kylelemons";
+@@ -2050,15 +2064,19 @@ let
+     doCheck = false; # bad import path in tests
+   };
+ 
+-  pond = let isx86_64 = stdenv.lib.any (n: n == stdenv.system) stdenv.lib.platforms.x86_64; in buildFromGitHub {
++  pond = let
++      isx86_64 = stdenv.lib.any (n: n == stdenv.system) stdenv.lib.platforms.x86_64;
++      gui = true; # Might be implemented with nixpkgs config.
++  in buildFromGitHub {
+     rev = "bce6e0dc61803c23699c749e29a83f81da3c41b2";
+     owner = "agl";
+     repo = "pond";
+     sha256 = "1dmgbg4ak3jkbgmxh0lr4hga1nl623mh7pvsgby1rxl4ivbzwkh4";
+ 
+-    buildInputs = [ net crypto protobuf ed25519 pkgs.trousers ]
+-      ++ stdenv.lib.optional isx86_64 pkgs.dclxvi;
+-    buildFlags = "-tags nogui";
++    buildInputs = [ net crypto protobuf ed25519 pkgs.trousers go-gtk-agl ]
++      ++ stdenv.lib.optional isx86_64 pkgs.dclxvi
++      ++ stdenv.lib.optional gui go-gtk-agl;
++    buildFlags = stdenv.lib.optionalString (!gui) "-tags nogui";
+     excludedPackages = "\\(appengine\\|bn256cgo\\)";
+     postPatch = stdenv.lib.optionalString isx86_64 ''
+       grep -r 'bn256' | awk -F: '{print $1}' | xargs sed -i \
