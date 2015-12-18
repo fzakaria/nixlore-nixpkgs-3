@@ -1,18 +1,18 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "aespinosa" <aespinosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: IBus input methods having no effect in GTK2
-Date: Fri, 18 Dec 2015 01:29:39 +0000
-Message-ID: <11558.c165632394@nixpkgs.nixlore.dev>
-In-Reply-To: <11558@nixpkgs.nixlore.dev>
-References: <11558@nixpkgs.nixlore.dev>
+Subject: screen failed to build on Darwin
+Date: Fri, 18 Dec 2015 05:01:56 +0000
+Message-ID: <11801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11558#issuecomment-165632394
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11801
+X-GitHub-Login: aespinosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@linquize `ibus-anthy` and `ibus-mozc` are working fine as far as I can tell.
+Reports a utmp.h not found . Not sure if this is because of the transition to pureDarwin.  
 
-Side-note: I currently work on improving the current state of input method by adding new engines to ibus and fcitx and making the module integration better in #11254.
-Ibus based engines are a little tricky, and my current experience is that fcitx works better most of the time.
+Here is the full gist: https://gist.github.com/aespinosa/7923649d922467110ee4 . Built on OSX 10.9.5
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11801
