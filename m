@@ -1,49 +1,39 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] build-fhs-chrootenv: add missing /usr/include
-Date: Fri, 18 Dec 2015 08:20:41 +0000
-Message-ID: <11804.patch.cad293f28b53@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] kernel: 4.2 -> 4.2.1
+Date: Fri, 18 Dec 2015 08:20:42 +0000
+Message-ID: <11804.patch.0751b54c9b98@nixpkgs.nixlore.dev>
 In-Reply-To: <11804@nixpkgs.nixlore.dev>
 References: <11804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/cad293f28b534217f8773cb7364ba069180ab4e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/0751b54c9b98bf7f8b5d325d27a0e27c8ece3987
 X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch brings the include/ directories of all specified packages to
-appear under /usr/include in the FHS chroot. As per spec[1].
-
-[1] http://www.pathname.com/fhs/pub/fhs-2.3.html#USRINCLUDEDIRECTORYFORSTANDARDINCLU
-
-(cherry picked from commit cd22214e0ea38c28cdcd4984116b132a61f194c3)
+(cherry picked from commit 40396584eb6428e4565d7749007349a44431d67b)
 ---
- pkgs/build-support/build-fhs-chrootenv/env.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/os-specific/linux/kernel/linux-4.2.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/build-support/build-fhs-chrootenv/env.nix b/pkgs/build-support/build-fhs-chrootenv/env.nix
-index b659655f74b9..a2ac8288e8ec 100644
---- a/pkgs/build-support/build-fhs-chrootenv/env.nix
-+++ b/pkgs/build-support/build-fhs-chrootenv/env.nix
-@@ -182,6 +182,12 @@ let
-   setupLibDirs = if isTargetBuild then setupLibDirs_target
-                                   else setupLibDirs_multi;
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.2.nix b/pkgs/os-specific/linux/kernel/linux-4.2.nix
+index 25d4405fc6f7..12c23de462cd 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.2.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.2.nix
+@@ -1,13 +1,12 @@
+ { stdenv, fetchurl, ... } @ args:
  
-+  setupIncludeDir = ''
-+    if [ -x "${staticUsrProfileTarget}/include" ]
-+    then
-+        ln -s "${staticUsrProfileTarget}/include"
-+    fi
-+  '';
+ import ./generic.nix (args // rec {
+-  version = "4.2";
+-  modDirVersion = "4.2.0";
++  version = "4.2.1";
+   extraMeta.branch = "4.2";
  
-   # the target profile is the actual profile that will be used for the chroot
-   setupTargetProfile = ''
-@@ -192,6 +198,7 @@ let
-     cd usr
-     ${linkProfile staticUsrProfileTarget}
-     ${setupLibDirs}
-+    ${setupIncludeDir}
-     cd ..
-     rm -rf usr/etc usr/var
-   '';
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "1syv8n5hwzdbx69rsj4vayyzskfq1w5laalg5jjd523my52f086g";
++    sha256 = "1b4dpf3rhr1sb1hpz4qx3h1swlcr1xnbrh6sjybqmj2c6szkbpvz";
+   };
+ 
+   features.iwlwifi = true;
