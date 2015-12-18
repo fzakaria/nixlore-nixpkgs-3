@@ -1,75 +1,69 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] nixos/jenkins: rework environment handling
-Date: Fri, 18 Dec 2015 08:21:13 +0000
-Message-ID: <11804.patch.3e77e3962a5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] nixos/jenkins: reduce default environment
+Date: Fri, 18 Dec 2015 08:21:14 +0000
+Message-ID: <11804.patch.53481fee5140@nixpkgs.nixlore.dev>
 In-Reply-To: <11804@nixpkgs.nixlore.dev>
 References: <11804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/3e77e3962a5f571f739a7f0c9d2acb0e7a2afee9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/53481fee51402dc61d998e373b7976a7067bf528
 X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jenkins gets (by default) an additional environment of
+Don't pull in all of environment.sessionVariables, only add what's
+needed for nix and HTTPS to work (which was the point of the previous
+patch).
 
-  { NIX_REMOTE = "daemon"; }
-
-This has the following problems:
-
-  1. NIX_REMOTE disappears when users specify additional environment
-     variables, because defaults have low merge priority.
-  2. nix cannot be used without additional NIX_PATH envvar, which is
-     currently missing.
-  3. If you try to use HTTPS, you'll see that jenkins lacks
-     SSL_CERT_FILE envvar, causing it to fail.
-
-This commit adds config.environment.sessionVariables and NIX_REMOTE to
-the set of variables that are always there for jenkins, making nix and
-HTTPS work out of the box.
-
-services.jenkins.environment is now empty by default.
-
-(cherry picked from commit 67723df930d74ecda8c8a66740df7c5650da8e6a)
+(cherry picked from commit 04e748e61fd8613cc35a5966eb51cfaa2a633be2)
 ---
- .../continuous-integration/jenkins/default.nix   | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ .../jenkins/default.nix                       | 28 +++++++++++++------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
 
 diff --git a/nixos/modules/services/continuous-integration/jenkins/default.nix b/nixos/modules/services/continuous-integration/jenkins/default.nix
-index 95d2aecfac7d..cf13c73ab4df 100644
+index cf13c73ab4df..7a118ac72071 100644
 --- a/nixos/modules/services/continuous-integration/jenkins/default.nix
 +++ b/nixos/modules/services/continuous-integration/jenkins/default.nix
-@@ -65,11 +65,14 @@ in {
-       };
- 
-       environment = mkOption {
--        default = { NIX_REMOTE = "daemon"; };
-+        default = { };
+@@ -69,10 +69,11 @@ in {
          type = with types; attrsOf str;
          description = ''
            Additional environment variables to be passed to the jenkins process.
--          The environment will always include JENKINS_HOME.
-+          This setting will merge with everything in
-+          <option>config.environment.sessionVariables</option>,
-+          JENKINS_HOME and NIX_REMOTE. This option takes precedence and can
-+          override any previously set environment variable.
+-          This setting will merge with everything in
+-          <option>config.environment.sessionVariables</option>,
+-          JENKINS_HOME and NIX_REMOTE. This option takes precedence and can
+-          override any previously set environment variable.
++          As a base environment, jenkins receives NIX_PATH, SSL_CERT_FILE and
++          GIT_SSL_CAINFO from <option>environment.sessionVariables</option>,
++          NIX_REMOTE is set to "daemon" and JENKINS_HOME is set to
++          the value of <option>services.jenkins.home</option>. This option has
++          precedence and can be used to override those mentioned variables.
          '';
        };
  
-@@ -106,9 +109,12 @@ in {
-       after = [ "network.target" ];
+@@ -110,11 +111,20 @@ in {
        wantedBy = [ "multi-user.target" ];
  
--      environment = {
--        JENKINS_HOME = cfg.home;
--      } // cfg.environment;
-+      environment =
-+        config.environment.sessionVariables //
-+        { JENKINS_HOME = cfg.home;
-+          NIX_REMOTE = "daemon";
-+        } //
-+        cfg.environment;
+       environment =
+-        config.environment.sessionVariables //
+-        { JENKINS_HOME = cfg.home;
+-          NIX_REMOTE = "daemon";
+-        } //
+-        cfg.environment;
++        let
++          selectedSessionVars =
++            lib.filterAttrs (n: v: builtins.elem n
++                [ "NIX_PATH"
++                  "SSL_CERT_FILE"
++                  "GIT_SSL_CAINFO"
++                ])
++              config.environment.sessionVariables;
++        in
++          selectedSessionVars //
++          { JENKINS_HOME = cfg.home;
++            NIX_REMOTE = "daemon";
++          } //
++          cfg.environment;
  
        path = cfg.packages;
  
