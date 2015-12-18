@@ -1,55 +1,80 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] Give more memory for the disk image builder
-Date: Fri, 18 Dec 2015 08:21:16 +0000
-Message-ID: <11804.patch.43509b532829@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] debian: Update to 7.9, 8.2
+Date: Fri, 18 Dec 2015 08:21:17 +0000
+Message-ID: <11804.patch.dfc1a3444a90@nixpkgs.nixlore.dev>
 In-Reply-To: <11804@nixpkgs.nixlore.dev>
 References: <11804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/43509b5328294ff1433a5532391b1123689346a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/dfc1a3444a90dd21d7f82075394845176c701580
 X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://hydra.nixos.org/build/26480662
-(cherry picked from commit 106738b1962829cf5cdefc321cce00b028f1210d)
+(cherry picked from commit 7260c0426665cd5de89c4ffb4bf8ddf6ccab33a5)
 ---
- nixos/lib/make-disk-image.nix     | 1 +
- pkgs/build-support/vm/default.nix | 8 ++++----
- 2 files changed, 5 insertions(+), 4 deletions(-)
+ pkgs/build-support/vm/default.nix | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
-index 79c5199cbec4..01dd9c9ae7f2 100644
---- a/nixos/lib/make-disk-image.nix
-+++ b/nixos/lib/make-disk-image.nix
-@@ -39,6 +39,7 @@ pkgs.vmTools.runInLinuxVM (
-       exportReferencesGraph =
-         [ "closure" config.system.build.toplevel ];
-       inherit postVM;
-+      memSize = 1024;
-     }
-     ''
-       ${if partitioned then ''
 diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-index c4fefe4d5019..95b2c161b82c 100644
+index 95b2c161b82c..5ebb6db8bfe1 100644
 --- a/pkgs/build-support/vm/default.nix
 +++ b/pkgs/build-support/vm/default.nix
-@@ -302,13 +302,13 @@ rec {
-      `run-vm' will be left behind in the temporary build directory
-      that allows you to boot into the VM and debug it interactively. */
+@@ -1688,44 +1688,44 @@ rec {
+     debian70x86_64 = debian7x86_64;
  
--  runInLinuxVM = drv: lib.overrideDerivation drv (attrs: {
-+  runInLinuxVM = drv: lib.overrideDerivation drv ({ memSize ? 512, QEMU_OPTS ? "", args, builder, ... }: {
-     requiredSystemFeatures = [ "kvm" ];
-     builder = "${bash}/bin/sh";
-     args = ["-e" (vmRunCommand qemuCommandLinux)];
--    origArgs = attrs.args;
--    origBuilder = attrs.builder;
--    QEMU_OPTS = "${attrs.QEMU_OPTS or ""} -m ${toString (attrs.memSize or 512)}";
-+    origArgs = args;
-+    origBuilder = builder;
-+    QEMU_OPTS = "${QEMU_OPTS} -m ${toString memSize}";
-   });
+     debian7i386 = {
+-      name = "debian-7.8-wheezy-i386";
+-      fullName = "Debian 7.8 Wheezy (i386)";
++      name = "debian-7.9-wheezy-i386";
++      fullName = "Debian 7.9 Wheezy (i386)";
+       packagesList = fetchurl {
+         url = mirror://debian/dists/wheezy/main/binary-i386/Packages.bz2;
+-        sha256 = "d86c28cb4f1aa178e678c253944c674a60991a367349e58a90d9a3e939e4e4bc";
++        sha256 = "a390176680327fd52d6aada6dd8eee051c94ce49d80f0a68dc90ef51b81c3169";
+       };
+       urlPrefix = mirror://debian;
+       packages = commonDebianPackages;
+     };
  
+     debian7x86_64 = {
+-      name = "debian-7.8-wheezy-amd64";
+-      fullName = "Debian 7.8 Wheezy (amd64)";
++      name = "debian-7.9-wheezy-amd64";
++      fullName = "Debian 7.9 Wheezy (amd64)";
+       packagesList = fetchurl {
+         url = mirror://debian/dists/wheezy/main/binary-amd64/Packages.bz2;
+-        sha256 = "c8257d74c9411e2f0b9891a21f5dbf5fb088b46d1df043907a4d390b32da2931";
++        sha256 = "818d78c648505f91cb99f269178d4f62b56d4209cd51bebbc9bf2bd31c8c7156";
+       };
+       urlPrefix = mirror://debian;
+       packages = commonDebianPackages;
+     };
  
+     debian8i386 = {
+-      name = "debian-8.1-jessie-i386";
+-      fullName = "Debian 8.1 Jessie (i386)";
++      name = "debian-8.2-jessie-i386";
++      fullName = "Debian 8.2 Jessie (i386)";
+       packagesList = fetchurl {
+         url = mirror://debian/dists/jessie/main/binary-i386/Packages.xz;
+-        sha256 = "e658c2aebc3c0bc529e89de3ad916a71372f0a80161111d86a7dab1026644507";
++        sha256 = "f7eda33a296d792d467b84ba608a33f00ff249cb9a385c005586925645d83778";
+       };
+       urlPrefix = mirror://debian;
+       packages = commonDebianPackages;
+     };
+ 
+     debian8x86_64 = {
+-      name = "debian-8.1-jessie-amd64";
+-      fullName = "Debian 8.1 Jessie (amd64)";
++      name = "debian-8.2-jessie-amd64";
++      fullName = "Debian 8.2 Jessie (amd64)";
+       packagesList = fetchurl {
+         url = mirror://debian/dists/jessie/main/binary-amd64/Packages.xz;
+-        sha256 = "265907f3cb05aff5f653907e9babd4704902f78cd5e355d4cd4ae590e4d5b043";
++        sha256 = "ff1b82b4c767769e594fd482de4ef8f70bce8e9f01fa8ef2d6952def0b071ba0";
+       };
+       urlPrefix = mirror://debian;
+       packages = commonDebianPackages;
