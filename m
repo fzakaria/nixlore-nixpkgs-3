@@ -1,39 +1,34 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] linux: Update to 3.14.54
-Date: Fri, 18 Dec 2015 08:21:00 +0000
-Message-ID: <11804.patch.f6cd2cdcff81@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] firefox: Update to 41.0.1
+Date: Fri, 18 Dec 2015 08:21:01 +0000
+Message-ID: <11804.patch.eb6cab886f78@nixpkgs.nixlore.dev>
 In-Reply-To: <11804@nixpkgs.nixlore.dev>
 References: <11804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/f6cd2cdcff8157b477da17de25f98c01b06504b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/eb6cab886f78a21c6cb92fff79a6a4b4627a2459
 X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 277d44f8fb14fb12de0cfbb8dcd527e9ff95deda)
+(cherry picked from commit 25bb1e10f35fbdaa3e038bf38060e9e67f06e429)
 ---
- pkgs/os-specific/linux/kernel/linux-3.14.nix | 4 ++--
+ pkgs/applications/networking/browsers/firefox/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-3.14.nix b/pkgs/os-specific/linux/kernel/linux-3.14.nix
-index f8f44da4b021..22026a507c1a 100644
---- a/pkgs/os-specific/linux/kernel/linux-3.14.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-3.14.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, ... } @ args:
+diff --git a/pkgs/applications/networking/browsers/firefox/default.nix b/pkgs/applications/networking/browsers/firefox/default.nix
+index 9f027a25c175..df176caaa2d6 100644
+--- a/pkgs/applications/networking/browsers/firefox/default.nix
++++ b/pkgs/applications/networking/browsers/firefox/default.nix
+@@ -129,8 +129,8 @@ in {
  
- import ./generic.nix (args // rec {
--  version = "3.14.53";
-+  version = "3.14.54";
-   # Remember to update grsecurity!
-   extraMeta.branch = "3.14";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v3.x/linux-${version}.tar.xz";
--    sha256 = "0zqaqa7gs895p521c82jggak9zlmiwmkfarh2ykvh423sxjbvs5i";
-+    sha256 = "0jjl7xx2mkkhy3yg3mza2h7ysz48qcn0z475jldfw4fh87ajlfig";
+   firefox = common {
+     pname = "firefox";
+-    version = "41.0";
+-    sha1 = "0ce7a5ccdf671a6c98eaac07d06d49a895a99449";
++    version = "41.0.1";
++    sha1 = "4f6bf34b7b286e033f401d7d4112ec6310577aae";
    };
  
-   features.iwlwifi = true;
+   firefox-esr = common {
