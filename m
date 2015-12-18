@@ -1,34 +1,83 @@
-From: "Michael Raskin" <7c6f434c@mail.ru>
+From: "Bryan Gardiner" <bog@khumba.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] firefox: 41.0.1 -> 41.0.2
-Date: Fri, 18 Dec 2015 08:21:36 +0000
-Message-ID: <11804.patch.4d0e76d60d2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] claws-mail: fix attachment MIME type detection
+Date: Fri, 18 Dec 2015 08:21:37 +0000
+Message-ID: <11804.patch.56eec8622bc9@nixpkgs.nixlore.dev>
 In-Reply-To: <11804@nixpkgs.nixlore.dev>
 References: <11804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/4d0e76d60d2b41fc4162fea82996e519cae6529e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/56eec8622bc977df3e5cdabe42b70d6b191bca51
 X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Cherry-picked by falsifian from commit fe6226af8ac1dc65c554664a7e2f9cbd9fe1bb47.)
----
- pkgs/applications/networking/browsers/firefox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds support for shared-mime-info to Claws, to fix attachments in
+outgoing messages always having MIME type application/octet-stream
+because Claws doesn't know where to look, instead complaining:
 
-diff --git a/pkgs/applications/networking/browsers/firefox/default.nix b/pkgs/applications/networking/browsers/firefox/default.nix
-index df176caaa2d6..c2efc370631d 100644
---- a/pkgs/applications/networking/browsers/firefox/default.nix
-+++ b/pkgs/applications/networking/browsers/firefox/default.nix
-@@ -129,8 +129,8 @@ in {
+/nix/store/...-claws-mail-3.11.1/etc/mime.types: fopen: No such file or directory
+
+Moreover, Claws relies on incoming MIME types for knowing when e.g. to
+display an attached image, so sending application/octet-stream
+unnecessarily is bad.
+
+Tested against release-15.09.
+
+(cherry picked from commit 268b4d5cfe8a223918eb3e3a664ddc4cb1bce89f)
+---
+ .../networking/mailreaders/claws-mail/default.nix  |  6 +++++-
+ .../networking/mailreaders/claws-mail/mime.patch   | 14 ++++++++++++++
+ 2 files changed, 19 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/networking/mailreaders/claws-mail/mime.patch
+
+diff --git a/pkgs/applications/networking/mailreaders/claws-mail/default.nix b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
+index b6941c4af2cb..39803dd6ecbb 100644
+--- a/pkgs/applications/networking/mailreaders/claws-mail/default.nix
++++ b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
+@@ -1,7 +1,7 @@
+ { fetchurl, stdenv
+ , curl, dbus, dbus_glib, enchant, gtk, gnutls, gnupg, gpgme, libarchive
+ , libcanberra, libetpan, libnotify, libsoup, libxml2, networkmanager, openldap
+-, perl, pkgconfig, poppler, python, webkitgtk2
++, perl, pkgconfig, poppler, python, shared_mime_info, webkitgtk2
  
-   firefox = common {
-     pname = "firefox";
--    version = "41.0.1";
--    sha1 = "4f6bf34b7b286e033f401d7d4112ec6310577aae";
-+    version = "41.0.2";
-+    sha1 = "5e8243cbbd3ea306bd1e5f1b16079bdcc9af95a4";
+ # Build options
+ # TODO: A flag to build the manual.
+@@ -47,6 +47,8 @@ stdenv.mkDerivation {
+     sha256 = "0w13xzri9d3165qsxf1dig1f0gxn3ib4lysfc9pgi4zpyzd0zgrw";
    };
  
-   firefox-esr = common {
++  patches = [ ./mime.patch ];
++
+   buildInputs =
+     [ curl dbus dbus_glib gtk gnutls libetpan perl pkgconfig python ]
+     ++ optional enableSpellcheck enchant
+@@ -83,5 +85,7 @@ stdenv.mkDerivation {
+   postInstall = ''
+     mkdir -p $out/share/applications
+     cp claws-mail.desktop $out/share/applications
++
++    ln -sT ${shared_mime_info}/share/mime $out/share/mime
+   '';
+ }
+diff --git a/pkgs/applications/networking/mailreaders/claws-mail/mime.patch b/pkgs/applications/networking/mailreaders/claws-mail/mime.patch
+new file mode 100644
+index 000000000000..5437c1c65d76
+--- /dev/null
++++ b/pkgs/applications/networking/mailreaders/claws-mail/mime.patch
+@@ -0,0 +1,14 @@
++--- a/src/procmime.c	2015-09-18 04:03:11.767654094 -0700
+++++ b/src/procmime.c	2015-09-18 04:08:38.834503034 -0700
++@@ -1196,11 +1196,7 @@
++ 	if (mime_type_list) 
++ 		return mime_type_list;
++ 	
++-#if defined(__NetBSD__) || defined(__OpenBSD__) || defined(__FreeBSD__)
++ 	if ((fp = procmime_fopen(DATAROOTDIR "/mime/globs", "rb")) == NULL) 
++-#else
++-	if ((fp = procmime_fopen("/usr/share/mime/globs", "rb")) == NULL) 
++-#endif
++ 	{
++ 		fp_is_glob_file = FALSE;
++ 		if ((fp = procmime_fopen("/etc/mime.types", "rb")) == NULL) {
