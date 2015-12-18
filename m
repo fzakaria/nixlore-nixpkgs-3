@@ -1,62 +1,45 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] mumble: use bundled celt library again
-Date: Fri, 18 Dec 2015 08:21:23 +0000
-Message-ID: <11804.patch.b662c2aeef9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] Fixing the gtk attach file dialog for pond.
+Date: Fri, 18 Dec 2015 08:21:24 +0000
+Message-ID: <11804.patch.0eb404129f8a@nixpkgs.nixlore.dev>
 In-Reply-To: <11804@nixpkgs.nixlore.dev>
 References: <11804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/b662c2aeef9cae53a07942d6c6295d73cb0e2fd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/0eb404129f8a0ae2dca7b3c53699f689e0343b65
 X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I forgot to wrap the programs for the proper XDG_DATA_DIRS. Thanks Lethalman!
 ---
- pkgs/applications/networking/mumble/default.nix | 8 +++-----
- pkgs/top-level/all-packages.nix                 | 1 -
- 2 files changed, 3 insertions(+), 6 deletions(-)
+ pkgs/top-level/go-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-index afe27eb38149..aececbb6130b 100644
---- a/pkgs/applications/networking/mumble/default.nix
-+++ b/pkgs/applications/networking/mumble/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, pkgconfig
--, avahi, boost, libopus, celt, libsndfile, protobuf, qt4, speex
-+, avahi, boost, libopus, libsndfile, protobuf, qt4, speex
- , jackSupport ? false, libjack2 ? null
- , speechdSupport ? false, speechd ? null
- , pulseSupport ? false, libpulseaudio ? null
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-     "CONFIG+=no-update"
-     "CONFIG+=no-server"
-     "CONFIG+=no-embed-qt-translations"
--    "CONFIG+=no-bundled-celt"
-+    "CONFIG+=bundled-celt"
-     "CONFIG+=no-bundled-opus"
-     "CONFIG+=no-bundled-speex"
-   ] ++ optional (!speechdSupport) "CONFIG+=no-speechd"
-@@ -43,9 +43,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
+index bee399324aab..d33bff10be2d 100644
+--- a/pkgs/top-level/go-packages.nix
++++ b/pkgs/top-level/go-packages.nix
+@@ -1097,7 +1097,8 @@ let
+       rm -R example gtksourceview
+     '';
+     nativeBuildInputs = [ pkgs.pkgconfig ];
+-    buildInputs = [ pkgs.gtk3 pkgs.gtkspell3 ];
++    propagatedBuildInputs = [ pkgs.gtk3 ];
++    buildInputs = [ pkgs.gtkspell3 ];
+   };
  
-   nativeBuildInputs = [ pkgconfig ];
+   go-gypsy = buildFromGitHub {
+@@ -2073,9 +2074,9 @@ let
+     repo = "pond";
+     sha256 = "1dmgbg4ak3jkbgmxh0lr4hga1nl623mh7pvsgby1rxl4ivbzwkh4";
  
--  NIX_CFLAGS_COMPILE = [ "-I${celt}/include/celt" ];
--
--  buildInputs = [ avahi boost libopus celt libsndfile protobuf qt4 speex ]
-+  buildInputs = [ avahi boost libopus libsndfile protobuf qt4 speex ]
-     ++ optional jackSupport libjack2
-     ++ optional speechdSupport speechd
-     ++ optional pulseSupport libpulseaudio;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2ab465bf05bc..67c600c99dc2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12239,7 +12239,6 @@ let
-     avahi = avahi.override {
-       withLibdnssdCompat = true;
-     };
--    celt = celt_0_7;
-     jackSupport = config.mumble.jackSupport or false;
-     speechdSupport = config.mumble.speechdSupport or false;
-     pulseSupport = config.pulseaudio or false;
+-    buildInputs = [ net crypto protobuf ed25519 pkgs.trousers go-gtk-agl ]
++    buildInputs = [ net crypto protobuf ed25519 pkgs.trousers ]
+       ++ stdenv.lib.optional isx86_64 pkgs.dclxvi
+-      ++ stdenv.lib.optional gui go-gtk-agl;
++      ++ stdenv.lib.optionals gui [ go-gtk-agl pkgs.wrapGAppsHook ];
+     buildFlags = stdenv.lib.optionalString (!gui) "-tags nogui";
+     excludedPackages = "\\(appengine\\|bn256cgo\\)";
+     postPatch = stdenv.lib.optionalString isx86_64 ''
