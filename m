@@ -1,31 +1,41 @@
 From: "Rob Vermaas" <rob.vermaas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] hologram-server: use bin output of goPackages.hologram.
-Date: Fri, 18 Dec 2015 08:21:07 +0000
-Message-ID: <11804.patch.e170fb4cb7fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] Update hologram
+Date: Fri, 18 Dec 2015 08:21:08 +0000
+Message-ID: <11804.patch.7c55e7b36c28@nixpkgs.nixlore.dev>
 In-Reply-To: <11804@nixpkgs.nixlore.dev>
 References: <11804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/e170fb4cb7fa64ce10f29ebd0a1d287f1a7742af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/7c55e7b36c2878cb2b3364c25df5ee31696ad30f
 X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/hologram.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/go-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/security/hologram.nix b/nixos/modules/services/security/hologram.nix
-index f9abf38942f4..5dc4d1a91b0f 100644
---- a/nixos/modules/services/security/hologram.nix
-+++ b/nixos/modules/services/security/hologram.nix
-@@ -95,7 +95,7 @@ in {
-       wantedBy    = [ "multi-user.target" ];
+diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
+index aac9809c0c78..bee399324aab 100644
+--- a/pkgs/top-level/go-packages.nix
++++ b/pkgs/top-level/go-packages.nix
+@@ -1470,15 +1470,15 @@ let
+   };
  
-       serviceConfig = {
--        ExecStart = "${pkgs.goPackages.hologram}/bin/hologram-server --debug --conf ${cfgFile}";
-+        ExecStart = "${pkgs.goPackages.hologram.bin}/bin/hologram-server --debug --conf ${cfgFile}";
-       };
+   hologram = buildGoPackage rec {
+-    rev  = "2bf08f0edee49297358bd06a0c9bf44ba9051e9c";
++    rev  = "63014b81675e1228818bf36ef6ef0028bacad24b";
+     name = "hologram-${stdenv.lib.strings.substring 0 7 rev}";
+     goPackagePath = "github.com/AdRoll/hologram";
+ 
+     src = fetchFromGitHub {
+       inherit rev;
+-      owner  = "copumpkin";
++      owner  = "AdRoll";
+       repo   = "hologram";
+-      sha256 = "1ra6rdniqh3pi84fm29zam4irzv52a1dd2sppaqngk07f7rkkhi4";
++      sha256 = "0k8g7dwrkxdvmzs4aa8zz39qa8r2danc4x40hrblcgjhfcwzxrzr";
      };
+     buildInputs = [ crypto protobuf goamz rgbterm go-bindata go-homedir ldap g2s gox ];
    };
