@@ -1,47 +1,35 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] lib: add makeScope
-Date: Fri, 18 Dec 2015 08:20:36 +0000
-Message-ID: <11804.patch.d402ff6367e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] lib.licenses: add fdl13
+Date: Fri, 18 Dec 2015 08:20:37 +0000
+Message-ID: <11804.patch.00bc3b86a725@nixpkgs.nixlore.dev>
 In-Reply-To: <11804@nixpkgs.nixlore.dev>
 References: <11804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/d402ff6367e22c57890309e10054eead43759b69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/00bc3b86a72583bcff9db6ab792b8919f52bd191
 X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f9e5745efa96057c7c71f4956e225ffc961760d5)
+(cherry picked from commit e92cbb73e4bade045d228f7b46cba4b4c1c99ac6)
 ---
- lib/customisation.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ lib/licenses.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index eaec46276b2b..585495469b24 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -164,4 +164,23 @@ rec {
-       drv' = (lib.head outputsList).value;
-     in lib.deepSeq drv' drv';
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 5769f9e49152..107296089d0a 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -155,6 +155,11 @@ lib.mapAttrs (n: v: v // { shortName = n; }) rec {
+     fullName = "GNU Free Documentation License v1.2";
+   };
  
-+  /* Make a set of packages with a common scope. All packages called
-+     with the provided `callPackage' will be evaluated with the same
-+     arguments. Any package in the set may depend on any other. The
-+     `override' function allows subsequent modification of the package
-+     set in a consistent way, i.e. all packages in the set will be
-+     called with the overridden packages. The package sets may be
-+     hierarchical: the packages in the set are called with the scope
-+     provided by `newScope' and the set provides a `newScope' attribute
-+     which can form the parent scope for later package sets. */
-+  makeScope = newScope: f:
-+    let self = f self // {
-+          newScope = scope: newScope (self // scope);
-+          callPackage = self.newScope {};
-+          override = g: makeScope newScope (self_:
-+            let super = f self_;
-+            in super // g super self_);
-+        };
-+    in self;
++  fdl13 = spdx {
++    spdxId = "GFDL-1.3";
++    fullName = "GNU Free Documentation License v1.2";
++  };
 +
- }
+   free = {
+     fullName = "Unspecified free software license";
+   };
