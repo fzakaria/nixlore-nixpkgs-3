@@ -1,34 +1,42 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "Casey Ransom" <casey.ransom@lookout.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] Fix kernel config names for BRCMFMAC_*
-Date: Fri, 18 Dec 2015 08:20:47 +0000
-Message-ID: <11804.patch.59654c07bc36@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] nixos/docker: Include ZFS commands in PATH for ZFS storagedriver
+Date: Fri, 18 Dec 2015 08:20:48 +0000
+Message-ID: <11804.patch.b9791bbf2f21@nixpkgs.nixlore.dev>
 In-Reply-To: <11804@nixpkgs.nixlore.dev>
 References: <11804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/59654c07bc36cd6cf430956f5289045f5ef3450c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/b9791bbf2f2185aa97819fcfa1512371b9ec2675
 X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fc719c24375d9d6350f2c676e5b2fb5d0a34f85f)
----
- pkgs/os-specific/linux/kernel/common-config.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+When using the ZFS storagedriver in docker, it shells out for the ZFS
+commands. The path configuration for the systemd task does not include
+ZFS, so if the driver is set to ZFS, add ZFS utilities to the PATH.
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index dfcbdd58f6f0..df42004f1b8e 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -483,8 +483,8 @@ with stdenv.lib;
-   ''}
+This will resolve https://github.com/NixOS/nixpkgs/issues/10127
+
+[Bjørn: prefix commit message with "nixos/docker:", remove extra space
+before ';']
+
+(cherry picked from commit 791b600aac6e230b7d536d404516e92d10b7ca65)
+---
+ nixos/modules/virtualisation/docker.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+index ba078cc0a11f..d12ec5aee6f3 100644
+--- a/nixos/modules/virtualisation/docker.nix
++++ b/nixos/modules/virtualisation/docker.nix
+@@ -129,7 +129,8 @@ in
+           LimitNPROC = 1048576;
+         } // proxy_env;
  
-   # Enable PCIe and USB for the brcmfmac driver
--  CONFIG_BRCMFAC_USB? y
--  CONFIG_BRCMFAC_PCIE? y
-+  BRCMFMAC_USB? y
-+  BRCMFMAC_PCIE? y
+-        path = [ pkgs.kmod ];
++        path = [ pkgs.kmod ] ++
++          (if cfg.storageDriver == "zfs" then [ pkgs.zfs ] else []);
+         environment.MODULE_DIR = "/run/current-system/kernel-modules/lib/modules";
  
-   ${kernelPlatform.kernelExtraConfig or ""}
-   ${extraConfig}
+         postStart = cfg.postStart;
