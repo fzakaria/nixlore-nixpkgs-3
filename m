@@ -1,35 +1,36 @@
-From: "Pascal Wittmann" <PascalWittmann@gmx.net>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] Merge pull request #10384 from robbinch/fix-statd
-Date: Fri, 18 Dec 2015 08:21:31 +0000
-Message-ID: <11804.patch.71e29b42dfbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] Bump minimum required Nix version
+Date: Fri, 18 Dec 2015 08:21:32 +0000
+Message-ID: <11804.patch.729ec1ece247@nixpkgs.nixlore.dev>
 In-Reply-To: <11804@nixpkgs.nixlore.dev>
 References: <11804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/71e29b42dfbf0eeb52099cfe8e7b92e09fb3ab6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/729ec1ece247741687282b211bee5661b9d670ce
 X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix typo in nixos/modules/tasks/filesystems/nfs.nix.
-(cherry picked from commit 78b2851724de10a2d6f9eae1301f14a449f29e6f)
+Issue #10337.
 
-Close #10394.
+(cherry picked from commit 2e5b6362ae299bf699e5b12f20e8952878b43d75)
 ---
- nixos/modules/tasks/filesystems/nfs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/tasks/filesystems/nfs.nix b/nixos/modules/tasks/filesystems/nfs.nix
-index 79de6556f251..e454eca3a0e5 100644
---- a/nixos/modules/tasks/filesystems/nfs.nix
-+++ b/nixos/modules/tasks/filesystems/nfs.nix
-@@ -90,7 +90,7 @@ in
-         serviceConfig.Type = "forking";
-         serviceConfig.ExecStart = ''
-           @${pkgs.nfs-utils}/sbin/rpc.statd rpc.statd --no-notify \
--              ${if cfg.statdPort != null then "-p ${toString statdPort}" else ""}
-+              ${if cfg.statdPort != null then "-p ${toString cfg.statdPort}" else ""}
-         '';
-         serviceConfig.Restart = "always";
-       };
+diff --git a/default.nix b/default.nix
+index bdbe13b3ea24..e2227b13bbb6 100644
+--- a/default.nix
++++ b/default.nix
+@@ -1,6 +1,8 @@
+-if ! builtins ? nixVersion || builtins.compareVersions "1.8" builtins.nixVersion == 1 then
++let requiredVersion = "1.10"; in
+ 
+-  abort "This version of Nixpkgs requires Nix >= 1.8, please upgrade! See https://nixos.org/wiki/How_to_update_when_nix_is_too_old_to_evaluate_nixpkgs"
++if ! builtins ? nixVersion || builtins.compareVersions requiredVersion builtins.nixVersion == 1 then
++
++  abort "This version of Nixpkgs requires Nix >= ${requiredVersion}, please upgrade! See https://nixos.org/wiki/How_to_update_when_Nix_is_too_old_to_evaluate_Nixpkgs"
+ 
+ else
+ 
