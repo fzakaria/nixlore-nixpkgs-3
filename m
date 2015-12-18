@@ -1,37 +1,62 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "makefu" <makefu@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] nixUnstable: Update to 1.11pre4244_133a421
-Date: Fri, 18 Dec 2015 08:21:21 +0000
-Message-ID: <11804.patch.dbf282718431@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] duplicity: add paramiko,pycrypto,ecdsa to deps
+Date: Fri, 18 Dec 2015 08:21:22 +0000
+Message-ID: <11804.patch.002da098e1e4@nixpkgs.nixlore.dev>
 In-Reply-To: <11804@nixpkgs.nixlore.dev>
 References: <11804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/dbf2827184313e06401bb8bb6345152a23a9f11a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/002da098e1e44f8150034af7d87b7e751cd476f8
 X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1286435499c997c03afe885d71f0564df7714b91)
----
- pkgs/tools/package-management/nix/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+paramiko enables sftp://
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index bf8db8d090b4..bb0154a4b2c0 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -94,10 +94,10 @@ in rec {
-    };
+[Bjørn: clean up expression arguments (coding style)]
+
+(cherry picked from commit cd1732f58e04204e101f53088e50d549cb059da1)
+---
+ pkgs/tools/backup/duplicity/default.nix | 7 ++++---
+ pkgs/top-level/all-packages.nix         | 2 +-
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/backup/duplicity/default.nix b/pkgs/tools/backup/duplicity/default.nix
+index 79f394c2aacc..556b96512009 100644
+--- a/pkgs/tools/backup/duplicity/default.nix
++++ b/pkgs/tools/backup/duplicity/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv, fetchurl, python, librsync, ncftp, gnupg, boto, makeWrapper
+-, lockfile, setuptools }:
++, lockfile, setuptools, paramiko, pycrypto, ecdsa
++}:
  
-    nixUnstable = lib.lowPrio (common rec {
--     name = "nix-1.11pre4243_2075ec8";
-+     name = "nix-1.11pre4244_133a421";
-      src = fetchurl {
--       url = "http://hydra.nixos.org/build/26679786/download/4/${name}.tar.xz";
--       sha256 = "19202fd309a4d78a16e920c13d1144b47bffc594c9147eb5ebbf02141e5c1cd3";
-+       url = "http://hydra.nixos.org/build/26680779/download/4/${name}.tar.xz";
-+       sha256 = "cb98e3e0791c3f5a508990e8ddba02ce7fe9282a9fe151c743206c1410cdfd93";
-      };
-    });
+ let
+   version = "0.7.02";
+@@ -15,10 +16,10 @@ stdenv.mkDerivation {
+   installPhase = ''
+     python setup.py install --prefix=$out
+     wrapProgram $out/bin/duplicity \
+-      --prefix PYTHONPATH : "$(toPythonPath $out):$(toPythonPath ${boto}):$(toPythonPath ${lockfile})" \
++      --prefix PYTHONPATH : "$(toPythonPath $out):$(toPythonPath ${pycrypto}):$(toPythonPath ${ecdsa}):$(toPythonPath ${paramiko}):$(toPythonPath ${boto}):$(toPythonPath ${lockfile})" \
+       --prefix PATH : "${gnupg}/bin:${ncftp}/bin"
+     wrapProgram $out/bin/rdiffdir \
+-      --prefix PYTHONPATH : "$(toPythonPath $out):$(toPythonPath ${boto}):$(toPythonPath ${lockfile})" \
++      --prefix PYTHONPATH : "$(toPythonPath $out):$(toPythonPath ${pycrypto}):$(toPythonPath ${ecdsa}):$(toPythonPath ${paramiko}):$(toPythonPath ${boto}):$(toPythonPath ${lockfile})"
+   '';
+ 
+   buildInputs = [ python librsync makeWrapper setuptools ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1c51e60fcc65..2ab465bf05bc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1366,7 +1366,7 @@ let
+   duo-unix = callPackage ../tools/security/duo-unix { };
+ 
+   duplicity = callPackage ../tools/backup/duplicity {
+-    inherit (pythonPackages) boto lockfile;
++    inherit (pythonPackages) boto lockfile paramiko ecdsa pycrypto;
+     gnupg = gnupg1;
+   };
  
