@@ -1,62 +1,62 @@
-From: "makefu" <makefu@syntax-fehler.de>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] duplicity: add paramiko,pycrypto,ecdsa to deps
-Date: Fri, 18 Dec 2015 08:21:22 +0000
-Message-ID: <11804.patch.002da098e1e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] mumble: use bundled celt library again
+Date: Fri, 18 Dec 2015 08:21:23 +0000
+Message-ID: <11804.patch.b662c2aeef9c@nixpkgs.nixlore.dev>
 In-Reply-To: <11804@nixpkgs.nixlore.dev>
 References: <11804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/002da098e1e44f8150034af7d87b7e751cd476f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/b662c2aeef9cae53a07942d6c6295d73cb0e2fd7
 X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-paramiko enables sftp://
-
-[Bjørn: clean up expression arguments (coding style)]
-
-(cherry picked from commit cd1732f58e04204e101f53088e50d549cb059da1)
 ---
- pkgs/tools/backup/duplicity/default.nix | 7 ++++---
- pkgs/top-level/all-packages.nix         | 2 +-
- 2 files changed, 5 insertions(+), 4 deletions(-)
+ pkgs/applications/networking/mumble/default.nix | 8 +++-----
+ pkgs/top-level/all-packages.nix                 | 1 -
+ 2 files changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/backup/duplicity/default.nix b/pkgs/tools/backup/duplicity/default.nix
-index 79f394c2aacc..556b96512009 100644
---- a/pkgs/tools/backup/duplicity/default.nix
-+++ b/pkgs/tools/backup/duplicity/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchurl, python, librsync, ncftp, gnupg, boto, makeWrapper
--, lockfile, setuptools }:
-+, lockfile, setuptools, paramiko, pycrypto, ecdsa
-+}:
+diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+index afe27eb38149..aececbb6130b 100644
+--- a/pkgs/applications/networking/mumble/default.nix
++++ b/pkgs/applications/networking/mumble/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, pkgconfig
+-, avahi, boost, libopus, celt, libsndfile, protobuf, qt4, speex
++, avahi, boost, libopus, libsndfile, protobuf, qt4, speex
+ , jackSupport ? false, libjack2 ? null
+ , speechdSupport ? false, speechd ? null
+ , pulseSupport ? false, libpulseaudio ? null
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+     "CONFIG+=no-update"
+     "CONFIG+=no-server"
+     "CONFIG+=no-embed-qt-translations"
+-    "CONFIG+=no-bundled-celt"
++    "CONFIG+=bundled-celt"
+     "CONFIG+=no-bundled-opus"
+     "CONFIG+=no-bundled-speex"
+   ] ++ optional (!speechdSupport) "CONFIG+=no-speechd"
+@@ -43,9 +43,7 @@ stdenv.mkDerivation rec {
  
- let
-   version = "0.7.02";
-@@ -15,10 +16,10 @@ stdenv.mkDerivation {
-   installPhase = ''
-     python setup.py install --prefix=$out
-     wrapProgram $out/bin/duplicity \
--      --prefix PYTHONPATH : "$(toPythonPath $out):$(toPythonPath ${boto}):$(toPythonPath ${lockfile})" \
-+      --prefix PYTHONPATH : "$(toPythonPath $out):$(toPythonPath ${pycrypto}):$(toPythonPath ${ecdsa}):$(toPythonPath ${paramiko}):$(toPythonPath ${boto}):$(toPythonPath ${lockfile})" \
-       --prefix PATH : "${gnupg}/bin:${ncftp}/bin"
-     wrapProgram $out/bin/rdiffdir \
--      --prefix PYTHONPATH : "$(toPythonPath $out):$(toPythonPath ${boto}):$(toPythonPath ${lockfile})" \
-+      --prefix PYTHONPATH : "$(toPythonPath $out):$(toPythonPath ${pycrypto}):$(toPythonPath ${ecdsa}):$(toPythonPath ${paramiko}):$(toPythonPath ${boto}):$(toPythonPath ${lockfile})"
-   '';
+   nativeBuildInputs = [ pkgconfig ];
  
-   buildInputs = [ python librsync makeWrapper setuptools ];
+-  NIX_CFLAGS_COMPILE = [ "-I${celt}/include/celt" ];
+-
+-  buildInputs = [ avahi boost libopus celt libsndfile protobuf qt4 speex ]
++  buildInputs = [ avahi boost libopus libsndfile protobuf qt4 speex ]
+     ++ optional jackSupport libjack2
+     ++ optional speechdSupport speechd
+     ++ optional pulseSupport libpulseaudio;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1c51e60fcc65..2ab465bf05bc 100644
+index 2ab465bf05bc..67c600c99dc2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1366,7 +1366,7 @@ let
-   duo-unix = callPackage ../tools/security/duo-unix { };
- 
-   duplicity = callPackage ../tools/backup/duplicity {
--    inherit (pythonPackages) boto lockfile;
-+    inherit (pythonPackages) boto lockfile paramiko ecdsa pycrypto;
-     gnupg = gnupg1;
-   };
- 
+@@ -12239,7 +12239,6 @@ let
+     avahi = avahi.override {
+       withLibdnssdCompat = true;
+     };
+-    celt = celt_0_7;
+     jackSupport = config.mumble.jackSupport or false;
+     speechdSupport = config.mumble.speechdSupport or false;
+     pulseSupport = config.pulseaudio or false;
