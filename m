@@ -1,41 +1,39 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] thunderbird: Update to 38.3.0
-Date: Fri, 18 Dec 2015 08:21:03 +0000
-Message-ID: <11804.patch.20556b6b8b71@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] wrapQtProgram: --set does not take separator
+Date: Fri, 18 Dec 2015 08:21:04 +0000
+Message-ID: <11804.patch.580f3606e052@nixpkgs.nixlore.dev>
 In-Reply-To: <11804@nixpkgs.nixlore.dev>
 References: <11804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/20556b6b8b7193fc9a4ea37cab75af10332b00f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/580f3606e0526ae4775099d5ffa38ca524abb8e1
 X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 562851a0680c35ecc34e59976e2f8eabe142dca6)
----
- .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The --set flag to wrapProgram does not take a separator character, just
+a value.
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index ad43cd0116f0..32f77cfa2c22 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -13,7 +13,7 @@
-   enableOfficialBranding ? false
- }:
+(cherry picked from commit a5a031c8ffba4639c1f9dcabc7a8a306a5e7dc0a)
+---
+ pkgs/development/libraries/qt-5/5.5/qtbase/setup-hook.sh | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/qt-5/5.5/qtbase/setup-hook.sh b/pkgs/development/libraries/qt-5/5.5/qtbase/setup-hook.sh
+index d9690559b42b..9f1bafc9f496 100644
+--- a/pkgs/development/libraries/qt-5/5.5/qtbase/setup-hook.sh
++++ b/pkgs/development/libraries/qt-5/5.5/qtbase/setup-hook.sh
+@@ -62,9 +62,9 @@ setQMakePath() {
  
--let version = "38.2.0"; in
-+let version = "38.3.0"; in
- let verName = "${version}"; in
+ wrapQtProgram() {
+     wrapProgram "$1" \
+-        --set QT_PLUGIN_PATH : "$QT_PLUGIN_PATH" \
+-        --set QML_IMPORT_PATH : "$QML_IMPORT_PATH" \
+-        --set QML2_IMPORT_PATH : "$QML2_IMPORT_PATH" \
++        --set QT_PLUGIN_PATH "$QT_PLUGIN_PATH" \
++        --set QML_IMPORT_PATH "$QML_IMPORT_PATH" \
++        --set QML2_IMPORT_PATH "$QML2_IMPORT_PATH" \
+         "$@"
+ }
  
- stdenv.mkDerivation rec {
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     url = "http://archive.mozilla.org/pub/thunderbird/releases/${verName}/source/thunderbird-${verName}.source.tar.bz2";
- 
-     # https://archive.mozilla.org/pub/thunderbird/releases/${verName}/SHA1SUMS
--    sha1 = "0e27c54ee63b71cd7e8ff4fd87bbe66e0a16ffc1";
-+    sha1 = "7c8ef066d6b6516fddbb654b38353f894f85d469";
-   };
- 
-   buildInputs = # from firefox30Pkgs.xulrunner, but without gstreamer and libvpx
