@@ -1,23 +1,21 @@
-From: "lostdj" <lostdj@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't boot into NixOS
-Date: Fri, 18 Dec 2015 11:55:39 +0000
-Message-ID: <11788.c165762328@nixpkgs.nixlore.dev>
-In-Reply-To: <11788@nixpkgs.nixlore.dev>
-References: <11788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libvirtd service: Move mutable configs to /var
+Date: Fri, 18 Dec 2015 13:21:37 +0000
+Message-ID: <11809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11788#issuecomment-165762328
-X-GitHub-Login: lostdj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11809
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried to play with some options.
+Modifies libvirt package to search for configs in /var/lib and changes
+libvirtd service to copy the default configs to the new location.
 
-Kernel boot argument `systemd.restore_state=0` as seen here: http://www.freedesktop.org/software/systemd/man/systemd-backlight@.service.html and here: https://wiki.archlinux.org/index.php/Backlight#systemd-backlight_service
+This enables the user to change e.g. the networking configuration with
+virsh or virt-manager and keep those settings.
 
-`systemctl mask systemd-backlight@.service` gives something like `Failed: file already exists`, and `systemctl mask systemd-backlight.service` throws `Read-only filesystem`.
-
-Commented out this line https://github.com/NixOS/nixpkgs/blob/1da87d40628c99081bac0a5d8b32c27123889826/nixos/modules/system/boot/systemd.nix#L102
-
-It's 50/50 chance I'll be able to login, but then it still may freeze randomly or by changing display brightness manually. :(
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11809
+base-commit: c29df5f8a7122fbc9411765156ab42c12baadbbb
