@@ -1,27 +1,19 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Accessible documentation
-Date: Thu, 17 Dec 2015 23:34:19 +0000
-Message-ID: <11499.c165615703@nixpkgs.nixlore.dev>
-In-Reply-To: <11499@nixpkgs.nixlore.dev>
-References: <11499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Improve and standardize input methods
+Date: Fri, 18 Dec 2015 05:40:25 +0000
+Message-ID: <11254.c165678782@nixpkgs.nixlore.dev>
+In-Reply-To: <11254@nixpkgs.nixlore.dev>
+References: <11254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11499#issuecomment-165615703
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11254#issuecomment-165678782
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Vladimír Čunát notifications@github.com writes:
+@ttuegel I am stuck trying to make the `fcitx-qt5` plugin work with PyQt5 application (qutebrowser). 
 
-> Most of our docs are in DocBook, so there should be plenty of semantic information to get a reasonable `*.info` output by direct conversion.
+I thought the problem was on the qutebrowser/pyqt5 side as `fcitx-qt5` works fine with normal Qt5 applications, so I tried to use the [wrapQtProgram](http://nixpaste.lbr.uno/uMY--Dl0) and calling the qutebrowser package with `qt5Libs.callPackage` but it didn't solve the issue.
 
-Yep, I hope to get into that in January.
-
-> Local "docs-google" would be nice indeed. Perhaps some distro has already paved a way? IMHO people tend to use the web search engines mainly because it's an extremely _simple_ way to get good results.
-
-Regrettably, I'm not aware of a really awesome solution. Closest thing
-I'm currently aware of is `recoll`, but it seems to GUI for my tastes. I
-didn't play with it enough yet, however, and since `helm-recoll` exists
-it just might prove to have a good CLI support. Personally, I'd like to
-have something like `hoogle`.
+What do you think could be the cause?
