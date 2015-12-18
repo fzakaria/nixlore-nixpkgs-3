@@ -1,72 +1,140 @@
-From: "Brandon Dimcheff" <bdimchef-git@wieldim.com>
+From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] cups-filters: make shell string longer (close #10493)
-Date: Fri, 18 Dec 2015 08:21:46 +0000
-Message-ID: <11804.patch.d0dc98c5f8c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] nixpart0: Don't search for libudev using SO major.
+Date: Fri, 18 Dec 2015 08:21:47 +0000
+Message-ID: <11804.patch.f6075050e80d@nixpkgs.nixlore.dev>
 In-Reply-To: <11804@nixpkgs.nixlore.dev>
 References: <11804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/d0dc98c5f8c7016bd19cf0edc0f3bc18e99fa51f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/f6075050e80d00c2ac0a081339f336dff65ddfd8
 X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cstring for the shell path is too short for nixos in cups-filters,
-causing it to be truncated.  This was previously fixed in #5428, but
-regressed.
+The SO major is going to change in the upcoming update of the Hetzner
+rescue system, which will cause NixOps to break because it's statically
+using the SO major 0 while the new rescue system will have the major
+number 1.
 
-This is a permanent solution accepted even upstream
-https://bugs.linuxfoundation.org/show_bug.cgi?id=1325
-http://bzr.linuxfoundation.org/loggerhead/openprinting/cups-filters/revision/7401
+I'm still keeping the udevSoMajor attribute to retain backwards-
+compatibility with older NixOps versions.
 
-(cherry picked from commit c0a963e3cc6bd9c049f6db198a6acf92ee795e4e)
+Signed-off-by: aszlig <aszlig@redmoonstudios.org>
+(cherry picked from commit 3bf3d1975922b8956565e10ccc5f4caea0fdbcf6)
 ---
- pkgs/misc/cups/filters.nix             | 13 ++++++++-----
- pkgs/misc/cups/longer-shell-path.patch | 13 +++++++++++++
- 2 files changed, 21 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/misc/cups/longer-shell-path.patch
+ pkgs/tools/filesystems/nixpart/0.4/blivet.nix | 13 ++-----
+ .../filesystems/nixpart/0.4/blivet.patch      | 39 +++++++++++++++++++
+ .../tools/filesystems/nixpart/0.4/default.nix |  6 ++-
+ 3 files changed, 47 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/tools/filesystems/nixpart/0.4/blivet.patch
 
-diff --git a/pkgs/misc/cups/filters.nix b/pkgs/misc/cups/filters.nix
-index a860273e9eb5..b4b3a5a06247 100644
---- a/pkgs/misc/cups/filters.nix
-+++ b/pkgs/misc/cups/filters.nix
-@@ -10,11 +10,14 @@ stdenv.mkDerivation rec {
-     sha256 = "07wwlqcykfjfqcwj1bxk60ggahyaw7wcx32n5s104d1qkhham01i";
+diff --git a/pkgs/tools/filesystems/nixpart/0.4/blivet.nix b/pkgs/tools/filesystems/nixpart/0.4/blivet.nix
+index fd7d59774b26..d4129f4d390a 100644
+--- a/pkgs/tools/filesystems/nixpart/0.4/blivet.nix
++++ b/pkgs/tools/filesystems/nixpart/0.4/blivet.nix
+@@ -1,8 +1,6 @@
+ { stdenv, fetchurl, buildPythonPackage, pykickstart, pyparted, pyblock
+ , libselinux, cryptsetup, multipath_tools, lsof, utillinux
+ , useNixUdev ? true, udev ? null
+-# This is only used when useNixUdev is false
+-, udevSoMajor ? 1
+ }:
+ 
+ assert useNixUdev -> udev != null;
+@@ -17,6 +15,8 @@ buildPythonPackage rec {
+     sha256 = "1k3mws2q0ryb7422mml6idmaasz2i2v6ngyvg6d976dx090qnmci";
    };
  
--  patches = [(fetchpatch { # drop on update
--    name = "poppler-0.34.patch";
--    url = "https://bugs.linuxfoundation.org/attachment.cgi?id=493";
--    sha256 = "18za83q0b0n4hpvvw76jsv0hm89zmijvps2z5kg1srickqlxj891";
--  })];
-+  patches = [
-+    ./longer-shell-path.patch
-+    (fetchpatch { # drop on update
-+      name = "poppler-0.34.patch";
-+      url = "https://bugs.linuxfoundation.org/attachment.cgi?id=493";
-+      sha256 = "18za83q0b0n4hpvvw76jsv0hm89zmijvps2z5kg1srickqlxj891";
-+    })
-+  ];
++  patches = [ ./blivet.patch ];
++
+   postPatch = ''
+     sed -i -e 's|"multipath"|"${multipath_tools}/sbin/multipath"|' \
+       blivet/devicelibs/mpath.py blivet/devices.py
+@@ -27,16 +27,11 @@ buildPythonPackage rec {
+     sed -i -e 's|"lsof"|"${lsof}/bin/lsof"|' blivet/formats/fs.py
+     sed -i -r -e 's|"(u?mount)"|"${utillinux}/bin/\1"|' blivet/util.py
+     sed -i '/pvscan/s/, *"--cache"//' blivet/devicelibs/lvm.py
+-  '' + (if useNixUdev then ''
++  '' + stdenv.lib.optionalString useNixUdev ''
+     sed -i -e '/find_library/,/find_library/ {
+       c libudev = "${udev}/lib/libudev.so.1"
+     }' blivet/pyudev.py
+-  '' else ''
+-    sed -i \
+-      -e '/^somajor *=/s/=.*/= ${toString udevSoMajor}/p' \
+-      -e 's|common =.*|& + ["/lib/x86_64-linux-gnu", "/lib/i686-linux-gnu"]|' \
+-      blivet/pyudev.py
+-  '');
++  '';
  
-   buildInputs = [
-     pkgconfig cups poppler poppler_utils fontconfig libjpeg libpng perl
-diff --git a/pkgs/misc/cups/longer-shell-path.patch b/pkgs/misc/cups/longer-shell-path.patch
+   propagatedBuildInputs = [
+     pykickstart pyparted pyblock libselinux cryptsetup
+diff --git a/pkgs/tools/filesystems/nixpart/0.4/blivet.patch b/pkgs/tools/filesystems/nixpart/0.4/blivet.patch
 new file mode 100644
-index 000000000000..397cc681732b
+index 000000000000..1758d18442d2
 --- /dev/null
-+++ b/pkgs/misc/cups/longer-shell-path.patch
-@@ -0,0 +1,13 @@
-+diff --git a/filter/foomatic-rip/foomaticrip.c b/filter/foomatic-rip/foomaticrip.c
-+index 90a851c..689a2bd 100644
-+--- a/filter/foomatic-rip/foomaticrip.c
-++++ b/filter/foomatic-rip/foomaticrip.c
-+@@ -174,7 +174,7 @@ char cupsfilterpath[PATH_MAX] = "/usr/local/lib/cups/filter:"
-+                                 "/opt/cups/filter:"
-+                                 "/usr/lib/cups/filter";
-+
-+-char modern_shell[64] = SHELL;
-++char modern_shell[] = SHELL;
-+
-+ void config_set_option(const char *key, const char *value)
-+ {
++++ b/pkgs/tools/filesystems/nixpart/0.4/blivet.patch
+@@ -0,0 +1,39 @@
++diff --git a/blivet/pyudev.py b/blivet/pyudev.py
++index 705b93d..7268d71 100644
++--- a/blivet/pyudev.py
+++++ b/blivet/pyudev.py
++@@ -7,9 +7,9 @@ from ctypes import *
++ 
++ 
++ # XXX this one may need some tweaking...
++-def find_library(name, somajor=0):
+++def find_library(name):
++     env = os.environ.get("LD_LIBRARY_PATH")
++-    common = ["/lib64", "/lib"]
+++    common = ["/lib64", "/lib", "/lib/x86_64-linux-gnu", "/lib/i686-linux-gnu"]
++ 
++     if env:
++         libdirs = env.split(":") + common
++@@ -19,7 +19,7 @@ def find_library(name, somajor=0):
++     libdirs = filter(os.path.isdir, libdirs)
++ 
++     for dir in libdirs:
++-        files = fnmatch.filter(os.listdir(dir), "lib%s.so.%d" % (name, somajor))
+++        files = fnmatch.filter(os.listdir(dir), "lib%s.so.*" % name)
++         files = [os.path.join(dir, file) for file in files]
++ 
++         if files:
++@@ -32,11 +32,10 @@ def find_library(name, somajor=0):
++ 
++ # find the udev library
++ name = "udev"
++-somajor = 1
++-libudev = find_library(name=name, somajor=somajor)
+++libudev = find_library(name)
++ 
++ if not libudev or not os.path.exists(libudev):
++-    raise ImportError, "No library named %s.%d" % (name, somajor)
+++    raise ImportError, "No library named lib%s.so" % name
++ 
++ # load the udev library
++ libudev = CDLL(libudev)
+diff --git a/pkgs/tools/filesystems/nixpart/0.4/default.nix b/pkgs/tools/filesystems/nixpart/0.4/default.nix
+index 9ea2f9bfdc77..01a3caafc5dd 100644
+--- a/pkgs/tools/filesystems/nixpart/0.4/default.nix
++++ b/pkgs/tools/filesystems/nixpart/0.4/default.nix
+@@ -1,6 +1,8 @@
+ { stdenv, fetchurl, python, buildPythonPackage
+ # Propagated to blivet
+-, useNixUdev ? true, udevSoMajor ? null
++, useNixUdev ? true
++# No longer needed, but kept for backwards-compatibility with older NixOps.
++, udevSoMajor ? null
+ # Propagated dependencies
+ , pkgs, urlgrabber
+ }:
+@@ -9,7 +11,7 @@ let
+   blivet = import ./blivet.nix {
+     inherit stdenv fetchurl buildPythonPackage;
+     inherit pykickstart pyparted pyblock cryptsetup multipath_tools;
+-    inherit useNixUdev udevSoMajor;
++    inherit useNixUdev;
+     inherit (pkgs) lsof utillinux udev;
+     libselinux = pkgs.libselinux.override { enablePython = true; };
+   };
