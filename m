@@ -1,52 +1,37 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] flashplayer: update 11.2.202.535 -> 11.2.202.540
-Date: Fri, 18 Dec 2015 08:22:03 +0000
-Message-ID: <11804.patch.e641e69cb33a@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] dysnomia: bump to version 0.4.1
+Date: Fri, 18 Dec 2015 08:22:04 +0000
+Message-ID: <11804.patch.e4d00fea742d@nixpkgs.nixlore.dev>
 In-Reply-To: <11804@nixpkgs.nixlore.dev>
 References: <11804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/e641e69cb33a8a6efa7dba3f85cd44a1113135e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/e4d00fea742dd17aa630c83382f1528b6b58f0f0
 X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested by @wedens.
-
-(cherry picked from commit 6d31e9b81dcd4ab927bb3dc91b612dd5abfa2f80)
+(cherry picked from commit 644dd145c9742435ef68b18fb3b5ff4530e79d9d)
 ---
- .../browsers/mozilla-plugins/flashplayer-11/default.nix     | 6 +++---
+ pkgs/tools/package-management/disnix/dysnomia/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
-index 4b94ecdcf5fa..5f790fc9cead 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
-@@ -36,7 +36,7 @@
+diff --git a/pkgs/tools/package-management/disnix/dysnomia/default.nix b/pkgs/tools/package-management/disnix/dysnomia/default.nix
+index 275c4b6e61f1..b5969aa327d0 100644
+--- a/pkgs/tools/package-management/disnix/dysnomia/default.nix
++++ b/pkgs/tools/package-management/disnix/dysnomia/default.nix
+@@ -20,10 +20,10 @@ assert enableEjabberdDump -> ejabberd != null;
+ assert enableMongoDatabase -> (mongodb != null && mongodb-tools != null);
  
- let
-   # -> http://get.adobe.com/flashplayer/
--  version = "11.2.202.535";
-+  version = "11.2.202.540";
- 
-   src =
-     if stdenv.system == "x86_64-linux" then
-@@ -47,7 +47,7 @@ let
-       else rec {
-         inherit version;
-         url = "http://fpdownload.adobe.com/get/flashplayer/pdc/${version}/install_flash_player_11_linux.x86_64.tar.gz";
--        sha256 = "13fy842plbnv4w081sbhga0jrpbwz8yydg49c2v96l2marmzw9zp";
-+        sha256 = "0zya9n5h669wbna182ig6dl4yf5sv4lvqk19rqhcwv3i718b0ai6";
-       }
-     else if stdenv.system == "i686-linux" then
-       if debug then
-@@ -60,7 +60,7 @@ let
-       else rec {
-         inherit version;
-         url = "http://fpdownload.adobe.com/get/flashplayer/pdc/${version}/install_flash_player_11_linux.i386.tar.gz";
--        sha256 = "0z99nz1k0cf86dgs367ddxfnf05m32psidpmdzi5qiqaj10h6j6s";
-+        sha256 = "1n8ik5f257s388ql7gkmfh1iqil0g4kzxh3zsv2x8r6ssrvpq1by";
-       }
-     else throw "Flash Player is not supported on this platform";
- 
+ stdenv.mkDerivation {
+-  name = "dysnomia-0.4";
++  name = "dysnomia-0.4.1";
+   src = fetchurl {
+-    url = http://hydra.nixos.org/build/23484767/download/1/dysnomia-0.4.tar.gz;
+-    sha256 = "1xyd1gzsy4nlbv2l2lrrs964vvb74yhmb8snr4chf7hcyaybb6cq";
++    url = http://hydra.nixos.org/build/26970202/download/1/dysnomia-0.4.1.tar.gz;
++    sha256 = "03ljlsmdpglimvql2qnr4wj8ci2hj7wcc8bqipndqcahcpcc8k0f";
+   };
+   
+   preConfigure = if enableEjabberdDump then "export PATH=$PATH:${ejabberd}/sbin" else "";
