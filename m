@@ -1,54 +1,31 @@
-From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
+From: "Rob Vermaas" <rob.vermaas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] Updating twisterd to 0.9.30
-Date: Fri, 18 Dec 2015 08:21:06 +0000
-Message-ID: <11804.patch.f2264ec42a97@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] hologram-server: use bin output of goPackages.hologram.
+Date: Fri, 18 Dec 2015 08:21:07 +0000
+Message-ID: <11804.patch.e170fb4cb7fa@nixpkgs.nixlore.dev>
 In-Reply-To: <11804@nixpkgs.nixlore.dev>
 References: <11804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/f2264ec42a9792091639eef1050b08403f368ff2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/e170fb4cb7fa64ce10f29ebd0a1d287f1a7742af
 X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/p2p/twister/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ nixos/modules/services/security/hologram.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/p2p/twister/default.nix b/pkgs/applications/networking/p2p/twister/default.nix
-index c762edb857ba..d8685da8d81f 100644
---- a/pkgs/applications/networking/p2p/twister/default.nix
-+++ b/pkgs/applications/networking/p2p/twister/default.nix
-@@ -8,19 +8,19 @@ let
-     name = "twister-html";
-     src = fetchgit {
-       url = "git://github.com/miguelfreitas/twister-html.git";
--      rev = "891f7bf24e1c3df7ec5e1db23c765df2d7c2d5a9";
--      sha256 = "0d96rfkpwxyiz32k2pd6a64r2kr3600qgp9v73ddcpq593wf11qb";
-+      rev = "01e7f7ca9b7e42ed90f91bc42da2c909ca5c0b9b";
-+      sha256 = "0scjbin6s1kmi0bqq0dx0qyjw4n5xgmj567n0156i39f9h0dabqy";
+diff --git a/nixos/modules/services/security/hologram.nix b/nixos/modules/services/security/hologram.nix
+index f9abf38942f4..5dc4d1a91b0f 100644
+--- a/nixos/modules/services/security/hologram.nix
++++ b/nixos/modules/services/security/hologram.nix
+@@ -95,7 +95,7 @@ in {
+       wantedBy    = [ "multi-user.target" ];
+ 
+       serviceConfig = {
+-        ExecStart = "${pkgs.goPackages.hologram}/bin/hologram-server --debug --conf ${cfgFile}";
++        ExecStart = "${pkgs.goPackages.hologram.bin}/bin/hologram-server --debug --conf ${cfgFile}";
+       };
      };
    };
- 
- in stdenv.mkDerivation rec {
-   name = "twister-${version}";
--  version = "0.9.22";
-+  version = "0.9.30";
- 
-   src = fetchurl {
-     url = "https://github.com/miguelfreitas/twister-core/"
-         + "archive/v${version}.tar.gz";
--    sha256 = "1haq0d7ypnazs599g4kcq1x914fslc04wazqj54rlvjdp7yx4j3f";
-+    sha256 = "1i39iqq6z25rh869vi5k76g84rmyh30p05xid7z9sqjrqdfpyyzk";
-   };
- 
-   configureFlags = [
-@@ -29,6 +29,7 @@ in stdenv.mkDerivation rec {
-     "--disable-deprecated-functions"
-     "--enable-tests"
-     "--enable-python-binding"
-+    "--with-boost-libdir=${boost.lib}/lib"
-   ];
- 
-   buildInputs = [
