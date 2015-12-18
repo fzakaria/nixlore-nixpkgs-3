@@ -1,30 +1,39 @@
-From: =?utf-8?q?Hajo_M=C3=B6ller?= <dasjoe@gmail.com>
+From: "Rickard Nilsson" <rickynils@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] service.asterisk: fix dir creation
-Date: Fri, 18 Dec 2015 08:21:44 +0000
-Message-ID: <11804.patch.2f3fe48a26c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] google-cloud-sdk: 0.9.74 -> 0.9.82
+Date: Fri, 18 Dec 2015 08:21:45 +0000
+Message-ID: <11804.patch.22db82bca03a@nixpkgs.nixlore.dev>
 In-Reply-To: <11804@nixpkgs.nixlore.dev>
 References: <11804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/2f3fe48a26c5c86de3f2d5d081e57a13dd0e1b39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11804/commits/22db82bca03a777235c0d16773746ac233ecd3f7
 X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 321a6b224842e700512985ba4471a332a58af7d6)
 ---
- nixos/modules/services/networking/asterisk.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/admin/google-cloud-sdk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/networking/asterisk.nix b/nixos/modules/services/networking/asterisk.nix
-index b079cb227303..13617a1b6c58 100644
---- a/nixos/modules/services/networking/asterisk.nix
-+++ b/nixos/modules/services/networking/asterisk.nix
-@@ -201,6 +201,7 @@ in
-         for d in '${varlibdir}' '${spooldir}' '${logdir}'; do
-           # TODO: Make exceptions for /var directories that likely should be updated
-           if [ ! -e "$d" ]; then
-+            mkdir -p "$d"
-             cp --recursive ${pkgs.asterisk}/"$d" "$d"
-             chown --recursive ${asteriskUser} "$d"
-             find "$d" -type d | xargs chmod 0755
+diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
+index c5fbf621e2de..75860bc27d34 100644
+--- a/pkgs/tools/admin/google-cloud-sdk/default.nix
++++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
+@@ -1,12 +1,12 @@
+ {stdenv, fetchurl, python27, python27Packages, makeWrapper}:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.9.74";
++  version = "0.9.82";
+   name = "google-cloud-sdk-${version}";
+ 
+   src = fetchurl {
+-    url = "https://dl.google.com/dl/cloudsdk/release/packages/google-cloud-sdk-coretools-linux-static-20150817103450.tar.gz";
+-    sha256 = "0qdry40xk23c6dvr6qzqn23bg8yfflm1m00gw1mqnpr4m1425vfg";
++    url = "https://dl.google.com/dl/cloudsdk/release/packages/google-cloud-sdk-coretools-linux-static-20151008123015.tar.gz";
++    sha256 = "11gnhgjj4y4dzi3wfdpnz918m7xraz1k3ady1d6y446hmc5q2512";
+   };
+ 
+   buildInputs = [python27 makeWrapper];
