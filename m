@@ -1,52 +1,51 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/56] kst: Qt 5 infrastructure update
-Date: Sat, 19 Dec 2015 23:27:29 +0000
-Message-ID: <11839.patch.97f7eb1e640b@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/56] cmst: Qt 5 infrastructure update
+Date: Sat, 19 Dec 2015 23:27:30 +0000
+Message-ID: <11839.patch.17e17ea64965@nixpkgs.nixlore.dev>
 In-Reply-To: <11839@nixpkgs.nixlore.dev>
 References: <11839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/97f7eb1e640bbb3c8d861badc462f8b48c79dd5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/17e17ea64965b96f76f09b564c546eff8c66c8d0
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/kst/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix     | 2 +-
+ pkgs/tools/networking/cmst/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix        | 2 +-
  2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/graphics/kst/default.nix b/pkgs/tools/graphics/kst/default.nix
-index 01fb5d829947..9b983450f480 100644
---- a/pkgs/tools/graphics/kst/default.nix
-+++ b/pkgs/tools/graphics/kst/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, cmake, pkgconfig
--, qt5, gsl, getdata, netcdf, muparser, matio
-+, qtbase, gsl, getdata, netcdf, muparser, matio
- }:
+diff --git a/pkgs/tools/networking/cmst/default.nix b/pkgs/tools/networking/cmst/default.nix
+index 3bfa65cb4724..1b5767653fe2 100644
+--- a/pkgs/tools/networking/cmst/default.nix
++++ b/pkgs/tools/networking/cmst/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchgit, qt5, makeWrapper, libX11 }:
++{ stdenv, fetchgit, qtbase, makeWrapper, libX11 }:
+ 
  stdenv.mkDerivation rec {
-   name = "Kst-2.0.8";
+   name = "cmst-2014.12.05";
 @@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "070rxv3kyn41ra7nnk1wbqvy6fjg38h7hrdv4dn71b201kmzd194";
    };
  
-   nativeBuildInputs = [ cmake pkgconfig ];
--  buildInputs = [ qt5.base gsl getdata netcdf muparser matio ];
-+  buildInputs = [ qtbase gsl getdata netcdf muparser matio ];
+-  buildInputs = [ qt5.base makeWrapper ];
++  buildInputs = [ qtbase makeWrapper ];
  
-   cmakeFlags = "-Dkst_qt5=1 -Dkst_release=1";
- 
+   configurePhase = ''
+     substituteInPlace ./cmst.pro \
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ca78f8bd637b..3130e821bf36 100644
+index 3130e821bf36..39c110d1e4bc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2015,7 +2015,7 @@ let
+@@ -1072,7 +1072,7 @@ let
  
-   kpcli = callPackage ../tools/security/kpcli { };
+   citrix_receiver = callPackage ../applications/networking/remote/citrix-receiver { };
  
--  kst = callPackage ../tools/graphics/kst { gsl = gsl_1; };
-+  kst = qt5.callPackage ../tools/graphics/kst { gsl = gsl_1; };
+-  cmst = callPackage ../tools/networking/cmst { };
++  cmst = qt5.callPackage ../tools/networking/cmst { };
  
-   leocad = callPackage ../applications/graphics/leocad { };
+   colord = callPackage ../tools/misc/colord { };
  
