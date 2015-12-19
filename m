@@ -1,52 +1,51 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/56] calibre: Qt 5 infrastructure update
-Date: Sat, 19 Dec 2015 23:27:19 +0000
-Message-ID: <11839.patch.36dea909b774@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/56] twmn: Qt 5 infrastructure update
+Date: Sat, 19 Dec 2015 23:27:20 +0000
+Message-ID: <11839.patch.732de877869a@nixpkgs.nixlore.dev>
 In-Reply-To: <11839@nixpkgs.nixlore.dev>
 References: <11839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/36dea909b774b037c68d5ebc369c4378f23fe87f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/732de877869a1f59d4226452e379eaa1cc998561
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/calibre/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix            | 2 +-
+ pkgs/applications/misc/twmn/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix         | 2 +-
  2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index a3ecef308eb0..6ab83e29cc14 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, python, pyqt5, sip_4_16, poppler_utils, pkgconfig, libpng
--, imagemagick, libjpeg, fontconfig, podofo, qt5, icu, sqlite
-+, imagemagick, libjpeg, fontconfig, podofo, qtbase, icu, sqlite
- , makeWrapper, unrar, chmlib, pythonPackages, xz, libusb1, libmtp
- , xdg_utils
- }:
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/misc/twmn/default.nix b/pkgs/applications/misc/twmn/default.nix
+index e2a21822acd7..bb3f359ab8ff 100644
+--- a/pkgs/applications/misc/twmn/default.nix
++++ b/pkgs/applications/misc/twmn/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, fetchgit, qt5, pkgconfig, boost }:
++{ fetchurl, stdenv, fetchgit, qtbase, qtx11extras, pkgconfig, boost }:
  
-   buildInputs =
-     [ python pyqt5 sip_4_16 poppler_utils libpng imagemagick libjpeg
--      fontconfig podofo qt5.base chmlib icu sqlite libusb1 libmtp xdg_utils
-+      fontconfig podofo qtbase chmlib icu sqlite libusb1 libmtp xdg_utils
-       pythonPackages.mechanize pythonPackages.lxml pythonPackages.dateutil
-       pythonPackages.cssutils pythonPackages.beautifulsoup pythonPackages.pillow
-       pythonPackages.sqlite3 pythonPackages.netifaces pythonPackages.apsw
+ stdenv.mkDerivation rec {
+   name = "twmn-git-2014-09-23";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "9c91e9d3d6d7f9d90d34da6f1a4b9f3dee65605c1e43729417d6921c54dded6b";
+   };
+ 
+-  buildInputs = [ qt5.base qt5.x11extras pkgconfig boost ];
++  buildInputs = [ qtbase qtx11extras pkgconfig boost ];
+ 
+   configurePhase = ''
+     sed -i s/-Werror// twmnd/twmnd.pro
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 803b85c287af..ac7f0009228c 100644
+index ac7f0009228c..ed1c760a0a9e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11156,7 +11156,7 @@ let
+@@ -13349,7 +13349,7 @@ let
  
-   calcurse = callPackage ../applications/misc/calcurse { };
+   twister = callPackage ../applications/networking/p2p/twister { };
  
--  calibre = callPackage ../applications/misc/calibre {
-+  calibre = qt5.callPackage ../applications/misc/calibre {
-     inherit (pythonPackages) pyqt5 sip_4_16;
-   };
+-  twmn = callPackage ../applications/misc/twmn { };
++  twmn = qt5.callPackage ../applications/misc/twmn { };
+ 
+   twinkle = callPackage ../applications/networking/instant-messengers/twinkle { };
  
