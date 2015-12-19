@@ -1,51 +1,66 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/56] linssid: Qt 5 infrastructure update
-Date: Sat, 19 Dec 2015 23:27:25 +0000
-Message-ID: <11839.patch.249e5f732afd@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/56] qtox: Qt 5 infrastructure update
+Date: Sat, 19 Dec 2015 23:27:26 +0000
+Message-ID: <11839.patch.de5898a49585@nixpkgs.nixlore.dev>
 In-Reply-To: <11839@nixpkgs.nixlore.dev>
 References: <11839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/249e5f732afd9afa5fbdc6e3ec99cfc5e4eb5014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/de5898a49585fd2a4f57c0263377400b180d2641
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/linssid/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                  | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/qtox/default.nix    | 11 ++++++-----
+ pkgs/top-level/all-packages.nix                       |  2 +-
+ 2 files changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/linssid/default.nix b/pkgs/applications/networking/linssid/default.nix
-index 369010f41b52..76de1d208cc0 100644
---- a/pkgs/applications/networking/linssid/default.nix
-+++ b/pkgs/applications/networking/linssid/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, qt5, pkgconfig, boost, wirelesstools, iw, qwt6 }:
-+{ stdenv, fetchurl, qtbase, qtsvg, pkgconfig, boost, wirelesstools, iw, qwt6 }:
+diff --git a/pkgs/applications/networking/instant-messengers/qtox/default.nix b/pkgs/applications/networking/instant-messengers/qtox/default.nix
+index 170702e44d13..0a7b44ba8cbc 100644
+--- a/pkgs/applications/networking/instant-messengers/qtox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/qtox/default.nix
+@@ -1,6 +1,7 @@
+-{ stdenv, fetchgit, pkgconfig, libtoxcore-dev, qt5, openal, opencv,
++{ stdenv, fetchgit, pkgconfig, libtoxcore-dev, openal, opencv,
+   libsodium, libXScrnSaver, glib, gdk_pixbuf, gtk2, cairo,
+-  pango, atk, qrencode, ffmpeg, filter-audio, makeWrapper }:
++  pango, atk, qrencode, ffmpeg, filter-audio, makeWrapper,
++  qtbase, qtsvg, qttools, qttranslations }:
  
- stdenv.mkDerivation rec {
-   name = "linssid-${version}";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     sha256 = "13d35rlcjncd8lx3khkgn9x8is2xjd5fp6ns5xsn3w6l4xj9b4gl";
-   };
+ let
+   revision = "1673b43e26c853f6446f228fec083af166cbf446";
+@@ -18,8 +19,8 @@ stdenv.mkDerivation rec {
+   buildInputs =
+     [
+       libtoxcore-dev openal opencv libsodium filter-audio
+-      qt5.base qt5.tools libXScrnSaver glib gtk2 cairo
+-      pango atk qrencode ffmpeg qt5.translations makeWrapper
++      qtbase qttools libXScrnSaver glib gtk2 cairo
++      pango atk qrencode ffmpeg qttranslations makeWrapper
+     ];
  
--  buildInputs = [ qt5.base qt5.svg pkgconfig boost qwt6 ];
-+  buildInputs = [ qtbase qtsvg pkgconfig boost qwt6 ];
+   nativeBuildInputs = [ pkgconfig ];
+@@ -46,7 +47,7 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/bin
+     cp qtox $out/bin
+     wrapProgram $out/bin/qtox \
+-      --prefix QT_PLUGIN_PATH : ${qt5.svg}/lib/qt5/plugins
++      --prefix QT_PLUGIN_PATH : ${qtsvg}/lib/qt5/plugins
+   '';
  
-   patches = [ ./0001-unbundled-qwt.patch ];
- 
+   enableParallelBuilding = true;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9c118b235859..6e45c6df6057 100644
+index 6e45c6df6057..f16a6daf0f71 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11917,7 +11917,7 @@ let
+@@ -12879,7 +12879,7 @@ let
  
-   libquvi = callPackage ../applications/video/quvi/library.nix { };
+   qsynth = callPackage ../applications/audio/qsynth { };
  
--  linssid = callPackage ../applications/networking/linssid { };
-+  linssid = qt5.callPackage ../applications/networking/linssid { };
+-  qtox = callPackage ../applications/networking/instant-messengers/qtox { };
++  qtox = qt5.callPackage ../applications/networking/instant-messengers/qtox { };
  
-   mi2ly = callPackage ../applications/audio/mi2ly {};
+   qtpass = qt5.callPackage ../applications/misc/qtpass { };
  
