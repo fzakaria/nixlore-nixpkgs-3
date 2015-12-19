@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to download 8.57.zip
-Date: Sat, 19 Dec 2015 15:58:57 +0000
-Message-ID: <11828.c165998905@nixpkgs.nixlore.dev>
-In-Reply-To: <11828@nixpkgs.nixlore.dev>
-References: <11828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncmpcpp: 0.6.7 -> 0.7
+Date: Sat, 19 Dec 2015 16:04:39 +0000
+Message-ID: <11827.merged.1450541079@nixpkgs.nixlore.dev>
+In-Reply-To: <11827@nixpkgs.nixlore.dev>
+References: <11827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11828#issuecomment-165998905
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11827
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-15.09 typically gets updates within several days. Some info on channels: https://nixos.org/wiki/FAQ#What_are_channels_and_how_they_get_updated.3F
+Merged into master as e2d8b134c6fccbd98537f4950c99f2550534fc30.
