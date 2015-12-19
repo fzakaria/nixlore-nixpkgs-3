@@ -1,17 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Extract the names of the authors from the git log
-Date: Sat, 19 Dec 2015 13:41:51 +0000
-Message-ID: <11557.c165984985@nixpkgs.nixlore.dev>
-In-Reply-To: <11557@nixpkgs.nixlore.dev>
-References: <11557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs.slurm-llnl-full: Add full variant of slurm-llnl
+Date: Sat, 19 Dec 2015 13:47:50 +0000
+Message-ID: <11820.c165985428@nixpkgs.nixlore.dev>
+In-Reply-To: <11820@nixpkgs.nixlore.dev>
+References: <11820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11557#issuecomment-165984985
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11820#issuecomment-165985428
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should probably also add a statement to the manual or CONTRIBUTING.md that contributing implies licensing those contributions under the terms of COPYING.
+CI failed because:
 
- A good idea. What about this wording: #11830?
+```
+The log length has exceeded the limit of 4 MB (this usually means that the test suite is raising the same exception over and over).
+
+The job has been terminated
+```
+
+while re-buiding GTK. This is not a build failure.
