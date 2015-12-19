@@ -1,63 +1,53 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/56] photoqt: Qt 5 infrastructure update
-Date: Sat, 19 Dec 2015 23:27:12 +0000
-Message-ID: <11839.patch.d086276c1eca@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/56] luminance-hdr: Qt 5 infrastructure update
+Date: Sat, 19 Dec 2015 23:27:13 +0000
+Message-ID: <11839.patch.1f28d76190a8@nixpkgs.nixlore.dev>
 In-Reply-To: <11839@nixpkgs.nixlore.dev>
 References: <11839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/d086276c1eca07f8cd9dc15604977f51f10e2d6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/1f28d76190a801ebe6639d57f648dc35425cb99d
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/photoqt/default.nix | 12 +++++++-----
- pkgs/top-level/all-packages.nix                |  2 +-
- 2 files changed, 8 insertions(+), 6 deletions(-)
+ pkgs/applications/graphics/luminance-hdr/default.nix | 5 +++--
+ pkgs/top-level/all-packages.nix                      | 2 +-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/graphics/photoqt/default.nix b/pkgs/applications/graphics/photoqt/default.nix
-index 7ae6d6e050fa..c96b0c182a62 100644
---- a/pkgs/applications/graphics/photoqt/default.nix
-+++ b/pkgs/applications/graphics/photoqt/default.nix
-@@ -1,11 +1,13 @@
--{ stdenv, fetchurl, cmake, makeWrapper, qt5, exiv2, graphicsmagick }:
-+{ stdenv, fetchurl, cmake, makeWrapper, exiv2, graphicsmagick
-+, qtbase, qtdeclarative, qtmultimedia, qtquickcontrols, qttools
-+}:
+diff --git a/pkgs/applications/graphics/luminance-hdr/default.nix b/pkgs/applications/graphics/luminance-hdr/default.nix
+index 5e7835b35499..98152694c6d9 100644
+--- a/pkgs/applications/graphics/luminance-hdr/default.nix
++++ b/pkgs/applications/graphics/luminance-hdr/default.nix
+@@ -1,5 +1,6 @@
+-{ stdenv, cmake, fetchurl, fetchpatch, pkgconfig, qt5, boost, exiv2, fftwFloat, gsl
++{ stdenv, cmake, fetchurl, fetchpatch, pkgconfig, boost, exiv2, fftwFloat, gsl
+ , ilmbase, lcms2, libraw, libtiff, openexr
++, qtbase, qtdeclarative, qttools, qtwebkit
+ }:
  
- let
-   version = "1.3";
-   qmlPath = stdenv.lib.makeSearchPath "lib/qt5/qml/" [
--    qt5.quickcontrols
--    qt5.declarative
--    qt5.multimedia
-+    qtquickcontrols
-+    qtdeclarative
-+    qtmultimedia
-   ];
- in
  stdenv.mkDerivation rec {
-@@ -15,7 +17,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0j2kvxfb5pd9abciv161nkcsyam6n8kfqs8ymwj2mxiqflwbmfl1";
-   };
+@@ -21,7 +22,7 @@ stdenv.mkDerivation rec {
  
--  buildInputs = [ cmake makeWrapper qt5.base qt5.tools exiv2 graphicsmagick ];
-+  buildInputs = [ cmake makeWrapper qtbase qttools exiv2 graphicsmagick ];
+   buildInputs =
+     [
+-      qt5.base qt5.declarative qt5.tools qt5.webkit
++      qtbase qtdeclarative qttools qtwebkit
+       boost exiv2 fftwFloat gsl ilmbase lcms2 libraw libtiff openexr
+     ];
  
-   preConfigure = ''
-     export MAGICK_LOCATION="${graphicsmagick}/include/GraphicsMagick"
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ce5c2fd310f9..5a6f41d4039f 100644
+index 5a6f41d4039f..e66246a9e32e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12749,7 +12749,7 @@ let
-     inherit (gst_all_1) gstreamer gst-plugins-base;
+@@ -12342,7 +12342,7 @@ let
+       webkit = webkitgtk2;
    };
  
--  photoqt = callPackage ../applications/graphics/photoqt { };
-+  photoqt = qt5.callPackage ../applications/graphics/photoqt { };
+-  luminanceHDR = callPackage ../applications/graphics/luminance-hdr { };
++  luminanceHDR = qt5.callPackage ../applications/graphics/luminance-hdr { };
  
-   phototonic = callPackage ../applications/graphics/phototonic { };
+   lxdvdrip = callPackage ../applications/video/lxdvdrip { };
  
