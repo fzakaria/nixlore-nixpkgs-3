@@ -1,79 +1,70 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/56] grantlee: Qt 5 infrastructure update
-Date: Sat, 19 Dec 2015 23:26:51 +0000
-Message-ID: <11839.patch.664a64ef132c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/56] libdbusmenu-qt: Qt 5 infrastructure update
+Date: Sat, 19 Dec 2015 23:26:52 +0000
+Message-ID: <11839.patch.2a8b6959ccce@nixpkgs.nixlore.dev>
 In-Reply-To: <11839@nixpkgs.nixlore.dev>
 References: <11839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/664a64ef132ccd7781d5a16f1d8d551ea077e940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/2a8b6959cccea20806793f88b9fc7c7c230c2dc0
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/grantlee/5.x-old.nix            | 32 -------------------
- pkgs/top-level/all-packages.nix               |  3 +-
- 2 files changed, 1 insertion(+), 34 deletions(-)
- delete mode 100644 pkgs/development/libraries/grantlee/5.x-old.nix
+ .../libraries/libdbusmenu-qt/qt-5.4.nix       | 23 -------------------
+ pkgs/top-level/all-packages.nix               |  3 +--
+ 2 files changed, 1 insertion(+), 25 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libdbusmenu-qt/qt-5.4.nix
 
-diff --git a/pkgs/development/libraries/grantlee/5.x-old.nix b/pkgs/development/libraries/grantlee/5.x-old.nix
+diff --git a/pkgs/development/libraries/libdbusmenu-qt/qt-5.4.nix b/pkgs/development/libraries/libdbusmenu-qt/qt-5.4.nix
 deleted file mode 100644
-index 4127280fb9a2..000000000000
---- a/pkgs/development/libraries/grantlee/5.x-old.nix
+index 5f76162453c4..000000000000
+--- a/pkgs/development/libraries/libdbusmenu-qt/qt-5.4.nix
 +++ /dev/null
-@@ -1,32 +0,0 @@
--{ stdenv, fetchurl, qt5, cmake }:
+@@ -1,23 +0,0 @@
+-{ stdenv, fetchbzr, qt5, cmake }:
 -
--stdenv.mkDerivation rec {
--  name = "grantlee-5.0.0";
+-stdenv.mkDerivation {
+-  name = "libdbusmenu-qt-0.9.3+14";
 -
--# Upstream download server has country code firewall, so I made a mirror.
--  src = fetchurl {
--    urls = [
--      "http://downloads.grantlee.org/${name}.tar.gz"
--      "http://www.loegria.net/grantlee/${name}.tar.gz"
--    ];
--    sha256 = "0qdifp1sg87j3869xva5ai2d6d5ph7z4b85wv1fypf2k5sljpwpa";
+-  src = fetchbzr {
+-    url = "http://bazaar.launchpad.net/~dbusmenu-team/libdbusmenu-qt/trunk";
+-    rev = "ps-jenkins@lists.canonical.com-20140619090718-mppiiax5atpnb8i2";
+-    sha256 = "1dbhaljyivbv3wc184zpjfjmn24zb6aj72wgg1gg1xl5f783issd";
 -  };
 -
--  buildInputs = [ cmake qt5.base qt5.script ];
+-  buildInputs = [ qt5.base ];
+-  nativeBuildInputs = [ cmake ];
 -
--  meta = {
--    description = "Qt5 port of Django template system";
--    longDescription = ''
--      Grantlee is a plugin based String Template system written using the Qt
--      framework. The goals of the project are to make it easier for application
--      developers to separate the structure of documents from the data they
--      contain, opening the door for theming.
+-  cmakeFlags = "-DWITH_DOC=OFF";
 -
--      The syntax is intended to follow the syntax of the Django template system,
--      and the design of Django is reused in Grantlee.'';
--
--    homepage = http://gitorious.org/grantlee;
--    maintainers = [ stdenv.lib.maintainers.urkud ];
+-  meta = with stdenv.lib; {
+-    homepage = "http://launchpad.net/libdbusmenu-qt";
+-    description = "Provides a Qt implementation of the DBusMenu spec";
+-    maintainers = [ maintainers.ttuegel ];
 -    inherit (qt5.base.meta) platforms;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 342f35a55813..4faf28518ebd 100644
+index 4faf28518ebd..e55121ea39e7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6638,8 +6638,6 @@ let
+@@ -7026,8 +7026,6 @@ let
  
-   grantlee = callPackage ../development/libraries/grantlee { };
+   libdbusmenu_qt = callPackage ../development/libraries/libdbusmenu-qt { };
  
--  grantlee5 = callPackage ../development/libraries/grantlee/5.x-old.nix { };
+-  libdbusmenu_qt5 = callPackage ../development/libraries/libdbusmenu-qt/qt-5.4.nix { };
 -
-   gsasl = callPackage ../development/libraries/gsasl { };
- 
-   gsl = callPackage ../development/libraries/gsl { };
-@@ -15815,6 +15813,7 @@ aliases = with self; rec {
-   exfat-utils = exfat;                  # 2015-09-11
-   firefoxWrapper = firefox-wrapper;
-   fuse_exfat = exfat;                   # 2015-09-11
-+  grantlee5 = qt5.grantlee;  # added 2015-12-19
-   htmlTidy = html-tidy;  # added 2014-12-06
+   libdc1394 = callPackage ../development/libraries/libdc1394 {
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
+@@ -15818,6 +15816,7 @@ aliases = with self; rec {
    inherit (haskell.compiler) jhc uhc;   # 2015-05-15
    inotifyTools = inotify-tools;
+   jquery_ui = jquery-ui;  # added 2014-09-07
++  libdbusmenu_qt5 = qt5.libdbusmenu;  # added 2015-12-19
+   libtidy = html-tidy;  # added 2014-12-21
+   lttngTools = lttng-tools;  # added 2014-07-31
+   lttngUst = lttng-ust;  # added 2014-07-31
