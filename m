@@ -1,70 +1,74 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/56] libdbusmenu-qt: Qt 5 infrastructure update
-Date: Sat, 19 Dec 2015 23:26:52 +0000
-Message-ID: <11839.patch.2a8b6959ccce@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/56] accounts-qt: Qt infrastructure update
+Date: Sat, 19 Dec 2015 23:26:53 +0000
+Message-ID: <11839.patch.fef302e3e4d9@nixpkgs.nixlore.dev>
 In-Reply-To: <11839@nixpkgs.nixlore.dev>
 References: <11839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/2a8b6959cccea20806793f88b9fc7c7c230c2dc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/fef302e3e4d918e54bea423c6b42ab91c137ca01
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libdbusmenu-qt/qt-5.4.nix       | 23 -------------------
+ .../development/libraries/accounts-qt/old.nix | 27 -------------------
  pkgs/top-level/all-packages.nix               |  3 +--
- 2 files changed, 1 insertion(+), 25 deletions(-)
- delete mode 100644 pkgs/development/libraries/libdbusmenu-qt/qt-5.4.nix
+ 2 files changed, 1 insertion(+), 29 deletions(-)
+ delete mode 100644 pkgs/development/libraries/accounts-qt/old.nix
 
-diff --git a/pkgs/development/libraries/libdbusmenu-qt/qt-5.4.nix b/pkgs/development/libraries/libdbusmenu-qt/qt-5.4.nix
+diff --git a/pkgs/development/libraries/accounts-qt/old.nix b/pkgs/development/libraries/accounts-qt/old.nix
 deleted file mode 100644
-index 5f76162453c4..000000000000
---- a/pkgs/development/libraries/libdbusmenu-qt/qt-5.4.nix
+index 26a04362090c..000000000000
+--- a/pkgs/development/libraries/accounts-qt/old.nix
 +++ /dev/null
-@@ -1,23 +0,0 @@
--{ stdenv, fetchbzr, qt5, cmake }:
+@@ -1,27 +0,0 @@
+-{ stdenv, fetchFromGitLab, doxygen, glib, libaccounts-glib, pkgconfig, qt5 }:
 -
+-let version = "1.13"; in
 -stdenv.mkDerivation {
--  name = "libdbusmenu-qt-0.9.3+14";
+-  name = "accounts-qt-${version}";
 -
--  src = fetchbzr {
--    url = "http://bazaar.launchpad.net/~dbusmenu-team/libdbusmenu-qt/trunk";
--    rev = "ps-jenkins@lists.canonical.com-20140619090718-mppiiax5atpnb8i2";
--    sha256 = "1dbhaljyivbv3wc184zpjfjmn24zb6aj72wgg1gg1xl5f783issd";
+-  src = fetchFromGitLab {
+-    sha256 = "1gpkgw05dwsf2wk5cy3skgss3kw6mqh7iv3fadrxqxfc1za1xmyl";
+-    rev = version;
+-    repo = "libaccounts-qt";
+-    owner = "accounts-sso";
 -  };
--
--  buildInputs = [ qt5.base ];
--  nativeBuildInputs = [ cmake ];
--
--  cmakeFlags = "-DWITH_DOC=OFF";
 -
 -  meta = with stdenv.lib; {
--    homepage = "http://launchpad.net/libdbusmenu-qt";
--    description = "Provides a Qt implementation of the DBusMenu spec";
--    maintainers = [ maintainers.ttuegel ];
--    inherit (qt5.base.meta) platforms;
+-    description = "Qt library for accessing the online accounts database";
+-    homepage = "http://code.google.com/p/accounts-sso/";
+-    license = licenses.lgpl21;
+-    maintainers = with maintainers; [ nckx ];
 -  };
+-
+-  buildInputs = [ glib libaccounts-glib qt5.base ];
+-  nativeBuildInputs = [ doxygen pkgconfig ];
+-
+-  configurePhase = ''
+-    qmake PREFIX=$out LIBDIR=$out/lib CMAKE_CONFIG_PATH=$out/lib/cmake
+-  '';
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4faf28518ebd..e55121ea39e7 100644
+index e55121ea39e7..07cf2a1194d8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7026,8 +7026,6 @@ let
+@@ -6047,8 +6047,6 @@ let
  
-   libdbusmenu_qt = callPackage ../development/libraries/libdbusmenu-qt { };
+   accountsservice = callPackage ../development/libraries/accountsservice { };
  
--  libdbusmenu_qt5 = callPackage ../development/libraries/libdbusmenu-qt/qt-5.4.nix { };
+-  accounts-qt = callPackage ../development/libraries/accounts-qt/old.nix {};
 -
-   libdc1394 = callPackage ../development/libraries/libdc1394 {
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
-   };
-@@ -15818,6 +15816,7 @@ aliases = with self; rec {
-   inherit (haskell.compiler) jhc uhc;   # 2015-05-15
-   inotifyTools = inotify-tools;
-   jquery_ui = jquery-ui;  # added 2014-09-07
-+  libdbusmenu_qt5 = qt5.libdbusmenu;  # added 2015-12-19
-   libtidy = html-tidy;  # added 2014-12-21
-   lttngTools = lttng-tools;  # added 2014-07-31
-   lttngUst = lttng-ust;  # added 2014-07-31
+   acl = callPackage ../development/libraries/acl { };
+ 
+   activemq = callPackage ../development/libraries/apache-activemq { };
+@@ -15798,6 +15796,7 @@ let
+   ### Deprecated aliases - for backward compatibility
+ 
+ aliases = with self; rec {
++  accounts-qt = qt5.accounts-qt;  # added 2015-12-19
+   adobeReader = adobe-reader;
+   arduino_core = arduino-core;  # added 2015-02-04
+   asciidocFull = asciidoc-full;  # added 2014-06-22
