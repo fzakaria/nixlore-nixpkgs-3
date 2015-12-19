@@ -1,51 +1,60 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/56] robomongo: Qt 5 infrastructure update
-Date: Sat, 19 Dec 2015 23:27:23 +0000
-Message-ID: <11839.patch.88514fdf5813@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/56] dfilemanager: Qt 5 infrastructure update
+Date: Sat, 19 Dec 2015 23:27:24 +0000
+Message-ID: <11839.patch.4e71ebd7c98f@nixpkgs.nixlore.dev>
 In-Reply-To: <11839@nixpkgs.nixlore.dev>
 References: <11839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/88514fdf581374d42083b8f8fb0303814fffbe3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/4e71ebd7c98fae2552e820e18ab464a234828c6e
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/robomongo/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix              | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/dfilemanager/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                 | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/robomongo/default.nix b/pkgs/applications/misc/robomongo/default.nix
-index 80424a308d77..ebd97f6621d4 100644
---- a/pkgs/applications/misc/robomongo/default.nix
-+++ b/pkgs/applications/misc/robomongo/default.nix
+diff --git a/pkgs/applications/misc/dfilemanager/default.nix b/pkgs/applications/misc/dfilemanager/default.nix
+index ba3bd5f0f0de..1891c4f21749 100644
+--- a/pkgs/applications/misc/dfilemanager/default.nix
++++ b/pkgs/applications/misc/dfilemanager/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, qt5, openssl, boost, cmake, scons, python, pcre, bzip2 }:
-+{ stdenv, fetchurl, qtbase, openssl, boost, cmake, scons, python, pcre, bzip2 }:
+-{ stdenv, fetchgit, cmake, qt5, file, kde5}:
++{ stdenv, fetchgit, cmake, file, qtbase, qttools, qtx11extras, solid }:
  
- stdenv.mkDerivation {
-   name = "robomongo-0.8.4";
-@@ -16,7 +16,7 @@ stdenv.mkDerivation {
- 
-   NIX_CFLAGS_COMPILE = "-fno-stack-protector";
- 
--  buildInputs = [ cmake boost scons qt5.base openssl python pcre bzip2 ];
-+  buildInputs = [ cmake boost scons qtbase openssl python pcre bzip2 ];
- 
-   meta = {
-     homepage = "http://robomongo.org/";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 01c56dca4d9d..5101e94afdde 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15441,7 +15441,7 @@ let
-     inherit (pythonPackages) pexpect paramiko;
+ let
+   version = "git-2015-07-25";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1dd21xl24xvxs100j8nzhpaqfqk8srqs92al9c03jmyjlk31s6lf";
    };
  
--  robomongo = callPackage ../applications/misc/robomongo { };
-+  robomongo = qt5.callPackage ../applications/misc/robomongo { };
+-  buildInputs = [ cmake qt5.base qt5.tools qt5.x11extras file kde5.solid];
++  buildInputs = [ cmake qtbase qttools qtx11extras file solid ];
  
-   rucksack = callPackage ../development/tools/rucksack { };
+   cmakeFlags = "-DQT5BUILD=true";
  
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5101e94afdde..9c118b235859 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -809,7 +809,7 @@ let
+ 
+   deis = goPackages.deis.bin // { outputs = [ "bin" ]; };
+ 
+-  dfilemanager = callPackage ../applications/misc/dfilemanager { };
++  dfilemanager = kde5.dfilemanager;
+ 
+   diagrams-builder = callPackage ../tools/graphics/diagrams-builder {
+     inherit (haskellPackages) ghcWithPackages diagrams-builder;
+@@ -14715,6 +14715,8 @@ let
+       libyamlcpp = callPackage ../development/libraries/libyaml-cpp { makePIC=true; boost=boost; };
+     };
+ 
++    dfilemanager = callPackage ../applications/misc/dfilemanager { };
++
+     fcitx-qt5 = callPackage ../tools/inputmethods/fcitx/fcitx-qt5.nix { };
+ 
+     k9copy = callPackage ../applications/video/k9copy {};
