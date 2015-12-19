@@ -1,37 +1,42 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dropbox: 3.12.4 -> 3.12.5
-Date: Sat, 19 Dec 2015 17:04:09 +0000
-Message-ID: <11836.patch.e5d5e01740e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dropbox: add libGL fallback to LD_LIBRARY_PATH
+Date: Sat, 19 Dec 2015 17:04:10 +0000
+Message-ID: <11836.patch.bd8db38924aa@nixpkgs.nixlore.dev>
 In-Reply-To: <11836@nixpkgs.nixlore.dev>
 References: <11836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11836/commits/e5d5e01740e1acf79cf83b75814914e0f192f93d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11836/commits/bd8db38924aa6a10d873921f07ae68c944f5f613
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This fixes pyqt for cases where libGL is not on LD_LIBRARY_PATH, e.g. with
+plain nixpkgs. fixes #11728
 ---
- pkgs/applications/networking/dropbox/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/dropbox/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
-index 6ab3fb14fa75..71eec5a0568c 100644
+index 71eec5a0568c..b9a855040f18 100644
 --- a/pkgs/applications/networking/dropbox/default.nix
 +++ b/pkgs/applications/networking/dropbox/default.nix
-@@ -19,11 +19,11 @@
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, makeDesktopItem, makeWrapper
+ , dbus_libs, gcc, glib, libdrm, libffi, libICE, libSM
+-, libX11, libXmu, ncurses, popt, qt5, zlib
++, libX11, libXmu, ncurses, popt, qt5, zlib, mesa_noglu
+ }:
  
- let
-   # NOTE: When updating, please also update in current stable, as older versions stop working
--  version = "3.12.4";
-+  version = "3.12.5";
-   sha256 =
-     {
--      "x86_64-linux" = "0xq5gjqmrl4fn6vp7krj44jhb71npxvsjzbqb01whyyw7mdlc8gf";
--      "i686-linux" = "093bfnak5xv50p9fxpr68w25hc1d08fcvrqnb4a6nb9wdfv3lkr6";
-+      "x86_64-linux" = "1agy20b8vrvdfyzjf7wr2z6vradvvg49wn31vzrl38f0m1l3gb7s";
-+      "i686-linux" = "0a68m2i5lyyadf12g82rvzryw9b1v6sfq5szx94jsc4qhyl7mcaj";
-     }."${stdenv.system}" or (throw "system ${stdenv.system} not supported");
+ # this package contains the daemon version of dropbox
+@@ -114,7 +114,8 @@ in stdenv.mkDerivation {
  
-   arch =
+     mkdir -p "$out/bin"
+     makeWrapper "$out/${appdir}/dropbox" "$out/bin/dropbox" \
+-      --prefix LD_LIBRARY_PATH : "${ldpath}"
++      --prefix LD_LIBRARY_PATH : "${ldpath}" \
++      --suffix LD_LIBRARY_PATH : "${mesa_noglu}/lib"
+ 
+     mkdir -p "$out/share/icons"
+     ln -s "$out/${appdir}/images/hicolor" "$out/share/icons/hicolor"
