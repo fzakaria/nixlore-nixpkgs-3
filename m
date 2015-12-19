@@ -1,28 +1,23 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "garrison" <garrison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Benchmark NixOS configurations against CIS guidelines
-Date: Sat, 19 Dec 2015 11:54:31 +0000
-Message-ID: <11790.c165978844@nixpkgs.nixlore.dev>
-In-Reply-To: <11790@nixpkgs.nixlore.dev>
-References: <11790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmtouch -> 1.0.2
+Date: Sat, 19 Dec 2015 12:33:33 +0000
+Message-ID: <11664.c165981683@nixpkgs.nixlore.dev>
+In-Reply-To: <11664@nixpkgs.nixlore.dev>
+References: <11664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11790#issuecomment-165978844
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11664#issuecomment-165981683
+X-GitHub-Login: garrison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are probably not going to build stuff on secure systems, rather just
-copy closure.
+Unfortunately, I fear that now people are being left behind anyway, as the version resolver considers the old `git-20150310` to be an upgrade over the newer package, `1.0.2`.
 
-V sob., 19. dec. 2015 8:05 dop. je oseba Vladimír Čunát <
-notifications@github.com> napisala:
-
-> Some of the "tests" will be problematic – example found by quick skim: _1.1.4
-> Set noexec option for /tmp Partition_ – I believe that would break
-> building of many packages in the default configuration (that uses /tmp/
-> to build in), but such things can be sacrificed in secure systems...
->
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/11790#issuecomment-165956087.
+```
+$ nix-env -u --dry-run
+(dry run; not doing anything)
+upgrading ‘vmtouch-git-1.0.2’ to ‘vmtouch-git-20150310’
+these paths will be fetched (0.01 MiB download, 0.03 MiB unpacked):
+  /nix/store/kddr5cfxasph75s1a1w9hhc7acdkb85h-vmtouch-git-20150310
+```
