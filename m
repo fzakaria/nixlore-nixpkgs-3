@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grib-api: init at 1.14.4
-Date: Sat, 19 Dec 2015 19:07:10 +0000
-Message-ID: <11811.c166016724@nixpkgs.nixlore.dev>
-In-Reply-To: <11811@nixpkgs.nixlore.dev>
-References: <11811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs:Always import from /dev/disk/by-id
+Date: Sat, 19 Dec 2015 20:05:35 +0000
+Message-ID: <11668.c166020772@nixpkgs.nixlore.dev>
+In-Reply-To: <11668@nixpkgs.nixlore.dev>
+References: <11668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11811#issuecomment-166016724
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11668#issuecomment-166020772
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice! Please squash commits into one.
+I wasn't aware of any such devices, so I suppose I can't comment, but I'm scared of what might happen to my system. On the left side, unstable; on the right side, broken imports...
+
+...also, let me fix the title.
