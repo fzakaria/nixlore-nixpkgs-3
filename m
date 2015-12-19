@@ -1,15 +1,17 @@
-From: "ktosiek" <ktosiek@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Benchmark NixOS configurations against CIS guidelines
-Date: Sat, 19 Dec 2015 17:30:47 +0000
-Message-ID: <11790.c166005869@nixpkgs.nixlore.dev>
-In-Reply-To: <11790@nixpkgs.nixlore.dev>
-References: <11790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: 2.6.3 -> 2.6.4
+Date: Sat, 19 Dec 2015 17:40:43 +0000
+Message-ID: <11838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11790#issuecomment-166005869
-X-GitHub-Login: ktosiek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11838
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can assume chroot builds on secure systems - do they still use the same /tmp?
+Successfully built locally.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11838
+base-commit: e0027501f1e93aedb898d68f74ccf79f9797c785
