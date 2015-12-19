@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Benchmark NixOS configurations against CIS guidelines
-Date: Sat, 19 Dec 2015 07:05:32 +0000
-Message-ID: <11790.c165956087@nixpkgs.nixlore.dev>
-In-Reply-To: <11790@nixpkgs.nixlore.dev>
-References: <11790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3_*.libgdata: add `nss` dependency
+Date: Sat, 19 Dec 2015 07:29:29 +0000
+Message-ID: <11796.c165957399@nixpkgs.nixlore.dev>
+In-Reply-To: <11796@nixpkgs.nixlore.dev>
+References: <11796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11790#issuecomment-165956087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11796#issuecomment-165957399
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some of the "tests" will be problematic &ndash; example found by quick skim: _1.1.4 Set noexec option for /tmp Partition_ &ndash; I believe that would break building of many packages in the default configuration (that uses `/tmp/` to build in), but I suppose such things can be sacrificed in secure systems...
+This was needed even on 15.09. http://hydra.nixos.org/build/29135622/nixlog/1/tail a1c74de
