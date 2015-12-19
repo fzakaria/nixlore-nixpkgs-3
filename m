@@ -1,67 +1,65 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/56] qca-qt5: Qt 5 infrastructure update
-Date: Sat, 19 Dec 2015 23:27:02 +0000
-Message-ID: <11839.patch.36ea03660e2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/56] signon: Qt 5 infrastructure update
+Date: Sat, 19 Dec 2015 23:27:03 +0000
+Message-ID: <11839.patch.d7dff0057c0a@nixpkgs.nixlore.dev>
 In-Reply-To: <11839@nixpkgs.nixlore.dev>
 References: <11839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/36ea03660e2ec6ef8a4b321e97d278bda211cc93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/d7dff0057c0a8f86b1ba7f76a246a6ef825e3a27
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qca-qt5/old.nix | 20 --------------------
- pkgs/top-level/all-packages.nix            |  3 +--
- 2 files changed, 1 insertion(+), 22 deletions(-)
- delete mode 100644 pkgs/development/libraries/qca-qt5/old.nix
+ pkgs/development/libraries/signon/old.nix | 18 ------------------
+ pkgs/top-level/all-packages.nix           |  3 +--
+ 2 files changed, 1 insertion(+), 20 deletions(-)
+ delete mode 100644 pkgs/development/libraries/signon/old.nix
 
-diff --git a/pkgs/development/libraries/qca-qt5/old.nix b/pkgs/development/libraries/qca-qt5/old.nix
+diff --git a/pkgs/development/libraries/signon/old.nix b/pkgs/development/libraries/signon/old.nix
 deleted file mode 100644
-index a3e9e9be6423..000000000000
---- a/pkgs/development/libraries/qca-qt5/old.nix
+index bf211c3b8a34..000000000000
+--- a/pkgs/development/libraries/signon/old.nix
 +++ /dev/null
-@@ -1,20 +0,0 @@
--{ stdenv, fetchurl, cmake, openssl, pkgconfig, qt5 }:
+@@ -1,18 +0,0 @@
+-{ stdenv, fetchurl, doxygen, qt5 }:
 -
 -stdenv.mkDerivation rec {
--  name = "qca-qt5-2.1.1";
--
+-  name = "signon-${version}";
+-  version = "8.57";
 -  src = fetchurl {
--    url = "http://download.kde.org/stable/qca/2.1.1/src/qca-2.1.1.tar.xz";
--    sha256 = "10z9icq28fww4qbzwra8d9z55ywbv74qk68nhiqfrydm21wkxplm";
+-    url = "https://gitlab.com/accounts-sso/signond/repository/archive.tar.gz?ref=${version}";
+-    sha256 = "1vqkxhmdjk3217k38l2s3wld8x7f4jrbbh6xbr036cn1r23ncni5";
 -  };
 -
--  buildInputs = [ openssl qt5.base ];
--  nativeBuildInputs = [ cmake pkgconfig ];
+-  buildInputs = [ qt5.base ];
+-  nativeBuildInputs = [ doxygen ];
 -
--  meta = with stdenv.lib; {
--    description = "Qt 5 Cryptographic Architecture";
--    homepage = http://delta.affinix.com/qca;
--    maintainers = with maintainers; [ ttuegel ];
--    license = licenses.lgpl21Plus;
--  };
+-  configurePhase = ''
+-    qmake PREFIX=$out LIBDIR=$out/lib CMAKE_CONFIG_PATH=$out/lib/cmake/SignOnQt5
+-  '';
+-
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5692f10f0216..77cc641a67ab 100644
+index 77cc641a67ab..37da25438c8d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8110,8 +8110,6 @@ let
+@@ -8355,8 +8355,6 @@ let
  
-   qca2 = callPackage ../development/libraries/qca2 { qt = qt4; };
+   sfml = callPackage ../development/libraries/sfml { };
  
--  qca-qt5 = callPackage ../development/libraries/qca-qt5/old.nix { };
+-  signon = callPackage ../development/libraries/signon/old.nix {};
 -
-   qimageblitz = callPackage ../development/libraries/qimageblitz {};
+   skalibs = callPackage ../development/libraries/skalibs { };
  
-   qjson = callPackage ../development/libraries/qjson { };
-@@ -15808,6 +15806,7 @@ aliases = with self; rec {
-   mlt-qt5 = qt5.mlt;  # added 2015-12-19
-   nfsUtils = nfs-utils;  # added 2014-12-06
-   phonon_qt5_backend_gstreamer = qt5.phonon_backend_gstreamer;  # added 2015-12-19
-+  qca-qt5 = qt5.qca-qt5;  # added 2015-12-19
-   quassel_qt5 = kde5.quassel_qt5; # added 2015-09-30
-   quasselClient_qt5 = kde5.quasselClient_qt5; # added 2015-09-30
-   quasselDaemon_qt5 = kde5.quasselDaemon; # added 2015-09-30
+   slang = callPackage ../development/libraries/slang { };
+@@ -15815,6 +15813,7 @@ aliases = with self; rec {
+   rdiff_backup = rdiff-backup;  # added 2014-11-23
+   rssglx = rss-glx; #added 2015-03-25
+   rxvt_unicode_with-plugins = rxvt_unicode-with-plugins; # added 2015-04-02
++  signon = qt5.signon;  # added 2015-12-19
+   speedtest_cli = speedtest-cli;  # added 2015-02-17
+   sqliteInteractive = sqlite-interactive;  # added 2014-12-06
+   telepathy_qt5 = qt5.telepathy;  # added 2015-12-19
