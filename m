@@ -1,15 +1,15 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dropbox: 3.12.4 -> 3.12.5; libGL fix (stable)
-Date: Sat, 19 Dec 2015 18:22:52 +0000
-Message-ID: <11836.merged.1450549372@nixpkgs.nixlore.dev>
-In-Reply-To: <11836@nixpkgs.nixlore.dev>
-References: <11836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dropbox: 3.12.4 -> 3.12.5; libGL fix
+Date: Sat, 19 Dec 2015 18:26:07 +0000
+Message-ID: <11835.c166011936@nixpkgs.nixlore.dev>
+In-Reply-To: <11835@nixpkgs.nixlore.dev>
+References: <11835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11835#issuecomment-166011936
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-15.09 as 0df1e6e2fd2bd26f867885dac976f6b9d227bca6.
+I already committed the Dropbox update and libGL fix to stable. For master, I am going to fix Qt's libGL issue, so I will push the Dropbox update only.
