@@ -1,51 +1,51 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/56] qtpass: Qt 5 infrastructure update
-Date: Sat, 19 Dec 2015 23:27:21 +0000
-Message-ID: <11839.patch.121f944d0df2@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/56] gpsbabel: Qt 5 infrastructure update
+Date: Sat, 19 Dec 2015 23:27:22 +0000
+Message-ID: <11839.patch.06f9ac71dc73@nixpkgs.nixlore.dev>
 In-Reply-To: <11839@nixpkgs.nixlore.dev>
 References: <11839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/121f944d0df29eebabd5fa91a5ecc69c0a549a0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/06f9ac71dc73d1f296c31a1156162f7a6a9d3cae
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/qtpass/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix           | 2 +-
+ pkgs/applications/misc/gpsbabel/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix             | 2 +-
  2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/qtpass/default.nix b/pkgs/applications/misc/qtpass/default.nix
-index 3c6d3ed36cef..3d45ef6884c4 100644
---- a/pkgs/applications/misc/qtpass/default.nix
-+++ b/pkgs/applications/misc/qtpass/default.nix
+diff --git a/pkgs/applications/misc/gpsbabel/default.nix b/pkgs/applications/misc/gpsbabel/default.nix
+index 172f1347f6b5..c21f8bbe814f 100644
+--- a/pkgs/applications/misc/gpsbabel/default.nix
++++ b/pkgs/applications/misc/gpsbabel/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, git, gnupg, makeWrapper, pass, qt5 }:
-+{ stdenv, fetchurl, git, gnupg, makeWrapper, pass, qtbase, qttools }:
+-{ stdenv, fetchurl, zlib, qt5, which }:
++{ stdenv, fetchurl, zlib, qtbase, which }:
  
  stdenv.mkDerivation rec {
-   name = "qtpass-${version}";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0c07bd1eb9e5336c0225f891e5b9a9df103f218619cf7ec6311edf654e8db281";
+   name = "gpsbabel-${version}";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0xf7wmy2m29g2lm8lqc74yf8rf7sxfl3cfwbk7dpf0yf42pb0b6w";
    };
  
--  buildInputs = [ git gnupg makeWrapper pass qt5.base qt5.tools ];
-+  buildInputs = [ git gnupg makeWrapper pass qtbase qttools ];
+-  buildInputs = [ zlib qt5.base which ];
++  buildInputs = [ zlib qtbase which ];
  
-   configurePhase = "qmake CONFIG+=release PREFIX=$out DESTDIR=$out";
+   /* FIXME: Building the documentation, with "make doc", requires this:
  
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ed1c760a0a9e..0763ef94dd77 100644
+index 0763ef94dd77..01c56dca4d9d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12881,7 +12881,7 @@ let
+@@ -12010,7 +12010,7 @@ let
  
-   qtox = callPackage ../applications/networking/instant-messengers/qtox { };
+   gosmore = callPackage ../applications/misc/gosmore { };
  
--  qtpass = callPackage ../applications/misc/qtpass { };
-+  qtpass = qt5.callPackage ../applications/misc/qtpass { };
+-  gpsbabel = callPackage ../applications/misc/gpsbabel { };
++  gpsbabel = qt5.callPackage ../applications/misc/gpsbabel { };
  
-   qtpfsgui = callPackage ../applications/graphics/qtpfsgui { };
+   gpscorrelate = callPackage ../applications/misc/gpscorrelate { };
  
