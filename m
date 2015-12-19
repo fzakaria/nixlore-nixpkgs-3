@@ -1,66 +1,53 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/56] qtox: Qt 5 infrastructure update
-Date: Sat, 19 Dec 2015 23:27:26 +0000
-Message-ID: <11839.patch.de5898a49585@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/56] firestr: Qt 5 infrastructure update
+Date: Sat, 19 Dec 2015 23:27:27 +0000
+Message-ID: <11839.patch.fc13f37f2c3f@nixpkgs.nixlore.dev>
 In-Reply-To: <11839@nixpkgs.nixlore.dev>
 References: <11839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/de5898a49585fd2a4f57c0263377400b180d2641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/fc13f37f2c3f665a5b71860c589611fd03d5895b
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/qtox/default.nix    | 11 ++++++-----
- pkgs/top-level/all-packages.nix                       |  2 +-
- 2 files changed, 7 insertions(+), 6 deletions(-)
+ pkgs/applications/networking/p2p/firestr/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                      | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/qtox/default.nix b/pkgs/applications/networking/instant-messengers/qtox/default.nix
-index 170702e44d13..0a7b44ba8cbc 100644
---- a/pkgs/applications/networking/instant-messengers/qtox/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/qtox/default.nix
-@@ -1,6 +1,7 @@
--{ stdenv, fetchgit, pkgconfig, libtoxcore-dev, qt5, openal, opencv,
-+{ stdenv, fetchgit, pkgconfig, libtoxcore-dev, openal, opencv,
-   libsodium, libXScrnSaver, glib, gdk_pixbuf, gtk2, cairo,
--  pango, atk, qrencode, ffmpeg, filter-audio, makeWrapper }:
-+  pango, atk, qrencode, ffmpeg, filter-audio, makeWrapper,
-+  qtbase, qtsvg, qttools, qttranslations }:
+diff --git a/pkgs/applications/networking/p2p/firestr/default.nix b/pkgs/applications/networking/p2p/firestr/default.nix
+index 6b1a1fc94540..e216ede9a392 100644
+--- a/pkgs/applications/networking/p2p/firestr/default.nix
++++ b/pkgs/applications/networking/p2p/firestr/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, fetchFromGitHub, cmake, boost, botan, snappy, libopus, libuuid, qt5
+-, libXScrnSaver, openssl }:
++{ stdenv, fetchFromGitHub, cmake, boost, botan, snappy, libopus, libuuid
++, libXScrnSaver, openssl, qtbase, qtmultimedia }:
  
- let
-   revision = "1673b43e26c853f6446f228fec083af166cbf446";
-@@ -18,8 +19,8 @@ stdenv.mkDerivation rec {
-   buildInputs =
-     [
-       libtoxcore-dev openal opencv libsodium filter-audio
--      qt5.base qt5.tools libXScrnSaver glib gtk2 cairo
--      pango atk qrencode ffmpeg qt5.translations makeWrapper
-+      qtbase qttools libXScrnSaver glib gtk2 cairo
-+      pango atk qrencode ffmpeg qttranslations makeWrapper
-     ];
+ stdenv.mkDerivation {
+   name = "firestr-0.8";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation {
+     sha256 = "0s2kdi8rw3i3f8gbiy0ykyi6xj5n8p80m0d1i86mhh8jpagvbfzb";
+   };
  
-   nativeBuildInputs = [ pkgconfig ];
-@@ -46,7 +47,7 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/bin
-     cp qtox $out/bin
-     wrapProgram $out/bin/qtox \
--      --prefix QT_PLUGIN_PATH : ${qt5.svg}/lib/qt5/plugins
-+      --prefix QT_PLUGIN_PATH : ${qtsvg}/lib/qt5/plugins
-   '';
+-  buildInputs = [ cmake boost botan snappy libopus libuuid qt5.base qt5.multimedia
++  buildInputs = [ cmake boost botan snappy libopus libuuid qtbase qtmultimedia
+                   libXScrnSaver openssl ];
  
-   enableParallelBuilding = true;
+   patches = ./return.patch;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6e45c6df6057..f16a6daf0f71 100644
+index f16a6daf0f71..a5862510c4a7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12879,7 +12879,7 @@ let
+@@ -11795,7 +11795,7 @@ let
+     inherit (pkgs.gnome) libgnome libgnomeui;
+   };
  
-   qsynth = callPackage ../applications/audio/qsynth { };
- 
--  qtox = callPackage ../applications/networking/instant-messengers/qtox { };
-+  qtox = qt5.callPackage ../applications/networking/instant-messengers/qtox { };
- 
-   qtpass = qt5.callPackage ../applications/misc/qtpass { };
+-  firestr = callPackage ../applications/networking/p2p/firestr
++  firestr = qt5.callPackage ../applications/networking/p2p/firestr
+     { boost = boost155;
+     };
  
