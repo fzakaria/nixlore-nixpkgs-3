@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dropbox: 3.12.4 -> 3.12.5; libGL fix
-Date: Sat, 19 Dec 2015 18:29:02 +0000
-Message-ID: <11835.closed.1450549742@nixpkgs.nixlore.dev>
-In-Reply-To: <11835@nixpkgs.nixlore.dev>
-References: <11835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediainfo: 0.7.79 -> 0.7.80
+Date: Sat, 19 Dec 2015 19:04:05 +0000
+Message-ID: <11833.merged.1450551845@nixpkgs.nixlore.dev>
+In-Reply-To: <11833@nixpkgs.nixlore.dev>
+References: <11833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11835
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11833
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as fa8f15614c78d8af5570343425bd7e44c0e0e1a0.
