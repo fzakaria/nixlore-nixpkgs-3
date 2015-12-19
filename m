@@ -1,51 +1,55 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/56] phototonic: Qt 5 infrastructure update
-Date: Sat, 19 Dec 2015 23:27:15 +0000
-Message-ID: <11839.patch.3e6a70d9744d@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/56] rapcad: Qt 5 infrastructure update
+Date: Sat, 19 Dec 2015 23:27:16 +0000
+Message-ID: <11839.patch.5af2e7b76e45@nixpkgs.nixlore.dev>
 In-Reply-To: <11839@nixpkgs.nixlore.dev>
 References: <11839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/3e6a70d9744db535208d522e003eed03cde2de31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/5af2e7b76e45cd924743e73012f14d7a703d0984
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/phototonic/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                   | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/graphics/rapcad/default.nix | 8 +++++---
+ pkgs/top-level/all-packages.nix               | 2 +-
+ 2 files changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/graphics/phototonic/default.nix b/pkgs/applications/graphics/phototonic/default.nix
-index f1a46b63d588..6803b969b4b5 100644
---- a/pkgs/applications/graphics/phototonic/default.nix
-+++ b/pkgs/applications/graphics/phototonic/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, qt5, exiv2 }:
-+{ stdenv, fetchFromGitHub, qtbase, exiv2 }:
+diff --git a/pkgs/applications/graphics/rapcad/default.nix b/pkgs/applications/graphics/rapcad/default.nix
+index 701ad47985bc..cb92947b766d 100644
+--- a/pkgs/applications/graphics/rapcad/default.nix
++++ b/pkgs/applications/graphics/rapcad/default.nix
+@@ -1,4 +1,6 @@
+-{stdenv, fetchgit, qt5, cgal, boost, gmp, mpfr, flex, bison, dxflib, readline }: 
++{ stdenv, fetchgit, cgal, boost, gmp, mpfr, flex, bison, dxflib, readline
++, qtbase
++}:
  
  stdenv.mkDerivation rec {
-   name = "phototonic-${version}";
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1agd3bsrpljd019qrjvlbim5l0bhpx53dhpc0gvyn0wmcdzn92gj";
+   version = "0.9.5";
+@@ -9,8 +11,8 @@ stdenv.mkDerivation rec {
+     rev = "refs/tags/v${version}";
+     sha256 = "15c18jvgbwyrfhv7r35ih0gzx35vjlsbi984h1sckgh2z17hjq8l";
    };
- 
--  buildInputs = [ qt5.base exiv2 ];
-+  buildInputs = [ qtbase exiv2 ];
+-  
+-  buildInputs = [qt5.base cgal boost gmp mpfr flex bison dxflib readline ];
++
++  buildInputs = [ qtbase cgal boost gmp mpfr flex bison dxflib readline ];
  
    configurePhase = ''
-     sed -i 's;/usr;;' phototonic.pro
+     qmake;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 598d8640a134..b8472d7dfaa5 100644
+index b8472d7dfaa5..948b5b896adb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12751,7 +12751,7 @@ let
+@@ -12913,7 +12913,7 @@ let
+     demo = false;
+   };
  
-   photoqt = qt5.callPackage ../applications/graphics/photoqt { };
+-  rapcad = callPackage ../applications/graphics/rapcad {};
++  rapcad = qt5.callPackage ../applications/graphics/rapcad {};
  
--  phototonic = callPackage ../applications/graphics/phototonic { };
-+  phototonic = qt5.callPackage ../applications/graphics/phototonic { };
- 
-   pianobar = callPackage ../applications/audio/pianobar { };
+   rapidsvn = callPackage ../applications/version-management/rapidsvn { };
  
