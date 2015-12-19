@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djvu2pdf: make work in nix-shell
-Date: Sat, 19 Dec 2015 08:47:52 +0000
-Message-ID: <11825.c165961306@nixpkgs.nixlore.dev>
-In-Reply-To: <11825@nixpkgs.nixlore.dev>
-References: <11825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker-compose: 1.5.1 -> 1.5.2
+Date: Sat, 19 Dec 2015 09:37:26 +0000
+Message-ID: <11826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11825#issuecomment-165961306
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11826
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @jwiegley and @edolstra to be potential reviewers
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11826
+base-commit: af6732e5037ef81479f2dfd5e48921b380a80b7a
