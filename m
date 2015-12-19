@@ -1,51 +1,52 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/56] tiled: Qt 5 infrastructure update
-Date: Sat, 19 Dec 2015 23:27:18 +0000
-Message-ID: <11839.patch.e292103d463e@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/56] calibre: Qt 5 infrastructure update
+Date: Sat, 19 Dec 2015 23:27:19 +0000
+Message-ID: <11839.patch.36dea909b774@nixpkgs.nixlore.dev>
 In-Reply-To: <11839@nixpkgs.nixlore.dev>
 References: <11839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/e292103d463e2818416e3b238d7a74f7bb369ae6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/36dea909b774b037c68d5ebc369c4378f23fe87f
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/tiled/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix             | 2 +-
+ pkgs/applications/misc/calibre/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix            | 2 +-
  2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/tiled/default.nix b/pkgs/applications/editors/tiled/default.nix
-index b885e26fbef9..4590baf6b8e2 100644
---- a/pkgs/applications/editors/tiled/default.nix
-+++ b/pkgs/applications/editors/tiled/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, qt5, pkgconfig, python }:
-+{ stdenv, fetchurl, qtbase, qttools, pkgconfig, python }:
+diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+index a3ecef308eb0..6ab83e29cc14 100644
+--- a/pkgs/applications/misc/calibre/default.nix
++++ b/pkgs/applications/misc/calibre/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, python, pyqt5, sip_4_16, poppler_utils, pkgconfig, libpng
+-, imagemagick, libjpeg, fontconfig, podofo, qt5, icu, sqlite
++, imagemagick, libjpeg, fontconfig, podofo, qtbase, icu, sqlite
+ , makeWrapper, unrar, chmlib, pythonPackages, xz, libusb1, libmtp
+ , xdg_utils
+ }:
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
  
- let
-   version = "0.12.3";
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-     inherit sha256;
-   };
- 
--  buildInputs = [ qt5.base qt5.tools pkgconfig python ];
-+  buildInputs = [ qtbase qttools pkgconfig python ];
- 
-   preConfigure = "qmake -r PREFIX=$out";
- 
+   buildInputs =
+     [ python pyqt5 sip_4_16 poppler_utils libpng imagemagick libjpeg
+-      fontconfig podofo qt5.base chmlib icu sqlite libusb1 libmtp xdg_utils
++      fontconfig podofo qtbase chmlib icu sqlite libusb1 libmtp xdg_utils
+       pythonPackages.mechanize pythonPackages.lxml pythonPackages.dateutil
+       pythonPackages.cssutils pythonPackages.beautifulsoup pythonPackages.pillow
+       pythonPackages.sqlite3 pythonPackages.netifaces pythonPackages.apsw
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 64e1dbdac97a..803b85c287af 100644
+index 803b85c287af..ac7f0009228c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3226,7 +3226,7 @@ let
+@@ -11156,7 +11156,7 @@ let
  
-   thc-hydra = callPackage ../tools/security/thc-hydra { };
+   calcurse = callPackage ../applications/misc/calcurse { };
  
--  tiled = callPackage ../applications/editors/tiled { };
-+  tiled = qt5.callPackage ../applications/editors/tiled { };
- 
-   tinc = callPackage ../tools/networking/tinc { };
+-  calibre = callPackage ../applications/misc/calibre {
++  calibre = qt5.callPackage ../applications/misc/calibre {
+     inherit (pythonPackages) pyqt5 sip_4_16;
+   };
  
