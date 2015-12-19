@@ -1,67 +1,54 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/56] quazip: Qt 5 infrastructure update
-Date: Sat, 19 Dec 2015 23:27:37 +0000
-Message-ID: <11839.patch.1d331481fc18@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/56] qutebrowser: Qt 5 infrastructure update
+Date: Sat, 19 Dec 2015 23:27:38 +0000
+Message-ID: <11839.patch.143d6123dc2b@nixpkgs.nixlore.dev>
 In-Reply-To: <11839@nixpkgs.nixlore.dev>
 References: <11839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/1d331481fc1872c4ea6713eb3f59e6441e863c8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/143d6123dc2b7eba0d1e1b8c1e440d7acea2f357
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/quazip/default.nix |  2 +-
- pkgs/top-level/all-packages.nix               | 10 +++++-----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ .../networking/browsers/qutebrowser/default.nix            | 7 ++++---
+ pkgs/top-level/all-packages.nix                            | 2 +-
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/quazip/default.nix b/pkgs/development/libraries/quazip/default.nix
-index 119fda9eb80a..4db9d8b4665f 100644
---- a/pkgs/development/libraries/quazip/default.nix
-+++ b/pkgs/development/libraries/quazip/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+index 267b0871f080..c1c7a1297ce2 100644
+--- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
++++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+@@ -1,5 +1,6 @@
+-{ stdenv, fetchgit, python, buildPythonPackage, qt5, pyqt5, jinja2, pygments, pyyaml, pypeg2,
+-  gst_plugins_base, gst_plugins_good, gst_ffmpeg }:
++{ stdenv, fetchgit, python, buildPythonPackage, qtmultimedia, pyqt5
++, jinja2, pygments, pyyaml, pypeg2, gst_plugins_base, gst_plugins_good
++, gst_ffmpeg }:
  
-   installFlags = "INSTALL_ROOT=$(out)";
+ let version = "0.4.1"; in
  
--  buildInputs = [ zlib (qt.base or qt) ];
-+  buildInputs = [ zlib qt ];
+@@ -23,7 +24,7 @@ buildPythonPackage {
+   makeWrapperArgs = ''
+     --prefix GST_PLUGIN_PATH : "${stdenv.lib.makeSearchPath "lib/gstreamer-0.10"
+        [ gst_plugins_base gst_plugins_good gst_ffmpeg ]}"
+-    --prefix QT_PLUGIN_PATH : "${qt5.multimedia}/lib/qt5/plugins"
++    --prefix QT_PLUGIN_PATH : "${qtmultimedia}/lib/qt5/plugins"
+   '';
  
    meta = {
-     description = "Provides access to ZIP archives from Qt programs";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 044faa079687..5a2637f76f2b 100644
+index 5a2637f76f2b..3896f0145da5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2992,7 +2992,7 @@ let
-   screen-message = callPackage ../tools/X11/screen-message { };
- 
-   screencloud = callPackage ../applications/graphics/screencloud {
--    quazip = quazip.override { qt = qt4; };
-+    quazip = qt5.quazip.override { qt = qt4; };
+@@ -12893,7 +12893,7 @@ let
+     gst_plugins_bad = null;
    };
  
-   scrot = callPackage ../tools/graphics/scrot { };
-@@ -8112,10 +8112,6 @@ let
+-  qutebrowser = callPackage ../applications/networking/browsers/qutebrowser {
++  qutebrowser = qt5.callPackage ../applications/networking/browsers/qutebrowser {
+     inherit (python34Packages) buildPythonPackage python pyqt5 jinja2 pygments pyyaml pypeg2;
+   };
  
-   qoauth = callPackage ../development/libraries/qoauth { };
- 
--  quazip = callPackage ../development/libraries/quazip {
--    qt = qt5;
--  };
--
-   qt3 = callPackage ../development/libraries/qt-3 {
-     openglSupport = mesaSupported;
-     libpng = libpng12;
-@@ -8185,6 +8181,10 @@ let
-       withDocumentation = true;
-     };
- 
-+    quazip = callPackage ../development/libraries/quazip {
-+      qt = qtbase;
-+    };
-+
-     qwt = callPackage ../development/libraries/qwt/6.nix { };
- 
-     signon = callPackage ../development/libraries/signon { };
