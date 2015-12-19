@@ -1,87 +1,67 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/56] qtcreator: Qt 5 infrastructure update
-Date: Sat, 19 Dec 2015 23:27:36 +0000
-Message-ID: <11839.patch.538ce57feb63@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/56] quazip: Qt 5 infrastructure update
+Date: Sat, 19 Dec 2015 23:27:37 +0000
+Message-ID: <11839.patch.1d331481fc18@nixpkgs.nixlore.dev>
 In-Reply-To: <11839@nixpkgs.nixlore.dev>
 References: <11839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/538ce57feb63f93b692ea43f0f52643f6fe99ed6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/1d331481fc1872c4ea6713eb3f59e6441e863c8b
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/qtcreator/default.nix | 11 +++++++----
- pkgs/top-level/all-packages.nix        | 10 +++++-----
- 2 files changed, 12 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/quazip/default.nix |  2 +-
+ pkgs/top-level/all-packages.nix               | 10 +++++-----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/qtcreator/default.nix b/pkgs/development/qtcreator/default.nix
-index 4051ac218368..c0647a6df4a5 100644
---- a/pkgs/development/qtcreator/default.nix
-+++ b/pkgs/development/qtcreator/default.nix
-@@ -1,4 +1,7 @@
--{ stdenv, fetchurl, makeWrapper, qtLib, withDocumentation ? false }:
-+{ stdenv, fetchurl, makeWrapper
-+, qtbase, qtquickcontrols, qtscript, qtdeclarative
-+, withDocumentation ? false
-+}:
+diff --git a/pkgs/development/libraries/quazip/default.nix b/pkgs/development/libraries/quazip/default.nix
+index 119fda9eb80a..4db9d8b4665f 100644
+--- a/pkgs/development/libraries/quazip/default.nix
++++ b/pkgs/development/libraries/quazip/default.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
  
- with stdenv.lib;
+   installFlags = "INSTALL_ROOT=$(out)";
  
-@@ -16,7 +19,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0r9ysq9hzig4ag9m8pcpw1jng2fqqns8zwp0jj893gh8ia0sq9ar";
-   };
+-  buildInputs = [ zlib (qt.base or qt) ];
++  buildInputs = [ zlib qt ];
  
--  buildInputs = [ makeWrapper qtLib.base qtLib.script qtLib.quickcontrols qtLib.declarative ];
-+  buildInputs = [ makeWrapper qtbase qtscript qtquickcontrols qtdeclarative ];
- 
-   doCheck = false;
- 
-@@ -45,8 +48,8 @@ stdenv.mkDerivation rec {
-     Categories=Qt;Development;IDE;
-     __EOF__
-     # Wrap the qtcreator binary
--    addToSearchPath QML2_IMPORT_PATH "${qtLib.quickcontrols}/lib/qt5/qml"
--    addToSearchPath QML2_IMPORT_PATH "${qtLib.declarative}/lib/qt5/qml"
-+    addToSearchPath QML2_IMPORT_PATH "${qtquickcontrols}/lib/qt5/qml"
-+    addToSearchPath QML2_IMPORT_PATH "${qtdeclarative}/lib/qt5/qml"
-     wrapProgram $out/bin/qtcreator \
-       --prefix QT_PLUGIN_PATH : "$QT_PLUGIN_PATH" \
-       --prefix QML_IMPORT_PATH : "$QML_IMPORT_PATH" \
+   meta = {
+     description = "Provides access to ZIP archives from Qt programs";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e65bc6f0d8cc..044faa079687 100644
+index 044faa079687..5a2637f76f2b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8181,6 +8181,10 @@ let
+@@ -2992,7 +2992,7 @@ let
+   screen-message = callPackage ../tools/X11/screen-message { };
  
-     qmltermwidget = callPackage ../development/libraries/qmltermwidget { };
+   screencloud = callPackage ../applications/graphics/screencloud {
+-    quazip = quazip.override { qt = qt4; };
++    quazip = qt5.quazip.override { qt = qt4; };
+   };
  
-+    qtcreator = callPackage ../development/qtcreator {
-+      withDocumentation = true;
+   scrot = callPackage ../tools/graphics/scrot { };
+@@ -8112,10 +8112,6 @@ let
+ 
+   qoauth = callPackage ../development/libraries/qoauth { };
+ 
+-  quazip = callPackage ../development/libraries/quazip {
+-    qt = qt5;
+-  };
+-
+   qt3 = callPackage ../development/libraries/qt-3 {
+     openglSupport = mesaSupported;
+     libpng = libpng12;
+@@ -8185,6 +8181,10 @@ let
+       withDocumentation = true;
+     };
+ 
++    quazip = callPackage ../development/libraries/quazip {
++      qt = qtbase;
 +    };
 +
      qwt = callPackage ../development/libraries/qwt/6.nix { };
  
      signon = callPackage ../development/libraries/signon { };
-@@ -8197,11 +8201,6 @@ let
-   qtEnv = qt5.env;
-   qt5Full = qt5.full;
- 
--  qtcreator = callPackage ../development/qtcreator {
--    qtLib = qt54;
--    withDocumentation = true;
--  };
--
-   qtkeychain = callPackage ../development/libraries/qtkeychain { };
- 
-   qtscriptgenerator = callPackage ../development/libraries/qtscriptgenerator { };
-@@ -15802,6 +15801,7 @@ aliases = with self; rec {
-   phonon_qt5_backend_gstreamer = qt5.phonon_backend_gstreamer;  # added 2015-12-19
-   poppler_qt5 = qt5.poppler;  # added 2015-12-19
-   qca-qt5 = qt5.qca-qt5;  # added 2015-12-19
-+  qtcreator = qt5.qtcreator;  # added 2015-12-19
-   quassel_qt5 = kde5.quassel_qt5; # added 2015-09-30
-   quasselClient_qt5 = kde5.quasselClient_qt5; # added 2015-09-30
-   quasselDaemon_qt5 = kde5.quasselDaemon; # added 2015-09-30
