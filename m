@@ -1,88 +1,67 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/56] phonon-backend-gstreamer: Qt 5 infrastructure update
-Date: Sat, 19 Dec 2015 23:27:01 +0000
-Message-ID: <11839.patch.b8b14eda6963@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/56] qca-qt5: Qt 5 infrastructure update
+Date: Sat, 19 Dec 2015 23:27:02 +0000
+Message-ID: <11839.patch.36ea03660e2e@nixpkgs.nixlore.dev>
 In-Reply-To: <11839@nixpkgs.nixlore.dev>
 References: <11839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/b8b14eda6963aaca56e9e40cd9f58629d0adf520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11839/commits/36ea03660e2ec6ef8a4b321e97d278bda211cc93
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../phonon-backend-gstreamer/qt5/old.nix      | 41 -------------------
- pkgs/top-level/all-packages.nix               |  3 +-
- 2 files changed, 1 insertion(+), 43 deletions(-)
- delete mode 100644 pkgs/development/libraries/phonon-backend-gstreamer/qt5/old.nix
+ pkgs/development/libraries/qca-qt5/old.nix | 20 --------------------
+ pkgs/top-level/all-packages.nix            |  3 +--
+ 2 files changed, 1 insertion(+), 22 deletions(-)
+ delete mode 100644 pkgs/development/libraries/qca-qt5/old.nix
 
-diff --git a/pkgs/development/libraries/phonon-backend-gstreamer/qt5/old.nix b/pkgs/development/libraries/phonon-backend-gstreamer/qt5/old.nix
+diff --git a/pkgs/development/libraries/qca-qt5/old.nix b/pkgs/development/libraries/qca-qt5/old.nix
 deleted file mode 100644
-index d91808ec8803..000000000000
---- a/pkgs/development/libraries/phonon-backend-gstreamer/qt5/old.nix
+index a3e9e9be6423..000000000000
+--- a/pkgs/development/libraries/qca-qt5/old.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
--{ stdenv, fetchurl, cmake, gst_all_1, phonon_qt5, pkgconfig, qt5, debug ? false }:
--
--with stdenv.lib;
--
--let
--  version = "4.8.2";
--  pname = "phonon-backend-gstreamer";
--in
+@@ -1,20 +0,0 @@
+-{ stdenv, fetchurl, cmake, openssl, pkgconfig, qt5 }:
 -
 -stdenv.mkDerivation rec {
--  name = "${pname}-${version}";
+-  name = "qca-qt5-2.1.1";
 -
 -  src = fetchurl {
--    url = "mirror://kde/stable/phonon/${pname}/${version}/src/${name}.tar.xz";
--    sha256 = "1q1ix6zsfnh6gfnpmwp67s376m7g7ahpjl1qp2fqakzb5cgzgq10";
+-    url = "http://download.kde.org/stable/qca/2.1.1/src/qca-2.1.1.tar.xz";
+-    sha256 = "10z9icq28fww4qbzwra8d9z55ywbv74qk68nhiqfrydm21wkxplm";
 -  };
 -
--  buildInputs = with gst_all_1; [
--    gstreamer gst-plugins-base phonon_qt5 qt5.base
--  ];
--
--  NIX_CFLAGS_COMPILE = [
--    # This flag should be picked up through pkgconfig, but it isn't.
--    "-I${gst_all_1.gstreamer}/lib/gstreamer-1.0/include"
--  ];
--
+-  buildInputs = [ openssl qt5.base ];
 -  nativeBuildInputs = [ cmake pkgconfig ];
 -
--  cmakeFlags = [
--    "-DCMAKE_INSTALL_LIBDIR=lib"
--    "-DPHONON_BUILD_PHONON4QT5=ON"
--  ]
--  ++ optional debug "-DCMAKE_BUILD_TYPE=Debug";
--
 -  meta = with stdenv.lib; {
--    homepage = http://phonon.kde.org/;
--    description = "GStreamer backend for Phonon";
--    platforms = platforms.linux;
--    maintainer = with maintainers; [ ttuegel ];
+-    description = "Qt 5 Cryptographic Architecture";
+-    homepage = http://delta.affinix.com/qca;
+-    maintainers = with maintainers; [ ttuegel ];
+-    license = licenses.lgpl21Plus;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7ceba860e84d..5692f10f0216 100644
+index 5692f10f0216..77cc641a67ab 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8034,8 +8034,6 @@ let
+@@ -8110,8 +8110,6 @@ let
  
-   phonon_qt5 = callPackage ../development/libraries/phonon/qt5/old.nix {};
+   qca2 = callPackage ../development/libraries/qca2 { qt = qt4; };
  
--  phonon_qt5_backend_gstreamer = callPackage ../development/libraries/phonon-backend-gstreamer/qt5/old.nix {};
+-  qca-qt5 = callPackage ../development/libraries/qca-qt5/old.nix { };
 -
-   physfs = callPackage ../development/libraries/physfs { };
+   qimageblitz = callPackage ../development/libraries/qimageblitz {};
  
-   pipelight = callPackage ../tools/misc/pipelight {
-@@ -15809,6 +15807,7 @@ aliases = with self; rec {
-   lttngUst = lttng-ust;  # added 2014-07-31
+   qjson = callPackage ../development/libraries/qjson { };
+@@ -15808,6 +15806,7 @@ aliases = with self; rec {
    mlt-qt5 = qt5.mlt;  # added 2015-12-19
    nfsUtils = nfs-utils;  # added 2014-12-06
-+  phonon_qt5_backend_gstreamer = qt5.phonon_backend_gstreamer;  # added 2015-12-19
+   phonon_qt5_backend_gstreamer = qt5.phonon_backend_gstreamer;  # added 2015-12-19
++  qca-qt5 = qt5.qca-qt5;  # added 2015-12-19
    quassel_qt5 = kde5.quassel_qt5; # added 2015-09-30
    quasselClient_qt5 = kde5.quasselClient_qt5; # added 2015-09-30
    quasselDaemon_qt5 = kde5.quasselDaemon; # added 2015-09-30
