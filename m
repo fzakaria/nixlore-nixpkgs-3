@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error message with root installation
-Date: Sun, 20 Dec 2015 11:01:58 +0000
-Message-ID: <11792.c166110080@nixpkgs.nixlore.dev>
-In-Reply-To: <11792@nixpkgs.nixlore.dev>
-References: <11792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add shell env to buildHex packages.
+Date: Sun, 20 Dec 2015 11:54:11 +0000
+Message-ID: <11818.merged.1450612451@nixpkgs.nixlore.dev>
+In-Reply-To: <11818@nixpkgs.nixlore.dev>
+References: <11818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11792#issuecomment-166110080
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11818
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue should be migrated to https://github.com/NixOS/nix
+Merged into master as 5d0716ce52237748786acb13a296af9153bd64f0.
