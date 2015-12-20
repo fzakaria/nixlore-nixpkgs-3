@@ -1,15 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs.gnupg1: 1.4.19 -> 1.4.20
-Date: Sun, 20 Dec 2015 18:53:49 +0000
-Message-ID: <11846.merged.1450637629@nixpkgs.nixlore.dev>
-In-Reply-To: <11846@nixpkgs.nixlore.dev>
-References: <11846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdouros fonts: fix changed sha256 hashes
+Date: Sun, 20 Dec 2015 19:58:18 +0000
+Message-ID: <11847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11846
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11847
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0dfa1b75d4e19a488925c922ae727c230b678a0c.
+Hashes changed upstream without notice.
+
+Go forth, bot, and mention.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11847
+base-commit: e582c41482615dc4d383a8d3f578e9ead9209743
