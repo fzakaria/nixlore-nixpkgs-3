@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassx2: 2.0beta2 -> 2.0
-Date: Sun, 20 Dec 2015 21:53:00 +0000
-Message-ID: <11851.c166157376@nixpkgs.nixlore.dev>
-In-Reply-To: <11851@nixpkgs.nixlore.dev>
-References: <11851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mahotas: 1.4.0 -> 1.4.1
+Date: Sun, 20 Dec 2015 22:24:47 +0000
+Message-ID: <11852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11851#issuecomment-166157376
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11852
+X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @simonvandel, @rbvermaa and @vcunat to be potential reviewers
+This new release should fix all errors on 32 bit systems
+(reported here:
+https://github.com/NixOS/nixpkgs/pull/11699#issuecomment-165410506)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11852
+base-commit: 804cafe6c26db591663f990e9b5ff6f2615e14fb
