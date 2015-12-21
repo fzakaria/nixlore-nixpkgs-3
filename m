@@ -1,23 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python pyqt5: fails to build since qt5 updates
-Date: Mon, 21 Dec 2015 13:39:05 +0000
-Message-ID: <11856.c166307986@nixpkgs.nixlore.dev>
-In-Reply-To: <11856@nixpkgs.nixlore.dev>
-References: <11856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: copy systemd-binfmt.service in
+Date: Mon, 21 Dec 2015 14:15:56 +0000
+Message-ID: <11860.c166315059@nixpkgs.nixlore.dev>
+In-Reply-To: <11860@nixpkgs.nixlore.dev>
+References: <11860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11856#issuecomment-166307986
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11860#issuecomment-166315059
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is that a file is being truncated:
+> Along with a demo of why this is rad
 
-```
-{standard input}: Assembler messages:
-{standard input}:250403: Warning: end of file not at end of a line; newline inserted
-{standard input}:250468: Error: unknown pseudo-op: `.sectio'
-```
-
-I can't reproduce this failure locally. It must be a problem with the build machine.
+For anyone wondering, @nathan7's code would allow you to invoke `./foo.exe` and have the OS implicitly call Wine for you.
