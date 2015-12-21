@@ -1,16 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unstable channel hasn't updated in 2 weeks
-Date: Mon, 21 Dec 2015 15:21:51 +0000
-Message-ID: <11865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos module system: enhance type-checking
+Date: Mon, 21 Dec 2015 15:29:38 +0000
+Message-ID: <11866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11865
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11866
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nixos/nixpkgs-channels is currently at a commit that's 13 days old. The channel appears to be stuck mostly because of failing Chromium and kde4 tests at https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents.
+Add the tool "nixos-typecheck" that can check an option declaration to:
+- Enforce that an option declaration has a "defaultText" if and only if the
+  type of the option derives from "package", "packageSet" or "nixpkgsConfig"
+  and if a "default" attribute is defined.
+- Enforce that the value of the "example" attribute is wrapped with "literalExample"
+  if the type of the option derives from "package", "packageSet" or "nixpkgsConfig".
+- Warn if a "defaultText" is defined in an option declaration if the type of
+  the option does not derive from "package", "packageSet" or "nixpkgsConfig".
+- Warn if no "type" is defined in an option declaration.
+
+Remove all errors that were found by "nixos-typecheck".
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/11865
+GitHub: https://github.com/NixOS/nixpkgs/pull/11866
+base-commit: c483224c82c8e94324c03576e64c5dfbf16bd2f8
