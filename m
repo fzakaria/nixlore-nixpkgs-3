@@ -1,15 +1,17 @@
-From: "glaebhoerl" <glaebhoerl@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: teamviewer hash mismatch
-Date: Mon, 21 Dec 2015 22:29:54 +0000
-Message-ID: <11840.c166441236@nixpkgs.nixlore.dev>
-In-Reply-To: <11840@nixpkgs.nixlore.dev>
-References: <11840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] anki: add dependencies beautifulsoup and httplib2
+Date: Mon, 21 Dec 2015 22:38:14 +0000
+Message-ID: <11873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11840#issuecomment-166441236
-X-GitHub-Login: glaebhoerl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11873
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. That helped, but there were (and still are...) /many/ other problems as well. I opened https://github.com/NixOS/nixpkgs/pull/11872
+These dependencies are necessary for editing cards and syncing decks, respectively.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11873
+base-commit: 7f8771ff5c952cd0e17f805681df5293445e999b
