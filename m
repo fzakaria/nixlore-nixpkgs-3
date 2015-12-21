@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 2.8 -> 2.9
-Date: Mon, 21 Dec 2015 16:16:20 +0000
-Message-ID: <11853.c166346800@nixpkgs.nixlore.dev>
-In-Reply-To: <11853@nixpkgs.nixlore.dev>
-References: <11853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos module system: enhance type-checking
+Date: Mon, 21 Dec 2015 16:16:56 +0000
+Message-ID: <11866.c166347060@nixpkgs.nixlore.dev>
+In-Reply-To: <11866@nixpkgs.nixlore.dev>
+References: <11866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11853#issuecomment-166346800
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11866#issuecomment-166347060
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just got rid of 2.8 now.
+@ts468 all changes that add a type could be committed separately without a review, since that's not controversial.
