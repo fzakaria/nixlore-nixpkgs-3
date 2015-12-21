@@ -1,29 +1,28 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wkhtmltopdf build failed on darwin
-Date: Mon, 21 Dec 2015 11:25:17 +0000
-Message-ID: <11861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: copy systemd-binfmt.service in
+Date: Mon, 21 Dec 2015 11:45:44 +0000
+Message-ID: <11860.c166279688@nixpkgs.nixlore.dev>
+In-Reply-To: <11860@nixpkgs.nixlore.dev>
+References: <11860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11861
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11860#issuecomment-166279688
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i have no idea why it builds mariadb and postgresql.
+Along with a demo of why this is rad:
 
-https://gist.github.com/davidak/c2e98780dfb09d0ae398
-
-that mariadb build fails is another issue (https://github.com/NixOS/nixpkgs/issues/11863).
-
+``` nix
+{ pkgs, ... }:
+let pkg = pkgs.wine; in
+{
+  environment.systemPackages = [ pkg ];
+  environment.etc."binfmt.d/wine.conf" = {
+    text = ":DOSWin:M::MZ::${pkg}/bin/wine:\n";
+  };
+}
 ```
-$ sw_vers -productVersion
-10.9.5
-$ uname -a
-Darwin unibook.local 13.4.0 Darwin Kernel Version 13.4.0: Wed Mar 18 16:20:14 PDT 2015; root:xnu-2422.115.14~1/RELEASE_X86_64 x86_64
-```
 
-@jb55
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11861
+Maybe worthy for inclusion as a module under `nixos/modules/virtualisation`?
