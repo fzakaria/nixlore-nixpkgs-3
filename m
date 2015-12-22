@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teamviewer: fixes for 15.09
-Date: Tue, 22 Dec 2015 09:40:47 +0000
-Message-ID: <11872.c166567965@nixpkgs.nixlore.dev>
-In-Reply-To: <11872@nixpkgs.nixlore.dev>
-References: <11872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify: fix missing ffmpeg_0_10 dependency
+Date: Tue, 22 Dec 2015 09:41:01 +0000
+Message-ID: <11877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11872#issuecomment-166567965
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11877
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc maintainer @jagajaga.
+This makes local playback work.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11877
+base-commit: 0d7c0efa7d27c8399cdc3079f7a23144919bc286
