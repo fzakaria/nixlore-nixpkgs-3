@@ -1,15 +1,18 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Improve slurm service configuration
-Date: Tue, 22 Dec 2015 14:07:56 +0000
-Message-ID: <11870.c166625521@nixpkgs.nixlore.dev>
-In-Reply-To: <11870@nixpkgs.nixlore.dev>
-References: <11870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python audiotools: 2.22 -> 3.1.1
+Date: Tue, 22 Dec 2015 14:12:45 +0000
+Message-ID: <11880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11870#issuecomment-166625521
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11880
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lancelotsix if you need slurm utilities to know where the conf file is, you can use the existing wrapper machinery to wrap the individual utilities and set an environment variable for them
+Successfully ran `nox-review wip`
+cc @domenkozar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11880
+base-commit: de66e60acf80cba3319ba9d1c35fd0305744e6f9
