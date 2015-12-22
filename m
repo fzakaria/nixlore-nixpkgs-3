@@ -1,15 +1,17 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: copy systemd-binfmt.service in
-Date: Tue, 22 Dec 2015 08:14:13 +0000
-Message-ID: <11860.c166550368@nixpkgs.nixlore.dev>
-In-Reply-To: <11860@nixpkgs.nixlore.dev>
-References: <11860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: 0.12.4 -> 0.12.9
+Date: Tue, 22 Dec 2015 08:14:41 +0000
+Message-ID: <11876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11860#issuecomment-166550368
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11876
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin Yup! I made one that dispatches to WINE and Mono based on whether it's a CLR executable too: https://gist.github.com/nathan7/a8118bf5b047f5f77c6c
+Checked dependencies, all up to date.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11876
+base-commit: 0d7c0efa7d27c8399cdc3079f7a23144919bc286
