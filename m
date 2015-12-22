@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs.boost: 1.59 -> 1.60
-Date: Tue, 22 Dec 2015 19:59:32 +0000
-Message-ID: <11878.c166716040@nixpkgs.nixlore.dev>
-In-Reply-To: <11878@nixpkgs.nixlore.dev>
-References: <11878@nixpkgs.nixlore.dev>
+Subject: Re: phc-intel fails to build
+Date: Tue, 22 Dec 2015 20:10:07 +0000
+Message-ID: <11733.c166718076@nixpkgs.nixlore.dev>
+In-Reply-To: <11733@nixpkgs.nixlore.dev>
+References: <11733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11878#issuecomment-166716040
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11733#issuecomment-166718076
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lancelotsix, I believe @domenkozar wondered about the packages that depend on `boost` more than about `boost` itself. Boost updates usually break a lot of code.
+Maybe [this](https://github.com/loxdegio/SystemdZramService/blob/ea04843dc87ed7a3e57959ffee064b77822ad041/phc/phc-intel-pack-rev18.tar.bz2) checks out. I guess I could ‘mirror’ it that way too.
