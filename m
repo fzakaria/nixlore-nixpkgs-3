@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/31] Emacs packages
-Date: Tue, 22 Dec 2015 12:58:30 +0000
-Message-ID: <11750.c166610911@nixpkgs.nixlore.dev>
+Date: Tue, 22 Dec 2015 13:04:31 +0000
+Message-ID: <11750.c166611790@nixpkgs.nixlore.dev>
 In-Reply-To: <11750@nixpkgs.nixlore.dev>
 References: <11750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11750#issuecomment-166610911
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11750#issuecomment-166611790
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I just pushed a fix for some typos; that should fix many of the failures. There are a few failures due to upstream problems; those will need to be tracked down by hand. The rest are from outdated dependencies; for that, we need to remove our hand-written Emacs packages. We've been discussing this at #11503.
+Thanks!
