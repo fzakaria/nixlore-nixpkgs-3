@@ -1,15 +1,15 @@
-From: "ericbmerritt" <ericbmerritt@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hub: 2.2.1 -> 2.2.2
-Date: Wed, 23 Dec 2015 16:38:38 +0000
-Message-ID: <11907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hub: 2.2.1 -> 2.2.2
+Date: Wed, 23 Dec 2015 16:38:39 +0000
+Message-ID: <11907.c166939485@nixpkgs.nixlore.dev>
+In-Reply-To: <11907@nixpkgs.nixlore.dev>
+References: <11907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11907
-X-GitHub-Login: ericbmerritt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11907#issuecomment-166939485
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/11907
-base-commit: 354eb9e911e0d84f8e0dd40ca72a9a2b67bc81e9
+By analyzing the blame information on this pull request, we identified @couchemar, @kirelagin and @aszlig to be potential reviewers
