@@ -1,78 +1,26 @@
-From: "aboseley" <aboseley@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: generic/setup.sh : host binaries in path cause problems
-Date: Wed, 23 Dec 2015 14:18:00 +0000
-Message-ID: <11901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] refactor pam-u2f: add keysPath, verbose, fix docs about u2f_keys path
+Date: Wed, 23 Dec 2015 14:20:53 +0000
+Message-ID: <11886.c166906397@nixpkgs.nixlore.dev>
+In-Reply-To: <11886@nixpkgs.nixlore.dev>
+References: <11886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11901
-X-GitHub-Login: aboseley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11886#issuecomment-166906397
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In this example I want to build a package like, util linux for my pie.
+The reason for this is (I guess), the "top" layer works as defaults for all pam services, the other one is per service.
 
-The package uses the "xz" library as part of the build process so it's cross compiled for the host (cross.target)
-
-Things go badly when the stdenv/generic/setup.sh puts these 'host' binaries in the path via "_add_to_CrossEnv"
-
-I don't understand the benefit of putting host binaries in that path they are typically incompatible with the build machine and won't run
-
-In this particular case it causes the unpack script to fail  when it tries to run the incompatible xz binary
-
-Paste the following into a file and nix-build it
+example:
 ```
-let
-  pkgsNoParams = import <nixpkgs> {};
-  system = builtins.currentSystem;
-
-  rasberryPieCross = {
-    config = "armv6l-unknown-linux-gnueabi";
-    bigEndian = false;
-    arch = "arm";
-    float = "hard";
-    fpu = "vfp";
-    withTLS = true;
-    libc = "glibc";
-    platform = pkgsNoParams.platforms.raspberrypi;
-    openssl.system = "linux-generic32";
-    gcc = {
-      arch = "armv6";
-      fpu = "vfp";
-      float = "softfp";
-      jabi = "aapcs-linux";
-    };
-  };
-
-  utils_linux_or_similar = 
-    { stdenv, fetchurl, xz }:                      
-    stdenv.mkDerivation rec {                                                          
-      name = "util-linux-or-similar";
-      buildInputs = [ xz ];
-      src = fetchurl {                                                                 
-        url = "mirror://kernel/linux/utils/util-linux/v2.27/util-linux-2.27.1.tar.xz";
-        sha256 = "1452hz5zx56a3mad8yrg5wb0vy5zi19mpjp6zx1yr6p9xp6qz08a";
-      };
-      phases = [ "unpackPhase" "installPhase" ];
-      installPhase = ''
-        mkdir $out;
-      '';
-    };
-
-  # package set
-  pkgs = import <nixpkgs> {
-    inherit system;
-    crossSystem = rasberryPieCross;
-    config = { 
-      packageOverrides = pkgs : with pkgs; rec { 
-        problems = callPackage utils_linux_or_similar{ };
-      };
-    };
-  };
-in
-  pkgs.problems.crossDrv
-  #pkgs.problems.nativeDrv
+config.security.pam.U2F.enabled = True
+config.security.pam.services.<name?>.U2F.enabled=False
 ```
+So you can enable it globally and disable for particular modules.
+For each service there is the same set of options which get defaults from "global" services config.
+It was like that before but only one option was passed down the hole and the name was different. My idea is to unify this names to understand that you are changing the same thing (previously the names were enabledU2F and u2fAuth, so not only different name but different naming convention as well).
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/11901
+The problem I have here, I have no idea how to grab description from "outer" scope the same I grabbed the default value so I copy pasted as "good" start :)
