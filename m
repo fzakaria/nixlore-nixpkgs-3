@@ -1,23 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fcitx-configtool missing icons
-Date: Wed, 23 Dec 2015 04:02:43 +0000
-Message-ID: <11895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] networkd: add IPForward IPMasquerade options, DHCPServer section
+Date: Wed, 23 Dec 2015 05:09:32 +0000
+Message-ID: <11896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11895
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11896
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fcitx-configtool is missing the icons of the buttons in the bottom left corner.
+This enables to configure options thet were lately introduced into systemd-networkd.
 
-I built it with nixpkgs 93d8671e2c6d1d25f126ed30e5e6f16764330119 in the nixpkgs-channels repo
+[Network]
+  IPForward v219
+  IPMasquerade v219
 
-It should look something like 
-![fcitx](http://www.clear-code.com/blog/images/20150606_0.png)
-but instead it looks like
-![fcitx](https://cloud.githubusercontent.com/assets/4804/11970882/7caf73b6-a8e7-11e5-9d30-e679dc1182fb.png)
+[DHCPServer] v226
+
+for details see man systemd.network
+
+I use them already in my present [configuration.nix](https://gist.github.com/calbrecht/055bf83943afbeb9bcbe#file-configuration-nix-L439) to serve a vagrant-lxc development box.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/11895
+GitHub: https://github.com/NixOS/nixpkgs/pull/11896
+base-commit: 5b10c116169666eb3c648e45d577df39cbe5d61d
