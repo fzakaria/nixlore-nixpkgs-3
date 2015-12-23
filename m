@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] KeePass: add plugin support; include keefox
-Date: Wed, 23 Dec 2015 01:13:32 +0000
-Message-ID: <11206.closed.1450833212@nixpkgs.nixlore.dev>
-In-Reply-To: <11206@nixpkgs.nixlore.dev>
-References: <11206@nixpkgs.nixlore.dev>
+Subject: Re: Docker network / socket issues
+Date: Wed, 23 Dec 2015 10:21:00 +0000
+Message-ID: <11478.c166855952@nixpkgs.nixlore.dev>
+In-Reply-To: <11478@nixpkgs.nixlore.dev>
+References: <11478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11206
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11478#issuecomment-166855952
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Disabling `socketActivation` fixes the issue for me too
