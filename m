@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fira-code: 1.100 -> 1.101
-Date: Wed, 23 Dec 2015 01:32:43 +0000
-Message-ID: <11892.c166773945@nixpkgs.nixlore.dev>
+Date: Wed, 23 Dec 2015 01:33:16 +0000
+Message-ID: <11892.c166773989@nixpkgs.nixlore.dev>
 In-Reply-To: <11892@nixpkgs.nixlore.dev>
 References: <11892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11892#issuecomment-166773945
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11892#issuecomment-166773989
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rycee merged in under 10min :)
+Thanks! A new record perhaps! :-)
