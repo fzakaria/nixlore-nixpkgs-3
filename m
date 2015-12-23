@@ -1,31 +1,17 @@
-From: "Augustin Borsu" <a.borsu@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jenkins-job-builder fix: use prefix and host from jenkins cfg
-Date: Wed, 23 Dec 2015 08:35:52 +0000
-Message-ID: <11897.patch.1ba28a318ba3@nixpkgs.nixlore.dev>
-In-Reply-To: <11897@nixpkgs.nixlore.dev>
-References: <11897@nixpkgs.nixlore.dev>
+Subject: Re: texlive add custom .sty file
+Date: Wed, 23 Dec 2015 08:42:42 +0000
+Message-ID: <11893.c166834399@nixpkgs.nixlore.dev>
+In-Reply-To: <11893@nixpkgs.nixlore.dev>
+References: <11893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11897/commits/1ba28a318ba39eebec3388f15c342fdb016a1c90
-X-GitHub-Login: aborsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11893#issuecomment-166834399
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/continuous-integration/jenkins/job-builder.nix     | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Yeah, I first forgot you need `pname` and `tlType`. `tlType = "run"` is the correct one, meaning stuff useful for running tex\* commands; in `pname` you can have any string, preferably without version and not colliding with any TeX Live package name.
 
-diff --git a/nixos/modules/services/continuous-integration/jenkins/job-builder.nix b/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
-index ec15a6a3d706..1f65db4ce956 100644
---- a/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
-+++ b/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
-@@ -144,7 +144,7 @@ in {
-             done
- 
-             echo "Asking Jenkins to reload config"
--            curl --silent -X POST http://localhost:${toString jenkinsCfg.port}/reload
-+            curl --silent -X POST http://${jenkinsCfg.host}:${toString jenkinsCfg.port}${jenkinsCfg.prefix}/reload
-           '';
-       serviceConfig = {
-         User = jenkinsCfg.user;
+That setup hook... was copied from the old `texLive` infrastructure, as I didn't know if some packages used it or needed it. Now I see I didn't do it properly, so I might as well remove it. I don't know &ndash; I certainly don't have any plans yet for the hook or passing `$TEXINPUTS`.
