@@ -1,92 +1,31 @@
 From: "Augustin Borsu" <a.borsu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] jenkins ci enhancement: add port and prefix option
-Date: Wed, 23 Dec 2015 14:42:31 +0000
-Message-ID: <11904.patch.93328586ea67@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] jenkins-job-builder fix: use prefix and host from jenkins cfg, fixes #11897
+Date: Wed, 23 Dec 2015 14:42:32 +0000
+Message-ID: <11904.patch.61729051a05c@nixpkgs.nixlore.dev>
 In-Reply-To: <11904@nixpkgs.nixlore.dev>
 References: <11904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11904/commits/93328586ea671f8d4c2855cef3453f0382f7e930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11904/commits/61729051a05cd95bad7d103bc686e693b1f1076b
 X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As named these options enable to specify a bind host and url prefix
-to be used by jenkins. Adding these options in the config rather than
-using extra arguments allows us to re-use those information in other
-services using jenkins such as jenkins-job-builder or a reverse proxy.
 ---
- .../jenkins/default.nix                       | 35 ++++++++++++++++---
- 1 file changed, 30 insertions(+), 5 deletions(-)
+ .../services/continuous-integration/jenkins/job-builder.nix     | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/continuous-integration/jenkins/default.nix b/nixos/modules/services/continuous-integration/jenkins/default.nix
-index 9bd511ad3ae3..3b76ada72bb5 100644
---- a/nixos/modules/services/continuous-integration/jenkins/default.nix
-+++ b/nixos/modules/services/continuous-integration/jenkins/default.nix
-@@ -48,11 +48,33 @@ in {
-         '';
-       };
+diff --git a/nixos/modules/services/continuous-integration/jenkins/job-builder.nix b/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
+index ec15a6a3d706..1f65db4ce956 100644
+--- a/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
++++ b/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
+@@ -144,7 +144,7 @@ in {
+             done
  
-+      host = mkOption {
-+        default = "0.0.0.0";
-+        example = "localhost";
-+        type = types.str;
-+        description = ''
-+          Specifies the bind adress on which the jenkins HTTP interface listens.
-+          The default is the wildcard adress.
-+        '';
-+      };
-+
-       port = mkOption {
-         default = 8080;
-         type = types.int;
-         description = ''
--          Specifies port number on which the jenkins HTTP interface listens. The default is 8080.
-+          Specifies port number on which the jenkins HTTP interface listens.
-+          The default is 8080.
-+        '';
-+      };
-+
-+      prefix = mkOption {
-+        default = "";
-+        example = "/jenkins";
-+        type = types.str;
-+        description = ''
-+          Specifies a urlPrefix to use with jenkins.
-+          If the example /jenkins is given, the jenkins server will be
-+          accessible using localhost:8080/jenkins.
-         '';
-       };
- 
-@@ -80,7 +102,7 @@ in {
-       extraOptions = mkOption {
-         type = types.listOf types.str;
-         default = [ ];
--        example = [ "--debug=9" "--httpListenAddress=localhost" ];
-+        example = [ "--debug=9" ];
-         description = ''
-           Additional command line arguments to pass to Jenkins.
-         '';
-@@ -134,15 +156,18 @@ in {
-       '';
- 
-       script = ''
--        ${pkgs.jdk}/bin/java -jar ${pkgs.jenkins} --httpPort=${toString cfg.port} ${concatStringsSep " " cfg.extraOptions}
-+        ${pkgs.jdk}/bin/java -jar ${pkgs.jenkins} --httpListenAddress=${cfg.host} \
-+                                                  --httpPort=${toString cfg.port} \
-+                                                  --prefix=${cfg.prefix} \
-+                                                  ${concatStringsSep " " cfg.extraOptions}
-       '';
- 
-       postStart = ''
--        until ${pkgs.curl}/bin/curl -s -L localhost:${toString cfg.port} ; do
-+        until ${pkgs.curl}/bin/curl -s -L ${cfg.host}:${toString cfg.port}${cfg.prefix} ; do
-           sleep 10
-         done
-         while true ; do
--          index=`${pkgs.curl}/bin/curl -s -L localhost:${toString cfg.port}`
-+          index=`${pkgs.curl}/bin/curl -s -L ${cfg.host}:${toString cfg.port}${cfg.prefix}`
-           if [[ !("$index" =~ 'Please wait while Jenkins is restarting' ||
-                   "$index" =~ 'Please wait while Jenkins is getting ready to work') ]]; then
-             exit 0
+             echo "Asking Jenkins to reload config"
+-            curl --silent -X POST http://localhost:${toString jenkinsCfg.port}/reload
++            curl --silent -X POST http://${jenkinsCfg.host}:${toString jenkinsCfg.port}${jenkinsCfg.prefix}/reload
+           '';
+       serviceConfig = {
+         User = jenkinsCfg.user;
