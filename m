@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 2.9 -> 2.10
-Date: Wed, 23 Dec 2015 13:47:28 +0000
-Message-ID: <11900.c166899703@nixpkgs.nixlore.dev>
-In-Reply-To: <11900@nixpkgs.nixlore.dev>
-References: <11900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Jenkins enhancement
+Date: Wed, 23 Dec 2015 13:58:17 +0000
+Message-ID: <11897.c166901086@nixpkgs.nixlore.dev>
+In-Reply-To: <11897@nixpkgs.nixlore.dev>
+References: <11897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11900#issuecomment-166899703
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11897#issuecomment-166901086
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @volhovM, @MarcWeber and @iyzsong to be potential reviewers
+Ok. I'll try to make a PR for the existing uses, because they require option renaming and I might make mistakes. This one I think is OK to change in place.
