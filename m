@@ -1,37 +1,18 @@
-From: "Eric Merritt" <eric@merritt.tech>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hub: 2.2.1 -> 2.2.2
-Date: Wed, 23 Dec 2015 16:38:39 +0000
-Message-ID: <11907.patch.6108bb8971dd@nixpkgs.nixlore.dev>
-In-Reply-To: <11907@nixpkgs.nixlore.dev>
-References: <11907@nixpkgs.nixlore.dev>
+Subject: Many of our NixOS services run as root and shouldn't
+Date: Wed, 23 Dec 2015 17:05:44 +0000
+Message-ID: <11908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11907/commits/6108bb8971ddd54f6b4d7be558d2e05978bfc08c
-X-GitHub-Login: ericbmerritt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11908
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/hub/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Ideally, they'd also be AppArmor'd and so on, but at the least they should get their own users, ideally in a way that we don't have to go manually add users for each individual service.
 
-diff --git a/pkgs/applications/version-management/git-and-tools/hub/default.nix b/pkgs/applications/version-management/git-and-tools/hub/default.nix
-index 0a119624227a..af08aac066dd 100644
---- a/pkgs/applications/version-management/git-and-tools/hub/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/hub/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   name = "hub-${version}";
--  version = "2.2.1";
-+  version = "2.2.2";
- 
-   src = fetchgit {
-     url = https://github.com/github/hub.git;
-     rev = "refs/tags/v${version}";
--    sha256 = "1rklqm5b0n5rcbdsr6kvk24cw7dc505ylb1608fva7qman49vlls";
-+    sha256 = "147rsh8zkqv6iqx3q7wzszfqlv65qj3hm3264ma042g7naf8hkwr";
-   };
- 
- 
+Anyone have a list of those modules handy so we can make this issue into a checklist? If not, I'll try to compile one later.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11908
