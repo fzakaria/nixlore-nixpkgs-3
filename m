@@ -1,15 +1,20 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "Nekroze" <Nekroze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add the python maildir-deduplicate package.
-Date: Wed, 23 Dec 2015 20:44:06 +0000
-Message-ID: <11906.c166987020@nixpkgs.nixlore.dev>
-In-Reply-To: <11906@nixpkgs.nixlore.dev>
-References: <11906@nixpkgs.nixlore.dev>
+Subject: GnuPG 2 compatability issue
+Date: Wed, 23 Dec 2015 21:12:16 +0000
+Message-ID: <11912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11906#issuecomment-166987020
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11912
+X-GitHub-Login: Nekroze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please properly name commit following our guide in `CONTRIBUTING.md`.
+The GnuPG version 2 package comes with gpgkey2ssh however it looks for an executable in path called gpg where as in the GnuPG version 2 package this is gpg2.
+
+This can be resolved by installing the gnupg1compat package but without that, by default, it is broken.
+
+Not a major issue but it's something.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11912
