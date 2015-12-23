@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crashplan:Bump version, make it all work, and for good measure adopt the package.
-Date: Wed, 23 Dec 2015 17:20:29 +0000
-Message-ID: <11909.c166948374@nixpkgs.nixlore.dev>
-In-Reply-To: <11909@nixpkgs.nixlore.dev>
-References: <11909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clawsMail: 3.13.0 -> 3.13.1 (CVE-2015-8614)
+Date: Wed, 23 Dec 2015 17:35:49 +0000
+Message-ID: <11910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11909#issuecomment-166948374
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11910
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @sztupi, @domenkozar and @vcunat to be potential reviewers
+Fixes a remotely triggerable buffer overflow.
+
+http://www.thewildbeast.co.uk/claws-mail/bugzilla/show_bug.cgi?id=3557
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11910
+base-commit: 354eb9e911e0d84f8e0dd40ca72a9a2b67bc81e9
