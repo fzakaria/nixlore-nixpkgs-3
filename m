@@ -1,15 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "rickynils" <rickynils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docker network / socket issues
-Date: Wed, 23 Dec 2015 10:21:00 +0000
-Message-ID: <11478.c166855952@nixpkgs.nixlore.dev>
-In-Reply-To: <11478@nixpkgs.nixlore.dev>
-References: <11478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild: Add option for building and/or deploying on a remote host
+Date: Wed, 23 Dec 2015 11:23:30 +0000
+Message-ID: <11279.c166866279@nixpkgs.nixlore.dev>
+In-Reply-To: <11279@nixpkgs.nixlore.dev>
+References: <11279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11478#issuecomment-166855952
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11279#issuecomment-166866279
+X-GitHub-Login: rickynils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disabling `socketActivation` fixes the issue for me too
+@edolstra Indentation fixed and man page updated
