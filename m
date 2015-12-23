@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "aborsu" <aborsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbox: 3.12.5 -> 3.12.6
-Date: Wed, 23 Dec 2015 14:40:06 +0000
-Message-ID: <11903.c166913623@nixpkgs.nixlore.dev>
-In-Reply-To: <11903@nixpkgs.nixlore.dev>
-References: <11903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] jenkins ci: 1.638 -> 1.643
+Date: Wed, 23 Dec 2015 14:42:30 +0000
+Message-ID: <11904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11903#issuecomment-166913623
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11904
+X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @bendlas, @amiddelk and @peti to be potential reviewers
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11904
+base-commit: 80ee4ec82a5fbf80fb8e3a8c961ca451efe92f19
