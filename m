@@ -1,15 +1,15 @@
-From: "aborsu" <aborsu@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] jenkins ci: 1.638 -> 1.643
-Date: Wed, 23 Dec 2015 14:42:30 +0000
-Message-ID: <11904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jenkins ci: 1.638 -> 1.643
+Date: Wed, 23 Dec 2015 14:42:31 +0000
+Message-ID: <11904.c166914630@nixpkgs.nixlore.dev>
+In-Reply-To: <11904@nixpkgs.nixlore.dev>
+References: <11904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11904
-X-GitHub-Login: aborsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11904#issuecomment-166914630
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/11904
-base-commit: 80ee4ec82a5fbf80fb8e3a8c961ca451efe92f19
+By analyzing the blame information on this pull request, we identified @bjornfor, @coreyoconnor and @edolstra to be potential reviewers
