@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GnuPG 2 compatability issue
-Date: Wed, 23 Dec 2015 21:38:39 +0000
-Message-ID: <11912.c166995644@nixpkgs.nixlore.dev>
-In-Reply-To: <11912@nixpkgs.nixlore.dev>
-References: <11912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] despotify: fix missing hash
+Date: Wed, 23 Dec 2015 21:42:32 +0000
+Message-ID: <11913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11912#issuecomment-166995644
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11913
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see what's the problem (perhaps it's just that I rarely use gnupg). There's gpg2 by default, and there's also compat package for those who want gpg1 interface &ndash; what to want more?
+This lets it build in chroot environments [=
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11913
+base-commit: 93d3f6f52b20ec1d1f238a7b7403dcadd2575670
