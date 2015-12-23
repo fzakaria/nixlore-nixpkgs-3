@@ -1,53 +1,37 @@
-From: "aboseley" <aboseley@users.noreply.github.com>
+From: "Adam Boseley" <adam.boseley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flex: disable tests when cross compiling
-Date: Wed, 23 Dec 2015 11:23:06 +0000
-Message-ID: <11898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flex: disable tests when cross compiling
+Date: Wed, 23 Dec 2015 11:23:07 +0000
+Message-ID: <11898.patch.e3068d7309b7@nixpkgs.nixlore.dev>
+In-Reply-To: <11898@nixpkgs.nixlore.dev>
+References: <11898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11898/commits/e3068d7309b788a27534f038370133396c2b377d
 X-GitHub-Login: aboseley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When cross compiling the test executable probably won't run on the build machine.  I've just removed the 'test' directory from the makefile.in which seems to do the trick.
-
-Here's the testcase.
-```
-let
-  pkgsNoParams = import <nixpkgs> {};
-
-  system = builtins.currentSystem;
-
-  rasberryPieCross = {
-    config = "armv6l-unknown-linux-gnueabi";
-    bigEndian = false;
-    arch = "arm";
-    float = "hard";
-    fpu = "vfp";
-    withTLS = true;
-    libc = "glibc";
-    platform = pkgsNoParams.platforms.raspberrypi;
-    openssl.system = "linux-generic32";
-    gcc = {
-      arch = "armv6";
-      fpu = "vfp";
-      float = "softfp";
-      jabi = "aapcs-linux";
-    };
-  };
-
-  pkgs = import <nixpkgs> {
-     inherit system;
-     crossSystem = rasberryPieCross;
-     config = { 
-      allowUnfree = false;
-    };
-  };
-in
-  pkgs.flex.crossDrv
-```
-
+When cross compiling we can't run the test executables
+on the build machine
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/11898
-base-commit: 1c120c55fbf2f034b4d3bfff87af85bf7bb11812
+ pkgs/development/tools/parsing/flex/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/tools/parsing/flex/default.nix b/pkgs/development/tools/parsing/flex/default.nix
+index 57ce29f51753..dc25633005b6 100644
+--- a/pkgs/development/tools/parsing/flex/default.nix
++++ b/pkgs/development/tools/parsing/flex/default.nix
+@@ -17,6 +17,12 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   crossAttrs = {
++
++    # disable tests which can't run on build machine
++    postPatch = ''
++      substituteInPlace Makefile.in --replace "tests" " ";
++    '';
++
+     preConfigure = ''
+       export ac_cv_func_malloc_0_nonnull=yes
+       export ac_cv_func_realloc_0_nonnull=yes
