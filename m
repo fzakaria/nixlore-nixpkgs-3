@@ -1,20 +1,22 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libvirt: fix including libpcap and add xen support
-Date: Thu, 24 Dec 2015 14:59:54 +0000
-Message-ID: <11924.c167121118@nixpkgs.nixlore.dev>
-In-Reply-To: <11924@nixpkgs.nixlore.dev>
-References: <11924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thunderbird-bin: 38.4.0 -> 38.5.0
+Date: Thu, 24 Dec 2015 15:21:43 +0000
+Message-ID: <11935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11924#issuecomment-167121118
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11935
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-checking for promoted mode_t type... libvirt-glib.c:16:20: fatal error: Python.h: No such file or directory
- #include <Python.h>
-                    ^
-compilation terminated.
-```
+- Various security fixes
+- In the address book manager, make the contacts sidebar remember the last selected address book
+
+https://www.mozilla.org/en-US/thunderbird/38.5.0/releasenotes/
+
+cc: @Fuuzetsu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11935
+base-commit: d491005da1ac858621771285b66fbdff297bc3af
