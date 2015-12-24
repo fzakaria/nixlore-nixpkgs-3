@@ -1,15 +1,15 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jzmq: fix missing shasum in fetchgit src
-Date: Thu, 24 Dec 2015 12:21:08 +0000
-Message-ID: <11921.closed.1450959668@nixpkgs.nixlore.dev>
-In-Reply-To: <11921@nixpkgs.nixlore.dev>
-References: <11921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mates: fix hash
+Date: Thu, 24 Dec 2015 12:26:11 +0000
+Message-ID: <11926.c167104231@nixpkgs.nixlore.dev>
+In-Reply-To: <11926@nixpkgs.nixlore.dev>
+References: <11926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11921
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11926#issuecomment-167104231
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue might be related https://github.com/untitaker/mates.rs/issues/14
