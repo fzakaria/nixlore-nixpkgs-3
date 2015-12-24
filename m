@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: Require libstdc++.so.6
-Date: Thu, 24 Dec 2015 00:23:20 +0000
-Message-ID: <11915.c167013000@nixpkgs.nixlore.dev>
-In-Reply-To: <11915@nixpkgs.nixlore.dev>
-References: <11915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jzmq: fix missing shasum in fetchgit src
+Date: Thu, 24 Dec 2015 05:49:12 +0000
+Message-ID: <11921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11915#issuecomment-167013000
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11921
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible to modify that `libnative-platform.so` file? I don't understand why the library is somewhere in `$HOME`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11921
+base-commit: c5497a7608a9a2afc7b4fc86e98a35b25442c9d8
