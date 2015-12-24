@@ -1,15 +1,20 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cvs2svn: 2.0.1 -> 2.4.0
-Date: Thu, 24 Dec 2015 14:50:30 +0000
-Message-ID: <11934.c167120291@nixpkgs.nixlore.dev>
-In-Reply-To: <11934@nixpkgs.nixlore.dev>
-References: <11934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libvirt: fix including libpcap and add xen support
+Date: Thu, 24 Dec 2015 14:59:54 +0000
+Message-ID: <11924.c167121118@nixpkgs.nixlore.dev>
+In-Reply-To: <11924@nixpkgs.nixlore.dev>
+References: <11924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11934#issuecomment-167120291
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11924#issuecomment-167121118
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra to be a potential reviewer
+```
+checking for promoted mode_t type... libvirt-glib.c:16:20: fatal error: Python.h: No such file or directory
+ #include <Python.h>
+                    ^
+compilation terminated.
+```
