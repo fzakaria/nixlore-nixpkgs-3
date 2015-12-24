@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mates: fix hash
-Date: Thu, 24 Dec 2015 12:26:11 +0000
-Message-ID: <11926.c167104231@nixpkgs.nixlore.dev>
-In-Reply-To: <11926@nixpkgs.nixlore.dev>
-References: <11926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpsprune: init at 18.2
+Date: Thu, 24 Dec 2015 12:28:17 +0000
+Message-ID: <11928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11926#issuecomment-167104231
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11928
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue might be related https://github.com/untitaker/mates.rs/issues/14
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11928
+base-commit: 37ebb4c2aca8ceb82fa82f48d1d6dc415b3bdc05
