@@ -1,23 +1,19 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A mechanism to make configuration assertions about NixOS configurations
-Date: Thu, 24 Dec 2015 13:14:21 +0000
-Message-ID: <11911.c167108016@nixpkgs.nixlore.dev>
-In-Reply-To: <11911@nixpkgs.nixlore.dev>
-References: <11911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add chessx and stockfish (chess engine)
+Date: Thu, 24 Dec 2015 13:35:11 +0000
+Message-ID: <11931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11911#issuecomment-167108016
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11931
+X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> High-level things that would be nice:
-> - A collection of predicates (functions returning booleans or possibly error messages) that I can run against a module or collection of them, along with a scope to apply them
-> - A mechanism for telling me specifically what is failing the predicates
-> - A way of packaging up (and abstracting over) sets of predicates so that we can share and name groups of predicates for common needs
-> - No way for modules to override these predicates (unlike most NixOS module stuff which can be changed from anywhere)
+These are utilities to analyse chess games (a viewer, chessx; and a chess engine, stockfish).
 
-I am not completely sure what you ask for, can you provide examples of what you might want it to look like?
+The chess engine is actually optional for chessx usage, but I it's a very useful add-on and the whole stockfish package takes on 344K on disk, so I chose to just list it as a `propagatedBuildInput` so users get it automatically.
 
-Would it make sense to have predicates as option declarations?  Each module which opt-in has to register a list of inputs for the predicates.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11931
+base-commit: d27dd125716bbaeb42109a08821a2fe420579c7f
