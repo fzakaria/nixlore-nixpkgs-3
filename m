@@ -1,15 +1,15 @@
-From: "rickynils" <rickynils@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: Add option for building and/or deploying on a remote host
-Date: Wed, 23 Dec 2015 11:23:30 +0000
-Message-ID: <11279.c166866279@nixpkgs.nixlore.dev>
-In-Reply-To: <11279@nixpkgs.nixlore.dev>
-References: <11279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vanilla-dmz: init at 0.4.4
+Date: Thu, 24 Dec 2015 03:02:15 +0000
+Message-ID: <11102.c167032971@nixpkgs.nixlore.dev>
+In-Reply-To: <11102@nixpkgs.nixlore.dev>
+References: <11102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11279#issuecomment-166866279
-X-GitHub-Login: rickynils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11102#issuecomment-167032971
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra Indentation fixed and man page updated
+Thanks @pSub  / @garbas!
