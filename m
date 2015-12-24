@@ -1,71 +1,75 @@
 From: "Luis Pedro Coelho" <luis@luispedro.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] stockfish: init at 6
-Date: Thu, 24 Dec 2015 13:35:12 +0000
-Message-ID: <11931.patch.8bec69e9c83b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] chessx: init at 1.3.2
+Date: Thu, 24 Dec 2015 13:35:13 +0000
+Message-ID: <11931.patch.c570bc50bc88@nixpkgs.nixlore.dev>
 In-Reply-To: <11931@nixpkgs.nixlore.dev>
 References: <11931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11931/commits/8bec69e9c83b6b8973d5819670bce9ab2d4b1203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11931/commits/c570bc50bc885ee6c87d90f77296b3619a5241c0
 X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Chessx is a chess database GUI. Using the stockfish engine, users can
+also analyse games.
 ---
- pkgs/games/stockfish/default.nix | 32 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/games/stockfish/default.nix
+ pkgs/games/chessx/default.nix   | 34 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/games/chessx/default.nix
 
-diff --git a/pkgs/games/stockfish/default.nix b/pkgs/games/stockfish/default.nix
+diff --git a/pkgs/games/chessx/default.nix b/pkgs/games/chessx/default.nix
 new file mode 100644
-index 000000000000..f919b9683e6a
+index 000000000000..dd0fa16b707c
 --- /dev/null
-+++ b/pkgs/games/stockfish/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchurl, unzip }:
++++ b/pkgs/games/chessx/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv, pkgconfig, zlib, qtbase, qtsvg, qttools, qtmultimedia, fetchurl }:
 +stdenv.mkDerivation rec {
-+  version = "6";
-+  name = "stockfish-${version}";
++  name = "chessx-${version}";
++  version = "1.3.2";
 +  src = fetchurl {
-+    url = https://stockfish.s3.amazonaws.com/stockfish-6-src.zip;
-+    sha256 = "a69a371d3f84338cefde4575669bd930d186b046a10fa5ab0f8d1aed6cb204c3";
++    url = "mirror://sourceforge/chessx/chessx-${version}.tgz";
++    sha256 = "b136cf56d37d34867cdb9538176e1703b14f61b3384885b6f100580d0af0a3ff";
 +  };
-+  buildPhase = ''
-+  cd src
-+  make build ARCH=x86-64
++  preConfigure = ''
++    qmake -spec linux-g++ chessx.pro
 +  '';
 +  buildInputs = [
-+        stdenv
-+        unzip
++   stdenv
++   pkgconfig
++   qtbase
++   qtsvg
++   qttools
++   qtmultimedia
++   zlib
 +  ];
++
 +  enableParallelBuilding = true;
 +  installPhase = ''
-+  mkdir -p $out/bin
-+  cp -pr stockfish $out/bin
++      mkdir -p "$out/bin"
++      cp -pr release/chessx "$out/bin"
 +  '';
++
 +  meta = with stdenv.lib; {
-+    homepage = https://stockfishchess.org/;
-+    description = "Strong open source chess engine";
-+    longDescription = ''
-+      Stockfish is one of the strongest chess engines in the world. It is also
-+      much stronger than the best human chess grandmasters.
-+      '';
-+    maintainers = with maintainers; [ luispedro ];
++    homepage = http://chessx.sourceforge.net/;
++    description = "ChessX allows you to browse and analyse chess games";
 +    license = licenses.gpl2;
++    maintainers = [maintainers.luispedro];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6ec1aff8776c..6fa5c4b7f4e0 100644
+index 6fa5c4b7f4e0..24a1a7d0af0f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14294,6 +14294,8 @@ let
+@@ -13998,6 +13998,8 @@ let
  
-   stardust = callPackage ../games/stardust {};
+   chessdb = callPackage ../games/chessdb { };
  
-+  stockfish = callPackage ../games/stockfish { };
++  chessx = qt5.callPackage ../games/chessx { };
 +
-   steamPackages = callPackage ../games/steam { };
-   steam = steamPackages.steam-chrootenv.override {
-     # DEPRECATED
+   chocolateDoom = callPackage ../games/chocolate-doom { };
+ 
+   cockatrice = qt5.callPackage ../games/cockatrice {  };
