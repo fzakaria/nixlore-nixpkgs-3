@@ -1,65 +1,87 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] libvirt-glib: 0.2.0 -> 0.2.3
-Date: Thu, 24 Dec 2015 10:13:28 +0000
-Message-ID: <11924.patch.8260022a1bf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] virt-viewer: fix build and clean up
+Date: Thu, 24 Dec 2015 10:13:29 +0000
+Message-ID: <11924.patch.729fb7a44062@nixpkgs.nixlore.dev>
 In-Reply-To: <11924@nixpkgs.nixlore.dev>
 References: <11924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11924/commits/8260022a1bf7c4a63b095ad96eeb36c1e7786c84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11924/commits/729fb7a44062c6878d5e20e49dd9b827ca8a8605
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also fixes the build with the xen-supporting libvirt and removes
-obsolete workarounds.
 ---
- .../libraries/libvirt-glib/default.nix        | 23 ++++---------------
- 1 file changed, 4 insertions(+), 19 deletions(-)
+ .../virtualization/virt-viewer/default.nix    | 25 ++++++++-----------
+ pkgs/top-level/all-packages.nix               |  3 ++-
+ 2 files changed, 12 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/libraries/libvirt-glib/default.nix b/pkgs/development/libraries/libvirt-glib/default.nix
-index 39b053804726..ae83ce78d5fe 100644
---- a/pkgs/development/libraries/libvirt-glib/default.nix
-+++ b/pkgs/development/libraries/libvirt-glib/default.nix
-@@ -1,36 +1,21 @@
- { stdenv, fetchurl, pkgconfig, libvirt, glib, libxml2, intltool, libtool, yajl
- , nettle, libgcrypt, python, pygobject, gobjectIntrospection, libcap_ng, numactl
-+, xen
+diff --git a/pkgs/applications/virtualization/virt-viewer/default.nix b/pkgs/applications/virtualization/virt-viewer/default.nix
+index a6e3dfff0603..f63eeb603068 100644
+--- a/pkgs/applications/virtualization/virt-viewer/default.nix
++++ b/pkgs/applications/virtualization/virt-viewer/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, pkgconfig, intltool, glib, libxml2, gtk3, gtkvnc, gmp
+ , libgcrypt, gnupg, cyrus_sasl, shared_mime_info, libvirt, libcap_ng, yajl
+-, gsettings_desktop_schemas, makeWrapper, numactl
++, gsettings_desktop_schemas, makeWrapper, xen, numactl
+ , spiceSupport ? true, spice_gtk ? null, spice_protocol ? null, libcap ? null, gdbm ? null
  }:
  
- stdenv.mkDerivation rec {
--  name = "libvirt-glib-0.2.0";
-+  name = "libvirt-glib-0.2.3";
+@@ -9,25 +9,20 @@ assert spiceSupport ->
+ 
+ with stdenv.lib;
+ 
+-let sourceInfo = rec {
+-    baseName="virt-viewer";
+-    version="2.0";
+-    name="${baseName}-${version}";
+-    url="http://virt-manager.org/download/sources/${baseName}/${name}.tar.gz";
+-    hash="0dylhpk5rq9jz0l1cxs50q2s74z0wingygm1m33bmnmcnny87ig9";
+-}; in
+-
+-stdenv.mkDerivation  {
+-  inherit (sourceInfo) name version;
++stdenv.mkDerivation rec {
++  baseName = "virt-viewer";
++  version = "2.0";
++  name = "${baseName}-${version}";
  
    src = fetchurl {
-     url = "http://libvirt.org/sources/glib/${name}.tar.gz";
--    sha256 = "02saqkk4wzsimsan7s9yc5bx05xn7j00hnxhq4sczkgr4krf1drh";
-+    sha256 = "1pahj8qa7k2307sd57rwqwq1hijya02v0sxk91hl3cw48niimcf3";
+-    url = sourceInfo.url;
+-    sha256 = sourceInfo.hash;
++    url = "http://virt-manager.org/download/sources/${baseName}/${name}.tar.gz";
++    sha256 = "0dylhpk5rq9jz0l1cxs50q2s74z0wingygm1m33bmnmcnny87ig9";
    };
  
-   buildInputs = [
-     pkgconfig libvirt glib libxml2 intltool libtool yajl nettle libgcrypt
--    python pygobject gobjectIntrospection libcap_ng numactl
-+    python pygobject gobjectIntrospection libcap_ng numactl xen
-   ];
+-  buildInputs = [ 
+-    pkgconfig intltool glib libxml2 gtk3 gtkvnc gmp libgcrypt gnupg cyrus_sasl numactl
++  buildInputs = [
++    pkgconfig intltool glib libxml2 gtk3 gtkvnc gmp libgcrypt gnupg cyrus_sasl
+     shared_mime_info libvirt libcap_ng yajl gsettings_desktop_schemas makeWrapper
++    xen numactl
+   ] ++ optionals spiceSupport [ spice_gtk spice_protocol libcap gdbm ];
  
--  # Compiler flag -fstack-protector-all fixes this build error:
--  #
--  #   ./.libs/libvirt-glib-1.0.so: undefined reference to `__stack_chk_guard'
--  #
--  # And the extra include path fixes this build error:
--  #
--  #   In file included from ../libvirt-gobject/libvirt-gobject-domain-device.h:30:0,
--  #                    from /tmp/nix-build-libvirt-glib-0.1.7.drv-2/libvirt-glib-0.1.7/libvirt-gobject/libvirt-gobject.h:33,
--  #                    from <stdin>:4:
--  #   ../libvirt-gobject/libvirt-gobject-domain.h:33:29: fatal error: libvirt/libvirt.h: No such file or directory
--  #   compilation terminated.
--  #   make[3]: *** [LibvirtGObject-1.0.gir] Error 1
--  preConfigure = ''
--    export NIX_CFLAGS_COMPILE="-fstack-protector-all -I${libvirt}/include"
--  '';
--
-   meta = with stdenv.lib; {
-     description = "Library for working with virtual machines";
-     longDescription = ''
+   postInstall = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 05a1525fd4bb..e8ceb32a499d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13469,7 +13469,7 @@ let
+ 
+   neovim-pygui = pythonPackages.neovim_gui;
+ 
+-  virtviewer = callPackage ../applications/virtualization/virt-viewer {
++  virt-viewer = callPackage ../applications/virtualization/virt-viewer {
+     gtkvnc = gtkvnc.override { enableGTK3 = true; };
+     spice_gtk = spice_gtk.override { enableGTK3 = true; };
+   };
+@@ -15865,6 +15865,7 @@ aliases = with self; rec {
+   tftp_hpa = tftp-hpa; # added 2015-04-03
+   manpages = man-pages; # added 2015-12-06
+   mssys = ms-sys; # added 2015-12-13
++  virtviewer = virt-viewer; # added 2015-12-24
+ };
+ 
+ tweakAlias = _n: alias: with lib;
