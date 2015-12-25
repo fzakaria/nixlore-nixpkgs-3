@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-bin: 38.3.0 -> 38.4.0
-Date: Fri, 25 Dec 2015 16:29:28 +0000
-Message-ID: <11319.c167248770@nixpkgs.nixlore.dev>
-In-Reply-To: <11319@nixpkgs.nixlore.dev>
-References: <11319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] FlameGraph: init at 182b24fb
+Date: Fri, 25 Dec 2015 17:29:23 +0000
+Message-ID: <11314.c167252850@nixpkgs.nixlore.dev>
+In-Reply-To: <11314@nixpkgs.nixlore.dev>
+References: <11314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11319#issuecomment-167248770
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11314#issuecomment-167252850
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fetchurl hashes are needed during _evaluation_ time. It's considered impolite in nixpkgs when evaluation depends on some derivation results, as it means "building" happens even when you `--dry-run`, etc.
+it would be great to get this merged. I have been using it locally for some time now. @pSub @jagajaga @domenkozar
