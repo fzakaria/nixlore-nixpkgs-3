@@ -1,15 +1,18 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: fix on darwin
-Date: Sat, 26 Dec 2015 16:27:53 +0000
-Message-ID: <11798.c167341983@nixpkgs.nixlore.dev>
-In-Reply-To: <11798@nixpkgs.nixlore.dev>
-References: <11798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] use official taglib-extras source
+Date: Sat, 26 Dec 2015 16:29:26 +0000
+Message-ID: <11959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11798#issuecomment-167341983
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11959
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not familiar enough with the bring-up of the whole environment to make architectural changes. I had hoped that the `nativeTools` flag would sufficiently twiddle the configuration between bootstrapping and final builds to avoid issues like this. It seems like adding a `ccInteractive` would be a fairly intrusive change if it would be necessary to refer to it when building the stdenv.
+The provided source seems to be some kind of private host.
+This uses the official svn repo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11959
+base-commit: bc6e050f211ce44e838368895c745da30d0bfd61
