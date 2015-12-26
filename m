@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autossh: build on darwin too
-Date: Sat, 26 Dec 2015 21:46:57 +0000
-Message-ID: <11968.c167364813@nixpkgs.nixlore.dev>
-In-Reply-To: <11968@nixpkgs.nixlore.dev>
-References: <11968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pygraphviz: init at 1.2
+Date: Sat, 26 Dec 2015 22:43:29 +0000
+Message-ID: <11969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11968#issuecomment-167364813
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11969
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @pSub, @edolstra and @dguibert to be potential reviewers
+Compiling it takes years on my master, as it compiles graphviz and deps (down to systemd as far as I can see) for me.
+
+Will compile as soon as I'm on my workstation again, if you guys want me to. Otherwise I will try to compile based on unstable.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11969
+base-commit: d623916494772649d8868f496210605544024a17
