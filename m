@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fail2ban:Enable jails by default
-Date: Sat, 26 Dec 2015 15:54:36 +0000
-Message-ID: <11958.c167338022@nixpkgs.nixlore.dev>
-In-Reply-To: <11958@nixpkgs.nixlore.dev>
-References: <11958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: fix on darwin
+Date: Sat, 26 Dec 2015 16:27:53 +0000
+Message-ID: <11798.c167341983@nixpkgs.nixlore.dev>
+In-Reply-To: <11798@nixpkgs.nixlore.dev>
+References: <11798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11958#issuecomment-167338022
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11798#issuecomment-167341983
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra, @pikajude and @rbvermaa to be potential reviewers
+I'm not familiar enough with the bring-up of the whole environment to make architectural changes. I had hoped that the `nativeTools` flag would sufficiently twiddle the configuration between bootstrapping and final builds to avoid issues like this. It seems like adding a `ccInteractive` would be a fairly intrusive change if it would be necessary to refer to it when building the stdenv.
