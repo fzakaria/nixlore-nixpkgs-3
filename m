@@ -1,18 +1,15 @@
-From: "exi" <exi@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] use official taglib-extras source
-Date: Sat, 26 Dec 2015 16:29:26 +0000
-Message-ID: <11959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] use official taglib-extras source
+Date: Sat, 26 Dec 2015 16:29:27 +0000
+Message-ID: <11959.c167342039@nixpkgs.nixlore.dev>
+In-Reply-To: <11959@nixpkgs.nixlore.dev>
+References: <11959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11959
-X-GitHub-Login: exi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11959#issuecomment-167342039
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The provided source seems to be some kind of private host.
-This uses the official svn repo
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/11959
-base-commit: bc6e050f211ce44e838368895c745da30d0bfd61
+By analyzing the blame information on this pull request, we identified @urkud and @edolstra to be potential reviewers
