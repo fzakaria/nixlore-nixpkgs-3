@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installation-cd: Add separate boot entry that has 'nomodeset'
-Date: Sat, 26 Dec 2015 12:37:59 +0000
-Message-ID: <11937.c167320845@nixpkgs.nixlore.dev>
-In-Reply-To: <11937@nixpkgs.nixlore.dev>
-References: <11937@nixpkgs.nixlore.dev>
+Subject: Re: gnupg (2.1) tells me it is a development version
+Date: Sat, 26 Dec 2015 12:43:48 +0000
+Message-ID: <11899.closed.1451133828@nixpkgs.nixlore.dev>
+In-Reply-To: <11899@nixpkgs.nixlore.dev>
+References: <11899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11937#issuecomment-167320845
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11899
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in https://github.com/NixOS/nixpkgs/commit/0d544537caa07680d847d8b1e6f26cf245702964
+Closed.
