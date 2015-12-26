@@ -1,15 +1,24 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xkbDir: fix evaluation bug in xkbDir option
-Date: Sat, 26 Dec 2015 08:16:33 +0000
-Message-ID: <11951.c167294466@nixpkgs.nixlore.dev>
-In-Reply-To: <11951@nixpkgs.nixlore.dev>
-References: <11951@nixpkgs.nixlore.dev>
+Subject: Re: Several packages have sbin folders
+Date: Sat, 26 Dec 2015 08:22:59 +0000
+Message-ID: <11939.c167294601@nixpkgs.nixlore.dev>
+In-Reply-To: <11939@nixpkgs.nixlore.dev>
+References: <11939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11951#issuecomment-167294466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11939#issuecomment-167294601
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, now I found what I struggled to recall: #10039.
+> A stricter policy would be to remove /sbin completely;
+
+That would first need quite some changes in nixpkgs:
+
+```
+$ git grep '}/sbin' | wc -l
+315
+```
+
+but it should be safe to sed this without much checking.
