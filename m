@@ -1,24 +1,21 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Several packages have sbin folders
-Date: Sat, 26 Dec 2015 08:22:59 +0000
-Message-ID: <11939.c167294601@nixpkgs.nixlore.dev>
+Date: Sat, 26 Dec 2015 08:35:09 +0000
+Message-ID: <11939.c167294886@nixpkgs.nixlore.dev>
 In-Reply-To: <11939@nixpkgs.nixlore.dev>
 References: <11939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11939#issuecomment-167294601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11939#issuecomment-167294886
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A stricter policy would be to remove /sbin completely;
+> What mechanism is suppressing this script in iptables, for example?
 
-That would first need quite some changes in nixpkgs:
+All packages on this list **do** have sbin only as symlink to bin (x86_64-linux, master). Perhaps some buildEnv confused you? (It seems you meant the same platform.)
 
-```
-$ git grep '}/sbin' | wc -l
-315
-```
+> It looks like at least for ebtables, the sbin was intentional
 
-but it should be safe to sed this without much checking.
+The `sbin` string there was added very long ago: bb2bd151af.
