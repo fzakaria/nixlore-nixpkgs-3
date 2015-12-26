@@ -1,19 +1,15 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mopidy-subsonic: init at 1.0.0
-Date: Sat, 26 Dec 2015 09:34:32 +0000
-Message-ID: <11954.c167300939@nixpkgs.nixlore.dev>
-In-Reply-To: <11954@nixpkgs.nixlore.dev>
-References: <11954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add archiveopteryx 3.2.0
+Date: Sat, 26 Dec 2015 09:42:58 +0000
+Message-ID: <11841.c167304633@nixpkgs.nixlore.dev>
+In-Reply-To: <11841@nixpkgs.nixlore.dev>
+References: <11841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11954#issuecomment-167300939
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11841#issuecomment-167304633
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-ImportError: No module named 'connection'
-```
-
-Meh, builds for me.
+The paths `$out/usr/local/archiveopteryx/{bin,lib,...}` are really ugly. That should get fixed (best before picking to 15.09).
