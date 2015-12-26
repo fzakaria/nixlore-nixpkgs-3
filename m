@@ -1,15 +1,17 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs.boost: 1.59 -> 1.60
-Date: Sat, 26 Dec 2015 13:10:18 +0000
-Message-ID: <11878.c167323204@nixpkgs.nixlore.dev>
-In-Reply-To: <11878@nixpkgs.nixlore.dev>
-References: <11878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] networkmanager: set uid/gid for the networkmanager openvpn agent
+Date: Sat, 26 Dec 2015 15:11:33 +0000
+Message-ID: <11956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11878#issuecomment-167323204
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11956
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti indeed. When I looked I only saw the first errors and did not see that the remaining of the builds would follow.
+Fixes #11317
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11956
+base-commit: d623916494772649d8868f496210605544024a17
