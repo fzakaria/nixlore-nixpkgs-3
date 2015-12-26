@@ -1,17 +1,15 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package collisions
-Date: Fri, 25 Dec 2015 22:47:17 +0000
-Message-ID: <9080.c167265797@nixpkgs.nixlore.dev>
-In-Reply-To: <9080@nixpkgs.nixlore.dev>
-References: <9080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netatalk: 3.1.0 -> 3.1.7 with ehmry's service module and bug fixes
+Date: Sat, 26 Dec 2015 08:57:02 +0000
+Message-ID: <9245.c167295903@nixpkgs.nixlore.dev>
+In-Reply-To: <9245@nixpkgs.nixlore.dev>
+References: <9245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9080#issuecomment-167265797
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9245#issuecomment-167295903
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's another solution: package priorities.
-
-e.g. use `(lowPrio util-linux)` instead of plain `util-linux`
+I'm surprised that Travis broke on this. I checked out the branch and this compiles cleanly for me ...
