@@ -1,15 +1,19 @@
-From: "codsl" <codsl@users.noreply.github.com>
+From: "ArdaXi" <ArdaXi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xmpp-client: init at dc9d6be
-Date: Sun, 27 Dec 2015 19:49:44 +0000
-Message-ID: <11974.c167438336@nixpkgs.nixlore.dev>
-In-Reply-To: <11974@nixpkgs.nixlore.dev>
-References: <11974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Make gpgkey2ssh use absolute path to gpg2, fixes #11912
+Date: Sun, 27 Dec 2015 19:59:42 +0000
+Message-ID: <11980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11974#issuecomment-167438336
-X-GitHub-Login: codsl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11980
+X-GitHub-Login: ArdaXi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jgillich maybe #11979 is more to your liking. :)
+This is a fix for #11912 to point the gpgkey2ssh binary to the absolute path of gpg2.
+
+gpgkey2ssh is a bit poorly written and seems kind of written off by upstream, but since there is demand for it, this is a simple fix.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11980
+base-commit: ee0fae473cea2ded7d3ea59967d3c751605e9939
