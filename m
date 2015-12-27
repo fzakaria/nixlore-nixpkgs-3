@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "codsl" <codsl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add archiveopteryx 3.2.0
-Date: Sun, 27 Dec 2015 07:23:07 +0000
-Message-ID: <11841.c167390789@nixpkgs.nixlore.dev>
-In-Reply-To: <11841@nixpkgs.nixlore.dev>
-References: <11841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor: 0.2.7.5 -> 0.2.7.6
+Date: Sun, 27 Dec 2015 07:23:28 +0000
+Message-ID: <11972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11841#issuecomment-167390789
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11972
+X-GitHub-Login: codsl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed to master and 15.09.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11972
+base-commit: 39c43bc6e22ac739952b5e2e45c1ad6e57ff9e28
