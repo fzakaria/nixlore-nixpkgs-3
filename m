@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "ArdaXi" <ArdaXi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtv: 1.7.0 -> 1.8.0
-Date: Sun, 27 Dec 2015 20:15:31 +0000
-Message-ID: <11973.merged.1451247331@nixpkgs.nixlore.dev>
-In-Reply-To: <11973@nixpkgs.nixlore.dev>
-References: <11973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make gpgkey2ssh use absolute path to gpg2, fixes #11912
+Date: Sun, 27 Dec 2015 20:20:00 +0000
+Message-ID: <11980.c167439416@nixpkgs.nixlore.dev>
+In-Reply-To: <11980@nixpkgs.nixlore.dev>
+References: <11980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11973
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11980#issuecomment-167439416
+X-GitHub-Login: ArdaXi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5057ef8dea145024402b70f3fa1d0986415718f.
+The Travis build seems to have failed due to network issues.
