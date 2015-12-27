@@ -1,8 +1,8 @@
 From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] taglib-extras: make taglib-extras work with taglib > 1.9
-Date: Sun, 27 Dec 2015 22:05:46 +0000
-Message-ID: <11947.closed.1451253946@nixpkgs.nixlore.dev>
+Date: Sun, 27 Dec 2015 22:05:47 +0000
+Message-ID: <11947.reopened.1451253947@nixpkgs.nixlore.dev>
 In-Reply-To: <11947@nixpkgs.nixlore.dev>
 References: <11947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
