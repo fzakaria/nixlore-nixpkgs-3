@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "codsl" <codsl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make gpgkey2ssh use absolute path to gpg2, fixes #11912
-Date: Sun, 27 Dec 2015 19:59:44 +0000
-Message-ID: <11980.c167438716@nixpkgs.nixlore.dev>
-In-Reply-To: <11980@nixpkgs.nixlore.dev>
-References: <11980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] torbrowser: 5.0.4 -> 5.0.6
+Date: Sun, 27 Dec 2015 20:03:01 +0000
+Message-ID: <11981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11980#issuecomment-167438716
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11981
+X-GitHub-Login: codsl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @urkud, @wkennington and @oxij to be potential reviewers
+I have only checked the hash of the 32-bit version, but haven't actually built it. The 64-bit version works fine, though.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11981
+base-commit: ee0fae473cea2ded7d3ea59967d3c751605e9939
