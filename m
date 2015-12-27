@@ -1,35 +1,40 @@
 From: "Yuri Albuquerque" <yuridenommus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fontforge: needs pango on Linux, too
-Date: Sun, 27 Dec 2015 04:41:26 +0000
-Message-ID: <11971.patch.5cfeedc9147d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] playonlinux: needs which and curl during runtime
+Date: Sun, 27 Dec 2015 04:41:27 +0000
+Message-ID: <11971.patch.9c6fecbda0f7@nixpkgs.nixlore.dev>
 In-Reply-To: <11971@nixpkgs.nixlore.dev>
 References: <11971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11971/commits/5cfeedc9147d543b5409f1d19e9303c813200e9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11971/commits/9c6fecbda0f713a1394bcfd9054050205133835d
 X-GitHub-Login: Denommus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/fontforge/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/playonlinux/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/tools/misc/fontforge/default.nix b/pkgs/tools/misc/fontforge/default.nix
-index 3ecb886419f2..9ee3eb23e0e9 100644
---- a/pkgs/tools/misc/fontforge/default.nix
-+++ b/pkgs/tools/misc/fontforge/default.nix
-@@ -29,10 +29,9 @@ stdenv.mkDerivation {
-   buildInputs = [
-     git autoconf automake gnum4 libtool perl pkgconfig gettext uthash
-     python freetype zlib glib libungif libpng libjpeg libtiff libxml2
-+    pango
-   ]
--    ++ lib.optionals withGTK [ gtk2 ]
--    # I'm not sure why pango doesn't seem necessary on Linux
--    ++ lib.optionals stdenv.isDarwin [ pango ];
-+    ++ lib.optionals withGTK [ gtk2 ];
+diff --git a/pkgs/applications/misc/playonlinux/default.nix b/pkgs/applications/misc/playonlinux/default.nix
+index 731cf5a6ba91..178fc13065b3 100644
+--- a/pkgs/applications/misc/playonlinux/default.nix
++++ b/pkgs/applications/misc/playonlinux/default.nix
+@@ -17,6 +17,8 @@
+ , xterm
+ , pkgs
+ , pkgsi686Linux
++, which
++, curl
+ }:
  
-   configureFlags =
-     lib.optionals (!withPython) [ "--disable-python-scripting" "--disable-python-extension" ]
+ assert stdenv.isLinux;
+@@ -39,6 +41,8 @@ let
+       wine
+       xdg-user-dirs
+       xterm
++      which
++      curl
+     ];
+ 
+   ld32 =
