@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "aboseley" <aboseley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] taglib-extras: make taglib-extras work with taglib > 1.9
-Date: Sun, 27 Dec 2015 22:26:46 +0000
-Message-ID: <11947.merged.1451255206@nixpkgs.nixlore.dev>
-In-Reply-To: <11947@nixpkgs.nixlore.dev>
-References: <11947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flex: disable tests when cross compiling
+Date: Sun, 27 Dec 2015 22:34:34 +0000
+Message-ID: <11898.c167445400@nixpkgs.nixlore.dev>
+In-Reply-To: <11898@nixpkgs.nixlore.dev>
+References: <11898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11947
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11898#issuecomment-167445400
+X-GitHub-Login: aboseley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71e0a6ae4f9fc7854dec82d23ae5107714d58772.
+This doesn't work.    Someone with a bit more automake foo might correct me but this library uses [BUILT_SOURCES](https://www.gnu.org/software/automake/manual/html_node/Sources.html#Sources)  to generate the 'test' flex headers in the right order.   Unfortunately this target runs even if your not running tests, it gets added to check + all + install targets.
