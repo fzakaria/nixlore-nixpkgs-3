@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: srtp crashes chromium 46.0.2490.71 (latest unstable)
-Date: Wed, 16 Dec 2015 02:37:50 +0000
-Message-ID: <10555.c164967882@nixpkgs.nixlore.dev>
-In-Reply-To: <10555@nixpkgs.nixlore.dev>
-References: <10555@nixpkgs.nixlore.dev>
+Subject: Re: Docker service not starting with ZFS storage driver.
+Date: Sun, 27 Dec 2015 23:00:30 +0000
+Message-ID: <10492.c167446624@nixpkgs.nixlore.dev>
+In-Reply-To: <10492@nixpkgs.nixlore.dev>
+References: <10492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10555#issuecomment-164967882
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10492#issuecomment-167446624
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ambrop72, thanks for fixing this in #11492 !
+Weird - I can reproduce and confirm this as well.  When socketActivation is enabled, the systemd docker.service unit being generated does not contain zfs-user in the Environment="PATH=..." line.  I don't know why that's happening.
