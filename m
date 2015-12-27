@@ -1,15 +1,17 @@
 From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make fail2ban work again
-Date: Sun, 27 Dec 2015 13:23:41 +0000
-Message-ID: <11683.c167411810@nixpkgs.nixlore.dev>
-In-Reply-To: <11683@nixpkgs.nixlore.dev>
-References: <11683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] release-notes: add pump.io as a new service
+Date: Sun, 27 Dec 2015 13:36:00 +0000
+Message-ID: <11976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11683#issuecomment-167411810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11976
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas thx for merging
+A release note relating to #11451 @nbp
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11976
+base-commit: 56aa0ff1d9d14486de2ebad3b5605c43695bae95
