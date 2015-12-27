@@ -1,39 +1,35 @@
 From: "Angus Gibson" <angus@agibson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] dns: 2015.07 -> 2016.03
-Date: Sun, 27 Dec 2015 21:38:35 +0000
-Message-ID: <11987.patch.2552d690af41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] skydns: 2.5.2b -> 2.5.3a
+Date: Sun, 27 Dec 2015 21:38:36 +0000
+Message-ID: <11987.patch.4992b043bd01@nixpkgs.nixlore.dev>
 In-Reply-To: <11987@nixpkgs.nixlore.dev>
 References: <11987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11987/commits/2552d690af41f7776087df99f58e62c92ef3e611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11987/commits/4992b043bd018a26c732924e08e42f70ff0dad58
 X-GitHub-Login: angus-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/go-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/top-level/go-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
-index 2639cc4ac7ac..1f0a53cbb463 100644
+index 1f0a53cbb463..645e64e98504 100644
 --- a/pkgs/top-level/go-packages.nix
 +++ b/pkgs/top-level/go-packages.nix
-@@ -661,11 +661,11 @@ let
+@@ -3410,10 +3410,10 @@ let
    };
  
-   dns = buildFromGitHub {
--    rev    = "e59f851c912767b1db587dcabee6e6652e495c75";
--    version = "2015-07-22";
--    owner  = "miekg";
--    repo   = "dns";
--    sha256 = "1zcj4drmmskwvjy5ld54qd8a34ls9651ysl3q7c2bcambax5r0hp";
-+    rev     = "7e024ce8ce18b21b475ac6baf8fa3c42536bf2fa";
-+    version = "2016-03-28";
-+    owner   = "miekg";
-+    repo    = "dns";
-+    sha256  = "0hlwb52lnnj3c6papjk9i5w5cjdw6r7c891v4xksnfvk1f9cy9kl";
-   };
+   skydns = buildFromGitHub {
+-    rev = "2.5.2b";
++    rev = "2.5.3a";
+     owner = "skynetservices";
+     repo = "skydns";
+-    sha256 = "01vac6bd71wky5jbd5k4a0x665bjn1cpmw7p655jrdcn5757c2lv";
++    sha256 = "0i1iaif79cwnwm7pc8nxfa261cgl4zhm3p2a5a3smhy1ibgccpq7";
  
-   docopt-go = buildFromGitHub {
+     buildInputs = [
+       go-etcd rcrowley.go-metrics dns go-systemd prometheus.client_golang
