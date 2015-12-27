@@ -1,15 +1,15 @@
-From: "exi" <exi@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] taglib-extras: make taglib-extras work with taglib > 1.9
-Date: Sun, 27 Dec 2015 22:05:47 +0000
-Message-ID: <11947.reopened.1451253947@nixpkgs.nixlore.dev>
-In-Reply-To: <11947@nixpkgs.nixlore.dev>
-References: <11947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add ding the dictionary lookup
+Date: Sun, 27 Dec 2015 22:07:58 +0000
+Message-ID: <11989.c167444277@nixpkgs.nixlore.dev>
+In-Reply-To: <11989@nixpkgs.nixlore.dev>
+References: <11989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11947
-X-GitHub-Login: exi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11989#issuecomment-167444277
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Please change your PR according to our contribution [guidelines](https://hydra.nixos.org/build/29389747/download/1/nixpkgs/manual.html#chap-submitting-changes). Thanks! :)
