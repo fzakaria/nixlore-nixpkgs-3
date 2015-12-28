@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crashplan:Bump version, make it all work, and for good measure adopt the package.
-Date: Mon, 28 Dec 2015 04:16:21 +0000
-Message-ID: <11909.c167480109@nixpkgs.nixlore.dev>
-In-Reply-To: <11909@nixpkgs.nixlore.dev>
-References: <11909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yle-dl: init at 2.9.1
+Date: Mon, 28 Dec 2015 04:27:22 +0000
+Message-ID: <11995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11909#issuecomment-167480109
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11995
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've historically run CrashPlan as root so it could read files to be backed up.  Thinking it over now, I'm not opposed to running it as an unprivileged user that could be added to other groups to give it read access to things.  Maybe it would be desirable to have a "runAsRoot" configurable, or something like that?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11995
+base-commit: 7195e6e14f406b1de378d015a40911a2b195b8c0
