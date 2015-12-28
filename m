@@ -1,17 +1,25 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unstable channel hasn't updated in 2 weeks
-Date: Mon, 28 Dec 2015 07:45:32 +0000
-Message-ID: <11865.c167506342@nixpkgs.nixlore.dev>
-In-Reply-To: <11865@nixpkgs.nixlore.dev>
-References: <11865@nixpkgs.nixlore.dev>
+Subject: Xorg programs missing from "command-not-found"
+Date: Mon, 28 Dec 2015 08:18:05 +0000
+Message-ID: <11996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11865#issuecomment-167506342
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11996
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel I've forced an eval, let's see.
+```
+$ xeyes
+xeyes: command not found
+$ xclock
+xclock: command not found
+```
 
-Current culprit are tests, they timeout now. I think https://github.com/NixOS/nixpkgs/commit/a5bc11f9eb70482daf559019f9b775c285defb63 made things worse by making `9p` really slow (that was the intention of bigger `msize`).
+(I expect nix to suggest a command-line to install missing programs.)
+
+Add `meta.platforms = unix` to `generate-expr-from-tarballs.pl`?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11996
