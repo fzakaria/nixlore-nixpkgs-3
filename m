@@ -1,15 +1,18 @@
-From: "ArdaXi" <ArdaXi@users.noreply.github.com>
+From: "purefn" <purefn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tahoelafs: 1.10.0 -> 1.10.2
-Date: Mon, 28 Dec 2015 21:00:45 +0000
-Message-ID: <12004.c167655635@nixpkgs.nixlore.dev>
-In-Reply-To: <12004@nixpkgs.nixlore.dev>
-References: <12004@nixpkgs.nixlore.dev>
+Subject: VBoxManage should be suid when hardening is enabled
+Date: Mon, 28 Dec 2015 21:09:27 +0000
+Message-ID: <12005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12004#issuecomment-167655635
-X-GitHub-Login: ArdaXi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12005
+X-GitHub-Login: purefn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like #1785 is the reason Twisted was downgraded from this version, I know at least a newer version of carbon actually likes 13.2.0, and graphite and whisper don't depend on twisted. So perhaps bump carbon up?
+I was trying to use vagrant with VirtualBox and was receiving errors indicating that the virtual machine couldn't be started, with an error saying, "Kernel driver not accessible". When trying to start the virtual machine with `VBoxManage startvm` the same problem occurred, even though my user is in the `vboxusers` group.
+
+After disabling hardening, I was able to successfully use vagrant to with VirtualBox. I noticed that `VBoxManage` is not being [suid](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/virtualbox-host.nix#L66). I think that would solve this problem.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12005
