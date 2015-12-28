@@ -1,15 +1,17 @@
-From: "ip1981" <ip1981@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make gpgkey2ssh use absolute path to gpg2, fixes #11912
-Date: Mon, 28 Dec 2015 07:27:03 +0000
-Message-ID: <11980.c167499760@nixpkgs.nixlore.dev>
-In-Reply-To: <11980@nixpkgs.nixlore.dev>
-References: <11980@nixpkgs.nixlore.dev>
+Subject: Re: Unstable channel hasn't updated in 2 weeks
+Date: Mon, 28 Dec 2015 07:45:32 +0000
+Message-ID: <11865.c167506342@nixpkgs.nixlore.dev>
+In-Reply-To: <11865@nixpkgs.nixlore.dev>
+References: <11865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11980#issuecomment-167499760
-X-GitHub-Login: ip1981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11865#issuecomment-167506342
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use a wrapper would look simpler. See for example https://github.com/NixOS/nixpkgs/blob/95dc94575953e0186cb56654a8ec3dcbddecd93e/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix#L19
+@ttuegel I've forced an eval, let's see.
+
+Current culprit are tests, they timeout now. I think https://github.com/NixOS/nixpkgs/commit/a5bc11f9eb70482daf559019f9b775c285defb63 made things worse by making `9p` really slow (that was the intention of bigger `msize`).
