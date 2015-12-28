@@ -1,25 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Xorg programs missing from "command-not-found"
-Date: Mon, 28 Dec 2015 08:18:05 +0000
-Message-ID: <11996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-chrome: add -beta and -unstable variants
+Date: Mon, 28 Dec 2015 08:43:46 +0000
+Message-ID: <11997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11996
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11997
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ xeyes
-xeyes: command not found
-$ xclock
-xclock: command not found
-```
-
-(I expect nix to suggest a command-line to install missing programs.)
-
-Add `meta.platforms = unix` to `generate-expr-from-tarballs.pl`?
+It is a little weird that chromium has chromium, chromiumBeta, chromiumDev but this one is google-chrome, google-chrome-beta, google-chrome-dev.  Not really sure what the best solution is, or perhaps leaving it alone is fine.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/11996
+GitHub: https://github.com/NixOS/nixpkgs/pull/11997
+base-commit: 688ff0c0dcabcdea39b0f8e75cbeb66e368918ec
