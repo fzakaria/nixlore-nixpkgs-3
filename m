@@ -1,15 +1,15 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtile: 0.10.2 -> 0.10.3
-Date: Mon, 28 Dec 2015 11:24:11 +0000
-Message-ID: <11999.c167546734@nixpkgs.nixlore.dev>
-In-Reply-To: <11999@nixpkgs.nixlore.dev>
-References: <11999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] use official taglib-extras source
+Date: Mon, 28 Dec 2015 12:18:21 +0000
+Message-ID: <11959.closed.1451305101@nixpkgs.nixlore.dev>
+In-Reply-To: <11959@nixpkgs.nixlore.dev>
+References: <11959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11999#issuecomment-167546734
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11959
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kamilchm will check today later
+Closed without merging.
