@@ -1,15 +1,15 @@
-From: "ArdaXi" <ArdaXi@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tahoelafs: 1.10.0 -> 1.10.2
-Date: Mon, 28 Dec 2015 22:30:26 +0000
-Message-ID: <12004.c167669859@nixpkgs.nixlore.dev>
-In-Reply-To: <12004@nixpkgs.nixlore.dev>
-References: <12004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tinc module: Ed25519PrivateKeyFile, BindToAddress
+Date: Mon, 28 Dec 2015 23:05:22 +0000
+Message-ID: <12009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12004#issuecomment-167669859
-X-GitHub-Login: ArdaXi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12009
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped carbon up to 0.9.15 now as well.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12009
+base-commit: 4f4eebbded6b18d3e308c6e03943355a6622b489
