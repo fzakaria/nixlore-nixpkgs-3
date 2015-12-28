@@ -1,28 +1,26 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A mechanism to make configuration assertions about NixOS configurations
-Date: Mon, 28 Dec 2015 01:09:28 +0000
-Message-ID: <11911.c167452520@nixpkgs.nixlore.dev>
-In-Reply-To: <11911@nixpkgs.nixlore.dev>
-References: <11911@nixpkgs.nixlore.dev>
+Subject: lxml header files location problem
+Date: Mon, 28 Dec 2015 01:31:14 +0000
+Message-ID: <11993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11911#issuecomment-167452520
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11993
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp 
+nixos: 16.03pre73316.93d8671
 
-I linked to a couple of possible examples, mostly around security. As someone configuring my NixOS system, I would like to ensure that regardless of any possible weird module interactions (who knows, someone might have accidentally screwed up a module to disable the firewall), my system meets some basic requirements (like having a firewall enabled, ping disabled, etc.). More elaborate versions of that would be a "package" of assertions roughly like the [CIS guidelines](https://github.com/NixOS/nixpkgs/issues/11790) (where those sorts of things apply to NixOS), possibly parametrized.
+when I install lxml with
+```
+nix-env -iA nixos.libxml2
+```
+the header files are in `../include/libxml2/libxml/*h`. Most apps require <libxml/*.h> headers and this additional subdirectory makes some problems.
 
-@peti I had no idea about that!
+I solved that by adding that path to C_INCLUDE_PATH, but probably better solution would be to remove this one level of directory, what do you think?
 
-The main two points I'm not sure about from my earlier list:
-1. A way of packaging up (and abstracting over) sets of predicates so that we can share and name groups of predicates for common needs.
-2. No way for modules to override these predicates (unlike most NixOS module stuff which can be changed from anywhere).
+(my particular use case is to install lxml with virtualenv/pip)
 
-For 1, I guess we can just use regular Nix values (or functions) to package up (parametrized) lists of assertions?
-For 2, I guess using `mkForce` or a higher `mkOverride` on my `assertions` would prevent anyone from trying to hide shady behavior?
-
-Is there also a way to make assertions about the generated system config before we switch into it?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/11993
