@@ -1,52 +1,54 @@
 From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] rpm: Hack fix finding libpython when compiling for Python 3
-Date: Mon, 28 Dec 2015 00:32:45 +0000
-Message-ID: <11992.patch.c0aada1e1fc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.tlsh: init at 3.4.1
+Date: Mon, 28 Dec 2015 00:32:46 +0000
+Message-ID: <11992.patch.f5b6ced7ec77@nixpkgs.nixlore.dev>
 In-Reply-To: <11992@nixpkgs.nixlore.dev>
 References: <11992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11992/commits/c0aada1e1fc8ae2f7e0fe51f7e4938a03a055d52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11992/commits/f5b6ced7ec77303acadc85dbe3f112dec665c4ea
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, building RPM with `python = python3` causes this:
-
-checking for a Python interpreter with version >= 2.6... python3
-checking for python3... /nix/store/dykqxnrwiz9drlcv2wy8lpvl3xvklx0g-python3-3.4.3/bin/python3
-checking for python3 version... 3.4
-checking for Python.h... yes
-checking for library containing Py_Main... no
-configure: error: missing python library
-
-That comes from this snippet in configure.ac:
-    AC_SEARCH_LIBS([Py_Main],[python${PYTHON_VERSION} python],[
-      WITH_PYTHON_LIB="$ac_res"
-    ],[AC_MSG_ERROR([missing python library])
-    ])
-
-So it's looking for (e.g) `libpython3.4.so` wheras we have `libpython3.4m.so`.
-Patching the configure script to match seems to make that work (although
-I don't really understand what the heck is this 'm' business about).
+This C extension is a bit funky since it needs cmake to be run to
+generate some header file before it can be built.
 ---
- pkgs/tools/package-management/rpm/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/top-level/python-packages.nix | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-diff --git a/pkgs/tools/package-management/rpm/default.nix b/pkgs/tools/package-management/rpm/default.nix
-index ef7b99952968..7b5281220fab 100644
---- a/pkgs/tools/package-management/rpm/default.nix
-+++ b/pkgs/tools/package-management/rpm/default.nix
-@@ -16,6 +16,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 45b8aec62fd7..62e820c782bd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -21111,6 +21111,29 @@ in modules // {
+     };
+   };
  
-   NIX_CFLAGS_LINK = "-L${elfutils}/lib";
- 
-+  postPatch = ''
-+    # For Python3, the original expression evaluates as 'python3.4' but we want 'python3.4m' here
-+    substituteInPlace configure --replace 'python''${PYTHON_VERSION}' ${python.executable}
-+  '';
++  tlsh = buildPythonPackage rec {
++    name = "tlsh-3.4.1";
++    src = pkgs.fetchFromGitHub {
++      owner = "trendmicro";
++      repo = "tlsh";
++      rev = "b319aed6a270cc765347296b442820c495018833";
++      sha256 = "08ysniihvidcyvh9zip64wwvj7mvxvsqs60ci8cxj28f1ip0n8wg";
++    };
++    buildInputs = with pkgs; [ cmake ];
++    preConfigure = ''
++      mkdir build
++      cd build
++      cmake ..
++      cd ../py_ext
++    '';
++    meta = with stdenv.lib; {
++      description = "Trend Micro Locality Sensitive Hash";
++      homepage = https://github.com/trendmicro/tlsh;
++      license = licenses.asl20;
++      platforms = platforms.linux;
++    };
++  };
 +
-   configureFlags = "--with-external-db --without-lua --enable-python";
- 
-   meta = with stdenv.lib; {
+   toposort = buildPythonPackage rec {
+     name = "toposort-${version}";
+     version = "1.1";
