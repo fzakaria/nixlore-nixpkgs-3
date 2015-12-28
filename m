@@ -1,15 +1,21 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "ArdaXi" <ArdaXi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: add -beta and -unstable variants
-Date: Mon, 28 Dec 2015 20:45:58 +0000
-Message-ID: <11997.c167650781@nixpkgs.nixlore.dev>
-In-Reply-To: <11997@nixpkgs.nixlore.dev>
-References: <11997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] tahoelafs: 1.10.0 -> 1.10.2
+Date: Mon, 28 Dec 2015 20:46:19 +0000
+Message-ID: <12004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11997#issuecomment-167650781
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12004
+X-GitHub-Login: ArdaXi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes that still applies to other distros who don't give you the possibility to enable widevine in chromium, where you definitely need chrome for that use case. But essentially our chromium can be configured to work just like chrome so we are kind of packaging the same software twice. (We copy over binary extensions from chrome and patch chromium to enable them)
+This resolves #9586
+
+Had to bump quite a fair number of packages, I don't think it broke much but I'm not entirely sure how to check other than open the PR and wait for the test.
+
+There's a comment about bumping twisted causing carbon to break, but carbon seems to run fine with this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12004
+base-commit: 35780cc1546c12786f01c28112445d08a4c1eef1
