@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: string quoting in `Man configuration.nix` is broken
-Date: Mon, 28 Dec 2015 08:50:11 +0000
-Message-ID: <11965.c167516154@nixpkgs.nixlore.dev>
-In-Reply-To: <11965@nixpkgs.nixlore.dev>
-References: <11965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] make-initrd: store all files with root as owner
+Date: Mon, 28 Dec 2015 09:14:03 +0000
+Message-ID: <11998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11965#issuecomment-167516154
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11998
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's because the definition is wrong, it should use `lib.literalExample` in `nixos/modules/config/sysctl.nix`
+This was initially done as a fix to a certain kernel which wouldn't boot the other way. Later it was discovered that the kernel had `fs.protected_hardlinks` and `fs.protected_symlinks` enabled by default (which was reverted), but this fix looks like generally the Right Thing to do (and shouldn't harm).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/11998
+base-commit: 688ff0c0dcabcdea39b0f8e75cbeb66e368918ec
