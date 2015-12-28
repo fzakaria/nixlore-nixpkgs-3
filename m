@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tahoelafs: 1.10.0 -> 1.10.2
-Date: Mon, 28 Dec 2015 22:17:33 +0000
-Message-ID: <12004.c167668450@nixpkgs.nixlore.dev>
-In-Reply-To: <12004@nixpkgs.nixlore.dev>
-References: <12004@nixpkgs.nixlore.dev>
+Subject: Re: VBoxManage should be suid when hardening is enabled
+Date: Mon, 28 Dec 2015 22:18:07 +0000
+Message-ID: <12005.c167668509@nixpkgs.nixlore.dev>
+In-Reply-To: <12005@nixpkgs.nixlore.dev>
+References: <12005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12004#issuecomment-167668450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12005#issuecomment-167668509
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ArdaXi sounds good
+cc @aszlig
