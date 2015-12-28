@@ -1,15 +1,15 @@
-From: "exi" <exi@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add ding the dictionary lookup
-Date: Mon, 28 Dec 2015 10:57:39 +0000
-Message-ID: <11989.c167542223@nixpkgs.nixlore.dev>
-In-Reply-To: <11989@nixpkgs.nixlore.dev>
-References: <11989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtile: 0.10.2 -> 0.10.3
+Date: Mon, 28 Dec 2015 11:24:11 +0000
+Message-ID: <11999.c167546734@nixpkgs.nixlore.dev>
+In-Reply-To: <11999@nixpkgs.nixlore.dev>
+References: <11999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11989#issuecomment-167542223
-X-GitHub-Login: exi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11999#issuecomment-167546734
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@devhell Can you please point me to places that need patching? Kind of lost right now on what needs fixing to comply with the guidelines.
+@kamilchm will check today later
