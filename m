@@ -1,108 +1,142 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] tbe: r2048 -> 0.9.2.1
-Date: Tue, 29 Dec 2015 19:54:19 +0000
-Message-ID: <12026.patch.aca3851b88c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] sauerbraten: use stdenv
+Date: Tue, 29 Dec 2015 19:54:20 +0000
+Message-ID: <12026.patch.a04916cdc48f@nixpkgs.nixlore.dev>
 In-Reply-To: <12026@nixpkgs.nixlore.dev>
 References: <12026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12026/commits/aca3851b88c995e0cbb42bcf3822f5202fec7648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12026/commits/a04916cdc48f5e1a993eb7c48d65a6c816569d94
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also replace use of builderDefsPackage (#4210).
+This replaces use of builderDefsPackage (#4210).
 ---
- pkgs/games/the-butterfly-effect/default.nix | 76 ++++++---------------
- 1 file changed, 20 insertions(+), 56 deletions(-)
+ pkgs/games/sauerbraten/default.nix | 103 ++++++++++++-----------------
+ 1 file changed, 41 insertions(+), 62 deletions(-)
 
-diff --git a/pkgs/games/the-butterfly-effect/default.nix b/pkgs/games/the-butterfly-effect/default.nix
-index 3cf91e11a55e..8775fb103d8d 100644
---- a/pkgs/games/the-butterfly-effect/default.nix
-+++ b/pkgs/games/the-butterfly-effect/default.nix
-@@ -1,64 +1,28 @@
+diff --git a/pkgs/games/sauerbraten/default.nix b/pkgs/games/sauerbraten/default.nix
+index 8f3fb53f7e31..61a9310ae212 100644
+--- a/pkgs/games/sauerbraten/default.nix
++++ b/pkgs/games/sauerbraten/default.nix
+@@ -1,77 +1,56 @@
 -x@{builderDefsPackage
--  , qt4, box2d, which
--  ,fetchsvn, cmake
+-  , fetchsvn, mesa, SDL, SDL_image, SDL_mixer
+-  , libpng, zlib, libjpeg, imagemagick, libX11
 -  , ...}:
 -builderDefsPackage
--(a :
--let
--  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++
+-(a :  
+-let 
+-  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++ 
 -    ["fetchsvn"];
-+{ stdenv, fetchurl, qt4, box2d, which, cmake }:
- 
+-
 -  buildInputs = map (n: builtins.getAttr n x)
 -    (builtins.attrNames (builtins.removeAttrs x helperArgNames));
 -  sourceInfo = rec {
--    baseName="tbe";
--    revision="2048";
--    version="r${revision}";
--    name="${baseName}-${version}";
--    url="https://tbe.svn.sourceforge.net/svnroot/tbe/trunk";
--    hash="19pqpkil4r5y9j4nszkbs70lq720nvqw8g8magd8nf2n3l9nqm51";
+-    baseName="sauerbraten";
+-    version="5000";
+-    name="${baseName}-r${version}";
+-    url="https://svn.code.sf.net/p/sauerbraten/code";
+-    hash="17libj7dslprlwppdk3vyxdcigbsa4czln8gdyz9j264m11z1cbh";
 -  };
 -in
 -rec {
 -  srcDrv = a.fetchsvn {
 -    url = sourceInfo.url;
 -    sha256 = sourceInfo.hash;
--    rev = sourceInfo.revision;
--  };
--  src = srcDrv + "/";
+-    rev = sourceInfo.version;
++{ stdenv, fetchsvn, mesa, SDL, SDL_image, SDL_mixer
++, libpng, zlib, libjpeg, imagemagick, libX11
++}:
++
 +stdenv.mkDerivation rec {
-+  name = "tbe-${version}";
-+  version = "0.9.2.1";
++  name = "sauerbraten-r${version}";
++  version = "5000";
++
++  src = fetchsvn {
++    url = "https://svn.code.sf.net/p/sauerbraten/code";
++    sha256 = "17libj7dslprlwppdk3vyxdcigbsa4czln8gdyz9j264m11z1cbh";
++    rev = version;
+   };
  
+-  src = srcDrv + "/";
+-
 -  inherit (sourceInfo) name version;
 -  inherit buildInputs;
-+  src = fetchurl {
-+    url = "https://github.com/kaa-ching/tbe/archive/v${version}.tar.gz";
-+    sha256 = "1cs4q9qiakfd2m1lvfsvfgf8yvhxzmc06glng5d80piwyn6ymzxg";
-+  };
- 
--  phaseNames = ["setVars" "doCmake" "doMakeInstall" "doDeploy"];
-+  buildInputs = [ qt4 box2d which cmake ];
+-
+-  phaseNames = ["setVars" "doMakeInstall" "doCreateScripts"];
++  buildInputs = [
++    mesa SDL SDL_image SDL_mixer libpng zlib libjpeg imagemagick
++    libX11
++  ];
  
 -  setVars = a.noDepEntry ''
--    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${a.box2d}/include/Box2D"
-+  installPhase = ''
-+    make DESTDIR=.. install
-+    mkdir -p $out/bin
-+    cp ../usr/games/tbe $out/bin
-+    cp -r ../usr/share $out/
++  preBuild = ''
+     export NIX_LDFLAGS="$NIX_LDFLAGS -lX11"
++    pushd src
    '';
  
--  doDeploy = a.fullDepEntry ''
--    mkdir -p "$out/share/tbe"
--    cp -r . "$out/share/tbe/build-dir"
--    mkdir -p "$out/bin"
--    echo '#!${a.stdenv.shell}' >> "$out/bin/tbe"
--    echo "$out/share/tbe/build-dir/tbe \"\$@\"" >> "$out/bin/tbe"
--    chmod a+x "$out/bin/tbe"
--  '' ["minInit" "doMake" "defEnsureDir"];
+-  doUnpack = a.fullDepEntry ''
+-    mkdir -p $out/share/sauerbraten/build-dir
+-    ln -s  $out/share/sauerbraten/build-dir
+-    cd $out/share/sauerbraten/build-dir
+-    (cd ${src}; find . -type d) | tail -n +2 | xargs -L 1 mkdir
+-    (cd ${src}; find . -type f) | while read; do ln -s ${src}/"$REPLY" "$(dirname "$REPLY")"; done
+-    cd src
+-    ls
+-    make clean
+-    sed -e '/[.]h[.]gch/,/-o/s@-o@-x c++-header -o@' -i Makefile
+-  '' ["minInit" "addInputs" "defEnsureDir"];
 -
+-  doCreateScripts = a.fullDepEntry ''
+-    cd ..
+-    mkdir -p $out/bin
+-    echo '#! /bin/sh' >> $out/bin/sauerbraten_server
+-    echo 'cd "'"$out"'/share/sauerbraten/build-dir"' >> $out/bin/sauerbraten_server
+-    echo './bin_unix/native_server "$@"' >> $out/bin/sauerbraten_server
+-    echo '#! /bin/sh' >> $out/bin/sauerbraten_client
+-    echo 'cd "'"$out"'/share/sauerbraten/build-dir"' >> $out/bin/sauerbraten_client
+-    echo './bin_unix/native_client "$@"' >> $out/bin/sauerbraten_client
++  installPhase = ''
++    popd
++    mkdir -p $out/bin $out/share/sauerbraten $out/share/doc/sauerbraten
++    cp -rv "docs/"* $out/share/doc/sauerbraten/
++    cp -v src/sauer_client src/sauer_server $out/share/sauerbraten/
++    cp -rv packages $out/share/sauerbraten/
++    cp -rv data $out/share/sauerbraten/
++    cat > $out/bin/sauerbraten_server <<EOF
++    #!${stdenv.shell}
++    cd $out/share/sauerbraten
++    ./sauer_server "\$@"
++    EOF
++    cat > $out/bin/sauerbraten_client <<EOF
++    #!${stdenv.shell}
++    cd $out/share/sauerbraten
++    ./sauer_client "\$@"
++    EOF
+     chmod a+x $out/bin/sauerbraten_*
+-  '' ["minInit" "defEnsureDir"];
+-      
 -  meta = {
++  '';
++
 +  meta = with stdenv.lib; {
-     description = "A physics-based game vaguely similar to Incredible Machine";
+     description = "";
 -    maintainers = with a.lib.maintainers;
 -    [
 -      raskin
 -    ];
--    platforms = with a.lib.platforms;
--      linux;
--    license = a.stdenv.lib.licenses.gpl2;
--  };
--  passthru = {
--    inherit srcDrv;
--    updateInfo = {
--      downloadPage = "http://sourceforge.net/projects/tbe/files/";
--    };
-+    homepage = http://the-butterfly-effect.org/;
 +    maintainers = [ maintainers.raskin ];
+     hydraPlatforms =
+       # raskin: tested amd64-linux;
+       # not setting platforms because it is 0.5+ GiB of game data
+       [];
+     license = "freeware"; # as an aggregate - data files have different licenses
+                           # code is under zlib license
 +    platforms = platforms.linux;
-+    license = licenses.gpl2;
    };
 -}) x
+-
 +}
