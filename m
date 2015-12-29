@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add ding the dictionary lookup
+Subject: Re: [PATCH 0/1] goPackages.inflect: add rev to package name
 Date: Tue, 29 Dec 2015 16:10:59 +0000
-Message-ID: <11989.c167822021@nixpkgs.nixlore.dev>
-In-Reply-To: <11989@nixpkgs.nixlore.dev>
-References: <11989@nixpkgs.nixlore.dev>
+Message-ID: <12002.c167822022@nixpkgs.nixlore.dev>
+In-Reply-To: <12002@nixpkgs.nixlore.dev>
+References: <12002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11989#issuecomment-167822021
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12002#issuecomment-167822022
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Added version in 6a51a615b4.
