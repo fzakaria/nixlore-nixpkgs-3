@@ -1,15 +1,17 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager[496]: <error> [1450947554.023776] [nm-modem.c:532] ppp_stage3_ip_config_start(): (ttyUSB2): error starting PPP: (1) Could not find "pppd" binary
-Date: Tue, 29 Dec 2015 12:49:40 +0000
-Message-ID: <11922.c167782495@nixpkgs.nixlore.dev>
-In-Reply-To: <11922@nixpkgs.nixlore.dev>
-References: <11922@nixpkgs.nixlore.dev>
+Subject: Re: Xorg programs missing from "command-not-found"
+Date: Tue, 29 Dec 2015 12:49:51 +0000
+Message-ID: <11996.c167782507@nixpkgs.nixlore.dev>
+In-Reply-To: <11996@nixpkgs.nixlore.dev>
+References: <11996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11922#issuecomment-167782495
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11996#issuecomment-167782507
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Which NixOS version are you running? The package sets `--with-pppd=${ppp}/bin/pppd` so this shouldn't happen..
+I don't _use_ them myself, they are programs that I run once in a while when I need a dummy X client program. So it is an issue that I hit from time to time ("which attrpath should I use to get xeyes"?). But more importantly, I think everything that is built by the build farm should be advertised as such (i.e. be in the "command-not-found" database).
+
+@vcunat: What do you suggest we do? Adding to the explicit platform list or the generator script?
