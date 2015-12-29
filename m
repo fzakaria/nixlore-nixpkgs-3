@@ -1,16 +1,21 @@
-From: "D01B0EB" <D01B0EB@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager[496]: <error> [1450947554.023776] [nm-modem.c:532] ppp_stage3_ip_config_start(): (ttyUSB2): error starting PPP: (1) Could not find "pppd" binary
-Date: Tue, 29 Dec 2015 14:03:14 +0000
-Message-ID: <11922.c167795770@nixpkgs.nixlore.dev>
-In-Reply-To: <11922@nixpkgs.nixlore.dev>
-References: <11922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: Updates.
+Date: Tue, 29 Dec 2015 14:06:11 +0000
+Message-ID: <12022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11922#issuecomment-167795770
-X-GitHub-Login: D01B0EB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12022
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-15.09.784.7b85b8a
-Before I had use some previous branch of 15.09. Later I had upgrade to current 15.09 and did nixos-rebuild switch --upgrade, reboot and the problem still exists.
+dev: 49.0.2587.3 -> 49.0.2593.0
+beta: 48.0.2564.41 -> 48.0.2564.48
+stable: 47.0.2526.80 -> 47.0.2526.106
+
+Only tested stable on nixpkgs-channels/nixos-15.09.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12022
+base-commit: bc6e050f211ce44e838368895c745da30d0bfd61
