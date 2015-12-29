@@ -1,15 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "VShell" <VShell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: Require libstdc++.so.6
-Date: Tue, 29 Dec 2015 16:49:15 +0000
-Message-ID: <11915.c167828545@nixpkgs.nixlore.dev>
-In-Reply-To: <11915@nixpkgs.nixlore.dev>
-References: <11915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] yosys, arachne-pnr, icestorm: init
+Date: Tue, 29 Dec 2015 17:01:11 +0000
+Message-ID: <12025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11915#issuecomment-167828545
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12025
+X-GitHub-Login: VShell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus yeah, I think that's a fairly standard bootstrapping chain (you'll see similar things for openjdk, ghc, and so on)
+These packages are used to program Lattice iCE40 FPGAs. I have tested these against a iCE40-HX8k dev board, and they work well.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12025
+base-commit: 34123acd4f853ab53911a60c37e2cdf70a5a84fb
