@@ -1,18 +1,17 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add ding the dictionary lookup
-Date: Tue, 29 Dec 2015 12:25:23 +0000
-Message-ID: <11989.c167779775@nixpkgs.nixlore.dev>
-In-Reply-To: <11989@nixpkgs.nixlore.dev>
-References: <11989@nixpkgs.nixlore.dev>
+Subject: Re: Sometimes nix-env is slow and use a lot of memory ~500(RES).
+Date: Tue, 29 Dec 2015 12:30:23 +0000
+Message-ID: <12019.c167780213@nixpkgs.nixlore.dev>
+In-Reply-To: <12019@nixpkgs.nixlore.dev>
+References: <12019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11989#issuecomment-167779775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12019#issuecomment-167780213
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I still think that its unfortunate that we declare the dependencies in one line.
-> That makes addition/removal of dependencies really hard to read in diffs.
+That's because nix uses a different approach. Using nix-env without specifying attribute name (-A) requires it to evaluate all top-level packages and inspect whether they match or not. So far there's no cache or database for these in vanilla nix. IIRC [nox](https://github.com/madjar/nox) offers a cached variant.
 
-That depends on the SW showing the diffs. Those I use highlight what's changed on similar lines (and so does github). Having one attribute per line tends to blow the total number of lines, so expressions that could be inspected on one screenful don't fit anymore. It might be just my personal preference...
+BTW, this issue would belong to the nix repository, so I'm closing anyway.
