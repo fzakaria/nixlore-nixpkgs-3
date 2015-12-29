@@ -1,15 +1,15 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goPackages.inflect: add rev to package name
-Date: Tue, 29 Dec 2015 15:16:38 +0000
-Message-ID: <12002.c167808511@nixpkgs.nixlore.dev>
-In-Reply-To: <12002@nixpkgs.nixlore.dev>
-References: <12002@nixpkgs.nixlore.dev>
+Subject: Re: hscolor fails to build
+Date: Tue, 29 Dec 2015 15:25:33 +0000
+Message-ID: <12018.c167810563@nixpkgs.nixlore.dev>
+In-Reply-To: <12018@nixpkgs.nixlore.dev>
+References: <12018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12002#issuecomment-167808511
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12018#issuecomment-167810563
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin Updated with fetchhg :)
+Please re-open if this turns out to be a fault in Nix after all.
