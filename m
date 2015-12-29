@@ -1,15 +1,15 @@
 From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xmpp-client: init at dc9d6be
-Date: Tue, 29 Dec 2015 16:30:57 +0000
-Message-ID: <11974.c167825978@nixpkgs.nixlore.dev>
-In-Reply-To: <11974@nixpkgs.nixlore.dev>
-References: <11974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ratox: fix src hash mismatch
+Date: Tue, 29 Dec 2015 16:32:10 +0000
+Message-ID: <12014.merged.1451406730@nixpkgs.nixlore.dev>
+In-Reply-To: <12014@nixpkgs.nixlore.dev>
+References: <12014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11974#issuecomment-167825978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12014
 X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@codsl please add version. As a field and as a name's part.
+Merged into master as 9544823b6ee05af7c698f475feaffcd5c8eea7cb.
