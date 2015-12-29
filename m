@@ -1,31 +1,22 @@
-From: "Emery" <emery@v36.space>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ratox: fix src hash mismatch
-Date: Tue, 29 Dec 2015 10:49:56 +0000
-Message-ID: <12014.patch.b604318ad858@nixpkgs.nixlore.dev>
-In-Reply-To: <12014@nixpkgs.nixlore.dev>
-References: <12014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Basic Declaritive Network Configuration in wpa_supplicant Service
+Date: Tue, 29 Dec 2015 11:01:15 +0000
+Message-ID: <12015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12014/commits/b604318ad85834f1368d531014a75b0b74b0b775
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12015
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/ratox/default.nix             | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- remove obsolete option networking.WLANInterface, it has been obsolete for years (according to `git blame`)
+- refactored to `systemd.services`
+- removed `preStart` in the service which created `/etc/wpa_supplicant.conf` if it didn't exist and `userControlled` was turned on, the code is added to the declarative `wpa_supplicant.conf` if used, but does not change existing setups.
+- added basic declarative networks specification currently only supporting open wifi networks and simple PSK authentication
 
-diff --git a/pkgs/applications/networking/instant-messengers/ratox/default.nix b/pkgs/applications/networking/instant-messengers/ratox/default.nix
-index 238b7209799c..053e8a9c9739 100644
---- a/pkgs/applications/networking/instant-messengers/ratox/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/ratox/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://git.2f30.org/ratox/snapshot/${name}.tar.gz";
--    sha256 = "1fm9b3clvnc2nf0pd1z8g08kfszwhk1ij1lyx57wl8vd51z4xsi5";
-+    sha256 = "0xnw3zcz9frmcxqhwg38hhnsy1g5xl9yc19nl0vwi5awz8wqqy19";
-   };
- 
-   buildInputs = [ libtoxcore ];
+This is backward compatible to current configuration by defaulting to using `/etc/wpa_supplicant.conf` if `networking.wireless.networks` is empty.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12015
+base-commit: 6da327b43367ec13eb21d06f7595856b5c54c363
