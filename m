@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhcpcd: 6.9.3 -> 6.9.4
-Date: Tue, 29 Dec 2015 12:00:40 +0000
-Message-ID: <11988.merged.1451390440@nixpkgs.nixlore.dev>
-In-Reply-To: <11988@nixpkgs.nixlore.dev>
-References: <11988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify: Use specific openssl version
+Date: Tue, 29 Dec 2015 12:01:32 +0000
+Message-ID: <12007.c167774239@nixpkgs.nixlore.dev>
+In-Reply-To: <12007@nixpkgs.nixlore.dev>
+References: <12007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11988
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12007#issuecomment-167774239
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efce16316457c0e01f0f31780d68b5ec17852634.
+Well, already symlinking 1.0.1 versions into paths called `*.so.1.0.0` seems (potentially) dangerous.
