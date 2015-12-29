@@ -1,74 +1,89 @@
 From: "Shell Turner" <cam.turn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] arachne-pnr: init at 2015.12.29
-Date: Tue, 29 Dec 2015 17:01:13 +0000
-Message-ID: <12025.patch.f11ec866ada3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] yosys: init at 2015.12.29
+Date: Tue, 29 Dec 2015 17:01:14 +0000
+Message-ID: <12025.patch.c485543c7c1a@nixpkgs.nixlore.dev>
 In-Reply-To: <12025@nixpkgs.nixlore.dev>
 References: <12025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12025/commits/f11ec866ada39234a32f1637c72ff5ad8e3ff973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12025/commits/c485543c7c1aca6d32e755d5736c035ba13f5c5a
 X-GitHub-Login: VShell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/arachne-pnr/default.nix         | 35 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/compilers/arachne-pnr/default.nix
+ pkgs/development/compilers/yosys/default.nix | 50 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/compilers/yosys/default.nix
 
-diff --git a/pkgs/development/compilers/arachne-pnr/default.nix b/pkgs/development/compilers/arachne-pnr/default.nix
+diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
 new file mode 100644
-index 000000000000..7926bf273acb
+index 000000000000..cfaabb0a71a9
 --- /dev/null
-+++ b/pkgs/development/compilers/arachne-pnr/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchFromGitHub, icestorm }:
++++ b/pkgs/development/compilers/yosys/default.nix
+@@ -0,0 +1,50 @@
++{ stdenv, fetchFromGitHub, fetchFromBitbucket, pkgconfig, tcl, readline, libffi, python3, bison, flex }:
 +
 +stdenv.mkDerivation rec {
-+  name = "arachne-pnr-${version}";
++  name = "yosys-${version}";
 +  version = "2015.12.29";
 +
-+  src = fetchFromGitHub {
-+    owner = "cseed";
-+    repo = "arachne-pnr";
-+    rev = "1a4fdf96a7fd08806c032d41a2443c8e17c72c80";
-+    sha256 = "1dj7ycffwkmlsh12117fbybkdfnlhxbbxkbfgwfyvcgmg3cacgl1";
-+  };
++  srcs = [
++    (fetchFromGitHub {
++      owner = "cliffordwolf";
++      repo = "yosys";
++      rev = "1d62f8710f04fec405ef79b9e9a4a031afcf7d42";
++      sha256 = "0q1dk9in3gmrihb58pjckncx56lj7y4b6y34jgb68f0fh91fdvfx";
++      name = "yosys";
++    })
++    (fetchFromBitbucket {
++      owner = "alanmi";
++      repo = "abc";
++      rev = "c3698e053a7a";
++      sha256 = "05p0fvbr7xvb6w3d7j2r6gynr3ljb6r5q6jvn2zs3ysn2b003qwd";
++      name = "abc";
++    })
++  ];
++  sourceRoot = "yosys";
 +
++  buildInputs = [ pkgconfig tcl readline libffi python3 bison flex ];
 +  preBuild = ''
-+    makeFlags="DESTDIR=$out $makeFlags"
++    chmod -R u+w ../abc
++    ln -s ../abc abc
++    make config-gcc
++    echo 'ABCREV := default' >> Makefile.conf
++    makeFlags="PREFIX=$out $makeFlags"
 +  '';
-+  makeFlags = "ICEBOX=${icestorm}/share/icebox";
 +
 +  meta = {
-+    description = "Place and route tool for FPGAs";
++    description = "Framework for RTL synthesis tools";
 +    longDescription = ''
-+      Arachne-pnr implements the place and route step of
-+      the hardware compilation process for FPGAs. It
-+      accepts as input a technology-mapped netlist in BLIF
-+      format, as output by the Yosys [0] synthesis suite
-+      for example. It currently targets the Lattice
-+      Semiconductor iCE40 family of FPGAs [1]. Its output
-+      is a textual bitstream representation for assembly by
-+      the IceStorm [2] icepack command.
++      Yosys is a framework for RTL synthesis tools. It currently has
++      extensive Verilog-2005 support and provides a basic set of
++      synthesis algorithms for various application domains.
++
++      Yosys can be adapted to perform any synthesis job by combining
++      the existing passes (algorithms) using synthesis scripts and
++      adding additional passes as needed by extending the yosys C++
++      code base.
 +    '';
-+    homepage = https://github.com/cseed/arachne-pnr;
-+    license = stdenv.lib.licenses.gpl2;
++    homepage = http://www.clifford.at/yosys/;
++    license = stdenv.lib.licenses.isc;
 +    maintainers = [ stdenv.lib.maintainers.shell ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fe73bf83c9a0..6c8ea3194020 100644
+index 6c8ea3194020..d22600fd0eb3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3776,6 +3776,8 @@ let
+@@ -5001,6 +5001,8 @@ let
  
-   aliceml = callPackage ../development/compilers/aliceml { };
+   yasm = callPackage ../development/compilers/yasm { };
  
-+  arachne-pnr = callPackage ../development/compilers/arachne-pnr { };
++  yosys = callPackage ../development/compilers/yosys { };
 +
-   aspectj = callPackage ../development/compilers/aspectj { };
  
-   ats = callPackage ../development/compilers/ats { };
+   ### DEVELOPMENT / INTERPRETERS
+ 
