@@ -1,109 +1,108 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] atanks: use stdenv
-Date: Tue, 29 Dec 2015 19:54:18 +0000
-Message-ID: <12026.patch.b9f1140e4d14@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] tbe: r2048 -> 0.9.2.1
+Date: Tue, 29 Dec 2015 19:54:19 +0000
+Message-ID: <12026.patch.aca3851b88c9@nixpkgs.nixlore.dev>
 In-Reply-To: <12026@nixpkgs.nixlore.dev>
 References: <12026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12026/commits/b9f1140e4d14ef91a05e0e1eeda57b84fff5f627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12026/commits/aca3851b88c995e0cbb42bcf3822f5202fec7648
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This replaces use of builderDefsPackage (#4210).
+Also replace use of builderDefsPackage (#4210).
 ---
- pkgs/games/atanks/default.nix      | 65 +++++++++---------------------
- pkgs/games/atanks/default.upstream |  5 ---
- 2 files changed, 19 insertions(+), 51 deletions(-)
- delete mode 100644 pkgs/games/atanks/default.upstream
+ pkgs/games/the-butterfly-effect/default.nix | 76 ++++++---------------
+ 1 file changed, 20 insertions(+), 56 deletions(-)
 
-diff --git a/pkgs/games/atanks/default.nix b/pkgs/games/atanks/default.nix
-index 9ebfb724779d..4b9b097bbb7e 100644
---- a/pkgs/games/atanks/default.nix
-+++ b/pkgs/games/atanks/default.nix
-@@ -1,53 +1,26 @@
+diff --git a/pkgs/games/the-butterfly-effect/default.nix b/pkgs/games/the-butterfly-effect/default.nix
+index 3cf91e11a55e..8775fb103d8d 100644
+--- a/pkgs/games/the-butterfly-effect/default.nix
++++ b/pkgs/games/the-butterfly-effect/default.nix
+@@ -1,64 +1,28 @@
 -x@{builderDefsPackage
--  , allegro
+-  , qt4, box2d, which
+-  ,fetchsvn, cmake
 -  , ...}:
 -builderDefsPackage
--(a :  
--let 
--  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++ 
--    [];
-+{ stdenv, fetchurl, allegro }:
+-(a :
+-let
+-  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++
+-    ["fetchsvn"];
++{ stdenv, fetchurl, qt4, box2d, which, cmake }:
  
 -  buildInputs = map (n: builtins.getAttr n x)
 -    (builtins.attrNames (builtins.removeAttrs x helperArgNames));
 -  sourceInfo = rec {
--    baseName="atanks";
--    version = "6.2";
+-    baseName="tbe";
+-    revision="2048";
+-    version="r${revision}";
 -    name="${baseName}-${version}";
--    project="${baseName}";
--    url="mirror://sourceforge/project/${project}/${baseName}/${name}/${name}.tar.gz";
-+stdenv.mkDerivation rec {
-+  name = "atanks-${version}";
-+  version = "6.2";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/project/atanks/atanks/${name}/${name}.tar.gz";
-     sha256 = "1s1lb87ind0y9d6hmfaf1b9wks8q3hd6w5n9dibq75rxqmcfvlpy";
-   };
+-    url="https://tbe.svn.sourceforge.net/svnroot/tbe/trunk";
+-    hash="19pqpkil4r5y9j4nszkbs70lq720nvqw8g8magd8nf2n3l9nqm51";
+-  };
 -in
 -rec {
--  src = a.fetchurl {
+-  srcDrv = a.fetchsvn {
 -    url = sourceInfo.url;
--    sha256 = sourceInfo.sha256;
+-    sha256 = sourceInfo.hash;
+-    rev = sourceInfo.revision;
 -  };
+-  src = srcDrv + "/";
++stdenv.mkDerivation rec {
++  name = "tbe-${version}";
++  version = "0.9.2.1";
  
 -  inherit (sourceInfo) name version;
 -  inherit buildInputs;
-+  buildInputs = [ allegro ];
-+
-+  patchPhase = ''
-+    substituteInPlace Makefile --replace /usr $out
-+  '';
++  src = fetchurl {
++    url = "https://github.com/kaa-ching/tbe/archive/v${version}.tar.gz";
++    sha256 = "1cs4q9qiakfd2m1lvfsvfgf8yvhxzmc06glng5d80piwyn6ymzxg";
++  };
  
--  /* doConfigure should be removed if not needed */
--  phaseNames = ["fixInstall" "doMakeInstall"];
--  makeFlags=[
--    "PREFIX=$out/"
--  ];
--  fixInstall = a.fullDepEntry (''
--    sed -e "s@INSTALL=.*bin/install @INSTALL=install @" -i Makefile
--    sed -e "s@-g 0 -m ... -o 0@@" -i Makefile
--    sed -e 's@/usr/@'"$out"'@g' -i Makefile
--  '') ["doUnpack" "minInit"];
--      
+-  phaseNames = ["setVars" "doCmake" "doMakeInstall" "doDeploy"];
++  buildInputs = [ qt4 box2d which cmake ];
+ 
+-  setVars = a.noDepEntry ''
+-    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${a.box2d}/include/Box2D"
++  installPhase = ''
++    make DESTDIR=.. install
++    mkdir -p $out/bin
++    cp ../usr/games/tbe $out/bin
++    cp -r ../usr/share $out/
+   '';
+ 
+-  doDeploy = a.fullDepEntry ''
+-    mkdir -p "$out/share/tbe"
+-    cp -r . "$out/share/tbe/build-dir"
+-    mkdir -p "$out/bin"
+-    echo '#!${a.stdenv.shell}' >> "$out/bin/tbe"
+-    echo "$out/share/tbe/build-dir/tbe \"\$@\"" >> "$out/bin/tbe"
+-    chmod a+x "$out/bin/tbe"
+-  '' ["minInit" "doMake" "defEnsureDir"];
+-
 -  meta = {
-+  makeFlags = [ "PREFIX=$(out)/" "INSTALL=install" ];
-+
 +  meta = with stdenv.lib; {
-     description = "Atomic Tanks ballistics game";
+     description = "A physics-based game vaguely similar to Incredible Machine";
 -    maintainers = with a.lib.maintainers;
 -    [
 -      raskin
 -    ];
 -    platforms = with a.lib.platforms;
 -      linux;
--    downloadPage = "http://sourceforge.net/projects/atanks/files/atanks/";
--    inherit version;
-+    homepage = http://atanks.sourceforge.net/;
+-    license = a.stdenv.lib.licenses.gpl2;
+-  };
+-  passthru = {
+-    inherit srcDrv;
+-    updateInfo = {
+-      downloadPage = "http://sourceforge.net/projects/tbe/files/";
+-    };
++    homepage = http://the-butterfly-effect.org/;
 +    maintainers = [ maintainers.raskin ];
 +    platforms = platforms.linux;
++    license = licenses.gpl2;
    };
 -}) x
--
 +}
-diff --git a/pkgs/games/atanks/default.upstream b/pkgs/games/atanks/default.upstream
-deleted file mode 100644
-index f52364b3427f..000000000000
---- a/pkgs/games/atanks/default.upstream
-+++ /dev/null
-@@ -1,5 +0,0 @@
--url http://sourceforge.net/projects/atanks/files/atanks/
--version_link 'atanks[-][0-9.]+/$'
--version_link '[.]tar[.][a-z0-9]+/download'
--SF_redirect
--do_overwrite () { do_overwrite_just_version; }
