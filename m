@@ -1,38 +1,17 @@
-From: "Christian Theune" <ct@flyingcircus.io>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Disable Go-version-specific net packages to avoid accidental builds and dependencies.
-Date: Tue, 29 Dec 2015 08:35:55 +0000
-Message-ID: <12013.patch.94102eaa417d@nixpkgs.nixlore.dev>
-In-Reply-To: <12013@nixpkgs.nixlore.dev>
-References: <12013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs.boost: 1.59 -> 1.60
+Date: Tue, 29 Dec 2015 09:14:35 +0000
+Message-ID: <11878.c167753990@nixpkgs.nixlore.dev>
+In-Reply-To: <11878@nixpkgs.nixlore.dev>
+References: <11878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12013/commits/94102eaa417d6eada115277e900ee280910a6f18
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11878#issuecomment-167753990
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/go-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@peti Can hydra give me the set of packages that did build before this PR and do not anymore ? I can find the ”newly succeeding jobs”, the ”still failing jobs”, but not the newly failing ones (but I could have missed something). I have started to compare the outputs of `nix-env -qaP --store-path` before and after the boost update to see all the derivations that have been impacted and compare it to hydra output, but this will take some time.
 
-diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
-index 289098410d80..f480fb756e7f 100644
---- a/pkgs/top-level/go-packages.nix
-+++ b/pkgs/top-level/go-packages.nix
-@@ -70,6 +70,7 @@ let
-       "github.com/golang/net"
-     ];
-     propagatedBuildInputs = [ text crypto ];
-+    disabled = isGo14;
-   };
- 
-   net_go14 = buildFromGitHub {
-@@ -85,6 +86,7 @@ let
-       "github.com/golang/net"
-     ];
-     propagatedBuildInputs = [ text ];
-+    disabled = !isGo14;
-   };
- 
-   net = if isGo14 then net_go14 else net_go15;
+I'm gonna be busy for the next few days, but I'll do that after (unless wants to do it faster).
