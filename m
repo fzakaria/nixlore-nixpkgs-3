@@ -1,16 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `fetchFromBitbucket` should strip .hg_archival.txt files before hashing
-Date: Tue, 29 Dec 2015 04:49:57 +0000
-Message-ID: <12012@nixpkgs.nixlore.dev>
+Subject: Re: `fetchFromBitbucket` should strip .hg_archival.txt files before hashing
+Date: Tue, 29 Dec 2015 07:18:16 +0000
+Message-ID: <12012.c167738463@nixpkgs.nixlore.dev>
+In-Reply-To: <12012@nixpkgs.nixlore.dev>
+References: <12012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12012
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12012#issuecomment-167738463
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/12002 remarks that the hash changed in `fetchFromBitbucket` (even with `fetchzip`), and I think the .hg_archival.txt file contains non-local information about tags.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/12012
+What is this file even for? The modified timestamp is from 2013, just like the other files.
