@@ -1,15 +1,15 @@
-From: "fowlay" <fowlay@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xfe fails to build
-Date: Tue, 29 Dec 2015 13:24:48 +0000
-Message-ID: <12001.c167787289@nixpkgs.nixlore.dev>
-In-Reply-To: <12001@nixpkgs.nixlore.dev>
-References: <12001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: add download url
+Date: Tue, 29 Dec 2015 13:25:11 +0000
+Message-ID: <11942.closed.1451395511@nixpkgs.nixlore.dev>
+In-Reply-To: <11942@nixpkgs.nixlore.dev>
+References: <11942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12001#issuecomment-167787289
-X-GitHub-Login: fowlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11942
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is nixpkgs-unstable (mistyped in original post).
+Closed without merging.
