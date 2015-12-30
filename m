@@ -1,15 +1,15 @@
-From: "kragniz" <kragniz@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qmltermwidget: fix homepage url
-Date: Wed, 30 Dec 2015 16:53:04 +0000
-Message-ID: <12041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmltermwidget: fix homepage url
+Date: Wed, 30 Dec 2015 16:53:05 +0000
+Message-ID: <12041.c168033090@nixpkgs.nixlore.dev>
+In-Reply-To: <12041@nixpkgs.nixlore.dev>
+References: <12041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12041
-X-GitHub-Login: kragniz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12041#issuecomment-168033090
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/12041
-base-commit: 34123acd4f853ab53911a60c37e2cdf70a5a84fb
+By analyzing the blame information on this pull request, we identified @svenkeidel, @ttuegel and @joachifm to be potential reviewers
