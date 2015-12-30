@@ -1,15 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] override newaliases and mailq with symlinks
-Date: Wed, 30 Dec 2015 20:10:54 +0000
-Message-ID: <12033.c168066513@nixpkgs.nixlore.dev>
-In-Reply-To: <12033@nixpkgs.nixlore.dev>
-References: <12033@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] Migrate some more packages from builderDefsPackage to stdenv
+Date: Wed, 30 Dec 2015 20:20:52 +0000
+Message-ID: <12043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12033#issuecomment-168066513
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12043
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know ... this "fix" seems like a really bad idea. The build process is broken in some way, and this patch manually overwrites some of the broken artifacts (that we are aware of). I'd rather not merge this patch but fix the Postfix build process instead.
+A step in #4210. Note, also needed to do some minor package fixes to resolve unrelated build problems (new upstream URL, e.g.)
+
+Build verified using nox-review against recent nixos unstable.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12043
+base-commit: e402a2e670952f70c6f7f626a5d4183bce543585
