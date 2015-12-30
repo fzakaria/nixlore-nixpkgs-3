@@ -1,21 +1,21 @@
-From: "kragniz" <kragniz@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cool-retro-term fails to run
-Date: Wed, 30 Dec 2015 15:59:47 +0000
-Message-ID: <12027.c168023995@nixpkgs.nixlore.dev>
-In-Reply-To: <12027@nixpkgs.nixlore.dev>
-References: <12027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] facetimehd: PCIe webcam support for Macbooks
+Date: Wed, 30 Dec 2015 15:59:53 +0000
+Message-ID: <12038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12027#issuecomment-168023995
-X-GitHub-Login: kragniz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12038
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Although it's in the build inputs, it doesn't look like `qmltermwidget` is being added to the environment:
+It's still early days for this driver and users will have to perform the occasional rmmod/modprobe dance.
 
-```
-$ cat $(which cool-retro-term) | grep -i QMLTermWidget
-```
+That being said, it still beats restarting to OSX everytime for video meetings (Hangouts on Firefox and Chromium works).
 
-returns no results.
+This seems to behave reasonably on my MacBookPro11,3 running kernels 4.1, 4.2 and 4.3.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12038
+base-commit: 71a4d369832e54cb8bb732c97d1773eb14ed4bd6
