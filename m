@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/setup.sh: don't skip post-hooks
-Date: Wed, 30 Dec 2015 10:35:52 +0000
-Message-ID: <12032.c167974827@nixpkgs.nixlore.dev>
-In-Reply-To: <12032@nixpkgs.nixlore.dev>
-References: <12032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] override newaliases and mailq with symlinks
+Date: Wed, 30 Dec 2015 10:55:46 +0000
+Message-ID: <12033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12032#issuecomment-167974827
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12033
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree, that is counter-intuitive. Particularly considering the fact that pre hooks _are_ run.
+ref https://github.com/NixOS/nixpkgs/issues/12017
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12033
+base-commit: 8627b268746aebd2fda1f386647e5ff12bcfee95
