@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of builderDefsPackage
-Date: Tue, 29 Dec 2015 20:02:08 +0000
-Message-ID: <4210.c167865112@nixpkgs.nixlore.dev>
-In-Reply-To: <4210@nixpkgs.nixlore.dev>
-References: <4210@nixpkgs.nixlore.dev>
+Subject: Re: Chromium hiDPISupport ineffectual
+Date: Wed, 30 Dec 2015 03:30:43 +0000
+Message-ID: <4174.c167930668@nixpkgs.nixlore.dev>
+In-Reply-To: <4174@nixpkgs.nixlore.dev>
+References: <4174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4210#issuecomment-167865112
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4174#issuecomment-167930668
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rycee thanks! `24` left.
+I don't think any patches or compile flags are necessary any more.
