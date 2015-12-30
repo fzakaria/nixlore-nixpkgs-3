@@ -1,129 +1,116 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] allegro5unstable: use stdenv
-Date: Wed, 30 Dec 2015 20:20:56 +0000
-Message-ID: <12043.patch.9a47354a964f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] ois: use stdenv
+Date: Wed, 30 Dec 2015 20:20:57 +0000
+Message-ID: <12043.patch.abf836b06652@nixpkgs.nixlore.dev>
 In-Reply-To: <12043@nixpkgs.nixlore.dev>
 References: <12043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12043/commits/9a47354a964fd0b746dd753f0dd1ebf24ff9ce69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12043/commits/abf836b06652a3545fb8b009aeb0bb6600fe3479
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This replaces use of `builderDefsPackage`. Also change to download
-tarball from GNA as it is the new upstream home. Minor other fixes.
+This replaces use of `builderDefsPackage`.
 ---
- .../libraries/allegro/5-unstable.nix          | 81 +++++++------------
- .../libraries/allegro/5-unstable.upstream     |  7 --
- 2 files changed, 28 insertions(+), 60 deletions(-)
- delete mode 100644 pkgs/development/libraries/allegro/5-unstable.upstream
+ pkgs/development/libraries/ois/default.nix | 83 +++++++++-------------
+ 1 file changed, 32 insertions(+), 51 deletions(-)
 
-diff --git a/pkgs/development/libraries/allegro/5-unstable.nix b/pkgs/development/libraries/allegro/5-unstable.nix
-index dd0df768a689..e5a2c38ddab7 100644
---- a/pkgs/development/libraries/allegro/5-unstable.nix
-+++ b/pkgs/development/libraries/allegro/5-unstable.nix
-@@ -1,61 +1,36 @@
--
--x@{builderDefsPackage
--  , texinfo, libXext, xextproto, libX11, xproto, libXpm, libXt, libXcursor
--  , alsaLib, cmake, zlib, libpng, libvorbis, libXxf86dga, libXxf86misc
--  , xf86dgaproto, xf86miscproto, xf86vidmodeproto, libXxf86vm, openal, mesa
--  , kbproto, libjpeg, flac, inputproto, libXi, fixesproto, libXfixes
+diff --git a/pkgs/development/libraries/ois/default.nix b/pkgs/development/libraries/ois/default.nix
+index 67df3645eb90..25bb7a365f28 100644
+--- a/pkgs/development/libraries/ois/default.nix
++++ b/pkgs/development/libraries/ois/default.nix
+@@ -1,60 +1,41 @@
+-x@{builderDefsPackage, fetchurl
+-  , autoconf, automake, libtool, m4
+-  , libX11, xproto, libXi, inputproto
+-  , libXaw, libXmu, libXt
 -  , ...}:
 -builderDefsPackage
--(a :
--let
--  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++
+-(a :  
+-let 
+-  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++ 
 -    [];
 -
 -  buildInputs = map (n: builtins.getAttr n x)
 -    (builtins.attrNames (builtins.removeAttrs x helperArgNames));
 -  sourceInfo = rec {
--    baseName="allegro";
--    folderSuffix = "-unstable";
--    version = "5.1.11";
+-    baseName="ois";
+-    majorVersion="1";
+-    minorVersion="3";
+-    version="${majorVersion}.${minorVersion}";
 -    name="${baseName}-${version}";
--    project="alleg";
--    url="mirror://sourceforge/project/${project}/${baseName}${folderSuffix}/${version}/${name}.tar.gz";
--    hash="18fdppaqaf3g3rcqwhyvsmkzk3y14clz4l8cvmg4hvjgyf011f3i";
+-    url="mirror://sourceforge/project/wgois/Source%20Release/${version}/ois_v${majorVersion}-${minorVersion}.tar.gz";
+-    hash="18gs6xxhbqb91x2gm95hh1pmakimqim1k9c65h7ah6g14zc7dyjh";
 -  };
--in
++{ stdenv, fetchurl, autoconf, automake, libtool, libX11, xproto
++, libXi, inputproto, libXaw, libXmu, libXt }:
++
++let
++  majorVersion = "1";
++  minorVersion = "3";
+ in
 -rec {
 -  src = a.fetchurl {
 -    url = sourceInfo.url;
-+{ stdenv, fetchurl, texinfo, libXext, xextproto, libX11, xproto
-+, libXpm, libXt, libXcursor, alsaLib, cmake, zlib, libpng, libvorbis
-+, libXxf86dga, libXxf86misc, xf86dgaproto, xf86miscproto
-+, xf86vidmodeproto, libXxf86vm, openal, mesa, kbproto, libjpeg, flac
-+, inputproto, libXi, fixesproto, libXfixes }:
-+
-+stdenv.mkDerivation rec {
-+  name = "allegro-${version}";
-+  version = "5.1.11";
-+
-+  src = fetchurl {
-+    url = "http://download.gna.org/allegro/allegro-unstable/${version}/${name}.tar.gz";
-     sha256 = "0zz07gdyc6xflpvkknwgzsyyyh9qiwd69j42rm9cw1ciwcsic1vs";
-   };
+-    sha256 = sourceInfo.hash;
+-  };
  
 -  inherit (sourceInfo) name version;
 -  inherit buildInputs;
--
--  /* doConfigure should be removed if not needed */
--  phaseNames = ["patchIncludes" "doCmake" "doMakeInstall"];
--
--  patchIncludes = a.fullDepEntry ''
--    sed -e 's@/XInput2.h@/XI2.h@g' -i CMakeLists.txt src/*.c
--  '' ["minInit" "doUnpack"];
-+  buildInputs = [
-+    texinfo libXext xextproto libX11 xproto libXpm libXt libXcursor
-+    alsaLib cmake zlib libpng libvorbis libXxf86dga libXxf86misc
-+    xf86dgaproto xf86miscproto xf86vidmodeproto libXxf86vm openal mesa
-+    kbproto libjpeg flac inputproto libXi fixesproto libXfixes
++stdenv.mkDerivation rec {
++  name = "ois-${version}";
++  version = "${majorVersion}.${minorVersion}";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/project/wgois/Source%20Release/${version}/ois_v${majorVersion}-${minorVersion}.tar.gz";
++    sha256 = "18gs6xxhbqb91x2gm95hh1pmakimqim1k9c65h7ah6g14zc7dyjh";
++  };
+ 
+-  phaseNames = ["doPatch" "doConfigure" "doMakeInstall"];
++  patches = [
++    (fetchurl {
++      url = http://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-x86/dev-games/ois/files/ois-1.3-gcc47.patch;
++      sha256 = "026jw06n42bcrmg0sbdhzc4cqxsnf7fw30a2z9cigd9x282zhii8";
++      name = "gcc47.patch";
++    })
 +  ];
  
--  doCmake = a.fullDepEntry (''
--    export NIX_LDFLAGS="$NIX_LDFLAGS -lXext -lX11 -lXpm -lXcursor -lXxf86vm -lXi -lXfixes"
--    cmake -D CMAKE_INSTALL_PREFIX=$out -D CMAKE_SKIP_RPATH=ON .
--  '') ["minInit" "doUnpack" "addInputs"];
-+  patchPhase = ''
-+    sed -e 's@/XInput2.h@/XI2.h@g' -i CMakeLists.txt "src/"*.c
-+  '';
+-  patches = [(fetchurl {
+-    url = http://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-x86/dev-games/ois/files/ois-1.3-gcc47.patch;
+-    sha256 = "026jw06n42bcrmg0sbdhzc4cqxsnf7fw30a2z9cigd9x282zhii8";
+-    name = "gcc47.patch";
+-  })];
+   patchFlags = "-p0";
  
--  makeFlags = [
--  ];
-+  cmakeFlags = [ "-DCMAKE_SKIP_RPATH=ON" ];
+-  configureCommand = ''sh bootstrap; sh configure'';
++  buildInputs = [
++    autoconf automake libtool libX11 xproto libXi inputproto libXaw
++    libXmu libXt
++  ];
++
++  preConfigure = "sh bootstrap";
  
 -  meta = {
 +  meta = with stdenv.lib; {
-     description = "A game programming library";
--    license = a.lib.licenses.free; # giftware
+     description = "Object-oriented C++ input system";
 -    maintainers = with a.lib.maintainers;
 -    [
 -      raskin
 -    ];
 -    platforms = with a.lib.platforms;
 -      linux;
--    inherit version;
-+    homepage = http://liballeg.org/;
-+    license = licenses.zlib;
+-    license = a.lib.licenses.zlib;
 +    maintainers = [ maintainers.raskin ];
 +    platforms = platforms.linux;
++    license = licenses.zlib;
    };
+-  passthru = {
+-    updateInfo = {
+-      downloadPage = "http://sourceforge.net/projects/wgois/files/Source Release/";
+-    };
+-  };
 -}) x
+-
 +}
-diff --git a/pkgs/development/libraries/allegro/5-unstable.upstream b/pkgs/development/libraries/allegro/5-unstable.upstream
-deleted file mode 100644
-index e07829c08cc4..000000000000
---- a/pkgs/development/libraries/allegro/5-unstable.upstream
-+++ /dev/null
-@@ -1,7 +0,0 @@
--attribute_name allegro5
--url http://alleg.sourceforge.net/download.html
--version_link '/allegro-unstable/.*[.]tar[.].*/download$'
--SF_redirect
--do_overwrite () {
--  do_overwrite_just_version
--}
