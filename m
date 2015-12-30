@@ -1,98 +1,104 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] cgui: use stdenv
-Date: Wed, 30 Dec 2015 20:20:59 +0000
-Message-ID: <12043.patch.6ca0480de6a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] unicap: use stdenv
+Date: Wed, 30 Dec 2015 20:21:00 +0000
+Message-ID: <12043.patch.ffd09ecc60d2@nixpkgs.nixlore.dev>
 In-Reply-To: <12043@nixpkgs.nixlore.dev>
 References: <12043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12043/commits/6ca0480de6a6ad442455157d90605c4c2a4d2c3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12043/commits/ffd09ecc60d26863a33d2ece4a362bc9e585344e
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This replaces use of `builderDefsPackage`.
+This replaces use of `builderDefsPackage`. Also fix build.
 ---
- pkgs/development/libraries/cgui/default.nix | 65 ++++++---------------
- 1 file changed, 17 insertions(+), 48 deletions(-)
+ pkgs/development/libraries/unicap/default.nix | 70 +++++++------------
+ 1 file changed, 24 insertions(+), 46 deletions(-)
 
-diff --git a/pkgs/development/libraries/cgui/default.nix b/pkgs/development/libraries/cgui/default.nix
-index 6bd3dd41de74..0f1178622360 100644
---- a/pkgs/development/libraries/cgui/default.nix
-+++ b/pkgs/development/libraries/cgui/default.nix
-@@ -1,57 +1,26 @@
+diff --git a/pkgs/development/libraries/unicap/default.nix b/pkgs/development/libraries/unicap/default.nix
+index daec5a785662..604a1b7012af 100644
+--- a/pkgs/development/libraries/unicap/default.nix
++++ b/pkgs/development/libraries/unicap/default.nix
+@@ -1,56 +1,34 @@
 -x@{builderDefsPackage
--  , texinfo, allegro, perl
+-  , libusb, libraw1394, dcraw, intltool, perl
 -  , ...}:
 -builderDefsPackage
 -(a :  
 -let 
 -  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++ 
 -    [];
-+{ stdenv, fetchurl, texinfo, allegro, perl }:
++{ stdenv, fetchurl, libusb, libraw1394, dcraw, intltool, perl, v4l_utils }:
  
 -  buildInputs = map (n: builtins.getAttr n x)
 -    (builtins.attrNames (builtins.removeAttrs x helperArgNames));
 -  sourceInfo = rec {
--    baseName="cgui";
--    version="2.0.3";
+-    baseName="libunicap";
+-    version="0.9.12";
 -    name="${baseName}-${version}";
--    project="${baseName}";
--    url="mirror://sourceforge/project/${project}/${version}/${name}.tar.gz";
--    hash="00kk4xaw68m44awy8zq4g5plx372swwccvzshn68a0a8f3f2wi4x";
+-    url="http://www.unicap-imaging.org/downloads/${name}.tar.gz";
+-    hash="05zcnnm4dfc6idihfi0fq5xka6x86zi89wip2ca19yz768sd33s9";
 -  };
 -in
 -rec {
 -  src = a.fetchurl {
 -    url = sourceInfo.url;
 -    sha256 = sourceInfo.hash;
--  };
 +stdenv.mkDerivation rec {
-+  name = "cgui-${version}";
-+  version="2.0.3";
++  name = "libunicap-${version}";
++  version="0.9.12";
++
++  src = fetchurl {
++    url = "http://www.unicap-imaging.org/downloads/${name}.tar.gz";
++    sha256 = "05zcnnm4dfc6idihfi0fq5xka6x86zi89wip2ca19yz768sd33s9";
+   };
  
 -  inherit (sourceInfo) name version;
 -  inherit buildInputs;
-+  src = fetchurl {
-+    url = "mirror://sourceforge/project/cgui/${version}/${name}.tar.gz";
-+    sha256 = "00kk4xaw68m44awy8zq4g5plx372swwccvzshn68a0a8f3f2wi4x";
-+  };
++  buildInputs = [ libusb libraw1394 dcraw intltool perl v4l_utils ];
  
 -  /* doConfigure should be removed if not needed */
--  phaseNames = ["genMakefile" "doMakeInstall"];
-+  buildInputs = [ texinfo allegro perl ];
+-  phaseNames = ["fixIncludes" "fixMakefiles" "doConfigure" "doMakeInstall"];
++  patches = [
++    # Debian has a patch that fixes the build.
++    (fetchurl {
++      url = "https://sources.debian.net/data/main/u/unicap/0.9.12-2/debian/patches/1009_v4l1.patch";
++      sha256 = "1lgypmhdj681m7d1nmzgvh19cz8agj2f31wlnfib0ha8i3g5hg5w";
++    })
++  ];
  
--  genMakefile = a.fullDepEntry (''
-+  configurePhase = ''
-     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -fPIC"
-     sh fix.sh unix
--  '') ["minInit" "doUnpack" "addInputs"];
--      
--  makeFlags = [
--    "SYSTEM_DIR=$out"
--  ];
+-  fixIncludes = a.fullDepEntry (''
++  postPatch = ''
+     find . -type f -exec sed -e '/linux\/types\.h/d' -i '{}' ';'
+-  '') ["minInit" "doUnpack"];
+-
+-  fixMakefiles = a.fullDepEntry (''
+     sed -e 's@/etc/udev@'"$out"'/&@' -i data/Makefile.*
+-  '') ["minInit" "doUnpack"];
 +  '';
  
 -  meta = {
-+  makeFlags = [ "SYSTEM_DIR=$(out)" ];
-+
 +  meta = with stdenv.lib; {
-     description = "A multiplatform basic GUI library";
+     description = "Universal video capture API";
 -    maintainers = with a.lib.maintainers;
 -    [
 -      raskin
 -    ];
 -    platforms = with a.lib.platforms;
 -      linux;
--  };
--  passthru = {
--    updateInfo = {
--      downloadPage = "http://sourceforge.net/projects/cgui/files/";
--    };
+-    broken = true;
++    homepage = http://www.unicap-imaging.org/;
 +    maintainers = [ maintainers.raskin ];
++    license = licenses.gpl2Plus;
 +    platforms = platforms.linux;
    };
+-  passthru = {
+-    updateInfo = {
+-      downloadPage = "http://unicap-imaging.org/download.htm";
+-    };
+-  };
 -}) x
 -
 +}
