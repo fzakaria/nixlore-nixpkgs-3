@@ -1,30 +1,15 @@
-From: "Anders Papitto" <anderspapitto@gmail.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam: use libstdc++ from host, not steam runtime
-Date: Wed, 30 Dec 2015 06:27:32 +0000
-Message-ID: <12029.patch.2376bf9e1566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: use libstdc++ from host, not steam runtime
+Date: Wed, 30 Dec 2015 06:27:33 +0000
+Message-ID: <12029.c167944905@nixpkgs.nixlore.dev>
 In-Reply-To: <12029@nixpkgs.nixlore.dev>
 References: <12029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12029/commits/2376bf9e1566264823d798c88df858f5b9d0be07
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12029#issuecomment-167944905
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/steam/chrootenv.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
-index fc0e70e43549..db7938aded67 100644
---- a/pkgs/games/steam/chrootenv.nix
-+++ b/pkgs/games/steam/chrootenv.nix
-@@ -57,6 +57,7 @@ buildFHSUserEnv {
- 
-   profile = ''
-     export STEAM_RUNTIME=/steamrt
-+    export LD_PRELOAD='/lib32/libstdc++.so.6'
-   '';
- 
-   runScript = "steam";
+By analyzing the blame information on this pull request, we identified @abbradar, @hrdinka and @svanderburg to be potential reviewers
