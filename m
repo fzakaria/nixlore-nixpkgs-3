@@ -1,12 +1,12 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] allegro: use stdenv
-Date: Wed, 30 Dec 2015 20:20:54 +0000
-Message-ID: <12043.patch.bbd253b569bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] allegro5: use stdenv
+Date: Wed, 30 Dec 2015 20:20:55 +0000
+Message-ID: <12043.patch.f37279aebc9a@nixpkgs.nixlore.dev>
 In-Reply-To: <12043@nixpkgs.nixlore.dev>
 References: <12043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12043/commits/bbd253b569bf0ada40e4b177c22568086a82165f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12043/commits/f37279aebc9a0fa6a60727cb410a9d2d7655a4ab
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,73 +15,75 @@ Content-Transfer-Encoding: 8bit
 This replaces use of `builderDefsPackage`. Also change to download
 tarball from GNA as it is the new upstream home. Minor other fixes.
 ---
- .../development/libraries/allegro/default.nix | 75 ++++++-------------
- 1 file changed, 23 insertions(+), 52 deletions(-)
+ pkgs/development/libraries/allegro/5.nix      | 69 ++++++-------------
+ pkgs/development/libraries/allegro/5.upstream |  7 --
+ 2 files changed, 22 insertions(+), 54 deletions(-)
+ delete mode 100644 pkgs/development/libraries/allegro/5.upstream
 
-diff --git a/pkgs/development/libraries/allegro/default.nix b/pkgs/development/libraries/allegro/default.nix
-index 6d31087968cc..deb3a6877e89 100644
---- a/pkgs/development/libraries/allegro/default.nix
-+++ b/pkgs/development/libraries/allegro/default.nix
-@@ -1,59 +1,30 @@
+diff --git a/pkgs/development/libraries/allegro/5.nix b/pkgs/development/libraries/allegro/5.nix
+index 793b57c676b5..6f05afa4f480 100644
+--- a/pkgs/development/libraries/allegro/5.nix
++++ b/pkgs/development/libraries/allegro/5.nix
+@@ -1,56 +1,31 @@
++{ stdenv, fetchurl, texinfo, libXext, xextproto, libX11, xproto
++, libXpm, libXt, libXcursor, alsaLib, cmake, zlib, libpng, libvorbis
++, libXxf86dga, libXxf86misc, xf86dgaproto, xf86miscproto
++, xf86vidmodeproto, libXxf86vm, openal, mesa, kbproto, libjpeg, flac }:
+ 
 -x@{builderDefsPackage
 -  , texinfo, libXext, xextproto, libX11, xproto, libXpm, libXt, libXcursor
 -  , alsaLib, cmake, zlib, libpng, libvorbis, libXxf86dga, libXxf86misc
 -  , xf86dgaproto, xf86miscproto, xf86vidmodeproto, libXxf86vm, openal, mesa
+-  , kbproto, libjpeg, flac
 -  , ...}:
 -builderDefsPackage
 -(a :
 -let
 -  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++
 -    [];
-+{ stdenv, fetchurl, texinfo, libXext, xextproto, libX11, xproto
-+, libXpm, libXt, libXcursor, alsaLib, cmake, zlib, libpng, libvorbis
-+, libXxf86dga, libXxf86misc, xf86dgaproto, xf86miscproto
-+, xf86vidmodeproto, libXxf86vm, openal, mesa }:
++stdenv.mkDerivation rec {
++  name = "allegro-${version}";
++  version = "5.0.11";
  
 -  buildInputs = map (n: builtins.getAttr n x)
 -    (builtins.attrNames (builtins.removeAttrs x helperArgNames));
 -  sourceInfo = rec {
 -    baseName="allegro";
--    version="4.4.2";
+-    version = "5.0.11";
 -    name="${baseName}-${version}";
 -    project="alleg";
 -    url="mirror://sourceforge/project/${project}/${baseName}/${version}/${name}.tar.gz";
--    hash="1p0ghkmpc4kwij1z9rzxfv7adnpy4ayi0ifahlns1bdzgmbyf88v";
+-    hash="18fdppaqaf3g3rcqwhyvsmkzk3y14clz4l8cvmg4hvjgyf011f3i";
 -  };
 -in
 -rec {
 -  src = a.fetchurl {
 -    url = sourceInfo.url;
--    sha256 = sourceInfo.hash;
--  };
--
++  src = fetchurl {
++    url = "http://download.gna.org/allegro/allegro/${version}/${name}.tar.gz";
+     sha256 = "0cd51qrh97jrr0xdmnivqgwljpmizg8pixsgvc4blqqlaz4i9zj9";
+   };
+ 
 -  inherit (sourceInfo) name version;
 -  inherit buildInputs;
 -
 -  /* doConfigure should be removed if not needed */
 -  phaseNames = ["doCmake" "doMakeInstall"];
-+stdenv.mkDerivation rec {
-+  name = "allegro-${version}";
-+  version="4.4.2";
- 
+-
 -  doCmake = a.fullDepEntry (''
 -    export NIX_LDFLAGS="$NIX_LDFLAGS -lXext -lX11 -lXpm -lXcursor -lXxf86vm"
 -    cmake -D CMAKE_INSTALL_PREFIX=$out -D CMAKE_SKIP_RPATH=ON .
 -  '') ["minInit" "doUnpack" "addInputs"];
-+  src = fetchurl {
-+    url = "http://download.gna.org/allegro/allegro/${version}/${name}.tar.gz";
-+    sha256 = "1p0ghkmpc4kwij1z9rzxfv7adnpy4ayi0ifahlns1bdzgmbyf88v";
-+  };
- 
+-
 -  makeFlags = [
 +  buildInputs = [
 +    texinfo libXext xextproto libX11 xproto libXpm libXt libXcursor
 +    alsaLib cmake zlib libpng libvorbis libXxf86dga libXxf86misc
 +    xf86dgaproto xf86miscproto xf86vidmodeproto libXxf86vm openal mesa
++    kbproto libjpeg flac
    ];
  
 -  meta = {
--    branch = "4";
 +  cmakeFlags = [ "-DCMAKE_SKIP_RPATH=ON" ];
 +
 +  meta = with stdenv.lib; {
@@ -93,15 +95,24 @@ index 6d31087968cc..deb3a6877e89 100644
 -    ];
 -    platforms = with a.lib.platforms;
 -      linux;
--  };
--  passthru = {
--    updateInfo = {
--      downloadPage = "http://sourceforge.net/projects/alleg/files/";
--    };
+-    inherit version;
 +    homepage = http://liballeg.org/;
-+    license = licenses.free; # giftware
++    license = licenses.zlib;
 +    maintainers = [ maintainers.raskin ];
 +    platforms = platforms.linux;
    };
 -}) x
 +}
+diff --git a/pkgs/development/libraries/allegro/5.upstream b/pkgs/development/libraries/allegro/5.upstream
+deleted file mode 100644
+index 9d139383fe3d..000000000000
+--- a/pkgs/development/libraries/allegro/5.upstream
++++ /dev/null
+@@ -1,7 +0,0 @@
+-attribute_name allegro5
+-url http://alleg.sourceforge.net/download.html
+-version_link '[.]tar[.].*/download$'
+-SF_redirect
+-do_overwrite () {
+-  do_overwrite_just_version
+-}
