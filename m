@@ -1,16 +1,23 @@
-From: "phunehehe" <phunehehe@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] override newaliases and mailq with symlinks
-Date: Wed, 30 Dec 2015 10:56:30 +0000
-Message-ID: <12033.c167976615@nixpkgs.nixlore.dev>
-In-Reply-To: <12033@nixpkgs.nixlore.dev>
-References: <12033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg: add meta.platforms
+Date: Wed, 30 Dec 2015 11:49:36 +0000
+Message-ID: <12034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12033#issuecomment-167976615
-X-GitHub-Login: phunehehe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12034
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti I'm sure this is ugly, but just FTR it seems to work
-feel free to close in favor of a cleaner fix :)
+Add it to the generator script (generate-expr-from-tarballs.pl) and then
+add the updated generated file (pkgs/servers/x11/xorg/default.nix) after
+performing the steps outlined in the generator script.
+
+NOTE: People seem to have updated .../default.nix manually (even though
+it has a "THIS IS A GENERATED FILE.  DO NOT EDIT!" header), so I had to
+skip some changes to not downgrade several packages.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12034
+base-commit: 468f698f609e123bb0ffae67181d07ac99eb2204
