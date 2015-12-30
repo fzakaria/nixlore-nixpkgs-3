@@ -1,15 +1,15 @@
-From: "commandodev" <commandodev@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHCJS builds failing
-Date: Wed, 30 Dec 2015 10:22:55 +0000
-Message-ID: <12030.c167973504@nixpkgs.nixlore.dev>
-In-Reply-To: <12030@nixpkgs.nixlore.dev>
-References: <12030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/setup.sh: don't skip post-hooks
+Date: Wed, 30 Dec 2015 10:25:04 +0000
+Message-ID: <12032.c167973892@nixpkgs.nixlore.dev>
+In-Reply-To: <12032@nixpkgs.nixlore.dev>
+References: <12032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12030#issuecomment-167973504
-X-GitHub-Login: commandodev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12032#issuecomment-167973892
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @benmos! When are you up in London next, it's been ages :-)
+By analyzing the blame information on this pull request, we identified @edolstra, @MarcWeber and @peti to be potential reviewers
