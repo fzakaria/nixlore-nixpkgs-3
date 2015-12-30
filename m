@@ -1,18 +1,15 @@
-From: "rvlander" <rvlander@users.noreply.github.com>
+From: "commandodev" <commandodev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Speed dreams seems broken.
-Date: Wed, 30 Dec 2015 10:02:29 +0000
-Message-ID: <12031@nixpkgs.nixlore.dev>
+Subject: Re: GHCJS builds failing
+Date: Wed, 30 Dec 2015 10:22:55 +0000
+Message-ID: <12030.c167973504@nixpkgs.nixlore.dev>
+In-Reply-To: <12030@nixpkgs.nixlore.dev>
+References: <12030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12031
-X-GitHub-Login: rvlander
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12030#issuecomment-167973504
+X-GitHub-Login: commandodev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fetch url does not seem to be available anymore.
-
-A new version of SD is to be released soon. Maybe it is worth waiting a bit before fixing the expression.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/12031
+Thanks @benmos! When are you up in London next, it's been ages :-)
