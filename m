@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Transparent VM-based cross-platform evaluation of nixpkgs
-Date: Wed, 30 Dec 2015 16:17:58 +0000
-Message-ID: <12039.c168026458@nixpkgs.nixlore.dev>
-In-Reply-To: <12039@nixpkgs.nixlore.dev>
-References: <12039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [emacs-packages] popup-mode: remove manual derivation (hence also bump 0.5.2 -> 0.5.3)
+Date: Wed, 30 Dec 2015 16:24:40 +0000
+Message-ID: <12037.c168028013@nixpkgs.nixlore.dev>
+In-Reply-To: <12037@nixpkgs.nixlore.dev>
+References: <12037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12039#issuecomment-168026458
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12037#issuecomment-168028013
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy says this is probably better suited to a build hook, which makes this all look a bit more like the idea I think @nbp mentioned to me back at NixCon. I'd support that, too, if it could lead to similar outcomes :grinning:
+Travis failure is due to a pre-existing, unrelated issue.
