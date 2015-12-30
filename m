@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cool-retro-term fails to run
-Date: Wed, 30 Dec 2015 17:22:12 +0000
-Message-ID: <12027.c168038064@nixpkgs.nixlore.dev>
-In-Reply-To: <12027@nixpkgs.nixlore.dev>
-References: <12027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yosys, arachne-pnr, icestorm: init
+Date: Wed, 30 Dec 2015 17:44:05 +0000
+Message-ID: <12025.merged.1451497445@nixpkgs.nixlore.dev>
+In-Reply-To: <12025@nixpkgs.nixlore.dev>
+References: <12025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12027#issuecomment-168038064
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12025
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that's because there are more serious problems with how `qmltermwidget` is packaged.
-
-@svenkeidel You are the maintainer of `qmltermwidget`, can you help us out here? I've taken a look at the package and I can't get it to respect Qt's QML import paths during installation.
+Merged into master as 51c9093ce7c7ef2c057f1048f439e7fd06f3676b.
