@@ -1,15 +1,21 @@
-From: "d4g" <d4g@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update arduino package from 1.0.6 to 1.6.5-r3
-Date: Tue, 29 Dec 2015 23:07:02 +0000
-Message-ID: <10047.c167897320@nixpkgs.nixlore.dev>
-In-Reply-To: <10047@nixpkgs.nixlore.dev>
-References: <10047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: cudatoolkit: add version 7.5
+Date: Thu, 31 Dec 2015 12:55:45 +0000
+Message-ID: <9797.c168190864@nixpkgs.nixlore.dev>
+In-Reply-To: <9797@nixpkgs.nixlore.dev>
+References: <9797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10047#issuecomment-167897320
-X-GitHub-Login: d4g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9797#issuecomment-168190864
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@brodul I am also interested in getting digispark working. How did you manage to get it working? Did you patch the additional libs after you downloaded them with the arduino gui? Or did you manage to automate this process with a nix package?
+There have been two other PRs for updating to 7.5 already, but no more comments about this issue (why 7.0 -> 7.5 breaks the IDE). If people really want 7.5, I guess we can merge this PR and add a warning (comment) that the IDE is broken.
+
+But I don't think we should move the "cudatoolkit" attribute from 7.0 to 7.5 until the IDE works properly.
+
+Thoughts?
+
+CC @edolstra, @anderspapitto, @spwhitt.
