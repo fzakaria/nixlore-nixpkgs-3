@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] command-not-found: add NIX_AUTO_RUN option, to automatically invoke nix-shell
-Date: Thu, 31 Dec 2015 11:58:14 +0000
-Message-ID: <12000.c168182142@nixpkgs.nixlore.dev>
-In-Reply-To: <12000@nixpkgs.nixlore.dev>
-References: <12000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: patch to stop hard coding SHELL
+Date: Thu, 31 Dec 2015 12:07:30 +0000
+Message-ID: <12047.c168183736@nixpkgs.nixlore.dev>
+In-Reply-To: <12047@nixpkgs.nixlore.dev>
+References: <12047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12000#issuecomment-168182142
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12047#issuecomment-168183736
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
+whee
