@@ -1,25 +1,15 @@
-From: "exi" <exi@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark-qt: make wireshark-qt build and run again
-Date: Thu, 31 Dec 2015 12:33:57 +0000
-Message-ID: <12048.c168186536@nixpkgs.nixlore.dev>
-In-Reply-To: <12048@nixpkgs.nixlore.dev>
-References: <12048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: use libstdc++ from host, not steam runtime
+Date: Thu, 31 Dec 2015 12:36:37 +0000
+Message-ID: <12029.c168187437@nixpkgs.nixlore.dev>
+In-Reply-To: <12029@nixpkgs.nixlore.dev>
+References: <12029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12048#issuecomment-168186536
-X-GitHub-Login: exi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12029#issuecomment-168187437
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti you where right, i think i got a bit carried away with the PR.
-I deleted most of the unnecessary code.
-zlib is required by gtk and qt versions of wireshark.
-the wireshark-qt binary seems to be called "wireshark".
-
-I will debug some more as it seems that building wireshark-gtk from master results in a broken binary as well:
-    libpangocairo-1.0.so.0 => not found
-    libcairo.so.2 => not found
-    libgdk_pixbuf-2.0.so.0 => not found
-    libpango-1.0.so.0 => not found
-I will adjust the build includes accordingly
+We have pull requests and patches to use native `libstdc++` from time to time -- I wanted to add a `useNativeLibstdc` option but I wanted to have at least one positive report about its usage first ~_^. So far it seems native `libstdc++` doesn't solve these problems.
