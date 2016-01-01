@@ -1,15 +1,15 @@
-From: "kragniz" <kragniz@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: Fix cool-retro-term dependencies
-Date: Fri, 01 Jan 2016 18:18:11 +0000
-Message-ID: <12040.closed.1451672291@nixpkgs.nixlore.dev>
-In-Reply-To: <12040@nixpkgs.nixlore.dev>
-References: <12040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinc module: Ed25519PrivateKeyFile, BindToAddress
+Date: Fri, 01 Jan 2016 20:27:39 +0000
+Message-ID: <12009.c168335891@nixpkgs.nixlore.dev>
+In-Reply-To: <12009@nixpkgs.nixlore.dev>
+References: <12009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12040
-X-GitHub-Login: kragniz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12009#issuecomment-168335891
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+:+1:  this correctly adds the options that tinc would need
