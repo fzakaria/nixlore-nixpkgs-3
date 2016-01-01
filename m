@@ -1,34 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "svenkeidel" <svenkeidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot add printer with GNOME GUI (grayed out)
-Date: Fri, 01 Jan 2016 09:21:27 +0000
-Message-ID: <12058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cool-retro-term: add missing dependencies and fix qmltermwidget, fixes #12027
+Date: Fri, 01 Jan 2016 11:07:42 +0000
+Message-ID: <12059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12058
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12059
+X-GitHub-Login: svenkeidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Open `gnome-control-center` and select "Printers". The "Add new printer" button is grayed out, making it impossible to add a printer.
+This fixes #12027 at least for me. @ttuegel, @kragniz, let me know if it also works for you.
 
-This is what the program prints to the terminal:
-
-```
-(gnome-control-center:16664): printers-cc-panel-WARNING **: Your system does not have the cups-pk-helper's policy "org.opensuse.cupspkhelper.mechanism.all-edit" installed. Please check your installation
-```
-
-Relevant configuration.nix snippet:
-
-```
-  services = {
-    ...
-    printing.enable = true;
-    xserver.desktopManager.gnome3.enable = true;
-  };
-```
-
-(I don't know if this is relevant, but I found `gnome.libgnomecups` package in nixpkgs, but it is for GNOME 2.)
+Best,
+Sven
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/12058
+GitHub: https://github.com/NixOS/nixpkgs/pull/12059
+base-commit: a413b8fde1f82474133491b84321897de1e44cae
