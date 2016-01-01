@@ -1,19 +1,15 @@
-From: "exi" <exi@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bomi: fix missing build dependency
-Date: Fri, 01 Jan 2016 13:57:45 +0000
-Message-ID: <12061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bomi: fix missing build dependency
+Date: Fri, 01 Jan 2016 13:57:46 +0000
+Message-ID: <12061.c168308702@nixpkgs.nixlore.dev>
+In-Reply-To: <12061@nixpkgs.nixlore.dev>
+References: <12061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12061
-X-GitHub-Login: exi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12061#issuecomment-168308702
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build fails without specifying qtquickcontrols as a build input.
-
-Failing trunk build: https://hydra.nixos.org/build/29218219
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/12061
-base-commit: a413b8fde1f82474133491b84321897de1e44cae
+By analyzing the blame information on this pull request, we identified @abbradar, @ttuegel and @wkennington to be potential reviewers
