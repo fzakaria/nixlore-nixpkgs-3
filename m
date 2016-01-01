@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashplayer: 11.2.202.554 -> 11.2.202.559
-Date: Fri, 01 Jan 2016 22:09:45 +0000
-Message-ID: <12066.c168340878@nixpkgs.nixlore.dev>
-In-Reply-To: <12066@nixpkgs.nixlore.dev>
-References: <12066@nixpkgs.nixlore.dev>
+Subject: Re: Cannot add printer with GNOME GUI (grayed out)
+Date: Fri, 01 Jan 2016 22:34:40 +0000
+Message-ID: <12058.c168343974@nixpkgs.nixlore.dev>
+In-Reply-To: <12058@nixpkgs.nixlore.dev>
+References: <12058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12066#issuecomment-168340878
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12058#issuecomment-168343974
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Picked to 15.09 as well.
+I added cups-pk-helper to master branch in commit 92a0140ff83d4622861b0cdbfafe0295ae1afcda.
