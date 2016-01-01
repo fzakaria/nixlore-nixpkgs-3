@@ -1,31 +1,17 @@
-From: "Reno Reckling" <exi@wthack.de>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bomi: fix missing build dependency
-Date: Fri, 01 Jan 2016 13:57:46 +0000
-Message-ID: <12061.patch.a60418a7705a@nixpkgs.nixlore.dev>
-In-Reply-To: <12061@nixpkgs.nixlore.dev>
-References: <12061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] platformio: init at 2.7.0
+Date: Fri, 01 Jan 2016 14:07:43 +0000
+Message-ID: <12062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12061/commits/a60418a7705a4a835bebbd7e8d9e133ec245ef00
-X-GitHub-Login: exi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12062
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build fails without specifying qtquickcontrols as a build input
----
- pkgs/applications/video/bomi/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Platformio, http://platformio.org , is a nice tool for managing embedded cross compile toolchians, libraries, and other build tools.
 
-diff --git a/pkgs/applications/video/bomi/default.nix b/pkgs/applications/video/bomi/default.nix
-index 36da9d320721..f1a999e5554e 100644
---- a/pkgs/applications/video/bomi/default.nix
-+++ b/pkgs/applications/video/bomi/default.nix
-@@ -56,6 +56,7 @@ stdenv.mkDerivation rec {
-                   libvdpau
-                   libva
-                   libbluray
-+                  qtquickcontrols
-                 ]
-                 ++ optional jackSupport jack
-                 ++ optional portaudioSupport portaudio
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12062
+base-commit: ca8ef0fa1d973548f85c3318f7e3d517a0f8130e
