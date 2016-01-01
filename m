@@ -1,15 +1,15 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cool-retro-term: add missing dependencies and fix qmltermwidget, fixes #12027
-Date: Fri, 01 Jan 2016 14:22:08 +0000
-Message-ID: <12059.c168310077@nixpkgs.nixlore.dev>
-In-Reply-To: <12059@nixpkgs.nixlore.dev>
-References: <12059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xf86-input-wacom: 0.31.0 -> 0.32.0
+Date: Fri, 01 Jan 2016 14:54:35 +0000
+Message-ID: <12060.merged.1451660075@nixpkgs.nixlore.dev>
+In-Reply-To: <12060@nixpkgs.nixlore.dev>
+References: <12060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12059#issuecomment-168310077
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12060
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: Works here.
+Merged into master as 3bd03f31419f4f2fb02990df600db253173f1e3f.
