@@ -1,15 +1,15 @@
-From: "VShell" <VShell@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Re-organise firefox
-Date: Fri, 01 Jan 2016 22:04:50 +0000
-Message-ID: <12065.c168340719@nixpkgs.nixlore.dev>
-In-Reply-To: <12065@nixpkgs.nixlore.dev>
-References: <12065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashplayer: 11.2.202.554 -> 11.2.202.559
+Date: Fri, 01 Jan 2016 22:09:45 +0000
+Message-ID: <12066.c168340878@nixpkgs.nixlore.dev>
+In-Reply-To: <12066@nixpkgs.nixlore.dev>
+References: <12066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12065#issuecomment-168340719
-X-GitHub-Login: VShell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12066#issuecomment-168340878
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I was considering that, but went with top-level attributes just in case there's something I'm missing. If nobody can think of a reason to keep them as top-level attributes, I'd be happy with `firefox.unwrapped`.
+Picked to 15.09 as well.
