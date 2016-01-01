@@ -1,45 +1,17 @@
-From: "Reno Reckling" <exi@wthack.de>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kmymoney: enable kbanking support
-Date: Fri, 01 Jan 2016 21:10:55 +0000
-Message-ID: <12070.patch.73e5d2338717@nixpkgs.nixlore.dev>
-In-Reply-To: <12070@nixpkgs.nixlore.dev>
-References: <12070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] softhsm: init -> 2.1.0
+Date: Fri, 01 Jan 2016 21:11:19 +0000
+Message-ID: <12071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12070/commits/73e5d2338717843c4032cb772ae8c9c66212fb68
-X-GitHub-Login: exi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12071
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this will add hbci capabilities to kmymoney
----
- pkgs/applications/office/kmymoney/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+SoftHSM is an implementation of a cryptographic store accessible through a PKCS #11 interface. You can use it to explore PKCS #11 without having a Hardware Security Module. It is being developed as a part of the OpenDNSSEC project. SoftHSM uses Botan for its cryptographic operations.
 
-diff --git a/pkgs/applications/office/kmymoney/default.nix b/pkgs/applications/office/kmymoney/default.nix
-index 942b92c055e2..8884c78e883d 100644
---- a/pkgs/applications/office/kmymoney/default.nix
-+++ b/pkgs/applications/office/kmymoney/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, cmake, kdelibs, automoc4, kdepimlibs, gettext, pkgconfig
- , shared_mime_info, perl, boost, gpgme, gmpxx, libalkimia, libofx, libical
--, doxygen }:
-+, doxygen, aqbanking, gwenhywfar }:
- 
- stdenv.mkDerivation rec {
-   name = "kmymoney-4.7.2";
-@@ -10,8 +10,12 @@ stdenv.mkDerivation rec {
-     sha256 = "0g9rakjx7zmw4bf7m5516rrx0n3bl2by3nn24iiz9209yfgw5cmz";
-   };
- 
-+  cmakeFlags = [
-+    "-DENABLE_KBANKING='true'"
-+  ];
-+
-   buildInputs = [ kdepimlibs perl boost gpgme gmpxx libalkimia libofx libical
--                  doxygen ];
-+                  doxygen aqbanking gwenhywfar ];
-   nativeBuildInputs = [ cmake automoc4 gettext shared_mime_info pkgconfig ];
- 
-   KDEDIRS = libalkimia;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12071
+base-commit: 3841029b81710846d8a46824b9bb481410f4a7d2
