@@ -1,55 +1,49 @@
 From: "Matthew O'Gorman" <mog@rldn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] build-fhs-userenv: added the option meta to be passed down to the final derivation.
-Date: Fri, 01 Jan 2016 14:07:44 +0000
-Message-ID: <12062.patch.c87ef760276b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] click_5: init at 5.1
+Date: Fri, 01 Jan 2016 14:07:45 +0000
+Message-ID: <12062.patch.ecac5e9f671d@nixpkgs.nixlore.dev>
 In-Reply-To: <12062@nixpkgs.nixlore.dev>
 References: <12062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12062/commits/c87ef760276b630a2467ef489c4ce00a738d4c57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12062/commits/ecac5e9f671db3d6677f1349ad1b4354e12b6c15
 X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/build-fhs-userenv/default.nix | 3 ++-
- pkgs/top-level/all-packages.nix                  | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/pkgs/build-support/build-fhs-userenv/default.nix b/pkgs/build-support/build-fhs-userenv/default.nix
-index 54ce3e768975..5db0d98b79a8 100644
---- a/pkgs/build-support/build-fhs-userenv/default.nix
-+++ b/pkgs/build-support/build-fhs-userenv/default.nix
-@@ -1,5 +1,5 @@
- { runCommand, lib, writeText, writeScriptBin, stdenv, bash, ruby } :
--{ env, runScript ? "${bash}/bin/bash", extraBindMounts ? [], extraInstallCommands ? "" } :
-+{ env, runScript ? "${bash}/bin/bash", extraBindMounts ? [], extraInstallCommands ? "", importMeta ? {} } :
- 
- let
-   name = env.pname;
-@@ -26,6 +26,7 @@ let
-   '';
- 
- in runCommand name {
-+  meta = importMeta;
-   passthru.env =
-     runCommand "${name}-shell-env" {
-       shellHook = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 992719704608..b6f85d1adf78 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -279,10 +279,11 @@ let
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 71980a33e2dc..8d8935a63541 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2629,6 +2629,26 @@ in modules // {
+     };
    };
  
-   buildFHSUserEnv = args: userFHSEnv {
--    env = buildFHSEnv (removeAttrs args [ "runScript" "extraBindMounts" "extraInstallCommands" ]);
-+    env = buildFHSEnv (removeAttrs args [ "runScript" "extraBindMounts" "extraInstallCommands" "meta" ]);
-     runScript = args.runScript or "bash";
-     extraBindMounts = args.extraBindMounts or [];
-     extraInstallCommands = args.extraInstallCommands or "";
-+    importMeta = args.meta or {};
-   };
- 
-   buildMaven = callPackage ../build-support/build-maven.nix {};
++  click_5 = buildPythonPackage rec {
++    name = "click-5.1";
++
++    src = pkgs.fetchurl {
++      url = "https://pypi.python.org/packages/source/c/click/${name}.tar.gz";
++      sha256 = "0njsm0wn31l21bi118g5825ma5sa3rwn7v2x4wjd7yiiahkri337";
++    };
++
++    meta = {
++      homepage = http://click.pocoo.org/;
++      description = "Create beautiful command line interfaces in Python";
++      longDescription = ''
++        A Python package for creating beautiful command line interfaces in a
++        composable way, with as little code as necessary.
++      '';
++      license = licenses.bsd3;
++      maintainers = with maintainers; [ mog ];
++    };
++  };
++
+   click-log = buildPythonPackage rec {
+     version = "0.1.1";
+     name = "click-log-${version}";
