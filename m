@@ -1,15 +1,15 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softhsm: init -> 2.1.0
-Date: Fri, 01 Jan 2016 21:51:32 +0000
-Message-ID: <12071.reopened.1451685092@nixpkgs.nixlore.dev>
-In-Reply-To: <12071@nixpkgs.nixlore.dev>
-References: <12071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cool-retro-term: add missing dependencies and fix qmltermwidget, fixes #12027
+Date: Fri, 01 Jan 2016 21:53:37 +0000
+Message-ID: <12059.merged.1451685217@nixpkgs.nixlore.dev>
+In-Reply-To: <12059@nixpkgs.nixlore.dev>
+References: <12059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12071
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12059
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 7dc9ecd803146ad0ab76f1667fb1389f3849a7bd.
