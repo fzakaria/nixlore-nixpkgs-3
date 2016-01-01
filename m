@@ -1,18 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wkhtmltopdf build failed on darwin
-Date: Fri, 01 Jan 2016 01:24:09 +0000
-Message-ID: <11861.c168272785@nixpkgs.nixlore.dev>
-In-Reply-To: <11861@nixpkgs.nixlore.dev>
-References: <11861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle: Require libstdc++.so.6
+Date: Fri, 01 Jan 2016 02:52:27 +0000
+Message-ID: <11915.c168278882@nixpkgs.nixlore.dev>
+In-Reply-To: <11915@nixpkgs.nixlore.dev>
+References: <11915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11861#issuecomment-168272785
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11915#issuecomment-168278882
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"/nix/store/s150x6ps466da9pfmpbvja0vq88542w7-mariadb-10.1.9.drv" -> "/nix/store/6br54284zm1bzqf8qmv16hk15d50vky6-qt-mod-4.8.6.drv"
-"/nix/store/nrd3i5d69s65i37myyg49b61apw8slgi-postgresql-9.4.5.drv" -> "/nix/store/6br54284zm1bzqf8qmv16hk15d50vky6-qt-mod-4.8.6.drv"
+I think I am getting there, I just don't have a lot of time to invest in this right now, unfortunately.
+Gradle builds fine from source on OSX, not on NixOS. It would seem that network access and/or DNS resolution are behaving differently on the two OS'. 
 
-so mariadb and postgresql are dependencys of qt-mod-4.8.6. that is not needed here
+What do I need to do to allow for network access during the `buildPhase`?
+Is there a specific `buildInput`?
