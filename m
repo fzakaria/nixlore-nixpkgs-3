@@ -1,15 +1,15 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cool-retro-term: add missing dependencies and fix qmltermwidget, fixes #12027
-Date: Fri, 01 Jan 2016 21:53:45 +0000
-Message-ID: <12059.c168340349@nixpkgs.nixlore.dev>
-In-Reply-To: <12059@nixpkgs.nixlore.dev>
-References: <12059@nixpkgs.nixlore.dev>
+Subject: Re: Re-organise firefox
+Date: Fri, 01 Jan 2016 22:01:33 +0000
+Message-ID: <12065.c168340630@nixpkgs.nixlore.dev>
+In-Reply-To: <12065@nixpkgs.nixlore.dev>
+References: <12065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12059#issuecomment-168340349
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12065#issuecomment-168340630
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure.
+Do we even need to expose the unwrapped versions as top-level attributes? Maybe `firefox.unwrapped` passthrough instead?
