@@ -1,15 +1,15 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinc module: Ed25519PrivateKeyFile, BindToAddress
-Date: Fri, 01 Jan 2016 20:27:39 +0000
-Message-ID: <12009.c168335891@nixpkgs.nixlore.dev>
-In-Reply-To: <12009@nixpkgs.nixlore.dev>
-References: <12009@nixpkgs.nixlore.dev>
+Subject: Re: Cool-retro-term fails to run
+Date: Fri, 01 Jan 2016 21:53:37 +0000
+Message-ID: <12027.closed.1451685217@nixpkgs.nixlore.dev>
+In-Reply-To: <12027@nixpkgs.nixlore.dev>
+References: <12027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12009#issuecomment-168335891
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12027
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:  this correctly adds the options that tinc would need
+Closed.
