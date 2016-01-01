@@ -1,38 +1,32 @@
-From: "Florent Becker" <florent.becker@ens-lyon.org>
+From: "VShell" <VShell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] cohttp: 0.17.1 -> 0.19.3
-Date: Fri, 01 Jan 2016 16:44:02 +0000
-Message-ID: <12064.patch.f5e731168b47@nixpkgs.nixlore.dev>
-In-Reply-To: <12064@nixpkgs.nixlore.dev>
-References: <12064@nixpkgs.nixlore.dev>
+Subject: Re-organise firefox
+Date: Fri, 01 Jan 2016 17:40:40 +0000
+Message-ID: <12065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12064/commits/f5e731168b47a42fcefdc51af05acd3997de3e05
-X-GitHub-Login: FlorentBecker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12065
+X-GitHub-Login: VShell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/cohttp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Firefox, at present, comes in five different packages:
+- firefox
+- firefox-wrapper
+- firefox-bin
+- firefox-esr
+- firefox-esr-wrapper
 
-diff --git a/pkgs/development/ocaml-modules/cohttp/default.nix b/pkgs/development/ocaml-modules/cohttp/default.nix
-index e219b59de5de..9a30a5e4615e 100644
---- a/pkgs/development/ocaml-modules/cohttp/default.nix
-+++ b/pkgs/development/ocaml-modules/cohttp/default.nix
-@@ -4,13 +4,13 @@
- 
- buildOcaml rec {
-   name = "cohttp";
--  version = "0.17.1";
-+  version = "0.19.3";
- 
-   minimumSupportedOcamlVersion = "4.02";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/ocaml-cohttp/archive/v${version}.tar.gz";
--    sha256 = "fb124fb2fb5ff2e74559bf380627f6a537e208c1518ddcb01f0d37b62b55f673";
-+    sha256 = "1nrzpd4h52c1hnzcgsz462676saj9zss708ng001h54dglk8i1iv";
-   };
- 
-   buildInputs = [ alcotest ];
+The issue is that that firefox package is inevitably not what the user wants, causing issues when they try to enable plugins or configure pulseaudio.
+
+I suggest reorganising Firefox into the following package attributes:
+- firefox (current firefox-wrapper, with name "firefox")
+- firefox-unwrapped (current firefox, with name "firefox-no-plugins")
+- firefox-esr (current firefox-esr-wrapper, with name "firefox-esr")
+- firefox-esr-unwrapped (current firefox-esr, with name "firefox-esr-no-plugins")
+- firefox-bin
+
+This would match better with what users expect, both through `nix-env -i` and `config.systemPackages`, but would also break backwards compatibility for people who currently have the wrapperless Firefox installed. What do people think?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12065
