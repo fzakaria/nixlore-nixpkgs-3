@@ -1,17 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "Hodapp87" <Hodapp87@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot add printer with GNOME GUI (grayed out)
-Date: Fri, 01 Jan 2016 15:11:48 +0000
-Message-ID: <12058.c168312621@nixpkgs.nixlore.dev>
-In-Reply-To: <12058@nixpkgs.nixlore.dev>
-References: <12058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fixed two intra-page links to headers
+Date: Fri, 01 Jan 2016 15:28:17 +0000
+Message-ID: <12056.c168313065@nixpkgs.nixlore.dev>
+In-Reply-To: <12056@nixpkgs.nixlore.dev>
+References: <12056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12058#issuecomment-168312621
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12056#issuecomment-168313065
+X-GitHub-Login: Hodapp87
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The org.freedesktop.PackageKit is scary. The org.fedoraproject.Config.Printing should be provided by http://cyberelk.net/tim/software/system-config-printer/ .
-
-What a complex world...
+Oh, I was looking rather at https://github.com/NixOS/nixpkgs/blob/master/doc/haskell-users-guide.md#how-to-install-a-compiler and seeing that GitHub didn't interpret them properly.
