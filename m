@@ -1,16 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: Add gssapi patch used by other major distros
-Date: Sat, 02 Jan 2016 13:03:45 +0000
-Message-ID: <12079.c168389058@nixpkgs.nixlore.dev>
-In-Reply-To: <12079@nixpkgs.nixlore.dev>
-References: <12079@nixpkgs.nixlore.dev>
+Subject: Re: "unrar" license is not correct
+Date: Sat, 02 Jan 2016 13:06:43 +0000
+Message-ID: <12084.c168389444@nixpkgs.nixlore.dev>
+In-Reply-To: <12084@nixpkgs.nixlore.dev>
+References: <12084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12079#issuecomment-168389058
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12084#issuecomment-168389444
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that we need extra package for this patch without any modification of current open ssh.
-You can create override of openssh in `all-packages`.
+Hmm, yes, in comparison to the one I posted, unarchiver claims to support RAR 2.9 and 3.0. Not (yet) the 5.0 format of the original unrar, but it's likely free, as it's [approved by FSF](http://www.fsf.org/blogs/licensing/free-rarv3-extraction).
