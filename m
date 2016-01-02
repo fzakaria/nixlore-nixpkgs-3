@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "joriskcf" <joriskcf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages documentation recursive dependency example simplification
-Date: Sat, 02 Jan 2016 16:44:51 +0000
-Message-ID: <11101.c168405702@nixpkgs.nixlore.dev>
-In-Reply-To: <11101@nixpkgs.nixlore.dev>
-References: <11101@nixpkgs.nixlore.dev>
+Subject: Re: mesa: some drivers have problems with llvm-3.7
+Date: Sat, 02 Jan 2016 22:16:08 +0000
+Message-ID: <11467.c168434864@nixpkgs.nixlore.dev>
+In-Reply-To: <11467@nixpkgs.nixlore.dev>
+References: <11467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11101#issuecomment-168405702
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11467#issuecomment-168434864
+X-GitHub-Login: joriskcf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I'd be happy to review a PR that improves the current situation.
+I have this problem as well. Will I have to keep relying on the workaround or will this be fixed at some point?
