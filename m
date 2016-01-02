@@ -1,15 +1,17 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "garrison" <garrison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fail2ban service is broken (systemd backend fails)
-Date: Fri, 01 Jan 2016 22:56:22 +0000
-Message-ID: <11964.closed.1451688982@nixpkgs.nixlore.dev>
-In-Reply-To: <11964@nixpkgs.nixlore.dev>
-References: <11964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmtouch -> 1.0.2
+Date: Sat, 02 Jan 2016 01:16:25 +0000
+Message-ID: <11664.c168354338@nixpkgs.nixlore.dev>
+In-Reply-To: <11664@nixpkgs.nixlore.dev>
+References: <11664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11964
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11664#issuecomment-168354338
+X-GitHub-Login: garrison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Unfortunately, I fear that now people are being left behind anyway, as the version resolver considers the old git-20150310 to be an upgrade over the newer package, 1.0.2.
+
+@jagajaga Any thoughts on this?  I am tempted to make another pull request, removing the `git-` from the version since people are being left behind anyway.
