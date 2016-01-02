@@ -1,15 +1,15 @@
-From: "ArdaXi" <ArdaXi@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] command-not-found: add NIX_AUTO_RUN option, to automatically invoke nix-shell
-Date: Sat, 02 Jan 2016 15:06:14 +0000
-Message-ID: <12000.c168397949@nixpkgs.nixlore.dev>
-In-Reply-To: <12000@nixpkgs.nixlore.dev>
-References: <12000@nixpkgs.nixlore.dev>
+Subject: Re: Enforce no ":" in "hashedPassword" (perhaps a check)
+Date: Sat, 02 Jan 2016 16:00:38 +0000
+Message-ID: <12008.c168402007@nixpkgs.nixlore.dev>
+In-Reply-To: <12008@nixpkgs.nixlore.dev>
+References: <12008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12000#issuecomment-168397949
-X-GitHub-Login: ArdaXi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12008#issuecomment-168402007
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fkz Yes. This behaves the same as `NIX_AUTO_INSTALL`, which only runs if it finds exactly one match.
+To be honest, my problem is not that I was unable to log in, but that I was unable to revert by switching back to an earlier configuration, which the checking for ":" would prevent.
