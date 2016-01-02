@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omake: Fix broken download URL
-Date: Sat, 02 Jan 2016 00:18:19 +0000
-Message-ID: <12077.c168352083@nixpkgs.nixlore.dev>
-In-Reply-To: <12077@nixpkgs.nixlore.dev>
-References: <12077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xzgv: init at 0.9.1-r55
+Date: Sat, 02 Jan 2016 00:21:24 +0000
+Message-ID: <12078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12077#issuecomment-168352083
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12078
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @dguibert and @bjornfor to be potential reviewers
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12078
+base-commit: ee807863ee080ea2623dc5e2729940ccf5b43b4d
