@@ -1,17 +1,31 @@
 From: "Tony White" <white.tw.tw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ati_unfree - AMD radeon crimson release update This update and set of patches enables the latest AMD radeon driver in nixos. The patches mainly allow building upto (and hopefully beyond) linux kernel 4.3. While this all seems good and well - there is a matter which will need discussion or a solution to. As of this update, AMD are dropping support for pre-GCN cards - mainly the Radeons of series 5000 and 6000. Those cards are about 5 years old now. In order for nixos to continue to support those cards, the version of this package previous will still work with those cards but that version does not compile past linux 4.1. So - does this update need forking out into a new package in order to continue support for pre-GCN cards? (linux 4.1 is a long term support kernel.) Is the extra work worth it or should the pre-GCN support be dropped? If pre-GCN support is to be dropped, please take this merge as is. If support for pre-GCN is to be maintained, would one of the maintainers of this package please come up with a solution?
-Date: Sat, 02 Jan 2016 14:34:57 +0000
-Message-ID: <12090.patch.f600b029d7de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ati-drivers : 15.7 -> 15.12
+Date: Sat, 02 Jan 2016 14:34:58 +0000
+Message-ID: <12090.patch.0b2a72c2e121@nixpkgs.nixlore.dev>
 In-Reply-To: <12090@nixpkgs.nixlore.dev>
 References: <12090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12090/commits/f600b029d7de86e167826203675cff1ff24d08de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12090/commits/0b2a72c2e121f0b2e34b6daad431d42662a8573e
 X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ati_unfree - AMD radeon crimson release update
+This update and set of patches enables the latest AMD radeon driver in nixos.
+The patches mainly allow building upto (and hopefully beyond) linux kernel 4.3.
+While this all seems good and well - there is a matter which will need discussion or a solution to.
+As of this update, AMD are dropping support for pre-GCN cards - mainly
+the Radeons of series 5000 and 6000. Those cards are about 5 years old now.
+In order for nixos to continue to support those cards, the version of this package
+previous will still work with those cards but that version does not compile past linux 4.1.
+So - does this update need forking out into a new package in order to continue support for
+pre-GCN cards? (linux 4.1 is a long term support kernel.)
+Is the extra work worth it or should the pre-GCN support be dropped?
+If pre-GCN support is to be dropped, please take this merge as is.
+If support for pre-GCN is to be maintained, would one of the maintainers of this package please
+come up with a solution?
 ---
  .../linux/ati-drivers/4.3-gentoo-mtrr.patch   | 27 +++++
  .../ati-drivers/4.3-kolasa-seq_printf.patch   | 16 +++
