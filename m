@@ -1,17 +1,15 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "simonvandel" <simonvandel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calibre: make unrar support optional, and bump to latest version
-Date: Sat, 02 Jan 2016 18:29:57 +0000
-Message-ID: <12098.c168414692@nixpkgs.nixlore.dev>
-In-Reply-To: <12098@nixpkgs.nixlore.dev>
-References: <12098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent: 3.2.3 -> 3.3.1
+Date: Sat, 02 Jan 2016 18:42:39 +0000
+Message-ID: <12073.c168415457@nixpkgs.nixlore.dev>
+In-Reply-To: <12073@nixpkgs.nixlore.dev>
+References: <12073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12098#issuecomment-168414692
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12073#issuecomment-168415457
+X-GitHub-Login: simonvandel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice if someone could convince upstream to make something this significant properly optional. I'm surprised Debian hasn't. Until then, and assuming you've tested both cases, this patch looks perfect.
-
-(Thanks for not squashing, by the way.)
+I did build it, but only on current unstable (93d8671). I will try building with master and fix the errors
