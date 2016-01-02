@@ -1,15 +1,15 @@
 From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fira-code: 1.101 -> 1.102
-Date: Sat, 02 Jan 2016 12:46:16 +0000
-Message-ID: <12088.merged.1451738776@nixpkgs.nixlore.dev>
-In-Reply-To: <12088@nixpkgs.nixlore.dev>
-References: <12088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xzgv: init at 0.9.1-r55
+Date: Sat, 02 Jan 2016 12:47:59 +0000
+Message-ID: <12078.c168388607@nixpkgs.nixlore.dev>
+In-Reply-To: <12078@nixpkgs.nixlore.dev>
+References: <12078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12078#issuecomment-168388607
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3998013ecdf22679801e078494df1880026d5232.
+Looks good, but is there any reason for using the svn version instead of the release tar-ball? We prefer releases.
