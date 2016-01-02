@@ -1,15 +1,18 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "D01B0EB" <D01B0EB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netcat: add meta data
-Date: Sat, 02 Jan 2016 21:39:52 +0000
-Message-ID: <12101.c168429904@nixpkgs.nixlore.dev>
-In-Reply-To: <12101@nixpkgs.nixlore.dev>
-References: <12101@nixpkgs.nixlore.dev>
+Subject: Re: LibreOffice Spreadsheet crashes while try to set border to cell(s)
+Date: Sat, 02 Jan 2016 21:47:34 +0000
+Message-ID: <12069.c168430633@nixpkgs.nixlore.dev>
+In-Reply-To: <12069@nixpkgs.nixlore.dev>
+References: <12069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12101#issuecomment-168429904
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12069#issuecomment-168430633
+X-GitHub-Login: D01B0EB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra and @robberer to be potential reviewers
+It's my imperfection that I did't give complete path to reproduce.
+We had waste time, sorry.
+
+Setting borders via cell formatting also working well.
