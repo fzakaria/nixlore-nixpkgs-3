@@ -1,25 +1,27 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unrar license change added a non-free dependency to calibre
-Date: Sat, 02 Jan 2016 17:30:39 +0000
-Message-ID: <12091.c168410833@nixpkgs.nixlore.dev>
-In-Reply-To: <12091@nixpkgs.nixlore.dev>
-References: <12091@nixpkgs.nixlore.dev>
+Subject: man: can't open the manpath configuration file /etc/man_db.conf
+Date: Sat, 02 Jan 2016 17:35:03 +0000
+Message-ID: <12097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12091#issuecomment-168410833
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12097
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So, just for clarity: it was always unfree but just not correctly marked as such?
+I'm on NixOS 15.09 and apparently managed to break `/etc/man_db.conf`:
 
-Essentially yes.
+```
+$ man configuration.nix
+man: can't open the manpath configuration file /etc/man_db.conf
+$ ls -l /etc/man_db.conf
+ls: cannot access /etc/man_db.conf: No such file or directory
+```
 
-> The wording makes it sound like a regression, [...]
+Rebooting and/or nixos-rebuild doesn't fix it.
 
-It _did_ break my system configuration because I do not have `allowUnfree` set, but still have calibre in my system packages.
+What gives? Can invoking "man" while running nixos-rebuild interfere with the build process and cause the result to partly fail but still be registered as successful? (I was running nixos-rebuild when I first noticed this error.)
 
-> Or 3. Both: add an unrarSupport parameter (false by default) and set the licence accordingly.
-
-This seems like a good idea. I'll prepare a PR.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12097
