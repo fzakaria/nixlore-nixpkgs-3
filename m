@@ -1,17 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networkmanager tries to execute /sbin/modprobe
-Date: Sat, 02 Jan 2016 11:51:59 +0000
-Message-ID: <12063.c168383959@nixpkgs.nixlore.dev>
-In-Reply-To: <12063@nixpkgs.nixlore.dev>
-References: <12063@nixpkgs.nixlore.dev>
+Subject: Re: stdenv: principial linking problems when putting static and dynamic libraries into different directories
+Date: Sat, 02 Jan 2016 11:54:30 +0000
+Message-ID: <12085.c168384015@nixpkgs.nixlore.dev>
+In-Reply-To: <12085@nixpkgs.nixlore.dev>
+References: <12085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12063#issuecomment-168383959
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12085#issuecomment-168384015
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-networkmanager is completely broken about finding binaries. It uses the absolute path instead of just looking into `$PATH`, and it does it for every single binary it calls. It's a mess every time we try to update it.
+That would work, but it would link against paths that contain both *.a and *.so, which would defeat the purpose of splitting the outputs. Link scripts might be usable instead of symlinks; maybe that will be the easiest way in the end.
 
-So yes, the solution would be to just use `$PATH` because that's why this great variable exists... instead of using absolute paths.
+There's also libtool which explicitly requires both *.a and *.so be in the same directory, so it seems a good idea to approach it from that side.
