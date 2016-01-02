@@ -1,19 +1,15 @@
-From: "rekado" <rekado@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "unrar" license is not correct
-Date: Sat, 02 Jan 2016 12:50:00 +0000
-Message-ID: <12084.c168388651@nixpkgs.nixlore.dev>
-In-Reply-To: <12084@nixpkgs.nixlore.dev>
-References: <12084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owncloud 7.0.11 -> 7.0.12
+Date: Sat, 02 Jan 2016 12:59:53 +0000
+Message-ID: <12083.merged.1451739593@nixpkgs.nixlore.dev>
+In-Reply-To: <12083@nixpkgs.nixlore.dev>
+References: <12083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12084#issuecomment-168388651
-X-GitHub-Login: rekado
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12083
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have found this one, which might work with newer RAR versions:
-
-   https://bitbucket.org/WAHa_06x36/theunarchiver/overview
-
-It's under LGPL 2.1.
+Merged into master as 6d74ea93fed9d2e374860784b3845499f765905d.
