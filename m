@@ -1,15 +1,19 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_offlineimap:_6.6.0_=E2=86=92_6.6.1?=
-Date: Sat, 02 Jan 2016 19:27:47 +0000
-Message-ID: <12095.c168421637@nixpkgs.nixlore.dev>
-In-Reply-To: <12095@nixpkgs.nixlore.dev>
-References: <12095@nixpkgs.nixlore.dev>
+Subject: Re: LibreOffice Spreadsheet crashes while try to set border to cell(s)
+Date: Sat, 02 Jan 2016 19:37:34 +0000
+Message-ID: <12069.c168422167@nixpkgs.nixlore.dev>
+In-Reply-To: <12069@nixpkgs.nixlore.dev>
+References: <12069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12095#issuecomment-168421637
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12069#issuecomment-168422167
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general, I think we should target more Unicode rather than less. But I don't care enough to change the tools and people's habits
+Hm, your mentioning toolbars reminded me that I have a relatively narrow LibreOffice window by default and don't see the entire toolbar. 
+
+Reproduced the crash by using the toolbar button (previously I only tried borders via cell formatting)
+
+`scalc --backtrace` seems to give a nice backtrace via `gdb`. Will try to understand whether it is a unique problem now…
