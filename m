@@ -1,19 +1,60 @@
-From: "bmorphism" <bmorphism@users.noreply.github.com>
+From: "Barton Yadlowski" <b@bmorphism.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thinkfan levels option to control actuation points
-Date: Sat, 02 Jan 2016 09:54:49 +0000
-Message-ID: <12086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thinkfan levels option to control actuation points
+Date: Sat, 02 Jan 2016 09:54:50 +0000
+Message-ID: <12086.patch.d732a7f5c50f@nixpkgs.nixlore.dev>
+In-Reply-To: <12086@nixpkgs.nixlore.dev>
+References: <12086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12086/commits/d732a7f5c50f33443f63a03a6833ee2b31417a55
 X-GitHub-Login: bmorphism
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default actuation points in thinkfan.conf for fan levels are a little too aggressive, resulting in the fan speed adjustment that is too noticeable.
-
-Added levels option to services.thinkfan in order to manually control this part of the config through configuration.nix.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/12086
-base-commit: 4f08cb0de95e34409845ebe3564aca796bc6ea66
+ nixos/modules/services/hardware/thinkfan.nix | 24 ++++++++++++++------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/hardware/thinkfan.nix b/nixos/modules/services/hardware/thinkfan.nix
+index 16c31aab2d50..018e82e58a3d 100644
+--- a/nixos/modules/services/hardware/thinkfan.nix
++++ b/nixos/modules/services/hardware/thinkfan.nix
+@@ -43,13 +43,7 @@ let
+ 
+     sensor ${cfg.sensor} (0, 10, 15, 2, 10, 5, 0, 3, 0, 3)
+     
+-    (0,     0,      55)
+-    (1,     48,     60)
+-    (2,     50,     61)
+-    (3,     52,     63)
+-    (6,     56,     65)
+-    (7,     60,     85)
+-    (127,   80,     32767)
++    ${cfg.levels}
+   '';
+ 
+ in {
+@@ -72,6 +66,22 @@ in {
+         '';
+       };
+ 
++      levels = mkOption {
++        default = ''
++          (0,     0,      55)
++          (1,     48,     60)
++          (2,     50,     61)
++          (3,     52,     63)
++          (6,     56,     65)
++          (7,     60,     85)
++          (127,   80,     32767)
++        '';
++        description =''
++          Sensor used by thinkfan
++        '';
++      };
++
++
+     };
+ 
+   };
