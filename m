@@ -1,15 +1,15 @@
-From: "rick68" <rick68@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Ostinato
-Date: Sun, 03 Jan 2016 09:59:43 +0000
-Message-ID: <12103.c168482819@nixpkgs.nixlore.dev>
-In-Reply-To: <12103@nixpkgs.nixlore.dev>
-References: <12103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ati-drivers : 15.7 -> 15.12
+Date: Sun, 03 Jan 2016 10:17:53 +0000
+Message-ID: <12090.c168485147@nixpkgs.nixlore.dev>
+In-Reply-To: <12090@nixpkgs.nixlore.dev>
+References: <12090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12103#issuecomment-168482819
-X-GitHub-Login: rick68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12090#issuecomment-168485147
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, I will fix this.
+@heydojo You have only changed the title of the pull request. Use `git commit --amend` to change the commit message and force push to heydojo:ati_unfree-crimson.
