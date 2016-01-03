@@ -1,28 +1,17 @@
-From: "geraldus" <geraldus@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: VirtualBox hangs system
-Date: Sun, 03 Jan 2016 14:43:28 +0000
-Message-ID: <12108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xzgv: init at 0.9.1-r55
+Date: Sun, 03 Jan 2016 14:55:05 +0000
+Message-ID: <12078.c168504044@nixpkgs.nixlore.dev>
+In-Reply-To: <12078@nixpkgs.nixlore.dev>
+References: <12078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12108
-X-GitHub-Login: geraldus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12078#issuecomment-168504044
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, this is second time I'm facing this issue: VirtualBox often hangs my host NixOS entirely.  First time this happened while running guest Ubuntu, now when installing guest Windows.
+Thanks for looking into this @pSub. There was just a Makefile fix from svn r53 I wanted so it could build cleanly.
 
-Nix channel is set to 15.09.  VirualBox was installed according to wiki:
-
-``` nix
-{
-virtualisation.virtualbox.host.enable = true;
-nixpkgs.config.virtualbox.enableExtensionPack = true;
-}
-```
-
-Extensions were downloaded manually.
-What other useful information could I provide?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/12108
+Anyways, I just rebased my commit to use the tarball with the fix.
