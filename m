@@ -1,17 +1,15 @@
-From: "dmjio" <dmjio@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: webkitgtk depending on cdparanoia-III fails under OSX
-Date: Sun, 03 Jan 2016 22:24:44 +0000
-Message-ID: <12116.c168545552@nixpkgs.nixlore.dev>
-In-Reply-To: <12116@nixpkgs.nixlore.dev>
-References: <12116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tldr: init at 1.0
+Date: Sun, 03 Jan 2016 22:34:30 +0000
+Message-ID: <12118.c168548569@nixpkgs.nixlore.dev>
+In-Reply-To: <12118@nixpkgs.nixlore.dev>
+References: <12118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12116#issuecomment-168545552
-X-GitHub-Login: dmjio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12118#issuecomment-168548569
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@spwhitt, Hello! Can you confirm this patch works on OSX `10.10.3`\+ https://github.com/NixOS/nixpkgs/commit/f8a1b8b7c84ca7332a40db4856a884c254adca4e ? 
-
-I get the following error above.
+I _think_ i fixed everything that we talked about.
