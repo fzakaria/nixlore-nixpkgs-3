@@ -1,15 +1,15 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hexchat and xchat both dont seem to talk to spell checking thats installed?
-Date: Sat, 02 Jan 2016 07:15:10 +0000
-Message-ID: <10825.c168368841@nixpkgs.nixlore.dev>
-In-Reply-To: <10825@nixpkgs.nixlore.dev>
-References: <10825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] FreeBSD support
+Date: Sun, 03 Jan 2016 10:41:34 +0000
+Message-ID: <10816.c168486249@nixpkgs.nixlore.dev>
+In-Reply-To: <10816@nixpkgs.nixlore.dev>
+References: <10816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10825#issuecomment-168368841
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10816#issuecomment-168486249
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-patch in #12082
+While testing this, `cyrus_sasl` wouldn't build on x86_64-linux; for now I've made the fetched patch and `autoreconfHook` conditional.
