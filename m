@@ -1,30 +1,17 @@
-From: "svend" <svend@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mkcue: Upstream source is returning 404
-Date: Sun, 03 Jan 2016 06:35:39 +0000
-Message-ID: <12102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre: make unrar support optional, and bump to latest version
+Date: Sun, 03 Jan 2016 07:49:34 +0000
+Message-ID: <12098.c168475453@nixpkgs.nixlore.dev>
+In-Reply-To: <12098@nixpkgs.nixlore.dev>
+References: <12098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12102
-X-GitHub-Login: svend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12098#issuecomment-168475453
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-these derivations will be built:
-  /nix/store/jsgzcnnwnyjgzl63082gl7sw1q8n21xs-mkcue-1.tar.bz2.drv
-  /nix/store/617ydmqqqz0dlbpv3cp67a507n3azx4x-mkcue-1.drv
-building path(s) ‘/nix/store/xksld3xfgmrsaxpyi21iwqzh2s2ry4v3-mkcue-1.tar.bz2’
+@nckx I have tested both version and they work fine (one can read rar files, the other can't).
 
-trying https://diplodocus.org/dist/audio/mkcue-1.tar.bz2
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (22) The requested URL returned error: 404 Not Found
-error: cannot download mkcue-1.tar.bz2 from any mirror
-builder for ‘/nix/store/jsgzcnnwnyjgzl63082gl7sw1q8n21xs-mkcue-1.tar.bz2.drv’ failed with exit code 1
-cannot build derivation ‘/nix/store/617ydmqqqz0dlbpv3cp67a507n3azx4x-mkcue-1.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/617ydmqqqz0dlbpv3cp67a507n3azx4x-mkcue-1.drv’ failed
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/12102
+@vcunat Calibre links directly to the unrar _library_, and does not use the executable. At the moment, we don't package the unrar library (it's just a `make lib` away though).  But then you'd need to patch calibre even more (it builds unrar together with a python module).  It's doable, but seems a lot of work for a configuration that we do not have as a default, and that upstream is even less likely to support.  However this might make more sense if we find a free replacement for unrar.
