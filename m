@@ -1,15 +1,17 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2015.11.24 -> 2016.01.01
-Date: Sun, 03 Jan 2016 20:56:11 +0000
-Message-ID: <12096.closed.1451854571@nixpkgs.nixlore.dev>
-In-Reply-To: <12096@nixpkgs.nixlore.dev>
-References: <12096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xxkb: Init at 1.11.1
+Date: Sun, 03 Jan 2016 21:00:52 +0000
+Message-ID: <12115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12096
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12115
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've tested this on linux.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12115
+base-commit: 1e630749d8c17525015ab2f929edeebeaab3a611
