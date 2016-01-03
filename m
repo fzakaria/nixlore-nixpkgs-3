@@ -1,15 +1,15 @@
-From: "rickynils" <rickynils@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix package name typo
-Date: Sat, 02 Jan 2016 22:53:41 +0000
-Message-ID: <12099.merged.1451775221@nixpkgs.nixlore.dev>
-In-Reply-To: <12099@nixpkgs.nixlore.dev>
-References: <12099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thinkfan levels option to control actuation points
+Date: Sun, 03 Jan 2016 00:10:32 +0000
+Message-ID: <12086.c168441377@nixpkgs.nixlore.dev>
+In-Reply-To: <12086@nixpkgs.nixlore.dev>
+References: <12086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12099
-X-GitHub-Login: rickynils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12086#issuecomment-168441377
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7772293a0a1a2509ddc852b0e24d4bec697dd8e8.
+@bmorphism what do you use for your levels options?
