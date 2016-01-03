@@ -1,64 +1,62 @@
 From: "Matthew O'Gorman" <mog@rldn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] This fixes bug #10825 for hexchat and xchat. They loads enchant library at runtime so it needs to be in path.
-Date: Sun, 03 Jan 2016 14:57:50 +0000
-Message-ID: <12109.patch.a5d2d25b367b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] inspectrum: init at 20160103
+Date: Sun, 03 Jan 2016 14:57:51 +0000
+Message-ID: <12109.patch.7b2eefa1df0e@nixpkgs.nixlore.dev>
 In-Reply-To: <12109@nixpkgs.nixlore.dev>
 References: <12109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12109/commits/a5d2d25b367b05e360c62eb557516e3fcbd6a98c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12109/commits/7b2eefa1df0e3400e16fcda581f01a43c06023f8
 X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/irc/hexchat/default.nix |  5 +++++
- pkgs/applications/networking/irc/xchat/default.nix   | 10 ++++++++--
- 2 files changed, 13 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/inspectrum/default.nix | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/applications/misc/inspectrum/default.nix
 
-diff --git a/pkgs/applications/networking/irc/hexchat/default.nix b/pkgs/applications/networking/irc/hexchat/default.nix
-index dfe5c3b0182f..65d365b5981c 100644
---- a/pkgs/applications/networking/irc/hexchat/default.nix
-+++ b/pkgs/applications/networking/irc/hexchat/default.nix
-@@ -20,6 +20,11 @@ stdenv.mkDerivation rec {
-     desktop_file_utils hicolor_icon_theme
-   ];
- 
-+ #hexchat and heachat-text loads enchant spell checking library at run time and so it needs to have route to the path
-+  patchPhase = ''
-+    sed -i "s,libenchant.so.1,${enchant}/lib/libenchant.so.1,g" src/fe-gtk/sexy-spell-entry.c
-+  '';
+diff --git a/pkgs/applications/misc/inspectrum/default.nix b/pkgs/applications/misc/inspectrum/default.nix
+new file mode 100644
+index 000000000000..1736581a30f1
+--- /dev/null
++++ b/pkgs/applications/misc/inspectrum/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchFromGitHub, pkgconfig, cmake, fftwFloat, qt5 }:
 +
-   configureFlags = [ "--enable-shm" "--enable-textfe" ];
- 
-   meta = with stdenv.lib; {
-diff --git a/pkgs/applications/networking/irc/xchat/default.nix b/pkgs/applications/networking/irc/xchat/default.nix
-index 1999bd030cbc..430c8dbf6705 100644
---- a/pkgs/applications/networking/irc/xchat/default.nix
-+++ b/pkgs/applications/networking/irc/xchat/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, pkgconfig, tcl, gtk}:
-+{stdenv, fetchurl, pkgconfig, tcl, gtk, enchant }:
- 
- stdenv.mkDerivation {
-   name = "xchat-2.8.8";
-@@ -6,11 +6,17 @@ stdenv.mkDerivation {
-     url = http://www.xchat.org/files/source/2.8/xchat-2.8.8.tar.bz2;
-     sha256 = "0d6d69437b5e1e45f3e66270fe369344943de8a1190e498fafa5296315a27db0";
++stdenv.mkDerivation rec {
++  name = "inspectrum-${version}";
++  version = "20160103";
++
++  src = fetchFromGitHub {
++    owner = "miek";
++    repo = "inspectrum";
++    rev = "a60d711b46130d37b7c05074285558cd67a28820";
++    sha256 = "1q7izpyi7c9qszygiaq0zs3swihxlss3n52q7wx2jq97hdi2hmzy";
++  };
++
++  buildInputs = [ pkgconfig cmake qt5.qtbase fftwFloat ];
++  
++  meta = with stdenv.lib; {
++    description = "Tool for analysing captured signals from sdr receivers";
++    homepage = https://github.com/miek/inspectrum;
++    maintainers = with maintainers; [ mog ];
++    platforms = platforms.linux;
++    license = licenses.gpl3Plus;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 992719704608..1923973b9690 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12183,6 +12183,8 @@ let
+     inherit (pythonPackages) lxml;
+     lcms = lcms2;
    };
--  buildInputs = [pkgconfig tcl gtk];
-+  buildInputs = [pkgconfig tcl gtk enchant ];
-   configureFlags = "--disable-nls";
++  
++  inspectrum = callPackage ../applications/misc/inspectrum { };
  
-   patches = [ ./glib-top-level-header.patch ];
- 
-+
-+ #hexchat and heachat-text loads enchant spell checking library at run time and so it needs to have route to the path
-+  patchPhase = ''
-+    sed -i "s,libenchant.so.1,${enchant}/lib/libenchant.so.1,g" src/fe-gtk/sexy-spell-entry.c
-+  '';
-+
-   meta = {
-     description = "IRC client using GTK";
-     homepage = http://www.xchat.org;
+   ion3 = callPackage ../applications/window-managers/ion-3 {
+     lua = lua5;
