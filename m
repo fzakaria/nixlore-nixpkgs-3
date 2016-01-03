@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "ArdaXi" <ArdaXi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmscon service: add extraOptions option
-Date: Sun, 03 Jan 2016 15:02:55 +0000
-Message-ID: <11858.merged.1451833375@nixpkgs.nixlore.dev>
-In-Reply-To: <11858@nixpkgs.nixlore.dev>
-References: <11858@nixpkgs.nixlore.dev>
+Subject: Re: Freenet can't find "bash" at runtime
+Date: Sun, 03 Jan 2016 15:15:10 +0000
+Message-ID: <12054.c168504902@nixpkgs.nixlore.dev>
+In-Reply-To: <12054@nixpkgs.nixlore.dev>
+References: <12054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11858
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12054#issuecomment-168504902
+X-GitHub-Login: ArdaXi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d396f1e99b980d9278308940d6c4486a280512a2.
+This should be fixed by #12107.
