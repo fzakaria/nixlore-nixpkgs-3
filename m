@@ -1,15 +1,15 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {lib}mediainfo{-gui}: 0.7.80 -> 0.7.81
-Date: Sun, 03 Jan 2016 23:16:10 +0000
-Message-ID: <12119.c168550663@nixpkgs.nixlore.dev>
-In-Reply-To: <12119@nixpkgs.nixlore.dev>
-References: <12119@nixpkgs.nixlore.dev>
+Subject: Re: webkitgtk depending on cdparanoia-III fails under OSX
+Date: Sun, 03 Jan 2016 23:25:08 +0000
+Message-ID: <12116.c168553758@nixpkgs.nixlore.dev>
+In-Reply-To: <12116@nixpkgs.nixlore.dev>
+References: <12116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12119#issuecomment-168550663
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12116#issuecomment-168553758
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis just barfed.
+This might be the same issue that's breaking pythonPackages.psutil: http://hydra.nixos.org/build/29856343/nixlog/1
