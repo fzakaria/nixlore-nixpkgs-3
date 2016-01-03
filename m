@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [WIP] Make GCC 5.x the default
-Date: Sun, 03 Jan 2016 15:37:42 +0000
-Message-ID: <8729.c168506084@nixpkgs.nixlore.dev>
-In-Reply-To: <8729@nixpkgs.nixlore.dev>
-References: <8729@nixpkgs.nixlore.dev>
+Subject: Re: gcc can fail to find header files (and libraries?) when building packages
+Date: Sun, 03 Jan 2016 16:29:04 +0000
+Message-ID: <8676.c168516252@nixpkgs.nixlore.dev>
+In-Reply-To: <8676@nixpkgs.nixlore.dev>
+References: <8676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8729#issuecomment-168506084
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8676#issuecomment-168516252
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I believe that would solve it.
+I could be wrong but it appears that this bug is the reason that I had to patch ati-drivers using patchelf to manually set the path to libstdc++ in some of the binaries.
