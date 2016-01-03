@@ -1,15 +1,15 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Freenet can't find "bash" at runtime
-Date: Sun, 03 Jan 2016 12:45:13 +0000
-Message-ID: <12054.c168494645@nixpkgs.nixlore.dev>
-In-Reply-To: <12054@nixpkgs.nixlore.dev>
-References: <12054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] facetimehd: PCIe webcam support for Macbooks
+Date: Sun, 03 Jan 2016 14:57:44 +0000
+Message-ID: <12038.c168504163@nixpkgs.nixlore.dev>
+In-Reply-To: <12038@nixpkgs.nixlore.dev>
+References: <12038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12054#issuecomment-168494645
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12038#issuecomment-168504163
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs to be updated: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/p2p/freenet/freenetWrapper#L1
+Thanks for the review @bjornfor I'll also look into putting some asserts on the package itself and see if that would help when I get some time later this week.
