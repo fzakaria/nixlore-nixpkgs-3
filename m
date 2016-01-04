@@ -1,64 +1,87 @@
 From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] Fix remaining sane{Front,Back}ends
-Date: Mon, 04 Jan 2016 00:50:07 +0000
-Message-ID: <12122.patch.154af04c3642@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] soi: 0.1.1 -> 0.1.2
+Date: Mon, 04 Jan 2016 00:50:08 +0000
+Message-ID: <12122.patch.e94a06162da7@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/154af04c3642111e71c239e2550076f1a5638e31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/e94a06162da7a9e57c261a03de15a953b3de302c
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Now builds, but still mark as broken because it quickly segfaults
+at run time.
 ---
- pkgs/applications/graphics/sane/xsane.nix             | 4 ++--
- pkgs/development/haskell-modules/hackage-packages.nix | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/games/soi/default.nix      | 32 +++++++++++++++-----------------
+ pkgs/top-level/all-packages.nix |  4 +++-
+ 2 files changed, 18 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/applications/graphics/sane/xsane.nix b/pkgs/applications/graphics/sane/xsane.nix
-index 85b23e3c2f2c..751f31f73f29 100644
---- a/pkgs/applications/graphics/sane/xsane.nix
-+++ b/pkgs/applications/graphics/sane/xsane.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, sane-backends, saneFrontends, libX11, gtk, pkgconfig, libpng
-+{ stdenv, fetchurl, sane-backends, sane-frontends, libX11, gtk, pkgconfig, libpng
- , libusb ? null
- , gimpSupport ? false, gimp_2_8 ? null
- }:
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     chmod a+rX -R .
-   '';
+diff --git a/pkgs/games/soi/default.nix b/pkgs/games/soi/default.nix
+index 78e7dda459d6..2e8a085ef474 100644
+--- a/pkgs/games/soi/default.nix
++++ b/pkgs/games/soi/default.nix
+@@ -1,31 +1,29 @@
+-{ stdenv, fetchurl, mesa, SDL, cmake, eigen }:
+-
+-let
+-  baseName = "soi";
+-  majorVersion = "0.1";
+-  minorVersion = "1";
+-  version = "${majorVersion}.${minorVersion}";
+-  name = "${baseName}-${version}";
+-in
++{ stdenv, fetchurl, cmake
++, boost, eigen2, lua, luabind, mesa, SDL }:
  
--  buildInputs = [libpng sane-backends saneFrontends libX11 gtk pkgconfig ]
-+  buildInputs = [libpng sane-backends sane-frontends libX11 gtk pkgconfig ]
-     ++ (if libusb != null then [libusb] else [])
-     ++ stdenv.lib.optional gimpSupport gimp_2_8;
++let version = "0.1.2"; in
+ stdenv.mkDerivation rec {
+-  inherit name;
++  name = "soi-${version}";
++
+   src = fetchurl {
+-    url = "mirror://sourceforge/project/${baseName}/${baseName}-${majorVersion}/Spheres%20of%20Influence-${version}-Source.tar.gz";
+-    inherit name;
+-    sha256 = "dfc59319d2962033709bb751c71728417888addc6c32cbec3da9679087732a81";
++    url = "mirror://sourceforge/project/soi/Spheres%20of%20Influence-${version}-Source.tar.bz2";
++    name = "${name}.tar.bz2";
++    sha256 = "03c3wnvhd42qh8mi68lybf8nv6wzlm1nx16d6pdcn2jzgx1j2lzd";
+   };
  
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index d864dc584ca7..87e2bd68c81d 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -35450,18 +35450,18 @@ self: {
-      }) {};
+-  buildInputs = [ mesa SDL cmake eigen ];
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ boost lua luabind mesa SDL ];
  
-   "bindings-sane" = callPackage
--    ({ mkDerivation, base, bindings-DSL, saneBackends }:
-+    ({ mkDerivation, base, bindings-DSL, sane-backends }:
-      mkDerivation {
-        pname = "bindings-sane";
-        version = "0.0.1";
-        sha256 = "a27eb00e69a804e65f39246611a747f3a833a87dab536c7f3cde60583a60b04b";
-        libraryHaskellDepends = [ base bindings-DSL ];
--       libraryPkgconfigDepends = [ saneBackends ];
-+       libraryPkgconfigDepends = [ sane-backends ];
-        homepage = "http://floss.scru.org/bindings-sane";
-        description = "FFI bindings to libsane";
-        license = stdenv.lib.licenses.gpl3;
-        hydraPlatforms = [ "i686-linux" "x86_64-linux" ];
--     }) {saneBackends = null;};
-+     }) {sane-backends = null;};
+-  preConfigure = ''export EIGENDIR=${eigen}/include/eigen2'';
++  cmakeFlags = [
++    "-DEIGEN_INCLUDE_DIR=${eigen2}/include/eigen2"
++  ];
  
-   "bindings-sc3" = callPackage
-     ({ mkDerivation, base, bindings-DSL, scsynth }:
+   meta = with stdenv.lib; {
+     description = "A physics-based puzzle game";
+-    maintainers = with maintainers; [ raskin ];
++    maintainers = with maintainers; [ raskin nckx ];
+     platforms = platforms.linux;
+     license = licenses.free;
+     broken = true;
+-    downloadPage = "http://sourceforge.net/projects/soi/files/";
++    downloadPage = http://sourceforge.net/projects/soi/files/;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bbbb8774afe3..6a23c238bc53 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14321,7 +14321,9 @@ let
+ 
+   snake4 = callPackage ../games/snake4 { };
+ 
+-  soi = callPackage ../games/soi {};
++  soi = callPackage ../games/soi {
++    lua = lua5_1;
++  };
+ 
+   # You still can override by passing more arguments.
+   spaceOrbit = callPackage ../games/orbit { };
