@@ -1,17 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra job for Darwin isn't building/caching enough to avoid builds for nix-shell
-Date: Mon, 04 Jan 2016 14:19:38 +0000
-Message-ID: <12134.c168688882@nixpkgs.nixlore.dev>
-In-Reply-To: <12134@nixpkgs.nixlore.dev>
-References: <12134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: Add gssapi patch used by other major distros
+Date: Mon, 04 Jan 2016 14:24:47 +0000
+Message-ID: <12079.c168689951@nixpkgs.nixlore.dev>
+In-Reply-To: <12079@nixpkgs.nixlore.dev>
+References: <12079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12134#issuecomment-168688882
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12079#issuecomment-168689951
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Err yeah, sorry, I meant `nix-build <nixpkgs> -A python`. It's a brand new machine with nothing in the store and no git checkout of nixpkgs.
+> In my opinion that should be a separate package.
 
-I'm guessing `nix-shell` wants assorted build tools, and `python` happens to be cached already? I can get you a full transcript from a brand new machine if you'd like (this is just a VM with a snapshot I can revert back to at any time).
+What exactly do you mean by that? IMO it's best to customize this expression to optionally apply this patch, if both options make sense to people.
