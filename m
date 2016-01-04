@@ -1,17 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: Add gssapi patch used by other major distros
-Date: Mon, 04 Jan 2016 14:24:47 +0000
-Message-ID: <12079.c168689951@nixpkgs.nixlore.dev>
-In-Reply-To: <12079@nixpkgs.nixlore.dev>
-References: <12079@nixpkgs.nixlore.dev>
+Subject: Build GNOME Terminal with GNOME Shell search provider
+Date: Mon, 04 Jan 2016 14:30:44 +0000
+Message-ID: <12135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12079#issuecomment-168689951
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12135
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In my opinion that should be a separate package.
+I just learned that GNOME Terminal can be a "search provider" for GNOME Shell, which sounds like a great way to switch between terminal instances:
 
-What exactly do you mean by that? IMO it's best to customize this expression to optionally apply this patch, if both options make sense to people.
+http://worldofgnome.org/gnome-terminal-3-12-adds-a-search-provider/
+
+nixpkgs currently build it with "--disable-search-provider", and removing that flag fails with
+
+```
+checking for xmllint... /nix/store/ialf5d878wrf0vfx7qiwqk4ix4j7mivm-libxml2-2.9.2/bin/xmllint
+checking for desktop-file-validate... /nix/store/w55sxv626kzg0pv6adzsjv3k3gjwvrb2-desktop-file-utils-0.22/bin/desktop-file-validate
+checking whether to build the gnome-shell search provider... yes
+checking for /nix/store/kq9pixdpx4blfa905jl2c9kc9mz26l86-gnome-terminal-3.16.1/share/dbus-1/interfaces/org.gnome.ShellSearchProvider2.xml... no
+configure: error: gnome-shell search provider requested but interface definition file not found
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12135
