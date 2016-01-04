@@ -1,38 +1,51 @@
-From: "=" <anothersms@gmail.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] non: 2015-10-6 -> 2015-12-16
-Date: Mon, 04 Jan 2016 00:50:44 +0000
-Message-ID: <12122.patch.98e8bb04a598@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] electron: 0.28.2 -> 0.36.2
+Date: Mon, 04 Jan 2016 00:50:45 +0000
+Message-ID: <12122.patch.4f1dc11b37d0@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/98e8bb04a59891ba934e2aef1e95737dcd34564d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/4f1dc11b37d0cdf77c8d05fa89e52e96e224ad5b
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/non/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/electron/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/audio/non/default.nix b/pkgs/applications/audio/non/default.nix
-index 6c9e7eb708ac..84fcd50adc05 100644
---- a/pkgs/applications/audio/non/default.nix
-+++ b/pkgs/applications/audio/non/default.nix
-@@ -4,12 +4,12 @@ ladspaH, liblrdf, liblo, libsigcxx
+diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
+index d686da98fa38..dd7dabf2bf28 100644
+--- a/pkgs/development/tools/electron/default.nix
++++ b/pkgs/development/tools/electron/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, buildEnv, makeDesktopItem, makeWrapper, zlib, glib, alsaLib
+ , dbus, gtk, atk, pango, freetype, fontconfig, libgnome_keyring3, gdk_pixbuf
+ , cairo, cups, expat, libgpgerror, nspr, gconf, nss, xorg, libcap, unzip
+-, systemd
++, systemd, libnotify
+ }:
+ let
+   atomEnv = buildEnv {
+@@ -11,16 +11,16 @@ let
+       fontconfig gdk_pixbuf cairo cups expat libgpgerror alsaLib nspr gconf nss
+       xorg.libXrender xorg.libX11 xorg.libXext xorg.libXdamage xorg.libXtst
+       xorg.libXcomposite xorg.libXi xorg.libXfixes xorg.libXrandr
+-      xorg.libXcursor libcap systemd
++      xorg.libXcursor libcap systemd libnotify
+     ];
+   };
+ in stdenv.mkDerivation rec {
+   name = "electron-${version}";
+-  version = "0.28.2";
++  version = "0.36.2";
  
- stdenv.mkDerivation rec {
-   name = "non-${version}";
--  version = "2015-10-6";
-+  version = "2015-12-16";
-   src = fetchFromGitHub {
-     owner = "original-male";
-     repo = "non";
--    rev = "88fe7e7b97c97b8733506685f043cbc71b196646";
--    sha256 = "15cffp6c14rlssc8g3mrw8zvb88wffb8k8g1vhd299qlcgv7di2h";
-+    rev = "5d274f430c867f73ed1dcb306b49be0371d28128";
-+    sha256 = "1yckac3r1hqn5p450j4lf4349v4knjj7n9s5p3wdcvxhs0pjv2sy";
+   src = fetchurl {
+     url = "https://github.com/atom/electron/releases/download/v${version}/electron-v${version}-linux-x64.zip";
+-    sha256 = "55b0880e2f78a60d95a58e83cd75006c34cb6ed90836e1f34e3359c3e5d0b8f0";
++    sha256 = "01d78j8dfrdygm1r141681b3bfz1f1xqg9vddz7j52z1mlfv9f1d";
+     name = "${name}.zip";
    };
  
-     buildInputs = [ pkgconfig python2 cairo libjpeg ntk libjack2 libsndfile
