@@ -1,71 +1,56 @@
 From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] libdc1394avt: remove dead package
-Date: Mon, 04 Jan 2016 00:50:18 +0000
-Message-ID: <12122.patch.0248c63c4381@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] xmltv: remove dead package
+Date: Mon, 04 Jan 2016 00:50:19 +0000
+Message-ID: <12122.patch.ba0d30e346fb@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/0248c63c43814e1d31aeea2fb4c92545bfc1bc4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/ba0d30e346fbfc9051c9d2a782c008d04b865ce4
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Orphaned dependency of cc1394. Broken since 2013. Sources long gone.
-
-cc @viric
+Not updated since 2008. Broken since 2013. Nothing else will miss it.
 ---
- .../libraries/libdc1394avt/default.nix        | 29 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 2 files changed, 31 deletions(-)
- delete mode 100644 pkgs/development/libraries/libdc1394avt/default.nix
+ pkgs/tools/misc/xmltv/default.nix | 16 ----------------
+ pkgs/top-level/all-packages.nix   |  2 --
+ 2 files changed, 18 deletions(-)
+ delete mode 100644 pkgs/tools/misc/xmltv/default.nix
 
-diff --git a/pkgs/development/libraries/libdc1394avt/default.nix b/pkgs/development/libraries/libdc1394avt/default.nix
+diff --git a/pkgs/tools/misc/xmltv/default.nix b/pkgs/tools/misc/xmltv/default.nix
 deleted file mode 100644
-index 7565502cc1c1..000000000000
---- a/pkgs/development/libraries/libdc1394avt/default.nix
+index 9d3939406066..000000000000
+--- a/pkgs/tools/misc/xmltv/default.nix
 +++ /dev/null
-@@ -1,29 +0,0 @@
--{ stdenv, fetchurl, libraw1394, libusb1, pkgconfig }:
+@@ -1,16 +0,0 @@
+-{ fetchurl, perl, perlPackages }:
 -
--stdenv.mkDerivation rec {
--  name = "libdc1394avt-2.1.2";
--
+-import ../../../development/perl-modules/generic perl {
+-  name = "xmltv-0.5.51";
 -  src = fetchurl {
--    url = http://www.alliedvisiontec.com/fileadmin/content/PDF/Software/AVT_software/zip_files/AVTFire4Linux3v0.src.tar;
--    sha256 = "13fz3apxcv2rkb34hxd48lbhss6vagp9h96f55148l4mlf5iyyfv";
+-    url = mirror://sourceforge/xmltv/xmltv-0.5.51.tar.bz2;
+-    sha256 = "0vgc167y6y847m18vg3qwjy3df12bryjy9par01n5b9mjalx9jpd";
 -  };
--
--  unpackPhase = ''
--    tar xf $src
--    BIGTAR=`echo *`
--    tar xf */libdc1394*.tar.gz
--    rm -R $BIGTAR
--    cd libd*
--  '';
--
--  buildInputs = [ libraw1394 libusb1 pkgconfig ];
--
--  meta = {
--    homepage = http://www.alliedvisiontec.com/us/products/software/linux/avt-fire4linux.html;
--    description = "Capture and control API for IIDC cameras with AVT extensions";
--    license = stdenv.lib.licenses.lgpl21Plus;
--    maintainers = [ stdenv.lib.maintainers.viric ];
--    platforms = stdenv.lib.platforms.linux;
--    broken = true;
--  };
+-  #makeMakerFlags = "-components tv_grab_nl";
+-  buildInputs = [
+-    perlPackages.TermReadKey perlPackages.XMLTwig perlPackages.XMLWriter
+-    perlPackages.DateManip perlPackages.HTMLTree perlPackages.HTMLParser
+-    perlPackages.HTMLTagset perlPackages.URI perlPackages.LWP
+-  ];
+-  meta.broken = true;
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b41fc3050ad1..d8e8d3e153b4 100644
+index d8e8d3e153b4..852000d9b1ba 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7083,8 +7083,6 @@ let
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
+@@ -3678,8 +3678,6 @@ let
+     w3m = w3m-batch;
    };
  
--  libdc1394avt = callPackage ../development/libraries/libdc1394avt { };
+-  xmltv = callPackage ../tools/misc/xmltv { };
 -
-   libdevil = callPackage ../development/libraries/libdevil {
-     inherit (darwin.apple_sdk.frameworks) OpenGL;
-   };
+   xmpppy = pythonPackages.xmpppy;
+ 
+   xorriso = callPackage ../tools/cd-dvd/xorriso { };
