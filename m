@@ -1,15 +1,15 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] command-not-found: add NIX_AUTO_RUN option, to automatically invoke nix-shell
-Date: Mon, 04 Jan 2016 00:43:33 +0000
-Message-ID: <12000.c168559993@nixpkgs.nixlore.dev>
-In-Reply-To: <12000@nixpkgs.nixlore.dev>
-References: <12000@nixpkgs.nixlore.dev>
+Subject: Re: Support Linux audit subsystem
+Date: Mon, 04 Jan 2016 01:05:01 +0000
+Message-ID: <11864.c168561667@nixpkgs.nixlore.dev>
+In-Reply-To: <11864@nixpkgs.nixlore.dev>
+References: <11864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12000#issuecomment-168559993
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11864#issuecomment-168561667
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I think it deserves a mention.
+I think it was actually @wkennington and I'm the last one left in `meta.maintainers`. Anyway regarding this ticket, it's not something I'm too interested in personally and unlikely to have free time to take care of myself any time soon.
