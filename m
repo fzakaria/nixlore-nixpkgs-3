@@ -1,71 +1,48 @@
-From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] Revert "iptables: 1.4.21 -> 1.6.0"
-Date: Mon, 04 Jan 2016 00:50:37 +0000
-Message-ID: <12122.patch.1363c6625b9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] pythonPackages.cytoolz: 0.7.3 -> 0.7.4
+Date: Mon, 04 Jan 2016 00:50:38 +0000
+Message-ID: <12122.patch.65e8298f0a77@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/1363c6625b9d062b38a59ac09a88b3086b0d7e71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/65e8298f0a77096a2624cb2397c248ad8b1fab1c
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit b2ac241e958c767c4d817e65c37802014499d7a4, which
-upgraded iptables, because it causes connmand to segfault on my machine:
-
-    Jan 05 22:02:06 aching connmand[7866]: Connection Manager version 1.30
-    Jan 05 22:02:06 aching audit: NETFILTER_CFG table=filter family=2 entries=27
-    Jan 05 22:02:06 aching audit[7866]: SYSCALL arch=c000003e syscall=54 success=yes exit=0 a0=a a1=0 a2=40 a3=103a5b0 items=0 ppid=1 pid=7866 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="connmand" exe="/nix/store/x7lyis4srvd68lflgnqqmg2bc1fm2whb-connman-1.30/bin/connmand" key=(null)
-    Jan 05 22:02:06 aching audit: PROCTITLE proctitle=2F6E69782F73746F72652F78376C796973347372766436386C666C676E71716D6732626331666D327768622D636F6E6E6D616E2D312E33302F7362696E2F636F6E6E6D616E64002D2D636F6E6669673D2F6E69782F73746F72652F37383078797137726367376766306271706A3130306C666238336B69367938762D636F6E6E
-    Jan 05 22:02:06 aching audit: NETFILTER_CFG table=mangle family=2 entries=6
-    Jan 05 22:02:06 aching audit[7866]: SYSCALL arch=c000003e syscall=54 success=yes exit=0 a0=a a1=0 a2=40 a3=1038c00 items=0 ppid=1 pid=7866 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="connmand" exe="/nix/store/x7lyis4srvd68lflgnqqmg2bc1fm2whb-connman-1.30/bin/connmand" key=(null)
-    Jan 05 22:02:06 aching audit: PROCTITLE proctitle=2F6E69782F73746F72652F78376C796973347372766436386C666C676E71716D6732626331666D327768622D636F6E6E6D616E2D312E33302F7362696E2F636F6E6E6D616E64002D2D636F6E6669673D2F6E69782F73746F72652F37383078797137726367376766306271706A3130306C666238336B69367938762D636F6E6E
-    Jan 05 22:02:06 aching audit: NETFILTER_CFG table=nat family=2 entries=5
-    Jan 05 22:02:06 aching audit[7866]: SYSCALL arch=c000003e syscall=54 success=yes exit=0 a0=a a1=0 a2=40 a3=1037800 items=0 ppid=1 pid=7866 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="connmand" exe="/nix/store/x7lyis4srvd68lflgnqqmg2bc1fm2whb-connman-1.30/bin/connmand" key=(null)
-    Jan 05 22:02:06 aching audit: PROCTITLE proctitle=2F6E69782F73746F72652F78376C796973347372766436386C666C676E71716D6732626331666D327768622D636F6E6E6D616E2D312E33302F7362696E2F636F6E6E6D616E64002D2D636F6E6669673D2F6E69782F73746F72652F37383078797137726367376766306271706A3130306C666238336B69367938762D636F6E6E
-    Jan 05 22:02:06 aching connmand[7866]: Aborting (signal 11) [/nix/store/x7lyis4srvd68lflgnqqmg2bc1fm2whb-connman-1.30/sbin/connmand]
-    Jan 05 22:02:06 aching connmand[7866]: ++++++++ backtrace ++++++++
-    Jan 05 22:02:06 aching connmand[7866]: +++++++++++++++++++++++++++
-    Jan 05 22:02:06 aching systemd[1]: connman.service: Main process exited, code=exited, status=1/FAILURE
-    Jan 05 22:02:06 aching systemd[1]: connman.service: Unit entered failed state.
-    Jan 05 22:02:06 aching systemd[1]: connman.service: Failed with result 'exit-code'.
-    Jan 05 22:02:06 aching systemd[1]: connman.service: Service hold-off time over, scheduling restart.
-    Jan 05 22:02:06 aching systemd[1]: Stopped Connection service.
-
-Arrived at through bisection, verified using this commit.
+Update cytoolz.
+Add correct testrunner, even though tests have to be disabled.
 ---
- pkgs/os-specific/linux/iptables/default.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ pkgs/top-level/python-packages.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/iptables/default.nix b/pkgs/os-specific/linux/iptables/default.nix
-index 8c815029661b..2221250d57c0 100644
---- a/pkgs/os-specific/linux/iptables/default.nix
-+++ b/pkgs/os-specific/linux/iptables/default.nix
-@@ -1,22 +1,14 @@
--{stdenv, fetchurl, bison, flex, libnetfilter_conntrack, libnftnl, libmnl}:
-+{stdenv, fetchurl}:
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8baca25bb158..d94c670ccee1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3022,13 +3022,21 @@ in modules // {
  
- stdenv.mkDerivation rec {
-   name = "iptables-${version}";
--  version = "1.6.0";
-+  version = "1.4.21";
+   cytoolz = buildPythonPackage rec {
+     name = "cytoolz-${version}";
+-    version = "0.7.3";
++    version = "0.7.4";
  
-   src = fetchurl {
-     url = "http://www.netfilter.org/projects/iptables/files/${name}.tar.bz2";
--    sha256 = "0q0w1x4aijid8wj7dg1ny9fqwll483f1sqw7kvkskd8q1c52mdsb";
-+    sha256 = "1q6kg7sf0pgpq0qhab6sywl23cngxxfzc9zdzscsba8x09l4q02j";
-   };
+     src = pkgs.fetchurl{
+       url = "https://pypi.python.org/packages/source/c/cytoolz/cytoolz-${version}.tar.gz";
+-      md5 = "e9f0441d9f340a23c60357f68f25d163";
++      sha256 = "9c2e3dda8232b6cd5b84b8c8df6c8155c2adeb8734eb7ec38e189affc0f2eba5";
+     };
  
--  nativeBuildInputs = [bison flex];
--
--  buildInputs = [libnetfilter_conntrack libnftnl libmnl];
--
--  preConfigure = ''
--    export NIX_LDFLAGS="$NIX_LDFLAGS -lmnl -lnftnl"
--  '';
--
-   configureFlags = ''
-     --enable-devel
-     --enable-shared
++    buildInputs = with self; [ nose ];
++
++    checkPhase = ''
++      nosetests cytoolz/tests
++    '';
++
++    doCheck = false; # Cannot import the extension module
++
+     meta = {
+       homepage = "http://github.com/pytoolz/cytoolz/";
+       description = "Cython implementation of Toolz: High performance functional utilities";
