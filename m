@@ -1,17 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fglrx: fix fglrx_dri.so
-Date: Mon, 04 Jan 2016 14:51:13 +0000
-Message-ID: <11817.c168696734@nixpkgs.nixlore.dev>
-In-Reply-To: <11817@nixpkgs.nixlore.dev>
-References: <11817@nixpkgs.nixlore.dev>
+Subject: Re: Unstable channel hasn't updated in 2 weeks
+Date: Mon, 04 Jan 2016 14:54:40 +0000
+Message-ID: <11865.c168697906@nixpkgs.nixlore.dev>
+In-Reply-To: <11865@nixpkgs.nixlore.dev>
+References: <11865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11817#issuecomment-168696734
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11865#issuecomment-168697906
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> An app segfaulting is not the expected behavior, even if it's not the tool you think should be used.
+Any idea what causes this error?
 
-I agree with that, but IIRC it was always so with AMD/ATI proprietary drivers. I suspect it's an upstream issue, and honestly... glxinfo is built from repository called "mesa-demos" ;-)
+http://hydra.nixos.org/build/29873328/log#line-1262
+
+```
+cleaning up
+killing backend1 (pid 65)
+killing proxy (pid 76)
+killing client (pid 87)
+killing backend2 (pid 98)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/tmp/nix-build-vm-test-run-proxy.drv-0/vde1.ctl': Directory not empty
+builder for ‘/nix/store/xfwy21mpamrrlmh8956hfjfv5ryxhr9p-vm-test-run-proxy.drv’/...-vm-test-run-proxy.drv’ failed with exit code 255
+```
