@@ -1,48 +1,50 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "somaticweb" <somaticweb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] wpa_supplicant service: Warn about plaintext keys in docs
-Date: Mon, 04 Jan 2016 00:50:31 +0000
-Message-ID: <12122.patch.cbc0cfd1744c@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] git: 2.6.4 -> 2.7.0
+Date: Mon, 04 Jan 2016 00:50:32 +0000
+Message-ID: <12122.patch.db663ea921ff@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/cbc0cfd1744ca753f311bd92e8ec4cb76502d3f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/db663ea921ff9905e0209161da94f34b80dcd64d
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also corrected the license, which is GPL2-only
 ---
- nixos/doc/manual/configuration/wireless.xml          | 4 +++-
- nixos/modules/services/networking/wpa_supplicant.nix | 3 +++
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ .../version-management/git-and-tools/git/default.nix        | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/doc/manual/configuration/wireless.xml b/nixos/doc/manual/configuration/wireless.xml
-index 13e4283d241c..e4560f2da36b 100644
---- a/nixos/doc/manual/configuration/wireless.xml
-+++ b/nixos/doc/manual/configuration/wireless.xml
-@@ -28,7 +28,9 @@ networking.wireless.networks = {
- }
- </programlisting>
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index 84b033f981fc..1045724090ff 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -9,7 +9,7 @@
+ }:
  
--When no networks are set it will default to using a configuration file at
-+Be aware that keys will be written to the nix store in plaintext!
-+
-+When no networks are set, it will default to using a configuration file at
- <literal>/etc/wpa_supplicant.conf</literal>. You should edit this file
- yourself to define wireless networks, WPA keys and so on (see
- wpa_supplicant.conf(5)).
-diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-index 397811f96266..1b655af6c82d 100644
---- a/nixos/modules/services/networking/wpa_supplicant.nix
-+++ b/nixos/modules/services/networking/wpa_supplicant.nix
-@@ -46,6 +46,9 @@ in {
-               description = ''
-                 The network's pre-shared key in plaintext defaulting
-                 to being a network without any authentication.
-+
-+                Be aware that these will be written to the nix store
-+                in plaintext!
-               '';
-             };
-           };
+ let
+-  version = "2.6.4";
++  version = "2.7.0";
+   svn = subversionClient.override { perlBindings = true; };
+ in
+ 
+@@ -18,7 +18,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
+-    sha256 = "0rnlbp7l4ggq3lk96v24rzw7qqawp6477i3b4m0b5q3346ap008w";
++    sha256 = "03bvb8s5j8i54qbi3yayl42bv0wf2fpgnh1a2lkhbj79zi7b77zs";
+   };
+ 
+   patches = [
+@@ -143,7 +143,7 @@ stdenv.mkDerivation {
+   meta = {
+     homepage = http://git-scm.com/;
+     description = "Distributed version control system";
+-    license = stdenv.lib.licenses.gpl2Plus;
++    license = stdenv.lib.licenses.gpl2;
+ 
+     longDescription = ''
+       Git, a popular distributed version control system designed to
