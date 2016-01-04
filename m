@@ -1,56 +1,71 @@
 From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] xmltv: remove dead package
-Date: Mon, 04 Jan 2016 00:50:19 +0000
-Message-ID: <12122.patch.ba0d30e346fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] muscleframework: remove dead package
+Date: Mon, 04 Jan 2016 00:50:20 +0000
+Message-ID: <12122.patch.66ad67543bcd@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/ba0d30e346fbfc9051c9d2a782c008d04b865ce4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/66ad67543bcdb30915c46ebc6a95c6bfa15ddcdc
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not updated since 2008. Broken since 2013. Nothing else will miss it.
+Broken since 2013. Upstream don't smell too good since 2009.
 ---
- pkgs/tools/misc/xmltv/default.nix | 16 ----------------
- pkgs/top-level/all-packages.nix   |  2 --
- 2 files changed, 18 deletions(-)
- delete mode 100644 pkgs/tools/misc/xmltv/default.nix
+ .../security/muscleframework/default.nix      | 31 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 33 deletions(-)
+ delete mode 100644 pkgs/tools/security/muscleframework/default.nix
 
-diff --git a/pkgs/tools/misc/xmltv/default.nix b/pkgs/tools/misc/xmltv/default.nix
+diff --git a/pkgs/tools/security/muscleframework/default.nix b/pkgs/tools/security/muscleframework/default.nix
 deleted file mode 100644
-index 9d3939406066..000000000000
---- a/pkgs/tools/misc/xmltv/default.nix
+index c1b9dad91ff4..000000000000
+--- a/pkgs/tools/security/muscleframework/default.nix
 +++ /dev/null
-@@ -1,16 +0,0 @@
--{ fetchurl, perl, perlPackages }:
+@@ -1,31 +0,0 @@
+-# The tarball has different plugins in it, and as I don't need all of them,
+-# I only build one of those in this derivation
+-# This is an arbitrary decision, and this simplicity fit my needs.
+-# Anyone can extend the extension to build all the plugins, or to make
+-# different derivations for each plugin.
 -
--import ../../../development/perl-modules/generic perl {
--  name = "xmltv-0.5.51";
+-{stdenv, fetchurl, libmusclecard, pkgconfig, pcsclite}:
+-stdenv.mkDerivation {
+-  name = "muscleframework-mcardplugin-1.1.7";
+-
 -  src = fetchurl {
--    url = mirror://sourceforge/xmltv/xmltv-0.5.51.tar.bz2;
--    sha256 = "0vgc167y6y847m18vg3qwjy3df12bryjy9par01n5b9mjalx9jpd";
+-    url = https://alioth.debian.org/frs/download.php/3056/muscleframework-1.1.7.tar.gz;
+-    sha256 = "081sq25fa3k1gz0asq2995krx7pzxbfq5vx1ahsd5sbmwnplv94v";
 -  };
--  #makeMakerFlags = "-components tv_grab_nl";
--  buildInputs = [
--    perlPackages.TermReadKey perlPackages.XMLTwig perlPackages.XMLWriter
--    perlPackages.DateManip perlPackages.HTMLTree perlPackages.HTMLParser
--    perlPackages.HTMLTagset perlPackages.URI perlPackages.LWP
--  ];
--  meta.broken = true;
+-
+-  preConfigure = ''
+-    cd MCardPlugin
+-    configureFlags="$configureFlags --enable-muscledropdir=$out/pcsc/services"
+-  '';
+-
+-  buildInputs = [ libmusclecard pkgconfig pcsclite];
+-
+-  meta = with stdenv.lib; {
+-    description = "MUSCLE smart card framework - mcard plugin";
+-    homepage = http://muscleplugins.alioth.debian.org/;
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [viric];
+-    # XXX: don't build before libmusclecard is fixed
+-    # platforms = with stdenv.lib.platforms; linux;
+-  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d8e8d3e153b4..852000d9b1ba 100644
+index 852000d9b1ba..d4b987e42082 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3678,8 +3678,6 @@ let
-     w3m = w3m-batch;
-   };
+@@ -2358,8 +2358,6 @@ let
  
--  xmltv = callPackage ../tools/misc/xmltv { };
+   munge = callPackage ../tools/security/munge { };
+ 
+-  muscleframework = callPackage ../tools/security/muscleframework { };
 -
-   xmpppy = pythonPackages.xmpppy;
+   muscletool = callPackage ../tools/security/muscletool { };
  
-   xorriso = callPackage ../tools/cd-dvd/xorriso { };
+   mysql2pgsql = callPackage ../tools/misc/mysql2pgsql { };
