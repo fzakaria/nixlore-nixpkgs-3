@@ -1,36 +1,39 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "Tim Steinbach" <steinbach.tim@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] josm: 9060 -> 9229
-Date: Mon, 04 Jan 2016 00:49:27 +0000
-Message-ID: <12122.patch.1f76295f3193@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] linux-testing: 4.4.0-rc7 -> 4.4.0-rc8
+Date: Mon, 04 Jan 2016 00:49:28 +0000
+Message-ID: <12122.patch.f0cac0625817@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/1f76295f3193f260891c431320d279908ea4a98e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/f0cac0625817af4bd95f3b4e26581fe3d74bec16
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/josm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-testing.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/josm/default.nix b/pkgs/applications/misc/josm/default.nix
-index 32f452695ed5..b534424df52a 100644
---- a/pkgs/applications/misc/josm/default.nix
-+++ b/pkgs/applications/misc/josm/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
+index 524c8b4ff250..c70d6f79f38b 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, perl, buildLinux, ... } @ args:
  
- stdenv.mkDerivation rec {
-   name = "josm-${version}";
--  version = "9060";
-+  version = "9229";
+ import ./generic.nix (args // rec {
+-  version = "4.4-rc7";
+-  modDirVersion = "4.4.0-rc7";
++  version = "4.4-rc8";
++  modDirVersion = "4.4.0-rc8";
+   extraMeta.branch = "4.4";
  
    src = fetchurl {
-     url = "https://josm.openstreetmap.de/download/josm-snapshot-${version}.jar";
--    sha256 = "0c1q0bs3x1j9wzmb52xnppdyvni4li5khbfja7axn2ml09hqa0j2";
-+    sha256 = "1a70y2a2srnlca7m5kcg8zijxnmiazhpr6fjl2vwzg00ghv0nxzb";
+     url = "mirror://kernel/linux/kernel/v4.x/testing/linux-${version}.tar.xz";
+-    sha256 = "11lk368wqsj76djh4c70447hidldr16h28yb839lpx05z6dpzshx";
++    sha256 = "0cwf80lryzhdajd3r97b33ym5njjpf5rbcbjzz7lja0w9xs1dvwj";
    };
  
-   phases = [ "installPhase" ];
+   features.iwlwifi = true;
