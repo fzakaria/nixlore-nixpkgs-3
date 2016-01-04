@@ -1,384 +1,392 @@
 From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] netsurf: remove dead package & dependencies
-Date: Mon, 04 Jan 2016 00:50:15 +0000
-Message-ID: <12122.patch.2f0667073167@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] tvtime: remove dead package
+Date: Mon, 04 Jan 2016 00:50:16 +0000
+Message-ID: <12122.patch.e014b466f5dd@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/2f06670731671513c13230b4c94aa0b96a2d6517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/e014b466f5dd0909756682221bda3e95f62d9248
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not updated since 2009 (!), not working since 2013.
+Upstream dried up in 2005. Not updated since 2012, broken since 2013.
 
-cc @marcweber
+cc @qknight
 ---
- .../networking/browsers/netsurf/default.nix   | 86 -------------------
- .../networking/browsers/netsurf/haru.nix      | 26 ------
- .../networking/browsers/netsurf/libCSS.nix    | 20 -----
- .../browsers/netsurf/libParserUtils.nix       | 21 -----
- .../networking/browsers/netsurf/libnsbmp.nix  | 21 -----
- .../networking/browsers/netsurf/libnsgif.nix  | 21 -----
- .../browsers/netsurf/libsvgtiny.nix           | 22 -----
- .../browsers/netsurf/libwapcaplet.nix         | 22 -----
- .../networking/browsers/netsurf/netsurf.nix   | 38 --------
- pkgs/top-level/all-packages.nix               |  3 -
- 10 files changed, 280 deletions(-)
- delete mode 100644 pkgs/applications/networking/browsers/netsurf/default.nix
- delete mode 100644 pkgs/applications/networking/browsers/netsurf/haru.nix
- delete mode 100644 pkgs/applications/networking/browsers/netsurf/libCSS.nix
- delete mode 100644 pkgs/applications/networking/browsers/netsurf/libParserUtils.nix
- delete mode 100644 pkgs/applications/networking/browsers/netsurf/libnsbmp.nix
- delete mode 100644 pkgs/applications/networking/browsers/netsurf/libnsgif.nix
- delete mode 100644 pkgs/applications/networking/browsers/netsurf/libsvgtiny.nix
- delete mode 100644 pkgs/applications/networking/browsers/netsurf/libwapcaplet.nix
- delete mode 100644 pkgs/applications/networking/browsers/netsurf/netsurf.nix
+ pkgs/applications/video/tvtime/default.nix    | 65 -----------------
+ .../video/tvtime/tvtime-1.0.2-autotools.patch | 73 -------------------
+ .../video/tvtime/tvtime-1.0.2-gcc41.patch     | 57 ---------------
+ .../tvtime/tvtime-1.0.2-glibc-2.10.patch      | 24 ------
+ .../video/tvtime/tvtime-1.0.2-libsupc++.patch | 16 ----
+ .../video/tvtime/tvtime-1.0.2-xinerama.patch  | 32 --------
+ .../video/tvtime/tvtime-libpng-1.5.patch      | 14 ----
+ .../video/tvtime/tvtime-pic.patch             | 11 ---
+ pkgs/top-level/all-packages.nix               |  4 -
+ 9 files changed, 296 deletions(-)
+ delete mode 100644 pkgs/applications/video/tvtime/default.nix
+ delete mode 100644 pkgs/applications/video/tvtime/tvtime-1.0.2-autotools.patch
+ delete mode 100644 pkgs/applications/video/tvtime/tvtime-1.0.2-gcc41.patch
+ delete mode 100644 pkgs/applications/video/tvtime/tvtime-1.0.2-glibc-2.10.patch
+ delete mode 100644 pkgs/applications/video/tvtime/tvtime-1.0.2-libsupc++.patch
+ delete mode 100644 pkgs/applications/video/tvtime/tvtime-1.0.2-xinerama.patch
+ delete mode 100644 pkgs/applications/video/tvtime/tvtime-libpng-1.5.patch
+ delete mode 100644 pkgs/applications/video/tvtime/tvtime-pic.patch
 
-diff --git a/pkgs/applications/networking/browsers/netsurf/default.nix b/pkgs/applications/networking/browsers/netsurf/default.nix
+diff --git a/pkgs/applications/video/tvtime/default.nix b/pkgs/applications/video/tvtime/default.nix
 deleted file mode 100644
-index 07184bfd9f2c..000000000000
---- a/pkgs/applications/networking/browsers/netsurf/default.nix
+index 459ea533dba7..000000000000
+--- a/pkgs/applications/video/tvtime/default.nix
 +++ /dev/null
-@@ -1,86 +0,0 @@
--{ pkgs }:
--with pkgs;
+@@ -1,65 +0,0 @@
+-{stdenv, fetchurl, xorg, libX11, libXtst, libSM, libXext, libXv, libXxf86vm, libXau, 
+-   libXdmcp, zlib, libpng, libxml2, freetype, libICE, intltool, libXinerama, gettext, 
+-   pkgconfig, kernel, file, libXi}:
 -
--rec {
+-stdenv.mkDerivation rec {
+-  name = "tvtime-1.0.2";
 -
--  libParserUtils = import ./libParserUtils.nix {
--    inherit fetchurl pkgconfig stdenv lib;
+-  src = fetchurl {
+-    url = "mirror://sourceforge/tvtime/${name}.tar.gz";
+-    sha256 = "aef2a4bab084df252428d66cabec61b4c63fab32cdfc0cc6599d82efd77f0523";
 -  };
 -
--  libCSS = import ./libCSS.nix {
--    inherit fetchurl sourceFromHead stdenv lib pkgconfig libParserUtils
--      libwapcaplet;
--  };
+-  # many of these patches were copied from gentoo's portage team (maybe all?!)
+-  patchPhase = ''
+-    # to avoid this error message:
+-    # ...-glibc-2.12.2/include/xlocale.h:43:20: note: previous declaration of 'locale_t' was here
+-    patch -p1 < ${ ./tvtime-1.0.2-glibc-2.10.patch}
 -
--  libnsbmp = import ./libnsbmp.nix {
--    inherit fetchurl stdenv lib;
--  };
+-    # to avoid this error message:
+-    #  videodev2.h:19:46: fatal error: linux/compiler.h: No such file or directory
+-    sed -i -e "s/videodev.h/linux\/videodev.h/" src/videoinput.c
+-    sed -i -e "s/videodev2.h/linux\/videodev2.h/" src/videoinput.c
 -
--  libnsgif = import ./libnsgif.nix {
--    inherit fetchurl stdenv lib;
--  };
+-    # to avoid this error message:
+-    # 1 out of 2 hunks FAILED -- saving rejects to file src/Makefile.am.rej
+-    patch -p1 < ${ ./tvtime-1.0.2-libsupc++.patch }
 -
--  libwapcaplet = import ./libwapcaplet.nix {
--    inherit fetchurl sourceFromHead stdenv lib;
--  };
+-    # to avoid this error message:
+-    # ../plugins/greedyh.asm:21:6: error: extra qualification 'DScalerFilterGreedyH::' on member 'filterDScaler_SSE'
+-    patch -p1 < ${ ./tvtime-1.0.2-gcc41.patch }
 -
--  libsvgtiny = import ./libsvgtiny.nix {
--    inherit fetchurl sourceFromHead stdenv lib pkgconfig gperf libxml2;
--  };
+-    # compiles without this patch
+-    patch -p1 < ${ ./tvtime-pic.patch }
 -
--  hubub = stdenv.mkDerivation {
--    name = "Hubbub-0.0.1";
+-    # compiles without this patch
+-    patch -p1 < ${ ./tvtime-1.0.2-autotools.patch }
 -
--    src = fetchurl {
--      url = http://www.netsurf-browser.org/projects/releases/hubbub-0.0.1-src.tar.gz;
--      sha256 = "1pwcnxp3h5ysnr3nxhnwghaabri5zjaibrcarsrrnhkn2gvvv81v";
--    };
+-    # compiles without this patch
+-    patch -p1 < ${ ./tvtime-1.0.2-xinerama.patch }
 -
--    installPhase = "make PREFIX=$out install";
--    buildInputs = [pkgconfig libParserUtils];
+-    # libpng 1.5 patch (gentoo)
+-    patch -p1 < ${ ./tvtime-libpng-1.5.patch }
 -
--    meta = { 
--      description = "HTML5 compliant parsing library, written in C";
--      homepage = http://www.netsurf-browser.org/projects/hubbub/;
--      license = stdenv.lib.licenses.mit;
--      maintainers = [lib.maintainers.marcweber];
--      platforms = lib.platforms.linux;
--    };
--  };
+-    # /usr/bin/file - ltmain.sh configure aclocal.m4
+-    sed -i -e "s%/usr/bin/file%/nix/store/f92pyxmbi274q7fzrfnlc2xiy6d3cyi1-file-5.04/bi/file%g" ltmain.sh
+-    sed -i -e "s%/usr/bin/file%/nix/store/f92pyxmbi274q7fzrfnlc2xiy6d3cyi1-file-5.04/bin/file%g" configure
+-    sed -i -e "s%/usr/bin/file%/nix/store/f92pyxmbi274q7fzrfnlc2xiy6d3cyi1-file-5.04/bin/file%g" aclocal.m4
+-  '';
 -
--  /*
--  # unfinished - experimental
--  libdom = stdenv.mkDerivation {
--    name = "libdom-devel";
+-  configureFlags = '' 
+-    --x-includes=${xorg.libX11}/include 
+-    --x-libraries=${xorg.libX11}/lib
+-  '';
 -
--    # REGION AUTO UPDATE:     { name="libdom"; type = "svn"; url = "svn://svn.netsurf-browser.org/trunk/dom"; groups = "netsurf_group"; }
--    src= sourceFromHead "libdom-9721.tar.gz"
--                 (fetchurl { url = "http://mawercer.de/~nix/repos/libdom-9721.tar.gz"; sha256 = "ca4b94a8dd32036787331a14133c36a49daded40bdb4c04edc3eab99e2193abc"; });
--    # END
--    installPhase = "make PREFIX=$out install";
--    buildInputs = [pkgconfig];
--
--    meta = { 
--      description = "implementation of the W3C DOM, written in C";
--      homepage = http://www.netsurf-browser.org/projects/hubbub/;
--      license = stdenv.lib.licenses.mit;
--      maintainers = [lib.maintainers.marcweber];
--      platforms = lib.platforms.linux;
--    };
--  };
--  */
--
--  netsurfHaru = import ./haru.nix {
--    inherit fetchurl sourceFromHead stdenv lib zlib libpng; 
--  };
--
--  browser = import ./netsurf.nix {
--    inherit fetchurl sourceFromHead stdenv lib pkgconfig
--      libnsbmp libnsgif libsvgtiny libwapcaplet hubub libParserUtils
--      libpng libxml2 libCSS lcms curl libmng glib gtk;
--    libharu = netsurfHaru;
--    inherit (gnome) libglade;
--  };
--
--
--}
-diff --git a/pkgs/applications/networking/browsers/netsurf/haru.nix b/pkgs/applications/networking/browsers/netsurf/haru.nix
-deleted file mode 100644
-index 7aa362c613fd..000000000000
---- a/pkgs/applications/networking/browsers/netsurf/haru.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--args: with args;
--stdenv.mkDerivation {
--
--  name = "netsurf-haru-trunk";
--
--  # REGION AUTO UPDATE:     { name="netsurf_haru"; type = "svn"; url = "svn://svn.netsurf-browser.org/trunk/libharu"; groups = "netsurf_group"; }
--  src= sourceFromHead "netsurf_haru-9721.tar.gz"
--               (fetchurl { url = "http://mawercer.de/~nix/repos/netsurf_haru-9721.tar.gz"; sha256 = "8113492823e1069f428ef8970c2c7a09b4c36c645480ce81f8351331ce097656"; });
--  # END
--
--  preConfigure = "cd upstream";
--  configureFlags = "--with-zlib=${zlib} --with-png=${libpng}";
--
--  buildInputs = [zlib libpng];
--
--  installPhase = "make PREFIX=$out install";
+-  buildInputs = [ libX11 libXtst libSM libXext libXv libXxf86vm libXau libXdmcp zlib libpng libxml2 freetype libICE intltool libXinerama gettext pkgconfig file libXi ];
 -
 -  meta = {
--    description = "cross platform, open source library for generating PDF files";
--    homepage = http://libharu.org/wiki/Main_Page;
--    license = with stdenv.lib.licenses; [ libpng zlib ];
--    maintainers = [args.lib.maintainers.marcweber];
--    platforms = args.lib.platforms.linux;
+-    description = "High quality television application for use with video capture cards";
+-    homepage = lhttp://tvtime.sourceforge.net/;
+-    license = stdenv.lib.licenses.gpl2;
+-    maintainers = with stdenv.lib.maintainers; [qknight];
+-    platforms = with stdenv.lib.platforms; linux;
 -    broken = true;
 -  };
 -}
-diff --git a/pkgs/applications/networking/browsers/netsurf/libCSS.nix b/pkgs/applications/networking/browsers/netsurf/libCSS.nix
+diff --git a/pkgs/applications/video/tvtime/tvtime-1.0.2-autotools.patch b/pkgs/applications/video/tvtime/tvtime-1.0.2-autotools.patch
 deleted file mode 100644
-index 99192fda113a..000000000000
---- a/pkgs/applications/networking/browsers/netsurf/libCSS.nix
+index bf02ebefa529..000000000000
+--- a/pkgs/applications/video/tvtime/tvtime-1.0.2-autotools.patch
 +++ /dev/null
-@@ -1,20 +0,0 @@
--args: with args;
--stdenv.mkDerivation {
--  name = "libCSS-devel";
--
--  # REGION AUTO UPDATE:       { name="libCSS"; type = "svn"; url = "svn://svn.netsurf-browser.org/trunk/libcss"; groups = "netsurf_group"; }
--  src= sourceFromHead "libCSS-9721.tar.gz"
--               (fetchurl { url = "http://mawercer.de/~nix/repos/libCSS-9721.tar.gz"; sha256 = "47b44653f7b53c21da6224ffb1f81df934cc711d6a5795c5584755a8bd48e5ac"; });
--  # END
--
--  installPhase = "make PREFIX=$out install";
--  buildInputs = [pkgconfig libParserUtils libwapcaplet];
--
--  meta = { 
--    description = "A CSS parser and selection engine, written in C"; # used by netsurf
--    homepage = http://www.netsurf-browser.org/projects/libcss/;
--    license = stdenv.lib.licenses.mit;
--    maintainers = [args.lib.maintainers.marcweber];
--    platforms = args.lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/applications/networking/browsers/netsurf/libParserUtils.nix b/pkgs/applications/networking/browsers/netsurf/libParserUtils.nix
+@@ -1,73 +0,0 @@
+-Index: tvtime-1.0.2/src/Makefile.am
+-===================================================================
+---- tvtime-1.0.2.orig/src/Makefile.am
+-+++ tvtime-1.0.2/src/Makefile.am
+-@@ -19,9 +19,6 @@ pkgsysconfdir = $(sysconfdir)/@PACKAGE@
+- tmpdir = /tmp
+- localedir = $(datadir)/locale
+- 
+--TTF_CFLAGS = `$(FREETYPE_CONFIG) --cflags`
+--TTF_LIBS = `$(FREETYPE_CONFIG) --libs`
+--
+- # Set the following if you want to specify an additional font directory
+- # FONT_CFLAGS = -DFONTDIR='/usr/share/fonts/truetype/freefont/'
+- 
+-@@ -76,20 +73,20 @@ tvtime_SOURCES = $(COMMON_SRCS) $(OUTPUT
+- tvtime_CFLAGS = $(TTF_CFLAGS) $(PNG_CFLAGS) $(OPT_CFLAGS) \
+- 	$(PLUGIN_CFLAGS) $(X11_CFLAGS) $(XML2_FLAG) \
+- 	$(FONT_CFLAGS) $(AM_CFLAGS)
+--tvtime_LDFLAGS  = $(TTF_LIBS) $(ZLIB_LIBS) $(PNG_LIBS) \
+-+tvtime_LDADD  = $(TTF_LIBS) $(ZLIB_LIBS) $(PNG_LIBS) \
+- 	$(X11_LIBS) $(XML2_LIBS) -lm -lsupc++
+- 
+- tvtime_command_SOURCES = utils.h utils.c tvtimeconf.h tvtimeconf.c \
+- 	tvtime-command.c
+- tvtime_command_CFLAGS = $(OPT_CFLAGS) $(XML2_FLAG) $(AM_CFLAGS)
+--tvtime_command_LDFLAGS  = $(ZLIB_LIBS) $(XML2_LIBS)
+-+tvtime_command_LDADD  = $(ZLIB_LIBS) $(XML2_LIBS)
+- tvtime_configure_SOURCES = utils.h utils.c tvtimeconf.h tvtimeconf.c \
+- 	tvtime-configure.c
+- tvtime_configure_CFLAGS = $(OPT_CFLAGS) $(XML2_FLAG) $(AM_CFLAGS)
+--tvtime_configure_LDFLAGS  = $(ZLIB_LIBS) $(XML2_LIBS)
+-+tvtime_configure_LDADD  = $(ZLIB_LIBS) $(XML2_LIBS)
+- tvtime_scanner_SOURCES = utils.h utils.c videoinput.h videoinput.c \
+- 	tvtimeconf.h tvtimeconf.c station.h station.c tvtime-scanner.c \
+- 	mixer.h mixer.c
+- tvtime_scanner_CFLAGS = $(OPT_CFLAGS) $(XML2_FLAG) $(AM_CFLAGS)
+--tvtime_scanner_LDFLAGS  = $(ZLIB_LIBS) $(XML2_LIBS)
+-+tvtime_scanner_LDADD  = $(ZLIB_LIBS) $(XML2_LIBS)
+- 
+-Index: tvtime-1.0.2/configure.ac
+-===================================================================
+---- tvtime-1.0.2.orig/configure.ac
+-+++ tvtime-1.0.2/configure.ac
+-@@ -10,6 +10,7 @@ if test x"$host_alias" = x""; then host_
+- 
+- # Check for compilers.
+- AC_PROG_CC
+-+AM_PROG_CC_C_O
+- AC_CHECK_PROG(found_cc, "$CC", yes, no)
+- test "x$found_cc" = "xyes" || exit 1
+- 
+-@@ -17,9 +18,6 @@ AC_PROG_CXX
+- AC_CHECK_PROG(found_cxx, "$CXX", yes, no)
+- test "x$found_cxx" = "xyes" || exit 1
+- 
+--# Check for libtool.
+--AC_PROG_LIBTOOL
+--
+- # Checks for header files.
+- AC_HEADER_STDC
+- AC_CHECK_HEADERS([ctype.h dirent.h errno.h fcntl.h getopt.h langinfo.h math.h netinet/in.h pwd.h signal.h stdint.h stdio.h stdlib.h string.h sys/ioctl.h sys/mman.h sys/resource.h sys/stat.h sys/time.h sys/wait.h sys/types.h unistd.h wordexp.h locale.h])
+-@@ -65,10 +63,7 @@ dnl ------------------------------------
+- dnl freetype
+- dnl ---------------------------------------------
+- dnl Test for freetype
+--AC_PATH_PROG(FREETYPE_CONFIG, freetype-config, no)
+--if test "$FREETYPE_CONFIG" = "no" ; then
+--  AC_MSG_ERROR(freetype2 needed and freetype-config not found)
+--fi
+-+PKG_CHECK_MODULES([TTF], [freetype2])
+- 
+- dnl ---------------------------------------------
+- dnl libxml2
+diff --git a/pkgs/applications/video/tvtime/tvtime-1.0.2-gcc41.patch b/pkgs/applications/video/tvtime/tvtime-1.0.2-gcc41.patch
 deleted file mode 100644
-index 3c2b7693be7f..000000000000
---- a/pkgs/applications/networking/browsers/netsurf/libParserUtils.nix
+index 58e9bb204e10..000000000000
+--- a/pkgs/applications/video/tvtime/tvtime-1.0.2-gcc41.patch
 +++ /dev/null
-@@ -1,21 +0,0 @@
--args: with args;
--stdenv.mkDerivation {
--  name = "libParserUtils-0.0.1";
--
--  src = fetchurl {
--    url = http://www.netsurf-browser.org/projects/releases/libparserutils-0.0.1-src.tar.gz;
--    sha256 = "0r9ia32kgvcfjy82xyiyihyg9yhh3l9pdzk6sp6d6gh2sbglxvas";
--  };
--
--  installPhase = "make PREFIX=$out install";
--  buildInputs = [pkgconfig];
--
--  meta = { 
--    description = "A library for building efficient parsers, written in C";
--    homepage = http://www.netsurf-browser.org/projects/libparserutils/;
--    license = stdenv.lib.licenses.mit;
--    maintainers = [args.lib.maintainers.marcweber];
--    platforms = args.lib.platforms.linux;
--    broken = true;
--  };
--}
-diff --git a/pkgs/applications/networking/browsers/netsurf/libnsbmp.nix b/pkgs/applications/networking/browsers/netsurf/libnsbmp.nix
+@@ -1,57 +0,0 @@
+-diff -Naur tvtime-1.0.1/plugins/greedyh.asm tvtime-1.0.1-gcc41/plugins/greedyh.asm
+---- tvtime-1.0.1/plugins/greedyh.asm	2005-08-14 18:16:43.000000000 +0200
+-+++ tvtime-1.0.1-gcc41/plugins/greedyh.asm	2005-11-28 17:53:09.210774544 +0100
+-@@ -18,7 +18,7 @@
+- 
+- #include "x86-64_macros.inc"
+- 
+--void DScalerFilterGreedyH::FUNCT_NAME(TDeinterlaceInfo* pInfo)
+-+void FUNCT_NAME(TDeinterlaceInfo* pInfo)
+- {
+-     int64_t i;
+-     bool InfoIsOdd = (pInfo->PictureHistory[0]->Flags & PICTURE_INTERLACED_ODD) ? 1 : 0;
+-diff -Naur tvtime-1.0.1/plugins/tomsmocomp/TomsMoCompAll2.inc tvtime-1.0.1-gcc41/plugins/tomsmocomp/TomsMoCompAll2.inc
+---- tvtime-1.0.1/plugins/tomsmocomp/TomsMoCompAll2.inc	2004-10-20 17:31:05.000000000 +0200
+-+++ tvtime-1.0.1-gcc41/plugins/tomsmocomp/TomsMoCompAll2.inc	2005-11-28 17:53:33.251119856 +0100
+-@@ -5,9 +5,9 @@
+- #endif
+- 
+- #ifdef USE_STRANGE_BOB
+--#define SEARCH_EFFORT_FUNC(n) DScalerFilterTomsMoComp::SEFUNC(n##_SB)
+-+#define SEARCH_EFFORT_FUNC(n) SEFUNC(n##_SB)
+- #else
+--#define SEARCH_EFFORT_FUNC(n) DScalerFilterTomsMoComp::SEFUNC(n)
+-+#define SEARCH_EFFORT_FUNC(n) SEFUNC(n)
+- #endif
+- 
+- int SEARCH_EFFORT_FUNC(0)		// we don't try at all ;-)
+-diff -Naur tvtime-1.0.1/plugins/tomsmocomp.cpp tvtime-1.0.1-gcc41/plugins/tomsmocomp.cpp
+---- tvtime-1.0.1/plugins/tomsmocomp.cpp	2004-10-20 19:38:04.000000000 +0200
+-+++ tvtime-1.0.1-gcc41/plugins/tomsmocomp.cpp	2005-11-28 17:52:53.862107896 +0100
+-@@ -31,7 +31,7 @@
+- 
+- #define IS_MMX
+- #define SSE_TYPE MMX
+--#define FUNCT_NAME DScalerFilterTomsMoComp::filterDScaler_MMX
+-+#define FUNCT_NAME filterDScaler_MMX
+- #include "tomsmocomp/TomsMoCompAll.inc"
+- #undef  IS_MMX
+- #undef  SSE_TYPE
+-@@ -39,7 +39,7 @@
+- 
+- #define IS_3DNOW
+- #define SSE_TYPE 3DNOW
+--#define FUNCT_NAME DScalerFilterTomsMoComp::filterDScaler_3DNOW
+-+#define FUNCT_NAME filterDScaler_3DNOW
+- #include "tomsmocomp/TomsMoCompAll.inc"
+- #undef  IS_3DNOW
+- #undef  SSE_TYPE
+-@@ -47,7 +47,7 @@
+- 
+- #define IS_SSE
+- #define SSE_TYPE SSE
+--#define FUNCT_NAME DScalerFilterTomsMoComp::filterDScaler_SSE
+-+#define FUNCT_NAME filterDScaler_SSE
+- #include "tomsmocomp/TomsMoCompAll.inc"
+- #undef  IS_SSE
+- #undef  SSE_TYPE
+diff --git a/pkgs/applications/video/tvtime/tvtime-1.0.2-glibc-2.10.patch b/pkgs/applications/video/tvtime/tvtime-1.0.2-glibc-2.10.patch
 deleted file mode 100644
-index 083850bb5450..000000000000
---- a/pkgs/applications/networking/browsers/netsurf/libnsbmp.nix
+index c3d8ad87d733..000000000000
+--- a/pkgs/applications/video/tvtime/tvtime-1.0.2-glibc-2.10.patch
 +++ /dev/null
-@@ -1,21 +0,0 @@
--args: with args;
--stdenv.mkDerivation {
--  name = "libnsbmp-0.0.1";
--
--  src = fetchurl {
--    url = http://www.netsurf-browser.org/projects/releases/libnsbmp-0.0.1-src.tar.gz;
--    sha256 = "1ldng20w5f725rhfns3v58x1mh3d93zwrx4c8f88rsm6wym14ka2";
--  };
--
--  installPhase = "make PREFIX=$out install";
--  buildInputs = [];
--
--  meta = { 
--    description = "A decoding library for BMP and ICO image file formats"; # used by netsurf
--    homepage = http://www.netsurf-browser.org/projects/libnsbmp/;
--    license = stdenv.lib.licenses.mit;
--    maintainers = [args.lib.maintainers.marcweber];
--    platforms = args.lib.platforms.linux;
--    broken = true;
--  };
--}
-diff --git a/pkgs/applications/networking/browsers/netsurf/libnsgif.nix b/pkgs/applications/networking/browsers/netsurf/libnsgif.nix
+@@ -1,24 +0,0 @@
+-diff -Naur tvtime-1.0.2.org/src/xmltv.c tvtime-1.0.2/src/xmltv.c
+---- tvtime-1.0.2.org/src/xmltv.c	2009-07-02 21:48:49.426191088 +0200
+-+++ tvtime-1.0.2/src/xmltv.c	2009-07-02 21:50:20.842066085 +0200
+-@@ -118,9 +118,9 @@
+- typedef struct {
+-     const char *code;
+-     const char *name;
+--} locale_t;
+-+} tvtime_locale_t;
+- 
+--static locale_t locale_table[] = {
+-+static tvtime_locale_t locale_table[] = {
+-     {"AA", "Afar"},           {"AB", "Abkhazian"},      {"AF", "Afrikaans"},
+-     {"AM", "Amharic"},        {"AR", "Arabic"},         {"AS", "Assamese"},
+-     {"AY", "Aymara"},         {"AZ", "Azerbaijani"},    {"BA", "Bashkir"},
+-@@ -168,7 +168,7 @@
+-     {"XH", "Xhosa"},          {"YO", "Yoruba"},         {"ZH", "Chinese"},
+-     {"ZU", "Zulu"} };
+- 
+--const int num_locales = sizeof( locale_table ) / sizeof( locale_t );
+-+const int num_locales = sizeof( locale_table ) / sizeof( tvtime_locale_t );
+- 
+- /**
+-  * Timezone parsing code based loosely on the algorithm in
+diff --git a/pkgs/applications/video/tvtime/tvtime-1.0.2-libsupc++.patch b/pkgs/applications/video/tvtime/tvtime-1.0.2-libsupc++.patch
 deleted file mode 100644
-index 5e2acb4f313f..000000000000
---- a/pkgs/applications/networking/browsers/netsurf/libnsgif.nix
+index cc76d2decc62..000000000000
+--- a/pkgs/applications/video/tvtime/tvtime-1.0.2-libsupc++.patch
 +++ /dev/null
-@@ -1,21 +0,0 @@
--args: with args;
--stdenv.mkDerivation {
--  name = "libnsgif-0.0.1";
--
--  src = fetchurl {
--    url = http://www.netsurf-browser.org/projects/releases/libnsgif-0.0.1-src.tar.gz;
--    sha256 = "0lnvyhfdb9dm979fly33mi2jlf2rfx9ldx93viawvana63sidwsl";
--  };
--
--  installPhase = "make PREFIX=$out install";
--  buildInputs = [];
--
--  meta = {
--    description = "A decoding library for gif image file formats"; # used by netsurf
--    homepage = http://www.netsurf-browser.org/projects/libnsgif/;
--    license = stdenv.lib.licenses.mit;
--    maintainers = [args.lib.maintainers.marcweber];
--    platforms = args.lib.platforms.linux;
--    broken = true;
--  };
--}
-diff --git a/pkgs/applications/networking/browsers/netsurf/libsvgtiny.nix b/pkgs/applications/networking/browsers/netsurf/libsvgtiny.nix
+@@ -1,16 +0,0 @@
+-Link to libsupc++ instead of bringing in libstdc++ just because tomsocomp
+-is written in C++. It does not use STL so it needs not the whole standard
+-library.
+-Index: tvtime-1.0.2/src/Makefile.am
+-===================================================================
+---- tvtime-1.0.2.orig/src/Makefile.am
+-+++ tvtime-1.0.2/src/Makefile.am
+-@@ -77,7 +77,7 @@ tvtime_CFLAGS = $(TTF_CFLAGS) $(PNG_CFLA
+- 	$(PLUGIN_CFLAGS) $(X11_CFLAGS) $(XML2_FLAG) \
+- 	$(FONT_CFLAGS) $(AM_CFLAGS)
+- tvtime_LDFLAGS  = $(TTF_LIBS) $(ZLIB_LIBS) $(PNG_LIBS) \
+--	$(X11_LIBS) $(XML2_LIBS) -lm -lstdc++
+-+	$(X11_LIBS) $(XML2_LIBS) -lm -lsupc++
+- 
+- tvtime_command_SOURCES = utils.h utils.c tvtimeconf.h tvtimeconf.c \
+- 	tvtime-command.c
+diff --git a/pkgs/applications/video/tvtime/tvtime-1.0.2-xinerama.patch b/pkgs/applications/video/tvtime/tvtime-1.0.2-xinerama.patch
 deleted file mode 100644
-index 1e9f74a1ffd4..000000000000
---- a/pkgs/applications/networking/browsers/netsurf/libsvgtiny.nix
+index 0964d055768d..000000000000
+--- a/pkgs/applications/video/tvtime/tvtime-1.0.2-xinerama.patch
 +++ /dev/null
-@@ -1,22 +0,0 @@
--args: with args;
--stdenv.mkDerivation {
--  name = "libsvgtiny-devel";
--
--  # REGION AUTO UPDATE:      { name="libsvgtiny"; type = "svn"; url = "svn://svn.netsurf-browser.org/trunk/libsvgtiny"; groups = "netsurf_group"; }
--  src= sourceFromHead "libsvgtiny-9721.tar.gz"
--               (fetchurl { url = "http://mawercer.de/~nix/repos/libsvgtiny-9721.tar.gz"; sha256 = "0c4c8e357c220218a32ef789eb2ba8226a403d4c2b550d7c65f351a0af5d1a71"; });
--  # END
--
--  NIX_CFLAGS_COMPILE = "-Wno-error=cpp";
--
--  installPhase = "make PREFIX=$out install";
--  buildInputs = [pkgconfig gperf libxml2];
--
--  meta = { 
--    description = "implementation of SVG Tiny, written in C";
--    homepage = http://www.netsurf-browser.org/projects/libsvgtiny/;
--    license = stdenv.lib.licenses.mit;
--    maintainers = [args.lib.maintainers.marcweber];
--    platforms = args.lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/applications/networking/browsers/netsurf/libwapcaplet.nix b/pkgs/applications/networking/browsers/netsurf/libwapcaplet.nix
+@@ -1,32 +0,0 @@
+-Index: tvtime-1.0.2/configure.ac
+-===================================================================
+---- tvtime-1.0.2.orig/configure.ac
+-+++ tvtime-1.0.2/configure.ac
+-@@ -99,6 +99,8 @@ dnl ------------------------------------
+- dnl check for X11, Xv and XF86VidModeExtension
+- dnl ---------------------------------------------
+- AC_PATH_XTRA
+-+AC_ARG_WITH([xinerama],
+-+    [AS_HELP_STRING([--without-xinerama], [Disable Xinerama extension support (default: check)])])
+- if test x"$no_x" != x"yes"; then
+-     dnl check for Xshm
+-     AC_CHECK_LIB([Xext],[XShmCreateImage],
+-@@ -112,11 +114,13 @@ if test x"$no_x" != x"yes"; then
+- 	    X11_LIBS="$X11_LIBS -lXv"],,
+- 	    [$X_PRE_LIBS $X_LIBS -lX11 $X_EXTRA_LIBS -lXext])
+- 
+--	dnl check for Xinerama
+--	AC_CHECK_LIB([Xinerama],[XineramaQueryScreens],
+--	    [AC_DEFINE([HAVE_XINERAMA],,[Xinerama support])
+--	    X11_LIBS="$X11_LIBS -lXinerama"],,
+--	    [$X_PRE_LIBS $X_LIBS -lX11 $X_EXTRA_LIBS -lXext])
+-+	if test "x$with_xinerama" != "xno"; then
+-+		dnl check for Xinerama
+-+		AC_CHECK_LIB([Xinerama],[XineramaQueryScreens],
+-+		    [AC_DEFINE([HAVE_XINERAMA],,[Xinerama support])
+-+		    X11_LIBS="$X11_LIBS -lXinerama"],,
+-+		    [$X_PRE_LIBS $X_LIBS -lX11 $X_EXTRA_LIBS -lXext])
+-+	fi
+- 
+- 	dnl check for XTest
+-         AC_CHECK_LIB([Xtst],[XTestFakeKeyEvent],
+diff --git a/pkgs/applications/video/tvtime/tvtime-libpng-1.5.patch b/pkgs/applications/video/tvtime/tvtime-libpng-1.5.patch
 deleted file mode 100644
-index a4cd09d1d860..000000000000
---- a/pkgs/applications/networking/browsers/netsurf/libwapcaplet.nix
+index bfa22ed98d02..000000000000
+--- a/pkgs/applications/video/tvtime/tvtime-libpng-1.5.patch
 +++ /dev/null
-@@ -1,22 +0,0 @@
--args: with args;
--stdenv.mkDerivation {
--  name = "libwapcaplet-devel";
+@@ -1,14 +0,0 @@
+-Include zlib.h which is no longer implicitly included with libpng-1.5
+-Bug 369663
 -
--  # REGION AUTO UPDATE:     { name="libwapcaplet"; type = "svn"; url = "svn://svn.netsurf-browser.org/trunk/libwapcaplet"; groups = "netsurf_group"; }
--  src= sourceFromHead "libwapcaplet-9721.tar.gz"
--               (fetchurl { url = "http://mawercer.de/~nix/repos/libwapcaplet-9721.tar.gz"; sha256 = "7f9f32ca772c939d67f3bc8bf0705544c2b2950760da3fe6a4e069ad0f77d91a"; });
--  # END
--
--  NIX_CFLAGS_COMPILE = "-Wno-error=cpp";
--
--  installPhase = "make PREFIX=$out install";
--  buildInputs = [];
--
--  meta = { 
--    description = "A string internment library, written in C";
--    homepage = http://www.netsurf-browser.org/projects/libwapcaplet/;
--    license = stdenv.lib.licenses.mit;
--    maintainers = [args.lib.maintainers.marcweber];
--    platforms = args.lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/applications/networking/browsers/netsurf/netsurf.nix b/pkgs/applications/networking/browsers/netsurf/netsurf.nix
+-diff -ru tvtime-111b28cca42d.orig/src/pngoutput.c tvtime-111b28cca42d/src/pngoutput.c
+---- tvtime-111b28cca42d.orig/src/pngoutput.c	2011-02-01 02:35:26.000000000 +0100
+-+++ tvtime-111b28cca42d/src/pngoutput.c	2011-06-02 13:36:55.965999463 +0200
+-@@ -18,6 +18,7 @@
+- 
+- #include <stdio.h>
+- #include <stdlib.h>
+-+#include <zlib.h>
+- #include <png.h>
+- #include "pngoutput.h"
+- 
+diff --git a/pkgs/applications/video/tvtime/tvtime-pic.patch b/pkgs/applications/video/tvtime/tvtime-pic.patch
 deleted file mode 100644
-index f7e90b61a941..000000000000
---- a/pkgs/applications/networking/browsers/netsurf/netsurf.nix
+index 00b040e60af9..000000000000
+--- a/pkgs/applications/video/tvtime/tvtime-pic.patch
 +++ /dev/null
-@@ -1,38 +0,0 @@
--args: with args;
--stdenv.mkDerivation {
--
--  name = "netsurf-devel";
--  # REGION AUTO UPDATE:      { name="netsurf"; type = "svn"; url = "svn://svn.netsurf-browser.org/trunk/netsurf"; groups = "netsurf_group"; }
--  src= sourceFromHead "netsurf-9721.tar.gz"
--               (fetchurl { url = "http://mawercer.de/~nix/repos/netsurf-9721.tar.gz"; sha256 = "4705f059596fbd95b1a80d9a6c5d08daf051fd0e5e868ccd40b30af8a45e8f56"; });
--  # END
--
--  # name = "netsurf-2.1";
--  /*
--  src = fetchurl {
--    url = http://www.netsurf-browser.org/downloads/releases/netsurf-2.1-src.tar.gz;
--    sha256 = "10as2skm0pklx8bb8s0z2hh72f17snavkhj7dhi8r4sjr10wz8nd";
--  };
--  */
--
--  buildInputs = [pkgconfig
--    libnsbmp libnsgif libwapcaplet libsvgtiny hubub libParserUtils
--    curl libpng libxml2 lcms glib libharu libmng
--    gtk libglade libCSS];
--
--  buildPhase = "make PREFIX=$out";
--  installPhase = "make PREFIX=$out install";
--
--  meta = with args.lib; {
--    description = "free, open source web browser";
--    homepage = http://www.netsurf-browser.org;
--    license = with licenses; [
--      gpl2
--      mit /* visual work */
--    ];
--    maintainers = with maintainers; [ marcweber ];
--    platforms = platforms.linux;
--  };
--
--}
--
+@@ -1,11 +0,0 @@
+---- tvtime/src/cpu_accel.c
+-+++ tvtime/src/cpu_accel.c
+-@@ -35,7 +35,7 @@
+-     int AMD;
+-     uint32_t caps;
+- 
+--#ifndef PIC
+-+#if !defined(__PIC__) || defined(__x86_64__)
+- #define cpuid(op,eax,ebx,ecx,edx)	\
+-     __asm__ ("cpuid"			\
+- 	     : "=a" (eax),		\
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 67f3d9491281..b485b770a7f5 100644
+index b485b770a7f5..2b6a04537dd4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12719,9 +12719,6 @@ let
-     motif = lesstif;
-   };
+@@ -12695,10 +12695,6 @@ let
  
--  netsurfBrowser = netsurf.browser;
--  netsurf = recurseIntoAttrs (callPackage ../applications/networking/browsers/netsurf {});
+   mythtv = callPackage ../applications/video/mythtv { };
+ 
+-  tvtime = callPackage ../applications/video/tvtime {
+-    kernel = linux;
+-  };
 -
-   notmuch = callPackage ../applications/networking/mailreaders/notmuch {
-     # No need to build Emacs - notmuch.el works just fine without
-     # byte-compilation. Use emacs24Packages.notmuch if you want to
+   nano = callPackage ../applications/editors/nano { };
+ 
+   nanoblogger = callPackage ../applications/misc/nanoblogger { };
