@@ -1,44 +1,33 @@
-From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] ccache: cherry-pick a (backported upstream) bug-fix
-Date: Mon, 04 Jan 2016 00:49:15 +0000
-Message-ID: <12122.patch.b26bf2d4786d@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] Make androidsdk refer to a more recent version
+Date: Mon, 04 Jan 2016 00:49:16 +0000
+Message-ID: <12122.patch.bf567f9c882f@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/b26bf2d4786dc662f902febf3d96dbf7f4bd4d7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/bf567f9c882f68b59b53ea5375424e4e48038db0
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/ccache/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/ccache/default.nix b/pkgs/development/tools/misc/ccache/default.nix
-index ed87428f98df..29fe621d6764 100644
---- a/pkgs/development/tools/misc/ccache/default.nix
-+++ b/pkgs/development/tools/misc/ccache/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, runCommand, gcc, zlib }:
-+{ stdenv, fetchurl, fetchpatch, runCommand, gcc, zlib }:
- 
- let
-   name = "ccache-${version}";
-@@ -13,6 +13,15 @@ stdenv.mkDerivation {
-     url = "mirror://samba/ccache/${name}.tar.xz";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5e313da8a74b..4de2f30704ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -629,7 +629,9 @@ let
+     pkgs_i686 = pkgsi686Linux;
    };
  
-+  patches = [
-+    (fetchpatch {
-+      sha256 = "1gwnxx1w2nx1szi0v5vgwcx9i23pxygkqqnrawhal68qgz5c34wh";
-+      name = "dont-update-manifest-in-readonly-modes.patch";
-+      # The primary git.samba.org doesn't seem to like our curl much...
-+      url = "https://github.com/jrosdahl/ccache/commit/a7ab503f07e31ebeaaec34fbaa30e264308a299d.patch";
-+    })
-+  ];
+-  inherit (androidenv) androidsdk_4_4 androidndk;
++  inherit (androidenv)  androidndk;
 +
-   buildInputs = [ zlib ];
++  androidsdk = androidenv.androidsdk_6_0;
  
-   postPatch = ''
+   arc-gtk-theme = callPackage ../misc/themes/arc { };
+ 
