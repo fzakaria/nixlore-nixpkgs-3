@@ -1,43 +1,57 @@
-From: "Eric Seidel" <gridaphobe@gmail.com>
+From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] fetchgitLocal: make it work in submodules
-Date: Mon, 04 Jan 2016 00:49:37 +0000
-Message-ID: <12122.patch.24035c8ed387@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] zfstools: 0.3.2 -> 0.3.3
+Date: Mon, 04 Jan 2016 00:49:38 +0000
+Message-ID: <12122.patch.95e0be02bc96@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/24035c8ed387fe3864e757837d5a02d6d8c32d99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/95e0be02bc9608ceaf7b324b547535cd02dab004
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchgitlocal/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/filesystems/zfstools/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/build-support/fetchgitlocal/default.nix b/pkgs/build-support/fetchgitlocal/default.nix
-index 830133b982d3..60803ddcb1f8 100644
---- a/pkgs/build-support/fetchgitlocal/default.nix
-+++ b/pkgs/build-support/fetchgitlocal/default.nix
-@@ -10,9 +10,9 @@ let
-       preferLocalBuild = true;
-     } ''
-       cd ${srcStr}
--      ROOT=$(git rev-parse --show-toplevel) # path to repo
-+      DOT_GIT=$(git rev-parse --resolve-git-dir .git) # path to repo
+diff --git a/pkgs/tools/filesystems/zfstools/default.nix b/pkgs/tools/filesystems/zfstools/default.nix
+index 16df53314765..9bfbb902fea3 100644
+--- a/pkgs/tools/filesystems/zfstools/default.nix
++++ b/pkgs/tools/filesystems/zfstools/default.nix
+@@ -1,12 +1,11 @@
+ { stdenv, fetchFromGitHub, ruby, zfs }:
  
--      cp $ROOT/.git/index $ROOT/.git/index-user # backup index
-+      cp $DOT_GIT/index $DOT_GIT/index-user # backup index
-       git reset # reset index
-       git add . # add current directory
++let version = "0.3.3"; in
+ stdenv.mkDerivation rec {
+   name = "zfstools-${version}";
  
-@@ -21,7 +21,7 @@ let
-       git rev-parse $(git write-tree) \
-         | tr -d '\n' > $out
+-  version = "0.3.2";
+-
+   src = fetchFromGitHub {
+-    sha256 = "1dzfir9413qrmx9kqpndi3l2m09f6l1wspnwn84lm3n1g9cr46nd";
++    sha256 = "1gj6jksc9crmjvhsx8yp3l06b5vcm415l0bmdjcil7jjbfhwwp2k";
+     rev = "v${version}";
+     repo = "zfstools";
+     owner = "bdrewery";
+@@ -27,15 +26,14 @@ stdenv.mkDerivation rec {
+     sed -e 's|cmd.*=.*"zfs |cmd = "${zfs}/sbin/zfs |g' -i $out/lib/zfstools/{dataset,snapshot}.rb
+   '';
  
--      mv $ROOT/.git/index-user $ROOT/.git/index # restore index
-+      mv $DOT_GIT/index-user $DOT_GIT/index # restore index
+-  meta = {
++  meta = with stdenv.lib; {
+     inherit version;
+-    homepage = https://github.com/bdrewery/zfstools;
+-    description = "OpenSolaris-like and compatible auto snapshotting script for ZFS";
++    inherit (src.meta) homepage;
++    description = "OpenSolaris-compatible auto-snapshotting script for ZFS";
+     longDescription = ''
+       zfstools is an OpenSolaris-like and compatible auto snapshotting script
+       for ZFS, which also supports auto snapshotting mysql databases.
      '';
- 
-   gitHash = builtins.readFile gitHashFile; # cache against git hash
+-
+-    license = stdenv.lib.licenses.bsd2;
++    license = licenses.bsd2;
+   };
+ }
