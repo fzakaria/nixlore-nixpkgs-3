@@ -1,50 +1,76 @@
-From: "somaticweb" <somaticweb@gmail.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] git: 2.6.4 -> 2.7.0
-Date: Mon, 04 Jan 2016 00:50:32 +0000
-Message-ID: <12122.patch.db663ea921ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] coqPackages.coquelicot: init at 2.1.1
+Date: Mon, 04 Jan 2016 00:50:33 +0000
+Message-ID: <12122.patch.3238f062c535@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/db663ea921ff9905e0209161da94f34b80dcd64d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/3238f062c53535cc9d006f1c7ef823687e047419
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also corrected the license, which is GPL2-only
----
- .../version-management/git-and-tools/git/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Coquelicot is a Coq library for Reals.
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index 84b033f981fc..1045724090ff 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -9,7 +9,7 @@
- }:
+Homepage: http://coquelicot.saclay.inria.fr/
+---
+ .../coq-modules/coquelicot/default.nix        | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/coq-modules/coquelicot/default.nix
+
+diff --git a/pkgs/development/coq-modules/coquelicot/default.nix b/pkgs/development/coq-modules/coquelicot/default.nix
+new file mode 100644
+index 000000000000..a57686177c4e
+--- /dev/null
++++ b/pkgs/development/coq-modules/coquelicot/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchurl, which, coq, ssreflect }:
++
++stdenv.mkDerivation {
++  name = "coq${coq.coq-version}-coquelicot-2.1.1";
++  src = fetchurl {
++    url = https://gforge.inria.fr/frs/download.php/file/35429/coquelicot-2.1.1.tar.gz;
++    sha256 = "1wxds73h26q03r2xiw8shplh97rsbim2i2s0r7af0fa490bp44km";
++  };
++
++  nativeBuildInputs = [ which ];
++  buildInputs = [ coq ];
++  propagatedBuildInputs = [ ssreflect ];
++
++  configureFlags = "--libdir=$out/lib/coq/${coq.coq-version}/user-contrib/Coquelicot";
++  buildPhase = "./remake";
++  installPhase = "./remake install";
++
++  meta = {
++    homepage = http://coquelicot.saclay.inria.fr/;
++    description = "A Coq library for Reals";
++    license = stdenv.lib.licenses.lgpl3;
++    maintainers = [ stdenv.lib.maintainers.vbgl ];
++    inherit (coq.meta) platforms;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5bc3015957d4..408a82e3c0f7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14997,6 +14997,8 @@ let
  
- let
--  version = "2.6.4";
-+  version = "2.7.0";
-   svn = subversionClient.override { perlBindings = true; };
- in
+     coqeal = callPackage ../development/coq-modules/coqeal {};
  
-@@ -18,7 +18,7 @@ stdenv.mkDerivation {
++    coquelicot = callPackage ../development/coq-modules/coquelicot {};
++
+     domains = callPackage ../development/coq-modules/domains {};
  
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--    sha256 = "0rnlbp7l4ggq3lk96v24rzw7qqawp6477i3b4m0b5q3346ap008w";
-+    sha256 = "03bvb8s5j8i54qbi3yayl42bv0wf2fpgnh1a2lkhbj79zi7b77zs";
-   };
+     fiat = callPackage ../development/coq-modules/fiat {};
+@@ -15031,6 +15033,8 @@ let
  
-   patches = [
-@@ -143,7 +143,7 @@ stdenv.mkDerivation {
-   meta = {
-     homepage = http://git-scm.com/;
-     description = "Distributed version control system";
--    license = stdenv.lib.licenses.gpl2Plus;
-+    license = stdenv.lib.licenses.gpl2;
+     coq-ext-lib = callPackage ../development/coq-modules/coq-ext-lib {};
  
-     longDescription = ''
-       Git, a popular distributed version control system designed to
++    coquelicot = callPackage ../development/coq-modules/coquelicot {};
++
+     flocq = callPackage ../development/coq-modules/flocq {};
+ 
+     mathcomp = callPackage ../development/coq-modules/mathcomp { };
