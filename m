@@ -1,52 +1,56 @@
-From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
+From: "Matthew O'Gorman" <mog@rldn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] liferea, graphite service: fix typo (agregator -> aggregator)
-Date: Mon, 04 Jan 2016 00:49:39 +0000
-Message-ID: <12122.patch.a49df086766b@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] hexchat: fix enchant dependency usage at runtime. xchat: correctly use gtkspell for spell checking.
+Date: Mon, 04 Jan 2016 00:49:40 +0000
+Message-ID: <12122.patch.dd882d785c5c@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/a49df086766b4a767fb448818fb92219aa5040fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/dd882d785c5cec9afa20f74d9daeb0f85bef0dff
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/monitoring/graphite.nix               | 4 ++--
- pkgs/applications/networking/newsreaders/liferea/default.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/irc/hexchat/default.nix | 5 +++++
+ pkgs/applications/networking/irc/xchat/default.nix   | 6 +++---
+ 2 files changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/graphite.nix b/nixos/modules/services/monitoring/graphite.nix
-index c4ccde5d528d..731e5fae9e9d 100644
---- a/nixos/modules/services/monitoring/graphite.nix
-+++ b/nixos/modules/services/monitoring/graphite.nix
-@@ -256,13 +256,13 @@ in {
-       };
+diff --git a/pkgs/applications/networking/irc/hexchat/default.nix b/pkgs/applications/networking/irc/hexchat/default.nix
+index dfe5c3b0182f..65d365b5981c 100644
+--- a/pkgs/applications/networking/irc/hexchat/default.nix
++++ b/pkgs/applications/networking/irc/hexchat/default.nix
+@@ -20,6 +20,11 @@ stdenv.mkDerivation rec {
+     desktop_file_utils hicolor_icon_theme
+   ];
  
-       enableAggregator = mkOption {
--        description = "Whether to enable carbon agregator, the carbon buffering service.";
-+        description = "Whether to enable carbon aggregator, the carbon buffering service.";
-         default = false;
-         type = types.bool;
-       };
- 
-       aggregationRules = mkOption {
--        description = "Defines if and how received metrics will be agregated.";
-+        description = "Defines if and how received metrics will be aggregated.";
-         default = null;
-         type = types.uniq (types.nullOr types.string);
-         example = ''
-diff --git a/pkgs/applications/networking/newsreaders/liferea/default.nix b/pkgs/applications/networking/newsreaders/liferea/default.nix
-index 7c148e3de41f..952c763c5f4a 100644
---- a/pkgs/applications/networking/newsreaders/liferea/default.nix
-+++ b/pkgs/applications/networking/newsreaders/liferea/default.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-   '';
++ #hexchat and heachat-text loads enchant spell checking library at run time and so it needs to have route to the path
++  patchPhase = ''
++    sed -i "s,libenchant.so.1,${enchant}/lib/libenchant.so.1,g" src/fe-gtk/sexy-spell-entry.c
++  '';
++
+   configureFlags = [ "--enable-shm" "--enable-textfe" ];
  
    meta = with stdenv.lib; {
--    description = "A GTK-based news feed agregator";
-+    description = "A GTK-based news feed aggregator";
-     homepage = http://lzone.de/liferea/;
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ vcunat romildo ];
+diff --git a/pkgs/applications/networking/irc/xchat/default.nix b/pkgs/applications/networking/irc/xchat/default.nix
+index 1999bd030cbc..c6252b1649b6 100644
+--- a/pkgs/applications/networking/irc/xchat/default.nix
++++ b/pkgs/applications/networking/irc/xchat/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, pkgconfig, tcl, gtk}:
++{stdenv, fetchurl, pkgconfig, tcl, gtk, gtkspell }:
+ 
+ stdenv.mkDerivation {
+   name = "xchat-2.8.8";
+@@ -6,8 +6,8 @@ stdenv.mkDerivation {
+     url = http://www.xchat.org/files/source/2.8/xchat-2.8.8.tar.bz2;
+     sha256 = "0d6d69437b5e1e45f3e66270fe369344943de8a1190e498fafa5296315a27db0";
+   };
+-  buildInputs = [pkgconfig tcl gtk];
+-  configureFlags = "--disable-nls";
++  buildInputs = [pkgconfig tcl gtk gtkspell];
++  configureFlags = "--disable-nls --enable-spell=gtkspell";
+ 
+   patches = [ ./glib-top-level-header.patch ];
+ 
