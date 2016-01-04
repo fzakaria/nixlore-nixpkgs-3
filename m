@@ -1,17 +1,15 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fixup! rkt: align stage1 information with upstream source
-Date: Mon, 04 Jan 2016 12:17:13 +0000
-Message-ID: <12131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fixup! rkt: align stage1 information with upstream source
+Date: Mon, 04 Jan 2016 12:17:14 +0000
+Message-ID: <12131.c168663814@nixpkgs.nixlore.dev>
+In-Reply-To: <12131@nixpkgs.nixlore.dev>
+References: <12131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12131
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12131#issuecomment-168663814
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same as #11946 with the correct mirror for the CoreOS PXE image.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/12131
-base-commit: c2dd20b561da9d7d0ae48235e7dbb6386424f2e1
+By analyzing the blame information on this pull request, we identified @jagajaga, @dgonyeo and @ragnard to be potential reviewers
