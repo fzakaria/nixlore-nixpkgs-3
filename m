@@ -1,39 +1,36 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] youtube-dl: take advantage of the improved getVersion function
-Date: Mon, 04 Jan 2016 00:50:04 +0000
-Message-ID: <12122.patch.b33c2cee0d45@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] libpsl: list 2015-12-17 -> 2016-01-04
+Date: Mon, 04 Jan 2016 00:50:05 +0000
+Message-ID: <12122.patch.3f12ccf4bae1@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/b33c2cee0d45ee138167744cfb123122b8ba6cf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/3f12ccf4bae154216f2010a3faa54e1f1507bc91
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/youtube-dl/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libpsl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index 76db7b2ae4f4..09328c8d8aba 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchurl, buildPythonPackage, makeWrapper, ffmpeg, zip
--, pandoc ? null }:
-+, pandoc ? null
-+}:
+diff --git a/pkgs/development/libraries/libpsl/default.nix b/pkgs/development/libraries/libpsl/default.nix
+index b8ae3060a2ff..2495b923b798 100644
+--- a/pkgs/development/libraries/libpsl/default.nix
++++ b/pkgs/development/libraries/libpsl/default.nix
+@@ -5,10 +5,10 @@ let
  
- # Pandoc is required to build the package's man page. Release tarballs
- # contain a formatted man page already, though, so it's fine to pass
-@@ -13,7 +14,7 @@ buildPythonPackage rec {
-   name = "youtube-dl-2016.01.01";
+   version = "${libVersion}-list-${listVersion}";
  
-   src = fetchurl {
--    url = "http://yt-dl.org/downloads/${(builtins.parseDrvName name).version}/${name}.tar.gz";
-+    url = "http://yt-dl.org/downloads/${stdenv.lib.getVersion name}/${name}.tar.gz";
-     sha256 = "0b0pk8h2iswdiyf65c0zcwcad9dm2hid67fnfafj7d3ikp4kfbvk";
+-  listVersion = "2015-12-17";
++  listVersion = "2016-01-04";
+   listSources = fetchFromGitHub {
+-    sha256 = "09scxqlw7cp7vkjn7bp7dr9nqb3wg84kvw3iyapyxddfri4k0rvl";
+-    rev = "9636089f5f22b0af98b1a48fb9179dc875f0872d";
++    sha256 = "1pn04yjmzmdh5adanp7ryhyzvg8dz5lmnhh1gikpa3k2r3gj6zxw";
++    rev = "3594dcfbd8cf1cb3ba2c57bd56b761147ea31fca";
+     repo = "list";
+     owner = "publicsuffix";
    };
- 
