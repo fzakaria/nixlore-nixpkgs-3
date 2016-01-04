@@ -1,60 +1,53 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] calibre: disable version check
-Date: Mon, 04 Jan 2016 00:50:10 +0000
-Message-ID: <12122.patch.bc732b7515d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] anki: disable version check
+Date: Mon, 04 Jan 2016 00:50:11 +0000
+Message-ID: <12122.patch.ef0bcb0c2b17@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/bc732b7515d444214ab89aec30e9e6da4911f521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/ef0bcb0c2b173acb78a45fb5b61d7129f7a7f3e8
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applies patch from Debian to disable version checking by default.
 ---
- pkgs/applications/misc/calibre/default.nix       |  6 +++++-
- .../misc/calibre/no_updates_dialog.patch         | 16 ++++++++++++++++
- 2 files changed, 21 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/misc/calibre/no_updates_dialog.patch
+ pkgs/games/anki/default.nix            |  3 +++
+ pkgs/games/anki/no-version-check.patch | 13 +++++++++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/games/anki/no-version-check.patch
 
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index d86aee50bb90..d4786017a473 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -15,7 +15,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
+index ca18ca194da1..4c06f9126a96 100644
+--- a/pkgs/games/anki/default.nix
++++ b/pkgs/games/anki/default.nix
+@@ -26,6 +26,9 @@ stdenv.mkDerivation rec {
+     phases = [ "unpackPhase" "patchPhase" "installPhase" ];
  
-   inherit python;
- 
--  patches = stdenv.lib.optional (!unrarSupport) ./dont_build_unrar_plugin.patch;
-+  patches = [
-+    # Patch from Debian that switches the version update change from
-+    # enabled by default to disabled by default.
-+    ./no_updates_dialog.patch
-+  ] ++ stdenv.lib.optional (!unrarSupport) ./dont_build_unrar_plugin.patch;
- 
-   prePatch = ''
-     sed -i "/pyqt_sip_dir/ s:=.*:= '${pyqt5}/share/sip':"  \
-diff --git a/pkgs/applications/misc/calibre/no_updates_dialog.patch b/pkgs/applications/misc/calibre/no_updates_dialog.patch
+     patches = [
++      # Disable updated version check.
++      ./no-version-check.patch
++
+       (substituteAll {
+         src = ./fix-paths.patch;
+         inherit lame mplayer qt4;
+diff --git a/pkgs/games/anki/no-version-check.patch b/pkgs/games/anki/no-version-check.patch
 new file mode 100644
-index 000000000000..52364f64dac7
+index 000000000000..ce166b4b87d5
 --- /dev/null
-+++ b/pkgs/applications/misc/calibre/no_updates_dialog.patch
-@@ -0,0 +1,16 @@
-+# Description: Disable update check by default.
-+Index: calibre/src/calibre/gui2/main.py
-+===================================================================
-+--- calibre.orig/src/calibre/gui2/main.py	2014-02-02 10:41:28.470954623 +0100
-++++ calibre/src/calibre/gui2/main.py	2014-02-02 10:41:56.546954247 +0100
-+@@ -37,8 +37,8 @@
-+                       help=_('Start minimized to system tray.'))
-+     parser.add_option('-v', '--verbose', default=0, action='count',
-+                       help=_('Ignored, do not use. Present only for legacy reasons'))
-+-    parser.add_option('--no-update-check', default=False, action='store_true',
-+-            help=_('Do not check for updates'))
-++    parser.add_option('--update-check', dest='no_update_check', default=True, action='store_false',
-++            help=_('Check for updates'))
-+     parser.add_option('--ignore-plugins', default=False, action='store_true',
-+             help=_('Ignore custom plugins, useful if you installed a plugin'
-+                 ' that is preventing calibre from starting'))
++++ b/pkgs/games/anki/no-version-check.patch
+@@ -0,0 +1,13 @@
++diff -Nurp anki-2.0.33.orig/aqt/main.py anki-2.0.33/aqt/main.py
++--- anki-2.0.33.orig/aqt/main.py	2016-01-05 21:37:53.904533750 +0100
+++++ anki-2.0.33/aqt/main.py	2016-01-05 21:39:11.469175976 +0100
++@@ -820,6 +820,9 @@ title="%s">%s</button>''' % (
++     ##########################################################################
++ 
++     def setupAutoUpdate(self):
+++        # Don't check for latest version since the versions are
+++        # managed in Nixpkgs.
+++        return
++         import aqt.update
++         self.autoUpdate = aqt.update.LatestVersionFinder(self)
++         self.connect(self.autoUpdate, SIGNAL("newVerAvail"), self.newVerAvail)
