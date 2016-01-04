@@ -1,39 +1,33 @@
 From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] pythonPackages.libvirt: 1.2.19 -> 1.3.0
-Date: Mon, 04 Jan 2016 00:49:22 +0000
-Message-ID: <12122.patch.da13b3fbe002@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] androidsdk: re-inherit androidsdk_4_4 in all-packages
+Date: Mon, 04 Jan 2016 00:49:23 +0000
+Message-ID: <12122.patch.4694cd2e8709@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/da13b3fbe002dac9ddf55e09c2532d22b90500ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/4694cd2e8709f66c4c329867f4b086156ba17191
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs to be synchronised with the `libvirt` version.
+This was removed in f93e14fa766112bdb178ecdca8b1b83c36657797
+but is still used by the `idea` expression.
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5a5139c2680d..35513836d932 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -21723,13 +21723,13 @@ in modules // {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6ed555a0ce39..0a7fd7b42788 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -629,7 +629,7 @@ let
+     pkgs_i686 = pkgsi686Linux;
    };
  
-   libvirt = let
--    version = "1.2.19";
-+    version = "1.3.0";
-   in assert version == pkgs.libvirt.version; pkgs.stdenv.mkDerivation rec {
-     name = "libvirt-python-${version}";
+-  inherit (androidenv)  androidndk;
++  inherit (androidenv) androidsdk_4_4 androidndk;
  
-     src = pkgs.fetchurl {
-       url = "http://libvirt.org/sources/python/${name}.tar.gz";
--      sha256 = "0jgcggrwaz9512wzlkgxirq56cr7zq2ihmg8qv95nhryqnq67aw8";
-+      sha256 = "0z7w79mkx7w322d2mf9d4bz56mmfic3nx0q4bc6fa063aay42z89";
-     };
+   androidsdk = androidenv.androidsdk_6_0;
  
-     buildInputs = with self; [ python pkgs.pkgconfig pkgs.libvirt lxml ];
