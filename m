@@ -1,17 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xorg package set does not allow proper overriding of its elements
-Date: Mon, 04 Jan 2016 14:33:11 +0000
-Message-ID: <11944.c168692425@nixpkgs.nixlore.dev>
-In-Reply-To: <11944@nixpkgs.nixlore.dev>
-References: <11944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: Update from 1.2.19 to 1.3.0
+Date: Mon, 04 Jan 2016 14:36:43 +0000
+Message-ID: <12051.c168693420@nixpkgs.nixlore.dev>
+In-Reply-To: <12051@nixpkgs.nixlore.dev>
+References: <12051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11944#issuecomment-168692425
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12051#issuecomment-168693420
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I assume it is possible to override it, only the code to do so would be rather complex/clumsy. It's a problem shared by all nested attribute sets. We really should improve this somehow.
+~~> I do agree that if something breaks, it's not likely to be because of this.~~
 
-/cc @nbp (who's done lots of related stuff, I believe).
+~~Oh for the... OK, I lol'd. Not much else to do.~~
+
+~~Still, sorry 'bout that. I'd gladly try to fix it if I knew anything about Darwin. Is that something that can be fixed or is it reversion time?~~
