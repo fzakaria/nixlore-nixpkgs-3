@@ -1,36 +1,19 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "jefdaj" <jefdaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] josm: 9060 -> 9229
-Date: Mon, 04 Jan 2016 21:39:01 +0000
-Message-ID: <12144.patch.436fe952b070@nixpkgs.nixlore.dev>
-In-Reply-To: <12144@nixpkgs.nixlore.dev>
-References: <12144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Big update to R packages!
+Date: Mon, 04 Jan 2016 21:44:21 +0000
+Message-ID: <12145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12144/commits/436fe952b070e4af3c4a8652320751cb3a4a33b1
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12145
+X-GitHub-Login: jefdaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/josm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Added Bioconductor data (annotation and experiment) packages, updated all R package lists, and added a shell script to automate future updates. It seems to work but is big and messy, so may need debugging. I tried not to step on anybody's toes, but did refactor the IRKernel stuff a little to make the format match the others so the script updates it properly. Also renamed the update-related files to `update-r-packages.{nix,R,sh}` for clarity.
 
-diff --git a/pkgs/applications/misc/josm/default.nix b/pkgs/applications/misc/josm/default.nix
-index 275cc8ff2adb..cd1ac6dc9358 100644
---- a/pkgs/applications/misc/josm/default.nix
-+++ b/pkgs/applications/misc/josm/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "josm-${version}";
--  version = "9060";
-+  version = "9229";
- 
-   src = fetchurl {
-     url = "https://josm.openstreetmap.de/download/josm-snapshot-${version}.jar";
--    sha256 = "0c1q0bs3x1j9wzmb52xnppdyvni4li5khbfja7axn2ml09hqa0j2";
-+    sha256 = "1a70y2a2srnlca7m5kcg8zijxnmiazhpr6fjl2vwzg00ghv0nxzb";
-   };
- 
-   phases = [ "installPhase" ];
+One thing I haven't done yet is run the script on the entire package set, because my machine is terribly slow. Would appreciate if someone could try it and update/report back!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12145
+base-commit: b9e4cc83faf70877d90ae901214e91951fe98446
