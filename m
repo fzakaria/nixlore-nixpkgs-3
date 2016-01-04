@@ -1,56 +1,59 @@
-From: "=" <anothersms@gmail.com>
+From: "Dan Peebles" <pumpkin@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] drumgizmo: 0.9.6 -> 0.9.8.1
-Date: Mon, 04 Jan 2016 00:50:40 +0000
-Message-ID: <12122.patch.f2f84a5cf532@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] top-level/release.nix: make Darwin builds do more
+Date: Mon, 04 Jan 2016 00:50:41 +0000
+Message-ID: <12122.patch.7eee0914e4b2@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/f2f84a5cf532c2c6beca2e90a8aab33c08addc09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/7eee0914e4b271a886b2120034c2d99bfd4d7f0d
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/drumgizmo/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/top-level/release.nix | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/audio/drumgizmo/default.nix b/pkgs/applications/audio/drumgizmo/default.nix
-index 92ea6ee2faef..9afcae1901ef 100644
---- a/pkgs/applications/audio/drumgizmo/default.nix
-+++ b/pkgs/applications/audio/drumgizmo/default.nix
-@@ -1,21 +1,21 @@
- { stdenv, fetchurl, alsaLib, expat, glib, libjack2, libX11, libpng
--, libpthreadstubs, libsmf, libsndfile, lv2, pkgconfig
-+, libpthreadstubs, libsmf, libsndfile, lv2, pkgconfig, zita-resampler
- }:
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index 4f58e002d88d..4795fa21a901 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -45,6 +45,10 @@ let
+               jobs.thunderbird.i686-linux
+               jobs.glib-tested.x86_64-linux # standard glib doesn't do checks
+               jobs.glib-tested.i686-linux
++              # Ensure that basic stuff works on darwin
++              jobs.git.x86_64-darwin
++              jobs.mysql.x86_64-darwin
++              jobs.vim.x86_64-darwin
+             ] ++ lib.collect lib.isDerivation jobs.stdenvBootstrapTools;
+         };
  
- stdenv.mkDerivation rec {
--  version = "0.9.6";
-+  version = "0.9.8.1";
-   name = "drumgizmo-${version}";
+@@ -55,10 +59,24 @@ let
+         { inherit (import ../stdenv/linux/make-bootstrap-tools.nix { system = "x86_64-linux"; }) dist test; };
  
-   src = fetchurl {
-     url = "http://www.drumgizmo.org/releases/${name}/${name}.tar.gz";
--    sha256 = "1qs8aa1v8cw5zgfzcnr2dc4w0y5yzsgrywlnx2hfvx2si3as0mw4";
-+    sha256 = "1plfjhwhaz1mr3kgf5imcp3kjflk6ni9sq39gmxjxzya6gn2r6gg";
-   };
+       stdenvBootstrapTools.x86_64-darwin =
+-        { inherit (import ../stdenv/darwin/make-bootstrap-tools.nix { system = "x86_64-darwin"; }) dist test; };
++        let
++          bootstrap = import ../stdenv/darwin/make-bootstrap-tools.nix { system = "x86_64-darwin"; };
++        in {
++          # Lightweight distribution and test
++          inherit (bootstrap) dist test;
++          # Test a full stdenv bootstrap from the bootstrap tools definition
++          inherit (bootstrap.test-pkgs) stdenv;
++        };
  
-   configureFlags = [ "--enable-lv2" ];
+     } // (mapTestOn ((packagePlatforms pkgs) // rec {
  
-   buildInputs = [
-     alsaLib expat glib libjack2 libX11 libpng libpthreadstubs libsmf
--    libsndfile lv2 pkgconfig
-+    libsndfile lv2 pkgconfig zita-resampler
-   ];
- 
-   meta = with stdenv.lib; {
-@@ -23,6 +23,6 @@ stdenv.mkDerivation rec {
-     homepage = http://www.drumgizmo.org;
-     license = licenses.gpl3;
-     platforms = platforms.linux;
--    maintainers = [ maintainers.goibhniu ];
-+    maintainers = [ maintainers.goibhniu maintainers.nico202 ];
-   };
- }
++      # TODO: most (but possibly not all) of the jobs specified here are unnecessary now that we have release-lib.nix
++      # traversing all packages and looking at their meta.platform attributes. Someone who's better at this than I am
++      # should go through these and kill the ones that are safe to kill.
++      #
++      # <niksnut> note that all that " = linux" stuff in release.nix is legacy, from before we had meta.platforms
++      # <copumpkin> niksnut: so should I just kill all the obsolete jobs in release.nix?
++      # <niksnut> I don't know if they're all covered
+       abcde = linux;
+       aspell = all;
+       atlas = linux;
