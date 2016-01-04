@@ -1,66 +1,67 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] node-packages: remove 7f
-Date: Mon, 04 Jan 2016 00:49:51 +0000
-Message-ID: <12122.patch.f2032ecb03d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] isync: Add unstable variant.
+Date: Mon, 04 Jan 2016 00:49:52 +0000
+Message-ID: <12122.patch.57a3e4baf8e2@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/f2032ecb03d88db1b121d0eebf00c98125d6f5b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/57a3e4baf8e29317cce41e61dba66cfb19530464
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Close #12151, fixes #7091.
-I've done no regeneration, just guessed how to remove it by hand.
-Hopefully it's OK.
 ---
- pkgs/top-level/node-packages-generated.nix | 21 ---------------------
- pkgs/top-level/node-packages.json          |  1 -
- 2 files changed, 22 deletions(-)
+ pkgs/tools/networking/isync/unstable.nix | 29 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  1 +
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/networking/isync/unstable.nix
 
-diff --git a/pkgs/top-level/node-packages-generated.nix b/pkgs/top-level/node-packages-generated.nix
-index bf72bbd8dcc7..6a3cdd9f7de2 100644
---- a/pkgs/top-level/node-packages-generated.nix
-+++ b/pkgs/top-level/node-packages-generated.nix
-@@ -1,27 +1,6 @@
- { self, fetchurl, fetchgit ? null, lib }:
+diff --git a/pkgs/tools/networking/isync/unstable.nix b/pkgs/tools/networking/isync/unstable.nix
+new file mode 100644
+index 000000000000..309190ddfb4d
+--- /dev/null
++++ b/pkgs/tools/networking/isync/unstable.nix
+@@ -0,0 +1,29 @@
++{ fetchgit, stdenv, openssl, pkgconfig, db, cyrus_sasl
++, autoconf, automake }:
++
++stdenv.mkDerivation rec {
++  name = "isync-git-2015-11-08";
++  rev = "46e792";
++
++  src = fetchgit {
++    url = "git://git.code.sf.net/p/isync/isync";
++    inherit rev;
++    sha256 = "1flm9lkgf1pa6aa678xr0yj5fxwh8c9jpjzd4002f4jjmcf4w57s";
++  };
++
++  buildInputs = [ openssl pkgconfig db cyrus_sasl autoconf automake ];
++
++  preConfigure = ''
++    touch ChangeLog
++    ./autogen.sh
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = http://isync.sourceforge.net/;
++    description = "Free IMAP and MailDir mailbox synchronizer";
++    license = licenses.gpl2Plus;
++
++    maintainers = with maintainers; [ the-kenny ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ef63a25b7951..4ec0b95edd25 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1977,6 +1977,7 @@ let
+   isl_0_15 = callPackage ../development/libraries/isl/0.15.0.nix { };
  
- {
--  by-spec."7f"."*" =
--    self.by-version."7f"."1.1.3";
--  by-version."7f"."1.1.3" = self.buildNodePackage {
--    name = "7f-1.1.3";
--    version = "1.1.3";
--    bin = false;
--    src = fetchurl {
--      url = "http://registry.npmjs.org/7f/-/7f-1.1.3.tgz";
--      name = "7f-1.1.3.tgz";
--      sha1 = "88d2cb194fceeb96db7b24bc710b283451e7a851";
--    };
--    deps = {
--      "bits-0.1.1" = self.by-version."bits"."0.1.1";
--    };
--    optionalDependencies = {
--    };
--    peerDependencies = [];
--    os = [ ];
--    cpu = [ ];
--  };
--  "7f" = self.by-version."7f"."1.1.3";
-   by-spec."Base64"."~0.2.0" =
-     self.by-version."Base64"."0.2.1";
-   by-version."Base64"."0.2.1" = self.buildNodePackage {
-diff --git a/pkgs/top-level/node-packages.json b/pkgs/top-level/node-packages.json
-index d056a98bb86b..e67aecca6951 100644
---- a/pkgs/top-level/node-packages.json
-+++ b/pkgs/top-level/node-packages.json
-@@ -133,7 +133,6 @@
- , "node-xmpp-server"
- , "node-xmpp-serviceadmin"
- , "node-xmpp-joap"
--, "7f"
- , "jfs"
- , "cordova"
- , "sloc"
+   isync = callPackage ../tools/networking/isync { };
++  isyncUnstable = callPackage ../tools/networking/isync/unstable.nix { };
+ 
+   jaaa = callPackage ../applications/audio/jaaa { };
+ 
