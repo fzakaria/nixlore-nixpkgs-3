@@ -1,38 +1,43 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] doc/meta.xml: don't encourage users to add a meta.version attribute
-Date: Mon, 04 Jan 2016 00:49:55 +0000
-Message-ID: <12122.patch.89059f1f2416@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] youtube-dl: remove meta.version
+Date: Mon, 04 Jan 2016 00:49:56 +0000
+Message-ID: <12122.patch.9b5077ff9202@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/89059f1f241674dc0b9558f0ce096a0dc8cd2fa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/9b5077ff9202579df2f2a4cb82fdc5431fba9a08
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That attribute is completely redundant since it just duplicates information
-from "name".
-
-Cc: @7c6f434c who added that section in e39b1f4ec8740e7dd34185c38464db5ac814eed5.
 ---
- doc/meta.xml | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/tools/misc/youtube-dl/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/doc/meta.xml b/doc/meta.xml
-index ea8a363f0fd3..5266d83aea68 100644
---- a/doc/meta.xml
-+++ b/doc/meta.xml
-@@ -112,11 +112,6 @@ meta-attributes</title>
-     package.</para></listitem>
-   </varlistentry>
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index cdd213b0eba5..76db7b2ae4f4 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -10,10 +10,10 @@
  
--  <varlistentry>
--    <term><varname>version</varname></term>
--    <listitem><para>Package version.</para></listitem>
--  </varlistentry>
--
-   <varlistentry>
-     <term><varname>branch</varname></term>
-     <listitem><para>Release branch. Used to specify that a package is not
+ buildPythonPackage rec {
+ 
+-  name = "youtube-dl-${meta.version}";
++  name = "youtube-dl-2016.01.01";
+ 
+   src = fetchurl {
+-    url = "http://yt-dl.org/downloads/${meta.version}/${name}.tar.gz";
++    url = "http://yt-dl.org/downloads/${(builtins.parseDrvName name).version}/${name}.tar.gz";
+     sha256 = "0b0pk8h2iswdiyf65c0zcwcad9dm2hid67fnfafj7d3ikp4kfbvk";
+   };
+ 
+@@ -24,7 +24,6 @@ buildPythonPackage rec {
+     ''wrapProgram $out/bin/youtube-dl --prefix PATH : "${ffmpeg}/bin"'';
+ 
+   meta = with stdenv.lib; {
+-    version = "2016.01.01";
+     homepage = http://rg3.github.io/youtube-dl/;
+     repositories.git = https://github.com/rg3/youtube-dl.git;
+     description = "Command-line tool to download videos from YouTube.com and other sites";
