@@ -1,33 +1,48 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Jascha Geerds" <jascha@jgeerds.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] release.nix: fixup evaluation after darwin changes
-Date: Mon, 04 Jan 2016 00:49:42 +0000
-Message-ID: <12122.patch.3f3aa6d4470e@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] virtualenv: 1.11.6 -> 13.1.2
+Date: Mon, 04 Jan 2016 00:49:43 +0000
+Message-ID: <12122.patch.fc3c3a3623df@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/3f3aa6d4470e7adb83483b87c3ce755d5331d68e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/fc3c3a3623df81b70ca37351ae8cf9d00616d1b2
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @copumpkin. I can't really test this, but it should unbreak Hydra
-evaluation at least.
 ---
- pkgs/top-level/release.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index 50331b83e8e8..4f58e002d88d 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -55,7 +55,7 @@ let
-         { inherit (import ../stdenv/linux/make-bootstrap-tools.nix { system = "x86_64-linux"; }) dist test; };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 96746b9f2d71..8baca25bb158 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19659,10 +19659,11 @@ in modules // {
+   };
  
-       stdenvBootstrapTools.x86_64-darwin =
--        { inherit (import ../stdenv/pure-darwin/make-bootstrap-tools.nix) dist test; };
-+        { inherit (import ../stdenv/darwin/make-bootstrap-tools.nix { system = "x86_64-darwin"; }) dist test; };
+   virtualenv = buildPythonPackage rec {
+-    name = "virtualenv-1.11.6";
++    name = "virtualenv-13.1.2";
++
+     src = pkgs.fetchurl {
+       url = "http://pypi.python.org/packages/source/v/virtualenv/${name}.tar.gz";
+-      md5 = "f61cdd983d2c4e6aeabb70b1060d6f49";
++      sha256 = "1p732accxwqfjbdna39k8w8lp9gyw91vr4kzkhm8mgfxikqqxg5a";
+     };
  
-     } // (mapTestOn ((packagePlatforms pkgs) // rec {
+     pythonPath = [ self.recursivePthLoader ];
+@@ -19671,9 +19672,8 @@ in modules // {
  
+     propagatedBuildInputs = with self; [ modules.readline modules.sqlite3 modules.curses ];
+ 
+-    buildInputs = with self; [ mock nose ];
+-
+-    # XXX: Ran 0 tests in 0.003s
++    # Tarball doesn't contain tests
++    doCheck = false;
+ 
+     meta = {
+       description = "a tool to create isolated Python environments";
