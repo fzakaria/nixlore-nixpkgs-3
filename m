@@ -1,19 +1,19 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "a1russell" <a1russell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: Update from 1.2.19 to 1.3.0
-Date: Mon, 04 Jan 2016 14:36:43 +0000
-Message-ID: <12051.c168693420@nixpkgs.nixlore.dev>
-In-Reply-To: <12051@nixpkgs.nixlore.dev>
-References: <12051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fglrx: fix fglrx_dri.so
+Date: Mon, 04 Jan 2016 14:40:32 +0000
+Message-ID: <11817.c168694335@nixpkgs.nixlore.dev>
+In-Reply-To: <11817@nixpkgs.nixlore.dev>
+References: <11817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12051#issuecomment-168693420
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11817#issuecomment-168694335
+X-GitHub-Login: a1russell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~> I do agree that if something breaks, it's not likely to be because of this.~~
+@heydojo Sorry, I was away from the computer where I was experiencing the issue during the holidays.
 
-~~Oh for the... OK, I lol'd. Not much else to do.~~
+Thanks for letting me know about `fglrxinfo`, but I still think it is relevant that `glxinfo` segfaults since it means that other apps will have issues, too. For instance I cannot use HipChat with fglrx on NixOS, whereas it works just fine with the free radeon driver.
 
-~~Still, sorry 'bout that. I'd gladly try to fix it if I knew anything about Darwin. Is that something that can be fixed or is it reversion time?~~
+An app segfaulting is _not_ the expected behavior, even if it's not the tool you think should be used.
