@@ -1,37 +1,39 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] f2fs-tools: add pkgconfig
-Date: Mon, 04 Jan 2016 00:50:02 +0000
-Message-ID: <12122.patch.ee8fa5050779@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] lib.getVersion: extend the function to cope with strings as well as derivations
+Date: Mon, 04 Jan 2016 00:50:03 +0000
+Message-ID: <12122.patch.d6aee89e0745@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/ee8fa5050779561c7f7ec2b95509a3f8ee5dfacd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/d6aee89e0745d10c01dcff9f93506b2381ee3a71
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/f2fs-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ lib/strings.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/f2fs-tools/default.nix b/pkgs/tools/filesystems/f2fs-tools/default.nix
-index 36ffce9cdfe8..36e95ab2d6a9 100644
---- a/pkgs/tools/filesystems/f2fs-tools/default.nix
-+++ b/pkgs/tools/filesystems/f2fs-tools/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, autoreconfHook, libuuid }:
-+{ stdenv, fetchurl, autoreconfHook, libuuid, pkgconfig }:
+diff --git a/lib/strings.nix b/lib/strings.nix
+index 098da975c601..fc6c2152b9fc 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -189,9 +189,13 @@ rec {
+   versionAtLeast = v1: v2: !versionOlder v1 v2;
  
- stdenv.mkDerivation rec {
-   name = "f2fs-tools-${version}";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-   };
  
-   nativeBuildInputs = [ autoreconfHook ];
--  buildInputs = [ libuuid ];
-+  buildInputs = [ libuuid pkgconfig ];
+-  # Get the version of the specified derivation, as specified in its
+-  # ‘name’ attribute.
+-  getVersion = drv: (builtins.parseDrvName drv.name).version;
++  # This function takes an argument that's either a derivation or a
++  # derivation's "name" attribute and extracts the version part from that
++  # argument. For example:
++  #
++  #    lib.getVersion "youtube-dl-2016.01.01" ==> "2016.01.01"
++  #    lib.getVersion pkgs.youtube-dl         ==> "2016.01.01"
++  getVersion = x: (builtins.parseDrvName (x.name or x)).version;
  
-   meta = with stdenv.lib; {
-     homepage = "http://git.kernel.org/cgit/linux/kernel/git/jaegeuk/f2fs-tools.git/";
+ 
+   # Extract name with version from URL. Ask for separator which is
