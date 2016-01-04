@@ -1,15 +1,15 @@
-From: "nkaretnikov" <nkaretnikov@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: Harden(ed) NixOS
-Date: Sun, 03 Jan 2016 23:13:26 +0000
-Message-ID: <7220.c168550503@nixpkgs.nixlore.dev>
-In-Reply-To: <7220@nixpkgs.nixlore.dev>
-References: <7220@nixpkgs.nixlore.dev>
+Subject: Re: cargoSnapshot uses undefined 'have' command
+Date: Mon, 04 Jan 2016 00:11:35 +0000
+Message-ID: <7427.c168557008@nixpkgs.nixlore.dev>
+In-Reply-To: <7427@nixpkgs.nixlore.dev>
+References: <7427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7220#issuecomment-168550503
-X-GitHub-Login: nkaretnikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7427#issuecomment-168557008
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not directly related, but still: has anyone looked into building a NixOS template for Qubes? Not terribly familiar with the project, but it looks interesting. Are there any technical difficulties, or is it just the lack of interest?
+Has been fixed upstream for a while rust-lang/cargo@51b177cac1903876e5eebf1db4656c1700ad4134
