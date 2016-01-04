@@ -1,45 +1,49 @@
-From: "Tim Cuthbertson" <tim@gfxmonk.net>
+From: "Viktor Kleen" <viktor@kleen.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] ufraw: 0.20 -> 0.22
-Date: Mon, 04 Jan 2016 00:49:47 +0000
-Message-ID: <12122.patch.14adb00d25d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] postfix service: make SMTP services optional using enableSmtp option
+Date: Mon, 04 Jan 2016 00:49:48 +0000
+Message-ID: <12122.patch.9f743a1b6b42@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/14adb00d25d428be98dadff19c831e9c1b712265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/9f743a1b6b429eb5ea7d7f69d9606d7cef9add6d
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/ufraw/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/mail/postfix.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/applications/graphics/ufraw/default.nix b/pkgs/applications/graphics/ufraw/default.nix
-index 3de3d6cdd5a9..23a37ab43ae6 100644
---- a/pkgs/applications/graphics/ufraw/default.nix
-+++ b/pkgs/applications/graphics/ufraw/default.nix
-@@ -1,18 +1,18 @@
- { fetchurl, stdenv, pkgconfig, gtk, gettext, bzip2, zlib
--, libjpeg, libtiff, cfitsio, exiv2, lcms, gtkimageview, lensfun }:
-+, libjpeg, libtiff, cfitsio, exiv2, lcms2, gtkimageview, lensfun }:
+diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
+index 3a9e62a02052..c18ed5998685 100644
+--- a/nixos/modules/services/mail/postfix.nix
++++ b/nixos/modules/services/mail/postfix.nix
+@@ -108,10 +108,14 @@ let
+     flush     unix  n       -       n       1000?   0       flush
+     proxymap  unix  -       -       n       -       -       proxymap
+     proxywrite unix -       -       n       -       1       proxymap
++  ''
++  + optionalString cfg.enableSmtp ''
+     smtp      unix  -       -       n       -       -       smtp
+     relay     unix  -       -       n       -       -       smtp
+     	      -o smtp_fallback_relay=
+     #       -o smtp_helo_timeout=5 -o smtp_connect_timeout=5
++  ''
++  + ''
+     showq     unix  n       -       n       -       -       showq
+     error     unix  -       -       n       -       -       error
+     retry     unix  -       -       n       -       -       error
+@@ -154,6 +158,11 @@ in
+         description = "Whether to run the Postfix mail server.";
+       };
  
- stdenv.mkDerivation rec {
--  name = "ufraw-0.20";
-+  name = "ufraw-0.22";
- 
-   src = fetchurl {
-     # XXX: These guys appear to mutate uploaded tarballs!
-     url = "mirror://sourceforge/ufraw/${name}.tar.gz";
--    sha256 = "1q51p0ynzayxwfpilj0s38aapgkfga00gbl7xi0ndx9q6bvk1kbd";
-+    sha256 = "0pm216pg0vr44gwz9vcvq3fsf8r5iayljhf5nis2mnw7wn6d5azp";
-   };
- 
-   buildInputs =
-     [ pkgconfig gtk gtkimageview gettext bzip2 zlib
--      libjpeg libtiff cfitsio exiv2 lcms lensfun
-+      libjpeg libtiff cfitsio exiv2 lcms2 lensfun
-     ];
- 
-   meta = {
++      enableSmtp = mkOption {
++        default = true;
++        description = "Whether to enable smtp in master.cf.";
++      };
++
+       setSendmail = mkOption {
+         default = true;
+         description = "Whether to set the system sendmail to postfix's.";
