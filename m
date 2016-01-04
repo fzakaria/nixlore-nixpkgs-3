@@ -1,15 +1,15 @@
-From: "jefdaj" <jefdaj@users.noreply.github.com>
+From: "ragnard" <ragnard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Big update to R packages!
-Date: Mon, 04 Jan 2016 22:23:01 +0000
-Message-ID: <12145.c168829829@nixpkgs.nixlore.dev>
-In-Reply-To: <12145@nixpkgs.nixlore.dev>
-References: <12145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boot: Update shell script version and remove makeWrapper usage
+Date: Mon, 04 Jan 2016 22:29:29 +0000
+Message-ID: <12148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12145#issuecomment-168829829
-X-GitHub-Login: jefdaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12148
+X-GitHub-Login: ragnard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently there's also been a switch from CRAN to MRAN, so more fixing will be needed...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12148
+base-commit: 222f4b9e2b894f514d9cde60106a4abd39834eb2
