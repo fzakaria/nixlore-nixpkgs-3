@@ -1,58 +1,59 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Mathijs Kwik" <mathijs@bluescreen303.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] coq-interval: 2.1.0 -> 2.2.1
-Date: Mon, 04 Jan 2016 00:50:34 +0000
-Message-ID: <12122.patch.e635d53d4085@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] geolite-legacy 2015-11-23 -> 2016-01-06
+Date: Mon, 04 Jan 2016 00:50:35 +0000
+Message-ID: <12122.patch.3b7d4d80bcff@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/e635d53d4085a9251c17f931eefef7c79c7457ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/3b7d4d80bcffded0a24c66db5ef736b32740825d
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/interval/default.nix | 10 +++++-----
- pkgs/top-level/all-packages.nix                   |  2 ++
- 2 files changed, 7 insertions(+), 5 deletions(-)
+ pkgs/data/misc/geolite-legacy/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/interval/default.nix b/pkgs/development/coq-modules/interval/default.nix
-index 628aa9735620..f367dad1fcaa 100644
---- a/pkgs/development/coq-modules/interval/default.nix
-+++ b/pkgs/development/coq-modules/interval/default.nix
-@@ -1,16 +1,16 @@
--{ stdenv, fetchurl, which, coq, flocq, mathcomp }:
-+{ stdenv, fetchurl, which, coq, coquelicot, flocq, mathcomp }:
+diff --git a/pkgs/data/misc/geolite-legacy/default.nix b/pkgs/data/misc/geolite-legacy/default.nix
+index 070bfe047c83..826891834746 100644
+--- a/pkgs/data/misc/geolite-legacy/default.nix
++++ b/pkgs/data/misc/geolite-legacy/default.nix
+@@ -8,29 +8,29 @@ let
  
+   # Annoyingly, these files are updated without a change in URL. This means that
+   # builds will start failing every month or so, until the hashes are updated.
+-  version = "2015-11-23";
++  version = "2016-01-06";
+ in
  stdenv.mkDerivation {
--  name = "coq-interval-${coq.coq-version}-2.1.0";
-+  name = "coq-interval-${coq.coq-version}-2.2.1";
+   name = "geolite-legacy-${version}";
  
-   src = fetchurl {
--    url = https://gforge.inria.fr/frs/download.php/file/35092/interval-2.1.0.tar.gz;
--    sha256 = "02sn8mh85kxwn7681h2z6r7vnac9idh4ik3hbmr2yvixizakb70b";
-+    url = https://gforge.inria.fr/frs/download.php/file/35431/interval-2.2.1.tar.gz;
-+    sha256 = "1i6v7da9mf6907sa803xa0llsf9lj4akxbrl8rma6gsdgff2d78n";
-   };
+   srcGeoIP = fetchDB
+     "GeoLiteCountry/GeoIP.dat.gz" "GeoIP.dat.gz"
+-    "18nwbxy6l153zhd7fi4zdyibnmpcb197p3jlb9cjci852asd465l";
++    "07h1ha7z9i877ph41fw4blcfb11ynv8k9snrrsgsjrvv2yqvsc37";
+   srcGeoIPv6 = fetchDB
+     "GeoIPv6.dat.gz" "GeoIPv6.dat.gz"
+-    "0dm8qvsx8vpwdv9y4z70jiws9bwmw10vdn5sc8jdms53p4rgr4n4";
++    "14wsc0w8ir5q1lq6d9bpr03qvrbi2i0g04gkfcwbnh63yqxc31m9";
+   srcGeoLiteCity = fetchDB
+     "GeoLiteCity.dat.xz" "GeoIPCity.dat.xz"
+-    "1bq9kg6fsdsjssd3i6phq26n1px9jmljnq60gfsh8yb9s18hymfq";
++    "1nra64shc3bp1d6vk9rdv7wyd8jmkgsybqgr3imdg7fv837kwvnh";
+   srcGeoLiteCityv6 = fetchDB
+     "GeoLiteCityv6-beta/GeoLiteCityv6.dat.gz" "GeoIPCityv6.dat.gz"
+-    "0anx3kppql6wzkpmkf7k1322g4ragb5hh96apl71n2lmwb33i148";
++    "1fksbnmda2a05cpax41h9r7jhi8102q41kl5nij4ai42d6yqy73x";
+   srcGeoIPASNum = fetchDB
+     "asnum/GeoIPASNum.dat.gz" "GeoIPASNum.dat.gz"
+-    "0zlc5gb0qy9am2xzpfv41i9wdydasrscmjwy1drccfsspqwrjvs7";
++    "15sagwf6l5fmfgf780qyf1sc3kcmxkv37510h7b9db76mzmicgln";
+   srcGeoIPASNumv6 = fetchDB
+     "asnum/GeoIPASNumv6.dat.gz" "GeoIPASNumv6.dat.gz"
+-    "0p9lwngvrk88an3kqx3v2b3kcs0l51mbrr7lwxg3ckkjyl9si1k3";
++    "0dyrpis64sgijl701vfpwklxcdr1wq3z0saymaw6scy3a1anpyfi";
  
-   nativeBuildInputs = [ which ];
-   buildInputs = [ coq ];
--  propagatedBuildInputs = [ flocq mathcomp ];
-+  propagatedBuildInputs = [ coquelicot flocq mathcomp ];
- 
-   configurePhase = "./configure --libdir=$out/lib/coq/${coq.coq-version}/user-contrib/Interval";
-   buildPhase = "./remake";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 408a82e3c0f7..db2039ee7291 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15037,6 +15037,8 @@ let
- 
-     flocq = callPackage ../development/coq-modules/flocq {};
- 
-+    interval = callPackage ../development/coq-modules/interval {};
-+
-     mathcomp = callPackage ../development/coq-modules/mathcomp { };
- 
-     ssreflect = callPackage ../development/coq-modules/ssreflect { };
+   meta = with stdenv.lib; {
+     inherit version;
