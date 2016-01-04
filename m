@@ -1,58 +1,22 @@
-From: "Michel Kuhlmann" <michel@kuhlmanns.info>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmark: init at 0.23.0
-Date: Mon, 04 Jan 2016 09:13:42 +0000
-Message-ID: <12128.patch.6ed6d87afcfe@nixpkgs.nixlore.dev>
-In-Reply-To: <12128@nixpkgs.nixlore.dev>
-References: <12128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP pythonPackages.scipy: 0.16.1 -> 0.17.0
+Date: Mon, 04 Jan 2016 09:16:35 +0000
+Message-ID: <12129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12128/commits/6ed6d87afcfed8cb4d5eed86101a94ad9259d893
-X-GitHub-Login: michelk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12129
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cmark/default.nix | 19 +++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/libraries/cmark/default.nix
+# Do not merge
 
-diff --git a/pkgs/development/libraries/cmark/default.nix b/pkgs/development/libraries/cmark/default.nix
-new file mode 100644
-index 000000000000..be60c18353ef
---- /dev/null
-+++ b/pkgs/development/libraries/cmark/default.nix
-@@ -0,0 +1,19 @@
-+{ stdenv, fetchurl, cmake }:
-+
-+stdenv.mkDerivation rec {
-+  version = "0.23.0";
-+  name = "cmark-${version}";
-+
-+  src = fetchurl {
-+    url = "https://github.com/jgm/cmark/archive/${version}.tar.gz";
-+    sha256 = "87d289965066fce7be247d44c0304af1b20817dcc1b563702302ae33f2be0596";
-+  };
-+
-+  buildInputs = [ cmake ];
-+
-+  meta = {
-+    description = "CommonMark parsing and rendering library and program in C";
-+    homepage = https://github.com/jgm/cmark;
-+    maintainers = [ stdenv.lib.maintainers.michelk ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 25e65c43119e..9267b9fdff44 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -287,6 +287,8 @@ let
- 
-   buildMaven = callPackage ../build-support/build-maven.nix {};
- 
-+  cmark = callPackage ../development/libraries/cmark { };
-+
-   dotnetenv = callPackage ../build-support/dotnetenv {
-     dotnetfx = dotnetfx40;
-   };
+This updates scipy to the latest RC. Unfortunately we get a segmentation fault when using OpenBLAS. With Atlas+Lapack the segfault does not occur (see https://github.com/scipy/scipy/issues/5620) and scipy builds/works fine. 
+
+I'll eventually change this PR to update to the latest release instead of RC.
+cc @adnelson
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12129
+base-commit: f18317885a51ec613d05762c04a7e5cd745d5768
