@@ -1,27 +1,44 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: Add gssapi patch used by other major distros
-Date: Mon, 04 Jan 2016 15:20:52 +0000
-Message-ID: <12079.c168704236@nixpkgs.nixlore.dev>
-In-Reply-To: <12079@nixpkgs.nixlore.dev>
-References: <12079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Updates and fixes for Quake 3
+Date: Mon, 04 Jan 2016 16:00:27 +0000
+Message-ID: <12137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12079#issuecomment-168704236
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12137
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean: customised `default.nix` but with two lines in `all-packages.nix`.
-One with `patch = true` and another is  `patch = false`.
-On 4 Jan 2016 17:24, "Vladimír Čunát" notifications@github.com wrote:
+This does several enhancements for our Quake packages:
+1. Adds `ioquake3-git`, which doesn't suffer from compilation problems with new `gcc`, is ported to SDL2 and has other niceties.
+2. Splits our data files into two parts -- Quake point release (common for all Quake games) and demo files.
+3. Adds `quake3wrapper` for easy wrapping of Quake `pak`s.
+4. Fixes it for the case of multiple `pak`s.
 
-> In my opinion that should be a separate package.
-> 
-> What exactly do you mean by that? IMO it's best to customize this
-> expression to optionally apply this patch, if both options make sense to
-> people.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/12079#issuecomment-168689951.
+It also switches to the new mirrors for data files, adds `platforms` where applicable to build things on Hydra and has other minor enhancements.
+
+I've also renamed `quake3game` to `ioquake3` for consistency (what if we add other engines in future?) and reworked directory structure.
+
+This allows one to, for example, play full `Quake 3 Arena` with new `ioquake3-git` using:
+```
+{ nixpkgs ? import <nixpkgs> { } }:
+
+let
+  paks = nixpkgs.stdenv.mkDerivation {
+    name = "quake3-arena";
+    pak0 = ./baseq3/pak0.pk3;
+    buildCommand = ''
+      install -D -m644 $pak0 $out/baseq3/pak0.pk3
+    '';
+  };
+in nixpkgs.quake3wrapper {
+  game = nixpkgs.ioquake3-git;
+  paks = [ paks nixpkgs.quake3pointrelease ];
+}
+```
+cc @edolstra (maintainer of `ioquake`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12137
+base-commit: 805d453bc227bd03afffa2feb8ac3accb46700e7
