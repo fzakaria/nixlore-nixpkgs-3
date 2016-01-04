@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmark: init at 0.23.0
-Date: Mon, 04 Jan 2016 11:16:53 +0000
-Message-ID: <12128.merged.1451906213@nixpkgs.nixlore.dev>
-In-Reply-To: <12128@nixpkgs.nixlore.dev>
-References: <12128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "rkt: align stage1 information with upstream source"
+Date: Mon, 04 Jan 2016 11:39:40 +0000
+Message-ID: <12130.c168653622@nixpkgs.nixlore.dev>
+In-Reply-To: <12130@nixpkgs.nixlore.dev>
+References: <12130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12128
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12130#issuecomment-168653622
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03a842f44d96f5484bf0ed6abfacf079e8c8862e.
+By analyzing the blame information on this pull request, we identified @steveeJ, @ragnard and @dgonyeo to be potential reviewers
