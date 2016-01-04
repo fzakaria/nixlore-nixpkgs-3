@@ -1,60 +1,63 @@
 From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] muscletool: remove dead package
-Date: Mon, 04 Jan 2016 00:50:21 +0000
-Message-ID: <12122.patch.3f629ed86258@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] libmusclecard: remove dead package
+Date: Mon, 04 Jan 2016 00:50:22 +0000
+Message-ID: <12122.patch.1794bcb21c36@nixpkgs.nixlore.dev>
 In-Reply-To: <12122@nixpkgs.nixlore.dev>
 References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/3f629ed862587bb11491d4d7dfac2579d8982e25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122/commits/1794bcb21c368a39fba723402efa2855b8a6ce02
 X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken since 2013. Upstream don't smell too good since 2009.
+No upstream release since 2009. Broken since 2013.
 ---
- pkgs/tools/security/muscletool/default.nix | 20 --------------------
- pkgs/top-level/all-packages.nix            |  2 --
- 2 files changed, 22 deletions(-)
- delete mode 100644 pkgs/tools/security/muscletool/default.nix
+ .../libraries/libmusclecard/default.nix       | 23 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 25 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libmusclecard/default.nix
 
-diff --git a/pkgs/tools/security/muscletool/default.nix b/pkgs/tools/security/muscletool/default.nix
+diff --git a/pkgs/development/libraries/libmusclecard/default.nix b/pkgs/development/libraries/libmusclecard/default.nix
 deleted file mode 100644
-index 34f75609e4ff..000000000000
---- a/pkgs/tools/security/muscletool/default.nix
+index fa8b41a17724..000000000000
+--- a/pkgs/development/libraries/libmusclecard/default.nix
 +++ /dev/null
-@@ -1,20 +0,0 @@
--{stdenv, fetchurl, libmusclecard, pcsclite, pkgconfig }:
+@@ -1,23 +0,0 @@
+-{stdenv, fetchurl, pkgconfig, pcsclite}:
 -stdenv.mkDerivation {
--  name = "muscletool-2.1.1";
+-  name = "libmusclecard-1.3.6";
 -
 -  src = fetchurl {
--    url = https://alioth.debian.org/frs/download.php/3180/muscletool-2.1.1.tar.bz2;
--    sha256 = "11d812ijvhsaxwkr05hzxfl0n6ji9hwl5j1kv56f9gv8kyy3b9kw";
+-    url = https://alioth.debian.org/frs/download.php/3024/libmusclecard-1.3.6.tar.bz2;
+-    sha256 = "1sswy7vcy0w9p6818al7prv9d3whj7w3w98k55zw9nhspbj6lppb";
 -  };
 -
--  buildInputs = [ libmusclecard pcsclite pkgconfig ];
+-  # The OS should care on preparing the services into this location
+-  configureFlags = [ "--enable-muscledropdir=/var/lib/pcsc/services" ];
 -
--  meta = with stdenv.lib; {
--    description = "Smart card applications for use with MUSCLE plugins";
--    homepage = http://muscleapps.alioth.debian.org/;
--    license = licenses.bsd3;
--    maintainers = with maintainers; [viric];
--    # XXX: don't build before libmusclecard is fixed
--    # platforms = with stdenv.lib.platforms; linux;
+-  buildInputs = [ pkgconfig pcsclite ];
+-
+-  meta = {
+-    description = "Library for MUSCLE smartcard applications";
+-    homepage = http://pcsclite.alioth.debian.org/;
+-    license = stdenv.lib.licenses.lgpl21;
+-    maintainers = with stdenv.lib.maintainers; [viric];
+-    platforms = with stdenv.lib.platforms; linux;
+-    broken = true;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d4b987e42082..10ca3d3e4e22 100644
+index 10ca3d3e4e22..4e84be9bd786 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2358,8 +2358,6 @@ let
+@@ -7426,8 +7426,6 @@ let
  
-   munge = callPackage ../tools/security/munge { };
+   libmspack = callPackage ../development/libraries/libmspack { };
  
--  muscletool = callPackage ../tools/security/muscletool { };
+-  libmusclecard = callPackage ../development/libraries/libmusclecard { };
 -
-   mysql2pgsql = callPackage ../tools/misc/mysql2pgsql { };
+   libmusicbrainz2 = callPackage ../development/libraries/libmusicbrainz/2.x.nix { };
  
-   nabi = callPackage ../tools/inputmethods/nabi { };
+   libmusicbrainz3 = callPackage ../development/libraries/libmusicbrainz { };
