@@ -1,17 +1,15 @@
-From: "adnelson" <adnelson@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP pythonPackages.scipy: 0.16.1 -> 0.17.0
-Date: Tue, 05 Jan 2016 18:10:08 +0000
-Message-ID: <12129.c169085267@nixpkgs.nixlore.dev>
-In-Reply-To: <12129@nixpkgs.nixlore.dev>
-References: <12129@nixpkgs.nixlore.dev>
+Subject: Re: notbit: Error connecting to IPC socket: No such file or directory
+Date: Tue, 05 Jan 2016 18:15:45 +0000
+Message-ID: <12163.c169086518@nixpkgs.nixlore.dev>
+In-Reply-To: <12163@nixpkgs.nixlore.dev>
+References: <12163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12129#issuecomment-169085267
-X-GitHub-Login: adnelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12163#issuecomment-169086518
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We were getting segfaults with openblas a few months ago which forced us to use ATLAS until they were resolved; is this related?
-
-Also, in my experience, changing to new versions of numpy and pandas (even just patch versions) often cause failures in depending libraries due to backwards incompatibilities. It might be better to retain both versions.
+It seems like notbit doesn't actually work with the current protocol version (https://github.com/bpeel/notbit/issues/9), so there is little incentive to fix this.
