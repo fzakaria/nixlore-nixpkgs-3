@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Basic Declaritive Network Configuration in wpa_supplicant Service
-Date: Tue, 05 Jan 2016 09:53:13 +0000
-Message-ID: <12015.merged.1451987593@nixpkgs.nixlore.dev>
-In-Reply-To: <12015@nixpkgs.nixlore.dev>
-References: <12015@nixpkgs.nixlore.dev>
+Subject: Re: xorg package set does not allow proper overriding of its elements
+Date: Tue, 05 Jan 2016 11:17:23 +0000
+Message-ID: <11944.c168974848@nixpkgs.nixlore.dev>
+In-Reply-To: <11944@nixpkgs.nixlore.dev>
+References: <11944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11944#issuecomment-168974848
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94e6323de09f028bbf9186272cc00b6b5b6521a0.
+@exi, the Haskell manual has an example at http://nixos.org/nixpkgs/manual/#how-to-override-package-versions-in-a-compiler-specific-package-set that overrides an attribute of a nested package set.
