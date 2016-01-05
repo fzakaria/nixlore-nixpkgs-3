@@ -1,15 +1,15 @@
-From: "vkleen" <vkleen@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox hangs system
-Date: Tue, 05 Jan 2016 11:22:10 +0000
-Message-ID: <12108.c168975584@nixpkgs.nixlore.dev>
-In-Reply-To: <12108@nixpkgs.nixlore.dev>
-References: <12108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boot: Update shell script version and remove makeWrapper usage
+Date: Tue, 05 Jan 2016 11:22:23 +0000
+Message-ID: <12148.merged.1451992943@nixpkgs.nixlore.dev>
+In-Reply-To: <12148@nixpkgs.nixlore.dev>
+References: <12148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12108#issuecomment-168975584
-X-GitHub-Login: vkleen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12148
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a similar issue running Virtualbox on top of btrfs. The following VirtualBox ticket fixes the issue for me:
+Merged into master as 1355e928cf56b7f4a80abba5c259f10e9fd044f3.
