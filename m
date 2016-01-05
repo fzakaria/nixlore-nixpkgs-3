@@ -1,15 +1,19 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Postfix configuration options
-Date: Tue, 05 Jan 2016 11:32:23 +0000
-Message-ID: <12155.merged.1451993543@nixpkgs.nixlore.dev>
-In-Reply-To: <12155@nixpkgs.nixlore.dev>
-References: <12155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] doc/meta.xml: don't encourage users to add a meta.version attribute
+Date: Tue, 05 Jan 2016 11:39:35 +0000
+Message-ID: <12156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12156
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4b2c3d51001aeef107bf33ba065d322e2c243c5.
+That attribute is completely redundant since it just duplicates information from "name".
+
+Cc: @7c6f434c who added that section in e39b1f4ec8740e7dd34185c38464db5ac814eed5.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12156
+base-commit: f4b2c3d51001aeef107bf33ba065d322e2c243c5
