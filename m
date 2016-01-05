@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc/meta.xml: don't encourage users to add a meta.version attribute
-Date: Tue, 05 Jan 2016 20:26:15 +0000
-Message-ID: <12156.c169122063@nixpkgs.nixlore.dev>
-In-Reply-To: <12156@nixpkgs.nixlore.dev>
-References: <12156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Remove version update checks in Calibre and Anki
+Date: Tue, 05 Jan 2016 20:48:49 +0000
+Message-ID: <12165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12156#issuecomment-169122063
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12165
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nckx, if you want to improve the situation, please don't hesitate to submit a PR that does!
+These update checks cause unnecessary nagging since they kind of assume you run the programs outside the control of a package manager.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12165
+base-commit: e5972f309498906e346cbefd6f08fbbb6f1bf982
