@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ghostscript: fix dynamic library path, fixes #11165
-Date: Tue, 05 Jan 2016 15:12:29 +0000
-Message-ID: <12161.c169030257@nixpkgs.nixlore.dev>
+Date: Tue, 05 Jan 2016 15:33:49 +0000
+Message-ID: <12161.c169036108@nixpkgs.nixlore.dev>
 In-Reply-To: <12161@nixpkgs.nixlore.dev>
 References: <12161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12161#issuecomment-169030257
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12161#issuecomment-169036108
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @vcunat, @abbradar and @edolstra to be potential reviewers
+Looks good to me.
