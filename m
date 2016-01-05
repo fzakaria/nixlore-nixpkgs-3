@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wine: add initial pulseaudio support
-Date: Tue, 05 Jan 2016 08:27:40 +0000
-Message-ID: <11927.merged.1451982460@nixpkgs.nixlore.dev>
-In-Reply-To: <11927@nixpkgs.nixlore.dev>
-References: <11927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Basic Declaritive Network Configuration in wpa_supplicant Service
+Date: Tue, 05 Jan 2016 09:53:13 +0000
+Message-ID: <12015.merged.1451987593@nixpkgs.nixlore.dev>
+In-Reply-To: <12015@nixpkgs.nixlore.dev>
+References: <12015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11927
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12015
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e675b2d92d97c9b561982c9709e1207e89371af6.
+Merged into master as 94e6323de09f028bbf9186272cc00b6b5b6521a0.
