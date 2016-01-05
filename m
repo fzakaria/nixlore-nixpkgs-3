@@ -1,17 +1,45 @@
-From: "timbertson" <timbertson@users.noreply.github.com>
+From: "Tim Cuthbertson" <tim@gfxmonk.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ufraw: 0.20 -> 0.22
-Date: Tue, 05 Jan 2016 10:06:03 +0000
-Message-ID: <12153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ufraw: 0.20 -> 0.22
+Date: Tue, 05 Jan 2016 10:06:04 +0000
+Message-ID: <12153.patch.fc87f894db27@nixpkgs.nixlore.dev>
+In-Reply-To: <12153@nixpkgs.nixlore.dev>
+References: <12153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12153/commits/fc87f894db2768344d1865254bd38c304d79af6b
 X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've successfully built and run this locally, just had to bump the lcms dependency to lcms2 (which is already packaged).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/12153
-base-commit: 94e6323de09f028bbf9186272cc00b6b5b6521a0
+ pkgs/applications/graphics/ufraw/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ufraw/default.nix b/pkgs/applications/graphics/ufraw/default.nix
+index 3de3d6cdd5a9..23a37ab43ae6 100644
+--- a/pkgs/applications/graphics/ufraw/default.nix
++++ b/pkgs/applications/graphics/ufraw/default.nix
+@@ -1,18 +1,18 @@
+ { fetchurl, stdenv, pkgconfig, gtk, gettext, bzip2, zlib
+-, libjpeg, libtiff, cfitsio, exiv2, lcms, gtkimageview, lensfun }:
++, libjpeg, libtiff, cfitsio, exiv2, lcms2, gtkimageview, lensfun }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "ufraw-0.20";
++  name = "ufraw-0.22";
+ 
+   src = fetchurl {
+     # XXX: These guys appear to mutate uploaded tarballs!
+     url = "mirror://sourceforge/ufraw/${name}.tar.gz";
+-    sha256 = "1q51p0ynzayxwfpilj0s38aapgkfga00gbl7xi0ndx9q6bvk1kbd";
++    sha256 = "0pm216pg0vr44gwz9vcvq3fsf8r5iayljhf5nis2mnw7wn6d5azp";
+   };
+ 
+   buildInputs =
+     [ pkgconfig gtk gtkimageview gettext bzip2 zlib
+-      libjpeg libtiff cfitsio exiv2 lcms lensfun
++      libjpeg libtiff cfitsio exiv2 lcms2 lensfun
+     ];
+ 
+   meta = {
