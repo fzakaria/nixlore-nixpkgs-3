@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: fix merge conflict
-Date: Tue, 05 Jan 2016 22:36:18 +0000
-Message-ID: <12167.c169156678@nixpkgs.nixlore.dev>
-In-Reply-To: <12167@nixpkgs.nixlore.dev>
-References: <12167@nixpkgs.nixlore.dev>
+Subject: Re: Python buildout is broken after change to use wheels internally
+Date: Tue, 05 Jan 2016 22:44:16 +0000
+Message-ID: <12141.c169158235@nixpkgs.nixlore.dev>
+In-Reply-To: <12141@nixpkgs.nixlore.dev>
+References: <12141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12167#issuecomment-169156678
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12141#issuecomment-169158235
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @nathan7, @bjornfor and @ocharles to be potential reviewers
+Possibly the difference between PYTHONPATH working and sys.path not is that PYTHONPATH processes .pth-files, which do include information about namespace packages. I'll, try to populate sys.path using site.addsitedir next (it should process pth-files).
+
+Update: Simply replacing sys.path mutation with site.addsitedir in buildout generated scripts did not fix buildout generated Plone. Initially all packages modules are found (similarly to when using PYTHONPATH), but zope.configuration / z3c.autoinclude fails to find packages – something I initially expected to be setuptools issue, but haven't find an existing issue about it yet.
