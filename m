@@ -1,17 +1,60 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Remove version update checks in Calibre and Anki
-Date: Tue, 05 Jan 2016 20:48:49 +0000
-Message-ID: <12165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] calibre: disable version check
+Date: Tue, 05 Jan 2016 20:48:50 +0000
+Message-ID: <12165.patch.108cd9aa7f5a@nixpkgs.nixlore.dev>
+In-Reply-To: <12165@nixpkgs.nixlore.dev>
+References: <12165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12165/commits/108cd9aa7f5a9ffbc2d0d95371e07d29d9baa10f
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These update checks cause unnecessary nagging since they kind of assume you run the programs outside the control of a package manager.
-
+Applies patch from Debian to disable version checking by default.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/12165
-base-commit: e5972f309498906e346cbefd6f08fbbb6f1bf982
+ pkgs/applications/misc/calibre/default.nix       |  6 +++++-
+ .../misc/calibre/no_updates_dialog.patch         | 16 ++++++++++++++++
+ 2 files changed, 21 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/misc/calibre/no_updates_dialog.patch
+
+diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+index d86aee50bb90..d4786017a473 100644
+--- a/pkgs/applications/misc/calibre/default.nix
++++ b/pkgs/applications/misc/calibre/default.nix
+@@ -15,7 +15,11 @@ stdenv.mkDerivation rec {
+ 
+   inherit python;
+ 
+-  patches = stdenv.lib.optional (!unrarSupport) ./dont_build_unrar_plugin.patch;
++  patches = [
++    # Patch from Debian that switches the version update change from
++    # enabled by default to disabled by default.
++    ./no_updates_dialog.patch
++  ] ++ stdenv.lib.optional (!unrarSupport) ./dont_build_unrar_plugin.patch;
+ 
+   prePatch = ''
+     sed -i "/pyqt_sip_dir/ s:=.*:= '${pyqt5}/share/sip':"  \
+diff --git a/pkgs/applications/misc/calibre/no_updates_dialog.patch b/pkgs/applications/misc/calibre/no_updates_dialog.patch
+new file mode 100644
+index 000000000000..52364f64dac7
+--- /dev/null
++++ b/pkgs/applications/misc/calibre/no_updates_dialog.patch
+@@ -0,0 +1,16 @@
++# Description: Disable update check by default.
++Index: calibre/src/calibre/gui2/main.py
++===================================================================
++--- calibre.orig/src/calibre/gui2/main.py	2014-02-02 10:41:28.470954623 +0100
+++++ calibre/src/calibre/gui2/main.py	2014-02-02 10:41:56.546954247 +0100
++@@ -37,8 +37,8 @@
++                       help=_('Start minimized to system tray.'))
++     parser.add_option('-v', '--verbose', default=0, action='count',
++                       help=_('Ignored, do not use. Present only for legacy reasons'))
++-    parser.add_option('--no-update-check', default=False, action='store_true',
++-            help=_('Do not check for updates'))
+++    parser.add_option('--update-check', dest='no_update_check', default=True, action='store_false',
+++            help=_('Check for updates'))
++     parser.add_option('--ignore-plugins', default=False, action='store_true',
++             help=_('Ignore custom plugins, useful if you installed a plugin'
++                 ' that is preventing calibre from starting'))
