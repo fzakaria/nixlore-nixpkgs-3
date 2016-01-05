@@ -1,15 +1,16 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "mkovaxx" <mkovaxx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_This_fixes_bug_#10825_for_hexchat._Hexchat_load?= =?utf-8?q?s_enchant_library_at_=E2=80=A6?=
-Date: Tue, 05 Jan 2016 01:12:24 +0000
-Message-ID: <12082.c168861345@nixpkgs.nixlore.dev>
-In-Reply-To: <12082@nixpkgs.nixlore.dev>
-References: <12082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] pythonPackages.pyglet: 1.1.2 -> 1.2.4
+Date: Tue, 05 Jan 2016 01:30:57 +0000
+Message-ID: <12122.c168863806@nixpkgs.nixlore.dev>
+In-Reply-To: <12122@nixpkgs.nixlore.dev>
+References: <12122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12082#issuecomment-168861345
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12122#issuecomment-168863806
+X-GitHub-Login: mkovaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-better fix for xchat now, hexchat fix unchanged.
+Local testing came out green, I don't know why it broke on Travis CI.
+Is it possible to re-start the checks?
