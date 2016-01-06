@@ -1,15 +1,15 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] platformio: init at 2.7.0
-Date: Wed, 06 Jan 2016 09:13:38 +0000
-Message-ID: <12062.c169272856@nixpkgs.nixlore.dev>
-In-Reply-To: <12062@nixpkgs.nixlore.dev>
-References: <12062@nixpkgs.nixlore.dev>
+Subject: Re: musescore: Segfault on startup
+Date: Wed, 06 Jan 2016 09:54:39 +0000
+Message-ID: <12138.c169280702@nixpkgs.nixlore.dev>
+In-Reply-To: <12138@nixpkgs.nixlore.dev>
+References: <12138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12062#issuecomment-169272856
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12138#issuecomment-169280702
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-3 commits one for each type of work and moved platformio bits into python-packages.  also explicitly made it use python2.7 as it wont run the compile command correctly in pypy.
+@heydojo I would need to reboot for this, right? Well... musescore is not that important for me, I just wanted to play around a bit with it, so I'm happy to wait until this is in unstable!
