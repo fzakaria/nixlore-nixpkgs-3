@@ -1,15 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r-modules: update list of broken packages
-Date: Wed, 06 Jan 2016 20:51:39 +0000
-Message-ID: <12181.closed.1452113499@nixpkgs.nixlore.dev>
-In-Reply-To: <12181@nixpkgs.nixlore.dev>
-References: <12181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eclipseWithPlugins: lazier evaluation
+Date: Wed, 06 Jan 2016 21:08:59 +0000
+Message-ID: <12189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12181
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12189
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Unfortunately the `readFile`/`writeText` functions forces realisation of
+the eclipse package at evaluation time. By creating the configuration
+file inside the build command we avoid realisation until installation.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12189
+base-commit: 26f80d7a6fc0e3e8142bb1d09f81f755e51710b8
