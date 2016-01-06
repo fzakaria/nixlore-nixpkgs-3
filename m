@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "noctuid" <noctuid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron: 0.28.2 -> 0.36.2
-Date: Wed, 06 Jan 2016 20:37:12 +0000
-Message-ID: <12185.merged.1452112632@nixpkgs.nixlore.dev>
-In-Reply-To: <12185@nixpkgs.nixlore.dev>
-References: <12185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setroot: init at 1.4.4
+Date: Wed, 06 Jan 2016 20:40:24 +0000
+Message-ID: <12175.c169454887@nixpkgs.nixlore.dev>
+In-Reply-To: <12175@nixpkgs.nixlore.dev>
+References: <12175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12185
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12175#issuecomment-169454887
+X-GitHub-Login: noctuid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7941e1c457a730e989c5cbb26a793d381dfeab81.
+@pSub Sorry, I'd made that change before committing originally and forgot to add it. I've fixed it.
