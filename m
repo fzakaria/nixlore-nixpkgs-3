@@ -1,15 +1,22 @@
-From: "heydojo" <heydojo@users.noreply.github.com>
+From: "svenkeidel" <svenkeidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: musescore: Segfault on startup
-Date: Wed, 06 Jan 2016 14:33:49 +0000
-Message-ID: <12138.c169337927@nixpkgs.nixlore.dev>
-In-Reply-To: <12138@nixpkgs.nixlore.dev>
-References: <12138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] biber: add darwin to platforms of perl dependencies
+Date: Wed, 06 Jan 2016 14:40:20 +0000
+Message-ID: <12183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12138#issuecomment-169337927
-X-GitHub-Login: heydojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12183
+X-GitHub-Login: svenkeidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer yeah that card is definitely still supported by the radeon crimson update to ati-drivers.
+Hi,
+
+I want to use the bibliography tool "biber" on a mac. `nix-build` told me that some perl dependencies are not supported on darwin. I simply added `darwin` to the list of platforms of those libraries. Now it compiles and runs fine.
+
+Best,
+Sven
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12183
+base-commit: 7672c68ed73a876e306cb04cd80f1c0e4b3c501f
