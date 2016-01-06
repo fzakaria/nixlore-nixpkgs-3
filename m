@@ -1,17 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] linux: translate kernel config to structured config
-Date: Wed, 06 Jan 2016 03:44:16 +0000
-Message-ID: <12158.c169213226@nixpkgs.nixlore.dev>
-In-Reply-To: <12158@nixpkgs.nixlore.dev>
-References: <12158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Structured wpa_supplicant service
+Date: Wed, 06 Jan 2016 04:00:00 +0000
+Message-ID: <12172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12158#issuecomment-169213226
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12172
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed another version if anyone wants to take a look. I'd rather not make it fancy with the module system at this point, since I don't expect people to be tweaking it all that much, but I can start that process if y'all think it's worthwhile.
+Follow-up to #12015 and #12164
 
-My main unknown about the module system is how to mark certain options as irrelevant for certain versions.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12172
+base-commit: 2ee6396bf78f4a6cf8c4fb76f9b438b5d3d02186
