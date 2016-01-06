@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "noctuid" <noctuid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No documentation for listings latex package
-Date: Wed, 06 Jan 2016 08:54:07 +0000
-Message-ID: <12174.closed.1452070447@nixpkgs.nixlore.dev>
-In-Reply-To: <12174@nixpkgs.nixlore.dev>
-References: <12174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] setroot: init at 1.4.4
+Date: Wed, 06 Jan 2016 08:54:59 +0000
+Message-ID: <12175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12174
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12175
+X-GitHub-Login: noctuid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Setroot is an X wallpaper setter with multi-monitor support and nice image manipulation options.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12175
+base-commit: 7941e1c457a730e989c5cbb26a793d381dfeab81
