@@ -1,40 +1,34 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] wpa_supplicant module: remove preStart hack
-Date: Wed, 06 Jan 2016 04:00:04 +0000
-Message-ID: <12172.patch.609457458e24@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] wpa_supplicant service: jobs -> systemd.services
+Date: Wed, 06 Jan 2016 04:00:05 +0000
+Message-ID: <12172.patch.391c33004242@nixpkgs.nixlore.dev>
 In-Reply-To: <12172@nixpkgs.nixlore.dev>
 References: <12172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12172/commits/609457458e24b619b45a18666738b704077f434b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12172/commits/391c33004242b17d41d9e15e8a0a7c416087c17a
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the config file is managed imperatively we shouldn't touch it.
----
- nixos/modules/services/networking/wpa_supplicant.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+Fixes an occurence of `jobs` usage causing tests to fail to evaluate.
 
-diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-index 1292ca7f08e0..397811f96266 100644
---- a/nixos/modules/services/networking/wpa_supplicant.nix
-+++ b/nixos/modules/services/networking/wpa_supplicant.nix
-@@ -106,16 +106,6 @@ in {
+thanks @domenkozar
+---
+ nixos/modules/profiles/installation-device.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
+index 946032781f40..669b6975c690 100644
+--- a/nixos/modules/profiles/installation-device.nix
++++ b/nixos/modules/profiles/installation-device.nix
+@@ -51,7 +51,7 @@ with lib;
  
-         path = [ pkgs.wpa_supplicant ];
+     # Enable wpa_supplicant, but don't start it by default.
+     networking.wireless.enable = mkDefault true;
+-    jobs.wpa_supplicant.startOn = mkOverride 50 "";
++    systemd.services.wpa_supplicant.wantedBy = mkOverride 50 [];
  
--        preStart = ''
--          touch -a ${configFile}
--          chmod 600 ${configFile}
--        '' + optionalString cfg.userControlled.enable ''
--          if [ ! -s ${configFile} ]; then
--            echo "ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=${cfg.userControlled.group}" >> ${configFile}
--            echo "update_config=1" >> ${configFile}
--          fi
--        '';
--
-         script = ''
-           ${if ifaces == [] then ''
-             for i in $(cd /sys/class/net && echo *); do
+     # Tell the Nix evaluator to garbage collect more aggressively.
+     # This is desirable in memory-constrained environments that don't
