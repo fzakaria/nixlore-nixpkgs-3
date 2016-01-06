@@ -1,17 +1,18 @@
-From: "michelk" <michelk@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r-modules: regenerate CRAN packages
-Date: Wed, 06 Jan 2016 13:12:48 +0000
-Message-ID: <12126.c169320326@nixpkgs.nixlore.dev>
-In-Reply-To: <12126@nixpkgs.nixlore.dev>
-References: <12126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] drumgizmo: 0.9.6 -> 0.9.8.1
+Date: Wed, 06 Jan 2016 13:28:42 +0000
+Message-ID: <12182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12126#issuecomment-169320326
-X-GitHub-Login: michelk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12182
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #12181.
+Updated Drumgizmo to latest version
+Added myself as maintainer
 
-Do you have a convenient method to update this list?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12182
+base-commit: 64f85edad843b7a4d25a81fad1406e244dd083a8
