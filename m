@@ -1,33 +1,25 @@
-From: "a1russell" <a1russell@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Failed to open fglrx_dri.so
-Date: Tue, 05 Jan 2016 22:52:58 +0000
-Message-ID: <11740.c169160175@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jan 2016 00:21:00 +0000
+Message-ID: <11740.c169176687@nixpkgs.nixlore.dev>
 In-Reply-To: <11740@nixpkgs.nixlore.dev>
 References: <11740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11740#issuecomment-169160175
-X-GitHub-Login: a1russell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11740#issuecomment-169176687
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When glxinfo is built it cannot see ati-drivers and does not know that ati-drivers are installed
+> Seems like an overwhelmingly large task.
 
-If `glxinfo` relies on drivers to work, I do think it should know about the drivers that are installed when it is built, at least if I understand the problem correctly. If this isn't the case, `glxinfo` ceases to have a purpose.
+Welcome to the world of developing nix expressions where every path should be checked for purity. :)
 
-> use ldd to check paths and run strace on programs
+> So far NixOS has been the most painful distro I have used in terms of configuration.
 
-Seems like an overwhelmingly large task.
+But it is improving and has huge potential. I was a distro shuffler for about two years. Then I dug in, read documentation, studied and gained enough skills to get by.
 
-> Which app is not working?
+> Why does the xserver not handle things for glxinfo
 
-HipChat, that I know of so far...
-
-> Maybe this is a systemic problem. It wouldn't be a reason to be concerned.
-
-So far NixOS has been the most painful distro I have used in terms of configuration. I am still new to it, and I haven't given up because I have the ability to contribute, and I think the core idea is good. However, if I can't convince myself that installing an application will guarantee that the application will work, including using the correct graphic driver, I will probably move to another distro.
-
-> I don't understand. Graphical applications talk to the xserver, usually using a toolkit library and the xserver handles the driver.
-
-If you don't understand, imagine how I must feel. You are saying only the xserver needs to know about the driver? Why does the xserver not handle things for glxinfo, if you are correct? Why is that an exception? How many exceptions are there?
+If you look at the builder for glxinfo you will see that it is a small stand alone program. Look at the source code for glxinfo if you want to understand how it works.
