@@ -1,34 +1,48 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] wpa_supplicant service: jobs -> systemd.services
-Date: Wed, 06 Jan 2016 04:00:05 +0000
-Message-ID: <12172.patch.391c33004242@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] wpa_supplicant service: Warn about plaintext keys in docs
+Date: Wed, 06 Jan 2016 04:00:06 +0000
+Message-ID: <12172.patch.246f0e91cda1@nixpkgs.nixlore.dev>
 In-Reply-To: <12172@nixpkgs.nixlore.dev>
 References: <12172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12172/commits/391c33004242b17d41d9e15e8a0a7c416087c17a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12172/commits/246f0e91cda1357ef31708e414d4b697ec9a15a7
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes an occurence of `jobs` usage causing tests to fail to evaluate.
-
-thanks @domenkozar
 ---
- nixos/modules/profiles/installation-device.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/doc/manual/configuration/wireless.xml          | 4 +++-
+ nixos/modules/services/networking/wpa_supplicant.nix | 3 +++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
-index 946032781f40..669b6975c690 100644
---- a/nixos/modules/profiles/installation-device.nix
-+++ b/nixos/modules/profiles/installation-device.nix
-@@ -51,7 +51,7 @@ with lib;
+diff --git a/nixos/doc/manual/configuration/wireless.xml b/nixos/doc/manual/configuration/wireless.xml
+index 13e4283d241c..e4560f2da36b 100644
+--- a/nixos/doc/manual/configuration/wireless.xml
++++ b/nixos/doc/manual/configuration/wireless.xml
+@@ -28,7 +28,9 @@ networking.wireless.networks = {
+ }
+ </programlisting>
  
-     # Enable wpa_supplicant, but don't start it by default.
-     networking.wireless.enable = mkDefault true;
--    jobs.wpa_supplicant.startOn = mkOverride 50 "";
-+    systemd.services.wpa_supplicant.wantedBy = mkOverride 50 [];
- 
-     # Tell the Nix evaluator to garbage collect more aggressively.
-     # This is desirable in memory-constrained environments that don't
+-When no networks are set it will default to using a configuration file at
++Be aware that keys will be written to the nix store in plaintext!
++
++When no networks are set, it will default to using a configuration file at
+ <literal>/etc/wpa_supplicant.conf</literal>. You should edit this file
+ yourself to define wireless networks, WPA keys and so on (see
+ wpa_supplicant.conf(5)).
+diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
+index 397811f96266..1b655af6c82d 100644
+--- a/nixos/modules/services/networking/wpa_supplicant.nix
++++ b/nixos/modules/services/networking/wpa_supplicant.nix
+@@ -46,6 +46,9 @@ in {
+               description = ''
+                 The network's pre-shared key in plaintext defaulting
+                 to being a network without any authentication.
++
++                Be aware that these will be written to the nix store
++                in plaintext!
+               '';
+             };
+           };
