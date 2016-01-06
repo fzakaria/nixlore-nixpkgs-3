@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drumgizmo: 0.9.6 -> 0.9.8.1
-Date: Wed, 06 Jan 2016 13:38:58 +0000
-Message-ID: <12182.c169324713@nixpkgs.nixlore.dev>
-In-Reply-To: <12182@nixpkgs.nixlore.dev>
-References: <12182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level/release.nix: make Darwin builds do more
+Date: Wed, 06 Jan 2016 13:53:37 +0000
+Message-ID: <12180.merged.1452088417@nixpkgs.nixlore.dev>
+In-Reply-To: <12180@nixpkgs.nixlore.dev>
+References: <12180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12182#issuecomment-169324713
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12180
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Excellent, thanks @nico202!
+Merged into master as 250133c8868f18d18e35f3b43a62efa141e78de0.
