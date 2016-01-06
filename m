@@ -1,63 +1,125 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] wpa_supplicant module: remove obsolete option
-Date: Wed, 06 Jan 2016 04:00:01 +0000
-Message-ID: <12172.patch.7d973a56d0a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] wpa_supplicant module: refactor
+Date: Wed, 06 Jan 2016 04:00:02 +0000
+Message-ID: <12172.patch.3a5f48844593@nixpkgs.nixlore.dev>
 In-Reply-To: <12172@nixpkgs.nixlore.dev>
 References: <12172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12172/commits/7d973a56d0a38b8b0bb7e1e715ca3e3ebcdb2ac3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12172/commits/3a5f48844593fc129184d00a1ee32717b42e5e57
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-networking.WLANInterface has been obsolete for years
 ---
- .../services/networking/wpa_supplicant.nix      | 17 +++--------------
- 1 file changed, 3 insertions(+), 14 deletions(-)
+ .../services/networking/wpa_supplicant.nix    | 75 ++++++++-----------
+ 1 file changed, 32 insertions(+), 43 deletions(-)
 
 diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-index 9e04bd401906..bef4b2bc0b99 100644
+index bef4b2bc0b99..5979ab7fbe33 100644
 --- a/nixos/modules/services/networking/wpa_supplicant.nix
 +++ b/nixos/modules/services/networking/wpa_supplicant.nix
-@@ -3,14 +3,8 @@
- with lib;
- 
+@@ -5,12 +5,7 @@ with lib;
  let
--
    cfg = config.networking.wireless;
    configFile = "/etc/wpa_supplicant.conf";
+-in
 -
--  ifaces =
--    cfg.interfaces ++
--    optional (config.networking.WLANInterface != "") config.networking.WLANInterface;
+-{
 -
- in
- 
- {
-@@ -18,12 +12,6 @@ in
-   ###### interface
- 
+-  ###### interface
+-
++in {
    options = {
--
--    networking.WLANInterface = mkOption {
--      default = "";
--      description = "Obsolete. Use <option>networking.wireless.interfaces</option> instead.";
--    };
--
      networking.wireless = {
        enable = mkOption {
-         type = types.bool;
-@@ -95,8 +83,9 @@ in
-     services.dbus.packages = [ pkgs.wpa_supplicant ];
+@@ -73,19 +68,17 @@ in
+     };
+   };
  
-     # FIXME: start a separate wpa_supplicant instance per interface.
--    jobs.wpa_supplicant =
--      { description = "WPA Supplicant";
-+    jobs.wpa_supplicant = let
-+      ifaces = cfg.interfaces;
-+    in { description = "WPA Supplicant";
++  config = mkMerge [
++    (mkIf cfg.enable {
++      environment.systemPackages =  [ pkgs.wpa_supplicant ];
+ 
+-  ###### implementation
+-
+-  config = mkIf cfg.enable {
+-
+-    environment.systemPackages =  [ pkgs.wpa_supplicant ];
+-
+-    services.dbus.packages = [ pkgs.wpa_supplicant ];
++      services.dbus.packages = [ pkgs.wpa_supplicant ];
+ 
+-    # FIXME: start a separate wpa_supplicant instance per interface.
+-    jobs.wpa_supplicant = let
+-      ifaces = cfg.interfaces;
+-    in { description = "WPA Supplicant";
++      # FIXME: start a separate wpa_supplicant instance per interface.
++      systemd.services.wpa_supplicant = let
++        ifaces = cfg.interfaces;
++      in {
++        description = "WPA Supplicant";
  
          wantedBy = [ "network.target" ];
  
+@@ -101,37 +94,33 @@ in
+           fi
+         '';
+ 
+-        script =
+-          ''
+-            ${if ifaces == [] then ''
+-              for i in $(cd /sys/class/net && echo *); do
+-                DEVTYPE=
+-                source /sys/class/net/$i/uevent
+-                if [ "$DEVTYPE" = "wlan" -o -e /sys/class/net/$i/wireless ]; then
+-                  ifaces="$ifaces''${ifaces:+ -N} -i$i"
+-                fi
+-              done
+-            '' else ''
+-              ifaces="${concatStringsSep " -N " (map (i: "-i${i}") ifaces)}"
+-            ''}
+-            exec wpa_supplicant -s -u -D${cfg.driver} -c ${configFile} $ifaces
+-          '';
++        script = ''
++          ${if ifaces == [] then ''
++            for i in $(cd /sys/class/net && echo *); do
++              DEVTYPE=
++              source /sys/class/net/$i/uevent
++              if [ "$DEVTYPE" = "wlan" -o -e /sys/class/net/$i/wireless ]; then
++                ifaces="$ifaces''${ifaces:+ -N} -i$i"
++              fi
++            done
++          '' else ''
++            ifaces="${concatStringsSep " -N " (map (i: "-i${i}") ifaces)}"
++          ''}
++          exec wpa_supplicant -s -u -D${cfg.driver} -c ${configFile} $ifaces
++        '';
+       };
+ 
+-    powerManagement.resumeCommands =
+-      ''
++      powerManagement.resumeCommands = ''
+         ${config.systemd.package}/bin/systemctl try-restart wpa_supplicant
+       '';
+ 
+-    assertions = [{ assertion = !cfg.userControlled.enable || cfg.interfaces != [];
+-                    message = "user controlled wpa_supplicant needs explicit networking.wireless.interfaces";}];
+-
+-    # Restart wpa_supplicant when a wlan device appears or disappears.
+-    services.udev.extraRules =
+-      ''
++      # Restart wpa_supplicant when a wlan device appears or disappears.
++      services.udev.extraRules = ''
+         ACTION=="add|remove", SUBSYSTEM=="net", ENV{DEVTYPE}=="wlan", RUN+="${config.systemd.package}/bin/systemctl try-restart wpa_supplicant.service"
+       '';
+-
+-  };
+-
++    })
++    {
++      meta.maintainers = with lib.maintainers; [ globin ];
++    }
++  ];
+ }
