@@ -1,48 +1,15 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] wpa_supplicant service: Warn about plaintext keys in docs
-Date: Wed, 06 Jan 2016 04:00:06 +0000
-Message-ID: <12172.patch.246f0e91cda1@nixpkgs.nixlore.dev>
-In-Reply-To: <12172@nixpkgs.nixlore.dev>
-References: <12172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.6.4 -> 2.7.0
+Date: Wed, 06 Jan 2016 06:18:42 +0000
+Message-ID: <12173.c169245194@nixpkgs.nixlore.dev>
+In-Reply-To: <12173@nixpkgs.nixlore.dev>
+References: <12173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12172/commits/246f0e91cda1357ef31708e414d4b697ec9a15a7
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12173#issuecomment-169245194
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/configuration/wireless.xml          | 4 +++-
- nixos/modules/services/networking/wpa_supplicant.nix | 3 +++
- 2 files changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/doc/manual/configuration/wireless.xml b/nixos/doc/manual/configuration/wireless.xml
-index 13e4283d241c..e4560f2da36b 100644
---- a/nixos/doc/manual/configuration/wireless.xml
-+++ b/nixos/doc/manual/configuration/wireless.xml
-@@ -28,7 +28,9 @@ networking.wireless.networks = {
- }
- </programlisting>
- 
--When no networks are set it will default to using a configuration file at
-+Be aware that keys will be written to the nix store in plaintext!
-+
-+When no networks are set, it will default to using a configuration file at
- <literal>/etc/wpa_supplicant.conf</literal>. You should edit this file
- yourself to define wireless networks, WPA keys and so on (see
- wpa_supplicant.conf(5)).
-diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-index 397811f96266..1b655af6c82d 100644
---- a/nixos/modules/services/networking/wpa_supplicant.nix
-+++ b/nixos/modules/services/networking/wpa_supplicant.nix
-@@ -46,6 +46,9 @@ in {
-               description = ''
-                 The network's pre-shared key in plaintext defaulting
-                 to being a network without any authentication.
-+
-+                Be aware that these will be written to the nix store
-+                in plaintext!
-               '';
-             };
-           };
+By analyzing the blame information on this pull request, we identified @k0ral, @peti and @edolstra to be potential reviewers
