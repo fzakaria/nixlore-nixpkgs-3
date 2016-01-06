@@ -1,18 +1,18 @@
-From: "heydojo" <heydojo@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: musescore: Segfault on startup
-Date: Wed, 06 Jan 2016 00:37:47 +0000
-Message-ID: <12138.c169179075@nixpkgs.nixlore.dev>
-In-Reply-To: <12138@nixpkgs.nixlore.dev>
-References: <12138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] removed xchat
+Date: Wed, 06 Jan 2016 01:39:55 +0000
+Message-ID: <12171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12138#issuecomment-169179075
-X-GitHub-Login: heydojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12171
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can try :
-https://github.com/heydojo/nixpkgs/commit/d19ffe2f29f2b61d31fba12a4e4fb5156fda6106
-the path to libstdc++ is missing in some of the binary files within ati-drivers.
-The patch fixes it.
+No release since 2010 and vulnerable to CVE-2011-5129. Hexchat is available
+as a alternative.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12171
+base-commit: 2ee6396bf78f4a6cf8c4fb76f9b438b5d3d02186
