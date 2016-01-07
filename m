@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "adnelson" <adnelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thrift: 0.9.2 -> 0.9.3
-Date: Thu, 07 Jan 2016 21:30:26 +0000
-Message-ID: <12216.c169810349@nixpkgs.nixlore.dev>
-In-Reply-To: <12216@nixpkgs.nixlore.dev>
-References: <12216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] replace /usr/bin/python in ansible modules
+Date: Thu, 07 Jan 2016 22:12:21 +0000
+Message-ID: <12217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12216#issuecomment-169810349
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12217
+X-GitHub-Login: adnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @viric, @vcunat and @domenkozar to be potential reviewers
+@copumpkin There are a bunch of python scripts in the ansible modules folder which reference `/usr/bin/python`. This won't work on nixos. Unfortunately just replacing it with a hard-coded path like `/nix/store/...` won't work if the file is copied to a machine and executed remotely, but `/usr/bin/env python` should.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12217
+base-commit: fa6ec6b057d69f9d07ce4418aa45757b9a3abe82
