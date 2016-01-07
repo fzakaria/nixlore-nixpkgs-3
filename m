@@ -1,17 +1,46 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "Jakob Gillich" <jakob@gillich.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxml2: 2.9.2 -> 2.9.3
-Date: Thu, 07 Jan 2016 05:27:06 +0000
-Message-ID: <12197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxml2: 2.9.2 -> 2.9.3
+Date: Thu, 07 Jan 2016 05:27:07 +0000
+Message-ID: <12197.patch.2e10f702c7e4@nixpkgs.nixlore.dev>
+In-Reply-To: <12197@nixpkgs.nixlore.dev>
+References: <12197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12197/commits/2e10f702c7e4fc352d079aa7c0609082efde519d
 X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a large number of security issues, so it also needs to go into 15.09.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/12197
-base-commit: 668179f31efe3df2709c403da85347f2162df3a6
+ pkgs/development/libraries/libxml2/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index 2fdc198aa115..cac8f10d37aa 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -4,16 +4,13 @@ assert pythonSupport -> python != null;
+ 
+ #TODO: share most stuff between python and non-python builds, perhaps via multiple-output
+ 
+-let
+-  version = "2.9.2";
+-in
+-
+ stdenv.mkDerivation (rec {
+   name = "libxml2-${version}";
++  version = "2.9.3";
+ 
+   src = fetchurl {
+     url = "http://xmlsoft.org/sources/${name}.tar.gz";
+-    sha256 = "1g6mf03xcabmk5ing1lwqmasr803616gb2xhn7pll10x2l5w6y2i";
++    sha256 = "0bd17g6znn2r98gzpjppsqjg33iraky4px923j3k8kdl8qgy7sad";
+   };
+ 
+   outputs = [ "out" "doc" ];
+@@ -48,4 +45,3 @@ stdenv.mkDerivation (rec {
+ } // stdenv.lib.optionalAttrs (!pythonSupport) {
+   configureFlags = "--with-python=no"; # otherwise build impurity bites us
+ })
+-
