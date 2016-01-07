@@ -1,15 +1,15 @@
-From: "marcinfalkiewicz" <marcinfalkiewicz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irqbalance: init at 1.1.0
-Date: Thu, 07 Jan 2016 09:24:22 +0000
-Message-ID: <12133.c169606758@nixpkgs.nixlore.dev>
-In-Reply-To: <12133@nixpkgs.nixlore.dev>
-References: <12133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plib: fix CVE-2012-4552
+Date: Thu, 07 Jan 2016 09:28:27 +0000
+Message-ID: <12195.closed.1452158907@nixpkgs.nixlore.dev>
+In-Reply-To: <12195@nixpkgs.nixlore.dev>
+References: <12195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12133#issuecomment-169606758
-X-GitHub-Login: marcinfalkiewicz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12195
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga I've changed mkOption to mkEnableOption.
+Closed without merging.
