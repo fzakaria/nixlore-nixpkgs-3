@@ -1,22 +1,46 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Swift
-Date: Thu, 07 Jan 2016 00:01:03 +0000
-Message-ID: <11463.c169503705@nixpkgs.nixlore.dev>
-In-Reply-To: <11463@nixpkgs.nixlore.dev>
-References: <11463@nixpkgs.nixlore.dev>
+Subject: Re: The state of Emacs
+Date: Thu, 07 Jan 2016 08:52:59 +0000
+Message-ID: <11503.c169600469@nixpkgs.nixlore.dev>
+In-Reply-To: <11503@nixpkgs.nixlore.dev>
+References: <11503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11463#issuecomment-169503705
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11503#issuecomment-169600469
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got reallly close, it compiled and everything. I just need to do the final 1% of wrapping some LD library paths if I remember correctly. I've updated the gist: https://gist.github.com/jb55/cfe98b39cc64a473fd93
+OK, I will try to remove the old paredit.
 
-for testing I was doing this:
+What is the new way of getting emacs without any X dependencies
+(e.g. for ARM, where it takes ages to compile X stuff)?
+This used to work for me:
 
-$ nix-shell
-$ genericBuild
+  emacsWithPackagesNox = emacsWithPackages.override {emacs = self.emacs24-nox;};
+  emacsPackagesNox = self.emacsPackagesGen self.emacs24-nox self.emacsPackagesNox;
+  emacs24PackagesNgNox = self.recurseIntoAttrs (self.emacsPackagesNgGen self.emacs24-nox);
+  emacsNox = self.emacsWithPackagesNox [
+    self.emacsPackagesNox.bbdb
+    self.emacsPackagesNox.magit
+    self.emacs24PackagesNgNox.paredit
+  ];
 
-and after that I was running `./utils/build-script` manually.
+I tried to rewrite it as follows, but that tries to compile X
+dependencies again:
+
+  emacsPackagesNox = emacsPackagesNg.override (super: self: {
+    emacs = emacs24-nox;
+  });
+  emacsNox = emacsPackagesNox.emacsWithPackages (epkgs: with epkgs; [
+    bbdb
+    magit
+    paredit
+  ]);
+
+Any suggestions?
+
+Thank you,
+
+Tomas
