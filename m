@@ -1,36 +1,41 @@
 From: "Oliver Dunkl" <oliver.dunkl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python-packages: pafy 0.4.2 -> 0.4.3
-Date: Thu, 07 Jan 2016 12:03:29 +0000
-Message-ID: <12204.patch.2c4fccc244fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python-packages: mps-youtube 0.2.5 -> 0.2.6
+Date: Thu, 07 Jan 2016 12:03:30 +0000
+Message-ID: <12204.patch.3f02fd68de98@nixpkgs.nixlore.dev>
 In-Reply-To: <12204@nixpkgs.nixlore.dev>
 References: <12204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12204/commits/2c4fccc244fad79d91b1df7124598cc3f691a49d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12204/commits/3f02fd68de98abc2e2692a8d53c714c15d41b917
 X-GitHub-Login: odi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c805c7dd6831..d8feeb811a00 100644
+index d8feeb811a00..105c85a7a7bc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -22917,11 +22917,11 @@ in modules // {
+@@ -22999,15 +22999,15 @@ in modules // {
  
-   pafy = buildPythonPackage rec {
-     name = "pafy-${version}";
--    version = "0.4.2";
-+    version = "0.4.3";
+   mps-youtube = buildPythonPackage rec {
+     name = "mps-youtube-${version}";
+-    version = "0.2.5";
++    version = "0.2.6";
  
-     src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/p/pafy/${name}.tar.gz";
--      sha256 = "140nacvyv1a2frvgygbpbsdpxjh82ysfmgp7jf2apn4x2gnkip59";
-+      sha256 = "1la4nn4n66p6dmcf1dyxw7i5j0xprmq82gwmxjv1jjis7vsnk254";
+     disabled = (!isPy3k);
+ 
+     src = pkgs.fetchFromGitHub {
+       owner = "mps-youtube";
+       repo = "mps-youtube";
+-      rev = "7e457d2b4700387b88a3c96579e13cb76ca1f06b";
+-      sha256 = "1811vlhgfi4rasjfsfdl7x174s75zk3x08p2z05wfcvinflfgxly";
++      rev = "v${version}";
++      sha256 = "1vbf60z2birbm7wc9irxy0jf5x3y32ncl8fw52v19xyx7fq10jrm";
      };
  
-     propagatedBuildInputs = with self; [ youtube-dl ];
+     propagatedBuildInputs = with self; [ pafy ];
