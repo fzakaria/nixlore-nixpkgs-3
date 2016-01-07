@@ -1,15 +1,17 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild does not apply UID/GID change when mutableUsers = false
-Date: Thu, 07 Jan 2016 01:19:36 +0000
-Message-ID: <12170.c169515851@nixpkgs.nixlore.dev>
-In-Reply-To: <12170@nixpkgs.nixlore.dev>
-References: <12170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] removed fetchFromGitorious
+Date: Thu, 07 Jan 2016 03:40:39 +0000
+Message-ID: <12192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12170#issuecomment-169515851
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12192
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @jgillich !
+the site has been down for a while and it's not used by anything
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12192
+base-commit: 668179f31efe3df2709c403da85347f2162df3a6
