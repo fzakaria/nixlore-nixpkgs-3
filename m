@@ -1,25 +1,29 @@
-From: "bmorphism" <bmorphism@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thinkfan levels option to control actuation points
-Date: Thu, 07 Jan 2016 10:52:32 +0000
-Message-ID: <12086.c169628143@nixpkgs.nixlore.dev>
-In-Reply-To: <12086@nixpkgs.nixlore.dev>
-References: <12086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos: tarsnap - allow and document concurrent backups
+Date: Thu, 07 Jan 2016 10:55:26 +0000
+Message-ID: <12202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12086#issuecomment-169628143
-X-GitHub-Login: bmorphism
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12202
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas For my ThinkPad T430, I have:
+I have multiple separate archives I want to backup concurrently. Needless to say, I can't right now.
 
-  services.thinkfan.levels = ''
-    (0,     0,      45)
-    (1,     40,     60)
-    (2,     45,     65)
-    (3,     50,     75)
-    (4,     55,     80)
-    (5,     60,     85)
-    (7,     65,     32767)
-  '';
+Tarsnap locks the cachedir during backup, meaning if you specify
+multiple backups with a shared cache that might overlap (for example,
+one backup may take an hour), secondary backups will fail. This isn't
+very nice behavior for the obvious reasons.
+
+This splits the cache dirs for each archive appropriately. Note that
+this will require a rebuild of your archive caches (although if you were
+only using one archive for your whole system, you can just move the
+directory).
+
+However, you also must use a separate key (generated via `tarsnap-keygen`) for each archive. So this also extends each archive to have support for specifying individual keys.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12202
+base-commit: 48e66c39257526a94986ea24c1baa2b7e00835ee
