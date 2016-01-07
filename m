@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "FlorianHeigl" <FlorianHeigl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin: R: add needed inputs and flags
-Date: Wed, 06 Jan 2016 21:34:40 +0000
-Message-ID: <10623.closed.1452116080@nixpkgs.nixlore.dev>
-In-Reply-To: <10623@nixpkgs.nixlore.dev>
-References: <10623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] FreeBSD support
+Date: Thu, 07 Jan 2016 11:28:12 +0000
+Message-ID: <10816.c169635407@nixpkgs.nixlore.dev>
+In-Reply-To: <10816@nixpkgs.nixlore.dev>
+References: <10816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10623
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10816#issuecomment-169635407
+X-GitHub-Login: FlorianHeigl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@vcunat I'm also happy to help build-farm wise, whenever it's time.
