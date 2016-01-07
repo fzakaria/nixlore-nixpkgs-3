@@ -1,17 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irqbalance: init at 1.1.0
-Date: Thu, 07 Jan 2016 18:25:32 +0000
-Message-ID: <12133.c169763257@nixpkgs.nixlore.dev>
-In-Reply-To: <12133@nixpkgs.nixlore.dev>
-References: <12133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove upstart layer
+Date: Thu, 07 Jan 2016 18:47:39 +0000
+Message-ID: <12198.merged.1452192459@nixpkgs.nixlore.dev>
+In-Reply-To: <12198@nixpkgs.nixlore.dev>
+References: <12198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12133#issuecomment-169763257
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12198
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I'm sorry, but can you rename commit to follow our guides in `CONTRIBUTING.md`?
-
-> `ircbalance: init at 1.1.0`
+Merged into master as 57cb5ab17a64c7c7e51efee38a2240c74a443439.
