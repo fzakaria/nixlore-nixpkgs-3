@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update spotify to 1.0.19.106
-Date: Wed, 06 Jan 2016 22:54:20 +0000
-Message-ID: <12191.c169488259@nixpkgs.nixlore.dev>
-In-Reply-To: <12191@nixpkgs.nixlore.dev>
-References: <12191@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild does not apply UID/GID change when mutableUsers = false
+Date: Thu, 07 Jan 2016 01:02:54 +0000
+Message-ID: <12170.c169513382@nixpkgs.nixlore.dev>
+In-Reply-To: <12170@nixpkgs.nixlore.dev>
+References: <12170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12191#issuecomment-169488259
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12170#issuecomment-169513382
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra, @rickynils and @rbvermaa to be potential reviewers
+@domenkozar Can you advise on what a user should do to properly handle this situation?
