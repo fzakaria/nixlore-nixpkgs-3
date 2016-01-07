@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "aycanirican" <aycanirican@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-spotify: 1.4.0 -> 2.2.0
-Date: Thu, 07 Jan 2016 15:04:36 +0000
-Message-ID: <12208.c169688074@nixpkgs.nixlore.dev>
-In-Reply-To: <12208@nixpkgs.nixlore.dev>
-References: <12208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs-packages: remove obsolete dash package
+Date: Thu, 07 Jan 2016 15:05:18 +0000
+Message-ID: <12209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12208#issuecomment-169688074
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12209
+X-GitHub-Login: aycanirican
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @codyopel, @rickynils and @pSub to be potential reviewers
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12209
+base-commit: 8b68ad0b57012b636db249450add98217ccaa4ae
