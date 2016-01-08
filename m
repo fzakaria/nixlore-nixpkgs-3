@@ -1,15 +1,37 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] consul service: add package option
-Date: Fri, 08 Jan 2016 00:47:12 +0000
-Message-ID: <12223.c169853658@nixpkgs.nixlore.dev>
-In-Reply-To: <12223@nixpkgs.nixlore.dev>
-References: <12223@nixpkgs.nixlore.dev>
+Subject: jekyll: linking to wrong version of python
+Date: Fri, 08 Jan 2016 02:28:01 +0000
+Message-ID: <12224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12223#issuecomment-169853658
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12224
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @offlinehacker, @wkennington and @jagajaga to be potential reviewers
+When running jekyll in this fashion
+
+```
+#jekyll new test
+
+#cd test
+
+#jekyll serve
+
+Configuration file: /home/mog/docs/code/test/_config.yml
+
+            Source: /home/mog/docs/code/test
+
+       Destination: /home/mog/docs/code/test_site
+
+      Generating... 
+
+  Liquid Exception: Failed to get header. in _posts/2016-01-07-welcome-to-jekyll.markdown
+```
+
+when searching the error online it seems to be that its an incompatible version of python https://teamtreehouse.com/community/error-running-jekyll-serve-liquid-exception-failed-to-get-header
+it seems that they only support python2.7.  I looked at the nix and didnt see how it was pulling in python.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12224
