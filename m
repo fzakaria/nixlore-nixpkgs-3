@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "paul-e-cooley" <paul-e-cooley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: Harden(ed) NixOS
-Date: Thu, 07 Jan 2016 20:22:13 +0000
-Message-ID: <7220.c169794749@nixpkgs.nixlore.dev>
-In-Reply-To: <7220@nixpkgs.nixlore.dev>
-References: <7220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Configure NixOS from EC2 user-data
+Date: Fri, 08 Jan 2016 15:11:49 +0000
+Message-ID: <7370.c170027621@nixpkgs.nixlore.dev>
+In-Reply-To: <7370@nixpkgs.nixlore.dev>
+References: <7370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7220#issuecomment-169794749
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7370#issuecomment-170027621
+X-GitHub-Login: paul-e-cooley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also related to the general NixOS security, I added a module to configure the kernel audit mechanism, if anyone wants to tinker: https://github.com/NixOS/nixpkgs/commit/63bfe20b7253fa579ca1c35d07d1d790475f74c5
+Any word on when we might get a 15.xx AMI with this fix? Or alternatively, is it safe to just copy the commit results to the module and then perform a rebuild to initialize the fix?
