@@ -1,15 +1,17 @@
-From: "telent" <telent@users.noreply.github.com>
+From: "teburd" <teburd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [nomerge] [WIP] make Xen compatible with EFI booting
-Date: Fri, 08 Jan 2016 15:41:23 +0000
-Message-ID: <12230.c170034577@nixpkgs.nixlore.dev>
-In-Reply-To: <12230@nixpkgs.nixlore.dev>
-References: <12230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresql: 9.4 -> 9.5
+Date: Fri, 08 Jan 2016 15:52:22 +0000
+Message-ID: <12238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12230#issuecomment-170034577
-X-GitHub-Login: telent
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12238
+X-GitHub-Login: teburd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it looks like I have to enhance `gummiboot-builder.py` to include xen-specific config in the same way as `install-grub.pl` does for legacy boots
+Updates postgresql to its latest version
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12238
+base-commit: 7550ddaf91720031c182b45e59e98e2976bcdf30
