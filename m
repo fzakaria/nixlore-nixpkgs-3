@@ -1,48 +1,47 @@
 From: "Yuri Albuquerque" <yuridenommus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python-pymongo: adding version 2.9.1
-Date: Fri, 08 Jan 2016 15:02:32 +0000
-Message-ID: <12237.patch.96ce26580c73@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python-flask-pymongo: init at 0.3.1
+Date: Fri, 08 Jan 2016 15:02:33 +0000
+Message-ID: <12237.patch.50cd9120ecba@nixpkgs.nixlore.dev>
 In-Reply-To: <12237@nixpkgs.nixlore.dev>
 References: <12237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12237/commits/96ce26580c7307a628d181571dbf002936cabc4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12237/commits/50cd9120ecba35eb989af3ab781afe6993d7c6a8
 X-GitHub-Login: Denommus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 784b4919ed93..d6b6b872e9f5 100644
+index d6b6b872e9f5..a0e4d5b07880 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15951,6 +15951,25 @@ in modules // {
+@@ -7866,6 +7866,24 @@ in modules // {
      };
    };
  
-+  pymongo_2_9_1 = buildPythonPackage rec {
-+    name = "pymongo-2.9.1";
-+    version = "2.9.1";
++  flask-pymongo = buildPythonPackage rec {
++    name = "Flask-PyMongo-${version}";
++    version = "0.3.1";
 +
 +    src = pkgs.fetchurl {
-+      url = "http://pypi.python.org/packages/source/p/pymongo/${name}.tar.gz";
-+      sha256 = "1nrr1fxyrlxd69bgxl7bvaj2j4z7v3zaciij5sbhxg0vqiz6ny50";
++      url = "https://pypi.python.org/packages/source/F/Flask-PyMongo/${name}.tar.gz";
++      sha256 = "0305qngvjrjyyabf8gxqgqvd9ffh00gr5yfrjf4nncr2my9svbyd";
 +    };
 +
-+    # Tests call a running mongodb instance
-+    doCheck = false;
++    propagatedBuildInputs = with self; [ flask pymongo_2_9_1 ];
 +
 +    meta = {
-+      homepage = "http://github.com/mongodb/mongo-python-driver";
-+      license = licenses.asl20;
-+      description = "Python driver for MongoDB ";
++      homepage = "http://flask-pymongo.readthedocs.org/";
++      description = "PyMongo support for Flask applications";
++      license = licenses.bsd2;
 +    };
 +  };
 +
-   pyperclip = buildPythonPackage rec {
-     version = "1.5.11";
-     name = "pyperclip-${version}";
+   wtforms = buildPythonPackage rec {
+     version = "2.0.2";
+     name = "wtforms-${version}";
