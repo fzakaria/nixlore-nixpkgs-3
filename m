@@ -1,20 +1,16 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: idea-ultimate: idea fails to start when hidpi mode is enabled
-Date: Fri, 08 Jan 2016 07:51:50 +0000
-Message-ID: <12228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.numpy: 1.10.2 -> 1.10.4
+Date: Fri, 08 Jan 2016 08:03:57 +0000
+Message-ID: <12214.c169927218@nixpkgs.nixlore.dev>
+In-Reply-To: <12214@nixpkgs.nixlore.dev>
+References: <12214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12228
-X-GitHub-Login: datakurre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12214#issuecomment-169927218
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS unstable has now Intellij Idea 15.0.1 and 15.0.2 is already in master. Idea >= 15 is supposed to support hidpi resolutions, but I cannot get it to work. It didn't auto-detect itself and copying and editing .vmoptions-files from /nix/store into ~/.IntellijIdea-folder didn't have effect. Any other NixOS users with hidpi screens around? Any tips would be appreciated (I'm new to hidpi on Linux).
-
-Gnome 3 did auto-configure itself properly to run in its hidpi-mode (scaling-factor 2).
-
-http://blog.jetbrains.com/idea/2015/07/intellij-idea-15-eap-comes-with-true-hidpi-support-for-windows-and-linux/
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/12228
+@adnelson I've added an explanation of why I disabled the test.
+I think the commit that caused this is https://github.com/numpy/numpy/commit/e89d9bb2e16c1746ce234b81aff4731277b31ddd but I am not sure.
