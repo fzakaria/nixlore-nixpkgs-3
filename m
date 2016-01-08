@@ -1,27 +1,35 @@
-From: "svend" <svend@users.noreply.github.com>
+From: "Svend Sorensen" <svend@ciffer.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs-pdf-tools: Move packages to packageRequires
-Date: Fri, 08 Jan 2016 22:20:04 +0000
-Message-ID: <12252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs-pdf-tools: Move packages to packageRequires
+Date: Fri, 08 Jan 2016 22:20:05 +0000
+Message-ID: <12252.patch.5e775696d0e2@nixpkgs.nixlore.dev>
+In-Reply-To: <12252@nixpkgs.nixlore.dev>
+References: <12252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12252/commits/5e775696d0e2d097b365162d855a0271239b75bd
 X-GitHub-Login: svend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Move the Emacs packages to packageRequires so that they get installed.
-
-Before:
-
-$ ls ~/.nix-profile/share/emacs/site-lisp/elpa
-pdf-tools-0.70
-
-After:
-
-$ ls ~/.nix-profile/share/emacs/site-lisp/elpa
-let-alist-1.0.4  pdf-tools-0.70  tablist-0.70
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/12252
-base-commit: cc51d6bc8777f6946df8219bad40f1b184f7bab5
+ pkgs/top-level/emacs-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
+index 3eff50bd4e0b..141f11754ce5 100644
+--- a/pkgs/top-level/emacs-packages.nix
++++ b/pkgs/top-level/emacs-packages.nix
+@@ -103,9 +103,10 @@ let
+       rev = "v${version}";
+       sha256 = "19sy49r3ijh36m7hl4vspw5c4i8pnfqdn4ldm2sqchxigkw56ayl";
+     };
+-    buildInputs = with external; [ autoconf automake libpng zlib poppler pkgconfig ] ++ [ tablist let-alist ];
++    buildInputs = with external; [ autoconf automake libpng zlib poppler pkgconfig ];
+     preBuild = "make server/epdfinfo";
+     fileSpecs = [ "lisp/pdf-*.el" "server/epdfinfo" ];
++    packageRequires = [ tablist let-alist ];
+     meta = {
+       description = "Emacs support library for PDF files";
+       license = gpl3;
