@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Pitometsu" <Pitometsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkg: nixos-rebuild writing to file: No space left on device
-Date: Fri, 08 Jan 2016 17:23:54 +0000
-Message-ID: <12241.c170063890@nixpkgs.nixlore.dev>
-In-Reply-To: <12241@nixpkgs.nixlore.dev>
-References: <12241@nixpkgs.nixlore.dev>
+Subject: Re: nixpkg: no space left on devace
+Date: Fri, 08 Jan 2016 17:24:20 +0000
+Message-ID: <12240.c170064019@nixpkgs.nixlore.dev>
+In-Reply-To: <12240@nixpkgs.nixlore.dev>
+References: <12240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12241#issuecomment-170063890
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12240#issuecomment-170064019
+X-GitHub-Login: Pitometsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If 397M is available for root (the user), then other users will likely have 0 available. Nix stuff runs under various users... but I'm not certain what the "available" amount means when `df` is run as root.
+@peti ?... Ok, thanks, no problem. I'll create new two.
