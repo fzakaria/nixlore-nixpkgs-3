@@ -1,15 +1,15 @@
-From: "deeky666" <deeky666@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages: add pthreads 3.1.5
-Date: Fri, 08 Jan 2016 19:43:14 +0000
-Message-ID: <12236.closed.1452282194@nixpkgs.nixlore.dev>
-In-Reply-To: <12236@nixpkgs.nixlore.dev>
-References: <12236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-plugins: fixed youcompleteme
+Date: Fri, 08 Jan 2016 20:24:20 +0000
+Message-ID: <12246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12236
-X-GitHub-Login: deeky666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12246
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12246
+base-commit: fdefc0cb2c0fac1e02cadbc5ea53bfc234d2953e
