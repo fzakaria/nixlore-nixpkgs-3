@@ -1,15 +1,17 @@
-From: "Pitometsu" <Pitometsu@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_error:_=E2=80=98/nix/var/nix/profiles/per-user/username?= =?utf-8?q?=E2=80=99_is_not_a_symlink?=
-Date: Fri, 08 Jan 2016 17:33:37 +0000
-Message-ID: <12244.c170067207@nixpkgs.nixlore.dev>
-In-Reply-To: <12244@nixpkgs.nixlore.dev>
-References: <12244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "iptables: 1.4.21 -> 1.6.0"
+Date: Fri, 08 Jan 2016 17:33:43 +0000
+Message-ID: <12178.c170067237@nixpkgs.nixlore.dev>
+In-Reply-To: <12178@nixpkgs.nixlore.dev>
+References: <12178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12244#issuecomment-170067207
-X-GitHub-Login: Pitometsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12178#issuecomment-170067237
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mogorman yep
+> Does this warrant a comment in the code?
+
+Done. It's faster than to discuss it or think about it  much.
