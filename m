@@ -1,15 +1,15 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jekyll: linking to wrong version of python
-Date: Fri, 08 Jan 2016 03:10:31 +0000
-Message-ID: <12224.c169880699@nixpkgs.nixlore.dev>
-In-Reply-To: <12224@nixpkgs.nixlore.dev>
-References: <12224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul service: add package option
+Date: Fri, 08 Jan 2016 03:20:01 +0000
+Message-ID: <12223.c169881594@nixpkgs.nixlore.dev>
+In-Reply-To: <12223@nixpkgs.nixlore.dev>
+References: <12223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12224#issuecomment-169880699
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12223#issuecomment-169881594
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's really weird about this is that, by default, there should be no syntax highlighter enabled.
+Looks good, thanks!
