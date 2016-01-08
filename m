@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana: 2.5.0 -> 2.6.0
-Date: Fri, 08 Jan 2016 16:19:41 +0000
-Message-ID: <12242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 2.5.0 -> 2.6.0
+Date: Fri, 08 Jan 2016 16:19:42 +0000
+Message-ID: <12242.c170045382@nixpkgs.nixlore.dev>
+In-Reply-To: <12242@nixpkgs.nixlore.dev>
+References: <12242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12242
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12242#issuecomment-170045382
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/12242
-base-commit: 7550ddaf91720031c182b45e59e98e2976bcdf30
+By analyzing the blame information on this pull request, we identified @offlinehacker and @pSub to be potential reviewers
