@@ -1,22 +1,19 @@
-From: "geraldus" <geraldus@users.noreply.github.com>
+From: "wavewave" <wavewave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ghc-android
-Date: Sat, 09 Jan 2016 10:09:27 +0000
-Message-ID: <9973.c170220687@nixpkgs.nixlore.dev>
+Date: Sat, 09 Jan 2016 21:41:19 +0000
+Message-ID: <9973.c170284772@nixpkgs.nixlore.dev>
 In-Reply-To: <9973@nixpkgs.nixlore.dev>
 References: <9973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9973#issuecomment-170220687
-X-GitHub-Login: geraldus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9973#issuecomment-170284772
+X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wavewave have a nice holidays!
-Sorry for delayed answer.  My Android experience is in very early stage, and I have some simple (or even silly) questions.  I want to play with Android and write few apps, initially I decided to use Android Studio and learn Android basics, in other words learn some basic Java and Android SDK.  I'm interested in OpenGL ES in my future Android apps.
+@geraldus Hi. Happy new year! I am currently developing android app using Haskell (not entirely Haskell, using both Java and Haskell). So yes, it's possible to make GUI program. How to do that is a matter of calling Java function and passing data structure through Java Native Interface. It involves a significant writing of some infrastructure. There are some hiccups due to the peculiarity of Android system (especially stack frame related to a thread), so I had to make a bridge runtime (written in C++) for smoothing some bad behavior when communicating and also improved haskell protocol buffer library to support sum types. 
 
-I love Haskell, so if there is a possibility to write Android apps using it, than I'd better go hard and write Haskell code rather than write Java code.  So, the first question: can I use Haskell for GUI and graphics?
+As for Android Studio, I do not think that it is impossible in principle, but I guess there are lots of difficulties. I am just working with emacs and CLI only. But my build system on Java side is to use Gradle, so it should be compatible with the current version of Android Studio. BTW, I am rather anti-IDE (this is purely personal preference. I am optimizing myself to all command line mode tools except web browser. :-) )  so on my side, I would not pursue for that direction much.
 
-The second question is related to IDE.  Initially I wanted to use Android Studio, but editor of my choice is Emacs and it seems that it is possible to write Android app using Emacs and even have emulation too.  I know `Emacs + Haskell -> Android` sounds crazy, so I want to hear what you think about this?
-
-As for NixOS, I love it too, but unfortunately I still can't find a time to learn it deeper and most things such wrappers and derivations are unclear for me (at least now).
+p.s. If you try to make android game thing, then there's completely different path by using NativeActivity. In this approach, Java is not needed at all, but then all the GUI components must be provided from developer side. [Keera Studio](http://keera.co.uk/blog/) is one of the state-of-the-arts leader for Android game making. They use SDL for GUI AFAIK.
