@@ -1,15 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.notebook: 4.0.6 -> 4.1.0
-Date: Sat, 09 Jan 2016 11:00:50 +0000
-Message-ID: <12245.merged.1452337250@nixpkgs.nixlore.dev>
-In-Reply-To: <12245@nixpkgs.nixlore.dev>
-References: <12245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add mirage-types and bump x509 version in ocamlPackages
+Date: Sat, 09 Jan 2016 11:47:28 +0000
+Message-ID: <12262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12245
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12262
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f5d72c59624b7da59c66f2d7d494553291fc636.
+I would be happy to receive feedback on how to improve mirage-types.
+
+(Sorry, I missed the commit msg guideline :/ )
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12262
+base-commit: ee68bdc42e2d1f3826d69ca2a2ecca3db108b7b5
