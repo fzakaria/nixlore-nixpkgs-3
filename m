@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add mirage-types and bump x509 version in ocamlPackages
-Date: Sat, 09 Jan 2016 16:15:01 +0000
-Message-ID: <12262.c170256963@nixpkgs.nixlore.dev>
-In-Reply-To: <12262@nixpkgs.nixlore.dev>
-References: <12262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Pngcrush updates
+Date: Sat, 09 Jan 2016 16:40:41 +0000
+Message-ID: <12266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12262#issuecomment-170256963
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12266
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please properly name commit's to follow our `CONTRIBUTING.md`. And also please squash commits into one.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12266
+base-commit: 9e44faab97bfef1335e53434841fffa42dabdace
