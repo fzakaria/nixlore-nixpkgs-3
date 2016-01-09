@@ -1,57 +1,31 @@
-From: "Yann Hodique" <hodiquey@vmware.com>
+From: "lfam" <lfam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmate: 1.8.10 -> 2.2.0
-Date: Sat, 09 Jan 2016 02:08:38 +0000
-Message-ID: <12256.patch.5db5a0daf4ff@nixpkgs.nixlore.dev>
-In-Reply-To: <12256@nixpkgs.nixlore.dev>
-References: <12256@nixpkgs.nixlore.dev>
+Subject: w3m fails to do any SSL certificate checking, uses insecure crypto
+Date: Sat, 09 Jan 2016 02:34:58 +0000
+Message-ID: <12257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12256/commits/5db5a0daf4ff143460b65aca8ce32287707a2ece
-X-GitHub-Login: sigma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12257
+X-GitHub-Login: lfam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-additional changes:
-- tmate now depends on external libmsgpack and libssh
-- postPatch is no longer useful as it applied to embedded msgpack
-- regular automake can now be used
----
- pkgs/tools/misc/tmate/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+Out of the box, w3m does not verify SSL certificates at all. You can test it against a server that has an expired cert, such as fmrl.me.
 
-diff --git a/pkgs/tools/misc/tmate/default.nix b/pkgs/tools/misc/tmate/default.nix
-index 881c9f1c54f8..b50091657995 100644
---- a/pkgs/tools/misc/tmate/default.nix
-+++ b/pkgs/tools/misc/tmate/default.nix
-@@ -1,26 +1,22 @@
--{ stdenv, fetchFromGitHub, autoconf, automake110x, libtool, pkgconfig, zlib, openssl, libevent, ncurses, cmake, ruby }:
-+{ stdenv, fetchFromGitHub, autoconf, automake, libtool, pkgconfig, zlib, openssl, libevent, ncurses, cmake, ruby, libmsgpack, libssh }:
- 
- stdenv.mkDerivation rec {
-   name = "tmate-${version}";
--  version = "1.8.10";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner  = "nviennot";
-     repo   = "tmate";
-     rev    = version;
--    sha256 = "1bd9mi8fx40608zlady9dbv21kbdwc3kqrgz012m529f6cbysmzc";
-+    sha256 = "1w3a7na0yj1y0x24qckc7s2y9xfak5iv6vyqrd0iibn3b7dxarli";
-   };
- 
--  buildInputs = [ autoconf automake110x pkgconfig libtool zlib openssl libevent ncurses cmake ruby ];
-+  buildInputs = [ autoconf automake pkgconfig libtool zlib openssl libevent ncurses cmake ruby libmsgpack libssh ];
- 
-   dontUseCmakeConfigure=true;
- 
-   preConfigure = "./autogen.sh";
- 
--  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
--    substituteInPlace msgpack/bootstrap --replace glibtoolize libtoolize
--  '';
--
-   meta = {
-     homepage = http://tmate.io/;
-     description = "Instant Terminal Sharing";
+It also uses broken protocols such as SSLv2 and SSLv3, as well as broken ciphers, hash functions, and "export ciphers" that were broken from the start.
+
+There appears to be no upstream at this point. The other distros all maintain a bunch of patches to try to keep w3m going, since it is a very nice browser from the user's point of view.
+
+I recently updated [0] GNU Guix's w3m package to fix the basic SSL issues. Feel free to copy it. The patches I adapted are from all over the net. I took them from Debian's fork [1], which is very active.
+
+[0]
+http://git.savannah.gnu.org/cgit/guix.git/commit/?id=62339e2d493bf87a3aabe12e45458581e9705d83
+
+[1]
+http://anonscm.debian.org/cgit/collab-maint/w3m.git
+
+Our bug report:
+http://debbugs.gnu.org/cgi/bugreport.cgi?bug=16791
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12257
