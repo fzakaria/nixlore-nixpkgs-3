@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The state of Emacs
-Date: Fri, 08 Jan 2016 23:05:41 +0000
-Message-ID: <11503.c170152389@nixpkgs.nixlore.dev>
-In-Reply-To: <11503@nixpkgs.nixlore.dev>
-References: <11503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Adds Telegram binary 0.1.19
+Date: Sat, 09 Jan 2016 18:22:20 +0000
+Message-ID: <11145.c170267025@nixpkgs.nixlore.dev>
+In-Reply-To: <11145@nixpkgs.nixlore.dev>
+References: <11145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11503#issuecomment-170152389
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11145#issuecomment-170267025
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PRs! With those changes merged, we can track down the remaining failures.
+Ping
