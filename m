@@ -1,15 +1,16 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-packages: remove obsolete dash package
-Date: Fri, 08 Jan 2016 23:05:11 +0000
-Message-ID: <12209.c170152305@nixpkgs.nixlore.dev>
-In-Reply-To: <12209@nixpkgs.nixlore.dev>
-References: <12209@nixpkgs.nixlore.dev>
+Subject: Agda and Idris fail to build due to zlib version change
+Date: Sat, 09 Jan 2016 00:26:14 +0000
+Message-ID: <12254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12209#issuecomment-170152305
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12254
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged, thanks!
+@peti I'm not sure if you were aware of this one, but both Agda and Idris expect an older version of zlib. When I make that change locally, `Agda` builds, but `idris` still fails because one of its transitive dependencies still wants a newer version of `zlib`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12254
