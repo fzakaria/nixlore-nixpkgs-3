@@ -1,15 +1,18 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "lihop" <lihop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-pdf-tools: Move packages to packageRequires
-Date: Sat, 09 Jan 2016 20:53:02 +0000
-Message-ID: <12252.c170280266@nixpkgs.nixlore.dev>
-In-Reply-To: <12252@nixpkgs.nixlore.dev>
-References: <12252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] txtw: init at 0.4
+Date: Sat, 09 Jan 2016 21:11:45 +0000
+Message-ID: <12274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12252#issuecomment-170280266
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12274
+X-GitHub-Login: lihop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @oxij
+Returns the width in pixels of the given strings for the given font. 
+Has been built and tested.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12274
+base-commit: e126769a686d41524ec5b70a9755a656b57e650e
