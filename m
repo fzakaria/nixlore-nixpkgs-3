@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] txtw: init at 0.4
-Date: Sat, 09 Jan 2016 22:14:34 +0000
-Message-ID: <12274.merged.1452377674@nixpkgs.nixlore.dev>
-In-Reply-To: <12274@nixpkgs.nixlore.dev>
-References: <12274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] acme_tiny: init at f61f72c212cea27f388eb4a26ede0d65035bdb53
+Date: Sat, 09 Jan 2016 22:27:31 +0000
+Message-ID: <12276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12274
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12276
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69a0761354ddc7a1f393d22a727ef258308ca2b5.
+A little ghetto as it's essentially a single .py file, but works.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12276
+base-commit: 9237faadbe4cd3f9af80ab1810874c145c34b026
