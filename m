@@ -1,66 +1,21 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] acme_tiny: init at 20151229
-Date: Sat, 09 Jan 2016 22:27:32 +0000
-Message-ID: <12276.patch.258b3322af10@nixpkgs.nixlore.dev>
-In-Reply-To: <12276@nixpkgs.nixlore.dev>
-References: <12276@nixpkgs.nixlore.dev>
+Subject: Re: idea-ultimate: idea fails to start when hidpi mode is enabled
+Date: Sat, 09 Jan 2016 22:42:16 +0000
+Message-ID: <12228.c170288381@nixpkgs.nixlore.dev>
+In-Reply-To: <12228@nixpkgs.nixlore.dev>
+References: <12228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12276/commits/258b3322af109fdbaecd13cd53f295179c808add
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12228#issuecomment-170288381
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 37 ++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
+@jgillich Could you try, if Idea works for you with 
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 384b40356008..06232769e8b0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -261,6 +261,43 @@ in modules // {
-     sourceRoot = "letsencrypt-${version}/acme";
-   };
- 
-+  acme-tiny = buildPythonPackage rec {
-+    name = "acme-tiny-${version}";
-+    version = "20151229";
-+    rev = "f61f72c212cea27f388eb4a26ede0d65035bdb53";
-+
-+    src = pkgs.fetchgit {
-+      inherit rev;
-+      url = "https://github.com/diafygi/acme-tiny.git";
-+      sha256 = "dde59354e483bdff3dfd06717c094889ae673efb568e40b150b4695b0c539649";
-+    };
-+
-+    # source doesn't have any python "packaging" as such
-+    configurePhase = " ";
-+    buildPhase = " ";
-+    # the tests are... complex
-+    doCheck = false;
-+
-+    patchPhase = ''
-+      substituteInPlace acme_tiny.py --replace "openssl" "${pkgs.openssl}/bin/openssl"
-+    '';
-+
-+    installPhase = ''
-+      mkdir -p $out/${python.sitePackages}/
-+      cp acme_tiny.py $out/${python.sitePackages}/
-+      mkdir -p $out/bin
-+      ln -s $out/${python.sitePackages}/acme_tiny.py $out/bin/acme_tiny
-+      chmod +x $out/bin/acme_tiny
-+    '';
-+
-+    meta = {
-+      description = "A tiny script to issue and renew TLS certs from Let's Encrypt";
-+      homepage = https://github.com/diafygi/acme-tiny;
-+      license = licenses.mit;
-+    };
-+  };
-+
-+
-   actdiag = buildPythonPackage rec {
-     name = "actdiag-0.5.3";
- 
+```
+xrandr --dpi 192 && idea-ultimate
+```
+
+My issue with hidpi-support not activating was probably wrong dpi for xserver (still figuring out, how to configure it for nixos), but forcing dpi like that makes my Idea crash with stack trace. I don't know enough about Java frameworks to know if it's a bug in Idea or bug in idea build in nixos.
