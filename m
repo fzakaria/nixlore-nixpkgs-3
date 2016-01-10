@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: How to use usb smart cards (yubikey) with GnuPG?
-Date: Sun, 10 Jan 2016 03:15:37 +0000
-Message-ID: <12277.c170306098@nixpkgs.nixlore.dev>
-In-Reply-To: <12277@nixpkgs.nixlore.dev>
-References: <12277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: 9.4 -> 9.5
+Date: Sun, 10 Jan 2016 03:26:50 +0000
+Message-ID: <12238.c170306560@nixpkgs.nixlore.dev>
+In-Reply-To: <12238@nixpkgs.nixlore.dev>
+References: <12238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12277#issuecomment-170306098
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12238#issuecomment-170306560
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have one but I found [this](http://forum.yubico.com/viewtopic.php?f=26&t=1878). It could be gpg is looking for it on the wrong port number.
+@bfrog I'm not sure what the convention here is but I wouldn't say it's upgrade, looks  like just adding 9.5 not upgrading/replaceing 9.4 -> 9.5
