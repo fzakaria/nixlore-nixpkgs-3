@@ -1,114 +1,31 @@
-From: "Michiel Leenaars" <ml.software@leenaa.rs>
+From: "zohl" <zohl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synfigstudio: 1.0.1 -> 1.0.2
-Date: Sun, 10 Jan 2016 21:04:27 +0000
-Message-ID: <12308.patch.43d8491b6308@nixpkgs.nixlore.dev>
-In-Reply-To: <12308@nixpkgs.nixlore.dev>
-References: <12308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Add ChromiumOS kernels
+Date: Sun, 10 Jan 2016 21:18:48 +0000
+Message-ID: <12309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12308/commits/43d8491b63080c1d71596d34bb01a3484a6f3174
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12309
+X-GitHub-Login: zohl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../graphics/synfigstudio/default.nix         | 58 +++++++++++++------
- 1 file changed, 40 insertions(+), 18 deletions(-)
+This set of commits provides ChromiumOS kernels, that have better support for chromebooks hardware than the mainline kernel.
+The kernels were tested on chromebook pixel 2015 (samus), so additional efforts may be required in order to make it work on another devices.
 
-diff --git a/pkgs/applications/graphics/synfigstudio/default.nix b/pkgs/applications/graphics/synfigstudio/default.nix
-index 372c11b5bda5..45df74eae9f6 100644
---- a/pkgs/applications/graphics/synfigstudio/default.nix
-+++ b/pkgs/applications/graphics/synfigstudio/default.nix
-@@ -1,28 +1,44 @@
--{ stdenv, fetchurl, boost, cairo, fontsConf, gettext, glibmm, gtk3, gtkmm3
-+{ stdenv, fetchFromGitHub, boost, cairo, fontsConf, gettext, glibmm, gtk3, gtkmm3
- , libjack2, libsigcxx, libtool, libxmlxx, makeWrapper, mlt-qt5, pango, pkgconfig
--, imagemagick, intltool
-+, imagemagick, intltool, autoconf, automake, autoreconfHook, which
- }:
- 
- let
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   ETL = stdenv.mkDerivation rec {
-     name = "ETL-0.04.19";
- 
--    src = fetchurl {
--       url = "http://download.tuxfamily.org/synfig/releases/${version}/${name}.tar.gz";
--       sha256 = "1zmqv2fa5zxprza3wbhk5mxjk7491jqshxxai92s7fdiza0nhs91";
-+    src = fetchFromGitHub {
-+       repo   = "synfig";
-+       owner  = "synfig";
-+       rev    = version;
-+       sha256 = "09ldkvzczqvb1yvlibd62y56dkyprxlr0w3rk38rcs7jnrhj2cqc";
-     };
-+
-+    postUnpack = "sourceRoot=\${sourceRoot}/ETL/";
-+
-+    buildInputs = [ autoreconfHook ];
-   };
- 
-   synfig = stdenv.mkDerivation rec {
-     name = "synfig-${version}";
- 
--    src = fetchurl {
--       url = "http://download.tuxfamily.org/synfig/releases/${version}/${name}.tar.gz";
--       sha256 = "0l1f2xwmzds32g46fqwsq7j5qlnfps6944chbv14d3ynzgyyp1i3";
-+    src = fetchFromGitHub {
-+       repo   = "synfig";
-+       owner  = "synfig";
-+       rev    = version;
-+       sha256 = "09ldkvzczqvb1yvlibd62y56dkyprxlr0w3rk38rcs7jnrhj2cqc";
-     };
- 
-+    postUnpack = "sourceRoot=\${sourceRoot}/synfig-core/";
-+
-+    preConfigure = ''
-+      libtoolize --copy
-+      chmod +w libltdl/configure
-+      autoreconf --install --force
-+    '';
-+
-     configureFlags = [
-       "--with-boost=${boost.dev}"
-       "--with-boost-libdir=${boost.lib}/lib"
-@@ -30,22 +46,28 @@ let
- 
-     buildInputs = [
-       ETL boost cairo gettext glibmm mlt-qt5 libsigcxx libtool libxmlxx pango
--      pkgconfig
-+      pkgconfig autoconf automake
-     ];
-   };
- in
- stdenv.mkDerivation rec {
-   name = "synfigstudio-${version}";
- 
--  src = fetchurl {
--    url = "http://download.tuxfamily.org/synfig/releases/${version}/${name}.tar.gz";
--    sha256 = "0jfa946rfh0dbagp18zknlj9ffrd4h45xcy2dh2vlhn6jdm08yfi";
--  };
-+    src = fetchFromGitHub {
-+       repo   = "synfig";
-+       owner  = "synfig";
-+       rev    = version;
-+       sha256 = "09ldkvzczqvb1yvlibd62y56dkyprxlr0w3rk38rcs7jnrhj2cqc";
-+    };
-+
-+    postUnpack = "sourceRoot=\${sourceRoot}/synfig-studio/";
- 
--  buildInputs = [
--    ETL boost cairo gettext glibmm gtk3 gtkmm3 imagemagick intltool
--    libjack2 libsigcxx libtool libxmlxx makeWrapper mlt-qt5 pkgconfig
--    synfig
-+    preConfigure = "./bootstrap.sh";
-+
-+    buildInputs = [
-+      ETL boost cairo gettext glibmm gtk3 gtkmm3 imagemagick intltool
-+      libjack2 libsigcxx libtool libxmlxx makeWrapper mlt-qt5 pkgconfig
-+      synfig autoconf automake which
-   ];
- 
-   postInstall = ''
+The pull request contains:
+- kernel 3.14 (full hardware support)
+- kernel 3.18 (full hardware support except audio)
+- firmware blob for Realtek rt5677 device
+
+To enable sound there are required additional steps that are described in [2].
+
+The kernels are taken from chromiumos project's repository [1], the firmware is taken from Raphael's repository [2].
+Many thanks to @abbradar for assistance and sharing knowledge.
+
+[1] https://chromium.googlesource.com/
+[2] https://github.com/raphael/linux-samus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12309
+base-commit: c1df52d0215fa95eba566efee9620f511318a4ab
