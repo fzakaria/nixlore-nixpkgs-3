@@ -1,41 +1,57 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/56] rustRegistry: 2015-12-23 -> 2016-01-10
-Date: Sun, 10 Jan 2016 10:43:56 +0000
-Message-ID: <12295.patch.893f37658766@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/56] rustcMaster: 2015-12-09 -> 2016-01-10
+Date: Sun, 10 Jan 2016 10:43:57 +0000
+Message-ID: <12295.patch.cdb5f269e2c8@nixpkgs.nixlore.dev>
 In-Reply-To: <12295@nixpkgs.nixlore.dev>
 References: <12295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12295/commits/893f376587664a086205b2ef795dd3b14ba7be29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12295/commits/cdb5f269e2c8efb8379d0624d3a2c9135298b20c
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/rust-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/rustc/head.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
-index 1f43751bc737..d19131dab83d 100644
---- a/pkgs/top-level/rust-packages.nix
-+++ b/pkgs/top-level/rust-packages.nix
-@@ -7,15 +7,15 @@
- { runCommand, fetchFromGitHub, git }:
+diff --git a/pkgs/development/compilers/rustc/head.nix b/pkgs/development/compilers/rustc/head.nix
+index ccbfc51b671a..2cefc4cfc137 100644
+--- a/pkgs/development/compilers/rustc/head.nix
++++ b/pkgs/development/compilers/rustc/head.nix
+@@ -2,11 +2,11 @@
+ { stdenv, callPackage }:
  
- let
--  version = "2015-12-23";
--  rev = "0fd482d73d5a13fd49a36d2940ad7a069a6fc049";
-+  version = "2016-01-10";
-+  rev = "d4120073882c5520f66ed56729b38af2063c2d28";
+ callPackage ./generic.nix {
+-  shortVersion = "2015-12-09";
++  shortVersion = "2016-01-10";
+   isRelease = false;
+-  forceBundledLLVM = true;
+-  srcRev = "462ec0576";
+-  srcSha = "1mci0hxwnqb24j4k68rgffqk8ccznz2iddfmyhi8wxa094hqgghp";
++  forceBundledLLVM = false;
++  srcRev = "d70ab2bdf16c22b9f3ff0230089b44855e3f1593";
++  srcSha = "13ssis1bdgg8sdkgrvxcbd1qcfmf7q6bv4akfxrjgdm44l1n1l97";
  
-   src = fetchFromGitHub {
-       inherit rev;
+   /* Rust is bootstrapped from an earlier built version. We need
+   to fetch these earlier versions, which vary per platform.
+@@ -15,12 +15,12 @@ callPackage ./generic.nix {
+   with the set you want at the top.
+   */
  
-       owner = "rust-lang";
-       repo = "crates.io-index";
--      sha256 = "18g69d7npky31rbd4bfcps9180bhfnddg2vhp9w1w0smvgzmg0i3";
-+      sha256 = "1xxsaz3inxpkn25afbi8ncwnhns2vpr2f845wk2vs3vv7qpyr0a4";
-   };
+-  snapshotHashLinux686 = "e2553bf399cd134a08ef3511a0a6ab0d7a667216";
+-  snapshotHashLinux64 = "7df8ba9dec63ec77b857066109d4b6250f3d222f";
+-  snapshotHashDarwin686 = "29750870c82a0347f8b8b735a4e2e0da26f5098d";
+-  snapshotHashDarwin64 = "c9f2c588238b4c6998190c3abeb33fd6164099a2";
+-  snapshotDate = "2015-08-11";
+-  snapshotRev = "1af31d4";
++  snapshotHashLinux686 = "a09c4a4036151d0cb28e265101669731600e01f2";
++  snapshotHashLinux64 = "97e2a5eb8904962df8596e95d6e5d9b574d73bf4";
++  snapshotHashDarwin686 = "ca52d2d3ba6497ed007705ee3401cf7efc136ca1";
++  snapshotHashDarwin64 = "3c44ffa18f89567c2b81f8d695e711c86d81ffc7";
++  snapshotDate = "2015-12-18";
++  snapshotRev = "3391630";
  
- in
+   patches = [ ./patches/remove-uneeded-git.patch ]
+     ++ stdenv.lib.optional stdenv.needsPax ./patches/grsec.patch;
