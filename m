@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] DSPAM spam filter and new NixOS module
-Date: Sun, 10 Jan 2016 04:43:51 +0000
-Message-ID: <12285.c170314094@nixpkgs.nixlore.dev>
-In-Reply-To: <12285@nixpkgs.nixlore.dev>
-References: <12285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openmpi: 1.6.5 -> 1.10.1
+Date: Sun, 10 Jan 2016 04:46:07 +0000
+Message-ID: <12287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12285#issuecomment-170314094
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12287
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra, @joachifm and @offlinehacker to be potential reviewers
+cc @mornfall
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12287
+base-commit: c2b70e6147320093a0d850c6a5c3d8e3a1b28101
