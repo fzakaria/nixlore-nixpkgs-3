@@ -1,22 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Service starts before home directory is mounted
-Date: Sun, 10 Jan 2016 02:51:43 +0000
-Message-ID: <12281@nixpkgs.nixlore.dev>
+Subject: Re: gnome3.nautilus does not recognize image mimetypes
+Date: Sun, 10 Jan 2016 02:59:30 +0000
+Message-ID: <12280.c170304273@nixpkgs.nixlore.dev>
+In-Reply-To: <12280@nixpkgs.nixlore.dev>
+References: <12280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12281
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12280#issuecomment-170304273
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use syncthing and I have been noticing for quite a while my private key and cert are sporadically regenerated while the configuration remains intact. Investigating the logs I think I've found out what really happens:
-- system boots, /home is empty, disk still not mounted.
-- `syncthing.service` is started, syncthing sees home empty, generates a new key-pair and config
-- `home.mount` is started, complains with `Directory /home to mount over is not empty, mounting anyway`
-- syncthing updates its config as soon as home is mounted but somehow keeps the new key-pair.
+Update: This issues gets resolved once i manually install "shared_mime_info" as a systemPackage.
 
-How can I fix this? Is there a way to prevent this from happening again to other services as well?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/12281
+I think nautilus should maybe enforce this installation by default?
