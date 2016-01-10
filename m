@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: init at 0.12.0
-Date: Sun, 10 Jan 2016 16:30:31 +0000
-Message-ID: <12301.c170365468@nixpkgs.nixlore.dev>
-In-Reply-To: <12301@nixpkgs.nixlore.dev>
-References: <12301@nixpkgs.nixlore.dev>
+Subject: Re: buildInputs of python3.4 broken by commit
+Date: Sun, 10 Jan 2016 16:44:24 +0000
+Message-ID: <12300.c170366239@nixpkgs.nixlore.dev>
+In-Reply-To: <12300@nixpkgs.nixlore.dev>
+References: <12300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12301#issuecomment-170365468
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12300#issuecomment-170366239
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra, @joachifm and @offlinehacker to be potential reviewers
+@codyopel can you explain what's wrong exactly, how to reproduce?
