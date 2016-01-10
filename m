@@ -1,18 +1,17 @@
-From: "akaWolf" <akaWolf@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] utox, libutoxcore and filter_audio version bump
-Date: Sun, 10 Jan 2016 07:58:13 +0000
-Message-ID: <12201.c170324120@nixpkgs.nixlore.dev>
-In-Reply-To: <12201@nixpkgs.nixlore.dev>
-References: <12201@nixpkgs.nixlore.dev>
+Subject: Re: stdenv: principial linking problems when putting static and dynamic libraries into different directories
+Date: Sun, 10 Jan 2016 08:35:45 +0000
+Message-ID: <12085.c170326026@nixpkgs.nixlore.dev>
+In-Reply-To: <12085@nixpkgs.nixlore.dev>
+References: <12085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12201#issuecomment-170324120
-X-GitHub-Login: akaWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12085#issuecomment-170326026
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel looks like there is an error with building of qtox after Qt version upgrade.
-https://github.com/tux3/qTox/blob/1673b43e26c853f6446f228fec083af166cbf446/qtox.pro#L20
-https://travis-ci.org/NixOS/nixpkgs/builds/100787864#L2161
-there is no svg module?
+Oh, the code in `ld` seems far messier than our nix's c++, for example. I'm giving up on that for now.
+
+As long as people don't mess with default flags or search order, the dynamic ones come first in `-L` arguments (at least for `gcc`) and there's no problem. Even forcing static libs works, e.g. just by `-static-libstdc++`, because it rejects any dynamic libs while searching and finds static ones in further search paths.
