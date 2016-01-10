@@ -1,60 +1,39 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] nixos/postfix: add users and groups only if needed, fix group name
-Date: Sun, 10 Jan 2016 05:10:29 +0000
-Message-ID: <12293.patch.54bc19270b6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] postfix30: split meta_directory from configuration, fix queue_directory and data_directory
+Date: Sun, 10 Jan 2016 05:10:30 +0000
+Message-ID: <12293.patch.d65850e56f26@nixpkgs.nixlore.dev>
 In-Reply-To: <12293@nixpkgs.nixlore.dev>
 References: <12293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12293/commits/54bc19270b6ac94ec0e8c9d740d1f21b47d2c989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12293/commits/d65850e56f26ce6eb9bb01d309aa3cf2c82ff6dd
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/mail/postfix.nix | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ pkgs/servers/mail/postfix/3.0.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-index 35f9c53aa8c9..3231a10aa22b 100644
---- a/nixos/modules/services/mail/postfix.nix
-+++ b/nixos/modules/services/mail/postfix.nix
-@@ -378,26 +378,27 @@ in
-       program = "sendmail";
-       source = "${pkgs.postfix}/bin/sendmail";
-       owner = "nobody";
--      group = "postdrop";
-+      group = setgidGroup;
-       setuid = false;
-       setgid = true;
-     };
+diff --git a/pkgs/servers/mail/postfix/3.0.nix b/pkgs/servers/mail/postfix/3.0.nix
+index 93084f3ba609..786107e9393a 100644
+--- a/pkgs/servers/mail/postfix/3.0.nix
++++ b/pkgs/servers/mail/postfix/3.0.nix
+@@ -22,13 +22,14 @@ stdenv.mkDerivation rec {
  
--    users.extraUsers = singleton
--      { name = user;
-+    users.extraUsers = optional (user == "postfix")
-+      { name = "postfix";
-         description = "Postfix mail server user";
-         uid = config.ids.uids.postfix;
-         group = group;
-       };
+     export command_directory=$out/sbin
+     export config_directory=/etc/postfix
++    export meta_directory=$out/etc/postfix
+     export daemon_directory=$out/libexec/postfix
+-    export data_directory=/var/lib/postfix
++    export data_directory=/var/lib/postfix/data
+     export html_directory=$out/share/postfix/doc/html
+     export mailq_path=$out/bin/mailq
+     export manpage_directory=$out/share/man
+     export newaliases_path=$out/bin/newaliases
+-    export queue_directory=/var/spool/postfix
++    export queue_directory=/var/lib/postfix/queue
+     export readme_directory=$out/share/postfix/doc
+     export sendmail_path=$out/bin/sendmail
  
-     users.extraGroups =
--      [ { name = group;
--          gid = config.ids.gids.postfix;
--        }
--        { name = setgidGroup;
--          gid = config.ids.gids.postdrop;
--        }
--      ];
-+      optional (group == "postfix")
-+      { name = group;
-+        gid = config.ids.gids.postfix;
-+      }
-+      ++ optional (setgidGroup == "postdrop")
-+      { name = setgidGroup;
-+        gid = config.ids.gids.postdrop;
-+      };
- 
-     systemd.services.postfix =
-       { description = "Postfix mail server";
