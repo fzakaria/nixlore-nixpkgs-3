@@ -1,47 +1,41 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/56] qutebrowser: 0.4.1 -> 0.5.0
-Date: Sun, 10 Jan 2016 10:44:04 +0000
-Message-ID: <12295.patch.23b3e6430ebb@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/56] glib-networking: 2.44.0 -> 2.47.1
+Date: Sun, 10 Jan 2016 10:44:05 +0000
+Message-ID: <12295.patch.c7a4185b79b3@nixpkgs.nixlore.dev>
 In-Reply-To: <12295@nixpkgs.nixlore.dev>
 References: <12295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12295/commits/23b3e6430ebb6f69b91d699b705a66cbecd14e41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12295/commits/c7a4185b79b31b9a0249549837033f1b4579c795
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #8568 by using the release tarballs.
 ---
- .../networking/browsers/qutebrowser/default.nix     | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/glib-networking/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index 957ba9885788..1d53ea2aceb3 100644
---- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
-+++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -1,17 +1,16 @@
--{ stdenv, fetchgit, python, buildPythonPackage, qtmultimedia, pyqt5
-+{ stdenv, fetchurl, python, buildPythonPackage, qtmultimedia, pyqt5
- , jinja2, pygments, pyyaml, pypeg2, gst-plugins-base, gst-plugins-good
- , gst-plugins-bad, gst-libav, wrapGAppsHook, glib_networking }:
+diff --git a/pkgs/development/libraries/glib-networking/default.nix b/pkgs/development/libraries/glib-networking/default.nix
+index a17b7a21409b..8c5b8c4f925e 100644
+--- a/pkgs/development/libraries/glib-networking/default.nix
++++ b/pkgs/development/libraries/glib-networking/default.nix
+@@ -2,15 +2,15 @@
+ , gsettings_desktop_schemas }:
  
--let version = "0.4.1"; in
-+let version = "0.5.0"; in
+ let
+-  ver_maj = "2.44";
+-  ver_min = "0";
++  ver_maj = "2.47";
++  ver_min = "1";
+ in
+ stdenv.mkDerivation rec {
+   name = "glib-networking-${ver_maj}.${ver_min}";
  
--buildPythonPackage {
-+buildPythonPackage rec {
-   name = "qutebrowser-${version}";
-   namePrefix = "";
- 
--  src = fetchgit {
--    url = "https://github.com/The-Compiler/qutebrowser.git";
--    rev = "8d9e9851f1dcff5deb6363586ad0f1edec040b72";
--    sha256 = "1qsdad10swnk14qw4pfyvb94y6valhkscyvl46zbxxs7ck6llsm2";
-+  src = fetchurl {
-+    url = "https://github.com/The-Compiler/qutebrowser/releases/download/v${version}/${name}.tar.gz";
-+    sha256 = "16cyw0jg6qg9ksr6xwgnkm1a2bwgii2s35nrgk3g705ywfsf02j7";
+   src = fetchurl {
+     url = "mirror://gnome/sources/glib-networking/${ver_maj}/${name}.tar.xz";
+-    sha256 = "8f8a340d3ba99bfdef38b653da929652ea6640e27969d29f7ac51fbbe11a4346";
++    sha256 = "13dlscxqk76gwc7p8fvyz1pgf8s9yq2znpdfd2yjgskfwfq0cfdp";
    };
  
-   # Needs tox
+   configureFlags = "--with-ca-certificates=/etc/ssl/certs/ca-certificates.crt";
