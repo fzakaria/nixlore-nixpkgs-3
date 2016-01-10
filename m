@@ -1,60 +1,17 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix manual: add bundlerEnv.env and .wrapper items descriptions
-Date: Sun, 10 Jan 2016 04:37:38 +0000
-Message-ID: <12284.patch.a98dfaa6b96a@nixpkgs.nixlore.dev>
-In-Reply-To: <12284@nixpkgs.nixlore.dev>
-References: <12284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] DSPAM spam filter and new NixOS module
+Date: Sun, 10 Jan 2016 04:43:40 +0000
+Message-ID: <12285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12284/commits/a98dfaa6b96a00b6822f25ca7638d4ae7d57a855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12285
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/ruby.xml | 32 +++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+This adds DSPAM spam filter, along with a corresponding NixOS module. DSPAM is a spam filter, with both command-line pipe and socket (LMTP) interface. It is very configurable and (anecdotally) has the best error ratios around. It can be plugged into your favorite MTA in a multitude of ways, and resend analyzed messages for further processing via LMTP or other means.
 
-diff --git a/doc/languages-frameworks/ruby.xml b/doc/languages-frameworks/ruby.xml
-index a2b4475a4a54..d81422b610ee 100644
---- a/doc/languages-frameworks/ruby.xml
-+++ b/doc/languages-frameworks/ruby.xml
-@@ -42,5 +42,37 @@ and scalable.";
- <para>Please check in the <filename>Gemfile</filename>, <filename>Gemfile.lock</filename> and the <filename>gemset.nix</filename> so future updates can be run easily.
- </para>
- 
-+<para>Resulting derivations also have two helpful items, <literal>env</literal> and <literal>wrapper</literal>. The first one allows one to quickly drop into
-+<command>nix-shell</command> with the specified environment present. E.g. <command>nix-shell -A sensu.env</command> would give you an environment with Ruby preset
-+so it has all the libraries necessary for <literal>sensu</literal> in its paths. The second one can be used to make derivations from custom Ruby scripts which have
-+<filename>Gemfile</filename>s with their dependencies specified. It is a derivation with <command>ruby</command> wrapped so it can find all the needed dependencies.
-+For example, to make a derivation <literal>my-script</literal> for a <filename>my-script.rb</filename> (which should be placed in <filename>bin</filename>) you should
-+run <command>bundix</command> as specified above and then use <literal>bundlerEnv</literal> lile this:</para>
-+
-+<programlisting>
-+<![CDATA[let env = bundlerEnv {
-+  name = "my-script-env";
-+
-+  inherit ruby;
-+  gemfile = ./Gemfile;
-+  lockfile = ./Gemfile.lock;
-+  gemset = ./gemset.nix;
-+};
-+
-+in stdenv.mkDerivation {
-+  name = "my-script";
-+
-+  buildInputs = [ env.wrapper ];
-+
-+  script = ./my-script.rb;
-+
-+  buildCommand = ''
-+    mkdir -p $out/bin
-+    install -D -m755 $script $out/bin/my-script
-+    patchShebangs $out/bin/my-script
-+  '';
-+}]]>
-+</programlisting>
-+
- </section>
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12285
+base-commit: 45ddd7f734bbffe08b751d9b923f90bc56e043ee
