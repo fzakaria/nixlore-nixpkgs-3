@@ -1,56 +1,39 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] nixos/dovecot: create user/group only if they are default
-Date: Sun, 10 Jan 2016 04:57:03 +0000
-Message-ID: <12290.patch.9c7b067c6a22@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] nixos/dovecot: use systemd's RuntimeDirectory instead of creating it by ourselves
+Date: Sun, 10 Jan 2016 04:57:04 +0000
+Message-ID: <12290.patch.122929cda74f@nixpkgs.nixlore.dev>
 In-Reply-To: <12290@nixpkgs.nixlore.dev>
 References: <12290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12290/commits/9c7b067c6a22338b91f77638c06f1f9e545755cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12290/commits/122929cda74f92555c40e9888c968e02611cb3e8
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/mail/dovecot.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ nixos/modules/services/mail/dovecot.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-index e8eaeafff3e9..ae9de6445906 100644
+index ae9de6445906..c9406a2ac516 100644
 --- a/nixos/modules/services/mail/dovecot.nix
 +++ b/nixos/modules/services/mail/dovecot.nix
-@@ -178,22 +178,22 @@ in
-     security.pam.services.dovecot2 = mkIf cfg.enablePAM {};
+@@ -203,8 +203,6 @@ in
+       wantedBy = [ "multi-user.target" ];
  
-     users.extraUsers = [
--      { name = cfg.user;
--        uid = config.ids.uids.dovecot2;
--        description = "Dovecot user";
--        group = cfg.group;
--      }
-       { name = "dovenull";
-         uid = config.ids.uids.dovenull2;
-         description = "Dovecot user for untrusted logins";
-         group = cfg.group;
-       }
--    ];
--
--    users.extraGroups = singleton {
--      name = cfg.group;
--      gid = config.ids.gids.dovecot2;
--    };
-+    ] ++ optional (cfg.user == "dovecot2")
-+         { name = "dovecot2";
-+           uid = config.ids.uids.dovecot2;
-+           description = "Dovecot user";
-+           group = cfg.group;
-+         };
-+
-+    users.extraGroups = optional (cfg.group == "dovecot2")
-+      { name = "dovecot2";
-+        gid = config.ids.gids.dovecot2;
-+      };
+       preStart = ''
+-        mkdir -p "${baseDir}/login"
+-        chown -R ${cfg.user}:${cfg.group} "${baseDir}"
+         rm -f "${stateDir}/modules"
+         ln -s "${modulesDir}" "${stateDir}/modules"
+       '';
+@@ -215,6 +213,7 @@ in
+         Restart = "on-failure";
+         RestartSec = "1s";
+         StartLimitInterval = "1min";
++        RuntimeDirectory = [ "dovecot2" ];
+       };
+     };
  
-     systemd.services.dovecot2 = {
-       description = "Dovecot IMAP/POP3 server";
