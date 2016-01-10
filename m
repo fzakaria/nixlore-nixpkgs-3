@@ -1,37 +1,41 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/56] gnugrep: Disable tests
-Date: Sun, 10 Jan 2016 10:43:55 +0000
-Message-ID: <12295.patch.3fdf018f77cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/56] rustRegistry: 2015-12-23 -> 2016-01-10
+Date: Sun, 10 Jan 2016 10:43:56 +0000
+Message-ID: <12295.patch.893f37658766@nixpkgs.nixlore.dev>
 In-Reply-To: <12295@nixpkgs.nixlore.dev>
 References: <12295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12295/commits/3fdf018f77cd6c7e7767e32a6651d4d476fb5539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12295/commits/893f376587664a086205b2ef795dd3b14ba7be29
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test long-pattern-perf is timing sensitive, so it can fail
-randomly based on load.
-
-http://hydra.nixos.org/build/30265484
 ---
- pkgs/tools/text/gnugrep/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/rust-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/text/gnugrep/default.nix b/pkgs/tools/text/gnugrep/default.nix
-index cad3ccefe1a5..8ef67674cd21 100644
---- a/pkgs/tools/text/gnugrep/default.nix
-+++ b/pkgs/tools/text/gnugrep/default.nix
-@@ -16,7 +16,9 @@ stdenv.mkDerivation {
+diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
+index 1f43751bc737..d19131dab83d 100644
+--- a/pkgs/top-level/rust-packages.nix
++++ b/pkgs/top-level/rust-packages.nix
+@@ -7,15 +7,15 @@
+ { runCommand, fetchFromGitHub, git }:
  
-   # cygwin: FAIL: multibyte-white-space
-   # freebsd: FAIL mb-non-UTF8-performance
--  doCheck = !stdenv.isDarwin && !stdenv.isSunOS && !stdenv.isCygwin && !stdenv.isFreeBSD;
-+  # all platforms: timing sensitivity in long-pattern-perf 
-+  #doCheck = !stdenv.isDarwin && !stdenv.isSunOS && !stdenv.isCygwin && !stdenv.isFreeBSD;
-+  doCheck = false;
+ let
+-  version = "2015-12-23";
+-  rev = "0fd482d73d5a13fd49a36d2940ad7a069a6fc049";
++  version = "2016-01-10";
++  rev = "d4120073882c5520f66ed56729b38af2063c2d28";
  
-   # On Mac OS X, force use of mkdir -p, since Grep's fallback
-   # (./install-sh) is broken.
+   src = fetchFromGitHub {
+       inherit rev;
+ 
+       owner = "rust-lang";
+       repo = "crates.io-index";
+-      sha256 = "18g69d7npky31rbd4bfcps9180bhfnddg2vhp9w1w0smvgzmg0i3";
++      sha256 = "1xxsaz3inxpkn25afbi8ncwnhns2vpr2f845wk2vs3vv7qpyr0a4";
+   };
+ 
+ in
