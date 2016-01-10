@@ -1,48 +1,58 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Dan Peebles" <pumpkin@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/56] cyrus-sasl: only apply patch on FreeBSD to fix #12279
-Date: Sun, 10 Jan 2016 10:43:52 +0000
-Message-ID: <12295.patch.513994da9d7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/56] cctools-port: bump to 877.5
+Date: Sun, 10 Jan 2016 10:43:53 +0000
+Message-ID: <12295.patch.a63fa339a546@nixpkgs.nixlore.dev>
 In-Reply-To: <12295@nixpkgs.nixlore.dev>
 References: <12295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12295/commits/513994da9d7a4fe74afa7e1be4f36fb468833d40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12295/commits/a63fa339a546a79abe99eb3f0c358fecba7c4c70
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed the breakage but forgot this patch in another branch.
-https://github.com/NixOS/nixpkgs/pull/10816#issuecomment-168486249
 ---
- pkgs/development/libraries/cyrus-sasl/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/darwin/cctools/port.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/cyrus-sasl/default.nix b/pkgs/development/libraries/cyrus-sasl/default.nix
-index 71cfc626bac1..059b0ab0042a 100644
---- a/pkgs/development/libraries/cyrus-sasl/default.nix
-+++ b/pkgs/development/libraries/cyrus-sasl/default.nix
-@@ -10,19 +10,19 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/os-specific/darwin/cctools/port.nix b/pkgs/os-specific/darwin/cctools/port.nix
+index e7165875aa4e..bc6492f243fa 100644
+--- a/pkgs/os-specific/darwin/cctools/port.nix
++++ b/pkgs/os-specific/darwin/cctools/port.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, autoconf, automake, libtool_2
++{ stdenv, fetchFromGitHub, autoconf, automake, libtool_2
+ , llvm, libcxx, libcxxabi, clang, openssl, libuuid
+ , libobjc ? null
+ }:
+@@ -6,16 +6,13 @@
+ let
+   baseParams = rec {
+     name = "cctools-port-${version}";
+-    version = "862";
++    version = "877.5";
  
-   buildInputs =
--    [ openssl db gettext kerberos autoreconfHook ]
-+    [ openssl db gettext kerberos ]
-+    ++ lib.optional stdenv.isFreeBSD autoreconfHook
-     ++ lib.optional stdenv.isLinux pam
-     ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
+-    src = let
+-      # Should be fetchFromGitHub but it was whining so this will do for now
++    src = fetchFromGitHub {
+       owner  = "tpoechtrager";
+       repo   = "cctools-port";
+-      rev    = "59d21d2c793c51d205c8b4ab14b9b28e63c72445";
+-    in fetchurl {
+-      url    = "https://github.com/${owner}/${repo}/archive/${rev}.tar.gz";
+-      sha256 = "01f31ijpnplbiyp7ldwzy8vbkn3j3m56n5blsvsav5nlp4lp2g71";
++      rev    = "7d405492b09fa27546caaa989b8493829365deab";
++      sha256 = "0nj1q5bqdx5jm68dispybxc7wnkb6p8p2igpnap9q6qyv2r9p07w";
+     };
  
-   patches = [
-     ./missing-size_t.patch # https://bugzilla.redhat.com/show_bug.cgi?id=906519
--    (
-+  ] ++ lib.optional stdenv.isFreeBSD (
-       fetchurl {
-         url = "http://www.linuxfromscratch.org/patches/blfs/svn/cyrus-sasl-2.1.26-fixes-3.patch";
-         sha256 = "1vh4pc2rxxm6yvykx0b7kg09jbcwcxwv5rs6yq2ag3y8p6a9x86w";
-       }
--    )
--  ];
-+    );
+     buildInputs = [ autoconf automake libtool_2 openssl libuuid ] ++
+@@ -59,6 +56,8 @@ let
+       sed -i -e 's|clang++|& -I${libcxx}/include/c++/v1|' cctools/autogen.sh
+     '';
  
-   configureFlags = [
-     "--with-openssl=${openssl}"
++    # TODO: this builds an ld without support for LLVM's LTO. We need to teach it, but that's rather
++    # hairy to handle during bootstrap. Perhaps it could be optional?
+     preConfigure = ''
+       cd cctools
+       sh autogen.sh
