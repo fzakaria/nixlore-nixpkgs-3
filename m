@@ -1,147 +1,206 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dspam: init at 3.10.2
-Date: Sun, 10 Jan 2016 04:43:41 +0000
-Message-ID: <12285.patch.f5835ce77f75@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/dspam: add module
+Date: Sun, 10 Jan 2016 04:43:42 +0000
+Message-ID: <12285.patch.b4179c56124b@nixpkgs.nixlore.dev>
 In-Reply-To: <12285@nixpkgs.nixlore.dev>
 References: <12285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12285/commits/f5835ce77f75da92309153d899b1f17500b6765b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12285/commits/b4179c56124b7fca8280271c806f3482cd8c3ab1
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mail/dspam/default.nix | 106 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |   4 ++
- 2 files changed, 110 insertions(+)
- create mode 100644 pkgs/servers/mail/dspam/default.nix
+ nixos/modules/misc/ids.nix            |   2 +
+ nixos/modules/module-list.nix         |   1 +
+ nixos/modules/services/mail/dspam.nix | 147 ++++++++++++++++++++++++++
+ 3 files changed, 150 insertions(+)
+ create mode 100644 nixos/modules/services/mail/dspam.nix
 
-diff --git a/pkgs/servers/mail/dspam/default.nix b/pkgs/servers/mail/dspam/default.nix
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index 83c5fde829f1..f24afccb405a 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -243,6 +243,7 @@
+       ejabberd = 219;
+       postsrsd = 220;
+       opendkim = 221;
++      dspam = 222;
+ 
+       # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
+ 
+@@ -463,6 +464,7 @@
+       ejabberd = 219;
+       postsrsd = 220;
+       opendkim = 221;
++      dspam = 222;
+ 
+       # When adding a gid, make sure it doesn't match an existing
+       # uid. Users and groups with the same name should have equal
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 41389c711121..b2f08feb1082 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -183,6 +183,7 @@
+   ./services/logging/syslogd.nix
+   ./services/logging/syslog-ng.nix
+   ./services/mail/dovecot.nix
++  ./services/mail/dspam.nix
+   ./services/mail/exim.nix
+   ./services/mail/freepops.nix
+   ./services/mail/mail.nix
+diff --git a/nixos/modules/services/mail/dspam.nix b/nixos/modules/services/mail/dspam.nix
 new file mode 100644
-index 000000000000..2b5949959516
+index 000000000000..10352ba6abcc
 --- /dev/null
-+++ b/pkgs/servers/mail/dspam/default.nix
-@@ -0,0 +1,106 @@
-+{ stdenv, lib, fetchurl, makeWrapper
-+, gawk, gnused, gnugrep, coreutils
-+, perl, NetSMTP
-+, withMySQL ? false, zlib, libmysql
-+, withPgSQL ? false, postgresql
-+, withSQLite ? false, sqlite
-+, withDB ? false, db
-+}:
++++ b/nixos/modules/services/mail/dspam.nix
+@@ -0,0 +1,147 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
 +
 +let
-+  drivers = lib.concatStringsSep ","
-+            ([ "hash_drv" ]
-+             ++ lib.optional withMySQL "mysql_drv"
-+             ++ lib.optional withPgSQL "pgsql_drv"
-+             ++ lib.optional withSQLite "sqlite3_drv"
-+             ++ lib.optional withDB "libdb4_drv"
-+            );
-+  maintenancePath = lib.makeSearchPath "bin" [ gawk gnused gnugrep coreutils ];
 +
-+in stdenv.mkDerivation rec {
-+  name = "dspam-3.10.2";
++  cfg = config.services.dspam;
 +
-+  src = fetchurl {
-+    url = "mirror://sourceforge/dspam/dspam/${name}/${name}.tar.gz";
-+    sha256 = "1acklnxn1wvc7abn31l3qdj8q6k13s51k5gv86vka7q20jb5cxmf";
-+  };
++  dspam = pkgs.dspam;
 +
-+  buildInputs = [ perl ]
-+                ++ lib.optionals withMySQL [ zlib libmysql ]
-+                ++ lib.optional withPgSQL postgresql
-+                ++ lib.optional withSQLite sqlite
-+                ++ lib.optional withDB db;
-+  nativeBuildInputs = [ makeWrapper ];
++  defaultSock = "/run/dspam/dspam.sock";
 +
-+  configureFlags = [
-+    "--with-storage-driver=${drivers}"
-+    "--sysconfdir=/etc/dspam"
-+    "--localstatedir=/var"
-+    "--with-dspam-home=/var/lib/dspam"
-+    "--with-logdir=/var/log/dspam"
-+    "--with-logfile=/var/log/dspam/dspam.log"
++  cfgfile = pkgs.writeText "dspam.conf" ''
++    Home /var/lib/dspam
++    StorageDriver ${dspam}/lib/dspam/lib${cfg.storageDriver}_drv.so
 +
-+    "--enable-daemon"
-+    "--enable-clamav"
-+    "--enable-syslog"
-+    "--enable-large-scale"
-+    "--enable-virtual-users"
-+    "--enable-split-configuration"
-+    "--enable-preferences-extension"
-+    "--enable-long-usernames"
-+    "--enable-external-lookup"
-+  ] ++ lib.optional withMySQL "--with-mysql-includes=${libmysql}/include/mysql";
++    Trust root
++    Trust ${cfg.user}
++    SystemLog on
++    UserLog on
 +
-+  # Lots of things are hardwired to paths like sysconfdir. That's why we install with both "prefix" and "DESTDIR"
-+  # and fix directory structure manually after that.
-+  installFlags = [ "DESTDIR=$(out)" ];
++    ${optionalString (cfg.domainSocket != null) ''ServerDomainSocketPath "${cfg.domainSocket}"''}
 +
-+  postInstall = ''
-+    cp -r $out/$out/* $out
-+    rm -rf $out/$(echo "$out" | cut -d "/" -f2)
-+    rm -rf $out/var
-+
-+    wrapProgram $out/bin/dspam_notify \
-+      --set PERL5LIB "${lib.makePerlPath [ NetSMTP ]}"
-+
-+    # Install SQL scripts
-+    mkdir -p $out/share/dspam/sql
-+    # MySQL
-+    cp src/tools.mysql_drv/mysql_*.sql $out/share/dspam/sql
-+    for i in src/tools.mysql_drv/{purge*.sql,virtual*.sql}; do
-+      cp "$i" $out/share/dspam/sql/mysql_$(basename "$i")
-+    done
-+    # PostgreSQL
-+    cp src/tools.pgsql_drv/pgsql_*.sql $out/share/dspam/sql
-+    for i in src/tools.pgsql_drv/{purge*.sql,virtual*.sql}; do
-+      cp "$i" $out/share/dspam/sql/pgsql_$(basename "$i")
-+    done
-+    # SQLite
-+    for i in src/tools.sqlite_drv/purge*.sql; do
-+      cp "$i" $out/share/dspam/sql/sqlite_$(basename "$i")
-+    done
-+
-+    # Install maintenance script
-+    install -Dm755 contrib/dspam_maintenance/dspam_maintenance.sh $out/bin/dspam_maintenance
-+    sed -i \
-+      -e '2iexport PATH=${maintenancePath}:$PATH' \
-+      -e 's,/usr/[a-z0-9/]*,,g' \
-+      -e 's,^DSPAM_CONFIGDIR=.*,DSPAM_CONFIGDIR=/etc/dspam,' \
-+      -e "s,^DSPAM_HOMEDIR=.*,DSPAM_HOMEDIR=/var/lib/dspam," \
-+      -e "s,^DSPAM_PURGE_SCRIPT_DIR=.*,DSPAM_PURGE_SCRIPT_DIR=$out/share/dspam/sql," \
-+      -e "s,^DSPAM_BIN_DIR=.*,DSPAM_BIN_DIR=$out/bin," \
-+      -e "s,^MYSQL_BIN_DIR=.*,MYSQL_BIN_DIR=/run/current-system/sw/bin," \
-+      -e "s,^PGSQL_BIN_DIR=.*,PGSQL_BIN_DIR=/run/current-system/sw/bin," \
-+      -e "s,^SQLITE_BIN_DIR=.*,SQLITE_BIN_DIR=/run/current-system/sw/bin," \
-+      -e "s,^SQLITE3_BIN_DIR=.*,SQLITE3_BIN_DIR=/run/current-system/sw/bin," \
-+      $out/bin/dspam_maintenance
++    ${cfg.extraConfig}
 +  '';
 +
-+  meta = with lib; {
-+    homepage = http://dspam.nuclearelephant.com/;
-+    description = "Community Driven Antispam Filter";
-+    license = licenses.agpl3;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ abbradar ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 670dc1d0a7d5..d8a56bcb1795 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9189,6 +9189,10 @@ let
- 
-   dovecot_pigeonhole = callPackage ../servers/mail/dovecot-pigeonhole { };
- 
-+  dspam = callPackage ../servers/mail/dspam {
-+    inherit (perlPackages) NetSMTP;
++in {
++
++  ###### interface
++
++  options = {
++
++    services.dspam = {
++
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Whether to enable the dspam spam filter.";
++      };
++
++      user = mkOption {
++        type = types.str;
++        default = "dspam";
++        description = "User for the dspam daemon.";
++      };
++
++      group = mkOption {
++        type = types.str;
++        default = "dspam";
++        description = "Group for the dspam daemon.";
++      };
++
++      storageDriver = mkOption {
++        type = types.str;
++        default = "hash";
++        description =  "Storage driver backend to use for dspam.";
++      };
++
++      domainSocket = mkOption {
++        type = types.nullOr types.path;
++        default = defaultSock;
++        description = "Path to local domain socket which is used for communication with the daemon. Set to null to disable UNIX socket.";
++      };
++
++      extraConfig = mkOption {
++        type = types.lines;
++        default = "";
++        description = "Additional dspam configuration.";
++      };
++
++      maintenanceInterval = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = "If set, maintenance script will be run at specified (in systemd.timer format) interval";
++      };
++
++    };
++
 +  };
 +
-   etcd = goPackages.etcd.bin // { outputs = [ "bin" ]; };
- 
-   ejabberd = callPackage ../servers/xmpp/ejabberd { };
++
++  ###### implementation
++
++  config = mkIf cfg.enable (mkMerge [
++    {
++      users.extraUsers = optionalAttrs (cfg.user == "dspam") (singleton
++        { name = "dspam";
++          group = cfg.group;
++          uid = config.ids.uids.dspam;
++        });
++
++      users.extraGroups = optionalAttrs (cfg.group == "dspam") (singleton
++        { name = "dspam";
++          gid = config.ids.gids.dspam;
++        });
++
++      environment.systemPackages = [ dspam ];
++
++      environment.etc."dspam/dspam.conf".source = cfgfile;
++
++      systemd.services.dspam = {
++        description = "dspam spam filtering daemon";
++        wantedBy = [ "multi-user.target" ];
++        restartTriggers = [ cfgfile ];
++
++        serviceConfig = {
++          ExecStart = "${dspam}/bin/dspam --daemon --nofork";
++          User = cfg.user;
++          Group = cfg.group;
++          RuntimeDirectory = optional (cfg.domainSocket == defaultSock) "dspam";
++          PermissionsStartOnly = true;
++        };
++
++        preStart = ''
++          mkdir -m750 -p /var/lib/dspam
++          chown -R "${cfg.user}:${cfg.group}" /var/lib/dspam
++
++          mkdir -m750 -p /var/log/dspam
++          chown -R "${cfg.user}:${cfg.group}" /var/log/dspam
++        '';
++      };
++    }
++
++    (mkIf (cfg.maintenanceInterval != null) {
++      systemd.timers.dspam-maintenance = {
++        description = "Timer for dspam maintenance script";
++        wantedBy = [ "timers.target" ];
++        timerConfig = {
++          OnCalendar = cfg.maintenanceInterval;
++          Unit = "dspam-maintenance.service";
++        };
++      };
++
++      systemd.services.dspam-maintenance = {
++        description = "dspam maintenance script";
++        restartTriggers = [ cfgfile ];
++
++        serviceConfig = {
++          ExecStart = "${dspam}/bin/dspam_maintenance";
++          Type = "oneshot";
++          User = cfg.user;
++          Group = cfg.group;
++        };
++      };
++    })
++  ]);
++}
