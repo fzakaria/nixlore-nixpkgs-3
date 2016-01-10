@@ -1,15 +1,18 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "codyopel" <codyopel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] wrapFirefox renames
-Date: Sun, 10 Jan 2016 15:13:11 +0000
-Message-ID: <12299.c170358710@nixpkgs.nixlore.dev>
-In-Reply-To: <12299@nixpkgs.nixlore.dev>
-References: <12299@nixpkgs.nixlore.dev>
+Subject: buildInputs of python3.4 broken by commit
+Date: Sun, 10 Jan 2016 16:12:10 +0000
+Message-ID: <12300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12299#issuecomment-170358710
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12300
+X-GitHub-Login: codyopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay! Just a week ago I had yet another question from someone regarding this.
+a7f478a3685248ff4238991c8fededa63227d6af
+
+needs 'buildInputs = buildInputs ++ other inputs'
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12300
