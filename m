@@ -1,424 +1,295 @@
 From: "janus" <janus@xn--kn-1ia.guru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/56] FreeBSD: use own stdenv, do not run libtiff tests, use PIC for zlib
-Date: Sun, 10 Jan 2016 10:43:23 +0000
-Message-ID: <12295.patch.f351aaaf85c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/56] FreeBSD: patch expat, kerberos, libedit, ossp-uuid, lz4, sharutils, add libelf-freebsd
+Date: Sun, 10 Jan 2016 10:43:24 +0000
+Message-ID: <12295.patch.9897b356612c@nixpkgs.nixlore.dev>
 In-Reply-To: <12295@nixpkgs.nixlore.dev>
 References: <12295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12295/commits/f351aaaf85c6b6323660db6ce638f057947a333f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12295/commits/9897b356612c4bb06a9c9d688da52134dfe8fb95
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/llvm/3.7/libc++abi.nix          |   2 +-
- .../development/libraries/libtiff/default.nix |   2 +-
- pkgs/development/libraries/zlib/default.nix   |   2 +-
- pkgs/stdenv/default.nix                       |   3 +
- pkgs/stdenv/freebsd/default.nix               | 131 +++++++++++++
- pkgs/stdenv/freebsd/trivial-bootstrap.sh      | 183 ++++++++++++++++++
- pkgs/stdenv/native/default.nix                |   2 -
- 7 files changed, 320 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/stdenv/freebsd/default.nix
- create mode 100644 pkgs/stdenv/freebsd/trivial-bootstrap.sh
+ pkgs/development/libraries/expat/default.nix  |  3 ++
+ pkgs/development/libraries/kerberos/krb5.nix  | 10 ++--
+ .../development/libraries/libedit/default.nix |  2 +-
+ .../libraries/libedit/freebsd-wchar.patch     | 13 +++++
+ .../libraries/libelf-freebsd/default.nix      | 28 ++++++++++
+ .../libraries/libossp-uuid/default.nix        |  2 +
+ pkgs/stdenv/freebsd/default.nix               |  4 +-
+ pkgs/tools/archivers/sharutils/default.nix    |  2 +-
+ pkgs/tools/compression/lz4/default.nix        |  2 +
+ .../compression/lz4/install-on-freebsd.patch  | 54 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +-
+ pkgs/top-level/perl-packages.nix              |  4 +-
+ 12 files changed, 117 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/development/libraries/libedit/freebsd-wchar.patch
+ create mode 100644 pkgs/development/libraries/libelf-freebsd/default.nix
+ create mode 100644 pkgs/tools/compression/lz4/install-on-freebsd.patch
 
-diff --git a/pkgs/development/compilers/llvm/3.7/libc++abi.nix b/pkgs/development/compilers/llvm/3.7/libc++abi.nix
-index 97f182a9af81..a495e1860ad2 100644
---- a/pkgs/development/compilers/llvm/3.7/libc++abi.nix
-+++ b/pkgs/development/compilers/llvm/3.7/libc++abi.nix
-@@ -5,7 +5,7 @@ stdenv.mkDerivation {
+diff --git a/pkgs/development/libraries/expat/default.nix b/pkgs/development/libraries/expat/default.nix
+index 05cfeaee4232..78e2da3ffdbb 100644
+--- a/pkgs/development/libraries/expat/default.nix
++++ b/pkgs/development/libraries/expat/default.nix
+@@ -10,6 +10,9 @@ stdenv.mkDerivation rec {
  
-   src = fetch "libcxxabi" "1swvnhrf9g67579c5picg0l869f8l2bwi4xqpbcb4n296gyp9c28";
+   patches = [ ./CVE-2015-1283.patch ];
  
--  buildInputs = [ cmake ] ++ stdenv.lib.optional (!stdenv.isDarwin) libunwind;
-+  buildInputs = [ cmake ] ++ stdenv.lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD) libunwind;
- 
-   postUnpack = ''
-     unpackFile ${libcxx.src}
-diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
-index 2c559d221abe..7e9c11d700a5 100644
---- a/pkgs/development/libraries/libtiff/default.nix
-+++ b/pkgs/development/libraries/libtiff/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  doCheck = true;
-+  doCheck = !stdenv.isFreeBSD;
- 
++  configureFlags = stdenv.lib.optionalString stdenv.isFreeBSD "--with-pic";
++  # NIX_CFLAGS_COMPILE = stdenv.lib.optionalString (stdenv.isFreeBSD) "-fPIC";
++
    meta = with stdenv.lib; {
-     description = "Library and utilities for working with the TIFF image file format";
-diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
-index 93474d14344e..99be5162010d 100644
---- a/pkgs/development/libraries/zlib/default.nix
-+++ b/pkgs/development/libraries/zlib/default.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (rec {
+     homepage = http://www.libexpat.org/;
+     description = "A stream-oriented XML parser library written in C";
+diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
+index 2e5e48891b82..b263a4ef06ce 100644
+--- a/pkgs/development/libraries/kerberos/krb5.nix
++++ b/pkgs/development/libraries/kerberos/krb5.nix
+@@ -11,13 +11,15 @@ in
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "${type}krb5-${version}";
+-  version = "1.13.2";
++  version = "1.14";
  
-   # As zlib takes part in the stdenv building, we don't want references
-   # to the bootstrap-tools libgcc (as uses to happen on arm/mips)
--  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString (!stdenv.isDarwin) "-static-libgcc";
-+  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString (!stdenv.isDarwin) "-static-libgcc " + stdenv.lib.optionalString (stdenv.isFreeBSD) "-fPIC";
- 
-   crossAttrs = {
-     dontStrip = static;
-diff --git a/pkgs/stdenv/default.nix b/pkgs/stdenv/default.nix
-index da93229ce94c..37e90faf6d0e 100644
---- a/pkgs/stdenv/default.nix
-+++ b/pkgs/stdenv/default.nix
-@@ -33,6 +33,8 @@ rec {
-     pkgs = stdenvNativePkgs;
+   src = fetchurl {
+-    url = "${meta.homepage}dist/krb5/1.13/krb5-${version}-signed.tar";
+-    sha256 = "1qbdzyrws7d0q4filsibh28z54pd5l987jr0ygv43iq9085w6a75";
++    url = "${meta.homepage}dist/krb5/1.14/krb5-${version}.tar.gz";
++    sha256 = "1sgr61cnkgc5xazijaww6wpn5fnxl9vyj9ixk3r3y7ikv3x0gnyf";
    };
  
-+  stdenvFreeBSD = (import ./freebsd { inherit system allPackages platform config; }).stdenvFreeBSD;
++  configureFlags = stdenv.lib.optionalString stdenv.isFreeBSD ''WARN_CFLAGS=""'';
 +
-   # Linux standard environment.
-   stdenvLinux = (import ./linux { inherit system allPackages platform config lib; }).stdenvLinux;
+   nativeBuildInputs = [ pkgconfig perl yacc ]
+     # Provides the mig command used by the build scripts
+     ++ stdenv.lib.optional stdenv.isDarwin bootstrap_cmds;
+@@ -26,7 +28,7 @@ stdenv.mkDerivation rec {
  
-@@ -58,5 +60,6 @@ rec {
-     if system == "x86_64-solaris" then stdenvNix else
-     if system == "i686-cygwin" then stdenvNative else
-     if system == "x86_64-cygwin" then stdenvNative else
-+    if system == "x86_64-freebsd" then stdenvFreeBSD else
-     stdenvNative;
- }
+   unpackPhase = ''
+     tar -xf $src
+-    tar -xzf krb5-${version}.tar.gz
++    #tar -xzf krb5-${version}.tar.gz
+     cd krb5-${version}/src
+   '';
+ 
+diff --git a/pkgs/development/libraries/libedit/default.nix b/pkgs/development/libraries/libedit/default.nix
+index dc8ecf7e95d8..5234c16e1354 100644
+--- a/pkgs/development/libraries/libedit/default.nix
++++ b/pkgs/development/libraries/libedit/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+ 
+   patches = if stdenv.isCygwin then [
+     ./01-cygwin.patch
+-  ] else null;
++  ] else [ ] ++ [ ./freebsd-wchar.patch ];
+ 
+   postInstall = ''
+     find $out/lib -type f | grep '\.\(la\|pc\)''$' | xargs sed -i \
+diff --git a/pkgs/development/libraries/libedit/freebsd-wchar.patch b/pkgs/development/libraries/libedit/freebsd-wchar.patch
+new file mode 100644
+index 000000000000..6bf7fb0ef69a
+--- /dev/null
++++ b/pkgs/development/libraries/libedit/freebsd-wchar.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/chartype.h b/src/chartype.h
++index 0beee17..4ac86f3 100644
++--- a/src/chartype.h
+++++ b/src/chartype.h
++@@ -44,7 +44,7 @@
++  * supports non-BMP code points without requiring UTF-16, but nothing
++  * seems to actually advertise this properly, despite Unicode 3.1 having
++  * been around since 2001... */
++-#if !defined(__NetBSD__) && !defined(__sun) && !(defined(__APPLE__) && defined(__MACH__)) && !defined(__OpenBSD__)
+++#if !defined(__FreeBSD__) && !defined(__NetBSD__) && !defined(__sun) && !(defined(__APPLE__) && defined(__MACH__)) && !defined(__OpenBSD__)
++ #ifndef __STDC_ISO_10646__
++ /* In many places it is assumed that the first 127 code points are ASCII
++  * compatible, so ensure wchar_t indeed does ISO 10646 and not some other
+diff --git a/pkgs/development/libraries/libelf-freebsd/default.nix b/pkgs/development/libraries/libelf-freebsd/default.nix
+new file mode 100644
+index 000000000000..ee0b6d50408f
+--- /dev/null
++++ b/pkgs/development/libraries/libelf-freebsd/default.nix
+@@ -0,0 +1,28 @@
++{ fetchsvn, stdenv }:
++
++stdenv.mkDerivation (rec {
++  version = "3258";
++  name = "libelf-freebsd-${version}";
++
++  #src = fetchurl {
++  #  url = "http://sourceforge.net/code-snapshots/svn/e/el/elftoolchain/code/elftoolchain-code-${version}-trunk.zip";
++  #  sha256 = "0vf7s9dwk2xkmhb79aigqm0x0yfbw1j0b9ksm51207qwr179n6jr";
++  #};
++  src = fetchsvn {
++    url = svn://svn.code.sf.net/p/elftoolchain/code/trunk ;
++    rev = 3258;
++  };
++
++  doCheck = true;
++  
++  meta = {
++    description = "Essential compilation tools and libraries for building and analyzing ELF based program images";
++
++    homepage = https://sourceforge.net/p/elftoolchain/wiki/Home/;
++
++    license = stdenv.lib.licenses.bsd2;
++
++    platforms = stdenv.lib.platforms.freebsd;
++    maintainers = [ ];
++  };
++})
+diff --git a/pkgs/development/libraries/libossp-uuid/default.nix b/pkgs/development/libraries/libossp-uuid/default.nix
+index 119f41116668..ddfc2a5132c7 100644
+--- a/pkgs/development/libraries/libossp-uuid/default.nix
++++ b/pkgs/development/libraries/libossp-uuid/default.nix
+@@ -10,6 +10,8 @@ stdenv.mkDerivation {
+     sha256= "11a615225baa5f8bb686824423f50e4427acd3f70d394765bdff32801f0fd5b0";
+   };
+ 
++  configureFlags = stdenv.lib.optional stdenv.isFreeBSD "--with-pic";
++
+   meta = with stdenv.lib; {
+     homepage = http://www.ossp.org/pkg/lib/uuid/;
+     description = "OSSP uuid ISO-C and C++ shared library";
 diff --git a/pkgs/stdenv/freebsd/default.nix b/pkgs/stdenv/freebsd/default.nix
-new file mode 100644
-index 000000000000..de39e79102f9
---- /dev/null
+index de39e79102f9..fcc3a14d4873 100644
+--- a/pkgs/stdenv/freebsd/default.nix
 +++ b/pkgs/stdenv/freebsd/default.nix
-@@ -0,0 +1,131 @@
-+{ system      ? builtins.currentSystem
-+, allPackages ? import ../../top-level/all-packages.nix
-+, platform    ? null
-+, config      ? {}
-+}:
+@@ -43,7 +43,7 @@ rec {
+ 
+   preHook = ''
+     export NIX_IGNORE_LD_THROUGH_GCC=1
+-    export NIX_DONT_SET_RPATH=1
++    # export NIX_DONT_SET_RPATH=1
+     export NIX_NO_SELF_RPATH=1
+     dontFixLibtool=1
+     stripAllFlags=" " # the Darwin "strip" command doesn't know "-s"
+@@ -118,7 +118,7 @@ rec {
+     cc = import ../../build-support/cc-wrapper {
+       inherit stdenv;
+       nativeTools   = true;
+-      nativePrefix  = "/usr/local/bin";
++      nativePrefix  = "/usr/local";
+       nativeLibc    = true;
+       cc            = stage2.stdenv.cc; #pkgs.llvmPackages.clang-unwrapped; 
+       isClang       = true;
+diff --git a/pkgs/tools/archivers/sharutils/default.nix b/pkgs/tools/archivers/sharutils/default.nix
+index a7135346d2fc..e806a962eabb 100644
+--- a/pkgs/tools/archivers/sharutils/default.nix
++++ b/pkgs/tools/archivers/sharutils/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+   preConfigure = ''
+      # Fix for building on Glibc 2.16.  Won't be needed once the
+      # gnulib in sharutils is updated.
+-     sed -i ${stdenv.lib.optionalString ((stdenv.isFreeBSD || stdenv.isOpenBSD) && stdenv.cc.nativeTools) "''"} '/gets is a security hole/d' lib/stdio.in.h
++     sed -i ${stdenv.lib.optionalString (stdenv.isOpenBSD && stdenv.cc.nativeTools) "''"} '/gets is a security hole/d' lib/stdio.in.h
+   '';
+ 
+   # GNU Gettext is needed on non-GNU platforms.
+diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
+index 6c5d28d6bcc2..13236da5ab44 100644
+--- a/pkgs/tools/compression/lz4/default.nix
++++ b/pkgs/tools/compression/lz4/default.nix
+@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
+   doCheck = false; # tests take a very long time
+   checkTarget = "test";
+ 
++  patches = [ ./install-on-freebsd.patch ] ;
 +
-+rec {
-+  allPackages = import ../../top-level/all-packages.nix;
-+
-+  bootstrapTools = derivation {
-+    inherit system;
-+
-+    name    = "trivial-bootstrap-tools";
-+    builder = "/bin/sh";
-+    args    = [ ./trivial-bootstrap.sh ];
-+
-+    mkdir   = "/bin/mkdir";
-+    ln      = "/bin/ln";
-+  };
-+
-+  stage0 = rec {
-+    fetchurl = import ../../build-support/fetchurl {
-+      inherit stdenv;
-+      curl = bootstrapTools;
-+    };
-+
-+    stdenv = import ../generic {
-+      inherit system config;
-+      name         = "stdenv-freebsd-boot-0";
-+      shell        = "/usr/local/bin/bash";
-+      initialPath  = [ bootstrapTools ];
-+      fetchurlBoot = fetchurl;
-+      cc           = null;
-+    };
-+  };
-+
-+  buildTools = { #import ../../os-specific/freebsd/command-line-tools
-+    inherit (stage0) stdenv fetchurl;
-+    xar  = bootstrapTools;
-+    gzip = bootstrapTools;
-+    cpio = bootstrapTools;
-+  };
-+
-+  preHook = ''
-+    export NIX_IGNORE_LD_THROUGH_GCC=1
-+    export NIX_DONT_SET_RPATH=1
-+    export NIX_NO_SELF_RPATH=1
-+    dontFixLibtool=1
-+    stripAllFlags=" " # the Darwin "strip" command doesn't know "-s"
-+    xargsFlags=" "
-+  '';
-+
-+  stage1 = rec {
-+    nativePrefix = "/usr";
-+
-+    stdenv = import ../generic {
-+      name = "stdenv-freebsd-boot-1";
-+
-+      inherit system config;
-+      inherit (stage0.stdenv) shell fetchurlBoot;
-+
-+      initialPath = stage0.stdenv.initialPath ++ [ nativePrefix ];
-+
-+      preHook = preHook + "\n" + ''
-+        export NIX_LDFLAGS_AFTER+=" -L/usr/lib"
-+        export NIX_ENFORCE_PURITY=
-+        export NIX_CFLAGS_COMPILE+=" -isystem ${nativePrefix}/include/c++/v1"
-+        export NIX_CFLAGS_LINK+=" -Wl,-rpath,${nativePrefix}/lib"
-+      '';
-+
-+      cc = import ../../build-support/cc-wrapper {
-+        nativeTools  = true;
-+        nativePrefix = nativePrefix;
-+        nativeLibc   = true;
-+        stdenv       = stage0.stdenv;
-+        shell        = "/usr/local/bin/bash";
-+        cc           = {
-+          name    = "clang-9.9.9";
-+          cc      = "/usr";
-+          outPath = nativePrefix;
-+        };
-+        isClang      = true;
-+      };
-+    };
-+    pkgs = allPackages {
-+      inherit system platform;
-+      bootStdenv = stdenv;
-+    };
-+  };
-+
-+  stage2 = rec {
-+    stdenv = import ../generic {
-+      name = "stdenv-freebsd-boot-2";
-+
-+      inherit system config;
-+      inherit (stage1.stdenv) shell fetchurlBoot preHook cc;
-+
-+      initialPath = [ "/usr/local/bin" ] ++ stage1.stdenv.initialPath;
-+    };
-+    pkgs = allPackages {
-+      inherit system platform;
-+      bootStdenv = stdenv;
-+    };
-+  };
-+
-+  stage3 = with stage2; import ../generic {
-+    name = "stdenv-freebsd-boot-3";
-+
-+    inherit system config;
-+    inherit (stdenv) fetchurlBoot;
-+
-+    initialPath = [ bootstrapTools ];
-+
-+    preHook = preHook + "\n" + ''
-+      export NIX_ENFORCE_PURITY=1
-+    '';
-+
-+    cc = import ../../build-support/cc-wrapper {
-+      inherit stdenv;
-+      nativeTools   = true;
-+      nativePrefix  = "/usr/local/bin";
-+      nativeLibc    = true;
-+      cc            = stage2.stdenv.cc; #pkgs.llvmPackages.clang-unwrapped; 
-+      isClang       = true;
-+    };
-+
-+    shell = "/usr/local/bin/bash";
-+  };
-+
-+  stdenvFreeBSD = stage3;
-+}
-diff --git a/pkgs/stdenv/freebsd/trivial-bootstrap.sh b/pkgs/stdenv/freebsd/trivial-bootstrap.sh
+   meta = with stdenv.lib; {
+     inherit version;
+     description = "Extremely fast compression algorithm";
+diff --git a/pkgs/tools/compression/lz4/install-on-freebsd.patch b/pkgs/tools/compression/lz4/install-on-freebsd.patch
 new file mode 100644
-index 000000000000..f0b861d1a180
+index 000000000000..12a2bf72f4ed
 --- /dev/null
-+++ b/pkgs/stdenv/freebsd/trivial-bootstrap.sh
-@@ -0,0 +1,183 @@
-+
-+# Building bootstrap tools
-+echo Building the trivial bootstrap environment...
-+
-+# needed FreeBSD packages:
-+# findutils gcpio gawk gnugrep coreutils bash gsed gtar gmake xar binutils gpatch lbzip2
-+
-+$mkdir -p $out/bin
-+
-+$ln -s $ln $out/bin/ln
-+
-+PATH=$out/bin/
-+
-+cd $out/bin
-+
-+ln -s $mkdir
-+
-+ln -s /usr/local/bin/bash
-+ln -s /bin/sh
-+
-+ln -s /usr/local/bin/gmake make
-+
-+ln -s /usr/local/bin/lbzip2
-+
-+ln -s /usr/bin/bzip2
-+ln -s /usr/bin/bunzip2
-+ln -s /usr/bin/bzcat
-+ln -s /usr/bin/bzip2recover
-+
-+ln -s /usr/bin/xz
-+ln -s /usr/bin/unxz
-+ln -s /usr/bin/xzcat
-+ln -s /usr/bin/lzma
-+ln -s /usr/bin/unlzma
-+ln -s /usr/bin/lzcat
-+
-+ln -s /usr/local/bin/gcp cp
-+ln -s /usr/local/bin/gdd dd
-+ln -s /usr/local/bin/gmv mv
-+ln -s /usr/local/bin/grm rm
-+ln -s /usr/local/bin/gls ls
-+ln -s /bin/ps ps
-+ln -s /usr/local/bin/gcat cat
-+ln -s /usr/local/bin/gecho echo
-+ln -s /usr/local/bin/gexpr expr
-+ln -s /usr/local/bin/gtest test
-+ln -s /usr/local/bin/gdate date
-+ln -s /usr/local/bin/gchmod chmod
-+ln -s /usr/local/bin/grmdir rmdir
-+ln -s /usr/local/bin/gsleep sleep
-+ln -s /bin/hostname hostname
-+
-+ln -s /usr/local/bin/gid id
-+ln -s /usr/local/bin/god od
-+ln -s /usr/local/bin/gtr tr
-+ln -s /usr/local/bin/gwc wc
-+ln -s /usr/local/bin/gcut cut
-+ln -s /usr/bin/cmp cmp
-+ln -s /usr/local/bin/gsed sed
-+ln -s /usr/local/bin/gtar tar
-+ln -s /usr/local/bin/xar xar
-+ln -s /usr/local/bin/gawk awk
-+ln -s /usr/local/bin/genv env
-+ln -s /usr/local/bin/gtee tee
-+ln -s /usr/local/bin/gcomm comm
-+ln -s /usr/local/bin/gcpio cpio
-+ln -s /usr/local/bin/curl curl
-+ln -s /usr/local/bin/gfind find
-+ln -s /usr/local/bin/grep grep #other grep is in /usr/bin
-+ln -s /usr/bin/gzip
-+ln -s /usr/bin/gunzip
-+ln -s /usr/bin/zcat
-+ln -s /usr/local/bin/ghead head
-+ln -s /usr/bin/tail tail
-+ln -s /usr/local/bin/guniq uniq
-+ln -s /usr/bin/less less
-+ln -s /usr/local/bin/gtrue true
-+ln -s /usr/bin/diff diff
-+ln -s /usr/local/bin/egrep egrep
-+ln -s /usr/local/bin/fgrep fgrep
-+ln -s /usr/local/bin/gpatch patch
-+ln -s /usr/local/bin/guname uname
-+ln -s /usr/local/bin/gtouch touch
-+ln -s /usr/local/bin/gsplit split
-+ln -s /usr/local/bin/gxargs xargs
-+ln -s /usr/bin/which which
-+ln -s /usr/local/bin/ginstall install
-+ln -s /usr/local/bin/gbasename basename
-+ln -s /usr/local/bin/gdirname dirname
-+ln -s /usr/local/bin/greadlink readlink
-+
-+ln -fs /usr/local/bin/gln ln
-+ln -s /usr/local/bin/gyes yes
-+ln -s /usr/local/bin/gwhoami whoami
-+ln -s /usr/local/bin/gvdir vdir
-+ln -s /usr/local/bin/gusers users
-+ln -s /usr/local/bin/guptime uptime
-+ln -s /usr/local/bin/gunlink unlink
-+ln -s /usr/local/bin/gtty tty
-+ln -s /usr/local/bin/gunexpand unexpand
-+ln -s /usr/local/bin/gtsort tsort
-+ln -s /usr/local/bin/gtruncate truncate
-+ln -s /usr/local/bin/gtimeout timeout
-+ln -s /usr/local/bin/gtac tac
-+ln -s /usr/local/bin/gsync sync
-+ln -s /usr/local/bin/gsum sum
-+ln -s /usr/local/bin/gstty stty
-+ln -s /usr/local/bin/gstdbuf stdbuf
-+ln -s /usr/local/bin/gsort sort
-+ln -s /usr/local/bin/gruncon runcon
-+ln -s /usr/local/bin/gseq seq
-+ln -s /usr/local/bin/gsha1sum sha1sum
-+ln -s /usr/local/bin/gsha224sum sha224sum
-+ln -s /usr/local/bin/gsha256sum sha256sum
-+ln -s /usr/local/bin/gsha384sum sha384sum
-+ln -s /usr/local/bin/gsha512sum sha512sum
-+ln -s /usr/local/bin/gshred shred
-+ln -s /usr/local/bin/gshuf shuf
-+ln -s /usr/local/bin/grealpath realpath
-+ln -s "/usr/local/bin/g[" "["
-+ln -s /usr/local/bin/gbase64 base64
-+ln -s /usr/local/bin/gchcon chcon
-+ln -s /usr/local/bin/gchgrp chgrp
-+ln -s /usr/local/bin/gchown chown
-+ln -s /usr/local/bin/gchroot chroot
-+ln -s /usr/local/bin/gcksum cksum
-+ln -s /usr/local/bin/gcsplit csplit
-+ln -s /usr/local/bin/gdf df
-+ln -s /usr/local/bin/gdircolors dircolors
-+ln -s /usr/local/bin/gdu du
-+ln -s /usr/local/bin/gexpand expand
-+ln -s /usr/local/bin/gfactor factor
-+ln -s /usr/local/bin/gfalse false
-+ln -s /usr/local/bin/gfmt fmt
-+ln -s /usr/local/bin/gfold fold
-+ln -s /usr/local/bin/ggroups groups
-+ln -s /usr/local/bin/ghostid hostid
-+ln -s /usr/local/bin/gjoin join
-+ln -s /usr/local/bin/gkill kill
-+ln -s /usr/local/bin/glink link
-+ln -s /usr/local/bin/glogname logname
-+ln -s /usr/local/bin/gmd5sum md5sum
-+ln -s /usr/local/bin/gmkdir mkdir
-+ln -s /usr/local/bin/gmkfifo mkfifo
-+ln -s /usr/local/bin/gmknod mknod
-+ln -s /usr/local/bin/gmktemp mktemp
-+ln -s /usr/local/bin/gnice nice
-+ln -s /usr/local/bin/gnl nl
-+ln -s /usr/local/bin/gnohup nohup
-+ln -s /usr/local/bin/gnproc nproc
-+ln -s /usr/local/bin/gnumfmt numfmt
-+ln -s /usr/local/bin/gnustat nustat
-+ln -s /usr/local/bin/gpaste paste
-+ln -s /usr/local/bin/gpathchk pathchk
-+ln -s /usr/local/bin/gpinky pinky
-+ln -s /usr/local/bin/gpr pr
-+ln -s /usr/local/bin/gprintenv printenv
-+ln -s /usr/local/bin/gprintf printf
-+ln -s /usr/local/bin/gptx ptx
-+ln -s /usr/local/bin/gpwd pwd
-+
-+# binutils
-+# pkg info -l binutils | grep usr/local/bin
-+ln -s /usr/local/bin/addr2line
-+ln -s /usr/local/bin/ar
-+ln -s /usr/local/bin/as
-+ln -s /usr/local/bin/c++filt
-+ln -s /usr/local/bin/dwp
-+ln -s /usr/local/bin/elfedit
-+ln -s /usr/local/bin/gprof
-+ln -s /usr/local/bin/ld
-+ln -s /usr/local/bin/ld.bfd
-+ln -s /usr/local/bin/ld.gold
-+ln -s /usr/local/bin/nm
-+ln -s /usr/local/bin/objcopy
-+ln -s /usr/local/bin/objdump
-+ln -s /usr/local/bin/ranlib
-+ln -s /usr/local/bin/readelf
-+ln -s /usr/local/bin/size
-+ln -s /usr/local/bin/strings
-+ln -s /usr/local/bin/strip
-+
-+#pkg info -l llvm37 | grep usr/local/bin
-diff --git a/pkgs/stdenv/native/default.nix b/pkgs/stdenv/native/default.nix
-index 2a1acba41bb1..93d1c7e971c2 100644
---- a/pkgs/stdenv/native/default.nix
-+++ b/pkgs/stdenv/native/default.nix
-@@ -27,8 +27,6 @@ rec {
++++ b/pkgs/tools/compression/lz4/install-on-freebsd.patch
+@@ -0,0 +1,54 @@
++diff --git a/Makefile b/Makefile
++index d1b0d0c..f8d6a2d 100644
++--- a/Makefile
+++++ b/Makefile
++@@ -80,8 +80,6 @@ clean:
++ 
++ 
++ #------------------------------------------------------------------------
++-#make install is validated only for Linux, OSX, kFreeBSD and Hurd targets
++-ifneq (,$(filter $(shell uname),Linux Darwin GNU/kFreeBSD GNU))
++ 
++ install:
++ 	@cd $(LZ4DIR); $(MAKE) -e install
++@@ -129,4 +127,3 @@ examples:
++ prg-travis:
++ 	@cd $(PRGDIR); $(MAKE) -e test-travis
++ 
++-endif
++diff --git a/lib/Makefile b/lib/Makefile
++index 02ddd3b..26ed18f 100644
++--- a/lib/Makefile
+++++ b/lib/Makefile
++@@ -80,8 +80,6 @@ clean:
++ 
++ 
++ #------------------------------------------------------------------------
++-#make install is validated only for Linux, OSX, kFreeBSD and Hurd targets
++-ifneq (,$(filter $(shell uname),Linux Darwin GNU/kFreeBSD GNU))
++ 
++ liblz4.pc: liblz4.pc.in Makefile
++ 	@echo creating pkgconfig
++@@ -114,4 +112,3 @@ uninstall:
++ 	@[ -f $(DESTDIR)$(INCLUDEDIR)/lz4frame.h ] && rm -f $(DESTDIR)$(INCLUDEDIR)/lz4frame.h
++ 	@echo lz4 libraries successfully uninstalled
++ 
++-endif
++diff --git a/programs/Makefile b/programs/Makefile
++index f422902..6943363 100644
++--- a/programs/Makefile
+++++ b/programs/Makefile
++@@ -113,8 +113,6 @@ clean:
++ 
++ 
++ #------------------------------------------------------------------------
++-#make install is validated only for Linux, OSX, kFreeBSD and Hurd targets
++-ifneq (,$(filter $(shell uname),Linux Darwin GNU/kFreeBSD GNU))
++ 
++ install: lz4 lz4c
++ 	@echo Installing binaries
++@@ -307,4 +305,3 @@ test-mem: lz4 datagen fuzzer frametest fullbench
++ test-mem32: lz4c32 datagen
++ # unfortunately, valgrind doesn't seem to work with non-native binary. If someone knows how to do a valgrind-test on a 32-bits exe with a 64-bits system...
++ 
++-endif
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 992719704608..fe9d9eccaee0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7109,7 +7109,9 @@ let
  
-     alias patch=gpatch # pcre relied on this for patching binary files
+   libedit = callPackage ../development/libraries/libedit { };
  
--    alias cc=clang37
--
-     # we need GNU cp for --reflink, need to alias all of coreutils
-     alias basename=gbasename
-     alias cat=gcat
+-  libelf = callPackage ../development/libraries/libelf { };
++  libelf = if stdenv.isFreeBSD
++  then callPackage ../development/libraries/libelf-freebsd { }
++  else callPackage ../development/libraries/libelf { };
+ 
+   libetpan = callPackage ../development/libraries/libetpan { };
+ 
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 1d9211fae2f1..e03634c72030 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -6338,8 +6338,8 @@ let self = _self // overrides; _self = with self; {
+ 
+   LocaleGettext = buildPerlPackage {
+     name = "LocaleGettext-1.05";
+-    buildInputs = stdenv.lib.optional (stdenv.isDarwin || stdenv.isCygwin) pkgs.gettext;
+-    NIX_CFLAGS_LINK = if (stdenv.isDarwin || stdenv.isCygwin) then "-lintl" else null;
++    buildInputs = stdenv.lib.optional (stdenv.isFreeBSD || stdenv.isDarwin || stdenv.isCygwin) pkgs.gettext;
++    NIX_CFLAGS_LINK = if (stdenv.isFreeBSD || stdenv.isDarwin || stdenv.isCygwin) then "-lintl" else null;
+     src = fetchurl {
+       url = mirror://cpan/authors/id/P/PV/PVANDRY/gettext-1.05.tar.gz;
+       sha256 = "15262a00vx714szpx8p2z52wxkz46xp7acl72znwjydyq4ypydi7";
