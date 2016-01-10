@@ -1,122 +1,73 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/16] dovecot_pigeonhole: 0.4.3 -> 0.4.10
-Date: Sun, 10 Jan 2016 04:57:00 +0000
-Message-ID: <12290.patch.c956bc774b77@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/16] dovecot_antispam: init at 20130429
+Date: Sun, 10 Jan 2016 04:57:01 +0000
+Message-ID: <12290.patch.ec15cea84f18@nixpkgs.nixlore.dev>
 In-Reply-To: <12290@nixpkgs.nixlore.dev>
 References: <12290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12290/commits/c956bc774b77d9e60ed50e6d28329f71afe5bc7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12290/commits/ec15cea84f185846702ed366ac82e2f068eb74ea
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mail/dovecot-pigeonhole/default.nix       | 35 -----------------
- .../dovecot/plugins/pigeonhole/default.nix    | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +-
- 3 files changed, 41 insertions(+), 36 deletions(-)
- delete mode 100644 pkgs/servers/mail/dovecot-pigeonhole/default.nix
- create mode 100644 pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
+ .../mail/dovecot/plugins/antispam/default.nix | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/servers/mail/dovecot/plugins/antispam/default.nix
 
-diff --git a/pkgs/servers/mail/dovecot-pigeonhole/default.nix b/pkgs/servers/mail/dovecot-pigeonhole/default.nix
-deleted file mode 100644
-index 3ee73520d7ad..000000000000
---- a/pkgs/servers/mail/dovecot-pigeonhole/default.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
--{stdenv, fetchurl, dovecot22, openssl}:
--
--stdenv.mkDerivation rec {
--  name = "dovecot-pigeonhole-${version}";
--  version = "0.4.3";
--
--  src = fetchurl {
--    url = "http://pigeonhole.dovecot.org/releases/2.2/dovecot-2.2-pigeonhole-${version}.tar.gz";
--    sha256 = "0mypnkc980s3kd1bmy4f93dliwg6n8jfsac8r51jrpvv0ymz94nn";
--  };  
--
--  buildInputs = [ dovecot22 openssl ];
--
--  preConfigure = ''
--    substituteInPlace src/managesieve/managesieve-settings.c --replace \
--      ".executable = \"managesieve\"" \
--      ".executable = \"$out/libexec/dovecot/managesieve\""
--    substituteInPlace src/managesieve-login/managesieve-login-settings.c --replace \
--      ".executable = \"managesieve-login\"" \
--      ".executable = \"$out/libexec/dovecot/managesieve-login\""
--  ''; 
--
--  configureFlags = [ 
--    "--with-dovecot=${dovecot22}/lib/dovecot"
--    "--without-dovecot-install-dirs"
--    "--with-moduledir=$(out)/lib/dovecot"
--  ];  
--
--  meta = with stdenv.lib; {
--    homepage = http://pigeonhole.dovecot.org/;
--    description = "A sieve plugin for the Dovecot IMAP server";
--    license = licenses.lgpl21;
--    maintainers = [ maintainers.rickynils ];
--  };  
--}
-diff --git a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
+diff --git a/pkgs/servers/mail/dovecot/plugins/antispam/default.nix b/pkgs/servers/mail/dovecot/plugins/antispam/default.nix
 new file mode 100644
-index 000000000000..385cf7d35ba8
+index 000000000000..1a1ba1ad4486
 --- /dev/null
-+++ b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchurl, dovecot, openssl }:
++++ b/pkgs/servers/mail/dovecot/plugins/antispam/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv, fetchhg, autoconf, automake, dovecot, openssl }:
 +
-+stdenv.mkDerivation rec {
-+  name = "dovecot-pigeonhole-${version}";
-+  version = "0.4.10";
++stdenv.mkDerivation {
++  name = "dovecot-antispam-20130429";
 +
-+  src = fetchurl {
-+    url = "http://pigeonhole.dovecot.org/releases/2.2/dovecot-2.2-pigeonhole-${version}.tar.gz";
-+    sha256 = "0vvjj1yjr189rn8f41z5rj8gfvk24a8j33q6spb6bd6k1wbfgpz9";
++  src = fetchhg {
++    url = "http://hg.dovecot.org/dovecot-antispam-plugin/";
++    rev = "5ebc6aae4d7c";
++    sha256 = "181i79c9sf3a80mgmycfq1f77z7fpn3j2s0qiddrj16h3yklf4gv";
 +  };
 +
 +  buildInputs = [ dovecot openssl ];
++  nativeBuildInputs = [ autoconf automake ];
 +
 +  preConfigure = ''
-+    substituteInPlace src/managesieve/managesieve-settings.c --replace \
-+      ".executable = \"managesieve\"" \
-+      ".executable = \"$out/libexec/dovecot/managesieve\""
-+    substituteInPlace src/managesieve-login/managesieve-login-settings.c --replace \
-+      ".executable = \"managesieve-login\"" \
-+      ".executable = \"$out/libexec/dovecot/managesieve-login\""
++    ./autogen.sh
++    # Ugly hack; any ideas?
++    sed "s,^dovecot_moduledir=.*,dovecot_moduledir=$out/lib/dovecot," ${dovecot}/lib/dovecot/dovecot-config > dovecot-config
 +  '';
 +
 +  configureFlags = [
-+    "--with-dovecot=${dovecot}/lib/dovecot"
-+    "--without-dovecot-install-dirs"
-+    "--with-moduledir=$(out)/lib/dovecot"
++    "--with-dovecot=."
 +  ];
 +
 +  enableParallelBuilding = true;
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://pigeonhole.dovecot.org/;
-+    description = "A sieve plugin for the Dovecot IMAP server";
-+    license = licenses.lgpl21;
-+    maintainers = [ maintainers.rickynils ];
++    homepage = http://wiki2.dovecot.org/Plugins/Antispam;
++    description = "An antispam plugin for the Dovecot IMAP server";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ abbradar ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f686ce754324..a4abd6a54a28 100644
+index a4abd6a54a28..d162b6fe10f6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9234,7 +9234,9 @@ let
+@@ -9238,6 +9238,8 @@ let
+     dovecot = dovecot22;
+   };
  
-   dovecot22 = callPackage ../servers/mail/dovecot/2.2.x.nix { };
- 
--  dovecot_pigeonhole = callPackage ../servers/mail/dovecot-pigeonhole { };
-+  dovecot_pigeonhole = callPackage ../servers/mail/dovecot/plugins/pigeonhole {
-+    dovecot = dovecot22;
-+  };
- 
++  dovecot_antispam = callPackage ../servers/mail/dovecot/plugins/antispam { };
++
    dspam = callPackage ../servers/mail/dspam {
      inherit (perlPackages) NetSMTP;
+   };
