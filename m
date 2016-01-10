@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.openssh.extraConfig: "Match" configuration may be prepended, sshd fails
-Date: Sun, 10 Jan 2016 01:35:10 +0000
-Message-ID: <12265.c170299576@nixpkgs.nixlore.dev>
-In-Reply-To: <12265@nixpkgs.nixlore.dev>
-References: <12265@nixpkgs.nixlore.dev>
+Subject: Re: nixos: How to use usb smart cards (yubikey) with GnuPG?
+Date: Sun, 10 Jan 2016 02:00:42 +0000
+Message-ID: <12277.c170300405@nixpkgs.nixlore.dev>
+In-Reply-To: <12277@nixpkgs.nixlore.dev>
+References: <12277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12265#issuecomment-170299576
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12277#issuecomment-170300405
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the exact same problem. After some research I found out you can "close" the block with `Match All`.  Anyway, I like the idea of having `openssh.match.`
+if lsusb doesnt see anything its wrong at lowest level.  do you see any messages relating to it in dmesg?  maybe do a dmesg -c before hand to be sure.
