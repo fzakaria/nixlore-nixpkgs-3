@@ -1,15 +1,15 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solaar: init at 0.9.2
-Date: Sun, 10 Jan 2016 17:17:57 +0000
-Message-ID: <12221.c170372260@nixpkgs.nixlore.dev>
-In-Reply-To: <12221@nixpkgs.nixlore.dev>
-References: <12221@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs/NixOS jobset bloat
+Date: Sun, 10 Jan 2016 17:19:46 +0000
+Message-ID: <12203.c170372392@nixpkgs.nixlore.dev>
+In-Reply-To: <12203@nixpkgs.nixlore.dev>
+References: <12203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12221#issuecomment-170372260
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12203#issuecomment-170372392
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga nope, I think I had some issues when this was turned on. Should I use that?
+I was just throwing around the idea the other day that even if the main Hydra box doesn't have an SSD, still has lots of memory, right? If so, it could put its git clones onto a tmpfs prior to evaluation. That should make evaluation even faster than an SSD.
