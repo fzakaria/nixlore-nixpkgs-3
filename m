@@ -1,16 +1,18 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "lihop" <lihop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos: How to use usb smart cards (yubikey) with GnuPG?
-Date: Sat, 09 Jan 2016 23:34:50 +0000
-Message-ID: <12277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dopy: init at 2016-01-04
+Date: Sun, 10 Jan 2016 00:34:22 +0000
+Message-ID: <12278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12277
-X-GitHub-Login: datakurre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12278
+X-GitHub-Login: lihop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to get a USB yubikey OpenPGP smart card to work on NixOS (unstable). Out of the box both GnuPG1 and GnuPG21 (e.g. --card-status) simply say that card cannot be found (lsusb does show the device). Any tips?
+Digital Ocean API python wrapper.
+Manually tested with all python versions.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/12277
+GitHub: https://github.com/NixOS/nixpkgs/pull/12278
+base-commit: 9c0fccc7243dc6bcc57c82c24541f5caf366ecd2
