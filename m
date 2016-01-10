@@ -1,15 +1,15 @@
 From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irqbalance: init at 1.1.0
-Date: Sun, 10 Jan 2016 20:06:50 +0000
-Message-ID: <12133.merged.1452456410@nixpkgs.nixlore.dev>
-In-Reply-To: <12133@nixpkgs.nixlore.dev>
-References: <12133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-testing: 4.4.0-rc7 -> 4.4.0-rc8
+Date: Sun, 10 Jan 2016 20:07:46 +0000
+Message-ID: <12143.merged.1452456466@nixpkgs.nixlore.dev>
+In-Reply-To: <12143@nixpkgs.nixlore.dev>
+References: <12143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12143
 X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c92faf370087fa496649095cc9006061837c277.
+Merged into master as 6fc1c0832482e8015b66fb41880531aafef69a0a.
