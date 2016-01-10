@@ -1,15 +1,16 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synfigstudio: 1.0.1 -> 1.0.2
-Date: Sun, 10 Jan 2016 21:33:24 +0000
-Message-ID: <12308.c170396276@nixpkgs.nixlore.dev>
-In-Reply-To: <12308@nixpkgs.nixlore.dev>
-References: <12308@nixpkgs.nixlore.dev>
+Subject: Do we need LLVM 3.3 through 3.7 in nixpkgs?
+Date: Sun, 10 Jan 2016 22:20:25 +0000
+Message-ID: <12310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12308#issuecomment-170396276
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12310
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interestingly, it built locally without a problem, but when pushed to CI it failed. Maybe some weird consequence of using nix-prefetch-url. I'm curious what happens now.
+We generally try to get rid of old versions of packages unless we have a strong reason to keep them around. But the versions of LLVM seem to only grow. It seems fairly safe to kill 3.3 through 3.5, and possibly even 3.6 unless something is fundamentally using an old version.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12310
