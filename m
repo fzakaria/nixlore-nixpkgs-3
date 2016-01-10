@@ -1,39 +1,39 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/56] pango: maintenance update 1.18.0 -> 1.18.1
-Date: Sun, 10 Jan 2016 10:43:14 +0000
-Message-ID: <12295.patch.343e7af697e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/56] gdk-pixbuf: maintenance update 2.32.1 -> 2.32.3
+Date: Sun, 10 Jan 2016 10:43:15 +0000
+Message-ID: <12295.patch.00aec448aba9@nixpkgs.nixlore.dev>
 In-Reply-To: <12295@nixpkgs.nixlore.dev>
 References: <12295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12295/commits/343e7af697e719604f0ce7c2ff2a8035a48c6a22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12295/commits/00aec448aba9e9d5d7edd53504f824dc4156b779
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/pango/default.nix | 4 ++--
+ pkgs/development/libraries/gdk-pixbuf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
-index e7106b9877e0..07a987c8ff66 100644
---- a/pkgs/development/libraries/pango/default.nix
-+++ b/pkgs/development/libraries/pango/default.nix
-@@ -4,14 +4,14 @@
+diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
+index dbd3a679d482..18562d1d12e3 100644
+--- a/pkgs/development/libraries/gdk-pixbuf/default.nix
++++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
+@@ -3,14 +3,14 @@
  
  let
-   ver_maj = "1.38";
--  ver_min = "0";
-+  ver_min = "1";
+   ver_maj = "2.32";
+-  ver_min = "1";
++  ver_min = "3";
  in
  stdenv.mkDerivation rec {
-   name = "pango-${ver_maj}.${ver_min}";
+   name = "gdk-pixbuf-${ver_maj}.${ver_min}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/pango/${ver_maj}/${name}.tar.xz";
--    sha256 = "0v12gi7f01iq3z852pclpnmkbcksbvpcmiazmklkx1dd9fbpakhx";
-+    sha256 = "1dsf45m51i4rcyvh5wlxxrjfhvn5b67d5ckjc6vdcxbddjgmc80k";
+     url = "mirror://gnome/sources/gdk-pixbuf/${ver_maj}/${name}.tar.xz";
+-    sha256 = "1g7kjxv67jcdasi14n7jan4icrnnppd1m99wrdmpv32k4m7vfcj4";
++    sha256 = "0cfh87aqyqbfcwpbv1ihgmgfcn66il5q2n8yjyl8gxkjmkqp2rrb";
    };
  
-   buildInputs = with stdenv.lib; [ gobjectIntrospection ]
+   setupHook = ./setup-hook.sh;
