@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cyrus-sasl is broken on staging
-Date: Sun, 10 Jan 2016 11:42:56 +0000
-Message-ID: <12279.c170337624@nixpkgs.nixlore.dev>
-In-Reply-To: <12279@nixpkgs.nixlore.dev>
-References: <12279@nixpkgs.nixlore.dev>
+Subject: Re: nixos: How to use usb smart cards (yubikey) with GnuPG?
+Date: Sun, 10 Jan 2016 11:46:25 +0000
+Message-ID: <12277.c170337768@nixpkgs.nixlore.dev>
+In-Reply-To: <12277@nixpkgs.nixlore.dev>
+References: <12277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12279#issuecomment-170337624
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12277#issuecomment-170337768
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried searching CVEs and the latest I found against cyrus was from 2009, which is years before the release we're using.
+@rnhmjoj Thank you that tip lead to me to figure out that I must enable pcscd in configuration to support smart cards in NixOS.
