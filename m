@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cyrus-sasl is broken on staging
-Date: Sun, 10 Jan 2016 15:25:22 +0000
-Message-ID: <12279.c170359910@nixpkgs.nixlore.dev>
-In-Reply-To: <12279@nixpkgs.nixlore.dev>
-References: <12279@nixpkgs.nixlore.dev>
+Subject: Re: idea-ultimate: idea fails to start when hidpi mode is enabled
+Date: Sun, 10 Jan 2016 15:37:39 +0000
+Message-ID: <12228.c170360530@nixpkgs.nixlore.dev>
+In-Reply-To: <12228@nixpkgs.nixlore.dev>
+References: <12228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12279#issuecomment-170359910
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12228#issuecomment-170360530
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh sorry, I only saw the commit topic, didn't look at the contents. Sounds good, thanks!
+@edwtjo Is there a workaround? Like optionally building Idea with nonfree Java?
