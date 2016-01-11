@@ -1,23 +1,15 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuplot: Improve startup performance
-Date: Mon, 11 Jan 2016 11:28:22 +0000
-Message-ID: <12321.c170513434@nixpkgs.nixlore.dev>
-In-Reply-To: <12321@nixpkgs.nixlore.dev>
-References: <12321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beacon, bug-hunter: un-mark broken
+Date: Mon, 11 Jan 2016 12:22:14 +0000
+Message-ID: <12320.merged.1452514934@nixpkgs.nixlore.dev>
+In-Reply-To: <12320@nixpkgs.nixlore.dev>
+References: <12320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12321#issuecomment-170513434
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12320
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing the shell loop altogether
-
-```
-fc-list : file | sed "s@/[^/]*: @@" | sort -u
-```
-
-saves another 20% though, and is shorter. Not _rigorously_ tested but produced the same results for me.
-
-(Tiny, diminishing returns & all that, but hey. :o)
+Merged into master as faae09f629f2b33f3e1a683c375dc578817ce04c.
