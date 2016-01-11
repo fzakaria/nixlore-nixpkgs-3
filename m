@@ -1,17 +1,15 @@
-From: "zohl" <zohl@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add ChromiumOS kernels
-Date: Mon, 11 Jan 2016 18:03:48 +0000
-Message-ID: <12309.c170636026@nixpkgs.nixlore.dev>
-In-Reply-To: <12309@nixpkgs.nixlore.dev>
-References: <12309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkt: 0.14.0 -> 0.15.0
+Date: Mon, 11 Jan 2016 18:29:35 +0000
+Message-ID: <12323.c170643524@nixpkgs.nixlore.dev>
+In-Reply-To: <12323@nixpkgs.nixlore.dev>
+References: <12323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12309#issuecomment-170636026
-X-GitHub-Login: zohl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12323#issuecomment-170643524
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, `3.14` should support much wider range of devices, so there is no need to build `3.18` automatically.
-
-Updated, sorry for delay, `3.18` won't be built on Hydra.
+I suggest to get #12131 in first and then rebase this PR.
