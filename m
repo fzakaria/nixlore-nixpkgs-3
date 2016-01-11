@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "kragniz" <kragniz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi: 0.15.10 -> 0.15.12
-Date: Mon, 11 Jan 2016 15:26:03 +0000
-Message-ID: <12311.merged.1452525963@nixpkgs.nixlore.dev>
-In-Reply-To: <12311@nixpkgs.nixlore.dev>
-References: <12311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rkt: 0.14.0 -> 0.15.0
+Date: Mon, 11 Jan 2016 15:48:20 +0000
+Message-ID: <12323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12311
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12323
+X-GitHub-Login: kragniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3bba663473b3c505ebcfa3d65f3919af38a18b5.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12323
+base-commit: 00b2e1f704a7e17446d8ae88bbd4dd32805c27d9
