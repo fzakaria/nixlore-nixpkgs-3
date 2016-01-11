@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix NixOS installer tests failures introduced by nixos-rebuild changes
-Date: Mon, 11 Jan 2016 19:11:41 +0000
-Message-ID: <12324.c170656225@nixpkgs.nixlore.dev>
-In-Reply-To: <12324@nixpkgs.nixlore.dev>
-References: <12324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypy: add some required build inputs and disable some unsafe tests
+Date: Mon, 11 Jan 2016 19:43:42 +0000
+Message-ID: <12312.c170667530@nixpkgs.nixlore.dev>
+In-Reply-To: <12312@nixpkgs.nixlore.dev>
+References: <12312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12324#issuecomment-170656225
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12312#issuecomment-170667530
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @domenkozar, @edolstra and @aszlig to be potential reviewers
+Pushed together with some build improvements in 5c2c881c5769afe83640d7df80ecc7da6f33017c (it used to take 6600s to build pypy on my machine, now it's only 3800s). Thanks!
