@@ -1,15 +1,22 @@
-From: "geraldus" <geraldus@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc-android
-Date: Sun, 10 Jan 2016 05:27:46 +0000
-Message-ID: <9973.c170316109@nixpkgs.nixlore.dev>
-In-Reply-To: <9973@nixpkgs.nixlore.dev>
-References: <9973@nixpkgs.nixlore.dev>
+Subject: Re: ati-drivers - nix store collision /lib/xorg/modules/extensions/libglx.so
+Date: Mon, 11 Jan 2016 17:51:18 +0000
+Message-ID: <9993.c170632854@nixpkgs.nixlore.dev>
+In-Reply-To: <9993@nixpkgs.nixlore.dev>
+References: <9993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9973#issuecomment-170316109
-X-GitHub-Login: geraldus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9993#issuecomment-170632854
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wavewave thank you very much for such detailed answer.  I had similar thoughts about some wrappers or shims (and guessed that this will take much effort because of the early stage of Haskell-to-Android-workflow).  Yeah, I've seen MagicCookies announcement in Cafe, thank you for link, game development is a dream for now, but in future I hope to put my hands on that direction.  Is it possible to chat with you some other place rather that GitHub?
+Answered this one myself. Looking at https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/nvidia-x11/default.nix the problem was occurring when installing the nvidia drivers too.
+Adding
+
+```
+priority = 4; # resolves collision with xorg-server's "lib/xorg/modules/extensions/libglx.so"
+```
+
+appears to solve the issue.
