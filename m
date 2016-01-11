@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upcoming security update for Go 1.5
-Date: Mon, 11 Jan 2016 13:13:24 +0000
-Message-ID: <12318.c170544922@nixpkgs.nixlore.dev>
-In-Reply-To: <12318@nixpkgs.nixlore.dev>
-References: <12318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuplot: Improve startup performance
+Date: Mon, 11 Jan 2016 13:39:56 +0000
+Message-ID: <12321.c170551570@nixpkgs.nixlore.dev>
+In-Reply-To: <12321@nixpkgs.nixlore.dev>
+References: <12321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12318#issuecomment-170544922
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12321#issuecomment-170551570
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heh, fixed a month ago and now they'll make a release :-)
+Assuming you've tested this to the same degree: if you squash these two commits together, I will gladly merge the result.
