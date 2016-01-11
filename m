@@ -1,15 +1,17 @@
-From: "aherrmann" <aherrmann@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuplot: Improve startup performance
-Date: Mon, 11 Jan 2016 12:40:43 +0000
-Message-ID: <12321.c170533888@nixpkgs.nixlore.dev>
-In-Reply-To: <12321@nixpkgs.nixlore.dev>
-References: <12321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: Declarative networkmanager
+Date: Mon, 11 Jan 2016 13:05:47 +0000
+Message-ID: <12307.c170542875@nixpkgs.nixlore.dev>
+In-Reply-To: <12307@nixpkgs.nixlore.dev>
+References: <12307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12321#issuecomment-170533888
-X-GitHub-Login: aherrmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12307#issuecomment-170542875
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nckx Thanks for the suggestion. For me it comes close to being another factor of two faster.
+Could gnupg (or any other encryption method to suit) be used to prevent plain text world readable passwords please?
+https://wiki.archlinux.org/index.php/GnuPG#Encrypt_a_password
+Storing a password in plain text completely defeats the object behind creating one IMHO.
