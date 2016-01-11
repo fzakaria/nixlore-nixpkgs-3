@@ -1,15 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "mbakke" <mbakke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Rework dovecot module, add and update plugins, default Dovecot to 2.2
-Date: Mon, 11 Jan 2016 01:39:50 +0000
-Message-ID: <12290.c170414271@nixpkgs.nixlore.dev>
-In-Reply-To: <12290@nixpkgs.nixlore.dev>
-References: <12290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi: 0.15.10 -> 0.15.12
+Date: Mon, 11 Jan 2016 01:50:51 +0000
+Message-ID: <12311.c170415283@nixpkgs.nixlore.dev>
+In-Reply-To: <12311@nixpkgs.nixlore.dev>
+References: <12311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12290#issuecomment-170414271
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12311#issuecomment-170415283
+X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the technical content, but it will be a little while before I can try this.
+Why was the libxft dependency removed? It's still listed in the installation guide: https://davedavenport.github.io/rofi/p08-INSTALL.html
