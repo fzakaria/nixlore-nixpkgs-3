@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add ChromiumOS kernels
-Date: Mon, 11 Jan 2016 06:14:21 +0000
-Message-ID: <12309.c170441987@nixpkgs.nixlore.dev>
-In-Reply-To: <12309@nixpkgs.nixlore.dev>
-References: <12309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trackpoint: fix typo in trackpoint speed description
+Date: Mon, 11 Jan 2016 06:44:52 +0000
+Message-ID: <12315.merged.1452494692@nixpkgs.nixlore.dev>
+In-Reply-To: <12315@nixpkgs.nixlore.dev>
+References: <12315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12309#issuecomment-170441987
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12315
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there multiple chromebook+nixos users? I wonder whether to build all those chromebook-specific `kernelPackages` on Hydra.
+Merged into master as 009f944b9f5ff26c75b1cdd35acaa0572043482c.
