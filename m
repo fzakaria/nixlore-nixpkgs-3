@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "mbakke" <mbakke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beacon, bug-hunter: un-mark broken
-Date: Mon, 11 Jan 2016 12:22:28 +0000
-Message-ID: <12320.c170524678@nixpkgs.nixlore.dev>
-In-Reply-To: <12320@nixpkgs.nixlore.dev>
-References: <12320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi: 0.15.10 -> 0.15.12
+Date: Mon, 11 Jan 2016 12:36:26 +0000
+Message-ID: <12311.c170531116@nixpkgs.nixlore.dev>
+In-Reply-To: <12311@nixpkgs.nixlore.dev>
+References: <12311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12320#issuecomment-170524678
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12311#issuecomment-170531116
+X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I'll review the other "broken" ELPA packages today, too.
+Right. LGTM! :+1:
