@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia:Bump to 358.16
-Date: Mon, 11 Jan 2016 11:19:14 +0000
-Message-ID: <12272.c170512021@nixpkgs.nixlore.dev>
-In-Reply-To: <12272@nixpkgs.nixlore.dev>
-References: <12272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshuttle: 0.71 -> 0.73
+Date: Mon, 11 Jan 2016 12:56:21 +0000
+Message-ID: <12269.c170539815@nixpkgs.nixlore.dev>
+In-Reply-To: <12269@nixpkgs.nixlore.dev>
+References: <12269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12272#issuecomment-170512021
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12269#issuecomment-170539815
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that this replaces the long-lived branch with the short-lived branch. I think at some point we decided that default.nix should track the long-lived branch, but I'm not sure (@vcunat?).
+`sys.executable` removed with a patch in 573ec2d9ae732442766a887a88f33c88a4c63b18, now it works for me on Darwin
