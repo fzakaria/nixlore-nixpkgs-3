@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "robgssp" <robgssp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: some drivers have problems with llvm-3.7
-Date: Tue, 12 Jan 2016 11:14:22 +0000
-Message-ID: <11467.c170879160@nixpkgs.nixlore.dev>
-In-Reply-To: <11467@nixpkgs.nixlore.dev>
-References: <11467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xserver service: add xinitrc window manager
+Date: Tue, 12 Jan 2016 16:32:00 +0000
+Message-ID: <11273.closed.1452616320@nixpkgs.nixlore.dev>
+In-Reply-To: <11273@nixpkgs.nixlore.dev>
+References: <11273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11467#issuecomment-170879160
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11273
+X-GitHub-Login: robgssp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The mesa/llvm-3.6 workaround is on master. But let's leave this issue open, we have to upgrade llvm at some point also for mesa.
+Closed without merging.
