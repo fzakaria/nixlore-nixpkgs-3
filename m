@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "itkovian" <itkovian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Blank screen instead of monitor in kde5 kscreen settings window
-Date: Tue, 12 Jan 2016 13:40:23 +0000
-Message-ID: <12331.c170914378@nixpkgs.nixlore.dev>
-In-Reply-To: <12331@nixpkgs.nixlore.dev>
-References: <12331@nixpkgs.nixlore.dev>
+Subject: Re: Installing nix 1.10 is broken on OSX El Capitan, 10.11.2, Xcode Version 7.2 (7C68)
+Date: Tue, 12 Jan 2016 13:45:02 +0000
+Message-ID: <12332.c170915383@nixpkgs.nixlore.dev>
+In-Reply-To: <12332@nixpkgs.nixlore.dev>
+References: <12332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12331#issuecomment-170914378
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12332#issuecomment-170915383
+X-GitHub-Login: itkovian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I'm on it. Looks like it's just a missing dependency.
+Updated the wiki as well: https://nixos.org/wiki/Nix_on_OS_X#Darwin_Sandboxes
