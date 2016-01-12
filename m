@@ -1,15 +1,15 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Rework postfix module and package
-Date: Tue, 12 Jan 2016 13:52:21 +0000
-Message-ID: <12293.c170917701@nixpkgs.nixlore.dev>
-In-Reply-To: <12293@nixpkgs.nixlore.dev>
-References: <12293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: init at 4.4
+Date: Tue, 12 Jan 2016 14:02:32 +0000
+Message-ID: <12313.c170920561@nixpkgs.nixlore.dev>
+In-Reply-To: <12313@nixpkgs.nixlore.dev>
+References: <12313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12293#issuecomment-170917701
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12313#issuecomment-170920561
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
+`modDirVersion` needs to be set to `4.4.0`.
