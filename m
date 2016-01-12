@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Eliom42
-Date: Mon, 11 Jan 2016 21:45:58 +0000
-Message-ID: <12064.c170700620@nixpkgs.nixlore.dev>
-In-Reply-To: <12064@nixpkgs.nixlore.dev>
-References: <12064@nixpkgs.nixlore.dev>
+Subject: Re: gnome3.nautilus does not recognize image mimetypes
+Date: Tue, 12 Jan 2016 00:35:11 +0000
+Message-ID: <12280.c170743071@nixpkgs.nixlore.dev>
+In-Reply-To: <12280@nixpkgs.nixlore.dev>
+References: <12280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12064#issuecomment-170700620
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12280#issuecomment-170743071
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that `cohttp` needs to be updated as well (at least to version 0.19.0, according to the release notes).
+Agreed, it should be default.
