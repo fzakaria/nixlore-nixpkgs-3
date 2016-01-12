@@ -1,67 +1,74 @@
 From: "David Calvo Ruiz" <dcr@outlook.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] klick: init at 0.12.2
-Date: Tue, 12 Jan 2016 21:07:26 +0000
-Message-ID: <12342.patch.d445ee9f37d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gtklick: init at 0.6.4
+Date: Tue, 12 Jan 2016 21:07:27 +0000
+Message-ID: <12342.patch.5c3a84fc8995@nixpkgs.nixlore.dev>
 In-Reply-To: <12342@nixpkgs.nixlore.dev>
 References: <12342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12342/commits/d445ee9f37d274a36929629817d241c41c241dbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12342/commits/5c3a84fc89952e76a3072cf3344a57f76a68d20c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/klick/default.nix | 28 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/applications/audio/klick/default.nix
+ pkgs/applications/audio/gtklick/default.nix | 35 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/applications/audio/gtklick/default.nix
 
-diff --git a/pkgs/applications/audio/klick/default.nix b/pkgs/applications/audio/klick/default.nix
+diff --git a/pkgs/applications/audio/gtklick/default.nix b/pkgs/applications/audio/gtklick/default.nix
 new file mode 100644
-index 000000000000..20ac0f1aba66
+index 000000000000..b11e1ac0fa79
 --- /dev/null
-+++ b/pkgs/applications/audio/klick/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, fetchurl, scons, pkgconfig
-+, libsamplerate, libsndfile, liblo, libjack2, boost }:
++++ b/pkgs/applications/audio/gtklick/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, fetchurl, pythonPackages, gettext, klick}:
 +
-+stdenv.mkDerivation rec {
-+  name = "klick-${version}";
-+  version = "0.12.2";
++pythonPackages.buildPythonPackage rec {
++  name = "gtklick-${version}";
++  namePrefix = "";
++  version = "0.6.4";
 +
 +  src = fetchurl {
 +    url = "http://das.nasophon.de/download/${name}.tar.gz";
-+    sha256 = "1289533c0849b1b66463bf27f7ce5f71736b655cfb7672ef884c7e6eb957ac42";
++    sha256 = "7799d884126ccc818678aed79d58057f8cf3528e9f1be771c3fa5b694d9d0137";
 +  };
 +
-+  buildInputs = [ scons pkgconfig libsamplerate libsndfile liblo libjack2 boost ];
++  pythonPath = with pythonPackages; [
++    pyliblo
++    pyGtkGlade
++  ];
 +
-+  buildPhase = ''
-+    mkdir -p $out
-+    scons PREFIX=$out
++  buildInputs = [ gettext ];
++
++  propagatedBuildInputs = [ klick ];
++
++  # wrapPythonPrograms breaks gtklick in the postFixup phase.
++  # To fix it, apply wrapPythonPrograms and then clean up the wrapped file.
++  postFixup = ''
++    wrapPythonPrograms
++
++    sed -i "/import sys; sys.argv\[0\] = 'gtklick'/d" $out/bin/.gtklick-wrapped
 +  '';
 +
-+  installPhase = "scons install";
-+
 +  meta = {
-+    homepage = "http://das.nasophon.de/klick/";
-+    description = "Advanced command-line metronome for JACK";
++    homepage = "http://das.nasophon.de/gtklick/";
++    description = "Simple metronome with an easy-to-use GTK interface";
 +    license = stdenv.lib.licenses.gpl2Plus;
 +  };
 +}
-+
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 73a4c899823b..0ce32a992864 100644
+index 0ce32a992864..0a0ed2d49b26 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2031,6 +2031,8 @@ let
+@@ -1789,6 +1789,8 @@ let
  
-   kismet = callPackage ../applications/networking/sniffers/kismet { };
+   gtkdatabox = callPackage ../development/libraries/gtkdatabox {};
  
-+  klick = callPackage ../applications/audio/klick { };
++  gtklick = callPackage ../applications/audio/gtklick {};
 +
-   knockknock = callPackage ../tools/security/knockknock { };
+   gtdialog = callPackage ../development/libraries/gtdialog {};
  
-   kpcli = callPackage ../tools/security/kpcli { };
+   gtkgnutella = callPackage ../tools/networking/p2p/gtk-gnutella { };
