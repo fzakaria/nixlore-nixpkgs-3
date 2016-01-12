@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swap service: don't restart mkswap.service on switches
-Date: Tue, 12 Jan 2016 15:06:50 +0000
-Message-ID: <12336.merged.1452611210@nixpkgs.nixlore.dev>
-In-Reply-To: <12336@nixpkgs.nixlore.dev>
-References: <12336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Rework postfix module and package
+Date: Tue, 12 Jan 2016 15:07:04 +0000
+Message-ID: <12293.c170941313@nixpkgs.nixlore.dev>
+In-Reply-To: <12293@nixpkgs.nixlore.dev>
+References: <12293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12336
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12293#issuecomment-170941313
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9df07753cef9dcc7f8aa08b3152bc62d95d01062.
+I've changed pre-starting script a bit to fix access rights for `sendmail` to work properly.
