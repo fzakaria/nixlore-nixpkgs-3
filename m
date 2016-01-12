@@ -1,12 +1,12 @@
 From: "Christoph Hrdinka" <c.github@hrdinka.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] znc-clientbuffer: init at git-2015-08-27
-Date: Tue, 12 Jan 2016 22:30:00 +0000
-Message-ID: <12344.patch.bc63d669f597@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] znc-playback: init at git-2015-08-04
+Date: Tue, 12 Jan 2016 22:30:01 +0000
+Message-ID: <12344.patch.94239516092d@nixpkgs.nixlore.dev>
 In-Reply-To: <12344@nixpkgs.nixlore.dev>
 References: <12344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12344/commits/bc63d669f597bed29842d5cf2725fd0a5e1c1f64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12344/commits/94239516092d3fa8b34d2aa54f1a2b1110e078a7
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,33 +17,33 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/applications/networking/znc/modules.nix b/pkgs/applications/networking/znc/modules.nix
-index c36d867949e4..f82d758cb9b9 100644
+index f82d758cb9b9..802c5f5ecb77 100644
 --- a/pkgs/applications/networking/znc/modules.nix
 +++ b/pkgs/applications/networking/znc/modules.nix
-@@ -15,6 +15,26 @@ let
+@@ -55,6 +55,26 @@ in rec {
+     };
+   };
  
- in rec {
- 
-+  clientbuffer = zncDerivation rec {
-+    name = "znc-clientbuffer-${version}";
-+    version = "git-2015-08-27";
-+    module_name = "clientbuffer";
++  playback = zncDerivation rec {
++    name = "znc-playback-${version}";
++    version = "git-2015-08-04";
++    module_name = "playback";
 +
 +    src = fetchgit {
 +      url = meta.repositories.git;
-+      rev = "fe0f368e1fcab2b89d5c94209822d9b616cea840";
-+      sha256 = "1knbkj1dm45s741qndsfclmk3pyxnihgwq2i1n75ip3wv8i1bf4b";
++      rev = "8691abf75becc1f3d7b5bb5ad68dad17cd21863b";
++      sha256 = "0pd89p00yfir4lvw0107lc3qxzx8bgbm5lqq0lpwb6cahv3ipdra";
 +    };
 +
 +    meta = with stdenv.lib; {
-+      description = "ZNC module for client specific buffers";
-+      homepage = https://github.com/jpnurmi/znc-clientbuffer;
-+      repositories.git = https://github.com/jpnurmi/znc-clientbuffer.git;
++      description = "An advanced playback module for ZNC";
++      homepage = https://github.com/jpnurmi/znc-playback;
++      repositories.git = https://github.com/jpnurmi/znc-playback.git;
 +      license = licenses.asl20;
 +      maintainers = with maintainers; [ hrdinka ];
 +    };
 +  };
 +
-   fish = zncDerivation rec {
-     name = "znc-fish-${version}";
-     version = "git-2014-10-10";
+   privmsg = zncDerivation rec {
+     name = "znc-privmsg-${version}";
+     version = "git-2015-02-22";
