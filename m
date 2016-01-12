@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] diffoscope: 29 -> 44
-Date: Tue, 12 Jan 2016 15:54:30 +0000
-Message-ID: <11992.c170955306@nixpkgs.nixlore.dev>
-In-Reply-To: <11992@nixpkgs.nixlore.dev>
-References: <11992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fglrx: fix fglrx_dri.so
+Date: Tue, 12 Jan 2016 16:05:06 +0000
+Message-ID: <11817.c170958603@nixpkgs.nixlore.dev>
+In-Reply-To: <11817@nixpkgs.nixlore.dev>
+References: <11817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11992#issuecomment-170955306
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11817#issuecomment-170958603
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI closure size has been reduced in https://github.com/NixOS/nixpkgs/commit/bbfbadf327af8454fc449fb567db00ab254cfc3c
+This PR doesn't (fully) solve these problems for you, right? (Let's discount `glx*` utilities for now.)
