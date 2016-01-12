@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshuttle: 0.71 -> 0.73
-Date: Tue, 12 Jan 2016 10:52:40 +0000
-Message-ID: <12269.c170874666@nixpkgs.nixlore.dev>
-In-Reply-To: <12269@nixpkgs.nixlore.dev>
-References: <12269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] w3m: fetch source from actively maintained debian repo
+Date: Tue, 12 Jan 2016 10:56:48 +0000
+Message-ID: <12259.c170875450@nixpkgs.nixlore.dev>
+In-Reply-To: <12259@nixpkgs.nixlore.dev>
+References: <12259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12269#issuecomment-170874666
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12259#issuecomment-170875450
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like upstream didn't like my patch: https://github.com/sshuttle/sshuttle/pull/57#issuecomment-170701957 but I'm a bit out of steam right now. If it works for everyone maybe merge it and defer the entrypoint issue ?
+While github processes my bigger mail reply, I recollect here that `nix-build -A w3m-nox` fails.
