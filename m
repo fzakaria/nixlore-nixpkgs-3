@@ -1,15 +1,19 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gtklick: init at 0.6.4
-Date: Tue, 12 Jan 2016 21:58:37 +0000
-Message-ID: <12342.c171072618@nixpkgs.nixlore.dev>
-In-Reply-To: <12342@nixpkgs.nixlore.dev>
-References: <12342@nixpkgs.nixlore.dev>
+Subject: Re: Emacs does not find my home directory on non-nixos (solution: install nscd)
+Date: Tue, 12 Jan 2016 22:01:29 +0000
+Message-ID: <12335.c171073836@nixpkgs.nixlore.dev>
+In-Reply-To: <12335@nixpkgs.nixlore.dev>
+References: <12335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12342#issuecomment-171072618
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12335#issuecomment-171073836
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Look like your commits are based on the stable branch, so you need to rebase on master.
+Please, supply the outputs of at least
+
+  env | grep HOME
+  stat $HOME
+  cat /etc/passwd | grep xyz
