@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document what releases we still support
-Date: Tue, 12 Jan 2016 21:19:13 +0000
-Message-ID: <12322.c171058009@nixpkgs.nixlore.dev>
-In-Reply-To: <12322@nixpkgs.nixlore.dev>
-References: <12322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtklick: init at 0.6.4
+Date: Tue, 12 Jan 2016 21:30:09 +0000
+Message-ID: <12342.c171062863@nixpkgs.nixlore.dev>
+In-Reply-To: <12342@nixpkgs.nixlore.dev>
+References: <12342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12322#issuecomment-171058009
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12342#issuecomment-171062863
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By "supported" I understand, for example, that committers try to remember and port any security fixes to it (and try not to break it at the same time).
+It seems I've messed things up. I'll try to fix it.
+
+Sorry for the inconvenience. It's my first PR here.
