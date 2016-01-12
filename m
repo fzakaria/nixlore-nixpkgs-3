@@ -1,15 +1,18 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpdris2: fix version & locale directory
-Date: Sun, 10 Jan 2016 13:26:13 +0000
-Message-ID: <8106.c170344300@nixpkgs.nixlore.dev>
-In-Reply-To: <8106@nixpkgs.nixlore.dev>
-References: <8106@nixpkgs.nixlore.dev>
+Subject: Re: Cannot connect with updated wpa_supplicant
+Date: Tue, 12 Jan 2016 12:41:48 +0000
+Message-ID: <8332.c170899874@nixpkgs.nixlore.dev>
+In-Reply-To: <8332@nixpkgs.nixlore.dev>
+References: <8332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8106#issuecomment-170344300
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8332#issuecomment-170899874
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@codyopel won't you fix it?
+I'm facing the same problem now.
+Commenting or settting `n` to `CONFIG_TLSV12` doesn't work.
+
+Downgrading `wpa_supplicant` to `2.3` makes the trick.
