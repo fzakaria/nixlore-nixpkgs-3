@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "retrry" <retrry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Rework postfix module and package
-Date: Tue, 12 Jan 2016 15:07:04 +0000
-Message-ID: <12293.c170941313@nixpkgs.nixlore.dev>
-In-Reply-To: <12293@nixpkgs.nixlore.dev>
-References: <12293@nixpkgs.nixlore.dev>
+Subject: Re: Blank screen instead of monitor in kde5 kscreen settings window
+Date: Tue, 12 Jan 2016 15:12:09 +0000
+Message-ID: <12331.c170942593@nixpkgs.nixlore.dev>
+In-Reply-To: <12331@nixpkgs.nixlore.dev>
+References: <12331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12293#issuecomment-170941313
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12331#issuecomment-170942593
+X-GitHub-Login: retrry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've changed pre-starting script a bit to fix access rights for `sendmail` to work properly.
+It works. Thanks! :)
