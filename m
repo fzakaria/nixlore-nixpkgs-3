@@ -1,15 +1,17 @@
-From: "retrry" <retrry@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Blank screen instead of monitor in kde5 kscreen settings window
-Date: Tue, 12 Jan 2016 15:12:09 +0000
-Message-ID: <12331.c170942593@nixpkgs.nixlore.dev>
-In-Reply-To: <12331@nixpkgs.nixlore.dev>
-References: <12331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Rust pkg-config patch script had hard-coded /nix/store
+Date: Tue, 12 Jan 2016 16:16:48 +0000
+Message-ID: <12337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12331#issuecomment-170942593
-X-GitHub-Login: retrry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12337
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works. Thanks! :)
+Ran into [an issue](https://github.com/alexcrichton/git2-rs/issues/77#issuecomment-169822580) installing cargo.  Turns out this patch wasn't firing because my store isn't _/nix/store_.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12337
+base-commit: 022a05b07b24ec4c2795e3972a4f7e6d248d99b2
