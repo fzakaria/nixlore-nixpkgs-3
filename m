@@ -1,17 +1,22 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: HiDPI support
-Date: Wed, 13 Jan 2016 20:17:43 +0000
-Message-ID: <12345.c171420662@nixpkgs.nixlore.dev>
-In-Reply-To: <12345@nixpkgs.nixlore.dev>
-References: <12345@nixpkgs.nixlore.dev>
+Subject: Re: Clean up abandoned branches of nixpkgs
+Date: Wed, 13 Jan 2016 20:20:58 +0000
+Message-ID: <12288.c171421414@nixpkgs.nixlore.dev>
+In-Reply-To: <12288@nixpkgs.nixlore.dev>
+References: <12288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12345#issuecomment-171420662
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12288#issuecomment-171421414
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the short term, there should be a way to make the current NixOS usable on such devices. I got this laptop at work and don't really care about the display. So just set a lower resolution would help me. That should get set automatically as early as possible. It would be helpful if the boot output is readable.
+Obviously I agree for unfinished work that has a hope of being merged, but also think there are plenty of aborted or irrelevant/superseded ideas that also exist in branches today. I don't see much downside to getting rid of those for all the individual reasons I listed in the top of the ticket.
 
-In long term, the effort of individual Desktops and programs should get integrated into NixOS to play nice together with programs that are not optimized. (On elementary OS all Gtk+ Programs looks good but Qt programs have tiny text and buttons what looks really ugly and is not usable)
+> On Jan 13, 2016, at 15:09, Eelco Dolstra notifications@github.com wrote:
+> 
+> Branches should not be deleted unless they have been merged. I mean, you might as well stop using a version management system if you start throwing away history.
+> 
+> ―
+> Reply to this email directly or view it on GitHub.
