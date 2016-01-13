@@ -1,15 +1,15 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: init at 0.12.0
-Date: Wed, 13 Jan 2016 19:50:16 +0000
-Message-ID: <12301.c171412899@nixpkgs.nixlore.dev>
-In-Reply-To: <12301@nixpkgs.nixlore.dev>
-References: <12301@nixpkgs.nixlore.dev>
+Subject: Re: "nix-env -i emacs" installs "emacs-2048-game-20151026.1433"
+Date: Wed, 13 Jan 2016 20:07:44 +0000
+Message-ID: <12353.c171417816@nixpkgs.nixlore.dev>
+In-Reply-To: <12353@nixpkgs.nixlore.dev>
+References: <12353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12301#issuecomment-171412899
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12353#issuecomment-171417816
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed, it's using fetchFromGitHub now. Also fixed a failure in pynacl due to missing pytest for the tests to pass. Hopefully, everything should pass now (I didn't catch any problem with daemonize locally).
+The downside of (1) is that it makes packages undiscoverable. Regardless of whether to do (1), (2) is still a good idea, since we really shouldn't have name conflicts or package names that start with digits.
