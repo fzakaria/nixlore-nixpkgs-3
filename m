@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeal: 0.1.1 -> 0.2.1
-Date: Wed, 13 Jan 2016 04:15:34 +0000
-Message-ID: <12348.c171161619@nixpkgs.nixlore.dev>
-In-Reply-To: <12348@nixpkgs.nixlore.dev>
-References: <12348@nixpkgs.nixlore.dev>
+Subject: Re: Darwin packages get linked with two different copies of system framework, causing strange runtime errors
+Date: Wed, 13 Jan 2016 05:03:28 +0000
+Message-ID: <12346.c171168477@nixpkgs.nixlore.dev>
+In-Reply-To: <12346@nixpkgs.nixlore.dev>
+References: <12346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12348#issuecomment-171161619
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12346#issuecomment-171168477
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @ttuegel, @svenkeidel and @itcowed to be potential reviewers
+How about putting the a `DYLD_LIBRARY_PATH` wrapper around the executable for now?
