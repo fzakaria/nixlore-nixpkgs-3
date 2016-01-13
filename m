@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "nix-env -i emacs" installs "emacs-2048-game-20151026.1433"
-Date: Wed, 13 Jan 2016 09:16:17 +0000
-Message-ID: <12353.c171224290@nixpkgs.nixlore.dev>
-In-Reply-To: <12353@nixpkgs.nixlore.dev>
-References: <12353@nixpkgs.nixlore.dev>
+Subject: Re: Clean up abandoned branches of nixpkgs
+Date: Wed, 13 Jan 2016 09:17:00 +0000
+Message-ID: <12288.c171224625@nixpkgs.nixlore.dev>
+In-Reply-To: <12288@nixpkgs.nixlore.dev>
+References: <12288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12353#issuecomment-171224290
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12288#issuecomment-171224625
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:-) To mitigate such cases in general, what about modifying `nix-env` to check if `foo.pname` and `foo.version` are available and use those instead of parsing `foo.name`? That won't help with running `nix-env` on paths directly, but it should still cover most real-life cases, IMHO. (We'll just have to make the attributes available in the problematic packages.)
+The `syscall-tracing` branch was used to write https://nixos.org/~eelco/pubs/tracing-ase2014.pdf. I don't think that code was ever intended to be merged into mainline `master`, but I might be wrong. Anyway, I'd rather leave that branch alone and let Eelco decide what to do about it since there's published material based on that code.
