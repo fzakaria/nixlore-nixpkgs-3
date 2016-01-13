@@ -1,17 +1,20 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "christopher-l" <christopher-l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sddm : QtQuick is not installed
-Date: Wed, 13 Jan 2016 15:50:05 +0000
-Message-ID: <12132.c171338582@nixpkgs.nixlore.dev>
-In-Reply-To: <12132@nixpkgs.nixlore.dev>
-References: <12132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update spotify to 1.0.19.106
+Date: Wed, 13 Jan 2016 17:26:48 +0000
+Message-ID: <12191.c171371658@nixpkgs.nixlore.dev>
+In-Reply-To: <12191@nixpkgs.nixlore.dev>
+References: <12191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12132#issuecomment-171338582
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12191#issuecomment-171371658
+X-GitHub-Login: christopher-l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am guessing I should try and propagate libxcb and or pam?
+Didn't think to test this. Thanks for pointing it out.
 
-I would try @abbradar's suggestion first. What you suggest is unlikely to help. Propagating dependencies just makes them available at runtime; however, libxcb doesn't provide any runtime features as far as I know, and pam is already installed system-wide.
+It seems that gnome.zenity needs to be installed in order to add local sources. Should this dependency be modeled here?
+
+update:
+`propagatedUserEnvPkgs = [ gnome.zenity ];` seems to work. Is this how this should be done?
