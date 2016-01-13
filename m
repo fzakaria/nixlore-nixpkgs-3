@@ -1,17 +1,15 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] syncthing: 0.12.9 -> 0.12.10
-Date: Wed, 13 Jan 2016 14:11:18 +0000
-Message-ID: <12013.c171301528@nixpkgs.nixlore.dev>
-In-Reply-To: <12013@nixpkgs.nixlore.dev>
-References: <12013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yakuake: 2.9.8 -> 2.9.9
+Date: Wed, 13 Jan 2016 14:13:47 +0000
+Message-ID: <11772.c171302061@nixpkgs.nixlore.dev>
+In-Reply-To: <11772@nixpkgs.nixlore.dev>
+References: <11772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12013#issuecomment-171301528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11772#issuecomment-171302061
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pond fails to build anyway because net with go 1.4 fails to build
-
-This commit at least makes net usable on 1.4
+You could add konsole to `propagatedUserEnvPkgs`, but it all depends how it is searched.
