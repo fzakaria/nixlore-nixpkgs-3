@@ -1,24 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: 15.09 branch wifi failure (regression)
-Date: Wed, 13 Jan 2016 12:47:41 +0000
-Message-ID: <12361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigervnc: git-20150504 -> 1.6.0
+Date: Wed, 13 Jan 2016 12:57:05 +0000
+Message-ID: <12343.merged.1452689825@nixpkgs.nixlore.dev>
+In-Reply-To: <12343@nixpkgs.nixlore.dev>
+References: <12343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12361
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12343
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wifi module doesn't work when using the latest stable 15.04 ISO: https://nixos.org/releases/nixos/15.09/nixos-15.09.911.53286a8/nixos-graphical-15.09.911.53286a8-x86_64-linux.iso
-
-However using the older 15.04 ISO: https://nixos.org/releases/nixos/15.09/nixos-15.09.706.45128de/nixos-graphical-15.09.706.45128de-x86_64-linux.iso the wifi works again. (Also wifi works on Ubuntu)
-
-The problem is the iwlwifi kernel module cannot start.
-
-On the journalctl, I get a message like: `iwlwifi Failed to start init ucode -110`. The radio is not blocked.
-
-Wifi hardware is: `Intel Corporation Wireless 7265 (rev 59)`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/12361
+Merged into master as db9ffb6dd42a5e1c384bb0e511289e09ce8d0156.
