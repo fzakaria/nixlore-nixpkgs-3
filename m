@@ -1,15 +1,16 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] platformio: init at 2.7.0
-Date: Wed, 13 Jan 2016 14:47:27 +0000
-Message-ID: <12062.c171314454@nixpkgs.nixlore.dev>
-In-Reply-To: <12062@nixpkgs.nixlore.dev>
-References: <12062@nixpkgs.nixlore.dev>
+Subject: Re: sddm : QtQuick is not installed
+Date: Wed, 13 Jan 2016 15:11:00 +0000
+Message-ID: <12132.c171324211@nixpkgs.nixlore.dev>
+In-Reply-To: <12132@nixpkgs.nixlore.dev>
+References: <12132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12062#issuecomment-171314454
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12132#issuecomment-171324211
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built locally, thanks.
+Yeah, it's not qtbase.
+Are there any systemd sockets in play between sddm, pam, systemd and systemd-logind which might be causing starting too early or late?
