@@ -1,15 +1,21 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pngcrush updates
-Date: Wed, 13 Jan 2016 13:48:37 +0000
-Message-ID: <12266.c171295754@nixpkgs.nixlore.dev>
-In-Reply-To: <12266@nixpkgs.nixlore.dev>
-References: <12266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ycmd: Init at 2016-01-12
+Date: Wed, 13 Jan 2016 13:55:15 +0000
+Message-ID: <12159.c171297359@nixpkgs.nixlore.dev>
+In-Reply-To: <12159@nixpkgs.nixlore.dev>
+References: <12159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12266#issuecomment-171295754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12159#issuecomment-171297359
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis passed, thanks.
+Fails to build for me:
+
+```
+/nix/store/9ndszsw5gziw31xx9d9bc3bfxk1x5bmm-stdenv/setup: ./build.py: /usr/bin/env: bad interpreter: No such file or directory
+```
+
+Please make sure you enable nix chroot.
