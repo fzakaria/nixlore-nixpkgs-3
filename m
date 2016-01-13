@@ -1,22 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "nix-env -i emacs" installs "emacs-2048-game-20151026.1433"
-Date: Wed, 13 Jan 2016 10:18:43 +0000
-Message-ID: <12353.c171242995@nixpkgs.nixlore.dev>
-In-Reply-To: <12353@nixpkgs.nixlore.dev>
-References: <12353@nixpkgs.nixlore.dev>
+Subject: Re: Python 3 dependency bloat
+Date: Wed, 13 Jan 2016 10:32:07 +0000
+Message-ID: <12333.c171249078@nixpkgs.nixlore.dev>
+In-Reply-To: <12333@nixpkgs.nixlore.dev>
+References: <12333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12353#issuecomment-171242995
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12333#issuecomment-171249078
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And/or we can add an attribute that describes the suffix (or prefix of a
-suffix) of the resulting path in /nix/store. E.g.
-`/nix/store/hash-customprefix-name-version`. Call it `packageGroup` or
-whatever, display to the user in nix-env listings and allow to specify
-those `nix-env -g emacs -i whatever`.
-
-This way `ghc` packages could have `haskell-` prefix in store paths back
-too. I miss those prefixes.
+Maybe we could have a `python34Full` equivalent to `pythonFull`? Or alternatively, put the tcl/tk stuff in a separate output. (Maybe the multiple-outputs branch already does that, @vcunat?)
