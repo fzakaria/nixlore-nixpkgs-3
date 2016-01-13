@@ -1,15 +1,17 @@
 From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos docs: show references to packages
-Date: Wed, 13 Jan 2016 20:41:01 +0000
-Message-ID: <12357.c171426079@nixpkgs.nixlore.dev>
-In-Reply-To: <12357@nixpkgs.nixlore.dev>
-References: <12357@nixpkgs.nixlore.dev>
+Subject: Re: bundler hash error on 15.09
+Date: Wed, 13 Jan 2016 20:44:59 +0000
+Message-ID: <12370.c171426964@nixpkgs.nixlore.dev>
+In-Reply-To: <12370@nixpkgs.nixlore.dev>
+References: <12370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12357#issuecomment-171426079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12370#issuecomment-171426964
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also not a module system expert, but I think `mkDefault` might allow us to write defaults that depend on (functions of) other configuration values. I'm not sure if that works properly in the `mkOption` case, but I might be wrong.
+Looks like it's using `fetchgit` with `leaveDotGit = true`, which is known (https://github.com/NixOS/nixpkgs/issues/8567) to be unreliable: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/ruby/bundler-head.nix#L5-L10
+
+This might also be a dupe of #9005.
