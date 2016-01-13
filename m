@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS option defaults referring to store paths should display in manual
-Date: Wed, 13 Jan 2016 11:13:08 +0000
-Message-ID: <10039.c171256618@nixpkgs.nixlore.dev>
-In-Reply-To: <10039@nixpkgs.nixlore.dev>
-References: <10039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add the hg version of pygame for python3 support
+Date: Wed, 13 Jan 2016 14:00:50 +0000
+Message-ID: <9916.c171298573@nixpkgs.nixlore.dev>
+In-Reply-To: <9916@nixpkgs.nixlore.dev>
+References: <9916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10039#issuecomment-171256618
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9916#issuecomment-171298573
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Implementation: #12357.
+Wasn't able to build with recent master.
