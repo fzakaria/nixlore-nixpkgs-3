@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bundler hash error on 15.09
-Date: Wed, 13 Jan 2016 20:46:01 +0000
-Message-ID: <12370.c171427248@nixpkgs.nixlore.dev>
-In-Reply-To: <12370@nixpkgs.nixlore.dev>
-References: <12370@nixpkgs.nixlore.dev>
+Subject: Re: machinectl does not work
+Date: Wed, 13 Jan 2016 20:55:13 +0000
+Message-ID: <12347.c171429557@nixpkgs.nixlore.dev>
+In-Reply-To: <12347@nixpkgs.nixlore.dev>
+References: <12347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12370#issuecomment-171427248
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12347#issuecomment-171429557
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the right solution, @cstrahan / @pikajude, is to stop using `leaveDotGit` and patch out the parts that look for the git metadata.
+This looks relevant http://comments.gmane.org/gmane.linux.debian.devel.systemd/6247. However I don't have time to dig into this (I don't even know machinectl).
