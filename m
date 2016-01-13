@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "annejan" <annejan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sddm : QtQuick is not installed
-Date: Wed, 13 Jan 2016 10:41:34 +0000
-Message-ID: <12132.reopened.1452681694@nixpkgs.nixlore.dev>
-In-Reply-To: <12132@nixpkgs.nixlore.dev>
-References: <12132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Updated QtPass to 1.0.6
+Date: Wed, 13 Jan 2016 12:04:56 +0000
+Message-ID: <12105.closed.1452686696@nixpkgs.nixlore.dev>
+In-Reply-To: <12105@nixpkgs.nixlore.dev>
+References: <12105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12132
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12105
+X-GitHub-Login: annejan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
