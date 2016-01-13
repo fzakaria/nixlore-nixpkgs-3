@@ -1,15 +1,15 @@
-From: "eskimor" <eskimor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libinput synaptics like configuration support
-Date: Wed, 13 Jan 2016 08:41:34 +0000
-Message-ID: <9920.c171216813@nixpkgs.nixlore.dev>
-In-Reply-To: <9920@nixpkgs.nixlore.dev>
-References: <9920@nixpkgs.nixlore.dev>
+Subject: Re: NixOS option defaults referring to store paths should display in manual
+Date: Wed, 13 Jan 2016 11:13:08 +0000
+Message-ID: <10039.c171256618@nixpkgs.nixlore.dev>
+In-Reply-To: <10039@nixpkgs.nixlore.dev>
+References: <10039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9920#issuecomment-171216813
-X-GitHub-Login: eskimor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10039#issuecomment-171256618
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@colemickens Thanks - integrated.
+Implementation: #12357.
