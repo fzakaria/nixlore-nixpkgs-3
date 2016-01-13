@@ -1,15 +1,20 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freenet: rewrite wrapper to not depend on PATH
-Date: Wed, 13 Jan 2016 13:14:24 +0000
-Message-ID: <12107.merged.1452690864@nixpkgs.nixlore.dev>
-In-Reply-To: <12107@nixpkgs.nixlore.dev>
-References: <12107@nixpkgs.nixlore.dev>
+Subject: Re: sddm : QtQuick is not installed
+Date: Wed, 13 Jan 2016 13:24:33 +0000
+Message-ID: <12132.c171288510@nixpkgs.nixlore.dev>
+In-Reply-To: <12132@nixpkgs.nixlore.dev>
+References: <12132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12107
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12132#issuecomment-171288510
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4cc3703c0777bc4969c7a6b670f4674759cf2b8.
+https://wiki.archlinux.org/index.php/improve_boot_performance
+A systemd boot chart is a nice way to see the duration and order of each systemd unit.
+Then using that information you can "tune" units so that they start or do not start before or after another unit.
+
+I guess because systemd is self optimising; that sometimes it starts the display manager unit a fraction too early because it has not been told to wait for the xserver. Or something like that.
+It reminds me of why the developers want kdus in the kernel.
