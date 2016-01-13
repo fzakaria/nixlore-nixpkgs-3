@@ -1,15 +1,15 @@
-From: "heydojo" <heydojo@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sddm : QtQuick is not installed
-Date: Wed, 13 Jan 2016 04:57:28 +0000
-Message-ID: <12132.c171167963@nixpkgs.nixlore.dev>
-In-Reply-To: <12132@nixpkgs.nixlore.dev>
-References: <12132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] utox, libutoxcore and filter_audio version bump
+Date: Wed, 13 Jan 2016 09:14:25 +0000
+Message-ID: <12201.merged.1452676465@nixpkgs.nixlore.dev>
+In-Reply-To: <12201@nixpkgs.nixlore.dev>
+References: <12201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12132#issuecomment-171167963
-X-GitHub-Login: heydojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12201
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the update. I will try again asap.
+Merged into master as a7468dd9514702e368c0b75e08dc552488feef06.
