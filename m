@@ -1,28 +1,15 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bundler hash error on 15.09
-Date: Wed, 13 Jan 2016 20:40:48 +0000
-Message-ID: <12370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos docs: show references to packages
+Date: Wed, 13 Jan 2016 20:41:01 +0000
+Message-ID: <12357.c171426079@nixpkgs.nixlore.dev>
+In-Reply-To: <12357@nixpkgs.nixlore.dev>
+References: <12357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12370
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12357#issuecomment-171426079
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-output path ‘/nix/store/v7kmrgydx4zdfnvbfby3rh7aj1gnps7f-bundler-a2343c9’ should have r:sha256 hash ‘1p7kzhmicfljy9n7nq3qh6lvrsckiq76ddypf6s55gfh1l98z4k9’, instead has ‘07ay4prgqshy85gwvgvfy5xxgyqd87b3m0hkjm5a3a2zm7kyxls9’
-cannot build derivation ‘/nix/store/fnqaz0776sxfycjnmr4nyn8h1yh84zhg-ruby_2.1.3_p0-bundler-2015-01-11.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/r196z5lja8904ns0c7y9xp1sc123adlj-gitlab.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/ba1dhxhd8vzxdgnbhlpqwa665vz5jdwr-gitlab-runner.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/pq3w0qg3il11x8aalp7982nn3rqfsidm-unit-gitlab-sidekiq.service.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/9qb4b0xpnxv2isy6zfq3slzv77w9cdd7-unit-gitlab.service.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/pc55i0g1p962jnrz4vbzix9inav461h3-system-path.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/y36hc8q3ymfbs0jnxcaqcz2xhhasgyy9-system-units.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/xa3ydvjh3gp2xaaavj96kxmk7w6az6rz-nixos-15.09.911.53286a8.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/6aqb36ygrczanfi9yc0ldqypvsbx27sa-etc-file.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/cixrkarb36j19bv9xavs33ncb2i79xa7-etc.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/cghampnz2amnnajarhwnyiplgynm7kg2-nixos-15.09.911.53286a8.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/cghampnz2amnnajarhwnyiplgynm7kg2-nixos-15.09.911.53286a8.drv’ failed
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/12370
+I'm also not a module system expert, but I think `mkDefault` might allow us to write defaults that depend on (functions of) other configuration values. I'm not sure if that works properly in the `mkOption` case, but I might be wrong.
