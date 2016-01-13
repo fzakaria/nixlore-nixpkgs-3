@@ -1,33 +1,26 @@
-From: "Thomas Tuegel" <ttuegel@gmail.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] build emacs24PackagesNg on Hydra
-Date: Wed, 13 Jan 2016 17:08:37 +0000
-Message-ID: <12365.patch.3a03a6dd608a@nixpkgs.nixlore.dev>
-In-Reply-To: <12365@nixpkgs.nixlore.dev>
-References: <12365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] platformio: 2.7 -> 2.7.1
+Date: Wed, 13 Jan 2016 17:50:46 +0000
+Message-ID: <12366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12365/commits/3a03a6dd608ab64ab0d396890e572064bce5dc4f
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12366
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required now because we do not recurseIntoAttrs for
-emacsPackagesNg. This has the side-effect of removing duplicate jobs.
----
- pkgs/top-level/release.nix | 2 ++
- 1 file changed, 2 insertions(+)
+```
+Initial support for Arduino Zero board (issue #356)
+Added support for completions to Atom text editor using .clang_complete
+Generate default targets for supported IDE (CLion, Eclipse IDE, Emacs, Sublime Text, VIM): Build, Clean, Upload, Upload SPIFFS image, Upload using Programmer, Update installed platforms and libraries (issue #427)
+Updated Teensy Arduino Framework to 1.27 (issue #434)
+Fixed uploading of EEPROM data using uploadeep target for Atmel AVR development platform
+Fixed project generator for CLion IDE (issue #422)
+Fixed package shasum validation on Mac OS X 10.11.2 (issue #429)
+Fixed CMakeLists.txt add_executable has only one source file (issue #421)
+```
 
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index 4795fa21a901..5682b331c927 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -235,6 +235,8 @@ let
-       zsh = linux;
-       zsnes = ["i686-linux"];
- 
-+      emacs24PackagesNg = packagePlatforms pkgs.emacs24PackagesNg;
-+
-       gnome = {
-         gnome_panel = linux;
-         metacity = linux;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12366
+base-commit: f9d166350d90cfa82bf0ab5d58226793d6d717ee
