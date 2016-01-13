@@ -1,21 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "2chilled" <2chilled@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "nix-env -i emacs" installs "emacs-2048-game-20151026.1433"
-Date: Wed, 13 Jan 2016 14:01:09 +0000
-Message-ID: <12353.c171298635@nixpkgs.nixlore.dev>
-In-Reply-To: <12353@nixpkgs.nixlore.dev>
-References: <12353@nixpkgs.nixlore.dev>
+Subject: Teamviewer package is broken
+Date: Wed, 13 Jan 2016 14:35:27 +0000
+Message-ID: <12362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12353#issuecomment-171298635
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12362
+X-GitHub-Login: 2chilled
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even if we add `__compare_version`, I still see we would have some problems in the way `nix-env -u` determines how to upgrade when there are multiple variants of a package, e.g. firefox and firefox-esr.
+`nixos-version 15.09.911.53286a8 (Dingo)`
+# How to reproduce
+1. Set the following in nixpkgs.config:
+   `
+   teamviewer10.sha256 = "10risay1a5a85ijbjaz2vxqbfxygpxslvh0dvzz32k988hr9p1gk";
+   teamviewer10.url = "http://download.teamviewer.com/download/version_10x/teamviewer_amd64.deb";
+   `
+2. Set `services.teamviewer.enable = true;`
+3. Run `nixos-rebuild switch`
+4. Run `teamviewer`
+5. Observe something like 
+   `
+   '/nix/store/5mjhg48hih71cp7grddjc9hkv7jf6s1k-teamviewer-10.0.37742/share/teamviewer/tv_bin/script/tvw_exec: 
+              Zeile 33: 
+              /nix/store/5mjhg48hih71cp7grddjc9hkv7jf6s1k-teamviewer-10.0.37742/share/teamviewer/tv_bin/wine/bin/wineserver: 
+              No such file or directory'
+   `
+# Expected
 
-With this naming we correctly upgrade within the same variant (unless some rename has happened), but we can't express that if one installs either of these two, one wants (typically) to replace the other variant. (Otherwise there tend to be collisions, and the result typically won't be useful even after resolving them.)
+Full functional teamviewer UI
 
-Also, we can't express: firefox-wrapper is deprecated and should be upgraded to firefox. I think major packaging systems even can express this kind of things nowadays; we tend to focus on declarative specifications instead, but maybe we might improve those issues.
-
-@peti, all of these issues seem easier to handle in the case that `nix-env` would store the **attribute path** that you specified during `nix-env -i` (instead of plain name). There would be at most one possibility to upgrade to or even downgrade (!) if the channel decided so, missing paths could be reported easily, and we already do provide aliases for deprecated attributes.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12362
