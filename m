@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: init at 2.9.5
-Date: Wed, 13 Jan 2016 14:18:37 +0000
-Message-ID: <9378.c171303247@nixpkgs.nixlore.dev>
-In-Reply-To: <9378@nixpkgs.nixlore.dev>
-References: <9378@nixpkgs.nixlore.dev>
+Subject: Re: Firewall blocks internal libvirtd packets
+Date: Wed, 13 Jan 2016 22:04:09 +0000
+Message-ID: <9067.c171451627@nixpkgs.nixlore.dev>
+In-Reply-To: <9067@nixpkgs.nixlore.dev>
+References: <9067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9378#issuecomment-171303247
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9067#issuecomment-171451627
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, 2.9.10 would be the currently newest version and 3.\* seem planned for KDE5.
+I think we should just  set `networking.firewall.checkReversePath = false` for libvirt. This is  big showstopper for NixOS + NixOps with libvirt backend.
