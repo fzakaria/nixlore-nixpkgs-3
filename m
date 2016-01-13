@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "kragniz" <kragniz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 3 dependency bloat
-Date: Wed, 13 Jan 2016 10:54:30 +0000
-Message-ID: <12333.c171253390@nixpkgs.nixlore.dev>
-In-Reply-To: <12333@nixpkgs.nixlore.dev>
-References: <12333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gimp: 2.8.14 -> 2.8.16
+Date: Wed, 13 Jan 2016 11:08:47 +0000
+Message-ID: <12356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12333#issuecomment-171253390
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12356
+X-GitHub-Login: kragniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think separate output will help with Python modules, since nothing will reference it. It will essentially work the same way as current modules for Python 2.7 (as separate derivations) need to be specified explicitly.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12356
+base-commit: 6ea56a46fb9a8eed9acd9e341cf2ae1c90d52944
