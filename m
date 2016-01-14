@@ -1,22 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Radeonsi card stuck at software rendering
-Date: Thu, 14 Jan 2016 10:28:19 +0000
-Message-ID: <12380.c171599226@nixpkgs.nixlore.dev>
-In-Reply-To: <12380@nixpkgs.nixlore.dev>
-References: <12380@nixpkgs.nixlore.dev>
+Subject: Re: Teamviewer package is broken
+Date: Thu, 14 Jan 2016 11:14:23 +0000
+Message-ID: <12362.c171615557@nixpkgs.nixlore.dev>
+In-Reply-To: <12362@nixpkgs.nixlore.dev>
+References: <12362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12380#issuecomment-171599226
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12362#issuecomment-171615557
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SW rendering looks more like this:
-
-```
-OpenGL vendor string: VMware, Inc.
-OpenGL renderer string: Gallium 0.4 on llvmpipe (LLVM 0x300)
-OpenGL version string: 2.1 Mesa 8.0.1
-OpenGL shading language version string: 1.20
-```
+@2chilled Picking a service can be done via combination of `imports` and `nixpkgs.config.packagesOverride` (to take newer `teamviewer` versions). Anyway, I've pushed the update to `release-15.09` branch.
