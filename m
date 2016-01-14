@@ -1,17 +1,18 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mates: fix hash
-Date: Thu, 14 Jan 2016 15:51:19 +0000
-Message-ID: <11926.c171679866@nixpkgs.nixlore.dev>
-In-Reply-To: <11926@nixpkgs.nixlore.dev>
-References: <11926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mopidy-subsonic: init at 1.0.0
+Date: Thu, 14 Jan 2016 16:36:32 +0000
+Message-ID: <11954.c171693546@nixpkgs.nixlore.dev>
+In-Reply-To: <11954@nixpkgs.nixlore.dev>
+References: <11954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11926#issuecomment-171679866
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11954#issuecomment-171693546
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A while back I added code to debug this kind of hash mismatches for Cargo builds. It should be part of the output of the build process (at the end).
+could you add mayflower@52c9a93 that fixes SSL handling in the subsonic library and test it again?
 
-It would be great if these build outputs which got different `depsSha256` hashes would be posted, so that we could compare and see exactly what has changed.
+This otherwise breaks with libressl and is future incompatible.
+see https://github.com/crustymonkey/py-sonic/pull/13
