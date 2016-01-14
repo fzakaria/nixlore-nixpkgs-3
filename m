@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atom: 1.3.3 -> 1.4.0
-Date: Thu, 14 Jan 2016 15:41:03 +0000
-Message-ID: <12389.c171677026@nixpkgs.nixlore.dev>
-In-Reply-To: <12389@nixpkgs.nixlore.dev>
-References: <12389@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2016-0777: openssh client vulnerability
+Date: Thu, 14 Jan 2016 15:42:53 +0000
+Message-ID: <12385.closed.1452786173@nixpkgs.nixlore.dev>
+In-Reply-To: <12385@nixpkgs.nixlore.dev>
+References: <12385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12389#issuecomment-171677026
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12385
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @domenkozar, @offlinehacker and @jhasse to be potential reviewers
+Closed.
