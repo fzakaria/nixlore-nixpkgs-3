@@ -1,30 +1,15 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Radeonsi card stuck at software rendering
-Date: Thu, 14 Jan 2016 09:25:03 +0000
-Message-ID: <12380@nixpkgs.nixlore.dev>
+Subject: Re: Python: reduce closure sizes by not installing tests
+Date: Thu, 14 Jan 2016 09:36:11 +0000
+Message-ID: <12379.c171585993@nixpkgs.nixlore.dev>
+In-Reply-To: <12379@nixpkgs.nixlore.dev>
+References: <12379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12380
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12379#issuecomment-171585993
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I misconfigured my system but can't find the cause.
-My OpenGL is stuck at software
-
-```
-$glxinfo | grep OpenGL
-OpenGL vendor string: X.Org
-OpenGL renderer string: Gallium 0.4 on AMD PITCAIRN (DRM 2.43.0, LLVM 3.6.2)
-OpenGL version string: 2.1 Mesa 11.0.8
-OpenGL shading language version string: 1.30
-```
-
-[X.log](https://gist.github.com/anonymous/1c26cfc9fff1416b7986)
-[Full config](https://gogs.xndr.de/philipp/nixos-config)
-
-Any help is appreciated.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/12380
+One way to make this happen is to use test runner to collect tests for us and those files should be deleted. The problem is, how to really hook into the different test runners. On second thought, they all have the same maching mechanism so using only one should suffice.
