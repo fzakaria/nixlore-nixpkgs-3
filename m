@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: reduce closure sizes by not installing tests
-Date: Thu, 14 Jan 2016 09:36:11 +0000
-Message-ID: <12379.c171585993@nixpkgs.nixlore.dev>
-In-Reply-To: <12379@nixpkgs.nixlore.dev>
-References: <12379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.dyn: init at 1.5.0
+Date: Thu, 14 Jan 2016 09:43:47 +0000
+Message-ID: <12381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12379#issuecomment-171585993
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12381
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One way to make this happen is to use test runner to collect tests for us and those files should be deleted. The problem is, how to really hook into the different test runners. On second thought, they all have the same maching mechanism so using only one should suffice.
+Closes #9380
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12381
+base-commit: 128777155daa55723011b0e570b3420208624c79
