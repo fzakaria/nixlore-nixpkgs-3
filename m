@@ -1,17 +1,20 @@
-From: "kragniz" <kragniz@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: machinectl does not work
-Date: Thu, 14 Jan 2016 06:41:27 +0000
-Message-ID: <12347.c171553877@nixpkgs.nixlore.dev>
-In-Reply-To: <12347@nixpkgs.nixlore.dev>
-References: <12347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tigervnc: prevent nix store collision
+Date: Thu, 14 Jan 2016 06:45:24 +0000
+Message-ID: <12378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12347#issuecomment-171553877
-X-GitHub-Login: kragniz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12378
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`systemd-importd` will need to be enabled for this to work. FWIW, debain handles this by having a 'systemd-container' package containing `systemd-nspawn`, `systemd-machined`, `machinectl` and `systemd-importd` to avoid adding the extra dependencies to systems that don't care about containers.
+- Prevent store collision with the xserver for two files
+- Stop gcc from complaining at build time about C and CXX flags
+- Enable parallel building for this expression
+- Move to the new way of calling Xorg and it's dependencies
 
-It might be worth doing something similar with our systemd.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12378
+base-commit: a1be498630f5dcaeb45a5e44cc5a5c415db07dd9
