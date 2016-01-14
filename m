@@ -1,18 +1,17 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot connect with updated wpa_supplicant
-Date: Tue, 12 Jan 2016 12:41:48 +0000
-Message-ID: <8332.c170899874@nixpkgs.nixlore.dev>
-In-Reply-To: <8332@nixpkgs.nixlore.dev>
-References: <8332@nixpkgs.nixlore.dev>
+Subject: Re: Chromium doesn't see WideVine component needed by Netflix, even if enabled
+Date: Thu, 14 Jan 2016 00:34:33 +0000
+Message-ID: <8479.c171484168@nixpkgs.nixlore.dev>
+In-Reply-To: <8479@nixpkgs.nixlore.dev>
+References: <8479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8332#issuecomment-170899874
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8479#issuecomment-171484168
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm facing the same problem now.
-Commenting or settting `n` to `CONFIG_TLSV12` doesn't work.
+I'm still experiencing this. Both with `chromium` and `chromiumDev` with `nixpkgs.config.chromium.enableWidevine = true`.
 
-Downgrading `wpa_supplicant` to `2.3` makes the trick.
+PepperFlash works, but Widevine does not.
