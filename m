@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pharo-vm: Refactor to introduce new VMs
-Date: Thu, 14 Jan 2016 15:23:44 +0000
-Message-ID: <12388.c171671813@nixpkgs.nixlore.dev>
-In-Reply-To: <12388@nixpkgs.nixlore.dev>
-References: <12388@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2016-0777: openssh client vulnerability
+Date: Thu, 14 Jan 2016 15:37:52 +0000
+Message-ID: <12385.c171676170@nixpkgs.nixlore.dev>
+In-Reply-To: <12385@nixpkgs.nixlore.dev>
+References: <12385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12388#issuecomment-171671813
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12385#issuecomment-171676170
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @vcunat to be a potential reviewer
+We are currently testing a patch (@fpletz and me)
