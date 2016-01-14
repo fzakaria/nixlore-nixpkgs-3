@@ -1,17 +1,15 @@
-From: "simonvandel" <simonvandel@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GTK theme not used when application is run from GNOME shell activites
-Date: Thu, 14 Jan 2016 13:50:05 +0000
-Message-ID: <10577.c171649136@nixpkgs.nixlore.dev>
-In-Reply-To: <10577@nixpkgs.nixlore.dev>
-References: <10577@nixpkgs.nixlore.dev>
+Subject: Re: [Found workaround] Steam broken with radeon foss drivers on unstable (16.03pre71289.7ae05ed)
+Date: Thu, 14 Jan 2016 14:36:41 +0000
+Message-ID: <10950.c171659338@nixpkgs.nixlore.dev>
+In-Reply-To: <10950@nixpkgs.nixlore.dev>
+References: <10950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10577#issuecomment-171649136
-X-GitHub-Login: simonvandel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10950#issuecomment-171659338
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that i am now using the arc-gtk-theme, but the issue reported originally still applies.
-
-Adding arc-gtk-theme to `services.xserver.desktopManager.gnome3.sessionPath` does not solve the issue. Any other ideas?
+Unfortunately [it doesn't](https://gist.github.com/anonymous/f405b489654746901f3e).
