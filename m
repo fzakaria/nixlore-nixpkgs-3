@@ -1,15 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ycmd: Init at 2016-01-12
-Date: Thu, 14 Jan 2016 12:38:02 +0000
-Message-ID: <12159.c171633107@nixpkgs.nixlore.dev>
-In-Reply-To: <12159@nixpkgs.nixlore.dev>
-References: <12159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] w3m: fetch source from actively maintained debian repo
+Date: Thu, 14 Jan 2016 12:39:33 +0000
+Message-ID: <12259.c171633331@nixpkgs.nixlore.dev>
+In-Reply-To: <12259@nixpkgs.nixlore.dev>
+References: <12259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12159#issuecomment-171633107
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12259#issuecomment-171633331
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman could you please explain how can I do that? Can't google anything out.
+Haha of course, I'm still so used to how regular distros do these things. :smile:
