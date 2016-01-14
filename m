@@ -1,22 +1,15 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go: 1.5.2 -> 1.5.3 [urgent, security]
-Date: Thu, 14 Jan 2016 13:56:29 +0000
-Message-ID: <12383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: 1.5.2 -> 1.5.3 [urgent, security]
+Date: Thu, 14 Jan 2016 13:56:30 +0000
+Message-ID: <12383.c171650435@nixpkgs.nixlore.dev>
+In-Reply-To: <12383@nixpkgs.nixlore.dev>
+References: <12383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12383
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12383#issuecomment-171650435
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This addresses CVE-2015-8618 (a vulnerability in math/big)
-This issue can affect RSA computations in crypto/rsa, which is used by
-crypto/tls. TLS servers on 32-bit systems could plausibly leak their RSA
-private key due to this issue. Other protocol implementations that
-create many RSA signatures could also be impacted in the same way.
-https://groups.google.com/forum/#!topic/golang-dev/MEATuOi_ei4
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/12383
-base-commit: 622eb5f69971d60c43e7bbb00195f5c1b1b41762
+By analyzing the blame information on this pull request, we identified @zimbatm, @lethalman and @wkennington to be potential reviewers
