@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-autosync: init at 0.2.3
-Date: Thu, 14 Jan 2016 08:22:46 +0000
-Message-ID: <12367.c171569763@nixpkgs.nixlore.dev>
-In-Reply-To: <12367@nixpkgs.nixlore.dev>
-References: <12367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsbeuter: patch memory leak
+Date: Thu, 14 Jan 2016 08:23:01 +0000
+Message-ID: <12374.c171569806@nixpkgs.nixlore.dev>
+In-Reply-To: <12374@nixpkgs.nixlore.dev>
+References: <12374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12367#issuecomment-171569763
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12374#issuecomment-171569806
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are actually many opinions on that topic Several days ago there was for instance again a discussion on the mailing list about flattening the repository and doing with less grouping.
+There is no easy way except to run `fetchpatch`.
 
-[I would prefer](https://github.com/NixOS/nixpkgs/issues/11567) to have all Python packages, and at the very least all those available via PyPI, in `python-packages.nix` because it's more convenient from a maintenance point of view, because it allows you more easily to use a different Python version of the package, and because it reduces the chance on certain errors when used in combination with other Python packages. And hopefully someday we have a fully functioning `pypi2nix`. It would then be a waste if you still had to update packages manually because they were put in a different part of the repository :)
+It didn't complain because it used no network during build. The results of fixed-output are content-addressed &ndash; you provided hash of the plainly-fetched file and it was in nix store already because you pre-fetched it.
