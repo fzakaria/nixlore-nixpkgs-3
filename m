@@ -1,15 +1,22 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sddm : boot.cleanTmpDir = true makes login impossible
-Date: Thu, 14 Jan 2016 13:25:43 +0000
-Message-ID: <12375.c171644066@nixpkgs.nixlore.dev>
-In-Reply-To: <12375@nixpkgs.nixlore.dev>
-References: <12375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go: 1.5.2 -> 1.5.3 [urgent, security]
+Date: Thu, 14 Jan 2016 13:56:29 +0000
+Message-ID: <12383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12375#issuecomment-171644066
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12383
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please try to get `systemctl status display-manager` output (to check what daemons are running and to see log entries)?
+This addresses CVE-2015-8618 (a vulnerability in math/big)
+This issue can affect RSA computations in crypto/rsa, which is used by
+crypto/tls. TLS servers on 32-bit systems could plausibly leak their RSA
+private key due to this issue. Other protocol implementations that
+create many RSA signatures could also be impacted in the same way.
+https://groups.google.com/forum/#!topic/golang-dev/MEATuOi_ei4
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12383
+base-commit: 622eb5f69971d60c43e7bbb00195f5c1b1b41762
