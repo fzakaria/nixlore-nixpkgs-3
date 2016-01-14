@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_ristretto_misbehaves_=E2=80=93_no_image_display,_can't_brow?= =?utf-8?q?se_images?=
-Date: Sun, 03 Jan 2016 20:59:34 +0000
-Message-ID: <2946.c168540437@nixpkgs.nixlore.dev>
-In-Reply-To: <2946@nixpkgs.nixlore.dev>
-References: <2946@nixpkgs.nixlore.dev>
+Subject: Re: gnome3/nautilus cannot browse smb:// paths
+Date: Thu, 14 Jan 2016 11:33:33 +0000
+Message-ID: <2880.c171618799@nixpkgs.nixlore.dev>
+In-Reply-To: <2880@nixpkgs.nixlore.dev>
+References: <2880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2946#issuecomment-168540437
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2880#issuecomment-171618799
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirming that ristretto in master still shows no messages.
+Can we reopen this again? The smb support is missing again...
