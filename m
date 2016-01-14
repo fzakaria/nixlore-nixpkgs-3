@@ -1,15 +1,15 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "andrewrynhard" <andrewrynhard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Found workaround] Steam broken with radeon foss drivers on unstable (16.03pre71289.7ae05ed)
-Date: Thu, 14 Jan 2016 14:36:41 +0000
-Message-ID: <10950.c171659338@nixpkgs.nixlore.dev>
-In-Reply-To: <10950@nixpkgs.nixlore.dev>
-References: <10950@nixpkgs.nixlore.dev>
+Subject: Re: go get x509: failed to load system roots and no roots provided
+Date: Thu, 14 Jan 2016 16:36:35 +0000
+Message-ID: <10875.c171693574@nixpkgs.nixlore.dev>
+In-Reply-To: <10875@nixpkgs.nixlore.dev>
+References: <10875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10950#issuecomment-171659338
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10875#issuecomment-171693574
+X-GitHub-Login: andrewrynhard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately [it doesn't](https://gist.github.com/anonymous/f405b489654746901f3e).
+@pikajude this is with go1.5.
