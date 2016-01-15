@@ -1,16 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sddm : boot.cleanTmpDir = true makes login impossible
-Date: Fri, 15 Jan 2016 16:26:01 +0000
-Message-ID: <12375.c172006502@nixpkgs.nixlore.dev>
-In-Reply-To: <12375@nixpkgs.nixlore.dev>
-References: <12375@nixpkgs.nixlore.dev>
+Subject: Re: FreeCAD build fails
+Date: Fri, 15 Jan 2016 16:32:53 +0000
+Message-ID: <12401.c172008278@nixpkgs.nixlore.dev>
+In-Reply-To: <12401@nixpkgs.nixlore.dev>
+References: <12401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12375#issuecomment-172006502
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12401#issuecomment-172008278
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, indeed, I looked for it in `sddm.service` group.
-Back to the square one!
+BTW, I see a tag for eigen-3.2.7 but I'm leaving it to some users of it to test/update.
