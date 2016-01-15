@@ -1,21 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FreeCAD build fails
-Date: Fri, 15 Jan 2016 11:26:48 +0000
-Message-ID: <12401.c171937899@nixpkgs.nixlore.dev>
-In-Reply-To: <12401@nixpkgs.nixlore.dev>
-References: <12401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libspnav: init at 0.2.3
+Date: Fri, 15 Jan 2016 11:36:57 +0000
+Message-ID: <12402.c171939803@nixpkgs.nixlore.dev>
+In-Reply-To: <12402@nixpkgs.nixlore.dev>
+References: <12402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12401#issuecomment-171937899
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12402#issuecomment-171939803
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @7c6f434c alpha version as the default `eigen`?
-
-Oops, sorry. Will roll back after lunch if you don't roll it back 
-earlier.
-
-Was doing a mass update, tested another reverse dependency of eigen and
-didn't pay attention to its alpha status
+The expression for `libspnav-cube-example` isn't referenced in `all-packages.nix` and thus can't be used. As it's just an example, is it really necessary? In this case it should start with lib as it's an executable, IMHO.
