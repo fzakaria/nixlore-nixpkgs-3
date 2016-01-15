@@ -1,104 +1,54 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] melpaBuild: don't guess archive file name
-Date: Fri, 15 Jan 2016 23:02:21 +0000
-Message-ID: <12410.patch.18251778c956@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] melpaBuild: don't download dependencies
+Date: Fri, 15 Jan 2016 23:02:22 +0000
+Message-ID: <12410.patch.cd54d7af4712@nixpkgs.nixlore.dev>
 In-Reply-To: <12410@nixpkgs.nixlore.dev>
 References: <12410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12410/commits/18251778c956bf18a8a70d687ac2b66967c459dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12410/commits/cd54d7af471213736b989fcc16192f779ff13873
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-package-build can tell us exactly what the archive file name is, instead
-of globbing for it.
+Stop package.el from trying to download dependencies. It wouldn't work
+anyway.
 ---
- pkgs/build-support/emacs/melpa.nix    | 38 +++++++++++++--------------
- pkgs/build-support/emacs/melpa2nix.el |  9 ++++---
- 2 files changed, 25 insertions(+), 22 deletions(-)
+ pkgs/build-support/emacs/melpa2nix.el | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/emacs/melpa.nix b/pkgs/build-support/emacs/melpa.nix
-index ae228f48b025..fb2440811476 100644
---- a/pkgs/build-support/emacs/melpa.nix
-+++ b/pkgs/build-support/emacs/melpa.nix
-@@ -28,8 +28,6 @@ let
-     sha256 = "1biwg2pqmmdz5iwqbjdszljazqymvgyyjcnc255nr6qz8mhnx67j";
-   };
- 
--  fname = "${pname}-${version}";
--
-   targets = concatStringsSep " " (if files == null then fileSpecs else files);
- 
-   defaultMeta = {
-@@ -41,31 +39,33 @@ in
- import ./generic.nix { inherit lib stdenv emacs texinfo; } ({
-   inherit packageBuild;
- 
--  buildPhase = ''
--    runHook preBuild
-+  buildPhase =
-+    if recipeFile == null
-+      then ''
-+        runHook preBuild
- 
--    emacs --batch -Q -l $packageBuild -l ${./melpa2nix.el} \
--    ${if recipeFile == null
--      then
--      ''
--      -f melpa2nix-build-package \
--      ${pname} ${version} ${targets}
--      ''
--      else
-+        export archive=$(emacs --batch -Q -l $packageBuild -l ${./melpa2nix.el} \
-+            -f melpa2nix-build-package \
-+            ${pname} ${version} ${targets})
-+
-+        runHook postBuild
-       ''
--      -f melpa2nix-build-package-from-recipe \
--      ${recipeFile} ${version}
--      ''}
-+      else ''
-+        runHook preBuild
- 
--    runHook postBuild
--  '';
-+        export archive=$(emacs --batch -Q -l $packageBuild -l ${./melpa2nix.el} \
-+            -f melpa2nix-build-package-from-recipe \
-+            ${recipeFile} ${version})
-+
-+        runHook postBuild
-+      '';
- 
-   installPhase = ''
-     runHook preInstall
- 
-     emacs --batch -Q -l $packageBuild -l ${./melpa2nix.el} \
--      -f melpa2nix-install-package \
--      ${fname}.* $out/share/emacs/site-lisp/elpa
-+        -f melpa2nix-install-package \
-+        "$archive" "$out/share/emacs/site-lisp/elpa"
- 
-     runHook postInstall
-   '';
 diff --git a/pkgs/build-support/emacs/melpa2nix.el b/pkgs/build-support/emacs/melpa2nix.el
-index babca25277c8..ea5b1390ad8c 100644
+index ea5b1390ad8c..fb35fc681257 100644
 --- a/pkgs/build-support/emacs/melpa2nix.el
 +++ b/pkgs/build-support/emacs/melpa2nix.el
-@@ -40,8 +40,11 @@
-                                                version
-                                                files
-                                                package-build-working-dir
--                                               package-build-archive-dir)))
-+                                               package-build-archive-dir))
-+         (archive-file (package-build--archive-file-name archive-entry)))
+@@ -12,7 +12,7 @@
+   (pcase command-line-args-left
+     (`(,archive ,elpa)
+      (progn (setq package-user-dir elpa)
+-            (package-install-file archive)))))
++            (melpa2nix-install-file archive)))))
  
--    (package-build--message "Built in %.3fs, finished at %s"
-+    (progn
-+      (package-build--message "Built in %.3fs, finished at %s"
+ (defun melpa2nix-build-package ()
+   (if (not noninteractive)
+@@ -48,3 +48,20 @@
                              (time-to-seconds (time-since start-time))
--                            (current-time-string))))
-+                            (current-time-string))
-+      (princ (format "%s\n" archive-file)))))
+                             (current-time-string))
+       (princ (format "%s\n" archive-file)))))
++
++(defun melpa2nix-install-from-buffer ()
++  "Install a package from the current buffer."
++  (let ((pkg-desc (if (derived-mode-p 'tar-mode)
++                      (package-tar-file-info)
++                    (package-buffer-info))))
++    ;; Install the package itself.
++    (package-unpack pkg-desc)
++    pkg-desc))
++
++(defun melpa2nix-install-file (file)
++  "Install a package from a file.
++The file can either be a tar file or an Emacs Lisp file."
++  (with-temp-buffer
++    (insert-file-contents-literally file)
++    (when (string-match "\\.tar\\'" file) (tar-mode))
++    (melpa2nix-install-from-buffer)))
