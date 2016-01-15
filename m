@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kde5.dolphin: QPixmap problem
-Date: Fri, 15 Jan 2016 15:59:54 +0000
-Message-ID: <11556.c172000103@nixpkgs.nixlore.dev>
-In-Reply-To: <11556@nixpkgs.nixlore.dev>
-References: <11556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: Updates.
+Date: Fri, 15 Jan 2016 16:56:31 +0000
+Message-ID: <11682.c172014948@nixpkgs.nixlore.dev>
+In-Reply-To: <11682@nixpkgs.nixlore.dev>
+References: <11682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11556#issuecomment-172000103
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11682#issuecomment-172014948
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Which icon themes are installed in `/run/current-system/sw/share/icons`?
+I'm build-testing ce809f6 but it takes ages as I don't have any strong machine available this week. @joepie91: do you want to test it?
