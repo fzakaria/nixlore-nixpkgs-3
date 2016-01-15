@@ -1,46 +1,47 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] emacs-let-alist: use generated package
-Date: Fri, 15 Jan 2016 23:02:23 +0000
-Message-ID: <12410.patch.d40e9bed1514@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] emacs-auctex: 11.87.7 -> 11.89
+Date: Fri, 15 Jan 2016 23:02:24 +0000
+Message-ID: <12410.patch.e01a41aee1f0@nixpkgs.nixlore.dev>
 In-Reply-To: <12410@nixpkgs.nixlore.dev>
 References: <12410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12410/commits/d40e9bed1514f36f7750e508fa30afff68acf656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12410/commits/e01a41aee1f0e973fab9cbfdc9a004d82ddab23a
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Uses generated package from ELPA.
 ---
  pkgs/top-level/emacs-packages.nix | 17 -----------------
  1 file changed, 17 deletions(-)
 
 diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index f97659215fca..b2480ac78615 100644
+index b2480ac78615..44121945fece 100644
 --- a/pkgs/top-level/emacs-packages.nix
 +++ b/pkgs/top-level/emacs-packages.nix
-@@ -1172,23 +1172,6 @@ let
+@@ -235,23 +235,6 @@ let
      };
    };
  
--  let-alist = melpaBuild rec {
--    pname   = "let-alist";
--    version = "1.0.4";
+-  auctex = melpaBuild rec {
+-    pname   = "auctex";
+-    version = "11.87.7";
 -    src = fetchurl {
--      url    = "http://elpa.gnu.org/packages/${pname}-${version}.el";
--      sha256 = "07312bvvyz86lf64vdkxg2l1wgfjl25ljdjwlf1bdzj01c4hm88x";
+-      url    = "http://elpa.gnu.org/packages/${pname}-${version}.tar";
+-      sha256 = "07bhw8zc3d1f2basjy80njmxpsp4f70kg3ynkch9ghlai3mm2b7n";
 -    };
--    unpackPhase = "true";
 -    buildPhase = ''
--      cp $src ${pname}-${version}.el
+-      cp $src ${pname}-${version}.tar
 -    '';
 -    meta = {
--      description = "Easily let-bind values of an assoc-list by their names";
+-      description = "Extensible package for writing and formatting TeX files in GNU Emacs and XEmacs";
+-      homepage = https://www.gnu.org/software/auctex/;
 -      license = gpl3Plus;
 -    };
 -  };
 -
-   log4e = melpaBuild rec {
-     pname = "log4e";
-     version = "0.3.0";
+   autotetris = melpaBuild {
+     pname = "autotetris-mode";
+     version = "20141114.846";
