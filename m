@@ -1,16 +1,16 @@
-From: "heydojo" <heydojo@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] roccat-tools: init at 3.7.1
-Date: Fri, 15 Jan 2016 15:57:51 +0000
-Message-ID: <12382.c171999574@nixpkgs.nixlore.dev>
-In-Reply-To: <12382@nixpkgs.nixlore.dev>
-References: <12382@nixpkgs.nixlore.dev>
+Subject: Re: sddm : boot.cleanTmpDir = true makes login impossible
+Date: Fri, 15 Jan 2016 16:26:01 +0000
+Message-ID: <12375.c172006502@nixpkgs.nixlore.dev>
+In-Reply-To: <12375@nixpkgs.nixlore.dev>
+References: <12375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12382#issuecomment-171999574
-X-GitHub-Login: heydojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12375#issuecomment-172006502
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will re-evaluate my proposed merge and re-submit when I have made further suitable adjustments.
-ありがとうございます
+Ah, indeed, I looked for it in `sddm.service` group.
+Back to the square one!
