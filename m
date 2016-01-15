@@ -1,15 +1,15 @@
-From: "ericbmerritt" <ericbmerritt@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] Merge pull request #1 from ericbmerritt/erlang-improvements
-Date: Fri, 15 Jan 2016 22:22:01 +0000
-Message-ID: <12409.patch.0b1fffb3f33b@nixpkgs.nixlore.dev>
-In-Reply-To: <12409@nixpkgs.nixlore.dev>
-References: <12409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/56] qutebrowser: make youtube work again
+Date: Fri, 15 Jan 2016 22:31:23 +0000
+Message-ID: <12295.c172113641@nixpkgs.nixlore.dev>
+In-Reply-To: <12295@nixpkgs.nixlore.dev>
+References: <12295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12409/commits/0b1fffb3f33b92fb6dacc675f37a0727b06eb6a8
-X-GitHub-Login: ericbmerritt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12295#issuecomment-172113641
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0b1fffb3f33b92fb6dacc675f37a0727b06eb6a8 is a merge and has no patch of its own.]
+These updates cause mass-rebuild. Can you create a new PR with them to a `staging` branch (with qutebrowser also)?
