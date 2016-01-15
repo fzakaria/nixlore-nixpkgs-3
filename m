@@ -1,16 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "sjagoe" <sjagoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rkt: 0.14.0 -> 0.15.0
-Date: Fri, 15 Jan 2016 17:31:34 +0000
-Message-ID: <12323.c172026355@nixpkgs.nixlore.dev>
-In-Reply-To: <12323@nixpkgs.nixlore.dev>
-References: <12323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kernel: 4.1.13 -> 4.1.15
+Date: Fri, 15 Jan 2016 17:33:50 +0000
+Message-ID: <12408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12323#issuecomment-172026355
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12408
+X-GitHub-Login: sjagoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the libsystemd warning and cleans up a bit:
-https://gist.github.com/globin/8df634f91e7b18558ade
+Update to the latest (as of 2015-12-15) long-term support kernel.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12408
+base-commit: d4f9220ed202044c645b97b608d0d0b5088922b4
