@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] wrapFirefox renames
-Date: Fri, 15 Jan 2016 14:02:53 +0000
-Message-ID: <12299.c171968586@nixpkgs.nixlore.dev>
-In-Reply-To: <12299@nixpkgs.nixlore.dev>
-References: <12299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add iozone to repository, add self to maintainers.
+Date: Fri, 15 Jan 2016 14:07:45 +0000
+Message-ID: <12387.c171969706@nixpkgs.nixlore.dev>
+In-Reply-To: <12387@nixpkgs.nixlore.dev>
+References: <12387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12299#issuecomment-171968586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12387#issuecomment-171969706
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, I believe we still do need some general user-approachable framework for handling plugins.
+Yes, correct. On some occasions we also symlink together many output paths to create an environment with packages "installed in it", e.g. for `~/.nix-profile` or `/run/current-system/sw`.
