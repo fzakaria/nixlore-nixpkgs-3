@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rkt: 0.14.0 -> 0.15.0
-Date: Fri, 15 Jan 2016 15:39:25 +0000
-Message-ID: <12323.c171994077@nixpkgs.nixlore.dev>
-In-Reply-To: <12323@nixpkgs.nixlore.dev>
-References: <12323@nixpkgs.nixlore.dev>
+Subject: Re: Steam + Pulseaudio: Failed to connect to the context. Error: Connection refused
+Date: Fri, 15 Jan 2016 15:42:08 +0000
+Message-ID: <12406.c171995084@nixpkgs.nixlore.dev>
+In-Reply-To: <12406@nixpkgs.nixlore.dev>
+References: <12406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12323#issuecomment-171994077
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12406#issuecomment-171995084
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having errors that seem to originate from the interaction with systemd (https://gist.github.com/globin/69405b4d81f0c6a2f0fb#gistcomment-1671127)
+Whoopsies, I attached the wrong log. Sorry for that. [Fixed](https://gist.github.com/anonymous/dfad742e8e7725cc3499)
