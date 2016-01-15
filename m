@@ -1,37 +1,18 @@
-From: "Thomas Tuegel" <ttuegel@gmail.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] elpa2nix: fix packages with DOS line endings
-Date: Fri, 15 Jan 2016 23:02:29 +0000
-Message-ID: <12410.patch.9dfd9fe0bffe@nixpkgs.nixlore.dev>
-In-Reply-To: <12410@nixpkgs.nixlore.dev>
-References: <12410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openssh: 6.9p1 -> 7.1p2
+Date: Fri, 15 Jan 2016 23:06:30 +0000
+Message-ID: <12411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12410/commits/9dfd9fe0bffeadb1b1f0e6f56ec3245fe5a26097
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12411
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/emacs/elpa2nix.el | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+Successfully built locally.
+I notably have removed 2 obsolete patches that are already included in version `7.1p2`.
 
-diff --git a/pkgs/build-support/emacs/elpa2nix.el b/pkgs/build-support/emacs/elpa2nix.el
-index 3a2d65d640f4..7eef81b9e7ab 100644
---- a/pkgs/build-support/emacs/elpa2nix.el
-+++ b/pkgs/build-support/emacs/elpa2nix.el
-@@ -21,7 +21,10 @@
- (defun elpa2nix-install-file (file)
-   "Install a package from a file.
- The file can either be a tar file or an Emacs Lisp file."
--  (with-temp-buffer
--    (insert-file-contents-literally file)
--    (when (string-match "\\.tar\\'" file) (tar-mode))
--    (elpa2nix-install-from-buffer)))
-+  (let ((is-tar (string-match "\\.tar\\'" file)))
-+    (with-temp-buffer
-+      (if is-tar
-+          (insert-file-contents-literally file)
-+        (insert-file-contents file))
-+      (when is-tar (tar-mode))
-+      (elpa2nix-install-from-buffer))))
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12411
+base-commit: 26f221d6b62b24d48f79f22e7f12bb6ff10580da
