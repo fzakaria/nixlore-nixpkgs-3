@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "flosse" <flosse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox broken with new wrapper regime
-Date: Fri, 15 Jan 2016 12:23:39 +0000
-Message-ID: <12403.c171947392@nixpkgs.nixlore.dev>
-In-Reply-To: <12403@nixpkgs.nixlore.dev>
-References: <12403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libspnav: init at 0.2.3
+Date: Fri, 15 Jan 2016 12:26:01 +0000
+Message-ID: <12402.c171947722@nixpkgs.nixlore.dev>
+In-Reply-To: <12402@nixpkgs.nixlore.dev>
+References: <12402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12403#issuecomment-171947392
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12402#issuecomment-171947722
+X-GitHub-Login: flosse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not about the new wrapping. It's enough to revert 2e78e19de (the least important commit in there).
+Would you mind to review the change? Is there a better way to do it?
