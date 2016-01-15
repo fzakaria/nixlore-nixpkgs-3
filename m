@@ -1,22 +1,17 @@
 From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Found workaround] Steam broken with radeon foss drivers on unstable (16.03pre71289.7ae05ed)
-Date: Fri, 15 Jan 2016 12:58:50 +0000
-Message-ID: <10950.c171953542@nixpkgs.nixlore.dev>
-In-Reply-To: <10950@nixpkgs.nixlore.dev>
-References: <10950@nixpkgs.nixlore.dev>
+Subject: Re: Steam Controller unable to pair
+Date: Fri, 15 Jan 2016 15:44:39 +0000
+Message-ID: <10646.c171995669@nixpkgs.nixlore.dev>
+In-Reply-To: <10646@nixpkgs.nixlore.dev>
+References: <10646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10950#issuecomment-171953542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10646#issuecomment-171995669
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most games seem to run. I have been able to run and get into actual gameplay of
-- VVVVVV
-- The Stanley Parable (Source Engine)
-- Kerbal Space Program (Unity Engine)
-- Xenonauts
-- DOTA2 with Reborn Beta (Source 2)
+I own a steam controller and can reproduce the behaviour that I can use it wired but not wireless.
 
-I couldn't find any games that do not run so far.
+If anybody wants me to try something out, I'll do it.
