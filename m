@@ -1,15 +1,16 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] roccat-tools: init at 3.7.1
-Date: Fri, 15 Jan 2016 15:17:19 +0000
-Message-ID: <12382.c171988661@nixpkgs.nixlore.dev>
-In-Reply-To: <12382@nixpkgs.nixlore.dev>
-References: <12382@nixpkgs.nixlore.dev>
+Subject: Re: pypyPackages.mezzanine fails to build
+Date: Fri, 15 Jan 2016 15:19:14 +0000
+Message-ID: <12405.c171989125@nixpkgs.nixlore.dev>
+In-Reply-To: <12405@nixpkgs.nixlore.dev>
+References: <12405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12382#issuecomment-171988661
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12405#issuecomment-171989125
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, and go ahead and squash all follow-up commits into one.
+cc maintainer @prikhi
+Tests are already disabled so who knows whether this package actually works. Furthermore, [version 4.0.1](https://pypi.python.org/pypi/Mezzanine/4.0.1) is already available.
