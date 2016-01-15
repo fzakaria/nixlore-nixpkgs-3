@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/56] qutebrowser: make youtube work again
-Date: Fri, 15 Jan 2016 22:31:23 +0000
-Message-ID: <12295.c172113641@nixpkgs.nixlore.dev>
-In-Reply-To: <12295@nixpkgs.nixlore.dev>
-References: <12295@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] Emacs package updates
+Date: Fri, 15 Jan 2016 23:02:15 +0000
+Message-ID: <12410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12295#issuecomment-172113641
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12410
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These updates cause mass-rebuild. Can you create a new PR with them to a `staging` branch (with qutebrowser also)?
+Besides package updates, this also changes the format of the generated packages. Instead of generating JSON, the Nix expressions are generated directly. Despite this radical change, there is not a significant change in evaluation overhead.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12410
+base-commit: 61d7fde27c03b31abca9960fac8a2fd17cc398c3
