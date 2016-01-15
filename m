@@ -1,17 +1,17 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: init at 0.12.0
-Date: Fri, 15 Jan 2016 14:18:10 +0000
-Message-ID: <12301.c171972019@nixpkgs.nixlore.dev>
-In-Reply-To: <12301@nixpkgs.nixlore.dev>
-References: <12301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] xmpp-client, ricochet
+Date: Fri, 15 Jan 2016 14:21:21 +0000
+Message-ID: <12407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12301#issuecomment-171972019
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12407
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like blist doesn't support pypy : https://github.com/DanielStutzbach/blist/issues/68
+cleaned up version of #11979 and #11974
 
-I added `disabled = isPyPy;` to the package.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12407
+base-commit: 4a860b8fbfb264d5a754f59113b23e4093a51b7a
