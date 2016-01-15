@@ -1,59 +1,83 @@
 From: "codsl" <codsl@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] xmpp-client: init at dc9d6be
-Date: Fri, 15 Jan 2016 14:21:23 +0000
-Message-ID: <12407.patch.7ff4973d79dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ricochet: init at 1.1.1
+Date: Fri, 15 Jan 2016 14:21:24 +0000
+Message-ID: <12407.patch.79cc97c63740@nixpkgs.nixlore.dev>
 In-Reply-To: <12407@nixpkgs.nixlore.dev>
 References: <12407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12407/commits/7ff4973d79dc6861637fb4e3cc4b3ce797c8a34f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12407/commits/79cc97c63740c045b9716893a3b5cd7a4fa94c59
 X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix |  2 ++
- pkgs/top-level/go-packages.nix  | 16 ++++++++++++++++
- 2 files changed, 18 insertions(+)
+ .../instant-messengers/ricochet/default.nix   | 44 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/ricochet/default.nix
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8a07b7d2a98e..c4c05e62611e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13863,6 +13863,8 @@ let
-     GConf2 = gnome2.GConf;
-   };
- 
-+  xmpp-client = go15Packages.xmpp-client.bin // { outputs = [ "bin" ]; };
+diff --git a/pkgs/applications/networking/instant-messengers/ricochet/default.nix b/pkgs/applications/networking/instant-messengers/ricochet/default.nix
+new file mode 100644
+index 000000000000..58f2789679d6
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/ricochet/default.nix
+@@ -0,0 +1,44 @@
++{ stdenv, fetchurl, pkgconfig
++, qtbase, qttools, makeQtWrapper
++, qtmultimedia, qtquick1, qtquickcontrols
++, openssl, protobuf
++}:
 +
-   libxpdf = callPackage ../applications/misc/xpdf/libxpdf.nix { };
- 
-   xpra = callPackage ../tools/X11/xpra { inherit (texFunctions) fontsConf; };
-diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
-index 3efbc526b628..a2d112b922cc 100644
---- a/pkgs/top-level/go-packages.nix
-+++ b/pkgs/top-level/go-packages.nix
-@@ -3361,6 +3361,22 @@ let
-     sha256 = "0gljdfxqc94yb1kpqqrm5p94ph9dsxrzcixhdj6m92cwwa7z7p99";
-   };
- 
-+  xmpp-client = buildFromGitHub {
-+    rev      = "dc9d6be127f7c044ca0d56e5681c717a440ac177";
-+    owner    = "agl";
-+    repo     = "xmpp-client";
-+    sha256   = "1zxh88mfzvq7fzf0536qy8kpcl82nw4jwrvyb9z6lhwk05gmi3vi";
-+    disabled = isGo14;
-+    buildInputs = [ crypto net ];
++stdenv.mkDerivation rec {
++  name = "ricochet-${version}";
++  version = "1.1.1";
 +
-+    meta = with stdenv.lib; {
-+      description = "An XMPP client with OTR support";
-+      homepage = https://github.com/agl/xmpp-client;
-+      license = licenses.bsd3;
-+      maintainers = with maintainers; [ codsl ];
-+    };
++  src = fetchurl {
++    url = "https://github.com/ricochet-im/ricochet/archive/v${version}.tar.gz";
++    sha256 = "0y79igzgl9xn00981zcyxdlks7vnqxhb4rq3x8gwxm0yr98p39ms";
 +  };
 +
-   yaml-v1 = buildGoPackage rec {
-     name = "yaml-v1-${version}";
-     version = "git-2015-05-01";
++  buildInputs =
++    [
++      qtbase qttools qtmultimedia qtquick1 qtquickcontrols
++      openssl protobuf
++    ];
++
++  nativeBuildInputs = [ pkgconfig makeQtWrapper ];
++
++  preConfigure = ''
++    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE $(pkg-config --cflags openssl)"
++  '';
++
++  configureScript = "qmake";
++  dontAddPrefix = true;
++  configureFlags = [ "PREFIX=$(out)" "DEFINES+=RICOCHET_NO_PORTABLE" ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp ricochet $out/bin
++    wrapQtProgram $out/bin/ricochet
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Anonymous peer-to-peer instant messaging";
++    homepage = "https://ricochet.im";
++    license = licenses.bsd3;
++    maintainers = [ maintainers.codsl ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c4c05e62611e..0c04a0c12a14 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13000,6 +13000,8 @@ let
+ 
+   RhythmDelay = callPackage ../applications/audio/RhythmDelay { };
+ 
++  ricochet = qt5.callPackage ../applications/networking/instant-messengers/ricochet { };
++
+   rkt = callPackage ../applications/virtualization/rkt { };
+ 
+   rofi = callPackage ../applications/misc/rofi {
