@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pianobar: 2014.09.28 -> 2015.11.22
-Date: Fri, 15 Jan 2016 03:27:35 +0000
-Message-ID: <12398.c171863276@nixpkgs.nixlore.dev>
-In-Reply-To: <12398@nixpkgs.nixlore.dev>
-References: <12398@nixpkgs.nixlore.dev>
+Subject: Re: 15.09 branch wifi failure (regression)
+Date: Fri, 15 Jan 2016 03:53:03 +0000
+Message-ID: <12361.c171865863@nixpkgs.nixlore.dev>
+In-Reply-To: <12361@nixpkgs.nixlore.dev>
+References: <12361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12398#issuecomment-171863276
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12361#issuecomment-171865863
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @pSub to be a potential reviewer
+Could someone find a time to bisect between the 2 commits `45128de` (good) to `53286a8` (bad) which has 205 commits between the 2 states. I don't currently have the infrastructure to compile and test nixos builds.
