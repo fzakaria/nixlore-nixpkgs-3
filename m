@@ -1,15 +1,15 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "ericbmerritt" <ericbmerritt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lpod-python: init -> 1.1.5
-Date: Fri, 15 Jan 2016 21:26:28 +0000
-Message-ID: <12369.c172096612@nixpkgs.nixlore.dev>
-In-Reply-To: <12369@nixpkgs.nixlore.dev>
-References: <12369@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] Improvements for Erlang support in Nix
+Date: Fri, 15 Jan 2016 22:21:48 +0000
+Message-ID: <12409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12369#issuecomment-172096612
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12409
+X-GitHub-Login: ericbmerritt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, I think some work was done once on adding Python 3 support, but I don't think it was finished.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12409
+base-commit: df7139de360b0c152b72a4906a520884a84a37bf
