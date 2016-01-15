@@ -1,24 +1,37 @@
-From: "heydojo" <heydojo@users.noreply.github.com>
+From: "joepie91" <joepie91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] roccat-tools: init at 3.7.1
-Date: Fri, 15 Jan 2016 06:56:49 +0000
-Message-ID: <12382.c171885811@nixpkgs.nixlore.dev>
-In-Reply-To: <12382@nixpkgs.nixlore.dev>
-References: <12382@nixpkgs.nixlore.dev>
+Subject: Cannot use nix-env from regular user
+Date: Fri, 15 Jan 2016 07:52:00 +0000
+Message-ID: <12399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12382#issuecomment-171885811
-X-GitHub-Login: heydojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12399
+X-GitHub-Login: joepie91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga @jgillich could you please let me know if
-
+Like #5713, I was unable to install packages from my limited user. However, I am using Bash, not zsh. My NixOS version is `15.09.911.53286a8 (Dingo)`.
 ```
-maintainers = [ maintainers.heydojo ];
+[sven@nixos:~]$ nix-env -i openttd
+error: Nix database directory ���/nix/var/nix/db��� is not writable: Permission denied
 ```
+(Ignore the mojibake, I'm having some trouble with my local shell - this is in an SSH session.)
 
-is correct?
+I followed the suggested workaround by specifying `export NIX_REMOTE=daemon`, which worked. I also attempted to set `programs.bash.enable = true;`, which resulted in this message after a rebuild:
+```
+warning: The option `programs.bash.enable' defined in your configuration no longer has any effect; please remove it.
+```
+However, no `.bashrc`, `.bash_profile` or `.profile` was generated for my user _at all_, with or without the setting. The following is my `extraUsers` configuration in `/etc/nixos/configuration.nix`:
+``` nix
+  users.extraUsers.sven = {
+    isNormalUser = true;
+    uid = 1000;
+    openssh.authorizedKeys.keys = ["<snip>"];
+  };
+```
+Is there something I'm missing here, or is this actually a bug?
 
-@nckx is using a different stanza in a recent commit d1440745c6e6f6ee611679dc30b40cb963724427 and it looks like maintainers.heydojo is blocking a travis-ci pass.
-Thanks
+EDIT: To clarify, I've SSH'ed in as root, and did `su sven` to drop down to the user.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12399
