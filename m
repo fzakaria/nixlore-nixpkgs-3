@@ -1,15 +1,17 @@
-From: "heydojo" <heydojo@users.noreply.github.com>
+From: "gleber" <gleber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kde5 : module org.kde.bluezqt is not installed
-Date: Sat, 16 Jan 2016 11:41:34 +0000
-Message-ID: <12415.c172192249@nixpkgs.nixlore.dev>
-In-Reply-To: <12415@nixpkgs.nixlore.dev>
-References: <12415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Improvements for Erlang support in Nix
+Date: Sat, 16 Jan 2016 11:53:03 +0000
+Message-ID: <12409.c172195185@nixpkgs.nixlore.dev>
+In-Reply-To: <12409@nixpkgs.nixlore.dev>
+References: <12409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12415#issuecomment-172192249
-X-GitHub-Login: heydojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12409#issuecomment-172195185
+X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also relate to this issue: the send to bluetooth context menu item does not appear when I right click on a file within dolphin file manager.
+That's a part of #11748
+
+@peti @sjmackenzie Please take a look.
