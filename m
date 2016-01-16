@@ -1,26 +1,22 @@
-From: "heydojo" <heydojo@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sddm : boot.cleanTmpDir = true makes login impossible
-Date: Sat, 16 Jan 2016 05:28:44 +0000
-Message-ID: <12375.c172159977@nixpkgs.nixlore.dev>
-In-Reply-To: <12375@nixpkgs.nixlore.dev>
-References: <12375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] qutebrowser: fix youtube segfaults and certificate problems
+Date: Sat, 16 Jan 2016 06:31:07 +0000
+Message-ID: <12414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12375#issuecomment-172159977
-X-GitHub-Login: heydojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12414
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found it.
+This is PR #12295, now against staging.
 
-```
-boot.cleanTmpDir = true;
-```
+Right now in master, qutebrowser segfaults when visiting youtube.  To sum up:
+- There was a mismatch in the Qt plugins used (5.5 library vs. 5.4 plugins)
+- In addition, there was a mismatch in the GStreamer plugins used (1.0 vs 0.10)
+- But then, libsoup/glib-networking did not like the current `/etc/ssl/certs/ca-certificates.crt`, so I had to upgrade them as well (the reason for the mass-rebuild)
 
-in configuration.nix. I think it was cleaning out /tmp after the sockets were being created.
-The system should really wait until boot.cleanTmpDir has completed until the go ahead is given to start anything which needs to write into /tmp.
-
-That being said; I am pretty happy because I can now run kde 5.
-So the issue is a systemd service issue relating to boot.cleanTmpDir.
-IMO boot.cleanTmpDir should really be a shutdown clean tmp dir instead. I can't think of any reasons to need to clean tmp at start up.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12414
+base-commit: 2d0893088fff99e1c0c438ba7b4c42ac6769af75
