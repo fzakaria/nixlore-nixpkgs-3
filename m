@@ -1,41 +1,50 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] glib-networking: 2.44.0 -> 2.46.1
-Date: Sat, 16 Jan 2016 06:31:10 +0000
-Message-ID: <12414.patch.e8980608c6c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] libsoup: 2.50.0 -> 2.52.2
+Date: Sat, 16 Jan 2016 06:31:11 +0000
+Message-ID: <12414.patch.c7e48a3eb8be@nixpkgs.nixlore.dev>
 In-Reply-To: <12414@nixpkgs.nixlore.dev>
 References: <12414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12414/commits/e8980608c6c404fb4d41aff589d4e4a9a4a6287b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12414/commits/c7e48a3eb8bea1feaa71fc70a6daa0a2e6bcfd71
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/glib-networking/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libsoup/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/glib-networking/default.nix b/pkgs/development/libraries/glib-networking/default.nix
-index a17b7a21409b..6bb3c8c1e5a2 100644
---- a/pkgs/development/libraries/glib-networking/default.nix
-+++ b/pkgs/development/libraries/glib-networking/default.nix
-@@ -2,15 +2,15 @@
- , gsettings_desktop_schemas }:
- 
+diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
+index f71cc77321a5..3d10e6135055 100644
+--- a/pkgs/development/libraries/libsoup/default.nix
++++ b/pkgs/development/libraries/libsoup/default.nix
+@@ -3,15 +3,15 @@
+ , libintlOrEmpty
+ , intltool, python }:
  let
--  ver_maj = "2.44";
--  ver_min = "0";
-+  ver_maj = "2.46";
-+  ver_min = "1";
+-  majorVersion = "2.50";
+-  version = "${majorVersion}.0";
++  majorVersion = "2.52";
++  version = "${majorVersion}.2";
  in
- stdenv.mkDerivation rec {
-   name = "glib-networking-${ver_maj}.${ver_min}";
+ stdenv.mkDerivation {
+   name = "libsoup-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/glib-networking/${ver_maj}/${name}.tar.xz";
--    sha256 = "8f8a340d3ba99bfdef38b653da929652ea6640e27969d29f7ac51fbbe11a4346";
-+    sha256 = "1cchmi08jpjypgmm9i7xzh5qfg2q5k61kry9ns8mhw3z44a440ym";
+     url = "mirror://gnome/sources/libsoup/${majorVersion}/libsoup-${version}.tar.xz";
+-    sha256 = "1e01365ac4af3817187ea847f9d3588c27eee01fc519a5a7cb212bb78b0f667b";
++    sha256 = "1p4k40y2gikr6m8p3hm0vswdzj2pj133dckipd2jk5bxbj5n4mfv";
    };
  
-   configureFlags = "--with-ca-certificates=/etc/ssl/certs/ca-certificates.crt";
+   patchPhase = ''
+@@ -25,7 +25,7 @@ stdenv.mkDerivation {
+   passthru.propagatedUserEnvPackages = [ glib_networking ];
+ 
+   # glib_networking is a runtime dependency, not a compile-time dependency
+-  configureFlags = "--disable-tls-check" + stdenv.lib.optionalString (!gnomeSupport) " --without-gnome";
++  configureFlags = "--disable-tls-check --enable-vala=no" + stdenv.lib.optionalString (!gnomeSupport) " --without-gnome";
+ 
+   NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-lintl";
+ 
