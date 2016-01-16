@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Rmilter+rspamd packages and NixOS modules
-Date: Sat, 16 Jan 2016 14:25:49 +0000
-Message-ID: <12419.c172212121@nixpkgs.nixlore.dev>
-In-Reply-To: <12419@nixpkgs.nixlore.dev>
-References: <12419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aria2: 1.19.2 -> 1.19.3
+Date: Sat, 16 Jan 2016 14:35:21 +0000
+Message-ID: <12423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12419#issuecomment-172212121
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12423
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. :+1:
+Successfully built locally.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12423
+base-commit: 7824b8c3308c26c77b1fbceaee1970af48a19ee7
