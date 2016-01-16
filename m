@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Emacs package updates
-Date: Sat, 16 Jan 2016 10:34:22 +0000
-Message-ID: <12410.c172181871@nixpkgs.nixlore.dev>
-In-Reply-To: <12410@nixpkgs.nixlore.dev>
-References: <12410@nixpkgs.nixlore.dev>
+Subject: Re: kde5 : module org.kde.bluezqt is not installed
+Date: Sat, 16 Jan 2016 11:41:34 +0000
+Message-ID: <12415.c172192249@nixpkgs.nixlore.dev>
+In-Reply-To: <12415@nixpkgs.nixlore.dev>
+References: <12415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12410#issuecomment-172181871
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12415#issuecomment-172192249
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If those are generated, could they be in one file? It impacts Nix IO if we have so many files.
+Also relate to this issue: the send to bluetooth context menu item does not appear when I right click on a file within dolphin file manager.
