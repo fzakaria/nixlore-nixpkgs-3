@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aria2: 1.19.2 -> 1.19.3
-Date: Sat, 16 Jan 2016 14:35:24 +0000
-Message-ID: <12423.c172212596@nixpkgs.nixlore.dev>
-In-Reply-To: <12423@nixpkgs.nixlore.dev>
-References: <12423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lpod-python: init -> 1.1.5
+Date: Sat, 16 Jan 2016 14:37:53 +0000
+Message-ID: <12369.c172212712@nixpkgs.nixlore.dev>
+In-Reply-To: <12369@nixpkgs.nixlore.dev>
+References: <12369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12423#issuecomment-172212596
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12369#issuecomment-172212712
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @jgeerds, @edolstra and @wkennington to be potential reviewers
+Could you rebase and squash your commits. Then it's ready to be merged.
