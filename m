@@ -1,60 +1,76 @@
 From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] rmilter: init at 1.6.7
-Date: Sat, 16 Jan 2016 13:22:44 +0000
-Message-ID: <12419.patch.59f0090ded45@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] rspamd: init at git-2016-01-11
+Date: Sat, 16 Jan 2016 13:22:45 +0000
+Message-ID: <12419.patch.480083922c02@nixpkgs.nixlore.dev>
 In-Reply-To: <12419@nixpkgs.nixlore.dev>
 References: <12419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12419/commits/59f0090ded45228efe6a548e8f351e8fc8d579a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12419/commits/480083922c0218c253353df362ba0f2bd02585b2
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mail/rmilter/default.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/servers/mail/rmilter/default.nix
+ pkgs/servers/mail/rspamd/default.nix | 38 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/servers/mail/rspamd/default.nix
 
-diff --git a/pkgs/servers/mail/rmilter/default.nix b/pkgs/servers/mail/rmilter/default.nix
+diff --git a/pkgs/servers/mail/rspamd/default.nix b/pkgs/servers/mail/rspamd/default.nix
 new file mode 100644
-index 000000000000..45c625466280
+index 000000000000..a3b20820a6e0
 --- /dev/null
-+++ b/pkgs/servers/mail/rmilter/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchFromGitHub, cmake, bison, flex, openssl, pcre, libmilter, opendkim }:
++++ b/pkgs/servers/mail/rspamd/default.nix
+@@ -0,0 +1,38 @@
++{ stdenv, fetchFromGitHub, cmake, perl
++ ,file , glib, gmime, libevent, luajit, openssl, pcre, pkgconfig, sqlite }:
++
++let libmagic = file;  # libmagic provided buy file package ATM
++in
 +
 +stdenv.mkDerivation rec {
-+  name = "rmilter-${version}";
-+  version = "1.6.7";
++  name = "rspamd-${version}";
++  version = "git-2016-01-16";
 +  src = fetchFromGitHub {
 +    owner = "vstakhov";
-+    repo = "rmilter";
-+    rev = version;
-+    sha256 = "1syviydlv4m1isl0r52sk4s0a75fyk788j1z3yvfzzf1hga333gn";
++    repo = "rspamd";
++    rev = "04bfc92c1357c0f908ce9371ab303f8bf57657df";
++    sha256 = "1zip1msjjy5q7jcsn4l0yyg92c3wdsf1v5jv1acglrih8dbfl7zj";
 +  };
 +
-+  nativeBuildInputs = [ bison cmake flex ];
-+  buildInputs = [ libmilter openssl pcre opendkim];
++  nativeBuildInputs = [ cmake pkgconfig perl ];
++  buildInputs = [ glib gmime libevent libmagic luajit openssl pcre sqlite];
++
++  postPatch = ''
++    substituteInPlace conf/common.conf --replace "\$CONFDIR/rspamd.conf.local" "/etc/rspamd/rspamd.conf.local"
++    substituteInPlace conf/common.conf --replace "\$CONFDIR/rspamd.conf.local.override" "/etc/rspamd/rspamd.conf.local.override"
++  '';
++
++  cmakeFlags = ''
++    -DDEBIAN_BUILD=ON
++    -DRUNDIR=/var/run/rspamd
++    -DDBDIR=/var/lib/rspamd
++    -DLOGDIR=/var/log/rspamd
++  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = "https://github.com/vstakhov/rmilter";
++    homepage = "https://github.com/vstakhov/rspamd";
 +    license = licenses.bsd2; 
-+    description = "server, used to integrate rspamd and milter compatible MTA, for example postfix or sendmail";
++    description = "advanced spam filtering system";
 +    maintainer = maintainers.avnik;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5d52c89d0590..2e8e04ab516e 100644
+index 2e8e04ab516e..ef7a777f3c15 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9370,6 +9370,8 @@ let
+@@ -9372,6 +9372,8 @@ let
  
-   postsrsd = callPackage ../servers/mail/postsrsd { };
+   rmilter = callPackage ../servers/mail/rmilter { };
  
-+  rmilter = callPackage ../servers/mail/rmilter { };
++  rspamd = callPackage ../servers/mail/rspamd { };
 +
    pshs = callPackage ../servers/http/pshs { };
  
