@@ -1,15 +1,15 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "MasseGuillaume" <MasseGuillaume@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dnsmasq should have dependency on networking.extraHosts for restarting purposes
-Date: Wed, 13 Jan 2016 16:50:15 +0000
-Message-ID: <8874.closed.1452703815@nixpkgs.nixlore.dev>
-In-Reply-To: <8874@nixpkgs.nixlore.dev>
-References: <8874@nixpkgs.nixlore.dev>
+Subject: Re: Request: package for limetext
+Date: Sat, 16 Jan 2016 01:26:10 +0000
+Message-ID: <9041.c172143029@nixpkgs.nixlore.dev>
+In-Reply-To: <9041@nixpkgs.nixlore.dev>
+References: <9041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8874
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9041#issuecomment-172143029
+X-GitHub-Login: MasseGuillaume
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+wip here: https://github.com/MasseGuillaume/nixpkgs/commit/3123399c651991f40184ed6760e5e4563af9fd9b
