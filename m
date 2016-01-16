@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: 6.9p1 -> 7.1p2
-Date: Fri, 15 Jan 2016 23:48:25 +0000
-Message-ID: <12411.c172128255@nixpkgs.nixlore.dev>
-In-Reply-To: <12411@nixpkgs.nixlore.dev>
-References: <12411@nixpkgs.nixlore.dev>
+Subject: Re: darwin: nodejs-5_x : no-xcode.patch fails
+Date: Sat, 16 Jan 2016 00:05:14 +0000
+Message-ID: <12305.c172132640@nixpkgs.nixlore.dev>
+In-Reply-To: <12305@nixpkgs.nixlore.dev>
+References: <12305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12411#issuecomment-172128255
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12305#issuecomment-172132640
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: Also had that on my TODO list.
+@copumpkin I reverted that commit but that was not it - the patch still fails to apply
