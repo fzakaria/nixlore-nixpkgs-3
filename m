@@ -1,22 +1,67 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] qutebrowser: fix youtube segfaults and certificate problems
-Date: Sat, 16 Jan 2016 06:31:07 +0000
-Message-ID: <12414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] qutebrowser: use correct plugin versions
+Date: Sat, 16 Jan 2016 06:31:08 +0000
+Message-ID: <12414.patch.dbd3a5ff20d4@nixpkgs.nixlore.dev>
+In-Reply-To: <12414@nixpkgs.nixlore.dev>
+References: <12414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12414/commits/dbd3a5ff20d446c134740a9e8d98bc1a0cf7f9b4
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is PR #12295, now against staging.
-
-Right now in master, qutebrowser segfaults when visiting youtube.  To sum up:
-- There was a mismatch in the Qt plugins used (5.5 library vs. 5.4 plugins)
-- In addition, there was a mismatch in the GStreamer plugins used (1.0 vs 0.10)
-- But then, libsoup/glib-networking did not like the current `/etc/ssl/certs/ca-certificates.crt`, so I had to upgrade them as well (the reason for the mass-rebuild)
-
+Since PyQt uses Qt 5.5, we need to use the Qt plugins from 5.5 as well,
+and gstreamer plugins from 1.0.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/12414
-base-commit: 2d0893088fff99e1c0c438ba7b4c42ac6769af75
+ .../networking/browsers/qutebrowser/default.nix        | 10 ++++++----
+ pkgs/top-level/all-packages.nix                        |  3 ++-
+ 2 files changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+index c1c7a1297ce2..957ba9885788 100644
+--- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
++++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchgit, python, buildPythonPackage, qtmultimedia, pyqt5
+-, jinja2, pygments, pyyaml, pypeg2, gst_plugins_base, gst_plugins_good
+-, gst_ffmpeg }:
++, jinja2, pygments, pyyaml, pypeg2, gst-plugins-base, gst-plugins-good
++, gst-plugins-bad, gst-libav, wrapGAppsHook, glib_networking }:
+ 
+ let version = "0.4.1"; in
+ 
+@@ -17,13 +17,15 @@ buildPythonPackage {
+   # Needs tox
+   doCheck = false;
+ 
++  buildInputs = [ wrapGAppsHook
++    gst-plugins-base gst-plugins-good gst-plugins-bad gst-libav
++    glib_networking ];
++
+   propagatedBuildInputs = [
+     python pyyaml pyqt5 jinja2 pygments pypeg2
+   ];
+ 
+   makeWrapperArgs = ''
+-    --prefix GST_PLUGIN_PATH : "${stdenv.lib.makeSearchPath "lib/gstreamer-0.10"
+-       [ gst_plugins_base gst_plugins_good gst_ffmpeg ]}"
+     --prefix QT_PLUGIN_PATH : "${qtmultimedia}/lib/qt5/plugins"
+   '';
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 85780ec218b1..009bb39761e4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12974,8 +12974,9 @@ let
+     gst_plugins_bad = null;
+   };
+ 
+-  qutebrowser = qt5.callPackage ../applications/networking/browsers/qutebrowser {
++  qutebrowser = qt55.callPackage ../applications/networking/browsers/qutebrowser {
+     inherit (python34Packages) buildPythonPackage python pyqt5 jinja2 pygments pyyaml pypeg2;
++    inherit (gst_all_1) gst-plugins-base gst-plugins-good gst-plugins-bad gst-libav;
+   };
+ 
+   rabbitvcs = callPackage ../applications/version-management/rabbitvcs {};
