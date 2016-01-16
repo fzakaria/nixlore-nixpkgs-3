@@ -1,16 +1,15 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: plex: Incorrect permissions on initial setup
-Date: Sat, 16 Jan 2016 14:18:43 +0000
-Message-ID: <12422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Improvements for Erlang support in Nix
+Date: Sat, 16 Jan 2016 14:25:06 +0000
+Message-ID: <12409.merged.1452954306@nixpkgs.nixlore.dev>
+In-Reply-To: <12409@nixpkgs.nixlore.dev>
+References: <12409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12422
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12409
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On a computer which did not previously have Plex installed, after setting services.plex.enable = true, a /var/lib/plex/ subdirectory was created with owner root:root. This made Plex fail to start, necessitating a manual chown.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/12422
+Merged into master as 7824b8c3308c26c77b1fbceaee1970af48a19ee7.
