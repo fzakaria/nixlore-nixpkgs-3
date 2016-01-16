@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unrar: 5.2.7 -> 5.3.9
-Date: Sat, 16 Jan 2016 20:11:45 +0000
-Message-ID: <12426.merged.1452975105@nixpkgs.nixlore.dev>
-In-Reply-To: <12426@nixpkgs.nixlore.dev>
-References: <12426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Emacs package updates
+Date: Sat, 16 Jan 2016 20:27:05 +0000
+Message-ID: <12410.c172253949@nixpkgs.nixlore.dev>
+In-Reply-To: <12410@nixpkgs.nixlore.dev>
+References: <12410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12426
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12410#issuecomment-172253949
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e20ec1b12b5508b798b0a175b22bc74788b5af3c.
+> This can easily be solved by serializing the intermediate structures in emacs2nix (I highly recommend `safecopy` and/or `acid-state` packages here since they can implement all of that with a couple of lines of code (Template Haskell FTW!) ++ a hopefully trivial merge function).
+
+I can also take another look at `hnix`. When I started `emacs2nix` I wasn't impressed with its pretty-printer, though.
