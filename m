@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add volume and cd events to acpid configuration
-Date: Sun, 17 Jan 2016 12:06:52 +0000
-Message-ID: <12441.c172318032@nixpkgs.nixlore.dev>
-In-Reply-To: <12441@nixpkgs.nixlore.dev>
-References: <12441@nixpkgs.nixlore.dev>
+Subject: Re: plex: Incorrect permissions on initial setup
+Date: Sun, 17 Jan 2016 12:08:04 +0000
+Message-ID: <12422.c172318118@nixpkgs.nixlore.dev>
+In-Reply-To: <12422@nixpkgs.nixlore.dev>
+References: <12422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12441#issuecomment-172318032
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12422#issuecomment-172318118
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra, @nbp and @kosmikus to be potential reviewers
+The referenced commit should fix your issue. If not, please reopen.
