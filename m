@@ -1,16 +1,16 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sopel: init at 6.1.1
-Date: Sun, 17 Jan 2016 11:14:50 +0000
-Message-ID: <12434.c172314797@nixpkgs.nixlore.dev>
-In-Reply-To: <12434@nixpkgs.nixlore.dev>
-References: <12434@nixpkgs.nixlore.dev>
+Subject: Re: ffmpeg-2.x vulnerabilities
+Date: Sun, 17 Jan 2016 11:33:17 +0000
+Message-ID: <12437.c172315621@nixpkgs.nixlore.dev>
+In-Reply-To: <12437@nixpkgs.nixlore.dev>
+References: <12437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12434#issuecomment-172314797
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12437#issuecomment-172315621
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good.
-Would you be interested in adding yourself as maintainer?
+- [ ] It's likely that kodi/xbmc remains vulnerable.
+- [ ] Audacity on 15.09 is older, so the patch used on master doesn't apply and wouldn't be enough anyway.
