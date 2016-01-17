@@ -1,15 +1,19 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "zohl" <zohl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME Shell forgets about running Chromium (spawns new instances)
-Date: Sun, 17 Jan 2016 16:06:26 +0000
-Message-ID: <12433.c172344978@nixpkgs.nixlore.dev>
-In-Reply-To: <12433@nixpkgs.nixlore.dev>
-References: <12433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add ChromiumOS kernels
+Date: Sun, 17 Jan 2016 16:28:59 +0000
+Message-ID: <12309.c172347131@nixpkgs.nixlore.dev>
+In-Reply-To: <12309@nixpkgs.nixlore.dev>
+References: <12309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12433#issuecomment-172344978
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12309#issuecomment-172347131
+X-GitHub-Login: zohl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually I was wrong, I can reproduce it with Chromium. Doesn't matter whether I install it in the user or system profile.
+@colemickens, I added a nix-expression for the latest Raphael's kernel (4.4) but haven't opened a pull request yet.
+
+The problem is that I was unable to boot successfully: part of my system resides on external usb drive and initrd cannot access it. I suspect there are missing modules as the drive is recognized in the emergency terminal. The same story for 4.3 kernel which worked well when my system was completely on internal drive.
+
+You can check my repository's branch (https://github.com/zohl/nixpkgs/tree/linux-samus) for the nix-expression and test it yourself. If it works well in your case, I'll open a PR and try to fix my initrd.
