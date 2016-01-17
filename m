@@ -1,36 +1,30 @@
-From: "Svein Ove Aas" <svein.ove@aas.no>
+From: "badmutex" <badmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fgallery: 1.7 -> 1.8
-Date: Sun, 17 Jan 2016 04:06:23 +0000
-Message-ID: <12435.patch.d1097a6d347f@nixpkgs.nixlore.dev>
-In-Reply-To: <12435@nixpkgs.nixlore.dev>
-References: <12435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] popfile: init at 1.1.3
+Date: Sun, 17 Jan 2016 04:16:02 +0000
+Message-ID: <12436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12435/commits/d1097a6d347f09976525fd798fb57ca2a55d1529
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12436
+X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/fgallery/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I've tested popfile with imap on 64 bit linux NixOS 15.09.
 
-diff --git a/pkgs/tools/graphics/fgallery/default.nix b/pkgs/tools/graphics/fgallery/default.nix
-index 4b0531aa1ced..6b8de80ee70e 100644
---- a/pkgs/tools/graphics/fgallery/default.nix
-+++ b/pkgs/tools/graphics/fgallery/default.nix
-@@ -11,11 +11,11 @@
- #   fatal("cannot run \"facedetect\" (see http://www.thregr.org/~wavexx/hacks/facedetect/)");
- 
- stdenv.mkDerivation rec {
--  name = "fgallery-1.7";
-+  name = "fgallery-1.8";
- 
-   src = fetchurl {
-     url = "http://www.thregr.org/~wavexx/software/fgallery/releases/${name}.zip";
--    sha256 = "1iix6p8viwnsq3zn9vg99sx20nmgk2p5als3j1lk914nz3anvai4";
-+    sha256 = "1n237sk7fm4yrpn69qaz9fwbjl6i94y664q7d16bhngrcil3bq1d";
-   };
- 
-   buildInputs = [ unzip makeWrapper perl ImageExifTool JSON ];
+Some important notes: default popfile configuration assumes 
+1. the ability to modify the contents of its installation directory 
+2. it is being run from its installation directory
+
+To get around this,  specify `POPFILE_USER` and `POPFILE_ROOT` before calling `popfile.pl`.
+For instance, while testing, I ran it like so:
+
+```
+POPFILE_ROOT=$(readlink -f result/bin) POPFILE_USER=/tmp/popfile-test ./result/bin/popfile.pl
+```
+
+The details on what these variables do is provided in the [popfile documentation](http://getpopfile.org/docs/howtos:multiusers).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12436
+base-commit: eeb3600e55649f143291aafcf86538f43f517f4f
