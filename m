@@ -1,45 +1,46 @@
 From: "tv" <tv@krebsco.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] minidb: init at 2.0.1
-Date: Sun, 17 Jan 2016 21:08:23 +0000
-Message-ID: <12445.patch.ceaec1a10810@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] urlwatch: 1.18 -> 2.0
+Date: Sun, 17 Jan 2016 21:08:24 +0000
+Message-ID: <12445.patch.180655290da0@nixpkgs.nixlore.dev>
 In-Reply-To: <12445@nixpkgs.nixlore.dev>
 References: <12445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12445/commits/ceaec1a10810cacc70c9ddc8871db75b391b27f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12445/commits/180655290da0fc565df216b1869e558e8ea2096a
 X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/tools/networking/urlwatch/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d866a6a98487..b407561f56ac 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3542,6 +3542,22 @@ in modules // {
-     };
+diff --git a/pkgs/tools/networking/urlwatch/default.nix b/pkgs/tools/networking/urlwatch/default.nix
+index bd580d28320b..ef420961a1f3 100644
+--- a/pkgs/tools/networking/urlwatch/default.nix
++++ b/pkgs/tools/networking/urlwatch/default.nix
+@@ -1,16 +1,18 @@
+ { stdenv, fetchurl, python3Packages }:
+ 
+ python3Packages.buildPythonPackage rec {
+-  name = "urlwatch-1.18";
++  name = "urlwatch-2.0";
+ 
+   src = fetchurl {
+     url = "http://thp.io/2008/urlwatch/${name}.tar.gz";
+-    sha256 = "090qfgx249ks7103sap6w47f8302ix2k46wxhfssxwsqcqdl25vb";
++    sha256 = "0j38qzw4jxw41vnnpi6j851hqpv8d6p1cbni6cv8r2vqf5307s3b";
    };
  
-+  minidb = buildPythonPackage rec {
-+    name = "minidb-2.0.1";
-+
-+    src = pkgs.fetchurl {
-+      url = "https://thp.io/2010/minidb/${name}.tar.gz";
-+      sha256 = "1x958zr9jc26vaqij451qb9m2l7apcpz34ir9fwfjg4fwv24z2dy";
-+    };
-+
-+    meta = {
-+      description = "A simple SQLite3-based store for Python objects";
-+      homepage = https://thp.io/2010/minidb/;
-+      license = stdenv.lib.licenses.isc;
-+      maintainers = [ stdenv.lib.maintainers.tv ];
-+    };
-+  };
-+
-   mixpanel = buildPythonPackage rec {
-     version = "4.0.2";
-     name = "mixpanel-${version}";
+-  patchPhase = ''
+-    ./convert-to-python3.sh
+-  '';
++  propagatedBuildInputs = with python3Packages; [
++    keyring
++    minidb
++    pyyaml
++  ];
+ 
+   postFixup = ''
+     wrapProgram "$out/bin/urlwatch" --prefix "PYTHONPATH" : "$PYTHONPATH"
