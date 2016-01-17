@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lean: update and add wrapper for linja
-Date: Sun, 17 Jan 2016 19:00:16 +0000
-Message-ID: <12443.merged.1453057216@nixpkgs.nixlore.dev>
-In-Reply-To: <12443@nixpkgs.nixlore.dev>
-References: <12443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libspnav: init at 0.2.3
+Date: Sun, 17 Jan 2016 19:23:44 +0000
+Message-ID: <12402.c172368953@nixpkgs.nixlore.dev>
+In-Reply-To: <12402@nixpkgs.nixlore.dev>
+References: <12402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12443
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12402#issuecomment-172368953
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff837f92880721f1ef5ca71fbe65ad8d61cd12bc.
+I'd prefer splitting the cube example into a seperate derivation called spnav-cube-example referenced from all-packages.nix
