@@ -1,19 +1,15 @@
-From: "mboes" <mboes@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add library function for building Stack projects.
-Date: Sun, 17 Jan 2016 20:30:15 +0000
-Message-ID: <11687.c172378119@nixpkgs.nixlore.dev>
-In-Reply-To: <11687@nixpkgs.nixlore.dev>
-References: <11687@nixpkgs.nixlore.dev>
+Subject: Re: urlwatch: username:password@url domains do not work
+Date: Sun, 17 Jan 2016 21:24:20 +0000
+Message-ID: <12021.c172384589@nixpkgs.nixlore.dev>
+In-Reply-To: <12021@nixpkgs.nixlore.dev>
+References: <12021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11687#issuecomment-172378119
-X-GitHub-Login: mboes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12021#issuecomment-172384589
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have added a new section to the user guide regarding this. Furthermore, I updated the existing section discussing what to do when Stack complains about a missing system library.
-
-As for the name, I submit that `haskell.buildStackProject` is more consistent with the established jurisprudence than `haskell.lib.*`. This function is not a short utility function in the sense of the other functions found in `pkgs/development/haskell-modules/lib.nix`. It's a wrapper around `mkDerivation` that plays the same role as `perl.buildPerlPackage`, `python.buildPythonPackage` or `rPackages.buildRpackage`, so I thought that this function should be similarly placed in the attribute hierarchy. I did rename the file name though, from `pkgs/build-support/haskell/stack.nix` next to where `buildRustPackage` is defined, to `pkgs/development/haskell-modules/generic-stack-builder.nix`.
-
-I don't know if that's a better place.
+https://github.com/NixOS/nixpkgs/pull/12445 bumps urlwatch to 2.0, which has dropped Python 2 support. It is still unable to fetch URLs with embedded username and password (https://github.com/thp/urlwatch/pull/31), but I think we can close the issue here as it is not related to nixpkgs.
