@@ -1,15 +1,25 @@
 From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conky: 1.10.0 -> 1.10.1
-Date: Sun, 17 Jan 2016 10:54:34 +0000
-Message-ID: <12439.merged.1453028074@nixpkgs.nixlore.dev>
-In-Reply-To: <12439@nixpkgs.nixlore.dev>
-References: <12439@nixpkgs.nixlore.dev>
+Subject: Re: plex: Incorrect permissions on initial setup
+Date: Sun, 17 Jan 2016 11:11:29 +0000
+Message-ID: <12422.c172314460@nixpkgs.nixlore.dev>
+In-Reply-To: <12422@nixpkgs.nixlore.dev>
+References: <12422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12422#issuecomment-172314460
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57469df20bfddd4b6cf6e5c08f349641dc7218a0.
+I just had a look into the service definition. Everything seems to be ok there.
+
+```
+    test -d "${cfg.dataDir}" || {
+      echo "Creating initial Plex data directory in \"${cfg.dataDir}\"."
+      mkdir -p "${cfg.dataDir}"
+      chown -R ${cfg.user}:${cfg.group} "${cfg.dataDir}"
+    }
+```
+
+I will try to reproduce your error later.
