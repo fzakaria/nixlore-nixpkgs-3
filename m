@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ericbmerritt" <ericbmerritt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] urlwatch: 1.18 -> 2.0 incl. its new dependency minidb-2.0.1
-Date: Sun, 17 Jan 2016 21:08:34 +0000
-Message-ID: <12445.c172383467@nixpkgs.nixlore.dev>
-In-Reply-To: <12445@nixpkgs.nixlore.dev>
-References: <12445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Erlang: Pass buildPlugins to rebar3-nix-bootstrap from buildRebar3
+Date: Sun, 17 Jan 2016 21:27:25 +0000
+Message-ID: <12444.c172384874@nixpkgs.nixlore.dev>
+In-Reply-To: <12444@nixpkgs.nixlore.dev>
+References: <12444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12445#issuecomment-172383467
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12444#issuecomment-172384874
+X-GitHub-Login: ericbmerritt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @7c6f434c to be a potential reviewer
+@gleber this looks good to me, especially with the related changes to rebar3-nix-bootstrap.
