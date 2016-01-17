@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: some drivers have problems with llvm-3.7
-Date: Sat, 16 Jan 2016 10:15:26 +0000
-Message-ID: <11467.c172179100@nixpkgs.nixlore.dev>
-In-Reply-To: <11467@nixpkgs.nixlore.dev>
-References: <11467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] DOC: Overview of Nixpkgs/channels/Hydra/tests
+Date: Sun, 17 Jan 2016 12:00:29 +0000
+Message-ID: <11263.c172317760@nixpkgs.nixlore.dev>
+In-Reply-To: <11263@nixpkgs.nixlore.dev>
+References: <11263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11467#issuecomment-172179100
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11263#issuecomment-172317760
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roconnor it's our problem, given other distros are using mesa with llvm 3.7. Btw IIRC I've seen redhat having this kind of problem but I didn't understand how they solved it.
+I like the docs, but we're fragmenting too much. There should be a better place to put this.
