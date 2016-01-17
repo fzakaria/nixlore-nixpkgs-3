@@ -1,16 +1,17 @@
-From: "zohl" <zohl@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add ChromiumOS kernels
-Date: Sun, 17 Jan 2016 16:42:01 +0000
-Message-ID: <12309.c172348276@nixpkgs.nixlore.dev>
-In-Reply-To: <12309@nixpkgs.nixlore.dev>
-References: <12309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i18n: Fix vconsole colorscheme generation
+Date: Sun, 17 Jan 2016 17:02:11 +0000
+Message-ID: <12442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12309#issuecomment-172348276
-X-GitHub-Login: zohl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12442
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, back to the main topic, as we decided the 3.18 kernel won't be build on Hydra. What about the rest one?
-How many people here interested in automated builds for 3.14 kernel?
+It seems I have forgot about left associativity
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12442
+base-commit: 1dfdd01ec95beaa1ff1beadafb4ec6bce488a6b9
