@@ -1,22 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Found workaround] Steam broken with radeon foss drivers on unstable (16.03pre71289.7ae05ed)
-Date: Sun, 17 Jan 2016 01:51:23 +0000
-Message-ID: <10950.c172283987@nixpkgs.nixlore.dev>
-In-Reply-To: <10950@nixpkgs.nixlore.dev>
-References: <10950@nixpkgs.nixlore.dev>
+Subject: Re: go get x509: failed to load system roots and no roots provided
+Date: Sun, 17 Jan 2016 17:15:55 +0000
+Message-ID: <10875.c172354259@nixpkgs.nixlore.dev>
+In-Reply-To: <10875@nixpkgs.nixlore.dev>
+References: <10875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10950#issuecomment-172283987
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10875#issuecomment-172354259
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please try [this branch](https://github.com/abbradar/nixpkgs/commits/mesa-steam) with this `test.nix` (as in old guide):
-
-```
-{ pkgs ? import ./. { } }:
-pkgs.steam.override { withMesa = true; }
-```
-
-This will have a non-trivial amount of rebuilding, but should be the proper fix of your problem.
+The nix profile sets the SSL_CERT_FILE environment variable but go doesn't seem to take that into account.
