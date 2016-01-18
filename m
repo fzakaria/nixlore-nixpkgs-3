@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Wayland Support
-Date: Wed, 13 Jan 2016 09:47:11 +0000
-Message-ID: <5071.c171234154@nixpkgs.nixlore.dev>
-In-Reply-To: <5071@nixpkgs.nixlore.dev>
-References: <5071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildEnv: Check the content of colliding paths.
+Date: Mon, 18 Jan 2016 03:13:05 +0000
+Message-ID: <5096.c172415181@nixpkgs.nixlore.dev>
+In-Reply-To: <5096@nixpkgs.nixlore.dev>
+References: <5096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5071#issuecomment-171234154
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5096#issuecomment-172415181
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@trishume I wasn't even able to run gdm 3.16 with X. We have gdm 3.14, it's a hard work to upgrade.
+@domenkozar: Rebased.
