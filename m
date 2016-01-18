@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Refactor Pharo to allow co-installation of VMs
-Date: Mon, 18 Jan 2016 07:44:41 +0000
-Message-ID: <12425.c172453254@nixpkgs.nixlore.dev>
-In-Reply-To: <12425@nixpkgs.nixlore.dev>
-References: <12425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photoqt: fix breakage from qt infrastucture transition
+Date: Mon, 18 Jan 2016 08:56:01 +0000
+Message-ID: <12451.merged.1453107361@nixpkgs.nixlore.dev>
+In-Reply-To: <12451@nixpkgs.nixlore.dev>
+References: <12451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12425#issuecomment-172453254
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12451
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I get the same error that travis reports. Could you check this again?
-
-See https://github.com/NixOS/nixpkgs/commit/0b4c7d42#commitcomment-15500534
-
-It works fine for you because the URL isn't tried again, as you already have something with the correct output hash.
+Merged into master as 877d9af793f590e420084b2fdcac40384fe34416.
