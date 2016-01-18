@@ -1,15 +1,18 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapper: 0.2.4 -> 0.2.8
-Date: Mon, 18 Jan 2016 15:52:30 +0000
-Message-ID: <12452.c172567819@nixpkgs.nixlore.dev>
-In-Reply-To: <12452@nixpkgs.nixlore.dev>
-References: <12452@nixpkgs.nixlore.dev>
+Subject: libclang: No easy way to get correct command line arguments as there is for clang.
+Date: Mon, 18 Jan 2016 17:20:15 +0000
+Message-ID: <12453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12452#issuecomment-172567819
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12453
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @nckx to be a potential reviewer
+libclang is quite tricky to use on nix as there doesn't seem to be an easy way to get the system include directories which are supplied by clang-wrapper for clang.
+
+A little utility program which prints the extra system includes would be very helpful in solving issues such as this: https://github.com/Rip-Rip/clang_complete/issues/469
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12453
