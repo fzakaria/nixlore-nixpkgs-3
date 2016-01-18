@@ -1,15 +1,15 @@
-From: "a1russell" <a1russell@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dwarf-fortress: add phoebus
-Date: Mon, 18 Jan 2016 03:04:39 +0000
-Message-ID: <11301.c172414141@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jan 2016 03:12:34 +0000
+Message-ID: <11301.c172415071@nixpkgs.nixlore.dev>
 In-Reply-To: <11301@nixpkgs.nixlore.dev>
 References: <11301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11301#issuecomment-172414141
-X-GitHub-Login: a1russell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11301#issuecomment-172415071
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar @the-kenny I fixed the build error when not using phoebus theme. I had the config by default set to "default" rather than null. Would it be okay to merge this? It would require some modification to #12339.
+I don't have time right now, but if that would be okay I want to propose alternative approach to themes which will hopefully simplify the process and do more heavy lifting during derivation building. I think I'll get to it somewhere at this week, along with thoughts on your concern about #12339.
