@@ -1,15 +1,17 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torbrowser: add .desktop file
-Date: Mon, 18 Jan 2016 13:24:49 +0000
-Message-ID: <12199.c172526524@nixpkgs.nixlore.dev>
-In-Reply-To: <12199@nixpkgs.nixlore.dev>
-References: <12199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ycmd: Init at 2016-01-12
+Date: Mon, 18 Jan 2016 13:26:35 +0000
+Message-ID: <12159.c172526830@nixpkgs.nixlore.dev>
+In-Reply-To: <12159@nixpkgs.nixlore.dev>
+References: <12159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12199#issuecomment-172526524
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12159#issuecomment-172526830
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the delay, now uses makeDesktopItem and I've updated it to 5.0.7 and added the correct icon. Still need to update the 32 bit hash, but how do I get it? @vcunat
+Had to push a fix for this as frozendict was added in the meantime: https://travis-ci.org/NixOS/nixpkgs/builds/103104625, fixed in ca3af3ce88b95f878f048c71285382de0da011a8
+
+Rebasing to current master is always a good idea. :)
