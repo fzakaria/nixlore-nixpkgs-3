@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Do we need LLVM 3.3 through 3.7 in nixpkgs?
-Date: Mon, 18 Jan 2016 14:59:35 +0000
-Message-ID: <12310.c172552592@nixpkgs.nixlore.dev>
-In-Reply-To: <12310@nixpkgs.nixlore.dev>
-References: <12310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snapper: 0.2.4 -> 0.2.8
+Date: Mon, 18 Jan 2016 15:52:28 +0000
+Message-ID: <12452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12310#issuecomment-172552592
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12452
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the mesa problem, we don't have a clue what's the matter, so 3.6 at least seems clear ATM.
+The update builds, but the client executable still crashes with the error:
+
+```
+> snapper create-config /home/philip
+Failure (org.freedesktop.DBus.Error.ServiceUnknown).
+```
+
+I haven’t been able to find the cause other than that the service file that should create the socket is not recognized; I’m not versed enough with where dbus looks for those or if they can even be used without a module.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12452
+base-commit: b4052f0a1e7dd60a900de0c78f6673621b291beb
