@@ -1,20 +1,15 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Simplified totalmem calculation for zram.nix
-Date: Mon, 18 Jan 2016 15:36:06 +0000
-Message-ID: <11737.c172563349@nixpkgs.nixlore.dev>
-In-Reply-To: <11737@nixpkgs.nixlore.dev>
-References: <11737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mopidy-subsonic: init at 1.0.0
+Date: Mon, 18 Jan 2016 16:31:40 +0000
+Message-ID: <11954.c172578155@nixpkgs.nixlore.dev>
+In-Reply-To: <11954@nixpkgs.nixlore.dev>
+References: <11954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11737#issuecomment-172563349
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11954#issuecomment-172578155
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me. Just one more thing: could you squash the 3 commits together into 1 (e.g. using `git rebase -i`)?
-
-You can leave the `zram: simplify totalmem calculation...` as the title for the commit.
-
-Let me know when you do this, and I will merge it soon afterwards.
-Thanks!
+I've added the patch, thanks! So again, this builds for me locally, don't know what's happening on Travis. I'm actually not (yet) using this because of https://github.com/rattboi/mopidy-subsonic/issues/15, but it at least it didn't show any errors when I added it to mopidy, so I thought I'd submit it anyway.
