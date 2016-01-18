@@ -1,15 +1,15 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 5.0.10 -> 5.0.12
-Date: Mon, 18 Jan 2016 03:30:25 +0000
-Message-ID: <12449.c172416602@nixpkgs.nixlore.dev>
-In-Reply-To: <12449@nixpkgs.nixlore.dev>
-References: <12449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pshs: 0.2.6 -> 0.3
+Date: Mon, 18 Jan 2016 03:43:56 +0000
+Message-ID: <12450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12449#issuecomment-172416602
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12450
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC maintainer @svanderburg.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12450
+base-commit: 34dc7fe49f3266042e8a1986410e98f3b874c6c2
