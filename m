@@ -1,38 +1,20 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make /var/lib/postfix world-readable
-Date: Tue, 19 Jan 2016 12:38:53 +0000
-Message-ID: <12459.c172839299@nixpkgs.nixlore.dev>
-In-Reply-To: <12459@nixpkgs.nixlore.dev>
-References: <12459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Replace /usr/bin/env with env-friendly
+Date: Tue, 19 Jan 2016 12:42:28 +0000
+Message-ID: <12474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12459#issuecomment-172839299
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12474
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Tue, Jan 19, 2016 at 04:26:00AM -0800, Nikolay Amiantov wrote:
+`/usr/bin/env` never ends up in PATH, and is only used for shebang lines, which permit passing only a single argument (the executable) to env, and definitely don't require full GNU coreutils `env(1)`.
+This replaces it with a minimal, small (21K) statically-linked binary.
 
-> Pay attention to `postfix-script` in `/libexec` -- it checks
-> most permissions and reports errors. It took me quite some 
-> time to make it run warning-free. `0750` and `root:postdrop`
-> would be nice -- it's strange it worked for me with
-> `sudo -u nobody sendmail`, but `0700` sounds incorrect indeed .
+(I expect this change to be somewhat controversial, but I'd rather have the discussion around a PR with actual working code, so here it is)
 
-```
-[avn@bulldozer:pts/1]~/nixos/nixpkgs% sudo /nix/store/vkqzf05x54fdic6wmwlx1hsc3f8ahiv1-postfix-3.0.3/libexec/postfix/postfix-script check                                     ~/nixos/nixpkgs
-This script must be run by the postfix command.
-Do not run directly.
-[avn@bulldozer:pts/1]~/nixos/nixpkgs% sudo postfix check                                                                                                                      ~/nixos/nixpkgs
-[avn@bulldozer:pts/1]~/nixos/nixpkgs%
-```
-
-```
-[avn@bulldozer:pts/1]~/nixos/nixpkgs% sudo postfix set-permissions                                                                                                             ~/nixos/nixpkgs
-chown: changing ownership of '/nix/store/vkqzf05x54fdic6wmwlx1hsc3f8ahiv1-postfix-3.0.3/libexec/postfix': Read-only file syste
-```
-
-It have own `set-permissions` command, but is broken on nixos.
-May be will be good idea to kick all unneeded stuff from code
-which do `set-permissions`, and call it on activation.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12474
+base-commit: c860e27ef22e29a19aac205942223b8dfefe90ce
