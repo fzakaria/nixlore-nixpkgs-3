@@ -1,25 +1,19 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "flosse" <flosse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make /var/lib/postfix world-readable
-Date: Tue, 19 Jan 2016 12:22:18 +0000
-Message-ID: <12459.c172835790@nixpkgs.nixlore.dev>
-In-Reply-To: <12459@nixpkgs.nixlore.dev>
-References: <12459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libspnav: init at 0.2.3
+Date: Tue, 19 Jan 2016 12:22:29 +0000
+Message-ID: <12402.c172835833@nixpkgs.nixlore.dev>
+In-Reply-To: <12402@nixpkgs.nixlore.dev>
+References: <12402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12459#issuecomment-172835790
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12402#issuecomment-172835833
+X-GitHub-Login: flosse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Tue, Jan 19, 2016 at 03:26:33AM -0800, Eelco Dolstra wrote:
+@fpletz do you see any points that needs to be changed?
 
-> Does upstream suggest any particular permissions for `/var/lib/postfix`? What are the security implications of making this world-readable?
+> I'd prefer splitting the cube example into a seperate derivation called spnav-cube-example referenced from all-packages.nix
 
-I checking upstream sources  now.
-Also I think I can improve my patch, forcing 0700 on all
-directories in /var/lib/postfix/queue, except maildrop/ and
-public/ which are 0770.
-
-Also if 0755 on toplevel is suspicious, it can be 0750 and
-root:postdrop
+That's what it was first but now I can't see any advantage anymore.  So are there any reasons why you want to maintain a separate derivation?
