@@ -1,17 +1,22 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vizanto" <vizanto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Replace /usr/bin/env with env-friendly
-Date: Tue, 19 Jan 2016 16:54:44 +0000
-Message-ID: <12474.c172915911@nixpkgs.nixlore.dev>
-In-Reply-To: <12474@nixpkgs.nixlore.dev>
-References: <12474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glib: fix compilation on SmartOS/Illumos
+Date: Tue, 19 Jan 2016 16:56:39 +0000
+Message-ID: <12480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12474#issuecomment-172915911
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12480
+X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We amend the documentation to clarify that we aren't committing to /usr/bin/env being coreutils.
+Recent illumos includes a linux-incompatible `inotify.h` header, which configure detects: compilation fails.
+Also, a newer `dtrace` on SmartOS fails creating the probes ELF linkable object (with `dtrace -G`). Disable for now.
 
-It seems reasonable, though, to expect an `env` binary that conforms to POSIX: http://pubs.opengroup.org/onlinepubs/9699919799/utilities/env.html.
+Remove old configure option `--disable-modular-tests`.
+
+If I understood @vcunat correctly, by setting `preConfigure` to `null` this patch should not trigger a mass-rebuild.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12480
+base-commit: e67717bc8d545c593f974163a8a496f5f898b73d
