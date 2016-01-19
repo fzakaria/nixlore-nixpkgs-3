@@ -1,16 +1,17 @@
-From: "comonoid" <comonoid@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some certificate servers in chromium became untrusted
-Date: Tue, 19 Jan 2016 14:08:30 +0000
-Message-ID: <12298.c172863955@nixpkgs.nixlore.dev>
-In-Reply-To: <12298@nixpkgs.nixlore.dev>
-References: <12298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Replace /usr/bin/env with env-friendly
+Date: Tue, 19 Jan 2016 14:11:06 +0000
+Message-ID: <12474.c172864492@nixpkgs.nixlore.dev>
+In-Reply-To: <12474@nixpkgs.nixlore.dev>
+References: <12474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12298#issuecomment-172863955
-X-GitHub-Login: comonoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12474#issuecomment-172864492
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is 47.0.2526.106 in unstable and 15.09 too.
-Works (at least) for me in 15.09 and unstable.
+Assuming this is really needed, we shouldn't implement our own `env` but either have a tiny package that copies `env` from coreutils, or put `env` in a separate output of coreutils. Having `/usr/bin/env` differ from the one in coreutils is going to give lots of confusion/breakage.
+
+However, given that this is probably a fairly special use case, it may be better to override `/usr/bin/env` in your own configurations by doing something like `system.activationScripts.usrbinenv = mkForce "..."`.
