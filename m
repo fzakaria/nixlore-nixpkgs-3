@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: fix compilation on SmartOS/Illumos
-Date: Tue, 19 Jan 2016 16:56:41 +0000
-Message-ID: <12480.c172916690@nixpkgs.nixlore.dev>
-In-Reply-To: <12480@nixpkgs.nixlore.dev>
-References: <12480@nixpkgs.nixlore.dev>
+Subject: Re: openssh VerifyHostKeyDNS=yes can not verify sshfp-rr via dnssec
+Date: Tue, 19 Jan 2016 16:56:54 +0000
+Message-ID: <12470.c172916762@nixpkgs.nixlore.dev>
+In-Reply-To: <12470@nixpkgs.nixlore.dev>
+References: <12470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12480#issuecomment-172916690
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12470#issuecomment-172916762
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @vcunat, @urkud and @lethalman to be potential reviewers
+Is this `options edns0` documented somewhere? I cannot find that in the OpenSSH man pages.
