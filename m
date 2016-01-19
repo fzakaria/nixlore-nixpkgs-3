@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "enko" <enko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: fix compilation on SmartOS/Illumos
-Date: Tue, 19 Jan 2016 16:40:07 +0000
-Message-ID: <12479.closed.1453221607@nixpkgs.nixlore.dev>
-In-Reply-To: <12479@nixpkgs.nixlore.dev>
-References: <12479@nixpkgs.nixlore.dev>
+Subject: Re: openssh VerifyHostKeyDNS=yes can not verify sshfp-rr via dnssec
+Date: Tue, 19 Jan 2016 16:41:13 +0000
+Message-ID: <12470.c172911279@nixpkgs.nixlore.dev>
+In-Reply-To: <12470@nixpkgs.nixlore.dev>
+References: <12470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12479
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12470#issuecomment-172911279
+X-GitHub-Login: enko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Setting `options edns0` also fixes this option. What should be done? Closing this ticket? If yes how would I set this option in my `configuration.nix`?
