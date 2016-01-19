@@ -1,100 +1,103 @@
 From: "Christoph Hrdinka" <c.github@hrdinka.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nsd service: add missing options
-Date: Tue, 19 Jan 2016 21:57:23 +0000
-Message-ID: <12487.patch.6a096504cc8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nsd service: make use of literalExample
+Date: Tue, 19 Jan 2016 21:57:24 +0000
+Message-ID: <12487.patch.c4c9019105f7@nixpkgs.nixlore.dev>
 In-Reply-To: <12487@nixpkgs.nixlore.dev>
 References: <12487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12487/commits/6a096504cc8d661dc12957dbf79b6209a69d72af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12487/commits/c4c9019105f790252a3b996c6dad4c33393e7977
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/nsd.nix | 35 +++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
+ nixos/modules/services/networking/nsd.nix | 62 ++++++++++++-----------
+ 1 file changed, 33 insertions(+), 29 deletions(-)
 
 diff --git a/nixos/modules/services/networking/nsd.nix b/nixos/modules/services/networking/nsd.nix
-index 4d67703d279c..b822a29423a6 100644
+index b822a29423a6..5a7bc7f748e4 100644
 --- a/nixos/modules/services/networking/nsd.nix
 +++ b/nixos/modules/services/networking/nsd.nix
-@@ -56,14 +56,18 @@ let
-       ipv4-edns-size:      ${toString cfg.ipv4EDNSSize}
-       do-ip6:              ${yesOrNo  cfg.ipv6}
-       ipv6-edns-size:      ${toString cfg.ipv6EDNSSize}
-+      log-time-asci:       ${yesOrNo  cfg.logTimeAscii}
-       ${maybeString "nsid: " cfg.nsid}
-       port:                ${toString cfg.port}
-+      reuseport:           ${yesOrNo  cfg.reuseport}
-+      round-robin:         ${yesOrNo  cfg.roundRobin}
-       server-count:        ${toString cfg.serverCount}
-       ${if cfg.statistics == null then "" else "statistics:          ${toString cfg.statistics}"}
-       tcp-count:           ${toString cfg.tcpCount}
-       tcp-query-count:     ${toString cfg.tcpQueryCount}
-       tcp-timeout:         ${toString cfg.tcpTimeout}
-       verbosity:           ${toString cfg.verbosity}
-+      ${maybeString "version: " cfg.version}
-       xfrd-reload-timeout: ${toString cfg.xfrdReloadTimeout}
-       zonefiles-check:     ${yesOrNo  cfg.zonefilesCheck}
- 
-@@ -381,6 +385,14 @@ in
-       '';
-     };
- 
-+    logTimeAscii = mkOption {
-+      type = types.bool;
-+      default = true;
-+      description = ''
-+        Log time in ascii, if false then in unix epoch seconds.
+@@ -533,12 +533,13 @@ in
+         };
+       });
+       default = {};
+-      example = {
+-        "tsig.example.org" = {
+-          algorithm = "hmac-md5";
+-          secret = "aaaaaabbbbbbccccccdddddd";
++      example = literalExample ''
++        { "tsig.example.org" = {
++            algorithm = "hmac-md5";
++            keyFile = "/path/to/my/key";
++          };
+         };
+-      };
 +      '';
-+    };
-+
-     nsid = mkOption {
-       type = types.nullOr types.str;
-       default = null;
-@@ -397,6 +409,17 @@ in
+       description = ''
+         Define your TSIG keys here.
        '';
-     };
+@@ -668,34 +669,37 @@ in
+     zones = mkOption {
+       type = types.attrsOf zoneOptions;
+       default = {};
+-      example = {
+-        "serverGroup1" = {
+-          provideXFR = [ "10.1.2.3 NOKEY" ];
+-          children = {
+-            "example.com." = {
+-              data = ''
+-                $ORIGIN example.com.
+-                $TTL    86400
+-                @ IN SOA a.ns.example.com. admin.example.com. (
+-                ...
+-              '';
+-            };
+-            "example.org." = {
+-              data = ''
+-                $ORIGIN example.org.
+-                $TTL    86400
+-                @ IN SOA a.ns.example.com. admin.example.com. (
+-                ...
+-              '';
++      example = literalExample ''
++        { "serverGroup1" = {
++            provideXFR = [ "10.1.2.3 NOKEY" ];
++            children = {
++              "example.com." = {
++                data = '''
++                  $ORIGIN example.com.
++                  $TTL    86400
++                  @ IN SOA a.ns.example.com. admin.example.com. (
++                  ...
++                ''';
++              };
++              "example.org." = {
++                data = '''
++                  $ORIGIN example.org.
++                  $TTL    86400
++                  @ IN SOA a.ns.example.com. admin.example.com. (
++                  ...
++                ''';
++              };
+             };
+           };
+-        };
  
-+    reuseport = mkOption {
-+      type = types.bool;
-+      default = pkgs.stdenv.isLinux;
-+      description = ''
-+        Wheter to enable SO_REUSEPORT on all used sockets. This lets multiple
-+        processes bind to the same port. This speeds up operation especially
-+        if the server count is greater than one and makes fast restarts less
-+        prone to fail
+-        "example.net." = {
+-          provideXFR = [ "10.3.2.1 NOKEY" ];
+-          data = ''...'';
++          "example.net." = {
++            provideXFR = [ "10.3.2.1 NOKEY" ];
++            data = '''
++              ...
++            ''';
++          };
+         };
+-      };
 +      '';
-+    };
-+
-     rootServer = mkOption {
-       type = types.bool;
-       default = false;
-@@ -406,6 +429,8 @@ in
-       '';
-     };
- 
-+    roundRobin = mkEnableOption "round robin rotation of records";
-+
-     serverCount = mkOption {
-       type = types.int;
-       default = 1;
-@@ -456,6 +481,16 @@ in
-       '';
-     };
- 
-+    version = mkOption {
-+      type = types.nullOr types.str;
-+      default = null;
-+      description = ''
-+        The version string replied for CH TXT version.server and version.bind
-+        queries. Will use the compiled package version on null.
-+        See hideVersion for enabling/disabling this responses.
-+      '';
-+    };
-+
-     xfrdReloadTimeout = mkOption {
-       type = types.int;
-       default = 1;
+       description = ''
+         Define your zones here. Zones can cascade other zones and therefore
+         inherit settings from parent zones. Look at the definition of
