@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ec2 tools cannot be installed
-Date: Tue, 19 Jan 2016 11:38:15 +0000
-Message-ID: <12466.c172825065@nixpkgs.nixlore.dev>
-In-Reply-To: <12466@nixpkgs.nixlore.dev>
-References: <12466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde5.konversation: init at 1.6
+Date: Tue, 19 Jan 2016 11:43:09 +0000
+Message-ID: <12471.c172826060@nixpkgs.nixlore.dev>
+In-Reply-To: <12471@nixpkgs.nixlore.dev>
+References: <12471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12466#issuecomment-172825065
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12471#issuecomment-172826060
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The support for OSX (we call the platform darwin) _is_ worse than for the two linux platforms, but it's mainly because there are significantly less people maintaining it in nixpkgs. (Also, it's very cumbersome to test for those who don't have an Apple machine.)
+@ttuegel because this application is not part of KDE Apps I chose not to add it there but instead add an additional version to the konversation folder. I copied some parts out of kde-app.nix, because I couldn't use that function. Is the current attribute path fine, or should I add it to the `kde5` set?
+
+Also, it worked with `nix-shell` but not with the `--pure` flag
+
+```
+"Session bus not found\nTo circumvent this problem try the following command (with Linux and bash)\nexport $(dbus-launch)"
+```
