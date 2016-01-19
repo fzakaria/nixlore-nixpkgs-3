@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openssh VerifyHostKeyDNS=yes can not verify sshfp-rr via dnssec
-Date: Tue, 19 Jan 2016 16:56:54 +0000
-Message-ID: <12470.c172916762@nixpkgs.nixlore.dev>
-In-Reply-To: <12470@nixpkgs.nixlore.dev>
-References: <12470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Replace /usr/bin/env with env-friendly
+Date: Tue, 19 Jan 2016 16:57:17 +0000
+Message-ID: <12474.c172916866@nixpkgs.nixlore.dev>
+In-Reply-To: <12474@nixpkgs.nixlore.dev>
+References: <12474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12470#issuecomment-172916762
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12474#issuecomment-172916866
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this `options edns0` documented somewhere? I cannot find that in the OpenSSH man pages.
+@peti that seems reasonable, which I guess this PR doesn't meet, but the one on OS X does and I assume most others do too.
+
+@nathan7 it seems like you could package this up and see what breaks, and then add the -i option as needed for your deployments
