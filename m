@@ -1,8 +1,8 @@
 From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [Found workaround] Steam broken with radeon foss drivers on unstable (16.03pre71289.7ae05ed)
-Date: Tue, 19 Jan 2016 11:13:58 +0000
-Message-ID: <10950.closed.1453202038@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jan 2016 11:14:05 +0000
+Message-ID: <10950.reopened.1453202045@nixpkgs.nixlore.dev>
 In-Reply-To: <10950@nixpkgs.nixlore.dev>
 References: <10950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
