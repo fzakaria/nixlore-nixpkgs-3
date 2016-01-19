@@ -1,15 +1,16 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Emacs package updates
-Date: Tue, 19 Jan 2016 10:00:11 +0000
-Message-ID: <12410.c172799499@nixpkgs.nixlore.dev>
-In-Reply-To: <12410@nixpkgs.nixlore.dev>
-References: <12410@nixpkgs.nixlore.dev>
+Subject: The generic Haskell builder should call test suites directly instead of relying on "cabal test"
+Date: Tue, 19 Jan 2016 10:02:15 +0000
+Message-ID: <12468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12410#issuecomment-172799499
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12468
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, that's a level of curation I hadn't previously witnessed on melpa.  :) I apologize for the time I've no doubt you wasted.
+@snoyberg suggests in https://github.com/hspec/hspec/issues/232#issuecomment-172793787 that Stackage gets more reliable results from test suites when calling them _directly_ instead of relying on `./Setup test`, which has a tendency to lose screen output. So I suppose we should try that, see whether the change breaks any currently succeeding builds, and go for it if it doesn't.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12468
