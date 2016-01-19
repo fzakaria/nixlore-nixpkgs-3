@@ -1,17 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] activation-script module: add environment.usrbinenv option
-Date: Tue, 19 Jan 2016 18:25:10 +0000
-Message-ID: <12481.c172941750@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jan 2016 18:50:55 +0000
+Message-ID: <12481.c172949452@nixpkgs.nixlore.dev>
 In-Reply-To: <12481@nixpkgs.nixlore.dev>
 References: <12481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12481#issuecomment-172941750
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12481#issuecomment-172949452
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, I'm not very enthusiastic about this kind of option. (That's probably also why I hid the `binsh` option.) I mean, it just leads to needless incompatibility between NixOS systems. For instance, a script that works on one system might break on another because the user thought it was a great idea to make /usr/bin/env something else. Then we'll need test cases for different /usr/bin/env implementations, etc.
-
-NixOS uses coreutils everywhere so IMHO there is no reason not to use it for `/usr/bin/env`.
+@edolstra we made pretty much all the points on that topic that can be made in the other ticket (#12474). In short, NixOS isn't the only platform nixpkgs must run on, and we should commit to a UNIX `/usr/bin/env`, not a `coreutils` one. We can expect that from other platforms, but e.g., Mac OS doesn't have a GNU `/usr/bin/env` and never will. Furthermore, given that 95% of what we package is designed to work on general UNIX platforms, almost nobody else ever assumes they get anything more than a standard `env` in their shebangs.
