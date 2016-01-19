@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Erlang: update tooling and hex packages
-Date: Tue, 19 Jan 2016 21:18:32 +0000
-Message-ID: <12473.merged.1453238312@nixpkgs.nixlore.dev>
-In-Reply-To: <12473@nixpkgs.nixlore.dev>
-References: <12473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sopel: 6.1.1 -> 6.2.1
+Date: Tue, 19 Jan 2016 21:29:38 +0000
+Message-ID: <12485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12473
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12485
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82b464820ed9b92b1e578f004cff79bddbdd6a74.
+version bump
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12485
+base-commit: 77f8f35d57618c1ba456d968524f2fb2c3448295
