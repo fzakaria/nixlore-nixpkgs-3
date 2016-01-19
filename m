@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchurl: support executables
-Date: Tue, 19 Jan 2016 10:27:13 +0000
-Message-ID: <12469.merged.1453199233@nixpkgs.nixlore.dev>
-In-Reply-To: <12469@nixpkgs.nixlore.dev>
-References: <12469@nixpkgs.nixlore.dev>
+Subject: Re: Revamp NixOS VM test machinery to use libvirt
+Date: Tue, 19 Jan 2016 10:31:52 +0000
+Message-ID: <12460.c172811636@nixpkgs.nixlore.dev>
+In-Reply-To: <12460@nixpkgs.nixlore.dev>
+References: <12460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12469
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12460#issuecomment-172811636
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e210fdd272d76c7186586335877c9ab11338e7ca.
+Let's close this not to have duplicate discussions.
