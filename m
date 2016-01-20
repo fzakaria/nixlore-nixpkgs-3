@@ -1,15 +1,17 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ImageMagick 6.9.2-0 download missing
-Date: Wed, 20 Jan 2016 08:15:29 +0000
-Message-ID: <12493.c173125063@nixpkgs.nixlore.dev>
-In-Reply-To: <12493@nixpkgs.nixlore.dev>
-References: <12493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: patch CVE-2016-0728 [security, local privilege escalation]
+Date: Wed, 20 Jan 2016 08:23:56 +0000
+Message-ID: <12492.c173126444@nixpkgs.nixlore.dev>
+In-Reply-To: <12492@nixpkgs.nixlore.dev>
+References: <12492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12493#issuecomment-173125063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12492#issuecomment-173126444
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heh, the version on 15.09 is still on the upstream mirrors but it isn't on the one I added on master.
+Have you tested the patch applies cleanly at least, in all those kernels? (Building all would take long, to be sure.)
+
+The workflow here isn't governed by many (hard) rules. Do you want to know anything specific?
