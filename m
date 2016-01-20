@@ -1,15 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "wandernauta" <wandernauta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: patch CVE-2016-0728 [security, local privilege escalation]
-Date: Wed, 20 Jan 2016 12:48:55 +0000
-Message-ID: <12492.c173194797@nixpkgs.nixlore.dev>
-In-Reply-To: <12492@nixpkgs.nixlore.dev>
-References: <12492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idea.clion: 1.0.4 -> 1.2.4
+Date: Wed, 20 Jan 2016 12:58:23 +0000
+Message-ID: <12499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12492#issuecomment-173194797
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12499
+X-GitHub-Login: wandernauta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not a big deal, but in future I'd suggest using `fetchPatch` or otherwise keeping the patch remote. I don't think it's sustainable to keep putting external content into nixpkgs proper.
+Update IntelliJ CLion C++ IDE to 1.2.4.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12499
+base-commit: da53f27a17574a0c00c8a0bab676f44f1fcef5b4
