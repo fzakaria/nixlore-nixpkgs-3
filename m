@@ -1,15 +1,15 @@
-From: "rick68" <rick68@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] update softether.nix
-Date: Wed, 20 Jan 2016 09:54:25 +0000
-Message-ID: <11576.c173150165@nixpkgs.nixlore.dev>
-In-Reply-To: <11576@nixpkgs.nixlore.dev>
-References: <11576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Closure size WIP
+Date: Wed, 20 Jan 2016 10:12:58 +0000
+Message-ID: <11597.c173157441@nixpkgs.nixlore.dev>
+In-Reply-To: <11597@nixpkgs.nixlore.dev>
+References: <11597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11576#issuecomment-173150165
-X-GitHub-Login: rick68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11597#issuecomment-173157441
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas oops, my bad
+Ping. I pushed a tested version of closure-size with new staging in it. (All packages I use do build.)
