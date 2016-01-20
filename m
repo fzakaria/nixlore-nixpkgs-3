@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rickynils" <rickynils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: patch CVE-2016-0728 [security, local privilege escalation]
-Date: Wed, 20 Jan 2016 09:03:45 +0000
-Message-ID: <12492.c173134905@nixpkgs.nixlore.dev>
-In-Reply-To: <12492@nixpkgs.nixlore.dev>
-References: <12492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix NixOS installer tests failures introduced by nixos-rebuild changes
+Date: Wed, 20 Jan 2016 09:07:18 +0000
+Message-ID: <12324.c173135570@nixpkgs.nixlore.dev>
+In-Reply-To: <12324@nixpkgs.nixlore.dev>
+References: <12324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12492#issuecomment-173134905
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12324#issuecomment-173135570
+X-GitHub-Login: rickynils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I at least tested the default kernels build on both branches and pushed this.
+@lethalman PR #11279 was merged to master, but caused failures for the NixOS installer tests, and was reverted. This PR reverts the revert and introduces changes that fix the installer tests. I think this PR should just be merged.
+
+(The Travis build https://travis-ci.org/NixOS/nixpkgs/builds/103556739 fails for some unrelated error in the python-packages expression).
