@@ -1,15 +1,19 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-setproctitle: init at 1.1.9
-Date: Wed, 20 Jan 2016 12:02:56 +0000
-Message-ID: <12495.c173183943@nixpkgs.nixlore.dev>
-In-Reply-To: <12495@nixpkgs.nixlore.dev>
-References: <12495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add id3lib easytag patch for proper unicode handling.
+Date: Wed, 20 Jan 2016 12:09:01 +0000
+Message-ID: <12496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12495#issuecomment-173183943
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12496
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks :+1:
+This patch is directly taken from easytag. id3lib is not maintained any longer
+and the last release is 13 years old.
+This patch fixes some unicode issues.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12496
+base-commit: da53f27a17574a0c00c8a0bab676f44f1fcef5b4
