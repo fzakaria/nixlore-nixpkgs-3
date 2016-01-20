@@ -1,15 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: increase the size of efi-image where needed
-Date: Sun, 10 Jan 2016 20:13:50 +0000
-Message-ID: <6796.closed.1452456830@nixpkgs.nixlore.dev>
-In-Reply-To: <6796@nixpkgs.nixlore.dev>
-References: <6796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: ZFS auto-snapshot improvements
+Date: Wed, 20 Jan 2016 03:48:18 +0000
+Message-ID: <6846.c173077521@nixpkgs.nixlore.dev>
+In-Reply-To: <6846@nixpkgs.nixlore.dev>
+References: <6846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6796
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6846#issuecomment-173077521
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+ping
