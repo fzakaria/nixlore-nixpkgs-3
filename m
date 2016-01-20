@@ -1,15 +1,22 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "enko" <enko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Ghostscript and CUPS updates
-Date: Wed, 20 Jan 2016 14:14:45 +0000
-Message-ID: <12368.c173215618@nixpkgs.nixlore.dev>
-In-Reply-To: <12368@nixpkgs.nixlore.dev>
-References: <12368@nixpkgs.nixlore.dev>
+Subject: How to specify interface for defaultGateway6
+Date: Wed, 20 Jan 2016 14:45:46 +0000
+Message-ID: <12500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12368#issuecomment-173215618
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12500
+X-GitHub-Login: enko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I'll also write a few sentences about this into the changelog (about removed parameters and using `gutenprint = true` instead of `drivers = [ pkgs.gutenprint ]`.
+I'm using a ipv6-linklocal address as my default gateway, but it seems to me I cant specify the device for defaultGateway6?
+
+I am doing something like this:
+
+```
+ip -6 route add default via fe80::5054:ff:f39f:a314 dev eth0
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12500
