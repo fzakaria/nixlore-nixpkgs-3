@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "simonvandel" <simonvandel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix NixOS installer tests failures introduced by nixos-rebuild changes
-Date: Wed, 20 Jan 2016 09:10:16 +0000
-Message-ID: <12324.c173136997@nixpkgs.nixlore.dev>
-In-Reply-To: <12324@nixpkgs.nixlore.dev>
-References: <12324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qbittorrent: 3.3.1 -> 3.3.3
+Date: Wed, 20 Jan 2016 09:12:42 +0000
+Message-ID: <12494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12324#issuecomment-173136997
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12494
+X-GitHub-Login: simonvandel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rickynils which commit did the revert? Also please cc who reverted it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12494
+base-commit: 767f7c8901f9dab673d1371f0d8bdb5cad0796c8
