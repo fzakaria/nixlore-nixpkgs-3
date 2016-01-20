@@ -1,28 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "vizanto" <vizanto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ImageMagick 6.9.2-0 download missing
-Date: Wed, 20 Jan 2016 07:39:02 +0000
-Message-ID: <12493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: fix compilation on SmartOS/Illumos
+Date: Wed, 20 Jan 2016 07:45:09 +0000
+Message-ID: <12480.closed.1453275909@nixpkgs.nixlore.dev>
+In-Reply-To: <12480@nixpkgs.nixlore.dev>
+References: <12480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12493
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12480
+X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The download for 6.9.2-0 is missing from: ftp://ftp.imagemagick.org/pub/ImageMagick/releases/ It seems like they clear everything but the latest patch release from the download site.
-
-Two options for bumping the version:
-- 6.9.2-10
-- 6.9.3-1
-
-http://imagemagick.org/script/changelog.php
-
-I suggest using 6.9.2 not 6.9.3 because it's unlikely to get a new patch release, meaning the download link will continue to work for a long time.
-
-Cc maintainers: @the-kenny @wkennington
-
-Cheers
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/12493
+Closed without merging.
