@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mstarzyk" <mstarzyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorgserver: 1.17.4 -> 1.18.0
-Date: Wed, 20 Jan 2016 21:12:36 +0000
-Message-ID: <12420.c173360261@nixpkgs.nixlore.dev>
-In-Reply-To: <12420@nixpkgs.nixlore.dev>
-References: <12420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obnam: 1.18.2 -> 1.19
+Date: Wed, 20 Jan 2016 21:53:11 +0000
+Message-ID: <12509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12420#issuecomment-173360261
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12509
+X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose there's no estimate when they start support it (upstream at least)?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12509
+base-commit: 313faf07ba17e275c0b534e54b3c2ebd267b85da
