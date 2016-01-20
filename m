@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: patch CVE-2016-0728 [security, local privilege escalation]
-Date: Wed, 20 Jan 2016 19:56:35 +0000
-Message-ID: <12492.c173341636@nixpkgs.nixlore.dev>
-In-Reply-To: <12492@nixpkgs.nixlore.dev>
-References: <12492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] eclipse-platform: 4.5 -> 4.5.1
+Date: Wed, 20 Jan 2016 19:58:09 +0000
+Message-ID: <12507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12492#issuecomment-173341636
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12507
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There I agree. If there's wide consensus, best add that policy to http://nixos.org/nixpkgs/manual/#chap-submitting-changes
+This also includes bumps to the JDT and CDT plugins.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12507
+base-commit: f01183ad9e65a7a313c0860f5e575ee355c6761d
