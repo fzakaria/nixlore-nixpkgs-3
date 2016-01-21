@@ -1,15 +1,16 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "knupfer" <knupfer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent: 3.3.1 -> 3.3.3
-Date: Thu, 21 Jan 2016 20:47:24 +0000
-Message-ID: <12494.merged.1453409244@nixpkgs.nixlore.dev>
-In-Reply-To: <12494@nixpkgs.nixlore.dev>
-References: <12494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add nginxModules.brotli
+Date: Thu, 21 Jan 2016 20:49:52 +0000
+Message-ID: <12525.c173703693@nixpkgs.nixlore.dev>
+In-Reply-To: <12525@nixpkgs.nixlore.dev>
+References: <12525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12494
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12525#issuecomment-173703693
+X-GitHub-Login: knupfer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48ea0c5e452822b05c71b3af8158e46cb4612ce8.
+@vcunat the repo and homepage exist fine at https://github.com/bagder/libbrotli
+Actually I was writing the nix brotli exactly the same time you pushed yours (I finished 30 min after your push). I would also say, that brotliUnstable is useless, should we just raise the version of brotli from v0.3 to head? Brotli isn't finalized, so there's actually no point in having a "stable" version.
