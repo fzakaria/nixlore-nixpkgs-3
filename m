@@ -1,51 +1,44 @@
 From: "Nicolas Pouillard" <nicolas.pouillard@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] pythonPackages.trezor: init at 0.6.11
-Date: Thu, 21 Jan 2016 23:01:27 +0000
-Message-ID: <12530.patch.4429139c7276@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] pythonPackages.ed25519: init at 1.4
+Date: Thu, 21 Jan 2016 23:01:28 +0000
+Message-ID: <12530.patch.50cc9421a2d2@nixpkgs.nixlore.dev>
 In-Reply-To: <12530@nixpkgs.nixlore.dev>
 References: <12530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12530/commits/4429139c727655b9abe7c26ce09f4dd59b634984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12530/commits/50cc9421a2d251a2997930177762e8000d1cec68
 X-GitHub-Login: np
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b32afc415de5..b8a17176a3e0 100644
+index b8a17176a3e0..954753e874bc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -24985,4 +24985,28 @@ in modules // {
+@@ -25009,4 +25009,21 @@ in modules // {
        maintainer = with maintainers; [ np ];
      };
    };
 +
-+  trezor = buildPythonPackage rec{
-+    version = "0.6.11";
-+    name = "trezor-${version}";
++  ed25519 = buildPythonPackage rec {
++    name = "ed25519-${version}";
++    version = "1.4";
 +
 +    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/t/trezor/${name}.tar.gz";
-+      sha256 = "0nqbjj0mvkp314hpq36px12hxbyidmhsdflq3121l4g9y3scfbnx";
++      url = "http://pypi.python.org/packages/source/e/ed25519/${name}.tar.gz";
++      sha256 = "0ahx1nkxa0xis3cw0h5c4fpgv8mq4znkq7kajly33lc3317bk499";
 +    };
 +
-+    propagatedBuildInputs = with self; [ protobuf2_6 hidapi ];
-+
-+    buildInputs = with self; [ ecdsa mnemonic ];
-+
-+    # There are no actual tests: "ImportError: No module named tests"
-+    doCheck = false;
-+
 +    meta = {
-+      description = "Python library for communicating with TREZOR Bitcoin Hardware Wallet";
-+      homepage = https://github.com/trezor/python-trezor;
-+      license = licenses.gpl3;
-+      maintainer = with maintainers; [ np ];
++      description = "Ed25519 public-key signatures";
++      homepage = "https://github.com/warner/python-ed25519";
++      license = licenses.mit;
++      maintainers = with maintainers; [ np ];
 +    };
 +  };
  }
