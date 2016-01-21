@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libgltf (libreoffice dep) broken again: autogeneration of libreoffice-srcs.nix wipes out a fix
-Date: Thu, 21 Jan 2016 16:12:56 +0000
-Message-ID: <12523.c173620382@nixpkgs.nixlore.dev>
-In-Reply-To: <12523@nixpkgs.nixlore.dev>
-References: <12523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs manual: add a section about passthru
+Date: Thu, 21 Jan 2016 16:17:31 +0000
+Message-ID: <12524.c173621717@nixpkgs.nixlore.dev>
+In-Reply-To: <12524@nixpkgs.nixlore.dev>
+References: <12524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12523#issuecomment-173620382
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12524#issuecomment-173621717
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I hope that the current situation is better as of e32172612a83e889045004e7cd9c61394e879acd as it regenerates src list with `subDir` for `libgltf`
+Ah, I haven't really thought of `meta` as a Nix feature before either. I thought that `meta` analogy would be good for people to understand it (we already have a lot of mentions that `meta` is not passed to the builder in several places), but now I see that this can be confusing because we have special support for `meta`.
+
+I'll think how to rewrite it!
