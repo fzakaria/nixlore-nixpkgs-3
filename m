@@ -1,31 +1,18 @@
-From: "Nicolas Pouillard" <nicolas.pouillard@gmail.com>
+From: "np" <np@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] pythonPackages.pyjwt: 0.3.2 -> 1.4.0
-Date: Thu, 21 Jan 2016 23:01:35 +0000
-Message-ID: <12530.patch.11f948a89b7b@nixpkgs.nixlore.dev>
-In-Reply-To: <12530@nixpkgs.nixlore.dev>
-References: <12530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] interlock: init at 2016.01.14
+Date: Thu, 21 Jan 2016 23:01:47 +0000
+Message-ID: <12531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12530/commits/11f948a89b7b731f9b2e2e7051a84dd5b6bd21bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12531
 X-GitHub-Login: np
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Also add textsecure on which it depends:
+textsecure: init at 505e129c42fc4c5cb2d105520cef7c04fa3a6b64
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 65fadfba92e9..14ab624a5618 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16323,7 +16323,7 @@ in modules // {
-   };
- 
-   pyjwt = buildPythonPackage rec {
--    version = "0.3.2";
-+    version = "1.4.0";
-     name = "pyjwt-${version}";
- 
-     src = pkgs.fetchurl {
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12531
+base-commit: c0691a0659a06a0edfaa529568982d34b88e7eb9
