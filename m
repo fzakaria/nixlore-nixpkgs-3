@@ -1,50 +1,43 @@
 From: "Nicolas Pouillard" <nicolas.pouillard@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] pythonPackages.keepkey: init at 0.7.0
-Date: Thu, 21 Jan 2016 23:01:29 +0000
-Message-ID: <12530.patch.aa1094481310@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] pythonPackages.semver: init at 2.2.1
+Date: Thu, 21 Jan 2016 23:01:30 +0000
+Message-ID: <12530.patch.9a547777e907@nixpkgs.nixlore.dev>
 In-Reply-To: <12530@nixpkgs.nixlore.dev>
 References: <12530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12530/commits/aa1094481310bfbb4cf698692c95bf36d4c30b2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12530/commits/9a547777e9078ab6128c0a4629bc8146cc9f0d25
 X-GitHub-Login: np
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 954753e874bc..9741b7813a57 100644
+index 9741b7813a57..76da4896e07d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -25010,6 +25010,30 @@ in modules // {
+@@ -25034,6 +25034,23 @@ in modules // {
      };
    };
  
-+  keepkey = buildPythonPackage rec{
-+    version = "0.7.0";
-+    name = "keepkey-${version}";
++  semver = buildPythonPackage rec {
++    name = "semver-${version}";
++    version = "2.2.1";
 +
 +    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/k/keepkey/${name}.tar.gz";
-+      sha256 = "1ikyp4jpydskznsrlwmxh9sn7b64aldwj2lf0phmb19r5kk06qmp";
++      url = "http://pypi.python.org/packages/source/s/semver/${name}.tar.gz";
++      sha256 = "161gvsfpw0l8lnf1v19rvqc8b9f8n70cc8ppya4l0n6rwc1c1n4m";
 +    };
 +
-+    propagatedBuildInputs = with self; [ protobuf2_6 hidapi ];
-+
-+    buildInputs = with self; [ ecdsa mnemonic ];
-+
-+    # There are no actual tests: "ImportError: No module named tests"
-+    doCheck = false;
-+
 +    meta = {
-+      description = "KeepKey Python client";
-+      homepage = https://github.com/keepkey/python-keepkey;
-+      license = licenses.gpl3;
-+      maintainer = with maintainers; [ np ];
++      description = "Python package to work with Semantic Versioning (http://semver.org/)";
++      homepage = "https://github.com/k-bx/python-semver";
++      license = licenses.bsd3;
++      maintainers = with maintainers; [ np ];
 +    };
 +  };
 +
