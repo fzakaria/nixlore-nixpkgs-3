@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qutebrowser: fix youtube segfaults and certificate problems
-Date: Thu, 21 Jan 2016 10:46:31 +0000
-Message-ID: <12414.c173534350@nixpkgs.nixlore.dev>
-In-Reply-To: <12414@nixpkgs.nixlore.dev>
-References: <12414@nixpkgs.nixlore.dev>
+Subject: Re: epiphany: https won't work
+Date: Thu, 21 Jan 2016 10:50:23 +0000
+Message-ID: <12518.c173535984@nixpkgs.nixlore.dev>
+In-Reply-To: <12518@nixpkgs.nixlore.dev>
+References: <12518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12414#issuecomment-173534350
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12518#issuecomment-173535984
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat the two things are separate. We have `valaSupport` for several packages.
+Confirmed!
