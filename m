@@ -1,17 +1,15 @@
-From: "mbakke" <mbakke@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez5: 5.36 -> 5.37
-Date: Thu, 21 Jan 2016 16:33:15 +0000
-Message-ID: <12522.c173626254@nixpkgs.nixlore.dev>
-In-Reply-To: <12522@nixpkgs.nixlore.dev>
-References: <12522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add nginxModules.brotli
+Date: Thu, 21 Jan 2016 16:35:43 +0000
+Message-ID: <12525.c173626966@nixpkgs.nixlore.dev>
+In-Reply-To: <12525@nixpkgs.nixlore.dev>
+References: <12525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12522#issuecomment-173626254
-X-GitHub-Login: mbakke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12525#issuecomment-173626966
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  The job exceeded the maxmimum time limit for jobs, and has been terminated.
-
-Hmf. The package itself compiles and runs on my machine FWIW.
+Please split the commit into separate ones for each package, with commit messages according to our guidelines. For example, `brotliUnstable: init at 0.3.0`, `nginxModules.brotli: init at 788615e` (revision is fine if we don't have a specific version) and so on.
