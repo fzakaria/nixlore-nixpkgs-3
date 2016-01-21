@@ -1,15 +1,18 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "knupfer" <knupfer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ati-drivers: Restore opengl & direct rendering
-Date: Thu, 21 Jan 2016 16:28:01 +0000
-Message-ID: <12508.c173624671@nixpkgs.nixlore.dev>
-In-Reply-To: <12508@nixpkgs.nixlore.dev>
-References: <12508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] add nginxModules.brotli
+Date: Thu, 21 Jan 2016 16:31:36 +0000
+Message-ID: <12525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12508#issuecomment-173624671
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12525
+X-GitHub-Login: knupfer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given that reportedly it doesn't work at all now and the patch looks good to me, I'll merge this in a few days if nobody would object.
+This adds the nginx module for static and on the fly brotli compression. It needs libbrotli which needs a newer version of brotli. Because of that, brotliUnstable is included.
+On my side of the internet, all packages (including nginx with the module) compile fine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12525
+base-commit: 48ea0c5e452822b05c71b3af8158e46cb4612ce8
