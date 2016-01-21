@@ -1,15 +1,15 @@
-From: "comonoid" <comonoid@users.noreply.github.com>
+From: "kragniz" <kragniz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some certificate servers in chromium became untrusted
-Date: Thu, 21 Jan 2016 06:52:09 +0000
-Message-ID: <12298.c173476402@nixpkgs.nixlore.dev>
-In-Reply-To: <12298@nixpkgs.nixlore.dev>
-References: <12298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weechat: 1.3 -> 1.4
+Date: Thu, 21 Jan 2016 07:21:19 +0000
+Message-ID: <12517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12298#issuecomment-173476402
-X-GitHub-Login: comonoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12517
+X-GitHub-Login: kragniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With version ≥ 47.0.2526.106?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12517
+base-commit: abdd8a81eb650a3d277e76b0f578d162bc819547
