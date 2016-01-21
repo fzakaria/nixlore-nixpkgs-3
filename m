@@ -1,18 +1,16 @@
-From: "heydojo" <heydojo@users.noreply.github.com>
+From: "adevore" <adevore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] roccat-tools: init at 3.7.1
-Date: Thu, 21 Jan 2016 18:32:10 +0000
-Message-ID: <12382.c173666220@nixpkgs.nixlore.dev>
-In-Reply-To: <12382@nixpkgs.nixlore.dev>
-References: <12382@nixpkgs.nixlore.dev>
+Subject: Awesome WM does not add a .desktop entry for KDM
+Date: Thu, 21 Jan 2016 20:06:35 +0000
+Message-ID: <12527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12382#issuecomment-173666220
-X-GitHub-Login: heydojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12527
+X-GitHub-Login: adevore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: Cheers!
-It's at a really great local IT company and I was offered the job on my Birthday. Double celebration!
+Awesome installs a .desktop file, but KDM's default config files do not include its location. I am on Nixpkgs version 15.09.935.5a4e183.
 
-I will try to come back with this merge once I settle in.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12527
