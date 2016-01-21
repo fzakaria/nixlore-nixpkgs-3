@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] add nginxModules.brotli
-Date: Thu, 21 Jan 2016 17:26:57 +0000
-Message-ID: <12525.c173644481@nixpkgs.nixlore.dev>
+Date: Thu, 21 Jan 2016 17:29:36 +0000
+Message-ID: <12525.c173645194@nixpkgs.nixlore.dev>
 In-Reply-To: <12525@nixpkgs.nixlore.dev>
 References: <12525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12525#issuecomment-173644481
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12525#issuecomment-173645194
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like `brotliUnstable` could simply be `brotli.overrideDerivation { src = ... }`, given that (I think) it's identical outside of the source link.
+Hm, I remember vaguely that we discourage use of `overrideDerivation` in nixpkgs, but I can't remember for sure.
