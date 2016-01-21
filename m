@@ -1,15 +1,17 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some certificate servers in chromium became untrusted
-Date: Thu, 21 Jan 2016 00:17:39 +0000
-Message-ID: <12298.c173410110@nixpkgs.nixlore.dev>
-In-Reply-To: <12298@nixpkgs.nixlore.dev>
-References: <12298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update & fix Sphinx [PR for Travis testing]
+Date: Thu, 21 Jan 2016 02:11:00 +0000
+Message-ID: <12513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12298#issuecomment-173410110
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12513
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This occurs for me even with the default GNOME Web browser, only for Google sites.
+Maybe T will take fewer hours than my laptop.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12513
+base-commit: 39a07cabe870fb64e972981d961a5a4b9ddbdaca
