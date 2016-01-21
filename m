@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez5: 5.36 -> 5.37
-Date: Thu, 21 Jan 2016 14:46:53 +0000
-Message-ID: <12522.c173592592@nixpkgs.nixlore.dev>
-In-Reply-To: <12522@nixpkgs.nixlore.dev>
-References: <12522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] roccat-tools: init at 3.7.1
+Date: Thu, 21 Jan 2016 14:49:34 +0000
+Message-ID: <12382.c173593531@nixpkgs.nixlore.dev>
+In-Reply-To: <12382@nixpkgs.nixlore.dev>
+References: <12382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12522#issuecomment-173592592
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12382#issuecomment-173593531
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @wkennington, @ierton and @aristidb to be potential reviewers
+No problem. Congratulations! :cake:
