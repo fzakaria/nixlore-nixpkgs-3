@@ -1,44 +1,45 @@
 From: "Nicolas Pouillard" <nicolas.pouillard@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] pythonPackages.x11_hash: init at 1.4
-Date: Thu, 21 Jan 2016 23:01:32 +0000
-Message-ID: <12530.patch.c0fcb321e2cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] electrum: add plugin dependencies (trezor, keepkey)
+Date: Thu, 21 Jan 2016 23:01:33 +0000
+Message-ID: <12530.patch.65836c898fb9@nixpkgs.nixlore.dev>
 In-Reply-To: <12530@nixpkgs.nixlore.dev>
 References: <12530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12530/commits/c0fcb321e2cd3158f4254d44e1e62bb7b9fe1889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12530/commits/65836c898fb9282c724ac297e7e61eb8deebc1ff
 X-GitHub-Login: np
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/applications/misc/electrum/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f6ffd73ae6a3..65fadfba92e9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -25087,4 +25087,21 @@ in modules // {
-     };
-   };
+diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
+index df997ad6e0b5..632ae689f31f 100644
+--- a/pkgs/applications/misc/electrum/default.nix
++++ b/pkgs/applications/misc/electrum/default.nix
+@@ -22,6 +22,14 @@ buildPythonPackage rec {
+     requests
+     slowaes
+     tlslite
++
++    # plugins
++    trezor
++    keepkey
++    # TODO plugins
++    # matplotlib
++    # btchip
++    # amodem
+   ];
  
-+  x11_hash = buildPythonPackage rec{
-+    version = "1.4";
-+    name = "x11_hash-${version}";
-+
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/x/x11_hash/${name}.tar.gz";
-+      sha256 = "172skm9xbbrivy1p4xabxihx9lsnzi53hvzryfw64m799k2fmp22";
-+    };
-+
-+    meta = {
-+      description = "Binding for X11 proof of work hashing";
-+      homepage = https://github.com/mazaclub/x11_hash;
-+      license = licenses.mit;
-+      maintainer = with maintainers; [ np ];
-+    };
-+  };
-+
+   preInstall = ''
+@@ -40,6 +48,6 @@ buildPythonPackage rec {
+     '';
+     homepage = https://electrum.org;
+     license = licenses.gpl3;
+-    maintainers = with maintainers; [ ehmry joachifm ];
++    maintainers = with maintainers; [ ehmry joachifm np ];
+   };
  }
