@@ -1,46 +1,47 @@
 From: "Nicolas Pouillard" <nicolas.pouillard@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] pythonPackages.semver: init at 2.2.1
-Date: Thu, 21 Jan 2016 23:01:30 +0000
-Message-ID: <12530.patch.9a547777e907@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] pythonPackages.trezor_agent: init at 0.6.1
+Date: Thu, 21 Jan 2016 23:01:31 +0000
+Message-ID: <12530.patch.c8cf9455b77f@nixpkgs.nixlore.dev>
 In-Reply-To: <12530@nixpkgs.nixlore.dev>
 References: <12530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12530/commits/9a547777e9078ab6128c0a4629bc8146cc9f0d25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12530/commits/c8cf9455b77f772fd631ae236ff7436d421632f0
 X-GitHub-Login: np
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/top-level/python-packages.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9741b7813a57..76da4896e07d 100644
+index 76da4896e07d..f6ffd73ae6a3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -25034,6 +25034,23 @@ in modules // {
+@@ -25067,4 +25067,24 @@ in modules // {
+       maintainers = with maintainers; [ np ];
      };
    };
- 
-+  semver = buildPythonPackage rec {
-+    name = "semver-${version}";
-+    version = "2.2.1";
++
++  trezor_agent = buildPythonPackage rec{
++    version = "0.6.1";
++    name = "trezor_agent-${version}";
 +
 +    src = pkgs.fetchurl {
-+      url = "http://pypi.python.org/packages/source/s/semver/${name}.tar.gz";
-+      sha256 = "161gvsfpw0l8lnf1v19rvqc8b9f8n70cc8ppya4l0n6rwc1c1n4m";
++      url = "https://pypi.python.org/packages/source/t/trezor_agent/${name}.tar.gz";
++      sha256 = "0wpppxzld7kqqxdvy80qc8629n047vm3m3nk171i7hijfw285p0b";
 +    };
 +
++    propagatedBuildInputs = with self; [ trezor ecdsa ed25519 mnemonic keepkey semver ];
++
 +    meta = {
-+      description = "Python package to work with Semantic Versioning (http://semver.org/)";
-+      homepage = "https://github.com/k-bx/python-semver";
-+      license = licenses.bsd3;
-+      maintainers = with maintainers; [ np ];
++      description = "Using Trezor as hardware SSH agent";
++      homepage = https://github.com/romanz/trezor-agent;
++      license = licenses.gpl3;
++      maintainer = with maintainers; [ np ];
 +    };
 +  };
 +
-   ed25519 = buildPythonPackage rec {
-     name = "ed25519-${version}";
-     version = "1.4";
+ }
