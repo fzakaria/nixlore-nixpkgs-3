@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs manual: add a section about passthru
-Date: Thu, 21 Jan 2016 15:54:50 +0000
-Message-ID: <12524.c173615069@nixpkgs.nixlore.dev>
-In-Reply-To: <12524@nixpkgs.nixlore.dev>
-References: <12524@nixpkgs.nixlore.dev>
+Subject: Re: `emacsWithPackages` loads slowly
+Date: Thu, 21 Jan 2016 15:55:44 +0000
+Message-ID: <12478.c173615337@nixpkgs.nixlore.dev>
+In-Reply-To: <12478@nixpkgs.nixlore.dev>
+References: <12478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12524#issuecomment-173615069
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12478#issuecomment-173615337
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra, @domenkozar and @edwtjo to be potential reviewers
+cc @oxij
