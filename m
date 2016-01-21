@@ -1,84 +1,102 @@
 From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.sphinx: 1.3.1 -> 1.3.4
-Date: Thu, 21 Jan 2016 02:11:01 +0000
-Message-ID: <12513.patch.67c487f243fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.sphinx: fix tests with Pygments 2.1
+Date: Thu, 21 Jan 2016 02:11:02 +0000
+Message-ID: <12513.patch.9f6ca0fe15a1@nixpkgs.nixlore.dev>
 In-Reply-To: <12513@nixpkgs.nixlore.dev>
 References: <12513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12513/commits/67c487f243fd6ae6b734507a186104764b632211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12513/commits/9f6ca0fe15a1f01ad2960648fc1e9d2d5a5cdb9e
 X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mainly bugfixes. Far too many to summarise here:
-http://www.sphinx-doc.org/en/stable/changes.html#release-1-3-4-released-jan-12-2016
+Close #12511.
 ---
- .../python-modules/sphinx-1.3.1-pr-1946.patch | 35 -------------------
- pkgs/top-level/python-packages.nix            |  5 ++-
- 2 files changed, 2 insertions(+), 38 deletions(-)
- delete mode 100644 pkgs/development/python-modules/sphinx-1.3.1-pr-1946.patch
+ .../sphinx-fix-tests-with-pygments-2.1.patch  | 63 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinx-fix-tests-with-pygments-2.1.patch
 
-diff --git a/pkgs/development/python-modules/sphinx-1.3.1-pr-1946.patch b/pkgs/development/python-modules/sphinx-1.3.1-pr-1946.patch
-deleted file mode 100644
-index 2933040141aa..000000000000
---- a/pkgs/development/python-modules/sphinx-1.3.1-pr-1946.patch
-+++ /dev/null
-@@ -1,35 +0,0 @@
--From 7ce3b991229c74262f81ab7692a1dc6bde2416ee Mon Sep 17 00:00:00 2001
--From: Barry Warsaw <barry@python.org>
--Date: Thu, 25 Jun 2015 11:54:05 -0400
--Subject: [PATCH] One way to work around the lack of
-- html.parser.HTMLParserError in Python 3.5
--
-----
-- sphinx/builders/linkcheck.py | 12 +++++++++++-
-- 1 file changed, 11 insertions(+), 1 deletion(-)
--
--diff --git a/sphinx/builders/linkcheck.py b/sphinx/builders/linkcheck.py
--index 9f5c213..b05c5b2 100644
----- a/sphinx/builders/linkcheck.py
--+++ b/sphinx/builders/linkcheck.py
--@@ -19,9 +19,19 @@
-- from six.moves.urllib.request import build_opener, Request, HTTPRedirectHandler
-- from six.moves.urllib.parse import unquote, urlsplit, quote
-- from six.moves.urllib.error import HTTPError
---from six.moves.html_parser import HTMLParser, HTMLParseError
--+from six.moves.html_parser import HTMLParser
-- from docutils import nodes
-- 
--+# 2015-06-25 barry@python.org.  This exception was deprecated in Python 3.3 and
--+# removed in Python 3.5, however for backward compatibility reasons, we're not
--+# going to just remove it.  If it doesn't exist, define an exception that will
--+# never be caught but leaves the code in check_anchor() intact.
--+try:
--+    from six.moves.html_parser import HTMLParseError
--+except ImportError:
--+    class HTMLParseError(Exception):
--+        pass
--+
-- from sphinx.builders import Builder
-- from sphinx.util.console import purple, red, darkgreen, darkgray, \
--     darkred, turquoise
+diff --git a/pkgs/development/python-modules/sphinx-fix-tests-with-pygments-2.1.patch b/pkgs/development/python-modules/sphinx-fix-tests-with-pygments-2.1.patch
+new file mode 100644
+index 000000000000..5aa4af873cd5
+--- /dev/null
++++ b/pkgs/development/python-modules/sphinx-fix-tests-with-pygments-2.1.patch
+@@ -0,0 +1,63 @@
++From 5574aba60ed76f2bae947722122ac4d71ab8ed5a Mon Sep 17 00:00:00 2001
++From: Takeshi KOMIYA <i.tkomiya@gmail.com>
++Date: Mon, 18 Jan 2016 12:38:02 +0900
++Subject: [PATCH] Fix tests are broken with pygments-2.1
++
++---
++ tests/test_build_html.py |  2 +-
++ tests/test_intl.py       | 10 ++++++----
++ 2 files changed, 7 insertions(+), 5 deletions(-)
++
++diff --git a/tests/test_build_html.py b/tests/test_build_html.py
++index e330761..17ea089 100644
++--- a/tests/test_build_html.py
+++++ b/tests/test_build_html.py
++@@ -82,7 +82,7 @@ def checker(nodes):
++         (".//a[@href='_downloads/img1.png']", ''),
++         (".//pre", u'"quotes"'),
++         (".//pre", u"'included'"),
++-        (".//pre/span[@class='s']", u'üöä'),
+++        (".//pre/span[@class='s2']", u'üöä'),
++         (".//div[@class='inc-pyobj1 highlight-text']//pre",
++             r'^class Foo:\n    pass\n\s*$'),
++         (".//div[@class='inc-pyobj2 highlight-text']//pre",
++diff --git a/tests/test_intl.py b/tests/test_intl.py
++index 4c665d4..b24ec65 100644
++--- a/tests/test_intl.py
+++++ b/tests/test_intl.py
++@@ -694,14 +694,15 @@ def test_additional_targets_should_not_be_translated(app, status, warning):
++     yield assert_count(expected_expr, result, 1)
++ 
++     # C code block with lang should not be translated but be *C* highlighted
++-    expected_expr = """<span class="cp">#include &lt;stdio.h&gt;</span>"""
+++    expected_expr = ("""<span class="cp">#include</span> """
+++                     """<span class="cpf">&lt;stdio.h&gt;</span>""")
++     yield assert_count(expected_expr, result, 1)
++ 
++     # doctest block should not be translated but be highlighted
++     expected_expr = (
++         """<span class="gp">&gt;&gt;&gt; </span>"""
++         """<span class="kn">import</span> <span class="nn">sys</span>  """
++-        """<span class="c"># sys importing</span>""")
+++        """<span class="c1"># sys importing</span>""")
++     yield assert_count(expected_expr, result, 1)
++ 
++     ## raw.txt
++@@ -754,14 +755,15 @@ def test_additional_targets_should_be_translated(app, status, warning):
++     yield assert_count(expected_expr, result, 1)
++ 
++     # C code block with lang should be translated and be *C* highlighted
++-    expected_expr = """<span class="cp">#include &lt;STDIO.H&gt;</span>"""
+++    expected_expr = ("""<span class="cp">#include</span> """
+++                     """<span class="cpf">&lt;STDIO.H&gt;</span>""")
++     yield assert_count(expected_expr, result, 1)
++ 
++     # doctest block should not be translated but be highlighted
++     expected_expr = (
++         """<span class="gp">&gt;&gt;&gt; </span>"""
++         """<span class="kn">import</span> <span class="nn">sys</span>  """
++-        """<span class="c"># SYS IMPORTING</span>""")
+++        """<span class="c1"># SYS IMPORTING</span>""")
++     yield assert_count(expected_expr, result, 1)
++ 
++     ## raw.txt
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 94d19e7b028d..fc041acd47dd 100644
+index fc041acd47dd..5739de28ddf2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18903,14 +18903,13 @@ in modules // {
- 
- 
-   sphinx = buildPythonPackage (rec {
--    name = "Sphinx-1.3.1";
-+    name = "Sphinx-1.3.4";
- 
-     src = pkgs.fetchurl {
-       url = "http://pypi.python.org/packages/source/S/Sphinx/${name}.tar.gz";
--      sha256 = "052i5c7cgvs5iv011dkq3r8d6jycg2gjjg3907ijsbdlq8q52vhs";
-+      sha256 = "0mw06q7bzzjylgwh0wnnaxmwc95hx8w95as4vcgpan579brw7b4a";
+@@ -18910,6 +18910,7 @@ in modules // {
+       sha256 = "0mw06q7bzzjylgwh0wnnaxmwc95hx8w95as4vcgpan579brw7b4a";
      };
  
--    patches = [ ../development/python-modules/sphinx-1.3.1-pr-1946.patch ];
++    patches = [ ../development/python-modules/sphinx-fix-tests-with-pygments-2.1.patch ];
      LC_ALL = "en_US.UTF-8";
      checkPhase = ''
        PYTHON=${python.executable} make test
