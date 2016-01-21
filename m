@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE4 NetworkManager segmentation fault
-Date: Thu, 21 Jan 2016 13:39:01 +0000
-Message-ID: <12152.c173572692@nixpkgs.nixlore.dev>
-In-Reply-To: <12152@nixpkgs.nixlore.dev>
-References: <12152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wcslib: init at 4.25
+Date: Thu, 21 Jan 2016 14:59:01 +0000
+Message-ID: <12113.c173596617@nixpkgs.nixlore.dev>
+In-Reply-To: <12113@nixpkgs.nixlore.dev>
+References: <12113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12152#issuecomment-173572692
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12113#issuecomment-173596617
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing the connection first, and then starting from scratch luckily does work. But editing it again doesn/t
+Excellent, thanks.
