@@ -1,15 +1,22 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] IHaskell: remove un-needed inherit
-Date: Fri, 22 Jan 2016 06:17:23 +0000
-Message-ID: <12528.c173822241@nixpkgs.nixlore.dev>
-In-Reply-To: <12528@nixpkgs.nixlore.dev>
-References: <12528@nixpkgs.nixlore.dev>
+Subject: Re: Proposal: Change the default display manager
+Date: Fri, 22 Jan 2016 06:33:02 +0000
+Message-ID: <12516.c173824568@nixpkgs.nixlore.dev>
+In-Reply-To: <12516@nixpkgs.nixlore.dev>
+References: <12516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12528#issuecomment-173822241
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12516#issuecomment-173824568
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strangely enough, leaving the inherit doesn't brake the service for me. You seem to be correct in that it is unnecessary though. Thanks!
+```
+That leaves us with LightDM and LXDM
+```
+
+lxde was forked to lxqt. I think the focus of the lxde people is lxqt and not lxde any more. lxdm also depends on gtk2 iirc.
+The recommended display manager for lxqt is sddm.
+
+A display manager which has not been mentioned is https://github.com/linuxmint/mdm which is a fork of gdm by the linux mint people.
