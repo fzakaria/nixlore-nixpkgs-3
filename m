@@ -1,17 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packer: 0.7.5 -> 0.8.6
-Date: Fri, 22 Jan 2016 01:21:37 +0000
-Message-ID: <12533.c173769569@nixpkgs.nixlore.dev>
-In-Reply-To: <12533@nixpkgs.nixlore.dev>
-References: <12533@nixpkgs.nixlore.dev>
+Subject: Re: Awesome WM does not add a .desktop entry for KDM
+Date: Fri, 22 Jan 2016 01:59:35 +0000
+Message-ID: <12527.c173775934@nixpkgs.nixlore.dev>
+In-Reply-To: <12527@nixpkgs.nixlore.dev>
+References: <12527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12533#issuecomment-173769569
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12527#issuecomment-173775934
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it not be easier to move this into the go-packages.nix ecosystem, rather than bundling custom dependencies for everything? cc @wkennington 
-
-We already have several other hashicorp things in there, including consul and vault.
+ Did you set `services.xserver.windowManager.awesome.enable = true`?
