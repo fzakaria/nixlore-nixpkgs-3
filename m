@@ -1,15 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "aborsu" <aborsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libclang: No easy way to get correct command line arguments as there is for clang.
-Date: Fri, 22 Jan 2016 14:23:28 +0000
-Message-ID: <12453.c173933177@nixpkgs.nixlore.dev>
-In-Reply-To: <12453@nixpkgs.nixlore.dev>
-References: <12453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add package and module for Rundeck
+Date: Fri, 22 Jan 2016 14:23:45 +0000
+Message-ID: <12544.c173933235@nixpkgs.nixlore.dev>
+In-Reply-To: <12544@nixpkgs.nixlore.dev>
+References: <12544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12453#issuecomment-173933177
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12544#issuecomment-173933235
+X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@expipiplus1 Does @vcunat solution helps you?
+@jgeerds  Anything else?
