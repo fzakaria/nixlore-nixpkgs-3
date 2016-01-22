@@ -1,20 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can not gpg-sign git commits as git doesn't find `gpg`
+Subject: Re: [PATCH 000/100] pythonPackages: update setuptools, many updates and fixes
 Date: Fri, 22 Jan 2016 18:01:38 +0000
-Message-ID: <12551.c173993895@nixpkgs.nixlore.dev>
-In-Reply-To: <12551@nixpkgs.nixlore.dev>
-References: <12551@nixpkgs.nixlore.dev>
+Message-ID: <12552.c173993898@nixpkgs.nixlore.dev>
+In-Reply-To: <12552@nixpkgs.nixlore.dev>
+References: <12552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12551#issuecomment-173993895
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552#issuecomment-173993898
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And it does not work:
-
-``` bash
-$ gpg --list-keys mail@beyermatthias.de
-gpg: error reading key: No public key
-```
+By analyzing the blame information on this pull request, we identified @roblabla to be a potential reviewer
