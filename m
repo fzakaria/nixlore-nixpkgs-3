@@ -1,47 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] pythonPackages.iso8601: 0.1.10 -> 0.1.11
-Date: Fri, 22 Jan 2016 18:01:33 +0000
-Message-ID: <12552.patch.4d9bdce5c47c@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] pythonPackages.nose: 1.3.4 -> 1.3.7
+Date: Fri, 22 Jan 2016 18:01:34 +0000
+Message-ID: <12552.patch.bfb414d5c6cd@nixpkgs.nixlore.dev>
 In-Reply-To: <12552@nixpkgs.nixlore.dev>
 References: <12552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/4d9bdce5c47c23d9ab61b96ef342c25f7cb67300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/bfb414d5c6cd496a9c53878f0d96c02d41d12046
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9b66c891c984..3d333a9214d9 100644
+index 3d333a9214d9..d8d42253df9c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9866,15 +9866,20 @@ in modules // {
-     };
+@@ -11848,12 +11848,12 @@ in modules // {
    };
  
--  iso8601 = buildPythonPackage {
--    name = "iso8601-0.1.10";
-+  iso8601 = buildPythonPackage rec {
-+    name = "iso8601-${version}";
-+    version = "0.1.11";
+   nose = buildPythonPackage rec {
+-    version = "1.3.4";
++    version = "1.3.7";
+     name = "nose-${version}";
+ 
      src = pkgs.fetchurl {
--      url = https://pypi.python.org/packages/source/i/iso8601/iso8601-0.1.10.tar.gz;
--      sha256 = "1qf01afxh7j4gja71vxv345if8avg6nnm0ry0zsk6j3030xgy4p7";
-+      url = "https://pypi.python.org/packages/source/i/iso8601/${name}.tar.gz";
-+      sha256 = "e8fb52f78880ae063336c94eb5b87b181e6a0cc33a6c008511bac9a6e980ef30";
+       url = "http://pypi.python.org/packages/source/n/nose/${name}.tar.gz";
+-      sha256 = "00qymfgwg4iam4xi0w9bnv7lcb3fypq1hzfafzgs1rfmwaj67g3n";
++      sha256 = "f1bffef9cbc82628f6e7d7b40d7e255aefaa1adb6a1b1d26c69a8b79e6208a98";
      };
  
-     buildInputs = [ self.pytest ];
- 
-+    checkPhase = ''
-+      py.test iso8601
-+    '';
-+
-     meta = {
-       homepage = https://bitbucket.org/micktwomey/pyiso8601/;
-       description = "Simple module to parse ISO 8601 dates";
+     propagatedBuildInputs = [ self.coverage ];
