@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guake: init at 0.8.3
-Date: Wed, 20 Jan 2016 18:34:58 +0000
-Message-ID: <11027.c173317834@nixpkgs.nixlore.dev>
-In-Reply-To: <11027@nixpkgs.nixlore.dev>
-References: <11027@nixpkgs.nixlore.dev>
+Subject: Re: Example in "NixOS VM Tests" wiki page not working
+Date: Fri, 22 Jan 2016 14:10:45 +0000
+Message-ID: <11026.c173930623@nixpkgs.nixlore.dev>
+In-Reply-To: <11026@nixpkgs.nixlore.dev>
+References: <11026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11027#issuecomment-173317834
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11026#issuecomment-173930623
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I somehow missed the work-around. Pushed with that comment, but I assume you'll (soonish) improve it not to require gconf, as mentioned on IRC.
+Closing as this is now all part of the Manual (and Wiki has been corrected).
