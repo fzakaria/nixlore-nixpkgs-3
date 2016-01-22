@@ -1,15 +1,16 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dropbox fails to start
-Date: Thu, 21 Jan 2016 22:46:49 +0000
-Message-ID: <11728.c173740169@nixpkgs.nixlore.dev>
-In-Reply-To: <11728@nixpkgs.nixlore.dev>
-References: <11728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yakuake: 2.9.8 -> 2.9.9
+Date: Fri, 22 Jan 2016 09:48:15 +0000
+Message-ID: <11772.c173863785@nixpkgs.nixlore.dev>
+In-Reply-To: <11772@nixpkgs.nixlore.dev>
+References: <11772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11728#issuecomment-173740169
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11772#issuecomment-173863785
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-heh, seem this thread is still being notified, when I rebase my patch queue. I'm dropping that commit now, since it's in stable. For master, this is fixed by 9f62af0
+Tested locally.
+Thanks for the update!
