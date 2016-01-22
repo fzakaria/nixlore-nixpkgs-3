@@ -1,39 +1,35 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] pythonPackages.cython: disable tests
-Date: Fri, 22 Jan 2016 18:02:12 +0000
-Message-ID: <12552.patch.7c2af9fe4f66@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] pythonPackages.bottleneck: fix test runner
+Date: Fri, 22 Jan 2016 18:02:13 +0000
+Message-ID: <12552.patch.541fe51a5125@nixpkgs.nixlore.dev>
 In-Reply-To: <12552@nixpkgs.nixlore.dev>
 References: <12552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/7c2af9fe4f66844c0befa1119524741aabb6141f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/541fe51a5125ebd61db8099d24561854be0de821
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed invocation of test suite. Disabled tests due to compiler errors
-and testing taking a very long time.
 ---
- pkgs/top-level/python-packages.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index feda966981d5..4423e1a1db89 100644
+index 4423e1a1db89..c8bbafd884fc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3282,7 +3282,13 @@ in modules // {
-       sha256 = "13hdffhd37mx3gjby018xl179jaj957fy7kzi01crmimxvn2zi7y";
+@@ -13952,7 +13952,12 @@ in modules // {
+       url = "https://pypi.python.org/packages/source/B/Bottleneck/Bottleneck-${version}.tar.gz";
+       sha256 = "15dl0ll5xmfzj2fsvajzwxsb9dbw5i9fx9i4r6n4i5nzzba7m6wd";
      };
- 
--    buildInputs = with self; [ pkgs.pkgconfig ];
-+    buildInputs = with self; [ pkgs.pkgconfig pkgs.gdb ];
 +
++    buildInputs = with self; [ nose ];
+     propagatedBuildInputs = [self.numpy];
 +    checkPhase = ''
-+      ${python.interpreter} runtests.py
++      nosetests -v $out/${python.sitePackages}
 +    '';
-+
-+    doCheck = false; # Lots of weird compiler errors
+   };
  
-     meta = {
-       description = "An optimising static compiler for both the Python programming language and the extended Cython programming language";
+   paho-mqtt = buildPythonPackage rec {
