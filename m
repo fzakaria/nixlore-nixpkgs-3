@@ -1,41 +1,30 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] pythonPackages.nbconvert: add test runner, disable tests
-Date: Fri, 22 Jan 2016 18:02:52 +0000
-Message-ID: <12552.patch.992c5d95f063@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] pythonPackages.nbformat: add nose
+Date: Fri, 22 Jan 2016 18:02:53 +0000
+Message-ID: <12552.patch.ca1e2f05b7a6@nixpkgs.nixlore.dev>
 In-Reply-To: <12552@nixpkgs.nixlore.dev>
 References: <12552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/992c5d95f063b1dd51dc3718b44768336dcadd6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/ca1e2f05b7a6e60cbba0f8ff5c6e2a550246cdbf
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index af99b3b1da04..07d53a8ebdcb 100644
+index 07d53a8ebdcb..369890f17a07 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11761,10 +11761,17 @@ in modules // {
-       sha256 = "e0296e45293dd127d028f678e3b6aba3f1db3283a134178bdb49eea402d4cf1c";
+@@ -11789,6 +11789,7 @@ in modules // {
+       sha256 = "5261c957589b9dfcd387c338d59375162ba9ca82c69e378961a1f4e641285db5";
      };
  
--    buildInputs = with self; [nose];
-+    buildInputs = with self; [nose ipykernel ];
++    buildInputs = with self; [ nose ];
+     propagatedBuildInputs = with self; [ipython_genutils traitlets jsonschema jupyter_core];
  
-     propagatedBuildInputs = with self; [mistune jinja2 pygments traitlets jupyter_core nbformat ipykernel tornado jupyter_client];
- 
-+    checkPhase = ''
-+      nosetests -v
-+    '';
-+
-+    # PermissionError. Likely due to being in a chroot
-+    doCheck = false;
-+
      meta = {
-       description = "Converting Jupyter Notebooks";
-       homepage = http://jupyter.org/;
