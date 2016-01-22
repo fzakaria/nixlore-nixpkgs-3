@@ -1,38 +1,44 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] pythonPackages.Fabric: 1.10.0 -> 1.10.2
-Date: Fri, 22 Jan 2016 18:02:43 +0000
-Message-ID: <12552.patch.5a6c570b4ef7@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] pythonPackages.fudge: 0.9.6 -> 1.1.0
+Date: Fri, 22 Jan 2016 18:02:44 +0000
+Message-ID: <12552.patch.f586ff981a7e@nixpkgs.nixlore.dev>
 In-Reply-To: <12552@nixpkgs.nixlore.dev>
 References: <12552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/5a6c570b4ef7c30fe5bc0a427636fbac42bd9d39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/f586ff981a7e42ff5e4fafa63d6c1015cb6ddd05
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/python-packages.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8d9df0db901d..c9343159202b 100644
+index c9343159202b..008aaf68adab 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5102,11 +5102,11 @@ in modules // {
-     };
+@@ -5160,13 +5160,19 @@ in modules // {
    };
  
--  fabric = buildPythonPackage rec {
--    name = "fabric-${version}";
--    version = "1.10.0";
-+  Fabric = buildPythonPackage rec {
-+    name = "Fabric-${version}";
-+    version = "1.10.2";
+   fudge = buildPythonPackage rec {
+-    name = "fudge-0.9.6";
++    name = "fudge-1.1.0";
      src = pkgs.fetchurl {
--      url = "https://pypi.python.org/packages/source/F/Fabric/Fabric-${version}.tar.gz";
-+      url = "https://pypi.python.org/packages/source/F/Fabric/${name}.tar.gz";
-       sha256 = "0nikc05iz1fx2c9pvxrhrs819cpmg566azm99450yq2m8qmp1cpd";
+       url = "https://pypi.python.org/packages/source/f/fudge/${name}.tar.gz";
+-      sha256 = "185ia3vr3qk4f2s1a9hdxb8ci4qc0x0xidrad96pywg8j930qs9l";
++      sha256 = "eba59a926fa1df1ab6dddd69a7a8af21865b16cad800cb4d1af75070b0f52afb";
      };
-     disabled = isPy3k;
+     buildInputs = with self; [ nose nosejs ];
+     propagatedBuildInputs = with self; [ sphinx ];
++
++    disabled = isPy3k;
++
++    checkPhase = ''
++      nosetests -v
++    '';
+   };
+ 
+ 
