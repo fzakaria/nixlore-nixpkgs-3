@@ -1,25 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] pythonPackages: update setuptools, many updates and fixes
-Date: Fri, 22 Jan 2016 21:19:57 +0000
-Message-ID: <12552.c174052193@nixpkgs.nixlore.dev>
-In-Reply-To: <12552@nixpkgs.nixlore.dev>
-References: <12552@nixpkgs.nixlore.dev>
+Subject: Re: unable to upgrade declarative nixos container.
+Date: Fri, 22 Jan 2016 21:21:46 +0000
+Message-ID: <12396.c174052578@nixpkgs.nixlore.dev>
+In-Reply-To: <12396@nixpkgs.nixlore.dev>
+References: <12396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552#issuecomment-174052193
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12396#issuecomment-174052578
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some pypy packages build but cannot install the wheel:
-- urwid: https://headcounter.org/hydra/build/869239/nixlog/1/raw
-- PyStemmer: https://headcounter.org/hydra/build/871408/nixlog/1/raw
-- ldap: https://headcounter.org/hydra/build/874586/nixlog/1/raw
-- lxml: https://headcounter.org/hydra/build/869337/nixlog/1/raw
-
-Related issue: https://github.com/gevent/gevent/issues/722
-And at Pip: https://github.com/pypa/pip/issues/3414
-
-They all seem to be having extension types but supposedly are supported on pypy.
-Any ideas @domenkozar ?
+sorry if i wasn't clear enough.   my root NixOS environment is 15.09.  I made a container declaratively to run gitlab.  It works great.  I want to take said container and make it follow the unstable branch instead of the stable branch.  My goal is to be able to run nixos-rebuild switch --upgrade and have it upgrade.  I also tried to run the nixos-rebuild switch from with in my container this does not work as there is not a /etc/nix/configuration.nix inside  of the container because i created it declaratively.
