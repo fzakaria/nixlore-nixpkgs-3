@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "adevore" <adevore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awesome: 3.5.6 -> 3.5.7
-Date: Fri, 22 Jan 2016 18:08:54 +0000
-Message-ID: <12546.merged.1453486134@nixpkgs.nixlore.dev>
-In-Reply-To: <12546@nixpkgs.nixlore.dev>
-References: <12546@nixpkgs.nixlore.dev>
+Subject: Re: Awesome WM does not add a .desktop entry for KDM
+Date: Fri, 22 Jan 2016 18:26:46 +0000
+Message-ID: <12527.c174000533@nixpkgs.nixlore.dev>
+In-Reply-To: <12527@nixpkgs.nixlore.dev>
+References: <12527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12546
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12527#issuecomment-174000533
+X-GitHub-Login: adevore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb51c475a0e3340ae04ba3cdddfd6201701ebfd4.
+You are correct, I had not added that to configuration.nix. I added a new wiki page at Awesome Window Manager that covers that step and where to get rc.lua.
