@@ -1,35 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] pythonPackages.pypdf2: mark broken
-Date: Fri, 22 Jan 2016 18:03:00 +0000
-Message-ID: <12552.patch.2144c41530c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] pythonPackages.GitPython: disable tests
+Date: Fri, 22 Jan 2016 18:03:01 +0000
+Message-ID: <12552.patch.63804899ecba@nixpkgs.nixlore.dev>
 In-Reply-To: <12552@nixpkgs.nixlore.dev>
 References: <12552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/2144c41530c4f759b6e4339ac7b1763a3aedf9f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/63804899ecba7298013760f756071663b1e40dfd
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d7573f5c2102..5df72d24697a 100644
+index 5df72d24697a..eba96d22f1b1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16696,9 +16696,11 @@ in modules // {
-       sha256 = "1sw225j9fgsvg1zm7lrij96fihfmq8pc1vg611dc55491zvj9ls3";
+@@ -5425,9 +5425,14 @@ in modules // {
+       sha256 = "0q7plxnbbkp5dd0k73736l7gf932a89yy920yrgl8amfpixw324w";
      };
  
--    buildInputs = with self; [ ];
-+    LC_ALL = "en_US.UTF-8";
-+    buildInputs = [ pkgs.glibcLocales ];
+-    buildInputs = with self; [ nose ];
++    buildInputs = with self; [ mock nose ];
+     propagatedBuildInputs = with self; [ gitdb ];
  
++    # All tests error with
++    # InvalidGitRepositoryError: /tmp/nix-build-python2.7-GitPython-1.0.1.drv-0/GitPython-1.0.1
++    # Maybe due to being in a chroot?
++    doCheck = false;
++
      meta = {
-+      broken = true; # 2 tests, both fail
-       description = "A Pure-Python library built as a PDF toolkit";
-       homepage = "http://mstamy2.github.com/PyPDF2/";
-       license = licenses.bsd3;
+       description = "Python Git Library";
+       maintainers = with maintainers; [ mornfall ];
