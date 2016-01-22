@@ -1,46 +1,52 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] pythonPackages.willow: 0.2.1 -> 0.2.2, disable tests
-Date: Fri, 22 Jan 2016 18:02:17 +0000
-Message-ID: <12552.patch.f1c24d4866e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] pythonPackages.fs: 0.5.0 -> 0.5.4
+Date: Fri, 22 Jan 2016 18:02:18 +0000
+Message-ID: <12552.patch.7051a66805d2@nixpkgs.nixlore.dev>
 In-Reply-To: <12552@nixpkgs.nixlore.dev>
 References: <12552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/f1c24d4866e6a59faec9fea5dd69cfbb2808b0fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/7051a66805d2ff13a7be4b71561b566391e19dfe
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test data is not included.
 ---
- pkgs/top-level/python-packages.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 45b90c934c71..61c260778dc0 100644
+index 61c260778dc0..bd7c74d2c7ea 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -24174,15 +24174,19 @@ in modules // {
+@@ -8709,15 +8709,27 @@ in modules // {
+   });
  
-   willow = buildPythonPackage rec {
-     name = "willow-${version}";
--    version = "0.2.1";
-+    version = "0.2.2";
-     disabled = pythonOlder "2.7";
+   fs = buildPythonPackage rec {
+-    name = "fs-0.5.0";
++    name = "fs-0.5.4";
  
      src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/W/Willow/Willow-${version}.tar.gz";
--      sha256 = "0mgdpq7cvyvgk0n8ibkym3nsw1xg89kbismsj2y186ldcyxfajwa";
-+      sha256 = "111c82fbfcda2710ce6201b0b7e0cfa1ff3c4f2f0dc788cc8dfc8db933c39c73";
+       url    = "https://pypi.python.org/packages/source/f/fs/${name}.tar.gz";
+-      sha256 = "144f4yn2nvnxh2vrnmiabpwx3s637np0d1j1w95zym790d66shir";
++      sha256 = "ba2cca8773435a7c86059d57cb4b8ea30fda40f8610941f7822d1ce3ffd36197";
      };
  
--    propagatedBuildInputs = with self; [ six ];
-+    propagatedBuildInputs = with self; [ six pillow ];
-+
-+    # Test data is not included
-+    # https://github.com/torchbox/Willow/issues/34
-+    doCheck = false;
++    LC_ALL = "en_US.UTF-8";
++    buildInputs = [ pkgs.glibcLocales ];
+     propagatedBuildInputs = [ self.six ];
  
++    checkPhase = ''
++      ${python.interpreter} -m unittest discover
++    '';
++
++    # Judging from SyntaxError
++    disabled = isPy3k;
++
++    # Lots of errors. Likely due to being in a chroot
++    doCheck = false;
++
      meta = {
-       description = "A Python image library that sits on top of Pillow, Wand and OpenCV";
+       description = "Filesystem abstraction";
+       homepage    = http://pypi.python.org/pypi/fs;
