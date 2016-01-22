@@ -1,50 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] pythonPackages.psutil: 2.1.1 -> 3.4.2
-Date: Fri, 22 Jan 2016 18:01:51 +0000
-Message-ID: <12552.patch.6b1065e98b71@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] pythonPackages.tqdm: 3.1.4 -> 3.7.1
+Date: Fri, 22 Jan 2016 18:01:52 +0000
+Message-ID: <12552.patch.901d2c307425@nixpkgs.nixlore.dev>
 In-Reply-To: <12552@nixpkgs.nixlore.dev>
 References: <12552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/6b1065e98b71f906875f5edb51031541a5a244ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/901d2c3074256611855e64e7df1e82a540c6c984
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index de738a619a4f..c0b6d1eb49dd 100644
+index c0b6d1eb49dd..527218396371 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14862,17 +14862,23 @@ in modules // {
+@@ -19977,11 +19977,11 @@ in modules // {
  
-   psutil = buildPythonPackage rec {
-     name = "psutil-${version}";
--    version = "2.1.1";
-+    version = "3.4.2";
+   tqdm = buildPythonPackage rec {
+     name = "tqdm-${version}";
+-    version = "3.1.4";
++    version = "3.7.1";
  
      src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/p/psutil/${name}.tar.gz";
--      sha256 = "14smqj57yjrm6hjz5n2annkgv0kmxckdhqvfx784f4d4lr52m0dz";
-+      sha256 = "b17fa01aa766daa388362d0eda5c215d77e03a8d37676b68971f37bf3913b725";
+       url = "https://pypi.python.org/packages/source/t/tqdm/${name}.tar.gz";
+-      sha256 = "e2dbef0df0fd24c9ae3b2e07bef2a3607ad8431142e76d3294a5a11926d214bf";
++      sha256 = "f12d792685f779e8754e623aff1a25a93b98a90457e3a2b7eb89b4401c2c239e";
      };
  
--    # failed tests: https://code.google.com/p/psutil/issues/detail?id=434
-+    # Certain tests fail due to being in a chroot.
-+    # See also the older issue: https://code.google.com/p/psutil/issues/detail?id=434
-     doCheck = false;
- 
--    buildInputs = optional stdenv.isDarwin pkgs.darwin.IOKit;
-+    checkPhase = ''
-+      ${python.interpreter} test/test_psutil.py
-+    '';
-+
-+    # Test suite needs `free`, therefore we have pkgs.busybox
-+    buildInputs = with self; [ mock pkgs.busybox] ++ optionals stdenv.isDarwin [ pkgs.darwin.IOKit ];
- 
-     meta = {
-       description = "Process and system utilization information interface for python";
+     buildInputs = with self; [ nose coverage pkgs.glibcLocales flake8 ];
