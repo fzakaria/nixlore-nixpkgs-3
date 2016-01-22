@@ -1,37 +1,32 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] pythonPackages.cytoolz: fix test runner, disable tests for 3.5
-Date: Fri, 22 Jan 2016 18:02:14 +0000
-Message-ID: <12552.patch.a1618008655c@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] pythonPackages.pexpect: disable tests
+Date: Fri, 22 Jan 2016 18:02:15 +0000
+Message-ID: <12552.patch.18ae7a182bae@nixpkgs.nixlore.dev>
 In-Reply-To: <12552@nixpkgs.nixlore.dev>
 References: <12552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/a1618008655c8758bab8963436a5461e51361379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/18ae7a182bae3b6f023d8e8b35556e939bc8ab95
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c8bbafd884fc..66f62f9e825c 100644
+index 66f62f9e825c..2f300fcbb4f5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3311,10 +3311,12 @@ in modules // {
-     buildInputs = with self; [ nose ];
+@@ -14322,6 +14322,9 @@ in modules // {
+       sha256 = "dfea618d43e83cfff21504f18f98019ba520f330e4142e5185ef7c73527de5ba";
+     };
  
-     checkPhase = ''
--      nosetests cytoolz/tests
-+      nosetests -v $out/${python.sitePackages}
-     '';
- 
--    doCheck = false; # Cannot import the extension module
-+    # Several tests fail with Python 3.5
-+    # https://github.com/pytoolz/cytoolz/issues/73
-+    doCheck = !isPy35;
- 
++    # Wants to run python in a subprocess
++    doCheck = false;
++
      meta = {
-       homepage = "http://github.com/pytoolz/cytoolz/";
+       homepage = http://www.noah.org/wiki/Pexpect;
+       description = "Automate interactive console applications such as ssh, ftp, etc";
