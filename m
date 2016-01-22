@@ -1,15 +1,21 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 0.5.0 -> 0.5.1
-Date: Fri, 22 Jan 2016 13:40:03 +0000
-Message-ID: <12545.merged.1453470003@nixpkgs.nixlore.dev>
-In-Reply-To: <12545@nixpkgs.nixlore.dev>
-References: <12545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awesome: 3.5.6 -> 3.5.7
+Date: Fri, 22 Jan 2016 13:49:51 +0000
+Message-ID: <12546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12545
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12546
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc7ad0df8b168e17089bef9d9095cd47e28078bd.
+Updated awesome from version 3.5.6 to version 3.5.7.
+
+The package builds successfully on my system.
+
+cc @lovek323
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12546
+base-commit: 4a6602c3cd0efeaa7cb1bfe3550867f83285bc84
