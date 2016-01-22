@@ -1,15 +1,15 @@
 From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add ChromiumOS kernels
-Date: Fri, 22 Jan 2016 18:45:47 +0000
-Message-ID: <12309.c174006569@nixpkgs.nixlore.dev>
-In-Reply-To: <12309@nixpkgs.nixlore.dev>
-References: <12309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Ghostscript and CUPS updates
+Date: Fri, 22 Jan 2016 18:46:52 +0000
+Message-ID: <12368.merged.1453488412@nixpkgs.nixlore.dev>
+In-Reply-To: <12368@nixpkgs.nixlore.dev>
+References: <12368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12309#issuecomment-174006569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12368
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, then it looks good to me, and nobody of cc'ed by @mention-bot expressed interest -- I'll merge this in a few days if it stays the same.
+Merged into staging as c3abcd841584266e517dfe6a33e12541f60da485.
