@@ -1,51 +1,48 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] gobject-introspection: Don't hardcode /nix/store
-Date: Fri, 22 Jan 2016 21:57:44 +0000
-Message-ID: <12558.patch.723f7f8f4fc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] gobject-introspection: Improve comment in patch
+Date: Fri, 22 Jan 2016 21:57:45 +0000
+Message-ID: <12558.patch.b3b444a79e53@nixpkgs.nixlore.dev>
 In-Reply-To: <12558@nixpkgs.nixlore.dev>
 References: <12558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12558/commits/723f7f8f4fc44f0621227e1feaf61901fca12db9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12558/commits/b3b444a79e53d4362a5995d01401b732f0b67eef
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If no config.nix.storeDir has been set, don't fall back to "/nix/store"
-but use builtins.storeDir instead so we always should end up with the
-correct store path no matter whether config.nix.storeDir has been set.
+As the comment needed explanation, that it's about temporary build
+files, this should do better.
 
-Thanks to @lethalman for pointing this out.
+Thanks again to @lethalman for pointing that out.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/development/libraries/gobject-introspection/default.nix | 2 +-
- pkgs/top-level/all-packages.nix                              | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ .../gobject-introspection/absolute_shlib_path.patch         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
-index c2f60d460d7e..2567975aa660 100644
---- a/pkgs/development/libraries/gobject-introspection/default.nix
-+++ b/pkgs/development/libraries/gobject-introspection/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, glib, flex, bison, pkgconfig, libffi, python
- , libintlOrEmpty, autoconf, automake, otool
--, substituteAll, nixStoreDir ? "/nix/store"
-+, substituteAll, nixStoreDir ? builtins.storeDir
- }:
- # now that gobjectIntrospection creates large .gir files (eg gtk3 case)
- # it may be worth thinking about using multiple derivation outputs
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b04d2c1457bc..8d270ce7f860 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6640,7 +6640,7 @@ let
-   mpfr = callPackage ../development/libraries/mpfr/default.nix { };
- 
-   gobjectIntrospection = callPackage ../development/libraries/gobject-introspection {
--    nixStoreDir = config.nix.storeDir or "/nix/store";
-+    nixStoreDir = config.nix.storeDir or builtins.storeDir;
-   };
- 
-   goocanvas = callPackage ../development/libraries/goocanvas { };
+diff --git a/pkgs/development/libraries/gobject-introspection/absolute_shlib_path.patch b/pkgs/development/libraries/gobject-introspection/absolute_shlib_path.patch
+index 84f303b42a0d..1cec9c1e1a55 100644
+--- a/pkgs/development/libraries/gobject-introspection/absolute_shlib_path.patch
++++ b/pkgs/development/libraries/gobject-introspection/absolute_shlib_path.patch
+@@ -49,7 +49,7 @@ index 89ec193..8ee92c3 100755
+      group = get_preprocessor_option_group(parser)
+      parser.add_option_group(group)
+ diff --git a/giscanner/shlibs.py b/giscanner/shlibs.py
+-index 838d343..35b6dab 100644
++index 838d343..ca7fc0d 100644
+ --- a/giscanner/shlibs.py
+ +++ b/giscanner/shlibs.py
+ @@ -53,10 +53,24 @@ def _resolve_libtool(options, binary, libraries):
+@@ -67,8 +67,8 @@ index 838d343..35b6dab 100644
+ +            # First match Nix store paths because they need to be absolute.
+ +            (?:%s(?:/[^/]*)+)
+ +            # Everything else not a store path remains relative, because we
+-+            # would end up having absolute build paths in the resulting GIR
+-+            # file.
+++            # would end up with temporary paths that are only valid during
+++            # build time in the resulting GIR file.
+ +            | (?<=/)
+ +          )
+ +          # And finally the library itself:
