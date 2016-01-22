@@ -1,55 +1,44 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] pythonPackages.doctest-ignore-unicode: init at 0.1.2
-Date: Fri, 22 Jan 2016 18:01:47 +0000
-Message-ID: <12552.patch.2ea4d056b6a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] pythonPackages.carbon: 0.9.12 -> 0.9.15
+Date: Fri, 22 Jan 2016 18:01:48 +0000
+Message-ID: <12552.patch.d216359528a5@nixpkgs.nixlore.dev>
 In-Reply-To: <12552@nixpkgs.nixlore.dev>
 References: <12552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/2ea4d056b6a9489130f03f9224e8c0a879550d63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/d216359528a5a434b49b4b3fe5f597ccf9e8daee
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+No tests included in tarball.
 ---
- pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/top-level/python-packages.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 47cb218d15b0..0c11b1cedc96 100644
+index 0c11b1cedc96..79c8c35fb898 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4587,6 +4587,24 @@ in modules // {
-     };
-   };
+@@ -22166,18 +22166,15 @@ in modules // {
  
-+  doctest-ignore-unicode = buildPythonPackage rec {
-+    name = "doctest-ignore-unicode-${version}";
-+    version = "0.1.2";
-+
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/d/doctest-ignore-unicode/${name}.tar.gz";
-+      sha256= "fc90b2d0846477285c6b67fc4cb4d6f39fcf76d8752f4df0a241486f31512ad5";
-+    };
-+
-+    propagatedBuildInputs = with self; [ nose ];
-+
-+    meta = {
-+      description = "Add flag to ignore unicode literal prefixes in doctests";
-+      license = with licenses; [ asl20 ];
-+      homepage = http://github.com/gnublade/doctest-ignore-unicode;
-+    };
-+  };
-+
-   dogpile_cache = buildPythonPackage rec {
-     name = "dogpile.cache-0.5.4";
+   carbon = buildPythonPackage rec {
+     name = "carbon-${version}";
+-    version = "0.9.12";
++    version = "0.9.15";
  
-@@ -11429,6 +11447,7 @@ in modules // {
-       sha256 = "1fhn123hy4qj0zmmmbx0q0r4hwikay13yirsp74niiw5d52y7ib8";
+     src = pkgs.fetchurl {
+       url = "https://pypi.python.org/packages/source/c/carbon/${name}.tar.gz";
+-      md5 = "66967d5a622fd29973838fcd10eb34f3";
++      sha256 = "f01db6d37726c6fc0a8aaa66a7bf14436b0dd0d62ef3c20ecb31605a4d365d2e";
      };
  
-+    buildInputs = with self; [ doctest-ignore-unicode ];
-     propagatedBuildInputs = [ pkgs.graphviz pkgs.pkgconfig ];
+     propagatedBuildInputs = with self; [ whisper txamqp zope_interface twisted ];
  
+-    # error: invalid command 'test'
+-    doCheck = false;
+-
      meta = {
+       homepage = http://graphite.wikidot.com/;
+       description = "Backend data caching and persistence daemon for Graphite";
