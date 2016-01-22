@@ -1,36 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] pythonPackages.dask: 0.7.5 -> 0.7.6
-Date: Fri, 22 Jan 2016 18:01:29 +0000
-Message-ID: <12552.patch.7df300952222@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] pythonPackages.jupyter_console: 4.0.3 -> 4.1.0
+Date: Fri, 22 Jan 2016 18:01:30 +0000
+Message-ID: <12552.patch.9302637819e7@nixpkgs.nixlore.dev>
 In-Reply-To: <12552@nixpkgs.nixlore.dev>
 References: <12552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/7df300952222eed0938b5d3fecfa299a5626fa47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/9302637819e75097b45b78cb4095c12dcca08af1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ede5bf0e52ac..85025c5ef816 100644
+index 85025c5ef816..07d92c47c133 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4035,11 +4035,11 @@ in modules // {
+@@ -5880,14 +5880,15 @@ in modules // {
+   };
  
-   dask = buildPythonPackage rec {
-     name = "dask-${version}";
--    version = "0.7.5";
-+    version = "0.7.6";
+   jupyter_console = buildPythonPackage rec {
+-    version = "4.0.3";
++    version = "4.1.0";
+     name = "jupyter_console-${version}";
  
      src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/d/dask/${name}.tar.gz";
--      sha256 = "05s1jz3y7llzh3373ab6yx0fb47f0mfy9xyqbknkwsnhabj6g2ib";
-+      sha256 = "ff27419e059715907afefe6cbcc1f8c748855c7a93be25be211dabcb689cee3b";
+       url = "https://pypi.python.org/packages/source/j/jupyter_console/${name}.tar.gz";
+-      sha256 = "555be6963a8f6431fbe1d424c7ffefee90824758058e4c9a2ab3aa045948eb85";
++      sha256 = "3f9703b632e38d68713fc2ea1f546edc4db2a8f925c94b6dd91a8d0c13816ce9";
      };
  
-     propagatedBuildInputs = with self; [numpy toolz dill];
++    buildInputs = with self; [ nose ];
+     propagatedBuildInputs = with self; [
+       jupyter_client
+       ipython
