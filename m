@@ -1,164 +1,79 @@
 From: "Robert Klotzner" <robert.klotzner@gmx.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos: Added libinput configuration
-Date: Fri, 22 Jan 2016 12:18:29 +0000
-Message-ID: <12540.patch.a2db14925b9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos: libinput added options
+Date: Fri, 22 Jan 2016 12:18:30 +0000
+Message-ID: <12540.patch.d3f687951a18@nixpkgs.nixlore.dev>
 In-Reply-To: <12540@nixpkgs.nixlore.dev>
 References: <12540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12540/commits/a2db14925b9e8c84c080b8e4d48c22e6c8aa72a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12540/commits/d3f687951a18f184e609a44aa06af3b271e39d81
 X-GitHub-Login: eskimor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-like there was for synaptics
+- natural scrolling
+- scroll method
+- disable while typing
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../services/x11/hardware/libinput.nix        | 125 ++++++++++++++++++
- 2 files changed, 126 insertions(+)
- create mode 100644 nixos/modules/services/x11/hardware/libinput.nix
+ .../services/x11/hardware/libinput.nix        | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 2ff61877c23d..de6a6a5844b2 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -437,6 +437,7 @@
-   ./services/x11/display-managers/lightdm.nix
-   ./services/x11/display-managers/sddm.nix
-   ./services/x11/display-managers/slim.nix
-+  ./services/x11/hardware/libinput.nix
-   ./services/x11/hardware/multitouch.nix
-   ./services/x11/hardware/synaptics.nix
-   ./services/x11/hardware/wacom.nix
 diff --git a/nixos/modules/services/x11/hardware/libinput.nix b/nixos/modules/services/x11/hardware/libinput.nix
-new file mode 100644
-index 000000000000..0b4637dc55f9
---- /dev/null
+index 0b4637dc55f9..a5629db53fe0 100644
+--- a/nixos/modules/services/x11/hardware/libinput.nix
 +++ b/nixos/modules/services/x11/hardware/libinput.nix
-@@ -0,0 +1,125 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let cfg = config.services.xserver.libinput;
-+in {
-+
-+  options = {
-+
-+    services.xserver.libinput = {
-+
-+      enable = mkOption {
+@@ -57,6 +57,13 @@ in {
+           '';
+       };
+ 
++      naturalScrolling = mkOption {
 +        type = types.bool;
 +        default = false;
 +        example = true;
-+        description = "Whether to enable libinput support.";
++        description = "Enables or disables natural scrolling behavior.";
 +      };
 +
-+      dev = mkOption {
-+        type = types.nullOr types.str;
-+        default = null;
-+        example = "/dev/input/event0";
+       tapping = mkOption {
+         type = types.bool;
+         default = true;
+@@ -67,6 +74,27 @@ in {
+           '';
+       };
+ 
++      scrollMethod = mkOption {
++        type = types.enum [ "twofinger" "edge" "none" ];
++        default = "twofinger";
++        example = "edge";
 +        description =
 +          ''
-+            Path for touchpad device.  Set to null to apply to any
-+            auto-detected touchpad.
++            Specify the scrolling method.
 +          '';
 +      };
 +
-+      accelSpeed = mkOption {
-+        type = types.nullOr types.string;
-+        default = null;
-+        description = "Cursor acceleration (how fast speed increases from minSpeed to maxSpeed).";
-+      };
-+
-+      buttonMapping = mkOption {
-+        type = types.nullOr types.string;
-+        default = null;
-+        description =
-+          ''
-+            Sets the logical button mapping for this device, see XSetPointerMapping(3). The string  must
-+            be  a  space-separated  list  of  button mappings in the order of the logical buttons on the
-+            device, starting with button 1.  The default mapping is "1 2 3 ... 32". A mapping of 0 deac‐
-+            tivates the button. Multiple buttons can have the same mapping.  Invalid mapping strings are
-+            discarded and the default mapping is used for all buttons.  Buttons  not  specified  in  the
-+            user's mapping use the default mapping. See section BUTTON MAPPING for more details.
-+          '';
-+      };
-+
-+      calibrationMatrix = mkOption {
-+        type = types.nullOr types.string;
-+        default = null;
-+        description =
-+          ''
-+            A  string  of  9 space-separated floating point numbers.  Sets the calibration matrix to the
-+            3x3 matrix where the first row is (abc), the second row is (def) and the third row is (ghi).
-+          '';
-+      };
-+
-+      tapping = mkOption {
++      disableWhileTyping = mkOption {
 +        type = types.bool;
 +        default = true;
 +        example = false;
 +        description =
 +          ''
-+            Enables or disables tap-to-click behavior.
-+          '';
-+      };
-+
-+      tappingDragLock = mkOption {
-+        type = types.bool;
-+        default = true;
-+        example = false;
-+        description =
-+          ''
-+            Enables or disables drag lock during tapping behavior. When enabled, a finger up during tap-
-+            and-drag will not immediately release the button. If the finger is set down again within the
-+            timeout, the draging process continues.
++            Disable input method while typing.
 +          '';
 +      };
 +
 +
-+      additionalOptions = mkOption {
-+        type = types.str;
-+        default = "";
-+        example = ''
-+          Option "RTCornerButton" "2"
-+          Option "RBCornerButton" "3"
-+        '';
-+        description = ''
-+          Additional options for libinput touchpad driver.
-+        '';
-+      };
-+
-+    };
-+
-+  };
-+
-+
-+  config = mkIf cfg.enable {
-+
-+    services.xserver.modules = [ pkgs.xorg.xf86inputlibinput ];
-+
-+    environment.systemPackages = [ pkgs.xorg.xf86inputlibinput ];
-+
-+    services.xserver.config =
-+      ''
-+        # Automatically enable the libinput driver for all touchpads.
-+        Section "InputClass"
-+          Identifier "libinputConfiguration"
-+          MatchIsTouchpad "on"
-+          ${optionalString (cfg.dev != null) ''MatchDevicePath "${cfg.dev}"''}
-+          Driver "libinput"
-+          ${optionalString (cfg.accelSpeed != null) ''Option "AccelSpeed" "${cfg.accelSpeed}"''}
-+          ${optionalString (cfg.buttonMapping != null) ''Option "ButtonMapping" "${cfg.buttonMapping}"''}
-+          ${optionalString (cfg.calibrationMatrix != null) ''Option "CalibrationMatrix" "${cfg.calibrationMatrix}"''}
-+          ${if cfg.tapping then ''Option "Tapping" "1"'' else ""}
-+          ${if cfg.tappingDragLock then ''Option "TappingDragLock" "1"'' else ""}
-+          ${cfg.additionalOptions}
-+        EndSection
-+      '';
-+
-+  };
-+
-+}
+       tappingDragLock = mkOption {
+         type = types.bool;
+         default = true;
+@@ -114,8 +142,11 @@ in {
+           ${optionalString (cfg.accelSpeed != null) ''Option "AccelSpeed" "${cfg.accelSpeed}"''}
+           ${optionalString (cfg.buttonMapping != null) ''Option "ButtonMapping" "${cfg.buttonMapping}"''}
+           ${optionalString (cfg.calibrationMatrix != null) ''Option "CalibrationMatrix" "${cfg.calibrationMatrix}"''}
++          ${optionalString cfg.naturalScrolling ''Option "NaturalScrolling" "on"''}
+           ${if cfg.tapping then ''Option "Tapping" "1"'' else ""}
+           ${if cfg.tappingDragLock then ''Option "TappingDragLock" "1"'' else ""}
++          Option "ScrollMethod" "${cfg.scrollMethod}"
++          ${optionalString cfg.disableWhileTyping ''Option "DisableWhileTyping" "on"''}
+           ${cfg.additionalOptions}
+         EndSection
+       '';
