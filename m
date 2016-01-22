@@ -1,40 +1,32 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] pythonPackages.nose-parameterized: fix test runner
-Date: Fri, 22 Jan 2016 18:02:45 +0000
-Message-ID: <12552.patch.07d5eae59db0@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] pythonPackages.fusepy: disable tests
+Date: Fri, 22 Jan 2016 18:02:46 +0000
+Message-ID: <12552.patch.7e6e897fce2e@nixpkgs.nixlore.dev>
 In-Reply-To: <12552@nixpkgs.nixlore.dev>
 References: <12552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/07d5eae59db0133478bc96249c8e0d176bdbeb4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/7e6e897fce2e39886938075783d6d2dabe418c05
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/top-level/python-packages.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 008aaf68adab..23caadfe5d5e 100644
+index 23caadfe5d5e..7a526cbf8416 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4186,8 +4186,17 @@ in modules // {
-       sha256 = "a11c41b0cf8218e7cdc19ab7a1bdf5c141d161cd2350daee819473cc63cd0685";
-     };
+@@ -8847,6 +8847,9 @@ in modules // {
  
-+    disabled = !isPy3k;
-+
-+    LC_ALL = "en_US.UTF-8";
-+    buildInputs = with self; [ nose pkgs.glibcLocales ];
-     propagatedBuildInputs = with self; [ self.six ];
+     propagatedBuildInputs = [ pkgs.fuse ];
  
-+    checkPhase = ''
-+      nosetests -v
-+    '';
++    # No tests included
++    doCheck = false;
 +
-+
-     meta = {
-       description = "Parameterized testing with any Python test framework";
-       homepage = http://pypi.python.org/pypi/nose-parameterized;
+     patchPhase = ''
+       substituteInPlace fuse.py --replace \
+         "find_library('fuse')" "'${pkgs.fuse}/lib/libfuse.so'"
