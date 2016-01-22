@@ -1,57 +1,47 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] pythonPackages.ipython: 4.0.0 -> 4.0.3
-Date: Fri, 22 Jan 2016 18:01:32 +0000
-Message-ID: <12552.patch.2b708d43f080@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] pythonPackages.iso8601: 0.1.10 -> 0.1.11
+Date: Fri, 22 Jan 2016 18:01:33 +0000
+Message-ID: <12552.patch.4d9bdce5c47c@nixpkgs.nixlore.dev>
 In-Reply-To: <12552@nixpkgs.nixlore.dev>
 References: <12552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/2b708d43f080fc7ab99fd26e350629a9df6fdcf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/4d9bdce5c47c23d9ab61b96ef342c25f7cb67300
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 12b2aa96ce27..9b66c891c984 100644
+index 9b66c891c984..3d333a9214d9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9712,24 +9712,31 @@ in modules // {
+@@ -9866,15 +9866,20 @@ in modules // {
+     };
    };
  
-   ipython = buildPythonPackage rec {
--    version = "4.0.0";
-+    version = "4.0.3";
-     name = "ipython-${version}";
- 
+-  iso8601 = buildPythonPackage {
+-    name = "iso8601-0.1.10";
++  iso8601 = buildPythonPackage rec {
++    name = "iso8601-${version}";
++    version = "0.1.11";
      src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/i/ipython/${name}.tar.gz";
--      sha256 = "2fd276c407fb0b29e5d4884a7029a2c27fef0a06fd7a34924cce69b7cc43f4da";
-+      sha256 = "3a928f59e8ac8dd97858c28390867c87c09510f1f8bbe97e4e9c6b036eb84fc0";
+-      url = https://pypi.python.org/packages/source/i/iso8601/iso8601-0.1.10.tar.gz;
+-      sha256 = "1qf01afxh7j4gja71vxv345if8avg6nnm0ry0zsk6j3030xgy4p7";
++      url = "https://pypi.python.org/packages/source/i/iso8601/${name}.tar.gz";
++      sha256 = "e8fb52f78880ae063336c94eb5b87b181e6a0cc33a6c008511bac9a6e980ef30";
      };
  
-     prePatch = stdenv.lib.optionalString stdenv.isDarwin ''
-       substituteInPlace setup.py --replace "'gnureadline'" " "
-     '';
+     buildInputs = [ self.pytest ];
  
--    buildInputs = with self; [nose] ++ optionals isPy27 [mock];
-+    buildInputs = with self; [ nose pkgs.glibcLocales pygments ] ++ optionals isPy27 [mock];
- 
-     propagatedBuildInputs = with self;
-       [decorator pickleshare simplegeneric traitlets readline requests2 pexpect sqlite3]
-       ++ optionals stdenv.isDarwin [appnope gnureadline];
- 
-+    LC_ALL="en_US.UTF-8";
-+
-+    doCheck = false; # Circular dependency with ipykernel
-+
 +    checkPhase = ''
-+      nosetests
++      py.test iso8601
 +    '';
++
      meta = {
-       description = "IPython: Productive Interactive Computing";
-       homepage = http://ipython.org/;
+       homepage = https://bitbucket.org/micktwomey/pyiso8601/;
+       description = "Simple module to parse ISO 8601 dates";
