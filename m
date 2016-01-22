@@ -1,38 +1,49 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] pythonPackages.shortuuid: 0.4.2 -> 0.4.3
-Date: Fri, 22 Jan 2016 18:02:01 +0000
-Message-ID: <12552.patch.a94703dbb272@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] pythonPackages.umalqurra: init at 0.2
+Date: Fri, 22 Jan 2016 18:02:02 +0000
+Message-ID: <12552.patch.ec5ca4c55d8f@nixpkgs.nixlore.dev>
 In-Reply-To: <12552@nixpkgs.nixlore.dev>
 References: <12552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/a94703dbb2722f668cd206e2fe7be3f41fd43835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/ec5ca4c55d8fc2ccdbf3d8eb9d9247ed352f16cf
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This package has no license specified, so I use public domain here.
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 56ee1bf25d49..ae41dcb4a326 100644
+index ae41dcb4a326..84e4a7d9098b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18265,13 +18265,13 @@ in modules // {
- 
-   shortuuid = buildPythonPackage rec {
-     name = "shortuuid-${version}";
--    version = "0.4.2";
-+    version = "0.4.3";
- 
-     disabled = isPy26;
- 
-     src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/s/shortuuid/${name}.tar.gz";
--      md5 = "142e3ae4e7cd32d41a71deb359db4cfe";
-+      sha256 = "4606dbb19124d98109c00e2cafae2df8117aec02115623e18fb2abe3f766d293";
+@@ -20276,6 +20276,25 @@ in modules // {
      };
+   };
  
-     buildInputs = with self; [pep8];
++  umalqurra = buildPythonPackage rec {
++    name = "umalqurra-${version}";
++    version = "0.2";
++
++    src = pkgs.fetchurl {
++      url = "https://pypi.python.org/packages/source/u/umalqurra/umalqurra-0.2.tar.gz";
++      sha256 = "719f6a36f908ada1c29dae0d934dd0f1e1f6e3305784edbec23ad719397de678";
++    };
++
++    # See for license
++    # https://github.com/tytkal/python-hijiri-ummalqura/issues/4
++    meta = {
++      description = "Date Api that support Hijri Umalqurra calendar";
++      homepage = https://github.com/tytkal/python-hijiri-ummalqura;
++      license = with licenses; [ publicDomain ];
++    };
++
++  };
++
+   umemcache = buildPythonPackage rec {
+     name = "umemcache-${version}";
+     version = "1.6.3";
