@@ -1,26 +1,68 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "ryanartecona" <ryanartecona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildRubyGem: missing Gemfile features
-Date: Fri, 22 Jan 2016 18:58:17 +0000
-Message-ID: <12556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] NixOS manual: allow options from nix packages
+Date: Fri, 22 Jan 2016 19:34:27 +0000
+Message-ID: <12557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12556
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12557
+X-GitHub-Login: ryanartecona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This started appearing after adding a `gem: "mygem", path: "vendor/mygem"` in my `Gemfile` and using the bundix output. I suppose the functionality is not there yet. I tried tracing the error to implement the missing bit but couldn't find where the exception was thrown:
+After writing some modules for use in nixops, I wanted to build the NixOS manual with my own modules' options included. Without this patch, it would fail complaining about "toFile cannot refer to derivation outputs".
 
+For reference, here's the code that now works:
+``` nix
+let
+  nixopsMasterSrc = pkgs.fetchFromGitHub {
+    owner  = "NixOS";
+    repo   = "nixops";
+    rev    = "f068cb50abb7fd39a4ba48e95f41baaff64670e4";
+    sha256 = "1m967nx0aml0bx63hbgar8v13nv528w9w0rd36mxgz3cwympqhc2";
+  };
+  nixopsMasterPkg = (import "${nixopsMasterSrc}/release.nix" {}).build.${pkgs.stdenv.system};
+  nixopsNixLibPath = "${nixopsMasterSrc}/nix";
+
+  eval = fixMergeModules
+    (concatLists [
+      (utils.readDirRec ./modules)
+      (import <nixpkgs/nixos/modules/module-list.nix>)
+      [
+        ("${nixopsNixLibPath}/options.nix")
+        ("${nixopsNixLibPath}/resource.nix")
+        # Need this here to manually choose the config.nixpkgs.system,
+        # or else it will complain it's "used but not defined".
+        (rec {
+          _file = ./shell.nix;
+          key = _file;
+          config = {
+            nixpkgs.system = mkDefault "x86_64-linux";
+          };
+        })
+      ]
+    ])
+    {
+      inherit pkgs;
+      utils = {};
+      name = "<name>"; uuid = "<uuid>";
+      resources.gceImages.bootstrap = {};
+    };
+
+  manuals = import <nixpkgs/nixos/doc/manual> {
+    inherit pkgs;
+    options = eval.options;
+    extraSources = [ nixopsMasterSrc ];
+    version = "test";
+    revision = "test";
+  };
+in
+  manuals.manpages
 ```
-$ nix-shell --trace
-error: while evaluating the attribute ‘env’ of the derivation ‘xxx-shell’ at /Users/zimbatm/code/github.com/xxx/shell.nix:6:3:
-while evaluating the attribute ‘pkgs’ of the derivation ‘xxx-gems’ at /nix/store/6mynqlrxvzpvr7744j96fnicpvzv57ir-nixpkgs-16.03pre75757.4ac1987/nixpkgs/pkgs/build-support/trivial-builders.nix:10:14:
-while evaluating anonymous function at /nix/store/6mynqlrxvzpvr7744j96fnicpvzv57ir-nixpkgs-16.03pre75757.4ac1987/nixpkgs/pkgs/development/interpreters/ruby/bundler-env/default.nix:32:56, called from /nix/store/6mynqlrxvzpvr7744j96fnicpvzv57ir-nixpkgs-16.03pre75757.4ac1987/nixpkgs/lib/attrsets.nix:165:52:
-while evaluating ‘makeOverridable’ at /nix/store/6mynqlrxvzpvr7744j96fnicpvzv57ir-nixpkgs-16.03pre75757.4ac1987/nixpkgs/lib/customisation.nix:54:24, called from /nix/store/6mynqlrxvzpvr7744j96fnicpvzv57ir-nixpkgs-16.03pre75757.4ac1987/nixpkgs/pkgs/development/interpreters/ruby/bundler-env/default.nix:33:5:
-while evaluating anonymous function at /nix/store/6mynqlrxvzpvr7744j96fnicpvzv57ir-nixpkgs-16.03pre75757.4ac1987/nixpkgs/pkgs/development/interpreters/ruby/build-ruby-gem/default.nix:26:1, called from /nix/store/6mynqlrxvzpvr7744j96fnicpvzv57ir-nixpkgs-16.03pre75757.4ac1987/nixpkgs/lib/customisation.nix:56:12:
-buildRubyGem: don't know how to build a gem of type "path"
-```
+(where `utils.readDirRec` is my own utility to recursively list files in a directory)
+
+Not sure if this is the best/cleanest way to go about fixing this problem; I was mostly trying to make the smallest change possible.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/12556
+GitHub: https://github.com/NixOS/nixpkgs/pull/12557
+base-commit: de1aba33e8133b9c22fe2e1f363cb6e6fe4aa883
