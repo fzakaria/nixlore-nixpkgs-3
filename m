@@ -1,40 +1,52 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] pythonPackages.jupyter_console: 4.0.3 -> 4.1.0
-Date: Fri, 22 Jan 2016 18:01:30 +0000
-Message-ID: <12552.patch.9302637819e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] pythonPackages.ipykernel: 4.2.0 -> 4.2.2
+Date: Fri, 22 Jan 2016 18:01:31 +0000
+Message-ID: <12552.patch.390d6016feb6@nixpkgs.nixlore.dev>
 In-Reply-To: <12552@nixpkgs.nixlore.dev>
 References: <12552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/9302637819e75097b45b78cb4095c12dcca08af1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/390d6016feb66a3291262b292306b481104d1411
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 85025c5ef816..07d92c47c133 100644
+index 07d92c47c133..12b2aa96ce27 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5880,14 +5880,15 @@ in modules // {
+@@ -9663,16 +9663,25 @@ in modules // {
    };
  
-   jupyter_console = buildPythonPackage rec {
--    version = "4.0.3";
-+    version = "4.1.0";
-     name = "jupyter_console-${version}";
+   ipykernel = buildPythonPackage rec {
+-    version = "4.2.0";
++    version = "4.2.2";
+     name = "ipykernel-${version}";
  
      src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/j/jupyter_console/${name}.tar.gz";
--      sha256 = "555be6963a8f6431fbe1d424c7ffefee90824758058e4c9a2ab3aa045948eb85";
-+      sha256 = "3f9703b632e38d68713fc2ea1f546edc4db2a8f925c94b6dd91a8d0c13816ce9";
+       url = "https://pypi.python.org/packages/source/i/ipykernel/${name}.tar.gz";
+-      sha256 = "723b3d4baac20f0c9cd91fc75c3e813636ecb6c6e303fb34d628c3df078985a7";
++      sha256 = "a876da43e01acec2c305abdd8e6aa55f052bab1196171ccf1cb9a6aa230298b0";
      };
  
-+    buildInputs = with self; [ nose ];
-     propagatedBuildInputs = with self; [
-       jupyter_client
-       ipython
+-    buildInputs = with self; [] ++ optionals isPy27 [mock];
+-    propagatedBuildInputs = with self; [ipython traitlets jupyter_client pexpect];
++    buildInputs = with self; [ nose ] ++ optionals isPy27 [mock];
++    propagatedBuildInputs = with self; [
++      ipython
++      jupyter_client
++      pexpect
++      traitlets
++    ];
++
++    # Tests require backends.
++    # I don't want to add all supported backends as propagatedBuildInputs
++    doCheck = false;
+ 
+     meta = {
+       description = "IPython Kernel for Jupyter";
