@@ -1,15 +1,15 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Awesome WM does not add a .desktop entry for KDM
-Date: Fri, 22 Jan 2016 01:59:35 +0000
-Message-ID: <12527.c173775934@nixpkgs.nixlore.dev>
-In-Reply-To: <12527@nixpkgs.nixlore.dev>
-References: <12527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] IHaskell: remove un-needed inherit
+Date: Fri, 22 Jan 2016 06:17:12 +0000
+Message-ID: <12528.merged.1453443432@nixpkgs.nixlore.dev>
+In-Reply-To: <12528@nixpkgs.nixlore.dev>
+References: <12528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12527#issuecomment-173775934
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12528
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- Did you set `services.xserver.windowManager.awesome.enable = true`?
+Merged into master as bf605c16bf0e96df9e75f23963ae1a15f19cd40b.
