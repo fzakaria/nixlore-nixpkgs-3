@@ -1,12 +1,12 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] pythonPackages.ldappool: disable python 3.x
-Date: Fri, 22 Jan 2016 18:02:56 +0000
-Message-ID: <12552.patch.3bb7c30cca60@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] pythonPackages.pygments: disable tests
+Date: Fri, 22 Jan 2016 18:02:57 +0000
+Message-ID: <12552.patch.4bd7239f500f@nixpkgs.nixlore.dev>
 In-Reply-To: <12552@nixpkgs.nixlore.dev>
 References: <12552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/3bb7c30cca6037096f68d315ad4e651338770f3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/4bd7239f500f1fe00ad79c463578673820f09596
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,16 +17,16 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a33c83cb3864..93aec506175c 100644
+index 93aec506175c..1209a3aaf45a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13737,6 +13737,9 @@ in modules // {
-       sha256 = "1akmzf51cjfvmd0nvvm562z1w9vq45zsx6fa72kraqgsgxhnrhqz";
-     };
+@@ -15914,6 +15914,9 @@ in modules // {
  
-+    # Judging from SyntaxError
-+    disabled = isPy3k;
+     propagatedBuildInputs = with self; [ docutils ];
+ 
++    # Circular dependency with sphinx
++    doCheck = false;
 +
-     meta = with stdenv.lib; {
-       homepage = "https://github.com/mozilla-services/ldappool";
-     };
+     meta = {
+       homepage = http://pygments.org/;
+       description = "A generic syntax highlighter";
