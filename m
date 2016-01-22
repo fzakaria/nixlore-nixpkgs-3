@@ -1,53 +1,50 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] pythonPackages.lazy-object-proxy: init at 1.2.1
-Date: Fri, 22 Jan 2016 18:02:24 +0000
-Message-ID: <12552.patch.61e7978c4698@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] pythonPackages.astroid: 1.3.4 -> 1.4.4
+Date: Fri, 22 Jan 2016 18:02:25 +0000
+Message-ID: <12552.patch.bb9f1e7e3b75@nixpkgs.nixlore.dev>
 In-Reply-To: <12552@nixpkgs.nixlore.dev>
 References: <12552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/61e7978c4698743394014491fff82691e5070ce1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12552/commits/bb9f1e7e3b75512acc5cfa419ca272cc59b97d0a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ pkgs/top-level/python-packages.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5e09ae6db408..c527bb70fa5c 100644
+index c527bb70fa5c..8fa31fd7ef2f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10282,6 +10282,30 @@ in modules // {
+@@ -978,14 +978,22 @@ in modules // {
      };
-   };
+   });
  
-+  lazy-object-proxy = buildPythonPackage rec {
-+    name = "lazy-object-proxy-${version}";
-+    version = "1.2.1";
+-  astroid = buildPythonPackage (rec {
+-    name = "astroid-1.3.4";
+-    propagatedBuildInputs = with self; [ logilab_common six ];
++  astroid = buildPythonPackage rec {
++    name = "astroid-1.4.4";
 +
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/l/lazy-object-proxy/${name}.tar.gz";
-+      sha256 = "22ed751a2c63c6cf718674fd7461b1dfc45215bab4751ca32b6c9b8cb2734cb3";
-+    };
++    propagatedBuildInputs = with self; [ logilab_common six lazy-object-proxy ];
 +
-+    buildInputs = with self; [ pytest ];
-+    checkPhase = ''
-+      py.test tests
-+    '';
-+
-+    # Broken tests. Seem to be fixed upstream according to Travis.
-+    doCheck = false;
+     src = pkgs.fetchurl {
+       url = "https://pypi.python.org/packages/source/a/astroid/${name}.tar.gz";
+-      sha256 = "1fz9x21pziy9dmivvlsgl7a86ka2m9jp3pky01da5aj89ym3wi8b";
++      sha256 = "7f7e5512efe515098e77cbd3a60e87c8db8954097b0e025d8d6f72f2e8ddc298";
+     };
+-  });
 +
 +    meta = {
-+      description = "A fast and thorough lazy object proxy";
-+      homepage = https://github.com/ionelmc/python-lazy-object-proxy;
-+      license = with licenses; [ bsd2 ];
++      description = "A abstract syntax tree for Python with inference support";
++      homepage = http://bitbucket.org/logilab/astroid;
++      license = with licenses; [ lgpl2 ];
 +    };
-+
 +  };
  
-   le = buildPythonPackage rec {
-     name = "le-${version}";
+   attrdict = buildPythonPackage (rec {
+     name = "attrdict-2.0.0";
