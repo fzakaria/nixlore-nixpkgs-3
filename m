@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: idea.*: should not hardcode oraclejdk8
-Date: Fri, 22 Jan 2016 18:43:11 +0000
-Message-ID: <12555.c174005842@nixpkgs.nixlore.dev>
-In-Reply-To: <12555@nixpkgs.nixlore.dev>
-References: <12555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add ChromiumOS kernels
+Date: Fri, 22 Jan 2016 18:45:47 +0000
+Message-ID: <12309.c174006569@nixpkgs.nixlore.dev>
+In-Reply-To: <12309@nixpkgs.nixlore.dev>
+References: <12309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12555#issuecomment-174005842
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12309#issuecomment-174006569
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh https://github.com/NixOS/nixpkgs/commit/56fdc710139a6072d7593f8d0f7b897dbf9ab0e9
+Well, then it looks good to me, and nobody of cc'ed by @mention-bot expressed interest -- I'll merge this in a few days if it stays the same.
