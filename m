@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: Python: update pip to version 8.0.2
-Date: Sat, 23 Jan 2016 14:46:20 +0000
-Message-ID: <12570.c174191449@nixpkgs.nixlore.dev>
-In-Reply-To: <12570@nixpkgs.nixlore.dev>
-References: <12570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesos: 0.23.0 -> 0.26.0
+Date: Sat, 23 Jan 2016 14:52:06 +0000
+Message-ID: <12572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12570#issuecomment-174191449
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12572
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should also fix https://github.com/NixOS/nixpkgs/issues/12190
+Update mesos to 0.26.0 and build with SSL support.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12572
+base-commit: 75a83eff8d76ceff2e2e71fb6f2535e8d455ea21
