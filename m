@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdbplus bump
-Date: Sat, 23 Jan 2016 08:48:57 +0000
-Message-ID: <12566.c174162089@nixpkgs.nixlore.dev>
-In-Reply-To: <12566@nixpkgs.nixlore.dev>
-References: <12566@nixpkgs.nixlore.dev>
+Subject: Re: cannot run stack setup on fresh install
+Date: Sat, 23 Jan 2016 09:01:55 +0000
+Message-ID: <12564.c174163071@nixpkgs.nixlore.dev>
+In-Reply-To: <12564@nixpkgs.nixlore.dev>
+References: <12564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12566#issuecomment-174162089
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12564#issuecomment-174163071
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @thoughtpolice to be a potential reviewer
+I assume you know about the corresponding docs? http://nixos.org/nixpkgs/manual/#using-stack-together-with-nix
