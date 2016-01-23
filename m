@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bump version of e1000e driver
-Date: Sat, 23 Jan 2016 22:54:23 +0000
-Message-ID: <12578.c174228550@nixpkgs.nixlore.dev>
-In-Reply-To: <12578@nixpkgs.nixlore.dev>
-References: <12578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: Mention autoreconfHook in Package Setup Hooks
+Date: Sat, 23 Jan 2016 23:08:38 +0000
+Message-ID: <12581.c174230388@nixpkgs.nixlore.dev>
+In-Reply-To: <12581@nixpkgs.nixlore.dev>
+References: <12581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12578#issuecomment-174228550
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12581#issuecomment-174230388
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the future, please don't merge master into your branch unless you need to pull in recent changes in master.
+This actually runs autoreconf, libtoolize and automake, essentially preparing the `configure` script in autotools based builds.
