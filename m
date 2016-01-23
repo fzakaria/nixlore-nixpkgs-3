@@ -1,45 +1,49 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] perl-SubExporterForMethods: 0.100051 -> 0.100052
-Date: Sat, 23 Jan 2016 21:22:07 +0000
-Message-ID: <12579.patch.f53ecf051d20@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] perl-MooseXTypes: 0.45 -> 0.46
+Date: Sat, 23 Jan 2016 21:22:08 +0000
+Message-ID: <12579.patch.d8b8344b0e0a@nixpkgs.nixlore.dev>
 In-Reply-To: <12579@nixpkgs.nixlore.dev>
 References: <12579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12579/commits/f53ecf051d2079b4715638357b45db7465216b86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12579/commits/d8b8344b0e0a64be3837ca46b95d944ce5f1a4b8
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also fix license field and add myself as maintainer.
 ---
- pkgs/top-level/perl-packages.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 708935b31299..902fb031fd22 100644
+index 902fb031fd22..f000a5653255 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -10707,16 +10707,19 @@ let self = _self // overrides; _self = with self; {
-     };
+@@ -8234,18 +8234,19 @@ let self = _self // overrides; _self = with self; {
+       [ ClassMOP Moose namespaceautoclean ListMoreUtils ];
    };
  
--  SubExporterForMethods = buildPerlPackage {
--    name = "Sub-Exporter-ForMethods-0.100051";
-+  "SubExporterForMethods" = buildPerlPackage rec {
-+    name = "Sub-Exporter-ForMethods-0.100052";
+-  MooseXTypes = buildPerlPackage {
+-    name = "MooseX-Types-0.45";
++  "MooseXTypes" = buildPerlPackage rec {
++    name = "MooseX-Types-0.46";
      src = fetchurl {
--      url = mirror://cpan/authors/id/R/RJ/RJBS/Sub-Exporter-ForMethods-0.100051.tar.gz;
--      sha256 = "127wniw53p7pp7r2vazicply3v1gmnhw4w7jl6p74i0grnsixipm";
-+      url = "mirror://cpan/authors/id/R/RJ/RJBS/${name}.tar.gz";
-+      sha256 = "421fbba4f6ffcf13c4335f2c20630d709e6fa659c07545d094dbc5a558ad3006";
+-      url = mirror://cpan/authors/id/E/ET/ETHER/MooseX-Types-0.45.tar.gz;
+-      sha256 = "d01ff4a3db78e1150101b4b63569e4bce3ced3b5b0024c52c87575e0820609c7";
++      url = "mirror://cpan/authors/id/E/ET/ETHER/${name}.tar.gz";
++      sha256 = "e9e8c36284cf1adc6563c980c0a4f0a7df720dbaaece0dd6be66b975dde5db7a";
      };
-+    buildInputs = [ namespaceautoclean ];
-     propagatedBuildInputs = [ SubExporter SubName ];
+-    buildInputs = [ ModuleBuildTiny Moose TestFatal TestRequires if_ ];
+-    propagatedBuildInputs = [ CarpClan ModuleRuntime Moose SubExporter SubName namespaceautoclean ];
++    buildInputs = [ ModuleBuildTiny Moose TestFatal TestRequires self."if" ];
++    propagatedBuildInputs = [ CarpClan Moose SubExporterForMethods SubName namespaceautoclean ];
      meta = {
-+      homepage = https://github.com/rjbs/Sub-Exporter-ForMethods;
-       description = "Helper routines for using Sub::Exporter to build methods";
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+       homepage = https://github.com/moose/MooseX-Types;
+       description = "Organise your Moose types in libraries";
+-      license = "perl";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 +      maintainers = [ maintainers.rycee ];
      };
    };
