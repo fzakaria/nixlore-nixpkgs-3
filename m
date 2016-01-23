@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] moesocks service: init at 1.0.0.40
-Date: Sat, 23 Jan 2016 13:40:01 +0000
-Message-ID: <12571.c174187388@nixpkgs.nixlore.dev>
-In-Reply-To: <12571@nixpkgs.nixlore.dev>
-References: <12571@nixpkgs.nixlore.dev>
+Subject: Re: Python: packages require newer setuptools because of environment markers
+Date: Sat, 23 Jan 2016 14:18:12 +0000
+Message-ID: <12565.c174189607@nixpkgs.nixlore.dev>
+In-Reply-To: <12565@nixpkgs.nixlore.dev>
+References: <12565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12571#issuecomment-174187388
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12565#issuecomment-174189607
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra, @joachifm and @offlinehacker to be potential reviewers
+cc @domenkozar
