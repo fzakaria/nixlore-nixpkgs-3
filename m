@@ -1,50 +1,51 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] perl-MooseXTypes: 0.45 -> 0.46
-Date: Sat, 23 Jan 2016 21:22:08 +0000
-Message-ID: <12579.patch.d8b8344b0e0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] perl-MooseXTypesCommon: 0.001008 -> 0.001013
+Date: Sat, 23 Jan 2016 21:22:09 +0000
+Message-ID: <12579.patch.6190c57226b9@nixpkgs.nixlore.dev>
 In-Reply-To: <12579@nixpkgs.nixlore.dev>
 References: <12579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12579/commits/d8b8344b0e0a64be3837ca46b95d944ce5f1a4b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12579/commits/6190c57226b9f93affab244ec89dfc6a3092f4e3
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fix license field and add myself as maintainer.
+Also add some meta data and myself as maintainer.
 ---
- pkgs/top-level/perl-packages.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/top-level/perl-packages.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 902fb031fd22..f000a5653255 100644
+index f000a5653255..71d8bd41e422 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8234,18 +8234,19 @@ let self = _self // overrides; _self = with self; {
-       [ ClassMOP Moose namespaceautoclean ListMoreUtils ];
+@@ -8250,17 +8250,19 @@ let self = _self // overrides; _self = with self; {
+     };
    };
  
--  MooseXTypes = buildPerlPackage {
--    name = "MooseX-Types-0.45";
-+  "MooseXTypes" = buildPerlPackage rec {
-+    name = "MooseX-Types-0.46";
+-  MooseXTypesCommon = buildPerlPackage rec {
+-    name = "MooseX-Types-Common-0.001008";
++  "MooseXTypesCommon" = buildPerlPackage rec {
++    name = "MooseX-Types-Common-0.001013";
      src = fetchurl {
--      url = mirror://cpan/authors/id/E/ET/ETHER/MooseX-Types-0.45.tar.gz;
--      sha256 = "d01ff4a3db78e1150101b4b63569e4bce3ced3b5b0024c52c87575e0820609c7";
+-      url = "mirror://cpan/modules/by-module/MooseX/${name}.tar.gz";
+-      sha256 = "0s0z6v32vyykni8an6jzyvl0icr5d5b8kbi4qqp4vwc5438jrpdz";
 +      url = "mirror://cpan/authors/id/E/ET/ETHER/${name}.tar.gz";
-+      sha256 = "e9e8c36284cf1adc6563c980c0a4f0a7df720dbaaece0dd6be66b975dde5db7a";
++      sha256 = "ff0c963f5e8304acb5f64bdf9ba1f19284311148e1a8f0d1f81f123f9950f5f2";
      };
--    buildInputs = [ ModuleBuildTiny Moose TestFatal TestRequires if_ ];
--    propagatedBuildInputs = [ CarpClan ModuleRuntime Moose SubExporter SubName namespaceautoclean ];
-+    buildInputs = [ ModuleBuildTiny Moose TestFatal TestRequires self."if" ];
-+    propagatedBuildInputs = [ CarpClan Moose SubExporterForMethods SubName namespaceautoclean ];
+-    buildInputs = [ TestFatal ];
+-    propagatedBuildInputs = [ Moose MooseXTypes ];
++    buildInputs = [ ModuleBuildTiny TestDeep TestWarnings perl ];
++    propagatedBuildInputs = [ MooseXTypes self."if" ];
      meta = {
-       homepage = https://github.com/moose/MooseX-Types;
-       description = "Organise your Moose types in libraries";
--      license = "perl";
+-      maintainers = with maintainers; [ ocharles ];
+-      platforms   = stdenv.lib.platforms.unix;
++      homepage = https://github.com/moose/MooseX-Types-Common;
++      description = "A library of commonly used type constraints";
 +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+      maintainers = [ maintainers.rycee ];
++      maintainers = with maintainers; [ ocharles rycee ];
      };
    };
  
