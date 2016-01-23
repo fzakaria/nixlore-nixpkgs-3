@@ -1,18 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `hyperlinkSource = false` doesn't seem to be working
-Date: Sat, 23 Jan 2016 09:50:11 +0000
-Message-ID: <12567@nixpkgs.nixlore.dev>
+Subject: Re: nix-collect-garbage -d -> No space left on device
+Date: Sat, 23 Jan 2016 10:23:43 +0000
+Message-ID: <12559.c174168696@nixpkgs.nixlore.dev>
+In-Reply-To: <12559@nixpkgs.nixlore.dev>
+References: <12559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12567
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12559#issuecomment-174168696
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See my commented out code at https://github.com/forked-upstream-packages-for-ghcjs/ghcjs/blob/nix/default.nix#L36-L39.
+The disk usage is rather case-by-case. Unlike other distros, we don't really have a "default desktop configuration.nix" or something like that. We could post some examples of disk requirements, though. We do have the up-to-date data on Hydra:
+- KDE: http://hydra.nixos.org/job/nixos/release-15.09/nixos.closures.kde.x86_64-linux/latest#tabs-details
+- Xfce: http://hydra.nixos.org/job/nixos/release-15.09/nixos.closures.xfce.x86_64-linux/latest#tabs-details
 
-Moreover, wouldn't it be less rebuilding to always use `haskelPackages.hscolour` for this? Or are we worried it might be too old to support some new syntax in a bleeding-edge package set?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/12567
+IMO 20 GB _is_ enough if one doesn't keep many generations but that depends on personal preference. (I personally use ~115 GB partition for /nix even while I test mass-rebuild changes and keep some old generations.)
