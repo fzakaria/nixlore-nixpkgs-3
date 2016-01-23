@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document conventions around environment.systemPackages
-Date: Sat, 23 Jan 2016 22:28:11 +0000
-Message-ID: <12575.c174227233@nixpkgs.nixlore.dev>
-In-Reply-To: <12575@nixpkgs.nixlore.dev>
-References: <12575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginx: add statsd to the available modules
+Date: Sat, 23 Jan 2016 22:29:03 +0000
+Message-ID: <12580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12575#issuecomment-174227233
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12580
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some services probably need some interaction with users to be usable, having to add `pkgs.lxc` to systemPackages by hand is an unnecessary bloat as to use lxc containers you will always want to enable the module and then also have the commands available.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12580
+base-commit: c445ec36cbf241c69f07830d59a28b0942ff8f2e
