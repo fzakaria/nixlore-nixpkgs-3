@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP pythonPackages.scipy: 0.16.1 -> 0.17.0
-Date: Sat, 23 Jan 2016 13:11:12 +0000
-Message-ID: <12129.c174185352@nixpkgs.nixlore.dev>
-In-Reply-To: <12129@nixpkgs.nixlore.dev>
-References: <12129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solaar: init at 0.9.2
+Date: Sat, 23 Jan 2016 15:15:51 +0000
+Message-ID: <12221.c174192991@nixpkgs.nixlore.dev>
+In-Reply-To: <12221@nixpkgs.nixlore.dev>
+References: <12221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12129#issuecomment-174185352
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12221#issuecomment-174192991
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately still segfaults. Let's use openblas 2.14 instead.
+@fpletz fixed.
