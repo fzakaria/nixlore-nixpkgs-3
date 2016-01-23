@@ -1,31 +1,19 @@
-From: "Tomas Vestelind" <tomas.vestelind@stormshield.eu>
+From: "mbakke" <mbakke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] remove period from description
-Date: Sat, 23 Jan 2016 01:48:57 +0000
-Message-ID: <12562.patch.42627b7d5965@nixpkgs.nixlore.dev>
-In-Reply-To: <12562@nixpkgs.nixlore.dev>
-References: <12562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heimdall: 1.4.1 -> 1.4.2pre
+Date: Sat, 23 Jan 2016 04:46:58 +0000
+Message-ID: <12563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12562/commits/42627b7d5965d65fe0be0edfe841602ee492bc3d
-X-GitHub-Login: tvestelind
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12563
+X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/vassal/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Git version required for newer devices. Last commit is from March and upstream is releasing soon™. Keeping an eye out for 1.4.2 proper.
 
-diff --git a/pkgs/games/vassal/default.nix b/pkgs/games/vassal/default.nix
-index c39d06408ae5..319453c80194 100644
---- a/pkgs/games/vassal/default.nix
-+++ b/pkgs/games/vassal/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-   forceShare = [ "man" "info" ];
- 
-   meta = with stdenv.lib; {
--      description = "A free, open-source boardgame engine.";
-+      description = "A free, open-source boardgame engine";
-       homepage = http://www.vassalengine.org/;
-       license = licenses.lgpl21;
-       maintainers = with maintainers; [ tvestelind ];
+The middle section is intentionally crammed to make the diff look nicer. Tested successfully on a Samsung Galaxy S5.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12563
+base-commit: 2d6420289555b22009eafb01ac850ee66c05afe0
