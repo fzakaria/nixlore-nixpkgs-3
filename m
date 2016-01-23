@@ -1,41 +1,29 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-collect-garbage -d -> No space left on device
-Date: Sat, 23 Jan 2016 11:33:30 +0000
-Message-ID: <12559.c174176144@nixpkgs.nixlore.dev>
-In-Reply-To: <12559@nixpkgs.nixlore.dev>
-References: <12559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] idea: fix problems with openjdk8
+Date: Sat, 23 Jan 2016 12:51:26 +0000
+Message-ID: <12568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12559#issuecomment-174176144
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12568
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use NixOS for servers and 20GB is plenty. I don't install Xorg of course,
-and I do run nix-collect-garbage often :)
+As described in #12555, the reason current IntelliJ versions fail to run with our openjdk8 is the following:
 
-On Sat, Jan 23, 2016 at 11:23 AM Vladimír Čunát notifications@github.com
-wrote:
+The imgscalr library tries to load the `GRAY.pf` ICC profile, which is located in `$out/lib/openjdk/jre/lib/cmm`.  The `java.awt.color.ICC_Profile` class handles this request, and (probably for security reasons) checks that `GRAY.pf` is indeed located in the `lib/cmm` directory.  However, at the moment `GRAY.pf` is a symlink to the corresponding file in the `$jre` output--i.e. not in the aforementioned directory--and hence this check fails:
 
-> The disk usage is rather case-by-case. Unlike other distros, we don't
-> really have a "default desktop configuration.nix" or something like that.
-> We could post some examples of disk requirements, though. We do have the
-> up-to-date data on Hydra:
-> - KDE:
->   http://hydra.nixos.org/job/nixos/release-15.09/nixos.closures.kde.x86_64-linux/latest#tabs-details
-> - Xfce:
->   http://hydra.nixos.org/job/nixos/release-15.09/nixos.closures.xfce.x86_64-linux/latest#tabs-details
-> 
-> IMO 20 GB _is_ enough if one doesn't keep many generations but that
-> depends on personal preference. (I personally use ~115 GB partition for
-> /nix even while I test mass-rebuild changes and keep some old generations.)
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/12559#issuecomment-174168696.
-> 
-> ## 
+``` java
+return (f.isFile() && isChildOf(f, dir)) ? f : null;
+```
 
-Wout.
-(typed on mobile, excuse terseness)
+This PR fixes the symlinks in the openjdk8 package, and then makes the IntelliJ package use openjdk8 by default again.
+
+I'd really like to make the jdk easily overridable though, however I'm not familiar with the `makeOverridable` infrastructure.  Any pointers/ideas?
+
+cc @edwtjo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12568
+base-commit: 29785c5b7a6285bccf13ae0e0895c79b1497265e
