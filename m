@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] moesocks service: init at 1.0.0.40
-Date: Sat, 23 Jan 2016 15:59:13 +0000
-Message-ID: <12571.c174196039@nixpkgs.nixlore.dev>
-In-Reply-To: <12571@nixpkgs.nixlore.dev>
-References: <12571@nixpkgs.nixlore.dev>
+Subject: Re: Python: packages require newer setuptools because of environment markers
+Date: Sat, 23 Jan 2016 16:01:39 +0000
+Message-ID: <12565.c174196194@nixpkgs.nixlore.dev>
+In-Reply-To: <12565@nixpkgs.nixlore.dev>
+References: <12565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12571#issuecomment-174196039
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12565#issuecomment-174196194
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @jgeerds, it's been added.
+@domenkozar It would seem like it. We have a lot of packages that actually do have tests, but we simply do not invoke the test runner correctly. Many of those packages fail with really vague errors.
