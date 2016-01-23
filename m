@@ -1,51 +1,46 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] perl-MooseXTypesCommon: 0.001008 -> 0.001013
-Date: Sat, 23 Jan 2016 21:22:09 +0000
-Message-ID: <12579.patch.6190c57226b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] perl-TestWarnings: 0.021 -> 0.026
+Date: Sat, 23 Jan 2016 21:22:10 +0000
+Message-ID: <12579.patch.ddda098446e0@nixpkgs.nixlore.dev>
 In-Reply-To: <12579@nixpkgs.nixlore.dev>
 References: <12579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12579/commits/6190c57226b9f93affab244ec89dfc6a3092f4e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12579/commits/ddda098446e06fef5f8e1e01322b1428530e304e
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also add some meta data and myself as maintainer.
+Also add myself as maintainer.
 ---
- pkgs/top-level/perl-packages.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ pkgs/top-level/perl-packages.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f000a5653255..71d8bd41e422 100644
+index 71d8bd41e422..e9e3a9f777d4 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8250,17 +8250,19 @@ let self = _self // overrides; _self = with self; {
+@@ -11969,17 +11969,18 @@ let self = _self // overrides; _self = with self; {
      };
    };
  
--  MooseXTypesCommon = buildPerlPackage rec {
--    name = "MooseX-Types-Common-0.001008";
-+  "MooseXTypesCommon" = buildPerlPackage rec {
-+    name = "MooseX-Types-Common-0.001013";
+-  TestWarnings = buildPerlPackage rec {
+-    name = "Test-Warnings-0.021";
++  "TestWarnings" = buildPerlPackage rec {
++    name = "Test-Warnings-0.026";
      src = fetchurl {
--      url = "mirror://cpan/modules/by-module/MooseX/${name}.tar.gz";
--      sha256 = "0s0z6v32vyykni8an6jzyvl0icr5d5b8kbi4qqp4vwc5438jrpdz";
-+      url = "mirror://cpan/authors/id/E/ET/ETHER/${name}.tar.gz";
-+      sha256 = "ff0c963f5e8304acb5f64bdf9ba1f19284311148e1a8f0d1f81f123f9950f5f2";
+       url = "mirror://cpan/authors/id/E/ET/ETHER/${name}.tar.gz";
+-      sha256 = "0i1crkhqfl5gs55i5nrvsw3xy946ajgnvp4gqrzvsn1x6cp1i2nr";
++      sha256 = "ae2b68b1b5616704598ce07f5118efe42dc4605834453b7b2be14e26f9cc9a08";
      };
--    buildInputs = [ TestFatal ];
--    propagatedBuildInputs = [ Moose MooseXTypes ];
-+    buildInputs = [ ModuleBuildTiny TestDeep TestWarnings perl ];
-+    propagatedBuildInputs = [ MooseXTypes self."if" ];
+-    buildInputs = [ TestTester if_ CPANMetaCheck ModuleMetadata ];
++    buildInputs = [ TestTester CPANMetaCheck ModuleMetadata self."if" ];
      meta = {
--      maintainers = with maintainers; [ ocharles ];
--      platforms   = stdenv.lib.platforms.unix;
-+      homepage = https://github.com/moose/MooseX-Types-Common;
-+      description = "A library of commonly used type constraints";
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+      maintainers = with maintainers; [ ocharles rycee ];
+       homepage = https://github.com/karenetheridge/Test-Warnings;
+       description = "Test for warnings and the lack of them";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++      maintainers = [ maintainers.rycee ];
      };
    };
  
