@@ -1,29 +1,34 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] idea: fix problems with openjdk8
-Date: Sat, 23 Jan 2016 12:51:26 +0000
-Message-ID: <12568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openjdk8: do not symlink icc profiles
+Date: Sat, 23 Jan 2016 12:51:27 +0000
+Message-ID: <12568.patch.b47d2f8029df@nixpkgs.nixlore.dev>
+In-Reply-To: <12568@nixpkgs.nixlore.dev>
+References: <12568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12568/commits/b47d2f8029df4d40f29ae5eaa313d883ca83bf70
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As described in #12555, the reason current IntelliJ versions fail to run with our openjdk8 is the following:
-
-The imgscalr library tries to load the `GRAY.pf` ICC profile, which is located in `$out/lib/openjdk/jre/lib/cmm`.  The `java.awt.color.ICC_Profile` class handles this request, and (probably for security reasons) checks that `GRAY.pf` is indeed located in the `lib/cmm` directory.  However, at the moment `GRAY.pf` is a symlink to the corresponding file in the `$jre` output--i.e. not in the aforementioned directory--and hence this check fails:
-
-``` java
-return (f.isFile() && isChildOf(f, dir)) ? f : null;
-```
-
-This PR fixes the symlinks in the openjdk8 package, and then makes the IntelliJ package use openjdk8 by default again.
-
-I'd really like to make the jdk easily overridable though, however I'm not familiar with the `makeOverridable` infrastructure.  Any pointers/ideas?
-
-cc @edwtjo
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/12568
-base-commit: 29785c5b7a6285bccf13ae0e0895c79b1497265e
+ pkgs/development/compilers/openjdk/8.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/compilers/openjdk/8.nix b/pkgs/development/compilers/openjdk/8.nix
+index bbbae38f6b8e..45bef9819aab 100644
+--- a/pkgs/development/compilers/openjdk/8.nix
++++ b/pkgs/development/compilers/openjdk/8.nix
+@@ -141,6 +141,11 @@ let
+       rm -rf $out/lib/openjdk/jre/bina
+       ln -s $out/lib/openjdk/bin $out/lib/openjdk/jre/bin
+ 
++      # Make sure cmm/*.pf are not symlinks:
++      # https://youtrack.jetbrains.com/issue/IDEA-147272
++      rm -rf $out/lib/openjdk/jre/lib/cmm
++      ln -s {$jre,$out}/lib/openjdk/jre/lib/cmm
++
+       # Set PaX markings
+       exes=$(file $out/lib/openjdk/bin/* $jre/lib/openjdk/jre/bin/* 2> /dev/null | grep -E 'ELF.*(executable|shared object)' | sed -e 's/: .*$//')
+       echo "to mark: *$exes*"
