@@ -1,15 +1,18 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-ssh: set SSH_ASKPASS globally and not just on interactive shells
-Date: Sun, 24 Jan 2016 10:23:28 +0000
-Message-ID: <12590.c174277062@nixpkgs.nixlore.dev>
-In-Reply-To: <12590@nixpkgs.nixlore.dev>
-References: <12590@nixpkgs.nixlore.dev>
+Subject: Python: tests that create temporary directories fail with PermissionError
+Date: Sun, 24 Jan 2016 10:28:25 +0000
+Message-ID: <12591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12590#issuecomment-174277062
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12591
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra, @bluescreen303 and @wkennington to be potential reviewers
+```
+PermissionError: [Errno 13] Permission denied: '/homeless-shelter'
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12591
