@@ -1,17 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "gleber" <gleber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: System switching overwrites user-set autorepeat
-Date: Sat, 23 Jan 2016 10:16:47 +0000
-Message-ID: <9364.c174168464@nixpkgs.nixlore.dev>
-In-Reply-To: <9364@nixpkgs.nixlore.dev>
-References: <9364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixuser: declarative user environments
+Date: Sun, 24 Jan 2016 10:42:52 +0000
+Message-ID: <9250.c174278208@nixpkgs.nixlore.dev>
+In-Reply-To: <9250@nixpkgs.nixlore.dev>
+References: <9250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9364#issuecomment-174168464
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9250#issuecomment-174278208
+X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wrote a small service to set the rate, which seems to be working: https://github.com/NixOS/nixpkgs/compare/master...puffnfresh:feature/autorepeat
-
-I'll run it for a while before submitting a pull request.
+I love this! That will be the best ever user environment manager ever. I'm very eager to integrate it into my dotfiles.
