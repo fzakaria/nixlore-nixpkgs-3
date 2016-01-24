@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: Add platforms
-Date: Sun, 24 Jan 2016 06:55:32 +0000
-Message-ID: <12588.c174261595@nixpkgs.nixlore.dev>
-In-Reply-To: <12588@nixpkgs.nixlore.dev>
-References: <12588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jam: add yacc as build input (release-15.09)
+Date: Sun, 24 Jan 2016 07:46:43 +0000
+Message-ID: <12589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12588#issuecomment-174261595
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12589
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra, @vcunat and @wizeman to be potential reviewers
+`cherry-pick`ing 4ef2d19981edda91b626750b75281a969abb3c79
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12589
+base-commit: a7369685453f0b8996563e51056681bb49626988
