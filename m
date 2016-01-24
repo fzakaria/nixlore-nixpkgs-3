@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix to: ~/.nix-defexpr wasn't created
-Date: Wed, 20 Jan 2016 04:00:07 +0000
-Message-ID: <6606.closed.1453262407@nixpkgs.nixlore.dev>
-In-Reply-To: <6606@nixpkgs.nixlore.dev>
-References: <6606@nixpkgs.nixlore.dev>
+Subject: Re: nix-prefetch-git produces different store paths from fetchgit
+Date: Sun, 24 Jan 2016 13:53:27 +0000
+Message-ID: <6651.c174299764@nixpkgs.nixlore.dev>
+In-Reply-To: <6651@nixpkgs.nixlore.dev>
+References: <6651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6606
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6651#issuecomment-174299764
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Do you think we should adopt the same naming heuristic in `nix-prefetch-git` or just use "git-export" everywhere ?
