@@ -1,19 +1,23 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "ftrvxmtrx" <ftrvxmtrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document policy on `config` options
-Date: Sun, 24 Jan 2016 18:42:27 +0000
-Message-ID: <12596.c174328653@nixpkgs.nixlore.dev>
-In-Reply-To: <12596@nixpkgs.nixlore.dev>
-References: <12596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] e19: update
+Date: Sun, 24 Jan 2016 19:01:05 +0000
+Message-ID: <12599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12596#issuecomment-174328653
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12599
+X-GitHub-Login: ftrvxmtrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW my own thoughts are exactly the same, i.e. we already have various flags in packages themselves which can be set by `override`, and if this can be done with just that there's no need for an additional `config` option.
+efl: 1.15.0 -> 1.16.1
+elementary: 1.15.0 -> 1.16.1
+emotion: 1.15.0 -> 1.16.0
+enlightenment: 0.19.8 -> 0.20.3
+evas: 1.15.0 -> 1.16.0
+terminology: 0.8.0 -> 0.9.1
+pythonefl_1_16: 1.15.0 -> 1.16.0
 
-On the other hand an argument for more mass usage is pointed out by @a1russell at https://github.com/NixOS/nixpkgs/pull/12339/files#discussion_r50638513. It comes down to `config` options being easier to find, because of lines like `withX = config.foo.withX or true`. I can see advantages of that (though arguably the core problem there is lack of tooling to browse package options conveniently), 
-
-cc @edolstra as the project man-in-charge ~_^
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12599
+base-commit: d39f16fee644dcdc76b4c2aabb3f8621c147d34d
