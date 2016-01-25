@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Allow darwin to use binutils
-Date: Mon, 25 Jan 2016 10:19:58 +0000
-Message-ID: <12606.c174461451@nixpkgs.nixlore.dev>
-In-Reply-To: <12606@nixpkgs.nixlore.dev>
-References: <12606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e19: update
+Date: Mon, 25 Jan 2016 10:24:18 +0000
+Message-ID: <12599.c174462340@nixpkgs.nixlore.dev>
+In-Reply-To: <12599@nixpkgs.nixlore.dev>
+References: <12599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12606#issuecomment-174461451
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12599#issuecomment-174462340
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, darwin wraps it somehow, but anyway, I believe the platforms should contain at least `unix`. (I'm not certain what cygwin uses ATM.) I pushed that instead. Thanks!
+@ftrvxmtrx nice work, but I think that naming `e19` is not appropriate any more, we should rename it to `e20` or even better, name it `enlightenment` .. I am talking about folder/file names and nixos module name in configuration
