@@ -1,16 +1,15 @@
-From: "ftrvxmtrx" <ftrvxmtrx@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e19: update
-Date: Mon, 25 Jan 2016 10:44:46 +0000
-Message-ID: <12599.c174467132@nixpkgs.nixlore.dev>
-In-Reply-To: <12599@nixpkgs.nixlore.dev>
-References: <12599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix set-source-date-epoch-to-latest
+Date: Mon, 25 Jan 2016 10:47:34 +0000
+Message-ID: <12602.c174467669@nixpkgs.nixlore.dev>
+In-Reply-To: <12602@nixpkgs.nixlore.dev>
+References: <12602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12599#issuecomment-174467132
-X-GitHub-Login: ftrvxmtrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12602#issuecomment-174467669
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ts468 nope, haven't tried wayland. I mostly use e\* stuff for efl and elementary, to write UI applications.
-@matejc agreed, I'm gonna add another commit to this PR later today, hopefully.
+Personally, I feel that the warning string as-is in this PR is not particularly useful. The warning gives no indication about the nature and/or severity of the problem, i.e. it doesn't say what it _means_ for `$sourceRoot` to be missing. Also, the warning gives no indication what users are supposed to do about it.
