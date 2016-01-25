@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/41] closure-size: Mass-replace 'pkg}/lib'-style references to correct outputs
-Date: Mon, 25 Jan 2016 13:39:11 +0000
-Message-ID: <12607.c174512053@nixpkgs.nixlore.dev>
-In-Reply-To: <12607@nixpkgs.nixlore.dev>
-References: <12607@nixpkgs.nixlore.dev>
+Subject: Re: Postfix broken in https://nixos.org/channels/nixos-unstable
+Date: Mon, 25 Jan 2016 13:45:46 +0000
+Message-ID: <12605.c174513440@nixpkgs.nixlore.dev>
+In-Reply-To: <12605@nixpkgs.nixlore.dev>
+References: <12605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12607#issuecomment-174512053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12605#issuecomment-174513440
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat
+There is a delay between a commit and channel update, sometimes bigger than a day.
