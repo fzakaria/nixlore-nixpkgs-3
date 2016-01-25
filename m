@@ -2,14 +2,14 @@ From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Replace setuptools/distutils shims with a hook
 Date: Mon, 25 Jan 2016 09:17:17 +0000
-Message-ID: <12594.c174444768@nixpkgs.nixlore.dev>
+Message-ID: <12594.closed.1453713437@nixpkgs.nixlore.dev>
 In-Reply-To: <12594@nixpkgs.nixlore.dev>
 References: <12594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12594#issuecomment-174444768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12594
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in python-wip branch
+Closed.
