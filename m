@@ -1,15 +1,15 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e19: update
-Date: Mon, 25 Jan 2016 09:54:25 +0000
-Message-ID: <12599.c174454779@nixpkgs.nixlore.dev>
-In-Reply-To: <12599@nixpkgs.nixlore.dev>
-References: <12599@nixpkgs.nixlore.dev>
+Subject: Re: Postfix broken in https://nixos.org/channels/nixos-unstable
+Date: Mon, 25 Jan 2016 10:04:03 +0000
+Message-ID: <12605.c174457948@nixpkgs.nixlore.dev>
+In-Reply-To: <12605@nixpkgs.nixlore.dev>
+References: <12605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12599#issuecomment-174454779
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12605#issuecomment-174457948
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ftrvxmtrx Thank you very much for upgrading EFL and Enlightenment! Any chance that you've tried the `wayland` version of E20? I'm just curious :)
+This should be fixed in https://github.com/NixOS/nixpkgs/pull/12459, I think.
