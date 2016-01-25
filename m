@@ -1,15 +1,15 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Ruby 2.3.0 package
-Date: Mon, 25 Jan 2016 19:18:52 +0000
-Message-ID: <12610.c174626953@nixpkgs.nixlore.dev>
-In-Reply-To: <12610@nixpkgs.nixlore.dev>
-References: <12610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Gateone: fix cacerts dependency
+Date: Mon, 25 Jan 2016 20:14:53 +0000
+Message-ID: <12601.merged.1453752893@nixpkgs.nixlore.dev>
+In-Reply-To: <12601@nixpkgs.nixlore.dev>
+References: <12601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12610#issuecomment-174626953
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12601
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz oh my bad, thanks for catching that.
+Merged into master as e395cb0214af755d460ce0e2a3642e92a5c7c19c.
