@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Allow darwin to use binutils
-Date: Mon, 25 Jan 2016 09:48:32 +0000
-Message-ID: <12606.c174453258@nixpkgs.nixlore.dev>
-In-Reply-To: <12606@nixpkgs.nixlore.dev>
-References: <12606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e19: update
+Date: Mon, 25 Jan 2016 09:54:25 +0000
+Message-ID: <12599.c174454779@nixpkgs.nixlore.dev>
+In-Reply-To: <12599@nixpkgs.nixlore.dev>
+References: <12599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12606#issuecomment-174453258
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12599#issuecomment-174454779
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @dezgeg, @edolstra and @vcunat to be potential reviewers
+@ftrvxmtrx Thank you very much for upgrading EFL and Enlightenment! Any chance that you've tried the `wayland` version of E20? I'm just curious :)
