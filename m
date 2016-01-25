@@ -1,15 +1,20 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "cransom" <cransom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Gateone: fix cacerts dependency
-Date: Mon, 25 Jan 2016 20:14:53 +0000
-Message-ID: <12601.merged.1453752893@nixpkgs.nixlore.dev>
-In-Reply-To: <12601@nixpkgs.nixlore.dev>
-References: <12601@nixpkgs.nixlore.dev>
+Subject: EC2 EBS instances use ephemeral disks for /nix unionfs
+Date: Mon, 25 Jan 2016 21:19:09 +0000
+Message-ID: <12613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12601
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12613
+X-GitHub-Login: cransom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e395cb0214af755d460ce0e2a3642e92a5c7c19c.
+We were testing some m3.medium hosts on AWS with nixops and found that some of the deploys failed to complete due to running out of disk space. I tracked down the space issue to https://github.com/NixOS/nixpkgs/blame/master/nixos/modules/virtualisation/amazon-image.nix#L52-L53 where it makes the assumption that an attached disk at xvdb is always bigger than the root disk. On an m3.medium, that disk is only 4g which is super small.
+
+This only impacts once instance type, but it would be useful to check the sizes between xvda1 and xvdb and mount /nix to the larger disk
+
+This is on the current set of 15.09 AMI's available on the market place and detailed in the nixops ec2.nix file.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12613
