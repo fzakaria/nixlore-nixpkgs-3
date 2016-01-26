@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix usage message in `nix-prefetch-git`
-Date: Tue, 26 Jan 2016 15:12:50 +0000
-Message-ID: <12626.c175067963@nixpkgs.nixlore.dev>
-In-Reply-To: <12626@nixpkgs.nixlore.dev>
-References: <12626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] closure-size: Mass-replace 'pkg}/lib'-style references to correct outputs
+Date: Tue, 26 Jan 2016 15:27:30 +0000
+Message-ID: <12607.c175077580@nixpkgs.nixlore.dev>
+In-Reply-To: <12607@nixpkgs.nixlore.dev>
+References: <12607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12626#issuecomment-175067963
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12607#issuecomment-175077580
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @rbvermaa, @bjornfor and @nbp to be potential reviewers
+I haven't had time to read it yet, and I don't merge (myself) before doing that :-)
