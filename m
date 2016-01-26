@@ -1,39 +1,39 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] eclipse-plugin-jdt: 4.5 -> 4.5.1
-Date: Tue, 26 Jan 2016 18:37:04 +0000
-Message-ID: <12631.patch.611d765450df@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] eclipse-plugin-cdt: 8.7.0 -> 8.8.0
+Date: Tue, 26 Jan 2016 18:37:05 +0000
+Message-ID: <12631.patch.3ff7be3f22b4@nixpkgs.nixlore.dev>
 In-Reply-To: <12631@nixpkgs.nixlore.dev>
 References: <12631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12631/commits/611d765450df49a5f4620f6d36cf65df330cd981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12631/commits/3ff7be3f22b4f03ce0b6cc323ba2f07c57f6f828
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 799296d9e7de187ae9f573fefb72beff27146398)
+(cherry picked from commit bf00cf745777b88e461f351aff497039178b6a9e)
 ---
  pkgs/applications/editors/eclipse/plugins.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-index 9e6002e93985..b56c185c1c8e 100644
+index b56c185c1c8e..7a1643e6d2a8 100644
 --- a/pkgs/applications/editors/eclipse/plugins.nix
 +++ b/pkgs/applications/editors/eclipse/plugins.nix
-@@ -298,12 +298,12 @@ rec {
+@@ -152,12 +152,12 @@ rec {
  
-   jdt = buildEclipseUpdateSite rec {
-     name = "jdt-${version}";
--    version = "4.5";
-+    version = "4.5.1";
+   cdt = buildEclipseUpdateSite rec {
+     name = "cdt-${version}";
+-    version = "8.7.0";
++    version = "8.8.0";
  
      src = fetchzip {
        stripRoot = false;
--      url = "https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/eclipse/downloads/drops4/R-4.5-201506032000/org.eclipse.jdt-4.5.zip";
--      sha256 = "0zrdn26f7qsms2xfiyc049bhhh0czsbf989pgyq736b8hfmmh9iy";
-+      url = "https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/eclipse/downloads/drops4/R-4.5.1-201509040015/org.eclipse.jdt-4.5.1.zip";
-+      sha256 = "0nxi552vvpjalnsqhc0zi6fgaj9p22amxsiczpv7za4kr7m47x73";
+-      url = "http://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/tools/cdt/releases/8.7/${name}.zip";
+-      sha256 = "0qpcjcl6n98x7ys4qz8p1x5hhk2ydrgh8w3r1kqk0zc7liqrx7vg";
++      url = "https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/tools/cdt/releases/8.8/${name}.zip";
++      sha256 = "1i1m7g5128q21njgrkiw71y4vi4aqzz8xdd4iv80j3nsvhbv6cnm";
      };
  
      meta = with stdenv.lib; {
