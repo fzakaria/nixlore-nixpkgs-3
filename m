@@ -1,39 +1,37 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/18] eclipse-plugin-cdt: 8.7.0 -> 8.8.0
-Date: Tue, 26 Jan 2016 18:37:05 +0000
-Message-ID: <12631.patch.3ff7be3f22b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/18] eclipse-plugin-scala: 4.1.1.20151201 -> 4.3.0.201512011535
+Date: Tue, 26 Jan 2016 18:37:06 +0000
+Message-ID: <12631.patch.61eae44e2a2f@nixpkgs.nixlore.dev>
 In-Reply-To: <12631@nixpkgs.nixlore.dev>
 References: <12631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12631/commits/3ff7be3f22b4f03ce0b6cc323ba2f07c57f6f828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12631/commits/61eae44e2a2fd9060d7b42075912fbf651c665e9
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bf00cf745777b88e461f351aff497039178b6a9e)
+(cherry picked from commit 49f55ebf97cdfbacb13f5a3a71571cdeecb6efcf)
 ---
- pkgs/applications/editors/eclipse/plugins.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/eclipse/plugins.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-index b56c185c1c8e..7a1643e6d2a8 100644
+index 7a1643e6d2a8..627266b6af0b 100644
 --- a/pkgs/applications/editors/eclipse/plugins.nix
 +++ b/pkgs/applications/editors/eclipse/plugins.nix
-@@ -152,12 +152,12 @@ rec {
+@@ -317,11 +317,11 @@ rec {
  
-   cdt = buildEclipseUpdateSite rec {
-     name = "cdt-${version}";
--    version = "8.7.0";
-+    version = "8.8.0";
+   scala = buildEclipseUpdateSite rec {
+     name = "scala-${version}";
+-    version = "4.1.1.20151201";
++    version = "4.3.0.201512011535";
  
      src = fetchzip {
-       stripRoot = false;
--      url = "http://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/tools/cdt/releases/8.7/${name}.zip";
--      sha256 = "0qpcjcl6n98x7ys4qz8p1x5hhk2ydrgh8w3r1kqk0zc7liqrx7vg";
-+      url = "https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/tools/cdt/releases/8.8/${name}.zip";
-+      sha256 = "1i1m7g5128q21njgrkiw71y4vi4aqzz8xdd4iv80j3nsvhbv6cnm";
+       url = "http://download.scala-ide.org/sdk/lithium/e44/scala211/stable/update-site.zip";
+-      sha256 = "19iqaha9c5n5hkyn83xj8znkvshm4823d65zigbj97fz8gzrr0la";
++      sha256 = "1j0qw4frkvvmyl64wdbznglgjjr9sfg8wb9npar0x7qv1hj4hw3x";
      };
  
      meta = with stdenv.lib; {
