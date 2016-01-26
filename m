@@ -1,45 +1,54 @@
 From: "Murad Ulityonok" <mooooorad@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] added Eclipse Mars SDK 4.5.1
-Date: Tue, 26 Jan 2016 18:36:59 +0000
-Message-ID: <12631.patch.80dc896b73d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] homogenized style
+Date: Tue, 26 Jan 2016 18:37:00 +0000
+Message-ID: <12631.patch.236c475d7a29@nixpkgs.nixlore.dev>
 In-Reply-To: <12631@nixpkgs.nixlore.dev>
 References: <12631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12631/commits/80dc896b73d5bdb7fa1159ef23b9ff453273038d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12631/commits/236c475d7a29433333515e6292abee54e1fd18e9
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2a8129924bfe0c0e56f8a9aca0df43a1d74da75a)
+(cherry picked from commit ace6ed9127bd83e3552d84a27ebeddee8b8e4947)
 ---
- pkgs/applications/editors/eclipse/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/applications/editors/eclipse/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/editors/eclipse/default.nix b/pkgs/applications/editors/eclipse/default.nix
-index 693e2b9babec..177e70461329 100644
+index 177e70461329..3dc28fce6b4f 100644
 --- a/pkgs/applications/editors/eclipse/default.nix
 +++ b/pkgs/applications/editors/eclipse/default.nix
-@@ -285,6 +285,21 @@ in {
-     };
-   };
- 
-+  eclipse_sdk_451 = buildEclipse {
-+    name = "eclipse-sdk-4.5.1";
-+    description = "Eclipse Mars Classic";
-+    sources = {
-+      "x86_64-linux" = fetchurl {
-+          url = http://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/eclipse/downloads/drops4/R-4.5.1-201509040015/eclipse-SDK-4.5.1-linux-gtk-x86_64.tar.gz;
-+          sha256 = "b56503ab4b86f54e1cdc93084ef8c32fb1eaabc6f6dad9ef636153b14c928e02";
-+        };
-+      "i686-linux" = fetchurl {
-+          url = http://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/eclipse/downloads/drops4/R-4.5.1-201509040015/eclipse-SDK-4.5.1-linux-gtk.tar.gz;
-+          sha256 = "f2e41da52e138276f8f121fd4d57c3f98839817836b56f8424e99b63c9b1b025";
-+        };
-+    };
-+  };
-+
-   eclipse-platform = buildEclipse {
-     name = "eclipse-platform-4.5";
+@@ -260,7 +260,6 @@ in {
+       "x86_64-linux" = fetchurl {
+           url = http://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/eclipse/downloads/drops4/R-4.4.2-201502041700/eclipse-SDK-4.4.2-linux-gtk-x86_64.tar.gz;
+           sha256 = "0g00alsixfaakmn4khr0m9fxvkrbhbg6qqfa27xr6a9np6gzg98l";
+-
+         };
+       "i686-linux" = fetchurl {
+           url = http://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/eclipse/downloads/drops4/R-4.4.2-201502041700/eclipse-SDK-4.4.2-linux-gtk.tar.gz;
+@@ -276,7 +275,6 @@ in {
+       "x86_64-linux" = fetchurl {
+           url = http://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/eclipse/downloads/drops4/R-4.5-201506032000/eclipse-SDK-4.5-linux-gtk-x86_64.tar.gz;
+           sha256 = "0vfql4gh263ms8bg7sgn05gnjajplx304cn3nr03jlacgr3pkarf";
+-
+         };
+       "i686-linux" = fetchurl {
+           url = http://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/eclipse/downloads/drops4/R-4.5-201506032000/eclipse-SDK-4.5-linux-gtk.tar.gz;
+@@ -305,12 +303,11 @@ in {
      description = "Eclipse platform";
+     sources = {
+       "x86_64-linux" = fetchurl {
+-          url = "https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/eclipse/downloads/drops4/R-4.5-201506032000/eclipse-platform-4.5-linux-gtk-x86_64.tar.gz";
++          url = https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/eclipse/downloads/drops4/R-4.5-201506032000/eclipse-platform-4.5-linux-gtk-x86_64.tar.gz;
+           sha256 = "1510j41yr86pbzwf48kjjdd46nkpkh8zwn0hna0cqvsw1gk2vqcg";
+-
+         };
+       "i686-linux" = fetchurl {
+-          url = "https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/eclipse/downloads/drops4/R-4.5-201506032000/eclipse-platform-4.5-linux-gtk.tar.gz";
++          url = https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/eclipse/downloads/drops4/R-4.5-201506032000/eclipse-platform-4.5-linux-gtk.tar.gz;
+           sha256 = "1f97jd3qbi3830y3djk8bhwzd9whsq8gzfdk996chxc55prn0qbd";
+         };
+     };
