@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/41] closure-size: Mass-replace 'pkg}/lib'-style references to correct outputs
-Date: Tue, 26 Jan 2016 15:27:30 +0000
-Message-ID: <12607.c175077580@nixpkgs.nixlore.dev>
-In-Reply-To: <12607@nixpkgs.nixlore.dev>
-References: <12607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jflex: 1.4.3 -> 1.6.1
+Date: Tue, 26 Jan 2016 15:56:38 +0000
+Message-ID: <12618.merged.1453823798@nixpkgs.nixlore.dev>
+In-Reply-To: <12618@nixpkgs.nixlore.dev>
+References: <12618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12607#issuecomment-175077580
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12618
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't had time to read it yet, and I don't merge (myself) before doing that :-)
+Merged into master as c03b113a63abd8b46582468c86bc559c97551206.
