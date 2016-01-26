@@ -1,191 +1,105 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/34] cupsd service: don't allow overriding necessary configuration options
-Date: Tue, 26 Jan 2016 01:45:06 +0000
-Message-ID: <12615.patch.c311901810ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/34] cupsd service: move root directory to /var/lib/cups
+Date: Tue, 26 Jan 2016 01:45:07 +0000
+Message-ID: <12615.patch.47017474fd75@nixpkgs.nixlore.dev>
 In-Reply-To: <12615@nixpkgs.nixlore.dev>
 References: <12615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12615/commits/c311901810ab8ddefd38d94e5f625212a86e1c6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12615/commits/47017474fd75a75d747cdb5600b14b9203801984
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/rename.nix                  |   2 +
- nixos/modules/services/printing/cupsd.nix | 112 ++++++++++------------
- 2 files changed, 55 insertions(+), 59 deletions(-)
+ nixos/modules/services/printing/cupsd.nix | 48 +++++++++++++++++------
+ 1 file changed, 35 insertions(+), 13 deletions(-)
 
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index 010d44c40d19..cc7557c06eb4 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -99,6 +99,8 @@ with lib;
-     (mkRemovedOptionModule [ "services" "syslog-ng" "listenToJournal" ])
-     (mkRemovedOptionModule [ "ec2" "metadata" ])
-     (mkRemovedOptionModule [ "services" "openvpn" "enable" ])
-+    (mkRemovedOptionModule [ "services" "printing" "cupsFilesConf" ])
-+    (mkRemovedOptionModule [ "services" "printing" "cupsdConf" ])
- 
-   ];
- }
 diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
-index 5964b62cc214..58d541dbcba6 100644
+index 58d541dbcba6..98fb33e3256c 100644
 --- a/nixos/modules/services/printing/cupsd.nix
 +++ b/nixos/modules/services/printing/cupsd.nix
-@@ -42,6 +42,52 @@ let
+@@ -37,7 +37,7 @@ let
+       [ cups additionalBackends cups_filters pkgs.ghostscript ]
+       ++ optional cfg.gutenprint gutenprint
+       ++ cfg.drivers;
+-    pathsToLink = [ "/lib/cups" "/share/cups" "/bin" "/etc/cups" ];
++    pathsToLink = [ "/lib/cups" "/share/cups" "/bin" ];
+     postBuild = cfg.bindirCmds;
      ignoreCollisions = true;
    };
+@@ -88,6 +88,20 @@ let
  
-+  writeConf = name: text: pkgs.writeTextFile {
-+    inherit name text;
-+    destination = "/etc/cups/${name}";
+   browsedFile = writeConf "cups-browsed.conf" cfg.browsedConf;
+ 
++  rootdir = pkgs.buildEnv {
++    name = "cups-progs";
++    paths = [
++      cupsFilesFile
++      cupsdFile
++      (writeConf "client.conf" cfg.clientConf)
++      (writeConf "snmp.conf" cfg.snmpConf)
++    ] ++ optional avahiEnabled browsedFile
++      ++ optional cfg.gutenprint gutenprint
++      ++ cfg.drivers;
++    pathsToLink = [ "/etc/cups" ];
++    ignoreCollisions = true;
 +  };
-+
-+  cupsFilesFile = writeConf "cups-files.conf" ''
-+    SystemGroup root wheel
-+
-+    ServerBin ${bindir}/lib/cups
-+    DataDir ${bindir}/share/cups
-+
-+    AccessLog syslog
-+    ErrorLog syslog
-+    PageLog syslog
-+
-+    TempDir ${cfg.tempDir}
-+
-+    # User and group used to run external programs, including
-+    # those that actually send the job to the printer.  Note that
-+    # Udev sets the group of printer devices to `lp', so we want
-+    # these programs to run as `lp' as well.
-+    User cups
-+    Group lp
-+
-+    ${cfg.extraFilesConf}
-+  '';
-+
-+  cupsdFile = writeConf "cupsd.conf" ''
-+    ${concatMapStrings (addr: ''
-+      Listen ${addr}
-+    '') cfg.listenAddresses}
-+    Listen /var/run/cups/cups.sock
-+
-+    SetEnv PATH ${bindir}/lib/cups/filter:${bindir}/bin
-+
-+    DefaultShared ${if cfg.defaultShared then "Yes" else "No"}
-+
-+    Browsing ${if cfg.browsing then "Yes" else "No"}
-+
-+    WebInterface ${if cfg.webInterface then "Yes" else "No"}
-+
-+    ${cfg.extraConf}
-+  '';
-+
-+  browsedFile = writeConf "cups-browsed.conf" cfg.browsedConf;
 +
  in
  
  {
-@@ -102,25 +148,11 @@ in
-         '';
+@@ -253,12 +267,7 @@ in
        };
  
--      cupsdConf = mkOption {
-+      extraFilesConf = mkOption {
-         type = types.lines;
-         default = "";
--        example =
--          ''
--            BrowsePoll cups.example.com
--            LogLevel debug
--          '';
-         description = ''
--          The contents of the configuration file of the CUPS daemon
--          (<filename>cupsd.conf</filename>).
--        '';
--      };
--
--      cupsFilesConf = mkOption {
--        type = types.lines;
--        default = "";
--        description = ''
--          The contents of the configuration file of the CUPS daemon
-+          Extra contents of the configuration file of the CUPS daemon
-           (<filename>cups-files.conf</filename>).
-         '';
-       };
-@@ -223,9 +255,9 @@ in
      environment.systemPackages = [ cups ] ++ optional polkitEnabled cups-pk-helper;
- 
-     environment.etc."cups/client.conf".text = cfg.clientConf;
--    environment.etc."cups/cups-files.conf".text = cfg.cupsFilesConf;
--    environment.etc."cups/cupsd.conf".text = cfg.cupsdConf;
--    environment.etc."cups/cups-browsed.conf".text = cfg.browsedConf;
-+    environment.etc."cups/cups-files.conf".source = cupsFilesFile;
-+    environment.etc."cups/cupsd.conf".source = cupsdFile;
-+    environment.etc."cups/cups-browsed.conf".source = browsedFile;
-     environment.etc."cups/snmp.conf".text = cfg.snmpConf;
+-
+-    environment.etc."cups/client.conf".text = cfg.clientConf;
+-    environment.etc."cups/cups-files.conf".source = cupsFilesFile;
+-    environment.etc."cups/cupsd.conf".source = cupsdFile;
+-    environment.etc."cups/cups-browsed.conf".source = browsedFile;
+-    environment.etc."cups/snmp.conf".text = cfg.snmpConf;
++    environment.etc."cups".source = "/var/lib/cups";
  
      services.dbus.packages = [ cups ] ++ optional polkitEnabled cups-pk-helper;
-@@ -274,49 +306,13 @@ in
  
-         serviceConfig.ExecStart = "${cups_filters}/bin/cups-browsed";
+@@ -278,19 +287,32 @@ in
  
+         preStart =
+           ''
+-            mkdir -m 0755 -p /etc/cups
+             mkdir -m 0700 -p /var/cache/cups
+             mkdir -m 0700 -p /var/spool/cups
+             mkdir -m 0755 -p ${cfg.tempDir}
++
++            mkdir -m 0755 -p /var/lib/cups
++            # Backwards compatibility
++            if [ ! -L /etc/cups ]; then
++              mv /etc/cups/* /var/lib/cups
++              rmdir /etc/cups
++              ln -s /var/lib/cups /etc/cups
++            fi
++            # First, clean existing symlinks
++            if [ -n "$(ls /var/lib/cups)" ]; then
++              for i in /var/lib/cups/*; do
++                [ -L "$i" ] && rm "$i"
++              done
++            fi
++            # Then, populate it with static files
++            cd ${rootdir}/etc/cups
++            for i in *; do
++              [ ! -e "/var/lib/cups/$i" ] && ln -s "${rootdir}/etc/cups/$i" "/var/lib/cups/$i"
++            done
+             ${optionalString cfg.gutenprint ''
+               ${gutenprint}/bin/cups-genppdupdate
+             ''}
+           '';
+-
 -        restartTriggers =
--          [ config.environment.etc."cups/cups-browsed.conf".source
+-          [ config.environment.etc."cups/cups-files.conf".source
+-            config.environment.etc."cups/cupsd.conf".source
 -          ];
-+        restartTriggers = [ browsedFile ];
        };
  
--    services.printing.cupsFilesConf =
--      ''
--        SystemGroup root wheel
--
--        ServerBin ${bindir}/lib/cups
--        DataDir ${bindir}/share/cups
--
--        AccessLog syslog
--        ErrorLog syslog
--        PageLog syslog
--
--        TempDir ${cfg.tempDir}
--
--        # User and group used to run external programs, including
--        # those that actually send the job to the printer.  Note that
--        # Udev sets the group of printer devices to `lp', so we want
--        # these programs to run as `lp' as well.
--        User cups
--        Group lp
--      '';
--
--    services.printing.cupsdConf =
-+    services.printing.extraConf =
-       ''
-         LogLevel info
- 
--        ${concatMapStrings (addr: ''
--          Listen ${addr}
--        '') cfg.listenAddresses}
--        Listen /var/run/cups/cups.sock
--
--        SetEnv PATH ${bindir}/lib/cups/filter:${bindir}/bin:${bindir}/sbin
--
--        DefaultShared ${if cfg.defaultShared then "Yes" else "No"}
--
--        Browsing ${if cfg.browsing then "Yes" else "No"}
--
--        WebInterface ${if cfg.webInterface then "Yes" else "No"}
--
-         DefaultAuthType Basic
- 
-         <Location />
-@@ -357,8 +353,6 @@ in
-             Order deny,allow
-           </Limit>
-         </Policy>
--
--        ${cfg.extraConf}
-       '';
- 
-     security.pam.services.cups = {};
+     systemd.services.cups-browsed = mkIf avahiEnabled
