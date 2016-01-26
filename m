@@ -1,43 +1,15 @@
-From: "Nathan Zadoks" <nathan@nathan7.eu>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] virtualbox-image module: enable partition / filesystem growth
-Date: Tue, 26 Jan 2016 12:52:24 +0000
-Message-ID: <12625.patch.f503f648b3b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] virtualbox-image module: autoresize root
+Date: Tue, 26 Jan 2016 12:55:34 +0000
+Message-ID: <12625.c174999045@nixpkgs.nixlore.dev>
 In-Reply-To: <12625@nixpkgs.nixlore.dev>
 References: <12625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12625/commits/f503f648b3b980d38418eff2516112d60e067bc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12625#issuecomment-174999045
 X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/virtualbox-image.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/virtualisation/virtualbox-image.nix b/nixos/modules/virtualisation/virtualbox-image.nix
-index 3a598a1c7dc5..b6a5b3e4788d 100644
---- a/nixos/modules/virtualisation/virtualbox-image.nix
-+++ b/nixos/modules/virtualisation/virtualbox-image.nix
-@@ -8,6 +8,8 @@ let
- 
- in {
- 
-+  imports = [ ./grow-partition.nix ];
-+
-   options = {
-     virtualbox = {
-       baseImageSize = mkOption {
-@@ -64,7 +66,10 @@ in {
-         '';
-     };
- 
--    fileSystems."/".device = "/dev/disk/by-label/nixos";
-+    fileSystems."/" = {
-+      device = "/dev/disk/by-label/nixos";
-+      autoResize = true;
-+    };
- 
-     boot.loader.grub.device = "/dev/sda";
- 
+It's worth noting that `nixos/modules/virtualisation/virtualbox-grow-partition.nix` is pretty much a copy of `nixos/modules/virtualisation/amazon-grow-partition.nix`, but `s/xvda/sda/g`. Maybe we should abstract that, since it seems like a common enough task. (for example, I'd like to use it for my DigitalOcean images too, but with `vda` instead)
