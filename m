@@ -1,37 +1,38 @@
 From: "Christoph Hrdinka" <c.github@hrdinka.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] goPackages.uiprogress: init at git-24.12.2015
-Date: Tue, 26 Jan 2016 23:37:37 +0000
-Message-ID: <12637.patch.62227e1ca17a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] goPackages.go-backblaze: init at git-13.12.2015
+Date: Tue, 26 Jan 2016 23:37:38 +0000
+Message-ID: <12637.patch.7173d5d0fec3@nixpkgs.nixlore.dev>
 In-Reply-To: <12637@nixpkgs.nixlore.dev>
 References: <12637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12637/commits/62227e1ca17a55c69b0c90a1bc88fc172d37dfdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12637/commits/7173d5d0fec36692548e39f97b8f6341c7eeee5b
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/go-packages.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/top-level/go-packages.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
-index 7f975ac5920a..e4fe7c8b8091 100644
+index e4fe7c8b8091..b53f7d524039 100644
 --- a/pkgs/top-level/go-packages.nix
 +++ b/pkgs/top-level/go-packages.nix
-@@ -3423,6 +3423,14 @@ let
-     sha256 = "0669f21hd5cw74irrfakdpvxn608cd5xy6s2nyp5kgcy2ijrq4ab";
+@@ -1228,6 +1228,15 @@ let
+     propagatedBuildInputs = [ pretty ];
    };
  
-+  uiprogress = buildFromGitHub {
-+    buildInputs = [ uilive ];
-+    rev = "fd1c82df78a6c1f5ddbd3b6ec46407ea0acda1ad";
-+    owner = "gosuri";
-+    repo = "uiprogress";
-+    sha256 = "1s61vp2h6n1d8y1zqr2ca613ch5n18rx28waz6a8im94sgzzawp7";
++  go-backblaze = buildFromGitHub {
++    buildInputs = [ go-flags go-humanize uilive uiprogress ];
++    goPackagePath = "gopkg.in/kothar/go-backblaze.v0";
++    rev = "373819725fc560fa962c6cd883b533d2ebec4844";
++    owner = "kothar";
++    repo = "go-backblaze";
++    sha256 = "1kmlwfnnfd4h46bb9pz2gw1hxqm1pzkwvidfmnc0zkrilaywk6fx";
 +  };
 +
-   urlesc = buildFromGitHub {
-     rev    = "5fa9ff0392746aeae1c4b37fcc42c65afa7a9587";
-     owner  = "opennota";
+   go-bencode = buildGoPackage rec {
+     version = "1.1.1";
+     name = "go-bencode-${version}";
