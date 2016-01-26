@@ -1,22 +1,17 @@
-From: "heydojo" <heydojo@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild switch fails
-Date: Tue, 26 Jan 2016 22:17:00 +0000
-Message-ID: <12629.c175260530@nixpkgs.nixlore.dev>
-In-Reply-To: <12629@nixpkgs.nixlore.dev>
-References: <12629@nixpkgs.nixlore.dev>
+Subject: Re: uninitialized values $priority & $oldPriority
+Date: Tue, 26 Jan 2016 22:59:18 +0000
+Message-ID: <12635.c175282352@nixpkgs.nixlore.dev>
+In-Reply-To: <12635@nixpkgs.nixlore.dev>
+References: <12635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12629#issuecomment-175260530
-X-GitHub-Login: heydojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12635#issuecomment-175282352
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what does
+I've seen it too today while building `steam` to test something. I haven't attempted to trace source of the problem yet.
 
-```
-system.stateVersion
-```
-
-in configuration.nix equal?
-Thanks
+(marking this as a bug because even if it's deprecated, it should throw Nix-level exceptions instead or at least not flood the build log)
