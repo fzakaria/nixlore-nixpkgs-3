@@ -1,49 +1,30 @@
-From: "Thomas Bereknyei" <tomberek@gmail.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gateone: include SSL_CERT_FILE environment
-Date: Tue, 26 Jan 2016 17:09:16 +0000
-Message-ID: <12628.patch.6106ca577c35@nixpkgs.nixlore.dev>
-In-Reply-To: <12628@nixpkgs.nixlore.dev>
-References: <12628@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild switch fails
+Date: Tue, 26 Jan 2016 18:11:30 +0000
+Message-ID: <12629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12628/commits/6106ca577c3543893ff83e0c60c49af98b2b5a9c
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12629
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/gateone.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'm on `nixos-unstable-small`. I've updated channel and run `nixos-rebuild switch`:
 
-diff --git a/nixos/modules/services/networking/gateone.nix b/nixos/modules/services/networking/gateone.nix
-index 78ff0b76198c..b2c3c4a94131 100644
---- a/nixos/modules/services/networking/gateone.nix
-+++ b/nixos/modules/services/networking/gateone.nix
-@@ -21,7 +21,7 @@ options = {
- };
- config = mkIf cfg.enable {
-   environment.systemPackages = with pkgs.pythonPackages; [
--    gateone pkgs.openssh pkgs.procps pkgs.coreutils pkgs.cacert];
-+    gateone pkgs.openssh pkgs.procps pkgs.coreutils pkgs.cacert pkgs.openssl];
- 
-   users.extraUsers.gateone = {
-     description = "GateOne privilege separation user";
-@@ -32,7 +32,7 @@ config = mkIf cfg.enable {
- 
-   systemd.services.gateone = with pkgs; {
-     description = "GateOne web-based terminal";
--    path = [ pythonPackages.gateone nix openssh procps coreutils ];
-+    path = [ pythonPackages.gateone nix openssh procps coreutils cacert openssl ];
-     preStart = ''
-       if [ ! -d ${cfg.settingsDir} ] ; then
-         mkdir -m 0750 -p ${cfg.settingsDir}
-@@ -43,7 +43,7 @@ config = mkIf cfg.enable {
-         chown -R gateone.gateone ${cfg.pidDir}
-       fi
-       '';
--    #unitConfig.RequiresMountsFor = "${cfg.settingsDir}";
-+    environment = { SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt"; };
-     serviceConfig = {
-       ExecStart = ''${pythonPackages.gateone}/bin/gateone --settings_dir=${cfg.settingsDir} --pid_file=${cfg.pidDir}/gateone.pid --gid=${toString config.ids.gids.gateone} --uid=${toString config.ids.uids.gateone}'';
-       User = "gateone";
+```
+[root@nixos-master:~]# nixos-rebuild switch
+building Nix...
+error: getting status of вЂ/nix/store/x65bfds89675b1sgy6zn7k9msjbh19zc-modules/virtualisation/amazon-config.nixвЂ™: No such file or directory
+(use вЂ--show-traceвЂ™ to show detailed location information)
+error: getting status of вЂ/nix/store/x65bfds89675b1sgy6zn7k9msjbh19zc-modules/virtualisation/amazon-config.nixвЂ™: No such file or directory
+(use вЂ--show-traceвЂ™ to show detailed location information)
+error: evaluation aborted with the following error message: вЂThis version of Nixpkgs requires Nix >= 1.10, please upgrade! See https://nixos.org/wiki/How_to_update_when_Nix_is_too_old_to_evaluate_NixpkgsвЂ™
+/nix/store/pv978avci7km39zb4hi1p9gin3ys03r4-nixos-16.03pre75763.bf605c1/nixos/nixpkgs/nixos/modules/installer/tools/nixos-rebuild.sh: line 259: return: /nix/store/xryr9g56h8yjddp89d6dw12anyb4ch7c-nix-1.10: numeric argument required
+```
+1. Seems like it cannot build `nix`. 
+2. The help message is wrong: `nixos-rebuild` doesn't use `nix` from environment, so installing it won't help in this case (`nixos-rebuild` uses hardcoded nix-1.9)
+3. Any way to upgrade the system?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12629
