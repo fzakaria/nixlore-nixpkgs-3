@@ -1,46 +1,58 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/34] qpdf: 5.1.3 -> 6.0.0
-Date: Tue, 26 Jan 2016 01:44:56 +0000
-Message-ID: <12615.patch.1967f19f7db4@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/34] cups: 2.0.4 -> 2.1.2
+Date: Tue, 26 Jan 2016 01:44:57 +0000
+Message-ID: <12615.patch.35e1f4954555@nixpkgs.nixlore.dev>
 In-Reply-To: <12615@nixpkgs.nixlore.dev>
 References: <12615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12615/commits/1967f19f7db4029120b2df3e0ec5bc30e5144598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12615/commits/35e1f4954555f465fb4499880dcb6a68417fb959
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also enable parallel building and don't install rc.d scripts.
 ---
- pkgs/development/libraries/qpdf/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/misc/cups/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/qpdf/default.nix b/pkgs/development/libraries/qpdf/default.nix
-index 340f4558f819..8f886421d55b 100644
---- a/pkgs/development/libraries/qpdf/default.nix
-+++ b/pkgs/development/libraries/qpdf/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, pcre, zlib, perl }:
+diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
+index 8fa111ecc023..7dedf26096df 100644
+--- a/pkgs/misc/cups/default.nix
++++ b/pkgs/misc/cups/default.nix
+@@ -3,7 +3,7 @@
+ , libusb ? null, gnutls ? null, avahi ? null, libpaper ? null
+ }:
  
--let version = "5.1.3";
-+let version = "6.0.0";
- in
- stdenv.mkDerivation rec {
-   name = "qpdf-${version}";
+-let version = "2.0.4"; in
++let version = "2.1.2"; in
+ 
+ with stdenv.lib;
+ stdenv.mkDerivation {
+@@ -13,7 +13,7 @@ stdenv.mkDerivation {
  
    src = fetchurl {
-     url = "mirror://sourceforge/qpdf/qpdf/${version}/${name}.tar.gz";
--    sha256 = "1lq1v7xghvl6p4hgrwbps3a13ad6lh4ib3myimb83hxgsgd4n5nm";
-+    sha256 = "0csj2p2gkxrc0rk8ykymlsdgfas96vzf1dip3y1x7z1q9plwgzd9";
+     url = "https://www.cups.org/software/${version}/cups-${version}-source.tar.bz2";
+-    sha256 = "1gaakz24k6x5nc09rmpiq0xq20j1qdjc3szag8qwmyi4ky6ydmg1";
++    sha256 = "1bc1y8fjgh54ryh520gk63i5rbagn6jijsrskcqlibhfm0xwmc5s";
    };
  
-   nativeBuildInputs = [ perl ];
-@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
-   '';
+   buildInputs = [ pkgconfig zlib libjpeg libpng libtiff libusb gnutls libpaper ]
+@@ -51,7 +51,6 @@ stdenv.mkDerivation {
+       # Idem for /etc.
+       "PAMDIR=$(out)/etc/pam.d"
+       "DBUSDIR=$(out)/etc/dbus-1"
+-      "INITDIR=$(out)/etc/rc.d"
+       "XINETD=$(out)/etc/xinetd.d"
+       "SERVERROOT=$(out)/etc/cups"
+       # Idem for /usr.
+@@ -61,6 +60,8 @@ stdenv.mkDerivation {
+       "CUPS_PRIMARY_SYSTEM_GROUP=root"
+     ];
  
-   doCheck = true;
 +  enableParallelBuilding = true;
- 
-   meta = with stdenv.lib; {
-     homepage = http://qpdf.sourceforge.net/; 
++
+   postInstall = ''
+       # Delete obsolete stuff that conflicts with cups-filters.
+       rm -rf $out/share/cups/banners $out/share/cups/data/testprint
