@@ -1,60 +1,49 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/34] nix manual: add bundlerEnv.env and .wrapper items descriptions
-Date: Tue, 26 Jan 2016 01:45:10 +0000
-Message-ID: <12615.patch.a98dfaa6b96a@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/34] nixos changelog: mention CUPS changes
+Date: Tue, 26 Jan 2016 01:45:11 +0000
+Message-ID: <12615.patch.3ade072aade5@nixpkgs.nixlore.dev>
 In-Reply-To: <12615@nixpkgs.nixlore.dev>
 References: <12615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12615/commits/a98dfaa6b96a00b6822f25ca7638d4ae7d57a855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12615/commits/3ade072aade5ba4ce4a09ce286f4229070926f22
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/ruby.xml | 32 +++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ .../doc/manual/release-notes/rl-unstable.xml  | 20 +++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/doc/languages-frameworks/ruby.xml b/doc/languages-frameworks/ruby.xml
-index a2b4475a4a54..d81422b610ee 100644
---- a/doc/languages-frameworks/ruby.xml
-+++ b/doc/languages-frameworks/ruby.xml
-@@ -42,5 +42,37 @@ and scalable.";
- <para>Please check in the <filename>Gemfile</filename>, <filename>Gemfile.lock</filename> and the <filename>gemset.nix</filename> so future updates can be run easily.
- </para>
+diff --git a/nixos/doc/manual/release-notes/rl-unstable.xml b/nixos/doc/manual/release-notes/rl-unstable.xml
+index cd828dfc8887..ffe8171171ac 100644
+--- a/nixos/doc/manual/release-notes/rl-unstable.xml
++++ b/nixos/doc/manual/release-notes/rl-unstable.xml
+@@ -145,6 +145,26 @@ nginx.override {
+     from the ELPA, MELPA, and MELPA Stable repositories.
+     </para>
+   </listitem>
++
++  <listitem>
++    <para>CUPS, installed by <literal>services.printing</literal> module, now
++    has its data directory in <filename>/var/lib/cups</filename>. Old
++    configurations from <filename>/etc/cups</filename> are moved there
++    automatically, but there might be problems. Also configuration options
++    <literal>services.printing.cupsdConf</literal> and
++    <literal>services.printing.cupsdFilesConf</literal> were removed
++    because they had been allowing one to override configuration variables
++    required for CUPS to work at all on NixOS. For most use cases,
++    <literal>services.printing.extraConf</literal> and new option
++    <literal>services.printing.extraFilesConf</literal> should be enough;
++    if you encounter a situation when they are not, please file a bug.</para>
++
++    <para>There are also Gutenprint improvements; in particular, a new option
++    <literal>services.printing.gutenprint</literal> is added to enable automatic
++    updating of Gutenprint PPMs; it's greatly recommended to enable it instead
++    of adding <literal>gutenprint</literal> to the <literal>drivers</literal> list.
++    </para>
++  </listitem>
+ </itemizedlist>
  
-+<para>Resulting derivations also have two helpful items, <literal>env</literal> and <literal>wrapper</literal>. The first one allows one to quickly drop into
-+<command>nix-shell</command> with the specified environment present. E.g. <command>nix-shell -A sensu.env</command> would give you an environment with Ruby preset
-+so it has all the libraries necessary for <literal>sensu</literal> in its paths. The second one can be used to make derivations from custom Ruby scripts which have
-+<filename>Gemfile</filename>s with their dependencies specified. It is a derivation with <command>ruby</command> wrapped so it can find all the needed dependencies.
-+For example, to make a derivation <literal>my-script</literal> for a <filename>my-script.rb</filename> (which should be placed in <filename>bin</filename>) you should
-+run <command>bundix</command> as specified above and then use <literal>bundlerEnv</literal> lile this:</para>
-+
-+<programlisting>
-+<![CDATA[let env = bundlerEnv {
-+  name = "my-script-env";
-+
-+  inherit ruby;
-+  gemfile = ./Gemfile;
-+  lockfile = ./Gemfile.lock;
-+  gemset = ./gemset.nix;
-+};
-+
-+in stdenv.mkDerivation {
-+  name = "my-script";
-+
-+  buildInputs = [ env.wrapper ];
-+
-+  script = ./my-script.rb;
-+
-+  buildCommand = ''
-+    mkdir -p $out/bin
-+    install -D -m755 $script $out/bin/my-script
-+    patchShebangs $out/bin/my-script
-+  '';
-+}]]>
-+</programlisting>
-+
- </section>
  
