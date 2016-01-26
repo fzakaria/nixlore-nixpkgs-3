@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jflex: 1.4.3 -> 1.6.1
-Date: Tue, 26 Jan 2016 15:56:38 +0000
-Message-ID: <12618.merged.1453823798@nixpkgs.nixlore.dev>
-In-Reply-To: <12618@nixpkgs.nixlore.dev>
-References: <12618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] duplicity: 0.7.02 -> 0.7.06
+Date: Tue, 26 Jan 2016 16:34:50 +0000
+Message-ID: <12627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12618
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12627
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c03b113a63abd8b46582468c86bc559c97551206.
+Built and tested locally.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12627
+base-commit: 42e53ba62c46d3f48440a5859f3530ba54fe25d8
