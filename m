@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hg-crecord: switch to same revision, but fetched properly using fetchhg
-Date: Tue, 26 Jan 2016 14:09:54 +0000
-Message-ID: <12593.c175032823@nixpkgs.nixlore.dev>
-In-Reply-To: <12593@nixpkgs.nixlore.dev>
-References: <12593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] VDPAU and VA-API fixes, Mesa update
+Date: Tue, 26 Jan 2016 14:25:22 +0000
+Message-ID: <12616.c175040683@nixpkgs.nixlore.dev>
+In-Reply-To: <12616@nixpkgs.nixlore.dev>
+References: <12616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12593#issuecomment-175032823
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12616#issuecomment-175040683
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jgillich is this preferred over `fetchhg`?
+Now that it contains a Mesa update, let's wait a few days and merge it if no problems arise.
