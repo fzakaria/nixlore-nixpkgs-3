@@ -1,49 +1,89 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/34] libvdpau: use OpenGL drivers link directory
-Date: Tue, 26 Jan 2016 01:45:24 +0000
-Message-ID: <12615.patch.bee34f5f72d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/34] nixos opengl: add extraDrivers and extraDrivers32
+Date: Tue, 26 Jan 2016 01:45:25 +0000
+Message-ID: <12615.patch.6c036a7ee4bd@nixpkgs.nixlore.dev>
 In-Reply-To: <12615@nixpkgs.nixlore.dev>
 References: <12615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12615/commits/bee34f5f72d694d96260791e0866e95341f52522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12615/commits/6c036a7ee4bda641fcdb1bc8970f14bf72c9c376
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libvdpau/default.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ nixos/modules/hardware/opengl.nix | 36 +++++++++++++++++++++++++++----
+ 1 file changed, 32 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libvdpau/default.nix b/pkgs/development/libraries/libvdpau/default.nix
-index 6c5d5a91ad88..dfbc3e62aa3a 100644
---- a/pkgs/development/libraries/libvdpau/default.nix
-+++ b/pkgs/development/libraries/libvdpau/default.nix
-@@ -1,6 +1,8 @@
- { stdenv, fetchurl, pkgconfig, xorg }:
+diff --git a/nixos/modules/hardware/opengl.nix b/nixos/modules/hardware/opengl.nix
+index 7693bd5bb453..fabdfad869cc 100644
+--- a/nixos/modules/hardware/opengl.nix
++++ b/nixos/modules/hardware/opengl.nix
+@@ -10,7 +10,7 @@ let
  
--stdenv.mkDerivation rec {
-+let
-+  driverLink = "/run/opengl-driver" + stdenv.lib.optionalString stdenv.isi686 "-32";
-+in stdenv.mkDerivation rec {
-   name = "libvdpau-1.1.1";
+   videoDrivers = config.services.xserver.videoDrivers;
  
-   src = fetchurl {
-@@ -12,6 +14,16 @@ stdenv.mkDerivation rec {
+-  makePackage = p: p.buildEnv {
++  makePackage = p: pkgs.buildEnv {
+     name = "mesa-drivers+txc-${p.mesa_drivers.version}";
+     paths =
+       [ p.mesa_drivers
+@@ -19,6 +19,16 @@ let
+       ];
+   };
  
-   propagatedBuildInputs = [ xorg.libX11 ];
- 
-+  configureFlags = [ "--with-module-dir=${driverLink}/lib/vdpau" ];
++  package = pkgs.buildEnv {
++    name = "opengl-drivers";
++    paths = [ cfg.package ] ++ cfg.extraPackages;
++  };
 +
-+  installFlags = [ "DESTDIR=$(out)" ];
++  package32 = pkgs.buildEnv {
++    name = "opengl-drivers-32bit";
++    paths = [ cfg.package32 ] ++ cfg.extraPackages32;
++  };
 +
-+  postInstall = ''
-+    cp -r $out/run/opengl-driver*/* $out
-+    cp -r $out/$out/* $out
-+    rm -rf $out/run $out/$(echo "$out" | cut -d "/" -f2)
-+  '';
+ in
+ 
+ {
+@@ -75,7 +85,25 @@ in
+       internal = true;
+       description = ''
+         The package that provides the 32-bit OpenGL implementation on
+-        64-bit systems.  Used when <option>driSupport32Bit</option> is
++        64-bit systems. Used when <option>driSupport32Bit</option> is
++        set.
++      '';
++    };
 +
-   meta = with stdenv.lib; {
-     homepage = http://people.freedesktop.org/~aplattner/vdpau/;
-     description = "Library to use the Video Decode and Presentation API for Unix (VDPAU)";
++    hardware.opengl.extraPackages = mkOption {
++      type = types.listOf types.package;
++      default = [];
++      description = ''
++        Additional packages to add to OpenGL drivers.
++      '';
++    };
++
++    hardware.opengl.extraPackages32 = mkOption {
++      type = types.listOf types.package;
++      default = [];
++      description = ''
++        Additional packages to add to 32-bit OpenGL drivers on
++        64-bit systems. Used when <option>driSupport32Bit</option> is
+         set.
+       '';
+     };
+@@ -91,11 +119,11 @@ in
+ 
+     system.activationScripts.setup-opengl =
+       ''
+-        ln -sfn ${cfg.package} /run/opengl-driver
++        ln -sfn ${package} /run/opengl-driver
+         ${if pkgs.stdenv.isi686 then ''
+           ln -sfn opengl-driver /run/opengl-driver-32
+         '' else if cfg.driSupport32Bit then ''
+-          ln -sfn ${cfg.package32} /run/opengl-driver-32
++          ln -sfn ${package32} /run/opengl-driver-32
+         '' else ''
+           rm -f /run/opengl-driver-32
+         ''}
