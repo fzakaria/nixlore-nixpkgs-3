@@ -1,71 +1,51 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/34] nvidia_x11: move vdpau libraries to lib/vdpau
-Date: Tue, 26 Jan 2016 01:45:22 +0000
-Message-ID: <12615.patch.6563fa612562@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/34] libva: use OpenGL drivers link directory
+Date: Tue, 26 Jan 2016 01:45:23 +0000
+Message-ID: <12615.patch.3f4b63db2e67@nixpkgs.nixlore.dev>
 In-Reply-To: <12615@nixpkgs.nixlore.dev>
 References: <12615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12615/commits/6563fa612562a6441794dddf774a001947247ab8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12615/commits/3f4b63db2e67b3b4084d6fae7523b169446ddae9
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/nvidia-x11/builder-legacy304.sh | 4 ++++
- pkgs/os-specific/linux/nvidia-x11/builder-legacy340.sh | 6 +++++-
- pkgs/os-specific/linux/nvidia-x11/builder.sh           | 6 +++++-
- 3 files changed, 14 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libva/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/builder-legacy304.sh b/pkgs/os-specific/linux/nvidia-x11/builder-legacy304.sh
-index 20666fdb061f..fe8267831410 100755
---- a/pkgs/os-specific/linux/nvidia-x11/builder-legacy304.sh
-+++ b/pkgs/os-specific/linux/nvidia-x11/builder-legacy304.sh
-@@ -93,6 +93,10 @@ installPhase() {
-         substituteInPlace $out/share/applications/nvidia-settings.desktop \
-             --replace '__UTILS_PATH__' $out/bin \
-             --replace '__PIXMAP_PATH__' $out/share/pixmaps
+diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
+index 12de07ced32d..f4251f68420e 100644
+--- a/pkgs/development/libraries/libva/default.nix
++++ b/pkgs/development/libraries/libva/default.nix
+@@ -2,7 +2,9 @@
+ , mesa ? null
+ }:
+ 
+-stdenv.mkDerivation rec {
++let
++  driverLink = "/run/opengl-driver" + stdenv.lib.optionalString stdenv.isi686 "-32";
++in stdenv.mkDerivation rec {
+   name = "libva-1.6.1";
+ 
+   src = fetchurl {
+@@ -12,7 +14,16 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ libX11 libXext pkgconfig libdrm libXfixes wayland libffi mesa ];
+ 
+-  configureFlags = stdenv.lib.optional (mesa != null) "--enable-glx";
++  configureFlags = [ "--with-drivers-path=${driverLink}/lib/dri" ]
++                   ++ stdenv.lib.optional (mesa != null) "--enable-glx";
 +
-+        # Move VDPAU libraries to their place
-+        mkdir "$out"/lib/vdpau
-+        mv "$out"/lib/libvdpau* "$out"/lib/vdpau
-     fi
- }
- 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/builder-legacy340.sh b/pkgs/os-specific/linux/nvidia-x11/builder-legacy340.sh
-index d0eec0f7403b..899f12daf6b5 100755
---- a/pkgs/os-specific/linux/nvidia-x11/builder-legacy340.sh
-+++ b/pkgs/os-specific/linux/nvidia-x11/builder-legacy340.sh
-@@ -108,8 +108,12 @@ installPhase() {
-     #patchelf --set-rpath $cudaPath $out/lib/libcuda.so.*.*
-     #patchelf --set-rpath $openclPath $out/lib/libnvidia-opencl.so.*.*
- 
--    # we distribute these separately in `libvdpau`
-+    # We distribute these separately in `libvdpau`
-     rm "$out"/lib/libvdpau{.*,_trace.*}
++  installFlags = [ "DESTDIR=$(out)" ];
 +
-+    # Move VDPAU libraries to their place
-+    mkdir "$out"/lib/vdpau
-+    mv "$out"/lib/libvdpau* "$out"/lib/vdpau
- }
++  postInstall = ''
++    cp -r $out/run/opengl-driver*/* $out
++    cp -r $out/$out/* $out
++    rm -rf $out/run $out/$(echo "$out" | cut -d "/" -f2)
++  '';
  
- 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-index 502648c1d513..c1f165c45dd5 100755
---- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
-+++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-@@ -119,8 +119,12 @@ installPhase() {
-     # For simplicity and dependency reduction, don't support the gtk3 interface.
-     rm $out/lib/libnvidia-gtk3.*
- 
--    # we distribute these separately in `libvdpau`
-+    # We distribute these separately in `libvdpau`
-     rm "$out"/lib/libvdpau{.*,_trace.*}
-+
-+    # Move VDPAU libraries to their place
-+    mkdir "$out"/lib/vdpau
-+    mv "$out"/lib/libvdpau* "$out"/lib/vdpau
- }
- 
- 
+   meta = with stdenv.lib; {
+     homepage = http://www.freedesktop.org/wiki/Software/vaapi;
