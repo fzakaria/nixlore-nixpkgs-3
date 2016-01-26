@@ -1,56 +1,39 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] eclipse-platform: 4.5 -> 4.5.1
-Date: Tue, 26 Jan 2016 18:37:03 +0000
-Message-ID: <12631.patch.1074cc998850@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] eclipse-plugin-jdt: 4.5 -> 4.5.1
+Date: Tue, 26 Jan 2016 18:37:04 +0000
+Message-ID: <12631.patch.611d765450df@nixpkgs.nixlore.dev>
 In-Reply-To: <12631@nixpkgs.nixlore.dev>
 References: <12631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12631/commits/1074cc9988508eed5a4208609c5897e11142f98a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12631/commits/611d765450df49a5f4620f6d36cf65df330cd981
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 887bed2853422a5b9ff4ead3fcb76375c9f5c9d1)
+(cherry picked from commit 799296d9e7de187ae9f573fefb72beff27146398)
 ---
- pkgs/applications/editors/eclipse/default.nix | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+ pkgs/applications/editors/eclipse/plugins.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/eclipse/default.nix b/pkgs/applications/editors/eclipse/default.nix
-index 42cb0fa8914a..75736356fb27 100644
---- a/pkgs/applications/editors/eclipse/default.nix
-+++ b/pkgs/applications/editors/eclipse/default.nix
-@@ -296,7 +296,9 @@ rec {
-     };
-   };
+diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
+index 9e6002e93985..b56c185c1c8e 100644
+--- a/pkgs/applications/editors/eclipse/plugins.nix
++++ b/pkgs/applications/editors/eclipse/plugins.nix
+@@ -298,12 +298,12 @@ rec {
  
--  eclipse-platform = buildEclipse {
-+  eclipse-platform = eclipse-platform-451;
-+
-+  eclipse-platform-45 = buildEclipse {
-     name = "eclipse-platform-4.5";
-     description = "Eclipse platform";
-     sources = {
-@@ -311,6 +313,21 @@ rec {
-     };
-   };
+   jdt = buildEclipseUpdateSite rec {
+     name = "jdt-${version}";
+-    version = "4.5";
++    version = "4.5.1";
  
-+  eclipse-platform-451 = buildEclipse {
-+    name = "eclipse-platform-4.5.1";
-+    description = "Eclipse platform";
-+    sources = {
-+      "x86_64-linux" = fetchurl {
-+          url = https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/eclipse/downloads/drops4/R-4.5.1-201509040015/eclipse-platform-4.5.1-linux-gtk-x86_64.tar.gz;
-+          sha256 = "1m7bzyi20yss6cz74d7hvhxj1cddcpgzxjia5wcjycsvq33kkny0";
-+        };
-+      "i686-linux" = fetchurl {
-+          url = https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/eclipse/downloads/drops4/R-4.5.1-201509040015/eclipse-platform-4.5.1-linux-gtk.tar.gz;
-+          sha256 = "17x8w4k0rba0c0v9ghxdl0zqfadla5c1aakfd5k0q9q3x3qi6rxp";
-+        };
-+    };
-+  };
-+
-   eclipseWithPlugins = { eclipse, plugins ? [], jvmArgs ? [] }:
-     let
-       # Gather up the desired plugins.
+     src = fetchzip {
+       stripRoot = false;
+-      url = "https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/eclipse/downloads/drops4/R-4.5-201506032000/org.eclipse.jdt-4.5.zip";
+-      sha256 = "0zrdn26f7qsms2xfiyc049bhhh0czsbf989pgyq736b8hfmmh9iy";
++      url = "https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/eclipse/downloads/drops4/R-4.5.1-201509040015/org.eclipse.jdt-4.5.1.zip";
++      sha256 = "0nxi552vvpjalnsqhc0zi6fgaj9p22amxsiczpv7za4kr7m47x73";
+     };
+ 
+     meta = with stdenv.lib; {
