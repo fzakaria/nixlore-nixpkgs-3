@@ -1,103 +1,152 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "Anthony Cowley" <acowley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/34] system-config-printer: 1.3.12 -> 1 5.7
-Date: Tue, 26 Jan 2016 01:45:08 +0000
-Message-ID: <12615.patch.03353ce6ff73@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/34] cc-wrapper: fix on darwin
+Date: Tue, 26 Jan 2016 01:45:09 +0000
+Message-ID: <12615.patch.d96893647de5@nixpkgs.nixlore.dev>
 In-Reply-To: <12615@nixpkgs.nixlore.dev>
 References: <12615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12615/commits/03353ce6ff738acce3d535f6a414895751967a05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12615/commits/d96893647de5c519c458c1254f043f2d67d9b29c
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/system-config-printer/default.nix    | 27 ++++++++++++++-----
- .../detect_serverbindir.patch                 | 17 ++++++++++++
- 2 files changed, 38 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/tools/misc/system-config-printer/detect_serverbindir.patch
+The ld-wrapper.sh script calls `readlink` in some circumstances. We need
+to ensure that this is the `readlink` from the `coreutils` package so
+that flag support is as expected.
 
-diff --git a/pkgs/tools/misc/system-config-printer/default.nix b/pkgs/tools/misc/system-config-printer/default.nix
-index 6b0be9d2f6e8..7ed25fb549b0 100644
---- a/pkgs/tools/misc/system-config-printer/default.nix
-+++ b/pkgs/tools/misc/system-config-printer/default.nix
-@@ -5,16 +5,20 @@
- , withGUI ? true
+This is accomplished by explicitly setting PATH at the top of each shell
+script.
+
+Without doing this, the following happens with a trivial `main.c`:
+
+```
+nix-env -f "<nixpkgs>" -iA pkgs.clang
+$ clang main.c -L /nix/../nix/store/2ankvagznq062x1gifpxwkk7fp3xwy63-xnu-2422.115.4/Library -o a.out
+readlink: illegal option -- f
+usage: readlink [-n] [file ...]
+```
+
+The key element is the `..` in the path supplied to the linker via a
+`-L` flag. With this patch, the above invocation works correctly on
+darwin, whose native `/usr/bin/readlink` does not support the `-f` flag.
+
+The explicit path also ensures that the `grep` called by `cc-wrapper.sh`
+is the one from Nix.
+
+Fixes #6447
+---
+ pkgs/build-support/cc-wrapper/cc-wrapper.sh   |  5 +++++
+ pkgs/build-support/cc-wrapper/default.nix     | 13 ++++++++-----
+ pkgs/build-support/cc-wrapper/gnat-wrapper.sh |  5 +++++
+ pkgs/build-support/cc-wrapper/ld-wrapper.sh   |  5 +++++
+ pkgs/stdenv/darwin/default.nix                |  2 +-
+ 5 files changed, 24 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+index 5bd59f8c5850..f7541b15a828 100644
+--- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+@@ -1,4 +1,8 @@
+ #! @shell@ -e
++path_backup=$PATH
++if [ -n "@coreutils@" ]; then
++  PATH="@coreutils@/bin:@gnugrep@/bin"
++fi
+ 
+ if [ -n "$NIX_CC_WRAPPER_START_HOOK" ]; then
+     source "$NIX_CC_WRAPPER_START_HOOK"
+@@ -141,4 +145,5 @@ if [ -n "$NIX_CC_WRAPPER_EXEC_HOOK" ]; then
+     source "$NIX_CC_WRAPPER_EXEC_HOOK"
+ fi
+ 
++PATH=$path_backup
+ exec @prog@ ${extraBefore[@]} "${params[@]}" "${extraAfter[@]}"
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index bea7e07a2029..110f51891417 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -9,13 +9,14 @@
+ , cc ? null, libc ? null, binutils ? null, coreutils ? null, shell ? stdenv.shell
+ , zlib ? null, extraPackages ? [], extraBuildCommands ? ""
+ , dyld ? null # TODO: should this be a setup-hook on dyld?
+-, isGNU ? false, isClang ? cc.isClang or false
++, isGNU ? false, isClang ? cc.isClang or false, gnugrep ? null
  }:
  
--stdenv.mkDerivation rec {
--  name = "system-config-printer-1.3.12";
-+let majorVersion = "1.5";
-+
-+in stdenv.mkDerivation rec {
-+  name = "system-config-printer-${majorVersion}.7";
+ with stdenv.lib;
  
-   src = fetchurl {
--    url = "http://cyberelk.net/tim/data/system-config-printer/1.3/${name}.tar.xz";
-+    url = "http://cyberelk.net/tim/data/system-config-printer/${majorVersion}/${name}.tar.xz";
-     sha256 = "1cg9n75rg5l9vr1925n2g771kga33imikyl0mf70lww2sfgvs18r";
-   };
+ assert nativeTools -> nativePrefix != "";
+-assert !nativeTools -> cc != null && binutils != null && coreutils != null;
++assert !nativeTools ->
++  cc != null && binutils != null && coreutils != null && gnugrep != null;
+ assert !nativeLibc -> libc != null;
  
-   propagatedBuildInputs = [ pythonPackages.pycurl ];
+ # For ghdl (the vhdl language provider to gcc) we need zlib in the wrapper.
+@@ -37,9 +38,11 @@ stdenv.mkDerivation {
  
-+  patches = [ ./detect_serverbindir.patch ];
-+
-   buildInputs =
-     [ intltool pkgconfig glib udev libusb1 cups xmlto
-       libxml2 docbook_xml_dtd_412 docbook_xsl desktop_file_utils
-@@ -32,17 +36,28 @@ stdenv.mkDerivation rec {
+   inherit cc shell;
+   libc = if nativeLibc then null else libc;
+-  binutils = if nativeTools then null else binutils;
+-  # The wrapper scripts use 'cat', so we may need coreutils.
+-  coreutils = if nativeTools then null else coreutils;
++  binutils = if nativeTools then "" else binutils;
++  # The wrapper scripts use 'cat' and 'grep', so we may need coreutils
++  # and gnugrep.
++  coreutils = if nativeTools then "" else coreutils;
++  gnugrep = if nativeTools then "" else gnugrep;
  
-   postInstall =
-     ''
-+      export makeWrapperArgs="--set prefix $out"
-       wrapPythonPrograms
-+      # The program imports itself, so we need to move shell wrappers to a proper place.
-+      fixupWrapper() {
-+        mv "$out/share/system-config-printer/$2.py" \
-+           "$out/bin/$1"
-+        sed -i "s/.$2.py-wrapped/$2.py/g" "$out/bin/$1"
-+        mv "$out/share/system-config-printer/.$2.py-wrapped" \
-+           "$out/share/system-config-printer/$2.py"
-+      }
-+      fixupWrapper scp-dbus-service scp-dbus-service
-+      fixupWrapper system-config-printer system-config-printer
-+      fixupWrapper system-config-printer-applet applet
-+      # This __init__.py is both executed and imported.
-       ( cd $out/share/system-config-printer/troubleshoot
-         mv .__init__.py-wrapped __init__.py
-       )
--
--      # Upstream issue: https://github.com/twaugh/system-config-printer/issues/28
--      sed -i -e "s|/usr/bin|$out/bin|" "$out/share/dbus-1/services/org.fedoraproject.Config.Printing.service"
-     '';
+   passthru = { inherit nativeTools nativeLibc nativePrefix isGNU isClang; };
  
-   meta = {
-     homepage = http://cyberelk.net/tim/software/system-config-printer/;
-     platforms = stdenv.lib.platforms.linux;
-+    license = stdenv.lib.licenses.gpl2;
-   };
- }
-diff --git a/pkgs/tools/misc/system-config-printer/detect_serverbindir.patch b/pkgs/tools/misc/system-config-printer/detect_serverbindir.patch
-new file mode 100644
-index 000000000000..2cd3058f2330
---- /dev/null
-+++ b/pkgs/tools/misc/system-config-printer/detect_serverbindir.patch
-@@ -0,0 +1,17 @@
-+diff --git a/cupshelpers/config.py.in b/cupshelpers/config.py.in
-+index 55abbfc..1244327 100644
-+--- a/cupshelpers/config.py.in
-++++ b/cupshelpers/config.py.in
-+@@ -22,3 +22,12 @@
-+ prefix="@prefix@"
-+ sysconfdir="@sysconfdir@"
-+ cupsserverbindir="@cupsserverbindir@"
-++
-++try:
-++    with open("/etc/cups/cups-files.conf") as config:
-++        for cfgline in config:
-++            args = cfgline.split(" ")
-++            if len(args) == 2 and args[0] == "ServerBin":
-++                cupsserverbindir = args[1].strip()
-++except OSError:
-++    pass
+diff --git a/pkgs/build-support/cc-wrapper/gnat-wrapper.sh b/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
+index 3514ccd67325..603275e4e695 100644
+--- a/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
+@@ -1,4 +1,8 @@
+ #! @shell@ -e
++path_backup=$PATH
++if [ -n "@coreutils@" ]; then
++  PATH="@coreutils@/bin"
++fi
+ 
+ if [ -n "$NIX_GNAT_WRAPPER_START_HOOK" ]; then
+     source "$NIX_GNAT_WRAPPER_START_HOOK"
+@@ -100,4 +104,5 @@ if [ -n "$NIX_GNAT_WRAPPER_EXEC_HOOK" ]; then
+     source "$NIX_GNAT_WRAPPER_EXEC_HOOK"
+ fi
+ 
++PATH=$path_backup
+ exec @prog@ ${extraBefore[@]} "${params[@]}" ${extraAfter[@]}
+diff --git a/pkgs/build-support/cc-wrapper/ld-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
+index 30c531b76479..a7ed2f364cdd 100644
+--- a/pkgs/build-support/cc-wrapper/ld-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
+@@ -1,4 +1,8 @@
+ #! @shell@ -e
++path_backup=$PATH
++if [ -n "@coreutils@" ]; then
++  PATH="@coreutils@/bin"
++fi
+ 
+ if [ -n "$NIX_LD_WRAPPER_START_HOOK" ]; then
+     source "$NIX_LD_WRAPPER_START_HOOK"
+@@ -163,4 +167,5 @@ if [ -n "$NIX_LD_WRAPPER_EXEC_HOOK" ]; then
+     source "$NIX_LD_WRAPPER_EXEC_HOOK"
+ fi
+ 
++PATH=$path_backup
+ exec @prog@ ${extraBefore[@]} "${params[@]}" ${extra[@]}
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index c0c19a64c3c7..0af7071e2186 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -278,7 +278,7 @@ in rec {
+       inherit stdenv shell;
+       nativeTools = false;
+       nativeLibc  = false;
+-      inherit (pkgs) coreutils binutils;
++      inherit (pkgs) coreutils binutils gnugrep;
+       inherit (pkgs.darwin) dyld;
+       cc   = pkgs.llvmPackages.clang-unwrapped;
+       libc = pkgs.darwin.Libsystem;
