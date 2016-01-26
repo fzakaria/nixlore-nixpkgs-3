@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: uninitialized values $priority & $oldPriority
-Date: Tue, 26 Jan 2016 22:59:18 +0000
-Message-ID: <12635.c175282352@nixpkgs.nixlore.dev>
-In-Reply-To: <12635@nixpkgs.nixlore.dev>
-References: <12635@nixpkgs.nixlore.dev>
+Subject: Re: EC2 EBS instances use ephemeral disks for /nix unionfs
+Date: Tue, 26 Jan 2016 23:04:48 +0000
+Message-ID: <12613.c175284777@nixpkgs.nixlore.dev>
+In-Reply-To: <12613@nixpkgs.nixlore.dev>
+References: <12613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12635#issuecomment-175282352
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12613#issuecomment-175284777
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've seen it too today while building `steam` to test something. I haven't attempted to trace source of the problem yet.
-
-(marking this as a bug because even if it's deprecated, it should throw Nix-level exceptions instead or at least not flood the build log)
+You'll need a fairly recent version of NixOS for that attribute to work. I'm not sure whether the normal version currently shipped in `release-15.09` can do it already. I'm pretty sure that `nixopsUnstable` from the `unstable` channel a.k.a. `master` branch can do the necessary resize.
