@@ -1,32 +1,66 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] VDPAU and VA-API fixes, Mesa update
-Date: Tue, 26 Jan 2016 01:46:35 +0000
-Message-ID: <12616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] libvdpau-va-gl: init at 0.3.4
+Date: Tue, 26 Jan 2016 01:46:36 +0000
+Message-ID: <12616.patch.77f280cf1822@nixpkgs.nixlore.dev>
+In-Reply-To: <12616@nixpkgs.nixlore.dev>
+References: <12616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12616/commits/77f280cf1822974b85005720b11e417eccec1854
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes several changes in packages:
-1. Both VA-API and VDPAU libraries now expect drivers in our `/run/opengl-driver{,-32}` directories.
-2. VDPAU drivers now reside in their proper place of `/lib/vdpau` (that touches `mesa`, so that's a mass rebuild).
-
-On the NixOS side, we now have `hardware.opengl.extraPackages{,32}` for adding extra packages to the drivers' directories. Old `services.xserver.vaapiDrivers` option is now removed in favor of them (marked as renamed, because types and expected inputs are identical).
-
-Aside from cleanup that (2) gives us (less libraries in `LD_LIBRARY_PATH`), this allows user now to use `libvdpau-va-gl` (it isn't possible without `extraPackages`) and as a bonus, to add 32-bit VDPAU/VA-API libraries. As a probably unremarkable improvement, VA-API also should now work for SUID binaries.
-
-As an example, this configuration:
-
-```
-hardware.opengl.extraPackages = with pkgs; [ vaapiIntel libvdpau-va-gl ];
-hardware.opengl.extraPackages32 = with pkgs.pkgsi686Linux; [ vaapiIntel libvdpau-va-gl ];
-```
-
-Gives me working VA-API and VDPAU (via VA-API bridge) for Intel card for both 64-bit and 32-bit applications.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/12616
-base-commit: c0599fdd61cb350b890055801f9b6c8c21fe3b8c
+ .../libraries/libvdpau-va-gl/default.nix      | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/libraries/libvdpau-va-gl/default.nix
+
+diff --git a/pkgs/development/libraries/libvdpau-va-gl/default.nix b/pkgs/development/libraries/libvdpau-va-gl/default.nix
+new file mode 100644
+index 000000000000..51fb858d8bef
+--- /dev/null
++++ b/pkgs/development/libraries/libvdpau-va-gl/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, libX11, libpthreadstubs, libvdpau, glib
++, libva, ffmpeg, mesa_glu }:
++
++let
++  version = "0.3.4";
++
++in stdenv.mkDerivation rec {
++  name = "libvdpau-va-gl-${version}";
++
++  src = fetchFromGitHub {
++    owner = "i-rinat";
++    repo = "libvdpau-va-gl";
++    rev = "v${version}";
++    sha256 = "1909f3srm2iy2hv4m6jxg1nxrh9xgsnjs07wfzw3ais1fww0i2nn";
++  };
++
++  nativeBuildInputs = [ cmake pkgconfig ];
++  buildInputs = [ libX11 libpthreadstubs libvdpau glib libva ffmpeg mesa_glu ];
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/i-rinat/libvdpau-va-gl;
++    description = "VDPAU driver with OpenGL/VAAPI backend";
++    license = licenses.lgpl3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ abbradar ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1b35d454d231..001f084a701f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7726,6 +7726,8 @@ let
+ 
+   libvdpau = callPackage ../development/libraries/libvdpau { };
+ 
++  libvdpau-va-gl = callPackage ../development/libraries/libvdpau-va-gl { };
++
+   libvirt = callPackage ../development/libraries/libvirt { };
+ 
+   libvirt-glib = callPackage ../development/libraries/libvirt-glib { };
