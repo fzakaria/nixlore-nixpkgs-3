@@ -1,45 +1,154 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "Murad Ulityonok" <mooooorad@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] eclipse-plugin-testng: 6.9.10.201511281504 -> 6.9.10.201512020421
-Date: Tue, 26 Jan 2016 18:36:57 +0000
-Message-ID: <12631.patch.519bd744d0ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] modularized Eclipse package
+Date: Tue, 26 Jan 2016 18:36:58 +0000
+Message-ID: <12631.patch.89fc4b756228@nixpkgs.nixlore.dev>
 In-Reply-To: <12631@nixpkgs.nixlore.dev>
 References: <12631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12631/commits/519bd744d0ff361b0fc15c115152c0d96226f03b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12631/commits/89fc4b756228f993974441350d5bb9f4794cc9ed
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 414a1660f4067aa3d6f92fe9a18f54e8d42afc1d)
+(cherry picked from commit 5b4fa99f1d5c035f1ccfa4f8d08694edb3523888)
 ---
- pkgs/applications/editors/eclipse/plugins.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../editors/eclipse/buildEclipse.nix          | 54 ++++++++++++++++++
+ pkgs/applications/editors/eclipse/default.nix | 56 +------------------
+ 2 files changed, 56 insertions(+), 54 deletions(-)
+ create mode 100644 pkgs/applications/editors/eclipse/buildEclipse.nix
 
-diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-index 5a5c31c56095..9e6002e93985 100644
---- a/pkgs/applications/editors/eclipse/plugins.nix
-+++ b/pkgs/applications/editors/eclipse/plugins.nix
-@@ -335,16 +335,16 @@ rec {
+diff --git a/pkgs/applications/editors/eclipse/buildEclipse.nix b/pkgs/applications/editors/eclipse/buildEclipse.nix
+new file mode 100644
+index 000000000000..558c9fa3de5f
+--- /dev/null
++++ b/pkgs/applications/editors/eclipse/buildEclipse.nix
+@@ -0,0 +1,54 @@
++{ stdenv, makeDesktopItem, freetype, fontconfig, libX11, libXrender, zlib, jre, glib, gtk, libXtst, webkitgtk2, makeWrapper, ... }:
++
++{ name, src ? builtins.getAttr stdenv.system sources, sources ? null, description }:
++
++stdenv.mkDerivation rec {
++  inherit name src;
++
++  desktopItem = makeDesktopItem {
++    name = "Eclipse";
++    exec = "eclipse";
++    icon = "eclipse";
++    comment = "Integrated Development Environment";
++    desktopName = "Eclipse IDE";
++    genericName = "Integrated Development Environment";
++    categories = "Application;Development;";
++  };
++
++  buildInputs = [ makeWrapper ];
++
++  buildCommand = ''
++    # Unpack tarball.
++    mkdir -p $out
++    tar xfvz $src -C $out
++
++    # Patch binaries.
++    interpreter=$(echo ${stdenv.glibc}/lib/ld-linux*.so.2)
++    libCairo=$out/eclipse/libcairo-swt.so
++    patchelf --set-interpreter $interpreter $out/eclipse/eclipse
++    [ -f $libCairo ] && patchelf --set-rpath ${freetype}/lib:${fontconfig}/lib:${libX11}/lib:${libXrender}/lib:${zlib}/lib $libCairo
++
++    # Create wrapper script.  Pass -configuration to store
++    # settings in ~/.eclipse/org.eclipse.platform_<version> rather
++    # than ~/.eclipse/org.eclipse.platform_<version>_<number>.
++    productId=$(sed 's/id=//; t; d' $out/eclipse/.eclipseproduct)
++    productVersion=$(sed 's/version=//; t; d' $out/eclipse/.eclipseproduct)
++
++    makeWrapper $out/eclipse/eclipse $out/bin/eclipse \
++      --prefix PATH : ${jre}/bin \
++      --prefix LD_LIBRARY_PATH : ${glib}/lib:${gtk}/lib:${libXtst}/lib${stdenv.lib.optionalString (webkitgtk2 != null) ":${webkitgtk2}/lib"} \
++      --add-flags "-configuration \$HOME/.eclipse/''${productId}_$productVersion/configuration"
++
++    # Create desktop item.
++    mkdir -p $out/share/applications
++    cp ${desktopItem}/share/applications/* $out/share/applications
++    mkdir -p $out/share/pixmaps
++    ln -s $out/eclipse/icon.xpm $out/share/pixmaps/eclipse.xpm
++  ''; # */
++
++  meta = {
++    homepage = http://www.eclipse.org/;
++    inherit description;
++  };
++
++}
+diff --git a/pkgs/applications/editors/eclipse/default.nix b/pkgs/applications/editors/eclipse/default.nix
+index 7d543c4ed55f..693e2b9babec 100644
+--- a/pkgs/applications/editors/eclipse/default.nix
++++ b/pkgs/applications/editors/eclipse/default.nix
+@@ -4,66 +4,14 @@
+ , webkitgtk2 ? null  # for internal web browser
+ , buildEnv, writeText, runCommand
+ , callPackage
+-}:
++} @ args:
  
-   testng = buildEclipsePlugin rec {
-     name = "testng-${version}";
--    version = "6.9.10.201511281504";
-+    version = "6.9.10.201512020421";
+ assert stdenv ? glibc;
  
-     srcFeature = fetchurl {
--      url = "http://beust.com/eclipse/features/org.testng.eclipse_${version}.jar";
--      sha256 = "1kjaifa1fc16yh82bzp5xa5pn3kgrpgc5jq55lyvgz29vjj6ss97";
-+      url = "http://beust.com/eclipse-old/eclipse_${version}/features/org.testng.eclipse_${version}.jar";
-+      sha256 = "17y0cb1xprldjav14iy2sinv7lcw4xnjs2fwz9gl41m9m1c0hajk";
-     };
+ let
  
-     srcPlugin = fetchurl {
--      url = "http://beust.com/eclipse/plugins/org.testng.eclipse_${version}.jar";
--      sha256 = "1njz4ynjwnhjjbsszfgqyjn2ixxzjv8qvnc7dqz8jldrz3jrjf07";
-+      url = "http://beust.com/eclipse-old/eclipse_${version}/plugins/org.testng.eclipse_${version}.jar";
-+      sha256 = "1iwq0ifk9l56z11vhy5yscvl8l1xk6igkp103v9vwvcx6nlmkfgc";
-     };
+-  buildEclipse =
+-    { name, src ? builtins.getAttr stdenv.system sources, sources ? null, description }:
++  buildEclipse = import ./buildEclipse.nix args;
  
-     meta = with stdenv.lib; {
+-    stdenv.mkDerivation rec {
+-      inherit name src;
+-
+-      desktopItem = makeDesktopItem {
+-        name = "Eclipse";
+-        exec = "eclipse";
+-        icon = "eclipse";
+-        comment = "Integrated Development Environment";
+-        desktopName = "Eclipse IDE";
+-        genericName = "Integrated Development Environment";
+-        categories = "Application;Development;";
+-      };
+-
+-      buildInputs = [ makeWrapper ];
+-
+-      buildCommand = ''
+-        # Unpack tarball.
+-        mkdir -p $out
+-        tar xfvz $src -C $out
+-
+-        # Patch binaries.
+-        interpreter=$(echo ${stdenv.glibc}/lib/ld-linux*.so.2)
+-        libCairo=$out/eclipse/libcairo-swt.so
+-        patchelf --set-interpreter $interpreter $out/eclipse/eclipse
+-        [ -f $libCairo ] && patchelf --set-rpath ${freetype}/lib:${fontconfig}/lib:${libX11}/lib:${libXrender}/lib:${zlib}/lib $libCairo
+-
+-        # Create wrapper script.  Pass -configuration to store
+-        # settings in ~/.eclipse/org.eclipse.platform_<version> rather
+-        # than ~/.eclipse/org.eclipse.platform_<version>_<number>.
+-        productId=$(sed 's/id=//; t; d' $out/eclipse/.eclipseproduct)
+-        productVersion=$(sed 's/version=//; t; d' $out/eclipse/.eclipseproduct)
+-        
+-        makeWrapper $out/eclipse/eclipse $out/bin/eclipse \
+-          --prefix PATH : ${jre}/bin \
+-          --prefix LD_LIBRARY_PATH : ${glib}/lib:${gtk}/lib:${libXtst}/lib${stdenv.lib.optionalString (webkitgtk2 != null) ":${webkitgtk2}/lib"} \
+-          --add-flags "-configuration \$HOME/.eclipse/''${productId}_$productVersion/configuration"
+-
+-        # Create desktop item.
+-        mkdir -p $out/share/applications
+-        cp ${desktopItem}/share/applications/* $out/share/applications
+-        mkdir -p $out/share/pixmaps
+-        ln -s $out/eclipse/icon.xpm $out/share/pixmaps/eclipse.xpm
+-      ''; # */
+-
+-      meta = {
+-        homepage = http://www.eclipse.org/;
+-        inherit description;
+-      };
+-
+-    };
+-    
+ in {
+ 
+   eclipse_sdk_35 = buildEclipse {
