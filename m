@@ -1,39 +1,44 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] eclipse-plugin-checkstyle: 6.11.0 -> 6.11.1
-Date: Tue, 26 Jan 2016 18:36:52 +0000
-Message-ID: <12631.patch.0272d2ad0b6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] eclipse-plugin-anyedittools: 2.4.15 -> 2.5.0
+Date: Tue, 26 Jan 2016 18:36:53 +0000
+Message-ID: <12631.patch.03e0576a6b0c@nixpkgs.nixlore.dev>
 In-Reply-To: <12631@nixpkgs.nixlore.dev>
 References: <12631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12631/commits/0272d2ad0b6af6457ba0af722b0512dd69305c5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12631/commits/03e0576a6b0c7adb2d2ef694ba1d44c3ad4813e9
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ab605f0a990a1833af732567e46abc7f7d14312b)
+(cherry picked from commit d64835da6fa06bdfd3f73d7dc0a88d72d661d852)
 ---
- pkgs/applications/editors/eclipse/plugins.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/eclipse/plugins.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-index d437c222fa84..21456dfcf61b 100644
+index 21456dfcf61b..0d0c9d148149 100644
 --- a/pkgs/applications/editors/eclipse/plugins.nix
 +++ b/pkgs/applications/editors/eclipse/plugins.nix
-@@ -171,12 +171,12 @@ rec {
+@@ -106,16 +106,16 @@ rec {
  
-   checkstyle = buildEclipseUpdateSite rec {
-     name = "checkstyle-${version}";
--    version = "6.11.0.201510052139";
-+    version = "6.11.1.201510102004";
+   anyedittools = buildEclipsePlugin rec {
+     name = "anyedit-${version}";
+-    version = "2.4.15.201504172030";
++    version = "2.5.0.201510241327";
  
-     src = fetchzip {
-       stripRoot = false;
--      url = "mirror://sourceforge/project/eclipse-cs/Eclipse%20Checkstyle%20Plug-in/6.11.0/net.sf.eclipsecs-updatesite_${version}-bin.zip";
--      sha256 = "166nasgv3zsys7rlafvfnldfb6hiwiq3vil3papd59prwvky75fz";
-+      url = "mirror://sourceforge/project/eclipse-cs/Eclipse%20Checkstyle%20Plug-in/6.11.1/net.sf.eclipsecs-updatesite_${version}-bin.zip";
-+      sha256 = "0l9nfx7a3qdx1pvjgc6ck4rxh7yrvqsskr190yrxxwmpnyj9cjs4";
+     srcFeature = fetchurl {
+       url = "http://andrei.gmxhome.de/eclipse/features/AnyEditTools_${version}.jar";
+-      sha256 = "19hbwgqn02ghflbcp5cw3qy203mym5kwgzq4xrn0xcl8ckl5s2pp";
++      sha256 = "01qaxg1b4n7y7g1xdkx1bnmpwqydln270mk14l4pl35q3c88s5nc";
+     };
+ 
+     srcPlugin = fetchurl {
+-      url = "http://dl.bintray.com/iloveeclipse/plugins/de.loskutov.anyedit.AnyEditTools_${version}.jar";
+-      sha256 = "1i3ghf2mhdfhify30hlyxqmyqcp40pkd5zhsiyg6finn4w81sxv2";
++      url = "https://github.com/iloveeclipse/anyedittools/releases/download/2.5.0/de.loskutov.anyedit.AnyEditTools_${version}.jar";
++      sha256 = "0m4qxkscl5xih8x1znbrih4jh28wky4l62spfif9zw0s7mgl117c";
      };
  
      meta = with stdenv.lib; {
