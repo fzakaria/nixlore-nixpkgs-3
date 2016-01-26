@@ -1,37 +1,17 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "cransom" <cransom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] eclipse-plugin-scala: 4.1.1.20151201 -> 4.3.0.201512011535
-Date: Tue, 26 Jan 2016 18:37:06 +0000
-Message-ID: <12631.patch.61eae44e2a2f@nixpkgs.nixlore.dev>
-In-Reply-To: <12631@nixpkgs.nixlore.dev>
-References: <12631@nixpkgs.nixlore.dev>
+Subject: Re: EC2 EBS instances use ephemeral disks for /nix unionfs
+Date: Tue, 26 Jan 2016 18:43:10 +0000
+Message-ID: <12613.c175168662@nixpkgs.nixlore.dev>
+In-Reply-To: <12613@nixpkgs.nixlore.dev>
+References: <12613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12631/commits/61eae44e2a2fd9060d7b42075912fbf651c665e9
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12613#issuecomment-175168662
+X-GitHub-Login: cransom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 49f55ebf97cdfbacb13f5a3a71571cdeecb6efcf)
----
- pkgs/applications/editors/eclipse/plugins.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-index 7a1643e6d2a8..627266b6af0b 100644
---- a/pkgs/applications/editors/eclipse/plugins.nix
-+++ b/pkgs/applications/editors/eclipse/plugins.nix
-@@ -317,11 +317,11 @@ rec {
- 
-   scala = buildEclipseUpdateSite rec {
-     name = "scala-${version}";
--    version = "4.1.1.20151201";
-+    version = "4.3.0.201512011535";
- 
-     src = fetchzip {
-       url = "http://download.scala-ide.org/sdk/lithium/e44/scala211/stable/update-site.zip";
--      sha256 = "19iqaha9c5n5hkyn83xj8znkvshm4823d65zigbj97fz8gzrr0la";
-+      sha256 = "1j0qw4frkvvmyl64wdbznglgjjr9sfg8wb9npar0x7qv1hj4hw3x";
-     };
- 
-     meta = with stdenv.lib; {
+The root store size isn't taken into account at all on these instances. I
+upped the root store to 100g and the size increases, but /nix is still
+placed on xvdb, a 4g volume.
