@@ -1,43 +1,44 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/18] eclipse-plugin-testng: 6.9.8 -> 6.9.10
-Date: Tue, 26 Jan 2016 18:36:54 +0000
-Message-ID: <12631.patch.444371b3d3b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/18] eclipse-plugin-anyedit: 2.5.0 -> 2.6.0
+Date: Tue, 26 Jan 2016 18:36:55 +0000
+Message-ID: <12631.patch.19de54d810da@nixpkgs.nixlore.dev>
 In-Reply-To: <12631@nixpkgs.nixlore.dev>
 References: <12631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12631/commits/444371b3d3b0ef7be1aae7c4212c8f42dfb76f80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12631/commits/19de54d810daf221af16a87897d0336b177aebc4
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 55ab2a1eeb5e973d5d047f575d74d9436ce9fab6)
+(cherry picked from commit 1a702296410d63c94cad3015168a3896c85dbc42)
 ---
- pkgs/applications/editors/eclipse/plugins.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/eclipse/plugins.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-index 0d0c9d148149..3f454da04af4 100644
+index 3f454da04af4..4f7cb2a3a795 100644
 --- a/pkgs/applications/editors/eclipse/plugins.nix
 +++ b/pkgs/applications/editors/eclipse/plugins.nix
-@@ -335,16 +335,16 @@ rec {
+@@ -106,16 +106,16 @@ rec {
  
-   testng = buildEclipsePlugin rec {
-     name = "testng-${version}";
--    version = "6.9.8.201510130443";
-+    version = "6.9.10.201511281504";
+   anyedittools = buildEclipsePlugin rec {
+     name = "anyedit-${version}";
+-    version = "2.5.0.201510241327";
++    version = "2.6.0.201511291145";
  
      srcFeature = fetchurl {
-       url = "http://beust.com/eclipse/features/org.testng.eclipse_${version}.jar";
--      sha256 = "0g0dva1zpqk0rz0vgr025g2cfc47snr857fsqcrssmp9qmy8x0i0";
-+      sha256 = "1kjaifa1fc16yh82bzp5xa5pn3kgrpgc5jq55lyvgz29vjj6ss97";
+       url = "http://andrei.gmxhome.de/eclipse/features/AnyEditTools_${version}.jar";
+-      sha256 = "01qaxg1b4n7y7g1xdkx1bnmpwqydln270mk14l4pl35q3c88s5nc";
++      sha256 = "1vllci75qcd28b6hn2jz29l6cabxx9ql5i6l9cwq9rxp49dhc96b";
      };
  
      srcPlugin = fetchurl {
-       url = "http://beust.com/eclipse/plugins/org.testng.eclipse_${version}.jar";
--      sha256 = "16mnvqkakixqp3bcnyx6x2iwkhnv3k4q561c97kssz98xsrr8f54";
-+      sha256 = "1njz4ynjwnhjjbsszfgqyjn2ixxzjv8qvnc7dqz8jldrz3jrjf07";
+-      url = "https://github.com/iloveeclipse/anyedittools/releases/download/2.5.0/de.loskutov.anyedit.AnyEditTools_${version}.jar";
+-      sha256 = "0m4qxkscl5xih8x1znbrih4jh28wky4l62spfif9zw0s7mgl117c";
++      url = "https://github.com/iloveeclipse/anyedittools/releases/download/2.6.0/de.loskutov.anyedit.AnyEditTools_${version}.jar";
++      sha256 = "0mgq0ylfa7srjf7azyx0kbahlsjf0sdpazqphzx4f0bfn1l328s4";
      };
  
      meta = with stdenv.lib; {
