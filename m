@@ -1,15 +1,19 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "kingarrrt" <kingarrrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] b2: init at git-26.01.2016
-Date: Wed, 27 Jan 2016 21:01:05 +0000
-Message-ID: <12630.merged.1453928465@nixpkgs.nixlore.dev>
-In-Reply-To: <12630@nixpkgs.nixlore.dev>
-References: <12630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockerTools: private registry support
+Date: Wed, 27 Jan 2016 21:49:01 +0000
+Message-ID: <12651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12630
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12651
+X-GitHub-Login: kingarrrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 189693327bf8373ebc436f318aa56099b5180fbb.
+This is a update to the pullImage function to support private registries operating without authorization tokens, along with a few small fixes.
+
+cc @lethalman
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12651
+base-commit: 189693327bf8373ebc436f318aa56099b5180fbb
