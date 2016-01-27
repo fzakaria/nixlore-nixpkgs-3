@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Kombu & amqp version bumps
-Date: Wed, 27 Jan 2016 10:09:10 +0000
-Message-ID: <12636.c175525563@nixpkgs.nixlore.dev>
-In-Reply-To: <12636@nixpkgs.nixlore.dev>
-References: <12636@nixpkgs.nixlore.dev>
+Subject: Re: EC2 EBS instances use ephemeral disks for /nix unionfs
+Date: Wed, 27 Jan 2016 10:27:42 +0000
+Message-ID: <12613.c175536801@nixpkgs.nixlore.dev>
+In-Reply-To: <12613@nixpkgs.nixlore.dev>
+References: <12613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12636#issuecomment-175525563
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12613#issuecomment-175536801
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't _look_ like the failure is my fault - unrelated test taking too long?
+As far as I know, this isn't an issue at all, i.e. see https://github.com/NixOS/nixpkgs/issues/12613#issuecomment-175284777. Am I missing something?
