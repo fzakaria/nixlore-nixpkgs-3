@@ -1,15 +1,15 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Ruby 2.3.0 package
-Date: Wed, 27 Jan 2016 08:31:17 +0000
-Message-ID: <12610.c175479056@nixpkgs.nixlore.dev>
-In-Reply-To: <12610@nixpkgs.nixlore.dev>
-References: <12610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Backport Eclipse changes to release-15.09
+Date: Wed, 27 Jan 2016 09:15:00 +0000
+Message-ID: <12631.c175500898@nixpkgs.nixlore.dev>
+In-Reply-To: <12631@nixpkgs.nixlore.dev>
+References: <12631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12610#issuecomment-175479056
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12631#issuecomment-175500898
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm any chance you could try/merge this?
++1
