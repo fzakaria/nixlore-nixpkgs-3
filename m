@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchurl: support sha512
-Date: Wed, 27 Jan 2016 15:56:45 +0000
-Message-ID: <12645.c175704457@nixpkgs.nixlore.dev>
-In-Reply-To: <12645@nixpkgs.nixlore.dev>
-References: <12645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graph-tool: 2.2.42 -> 2.12
+Date: Wed, 27 Jan 2016 16:04:42 +0000
+Message-ID: <12647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12645#issuecomment-175704457
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12647
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably you need to update the system Nix as well since that's whose `nix-daemon` binary is being used.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12647
+base-commit: 189693327bf8373ebc436f318aa56099b5180fbb
