@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Backport Eclipse changes to release-15.09
-Date: Wed, 27 Jan 2016 18:45:52 +0000
-Message-ID: <12631.c175788500@nixpkgs.nixlore.dev>
-In-Reply-To: <12631@nixpkgs.nixlore.dev>
-References: <12631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] urweb: version bump
+Date: Wed, 27 Jan 2016 20:14:22 +0000
+Message-ID: <12649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12631#issuecomment-175788500
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12649
+X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool. Added scala plugin bump to PR. Merged.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12649
+base-commit: 71a4d369832e54cb8bb732c97d1773eb14ed4bd6
