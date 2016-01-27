@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deis: 1.10.0 -> 1.12.2
-Date: Wed, 27 Jan 2016 15:41:20 +0000
-Message-ID: <12643.merged.1453909280@nixpkgs.nixlore.dev>
-In-Reply-To: <12643@nixpkgs.nixlore.dev>
-References: <12643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchurl: support sha512
+Date: Wed, 27 Jan 2016 15:56:45 +0000
+Message-ID: <12645.c175704457@nixpkgs.nixlore.dev>
+In-Reply-To: <12645@nixpkgs.nixlore.dev>
+References: <12645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12643
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12645#issuecomment-175704457
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d192916c70f9d9807d32a82899cd716413d05eb.
+Probably you need to update the system Nix as well since that's whose `nix-daemon` binary is being used.
