@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: acme: nginx is required to serve challenge, but does not start without certs
-Date: Thu, 28 Jan 2016 21:34:49 +0000
-Message-ID: <12655.c176430851@nixpkgs.nixlore.dev>
-In-Reply-To: <12655@nixpkgs.nixlore.dev>
-References: <12655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipse-plugin-cup: init at 1.0.0.201412081321
+Date: Thu, 28 Jan 2016 21:51:50 +0000
+Message-ID: <12657.merged.1454017910@nixpkgs.nixlore.dev>
+In-Reply-To: <12657@nixpkgs.nixlore.dev>
+References: <12657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12655#issuecomment-176430851
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12657
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAIR restarting is needed not reloading but no guarantee :wink:
+Merged into master as 7d2eb0c4abe9ea33def49bf33526670667525d27.
