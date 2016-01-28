@@ -1,72 +1,92 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] buildEnv: respect meta.outputsToInstall
-Date: Thu, 28 Jan 2016 10:41:40 +0000
-Message-ID: <12653.patch.2995439003a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] treewide: rename extraOutputs{ToLink,ToInstall}
+Date: Thu, 28 Jan 2016 10:41:41 +0000
+Message-ID: <12653.patch.9a824f2f1dd0@nixpkgs.nixlore.dev>
 In-Reply-To: <12653@nixpkgs.nixlore.dev>
 References: <12653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12653/commits/2995439003a6473fc6531d09900e183b0d5de425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12653/commits/9a824f2f1dd01450e6f7270246f77210d4c9c2a5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a result `systemPackages` now also respect it.
-Only nix-env remains and that has a PR filed:
-    https://github.com/NixOS/nix/pull/815
+This is to get more consistent with `meta.outputsToInstall`.
 ---
- nixos/modules/config/system-path.nix    | 6 +-----
- pkgs/build-support/buildenv/default.nix | 7 ++++++-
- pkgs/stdenv/generic/default.nix         | 3 +++
- 3 files changed, 10 insertions(+), 6 deletions(-)
+ nixos/modules/config/debug-info.nix     | 2 +-
+ nixos/modules/config/system-path.nix    | 4 ++--
+ nixos/modules/programs/man.nix          | 2 +-
+ pkgs/build-support/buildenv/default.nix | 4 ++--
+ 4 files changed, 6 insertions(+), 6 deletions(-)
 
+diff --git a/nixos/modules/config/debug-info.nix b/nixos/modules/config/debug-info.nix
+index 777ae71eebfb..17cb862d2916 100644
+--- a/nixos/modules/config/debug-info.nix
++++ b/nixos/modules/config/debug-info.nix
+@@ -38,7 +38,7 @@ with lib;
+     # environment.pathsToLink, and we can't have both.
+     #environment.pathsToLink = [ "/lib/debug/.build-id" ];
+ 
+-    environment.extraOutputsToLink =
++    environment.extraOutputsToInstall =
+       optional config.environment.enableDebugInfo "debug";
+ 
+   };
 diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
-index eb5eba7a042f..69830683d9c5 100644
+index 69830683d9c5..d7815324c4c4 100644
 --- a/nixos/modules/config/system-path.nix
 +++ b/nixos/modules/config/system-path.nix
-@@ -122,11 +122,7 @@ in
+@@ -73,7 +73,7 @@ in
+         description = "List of directories to be symlinked in <filename>/run/current-system/sw</filename>.";
+       };
  
+-      extraOutputsToLink = mkOption {
++      extraOutputsToInstall = mkOption {
+         type = types.listOf types.str;
+         default = [ ];
+         example = [ "doc" "info" "docdev" ];
+@@ -123,7 +123,7 @@ in
      system.path = pkgs.buildEnv {
        name = "system-path";
--      paths =
--        # The default output probably shouldn't be globally configurable.
--        # Services and users should specify them explicitly unless they want this default.
--        map (p: if p.outputUnspecified or false then p.bin or p.out or p else p)
--          config.environment.systemPackages;
-+      paths = config.environment.systemPackages;
-       inherit (config.environment) pathsToLink extraOutputsToLink;
+       paths = config.environment.systemPackages;
+-      inherit (config.environment) pathsToLink extraOutputsToLink;
++      inherit (config.environment) pathsToLink extraOutputsToInstall;
        ignoreCollisions = true;
        # !!! Hacky, should modularise.
+       # outputs TODO: note that the tools will often not be linked by default
+diff --git a/nixos/modules/programs/man.nix b/nixos/modules/programs/man.nix
+index 94d026fdaef0..201144ccb451 100644
+--- a/nixos/modules/programs/man.nix
++++ b/nixos/modules/programs/man.nix
+@@ -23,7 +23,7 @@ with lib;
+ 
+     environment.pathsToLink = [ "/share/man" ];
+ 
+-    environment.extraOutputsToLink = [ "man" ];
++    environment.extraOutputsToInstall = [ "man" ];
+ 
+   };
+ 
 diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
-index 8b8c3e3cbc20..10f7c69c3aa1 100644
+index 10f7c69c3aa1..8b2167a8e74f 100644
 --- a/pkgs/build-support/buildenv/default.nix
 +++ b/pkgs/build-support/buildenv/default.nix
-@@ -48,7 +48,12 @@ runCommand name
-             meta pathsToLink extraPrefix postBuild buildInputs;
-     pkgs = builtins.toJSON (map (drv: {
-       paths =
--        [ drv ]
-+        # First add the usual output(s): respect if user has chosen explicitly,
-+        # and otherwise use `meta.outputsToInstall` (guaranteed to exist by stdenv).
-+        (if (drv.outputUnspecified or false)
-+          then map (outName: drv.${outName}) drv.meta.outputsToInstall
-+          else [ drv ])
-+        # Add any extra outputs specified by the caller of `buildEnv`.
+@@ -27,7 +27,7 @@
+ 
+ , # The package outputs to include. By default, only the default
+   # output is included.
+-  extraOutputsToLink ? []
++  extraOutputsToInstall ? []
+ 
+ , # Root the result in directory "$out${extraPrefix}", e.g. "/share".
+   extraPrefix ? ""
+@@ -55,7 +55,7 @@ runCommand name
+           else [ drv ])
+         # Add any extra outputs specified by the caller of `buildEnv`.
          ++ lib.filter (p: p!=null)
-           (builtins.map (outName: drv.${outName} or null) extraOutputsToLink);
+-          (builtins.map (outName: drv.${outName} or null) extraOutputsToLink);
++          (builtins.map (outName: drv.${outName} or null) extraOutputsToInstall);
        priority = drv.meta.priority or 5;
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 90cacd036c2a..547541d28246 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -225,6 +225,9 @@ let
-             # If the packager hasn't specified `outputsToInstall`, choose a default,
-             # namely `p.bin or p.out or p`;
-             # if he has specified it, it will be overridden below in `// meta`.
-+            #   Note: This default probably shouldn't be globally configurable.
-+            #   Services and users should specify outputs explicitly,
-+            #   unless they are comfortable with this default.
-           // { outputsToInstall =
-             let
-               outs = outputs'; # the value passed to derivation primitive
+     }) paths);
+     preferLocalBuild = true;
