@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpaste: 3.18.2 -> 3.18.3
-Date: Thu, 28 Jan 2016 06:53:08 +0000
-Message-ID: <12501.merged.1453963988@nixpkgs.nixlore.dev>
-In-Reply-To: <12501@nixpkgs.nixlore.dev>
-References: <12501@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_closure-size:_qtbase:_attribute_=E2=80=98libs=E2=80=99_miss?= =?utf-8?q?ing,_at_...pkgs/development/libraries/qt-5/5.4/qtbase/default.n?= =?utf-8?q?ix?=
+Date: Thu, 28 Jan 2016 12:00:31 +0000
+Message-ID: <12520.c176144947@nixpkgs.nixlore.dev>
+In-Reply-To: <12520@nixpkgs.nixlore.dev>
+References: <12520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12501
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12520#issuecomment-176144947
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64d29d2f1b301c39a32b069271f51b8a4b7c9354.
+These were fixed by 21bebe1592 and 2b76df28.
