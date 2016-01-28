@@ -1,68 +1,28 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eclipse-plugin-cup: init at 1.0.0.201412081321
-Date: Thu, 28 Jan 2016 19:28:18 +0000
-Message-ID: <12657.patch.a654e783c65b@nixpkgs.nixlore.dev>
-In-Reply-To: <12657@nixpkgs.nixlore.dev>
-References: <12657@nixpkgs.nixlore.dev>
+Subject: Re: acme: nginx is required to serve challenge, but does not start without certs
+Date: Thu, 28 Jan 2016 20:42:18 +0000
+Message-ID: <12655.c176404393@nixpkgs.nixlore.dev>
+In-Reply-To: <12655@nixpkgs.nixlore.dev>
+References: <12655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12657/commits/a654e783c65bcdfcfb701ddf168949bc29e884e1
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12655#issuecomment-176404393
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/eclipse/plugins.nix | 39 +++++++++++++++++++
- 1 file changed, 39 insertions(+)
+We currently deploy in 2 stages, once with http only then with https, deploying a snakeoil cert might work, too.
 
-diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-index 7a1643e6d2a8..ce078d17edd2 100644
---- a/pkgs/applications/editors/eclipse/plugins.nix
-+++ b/pkgs/applications/editors/eclipse/plugins.nix
-@@ -212,6 +212,45 @@ rec {
-     };
-   };
- 
-+  cup = buildEclipsePluginBase rec {
-+    name = "cup-${version}";
-+    version = "1.0.0.201412081321";
-+
-+    srcFeature = fetchurl {
-+      url = "http://www2.in.tum.de/projects/cup/eclipse/features/CupEclipsePluginFeature_${version}.jar";
-+      sha256 = "353513445f77ed144687bafc20ab85dc31f2f95ffdc47f102ab773ab0b7afb8b";
-+    };
-+
-+    srcPlugin1 = fetchurl {
-+      url = "http://www2.in.tum.de/projects/cup/eclipse/plugins/CupReferencedLibraries_${version}.jar";
-+      sha256 = "082b5ed8730ad065efaac6ea2812dae15669ae74a49778911125b171bea41187";
-+    };
-+
-+    srcPlugin2 = fetchurl {
-+      url = "http://www2.in.tum.de/projects/cup/eclipse/plugins/de.tum.in.www2.CupPlugin_${version}.jar";
-+      sha256 = "6b67937fa11944b0330173a9d8564a19eccd705e76b96291d80077a1d7344939";
-+    };
-+
-+    srcs = [ srcFeature srcPlugin1 srcPlugin2 ];
-+
-+    phases = [ "installPhase" ];
-+
-+    installPhase = ''
-+      dropinDir="$out/eclipse/dropins/${name}"
-+      mkdir -p $dropinDir/features
-+      unzip ${srcFeature} -d $dropinDir/features/
-+      mkdir -p $dropinDir/plugins
-+      cp -v ${srcPlugin1} ${srcPlugin2} $dropinDir/plugins/
-+    '';
-+
-+    meta = with stdenv.lib; {
-+      homepage = http://www2.cs.tum.edu/projects/cup/eclipse.php;
-+      description = "IDE for developing CUP based parsers";
-+      platforms = platforms.all;
-+      maintainers = [ maintainers.romildo ];
-+    };
-+  };
-+
-   eclemma = buildEclipseUpdateSite rec {
-     name = "eclemma-${version}";
-     version = "2.3.2.201409141915";
+Also we are working nginx improvements:
+https://github.com/mayflower/nixpkgs/commit/f9002c9011383594cd4a8cb968aaa8ab53fdf058
+https://github.com/mayflower/nixpkgs/commit/e12b6fe880b006b56f4d4faf86fc63da7fbfdab7
+https://github.com/mayflower/nixpkgs/commit/b42e7d2d067da74d0316401b6d44e2f0d70d73dc
+https://github.com/mayflower/nixpkgs/commit/d8c159b7576d0cbec362fe2970d29219633afaba
+
+nixops:
+https://github.com/mayflower/mf-nixops/commit/f0ef0e9b8c18b65bb490aaa7c7da9bbee11f404b
+https://github.com/mayflower/mf-nixops/commit/b7fec30f53f6d4a976282653580ab40a33a33f76
+https://github.com/mayflower/mf-nixops/commit/50643e0d2ad07580972c5303e446ab03037dab0d
+
+First deployed with forceSSL = false, then with above.
