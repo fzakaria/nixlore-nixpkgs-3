@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos systemPackages: rework default outputs
-Date: Thu, 28 Jan 2016 12:03:04 +0000
-Message-ID: <12653.c176145615@nixpkgs.nixlore.dev>
-In-Reply-To: <12653@nixpkgs.nixlore.dev>
-References: <12653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs-5_x: 5.4.1 -> 5.5.0
+Date: Thu, 28 Jan 2016 12:32:09 +0000
+Message-ID: <12654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12653#issuecomment-176145615
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12654
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is `outputUnspecified`?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12654
+base-commit: c67c27dc82ffc3da915d8c02cb6c41ac7011f33f
