@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] electrum: trezor wallet support & optional UIs
-Date: Sun, 24 Jan 2016 08:21:20 +0000
-Message-ID: <7110.c174266557@nixpkgs.nixlore.dev>
-In-Reply-To: <7110@nixpkgs.nixlore.dev>
-References: <7110@nixpkgs.nixlore.dev>
+Subject: Re: mutableUsers = false; can lock you out of root
+Date: Thu, 28 Jan 2016 15:21:00 +0000
+Message-ID: <7308.c176232800@nixpkgs.nixlore.dev>
+In-Reply-To: <7308@nixpkgs.nixlore.dev>
+References: <7308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7110#issuecomment-174266557
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7308#issuecomment-176232800
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you might want to clean up indentation and where you put the brackets. Furthermore, check the nixpkgs manual for the guidelines regarding commit naming.
+I had a SSH authorized key set, but disabled openssh and mutableUsers, so I still locked myself out. Maybe this can be re-opened to fix that particular loophole?
