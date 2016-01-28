@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "setaphyte" <setaphyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos systemPackages: rework default outputs
-Date: Thu, 28 Jan 2016 18:17:45 +0000
-Message-ID: <12653.c176317516@nixpkgs.nixlore.dev>
-In-Reply-To: <12653@nixpkgs.nixlore.dev>
-References: <12653@nixpkgs.nixlore.dev>
+Subject: Re: GDM starts slowly when noto-fonts-cjk is installed
+Date: Thu, 28 Jan 2016 18:20:49 +0000
+Message-ID: <12648.c176319616@nixpkgs.nixlore.dev>
+In-Reply-To: <12648@nixpkgs.nixlore.dev>
+References: <12648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12653#issuecomment-176317516
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12648#issuecomment-176319616
+X-GitHub-Login: setaphyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, string references are the largest problem here, as that's a "simple path" usage mostly used by devs. Of course, now that we can override conversion to strings, it is possible to hack around that, but I'm still leaning to make the "simple path" refer to a `buildEnv` of all outputs &ndash; that seems a nice backward-compatible layer suitable for both devs and users.
+I've looked into this again, and I've found more information.
+- The issue also affects SLiM and LightDM, although I thought LightDM was working. SDDM is not affected.
+- All of these display managers show 100% CPU usage during startup.
+
+The CPU usage seems to come from rebuilding the font cache. I ran `fc-cache --really-force --verbose` and it shows 100% CPU usage while building Noto, so it seems likely that fontconfig has something to do with the issue.
