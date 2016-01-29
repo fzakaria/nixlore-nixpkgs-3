@@ -1,15 +1,17 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesos: 0.23.0 -> 0.26.0
-Date: Fri, 29 Jan 2016 16:22:53 +0000
-Message-ID: <12572.c176844267@nixpkgs.nixlore.dev>
-In-Reply-To: <12572@nixpkgs.nixlore.dev>
-References: <12572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pre-generate fontconfig caches
+Date: Fri, 29 Jan 2016 16:27:13 +0000
+Message-ID: <12668.c176846388@nixpkgs.nixlore.dev>
+In-Reply-To: <12668@nixpkgs.nixlore.dev>
+References: <12668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12572#issuecomment-176844267
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12668#issuecomment-176846388
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+> Well, AFAIK, other distributions use /var/cache/fontconfig
+
+Yes, but that one is only writable by root. (It might be insecure otherwise, I suppose.)
