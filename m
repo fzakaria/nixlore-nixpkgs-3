@@ -1,58 +1,44 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fontconfig service: add pre-generated fonts caches
-Date: Fri, 29 Jan 2016 11:44:20 +0000
-Message-ID: <12668.patch.39b5bc3b2f6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fontconfig: reorder cache dirs
+Date: Fri, 29 Jan 2016 11:44:21 +0000
+Message-ID: <12668.patch.7bd9a5b10486@nixpkgs.nixlore.dev>
 In-Reply-To: <12668@nixpkgs.nixlore.dev>
 References: <12668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12668/commits/39b5bc3b2f6b214e65c39ab74baa10eba0c7d7a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12668/commits/7bd9a5b10486643df024786c1297ec2e3a9c6b57
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/fonts/fontconfig.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ .../libraries/fontconfig/make-fonts-conf.xsl           | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
-index be6662decea6..e078a75b295c 100644
---- a/nixos/modules/config/fonts/fontconfig.nix
-+++ b/nixos/modules/config/fonts/fontconfig.nix
-@@ -129,6 +129,14 @@ with lib;
+diff --git a/pkgs/development/libraries/fontconfig/make-fonts-conf.xsl b/pkgs/development/libraries/fontconfig/make-fonts-conf.xsl
+index 1b79834c894e..b59fcd0187b8 100644
+--- a/pkgs/development/libraries/fontconfig/make-fonts-conf.xsl
++++ b/pkgs/development/libraries/fontconfig/make-fonts-conf.xsl
+@@ -23,16 +23,16 @@
+     <fontconfig>
+       <xsl:apply-templates select="child::node()[name() != 'dir' and name() != 'cachedir' and name() != 'include']" />
  
-         };
+-      <!-- fontconfig distribution conf.d -->
+-      <include><xsl:value-of select="$fontconfig" />/etc/fonts/conf.d</include>
+-      <!-- versioned system-wide config -->
+-      <include ignore_missing="yes">/etc/fonts/<xsl:value-of select="$fontconfigConfigVersion" />/conf.d</include>
+-
+       <!-- the first cachedir will be used to store the cache -->
+       <cachedir prefix="xdg">fontconfig</cachedir>
+       <!-- /var/cache/fontconfig is useful for non-nixos systems -->
+       <cachedir>/var/cache/fontconfig</cachedir>
  
-+        cache32Bit = mkOption {
-+          default = false;
-+          type = types.bool;
-+          description = ''
-+            Generate system fonts cache for 32-bit applications.
-+          '';
-+        };
++      <!-- fontconfig distribution conf.d -->
++      <include><xsl:value-of select="$fontconfig" />/etc/fonts/conf.d</include>
++      <!-- versioned system-wide config -->
++      <include ignore_missing="yes">/etc/fonts/<xsl:value-of select="$fontconfigConfigVersion" />/conf.d</include>
 +
-       };
- 
-     };
-@@ -231,12 +239,19 @@ with lib;
-         "${pkgs.fontconfig}/etc/fonts/fonts.conf";
- 
-       environment.etc."fonts/${pkgs.fontconfig.configVersion}/conf.d/00-nixos.conf".text =
--        ''
-+        let
-+          cache = fontconfig: pkgs.makeFontsCache { inherit fontconfig; fontDirectories = config.fonts.fonts; };
-+        in ''
-           <?xml version='1.0'?>
-           <!DOCTYPE fontconfig SYSTEM 'fonts.dtd'>
-           <fontconfig>
-             <!-- Font directories -->
-             ${concatStringsSep "\n" (map (font: "<dir>${font}</dir>") config.fonts.fonts)}
-+            <!-- Pre-generated font caches -->
-+            <cachedir>${cache pkgs.fontconfig}</cachedir>
-+            ${optionalString (pkgs.stdenv.isx86_64 && config.fonts.fontconfig.cache32Bit) ''
-+              <cachedir>${cache pkgs.pkgsi686Linux.fontconfig}</cachedir>
-+            ''}
-           </fontconfig>
-         '';
- 
+       <dir prefix="xdg">fonts</dir>
+       <xsl:for-each select="str:tokenize($fontDirectories)">
+         <dir><xsl:value-of select="." /></dir>
