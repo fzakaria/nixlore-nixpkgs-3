@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Pre-generate fontconfig caches
-Date: Fri, 29 Jan 2016 16:14:57 +0000
-Message-ID: <12668.c176841292@nixpkgs.nixlore.dev>
-In-Reply-To: <12668@nixpkgs.nixlore.dev>
-References: <12668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig service: disable when xserver is disabled too
+Date: Fri, 29 Jan 2016 16:15:30 +0000
+Message-ID: <12672.c176841431@nixpkgs.nixlore.dev>
+In-Reply-To: <12672@nixpkgs.nixlore.dev>
+References: <12672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12668#issuecomment-176841292
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12672#issuecomment-176841431
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra Yes, sorry for messing up terms.
-
-Hm, I see no reason to use `/var/cache/fontconfig` (which would require start-up scripts for creating the directory and calling `fc-cache` while system fonts cannot actually change on NixOS) when we can actually build the whole thing in Nix store on rebuild. It would be similar anyway -- we should get the same results.
+-1, as this ignores the possibility of X11 forwarding. You can set `environment.noXlibs = true` to disable fontconfig as well. (That option is set by `modules/profiles/minimal.nix` BTW, which you probably want if you want a small system closure.)
