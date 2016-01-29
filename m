@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torbrowser: 5.0.7 -> 5.5
-Date: Fri, 29 Jan 2016 11:25:34 +0000
-Message-ID: <12666.c176701377@nixpkgs.nixlore.dev>
-In-Reply-To: <12666@nixpkgs.nixlore.dev>
-References: <12666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update freetype, fontconfig
+Date: Fri, 29 Jan 2016 11:39:02 +0000
+Message-ID: <12600.c176705769@nixpkgs.nixlore.dev>
+In-Reply-To: <12600@nixpkgs.nixlore.dev>
+References: <12600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12666#issuecomment-176701377
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12600#issuecomment-176705769
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc more maintainers: @matejc, @doublec, @thoughtpolice.
+I've managed to build my whole system with it (including LibreOffice) -- works good for me.
