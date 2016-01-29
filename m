@@ -1,15 +1,15 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acpid: add brightness up and brightness down events
-Date: Fri, 29 Jan 2016 21:09:30 +0000
-Message-ID: <12678.closed.1454101770@nixpkgs.nixlore.dev>
-In-Reply-To: <12678@nixpkgs.nixlore.dev>
-References: <12678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pre-generate fontconfig caches
+Date: Fri, 29 Jan 2016 21:29:20 +0000
+Message-ID: <12668.c176977014@nixpkgs.nixlore.dev>
+In-Reply-To: <12668@nixpkgs.nixlore.dev>
+References: <12668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12678
-X-GitHub-Login: datakurre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12668#issuecomment-176977014
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Good! Then I'll merge this along with #12600 to staging after waiting a few days for others' opinions just in case. Feel free to do this sooner if you merge something else mass-rebuildy.
