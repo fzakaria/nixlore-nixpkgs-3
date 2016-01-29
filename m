@@ -1,15 +1,19 @@
-From: "fxfactorial" <fxfactorial@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darling: init at Dec 8, 2015
-Date: Thu, 28 Jan 2016 19:31:52 +0000
-Message-ID: <11561.c176358454@nixpkgs.nixlore.dev>
-In-Reply-To: <11561@nixpkgs.nixlore.dev>
-References: <11561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Simplified totalmem calculation for zram.nix
+Date: Fri, 29 Jan 2016 11:43:01 +0000
+Message-ID: <11737.c176707581@nixpkgs.nixlore.dev>
+In-Reply-To: <11737@nixpkgs.nixlore.dev>
+References: <11737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11561#issuecomment-176358454
-X-GitHub-Login: fxfactorial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11737#issuecomment-176707581
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin Sorry for delay, can you take a gander at this again, thanks.
+@wizeman Done.
+
+Please merge.
+
+Also what's the policy for backporting?
