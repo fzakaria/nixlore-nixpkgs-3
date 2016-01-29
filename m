@@ -1,15 +1,17 @@
-From: "joepie91" <joepie91@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot use nix-env from regular user
-Date: Fri, 29 Jan 2016 00:05:58 +0000
-Message-ID: <12399.c176489395@nixpkgs.nixlore.dev>
-In-Reply-To: <12399@nixpkgs.nixlore.dev>
-References: <12399@nixpkgs.nixlore.dev>
+Subject: Re: graphite: web and api module do not work
+Date: Fri, 29 Jan 2016 10:21:42 +0000
+Message-ID: <12467.c176682157@nixpkgs.nixlore.dev>
+In-Reply-To: <12467@nixpkgs.nixlore.dev>
+References: <12467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12399#issuecomment-176489395
-X-GitHub-Login: joepie91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12467#issuecomment-176682157
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right. I understand that using a login shell works around it, but this should really work without a login shell as well - is there a similar file in `/etc` for the `.bashrc` (ie. non-login shells), perhaps?
+any updates on that one? it is actually pretty sad as i wanted to deploy graphite via nixos but now i have to rely on a legacy host (ubuntu) to provide the service.
+
+If wanted i can try to create a nixos test case to avoid silent fails in the future.
