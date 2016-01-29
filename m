@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: 1.5.0.4 -> 1.5.1.0
-Date: Fri, 29 Jan 2016 10:52:10 +0000
-Message-ID: <12667.c176691612@nixpkgs.nixlore.dev>
-In-Reply-To: <12667@nixpkgs.nixlore.dev>
-References: <12667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix set-source-date-epoch-to-latest
+Date: Fri, 29 Jan 2016 11:07:12 +0000
+Message-ID: <12602.c176695598@nixpkgs.nixlore.dev>
+In-Reply-To: <12602@nixpkgs.nixlore.dev>
+References: <12602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12667#issuecomment-176691612
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12602#issuecomment-176695598
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edwtjo, @baldo and @jgeerds to be potential reviewers
+OK, so I pushed it to staging without the warning; the hook will just skip silently in these cases. Maybe someone can improve on it some time.
