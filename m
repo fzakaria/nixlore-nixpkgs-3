@@ -1,15 +1,18 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: 1.5.0.4 -> 1.5.1.0
-Date: Fri, 29 Jan 2016 14:43:37 +0000
-Message-ID: <12667.merged.1454078617@nixpkgs.nixlore.dev>
-In-Reply-To: <12667@nixpkgs.nixlore.dev>
-References: <12667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] platformio: 2.7.1 -> 2.8.1
+Date: Fri, 29 Jan 2016 14:43:52 +0000
+Message-ID: <12669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12667
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12669
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 718f316f6e045d8ff4aaef131d83e5ab0b825ad6.
+version bump. adds support for more platforms. release notes here.
+http://docs.platformio.org/en/latest/history.html
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12669
+base-commit: 718f316f6e045d8ff4aaef131d83e5ab0b825ad6
