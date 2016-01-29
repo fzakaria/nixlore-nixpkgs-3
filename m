@@ -1,69 +1,58 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] makeFontsCache: init
-Date: Fri, 29 Jan 2016 11:44:19 +0000
-Message-ID: <12668.patch.893af7755689@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] fontconfig service: add pre-generated fonts caches
+Date: Fri, 29 Jan 2016 11:44:20 +0000
+Message-ID: <12668.patch.39b5bc3b2f6b@nixpkgs.nixlore.dev>
 In-Reply-To: <12668@nixpkgs.nixlore.dev>
 References: <12668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12668/commits/893af77556897ac81066ffa378aed854daf3b258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12668/commits/39b5bc3b2f6b214e65c39ab74baa10eba0c7d7a3
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/fontconfig/make-fonts-cache.nix | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  5 ++++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/libraries/fontconfig/make-fonts-cache.nix
+ nixos/modules/config/fonts/fontconfig.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/fontconfig/make-fonts-cache.nix b/pkgs/development/libraries/fontconfig/make-fonts-cache.nix
-new file mode 100644
-index 000000000000..1321948c3c81
---- /dev/null
-+++ b/pkgs/development/libraries/fontconfig/make-fonts-cache.nix
-@@ -0,0 +1,27 @@
-+{ runCommand, lib, writeText, fontconfig, fontbhttf, fontDirectories }:
+diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
+index be6662decea6..e078a75b295c 100644
+--- a/nixos/modules/config/fonts/fontconfig.nix
++++ b/nixos/modules/config/fonts/fontconfig.nix
+@@ -129,6 +129,14 @@ with lib;
+ 
+         };
+ 
++        cache32Bit = mkOption {
++          default = false;
++          type = types.bool;
++          description = ''
++            Generate system fonts cache for 32-bit applications.
++          '';
++        };
 +
-+runCommand "fc-cache"
-+  rec {
-+    buildInputs = [ fontconfig ];
-+    passAsFile = [ "fontDirs" ];
-+    fontDirs = ''
-+      <!-- Font directories -->
-+      ${lib.concatStringsSep "\n" (map (font: "<dir>${font}</dir>") fontDirectories)}
-+    '';
-+  }
-+  ''
-+    export FONTCONFIG_FILE=$(pwd)/fonts.conf
-+
-+    cat > fonts.conf << EOF
-+    <?xml version='1.0'?>
-+    <!DOCTYPE fontconfig SYSTEM 'fonts.dtd'>
-+    <fontconfig>
-+      <include>${fontconfig}/etc/fonts/fonts.conf</include>
-+      <cachedir>$out</cachedir>
-+    EOF
-+    cat "$fontDirsPath" >> fonts.conf
-+    echo "</fontconfig>" >> fonts.conf
-+
-+    mkdir -p $out
-+    fc-cache -sv
-+  ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d909f127b3ff..d3ead0848da7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6503,6 +6503,11 @@ let
-       inherit fontconfig fontDirectories;
+       };
+ 
      };
+@@ -231,12 +239,19 @@ with lib;
+         "${pkgs.fontconfig}/etc/fonts/fonts.conf";
  
-+  makeFontsCache = let fontconfig_ = fontconfig; in {fontconfig ? fontconfig_, fontDirectories}:
-+    callPackage ../development/libraries/fontconfig/make-fonts-cache.nix {
-+      inherit fontconfig fontDirectories;
-+    };
-+
-   freealut = callPackage ../development/libraries/freealut { };
+       environment.etc."fonts/${pkgs.fontconfig.configVersion}/conf.d/00-nixos.conf".text =
+-        ''
++        let
++          cache = fontconfig: pkgs.makeFontsCache { inherit fontconfig; fontDirectories = config.fonts.fonts; };
++        in ''
+           <?xml version='1.0'?>
+           <!DOCTYPE fontconfig SYSTEM 'fonts.dtd'>
+           <fontconfig>
+             <!-- Font directories -->
+             ${concatStringsSep "\n" (map (font: "<dir>${font}</dir>") config.fonts.fonts)}
++            <!-- Pre-generated font caches -->
++            <cachedir>${cache pkgs.fontconfig}</cachedir>
++            ${optionalString (pkgs.stdenv.isx86_64 && config.fonts.fontconfig.cache32Bit) ''
++              <cachedir>${cache pkgs.pkgsi686Linux.fontconfig}</cachedir>
++            ''}
+           </fontconfig>
+         '';
  
-   freeglut = callPackage ../development/libraries/freeglut { };
