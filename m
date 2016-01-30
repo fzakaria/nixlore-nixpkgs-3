@@ -1,15 +1,15 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Cherry-pick fix for #10367 to release-15.09.
-Date: Sat, 30 Jan 2016 17:55:17 +0000
-Message-ID: <12691.c177261236@nixpkgs.nixlore.dev>
-In-Reply-To: <12691@nixpkgs.nixlore.dev>
-References: <12691@nixpkgs.nixlore.dev>
+Subject: Re: Make efivarfs read-only by default
+Date: Sat, 30 Jan 2016 18:05:36 +0000
+Message-ID: <12697.c177262950@nixpkgs.nixlore.dev>
+In-Reply-To: <12697@nixpkgs.nixlore.dev>
+References: <12697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12691#issuecomment-177261236
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12697#issuecomment-177262950
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. And it works.
+Am I correct in understanding that your proposal is to prevent people who have purchased hardware which claims to have EFI but which does not have an EFI implementation as per the official specification (of which there are very few) from deleting efivarfs as pid 1?
