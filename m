@@ -1,73 +1,109 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/22] lincity: use mkDerivation
-Date: Sat, 30 Jan 2016 20:32:39 +0000
-Message-ID: <12701.patch.a44d003502e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/22] zagband: use mkDerivation
+Date: Sat, 30 Jan 2016 20:32:40 +0000
+Message-ID: <12701.patch.2ac5b56135f9@nixpkgs.nixlore.dev>
 In-Reply-To: <12701@nixpkgs.nixlore.dev>
 References: <12701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12701/commits/a44d003502e62d30f4924153c027b6bc62852bb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12701/commits/2ac5b56135f92932ef15153afed826de59f33f0a
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/lincity/default.nix  | 29 ++++++++++++-----------------
+ pkgs/games/zangband/default.nix | 43 +++++++++++++++++----------------
  pkgs/top-level/all-packages.nix |  2 +-
- 2 files changed, 13 insertions(+), 18 deletions(-)
+ 2 files changed, 23 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/games/lincity/default.nix b/pkgs/games/lincity/default.nix
-index 6cd5155e3af1..dba488016b99 100644
---- a/pkgs/games/lincity/default.nix
-+++ b/pkgs/games/lincity/default.nix
-@@ -1,24 +1,19 @@
--args @ { libX11, libXext, xextproto, libICE, libSM, xproto, libpng, zlib, ... }: with args;
+diff --git a/pkgs/games/zangband/default.nix b/pkgs/games/zangband/default.nix
+index 110eff9397ce..ab7a6d7cb432 100644
+--- a/pkgs/games/zangband/default.nix
++++ b/pkgs/games/zangband/default.nix
+@@ -1,35 +1,40 @@
+-a @ { ncurses, flex, bison, autoconf, automake, m4, coreutils, ... } :
 -let
--  version = lib.attrByPath ["version"] "1.12.1" args;
--  sha256 = lib.attrByPath ["sha256"]
--    "0xmrp7vkkp1hfblb6nl3rh2651qsbcm21bnncpnma1sf40jaf8wj" args;
--  pkgName = "lincity";
--in
--rec {
-+{ stdenv, fetchurl, libX11, libXext, xextproto, libICE, libSM, xproto, libpng, zlib }:
+-  fetchurl = a.fetchurl;
++{ stdenv, fetchurl, ncurses, flex, bison, autoconf, automake, m4, coreutils }:
 +
 +stdenv.mkDerivation rec {
-+  name = "lincity-${version}";
-+  version = "1.12.1";
-+
++  name = "zangband-${version}";
++  version = "2.7.3";
+ 
+-  version = a.lib.attrByPath ["version"] "2.7.3" a;
+-  buildInputs = with a; [
+-    ncurses flex bison autoconf automake m4
+-  ];
+-in
+-rec {
    src = fetchurl {
--    url = "mirror://sourceforge/lincity/${pkgName}-${version}.tar.gz";
--    inherit sha256;
-+    url = "mirror://sourceforge/lincity/${name}.tar.gz";
-+    sha256 = "0xmrp7vkkp1hfblb6nl3rh2651qsbcm21bnncpnma1sf40jaf8wj";
+     url = "ftp://ftp.sunet.se/pub/games/Angband/Variant/ZAngband/zangband-${version}.tar.gz";
+     sha256 = "0654m8fzklsc8565sqdad76mxjsm1z9c280srq8863sd10af0bdq";
    };
  
--  buildInputs = [libICE libpng libSM libX11 libXext
--    xextproto zlib xproto];
+-  inherit buildInputs;
 -  configureFlags = [];
--
--  /* doConfigure should be specified separately */
--  phaseNames = ["doConfigure" "doMakeInstall"];
 +  buildInputs = [
-+    libICE libpng libSM libX11 libXext
-+    xextproto zlib xproto
++    ncurses flex bison autoconf automake m4
 +  ];
  
--  name = "${pkgName}-" + version;
+-  preConfigure = a.fullDepEntry (''
++  # fails during chmod due to broken permissions
++  dontMakeSourcesWritable = true;
++  postUnpack = ''
+     chmod a+rwX -R .
++  '';
++
++  preConfigure = ''
+     sed -re 's/ch(own|grp|mod)/true/' -i lib/*/makefile.zb makefile.in
+     sed -e '/FIXED_PATHS/d' -i src/z-config.h
+     ./bootstrap
++  '';
++
++  preInstall = ''
+     mkdir -p $out/share/games/zangband
+     mkdir -p $out/share/man
+     mkdir -p $out/bin
+-  '') ["minInit" "doUnpack" "addInputs" "defEnsureDir"];
++  '';
+ 
+-  postInstall = a.fullDepEntry (''
++  postInstall = ''
+     mv $out/bin/zangband $out/bin/.zangband.real
+     echo '#! /bin/sh
+-      PATH="$PATH:${a.coreutils}/bin"
++      PATH="$PATH:${coreutils}/bin"
+ 
+       ZANGBAND_PATH="$HOME/.zangband"
+       ORIG_PATH="'$out'"/share/games/zangband
+@@ -49,14 +54,10 @@ rec {
+       "'$out'/bin/.zangband.real" "$@"
+     ' > $out/bin/zangband
+     chmod +x $out/bin/zangband
+-  '') ["minInit" "doUnpack"];
+-
+-  /* doConfigure should be removed if not needed */
+-  phaseNames = ["preConfigure" "doConfigure" "doMakeInstall" "postInstall"];
++  '';
+ 
+-  name = "zangband-" + version;
    meta = {
-     description = "City simulation game";
+     description = "rogue-like game";
+-    license = a.lib.licenses.unfree;
++    license = stdenv.lib.licenses.unfree;
    };
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2010e5b5695d..e4b5d390c22b 100644
+index e4b5d390c22b..1114e32a22dd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14241,7 +14241,7 @@ let
+@@ -14554,7 +14554,7 @@ let
  
-   lgogdownloader = callPackage ../games/lgogdownloader { };
+   zandronum-bin = callPackage ../games/zandronum/bin.nix { };
  
--  lincity = builderDefsPackage (callPackage ../games/lincity) {};
-+  lincity = callPackage ../games/lincity {};
+-  zangband = builderDefsPackage (callPackage ../games/zangband) {};
++  zangband = callPackage ../games/zangband { };
  
-   lincity_ng = callPackage ../games/lincity/ng.nix {};
+   zdoom = callPackage ../games/zdoom { };
  
