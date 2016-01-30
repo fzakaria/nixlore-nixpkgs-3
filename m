@@ -1,19 +1,16 @@
-From: "nathanielbaxter" <nathanielbaxter@users.noreply.github.com>
+From: "a1russell" <a1russell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepass: 2.30 -> 2.31
-Date: Sat, 30 Jan 2016 00:22:28 +0000
-Message-ID: <12681.c177029816@nixpkgs.nixlore.dev>
-In-Reply-To: <12681@nixpkgs.nixlore.dev>
-References: <12681@nixpkgs.nixlore.dev>
+Subject: lightdm background config broken
+Date: Sat, 30 Jan 2016 01:06:46 +0000
+Message-ID: <12684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12681#issuecomment-177029816
-X-GitHub-Login: nathanielbaxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12684
+X-GitHub-Login: a1russell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested the updated with keepass db's, etc. No issues.
+https://github.com/NixOS/nixpkgs/commit/a04a7272aa38ada45e694281071b720d4abbd0df set the services.xserver.displayManager.lightdm type to path, but it doesn't have to be a path. Before that commit, I was able to set it to a color, and it worked just fine. Please change this back!
 
-Thanks for the update, I'ld been meaning to get around to it but didn't want to mess around with the patches. :D
-
-(Note: I can't merge it)
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12684
