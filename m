@@ -1,93 +1,66 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/22] pyMAILt: use mkDerivation
-Date: Sat, 30 Jan 2016 20:32:30 +0000
-Message-ID: <12701.patch.96350a9ec943@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/22] arkpandora_ttf: use mkDerivation
+Date: Sat, 30 Jan 2016 20:32:31 +0000
+Message-ID: <12701.patch.1af99b8dad40@nixpkgs.nixlore.dev>
 In-Reply-To: <12701@nixpkgs.nixlore.dev>
 References: <12701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12701/commits/96350a9ec943640c8567224d5aa000d1affe7a59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12701/commits/1af99b8dad40ab1a33a75f0a3d83584408a57561
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/xmpp/pyMAILt/default.nix | 36 +++++++++++++--------------
- pkgs/top-level/all-packages.nix       |  2 +-
- 2 files changed, 18 insertions(+), 20 deletions(-)
+ pkgs/data/fonts/arkpandora/default.nix | 18 +++++++++---------
+ pkgs/top-level/all-packages.nix        |  2 +-
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/servers/xmpp/pyMAILt/default.nix b/pkgs/servers/xmpp/pyMAILt/default.nix
-index eb4f55f7aebd..f5a91b28633f 100644
---- a/pkgs/servers/xmpp/pyMAILt/default.nix
-+++ b/pkgs/servers/xmpp/pyMAILt/default.nix
-@@ -1,39 +1,37 @@
--a @ { xmpppy, python, makeWrapper, fetchcvs, ... } :
--let
--  fetchurl = a.fetchurl;
-+{ stdenv, python, xmpppy, pythonPackages, fetchcvs } :
- 
--  buildInputs = with a; [
--    xmpppy python makeWrapper
--  ];
--in
+diff --git a/pkgs/data/fonts/arkpandora/default.nix b/pkgs/data/fonts/arkpandora/default.nix
+index 189c066b13eb..55420e2d344e 100644
+--- a/pkgs/data/fonts/arkpandora/default.nix
++++ b/pkgs/data/fonts/arkpandora/default.nix
+@@ -1,6 +1,8 @@
+-args : with args; 
+-let version = lib.attrByPath ["version"] "2.04" args; in
 -rec {
--  src = a.fetchcvs {
++{ stdenv, fetchurl }:
 +stdenv.mkDerivation rec {
-+  name = "pyMAILt-${version}";
-+  version = "20090101";
++  name = "arkpandora-${version}";
++  version = "2.04";
 +
-+  src = fetchcvs {
- 		cvsRoot = ":pserver:anonymous@xmpppy.cvs.sourceforge.net:/cvsroot/xmpppy";
- 		module = "xmpppy/mail-transport";
- 		date = "2009-01-01";
- 		sha256 = "15301252e52b4ccb2156baefed8982a2a0cce3ae8eae3caf3cc28dfa615c8d6e";
- 	};
+   src = fetchurl {
+     urls = [
+       "ftp://ftp.FreeBSD.org/pub/FreeBSD/ports/distfiles/ttf-arkpandora-${version}.tgz"
+@@ -10,13 +12,11 @@ rec {
+     sha256 = "16mfxwlgn6vs3xn00hha5dnmz6bhjiflq138y4zcq3yhk0y9bz51";
+   };
  
--  inherit buildInputs;
+-  buildInputs = [];
 -  configureFlags = [];
-+  pythonPath = [ xmpppy ];
-+  buildInputs = [ pythonPackages.wrapPython ];
- 
-   /* doConfigure should be removed if not needed */
--  phaseNames = ["deploy" (a.makeManyWrappers "$out/share/${name}/mail.py" a.pythonWrapperArguments)];
--  deploy = a.fullDepEntry (''
 +  installPhase = ''
-     cd mail-transport
-     mkdir -p $out/bin $out/share/${name}
--    sed -e 's@/usr/bin/@${a.python}/bin/@' -i mail.py
-+    sed -e 's@/usr/bin/@${python}/bin/@' -i mail.py
-     sed -e '/configFiles/aconfigFiles += [os.getenv("HOME")+"/.pyMAILt.xml"]' -i config.py
-     sed -e '/configFiles/aconfigFiles += [os.getenv("HOME")+"/.python-mail-transport.xml"]' -i config.py
-     sed -e '/configFiles/iimport os' -i config.py
-     cp * $out/share/$name
--    echo "#! /bin/sh" > $out/bin/pyMAILt
--    echo "cd $out/share/${name}" >> $out/bin/pyMAILt
--    echo "./mail.py \"$@\"" >> $out/bin/pyMAILt
-+    cat > $out/bin/pyMAILt <<EOF
-+      #! /bin/sh
-+      cd $out/share/${name}
-+      ./mail.py \"$@\"
-+    EOF
-     chmod a+rx  $out/bin/pyMAILt $out/share/${name}/mail.py
--  '') ["minInit" "addInputs" "doUnpack" "defEnsureDir"];
-+    wrapPythonPrograms
++    mkdir -p $out/share/fonts/truetype
++    cp *.ttf $out/share/fonts/truetype
 +  '';
  
--  name = "pyMAILt-20090101";
+-  /* doConfigure should be specified separately */
+-  phaseNames = ["doUnpack" "installFonts"];
+-      
+-  name = "arkpandora-" + version;
    meta = {
-     description = "Email transport module for XMPP";
+     description = "Font, metrically identical to Arial and Times New Roman";
    };
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ca43d9502aa2..26d8f61e4fdc 100644
+index 26d8f61e4fdc..472b325055ca 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9573,7 +9573,7 @@ let
+@@ -10820,7 +10820,7 @@ let
  
-   pyIRCt = callPackage ../servers/xmpp/pyIRCt {};
+   anonymousPro = callPackage ../data/fonts/anonymous-pro { };
  
--  pyMAILt = builderDefsPackage (callPackage ../servers/xmpp/pyMAILt) {};
-+  pyMAILt = callPackage ../servers/xmpp/pyMAILt {};
+-  arkpandora_ttf = builderDefsPackage (callPackage ../data/fonts/arkpandora) { };
++  arkpandora_ttf = callPackage ../data/fonts/arkpandora { };
  
-   qpid-cpp = callPackage ../servers/amqp/qpid-cpp {
-     boost = boost155;
+   aurulent-sans = callPackage ../data/fonts/aurulent-sans { };
+ 
