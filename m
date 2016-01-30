@@ -1,15 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add bibutils 5.6 package
-Date: Sat, 30 Jan 2016 15:00:29 +0000
-Message-ID: <12660.c177200164@nixpkgs.nixlore.dev>
-In-Reply-To: <12660@nixpkgs.nixlore.dev>
-References: <12660@nixpkgs.nixlore.dev>
+Subject: Re: wine 1.9.2 released
+Date: Sat, 30 Jan 2016 15:00:53 +0000
+Message-ID: <12687.c177200182@nixpkgs.nixlore.dev>
+In-Reply-To: <12687@nixpkgs.nixlore.dev>
+References: <12687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12660#issuecomment-177200164
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12687#issuecomment-177200182
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please reword the commit message according to our [contributing guidelines](https://hydra.nixos.org/build/31168087/download/1/nixpkgs/manual.html#chap-submitting-changes).
+@a1russell You have a fork. Is there anything stopping you from bumping, testing and proposing a merge? It makes it much easier for you to get bumps for software that you use.
+
+I don't think we need issues creating for new versions of software x when it is released.
+Only security vulnerabilities which need to be patched with some balanced amount of urgency should really be flagged as issues.
+Please see http://monitor.nixos.org/ for the scale of the number of bumps possible in NixOS for a reason why flagging new versions in the issue tracker is not ideal.
