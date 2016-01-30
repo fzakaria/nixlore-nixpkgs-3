@@ -1,19 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Simplified totalmem calculation for zram.nix
-Date: Fri, 29 Jan 2016 11:43:01 +0000
-Message-ID: <11737.c176707581@nixpkgs.nixlore.dev>
+Date: Sat, 30 Jan 2016 22:14:37 +0000
+Message-ID: <11737.c177318077@nixpkgs.nixlore.dev>
 In-Reply-To: <11737@nixpkgs.nixlore.dev>
 References: <11737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11737#issuecomment-176707581
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11737#issuecomment-177318077
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wizeman Done.
-
-Please merge.
-
-Also what's the policy for backporting?
+Yes, this should be backported as it was indeed broken. There isn't a fixed backporting policy as far as I know. So I'll merge this and push a fix for the release-15.09 branch tomorrow if nobody objects.
