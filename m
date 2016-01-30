@@ -1,46 +1,17 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix ISO building from a channel
-Date: Sat, 30 Jan 2016 07:28:35 +0000
-Message-ID: <12691.patch.2987bb247348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Cherry-pick fix for #10367 to release-15.09.
+Date: Sat, 30 Jan 2016 07:30:37 +0000
+Message-ID: <12691.c177093789@nixpkgs.nixlore.dev>
 In-Reply-To: <12691@nixpkgs.nixlore.dev>
 References: <12691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12691/commits/2987bb247348adecd1c0159c12c64acf501e6670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12691#issuecomment-177093789
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building config.system.build.isoImage would fail with the following
-error using the channel:
+@domenkozar PTAL.
 
-  ln: failed to create symbolic link
-'/nix/store/zz0hzi5imrg4927v6f8mv281qs6v6pbq-nixos-16.03pre69762.e916273/nixos/nixpkgs/.': File exists
-
-The fix skips symlink as it already exists if the channel
-nixpkgs copy is used.
-
-Fixes #10367
-
-(cherry picked from commit 75284b09e16f3168abc5273a9ed28d1fb4b33adf by
-falsifian)
----
- nixos/modules/installer/cd-dvd/channel.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/installer/cd-dvd/channel.nix b/nixos/modules/installer/cd-dvd/channel.nix
-index ea7e3e16b8df..1e5e2b2615c8 100644
---- a/nixos/modules/installer/cd-dvd/channel.nix
-+++ b/nixos/modules/installer/cd-dvd/channel.nix
-@@ -17,7 +17,9 @@ let
-       mkdir -p $out
-       cp -prd ${pkgs.path} $out/nixos
-       chmod -R u+w $out/nixos
--      ln -s . $out/nixos/nixpkgs
-+      if [ ! -e $out/nixos/nixpkgs ]; then
-+        ln -s . $out/nixos/nixpkgs
-+      fi
-       rm -rf $out/nixos/.git
-       echo -n ${config.system.nixosVersionSuffix} > $out/nixos/.version-suffix
-     '';
+I added the work-in-progress label only because I haven't finished testing it (still building it now). Go ahead and merge it if you can verify it works, or you're feeling daring :-) Otherwise I hope to try the iso tomorrow morning (UTC-8).
