@@ -1,17 +1,16 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: acme: nginx is required to serve challenge, but does not start without certs
-Date: Sat, 30 Jan 2016 21:46:55 +0000
-Message-ID: <12655.c177313460@nixpkgs.nixlore.dev>
-In-Reply-To: <12655@nixpkgs.nixlore.dev>
-References: <12655@nixpkgs.nixlore.dev>
+Subject: monitor.nixos.org is outdated since quite some time
+Date: Sat, 30 Jan 2016 21:53:01 +0000
+Message-ID: <12703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12655#issuecomment-177313460
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12703
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could also use `system.activationScripts` to fetch certificates before reloading the dependent services like the webserver, where we the chicken-egg problem is the biggest problem. However, you still need to have a webserver running and configured with a default vhost for serving the acme challenges.
+monitor.nixos.org is outdated since quite some time now. Even some months if I am not mistaken. This time it doesn't seem to be some issue with nixpkgs-monitor but rather with the server. I tried to bring attention to this on the irc channel by pinging e.g. @rbvermaa. However it seems the people that are maintaining those servers are currently really busy. I would be happy to step up as a maintainer for the monitor server, but at least we should make explicit that monitor.nixos.org is out of date.
 
-I will try to fix this soonish.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12703
