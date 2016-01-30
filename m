@@ -1,82 +1,102 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/22] pythonSexy: use mkDerivation
-Date: Sat, 30 Jan 2016 20:32:25 +0000
-Message-ID: <12701.patch.629b5a88cdee@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/22] acl2: use mkDerivation
+Date: Sat, 30 Jan 2016 20:32:26 +0000
+Message-ID: <12701.patch.2b430c9aa6ca@nixpkgs.nixlore.dev>
 In-Reply-To: <12701@nixpkgs.nixlore.dev>
 References: <12701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12701/commits/629b5a88cdeef9748e62c15f5c4b592b92532182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12701/commits/2b430c9aa6caf18812fb41cd02b1e8b15a0c0471
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/libsexy/default.nix        | 33 ++++++++-----------
+ .../development/interpreters/acl2/default.nix | 50 ++++++++-----------
  pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 15 insertions(+), 20 deletions(-)
+ 2 files changed, 21 insertions(+), 31 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libsexy/default.nix b/pkgs/development/python-modules/libsexy/default.nix
-index 5e0d391a3380..b0fa789d157b 100644
---- a/pkgs/development/python-modules/libsexy/default.nix
-+++ b/pkgs/development/python-modules/libsexy/default.nix
-@@ -1,31 +1,26 @@
--a @ { python, libsexy, pkgconfig, libxml2, pygtk, pango, gtk, glib, ... } :
--let
+diff --git a/pkgs/development/interpreters/acl2/default.nix b/pkgs/development/interpreters/acl2/default.nix
+index e723133e256d..f1e2315d7941 100644
+--- a/pkgs/development/interpreters/acl2/default.nix
++++ b/pkgs/development/interpreters/acl2/default.nix
+@@ -1,45 +1,35 @@
+-a :  
+-let 
 -  fetchurl = a.fetchurl;
-+{ stdenv, fetchurl, buildPythonPackage, libsexy, pkgconfig, libxml2, pygtk, pango, gtk, glib, }:
++{ stdenv, fetchurl, sbcl }:
 +
 +stdenv.mkDerivation rec {
-+  name = "python-libsexy-${version}";
-+  version = "0.1.9";
++  name = "acl2-${version}";
++  version = "v6-5";
  
--  version = a.lib.attrByPath ["version"] "0.1.9" a;
+-  version = a.lib.attrByPath ["version"] "v6-5" a; 
 -  buildInputs = with a; [
--    pkgconfig pygtk
--  ];
--  propagatedBuildInputs = with a; [
--    libsexy python gtk glib pango libxml2
+-    sbcl
 -  ];
 -in
 -rec {
    src = fetchurl {
-     url = "http://releases.chipx86.com/libsexy/sexy-python/sexy-python-${version}.tar.gz";
-     sha256 = "05bgcsxwkp63rlr8wg6znd46cfbhrzc5wh70jabsi654pxxjb39d";
+     url = "http://www.cs.utexas.edu/users/moore/acl2/${version}/distrib/acl2.tar.gz";
+     sha256 = "19kfclgpdyms016s06pjf3icj3mx9jlcj8vfgpbx2ac4ls0ir36g";
+     name = "acl2-${version}.tar.gz";
    };
  
--  inherit buildInputs propagatedBuildInputs;
+-  inherit buildInputs;
 -  configureFlags = [];
-+  buildInputs = [
-+    pkgconfig pygtk
-+  ];
-+
-+  propagatedBuildInputs = [
-+    libsexy gtk glib pango libxml2
-+  ];
++  buildInputs = [ sbcl ];
  
 -  /* doConfigure should be removed if not needed */
--  phaseNames = ["doConfigure" "doMakeInstall" "postInstall"];
--  postInstall = a.fullDepEntry (''
-+  postInstall = ''
-     ln -s $out/lib/python*/site-packages/gtk-2.0/* $out/lib/python*/site-packages/
--  '') ["minInit"];
-+  '';
+-  phaseNames = ["doDeploy" "doBuild"];
+-  
+-  makeFlags = ["LISP='${a.sbcl}/bin/sbcl'"];
++  phases = "unpackPhase installPhase";
  
--  name = "python-libsexy-" + version;
+   installSuffix = "acl2";
+-  doDeploy = (a.simplyShare installSuffix);
+-  doBuild = a.fullDepEntry (''
++
++  installPhase = ''
++    mkdir -p $out/share/${installSuffix}
++    cp -R . $out/share/${installSuffix}
+     cd $out/share/${installSuffix}
+-    make LISP='${a.sbcl}/bin/sbcl --dynamic-space-size 2000'
+-    make LISP='${a.sbcl}/bin/sbcl --dynamic-space-size 2000' regression
+-    mkdir -p "$out/bin"
+-    cp saved_acl2 "$out/bin/acl2"
+-  '') ["doDeploy" "addInputs" "defEnsureDir"];
+-      
+-  name = "acl2-" + version;
++    make 'LISP=${sbcl}/bin/sbcl --dynamic-space-size 2000'
++    make 'LISP=${sbcl}/bin/sbcl --dynamic-space-size 2000' regression
++    make LISP=${sbcl}/bin/sbcl TAGS
++    mkdir -p $out/bin
++    cp saved_acl2 $out/bin/acl2
++  '';
++
    meta = {
-     description = "Python libsexy bindings";
+     description = "An interpreter and a prover for a Lisp dialect";
+-    maintainers = with a.lib.maintainers; 
+-    [
+-      raskin
+-    ];
+-    platforms = with a.lib.platforms;
+-      linux;
++    maintainers = with stdenv.lib.maintainers; [ raskin ];
++    platforms = stdenv.lib.platforms.linux;
    };
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 12b0346013b6..44167470a99d 100644
+index 44167470a99d..a184326c0001 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2870,7 +2870,7 @@ let
+@@ -5083,7 +5083,7 @@ let
  
-   pythonIRClib = pythonPackages.pythonIRClib;
+   ### DEVELOPMENT / INTERPRETERS
  
--  pythonSexy = builderDefsPackage (callPackage ../development/python-modules/libsexy) { };
-+  pythonSexy = callPackage ../development/python-modules/libsexy { };
- 
-   pytrainer = callPackage ../applications/misc/pytrainer { };
+-  acl2 = builderDefsPackage (callPackage ../development/interpreters/acl2) {
++  acl2 = callPackage ../development/interpreters/acl2 {
+     sbcl = sbcl_1_2_0;
+   };
  
