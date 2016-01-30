@@ -1,16 +1,27 @@
-From: "ktosiek" <ktosiek@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vassal: new package
-Date: Sat, 30 Jan 2016 09:55:27 +0000
-Message-ID: <12562.c177134242@nixpkgs.nixlore.dev>
-In-Reply-To: <12562@nixpkgs.nixlore.dev>
-References: <12562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: 47.0.2526.106 - > 48.0.2564.97 (security fixes)
+Date: Sat, 30 Jan 2016 10:02:53 +0000
+Message-ID: <12692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12562#issuecomment-177134242
-X-GitHub-Login: ktosiek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12692
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You haven't added yourself to maintainers: https://travis-ci.org/NixOS/nixpkgs/builds/104306248#L157
-Have you missed a file when creating the commit?
+- Fixes
+  CVE-2016-1612
+  CVE-2016-1613
+  CVE-2016-1614
+  CVE-2016-1615
+  CVE-2016-1616
+  CVE-2016-1617
+  CVE-2016-1618
+  CVE-2016-1619
+  CVE-2016-1620.
+- Moves chromium stable channel up one version major
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12692
+base-commit: eeb9231009f9e121fc59c7f4ff8aa474fcda5079
