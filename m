@@ -1,15 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Ruby 2.3.0 package
-Date: Sat, 30 Jan 2016 19:52:36 +0000
-Message-ID: <12610.merged.1454183556@nixpkgs.nixlore.dev>
-In-Reply-To: <12610@nixpkgs.nixlore.dev>
-References: <12610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipse-plugin-checkstyle: 6.11.1 -> 6.14.0
+Date: Sat, 30 Jan 2016 20:24:15 +0000
+Message-ID: <12700.c177292636@nixpkgs.nixlore.dev>
+In-Reply-To: <12700@nixpkgs.nixlore.dev>
+References: <12700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12700#issuecomment-177292636
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d4dff50724030376d7b7c3d4714d375f416f004.
+Well, as you're the maintainer… :smiley:
