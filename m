@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipse-plugin-checkstyle: 6.11.1 -> 6.14.0
-Date: Sat, 30 Jan 2016 20:25:56 +0000
-Message-ID: <12700.c177293194@nixpkgs.nixlore.dev>
-In-Reply-To: <12700@nixpkgs.nixlore.dev>
-References: <12700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graph-tool: 2.2.42 -> 2.12
+Date: Sat, 30 Jan 2016 20:26:12 +0000
+Message-ID: <12647.closed.1454185572@nixpkgs.nixlore.dev>
+In-Reply-To: <12647@nixpkgs.nixlore.dev>
+References: <12647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12700#issuecomment-177293194
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12647
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks :-)
+Closed without merging.
