@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseaudio: 7.1 -> 8.0
-Date: Sat, 30 Jan 2016 14:48:18 +0000
-Message-ID: <12569.closed.1454165298@nixpkgs.nixlore.dev>
-In-Reply-To: <12569@nixpkgs.nixlore.dev>
-References: <12569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firmware-linux-nonfree: update to master
+Date: Sat, 30 Jan 2016 14:48:26 +0000
+Message-ID: <12696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12569
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12696
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+New binary blobs for the XPS 13 bluetooth radio
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12696
+base-commit: 65e5a727ebb6528e707322045beb63538261bf76
