@@ -1,31 +1,40 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "chairmank" <chairmank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VM tests should not depend on any specific VM technology
-Date: Tue, 19 Jan 2016 10:30:55 +0000
-Message-ID: <5241.c172811419@nixpkgs.nixlore.dev>
-In-Reply-To: <5241@nixpkgs.nixlore.dev>
-References: <5241@nixpkgs.nixlore.dev>
+Subject: Re: `~/.profile` never gets called
+Date: Sat, 30 Jan 2016 18:35:24 +0000
+Message-ID: <5200.c177268706@nixpkgs.nixlore.dev>
+In-Reply-To: <5200@nixpkgs.nixlore.dev>
+References: <5200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5241#issuecomment-172811419
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5200#issuecomment-177268706
+X-GitHub-Login: chairmank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it's useful to anyone else, here's the patch to be able to ssh into NixOS tests and debug the state:
+This issue relates to (at least) two overlapping questions:
+1. In which scenarios (interactive shell, login via display manager, etc.) do we expect `~/.profile` be sourced?
+2. Do we expect the per-user `~/.profile` to be automatically sourced after the system-wide `/etc/profile`?
+
+I am agnostic about question (1). I observe that `/etc/profile` is read when I login. I don't care why or how this happens.
+
+However, I am interested in question (2). Why is `~/.profile` ignored even though `/etc/profile` is read? My naive expectation is that `/etc/profile` ought to automatically source `~/.profile`.
+
+To get this behavior, I updated my nix configuration to populate a `/etc/profile.local` file:
 
 ```
-diff --git a/nixos/lib/test-driver/test-driver.pl b/nixos/lib/test-driver/test-driver.pl
-index 8ad0d67..838fbdd 100644
---- a/nixos/lib/test-driver/test-driver.pl
-+++ b/nixos/lib/test-driver/test-driver.pl
-@@ -34,7 +34,7 @@ foreach my $vlan (split / /, $ENV{VLANS} || "") {
-     if ($pid == 0) {
-         dup2(fileno($pty->slave), 0);
-         dup2(fileno($stdoutW), 1);
--        exec "vde_switch -s $socket" or _exit(1);
-+        exec "vde_switch -tap tap0 -s $socket" or _exit(1);
-     }
-     close $stdoutW;
-     print $pty "version\n";
+environment.etc."profile.local".text = 
+  ''
+  # /etc/profile.local: DO NOT EDIT - this file has been generated automatically.
+
+  if test -f "$HOME/.profile"; then
+    . "$HOME/.profile"
+  fi
+  '';
 ```
+
+`/etc/profile` reads `/etc/profile.local`, if it exists (https://github.com/NixOS/nixpkgs/blob/3f417e627221f33d0f1807a01ae6749c71f7391f/nixos/modules/programs/bash/bash.nix#L164).
+
+This is a kludgy workaround, but it's not as bad as sourcing `~/.profile` in `~/.bashrc` or another place, which is simply backwards.
+
+I don't have an opinion about whether this ought to be the default behavior. If people want it, then I'll gladly make a pull request.
