@@ -1,17 +1,21 @@
 From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wine 1.9.2 released
-Date: Sat, 30 Jan 2016 17:50:44 +0000
-Message-ID: <12687.c177260453@nixpkgs.nixlore.dev>
-In-Reply-To: <12687@nixpkgs.nixlore.dev>
-References: <12687@nixpkgs.nixlore.dev>
+Subject: Re: lightdm background config broken
+Date: Sat, 30 Jan 2016 17:53:58 +0000
+Message-ID: <12684.c177260875@nixpkgs.nixlore.dev>
+In-Reply-To: <12684@nixpkgs.nixlore.dev>
+References: <12684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12687#issuecomment-177260453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12684#issuecomment-177260875
 X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think anyone was offended.
-We have a mailing list http://lists.science.uu.nl/mailman/listinfo/nix-dev
-:)
+So are you saying that :
+
+```
+services.xserver.displayManager.lightdm.background
+```
+
+does not work for you?
