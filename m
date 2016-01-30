@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scim: 0.1.9 -> 0.2.1 (sc-im)
-Date: Sat, 30 Jan 2016 15:11:58 +0000
-Message-ID: <12698.c177202408@nixpkgs.nixlore.dev>
-In-Reply-To: <12698@nixpkgs.nixlore.dev>
-References: <12698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulseaudio: 7.1 -> 8.0
+Date: Sat, 30 Jan 2016 15:14:07 +0000
+Message-ID: <12569.c177203064@nixpkgs.nixlore.dev>
+In-Reply-To: <12569@nixpkgs.nixlore.dev>
+References: <12569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12698#issuecomment-177202408
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12569#issuecomment-177203064
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @domenkozar to be a potential reviewer
+Great, thanks!
