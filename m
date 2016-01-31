@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix chromium's pepper flash
-Date: Sun, 31 Jan 2016 09:46:33 +0000
-Message-ID: <12713.c177448494@nixpkgs.nixlore.dev>
-In-Reply-To: <12713@nixpkgs.nixlore.dev>
-References: <12713@nixpkgs.nixlore.dev>
+Subject: Re: stdenv unpacking: Preserve timestamps when copying files breaks zipfiles
+Date: Sun, 31 Jan 2016 09:46:59 +0000
+Message-ID: <12663.c177448524@nixpkgs.nixlore.dev>
+In-Reply-To: <12663@nixpkgs.nixlore.dev>
+References: <12663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12713#issuecomment-177448494
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12663#issuecomment-177448524
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addresses #12710.
+This seems to cause thousands of broken builds [on staging](http://hydra.nixos.org/eval/1237038), mainly because of python tests failing. @domenkozar: do you know what the tests are trying to achieve? Zipping up the build directory?
