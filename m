@@ -1,15 +1,22 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv unpacking: Preserve timestamps when copying files breaks zipfiles
-Date: Sun, 31 Jan 2016 21:08:08 +0000
-Message-ID: <12663.c177611333@nixpkgs.nixlore.dev>
-In-Reply-To: <12663@nixpkgs.nixlore.dev>
-References: <12663@nixpkgs.nixlore.dev>
+Subject: ghc801: ChasingBottoms needs upstream fix, due to upper bounds
+Date: Sun, 31 Jan 2016 21:13:38 +0000
+Message-ID: <12735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12663#issuecomment-177611333
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12735
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really wouldn't go and fix zip. Guix folks are doing a very similar thing with mtime: https://lists.gnu.org/archive/html/guix-commits/2015-07/msg00462.html
+```
+Configuring ChasingBottoms-1.3.0.13...
+Setup: At least the following dependencies are missing:
+base >=4.0 && <4.9
+builder for ‘/nix/store/7hm6dhxf5jhxfsq4day9b8rwrjrsfrx8-ChasingBottoms-1.3.0.13.drv’ failed with exit code 1
+```
+This raises a meta-question -- how does one efficiently contact DarcsDen people?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12735
