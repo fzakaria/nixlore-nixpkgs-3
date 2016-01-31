@@ -1,15 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] email: init at d9fd259f
-Date: Sun, 31 Jan 2016 14:50:21 +0000
-Message-ID: <12708.c177515035@nixpkgs.nixlore.dev>
-In-Reply-To: <12708@nixpkgs.nixlore.dev>
-References: <12708@nixpkgs.nixlore.dev>
+Subject: Re: mdadm udev rules have references to /usr/bin
+Date: Sun, 31 Jan 2016 14:52:33 +0000
+Message-ID: <12722.c177515297@nixpkgs.nixlore.dev>
+In-Reply-To: <12722@nixpkgs.nixlore.dev>
+References: <12722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12708#issuecomment-177515035
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12722#issuecomment-177515297
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the eMail project doesn't version itself, I wasn't sure how to handle that in the nix expression.  Should I put the commit hash in the name, like "email-d9fd259f", or make up my own version like "email-1", or ... ?
+Probably caused by 5e227e6f1d047822972fa75c1b913aaa82e5de1f, will fix it once I get home.
