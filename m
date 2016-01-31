@@ -1,111 +1,113 @@
 From: "Arnold Krille" <arnold@arnoldarts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] Add IPv6 addresses to container config
-Date: Sun, 31 Jan 2016 21:26:39 +0000
-Message-ID: <12736.patch.89f24fa54bcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] clean up the containers.
+Date: Sun, 31 Jan 2016 21:26:40 +0000
+Message-ID: <12736.patch.58aa9bfe8ee8@nixpkgs.nixlore.dev>
 In-Reply-To: <12736@nixpkgs.nixlore.dev>
 References: <12736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12736/commits/89f24fa54bcb268687ced13eba232e87dfe458fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12736/commits/58aa9bfe8ee8e7054623188315bc98fa87d74cb0
 X-GitHub-Login: kampfschlaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+hostBridge now takes precedence over hostAddress and hostAddress6.
 ---
- nixos/modules/virtualisation/containers.nix | 38 +++++++++++++++++++--
- 1 file changed, 36 insertions(+), 2 deletions(-)
+ nixos/modules/virtualisation/containers.nix | 50 ++++++++++-----------
+ 1 file changed, 23 insertions(+), 27 deletions(-)
 
 diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-index b373e59897ab..0e750436fd28 100644
+index 0e750436fd28..56944d02c343 100644
 --- a/nixos/modules/virtualisation/containers.nix
 +++ b/nixos/modules/virtualisation/containers.nix
-@@ -110,6 +110,15 @@ in
+@@ -101,12 +101,22 @@ in
                '';
              };
  
-+            hostAddress6 = mkOption {
++            hostBridge = mkOption {
 +              type = types.nullOr types.string;
 +              default = null;
-+              example = "fc00::1";
++              example = "br0";
 +              description = ''
-+                The IPv6 address assigned to the host interface.
++                Put the host-side of the veth-pair into the named bridge.
++                Only one of hostAddress* or hostBridge can be given.
 +              '';
 +            };
-+
-             hostBridge = mkOption {
+             hostAddress = mkOption {
                type = types.nullOr types.string;
                default = null;
-@@ -131,6 +140,16 @@ in
+               example = "10.231.136.1";
+               description = ''
+                 The IPv4 address assigned to the host interface.
++                (Not used when hostBridge is set.)
                '';
              };
  
-+            localAddress6 = mkOption {
-+              type = types.nullOr types.string;
-+              default = null;
-+              example = "fc00::2";
-+              description = ''
-+                The IPv6 address assigned to <literal>eth0</literal>
-+                in the container.
-+              '';
-+            };
-+
-             interfaces = mkOption {
-               type = types.listOf types.string;
-               default = [];
-@@ -267,8 +286,11 @@ in
-               --bind="/nix/var/nix/profiles/per-container/$INSTANCE:/nix/var/nix/profiles" \
-               --bind="/nix/var/nix/gcroots/per-container/$INSTANCE:/nix/var/nix/gcroots" \
-               --setenv PRIVATE_NETWORK="$PRIVATE_NETWORK" \
-+              --setenv HOST_BRIDGE="$HOST_BRIDGE" \
-               --setenv HOST_ADDRESS="$HOST_ADDRESS" \
-               --setenv LOCAL_ADDRESS="$LOCAL_ADDRESS" \
-+              --setenv HOST_ADDRESS6="$HOST_ADDRESS6" \
-+              --setenv LOCAL_ADDRESS6="$LOCAL_ADDRESS6" \
-               --setenv PATH="$PATH" \
-               ${containerInit} "''${SYSTEM_PATH:-/nix/var/nix/profiles/system}/init"
-           '';
-@@ -280,6 +302,9 @@ in
+@@ -116,19 +126,10 @@ in
+               example = "fc00::1";
+               description = ''
+                 The IPv6 address assigned to the host interface.
++                (Not used when hostBridge is set.)
+               '';
+             };
+ 
+-            hostBridge = mkOption {
+-              type = types.nullOr types.string;
+-              default = null;
+-              example = "br0";
+-              description = ''
+-                Put the host-side of the veth-pair into the named bridge.
+-                CAUTION: only one of hostAddress or hostBridge can be given.
+-                         hostAddress currently takes precedence
+-              '';
+-            };
+ 
+             localAddress = mkOption {
+               type = types.nullOr types.string;
+@@ -229,11 +230,6 @@ in
+             # Clean up existing machined registration and interfaces.
+             machinectl terminate "$INSTANCE" 2> /dev/null || true
+ 
+-            if [ "$PRIVATE_NETWORK" = 1 ]; then
+-              ip link del dev "ve-$INSTANCE" 2> /dev/null || true
+-            fi
+-
+-
+             if [ "$PRIVATE_NETWORK" = 1 ]; then
+               ip link del dev "ve-$INSTANCE" 2> /dev/null || true
+             fi
+@@ -300,21 +296,21 @@ in
+             if [ "$PRIVATE_NETWORK" = 1 ]; then
+               ifaceHost=ve-$INSTANCE
                ip link set dev $ifaceHost up
-               if [ -n "$HOST_ADDRESS" ]; then
-                 ip addr add $HOST_ADDRESS dev $ifaceHost
-+                if [ -n "$HOST_ADDRESS6" ]; then
-+                  ip addr add $HOST_ADDRESS6 dev $ifaceHost
+-              if [ -n "$HOST_ADDRESS" ]; then
+-                ip addr add $HOST_ADDRESS dev $ifaceHost
++              if [ -n "$HOST_BRIDGE" ]; then
++                ip link set dev $ifaceHost master $HOST_BRIDGE
++              else
++                if [ -n "$HOST_ADDRESS" ]; then
++                  ip addr add $HOST_ADDRESS dev $ifaceHost
 +                fi
-               else
-                 if [ -n "$HOST_BRIDGE" ]; then
-                   ip link set dev $ifaceHost master $HOST_BRIDGE
-@@ -288,6 +313,9 @@ in
-               if [ -n "$LOCAL_ADDRESS" -a -z "$HOST_BRIDGE" ]; then
-                 ip route add $LOCAL_ADDRESS dev $ifaceHost
+                 if [ -n "$HOST_ADDRESS6" ]; then
+-                  ip addr add $HOST_ADDRESS6 dev $ifaceHost
++                  ip -6 addr add $HOST_ADDRESS6 dev $ifaceHost
+                 fi
+-              else
+-                if [ -n "$HOST_BRIDGE" ]; then
+-                  ip link set dev $ifaceHost master $HOST_BRIDGE
++                if [ -n "$LOCAL_ADDRESS" ]; then
++                  ip route add $LOCAL_ADDRESS dev $ifaceHost
++                fi
++                if [ -n "$LOCAL_ADDRESS6" ]; then
++                  ip -6 route add $LOCAL_ADDRESS6 dev $ifaceHost
+                 fi
+-              fi
+-              if [ -n "$LOCAL_ADDRESS" -a -z "$HOST_BRIDGE" ]; then
+-                ip route add $LOCAL_ADDRESS dev $ifaceHost
+-              fi
+-              if [ -n "$LOCAL_ADDRESS6" -a -z "$HOST_BRIDGE" ]; then
+-                ip route add $LOCAL_ADDRESS6 dev $ifaceHost
                fi
-+              if [ -n "$LOCAL_ADDRESS6" -a -z "$HOST_BRIDGE" ]; then
-+                ip route add $LOCAL_ADDRESS6 dev $ifaceHost
-+              fi
              fi
  
-             # Get the leader PID so that we can signal it in
-@@ -352,15 +380,21 @@ in
-             SYSTEM_PATH=${cfg.path}
-             ${optionalString cfg.privateNetwork ''
-               PRIVATE_NETWORK=1
-+              ${optionalString (cfg.hostBridge != null) ''
-+                HOST_BRIDGE=${cfg.hostBridge}
-+              ''}
-               ${optionalString (cfg.hostAddress != null) ''
-                 HOST_ADDRESS=${cfg.hostAddress}
-               ''}
--              ${optionalString (cfg.hostBridge != null) ''
--                HOST_BRIDGE=${cfg.hostBridge}
-+              ${optionalString (cfg.hostAddress6 != null) ''
-+                HOST_ADDRESS6=${cfg.hostAddress6}
-               ''}
-               ${optionalString (cfg.localAddress != null) ''
-                 LOCAL_ADDRESS=${cfg.localAddress}
-               ''}
-+              ${optionalString (cfg.localAddress6 != null) ''
-+                LOCAL_ADDRESS6=${cfg.localAddress6}
-+              ''}
-             ''}
-              INTERFACES="${toString cfg.interfaces}"
-            ${optionalString cfg.autoStart ''
