@@ -1,46 +1,23 @@
-From: "Artjom Vejsel" <akawolf0@gmail.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deadbeef: ape plugin fix
-Date: Sun, 31 Jan 2016 09:20:18 +0000
-Message-ID: <12712.patch.f650fed9e543@nixpkgs.nixlore.dev>
-In-Reply-To: <12712@nixpkgs.nixlore.dev>
-References: <12712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix chromium's pepper flash
+Date: Sun, 31 Jan 2016 09:45:17 +0000
+Message-ID: <12713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12712/commits/f650fed9e543f794de68579093c1ef8283ba91a8
-X-GitHub-Login: akaWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12713
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/deadbeef/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+This is a bit of a fragile fix, but I don't know enough nix to fix it more robustly.
 
-diff --git a/pkgs/applications/audio/deadbeef/default.nix b/pkgs/applications/audio/deadbeef/default.nix
-index 2663f5592f78..1a2b4b7cc879 100644
---- a/pkgs/applications/audio/deadbeef/default.nix
-+++ b/pkgs/applications/audio/deadbeef/default.nix
-@@ -12,6 +12,7 @@
- , midiSupport ? false, wildmidi ? null
- , wavpackSupport ? false, wavpack ? null
- , ffmpegSupport ? false, ffmpeg ? null
-+, apeSupport ? true, yasm ? null
- # misc plugins
- , zipSupport ? true, libzip ? null
- , artworkSupport ? true, imlib2 ? null
-@@ -38,6 +39,7 @@ assert cdaSupport -> (libcdio != null && libcddb != null);
- assert aacSupport -> faad2 != null;
- assert zipSupport -> libzip != null;
- assert ffmpegSupport -> ffmpeg != null;
-+assert apeSupport -> yasm != null;
- assert artworkSupport -> imlib2 != null;
- assert hotkeysSupport -> libX11 != null;
- assert osdSupport -> dbus != null;
-@@ -68,6 +70,7 @@ stdenv.mkDerivation rec {
-     ++ optional aacSupport faad2
-     ++ optional zipSupport libzip
-     ++ optional ffmpegSupport ffmpeg
-+    ++ optional apeSupport yasm
-     ++ optional artworkSupport imlib2
-     ++ optional hotkeysSupport libX11
-     ++ optional osdSupport dbus
+This reorders the `allowedVars` so that `flashVersion` is replaced before `flash` to avoid the buggy behavior.
+
+CC: @vcunat 
+
+Addresses #12710.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12713
+base-commit: f7af2272a2ea8f12eecd337aee046345172bebec
