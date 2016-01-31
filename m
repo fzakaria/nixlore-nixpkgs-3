@@ -1,15 +1,15 @@
-From: "a1russell" <a1russell@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine unstable: 1.9.1 -> 1.9.2
-Date: Sun, 31 Jan 2016 20:37:57 +0000
-Message-ID: <12730.c177604045@nixpkgs.nixlore.dev>
-In-Reply-To: <12730@nixpkgs.nixlore.dev>
-References: <12730@nixpkgs.nixlore.dev>
+Subject: Re: ghc801: cabal doesn't build
+Date: Sun, 31 Jan 2016 20:38:29 +0000
+Message-ID: <12726.c177604078@nixpkgs.nixlore.dev>
+In-Reply-To: <12726@nixpkgs.nixlore.dev>
+References: <12726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12730#issuecomment-177604045
-X-GitHub-Login: a1russell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12726#issuecomment-177604078
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can see from the build failure what the hash would be, but how would I normally know? Why is it related?
+`master` pulls in 1.22.4, whereas the latest version is 1.22.7.. could it be the reason?
