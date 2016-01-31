@@ -1,36 +1,54 @@
-From: "Anne Jan Brouwer" <brouwer@annejan.com>
+From: "Christoph Hrdinka" <c.github@hrdinka.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qtpass: 1.0.6 -> 1.1.0
-Date: Sun, 31 Jan 2016 20:44:50 +0000
-Message-ID: <12733.patch.2924099daef3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qtpass: use wrapQtProgramm instead of standard wrapper
+Date: Sun, 31 Jan 2016 20:44:51 +0000
+Message-ID: <12733.patch.12ecc1ceb320@nixpkgs.nixlore.dev>
 In-Reply-To: <12733@nixpkgs.nixlore.dev>
 References: <12733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12733/commits/2924099daef38ddb569a5cea26628c22f739c51e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12733/commits/12ecc1ceb3202c64d706a2cde950ced592fa552b
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/qtpass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/qtpass/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/applications/misc/qtpass/default.nix b/pkgs/applications/misc/qtpass/default.nix
-index 940aa8eb4bf4..c3080975f0b2 100644
+index c3080975f0b2..08e7f834d6bb 100644
 --- a/pkgs/applications/misc/qtpass/default.nix
 +++ b/pkgs/applications/misc/qtpass/default.nix
-@@ -2,11 +2,11 @@
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, git, gnupg, makeWrapper, pass, qtbase, qttools }:
++{ stdenv, fetchurl, git, gnupg, makeQtWrapper, pass, qtbase, qtsvg, qttools }:
  
  stdenv.mkDerivation rec {
    name = "qtpass-${version}";
--  version = "1.0.6";
-+  version = "1.1.0";
- 
-   src = fetchurl {
-     url = "https://github.com/IJHack/qtpass/archive/v${version}.tar.gz";
--    sha256 = "ccad9a06e3efa23278fa3e958185bf24fb3800874d8165be4ae6649706a2ab1c";
-+    sha256 = "60b458062f54184057e55dbd9c93958a8bf845244ffd70b9cb31bf58697f0dc6";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "60b458062f54184057e55dbd9c93958a8bf845244ffd70b9cb31bf58697f0dc6";
    };
  
-   buildInputs = [ git gnupg makeWrapper pass qtbase qttools ];
+-  buildInputs = [ git gnupg makeWrapper pass qtbase qttools ];
++  buildInputs = [ git gnupg makeQtWrapper pass qtbase qtsvg qttools ];
+ 
+   configurePhase = "qmake CONFIG+=release PREFIX=$out DESTDIR=$out";
+ 
+@@ -18,11 +18,11 @@ stdenv.mkDerivation rec {
+     mv $out/qtpass $out/bin
+   '';
+ 
+-  postInstall = ''
+-    wrapProgram $out/bin/qtpass \
+-        --suffix PATH : ${git}/bin \
+-        --suffix PATH : ${gnupg}/bin \
+-        --suffix PATH : ${pass}/bin
++  postFixup = ''
++    wrapQtProgram $out/bin/qtpass \
++      --suffix PATH : ${git}/bin \
++      --suffix PATH : ${gnupg}/bin \
++      --suffix PATH : ${pass}/bin
+   '';
+ 
+   meta = with stdenv.lib; {
