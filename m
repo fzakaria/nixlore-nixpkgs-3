@@ -1,20 +1,21 @@
-From: "annejan" <annejan@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtpass: 1.0.6 -> 1.1.0
-Date: Sun, 31 Jan 2016 19:34:43 +0000
-Message-ID: <12624.c177594427@nixpkgs.nixlore.dev>
-In-Reply-To: <12624@nixpkgs.nixlore.dev>
-References: <12624@nixpkgs.nixlore.dev>
+Subject: Re: The URL to the Nix expression linked from the package list is broken
+Date: Sun, 31 Jan 2016 19:35:29 +0000
+Message-ID: <12729.c177594482@nixpkgs.nixlore.dev>
+In-Reply-To: <12729@nixpkgs.nixlore.dev>
+References: <12729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12624#issuecomment-177594427
-X-GitHub-Login: annejan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12729#issuecomment-177594482
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compiled into the executable.
-It's tiny svg's.
+Sorry, I assumed they were all broken. Try searching for `lapack`. You'll get some `atlas` and `lapack` results. If you click on any of them, there's stuff like
 
-Might change in the future but for now the qrc is compiled in.
+```
+Nix expression: pkgs/development/libraries/science/math/atlas/default.nix
+```
 
-When a freedesktop icon theme is available, the icons are used from that instead.
+And although the path displayed to the user is correct, the underlying hyperlink takes us to a broken GitHub URL.
