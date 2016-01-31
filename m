@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtpass: 1.0.6 -> 1.1.0
-Date: Sun, 31 Jan 2016 20:54:29 +0000
-Message-ID: <12733.merged.1454273669@nixpkgs.nixlore.dev>
-In-Reply-To: <12733@nixpkgs.nixlore.dev>
-References: <12733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ghc8 upper bounds
+Date: Sun, 31 Jan 2016 20:54:30 +0000
+Message-ID: <12731.closed.1454273670@nixpkgs.nixlore.dev>
+In-Reply-To: <12731@nixpkgs.nixlore.dev>
+References: <12731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12733
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12731
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 698b14c1c9843e7e5b6e0e5c50baac060694f8bc.
+Closed without merging.
