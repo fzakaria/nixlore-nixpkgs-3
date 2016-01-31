@@ -1,17 +1,35 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv unpacking: Preserve timestamps when copying files breaks zipfiles
-Date: Sun, 31 Jan 2016 21:01:42 +0000
-Message-ID: <12663.c177609637@nixpkgs.nixlore.dev>
-In-Reply-To: <12663@nixpkgs.nixlore.dev>
-References: <12663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] desktop manager service: fix and improve default error
+Date: Sun, 31 Jan 2016 21:01:59 +0000
+Message-ID: <12734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12663#issuecomment-177609637
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12734
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat tests are due to `setuptools` bump, which forces tests to be ran even if they don't exist. This is an issue on Python 3.x.
+Before the error if the wrong default desktop was chosen would be:
 
-The failures with this change are related to our installation method using wheels. Basically we create a wheel (zip file) and then install it. That's the preferred Python way of doing binary installs. As an example see http://hydra.nixos.org/build/31373731/nixlog/1/raw
+```
+/nixpkgs-channels/lib/modules.nix:282:11:
+Default desktop manager ($(defaultDM)) not found.
+```
+
+which has the string interpolation done incorrectly. Now that is fixed
+and it is more user-friendly as:
+
+```
+/nixpkgs-channels/lib/modules.nix:282:11:
+Default desktop manager (gnome) not found.
+Probably you want to change
+  services.xserver.desktopManager.default = "gnome";
+to one of
+  services.xserver.desktopManager.default = "gnome3";
+  services.xserver.desktopManager.default = "none";
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12734
+base-commit: 698b14c1c9843e7e5b6e0e5c50baac060694f8bc
