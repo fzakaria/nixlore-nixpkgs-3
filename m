@@ -1,22 +1,22 @@
-From: "heydojo" <heydojo@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Links does not support SSL
-Date: Sun, 31 Jan 2016 00:55:14 +0000
-Message-ID: <12623.c177350426@nixpkgs.nixlore.dev>
-In-Reply-To: <12623@nixpkgs.nixlore.dev>
-References: <12623@nixpkgs.nixlore.dev>
+Subject: Re: Emacs overrides user-set colors
+Date: Sun, 31 Jan 2016 02:00:09 +0000
+Message-ID: <12704.c177357628@nixpkgs.nixlore.dev>
+In-Reply-To: <12704@nixpkgs.nixlore.dev>
+References: <12704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12623#issuecomment-177350426
-X-GitHub-Login: heydojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12704#issuecomment-177357628
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aragnon you should install links2.
-I just tried it and visited wikipedia using
+One workaround:
 
 ```
-links https://wikipedia.com/
+;; For the end of .emacs
+(setq default-frame-alist nil)
 ```
 
-The links package is really old and should really be removed. I think it might be there for historic reasons but I do not know exactly.
+Investigation proceeding.
