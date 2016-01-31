@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "akaWolf" <akaWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: External usb mounted only in ro
-Date: Sun, 31 Jan 2016 09:13:54 +0000
-Message-ID: <12705.c177446823@nixpkgs.nixlore.dev>
-In-Reply-To: <12705@nixpkgs.nixlore.dev>
-References: <12705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deadbeef: ape plugin fix
+Date: Sun, 31 Jan 2016 09:20:17 +0000
+Message-ID: <12712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12705#issuecomment-177446823
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12712
+X-GitHub-Login: akaWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could it be NTFS? I had similar experience due to not having ntfs-3g and in-kernel driver only supporting reading.
+Fix APE plugin for deadbeef.
+As you can see http://hydra.nixos.org/build/31230604/nixlog/1/raw
+deadbeef require yasm for build that plugin.
+Just give him yasm.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12712
+base-commit: f7af2272a2ea8f12eecd337aee046345172bebec
