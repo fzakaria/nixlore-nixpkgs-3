@@ -1,16 +1,15 @@
-From: "heydojo" <heydojo@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 47.0.2526.106 - > 48.0.2564.97 (security fixes)
-Date: Sun, 31 Jan 2016 10:29:39 +0000
-Message-ID: <12692.c177458886@nixpkgs.nixlore.dev>
-In-Reply-To: <12692@nixpkgs.nixlore.dev>
-References: <12692@nixpkgs.nixlore.dev>
+Subject: Re: Links does not support SSL
+Date: Sun, 31 Jan 2016 10:42:31 +0000
+Message-ID: <12623.c177463193@nixpkgs.nixlore.dev>
+In-Reply-To: <12623@nixpkgs.nixlore.dev>
+References: <12623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12692#issuecomment-177458886
-X-GitHub-Login: heydojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12623#issuecomment-177463193
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat wow! I just noticed. 49.0.2623.28 = beta 49.0.2623.23 = dev.
-(The dev version number is lower than beta.)
+@heydojo You're absolutely right. Debian removed links back in 2008: https://packages.qa.debian.org/l/links.html
