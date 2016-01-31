@@ -1,21 +1,24 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: monitor.nixos.org is outdated since quite some time
-Date: Sun, 31 Jan 2016 03:20:47 +0000
-Message-ID: <12703.c177371424@nixpkgs.nixlore.dev>
-In-Reply-To: <12703@nixpkgs.nixlore.dev>
-References: <12703@nixpkgs.nixlore.dev>
+Subject: Chromium + enablePepperFlash is now giving me chromium-binary-plugins-flashVersion.2.999.999
+Date: Sun, 31 Jan 2016 04:22:23 +0000
+Message-ID: <12710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12703#issuecomment-177371424
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12710
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will have some time the next week 
-to work on monitor as I'm about to 
-finish my current project. And it 
-would be nice indeed if we had a 
-backup maintainer, because the 
-current maintainers(including me) 
-aren't available even 90% of the time.
+This breaks a number of sites because they expect a Flash version of 10,1.
+
+|  |  |
+| --- | --- |
+| Name: | Shockwave Flash |
+| Description: | Shockwave Flash /nix/store/5bz75h4hk1nxbzak1rf7s207gipd6cgq-chromium-binary-plugins-flashVersion.2 r999 |
+| Version: | /nix/store/5bz75h4hk1nxbzak1rf7s207gipd6cgq-chromium-binary-plugins-flashVersion.2.999.999 |
+| Location: | /nix/store/5bz75h4hk1nxbzak1rf7s207gipd6cgq-chromium-binary-plugins-flash/lib/libpepflashplayer.so |
+| Type: | PPAPI (out-of-process) |
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12710
