@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] update bitcoin-xt and add bitcoin-classic
-Date: Sun, 31 Jan 2016 20:50:09 +0000
-Message-ID: <12706.c177606794@nixpkgs.nixlore.dev>
-In-Reply-To: <12706@nixpkgs.nixlore.dev>
-References: <12706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ghc8 upper bounds
+Date: Sun, 31 Jan 2016 20:52:27 +0000
+Message-ID: <12731.c177607566@nixpkgs.nixlore.dev>
+In-Reply-To: <12731@nixpkgs.nixlore.dev>
+References: <12731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12706#issuecomment-177606794
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12731#issuecomment-177607566
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I think that would be fine. The long description might attempt do describe the differences, but probably better not in this advertisement style.
+I've pushed an update to https://github.com/peti/nixpkgs/tree/haskell-updates. Once the test builds are through, I'll merge to `master`. Then the new version will be available.
