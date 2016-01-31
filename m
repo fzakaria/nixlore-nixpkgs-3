@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ntuckerxx" <ntuckerxx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pidgin: Apply patches to support newer libraries
-Date: Sun, 31 Jan 2016 08:13:47 +0000
-Message-ID: <10558.c177429806@nixpkgs.nixlore.dev>
-In-Reply-To: <10558@nixpkgs.nixlore.dev>
-References: <10558@nixpkgs.nixlore.dev>
+Subject: Re: darwin: ffmpeg build failure
+Date: Sun, 31 Jan 2016 08:26:46 +0000
+Message-ID: <10827.c177430493@nixpkgs.nixlore.dev>
+In-Reply-To: <10827@nixpkgs.nixlore.dev>
+References: <10827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10558#issuecomment-177429806
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10827#issuecomment-177430493
+X-GitHub-Login: ntuckerxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC I tried the update some time ago but there were some build issues I couldn't solve immediately.
+I share @davidak's confusion about where my nixpkgs should be coming from.  A fresh install following the "Get Nix" instructions from the wiki set me up to install things from nixpkgs-unstable, which still has this issue.  If I switch to master I'm able to build ffmpeg.  Does it make sense that the default channel is not master?
