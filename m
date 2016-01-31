@@ -1,15 +1,23 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Pre-generate fontconfig caches
-Date: Sun, 31 Jan 2016 11:27:28 +0000
-Message-ID: <12668.c177471109@nixpkgs.nixlore.dev>
-In-Reply-To: <12668@nixpkgs.nixlore.dev>
-References: <12668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openssl: 1.0.1q -> 1.0.1r - Security fixes
+Date: Sun, 31 Jan 2016 11:39:03 +0000
+Message-ID: <12716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12668#issuecomment-177471109
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12716
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aparten reported problems with this in https://github.com/NixOS/nixpkgs/issues/12648#issuecomment-177250358 -- please don't merge yet.
+- Fixes : man-in-the-middle protection (Logjam)
+- Fixes : CVE-2015-3197
+
+Please see https://www.openssl.org/news/secadv/20160128.txt
+for more info.
+
+WARNING! THIS COMMIT WILL CAUSE A MASS REBUILD IN NIXOS.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12716
+base-commit: 4160cd350c968342b3d9d4b57f11d656120d518f
