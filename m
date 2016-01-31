@@ -1,15 +1,15 @@
-From: "heydojo" <heydojo@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix chromium's pepper flash
-Date: Sun, 31 Jan 2016 11:51:31 +0000
-Message-ID: <12713.c177477805@nixpkgs.nixlore.dev>
-In-Reply-To: <12713@nixpkgs.nixlore.dev>
-References: <12713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.afew: 3f1e5e9 -> 9744c18
+Date: Sun, 31 Jan 2016 11:56:01 +0000
+Message-ID: <12677.c177478659@nixpkgs.nixlore.dev>
+In-Reply-To: <12677@nixpkgs.nixlore.dev>
+References: <12677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12713#issuecomment-177477805
-X-GitHub-Login: heydojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12677#issuecomment-177478659
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess this fixes why the bbc website tells me I need to install flash. :+1:
+@fpletz That certainly makes sense. Thanks. Better now?
