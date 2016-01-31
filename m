@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc801: cabal doesn't build
-Date: Sun, 31 Jan 2016 20:28:26 +0000
-Message-ID: <12726.c177602014@nixpkgs.nixlore.dev>
-In-Reply-To: <12726@nixpkgs.nixlore.dev>
-References: <12726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ghc8 upper bounds
+Date: Sun, 31 Jan 2016 20:30:01 +0000
+Message-ID: <12731.c177602211@nixpkgs.nixlore.dev>
+In-Reply-To: <12731@nixpkgs.nixlore.dev>
+References: <12731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12726#issuecomment-177602014
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12731#issuecomment-177602211
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know ... I suppose `cabal-install` should compile, so if it doesn't then that's a bug.
+..but I only see `pkgs/development/haskell-modules/configuration-ghc-8.0.x.nix` _referring_ to package versions, not defining them, and in the case of `circle-packing` I need a new version -- 0.1.0.5 isn't defined in `hackage-packages.nix`...
