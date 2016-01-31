@@ -1,15 +1,19 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc801: cabal doesn't build
-Date: Sun, 31 Jan 2016 20:38:29 +0000
-Message-ID: <12726.c177604078@nixpkgs.nixlore.dev>
-In-Reply-To: <12726@nixpkgs.nixlore.dev>
-References: <12726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qtpass: 1.0.6 -> 1.1.0
+Date: Sun, 31 Jan 2016 20:44:49 +0000
+Message-ID: <12733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12726#issuecomment-177604078
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12733
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`master` pulls in 1.22.4, whereas the latest version is 1.22.7.. could it be the reason?
+This updates qtpass to 1.1.0 (by @annejan) and uses `wrapQtProgram` instead of `wrapProgam` which sets QT's runtime variables correctly and therefore makes icons visible.
+
+Built and tested locally.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12733
+base-commit: 268d4699ece342da82ec9d4e716f21655a69d665
