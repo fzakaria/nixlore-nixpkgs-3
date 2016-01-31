@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine unstable: 1.9.1 -> 1.9.2
-Date: Sun, 31 Jan 2016 19:30:58 +0000
-Message-ID: <12730.c177594180@nixpkgs.nixlore.dev>
-In-Reply-To: <12730@nixpkgs.nixlore.dev>
-References: <12730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtpass: 1.0.6 -> 1.1.0
+Date: Sun, 31 Jan 2016 19:32:46 +0000
+Message-ID: <12624.c177594306@nixpkgs.nixlore.dev>
+In-Reply-To: <12624@nixpkgs.nixlore.dev>
+References: <12624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12730#issuecomment-177594180
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12624#issuecomment-177594306
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to implicitly update `staging.version` as well, but the hash isn't changed.
+The icon files won't be installed that's why they are missing. I haven't yet noticed that there are any. `make install` won't copy them. We could still copy them manually—where does `qtpass` expect the icons to be?
