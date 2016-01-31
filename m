@@ -1,22 +1,17 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs overrides user-set colors
-Date: Sun, 31 Jan 2016 02:00:09 +0000
-Message-ID: <12704.c177357628@nixpkgs.nixlore.dev>
-In-Reply-To: <12704@nixpkgs.nixlore.dev>
-References: <12704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] email: init at d9fd259f
+Date: Sun, 31 Jan 2016 02:57:55 +0000
+Message-ID: <12708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12704#issuecomment-177357628
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12708
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One workaround:
+tested on top of e6d42dfe.
 
-```
-;; For the end of .emacs
-(setq default-frame-alist nil)
-```
-
-Investigation proceeding.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12708
+base-commit: 35ca5a98ba50c66678f5427d941b43869192c7d2
