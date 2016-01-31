@@ -1,15 +1,15 @@
-From: "gridaphobe" <gridaphobe@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] WIP: splitting packages into multiple outputs
-Date: Fri, 29 Jan 2016 16:13:39 +0000
-Message-ID: <7701.c176840735@nixpkgs.nixlore.dev>
+Date: Sun, 31 Jan 2016 15:15:55 +0000
+Message-ID: <7701.c177520689@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701#issuecomment-176840735
-X-GitHub-Login: gridaphobe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701#issuecomment-177520689
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/31236366/nixlog/21 appears to be the source of the breakage on darwin.
+I'm now in the "runtime debugging" phase of testing my patches and I noticed that I don't have manpages for some programs, e.g. bash. Is that by design?
