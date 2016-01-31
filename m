@@ -1,28 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] Rust support for vimPlugins.youcompleteme
-Date: Sun, 31 Jan 2016 21:39:36 +0000
-Message-ID: <12330.c177622293@nixpkgs.nixlore.dev>
-In-Reply-To: <12330@nixpkgs.nixlore.dev>
-References: <12330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl-Software-License: 0.103010 -> 0.103011
+Date: Sun, 31 Jan 2016 23:12:23 +0000
+Message-ID: <12483.c177655737@nixpkgs.nixlore.dev>
+In-Reply-To: <12483@nixpkgs.nixlore.dev>
+References: <12483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12330#issuecomment-177622293
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12483#issuecomment-177655737
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will help you but at the end of the week,
-
-2016-01-31 18:27 GMT+03:00 Matthias Beyer notifications@github.com:
-
-> @jagajaga https://github.com/jagajaga I really could use some help here.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/12330#issuecomment-177522322.
-
-## 
-
-Sincerely,
-Arseniy Seroka
+Hi @pSub, is this OK for merge?
