@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Links does not support SSL
-Date: Sun, 31 Jan 2016 10:42:31 +0000
-Message-ID: <12623.c177463193@nixpkgs.nixlore.dev>
-In-Reply-To: <12623@nixpkgs.nixlore.dev>
-References: <12623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deadbeef: ape plugin fix
+Date: Sun, 31 Jan 2016 10:45:12 +0000
+Message-ID: <12712.merged.1454237112@nixpkgs.nixlore.dev>
+In-Reply-To: <12712@nixpkgs.nixlore.dev>
+References: <12712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12623#issuecomment-177463193
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12712
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@heydojo You're absolutely right. Debian removed links back in 2008: https://packages.qa.debian.org/l/links.html
+Merged into master as 979dd17bacae99fa2d551694f5a27efba3988081.
