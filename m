@@ -1,26 +1,21 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mdadm udev rules have references to /usr/bin
-Date: Sun, 31 Jan 2016 14:18:43 +0000
-Message-ID: <12722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Sonata music player (MPD client)
+Date: Sun, 31 Jan 2016 14:32:03 +0000
+Message-ID: <12720.c177512602@nixpkgs.nixlore.dev>
+In-Reply-To: <12720@nixpkgs.nixlore.dev>
+References: <12720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12722
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12720#issuecomment-177512602
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got this on udev rules build:
+Hi @multani, the first 2 patches are more due to the "unique" nature of NixOS than any problem with Sonata.
 
-```
-Consider fixing the following udev rules:
-/nix/store/pkam1pax1b46n2bzn3axkd3zi158a7fn-mdadm-3.3.4/lib/udev/rules.d/63-md-raid-arrays.rules
-/nix/store/pkam1pax1b46n2bzn3axkd3zi158a7fn-mdadm-3.3.4/lib/udev/rules.d/64-md-raid-assembly.rules
-```
+The 3rd, a fix for multani/sonata#41 relates to v1.7a2 which is earlier than the merge.
 
-I'm wary of touching these because I don't have an mdraid system to test.
+We can take any revision from GitHub, but I think a tagged version is best. Is it possible to make a new tag of a suitable revision for packaging? Ideally that tag would have the fix for multani/sonata#41 as well as the gtk.TextView segfault fix.
 
-cc @aszlig @wkennington (people who updated the package recently)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/12722
+Cheers
