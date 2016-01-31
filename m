@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] New/updated python packages related to the TREZOR hardware wallet
-Date: Sun, 31 Jan 2016 10:26:27 +0000
-Message-ID: <12530.merged.1454235987@nixpkgs.nixlore.dev>
-In-Reply-To: <12530@nixpkgs.nixlore.dev>
-References: <12530@nixpkgs.nixlore.dev>
+Subject: Re: Proposal: Change the default display manager
+Date: Sun, 31 Jan 2016 13:07:30 +0000
+Message-ID: <12516.c177497038@nixpkgs.nixlore.dev>
+In-Reply-To: <12516@nixpkgs.nixlore.dev>
+References: <12516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12530
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12516#issuecomment-177497038
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f80ba1fb465f554c8cbf1585ef3a53afba6f1d6.
+@heydojo Well, that is the heart of the problem. How can we know the specifics of slim incompatibilities/issues when there is no place like an official bugtracker to get that information? 
+After some googling it seems that it is related to how slim use pam sessions.  
+[Debian bugtracker](https://bugs.debian.org/cgi-bin/pkgreport.cgi?dist=unstable;package=slim) list about 30 slim bugs, 6 classified important, that might never be addressed. (the confirmed important bug was reported in 2009)
