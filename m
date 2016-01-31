@@ -1,15 +1,17 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtpass: 1.0.6 -> 1.1.0
-Date: Sun, 31 Jan 2016 19:44:20 +0000
-Message-ID: <12624.c177595895@nixpkgs.nixlore.dev>
-In-Reply-To: <12624@nixpkgs.nixlore.dev>
-References: <12624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e19: update
+Date: Sun, 31 Jan 2016 19:47:34 +0000
+Message-ID: <12599.c177596160@nixpkgs.nixlore.dev>
+In-Reply-To: <12599@nixpkgs.nixlore.dev>
+References: <12599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12624#issuecomment-177595895
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12599#issuecomment-177596160
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is the build log http://pastebin.com/2EUknaZJ
+I have done some thinking, if no one protests I will make a pull request that removes the enlightenment package (enlightenment16) from the nixpkgs, because it is not maintained, has no nixos module and because it solves the issue of naming e17+
+
+What do you guys think?
