@@ -1,15 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marathon: 0.8.1 -> 0.14.1
-Date: Sun, 31 Jan 2016 16:01:28 +0000
-Message-ID: <12673.c177534824@nixpkgs.nixlore.dev>
-In-Reply-To: <12673@nixpkgs.nixlore.dev>
-References: <12673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nvidia: Bump beta driver to 361.18
+Date: Sun, 31 Jan 2016 16:14:24 +0000
+Message-ID: <12719.c177539631@nixpkgs.nixlore.dev>
+In-Reply-To: <12719@nixpkgs.nixlore.dev>
+References: <12719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12673#issuecomment-177534824
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12719#issuecomment-177539631
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It'll work best if merged with https://github.com/NixOS/nixpkgs/pull/12572 because 0.26 is recommended Mesos version for Marathon >= 0.14.
+It seems we have no proper support for plugging in the beta driver. Currently we allow "nvidia" and "nvidiaLegacy*"  values of the drivers, so I suggest we just add "nvidiaBeta" to that list.
