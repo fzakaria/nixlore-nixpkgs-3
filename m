@@ -1,42 +1,31 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/91] qt55.qtbase: don't propagate extra Mesa dependency
-Date: Mon, 01 Feb 2016 03:20:27 +0000
-Message-ID: <12740.patch.302450dbfe81@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/91] qt55.qtbase: don't depend on makeWrapper
+Date: Mon, 01 Feb 2016 03:20:28 +0000
+Message-ID: <12740.patch.3cfb552bbce4@nixpkgs.nixlore.dev>
 In-Reply-To: <12740@nixpkgs.nixlore.dev>
 References: <12740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12740/commits/302450dbfe810cc00f55b447621a0f0ce8d90043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12740/commits/3cfb552bbce40a275348d3ba70d0f08b21b0c71f
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-5/5.5/qtbase/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/qt-5/5.5/qtbase/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/qt-5/5.5/qtbase/default.nix b/pkgs/development/libraries/qt-5/5.5/qtbase/default.nix
-index 18f04d4199db..755c9d92fb5c 100644
+index 755c9d92fb5c..f039973a9b94 100644
 --- a/pkgs/development/libraries/qt-5/5.5/qtbase/default.nix
 +++ b/pkgs/development/libraries/qt-5/5.5/qtbase/default.nix
-@@ -14,7 +14,7 @@
- , mysql ? null, postgresql ? null
+@@ -194,8 +194,6 @@ stdenv.mkDerivation {
  
- # options
--, mesaSupported, mesa, mesa_glu
-+, mesaSupported, mesa
- , buildDocs ? false
- , buildExamples ? false
- , buildTests ? false
-@@ -182,9 +182,7 @@ stdenv.mkDerivation {
-     zlib libjpeg libpng libtiff sqlite icu
-     xcbutil xcbutilimage xcbutilkeysyms xcbutilwm libxkbcommon
-   ]
--  # Qt doesn't directly need GLU (just GL), but many apps use, it's small and
--  # doesn't remain a runtime-dep if not used
--  ++ lib.optionals mesaSupported [ mesa mesa_glu ];
-+  ++ lib.optional mesaSupported mesa;
+   nativeBuildInputs = [ python perl pkgconfig ];
  
-   buildInputs =
-     [ bison flex gperf ruby ]
+-  propagatedNativeBuildInputs = [ makeWrapper ];
+-
+   # freetype-2.5.4 changed signedness of some struct fields
+   NIX_CFLAGS_COMPILE = "-Wno-error=sign-compare";
+ 
