@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GDM starts slowly when noto-fonts-cjk is installed
-Date: Mon, 01 Feb 2016 09:23:56 +0000
-Message-ID: <12648.c177872476@nixpkgs.nixlore.dev>
-In-Reply-To: <12648@nixpkgs.nixlore.dev>
-References: <12648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 47.0.2526.106 - > 48.0.2564.97
+Date: Mon, 01 Feb 2016 09:25:47 +0000
+Message-ID: <12717.c177872858@nixpkgs.nixlore.dev>
+In-Reply-To: <12717@nixpkgs.nixlore.dev>
+References: <12717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12648#issuecomment-177872476
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12717#issuecomment-177872858
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, this GDM behavior should be reported as a bug I think.
+Where did you get the bin hashes for dev version? The URLs in nixpkgs are still unable to download them. We should add some that can, or do something else about it.
