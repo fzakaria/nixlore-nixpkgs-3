@@ -1,19 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] udev service: generate hwdb database from all udev packages
-Date: Mon, 01 Feb 2016 12:00:20 +0000
-Message-ID: <12724.c177938215@nixpkgs.nixlore.dev>
+Date: Mon, 01 Feb 2016 12:09:59 +0000
+Message-ID: <12724.c177942117@nixpkgs.nixlore.dev>
 In-Reply-To: <12724@nixpkgs.nixlore.dev>
 References: <12724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12724#issuecomment-177938215
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12724#issuecomment-177942117
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Increases in closure size affect how long it takes to deploy a machine via NixOps, etc. Also, when cached data is stored in /var/cache, we store only one version at a time; by contrast, keeping it in the Nix store might cause us to store many different versions (in the worst case, one for each generation of the system profile).
+Ah, I see now. Indeed, there is some value in generating cache files on boot then, but I can't see how to do this easily in this case (we now can have multiple dependencies), while also switching to new hwdb on a NixOS switch without a reboot or a manual regeneration.
 
-In the case of hwdb.bin, the size of ~6 MB is not a huge problem, but not entirely trivial either.
-
-As an aside (regarding the immutable /etc): we used to keep hwdb.bin in /var, but for some reason that's no longer the case, even though the systemd Nix expression still has `makeFlags = "hwdb_bin=/var/lib/udev/hwdb.bin"`.
+A quick question: we may want to drop this make flag, but this would be a mass rebuild. I have just pushed (mass-rebuildy) `fontconfig` updates to staging and Hydra has not yet evaluated them -- maybe quickly throw the patch on a departing train?
