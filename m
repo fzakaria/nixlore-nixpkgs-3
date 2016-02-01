@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "henrytill" <henrytill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mr: 1.20150503 -> 1.20160123
-Date: Mon, 01 Feb 2016 16:26:06 +0000
-Message-ID: <12750.c178055371@nixpkgs.nixlore.dev>
-In-Reply-To: <12750@nixpkgs.nixlore.dev>
-References: <12750@nixpkgs.nixlore.dev>
+Subject: Re: faust2 won't build anymore
+Date: Mon, 01 Feb 2016 16:27:52 +0000
+Message-ID: <12749.c178056371@nixpkgs.nixlore.dev>
+In-Reply-To: <12749@nixpkgs.nixlore.dev>
+References: <12749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12750#issuecomment-178055371
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12749#issuecomment-178056371
+X-GitHub-Login: henrytill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @antono, @urkud and @oxij to be potential reviewers
+cc @magnetophon
