@@ -1,23 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lighttable: update from 0.7.2 to 0.8.1
-Date: Mon, 01 Feb 2016 15:37:32 +0000
-Message-ID: <12732.c178027381@nixpkgs.nixlore.dev>
-In-Reply-To: <12732@nixpkgs.nixlore.dev>
-References: <12732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ftputil init at 3.3
+Date: Mon, 01 Feb 2016 15:40:33 +0000
+Message-ID: <12747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12732#issuecomment-178027381
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12747
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matejc that was the case with previous version of lighttable expression. As now the `light` script is used instead of wrapper, we can use it's feature to set link
-
-extract from https://github.com/LightTable/LightTable/blob/master/deploy/platform/linux/light
-
-```
-ln -snf "${folder}/${LIBUDEV_1}" "${HERE}/${LIBUDEV_0}"
-```
-
-but that's a very minor complain, current solution works nice
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12747
+base-commit: 678762dcced997da291d6ef66ec0dba487cf88e5
