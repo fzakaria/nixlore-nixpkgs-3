@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Kill SSL_CERT_FILE (aka fix openssl/curl config)
-Date: Mon, 01 Feb 2016 16:30:45 +0000
-Message-ID: <12748.c178057248@nixpkgs.nixlore.dev>
-In-Reply-To: <12748@nixpkgs.nixlore.dev>
-References: <12748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add nix packages for plugins for Jenkins + allow using them in the service config.
+Date: Mon, 01 Feb 2016 16:35:47 +0000
+Message-ID: <12743.c178059279@nixpkgs.nixlore.dev>
+In-Reply-To: <12743@nixpkgs.nixlore.dev>
+References: <12743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12748#issuecomment-178057248
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12743#issuecomment-178059279
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using a mass-rebuild config change isn't very good for non-NixOS Linux systems (for Darwin it would be probably fine). I thought we would still honor SSL_CERT_FILE (or a similar variable) and leave it undefined on NixOS.
+Doesn't the hash change when a plugin gets updated, since it points to the latest version? I think it should use fixed versions if possible.
