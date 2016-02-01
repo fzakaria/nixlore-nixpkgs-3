@@ -1,15 +1,28 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "simonvandel" <simonvandel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: EC2 EBS instances use ephemeral disks for /nix unionfs
-Date: Mon, 01 Feb 2016 17:18:04 +0000
-Message-ID: <12613.c178076332@nixpkgs.nixlore.dev>
-In-Reply-To: <12613@nixpkgs.nixlore.dev>
-References: <12613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Hunspell: add wrapper to include dictionaries
+Date: Mon, 01 Feb 2016 17:58:22 +0000
+Message-ID: <12752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12613#issuecomment-178076332
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12752
+X-GitHub-Login: simonvandel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I too think that this is an issue having just spent half an hour figuring out why my `/tmp` is full. I'm trying to figure out when this changed because I deployed servers not too long ago that have `/nix` on the root disk, not on the 4G `/disk0` volume.
+Hunspell could not find dictionaries, so this wrapper adds a way for Hunspell to find them.
+Use like this:
+
+``` nix
+(hunspellWithDicts (with hunspellDicts; [en-us en-gb-ise]))
+```
+
+This does not affect the `hunspell` attribute which some packages (e.g firefox) depend on. This means (I think) that Hunspell can not find any system dictionaries in those packages.
+
+One way would be to patch Hunspell to look at some place in the nix profile or `/run/current-system/sw/`, but that seems somewhat static as the dictionaries have to be in the system path. 
+
+Any ideas how this can be solved?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12752
+base-commit: 45c218f893d38f94cd62fc256117b9fb1a0d1749
