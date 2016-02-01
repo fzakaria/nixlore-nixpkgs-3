@@ -1,28 +1,55 @@
-From: "simonvandel" <simonvandel@users.noreply.github.com>
+From: "Simon Vandel Sillesen" <simon.vandel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Hunspell: add wrapper to include dictionaries
-Date: Mon, 01 Feb 2016 17:58:22 +0000
-Message-ID: <12752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Hunspell: add wrapper to include dictionaries
+Date: Mon, 01 Feb 2016 17:58:23 +0000
+Message-ID: <12752.patch.b34b05b3b8ca@nixpkgs.nixlore.dev>
+In-Reply-To: <12752@nixpkgs.nixlore.dev>
+References: <12752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12752/commits/b34b05b3b8ca274da28184371382d683100a806c
 X-GitHub-Login: simonvandel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hunspell could not find dictionaries, so this wrapper adds a way for Hunspell to find them.
-Use like this:
-
-``` nix
+use like this:
 (hunspellWithDicts (with hunspellDicts; [en-us en-gb-ise]))
-```
-
-This does not affect the `hunspell` attribute which some packages (e.g firefox) depend on. This means (I think) that Hunspell can not find any system dictionaries in those packages.
-
-One way would be to patch Hunspell to look at some place in the nix profile or `/run/current-system/sw/`, but that seems somewhat static as the dictionaries have to be in the system path. 
-
-Any ideas how this can be solved?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/12752
-base-commit: 45c218f893d38f94cd62fc256117b9fb1a0d1749
+ pkgs/development/libraries/hunspell/wrapper.nix | 13 +++++++++++++
+ pkgs/top-level/all-packages.nix                 |  2 ++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/development/libraries/hunspell/wrapper.nix
+
+diff --git a/pkgs/development/libraries/hunspell/wrapper.nix b/pkgs/development/libraries/hunspell/wrapper.nix
+new file mode 100644
+index 000000000000..88f18e6283de
+--- /dev/null
++++ b/pkgs/development/libraries/hunspell/wrapper.nix
+@@ -0,0 +1,13 @@
++{ stdenv, lib, hunspell, makeWrapper, dicts ? [] }:
++with lib;
++let
++  searchPath = makeSearchPath "share/hunspell" dicts;
++in
++stdenv.mkDerivation {
++  name = (appendToName "with-dicts" hunspell).name;
++  buildInputs = [ makeWrapper ];
++  buildCommand = ''
++    makeWrapper ${hunspell}/bin/hunspell $out/bin/hunspell --prefix DICPATH : ${searchPath}
++  '';
++  inherit (hunspell) meta;
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 92fd1d49a661..962283f71321 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6856,6 +6856,8 @@ let
+ 
+   hunspellDicts = recurseIntoAttrs (callPackages ../development/libraries/hunspell/dictionaries.nix {});
+ 
++  hunspellWithDicts = dicts: callPackage ../development/libraries/hunspell/wrapper.nix { inherit dicts; };
++
+   hwloc = callPackage ../development/libraries/hwloc {};
+ 
+   hydraAntLogger = callPackage ../development/libraries/java/hydra-ant-logger { };
