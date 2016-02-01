@@ -1,15 +1,31 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GDM starts slowly when noto-fonts-cjk is installed
-Date: Mon, 01 Feb 2016 09:43:51 +0000
-Message-ID: <12648.c177878296@nixpkgs.nixlore.dev>
-In-Reply-To: <12648@nixpkgs.nixlore.dev>
-References: <12648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nvidia: Bump beta driver to 361.18
+Date: Mon, 01 Feb 2016 09:57:01 +0000
+Message-ID: <12719.c177884348@nixpkgs.nixlore.dev>
+In-Reply-To: <12719@nixpkgs.nixlore.dev>
+References: <12719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12648#issuecomment-177878296
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12719#issuecomment-177884348
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat no idea, never used gdm with anything else than gnome. Probably some service that is enabled by gnome3 is required by gdm, but gdm doesn't enable it.
+Will you test running the beta drivers? Additional code for my suggestion is simple:
+
+``` diff
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index 7115769..e89f574 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -14,6 +14,8 @@ let
+   nvidiaForKernel = kernelPackages:
+     if elem "nvidia" drivers then
+         kernelPackages.nvidia_x11
++    else if elem "nvidiaBeta" drivers then
++      kernelPackages.nvidia_x11_beta
+     else if elem "nvidiaLegacy173" drivers then
+       kernelPackages.nvidia_x11_legacy173
+     else if elem "nvidiaLegacy304" drivers then
+```
