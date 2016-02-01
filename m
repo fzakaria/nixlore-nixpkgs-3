@@ -1,10 +1,12 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "Jos van den Oever" <jos@vandenoever.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] davmail: 4.7.0 -> 4.7.1
-Date: Mon, 01 Feb 2016 20:12:57 +0000
-Message-ID: <12754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] davmail: 4.7.0 -> 4.7.1
+Date: Mon, 01 Feb 2016 20:12:58 +0000
+Message-ID: <12754.patch.cf327c3dcfd4@nixpkgs.nixlore.dev>
+In-Reply-To: <12754@nixpkgs.nixlore.dev>
+References: <12754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12754/commits/cf327c3dcfd442cea4368d76c59f72dcd5da6768
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +23,25 @@ Enhancement:
 
 Carddav:
 - Carddav: fix regression on contact update with empty field triggering DeleteItemField
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/12754
-base-commit: 9fe0c23a23507d166d23dede5c3176eadd89e2b6
+ pkgs/applications/networking/davmail/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/davmail/default.nix b/pkgs/applications/networking/davmail/default.nix
+index 7773fcaf0c47..5fc770624c21 100644
+--- a/pkgs/applications/networking/davmail/default.nix
++++ b/pkgs/applications/networking/davmail/default.nix
+@@ -1,10 +1,10 @@
+ { fetchurl, stdenv, jre, glib, libXtst, gtk, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "davmail-4.7.0";
++  name = "davmail-4.7.1";
+   src = fetchurl {
+-    url = "mirror://sourceforge/davmail/4.7.0/davmail-linux-x86_64-4.7.0-2408.tgz";
+-    sha256 = "1kasnqnvw8icm32m5vbvkpx5im1w4sifiaafb08rw4a1zn8asxv1";
++    url = "mirror://sourceforge/davmail/4.7.1/davmail-linux-x86_64-4.7.1-2416.tgz";
++    sha256 = "c3bf1a3a94f35586a3a8d2d28cdaf8c9514a8cf904a51fd74961e93909c9d2a4";
+   };
+ 
+   buildInputs = [ makeWrapper ];
