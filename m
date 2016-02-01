@@ -1,21 +1,17 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild pollutes current directory with "result" symlink
-Date: Mon, 01 Feb 2016 14:33:37 +0000
-Message-ID: <12665.c177995891@nixpkgs.nixlore.dev>
-In-Reply-To: <12665@nixpkgs.nixlore.dev>
-References: <12665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify: fix icons
+Date: Mon, 01 Feb 2016 14:34:07 +0000
+Message-ID: <12745.c177996129@nixpkgs.nixlore.dev>
+In-Reply-To: <12745@nixpkgs.nixlore.dev>
+References: <12745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12665#issuecomment-177995891
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12745#issuecomment-177996129
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For cleanup purposes, this should be relatively safe -- though, probably run it once with echo instead of rm, just to be sure.
+> As I see it, the icons could even be moved. Is there some kind of best practice for this?
 
-```
-nix-store --gc --print-roots | awk '{print $1}' | grep /result$ | sudo xargs rm
-```
-
-It will, of course, also delete any `result` symlinks you might want to keep. But you knew that.
+There is not an established practice here that I know of. I would hesitate to move them because the paths could be hard-coded into Spotify. I say, symlink the icons and err on the side of saving (a tiny amount of) space.
