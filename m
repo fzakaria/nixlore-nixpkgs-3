@@ -1,18 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: faust2 won't build anymore
-Date: Mon, 01 Feb 2016 16:39:05 +0000
-Message-ID: <12749.c178060546@nixpkgs.nixlore.dev>
-In-Reply-To: <12749@nixpkgs.nixlore.dev>
-References: <12749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] closure-size: move ncurses utilities to $out
+Date: Mon, 01 Feb 2016 16:46:49 +0000
+Message-ID: <12746.c178062863@nixpkgs.nixlore.dev>
+In-Reply-To: <12746@nixpkgs.nixlore.dev>
+References: <12746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12749#issuecomment-178060546
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12746#issuecomment-178062863
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bburdette Thanks for noticing. Good to know there are more faust users on NixOS.
-I don't know what the problem is, and unfortunately atm I don't have time to debug either. 
-
-Maybe @pmahoney can help.
+Actually, maybe these binaries aren't worth splitting into another output. They use just 56 kB (by `du`) which is rather negligible wrt. > 5 MB of $out on which the libs depend (terminfo stuff).
