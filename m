@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcjs: have Hydra build ghcjs packages
-Date: Mon, 01 Feb 2016 21:08:14 +0000
-Message-ID: <12739.c178190866@nixpkgs.nixlore.dev>
-In-Reply-To: <12739@nixpkgs.nixlore.dev>
-References: <12739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] builderDefsPackage cleanup
+Date: Mon, 01 Feb 2016 21:09:34 +0000
+Message-ID: <12701.merged.1454360974@nixpkgs.nixlore.dev>
+In-Reply-To: <12701@nixpkgs.nixlore.dev>
+References: <12701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12739#issuecomment-178190866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12701
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be great if platforms were set in the file itself, we eventually want to get rid of platforms in `release.nix`
+Merged into master as 0b3becb2697a8d0a00344cc3370a7d7ad67290fc.
