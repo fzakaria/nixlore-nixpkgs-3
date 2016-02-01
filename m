@@ -1,21 +1,15 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add nix packages for plugins for Jenkins + allow using them in the service config.
-Date: Mon, 01 Feb 2016 21:37:42 +0000
-Message-ID: <12743.c178205862@nixpkgs.nixlore.dev>
-In-Reply-To: <12743@nixpkgs.nixlore.dev>
-References: <12743@nixpkgs.nixlore.dev>
+Subject: Re: evolution doesn't work
+Date: Mon, 01 Feb 2016 22:16:15 +0000
+Message-ID: <12756.c178224861@nixpkgs.nixlore.dev>
+In-Reply-To: <12756@nixpkgs.nixlore.dev>
+References: <12756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12743#issuecomment-178205862
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12756#issuecomment-178224861
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good points. I updated to point to the latest explicit version.
-
-I'm not sure I understand this comment and what I can change to address it:
-
-> This should be a parameter shared between jenkins and the plugins packages.
-
-Would you mind elaborating?
+I think a lot of the GNOME stuff only works when GNOME is enabled currently. @lethalman
