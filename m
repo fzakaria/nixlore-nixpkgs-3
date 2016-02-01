@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GDM starts slowly when noto-fonts-cjk is installed
-Date: Mon, 01 Feb 2016 10:02:51 +0000
-Message-ID: <12648.c177886883@nixpkgs.nixlore.dev>
-In-Reply-To: <12648@nixpkgs.nixlore.dev>
-References: <12648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] udev service: generate hwdb database from all udev packages
+Date: Mon, 01 Feb 2016 10:17:53 +0000
+Message-ID: <12724.c177893976@nixpkgs.nixlore.dev>
+In-Reply-To: <12724@nixpkgs.nixlore.dev>
+References: <12724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12648#issuecomment-177886883
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12724#issuecomment-177893976
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I think that means we don't really support it (yet) :-) An issue could be opened, but it's possible it will just be sitting there indefinitely...
+Why is that a good thing? This makes the system closure bigger.
+
+Also, there  is no `udev` package anymore, it's just an alias for systemd. And we were definitely using systemd's hwdb files.
