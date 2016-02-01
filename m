@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] WIP: splitting packages into multiple outputs
-Date: Mon, 01 Feb 2016 13:22:48 +0000
-Message-ID: <7701.c177969502@nixpkgs.nixlore.dev>
+Date: Mon, 01 Feb 2016 13:41:37 +0000
+Message-ID: <7701.c177976320@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701#issuecomment-177969502
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701#issuecomment-177976320
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, those reasons make sense. Also, what I said earlier isn't quite right: not ever derivation needs an `out`, but if it doesn't have such an output, then `output*` should all be set appropriately.
+It should typically be easier to have `out`, as that path is also passed to `./configure` by default, etc.
