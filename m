@@ -1,23 +1,20 @@
-From: "jonocodes" <jonocodes@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenJDK cannot be installed because of strange file collision
-Date: Fri, 29 Jan 2016 14:54:33 +0000
-Message-ID: <1535.c176794562@nixpkgs.nixlore.dev>
-In-Reply-To: <1535@nixpkgs.nixlore.dev>
-References: <1535@nixpkgs.nixlore.dev>
+Subject: Re: "systemctl list-unit-files" doesn't work
+Date: Mon, 01 Feb 2016 12:44:59 +0000
+Message-ID: <1083.c177956361@nixpkgs.nixlore.dev>
+In-Reply-To: <1083@nixpkgs.nixlore.dev>
+References: <1083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1535#issuecomment-176794562
-X-GitHub-Login: jonocodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1083#issuecomment-177956361
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am getting this same error message. Fresh install of Nix 16. Could it have regressed?
+It's still not fixed (if I guess correctly that what I see is the same bug):
 
-This happens when I run 
-nix-env -iA nixos.openjdk
-
-but not when I dun
-nix-env -iA nixos.jdk
-
-Though those both say they point to openjdk-8
+```
+> systemctl is-enabled tlp
+Failed to get unit file state for tlp.service: Too many levels of symbolic links
+```
