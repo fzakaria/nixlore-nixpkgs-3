@@ -1,15 +1,21 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firmware-linux-nonfree: update to master
-Date: Sun, 31 Jan 2016 23:53:25 +0000
-Message-ID: <12696.c177662653@nixpkgs.nixlore.dev>
-In-Reply-To: <12696@nixpkgs.nixlore.dev>
-References: <12696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghcjs: have Hydra build ghcjs packages
+Date: Mon, 01 Feb 2016 02:23:26 +0000
+Message-ID: <12739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12696#issuecomment-177662653
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12739
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the clarification!
+I think we should have Hydra build the GHCJS package set.
+
+**I'm not entirely sure how `pkgs/top-level/release.nix` works, so I might not have this incantation quite right; confirmation would be appreciated.**
+
+@peti Does this seem reasonable (and work as intended)?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12739
+base-commit: c7bbe151024bf04596d2edf4b06a0397c945e6a7
