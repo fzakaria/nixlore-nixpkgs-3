@@ -1,59 +1,55 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/91] qt55.qtbase: set licenses correctly
-Date: Mon, 01 Feb 2016 03:20:33 +0000
-Message-ID: <12740.patch.a6c9a6f5bff3@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/91] qt55: improve update documentation
+Date: Mon, 01 Feb 2016 03:20:34 +0000
+Message-ID: <12740.patch.4465f438dee7@nixpkgs.nixlore.dev>
 In-Reply-To: <12740@nixpkgs.nixlore.dev>
 References: <12740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12740/commits/a6c9a6f5bff3835ceb1d201e7904c83c9736f15d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12740/commits/4465f438dee7bb766f97a9eb0f328fff87a2365b
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-5/5.5/default.nix      | 12 ++++--------
- .../libraries/qt-5/5.5/qtbase/default.nix            |  2 +-
- 2 files changed, 5 insertions(+), 9 deletions(-)
+ .../libraries/qt-5/5.5/default.nix            | 29 +++++++++++--------
+ 1 file changed, 17 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/libraries/qt-5/5.5/default.nix b/pkgs/development/libraries/qt-5/5.5/default.nix
-index 5f631357b5bb..ae98c2c4b1f7 100644
+index ae98c2c4b1f7..9863683840cb 100644
 --- a/pkgs/development/libraries/qt-5/5.5/default.nix
 +++ b/pkgs/development/libraries/qt-5/5.5/default.nix
-@@ -48,13 +48,7 @@ let
- 
-       enableParallelBuilding = args.enableParallelBuilding or true;
- 
--      meta = {
--        homepage = http://www.qt.io;
--        description = "A cross-platform application framework for C++";
--        license = with licenses; [ fdl13 gpl2 lgpl21 lgpl3 ];
--        maintainers = with maintainers; [ bbenoist qknight ttuegel ];
--        platforms = platforms.linux;
--      } // (args.meta or {});
-+      meta = self.qtbase.meta // (args.meta or {});
-     });
- 
-   addPackages = self: with self;
-@@ -117,4 +111,6 @@ let
- 
-     };
- 
--in makeScope pkgs.newScope addPackages
-+   self = makeScope pkgs.newScope addPackages;
+@@ -1,15 +1,20 @@
+-# Maintainer's Notes:
+-#
+-# Minor updates:
+-#  1. Edit ./fetchsrcs.sh to point to the updated URL.
+-#  2. Run ./fetchsrcs.sh.
+-#  3. Build and enjoy.
+-#
+-# Major updates:
+-#  We prefer not to immediately overwrite older versions with major updates, so
+-#  make a copy of this directory first. After copying, be sure to delete ./tmp
+-#  if it exists. Then follow the minor update instructions. Be sure to check if
+-#  any new components have been added and package them as necessary.
++/*
 +
-+in self
-diff --git a/pkgs/development/libraries/qt-5/5.5/qtbase/default.nix b/pkgs/development/libraries/qt-5/5.5/qtbase/default.nix
-index 092f72264c33..5b0ced230280 100644
---- a/pkgs/development/libraries/qt-5/5.5/qtbase/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.5/qtbase/default.nix
-@@ -243,7 +243,7 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     homepage = http://www.qt.io;
-     description = "A cross-platform application framework for C++";
--    license = "GPL/LGPL";
-+    license = with licenses; [ fdl13 gpl2 lgpl21 lgpl3 ];
-     maintainers = with maintainers; [ bbenoist qknight ttuegel ];
-     platforms = platforms.linux;
-   };
++# Minor Updates
++
++1. Edit ./fetchsrcs.sh to point to the updated URL.
++2. Run ./fetchsrcs.sh.
++3. Build and enjoy.
++
++# Major Updates
++
++1. Make a copy of this directory. (We like to keep the old version around
++   for a short time after major updates.)
++2. Delete the tmp/ subdirectory of the copy.
++3. Follow the minor update instructions above.
++4. Package any new Qt modules, if necessary.
++
++*/
+ 
+ { pkgs
+ 
