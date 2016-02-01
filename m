@@ -1,53 +1,87 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/91] qt55.qtbase: upstream patch for backing store issue
-Date: Mon, 01 Feb 2016 03:20:59 +0000
-Message-ID: <12740.patch.ae75c888085d@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/91] extra-cmake-modules: add addToSearchPathOnce
+Date: Mon, 01 Feb 2016 03:21:00 +0000
+Message-ID: <12740.patch.7f43f0893040@nixpkgs.nixlore.dev>
 In-Reply-To: <12740@nixpkgs.nixlore.dev>
 References: <12740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12740/commits/ae75c888085d45c571c7fe0e021611f4cc3b7f03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12740/commits/7f43f089304042923901f45763b51b429d2f11b9
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The included patch from upstream fixes the issue described here:
-https://bugreports.qt.io/browse/QTBUG-48321
-The backing store of certain widgets was being improperly invalidated,
-leading to display bugs in, e.g. VLC.
-
-This patch is included in Qt 5.6, so we should remove it when we
-upgrade.
 ---
- pkgs/development/libraries/qt-5/5.5/qtbase/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../extra-cmake-modules/setup-hook.sh         | 54 +++++++++++--------
+ 1 file changed, 32 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/5.5/qtbase/default.nix b/pkgs/development/libraries/qt-5/5.5/qtbase/default.nix
-index 0dd17ed699bb..68c209e60090 100644
---- a/pkgs/development/libraries/qt-5/5.5/qtbase/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.5/qtbase/default.nix
-@@ -26,6 +26,12 @@
- let
-   inherit (srcs.qt5) version;
-   system-x86_64 = lib.elem stdenv.system lib.platforms.x86_64;
+diff --git a/pkgs/development/libraries/kde-frameworks-5.18/extra-cmake-modules/setup-hook.sh b/pkgs/development/libraries/kde-frameworks-5.18/extra-cmake-modules/setup-hook.sh
+index ee26f75cf5f0..0dfc34ef4080 100644
+--- a/pkgs/development/libraries/kde-frameworks-5.18/extra-cmake-modules/setup-hook.sh
++++ b/pkgs/development/libraries/kde-frameworks-5.18/extra-cmake-modules/setup-hook.sh
+@@ -1,26 +1,36 @@
+-addMimePkg() {
+-    local propagated
++_propagateMimeTypes() {
++    if [ -d "$1/share/mime" ]; then
++        propagateOnce propagatedUserEnvPkgs "$1"
++        addToSearchPathOnce XDG_DATA_DIRS "$1/share"
++    fi
++}
 +
-+  dontInvalidateBacking = fetchurl {
-+    url = "https://codereview.qt-project.org/gitweb?p=qt/qtbase.git;a=patch;h=0f68f8920573cdce1729a285a92ac8582df32841;hp=24c50f8dcf7fa61ac3c3d4d6295c259a104a2b8c";
-+    name = "qtbug-48321-dont-invalidate-backing-store.patch";
-+    sha256 = "07vnndmvri73psz0nrs2hg0zw2i4b1k1igy2al6kwjbp7d5xpglr";
-+  };
- in
- 
- stdenv.mkDerivation {
-@@ -51,6 +57,10 @@ stdenv.mkDerivation {
- 
-   postPatch =
-     ''
-+      cd qtbase
-+      patch -p1 <${dontInvalidateBacking}
-+      cd ..
++addToSearchPathOnceWithCustomDelimiter() {
++    local delim="$1"
++    local search="$2"
++    local target="$3"
++    local dirs
++    local exported
++    IFS="$delim" read -a dirs <<< "${!search}"
++    for dir in ${dirs[@]}; do
++        if [ "z$dir" == "z$target" ]; then exported=1; fi
++    done
++    if [ -z $exported ]; then
++        eval "export ${search}=\"${!search}${!search:+$delim}$target\""
++    fi
++}
 +
-       substituteInPlace configure --replace /bin/pwd pwd
-       substituteInPlace qtbase/configure --replace /bin/pwd pwd
-       substituteInPlace qtbase/src/corelib/global/global.pri --replace /bin/ls ${coreutils}/bin/ls
++addToSearchPathOnce() {
++    addToSearchPathOnceWithCustomDelimiter ':' "$@"
++}
+ 
+-    if [[ -d "$1/share/mime" ]]; then
+-        propagated=
+-        for pkg in $propagatedBuildInputs; do
+-            if [[ "z$pkg" == "z$1" ]]; then
+-                propagated=1
+-            fi
+-        done
+-        if [[ -z $propagated ]]; then
+-            propagatedBuildInputs="$propagatedBuildInputs $1"
+-        fi
++propagateOnce() {
++    addToSearchPathOnceWithCustomDelimiter ' ' "$@"
++}
+ 
+-        propagated=
+-        for pkg in $propagatedUserEnvPkgs; do
+-            if [[ "z$pkg" == "z$1" ]]; then
+-                propagated=1
+-            fi
+-        done
+-        if [[ -z $propagated ]]; then
+-            propagatedUserEnvPkgs="$propagatedUserEnvPkgs $1"
+-        fi
++_exportLocales() {
++    if [[ -d "$1/share/locale" ]]; then
++        addToSearchPathOnce XDG_DATA_DIRS "$1/share"
+     fi
+ }
+ 
+@@ -67,5 +77,5 @@ _ecmConfig() {
+     cmakeFlags+=" -DKDE_INSTALL_AUTOSTARTDIR=${!outputLib}/etc/xdg/autostart"
+ }
+ 
+-envHooks+=(addMimePkg)
++envHooks+=(_propagateMimeTypes _exportLocales)
+ preConfigureHooks+=(_ecmConfig)
