@@ -1,51 +1,38 @@
 From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] U-Boot: Build for the Banana Pi board
-Date: Mon, 01 Feb 2016 09:23:25 +0000
-Message-ID: <12742.patch.f80a56346128@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] U-Boot: 2015.10 -> 2016.01
+Date: Mon, 01 Feb 2016 09:23:26 +0000
+Message-ID: <12742.patch.5d3642eba9e8@nixpkgs.nixlore.dev>
 In-Reply-To: <12742@nixpkgs.nixlore.dev>
 References: <12742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12742/commits/f80a5634612807befc5c6ea012c7063bb7efed06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12742/commits/5d3642eba9e8ea4bebf25aa19b2a7320a3666974
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't own this board, but someone on IRC reported this as working (and
-anyway it's practically identical to ubootPcduino3Nano since they're both
-Allwinner boards)
 ---
- pkgs/misc/uboot/default.nix     | 6 ++++++
- pkgs/top-level/all-packages.nix | 1 +
- 2 files changed, 7 insertions(+)
+ pkgs/misc/uboot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 981fbce0a3ab..b592005e7948 100644
+index b592005e7948..50b676aff1ea 100644
 --- a/pkgs/misc/uboot/default.nix
 +++ b/pkgs/misc/uboot/default.nix
-@@ -61,6 +61,12 @@ in rec {
-     filesToInstall = ["tools/dumpimage" "tools/mkenvimage" "tools/mkimage"];
-   };
+@@ -10,13 +10,13 @@ let
+            stdenv.mkDerivation (rec {
  
-+  ubootBananaPi = buildUBoot rec {
-+    defconfig = "Bananapi_defconfig";
-+    targetPlatforms = ["armv7l-linux"];
-+    filesToInstall = ["u-boot-sunxi-with-spl.bin"];
-+  };
-+
-   ubootJetsonTK1 = buildUBoot rec {
-     defconfig = "jetson-tk1_defconfig";
-     targetPlatforms = ["armv7l-linux"];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bac0f0dd8b6f..2472e129a9a5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10576,6 +10576,7 @@ let
-   # Upstream U-Boots:
-   inherit (callPackage ../misc/uboot {})
-     buildUBoot
-+    ubootBananaPi
-     ubootJetsonTK1
-     ubootPcduino3Nano
-     ubootRaspberryPi
+     name = "uboot-${defconfig}-${version}";
+-    version = "2015.10";
++    version = "2016.01";
+ 
+     nativeBuildInputs = [ bc dtc ];
+ 
+     src = fetchurl {
+       url = "ftp://ftp.denx.de/pub/u-boot/u-boot-${version}.tar.bz2";
+-      sha256 = "0m8r08izci0lzzjn5c5g5manp2rc7yc5swww0lxr7bamjigqvimx";
++      sha256 = "1md5jpq5n9jh08s7sdkjrvg2q7kpzwa7yrpgl9581ncrjfx2yyg5";
+     };
+ 
+     configurePhase = ''
