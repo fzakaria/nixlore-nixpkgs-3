@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] builderDefsPackage cleanup
-Date: Mon, 01 Feb 2016 21:09:34 +0000
-Message-ID: <12701.merged.1454360974@nixpkgs.nixlore.dev>
-In-Reply-To: <12701@nixpkgs.nixlore.dev>
-References: <12701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update freetype, fontconfig
+Date: Mon, 01 Feb 2016 21:22:51 +0000
+Message-ID: <12600.c178199673@nixpkgs.nixlore.dev>
+In-Reply-To: <12600@nixpkgs.nixlore.dev>
+References: <12600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12701
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12600#issuecomment-178199673
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b3becb2697a8d0a00344cc3370a7d7ad67290fc.
+Thank you for testing!
