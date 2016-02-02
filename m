@@ -1,37 +1,21 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] mdp: 1.0.1 -> 1.0.4
-Date: Tue, 02 Feb 2016 20:39:57 +0000
-Message-ID: <12777.patch.11f95e1681d4@nixpkgs.nixlore.dev>
-In-Reply-To: <12777@nixpkgs.nixlore.dev>
-References: <12777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kernel: Let the kernel build system strip modules
+Date: Tue, 02 Feb 2016 20:53:06 +0000
+Message-ID: <12778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12777/commits/11f95e1681d457ab474235eaef9fa8e52af1d86e
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12778
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mdp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Since commit 48f51f118506 we let the kernel build system compress the
+modules, which makes the original strip expression not work. Let the
+kernel build system strip them as well so they get stripped.
 
-diff --git a/pkgs/applications/misc/mdp/default.nix b/pkgs/applications/misc/mdp/default.nix
-index a7617ec83587..1a89bda888ee 100644
---- a/pkgs/applications/misc/mdp/default.nix
-+++ b/pkgs/applications/misc/mdp/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, ncurses }:
- 
- stdenv.mkDerivation rec {
--  version = "1.0.1";
-+  version = "1.0.4";
-   name = "mdp-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/visit1985/mdp/archive/${version}.tar.gz";
--    sha256 = "0vmr0ymq06r50yags9nv6fk4f890b82a7bvxg697vrgs04i2x4dy";
-+    sha256 = "1wvys3sb0ki7zz5b0y4bl9x6jdj7h88lxsf8vap95k1sj2ymanlm";
-   };
- 
-   makeFlags = "PREFIX=$(out)";
+cc @edolstra. Also something should be done wrt. `module_init_tools`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12778
+base-commit: 133ad6d7221b1f0ba8dd994eb2c2b9724f9e7d05
