@@ -1,40 +1,37 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ctodo: 1.1 -> 1.2
-Date: Tue, 02 Feb 2016 20:39:56 +0000
-Message-ID: <12777.patch.61bef57edbbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mdp: 1.0.1 -> 1.0.4
+Date: Tue, 02 Feb 2016 20:39:57 +0000
+Message-ID: <12777.patch.11f95e1681d4@nixpkgs.nixlore.dev>
 In-Reply-To: <12777@nixpkgs.nixlore.dev>
 References: <12777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12777/commits/61bef57edbbbab67ba02d378d9cc93afcac14702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12777/commits/11f95e1681d457ab474235eaef9fa8e52af1d86e
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/ctodo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/mdp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/ctodo/default.nix b/pkgs/applications/misc/ctodo/default.nix
-index 7301ea704e85..6b22f3b27ee8 100644
---- a/pkgs/applications/misc/ctodo/default.nix
-+++ b/pkgs/applications/misc/ctodo/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, cmake, fetchurl, ncurses }:
+diff --git a/pkgs/applications/misc/mdp/default.nix b/pkgs/applications/misc/mdp/default.nix
+index a7617ec83587..1a89bda888ee 100644
+--- a/pkgs/applications/misc/mdp/default.nix
++++ b/pkgs/applications/misc/mdp/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, ncurses }:
  
- let
--  version = "1.1";
-+  version = "1.2";
- in
- stdenv.mkDerivation {
-   name = "ctodo-${version}";
+ stdenv.mkDerivation rec {
+-  version = "1.0.1";
++  version = "1.0.4";
+   name = "mdp-${version}";
  
    src = fetchurl {
--    url = "https://github.com/Acolarh/ctodo/archive/v1.1.tar.gz";
--    sha256 = "1sv5p1b08pp73qshakz4qy4pjglxz2pvx2cjfx52i3532hd3xcaf";
-+    url = "https://github.com/Acolarh/ctodo/archive/v${version}.tar.gz";
-+    sha256 = "0kjd84q8aw238z09yz9n1p732fh08vijaf8bk1xqlx544cgyfcjm";
+     url = "https://github.com/visit1985/mdp/archive/${version}.tar.gz";
+-    sha256 = "0vmr0ymq06r50yags9nv6fk4f890b82a7bvxg697vrgs04i2x4dy";
++    sha256 = "1wvys3sb0ki7zz5b0y4bl9x6jdj7h88lxsf8vap95k1sj2ymanlm";
    };
  
-   buildInputs = [ stdenv cmake ncurses ];
+   makeFlags = "PREFIX=$(out)";
