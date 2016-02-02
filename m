@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Libxml2 pkgconfig
-Date: Tue, 02 Feb 2016 11:52:42 +0000
-Message-ID: <12766.c178527678@nixpkgs.nixlore.dev>
-In-Reply-To: <12766@nixpkgs.nixlore.dev>
-References: <12766@nixpkgs.nixlore.dev>
+Subject: Re: Gnome Activities icons should appear on app install
+Date: Tue, 02 Feb 2016 12:22:20 +0000
+Message-ID: <12757.c178547975@nixpkgs.nixlore.dev>
+In-Reply-To: <12757@nixpkgs.nixlore.dev>
+References: <12757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12766#issuecomment-178527678
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12757#issuecomment-178547975
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's always been libxml-2.0, never libxml2. It's seriously a bug of those packages using libxml so those have to be patched.
+AFAIK, KDE doesn't use inotify for this, the directories are scanned at startup.
