@@ -1,45 +1,66 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <steinbach.tim@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/28] [WIP] Nix Java/Maven environment
-Date: Tue, 02 Feb 2016 15:15:44 +0000
-Message-ID: <12770@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/28] install into fake maven m2 repo
+Date: Tue, 02 Feb 2016 15:15:45 +0000
+Message-ID: <12770.patch.1ce13d8d9e1a@nixpkgs.nixlore.dev>
+In-Reply-To: <12770@nixpkgs.nixlore.dev>
+References: <12770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12770/commits/1ce13d8d9e1a2673d795fad666c6d88d84fe32ac
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**DO NOT MERGE**
-
-I am looking for feedback here before I continue.
-My laptop is for RMA, so I figured I use the time to gather feedback.
-
-This is intended to provide a full Java/Maven environment for NixOS.
-Maven is a giant mess of circular dependencies and odd behaviour :)
-
-What I am doing is basically the following:
-Build my dependencies and their transitive dependencies all from source.
-Every time I hit a circular dependency (which happens more often than I would like), bootstrap in a binary version of said dependency.
-
-Maven very much depends on an actual Maven repository. In order to keep it from running to Maven Central or any other third-parts repository, I create a Maven mirror pointing to the nix-store.
-Maven will then attempts to find all artifacts there rather than the Internet.
-This, however, means that I need to do some copying of artifacts into an `.m2` structure, as Maven seems to dislike symlinks.
-
-In `all-packages.nix` I have defined namespaces for Maven plugins and Java packages/libraries, so that the default namespace is not cluttered up with things most users will not want to see. (Similar to other language-specific environments we have)
-
-Note that this is very much a work-in-progress and is far from done.
-For example, I want to remove the `poms.xml` file and place the expressions somewhere more sensible, probably into separate files, grouping only different versions of the same POM into a single file.
-My ultimate goal is to build Maven itself as well as Gradle (another build tool) from source, including all their (transitive) dependencies.
-So far I am still working on the first library, Apache Commons I/O.
-
-I have not squashed git commits so far, so that a little bit of context can be provided by the messages.
-
-I welcome any and all feedback, this is turning into much more work than I had anticipated and I would not want to go down this very long path and spend so much time and then end up having created an awful solution nobody wants :)
-Don't be afraid to trash this.
-
-Thanks, guys!
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/12770
-base-commit: b90f0116cd9581ba713cb58a5d51e5cc537795b3
+ pkgs/development/java-modules/m2install.nix   | 15 +++++++++++++++
+ pkgs/development/java-modules/maven-build.nix | 18 ++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/java-modules/m2install.nix
+ create mode 100644 pkgs/development/java-modules/maven-build.nix
+
+diff --git a/pkgs/development/java-modules/m2install.nix b/pkgs/development/java-modules/m2install.nix
+new file mode 100644
+index 000000000000..9c3b23bb7b4f
+--- /dev/null
++++ b/pkgs/development/java-modules/m2install.nix
+@@ -0,0 +1,15 @@
++{ stdenv, fetchurl }:
++{ version, name, src, m2Path, m2File }: 
++
++
++stdenv.mkDerivation rec {
++  inherit name src m2Path m2File;
++
++  installPhase = ''
++    echo $out
++    mkdir -p $out/m2/$m2Path
++    cp $src $out/m2/$m2Path/$m2File
++  '';
++
++  phases = "installPhase";
++}
+diff --git a/pkgs/development/java-modules/maven-build.nix b/pkgs/development/java-modules/maven-build.nix
+new file mode 100644
+index 000000000000..c7f27fff7141
+--- /dev/null
++++ b/pkgs/development/java-modules/maven-build.nix
+@@ -0,0 +1,18 @@
++{ stdenv, maven, rsync }:
++{ mavenDeps, src, name, meta }: 
++
++
++stdenv.mkDerivation rec {
++  inherit mavenDeps src name meta;
++
++  propagatedBuildInput = [ rsync maven ] ++ mavenDeps;
++
++  buildPhase = ''
++    mkdir -p $out/m2
++    ${rsync}/bin/rsync -r -a ${builtins.foldl' (x: y: x + " " + y) "" (map (x: x + "/m2/*") mavenDeps)} $out/m2
++    echo "<settings><mirrors>\
++    	<mirror><id>tmpm2</id><url>file://$out/m2</url><mirrorOf>*</mirrorOf></mirror></mirrors>\
++    	<localRepository>$out/m2</localRepository></settings>" >> $out/m2/settings.xml
++    ${maven}/bin/mvn clean package -Dmaven.test.skip=true -gs $out/m2/settings.xml
++  '';
++}
