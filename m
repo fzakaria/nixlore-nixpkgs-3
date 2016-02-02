@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesos: 0.23.0 -> 0.26.0
-Date: Tue, 02 Feb 2016 12:47:56 +0000
-Message-ID: <12572.c178556301@nixpkgs.nixlore.dev>
-In-Reply-To: <12572@nixpkgs.nixlore.dev>
-References: <12572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Libxml2 pkgconfig
+Date: Tue, 02 Feb 2016 12:52:28 +0000
+Message-ID: <12766.c178558176@nixpkgs.nixlore.dev>
+In-Reply-To: <12766@nixpkgs.nixlore.dev>
+References: <12766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12572#issuecomment-178556301
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12766#issuecomment-178558176
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It shouldn't matter that it is on Travis. It's just a Nix problem. Nix sets `$HOME`to be a directory that doesn't exist. So you need to convince maven to keep its cache somewhere else. (probably in `$tmp`)
+I must have done something in parallel to this that made it work, sorry thought this actually was the fix :frog:
