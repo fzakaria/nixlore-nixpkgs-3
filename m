@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: make libLLVM.so instead of many .so files
-Date: Tue, 02 Feb 2016 09:01:29 +0000
-Message-ID: <12759.c178456047@nixpkgs.nixlore.dev>
-In-Reply-To: <12759@nixpkgs.nixlore.dev>
-References: <12759@nixpkgs.nixlore.dev>
+Subject: Re: Gnome Activities icons should appear on app install
+Date: Tue, 02 Feb 2016 09:16:46 +0000
+Message-ID: <12757.c178467133@nixpkgs.nixlore.dev>
+In-Reply-To: <12757@nixpkgs.nixlore.dev>
+References: <12757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12759#issuecomment-178456047
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12757#issuecomment-178467133
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I expect the main problem is that too many separate mesa libs need to link against LLVM.
+I never investigated this problem, but I believe the issue is with the fact that gnome shell watches xdg directories for changes, like ~/.nix-profile/share . However, that never changes in nix. What changes is ~/.nix-profile, hence gnome shell should watch whenever symlinks of profiles change rather than the contents of xdg directories.
+
+I'm not sure what needs to be patched, but certainly something must be done as it's an unpleasant experience.
