@@ -1,38 +1,31 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vdirsyncer: 0.7.3 -> 0.8.1
-Date: Tue, 02 Feb 2016 20:14:46 +0000
-Message-ID: <12774.patch.aa6deb40e851@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Fixup toolbelt: Provide betamax
+Date: Tue, 02 Feb 2016 20:14:47 +0000
+Message-ID: <12774.patch.b7a1564a5f6e@nixpkgs.nixlore.dev>
 In-Reply-To: <12774@nixpkgs.nixlore.dev>
 References: <12774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12774/commits/aa6deb40e8516246a9aa300a2a680b1f62d9cd6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12774/commits/b7a1564a5f6e1871be4d53d6b440c8cbccb6abae
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/vdirsyncer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/misc/vdirsyncer/default.nix b/pkgs/tools/misc/vdirsyncer/default.nix
-index 04e88fd98d5f..890186992637 100644
---- a/pkgs/tools/misc/vdirsyncer/default.nix
-+++ b/pkgs/tools/misc/vdirsyncer/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, pythonPackages }:
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d0b6f82788f3..9570ca916cf7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17052,6 +17052,8 @@ in modules // {
  
- pythonPackages.buildPythonPackage rec {
--  version = "0.7.3";
-+  version = "0.8.1";
-   name = "vdirsyncer-${version}";
-   namePrefix = "";
+     propagatedBuildInputs = with self; [ requests2 ];
  
-   src = fetchurl {
-     url = "https://pypi.python.org/packages/source/v/vdirsyncer/${name}.tar.gz";
--    sha256 = "0ahi5ngqwsrv30bgziz35dx4gif7rbn9vqv340pigbzmywjxz1ry";
-+    sha256 = "1abflqw6x30xd2dlj58cr5n62x98kc0ia9f9vr8l64k2z1fjlq78";
-   };
- 
-   propagatedBuildInputs = with pythonPackages; [
++    buildInputs = with self; [ betamax ];
++
+     meta = {
+       description = "A toolbelt of useful classes and functions to be used with python-requests";
+       homepage = http://toolbelt.rtfd.org;
