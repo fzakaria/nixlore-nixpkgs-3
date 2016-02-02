@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcjs: have Hydra build ghcjs packages
-Date: Tue, 02 Feb 2016 00:28:58 +0000
-Message-ID: <12739.c178272133@nixpkgs.nixlore.dev>
-In-Reply-To: <12739@nixpkgs.nixlore.dev>
-References: <12739@nixpkgs.nixlore.dev>
+Subject: Re: Gnome Activities icons should appear on app install
+Date: Tue, 02 Feb 2016 01:02:56 +0000
+Message-ID: <12757.c178288669@nixpkgs.nixlore.dev>
+In-Reply-To: <12757@nixpkgs.nixlore.dev>
+References: <12757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12739#issuecomment-178272133
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12757#issuecomment-178288669
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch is correct in the sense that it achieves what it intends to do. I worry about https://github.com/NixOS/nixpkgs/issues/12203, though, because this will add another ~7000 builds to the jobset, most of which will probably fail.
+You can also restart GNOME Shell with Alt+F2 and `r`. But I agree that having to restart is really really annoying and definitely something I want to look into at some point. Again cc @lethalman, maybe you have a clue what the issue is here?
