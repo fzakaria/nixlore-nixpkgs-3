@@ -1,150 +1,280 @@
 From: "Tim Steinbach" <steinbach.tim@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/28] More progress, added maven-plugin-plugin
-Date: Tue, 02 Feb 2016 15:15:58 +0000
-Message-ID: <12770.patch.cead5713528b@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/28] More progress, added maven-resources-plugin
+Date: Tue, 02 Feb 2016 15:15:59 +0000
+Message-ID: <12770.patch.76cfb91d1bf2@nixpkgs.nixlore.dev>
 In-Reply-To: <12770@nixpkgs.nixlore.dev>
 References: <12770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12770/commits/cead5713528b7f3cb319a3793d25ea36f3d92540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12770/commits/76cfb91d1bf2718486ab0387202ffbb8e43b3aca
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/java-modules/maven-build.nix |  7 ++-
- .../maven-clean-plugin/bootstrap.nix          | 11 ++++
- .../maven-clean-plugin/default.nix            | 24 +++++++-
- .../maven-enforcer-plugin/default.nix         | 22 ++++++++
- .../maven-plugin-plugin/default.nix           | 41 ++++++++++++++
- .../bootstrap.nix                             | 11 ++++
- .../maven-site-plugin/default.nix             |  2 +-
- pkgs/development/java-modules/poms.nix        | 55 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  9 +++
- 9 files changed, 178 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/development/java-modules/maven-plugins/maven-plugin-plugin/default.nix
+ .../maven-clean-plugin/bootstrap.nix          | 11 +++
+ .../maven-clean-plugin/default.nix            | 13 ++-
+ .../maven-enforcer-plugin/bootstrap.nix       | 33 +++++++
+ .../maven-plugin-plugin/bootstrap.nix         | 25 ++++++
+ .../maven-plugin-plugin/default.nix           | 33 +++++++
+ .../maven-remote-resources-plugin/default.nix | 29 +++++-
+ .../maven-resources-plugin/default.nix        | 41 +++++++++
+ .../modello-maven-plugin/default.nix          | 13 ++-
+ pkgs/development/java-modules/poms.nix        | 88 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               | 23 ++++-
+ 10 files changed, 302 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/development/java-modules/maven-plugins/maven-plugin-plugin/bootstrap.nix
+ create mode 100644 pkgs/development/java-modules/maven-plugins/maven-resources-plugin/default.nix
 
-diff --git a/pkgs/development/java-modules/maven-build.nix b/pkgs/development/java-modules/maven-build.nix
-index bc6ef86584bb..0366d162be17 100644
---- a/pkgs/development/java-modules/maven-build.nix
-+++ b/pkgs/development/java-modules/maven-build.nix
-@@ -7,10 +7,13 @@ stdenv.mkDerivation rec {
- 
-   propagatedBuildInput = [ maven ] ++ mavenDeps;
- 
-+  find = if (builtins.length mavenDeps > 0) then ''find ${builtins.foldl' (x: y: x + " " + y) "" (map (x: x + "/m2/") mavenDeps)} -type d -printf '%P\n' | xargs -I {} mkdir -vp $out/m2/{}'' else "";
-+  copy = if (builtins.length mavenDeps > 0) then ''cp -rs ${builtins.foldl' (x: y: x + " " + y) "" (map (x: x + "/m2/*") mavenDeps)} $out/m2'' else "";
-+
-   buildPhase = ''
-     mkdir -p $out/m2/${m2Path}
--    find ${builtins.foldl' (x: y: x + " " + y) "" (map (x: x + "/m2/") mavenDeps)} -type d -printf '%P\n' | xargs -I {} mkdir -vp $out/m2/{}
--    cp -rs ${builtins.foldl' (x: y: x + " " + y) "" (map (x: x + "/m2/*") mavenDeps)} $out/m2
-+    ${find}
-+    ${copy}
-     echo "<settings><mirrors>\
-     	<mirror><id>tmpm2</id><url>file://$out/m2</url><mirrorOf>*</mirrorOf></mirror></mirrors>\
-     	<localRepository>$out/m2</localRepository></settings>" >> $out/m2/settings.xml
 diff --git a/pkgs/development/java-modules/maven-plugins/maven-clean-plugin/bootstrap.nix b/pkgs/development/java-modules/maven-plugins/maven-clean-plugin/bootstrap.nix
-index ada568b60743..46d0e06c997a 100644
+index 46d0e06c997a..22888312db51 100644
 --- a/pkgs/development/java-modules/maven-plugins/maven-clean-plugin/bootstrap.nix
 +++ b/pkgs/development/java-modules/maven-plugins/maven-clean-plugin/bootstrap.nix
-@@ -22,4 +22,15 @@ rec {
-     m2Path = "/org/apache/maven/plugins/maven-clean-plugin/2.4.1";
-     m2File = "maven-clean-plugin-2.4.1.pom";
-   };
-+
-+  mavenClean25Jar = fetchmaven {
-+    version = "2.5";
-+    name = "bootstrap-maven-clean-plugin-jar-2.5";
+@@ -1,6 +1,17 @@
+ { fetchmaven, fetchurl }:
+ 
+ rec {
++  mavenClean23Jar = fetchmaven {
++    version = "2.3";
++    name = "bootstrap-maven-clean-plugin-jar-2.3";
 +    src = fetchurl rec {
-+      url = "https://repo1.maven.org/maven2/org/apache/maven/plugins/maven-clean-plugin/2.5/maven-clean-plugin-2.5.jar";
-+      sha256 = "0wxg8yyz5jsy35pvjy5cwsbv4306q3gay1gyvwq604966qs34af2";
++      url = "https://repo1.maven.org/maven2/org/apache/maven/plugins/maven-clean-plugin/2.3/maven-clean-plugin-2.3.jar";
++      sha256 = "1sq599x3ki8sakfx5sby6yaxjvv4aawbksp9lnj3chyv36cha000";
 +    };
-+    m2Path = "/org/apache/maven/plugins/maven-clean-plugin/2.5";
-+    m2File = "maven-clean-plugin-2.5.jar";
++    m2Path = "/org/apache/maven/plugins/maven-clean-plugin/2.3";
++    m2File = "maven-clean-plugin-2.3.jar";
 +  };
- }
++
+   mavenClean241Jar = fetchmaven {
+     version = "2.4.1";
+     name = "bootstrap-maven-clean-plugin-jar-2.4.1";
 diff --git a/pkgs/development/java-modules/maven-plugins/maven-clean-plugin/default.nix b/pkgs/development/java-modules/maven-plugins/maven-clean-plugin/default.nix
-index afd0367fa41a..0e16487ba736 100644
+index 0e16487ba736..16125f5c14a5 100644
 --- a/pkgs/development/java-modules/maven-plugins/maven-clean-plugin/default.nix
 +++ b/pkgs/development/java-modules/maven-plugins/maven-clean-plugin/default.nix
-@@ -17,6 +17,28 @@ rec {
+@@ -24,7 +24,7 @@ rec {
+       rev = 1724719;
+       sha256 = "0j01zbrrk7b2qaismgdazmgrcwyyv0ni2cc46awbgal9pcx54bqa";
      };
+-    mavenDeps = [ bootstrapMavenClean25Jar bootstrapMavenRemoteResourcesAlpha6Jar apacheParent4 mavenParent7 mavenPlugins10 ];
++    mavenDeps = [ bootstrapMavenClean25Jar bootstrapMavenRemoteResources10alpha6Jar apacheParent4 mavenParent7 mavenPlugins10 mavenResources26 ];
+     m2Path = "/org/apache/maven/plugins/maven-clean-plugin/2.2";
    };
  
-+  mavenClean22 = mavenCleanGen {
-+    name = "maven-clean-plugin-2.2";
+@@ -39,6 +39,17 @@ rec {
+     m2Path = "/org/apache/maven/plugins/maven-clean-plugin/2.3";
+   };
+ 
++  mavenClean24 = mavenCleanGen {
++    name = "maven-clean-plugin-2.4";
 +    src = fetchsvn {
-+      url = "https://svn.apache.org/repos/asf/maven/plugins/tags/maven-clean-plugin-2.2/";
++      url = "https://svn.apache.org/repos/asf/maven/plugins/tags/maven-clean-plugin-2.4/";
 +      rev = 1724719;
-+      sha256 = "0j01zbrrk7b2qaismgdazmgrcwyyv0ni2cc46awbgal9pcx54bqa";
++      sha256 = "0a28nx3ys0r13sm0czvlrz5qn87i9vbn4kpxd18n04bfj3yh5vz0";
 +    };
-+    mavenDeps = [ bootstrapMavenClean25Jar bootstrapMavenRemoteResourcesAlpha6Jar apacheParent4 mavenParent7 mavenPlugins10 ];
-+    m2Path = "/org/apache/maven/plugins/maven-clean-plugin/2.2";
-+  };
-+
-+  mavenClean23 = mavenCleanGen {
-+    name = "maven-clean-plugin-2.3";
-+    src = fetchsvn {
-+      url = "https://svn.apache.org/repos/asf/maven/plugins/tags/maven-clean-plugin-2.3/";
-+      rev = 1724719;
-+      sha256 = "0cj66xvf72871mcl80k37sc7zmzlrqwj4vygkp9pbn314d514hap";
-+    };
-+    mavenDeps = [ bootstrapMavenRemoteResources10Jar bootstrapMavenEnforcer10Jar apacheParent4 mavenEnforcer10alpha4 mavenParent9 mavenPlugins12 ];
-+    m2Path = "/org/apache/maven/plugins/maven-clean-plugin/2.3";
++    mavenDeps = [ bootstrapMavenClean23Jar bootstrapMavenEnforcer10beta1Jar bootstrapMavenPlugin251Jar bootstrapMavenRemoteResources10Jar apacheParent6 mavenParent15 mavenPlugins16 mavenResources23 ];
++    m2Path = "/org/apache/maven/plugins/maven-clean-plugin/2.4";
 +  };
 +
    mavenClean25 = mavenCleanGen {
      name = "maven-clean-plugin-2.5";
      src = fetchsvn {
-@@ -24,7 +46,7 @@ rec {
-       rev = 1724719;
-       sha256 = "1cq1cy6jwc89k3wr3gnpvgxh8rvslssk5bm28wbb1i5cydfk6rid";
-     };
--    mavenDeps = [  apacheParent9 apacheParent10 mavenEnforcer101 mavenParent19 mavenPlugins19 mavenParent21 mavenPlugins22 bootstrapMavenRemoteResources121Jar bootstrapMavenRemoteResources121Pom ];
-+    mavenDeps = [ apacheParent9 apacheParent10 mavenEnforcer101 mavenParent19 mavenPlugins19 mavenParent21 mavenPlugins22 bootstrapMavenRemoteResources121Jar bootstrapMavenRemoteResources121Pom ];
-     m2Path = "/org/apache/maven/plugins/maven-clean-plugin/2.5";
+diff --git a/pkgs/development/java-modules/maven-plugins/maven-enforcer-plugin/bootstrap.nix b/pkgs/development/java-modules/maven-plugins/maven-enforcer-plugin/bootstrap.nix
+index cebdef8bfeb9..72970c2c2729 100644
+--- a/pkgs/development/java-modules/maven-plugins/maven-enforcer-plugin/bootstrap.nix
++++ b/pkgs/development/java-modules/maven-plugins/maven-enforcer-plugin/bootstrap.nix
+@@ -1,6 +1,28 @@
+ { fetchmaven, fetchurl }:
+ 
+ rec {
++  mavenEnforcer10alpha4Jar = fetchmaven {
++    version = "1.0-alpha-4";
++    name = "bootstrap-maven-enforcer-plugin-jar-1.0-alpha-4";
++    src = fetchurl rec {
++      url = "https://repo1.maven.org/maven2/org/apache/maven/plugins/maven-enforcer-plugin/1.0-alpha-4/maven-enforcer-plugin-1.0-alpha-4.jar";
++      sha256 = "1b51r58z5725c9azbb8xz7rfjldzivc66b59x3rs31bf2l4zqg7c";
++    };
++    m2Path = "/org/apache/maven/plugins/maven-enforcer-plugin/1.0-alpha-4";
++    m2File = "maven-enforcer-plugin-1.0-alpha-4.jar";
++  };
++
++  mavenEnforcer10beta1Jar = fetchmaven {
++    version = "1.0-beta-1";
++    name = "bootstrap-maven-enforcer-plugin-jar-1.0-beta-1";
++    src = fetchurl rec {
++      url = "https://repo1.maven.org/maven2/org/apache/maven/plugins/maven-enforcer-plugin/1.0-beta-1/maven-enforcer-plugin-1.0-beta-1.jar";
++      sha256 = "0gzas0idr84xbfd9mgwvj689nrnwpqm30p4vih7b2fpwqyq3pknd";
++    };
++    m2Path = "/org/apache/maven/plugins/maven-enforcer-plugin/1.0-beta-1";
++    m2File = "maven-enforcer-plugin-1.0-beta-1.jar";
++  };
++
+   mavenEnforcer10Jar = fetchmaven {
+     version = "1.0";
+     name = "bootstrap-maven-enforcer-plugin-jar-1.0";
+@@ -22,4 +44,15 @@ rec {
+     m2Path = "/org/apache/maven/plugins/maven-enforcer-plugin/1.0";
+     m2File = "maven-enforcer-plugin-1.0.pom";
    };
++
++  mavenEnforcer101Jar = fetchmaven {
++    version = "1.0.1";
++    name = "bootstrap-maven-enforcer-plugin-jar-1.0.1";
++    src = fetchurl rec {
++      url = "https://repo1.maven.org/maven2/org/apache/maven/plugins/maven-enforcer-plugin/1.0.1/maven-enforcer-plugin-1.0.1.jar";
++      sha256 = "11cjlz0clnimrlyhrg6a21vw4hwjq3biplffmj3m3y7mwy5yvbyf";
++    };
++    m2Path = "/org/apache/maven/plugins/maven-enforcer-plugin/1.0.1";
++    m2File = "maven-enforcer-plugin-1.0.1.jar";
++  };
  }
-diff --git a/pkgs/development/java-modules/maven-plugins/maven-enforcer-plugin/default.nix b/pkgs/development/java-modules/maven-plugins/maven-enforcer-plugin/default.nix
-index 8b15b18cf5fe..635542bc0552 100644
---- a/pkgs/development/java-modules/maven-plugins/maven-enforcer-plugin/default.nix
-+++ b/pkgs/development/java-modules/maven-plugins/maven-enforcer-plugin/default.nix
-@@ -17,6 +17,28 @@ rec {
+diff --git a/pkgs/development/java-modules/maven-plugins/maven-plugin-plugin/bootstrap.nix b/pkgs/development/java-modules/maven-plugins/maven-plugin-plugin/bootstrap.nix
+new file mode 100644
+index 000000000000..66cdfbe8d038
+--- /dev/null
++++ b/pkgs/development/java-modules/maven-plugins/maven-plugin-plugin/bootstrap.nix
+@@ -0,0 +1,25 @@
++{ fetchmaven, fetchurl }:
++
++rec {
++  mavenPlugin251Jar = fetchmaven {
++    version = "2.5.1";
++    name = "bootstrap-maven-plugin-plugin-jar-2.5.1";
++    src = fetchurl rec {
++      url = "https://repo1.maven.org/maven2/org/apache/maven/plugins/maven-plugin-plugin/2.5.1/maven-plugin-plugin-2.5.1.jar";
++      sha256 = "1af5r4da4fz3rdplqhbqh1s9z6k7bwlvpprfvva41122dlg6ylfm";
++    };
++    m2Path = "/org/apache/maven/plugins/maven-plugin-plugin/2.5.1";
++    m2File = "maven-plugin-plugin-2.5.1.jar";
++  };
++
++  mavenPlugin26Jar = fetchmaven {
++    version = "2.6";
++    name = "bootstrap-maven-plugin-plugin-jar-2.6";
++    src = fetchurl rec {
++      url = "https://repo1.maven.org/maven2/org/apache/maven/plugins/maven-plugin-plugin/2.6/maven-plugin-plugin-2.6.jar";
++      sha256 = "14ffbjm78f9l0sbxm854922jv987fcwd3lblcg6vcg8kqqsqqbi2";
++    };
++    m2Path = "/org/apache/maven/plugins/maven-plugin-plugin/2.6";
++    m2File = "maven-plugin-plugin-2.6.jar";
++  };
++}
+diff --git a/pkgs/development/java-modules/maven-plugins/maven-plugin-plugin/default.nix b/pkgs/development/java-modules/maven-plugins/maven-plugin-plugin/default.nix
+index 5eb6369d4040..1167d2a53f0d 100644
+--- a/pkgs/development/java-modules/maven-plugins/maven-plugin-plugin/default.nix
++++ b/pkgs/development/java-modules/maven-plugins/maven-plugin-plugin/default.nix
+@@ -17,6 +17,17 @@ rec {
      };
    };
  
-+  mavenEnforcer10alpha4 = mavenEnforcerGen {
-+    name = "maven-enforcer-plugin-1.0-alpha-4";
++  mavenPlugin243 = mavenPluginGen {
++    name = "maven-plugin-plugin-2.4.3";
 +    src = fetchsvn {
-+      url = "http://svn.apache.org/repos/asf/maven/enforcer/tags/enforcer-1.0-alpha-4/";
++      url = "https://svn.apache.org/repos/asf/maven/plugin-tools/tags/maven-plugin-tools-2.4.3/maven-plugin-plugin/";
 +      rev = 1724719;
-+      sha256 = "0qg5r1b0c7fk5ypvz05m1cnfc4h86mphaj20flf5pwbr1kvglq76";
++      sha256 = "0yx91zi781327jx8vlhc330496rjii8lhsaf90chdfply1hz64ma";
 +    };
-+    mavenDeps = [ bootstrapMavenRemoteResources10Jar apacheParent4 mavenClean22 mavenParent9 ];
-+    m2Path = "/org/apache/maven/plugins/maven-enforcer-plugin/1.0-alpha-4";
++    mavenDeps = [ apacheParent4 mavenParent8 mavenPlugins11 mavenRemoteResources10beta2 ];
++    m2Path = "/org/apache/maven/plugins/maven-plugin-plugin/2.4.3";
 +  };
 +
-+  mavenEnforcer10beta1 = mavenEnforcerGen {
-+    name = "maven-enforcer-plugin-1.0-beta-1";
-+    src = fetchsvn {
-+      url = "http://svn.apache.org/repos/asf/maven/enforcer/tags/enforcer-1.0-beta-1/";
-+      rev = 1724719;
-+      sha256 = "158f2qsxcncymd80xk5x0whmi34r2fp5m2ln8lp2jj3vm96wy5ra";
-+    };
-+    mavenDeps = [ bootstrapMavenRemoteResources10Jar apacheParent5 mavenClean23 mavenParent11 ];
-+    m2Path = "/org/apache/maven/plugins/maven-enforcer-plugin/1.0-beta-1";
-+  };
-+
-   mavenEnforcer10 = mavenEnforcerGen {
-     name = "maven-enforcer-plugin-1.0";
+   mavenPlugin251 = mavenPluginGen {
+     name = "maven-plugin-plugin-2.5.1";
      src = fetchsvn {
-diff --git a/pkgs/development/java-modules/maven-plugins/maven-plugin-plugin/default.nix b/pkgs/development/java-modules/maven-plugins/maven-plugin-plugin/default.nix
+@@ -38,4 +49,26 @@ rec {
+     mavenDeps = [ apacheParent9 bootstrapMavenEnforcer10Jar bootstrapMavenRemoteResources11Jar mavenParent16 mavenPlugin251 mavenPlugins17 ];
+     m2Path = "/org/apache/maven/plugins/maven-plugin-plugin/2.6";
+   };
++
++  mavenPlugin27 = mavenPluginGen {
++    name = "maven-plugin-plugin-2.7";
++    src = fetchsvn {
++      url = "https://svn.apache.org/repos/asf/maven/plugin-tools/tags/maven-plugin-tools-2.7/maven-plugin-plugin/";
++      rev = 1724719;
++      sha256 = "16jbj29f4q7z83664qn5l1z8ix85srgpsf6kxrs7fdhz6dybx4fn";
++    };
++    mavenDeps = [ bootstrapMavenEnforcer10Jar bootstrapMavenPlugin26Jar bootstrapMavenRemoteResources11Jar apacheParent9 mavenParent16 mavenPlugins18 modelloMavenPlugin141 ];
++    m2Path = "/org/apache/maven/plugins/maven-plugin-plugin/2.7";
++  };
++
++  mavenPlugin28 = mavenPluginGen {
++    name = "maven-plugin-plugin-2.8";
++    src = fetchsvn {
++      url = "https://svn.apache.org/repos/asf/maven/plugin-tools/tags/maven-plugin-tools-2.8/maven-plugin-plugin/";
++      rev = 1724719;
++      sha256 = "1f7sysy7zng22mz4rqj1s4dm0viidlnj6adcc5rg37drqa7yn4wn";
++    };
++    mavenDeps = [ bootstrapMavenEnforcer10Jar bootstrapMavenRemoteResources11Jar apacheParent9 mavenParent19 mavenPlugin27 mavenPlugins20 ];
++    m2Path = "/org/apache/maven/plugins/maven-plugin-plugin/2.8";
++  };
+ }
+diff --git a/pkgs/development/java-modules/maven-plugins/maven-remote-resources-plugin/default.nix b/pkgs/development/java-modules/maven-plugins/maven-remote-resources-plugin/default.nix
+index 24e46724bb3f..a61cd923bec0 100644
+--- a/pkgs/development/java-modules/maven-plugins/maven-remote-resources-plugin/default.nix
++++ b/pkgs/development/java-modules/maven-plugins/maven-remote-resources-plugin/default.nix
+@@ -17,17 +17,28 @@ rec {
+     };
+   };
+ 
+-  mavenRemoteResourcesAlpha6 = mavenRemoteResourcesGen {
++  mavenRemoteResources10alpha6 = mavenRemoteResourcesGen {
+     name = "maven-remote-resources-plugin-1.0-alpha-6";
+     src = fetchsvn {
+       url = "http://svn.apache.org/repos/asf/maven/plugins/tags/maven-remote-resources-plugin-1.0-alpha-6/";
+       rev = 1723938;
+       sha256 = "1ri6bv79hvhdza6b5973gzw149rx611wcjvyvmz5n7ixkz9bplfa";
+     };
+-    mavenDeps = [ apacheParent4 mavenParent5 mavenPlugins8 bootstrapMavenRemoteResourcesAlpha6Jar modelloMavenPlugin10Alpha15 ];
++    mavenDeps = [ apacheParent4 mavenParent5 mavenPlugins8 bootstrapMavenRemoteResources10alpha6Jar modelloMavenPlugin10Alpha15 ];
+     m2Path = "/org/apache/maven/plugins/maven-remote-resources-plugin/1.0-alpha-6";
+   };
+ 
++  mavenRemoteResources10beta2 = mavenRemoteResourcesGen {
++    name = "maven-remote-resources-plugin-1.0-beta-2";
++    src = fetchsvn {
++      url = "http://svn.apache.org/repos/asf/maven/plugins/tags/maven-remote-resources-plugin-1.0-beta-2/";
++      rev = 1723938;
++      sha256 = "03ndkaglcr50jh9pj8587q17kjb13nd7097r05mxykh07ap906c1";
++    };
++    mavenDeps = [ bootstrapMavenRemoteResources10alpha6Jar apacheParent4 mavenParent7 mavenPlugins10 ];
++    m2Path = "/org/apache/maven/plugins/maven-remote-resources-plugin/1.0-beta-2";
++  };
++
+   mavenRemoteResources10 = mavenRemoteResourcesGen {
+     name = "maven-remote-resources-plugin-1.0";
+     src = fetchsvn {
+@@ -35,7 +46,7 @@ rec {
+       rev = 1723938;
+       sha256 = "15zqzlmqvwp8w5q4y9jzgilm5jmrm3zr26zb24zxvv16wvj30jkc";
+     };
+-    mavenDeps = [ apacheParent4 mavenParent7 mavenPlugins10 mavenRemoteResourcesAlpha6 ];
++    mavenDeps = [ apacheParent4 mavenParent7 mavenPlugins10 mavenRemoteResources10alpha6 ];
+     m2Path = "/org/apache/maven/plugins/maven-remote-resources-plugin/1.0";
+   };
+ 
+@@ -60,5 +71,15 @@ rec {
+     mavenDeps = [ apacheParent9 mavenParent19 mavenPlugins19 mavenRemoteResources11 ];
+     m2Path = "/org/apache/maven/plugins/maven-remote-resources-plugin/1.2.1";
+   };
+-}
+ 
++  mavenRemoteResources13 = mavenRemoteResourcesGen {
++    name = "maven-remote-resources-plugin-1.3";
++    src = fetchsvn {
++      url = "http://svn.apache.org/repos/asf/maven/plugins/tags/maven-remote-resources-plugin-1.3/";
++      rev = 1723938;
++      sha256 = "1sl6dl6j2i6yxd11y55164ciq48c6qddjibi3198kpv6h0lr30rv";
++    };
++    mavenDeps = [ bootstrapMavenRemoteResources121Jar bootstrapMavenEnforcer101Jar apacheParent10 mavenParent21 mavenPlugin28 mavenPlugins22 ];
++    m2Path = "/org/apache/maven/plugins/maven-remote-resources-plugin/1.3";
++  };
++}
+diff --git a/pkgs/development/java-modules/maven-plugins/maven-resources-plugin/default.nix b/pkgs/development/java-modules/maven-plugins/maven-resources-plugin/default.nix
 new file mode 100644
-index 000000000000..5eb6369d4040
+index 000000000000..079df8bfa021
 --- /dev/null
-+++ b/pkgs/development/java-modules/maven-plugins/maven-plugin-plugin/default.nix
++++ b/pkgs/development/java-modules/maven-plugins/maven-resources-plugin/default.nix
 @@ -0,0 +1,41 @@
 +{ stdenv, fetchsvn, mavenbuild, fetchurl, fetchmaven, pkgs }:
 +
@@ -152,12 +282,12 @@ index 000000000000..5eb6369d4040
 +with import ../../poms.nix { inherit fetchurl; inherit fetchmaven; };
 +
 +rec {
-+  mavenPluginGen = { name, src, mavenDeps, m2Path }: mavenbuild rec {
++  mavenResourcesGen = { name, src, mavenDeps, m2Path }: mavenbuild rec {
 +    inherit name src mavenDeps m2Path;
 +
 +    meta = {
-+      homepage = http://maven.apache.org/plugin-tools/maven-plugin-plugin/;
-+      description = "The Maven Plugin Plugin is used to create a Maven plugin descriptor for any Mojo's found in the source tree, to include in the JAR. It is also used to generate report files for the Mojos as well as for updating the plugin registry, the artifact metadata and generating a generic help goal.";
++      homepage = https://maven.apache.org/plugins/maven-resources-plugin/;
++      description = "The Resources Plugin handles the copying of project resources to the output directory. There are two different kinds of resources: main resources and test resources. The difference is that the main resources are the resources associated to the main source code while the test resources are associated to the test source code.";
 +      license = stdenv.lib.licenses.asl20;
 +      platforms = stdenv.lib.platforms.all;
 +      maintainers = with stdenv.lib.maintainers;
@@ -165,189 +295,264 @@ index 000000000000..5eb6369d4040
 +    };
 +  };
 +
-+  mavenPlugin251 = mavenPluginGen {
-+    name = "maven-plugin-plugin-2.5.1";
++  mavenResources23 = mavenResourcesGen {
++    name = "maven-resources-plugin-2.3";
 +    src = fetchsvn {
-+      url = "https://svn.apache.org/repos/asf/maven/plugin-tools/tags/maven-plugin-tools-2.5.1/maven-plugin-plugin/";
-+      rev = 1724719;
-+      sha256 = "0yrq6q4ckjfp310ki7dq8795f3hp21mjm02vh8iyv3xcfsnf1l9y";
++      url = "http://svn.apache.org/repos/asf/maven/plugins/tags/maven-resources-plugin-2.3/";
++      rev = 1723938;
++      sha256 = "1rcxgifcmmk01y3ra3xk29da1jsziqj66r6garwp34y05af7ascm";
 +    };
-+    mavenDeps = [ bootstrapMavenRemoteResources10Jar apacheParent6 mavenEnforcer10beta1 mavenParent13 mavenPlugins14 ];
-+    m2Path = "/org/apache/maven/plugins/maven-plugin-plugin/2.5.1";
++    mavenDeps = [ bootstrapMavenEnforcer10alpha4Jar bootstrapMavenRemoteResources10Jar apacheParent4 mavenParent9 mavenPlugin243 mavenPlugins12 ];
++    m2Path = "/org/apache/maven/plugins/maven-resources-plugin/2.3";
 +  };
 +
-+  mavenPlugin26 = mavenPluginGen {
-+    name = "maven-plugin-plugin-2.6";
++  mavenResources26 = mavenResourcesGen {
++    name = "maven-resources-plugin-2.6";
 +    src = fetchsvn {
-+      url = "https://svn.apache.org/repos/asf/maven/plugin-tools/tags/maven-plugin-tools-2.6/maven-plugin-plugin/";
-+      rev = 1724719;
-+      sha256 = "12hawd6hniwn7k4yx5k425p2039fg4mb04lw499yx9i2yf6pbb99";
++      url = "http://svn.apache.org/repos/asf/maven/plugins/tags/maven-resources-plugin-2.6/";
++      rev = 1723938;
++      sha256 = "05awkb89kc74bslnqls851idw6shv249pcj287b5g59xkk5bv0si";
 +    };
-+    mavenDeps = [ apacheParent9 bootstrapMavenEnforcer10Jar bootstrapMavenRemoteResources11Jar mavenParent16 mavenPlugin251 mavenPlugins17 ];
-+    m2Path = "/org/apache/maven/plugins/maven-plugin-plugin/2.6";
++    mavenDeps = [ apacheParent11 mavenParent22 mavenPlugins23 mavenRemoteResources13 ];
++    m2Path = "/org/apache/maven/plugins/maven-resources-plugin/2.6";
 +  };
 +}
-diff --git a/pkgs/development/java-modules/maven-plugins/maven-remote-resources-plugin/bootstrap.nix b/pkgs/development/java-modules/maven-plugins/maven-remote-resources-plugin/bootstrap.nix
-index 51064e732699..99edd1eb6291 100644
---- a/pkgs/development/java-modules/maven-plugins/maven-remote-resources-plugin/bootstrap.nix
-+++ b/pkgs/development/java-modules/maven-plugins/maven-remote-resources-plugin/bootstrap.nix
-@@ -12,6 +12,17 @@ rec {
-     m2File = "maven-remote-resources-plugin-1.0-alpha-6.jar";
+diff --git a/pkgs/development/java-modules/maven-plugins/modello-maven-plugin/default.nix b/pkgs/development/java-modules/maven-plugins/modello-maven-plugin/default.nix
+index 6d885b721841..9c1abfeaf0cf 100644
+--- a/pkgs/development/java-modules/maven-plugins/modello-maven-plugin/default.nix
++++ b/pkgs/development/java-modules/maven-plugins/modello-maven-plugin/default.nix
+@@ -27,4 +27,15 @@ rec {
+     mavenDeps = [ wagonWebdav10beta2 ];
+     m2Path = "/org/codehaus/modello/modello-maven-plugin/1.0-alpha-15";
    };
- 
-+  mavenRemoteResources10Jar = fetchmaven {
-+    version = "1.0";
-+    name = "bootstrap-maven-remote-resources-plugin-jar-1.0";
-+    src = fetchurl rec {
-+      url = "https://repo1.maven.org/maven2/org/apache/maven/plugins/maven-remote-resources-plugin/1.0/maven-remote-resources-plugin-1.0.jar";
-+      sha256 = "1s2h4z4xss7zmjz7jg9ia960kwgb1s7vcyc0wqs0fr6a8xkfqzhj";
-+    };
-+    m2Path = "/org/apache/maven/plugins/maven-remote-resources-plugin/1.0";
-+    m2File = "maven-remote-resources-plugin-1.0.jar";
-+  };
+-}
+\ No newline at end of file
 +
-   mavenRemoteResources121Jar = fetchmaven {
-     version = "1.2.1";
-     name = "bootstrap-maven-remote-resources-plugin-jar-1.2.1";
-diff --git a/pkgs/development/java-modules/maven-plugins/maven-site-plugin/default.nix b/pkgs/development/java-modules/maven-plugins/maven-site-plugin/default.nix
-index 91a443d99627..474fd8a35df9 100644
---- a/pkgs/development/java-modules/maven-plugins/maven-site-plugin/default.nix
-+++ b/pkgs/development/java-modules/maven-plugins/maven-site-plugin/default.nix
-@@ -24,7 +24,7 @@ rec {
-       rev = 1724719;
-       sha256 = "0q4sm09vgvavf2ylhdsw9bn9ihmi5l1wv0hz9n8riiar5g0w960a";
-     };
--    mavenDeps = [ apacheParent6 apacheParent7 apacheParent9 bootstrapMavenEnforcer10Jar bootstrapMavenEnforcer10Pom mavenEnforcerParent10Pom mavenParent13 mavenParent16 mavenParent17 mavenPlugins14 mavenPlugins18 bootstrapMavenRemoteResources11Pom bootstrapMavenRemoteResources11Jar ];
-+    mavenDeps = [ apacheParent6 apacheParent7 apacheParent9 bootstrapMavenEnforcer10Jar bootstrapMavenEnforcer10Pom mavenEnforcerParent10Pom mavenParent13 mavenParent16 mavenParent17 mavenPlugins14 mavenPlugins18 mavenPlugin26 bootstrapMavenRemoteResources11Pom bootstrapMavenRemoteResources11Jar ];
-     m2Path = "/org/apache/maven/plugins/maven-site-plugin/3.0-beta-3";
-   };
- }
++  modelloMavenPlugin141 = modelloMavenPluginGen {
++    name = "modello-maven-plugin-1.4.1";
++    src = fetchgit {
++      url = "git://github.com/codehaus-plexus/modello.git";
++      rev = "refs/tags/modello-1.4.1";
++      sha256 = "0nxdgh98cr353dmr2y09d2wqvbkgihi39rznn7vb75qw9aq7mi5j";
++    };
++    mavenDeps = [ mavenClean24 ];
++    m2Path = "/org/codehaus/modello/modello-maven-plugin/1.4.1";
++  };
++}
 diff --git a/pkgs/development/java-modules/poms.nix b/pkgs/development/java-modules/poms.nix
-index e7846c42f786..932368e4c4b3 100644
+index 932368e4c4b3..f3c35ae3b2b0 100644
 --- a/pkgs/development/java-modules/poms.nix
 +++ b/pkgs/development/java-modules/poms.nix
-@@ -35,6 +35,17 @@ rec {
-     m2File = "apache-4.pom";
+@@ -90,6 +90,17 @@ rec {
+     m2File = "apache-10.pom";
    };
  
-+  apacheParent5 = fetchmaven {
-+    version = 5;
++  apacheParent11 = fetchmaven {
++    version = 11;
 +    name = "apache-parent";
 +    src = fetchurl rec {
-+      url = "https://repo1.maven.org/maven2/org/apache/apache/5/apache-5.pom";
-+      sha256 = "12dfsn6i149b0p941lppi26zv01q270czb7ylayqkcrrfh1sccqr";
++      url = "https://repo1.maven.org/maven2/org/apache/apache/11/apache-11.pom";
++      sha256 = "0yr9142xp9myaa361ma349bcrnb4hz2f7sa1cimi3n21vfnvakws";
 +    };
-+    m2Path = "org/apache/apache/5";
-+    m2File = "apache-5.pom";
++    m2Path = "org/apache/apache/11";
++    m2File = "apache-11.pom";
 +  };
 +
-   apacheParent6 = fetchmaven {
-     version = 6;
-     name = "apache-parent";
-@@ -123,6 +134,28 @@ rec {
+   mavenEnforcerParent10Pom = fetchmaven {
+     version = "1.0";
+     name = "maven-enforcer";
+@@ -134,6 +145,17 @@ rec {
      m2File = "maven-parent-7.pom";
    };
  
-+  mavenParent9 = fetchmaven {
-+    version = 9;
++  mavenParent8 = fetchmaven {
++    version = 8;
 +    name = "maven-parent";
 +    src = fetchurl rec {
-+      url = "http://svn.apache.org/repos/asf/maven/pom/tags/maven-parent-9/pom.xml";
-+      sha256 = "16f68dry12lwzqdjkan7zw7wyyqsj0isxb41sjnabv2si4sa7pa7";
++      url = "http://svn.apache.org/repos/asf/maven/pom/tags/maven-parent-8/pom.xml";
++      sha256 = "0z3kyqsscrfqzs46iaxcnla52gx4dx85bhpnajlq2mrw7c7ldagi";
 +    };
-+    m2Path = "org/apache/maven/maven-parent/9";
-+    m2File = "maven-parent-9.pom";
++    m2Path = "org/apache/maven/maven-parent/8";
++    m2File = "maven-parent-8.pom";
 +  };
 +
-+  mavenParent11 = fetchmaven {
-+    version = 11;
-+    name = "maven-parent";
-+    src = fetchurl rec {
-+      url = "http://svn.apache.org/repos/asf/maven/pom/tags/maven-parent-11/pom.xml";
-+      sha256 = "1dyxv5jsrw71s18gi77jf7laf03l2ww0j29shmlp9cayhvw7vmsh";
-+    };
-+    m2Path = "org/apache/maven/maven-parent/11";
-+    m2File = "maven-parent-11.pom";
-+  };
-+
-   mavenParent13 = fetchmaven {
-     version = 13;
+   mavenParent9 = fetchmaven {
+     version = 9;
      name = "maven-parent";
-@@ -200,6 +233,17 @@ rec {
+@@ -167,6 +189,17 @@ rec {
+     m2File = "maven-parent-13.pom";
+   };
+ 
++  mavenParent15 = fetchmaven {
++    version = 15;
++    name = "maven-parent";
++    src = fetchurl rec {
++      url = "http://svn.apache.org/repos/asf/maven/pom/tags/maven-parent-15/pom.xml";
++      sha256 = "13kjd2xzfghf6kjsj755gdfy10x6vsj9gdn6gy0y3px2ga2nkjgn";
++    };
++    m2Path = "org/apache/maven/maven-parent/15";
++    m2File = "maven-parent-15.pom";
++  };
++
+   mavenParent16 = fetchmaven {
+     version = 16;
+     name = "maven-parent";
+@@ -211,6 +244,17 @@ rec {
+     m2File = "maven-parent-21.pom";
+   };
+ 
++  mavenParent22 = fetchmaven {
++    version = 22;
++    name = "maven-parent";
++    src = fetchurl rec {
++      url = "http://svn.apache.org/repos/asf/maven/pom/tags/maven-parent-22/pom.xml";
++      sha256 = "16mpmp92r6398rgs75lfpcf3dhsv6bjgxz8qxfs9h1h732bl0nhn";
++    };
++    m2Path = "org/apache/maven/maven-parent/22";
++    m2File = "maven-parent-22.pom";
++  };
++
+   mavenPlugins8 = fetchmaven {
+     version = 8;
+     name = "maven-plugins";
+@@ -233,6 +277,17 @@ rec {
      m2File = "maven-plugins-10.pom";
    };
  
-+  mavenPlugins12 = fetchmaven {
-+    version = 12;
++  mavenPlugins11 = fetchmaven {
++    version = 11;
 +    name = "maven-plugins";
 +    src = fetchurl rec {
-+      url = "http://svn.apache.org/repos/asf/maven/plugins/tags/maven-plugins-12/pom.xml";
-+      sha256 = "0gigvxlamvzwwwii4s0b4zml3cb85nkrmv1v0nicgqmcx1kngbzg";
++      url = "http://svn.apache.org/repos/asf/maven/plugins/tags/maven-plugins-11/pom.xml";
++      sha256 = "0rmvx46sil9jzn65rlhdp8yv8vvjbcs9iw8aj7f3qlxyiqj48pqh";
 +    };
-+    m2Path = "org/apache/maven/plugins/maven-plugins/12";
-+    m2File = "maven-plugins-12.pom";
++    m2Path = "org/apache/maven/plugins/maven-plugins/11";
++    m2File = "maven-plugins-11.pom";
 +  };
 +
-   mavenPlugins14 = fetchmaven {
-     version = 14;
+   mavenPlugins12 = fetchmaven {
+     version = 12;
      name = "maven-plugins";
-@@ -211,6 +255,17 @@ rec {
+@@ -255,6 +310,17 @@ rec {
      m2File = "maven-plugins-14.pom";
    };
  
-+  mavenPlugins17 = fetchmaven {
-+    version = 17;
++  mavenPlugins16 = fetchmaven {
++    version = 16;
 +    name = "maven-plugins";
 +    src = fetchurl rec {
-+      url = "http://svn.apache.org/repos/asf/maven/plugins/tags/maven-plugins-17/pom.xml";
-+      sha256 = "06kf5k3j3ygvsp6bl6vxg3i8bai6inaplvinapv11dhi2i5fybl7";
++      url = "http://svn.apache.org/repos/asf/maven/plugins/tags/maven-plugins-16/pom.xml";
++      sha256 = "1ly8zjk2y1zh5ykgvvdivnnlf9hpx5nc3xl7mwjxcgycq90rckjz";
 +    };
-+    m2Path = "org/apache/maven/plugins/maven-plugins/17";
-+    m2File = "maven-plugins-17.pom";
++    m2Path = "org/apache/maven/plugins/maven-plugins/16";
++    m2File = "maven-plugins-16.pom";
 +  };
 +
-   mavenPlugins18 = fetchmaven {
-     version = 18;
+   mavenPlugins17 = fetchmaven {
+     version = 17;
      name = "maven-plugins";
+@@ -288,6 +354,17 @@ rec {
+     m2File = "maven-plugins-19.pom";
+   };
+ 
++  mavenPlugins20 = fetchmaven {
++    version = 20;
++    name = "maven-plugins";
++    src = fetchurl rec {
++      url = "http://svn.apache.org/repos/asf/maven/plugins/tags/maven-plugins-20/pom.xml";
++      sha256 = "1kgzlhhhqc04hp9gh8riy28zk0yhqvfkf9gj96yx94l9611ss6bp";
++    };
++    m2Path = "org/apache/maven/plugins/maven-plugins/20";
++    m2File = "maven-plugins-20.pom";
++  };
++
+   mavenPlugins22 = fetchmaven {
+     version = 22;
+     name = "maven-plugins";
+@@ -299,6 +376,17 @@ rec {
+     m2File = "maven-plugins-22.pom";
+   };
+ 
++  mavenPlugins23 = fetchmaven {
++    version = 23;
++    name = "maven-plugins";
++    src = fetchurl rec {
++      url = "http://svn.apache.org/repos/asf/maven/plugins/tags/maven-plugins-23/pom.xml";
++      sha256 = "1kir8ray9ndiawf4sdls1i38z9x1v105is5gzk477a0nsp3i0xz0";
++    };
++    m2Path = "org/apache/maven/plugins/maven-plugins/23";
++    m2File = "maven-plugins-23.pom";
++  };
++
+   wagon10beta2 = fetchmaven {
+     version = "1.0-beta2";
+     name = "wagon";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a9ef3d02901f..ab3a9b82cf36 100644
+index ab3a9b82cf36..ca4a9cf34b87 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4318,6 +4318,7 @@ let
+@@ -4316,16 +4316,24 @@ let
+ 
+   mavenPlugins = {
      bootstrapMavenClean = callPackage ../development/java-modules/maven-plugins/maven-clean-plugin/bootstrap.nix { };
++    bootstrapMavenClean23Jar = self.mavenPlugins.bootstrapMavenClean.mavenClean23Jar;
      bootstrapMavenClean241Jar = self.mavenPlugins.bootstrapMavenClean.mavenClean241Jar;
      bootstrapMavenClean241Pom = self.mavenPlugins.bootstrapMavenClean.mavenClean241Pom;
-+    bootstrapMavenClean25Jar = self.mavenPlugins.bootstrapMavenClean.mavenClean25Jar;
+     bootstrapMavenClean25Jar = self.mavenPlugins.bootstrapMavenClean.mavenClean25Jar;
  
      bootstrapMavenEnforcer = callPackage ../development/java-modules/maven-plugins/maven-enforcer-plugin/bootstrap.nix { };
++    bootstrapMavenEnforcer10alpha4Jar = self.mavenPlugins.bootstrapMavenEnforcer.mavenEnforcer10alpha4Jar;
++    bootstrapMavenEnforcer10beta1Jar = self.mavenPlugins.bootstrapMavenEnforcer.mavenEnforcer10beta1Jar;
      bootstrapMavenEnforcer10Jar = self.mavenPlugins.bootstrapMavenEnforcer.mavenEnforcer10Jar;
-@@ -4325,21 +4326,29 @@ let
+     bootstrapMavenEnforcer10Pom = self.mavenPlugins.bootstrapMavenEnforcer.mavenEnforcer10Pom;
++    bootstrapMavenEnforcer101Jar = self.mavenPlugins.bootstrapMavenEnforcer.mavenEnforcer101Jar;
++
++    bootstrapMavenPlugin = callPackage ../development/java-modules/maven-plugins/maven-plugin-plugin/bootstrap.nix { };
++    bootstrapMavenPlugin251Jar = self.mavenPlugins.bootstrapMavenPlugin.mavenPlugin251Jar;
++    bootstrapMavenPlugin26Jar = self.mavenPlugins.bootstrapMavenPlugin.mavenPlugin26Jar;
  
      bootstrapMavenRemoteResources = callPackage ../development/java-modules/maven-plugins/maven-remote-resources-plugin/bootstrap.nix { };
-     bootstrapMavenRemoteResourcesAlpha6Jar = self.mavenPlugins.bootstrapMavenRemoteResources.mavenRemoteResourcesAlpha6Jar;
-+    bootstrapMavenRemoteResources10Jar = self.mavenPlugins.bootstrapMavenRemoteResources.mavenRemoteResources10Jar;
+-    bootstrapMavenRemoteResourcesAlpha6Jar = self.mavenPlugins.bootstrapMavenRemoteResources.mavenRemoteResourcesAlpha6Jar;
++    bootstrapMavenRemoteResources10alpha6Jar = self.mavenPlugins.bootstrapMavenRemoteResources.mavenRemoteResourcesAlpha6Jar;
+     bootstrapMavenRemoteResources10Jar = self.mavenPlugins.bootstrapMavenRemoteResources.mavenRemoteResources10Jar;
      bootstrapMavenRemoteResources11Jar = self.mavenPlugins.bootstrapMavenRemoteResources.mavenRemoteResources11Jar;
      bootstrapMavenRemoteResources11Pom = self.mavenPlugins.bootstrapMavenRemoteResources.mavenRemoteResources11Pom;
-     bootstrapMavenRemoteResources121Jar = self.mavenPlugins.bootstrapMavenRemoteResources.mavenRemoteResources121Jar;
-     bootstrapMavenRemoteResources121Pom = self.mavenPlugins.bootstrapMavenRemoteResources.mavenRemoteResources121Pom;
- 
+@@ -4335,6 +4343,7 @@ let
      mavenCleanGen = callPackage ../development/java-modules/maven-plugins/maven-clean-plugin { };
-+    mavenClean22 = self.mavenPlugins.mavenCleanGen.mavenClean22;
-+    mavenClean23 = self.mavenPlugins.mavenCleanGen.mavenClean23;
+     mavenClean22 = self.mavenPlugins.mavenCleanGen.mavenClean22;
+     mavenClean23 = self.mavenPlugins.mavenCleanGen.mavenClean23;
++    mavenClean24 = self.mavenPlugins.mavenCleanGen.mavenClean24;
      mavenClean25 = self.mavenPlugins.mavenCleanGen.mavenClean25;
  
      mavenEnforcerGen = callPackage ../development/java-modules/maven-plugins/maven-enforcer-plugin { };
-+    mavenEnforcer10alpha4 = self.mavenPlugins.mavenEnforcerGen.mavenEnforcer10alpha4;
-+    mavenEnforcer10beta1 = self.mavenPlugins.mavenEnforcerGen.mavenEnforcer10beta1;
-     mavenEnforcer10 = self.mavenPlugins.mavenEnforcerGen.mavenEnforcer10;
-     mavenEnforcer101 = self.mavenPlugins.mavenEnforcerGen.mavenEnforcer101;
- 
-     mavenInstallGen = callPackage ../development/java-modules/maven-plugins/maven-install-plugin { };
+@@ -4347,18 +4356,30 @@ let
      mavenInstall231 = self.mavenPlugins.mavenInstallGen.mavenInstall231;
  
-+    mavenPluginGen = callPackage ../development/java-modules/maven-plugins/maven-plugin-plugin { };
-+    mavenPlugin26 = self.mavenPlugins.mavenPluginGen.mavenPlugin26;
+     mavenPluginGen = callPackage ../development/java-modules/maven-plugins/maven-plugin-plugin { };
++    mavenPlugin243 = self.mavenPlugins.mavenPluginGen.mavenPlugin243;
++    mavenPlugin251 = self.mavenPlugins.mavenPluginGen.mavenPlugin251;
+     mavenPlugin26 = self.mavenPlugins.mavenPluginGen.mavenPlugin26;
++    mavenPlugin27 = self.mavenPlugins.mavenPluginGen.mavenPlugin27;
++    mavenPlugin28 = self.mavenPlugins.mavenPluginGen.mavenPlugin28;
 +
++    mavenResourcesGen = callPackage ../development/java-modules/maven-plugins/maven-resources-plugin { };
++    mavenResources23 = self.mavenPlugins.mavenResourcesGen.mavenResources23;
++    mavenResources26 = self.mavenPlugins.mavenResourcesGen.mavenResources26;
+ 
      mavenRemoteResourcesGen = callPackage ../development/java-modules/maven-plugins/maven-remote-resources-plugin { };
++    mavenRemoteResources10alpha6 = self.mavenPlugins.mavenRemoteResourcesGen.mavenRemoteResources10alpha6;
++    mavenRemoteResources10beta2 = self.mavenPlugins.mavenRemoteResourcesGen.mavenRemoteResources10beta2;
      mavenRemoteResources10 = self.mavenPlugins.mavenRemoteResourcesGen.mavenRemoteResources10;
      mavenRemoteResources11 = self.mavenPlugins.mavenRemoteResourcesGen.mavenRemoteResources11;
+     mavenRemoteResources121 = self.mavenPlugins.mavenRemoteResourcesGen.mavenRemoteResources121;
++    mavenRemoteResources13 = self.mavenPlugins.mavenRemoteResourcesGen.mavenRemoteResources13;
+ 
+     mavenSiteGen = callPackage ../development/java-modules/maven-plugins/maven-site-plugin { };
+     mavenSite30beta3 = self.mavenPlugins.mavenSiteGen.mavenSite30beta3;
+ 
+     modelloMavenGen = callPackage ../development/java-modules/maven-plugins/modello-maven-plugin { };
+     modelloMavenPlugin10Alpha15 = self.mavenPlugins.modelloMavenGen.modelloMavenPlugin10Alpha15;
++    modelloMavenPlugin141 = self.mavenPlugins.modelloMavenGen.modelloMavenPlugin141;
+ 
+     wagonWebdavGen = callPackage ../development/java-modules/maven-plugins/wagon-webdav { };
+     wagonWebdav10beta2 = self.mavenPlugins.wagonWebdavGen.wagonWebdav10beta2;
