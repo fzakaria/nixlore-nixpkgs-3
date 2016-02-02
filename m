@@ -1,45 +1,31 @@
 From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] treewide: Mass replace 'dbus_daemon}/bin' to refer the 'out' output
-Date: Tue, 02 Feb 2016 21:16:49 +0000
-Message-ID: <12779.patch.a4dff4bf1bb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] treewide: Mass replace 'djvulibre}/bin' to refer the 'bin' output
+Date: Tue, 02 Feb 2016 21:16:50 +0000
+Message-ID: <12779.patch.9700be43813a@nixpkgs.nixlore.dev>
 In-Reply-To: <12779@nixpkgs.nixlore.dev>
 References: <12779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12779/commits/a4dff4bf1bb9e66ad553e5b43b244b77060d98ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12779/commits/9700be43813a5ce707fd7e126c64fd8d1cca0205
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/dunst/default.nix    | 2 +-
- pkgs/development/libraries/glib/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/typesetting/djvu2pdf/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/dunst/default.nix b/pkgs/applications/misc/dunst/default.nix
-index c398c3c43d00..651c74b2d217 100644
---- a/pkgs/applications/misc/dunst/default.nix
-+++ b/pkgs/applications/misc/dunst/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/typesetting/djvu2pdf/default.nix b/pkgs/tools/typesetting/djvu2pdf/default.nix
+index 512efe497fa0..a426356a09f5 100644
+--- a/pkgs/tools/typesetting/djvu2pdf/default.nix
++++ b/pkgs/tools/typesetting/djvu2pdf/default.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     mkdir -p $out/bin
+     cp -p djvu2pdf $out/bin
+-    wrapProgram $out/bin/djvu2pdf --prefix PATH : ${ghostscript}/bin:${djvulibre}/bin:${which}/bin
++    wrapProgram $out/bin/djvu2pdf --prefix PATH : ${ghostscript}/bin:${djvulibre.bin}/bin:${which}/bin
  
-   postFixup = ''
-     wrapProgram "$out/bin/dunst" \
--      --prefix PATH : '${dbus_daemon}/bin'
-+      --prefix PATH : '${dbus_daemon.out}/bin'
-   '';
- 
-   meta = {
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 7feccdef9aaa..894dee3990c5 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -100,7 +100,7 @@ stdenv.mkDerivation rec {
-        export XDG_RUNTIME_HOME="$TMP"
-        export HOME="$TMP"
-        export XDG_DATA_DIRS="${desktop_file_utils}/share:${shared_mime_info}/share"
--       export G_TEST_DBUS_DAEMON="${dbus_daemon}/bin/dbus-daemon"
-+       export G_TEST_DBUS_DAEMON="${dbus_daemon.out}/bin/dbus-daemon"
- 
-        substituteInPlace gio/tests/desktop-files/home/applications/epiphany-weather-for-toronto-island-9c6a4e022b17686306243dada811d550d25eb1fb.desktop --replace "Exec=/bin/true" "Exec=${coreutils}/bin/true"
-        # Needs machine-id, comment the test
+     mkdir -p $out/man/man1
+     cp -p djvu2pdf.1.gz $out/man/man1
