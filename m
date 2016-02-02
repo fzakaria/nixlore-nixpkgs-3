@@ -1,40 +1,40 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] hstr: 1.17 -> 1.19
-Date: Tue, 02 Feb 2016 20:39:55 +0000
-Message-ID: <12777.patch.0c2ac149a393@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ctodo: 1.1 -> 1.2
+Date: Tue, 02 Feb 2016 20:39:56 +0000
+Message-ID: <12777.patch.61bef57edbbb@nixpkgs.nixlore.dev>
 In-Reply-To: <12777@nixpkgs.nixlore.dev>
 References: <12777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12777/commits/0c2ac149a3936987f3f5c253847fe052ee3afd00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12777/commits/61bef57edbbbab67ba02d378d9cc93afcac14702
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/hstr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/ctodo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/hstr/default.nix b/pkgs/applications/misc/hstr/default.nix
-index bf2fd97f26ee..e2290ac01e85 100644
---- a/pkgs/applications/misc/hstr/default.nix
-+++ b/pkgs/applications/misc/hstr/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, readline, ncurses }:
+diff --git a/pkgs/applications/misc/ctodo/default.nix b/pkgs/applications/misc/ctodo/default.nix
+index 7301ea704e85..6b22f3b27ee8 100644
+--- a/pkgs/applications/misc/ctodo/default.nix
++++ b/pkgs/applications/misc/ctodo/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, cmake, fetchurl, ncurses }:
  
  let
--  version = "1.17";
-+  version = "1.19";
+-  version = "1.1";
++  version = "1.2";
  in
- stdenv.mkDerivation rec {
- 
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation {
+   name = "ctodo-${version}";
  
    src = fetchurl {
-     url = "https://github.com/dvorka/hstr/releases/download/${version}/hh-${version}-src.tgz";
--    sha256 = "0vjc4d8cl3sfbv9lywdpd2slffqyp3cpj52yp29g9lr2n3nfksk8";
-+    sha256 = "0ix6550l9si29j8vz375vzjmp22i19ik5dq2nh7zsj2ra7ibaz5n";
+-    url = "https://github.com/Acolarh/ctodo/archive/v1.1.tar.gz";
+-    sha256 = "1sv5p1b08pp73qshakz4qy4pjglxz2pvx2cjfx52i3532hd3xcaf";
++    url = "https://github.com/Acolarh/ctodo/archive/v${version}.tar.gz";
++    sha256 = "0kjd84q8aw238z09yz9n1p732fh08vijaf8bk1xqlx544cgyfcjm";
    };
  
-   buildInputs = [ readline ncurses ];
+   buildInputs = [ stdenv cmake ncurses ];
