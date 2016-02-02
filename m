@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "ali-abrar" <ali-abrar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update some packages
-Date: Tue, 02 Feb 2016 22:09:13 +0000
-Message-ID: <12777.merged.1454450953@nixpkgs.nixlore.dev>
-In-Reply-To: <12777@nixpkgs.nixlore.dev>
-References: <12777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim_configurable: add configuration option for XIM support
+Date: Tue, 02 Feb 2016 22:49:46 +0000
+Message-ID: <12772.c178872605@nixpkgs.nixlore.dev>
+In-Reply-To: <12772@nixpkgs.nixlore.dev>
+References: <12772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12777
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12772#issuecomment-178872605
+X-GitHub-Login: ali-abrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22d9e4ef26eda11799720e8f3142ca011a8d79d2.
+@fpletz As explained on [this page](http://www.drchip.org/astronaut/vim/vimfeat.html), "huge" is a configuration shortcut that selects a particular set of features, but not all of them. By default, "huge" does not include xim support. I left it disabled by default to conform with this pattern.
