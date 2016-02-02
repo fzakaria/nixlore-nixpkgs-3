@@ -1,15 +1,15 @@
-From: "mboes" <mboes@users.noreply.github.com>
+From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add library function for building Stack projects.
-Date: Mon, 01 Feb 2016 18:11:58 +0000
-Message-ID: <11687.c178105378@nixpkgs.nixlore.dev>
-In-Reply-To: <11687@nixpkgs.nixlore.dev>
-References: <11687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Support SOCKS5 proxy for the Syncthing service
+Date: Tue, 02 Feb 2016 13:27:52 +0000
+Message-ID: <11738.c178574627@nixpkgs.nixlore.dev>
+In-Reply-To: <11738@nixpkgs.nixlore.dev>
+References: <11738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11687#issuecomment-178105378
-X-GitHub-Login: mboes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11738#issuecomment-178574627
+X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stack's Nix support is becoming increasingly popular. I think adding this library function greatly enhances maintainability for those who need to write custom shell files. Any chance someone might have a look at this (fairly short) PR?
+Hi! Travis check have failed due to some network problems (there are messages about git clone errors). Could you please restart it?
