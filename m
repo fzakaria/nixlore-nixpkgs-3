@@ -1,17 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of chromium-source
-Date: Wed, 03 Feb 2016 15:11:53 +0000
-Message-ID: <12794.c179286040@nixpkgs.nixlore.dev>
-In-Reply-To: <12794@nixpkgs.nixlore.dev>
-References: <12794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-x509: 0.4.0 -> 0.5.0
+Date: Wed, 03 Feb 2016 15:25:05 +0000
+Message-ID: <12802.merged.1454513105@nixpkgs.nixlore.dev>
+In-Reply-To: <12802@nixpkgs.nixlore.dev>
+References: <12802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12794#issuecomment-179286040
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12802
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason I've done it that way was to separate bundled dependencies and the sandbox from the main source, so for example if we want to build just the sandbox, we don't need to extract the full Chromium source.
-
-But I'll look into it so we can find a better solution, right now it's not working as I had in mind back then, because the source is copied into the temporary build directory, but a better solution would be to not copy anything at all.
+Merged into master as f8dea71b249d2cdd3deb83d5806d8733ecca4e42.
