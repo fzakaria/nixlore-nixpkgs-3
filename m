@@ -1,16 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesos: 0.23.0 -> 0.26.0
-Date: Wed, 03 Feb 2016 09:26:10 +0000
-Message-ID: <12572.c179118367@nixpkgs.nixlore.dev>
-In-Reply-To: <12572@nixpkgs.nixlore.dev>
-References: <12572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: Let the kernel build system strip modules
+Date: Wed, 03 Feb 2016 09:37:41 +0000
+Message-ID: <12778.c179125191@nixpkgs.nixlore.dev>
+In-Reply-To: <12778@nixpkgs.nixlore.dev>
+References: <12778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12572#issuecomment-179118367
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12778#issuecomment-179125191
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kevincox/nixpkgs/pull/1 should fix it.
-@jagajaga is there a better  way to add files before `buildPhase` instead of echoing it in `preConfigure`?
+The total `du` is still ~59 MB for me, although it seems the sizes of the files did change slightly. This PR made a difference of 100&ndash;150 kB for me.
