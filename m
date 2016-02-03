@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udev service: restart on rules change
-Date: Wed, 03 Feb 2016 13:11:30 +0000
-Message-ID: <12797.c179221659@nixpkgs.nixlore.dev>
-In-Reply-To: <12797@nixpkgs.nixlore.dev>
-References: <12797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets: 1.3.15 -> 1.3.16
+Date: Wed, 03 Feb 2016 13:20:44 +0000
+Message-ID: <12769.merged.1454505644@nixpkgs.nixlore.dev>
+In-Reply-To: <12769@nixpkgs.nixlore.dev>
+References: <12769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12797#issuecomment-179221659
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12769
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aha, so we have a `reloadIfChanged` flag, but it's too broad -- we often do want to restart a service (udev, for example) when its executable is in new place, but we want to only reload if only configuration file is updated. This calls for `reloadTriggers` and more accurate fingerprints comparison in `switch-to-configuration.pl` so that we can distinguish between those two states...
+Merged into master as 1a6c03c2346f19fa0d654c65a4b2715bd36beb13.
