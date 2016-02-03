@@ -1,62 +1,48 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/udev: Add an option to fail on FHS paths
-Date: Wed, 03 Feb 2016 14:57:44 +0000
-Message-ID: <12804.patch.9f2a61c59cc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tests/installer: Fail on impure udev rules
+Date: Wed, 03 Feb 2016 14:57:45 +0000
+Message-ID: <12804.patch.9c13fe660435@nixpkgs.nixlore.dev>
 In-Reply-To: <12804@nixpkgs.nixlore.dev>
 References: <12804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12804/commits/9f2a61c59cc4e4ce278e6582cb4bdca9c2088755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12804/commits/9c13fe6604358e5255457422acbe8e03734f1e44
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far we were merely printing a warning if there are still references
-to (/usr)/s?bin, but we actually want to make sure that we fix those
-paths, especially on updates of packages that come with udev rules.
+With 9f2a61c in place, let's actually use this in the installer tests to
+make sure we won't shovel FHS paths down the throad of unstable channel
+users.
 
-This adds a new option allowImpurePaths, which when set to false will
-cause the "udev-rules" derivation to fail.
-
-I've set this to true by default, to not break existing systems too much
-and the intention is to set it to false for a few NixOS VM tests.
+I've tested this by running all of the installer tests for x86_64-linux
+and they all succeeded.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- nixos/modules/services/hardware/udev.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ nixos/tests/installer.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-index dc87c9215e65..74ec335c7509 100644
---- a/nixos/modules/services/hardware/udev.nix
-+++ b/nixos/modules/services/hardware/udev.nix
-@@ -116,6 +116,7 @@ let
-           )"
-           echo "$localFile ($remoteFile) contains references to $refs."
-         done
-+        ${optionalString (!cfg.allowImpurePaths) "exit 1"}
-       fi
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index 84fdb027ed85..cbfdad8d76bb 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -30,6 +30,8 @@ let
  
-       ${optionalString config.networking.usePredictableInterfaceNames ''
-@@ -231,6 +232,20 @@ in
-         '';
-       };
+         hardware.enableAllFirmware = lib.mkForce false;
  
-+      allowImpurePaths = mkOption {
-+        default = true;
-+        example = false;
-+        type = types.bool;
-+        description = ''
-+          If this is disabled, the build will fail whenever one of the
-+          <command>udev</command> rules contains a reference to
-+          <filename>/usr/bin</filename>, <filename>/usr/sbin</filename>,
-+          <filename>/bin</filename> or <filename>/sbin</filename>.
++        services.udev.allowImpurePaths = false;
 +
-+          By default only a warning is printed during build.
-+        '';
-+      };
-+
-     };
+         ${replaceChars ["\n"] ["\n  "] extraConfig}
+       }
+     '';
+@@ -185,6 +187,8 @@ let
  
-     hardware.firmware = mkOption {
+             hardware.enableAllFirmware = mkForce false;
+ 
++            services.udev.allowImpurePaths = false;
++
+             # The test cannot access the network, so any packages we
+             # need must be included in the VM.
+             system.extraDependencies =
