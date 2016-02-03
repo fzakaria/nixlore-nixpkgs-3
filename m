@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add some meta.platforms attributes
-Date: Wed, 03 Feb 2016 08:11:43 +0000
-Message-ID: <12783.merged.1454487103@nixpkgs.nixlore.dev>
-In-Reply-To: <12783@nixpkgs.nixlore.dev>
-References: <12783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Modifying nanomsg to build under unix, to support Mac OS X.
+Date: Wed, 03 Feb 2016 08:27:59 +0000
+Message-ID: <12784.c179085253@nixpkgs.nixlore.dev>
+In-Reply-To: <12784@nixpkgs.nixlore.dev>
+References: <12784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12783
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12784#issuecomment-179085253
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b971a813462caedd0a1fd50b1f825d8d34217f4.
+LGTM
