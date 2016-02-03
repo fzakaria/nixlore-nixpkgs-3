@@ -1,18 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemd: Move lib/udev/hwdb.d to a separate output
-Date: Wed, 03 Feb 2016 13:28:10 +0000
-Message-ID: <12799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udev service: restart on rules change
+Date: Wed, 03 Feb 2016 13:30:59 +0000
+Message-ID: <12797.c179231627@nixpkgs.nixlore.dev>
+In-Reply-To: <12797@nixpkgs.nixlore.dev>
+References: <12797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12799
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12797#issuecomment-179231627
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that the `hwdb.bin` file generated  from the source files in `hwdb.d` is part of the system closure (#12724), it would be nice to put `hwdb.d` in a separate systemd output to reduce closure size.
+I've gone through few ideas in head -- we can either parse whole units with overrides into maps which can be tested for equality in `switch-to-configuration.pl` or we can store reload triggers in some other place instead of units and compare them separately. If we go with first, we should also ensure that the equality is correct (i.e. that we parse unit files correctly), but it seems more "right" solution to me.
 
-Probably we should drop `allowSubstitutes = false;` on the `hwdbBin` derivation to prevent the `hwdb.d` output from being downloaded in the common case.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/12799
+Anyway, I don't have necessary Perl knowledge to look into that...
