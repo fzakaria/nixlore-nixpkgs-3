@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: Let the kernel build system strip modules
-Date: Wed, 03 Feb 2016 09:37:41 +0000
-Message-ID: <12778.c179125191@nixpkgs.nixlore.dev>
-In-Reply-To: <12778@nixpkgs.nixlore.dev>
-References: <12778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add nix packages for plugins for Jenkins + allow using them in the service config.
+Date: Wed, 03 Feb 2016 09:56:20 +0000
+Message-ID: <12743.c179136395@nixpkgs.nixlore.dev>
+In-Reply-To: <12743@nixpkgs.nixlore.dev>
+References: <12743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12778#issuecomment-179125191
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12743#issuecomment-179136395
+X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The total `du` is still ~59 MB for me, although it seems the sizes of the files did change slightly. This PR made a difference of 100&ndash;150 kB for me.
+Sorry for the delay. :-)
+The version that is in the URL for the jenkins.war and the plugins should be, AFAIK, the same. I'd expect the script here:
+- https://github.com/teh/jenkins-plugins-to-nix/blob/master/metadata.py#L47
+
+To generate URLs containing the same version value as used for the jenkins.war. Perhaps have the script accept version as an argument?
+
+Also, a link to the jenkins-plugins-to-nix repo contained within the jenkins/default.nix would be nice! Save future developers some time figuring out how to generate the plugins file.
