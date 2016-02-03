@@ -1,25 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos docs: show references to packages (version 2)
-Date: Wed, 03 Feb 2016 12:37:56 +0000
-Message-ID: <12796.c179201244@nixpkgs.nixlore.dev>
-In-Reply-To: <12796@nixpkgs.nixlore.dev>
-References: <12796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] udev service: restart on rules change
+Date: Wed, 03 Feb 2016 12:48:13 +0000
+Message-ID: <12797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12796#issuecomment-179201244
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12797
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to measure performance by `$ time nixos-rebuild dry-run` on my working notebook config, and I see no noticeable change except for using additional 1-2 MB RAM.  Typical measurements before and after:
+This is more sledgehammer'y than `udevadm control -R` but I see no other easy way to do this on switch if `services.udev.packages` are changed. cc @edolstra for a potential advice on this.
 
-```
-1.96user 0.26system 0:02.78elapsed 80%CPU (0avgtext+0avgdata 269764maxresident)k
-32inputs+8outputs (4major+73199minor)pagefaults 0swaps
-```
+Fixes #12790, should also benefit #12724. cc @ctheune for testing!
 
-```
-1.99user 0.20system 0:02.94elapsed 74%CPU (0avgtext+0avgdata 271080maxresident)k
-1664inputs+8outputs (5major+73572minor)pagefaults 0swaps
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12797
+base-commit: 1d70e2fb7533ffa87120323257f9c6ea0c4c8c9c
