@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] udev service: generate hwdb database from all udev packages
+Subject: Re: [PATCH 0/1] Redundant DHCP support in initrd
 Date: Wed, 03 Feb 2016 12:20:58 +0000
-Message-ID: <12724.c179193650@nixpkgs.nixlore.dev>
-In-Reply-To: <12724@nixpkgs.nixlore.dev>
-References: <12724@nixpkgs.nixlore.dev>
+Message-ID: <12795.c179193652@nixpkgs.nixlore.dev>
+In-Reply-To: <12795@nixpkgs.nixlore.dev>
+References: <12795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12724#issuecomment-179193650
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12795#issuecomment-179193652
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra ping, what do you think? tl;dr: I don't see a simple way to do this in activation script because not only `systemd` can be a dependency -- it can be done but would be too complex in my opinion for too little gain. Also doing this in Nix should update hwdb database without a reboot, so if we resolve #12790 it would be reloaded automatically on switch, which sounds very nice to have.
+:-1:, we should be able to configure networking via `networking.*` rather than setting `boot.kernelParams`. The latter is discoverable and consistent with stage 2 network configuration.
