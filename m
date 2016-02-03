@@ -1,15 +1,17 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: udev rules not triggered after activating a config?
-Date: Wed, 03 Feb 2016 09:08:05 +0000
-Message-ID: <12790.c179108358@nixpkgs.nixlore.dev>
-In-Reply-To: <12790@nixpkgs.nixlore.dev>
-References: <12790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cln: 1.3.3 -> 1.3.4
+Date: Wed, 03 Feb 2016 09:11:03 +0000
+Message-ID: <12791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12790#issuecomment-179108358
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12791
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is kinda related to #12789
+Tested on NixOS and darwin.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12791
+base-commit: b2a37ceeea8c38ec71447f8dae1e6890a8cf982d
