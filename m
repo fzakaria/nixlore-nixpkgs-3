@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] [WIP] Nix Java/Maven environment
-Date: Wed, 03 Feb 2016 00:30:52 +0000
-Message-ID: <12770.c178911526@nixpkgs.nixlore.dev>
+Date: Wed, 03 Feb 2016 00:44:50 +0000
+Message-ID: <12770.c178919679@nixpkgs.nixlore.dev>
 In-Reply-To: <12770@nixpkgs.nixlore.dev>
 References: <12770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12770#issuecomment-178911526
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12770#issuecomment-178919679
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I do building of .m2 in the store in that expr)
+Just did a quick review, looks like a good approach, even though it has a lot of copying :+1:
