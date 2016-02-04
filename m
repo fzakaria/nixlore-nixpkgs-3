@@ -1,15 +1,17 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesos: 0.23.0 -> 0.26.0
-Date: Thu, 04 Feb 2016 15:14:36 +0000
-Message-ID: <12572.c179892879@nixpkgs.nixlore.dev>
-In-Reply-To: <12572@nixpkgs.nixlore.dev>
-References: <12572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hg_crecord: revert changes adding mercurial crecord
+Date: Thu, 04 Feb 2016 15:17:03 +0000
+Message-ID: <12819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12572#issuecomment-179892879
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12819
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works for my PR https://github.com/kevincox/nixpkgs/pull/2
+crecord is included in modern hg releases - I failed to realize this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12819
+base-commit: 27016659046a8f8e7b4fd61ecbceaf9f5e306258
