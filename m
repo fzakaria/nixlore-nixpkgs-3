@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hg-crecord: add curses to propagatedBuildInputs
-Date: Thu, 04 Feb 2016 13:10:05 +0000
-Message-ID: <12813.closed.1454591405@nixpkgs.nixlore.dev>
-In-Reply-To: <12813@nixpkgs.nixlore.dev>
-References: <12813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mesos: 0.23.0 -> 0.26.0 travis fix
+Date: Thu, 04 Feb 2016 13:16:19 +0000
+Message-ID: <12815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12813
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12815
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Duplicate of https://github.com/NixOS/nixpkgs/pull/12572 to work on travis failure.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12815
+base-commit: 98b365386af245dde523a889809e5ef4208eada6
