@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cln: 1.3.3 -> 1.3.4
-Date: Thu, 04 Feb 2016 15:47:15 +0000
-Message-ID: <12791.c179909490@nixpkgs.nixlore.dev>
-In-Reply-To: <12791@nixpkgs.nixlore.dev>
-References: <12791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add django-hijack and dependencies
+Date: Thu, 04 Feb 2016 15:47:36 +0000
+Message-ID: <12820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12791#issuecomment-179909490
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12820
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That error is not related to this update. See eg, http://hydra.nixos.org/build/28845676 for a previous manifestation of that error.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12820
+base-commit: 27016659046a8f8e7b4fd61ecbceaf9f5e306258
