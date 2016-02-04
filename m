@@ -1,15 +1,17 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesos: 0.23.0 -> 0.26.0
-Date: Thu, 04 Feb 2016 15:23:32 +0000
-Message-ID: <12572.c179897254@nixpkgs.nixlore.dev>
-In-Reply-To: <12572@nixpkgs.nixlore.dev>
-References: <12572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: make libLLVM.so instead of many .so files
+Date: Thu, 04 Feb 2016 15:31:19 +0000
+Message-ID: <12759.c179900842@nixpkgs.nixlore.dev>
+In-Reply-To: <12759@nixpkgs.nixlore.dev>
+References: <12759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12572#issuecomment-179897254
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12759#issuecomment-179900842
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome! I meged it in. If tests pass I'll squash the commits and propose it for merging.
+Maybe `libLLVM.so` could be placed in a separate output?
+
+However, looking at http://hydra.nixos.org/build/30758676/contents/1, it appears that we don't actually build static libraries for llvm anymore. So moving libLLVM.so into a separate output would only save a couple dozen megabytes from the runtime closure (basically, the bin/ and include/ directories).
