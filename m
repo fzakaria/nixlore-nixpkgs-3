@@ -1,15 +1,15 @@
-From: "mitchty" <mitchty@users.noreply.github.com>
+From: "reinhardt" <reinhardt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiofile: update to work on osx
-Date: Mon, 01 Feb 2016 23:48:43 +0000
-Message-ID: <11391.closed.1454370523@nixpkgs.nixlore.dev>
-In-Reply-To: <11391@nixpkgs.nixlore.dev>
-References: <11391@nixpkgs.nixlore.dev>
+Subject: Re: Declarative containers broken since systemd-219
+Date: Thu, 04 Feb 2016 15:55:42 +0000
+Message-ID: <11408.c179913866@nixpkgs.nixlore.dev>
+In-Reply-To: <11408@nixpkgs.nixlore.dev>
+References: <11408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11391
-X-GitHub-Login: mitchty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11408#issuecomment-179913866
+X-GitHub-Login: reinhardt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Same issue here after switching to unstable on the host system. Deleting host-notify worked for me as well.
