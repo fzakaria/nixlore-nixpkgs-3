@@ -1,49 +1,50 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] django_nose: init at 1.4.3
-Date: Thu, 04 Feb 2016 15:47:37 +0000
-Message-ID: <12820.patch.d8cc1ced4048@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] django_compat: init at 1.0.8
+Date: Thu, 04 Feb 2016 15:47:38 +0000
+Message-ID: <12820.patch.f34d7b9cf717@nixpkgs.nixlore.dev>
 In-Reply-To: <12820@nixpkgs.nixlore.dev>
 References: <12820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12820/commits/d8cc1ced4048f460de9970cce466476c32925bc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12820/commits/f34d7b9cf717c5b37be18a9143ecd7a909b795b5
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b6757094e896..9f2ef5d9a925 100644
+index 9f2ef5d9a925..ab1fe54412d7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7931,6 +7931,26 @@ in modules // {
+@@ -7833,8 +7833,27 @@ in modules // {
      };
    };
  
-+  django_nose = makeOverridable ({ django ? self.django }: buildPythonPackage rec {
-+    name = "django-nose-${version}";
-+    version = "1.4.3";
++  django_compat = makeOverridable ({ django ? self.django }: buildPythonPackage rec {
++    name = "django-compat-${version}";
++    version = "1.0.8";
 +
 +    src = pkgs.fetchurl {
-+      url = "http://pypi.python.org/packages/source/d/django-nose/${name}.tar.gz";
-+      sha256 = "0rl9ipa98smprlw56xqlhzhps28p84wg0640qlyn0rjyrpsdmf0r";
++      url = "http://pypi.python.org/packages/source/d/django-compat/${name}.tar.gz";
++      sha256 = "195dgr55vzpw1fbjvbw2h35k9bfhvm5zchh2p7nzbq57xmwb3sra";
 +    };
 +
-+    # vast dependency list
-+    doCheck = false;
-+
-+    propagatedBuildInputs = [ django self.nose ];
++    buildInputs = [ (self.django_nose.override { inherit django; }) ];
++    propagatedBuildInputs = [ django self.six ];
 +
 +    meta = {
-+      description = "Provides all the goodness of nose in your Django tests";
-+      homepage = https://github.com/django-nose/django-nose;
++      description = "Forward and backwards compatibility layer for Django 1.4, 1.7, 1.8, and 1.9";
++      homepage = https://github.com/arteria/django-compat;
 +    };
 +  }) {};
 +
-   django_redis = makeOverridable ({ django ? self.django }: buildPythonPackage rec {
-     name = "django-redis-${version}";
-     version = "4.2.0";
+   django_evolution = buildPythonPackage rec {
+     name = "django_evolution-0.7.5";
++    
+     disabled = isPy3k;
+ 
+     src = pkgs.fetchurl {
