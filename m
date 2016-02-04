@@ -1,19 +1,15 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Calibre: Missing Qt plugin "headless"
-Date: Thu, 04 Feb 2016 20:41:19 +0000
-Message-ID: <12793.c180040600@nixpkgs.nixlore.dev>
-In-Reply-To: <12793@nixpkgs.nixlore.dev>
-References: <12793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Kombu amqp update backport
+Date: Thu, 04 Feb 2016 20:46:36 +0000
+Message-ID: <12821.merged.1454618796@nixpkgs.nixlore.dev>
+In-Reply-To: <12821@nixpkgs.nixlore.dev>
+References: <12821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12793#issuecomment-180040600
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12821
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is what i've seen used on another project to get the gui libs to load without X
-
-https://github.com/taktoa/pianoman/blob/master/headless-teamspeak/qt5.nix#L52
-
-that then allows loading the full teamspeak gui, without any X server
+Merged into release-15.09 as bdfda98890aa5cd0cf9df1d7226a5e1ed1736c28.
