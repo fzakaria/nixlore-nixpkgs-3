@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.45 -> 7.47 and enable HTTP/2
-Date: Fri, 05 Feb 2016 10:49:09 +0000
-Message-ID: <12723.c180292190@nixpkgs.nixlore.dev>
-In-Reply-To: <12723@nixpkgs.nixlore.dev>
-References: <12723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages: new functions to build numpy and scipy
+Date: Fri, 05 Feb 2016 10:54:05 +0000
+Message-ID: <12826.c180293721@nixpkgs.nixlore.dev>
+In-Reply-To: <12826@nixpkgs.nixlore.dev>
+References: <12826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12723#issuecomment-180292190
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12826#issuecomment-180293721
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated on 15.09.
+Looks good, but it has conflicts?
