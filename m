@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Kombu amqp update backport
-Date: Fri, 05 Feb 2016 09:55:30 +0000
-Message-ID: <12821.c180278263@nixpkgs.nixlore.dev>
-In-Reply-To: <12821@nixpkgs.nixlore.dev>
-References: <12821@nixpkgs.nixlore.dev>
+Subject: Re: faust2 won't build anymore
+Date: Fri, 05 Feb 2016 10:15:15 +0000
+Message-ID: <12749.c180283859@nixpkgs.nixlore.dev>
+In-Reply-To: <12749@nixpkgs.nixlore.dev>
+References: <12749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12821#issuecomment-180278263
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12749#issuecomment-180283859
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, I missed that as well. Let's get it right next time ;-)
+Hehe, closure-size version of it, but the fact remains that some changes have broken the build later. The ability to easily use older builds in the meantime is a hallmark of nix...
