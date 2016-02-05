@@ -1,17 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker 1.9.1 -> 1.10.0
-Date: Fri, 05 Feb 2016 06:53:33 +0000
-Message-ID: <12830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker 1.9.1 -> 1.10.0
+Date: Fri, 05 Feb 2016 06:53:34 +0000
+Message-ID: <12830.c180227159@nixpkgs.nixlore.dev>
+In-Reply-To: <12830@nixpkgs.nixlore.dev>
+References: <12830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12830
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12830#issuecomment-180227159
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sanity tested and working
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/12830
-base-commit: c426ac4381ae043af20a387bda75b0b7d4a2aa12
+By analyzing the blame information on this pull request, we identified @nathan7, @offlinehacker and @benley to be potential reviewers
