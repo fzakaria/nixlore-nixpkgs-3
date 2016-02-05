@@ -1,15 +1,17 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesos: 0.23.0 -> 0.26.0
-Date: Fri, 05 Feb 2016 06:38:50 +0000
-Message-ID: <12828.c180223707@nixpkgs.nixlore.dev>
-In-Reply-To: <12828@nixpkgs.nixlore.dev>
-References: <12828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker 1.9.1 -> 1.10.0
+Date: Fri, 05 Feb 2016 06:53:33 +0000
+Message-ID: <12830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12828#issuecomment-180223707
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12830
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/12572
+sanity tested and working
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12830
+base-commit: c426ac4381ae043af20a387bda75b0b7d4a2aa12
