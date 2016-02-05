@@ -1,15 +1,17 @@
-From: "fxfactorial" <fxfactorial@users.noreply.github.com>
+From: "mboes" <mboes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Pass username and password to nix-prefetch-git
-Date: Sun, 31 Jan 2016 04:11:33 +0000
-Message-ID: <2427.c177379956@nixpkgs.nixlore.dev>
+Date: Fri, 05 Feb 2016 17:40:39 +0000
+Message-ID: <2427.c180460285@nixpkgs.nixlore.dev>
 In-Reply-To: <2427@nixpkgs.nixlore.dev>
 References: <2427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2427#issuecomment-177379956
-X-GitHub-Login: fxfactorial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2427#issuecomment-180460285
+X-GitHub-Login: mboes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar @cleverca22 is this still the best way to do this ?
+> the ssh-agent stuff in fetchgitPrivate is currently non-functional (was meaning to open a ticket)
+
+@cleverca22 is there a ticket for this now?
