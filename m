@@ -1,15 +1,16 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio: 0.12.1 -> 0.13.1
-Date: Sat, 06 Feb 2016 04:31:15 +0000
-Message-ID: <12839.c180679705@nixpkgs.nixlore.dev>
-In-Reply-To: <12839@nixpkgs.nixlore.dev>
-References: <12839@nixpkgs.nixlore.dev>
+Subject: WideVine is missing even though it's enabled
+Date: Sat, 06 Feb 2016 05:21:14 +0000
+Message-ID: <12840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12839#issuecomment-180679705
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12840
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @abbradar, @ttuegel and @spencerjanssen to be potential reviewers
+Possibly related to the fix for https://github.com/NixOS/nixpkgs/issues/12710
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12840
