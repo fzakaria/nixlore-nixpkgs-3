@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: switch-to-configuration dies on line 326
-Date: Wed, 03 Feb 2016 14:02:08 +0000
-Message-ID: <10261.closed.1454508128@nixpkgs.nixlore.dev>
-In-Reply-To: <10261@nixpkgs.nixlore.dev>
-References: <10261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filesystems: use list of strings for fs options
+Date: Sat, 06 Feb 2016 19:49:33 +0000
+Message-ID: <10518.closed.1454788173@nixpkgs.nixlore.dev>
+In-Reply-To: <10518@nixpkgs.nixlore.dev>
+References: <10518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10261
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10518
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
