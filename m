@@ -1,15 +1,19 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "roblabla" <roblabla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add Sonata music player (MPD client)
-Date: Sat, 06 Feb 2016 09:59:39 +0000
-Message-ID: <12720.c180727900@nixpkgs.nixlore.dev>
-In-Reply-To: <12720@nixpkgs.nixlore.dev>
-References: <12720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keybase: 0.8.22 -> 0.8.25
+Date: Sat, 06 Feb 2016 11:53:07 +0000
+Message-ID: <12842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12720#issuecomment-180727900
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12842
+X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is rebased on latest master, and now using `wrapGAppsHook`, thanks @fpletz.
+Fixes #12827 .
+
+Tested on my machine, builds and works fine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12842
+base-commit: 5c20877d40726b6973d222f71fa6e306428c19cf
