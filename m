@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libva: populate bin output
-Date: Sat, 06 Feb 2016 13:56:28 +0000
-Message-ID: <12845.c180768156@nixpkgs.nixlore.dev>
-In-Reply-To: <12845@nixpkgs.nixlore.dev>
-References: <12845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbcl: 1.3.1 -> 1.3.2
+Date: Sat, 06 Feb 2016 14:02:27 +0000
+Message-ID: <12846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12845#issuecomment-180768156
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12846
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @vcunat, @abbradar and @wkennington to be potential reviewers
+could somebody merge this please?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12846
+base-commit: 5c20877d40726b6973d222f71fa6e306428c19cf
