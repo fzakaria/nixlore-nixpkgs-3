@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs.darktable: 1.6.9 -> 2.0.0
-Date: Sat, 06 Feb 2016 01:32:28 +0000
-Message-ID: <12633.closed.1454722348@nixpkgs.nixlore.dev>
-In-Reply-To: <12633@nixpkgs.nixlore.dev>
-References: <12633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-studio: 0.12.1 -> 0.13.1
+Date: Sat, 06 Feb 2016 04:31:12 +0000
+Message-ID: <12839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12633
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12839
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12839
+base-commit: 2b989f9d73187c0db9fefea0e2d70b9cb61409f4
