@@ -1,40 +1,17 @@
-From: "Louis Taylor" <louis@kragniz.eu>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-testing: 4.4-rc8 -> 4.5-rc2
-Date: Sat, 06 Feb 2016 20:56:47 +0000
-Message-ID: <12852.patch.12ca23d6500c@nixpkgs.nixlore.dev>
-In-Reply-To: <12852@nixpkgs.nixlore.dev>
-References: <12852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cli_visualizer: init at 06-02-2016
+Date: Sat, 06 Feb 2016 21:27:08 +0000
+Message-ID: <12853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12852/commits/12ca23d6500cb787de795fce1f694ead359a01db
-X-GitHub-Login: kragniz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12853
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-testing.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I hope the commit message is okay for you guys. There are no releases of this utility yet, so I used the date of packaging.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
-index c70d6f79f38b..4128edea7c26 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, perl, buildLinux, ... } @ args:
- 
- import ./generic.nix (args // rec {
--  version = "4.4-rc8";
--  modDirVersion = "4.4.0-rc8";
--  extraMeta.branch = "4.4";
-+  version = "4.5-rc2";
-+  modDirVersion = "4.5.0-rc2";
-+  extraMeta.branch = "4.5";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/testing/linux-${version}.tar.xz";
--    sha256 = "0cwf80lryzhdajd3r97b33ym5njjpf5rbcbjzz7lja0w9xs1dvwj";
-+    sha256 = "1nq61nimgvl7m7rrimr95ixwkc5sd473m5kvaf5qdyhfnh7m4br3";
-   };
- 
-   features.iwlwifi = true;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12853
+base-commit: 36242a14a25bc025642073bb444494aa1f1c1284
