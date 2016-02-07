@@ -1,33 +1,31 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openssh: Toggling PasswordAuthentication via Match config doesn't work.
-Date: Sun, 07 Feb 2016 18:38:08 +0000
-Message-ID: <12867@nixpkgs.nixlore.dev>
+Subject: fetchdarcs: Host resolving seems to fail in some cases
+Date: Sun, 07 Feb 2016 20:34:33 +0000
+Message-ID: <12868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12867
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12868
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Imagine a configuration like this:
+e.g. for screen-message (https://github.com/NixOS/nixpkgs/commit/6265123f7a687143a9ee20888cae5e07fb08c087) the following error occurs on hydra:
 
 ```
-  services.openssh.enable = true;
-  services.openssh.passwordAuthentication = false;
-  services.openssh.challengeResponseAuthentication = false;
-  services.openssh.gatewayPorts = "yes";
-  services.openssh.extraConfig = ''
-    Match User aquagon
-    PasswordAuthentication yes
-  '';
+building path(s) ‘/nix/store/d2rwy7n9zjhhd3195qwx95ymxdci4dyr-fetchdarcs’
+getting http://darcs.nomeata.de/screen-message.debian  (tag 0.23-1)  into /nix/store/d2rwy7n9zjhhd3195qwx95ymxdci4dyr-fetchdarcs
+
+darcs failed:  Not a repository: http://darcs.nomeata.de/screen-message.debian (CouldNotResolveHost)
+
+HINT: Do you have the right URI for the repository?
+
+builder for ‘/nix/store/06ls4az5kyhrh2g95gs2rbbimfg40c9g-fetchdarcs.drv’ failed with exit code 2
 ```
 
-The intention is that password authentication should be disabled for all accounts except this specific one. If you do this, then sshd will allow you to supply a password, but you won't be able to log in.
+A local build fetches the source just fine.
 
-Conversely, if I set passwordAuthentication = true but disable it for everyone _but_ aquagon using an inverse match, it is nevertheless possible to login using a password, and it shouldn't be.
-
-I suspect this has something to do with the sshd PAM configuration.
+cc @aszlig
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/12867
+GitHub: https://github.com/NixOS/nixpkgs/issues/12868
