@@ -1,15 +1,18 @@
-From: "seagreen" <seagreen@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim-plugins: add vinegar
-Date: Sun, 07 Feb 2016 06:41:30 +0000
-Message-ID: <12859.c180962567@nixpkgs.nixlore.dev>
-In-Reply-To: <12859@nixpkgs.nixlore.dev>
-References: <12859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dosbox: Replace patch from bugzilla with local analog
+Date: Sun, 07 Feb 2016 08:14:26 +0000
+Message-ID: <12860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12859#issuecomment-180962567
-X-GitHub-Login: seagreen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12860
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is my first vim plugin PR, so hopefully I got the process right. It works on my machine!
+I am not sure it it exactly same one, due patch link to bugzilla
+are dead. I take this one from gentoo.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12860
+base-commit: 428d2dc6583625137441e790793c86066d26d241
