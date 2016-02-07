@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gobject-introspection: Use absolute shared library paths
-Date: Sun, 07 Feb 2016 14:50:01 +0000
-Message-ID: <12558.c181026458@nixpkgs.nixlore.dev>
-In-Reply-To: <12558@nixpkgs.nixlore.dev>
-References: <12558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRubyGem: ensure gem versions don't get misparsed
+Date: Sun, 07 Feb 2016 15:53:18 +0000
+Message-ID: <12866.c181036065@nixpkgs.nixlore.dev>
+In-Reply-To: <12866@nixpkgs.nixlore.dev>
+References: <12866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12558#issuecomment-181026458
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12866#issuecomment-181036065
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aszlig as long as most gnome apps are able to open (like gnome-tweak-tool, music, photos, clocks), it's ok.
+By analyzing the blame information on this pull request, we identified @cstrahan and @zimbatm to be potential reviewers
