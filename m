@@ -1,36 +1,35 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] pythonPackages.odo: 0.4.0 -> 0.4.2
-Date: Mon, 08 Feb 2016 20:54:50 +0000
-Message-ID: <12881.patch.4c79c23a0dab@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] pythonPackages.pyzmq: fix tests i686
+Date: Mon, 08 Feb 2016 20:54:51 +0000
+Message-ID: <12881.patch.2d2cda28748d@nixpkgs.nixlore.dev>
 In-Reply-To: <12881@nixpkgs.nixlore.dev>
 References: <12881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12881/commits/4c79c23a0dabd3f11823de3a1e994071fc6408c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12881/commits/2d2cda28748d29aaf104fc66ed41b30b6d4b63f1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 779d166ccc22..135b23c7233f 100644
+index 135b23c7233f..0c12f362b256 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12745,11 +12745,11 @@ in modules // {
- 
-   odo = buildPythonPackage rec {
-     name = "odo-${version}";
--    version= "0.4.0";
-+    version= "0.4.2";
- 
-     src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/o/odo/${name}.tar.gz";
--      sha256 = "0xqm4zb7a7a2cbik9kn6yk0kr26n90iqj102h5wb42x6z5v4mn79";
-+      sha256 = "f793df8b212994ea23ce34e90e2048d0237d3b95ecd066ef2cfbb1c2384b79e9";
+@@ -22499,8 +22499,11 @@ in modules // {
      };
+     buildInputs = with self; [ pkgs.zeromq3 pytest tornado ];
+     propagatedBuildInputs = [ self.py ];
++
++    # Disable broken test
++    # https://github.com/zeromq/pyzmq/issues/799
+     checkPhase = ''
+-      py.test $out/${python.sitePackages}/zmq/
++      py.test $out/${python.sitePackages}/zmq/ -k "not test_large_send"
+     '';
+   };
  
-     buildInputs = with self; [ pytest ];
