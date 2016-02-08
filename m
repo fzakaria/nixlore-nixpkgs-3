@@ -1,50 +1,21 @@
-From: "jonocodes" <jonocodes@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Problem when creating a user in MariaDB
-Date: Mon, 08 Feb 2016 23:05:56 +0000
-Message-ID: <12882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sane: *really* fix udev error
+Date: Mon, 08 Feb 2016 23:15:12 +0000
+Message-ID: <12883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12882
-X-GitHub-Login: jonocodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12883
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have installed maria via my config:
+#12874 tried to patch out the literal /bin/sh, but an additional space
 
-```
-  services.mysql = {
-    enable = true;
-    package = pkgs.mysql;
-  };
-```
+sneaked in.
 
-But I am not able to create a user in it. First try the following in Docker to see how it should work.
-
-``` bash
-> docker run --name mymaria -d -e MYSQL_ROOT_PASSWORD=root mariadb
-> docker exec -it mymaria bash
-> export TERM=dump
-> mysql -u root -p -e "create database foo; create user 'bar' identified by 'password'; grant all privileges on foo.* to 'bar'@'%'; flush privileges;"
-> mysql -u bar foo -p -e "show databases;"
-```
-
-Successfully prints:
-
-```
-+--------------------+
-| Database           |
-+--------------------+
-| foo                |
-| information_schema |
-+--------------------+
-```
-
-but in NixOS, instead of printing the databases, it prints the following:
-
-```
-Error 1044: (42000): Access denied for user 'bar'@'localhost'
-```
+cc @aszlig
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/12882
+GitHub: https://github.com/NixOS/nixpkgs/pull/12883
+base-commit: 0ee88cffca0dbc428501b7920c3b2bfe011a6420
