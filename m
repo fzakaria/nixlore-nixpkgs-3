@@ -1,17 +1,27 @@
-From: "cransom" <cransom@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws_shell: init at 0.1.0
-Date: Mon, 08 Feb 2016 01:31:04 +0000
-Message-ID: <12824.c181154491@nixpkgs.nixlore.dev>
-In-Reply-To: <12824@nixpkgs.nixlore.dev>
-References: <12824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3status: 2.9 -> 2.10
+Date: Mon, 08 Feb 2016 04:28:03 +0000
+Message-ID: <12872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12824#issuecomment-181154491
-X-GitHub-Login: cransom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12872
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin Yes, multiple versions is something I'd like to avoid as well, though the upstream repo has had an issue open to support a later release for prompt-toolkit for more than a month now and it still hasn't been addressed.
+Details in i3status [2.10 changelog](https://github.com/i3/i3status/blob/master/CHANGELOG)
 
-Otherwise, I've made a few of the changes, including the mock addition and and src fetch url change, just checking out now why the build is still failing.
+> • wireless/Linux: switch from libiw to libnl. This allows you to run i3status
+>   on kernels which don’t have the wext compatibility module enabled.
+> • volume: add PulseAudio support. This significantly reduces battery
+>   consumption on systems that use PulseAudio, which is the default on any
+>   modern Linux desktop.
+
+Moving `PREFIX` to `makeFlags` sets the right `SYSCONFDIR` value so the default setting file can be found.
+
+cc maintainer @garbas
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12872
+base-commit: ce99feec689b5c5832db1e344246110605e0e3b0
