@@ -1,15 +1,15 @@
 From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Standard gentoo-like "use" flags across nixpkgs
-Date: Mon, 08 Feb 2016 20:43:32 +0000
-Message-ID: <12877.c181559395@nixpkgs.nixlore.dev>
+Date: Mon, 08 Feb 2016 20:43:42 +0000
+Message-ID: <12877.c181559451@nixpkgs.nixlore.dev>
 In-Reply-To: <12877@nixpkgs.nixlore.dev>
 References: <12877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12877#issuecomment-181559395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12877#issuecomment-181559451
 X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose there was a discussion somehow related to this question.
+Ooops, here is a link: https://github.com/NixOS/nixpkgs/pull/6968
