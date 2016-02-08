@@ -1,40 +1,19 @@
-From: "chairmank" <chairmank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `~/.profile` never gets called
-Date: Sat, 30 Jan 2016 18:35:24 +0000
-Message-ID: <5200.c177268706@nixpkgs.nixlore.dev>
-In-Reply-To: <5200@nixpkgs.nixlore.dev>
-References: <5200@nixpkgs.nixlore.dev>
+Subject: Re: can't download cache info from cache.nixos.org
+Date: Mon, 08 Feb 2016 12:07:12 +0000
+Message-ID: <5349.c181338154@nixpkgs.nixlore.dev>
+In-Reply-To: <5349@nixpkgs.nixlore.dev>
+References: <5349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5200#issuecomment-177268706
-X-GitHub-Login: chairmank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5349#issuecomment-181338154
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue relates to (at least) two overlapping questions:
-1. In which scenarios (interactive shell, login via display manager, etc.) do we expect `~/.profile` be sourced?
-2. Do we expect the per-user `~/.profile` to be automatically sourced after the system-wide `/etc/profile`?
+This is a massive ball-ache and nearly had me stumped.
 
-I am agnostic about question (1). I observe that `/etc/profile` is read when I login. I don't care why or how this happens.
+Installed through the binary tarball method on debian. Debian doesn't have a "bundled" pem file, instead a collection of individual files, so doesn't work by default.
 
-However, I am interested in question (2). Why is `~/.profile` ignored even though `/etc/profile` is read? My naive expectation is that `/etc/profile` ought to automatically source `~/.profile`.
-
-To get this behavior, I updated my nix configuration to populate a `/etc/profile.local` file:
-
-```
-environment.etc."profile.local".text = 
-  ''
-  # /etc/profile.local: DO NOT EDIT - this file has been generated automatically.
-
-  if test -f "$HOME/.profile"; then
-    . "$HOME/.profile"
-  fi
-  '';
-```
-
-`/etc/profile` reads `/etc/profile.local`, if it exists (https://github.com/NixOS/nixpkgs/blob/3f417e627221f33d0f1807a01ae6749c71f7391f/nixos/modules/programs/bash/bash.nix#L164).
-
-This is a kludgy workaround, but it's not as bad as sourcing `~/.profile` in `~/.bashrc` or another place, which is simply backwards.
-
-I don't have an opinion about whether this ought to be the default behavior. If people want it, then I'll gladly make a pull request.
+Note that if you're using a multi-user nix install, you've got to make sure this `CURL_CA_BUNDLE` env var is applied to `nix-daemon` wherever it is running (I just added an `Environment=...` line to my systemd service file).
