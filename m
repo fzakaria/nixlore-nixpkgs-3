@@ -1,36 +1,44 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] pythonPackages.datashape: 0.5.0 -> 0.5.1
-Date: Mon, 08 Feb 2016 20:54:48 +0000
-Message-ID: <12881.patch.4d4b9131ea28@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] pythonPackages.ipyparallel: 4.1.1 -> 5.0.0
+Date: Mon, 08 Feb 2016 20:54:49 +0000
+Message-ID: <12881.patch.3426f3681607@nixpkgs.nixlore.dev>
 In-Reply-To: <12881@nixpkgs.nixlore.dev>
 References: <12881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12881/commits/4d4b9131ea284eeed330740aa9c2873bed3cd061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12881/commits/3426f36816073af65d170d9ae04b099c3a7b0d3f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5010dafac840..70aafa5eba28 100644
+index 70aafa5eba28..779d166ccc22 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4202,11 +4202,11 @@ in modules // {
+@@ -9952,17 +9952,18 @@ in modules // {
+   };
  
-   datashape = buildPythonPackage rec {
-     name = "datashape-${version}";
--    version = "0.5.0";
-+    version = "0.5.1";
+   ipyparallel = buildPythonPackage rec {
+-    version = "4.1.0";
++    version = "5.0.0";
+     name = "ipyparallel-${version}";
  
      src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/D/DataShape/${name}.tar.gz";
--      sha256 = "13w0rfaqpqkh30bxmx7i7kjfrfkm5maa35gj3c464wah7i2zm9wp";
-+      sha256 = "21c424f11604873da9a36d4c55ef1d15cc3960cd208d7828b82315c494bff96a";
+       url = "https://pypi.python.org/packages/source/i/ipyparallel/${name}.tar.gz";
+-      sha256 = "c943f6b3bbabb9332336d15474969e2a7a73d5b583f9786f7b357c75e4b1709a";
++      sha256 = "ffa7e2e29fdc4844b3c1721f46b42eee5a1abe5cbb851ccf79d0f4f89b9fe21a";
      };
  
-     buildInputs = with self; [ pytest mock ];
+     buildInputs = with self; [ nose ];
+ 
+-    propagatedBuildInputs = with self; [ipython_genutils decorator pyzmq ipython jupyter_client ipykernel];
++    propagatedBuildInputs = with self; [ipython_genutils decorator pyzmq ipython jupyter_client ipykernel tornado
++    ] ++ optionals (!isPy3k) [ futures ];
+ 
+     # Requires access to cluster
+     doCheck = false;
