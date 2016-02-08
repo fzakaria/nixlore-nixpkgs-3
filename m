@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] WIP: splitting packages into multiple outputs
-Date: Mon, 08 Feb 2016 14:44:13 +0000
-Message-ID: <7701.c181401904@nixpkgs.nixlore.dev>
+Date: Mon, 08 Feb 2016 14:44:15 +0000
+Message-ID: <7701.c181401908@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701#issuecomment-181401904
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701#issuecomment-181401908
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does it make sense to merge master into closure-size or it's only a waste of efforts?
+`gnome3` and `gnome3-gdm` tests do pass on Hydra.
