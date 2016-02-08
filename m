@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs/NixOS jobset bloat
-Date: Mon, 08 Feb 2016 13:25:13 +0000
-Message-ID: <12203.c181365482@nixpkgs.nixlore.dev>
-In-Reply-To: <12203@nixpkgs.nixlore.dev>
-References: <12203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP pythonPackages.scipy: 0.16.1 -> 0.17.0
+Date: Mon, 08 Feb 2016 19:49:48 +0000
+Message-ID: <12129.c181538030@nixpkgs.nixlore.dev>
+In-Reply-To: <12129@nixpkgs.nixlore.dev>
+References: <12129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12203#issuecomment-181365482
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12129#issuecomment-181538030
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra we could do `tmpfs` for hydra checkout right? It's worth a shot as the next optimization as @ttuegel suggests
+closed with #12826
