@@ -1,19 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] WIP: splitting packages into multiple outputs
-Date: Mon, 08 Feb 2016 13:14:09 +0000
-Message-ID: <7701.c181362393@nixpkgs.nixlore.dev>
+Date: Mon, 08 Feb 2016 14:27:47 +0000
+Message-ID: <7701.c181395055@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701#issuecomment-181362393
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701#issuecomment-181395055
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel @vcunat @edolstra we have a NixOS release milestone for `16.03`. That means a month and a half until the release. Based on the releases we need about a month to stabilize things.
-
-I'd like to hear from all of you if you feel like multiple outputs is going to be ready in ~2 weeks. And by ready I mean tested and working with minor caveats and minor build breakages.
-
-I'd like to stop postponing releases and be better at predicting them. It's fine if things slip out of the release, we're a good rolling distro anyway.
+@domenkozar I can't speak for the Darwin side of things, but I think the NixOS side is almost ready to go. The only mass-rebuilding fixes still needed are #12746 and some things that are already in staging. I have been running KDE 5 on my machine from the closure-size branch for the last two weeks with everything working except the occasional package-specific fix.
