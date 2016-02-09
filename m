@@ -1,56 +1,31 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] linuxPackages.rtl8723bs: disable pic hardening
-Date: Tue, 09 Feb 2016 15:47:59 +0000
-Message-ID: <12895.patch.ba3399b92fb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] linuxPackages.mba6x_bl: disable pic hardening
+Date: Tue, 09 Feb 2016 15:48:00 +0000
+Message-ID: <12895.patch.4666eca4877f@nixpkgs.nixlore.dev>
 In-Reply-To: <12895@nixpkgs.nixlore.dev>
 References: <12895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895/commits/ba3399b92fb7bc1a81c91afeb307ed5ea95b06be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895/commits/4666eca4877f2fda81b40cf863d963e1ed4b7d49
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/rtl8723bs/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/mba6x_bl/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/rtl8723bs/default.nix b/pkgs/os-specific/linux/rtl8723bs/default.nix
-index 6d55c5522f44..2adbb4b743cf 100644
---- a/pkgs/os-specific/linux/rtl8723bs/default.nix
-+++ b/pkgs/os-specific/linux/rtl8723bs/default.nix
-@@ -5,14 +5,16 @@ let
- in
- stdenv.mkDerivation rec {
-   name = "rtl8723bs-${kernel.version}-c517f2b";
--  
-+
-   src = fetchFromGitHub {
-     owner = "hadess";
-     repo = "rtl8723bs";
-     rev = "c517f2bf8bcc3d57311252ea7cd49ae81466eead";
-     sha256 = "0phzrhq85g52pi2b74a9sr9l2x6dzlz714k3pix486w2x5axw4xb";
-   };
--  
-+
+diff --git a/pkgs/os-specific/linux/mba6x_bl/default.nix b/pkgs/os-specific/linux/mba6x_bl/default.nix
+index 010bda4bb154..2a0e53b39257 100644
+--- a/pkgs/os-specific/linux/mba6x_bl/default.nix
++++ b/pkgs/os-specific/linux/mba6x_bl/default.nix
+@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
 +  hardeningDisable = [ "pic" ];
 +
-   patchPhase = ''
-     substituteInPlace ./Makefile --replace /lib/modules/ "${kernel.dev}/lib/modules/"
-     substituteInPlace ./Makefile --replace '$(shell uname -r)' "${kernel.modDirVersion}"
-@@ -20,12 +22,12 @@ stdenv.mkDerivation rec {
-     substituteInPlace ./Makefile --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-     substituteInPlace ./Makefile --replace '/lib/firmware' "$out/lib/firmware"
-   '';
--  
-+
-   preInstall = ''
-     mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-     mkdir -p "$out/lib/firmware/rtlwifi"
-   '';
--   
-+
-   meta = {
-     description = "Realtek SDIO Wi-Fi driver";
-     homepage = "https://github.com/hadess/rtl8723bs";
+   makeFlags = [
+     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+     "INSTALL_MOD_PATH=$(out)"
