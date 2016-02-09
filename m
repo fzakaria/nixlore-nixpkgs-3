@@ -1,31 +1,31 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] spark: fix hash
-Date: Tue, 09 Feb 2016 15:47:19 +0000
-Message-ID: <12895.patch.23d85c7c902b@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] pharo-vm5: disable format hardening
+Date: Tue, 09 Feb 2016 15:47:20 +0000
+Message-ID: <12895.patch.745fa2fbc8c9@nixpkgs.nixlore.dev>
 In-Reply-To: <12895@nixpkgs.nixlore.dev>
 References: <12895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895/commits/23d85c7c902b98b93d377ecf236a374e6a9b62bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895/commits/745fa2fbc8c9dfa8eeccb57d3b60aa3d4871c86f
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/spark/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/pharo/vm/build-vm.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/networking/cluster/spark/default.nix b/pkgs/applications/networking/cluster/spark/default.nix
-index a0abe4f31422..79074d2d28e6 100644
---- a/pkgs/applications/networking/cluster/spark/default.nix
-+++ b/pkgs/applications/networking/cluster/spark/default.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url    = "mirror://apache/spark/${name}/${name}-bin-cdh4.tgz";
--    sha256 = "0waq8xx4bjj1yvfbadv1gdvz8s4kh5zasicv2n5623ld6lj7zgad";
-+    sha256 = "19ycx1r8g82vkvzmn9wxkssmv2damrg72yfmrgzpc6xyh071g91c";
+diff --git a/pkgs/development/pharo/vm/build-vm.nix b/pkgs/development/pharo/vm/build-vm.nix
+index 3dfe913145ce..9665b78d3b27 100644
+--- a/pkgs/development/pharo/vm/build-vm.nix
++++ b/pkgs/development/pharo/vm/build-vm.nix
+@@ -21,6 +21,8 @@ stdenv.mkDerivation rec {
+     mimeType = "application/x-pharo-image";
    };
  
-   buildInputs = [ makeWrapper jre pythonPackages.python pythonPackages.numpy ]
++  hardening_format = false;
++
+   # Building
+   preConfigure = ''
+     cd build/
