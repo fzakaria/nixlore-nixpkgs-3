@@ -1,19 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: SSL certificates: figure out how libs/apps find them by default
-Date: Mon, 08 Feb 2016 15:53:59 +0000
-Message-ID: <8247.c181437314@nixpkgs.nixlore.dev>
+Date: Tue, 09 Feb 2016 09:55:25 +0000
+Message-ID: <8247.c181789097@nixpkgs.nixlore.dev>
 In-Reply-To: <8247@nixpkgs.nixlore.dev>
 References: <8247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8247#issuecomment-181437314
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8247#issuecomment-181789097
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What if the default trust store was /nix/etc/ssl/cert.pem (or something under /nix) ?
-
-I'm not certain if someone actually wants to control the trust store globally for all nix stuff but separately from the OS. It seems enough to me to use the OS trust store as the default and allow overriding it by an env var.
-
-BTW, rather than `/nix/etc/ssl/` I would imagine `/nix/var/nix/profiles/default/etc/ssl/`.
+Using /nix/var/nix/profiles/default/etc/ssl/ might work if nix-env detects the location of the trust store.
+However, this is not as flexible as /nix/etc/ssl/ which could be changed independently of the current environment. 
+Admitedly, there is no reason to change this once the /nix tree is installed.
