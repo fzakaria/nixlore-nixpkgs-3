@@ -1,31 +1,62 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] libxml2: Disable bindnow hardening
-Date: Tue, 09 Feb 2016 15:47:43 +0000
-Message-ID: <12895.patch.965abb6d54b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] hardening: debug with NIX_DEBUG
+Date: Tue, 09 Feb 2016 15:47:44 +0000
+Message-ID: <12895.patch.9a5b070b4591@nixpkgs.nixlore.dev>
 In-Reply-To: <12895@nixpkgs.nixlore.dev>
 References: <12895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895/commits/965abb6d54b57b3f4839f9a472f2a60ca2f4de12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895/commits/9a5b070b4591a554b9cf36490d54c0ae28f5c22e
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libxml2/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/build-support/cc-wrapper/add-hardening | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index cac8f10d37aa..1bb487fd8cdf 100644
---- a/pkgs/development/libraries/libxml2/default.nix
-+++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -13,6 +13,8 @@ stdenv.mkDerivation (rec {
-     sha256 = "0bd17g6znn2r98gzpjppsqjg33iraky4px923j3k8kdl8qgy7sad";
-   };
- 
-+  hardeningDisable = [ "bindnow" ];
-+
-   outputs = [ "out" "doc" ];
- 
-   buildInputs = stdenv.lib.optional pythonSupport python
+diff --git a/pkgs/build-support/cc-wrapper/add-hardening b/pkgs/build-support/cc-wrapper/add-hardening
+index ab8ce610e27a..abfd49766db2 100644
+--- a/pkgs/build-support/cc-wrapper/add-hardening
++++ b/pkgs/build-support/cc-wrapper/add-hardening
+@@ -14,30 +14,39 @@ if [[ ! $hardeningDisable == "all" ]]; then
+     if [[ ! "${hardeningDisable[@]}" =~ "$flag" ]]; then
+       case $flag in
+         fortify)
++          if [ -n "$NIX_DEBUG" ]; then echo HARDENING: enabling fortify; fi
+           hardeningCFlags+=('-O2' '-D_FORTIFY_SOURCE=2')
+           ;;
+         stackprotector)
++          if [ -n "$NIX_DEBUG" ]; then echo HARDENING: enabling stackprotector; fi
+           hardeningCFlags+=('-fstack-protector-strong' '--param ssp-buffer-size=4')
+           ;;
+         pie)
++          if [ -n "$NIX_DEBUG" ]; then echo HARDENING: enabling CFlags -fPIE; fi
+           hardeningCFlags+=('-fPIE')
+           if [[ ! ("$*" =~ " -shared " || "$*" =~ " -static ") ]]; then
++            if [ -n "$NIX_DEBUG" ]; then echo HARDENING: enabling LDFlags -pie; fi
+             hardeningLDFlags+=('-pie')
+           fi
+           ;;
+         pic)
++          if [ -n "$NIX_DEBUG" ]; then echo HARDENING: enabling pic; fi
+           hardeningCFlags+=('-fPIC')
+           ;;
+         strictoverflow)
++          if [ -n "$NIX_DEBUG" ]; then echo HARDENING: enabling strictoverflow; fi
+           hardeningCFlags+=('-fno-strict-overflow')
+           ;;
+         format)
++          if [ -n "$NIX_DEBUG" ]; then echo HARDENING: enabling format; fi
+           hardeningCFlags+=('-Wformat' '-Wformat-security' '-Werror=format-security')
+           ;;
+         relro)
++          if [ -n "$NIX_DEBUG" ]; then echo HARDENING: enabling relro; fi
+           hardeningLDFlags+=('-z relro')
+           ;;
+         bindnow)
++          if [ -n "$NIX_DEBUG" ]; then echo HARDENING: enabling bindnow; fi
+           hardeningLDFlags+=('-z now')
+           ;;
+         *)
