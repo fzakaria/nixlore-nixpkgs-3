@@ -1,22 +1,15 @@
-From: "WildCryptoFox" <WildCryptoFox@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wpa_supplicant.conf incorrect handling of AES keys
-Date: Tue, 09 Feb 2016 15:10:15 +0000
-Message-ID: <12892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix emacs-24.5 build on OS X
+Date: Tue, 09 Feb 2016 15:12:46 +0000
+Message-ID: <12864.c181909422@nixpkgs.nixlore.dev>
+In-Reply-To: <12864@nixpkgs.nixlore.dev>
+References: <12864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12892
-X-GitHub-Login: WildCryptoFox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12864#issuecomment-181909422
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`wpa_supplicant` has two forms of input for the `psk` field. `psk="passphrase"` and `psk=AES_KEY`. I personally use the latter as it is the output of `wpa_passphrase` and better than having cleartext passphrases. (This also works with a random AES key - so long that it is shared)
-
-```
-networking.wireless.networks.ssid.psk="AES_KEY";
-```
-
-The current implementation lacks the distinction and only works with passphrases. I believe this should be `aes-psk="AES-KEY"`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/12892
+I don't see how this will fix the problem I've been having of emacs24Macport exiting within a minute after startup.  Does it continue working for you, @dhess?
