@@ -1,16 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchdarcs: Host resolving seems to fail in some cases
-Date: Tue, 09 Feb 2016 12:57:21 +0000
-Message-ID: <12868.c181853699@nixpkgs.nixlore.dev>
-In-Reply-To: <12868@nixpkgs.nixlore.dev>
-References: <12868@nixpkgs.nixlore.dev>
+Subject: Re: Python: build wheel in separate function
+Date: Tue, 09 Feb 2016 13:11:27 +0000
+Message-ID: <12887.c181856981@nixpkgs.nixlore.dev>
+In-Reply-To: <12887@nixpkgs.nixlore.dev>
+References: <12887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12868#issuecomment-181853699
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12887#issuecomment-181856981
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@womfoo As I said, locally it’s perfectly fine, but from the hydra it doesn’t work.
-It’s a problem with hostname resolving of `darcs`.
+I've always wondered about this more broadly than just Python, whether it was worth splitting out tests and builds. Still not leaning strongly either way, but I wouldn't mind seeing it happen.
