@@ -1,15 +1,39 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-testing: 4.5-rc2 -> 4.5-rc3
-Date: Tue, 09 Feb 2016 14:39:45 +0000
-Message-ID: <12890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-testing: 4.5-rc2 -> 4.5-rc3
+Date: Tue, 09 Feb 2016 14:39:46 +0000
+Message-ID: <12890.patch.2fabb4b34d66@nixpkgs.nixlore.dev>
+In-Reply-To: <12890@nixpkgs.nixlore.dev>
+References: <12890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12890/commits/2fabb4b34d666ec99573218957d463d8239c2f9a
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/12890
-base-commit: 6a2cbbb24a076459e9953d708c42f1b03a10fb9c
+ pkgs/os-specific/linux/kernel/linux-testing.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
+index 4128edea7c26..8dc55f6e6a84 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, perl, buildLinux, ... } @ args:
+ 
+ import ./generic.nix (args // rec {
+-  version = "4.5-rc2";
+-  modDirVersion = "4.5.0-rc2";
++  version = "4.5-rc3";
++  modDirVersion = "4.5.0-rc3";
+   extraMeta.branch = "4.5";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/testing/linux-${version}.tar.xz";
+-    sha256 = "1nq61nimgvl7m7rrimr95ixwkc5sd473m5kvaf5qdyhfnh7m4br3";
++    sha256 = "fae5b3b318d6ca7d142b2947e8df3e4091e2330dc509ba19503abf4b9c314986";
+   };
+ 
+   features.iwlwifi = true;
