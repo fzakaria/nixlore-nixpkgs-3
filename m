@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atom: 1.4.0 -> 1.4.3
-Date: Tue, 09 Feb 2016 14:35:12 +0000
-Message-ID: <12889.c181892241@nixpkgs.nixlore.dev>
-In-Reply-To: <12889@nixpkgs.nixlore.dev>
-References: <12889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux-testing: 4.5-rc2 -> 4.5-rc3
+Date: Tue, 09 Feb 2016 14:39:45 +0000
+Message-ID: <12890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12889#issuecomment-181892241
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12890
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @jgillich, @offlinehacker and @jhasse to be potential reviewers
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12890
+base-commit: 6a2cbbb24a076459e9953d708c42f1b03a10fb9c
