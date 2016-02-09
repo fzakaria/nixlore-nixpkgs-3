@@ -1,40 +1,31 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] radvd: enable pie hardening
-Date: Tue, 09 Feb 2016 15:46:52 +0000
-Message-ID: <12895.patch.8b9eccbf2dbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] icecast: enable pie hardening
+Date: Tue, 09 Feb 2016 15:46:53 +0000
+Message-ID: <12895.patch.1a31447c4c95@nixpkgs.nixlore.dev>
 In-Reply-To: <12895@nixpkgs.nixlore.dev>
 References: <12895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895/commits/8b9eccbf2dbc20672a21edccc02abf2a2728ebdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895/commits/1a31447c4c95496e63f23151de2849c641e28d89
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/radvd/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/servers/icecast/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/networking/radvd/default.nix b/pkgs/tools/networking/radvd/default.nix
-index 63f82f12787d..0dbbd759911e 100644
---- a/pkgs/tools/networking/radvd/default.nix
-+++ b/pkgs/tools/networking/radvd/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/servers/icecast/default.nix b/pkgs/servers/icecast/default.nix
+index 4a89c5ad83b1..d0e238786e28 100644
+--- a/pkgs/servers/icecast/default.nix
++++ b/pkgs/servers/icecast/default.nix
+@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   name = "radvd-2.11";
--  
-+
-   src = fetchurl {
-     url = "http://www.litech.org/radvd/dist/${name}.tar.xz";
-     sha256 = "1k2sbfs4w2lkgz2mh4zh66fgahjrn2hvxcpfc091bykrzj464qq4";
-@@ -10,6 +10,8 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ pkgconfig libdaemon bison flex check ];
+   buildInputs = [ libxml2 libxslt curl libvorbis libtheora speex libkate libopus ];
  
 +  hardening_pie = true;
 +
-   meta = with stdenv.lib; {
-     homepage = http://www.litech.org/radvd/;
-     description = "IPv6 Router Advertisement Daemon";
+   meta = {
+     description = "Server software for streaming multimedia";
+ 
