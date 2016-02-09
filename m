@@ -1,31 +1,31 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] dhcpcd: do not enable pie hardening
-Date: Tue, 09 Feb 2016 15:47:56 +0000
-Message-ID: <12895.patch.0fc7905db32e@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] libaio.i686: disable stackprotector hardening
+Date: Tue, 09 Feb 2016 15:47:57 +0000
+Message-ID: <12895.patch.c9ebdd4cac5d@nixpkgs.nixlore.dev>
 In-Reply-To: <12895@nixpkgs.nixlore.dev>
 References: <12895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895/commits/0fc7905db32e82863f401a9c76e3d1bf9018358b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895/commits/c9ebdd4cac5d0170c9c4368a0c978a83a008c00f
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/dhcpcd/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/os-specific/linux/libaio/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
-index 1d1f927001f0..856f75f06333 100644
---- a/pkgs/tools/networking/dhcpcd/default.nix
-+++ b/pkgs/tools/networking/dhcpcd/default.nix
-@@ -10,8 +10,6 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/os-specific/linux/libaio/default.nix b/pkgs/os-specific/linux/libaio/default.nix
+index b3df129912e4..1e85182d6c35 100644
+--- a/pkgs/os-specific/linux/libaio/default.nix
++++ b/pkgs/os-specific/linux/libaio/default.nix
+@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [ pkgconfig udev ];
+   makeFlags = "prefix=$(out)";
  
--  hardeningEnable = [ "pie" ];
--
-   configureFlags = [
-     "--sysconfdir=/etc"
-     "--localstatedir=/var"
++  hardeningDisable = stdenv.lib.optional (stdenv.isi686) "stackprotector";
++
+   meta = {
+     description = "Library for asynchronous I/O in Linux";
+     homepage = http://lse.sourceforge.net/io/aio.html;
