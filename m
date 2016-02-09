@@ -1,38 +1,70 @@
 From: "tg(x)" <*@tg-x.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pflask: git-2015-10-06 -> git-2015-12-17
-Date: Tue, 09 Feb 2016 23:00:29 +0000
-Message-ID: <12905.patch.c7ef45e15355@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] waf
+Date: Tue, 09 Feb 2016 23:00:30 +0000
+Message-ID: <12905.patch.310a20eda832@nixpkgs.nixlore.dev>
 In-Reply-To: <12905@nixpkgs.nixlore.dev>
 References: <12905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12905/commits/c7ef45e15355a49bc8a4cb6052beb9fcae23eeaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12905/commits/310a20eda83261f72f670770f232b3bb0ed3cdf5
 X-GitHub-Login: tg-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/pflask/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../tools/build-managers/waf/default.nix      | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/tools/build-managers/waf/default.nix
 
-diff --git a/pkgs/os-specific/linux/pflask/default.nix b/pkgs/os-specific/linux/pflask/default.nix
-index e3ba10cbacd9..931b074534e2 100644
---- a/pkgs/os-specific/linux/pflask/default.nix
-+++ b/pkgs/os-specific/linux/pflask/default.nix
-@@ -3,12 +3,12 @@
+diff --git a/pkgs/development/tools/build-managers/waf/default.nix b/pkgs/development/tools/build-managers/waf/default.nix
+new file mode 100644
+index 000000000000..6956c97db50f
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/waf/default.nix
+@@ -0,0 +1,31 @@
++{ lib, stdenv, fetchurl, python2 }:
++
++stdenv.mkDerivation rec {
++  name = "waf-${version}";
++  version = "1.8.19";
++
++  src = fetchurl {
++    url = "https://waf.io/waf-${version}.tar.bz2";
++    sha256 = "e5df90556d1f70aca82bb5c5f46aa68d2377bae16b0db044eaa0559df8668c6f";
++  };
++
++  buildInputs = [ python2 ];
++
++  configurePhase = ''
++    python waf-light configure
++  '';
++  buildPhase = ''
++    python waf-light build
++  '';
++  installPhase = ''
++    install waf $out
++  '';
++
++  meta = {
++    description = "Meta build system";
++    homepage    = "https://waf.io/";
++    license     = lib.licenses.bsd3;
++    platforms   = lib.platforms.all;
++    maintainers = with lib.maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 33caf0a6b568..18f717f2e025 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3639,6 +3639,8 @@ let
  
- stdenv.mkDerivation rec {
-   name = "pflask-${version}";
--  version = "git-2015-10-06";
--  rev = "1f575a73d796fbb92e8f2012ded7e97247f1c6c3";
-+  version = "git-2015-12-17";
-+  rev = "599418bb6453eaa0ccab493f9411f13726c1a636";
+   volumeicon = callPackage ../tools/audio/volumeicon { };
  
-   src = fetchurl {
-     url = "https://github.com/ghedo/pflask/archive/${rev}.tar.gz";
--    sha256 = "3518aa1e8fa35e059bd63956daed9d8c4115475b66b674d02ebc80484248ddbc";
-+    sha256 = "2545fca37f9da484b46b6fb5e3a9bbba6526a9725189fe4af5227ef6e6fca440";
-   };
++  waf = callPackage ../development/tools/build-managers/waf { };
++
+   wakelan = callPackage ../tools/networking/wakelan { };
  
-   buildInputs = [ python ];
+   wavemon = callPackage ../tools/networking/wavemon { };
