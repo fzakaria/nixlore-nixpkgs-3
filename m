@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Simple change to `mkDerivation` to make it hard to accidentally get a huge closure
-Date: Tue, 09 Feb 2016 22:00:39 +0000
-Message-ID: <12898.c182097192@nixpkgs.nixlore.dev>
-In-Reply-To: <12898@nixpkgs.nixlore.dev>
-References: <12898@nixpkgs.nixlore.dev>
+Subject: Re: dockerTools: buildImage does not allow '/' in image name
+Date: Tue, 09 Feb 2016 22:02:06 +0000
+Message-ID: <12902.c182097599@nixpkgs.nixlore.dev>
+In-Reply-To: <12902@nixpkgs.nixlore.dev>
+References: <12902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12898#issuecomment-182097192
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12902#issuecomment-182097599
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, that might be true. I haven't looked at any of those in a while. I could easily make this possible to disable on a per-stdenv basis.
+Current workaround is to simply not use full name in the expression, but use `docker tag` after `docker load` to fix the image name.
