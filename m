@@ -1,15 +1,15 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bundix: 1.0.4 -> 2.0.4
-Date: Tue, 09 Feb 2016 22:48:29 +0000
-Message-ID: <12903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundix: 1.0.4 -> 2.0.4
+Date: Tue, 09 Feb 2016 22:48:30 +0000
+Message-ID: <12903.c182117772@nixpkgs.nixlore.dev>
+In-Reply-To: <12903@nixpkgs.nixlore.dev>
+References: <12903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12903
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12903#issuecomment-182117772
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/12903
-base-commit: ee90c703befceee382be5fe4ba07bdbe2335c841
+By analyzing the blame information on this pull request, we identified @cstrahan to be a potential reviewer
