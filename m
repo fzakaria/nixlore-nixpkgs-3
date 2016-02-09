@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sublime3: 3101 -> 3103
-Date: Tue, 09 Feb 2016 10:18:42 +0000
-Message-ID: <12876.c181800119@nixpkgs.nixlore.dev>
-In-Reply-To: <12876@nixpkgs.nixlore.dev>
-References: <12876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesos: 0.23.0 -> 0.26.0
+Date: Tue, 09 Feb 2016 10:36:52 +0000
+Message-ID: <12572.c181808554@nixpkgs.nixlore.dev>
+In-Reply-To: <12572@nixpkgs.nixlore.dev>
+References: <12572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12876#issuecomment-181800119
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12572#issuecomment-181808554
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's up with the author, he's on fire suddenly. @demin-dmitriy just updated
+This should help https://github.com/kevincox/nixpkgs/pull/3
