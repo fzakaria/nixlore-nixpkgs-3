@@ -1,31 +1,32 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Tristan Helmich" <tristan.helmich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] pharo-vm5: disable format hardening
-Date: Tue, 09 Feb 2016 15:47:20 +0000
-Message-ID: <12895.patch.745fa2fbc8c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] memtest86+: disable pic/stackprotector hardening
+Date: Tue, 09 Feb 2016 15:47:21 +0000
+Message-ID: <12895.patch.c3096a4160b6@nixpkgs.nixlore.dev>
 In-Reply-To: <12895@nixpkgs.nixlore.dev>
 References: <12895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895/commits/745fa2fbc8c9dfa8eeccb57d3b60aa3d4871c86f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895/commits/c3096a4160b6122a4b6ee8bd66769458775b357c
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/pharo/vm/build-vm.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/misc/memtest86+/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/pharo/vm/build-vm.nix b/pkgs/development/pharo/vm/build-vm.nix
-index 3dfe913145ce..9665b78d3b27 100644
---- a/pkgs/development/pharo/vm/build-vm.nix
-+++ b/pkgs/development/pharo/vm/build-vm.nix
-@@ -21,6 +21,8 @@ stdenv.mkDerivation rec {
-     mimeType = "application/x-pharo-image";
-   };
+diff --git a/pkgs/tools/misc/memtest86+/default.nix b/pkgs/tools/misc/memtest86+/default.nix
+index 7e3824263365..097c26071fcf 100644
+--- a/pkgs/tools/misc/memtest86+/default.nix
++++ b/pkgs/tools/misc/memtest86+/default.nix
+@@ -22,6 +22,9 @@ stdenv.mkDerivation rec {
  
-+  hardening_format = false;
+   NIX_CFLAGS_COMPILE = "-I. -std=gnu90";
+ 
++  hardening_pic = false;
++  hardening_stackprotector = false;
 +
-   # Building
-   preConfigure = ''
-     cd build/
+   buildFlags = "memtest.bin";
+ 
+   installPhase = ''
