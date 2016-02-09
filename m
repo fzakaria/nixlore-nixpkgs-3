@@ -1,31 +1,31 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] dhcpcd: enable PIE hardening
-Date: Tue, 09 Feb 2016 15:47:33 +0000
-Message-ID: <12895.patch.1fb09c1e7d8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] linuxPackages.virtualbox: disable fortify/pic/stackprotector
+Date: Tue, 09 Feb 2016 15:47:34 +0000
+Message-ID: <12895.patch.1b4ec4b4959f@nixpkgs.nixlore.dev>
 In-Reply-To: <12895@nixpkgs.nixlore.dev>
 References: <12895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895/commits/1fb09c1e7d8a86aa46cfb18fc1aa3b91c9633199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895/commits/1b4ec4b4959fbae154ea079f1ec8d15bcf6ff707
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/dhcpcd/default.nix | 2 ++
+ pkgs/applications/virtualization/virtualbox/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
-index 856f75f06333..1d1f927001f0 100644
---- a/pkgs/tools/networking/dhcpcd/default.nix
-+++ b/pkgs/tools/networking/dhcpcd/default.nix
-@@ -10,6 +10,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index c0fd8214b317..e7232f056da7 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -74,6 +74,8 @@ in stdenv.mkDerivation {
+     ++ optional pythonBindings python
+     ++ optional pulseSupport libpulseaudio;
  
-   buildInputs = [ pkgconfig udev ];
- 
-+  hardeningEnable = [ "pie" ];
++  hardeningDisable = [ "fortify" "pic" "stackprotector" ];
 +
-   configureFlags = [
-     "--sysconfdir=/etc"
-     "--localstatedir=/var"
+   prePatch = ''
+     set -x
+     MODULES_BUILD_DIR=`echo ${kernel.dev}/lib/modules/*/build`
