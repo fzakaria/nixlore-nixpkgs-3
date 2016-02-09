@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vanzef" <vanzef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Qtscrob
-Date: Tue, 09 Feb 2016 14:07:29 +0000
-Message-ID: <12888.c181877410@nixpkgs.nixlore.dev>
+Date: Tue, 09 Feb 2016 14:19:03 +0000
+Message-ID: <12888.c181882794@nixpkgs.nixlore.dev>
 In-Reply-To: <12888@nixpkgs.nixlore.dev>
 References: <12888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12888#issuecomment-181877410
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12888#issuecomment-181882794
+X-GitHub-Login: vanzef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @vcunat, @ip1981 and @7c6f434c to be potential reviewers
+Updated according to comments: changed `lib.optional` to `lib.optionals`
