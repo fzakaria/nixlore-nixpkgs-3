@@ -1,37 +1,31 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] wvstreams: use newer gcc
-Date: Tue, 09 Feb 2016 15:46:38 +0000
-Message-ID: <12895.patch.710f4cff7a82@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] haskell.compilers.ghc6104: turn off format hardening
+Date: Tue, 09 Feb 2016 15:46:39 +0000
+Message-ID: <12895.patch.da9352ee736b@nixpkgs.nixlore.dev>
 In-Reply-To: <12895@nixpkgs.nixlore.dev>
 References: <12895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895/commits/710f4cff7a82d1693a9735999c3a6413013124ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895/commits/da9352ee736b7e4344a338b08c23e35b39d70c9b
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/wvstreams/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/ghc/6.10.4.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/wvstreams/default.nix b/pkgs/development/libraries/wvstreams/default.nix
-index b879cf37a315..ecfc9b88a0e4 100644
---- a/pkgs/development/libraries/wvstreams/default.nix
-+++ b/pkgs/development/libraries/wvstreams/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, gcc46, fetchurl, qt4, dbus, zlib, openssl, readline, perl }:
-+{ stdenv, fetchurl, qt4, dbus, zlib, openssl, readline, perl }:
+diff --git a/pkgs/development/compilers/ghc/6.10.4.nix b/pkgs/development/compilers/ghc/6.10.4.nix
+index d8157673fbc3..4f95e859292a 100644
+--- a/pkgs/development/compilers/ghc/6.10.4.nix
++++ b/pkgs/development/compilers/ghc/6.10.4.nix
+@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation {
-   name = "wvstreams-4.6.1";
-@@ -16,7 +16,7 @@ stdenv.mkDerivation {
-     sed -e '1i#include <unistd.h>' -i $(find . -name '*.c' -o -name '*.cc')
-   '';
+   buildInputs = [ghc libedit perl gmp];
  
--  buildInputs = [ gcc46 qt4 dbus zlib openssl readline perl ];
-+  buildInputs = [ qt4 dbus zlib openssl readline perl ];
- 
-   meta = {
-     description = "Network programming library in C++";
++  hardening_format = false;
++
+   configureFlags = [
+     "--with-gmp-libraries=${gmp}/lib"
+     "--with-gmp-includes=${gmp}/include"
