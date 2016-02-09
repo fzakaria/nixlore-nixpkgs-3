@@ -1,15 +1,16 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atom: 1.4.0 -> 1.4.3
-Date: Tue, 09 Feb 2016 17:54:18 +0000
-Message-ID: <12889.merged.1455040458@nixpkgs.nixlore.dev>
-In-Reply-To: <12889@nixpkgs.nixlore.dev>
-References: <12889@nixpkgs.nixlore.dev>
+Subject: Re: dropbox/unfree ATI drivers: Segementation fault
+Date: Tue, 09 Feb 2016 19:02:19 +0000
+Message-ID: <12893.c182007075@nixpkgs.nixlore.dev>
+In-Reply-To: <12893@nixpkgs.nixlore.dev>
+References: <12893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12889
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12893#issuecomment-182007075
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d679ccfda4196e4f1a4139616877ebff97bf099a.
+What does glxinfo say please?
+I just compiled this and it works for me. I am however using the latest fglrx.
