@@ -1,31 +1,46 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] linuxPackages.mba6x_bl: disable pic hardening
-Date: Tue, 09 Feb 2016 15:48:00 +0000
-Message-ID: <12895.patch.4666eca4877f@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] freeswitch: 1.2.3 -> 1.6.6
+Date: Tue, 09 Feb 2016 15:48:01 +0000
+Message-ID: <12895.patch.9c3518bd6dc2@nixpkgs.nixlore.dev>
 In-Reply-To: <12895@nixpkgs.nixlore.dev>
 References: <12895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895/commits/4666eca4877f2fda81b40cf863d963e1ed4b7d49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895/commits/9c3518bd6dc27cfe955d465c1cf51519dd1d917e
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/mba6x_bl/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/servers/sip/freeswitch/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/mba6x_bl/default.nix b/pkgs/os-specific/linux/mba6x_bl/default.nix
-index 010bda4bb154..2a0e53b39257 100644
---- a/pkgs/os-specific/linux/mba6x_bl/default.nix
-+++ b/pkgs/os-specific/linux/mba6x_bl/default.nix
-@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
+index e4e1d393a52a..1cce4c518ea9 100644
+--- a/pkgs/servers/sip/freeswitch/default.nix
++++ b/pkgs/servers/sip/freeswitch/default.nix
+@@ -1,18 +1,18 @@
+ { fetchurl, stdenv, ncurses, curl, pkgconfig, gnutls, readline, openssl, perl, libjpeg
+-, libzrtpcpp, gcc48 }:
++, libzrtpcpp }:
  
-   enableParallelBuilding = true;
+ stdenv.mkDerivation rec {
+-  name = "freeswitch-1.2.3";
++  name = "freeswitch-1.6.6";
  
-+  hardeningDisable = [ "pic" ];
-+
-   makeFlags = [
-     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-     "INSTALL_MOD_PATH=$(out)"
+   src = fetchurl {
+-    url = http://files.freeswitch.org/freeswitch-1.2.3.tar.bz2;
++    url = "http://files.freeswitch.org/releases/freeswitch/${name}.tar.bz2";
+     sha256 = "0kfvn5f75c6r6yp18almjz9p6llvpm66gpbxcjswrg3ddgbkzg0k";
+   };
+ 
+   buildInputs = [ ncurses curl pkgconfig gnutls readline openssl perl libjpeg
+-    libzrtpcpp gcc48 ];
++    libzrtpcpp ];
+ 
+-  NIX_CFLAGS_COMPILE = "-Wno-error=cpp";
++  NIX_CFLAGS_COMPILE = "-Wno-error";
+ 
+   hardeningDisable = [ "format" ];
+ 
