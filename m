@@ -1,200 +1,31 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] qcmm: fix merge
-Date: Tue, 09 Feb 2016 15:47:55 +0000
-Message-ID: <12895.patch.4c55a0dbc5aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] dhcpcd: do not enable pie hardening
+Date: Tue, 09 Feb 2016 15:47:56 +0000
+Message-ID: <12895.patch.0fc7905db32e@nixpkgs.nixlore.dev>
 In-Reply-To: <12895@nixpkgs.nixlore.dev>
 References: <12895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895/commits/4c55a0dbc5aafb1057ceeefbc3e2d343749caf3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895/commits/0fc7905db32e82863f401a9c76e3d1bf9018358b
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/qcmm/builder.sh |  29 -----
- pkgs/development/compilers/qcmm/qcmm.patch | 121 ---------------------
- pkgs/top-level/all-packages.nix            |   5 -
- 3 files changed, 155 deletions(-)
- delete mode 100644 pkgs/development/compilers/qcmm/builder.sh
- delete mode 100644 pkgs/development/compilers/qcmm/qcmm.patch
+ pkgs/tools/networking/dhcpcd/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/qcmm/builder.sh b/pkgs/development/compilers/qcmm/builder.sh
-deleted file mode 100644
-index acdfbaa08dce..000000000000
---- a/pkgs/development/compilers/qcmm/builder.sh
-+++ /dev/null
-@@ -1,29 +0,0 @@
--source $stdenv/setup
--
--configureFlags="--with-lua=$lua"
--
--MKFLAGS="-w$lua/include/lauxlib.h,$lua/include/luadebug.h,$lua/include/lua.h,$lua/include/lualib.h"
--
--buildPhase() {
--  mk timestamps
--  mk $MKFLAGS all.opt
--}
--
--installPhase() {
--  mk $MKFLAGS install.opt
--
--  for file in $out/bin/*.opt; do
--    mv $file ${file%.opt}
--  done
--
--  find $out/man -type f -exec gzip -9n {} \;
--
--  find $out -name \*.a -exec echo stripping {} \; \
--            -exec strip -S {} \;
--
--  patchELF $out
--}
--
--checkPhase="mk $MKFLAGS test.opt"
--
--genericBuild
-diff --git a/pkgs/development/compilers/qcmm/qcmm.patch b/pkgs/development/compilers/qcmm/qcmm.patch
-deleted file mode 100644
-index 414f18a9f73a..000000000000
---- a/pkgs/development/compilers/qcmm/qcmm.patch
-+++ /dev/null
-@@ -1,121 +0,0 @@
--diff -ur qc--20060131.orig/configure qc--20060131/configure
----- qc--20060131.orig/configure	2005-11-05 22:15:24.000000000 +0100
--+++ qc--20060131/configure	2006-02-02 14:29:07.000000000 +0100
--@@ -93,7 +93,22 @@
-- # for file in dirs and return, full path, if found, and "" otherwise.
-- #
-- 
---sub search { search_with( sub($) { return (-f shift) }, @_) }
--+sub combine {
--+    my $base = shift;
--+    my $file = shift;
--+    return ("$base/$file")
--+};
--+
--+sub search { search_with( sub($) { return (-f shift) }, \&combine, @_) }
--+
--+sub search_suffix {
--+    my $f = sub($) {
--+        my $suffix = shift;
--+        my $base   = shift;
--+        return ($base . $suffix);
--+    };
--+    search_with(sub($) { return (-f shift) }, $f, @_)
--+}
-- 
-- sub searchx {
--     my $f = sub($) {
--@@ -105,16 +120,17 @@
--         }
--         return (1==2); # how do you write false in perl?
--     };
---    search_with($f, @_)
--+    search_with($f, \&combine, @_)
-- }
-- 
-- sub search_with {
--     my $p    = shift;
--+    my $com  = shift;
--     my $file = shift;
--    
---    printf(LOG "searching for %-20s", $file); 
--+    printf(LOG "searching for %-20s ", $file); 
--     while ($f = shift (@_)) {
---        my $x = "$f/$file";
--+        my $x = &$com($f, $file);
--         if (&$p($x)) { 
--             print LOG "found $x\n"; 
--             return $x 
--@@ -124,6 +140,20 @@
--     return "";
-- }
-- 
--+#configure lua based on some known installation prefix
--+sub config_lua {
--+  my $base = shift;
--+  @libsuffix    = ( ".so", "40.so", ".a", "40.a" );
--+
--+  $x{lua_h}       = "$base/include/lua.h";
--+  $x{lualib_h}    = "$base/include/lualib.h";
--+  $x{liblua}      = search_suffix("$base/lib/liblua", @libsuffix);
--+  $x{liblualib}   = search_suffix("$base/lib/liblualib", @libsuffix);
--+  $x{lua_inc}     = "-I$base/include";
--+  $x{lua_lib}     = "-L$base/lib/";
--+  $x{lua_libs}    = "-llua -llualib";
--+}
--+
-- 
-- #
-- # compile and run a small C program to find out about architecture
--@@ -183,6 +213,8 @@
--     
--     ./configure [options]
-- 
--+    --with-lua=/lua/path    lua is installed in /lua/path the default
--+                            is to search for standard locations
--     --prefix=/usr/local     install into the /usr/local hierarchy which
--                             is also the default
--     -h, --help              this summary
--@@ -224,15 +256,15 @@
-- # We start from here with reading the command line
-- # ------------------------------------------------------------------ 
-- 
--+open (LOG, ">$configure_log") || die "cannot write configure.log: $!";
--+
-- foreach (@ARGV) {
--     if       (/^--?prefix=(.*)$/)             { $x{prefix}=$1     }
--     elsif    (/^--?h(elp?)$/)                 { usage(); exit 0   }  
--+    elsif    (/^--?with-lua=(.*)$/)           { config_lua($1)    }
--     else     { usage(); exit 1 }
-- }
-- 
---
---open (LOG, ">$configure_log") || die "cannot write configure.log: $!";
---
-- # check for various executables and versions. Only update variable if
-- # it is not already set.
-- #
--diff -ur qc--20060131.orig/doc/mkfile qc--20060131/doc/mkfile
----- qc--20060131.orig/doc/mkfile	2005-11-07 01:41:21.000000000 +0100
--+++ qc--20060131/doc/mkfile	2006-02-02 00:38:00.000000000 +0100
--@@ -92,7 +92,7 @@
-- # and accessible from Lua as This.manual.
-- 
-- qc--.man:D:     qc--.1
---	GROFF_NO_SGR=1 nroff -man -Tascii qc--.1 | ul -t dump > $target                
--+	GROFF_NO_SGR=1 nroff -man -Tascii qc--.1 > $target                
-- 
-- release.tex:D: release.nw
-- 	noweave -delay $prereq > $target
--diff -ur qc--20060131.orig/mkfile qc--20060131/mkfile
----- qc--20060131.orig/mkfile	2005-07-01 22:29:52.000000000 +0200
--+++ qc--20060131/mkfile	2006-02-02 19:15:53.000000000 +0100
--@@ -97,7 +97,7 @@
-- 	cd test2 && NPROC=1 mk $MKFLAGS all
-- 
-- test.opt:V:         all.opt
---	cd test2 && NPROC=1 mk QC=../bin/qc--.opt $MKFLAGS all
--+	cd test2 && NPROC=1 mk $MKFLAGS QC=../bin/qc--.opt all
-- 
-- coverage: test2/ocamlprof.dump	
-- 	rm -f $target
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2ed708b1c517..ab44630120c5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4976,11 +4976,6 @@ in
-     llvm = llvm_36;
-   };
+diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
+index 1d1f927001f0..856f75f06333 100644
+--- a/pkgs/tools/networking/dhcpcd/default.nix
++++ b/pkgs/tools/networking/dhcpcd/default.nix
+@@ -10,8 +10,6 @@ stdenv.mkDerivation rec {
  
--  qcmm = callPackage ../development/compilers/qcmm {
--    lua   = lua4;
--    ocaml = ocaml_3_08_0;
--  };
--
-   rgbds = callPackage ../development/compilers/rgbds { };
+   buildInputs = [ pkgconfig udev ];
  
-   rtags = callPackage ../development/tools/rtags/default.nix {};
+-  hardeningEnable = [ "pie" ];
+-
+   configureFlags = [
+     "--sysconfdir=/etc"
+     "--localstatedir=/var"
