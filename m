@@ -1,15 +1,15 @@
-From: "gridaphobe" <gridaphobe@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix emacs-24.5 build on OS X
-Date: Tue, 09 Feb 2016 16:09:53 +0000
-Message-ID: <12864.c181932798@nixpkgs.nixlore.dev>
-In-Reply-To: <12864@nixpkgs.nixlore.dev>
-References: <12864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpa_supplicant module: add an option for accepting raw PSKs
+Date: Tue, 09 Feb 2016 16:23:22 +0000
+Message-ID: <12894.c181939260@nixpkgs.nixlore.dev>
+In-Reply-To: <12894@nixpkgs.nixlore.dev>
+References: <12894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12864#issuecomment-181932798
-X-GitHub-Login: gridaphobe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12894#issuecomment-181939260
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see why it would fix the problem either, but i've been running `emacs24Macport` with this patch since yesterday morning and haven't had any problems :/
+Thanks :+1:
