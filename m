@@ -1,16 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesos: 0.23.0 -> 0.26.0
-Date: Wed, 10 Feb 2016 09:16:01 +0000
-Message-ID: <12572.c182268686@nixpkgs.nixlore.dev>
-In-Reply-To: <12572@nixpkgs.nixlore.dev>
-References: <12572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] udiskie: 1.1.2 -> 1.4.8
+Date: Wed, 10 Feb 2016 09:39:31 +0000
+Message-ID: <12896.c182279290@nixpkgs.nixlore.dev>
+In-Reply-To: <12896@nixpkgs.nixlore.dev>
+References: <12896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12572#issuecomment-182268686
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12896#issuecomment-182279290
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you check python files you got installed in `/nix/store/vw4g9ysfj2xzkjddidliginqw3wsk775-mesos-0.26.0/lib/python2.7/site-packages/mesos`? There should be `http.py` after my last change.
-Besides that travis behaves strange now and it doesn't seem to be related to `PYTHONPATH` change.
+Maintainer CC @AndersonTorres
