@@ -1,15 +1,15 @@
-From: "jonocodes" <jonocodes@users.noreply.github.com>
+From: "tg-x" <tg-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problem when creating a user in MariaDB
-Date: Wed, 10 Feb 2016 00:40:23 +0000
-Message-ID: <12882.c182149078@nixpkgs.nixlore.dev>
-In-Reply-To: <12882@nixpkgs.nixlore.dev>
-References: <12882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tinc: enable chroot
+Date: Wed, 10 Feb 2016 00:51:14 +0000
+Message-ID: <12913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12882#issuecomment-182149078
-X-GitHub-Login: jonocodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12913
+X-GitHub-Login: tg-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@heydojo Either way. The database listing is not important. All I am trying to do is see if the created user can access the database.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12913
+base-commit: ccd1029f58a3bb9eca32d81bf3f33cb4be25cc66
