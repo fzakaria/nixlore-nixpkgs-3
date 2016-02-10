@@ -1,17 +1,28 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhparams service: init
-Date: Wed, 10 Feb 2016 10:56:54 +0000
-Message-ID: <12912.c182313996@nixpkgs.nixlore.dev>
-In-Reply-To: <12912@nixpkgs.nixlore.dev>
-References: <12912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP: python setuptools: 19.4 -> 20.0, use setuptools shim
+Date: Wed, 10 Feb 2016 11:00:10 +0000
+Message-ID: <12918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12912#issuecomment-182313996
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12918
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought about that too, but it seemed to me that it would be too much boilerplate copied between different services. Some I know of that need DH parameters are Postfix, ejabberd, nginx and OpenVPN -- I also have a real-world configuration that needs four different generated parameters for different services.
+- Update setuptools to latest version.
+- Use upstream shim, remove our own.
 
-EDIT: On the other hand, each service requires different configuration options that can be set by respective services automatically if we take "copy-for-each-service" route...
+cc @domenkozar 
+
+Progress: https://headcounter.org/hydra/eval/309112
+
+New failing tests:
+- funcsigs 2.7 and PyPy: https://headcounter.org/hydra/build/924504 . This one causes basically all other failures. [Issue at setuptools](https://bitbucket.org/pypa/setuptools/issues/493/setuptools-upgrade-breaks-funcsigs-test)
+- zope_schema: https://headcounter.org/hydra/build/923948/nixlog/1/raw
+- zconfig: https://headcounter.org/hydra/build/924642/nixlog/1/raw
+- vobject: https://headcounter.org/hydra/build/927087/nixlog/1/raw
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12918
+base-commit: e8923794723781e775433d444b77cac464b1ffa2
