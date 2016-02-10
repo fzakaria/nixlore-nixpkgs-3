@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 2.10 -> 2.11
-Date: Wed, 10 Feb 2016 21:50:12 +0000
-Message-ID: <12926.c182596574@nixpkgs.nixlore.dev>
-In-Reply-To: <12926@nixpkgs.nixlore.dev>
-References: <12926@nixpkgs.nixlore.dev>
+Subject: Re: Pijul is broken in every version - source repo disappeared
+Date: Wed, 10 Feb 2016 21:50:26 +0000
+Message-ID: <12924.c182596633@nixpkgs.nixlore.dev>
+In-Reply-To: <12924@nixpkgs.nixlore.dev>
+References: <12924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12926#issuecomment-182596574
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12924#issuecomment-182596633
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @volhovM, @MarcWeber and @iyzsong to be potential reviewers
+Wait. I'm not sure what this means. We just released Pijul 0.2, which is a complete rewrite, with a totally unrelated darcs repository.
+
+(btw while we're super happy to be in NixOS, none of the authors submitted Pijul, nor considered it ready at version 0.1).
