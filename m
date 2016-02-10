@@ -1,48 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.flask-cors: init at 2.1.2
-Date: Wed, 10 Feb 2016 08:28:45 +0000
-Message-ID: <12916.patch.00c6db841c6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pythonPackages.scikitlearn: fix tests
+Date: Wed, 10 Feb 2016 08:28:46 +0000
+Message-ID: <12916.patch.46a76d1a7d9d@nixpkgs.nixlore.dev>
 In-Reply-To: <12916@nixpkgs.nixlore.dev>
 References: <12916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12916/commits/00c6db841c6f92c25f54a53de3013fe261d58d96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12916/commits/46a76d1a7d9d9b413fe8150e1bc40ff5281f9ec8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/top-level/python-packages.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 76d7004a7dac..e3096cff69e5 100644
+index e3096cff69e5..1edeb9d84d30 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8606,6 +8606,25 @@ in modules // {
-     };
-   };
+@@ -18549,6 +18549,13 @@ in modules // {
  
-+  flask-cors = buildPythonPackage rec {
-+    name = "Flask-Cors-${version}";
-+    version = "2.1.2";
+     LC_ALL="en_US.UTF-8";
+ 
++    # Exclude "test_image.py" because the Lena function/image was removed from SciPy since 0.17
++    # Should be fixed in next release.
++    # Using the -I switch broke nosetests...?
++    patchPhase = ''
++      rm sklearn/feature_extraction/tests/test_image.py
++    '';
 +
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/F/Flask-Cors/${name}.tar.gz";
-+      sha256 = "0fd618a4f88ykqx4x55viz47cm9rl214q1b45a0b4mz5vhxffqpj";
-+    };
-+
-+    buildInputs = with self; [ nose ];
-+    propagatedBuildInputs = with self; [ flask six ];
-+
-+    meta = {
-+      description = "A Flask extension adding a decorator for CORS support";
-+      homepage = https://github.com/corydolphin/flask-cors;
-+      license = with licenses; [ mit ];
-+    };
-+  };
-+
-   flask-pymongo = buildPythonPackage rec {
-     name = "Flask-PyMongo-${version}";
-     version = "0.3.1";
+     checkPhase = ''
+       HOME=$TMPDIR OMP_NUM_THREADS=1 nosetests $out/${python.sitePackages}/sklearn/
+     '';
