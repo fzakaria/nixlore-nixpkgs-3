@@ -1,15 +1,17 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc801: ChasingBottoms needs upstream fix, due to upper bounds
-Date: Wed, 10 Feb 2016 21:55:09 +0000
-Message-ID: <12735.c182598266@nixpkgs.nixlore.dev>
-In-Reply-To: <12735@nixpkgs.nixlore.dev>
-References: <12735@nixpkgs.nixlore.dev>
+Subject: Re: Pijul is broken in every version - source repo disappeared
+Date: Wed, 10 Feb 2016 22:02:16 +0000
+Message-ID: <12924.c182600288@nixpkgs.nixlore.dev>
+In-Reply-To: <12924@nixpkgs.nixlore.dev>
+References: <12924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12735#issuecomment-182598266
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12924#issuecomment-182600288
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maintainer has uploaded `ChasingBottoms-1.3.0.14`.
+Ok. The darcs repository http://pijul.org shares no patch with the previous one. Not only has the directory structure changed, even the programming language has changed.
+
+We're now using Rust, and we do have a .nix file at the root of our repository. The github mirror has it too: https://github.com/pijul/pijul/blob/master/default.nix
