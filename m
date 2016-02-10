@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql service: don't use su
-Date: Wed, 10 Feb 2016 11:01:06 +0000
-Message-ID: <12910.merged.1455102066@nixpkgs.nixlore.dev>
-In-Reply-To: <12910@nixpkgs.nixlore.dev>
-References: <12910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundix: 1.0.4 -> 2.0.4
+Date: Wed, 10 Feb 2016 11:14:10 +0000
+Message-ID: <12903.c182321025@nixpkgs.nixlore.dev>
+In-Reply-To: <12903@nixpkgs.nixlore.dev>
+References: <12903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12910
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12903#issuecomment-182321025
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 652ff6902c733eddde84f0b6798c31a8beaa95d6.
+What do you think of this ? https://github.com/zimbatm/nixpkgs/commit/b98b2cdcaf0d7842707b4dd708794508d665357a
