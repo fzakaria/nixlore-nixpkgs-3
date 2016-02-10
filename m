@@ -1,20 +1,17 @@
-From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: networking.firewall: We are not good ICMP citizens by default
-Date: Wed, 10 Feb 2016 23:09:44 +0000
-Message-ID: <12927@nixpkgs.nixlore.dev>
+Subject: Re: WideVine is missing even though it's enabled
+Date: Wed, 10 Feb 2016 23:20:28 +0000
+Message-ID: <12840.c182632145@nixpkgs.nixlore.dev>
+In-Reply-To: <12840@nixpkgs.nixlore.dev>
+References: <12840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12927
-X-GitHub-Login: MostAwesomeDude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12840#issuecomment-182632145
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default, ICMPv4 traffic is blackholed. This is disappointing, especially since the docs on `networking.firewall.allowPing` suggest that this is done for security reasons.
+Even though the shell quotes are looking weird that's unfortunately intentional because we need to pass it to `makeWrapper`, what do you get in the actual wrapper? (`cat "$(command -v chromium)"`)
 
-There should be a configuration option, perhaps called `networking.firewall.allowICMPv4`, which should permit all ICMPv4 traffic. (We can put things like ICMPv4 redirects behind `networking.firewall.allowUnsafeICMPv4Redirects` or something.)
-
-Additionally, I'd like to humbly suggest that maybe we not default these options to `false`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/12927
+Also, which version of `<nixpkgs>` are you running?
