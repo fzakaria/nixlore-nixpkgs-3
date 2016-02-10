@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unstable channel hasn't updated in 2+ weeks
-Date: Wed, 10 Feb 2016 07:19:46 +0000
-Message-ID: <12885.c182235327@nixpkgs.nixlore.dev>
-In-Reply-To: <12885@nixpkgs.nixlore.dev>
-References: <12885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add nix packages for plugins for Jenkins + allow using them in the service config.
+Date: Wed, 10 Feb 2016 07:28:45 +0000
+Message-ID: <12743.c182236874@nixpkgs.nixlore.dev>
+In-Reply-To: <12743@nixpkgs.nixlore.dev>
+References: <12743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12885#issuecomment-182235327
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12743#issuecomment-182236874
+X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra, @rbvermaa: the out-of-space situation seems to be permanent, still causing failures even a few minutes ago.
+Hi all,
+This patch looks good to me. Objections?
+I do not have write access. Any takers on performing the pull?
+Thanks!
