@@ -1,15 +1,15 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundix: 1.0.4 -> 2.0.4
-Date: Wed, 10 Feb 2016 12:19:20 +0000
-Message-ID: <12903.closed.1455106760@nixpkgs.nixlore.dev>
-In-Reply-To: <12903@nixpkgs.nixlore.dev>
-References: <12903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alot: 0.3.6 -> 0.3.7
+Date: Wed, 10 Feb 2016 12:26:58 +0000
+Message-ID: <12914.c182347944@nixpkgs.nixlore.dev>
+In-Reply-To: <12914@nixpkgs.nixlore.dev>
+References: <12914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12903
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12914#issuecomment-182347944
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fix’d.
