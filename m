@@ -1,17 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: SSL certificates: figure out how libs/apps find them by default
-Date: Tue, 09 Feb 2016 09:55:25 +0000
-Message-ID: <8247.c181789097@nixpkgs.nixlore.dev>
+Date: Wed, 10 Feb 2016 20:00:48 +0000
+Message-ID: <8247.c182554331@nixpkgs.nixlore.dev>
 In-Reply-To: <8247@nixpkgs.nixlore.dev>
 References: <8247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8247#issuecomment-181789097
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8247#issuecomment-182554331
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using /nix/var/nix/profiles/default/etc/ssl/ might work if nix-env detects the location of the trust store.
-However, this is not as flexible as /nix/etc/ssl/ which could be changed independently of the current environment. 
-Admitedly, there is no reason to change this once the /nix tree is installed.
+also of note, setting SSL_CERT_FILE globally or per-service doesn't work in the case of php-fpm, it scrubs the env on startup by default, so it has to be entered into the php.ini file, or compiled in as a default
