@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dropbox/unfree ATI drivers: Segementation fault
-Date: Wed, 10 Feb 2016 22:12:18 +0000
-Message-ID: <12893.c182602872@nixpkgs.nixlore.dev>
-In-Reply-To: <12893@nixpkgs.nixlore.dev>
-References: <12893@nixpkgs.nixlore.dev>
+Subject: Re: closure-size: glfw3 fails to build
+Date: Wed, 10 Feb 2016 22:16:13 +0000
+Message-ID: <12857.c182603744@nixpkgs.nixlore.dev>
+In-Reply-To: <12857@nixpkgs.nixlore.dev>
+References: <12857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12893#issuecomment-182602872
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12857#issuecomment-182603744
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ocharles does `QT_PLUGIN_PATH= dropbox` help by any chance?
+@MarcWeber, could you lend a hand here?
