@@ -1,15 +1,16 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alot: Create top-level binding
-Date: Thu, 11 Feb 2016 15:55:35 +0000
-Message-ID: <12937.c182930573@nixpkgs.nixlore.dev>
-In-Reply-To: <12937@nixpkgs.nixlore.dev>
-References: <12937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.findlib: 1.5.3 -> 1.6.1
+Date: Thu, 11 Feb 2016 16:01:17 +0000
+Message-ID: <12741.c182934248@nixpkgs.nixlore.dev>
+In-Reply-To: <12741@nixpkgs.nixlore.dev>
+References: <12741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12937#issuecomment-182930573
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12741#issuecomment-182934248
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, these become even more relevant after https://github.com/NixOS/nixpkgs/commit/ccd1029f58a3bb9eca32d81bf3f33cb4be25cc66.
+It looks like the failure was due to the monotoneViz package which isn't in nixpkgs anymore :)
+Is it possible to re-trigger a travis test to see if something else fails ?
