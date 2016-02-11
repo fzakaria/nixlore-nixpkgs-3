@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pijul is broken in every version - source repo disappeared
-Date: Thu, 11 Feb 2016 23:13:53 +0000
-Message-ID: <12924.c183096181@nixpkgs.nixlore.dev>
-In-Reply-To: <12924@nixpkgs.nixlore.dev>
-References: <12924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jruby: 1.7.21 -> 9.0.5.0
+Date: Thu, 11 Feb 2016 23:32:16 +0000
+Message-ID: <12944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12924#issuecomment-183096181
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12944
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pijul Can you please check in your Cargo.lock file? I can't add this to nixpkgs without it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12944
+base-commit: be0abb32f6a049fc5713f6b9235f01e4c6a1efcf
