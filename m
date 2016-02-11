@@ -1,19 +1,15 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unifi: embedded libsnappyjava.so has unresolvable dynamic link to libstdc++.so
-Date: Thu, 11 Feb 2016 17:11:13 +0000
-Message-ID: <12897.c182962044@nixpkgs.nixlore.dev>
-In-Reply-To: <12897@nixpkgs.nixlore.dev>
-References: <12897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: remove all-packages deprecation
+Date: Thu, 11 Feb 2016 17:13:08 +0000
+Message-ID: <12938.merged.1455210788@nixpkgs.nixlore.dev>
+In-Reply-To: <12938@nixpkgs.nixlore.dev>
+References: <12938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12897#issuecomment-182962044
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12938
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, sorry it took me so long, but I had to first figure out how to replace the "nixos" channel system-wide,--which is notably absent from nixos manual, btw--then rebuild a lot of packages from source as a result. Here's the pull request:
-
-https://github.com/NixOS/nixpkgs/pull/12941
-
-Please advise on whether it's safer/better to include the libc path as well (they seem to be already handeld) or if just the gcc libs will suffice.
+Merged into master as d9b3472f7000504b09764e6a09d0f19e3008ac9b.
