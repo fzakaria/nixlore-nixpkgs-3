@@ -1,15 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] add armv7l-linux to mesaPlatforms
-Date: Thu, 11 Feb 2016 09:23:44 +0000
-Message-ID: <12900.c182778676@nixpkgs.nixlore.dev>
+Date: Thu, 11 Feb 2016 10:00:45 +0000
+Message-ID: <12900.c182788494@nixpkgs.nixlore.dev>
 In-Reply-To: <12900@nixpkgs.nixlore.dev>
 References: <12900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12900#issuecomment-182778676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12900#issuecomment-182788494
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, still not correct.
+ok, this one compiles now:-)
