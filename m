@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nntp-proxy: init at 2014-01-06 (0358e7a)
-Date: Thu, 11 Feb 2016 12:27:38 +0000
-Message-ID: <12933.c182836294@nixpkgs.nixlore.dev>
-In-Reply-To: <12933@nixpkgs.nixlore.dev>
-References: <12933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmtpd: 5.7.3p1 -> 5.7.3p2
+Date: Thu, 11 Feb 2016 12:39:32 +0000
+Message-ID: <12850.c182841257@nixpkgs.nixlore.dev>
+In-Reply-To: <12850@nixpkgs.nixlore.dev>
+References: <12850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12933#issuecomment-182836294
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12850#issuecomment-182841257
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @vcunat, @ip1981 and @7c6f434c to be potential reviewers
+As nobody else manifested and no action was taken, I think I will close this pull request and submit two others: one to fix the missing `--enable-table-db` option to configure, and another to upgrade.
