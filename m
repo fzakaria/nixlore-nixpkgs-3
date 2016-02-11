@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "dasuxullebt" <dasuxullebt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Hardened compiler flags by default
-Date: Thu, 11 Feb 2016 14:19:20 +0000
-Message-ID: <12895.c182883452@nixpkgs.nixlore.dev>
-In-Reply-To: <12895@nixpkgs.nixlore.dev>
-References: <12895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] added package for bluez-tools
+Date: Thu, 11 Feb 2016 14:29:10 +0000
+Message-ID: <12936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895#issuecomment-182883452
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12936
+X-GitHub-Login: dasuxullebt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin PIE is off because it breaks nearly everything (see the Ubuntu link where they have turned it on), I reckon you're thinking of PIC.
+Since no other bluetooth software works for me, and many other distros have it, thought I'd add bluez-tools to nixpkgs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12936
+base-commit: fb589faa0835838f41dcd94740dfbb82c6cb261b
