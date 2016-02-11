@@ -1,35 +1,15 @@
-From: "witkamp" <witkamp@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: /etc/hosts missing localhost 15.09.1012.9fe0c23 (Dingo)
-Date: Thu, 11 Feb 2016 00:09:45 +0000
-Message-ID: <12928@nixpkgs.nixlore.dev>
+Subject: Re: /etc/hosts missing localhost 15.09.1012.9fe0c23 (Dingo)
+Date: Thu, 11 Feb 2016 03:31:09 +0000
+Message-ID: <12928.c182685855@nixpkgs.nixlore.dev>
+In-Reply-To: <12928@nixpkgs.nixlore.dev>
+References: <12928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12928
-X-GitHub-Login: witkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12928#issuecomment-182685855
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default the `/etc/hosts` file empty
-
-Setting  `network.extraHosts = ""` produces a `/etc/hosts` file with localhost defined as expected.
-
-I would expect the `/etc/hosts/` file would contain localhost definitions by default.
-
-This is my `configuration.nix` file
-```
-{ config, pkgs, ... }: {
-  imports = [ <nixpkgs/nixos/modules/installer/scan/not-detected.nix> ];
-  fileSystems."/" = { device = "/dev/sda1"; fsType = "ext4"; };
-  swapDevices = [ ];
-  nix.maxJobs = 24;
-  # Use the gummiboot efi boot loader.
-  boot.loader.gummiboot.enable = true;
-  networking = {
-#    extraHosts = "";        # Needed to generate /etc/hosts
-  };
-}
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/12928
+On `15.09.1012.9fe0c23 (Dingo)` I don't see this behavior. Can you try upgrading and try again?
