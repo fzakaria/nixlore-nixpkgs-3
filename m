@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "mcmtroffaes" <mcmtroffaes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 2.10 -> 2.11
-Date: Thu, 11 Feb 2016 13:53:53 +0000
-Message-ID: <12926.merged.1455198833@nixpkgs.nixlore.dev>
-In-Reply-To: <12926@nixpkgs.nixlore.dev>
-References: <12926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bzip2: Fix cross-compilation
+Date: Thu, 11 Feb 2016 13:54:33 +0000
+Message-ID: <12934.c182874947@nixpkgs.nixlore.dev>
+In-Reply-To: <12934@nixpkgs.nixlore.dev>
+References: <12934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12926
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12934#issuecomment-182874947
+X-GitHub-Login: mcmtroffaes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef5928f223076c92f0a546b054f259850d18f812.
+Looks good to me.
