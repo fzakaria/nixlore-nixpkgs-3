@@ -1,19 +1,35 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "witkamp" <witkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: WideVine is missing even though it's enabled
-Date: Wed, 10 Feb 2016 23:29:10 +0000
-Message-ID: <12840.c182634078@nixpkgs.nixlore.dev>
-In-Reply-To: <12840@nixpkgs.nixlore.dev>
-References: <12840@nixpkgs.nixlore.dev>
+Subject: /etc/hosts missing localhost 15.09.1012.9fe0c23 (Dingo)
+Date: Thu, 11 Feb 2016 00:09:45 +0000
+Message-ID: <12928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12840#issuecomment-182634078
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12928
+X-GitHub-Login: witkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the spam. I'm on 77f8f35 with your cherry-pick when I reported this initially. The line I just copied above is actually from a different branch that has my fix applied instead of yours.
+By default the `/etc/hosts` file empty
 
-I'll revert back to your fix and paste the relevant line here so that we can compare. Obviously the one 3 posts up looks correct and is working, but again, that's without your fix.
+Setting  `network.extraHosts = ""` produces a `/etc/hosts` file with localhost defined as expected.
 
-Apologies for the confusion. I'll gather more data and be more thorough about it so that I give you better information.
+I would expect the `/etc/hosts/` file would contain localhost definitions by default.
+
+This is my `configuration.nix` file
+```
+{ config, pkgs, ... }: {
+  imports = [ <nixpkgs/nixos/modules/installer/scan/not-detected.nix> ];
+  fileSystems."/" = { device = "/dev/sda1"; fsType = "ext4"; };
+  swapDevices = [ ];
+  nix.maxJobs = 24;
+  # Use the gummiboot efi boot loader.
+  boot.loader.gummiboot.enable = true;
+  networking = {
+#    extraHosts = "";        # Needed to generate /etc/hosts
+  };
+}
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/12928
