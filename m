@@ -1,15 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "bnikolic" <bnikolic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmtpd: 5.7.3p1 -> 5.7.3p2
-Date: Thu, 11 Feb 2016 12:39:32 +0000
-Message-ID: <12850.c182841257@nixpkgs.nixlore.dev>
-In-Reply-To: <12850@nixpkgs.nixlore.dev>
-References: <12850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bzip2: Fix cross-compilation
+Date: Thu, 11 Feb 2016 12:59:50 +0000
+Message-ID: <12934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12850#issuecomment-182841257
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12934
+X-GitHub-Login: bnikolic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As nobody else manifested and no action was taken, I think I will close this pull request and submit two others: one to fix the missing `--enable-table-db` option to configure, and another to upgrade.
+The cross-compiling the "patchPhase" from the parent attribute set was
+preventing application of patches specified in the crossDrv. Fix by
+turning patchPhase into postPatch.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12934
+base-commit: ccece1ca88cac4f665cb956164de48eadd2c3907
