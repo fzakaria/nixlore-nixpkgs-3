@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htop: 1.0.3-239-229d0058 -> 2.0.0
-Date: Thu, 11 Feb 2016 05:55:07 +0000
-Message-ID: <12929.c182730364@nixpkgs.nixlore.dev>
-In-Reply-To: <12929@nixpkgs.nixlore.dev>
-References: <12929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libao: add dependencies for Darwin frameworks
+Date: Thu, 11 Feb 2016 06:57:37 +0000
+Message-ID: <12930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12929#issuecomment-182730364
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12930
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @wkennington, @nckx and @peti to be potential reviewers
+Adds CoreAudio, CoreServices, and AudioUnit as dependencies on Darwin platform. This fixes compile errors.
+
+Tested on OS X 10.11.3.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12930
+base-commit: 37e1a9c844e3b554e18ba0bf784e908481055d95
