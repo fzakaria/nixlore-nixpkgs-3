@@ -1,41 +1,15 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtube-dl: remove all-packages deprecation
-Date: Thu, 11 Feb 2016 15:33:54 +0000
-Message-ID: <12938.patch.4f7555683a5f@nixpkgs.nixlore.dev>
-In-Reply-To: <12938@nixpkgs.nixlore.dev>
-References: <12938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alot: Create top-level binding
+Date: Thu, 11 Feb 2016 15:55:35 +0000
+Message-ID: <12937.c182930573@nixpkgs.nixlore.dev>
+In-Reply-To: <12937@nixpkgs.nixlore.dev>
+References: <12937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12938/commits/4f7555683a5fdefa7c7e25e1943c60c57102d21e
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12937#issuecomment-182930573
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yt-dl is both a library and an executable, as such it should have a
-reference in all-packages.
----
- pkgs/top-level/all-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 662905129e51..df56303c7742 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14073,6 +14073,8 @@ let
- 
-   inherit (gnome3) yelp;
- 
-+  inherit (pythonPackages) youtube-dl;
-+
-   qgis = callPackage ../applications/gis/qgis {};
- 
-   qtbitcointrader = callPackage ../applications/misc/qtbitcointrader {
-@@ -16040,7 +16042,6 @@ aliases = with self; rec {
-   x11 = xlibsWrapper; # added 2015-09
-   xf86_video_nouveau = xorg.xf86videonouveau; # added 2015-09
-   xlibs = xorg; # added 2015-09
--  youtube-dl = pythonPackages.youtube-dl; # added 2015-06-07
-   youtubeDL = youtube-dl;  # added 2014-10-26
-   vimbWrapper = vimb; # added 2015-01
-   vimprobable2Wrapper = vimprobable2; # added 2015-01
+Yeah, these become even more relevant after https://github.com/NixOS/nixpkgs/commit/ccd1029f58a3bb9eca32d81bf3f33cb4be25cc66.
