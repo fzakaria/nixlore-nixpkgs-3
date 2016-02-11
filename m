@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htop: 1.0.3-239-229d0058 -> 2.0.0
-Date: Thu, 11 Feb 2016 08:10:00 +0000
-Message-ID: <12929.merged.1455178200@nixpkgs.nixlore.dev>
-In-Reply-To: <12929@nixpkgs.nixlore.dev>
-References: <12929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add armv7l-linux to mesaPlatforms
+Date: Thu, 11 Feb 2016 08:47:43 +0000
+Message-ID: <12900.c182769563@nixpkgs.nixlore.dev>
+In-Reply-To: <12900@nixpkgs.nixlore.dev>
+References: <12900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12929
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12900#issuecomment-182769563
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9fba4a36c4dfd7d765f94a9fce3c31e07a7f862.
+@dezgeg You are right.  I added a fix for this now.
