@@ -1,32 +1,20 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alot: create top-level binding
-Date: Thu, 11 Feb 2016 15:22:04 +0000
-Message-ID: <12937.patch.a7a49539839a@nixpkgs.nixlore.dev>
-In-Reply-To: <12937@nixpkgs.nixlore.dev>
-References: <12937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: remove all-packages deprecation
+Date: Thu, 11 Feb 2016 15:33:53 +0000
+Message-ID: <12938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12937/commits/a7a49539839a7dec8658641b17847639f9e5e3c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12938
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since it’s an executable.
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+yt-dl is both a library and an executable, as such it should have a
+reference in all-packages.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 662905129e51..55c77464fc08 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11216,6 +11216,8 @@ let
- 
-   alock = callPackage ../misc/screensavers/alock { };
- 
-+  inherit (python2Packages) alot;
-+
-   alpine = callPackage ../applications/networking/mailreaders/alpine {
-     tcl = tcl-8_5;
-   };
+cc @dezgeg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12938
+base-commit: 885acea1dd82b0354ff2b6bcf1268b3031cf93df
