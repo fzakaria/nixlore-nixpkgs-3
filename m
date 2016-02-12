@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Grub config corrupted rendering system unbootable
-Date: Fri, 12 Feb 2016 13:02:10 +0000
-Message-ID: <12949.c183316188@nixpkgs.nixlore.dev>
-In-Reply-To: <12949@nixpkgs.nixlore.dev>
-References: <12949@nixpkgs.nixlore.dev>
+Subject: Re: networking.firewall: We are not good ICMP citizens by default
+Date: Fri, 12 Feb 2016 13:06:37 +0000
+Message-ID: <12927.c183318625@nixpkgs.nixlore.dev>
+In-Reply-To: <12927@nixpkgs.nixlore.dev>
+References: <12927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12949#issuecomment-183316188
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12927#issuecomment-183318625
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti reverted this in a1fa485378f3c17946c138935fd46be2178da389. The original patch very wrong to me, since paths in grub.cfg are generally not absolute but relative to the boot disk.
+I'm fine with allowing ping by default, but please don't turn the firewall off by default.
