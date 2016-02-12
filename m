@@ -1,18 +1,19 @@
-From: "codyopel" <codyopel@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sushi fails to run
-Date: Fri, 12 Feb 2016 18:47:20 +0000
-Message-ID: <12106.c183447078@nixpkgs.nixlore.dev>
-In-Reply-To: <12106@nixpkgs.nixlore.dev>
-References: <12106@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs/NixOS jobset bloat
+Date: Fri, 12 Feb 2016 19:20:19 +0000
+Message-ID: <12203.c183456161@nixpkgs.nixlore.dev>
+In-Reply-To: <12203@nixpkgs.nixlore.dev>
+References: <12203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12106#issuecomment-183447078
-X-GitHub-Login: codyopel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12203#issuecomment-183456161
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error is because `clutter` (not `clutter-gtk`) is missing `gtk3` as a dependency , so `ClutterGdk-1.0.typelib` isn't generated.
+What _is_ the size of the build? If it's too large to economically put on SSD, a hybrid filesystem (e.g. ZFS w/SLOG and L2ARC) gets you much higher performance than a HDD on its own.
 
-https://github.com/GNOME/clutter/blob/f1ad702309486ff4bd32b7f0456a132893f2c17a/clutter/Makefile.am#L1034L1049
-https://github.com/GNOME/sushi/blob/ae264bb1d8d4346b1af1994d671d5644e24ca75a/src/js/ui/mainWindow.js#L27
+But I have a four-core machine with dual SSDs sitting mostly idle. I'd like to try running a build on that, and a hybrid server for comparison, if there are any idiot-proof instructions anywhere.
+
+It'd also be great if you could run Prometheus' node_exporter on the Hydra machine. I'd be happy to help set that up, if you want; doesn't need root access. (Or I could talk you through it on IRC.)
