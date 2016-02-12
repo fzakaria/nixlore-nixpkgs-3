@@ -1,69 +1,23 @@
-From: "=" <anothersms@gmail.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] patchage: init at 1.0.1
-Date: Fri, 12 Feb 2016 15:33:40 +0000
-Message-ID: <12955.patch.2099b95d9c13@nixpkgs.nixlore.dev>
-In-Reply-To: <12955@nixpkgs.nixlore.dev>
-References: <12955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Disable networking.firewall by default
+Date: Fri, 12 Feb 2016 17:15:10 +0000
+Message-ID: <12957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12955/commits/2099b95d9c13728d82a4982627ff3347aae8c4c0
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12957
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/patchage/default.nix | 30 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/applications/audio/patchage/default.nix
+This got a bit off-topic in #12927 by [my comment](https://github.com/NixOS/nixpkgs/issues/12927#issuecomment-183372799) against having it enabled by default, so let's continue here instead.
 
-diff --git a/pkgs/applications/audio/patchage/default.nix b/pkgs/applications/audio/patchage/default.nix
-new file mode 100644
-index 000000000000..1deb11d99258
---- /dev/null
-+++ b/pkgs/applications/audio/patchage/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, alsaLib, boost, dbus_glib, fetchsvn, ganv, glibmm, gtk2
-+, gtkmm, libjack2, pkgconfig, python2
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "patchage-${version}";
-+  version = "1.0.1";
-+  src = fetchsvn {
-+    url = http://svn.drobilla.net/lad/trunk/patchage/;
-+    rev = "5821";
-+    sha256 = "1ar64l0sg468qzxj7i6ppgfqjpm92awcp5lzskamrf3ln17lrgj7";
-+  };
-+
-+  buildInputs = [
-+    alsaLib boost dbus_glib ganv glibmm gtk2 gtkmm libjack2
-+    pkgconfig python2
-+  ];
-+
-+  configurePhase = "python waf configure --prefix=$out";
-+  buildPhase = "python waf build";
-+  installPhase = "python waf install";
-+
-+  meta = {
-+    description = "Modular patch bay for Jack and ALSA systems";
-+    homepage = http://non.tuxfamily.org;
-+    license = stdenv.lib.licenses.lgpl3;
-+    platforms = stdenv.lib.platforms.linux;
-+    maintainers = [ stdenv.lib.maintainers.nico202 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7c6f9f104b7b..1e10fff0ffa7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2729,6 +2729,8 @@ let
- 
-   patch = gnupatch;
- 
-+  patchage = callPackage ../applications/audio/patchage { };
-+
-   pbzip2 = callPackage ../tools/compression/pbzip2 { };
- 
-   pciutils = callPackage ../tools/system/pciutils { };
+As stated in the comment, we _really_ should focus on not opening ports that are not needed to world instead of putting additional netfilter/conntrack modules in front that will increase the attack vector.
+
+After all, if you _want_ a service to be available to the world, the netfilter can't help you either and if you don't want it to be available, why enable the service (or listening to `::`) in the first place? Everything that we might want to block or disable _can_ be disabled without relying on netfilter, except a few very specific corner cases (like for example port knocking) which where people can still enable it.
+
+The pull request still lacks documentation in the release notes and is primarily there for discussion, in addition to that I'd like to add a few tests (and module fixes) here to ensure that we don't listen to ports that are unnecessary.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12957
+base-commit: 1f952e0172818b2185125b7775111040777f69e4
