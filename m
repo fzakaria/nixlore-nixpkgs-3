@@ -1,15 +1,15 @@
-From: "YPares" <YPares@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install GCC on OSX
-Date: Fri, 12 Feb 2016 16:35:16 +0000
-Message-ID: <12836.c183400109@nixpkgs.nixlore.dev>
-In-Reply-To: <12836@nixpkgs.nixlore.dev>
-References: <12836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] use File::Spec to remove double backslashes from grub conf file
+Date: Fri, 12 Feb 2016 16:55:15 +0000
+Message-ID: <12956.c183411313@nixpkgs.nixlore.dev>
+In-Reply-To: <12956@nixpkgs.nixlore.dev>
+References: <12956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12836#issuecomment-183400109
-X-GitHub-Login: YPares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12956#issuecomment-183411313
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Sorry for the delay. Yes, it works with this patch.
+By analyzing the blame information on this pull request, we identified @edolstra, @wkennington and @shlevy to be potential reviewers
