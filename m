@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "YPares" <YPares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networking.firewall: We are not good ICMP citizens by default
-Date: Fri, 12 Feb 2016 16:33:53 +0000
-Message-ID: <12927.c183399734@nixpkgs.nixlore.dev>
-In-Reply-To: <12927@nixpkgs.nixlore.dev>
-References: <12927@nixpkgs.nixlore.dev>
+Subject: Re: Can't install GCC on OSX
+Date: Fri, 12 Feb 2016 16:35:16 +0000
+Message-ID: <12836.c183400109@nixpkgs.nixlore.dev>
+In-Reply-To: <12836@nixpkgs.nixlore.dev>
+References: <12836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12927#issuecomment-183399734
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12836#issuecomment-183400109
+X-GitHub-Login: YPares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, I prefer [@shlevy' s idea](https://github.com/NixOS/nixos/issues/55#issuecomment-11298666) but the other way around: Putting `networking.firewall.enable = true;` into the default _template_ config but leaving it **off** by default.
+@vcunat Sorry for the delay. Yes, it works with this patch.
