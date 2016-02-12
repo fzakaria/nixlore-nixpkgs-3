@@ -1,20 +1,15 @@
 From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Grub config corrupted rendering system unbootable
-Date: Fri, 12 Feb 2016 12:15:55 +0000
-Message-ID: <12949@nixpkgs.nixlore.dev>
+Subject: Re: Grub config corrupted rendering system unbootable
+Date: Fri, 12 Feb 2016 12:21:17 +0000
+Message-ID: <12949.c183301807@nixpkgs.nixlore.dev>
+In-Reply-To: <12949@nixpkgs.nixlore.dev>
+References: <12949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12949#issuecomment-183301807
 X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-b861bf8ddff677031e93a8e1c55311be63e0eb63 did some bad substitutions on my grub.cfg, substituting in undefined values for $kernel and $initrd.
-
-That change needs to be reverted---I booted off a rescue system, hand-hacked the grub.cfg, then reverted that change and everything built fine again.
-
-And then, some actual error-handling needs to be build into the script, so that it doesn't create a bogus file like that in the future, and I would recommend having it maintain some number of versions of grub.cfg, since that is otherwise unversioned, which kind of tanks the "you can rollback from anything" assertion. :)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/12949
+I should also be clear: there was an element of pilot error here, in that it does spew a bunch of complaints about concatenating an undefined variable, which should have given me pause (which should be easy for anyone to verify).  While that means that the hour I spent recovering is clearly on me, the change still needs to be reverted.
