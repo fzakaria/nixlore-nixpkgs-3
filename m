@@ -1,17 +1,38 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "=" <anothersms@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] non: 2015-12-16 -> 2016-02-07
-Date: Fri, 12 Feb 2016 17:56:20 +0000
-Message-ID: <12958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] non: 2015-12-16 -> 2016-02-07
+Date: Fri, 12 Feb 2016 17:56:21 +0000
+Message-ID: <12958.patch.67fd55b5613c@nixpkgs.nixlore.dev>
+In-Reply-To: <12958@nixpkgs.nixlore.dev>
+References: <12958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12958/commits/67fd55b5613ce4e844c5129c82de5f15fd29424d
 X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating the non suite to the latest git
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/12958
-base-commit: 1f952e0172818b2185125b7775111040777f69e4
+ pkgs/applications/audio/non/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/non/default.nix b/pkgs/applications/audio/non/default.nix
+index 84fcd50adc05..5a54c94f1f97 100644
+--- a/pkgs/applications/audio/non/default.nix
++++ b/pkgs/applications/audio/non/default.nix
+@@ -4,12 +4,12 @@ ladspaH, liblrdf, liblo, libsigcxx
+ 
+ stdenv.mkDerivation rec {
+   name = "non-${version}";
+-  version = "2015-12-16";
++  version = "2016-02-07";
+   src = fetchFromGitHub {
+     owner = "original-male";
+     repo = "non";
+-    rev = "5d274f430c867f73ed1dcb306b49be0371d28128";
+-    sha256 = "1yckac3r1hqn5p450j4lf4349v4knjj7n9s5p3wdcvxhs0pjv2sy";
++    rev = "1ef382fbbea598fdb56b25244a703c64ecaf8446";
++    sha256 = "1mi3nm0nrrqlk36920irvqf5080lbnj1qc8vnxspgwkjjqgdc22g";
+   };
+ 
+     buildInputs = [ pkgconfig python2 cairo libjpeg ntk libjack2 libsndfile
