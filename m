@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde5.kile: init at git 2016-02-12
-Date: Fri, 12 Feb 2016 12:35:41 +0000
-Message-ID: <12950.c183305363@nixpkgs.nixlore.dev>
-In-Reply-To: <12950@nixpkgs.nixlore.dev>
-References: <12950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jamin: init at 0.95.0
+Date: Fri, 12 Feb 2016 12:43:56 +0000
+Message-ID: <12951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12950#issuecomment-183305363
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12951
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel could you review? 
+Adding [jamin](http://jamin.sourceforge.net) JACK Audio Mastering interface
 
-In Kile there is a button with which you can view the pdf in Okular. This does not work because okularpart is not available. I tried adding okular to buildInputs, but still, cmake complained it couldn't find okular.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12951
+base-commit: 57d63ad5376db331b51cc3ce630d20853ecb4186
