@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: networking.firewall: We are not good ICMP citizens by default
-Date: Fri, 12 Feb 2016 09:40:55 +0000
-Message-ID: <12927.c183253294@nixpkgs.nixlore.dev>
+Date: Fri, 12 Feb 2016 09:50:06 +0000
+Message-ID: <12927.c183255975@nixpkgs.nixlore.dev>
 In-Reply-To: <12927@nixpkgs.nixlore.dev>
 References: <12927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12927#issuecomment-183253294
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12927#issuecomment-183255975
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: i turn in allowPing by default, too
+:+1: IPv6 doesn't even work correctly without icmp.
