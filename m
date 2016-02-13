@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add support for *.dmg archives on OS X
-Date: Sat, 13 Feb 2016 19:06:07 +0000
-Message-ID: <12969.c183727115@nixpkgs.nixlore.dev>
-In-Reply-To: <12969@nixpkgs.nixlore.dev>
-References: <12969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alsa : 1.0.29 -> 1.1.0
+Date: Sat, 13 Feb 2016 19:10:03 +0000
+Message-ID: <12979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12969#issuecomment-183727115
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12979
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe more like `unzip`. When you add it into build inputs, it adds the ability of `unpackPhase` to unpack zips. The (main) purpose of `fetchzip` is to fix nondeterminism in generated archives.
+Bump versions for the following packages within alsa :
+- alsa-utils
+- alsa-tools
+- alsa-plugins
+- alsa-lib
+
+Please see http://www.alsa-project.org/main/index.php/Changes_v1.0.29_v1.1.0
+for the full changelog this update brings.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12979
+base-commit: f72382d2538395d6c5a1ab0398bab888c560767a
