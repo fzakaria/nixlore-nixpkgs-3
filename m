@@ -1,17 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] syncthing: 0.11 -> 0.12
-Date: Sat, 13 Feb 2016 21:43:59 +0000
-Message-ID: <11329.c183761875@nixpkgs.nixlore.dev>
+Date: Sat, 13 Feb 2016 22:21:35 +0000
+Message-ID: <11329.c183765791@nixpkgs.nixlore.dev>
 In-Reply-To: <11329@nixpkgs.nixlore.dev>
 References: <11329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11329#issuecomment-183761875
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11329#issuecomment-183765791
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When will this get merged in stable? I still can't use Syncthing on NixOS with my other nodes.
-
-cc @edolstra @domenkozar
+@davidak open a PR to `release-15.09` and cc me
