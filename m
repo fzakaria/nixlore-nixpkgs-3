@@ -1,27 +1,17 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: logstash isn't available on executable path
-Date: Sat, 13 Feb 2016 22:33:12 +0000
-Message-ID: <12966.c183766495@nixpkgs.nixlore.dev>
-In-Reply-To: <12966@nixpkgs.nixlore.dev>
-References: <12966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [15.09] logstash: fix bin path
+Date: Sat, 13 Feb 2016 22:38:52 +0000
+Message-ID: <12981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12966#issuecomment-183766495
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12981
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I installed by adding it to my configuration:
+issue #12966
 
-```
-environment.systemPackages = with pkgs; [
-    # ...
-    logstash
-];
-```
-
-```
-> nixos-version
-15.09.git.2090c60M (Dingo)
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12981
+base-commit: 104fde593d26c4497fec227aabf5d9bb84ef44de
