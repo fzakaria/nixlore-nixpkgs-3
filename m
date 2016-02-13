@@ -1,25 +1,48 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/grafana: unbreak and update to 2.6.0 (by cherry-picking from master)
-Date: Sat, 13 Feb 2016 18:55:46 +0000
-Message-ID: <12978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] grafana: fix package naming
+Date: Sat, 13 Feb 2016 18:55:47 +0000
+Message-ID: <12978.patch.b1e8c69c8b16@nixpkgs.nixlore.dev>
+In-Reply-To: <12978@nixpkgs.nixlore.dev>
+References: <12978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12978/commits/b1e8c69c8b1615ab10576f74a978cde6a92c4e7c
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This unbreaks the grafana service and updates grafana from 2.0.0-beta1 to 2.6.0 (on NixOS 15.09).
-
-The unbreaking part can be made with a single line, but I figure we'd want to run latest stable by default. (Also, nobody seems to be running grafana on NixOS 15.09 except me, as it has been broken for a while. Since september last year?) I had a small dashboard defined with 2.0.0-beta1 that survived the upgrade. Grafana release notes mention several breaking changes between releases in the 2.x series though:
-
-https://github.com/grafana/grafana/blob/master/CHANGELOG.md
-
-Fixes https://github.com/NixOS/nixpkgs/issues/12970
-
-CC @offlinehacker.
-
+(cherry picked from commit 572ebb2f2068ed5f544ea2c25cfdd68f38130501)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/12978
-base-commit: 104fde593d26c4497fec227aabf5d9bb84ef44de
+ nixos/modules/services/monitoring/grafana.nix | 2 +-
+ pkgs/top-level/all-packages.nix               | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
+index 1ab1869656b4..5302728eae91 100644
+--- a/nixos/modules/services/monitoring/grafana.nix
++++ b/nixos/modules/services/monitoring/grafana.nix
+@@ -205,7 +205,7 @@ in {
+ 
+     package = mkOption {
+       description = "Package to use.";
+-      default = pkgs.goPackages.grafana;
++      default = pkgs.grafana;
+       type = types.package;
+     };
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 04c4afee691a..9d58e8e147a9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1720,8 +1720,8 @@ let
+ 
+   gptfdisk = callPackage ../tools/system/gptfdisk { };
+ 
+-  grafana-frontend = callPackage ../development/tools/misc/grafana { };
+-  grafana-backend = goPackages.grafana.bin // { outputs = [ "bin" ]; };
++  grafana-old = callPackage ../development/tools/misc/grafana { };
++  grafana = pkgs.goPackages.grafana.bin // { outputs = [ "bin" ]; };
+ 
+   grafx2 = callPackage ../applications/graphics/grafx2 {};
+ 
