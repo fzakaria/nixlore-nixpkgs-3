@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document PR "9.needs" labels
-Date: Sat, 13 Feb 2016 14:33:07 +0000
-Message-ID: <12946.c183677065@nixpkgs.nixlore.dev>
-In-Reply-To: <12946@nixpkgs.nixlore.dev>
-References: <12946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-git: use fetchgit's naming heuristic
+Date: Sat, 13 Feb 2016 14:42:04 +0000
+Message-ID: <12597.c183679105@nixpkgs.nixlore.dev>
+In-Reply-To: <12597@nixpkgs.nixlore.dev>
+References: <12597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12946#issuecomment-183677065
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12597#issuecomment-183679105
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to document where documentation should go :-D
-
-By changelog it's clearly meant the nixos release notes: `<nixpkgs/nixos/doc/manual/release-notes/>`. The other label seems rather generic.
+@jagajaga @copumpkin merge ?
