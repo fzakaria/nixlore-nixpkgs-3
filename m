@@ -1,17 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document PR "9.needs" labels
-Date: Sat, 13 Feb 2016 16:37:10 +0000
-Message-ID: <12946.c183700054@nixpkgs.nixlore.dev>
-In-Reply-To: <12946@nixpkgs.nixlore.dev>
-References: <12946@nixpkgs.nixlore.dev>
+Subject: Re: Can't install GCC on OSX
+Date: Sat, 13 Feb 2016 17:19:50 +0000
+Message-ID: <12836.c183706074@nixpkgs.nixlore.dev>
+In-Reply-To: <12836@nixpkgs.nixlore.dev>
+References: <12836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12946#issuecomment-183700054
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12836#issuecomment-183706074
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, correct file. Anything with larger impact on using NixOS should go there.
+I am experiencing the same problem. The only actual error in the log I could find is:
 
-Those other release notes are from the days when there were nixpkgs "releases" announced. @edolstra: OK to remove this file? I suppose that even if we do _nixpkgs_ releases again, they will be different (e.g. we might consider darwin in release-*).
+```
+make[5]: Entering directory '/private/var/folders/32/gwsrf2s172s9p42gsqs1zqfm0000gn/T/nix-build-gcc-4.9.3.drv-0/build/x86_64-apple-darwin13.4.0/libstdc++-v3/src'
+/private/var/folders/32/gwsrf2s172s9p42gsqs1zqfm0000gn/T/nix-build-gcc-4.9.3.drv-0/ccB5oPA9.s:103:17: error: non-local symbol required in directive
+        .no_dead_strip L_OBJC_Module
+                       ^
+Makefile:215: recipe for target 'NXConstStr.lo' failed
+```
+
+[gcc-build-log.txt](https://github.com/NixOS/nixpkgs/files/129295/gcc-build-log.txt)
+
+Maybe this could help us out: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=66523
