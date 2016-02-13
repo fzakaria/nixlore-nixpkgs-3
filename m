@@ -1,15 +1,15 @@
-From: "heydojo" <heydojo@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa : 1.0.29 -> 1.1.0
-Date: Sat, 13 Feb 2016 19:14:46 +0000
-Message-ID: <12979.c183728725@nixpkgs.nixlore.dev>
-In-Reply-To: <12979@nixpkgs.nixlore.dev>
-References: <12979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnucash: enable dbi
+Date: Sat, 13 Feb 2016 19:34:35 +0000
+Message-ID: <12975.merged.1455392075@nixpkgs.nixlore.dev>
+In-Reply-To: <12975@nixpkgs.nixlore.dev>
+References: <12975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12979#issuecomment-183728725
-X-GitHub-Login: heydojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12975
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I bumped this locally due to an audio issue. Turns out it is a kernel related problem and not userspace, but it seems a waste to discard these changes. So I have proposed them here to see if there is a use.
+Merged into master as b3f54c324cbfc8eaf513908a75790a1660fdf377.
