@@ -1,15 +1,15 @@
-From: "heydojo" <heydojo@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Use BlueZ 5 by default, update blueman
-Date: Sat, 13 Feb 2016 02:42:15 +0000
-Message-ID: <12960.c183568570@nixpkgs.nixlore.dev>
-In-Reply-To: <12960@nixpkgs.nixlore.dev>
-References: <12960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imv: 1.2.0 -> 2.0.0
+Date: Sat, 13 Feb 2016 04:14:27 +0000
+Message-ID: <12967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12960#issuecomment-183568570
-X-GitHub-Login: heydojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12967
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar :+1:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12967
+base-commit: d9739ebcc21a778eb0971361943126ab4b3043c9
