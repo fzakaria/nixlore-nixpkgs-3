@@ -1,15 +1,15 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfdyndns: init at 0.0.1
-Date: Sun, 14 Feb 2016 11:01:28 +0000
-Message-ID: <12988.c183874030@nixpkgs.nixlore.dev>
-In-Reply-To: <12988@nixpkgs.nixlore.dev>
-References: <12988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [15.09] logstash: fix bin path
+Date: Sun, 14 Feb 2016 12:05:44 +0000
+Message-ID: <12981.merged.1455451544@nixpkgs.nixlore.dev>
+In-Reply-To: <12981@nixpkgs.nixlore.dev>
+References: <12981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12988#issuecomment-183874030
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12981
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great stuff, looking forward to replacing my messy script with this. :+1:
+Merged into release-15.09 as 26701af05d360810d8b1b52dd64c05546f0b03cd.
