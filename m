@@ -1,15 +1,15 @@
-From: "heydojo" <heydojo@users.noreply.github.com>
+From: "kragniz" <kragniz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel2200BGFirmware: init at 3.1
-Date: Sun, 14 Feb 2016 23:04:29 +0000
-Message-ID: <12992.c183999049@nixpkgs.nixlore.dev>
-In-Reply-To: <12992@nixpkgs.nixlore.dev>
-References: <12992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux-testing: 4.5-rc3 -> 4.5-rc4
+Date: Sun, 14 Feb 2016 23:06:23 +0000
+Message-ID: <12999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12992#issuecomment-183999049
-X-GitHub-Login: heydojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12999
+X-GitHub-Login: kragniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unsubscribing because personal attacks and general lunacy.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/12999
+base-commit: d20a68404ef451f08aefd7a0d134790e24922ddc
