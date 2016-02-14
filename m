@@ -1,32 +1,50 @@
-From: "zohl" <zohl@users.noreply.github.com>
+From: "Gitolite Admin" <zohl@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gammu-smsd service
-Date: Sun, 14 Feb 2016 18:52:41 +0000
-Message-ID: <12998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gammu: add some DB support
+Date: Sun, 14 Feb 2016 18:52:42 +0000
+Message-ID: <12998.patch.f13333d43c84@nixpkgs.nixlore.dev>
+In-Reply-To: <12998@nixpkgs.nixlore.dev>
+References: <12998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12998/commits/f13333d43c84184c4fdc70e2935e36c88823f62f
 X-GitHub-Login: zohl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch adds a service built on top of gammu utility.
-Basically, it stores recieved SMS and take care of interaction with the device.
-
-What works:
-- File system backend (storing sms in a plain text)
-- Postgresql backend
-
-What doesn't works:
-- sqlite and any other DBI-based connections.
-  I dig a little into the code and found out that the daemon on `dbi_initialize` function. It seems that something related to driver path is went wrong.
-
-What wasn't implemented:
-- ODBC backend
-- MySQL backend
-
-All options except `user` and `group` are described in the official manpages (gammurc and gammu-smsdrc). (These two options are here for security reasons.)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/12998
-base-commit: c42b19e95d7f125095f2534491d959a87749e486
+ pkgs/applications/misc/gammu/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/gammu/default.nix b/pkgs/applications/misc/gammu/default.nix
+index 36e45bd04856..fc88bb3e354f 100644
+--- a/pkgs/applications/misc/gammu/default.nix
++++ b/pkgs/applications/misc/gammu/default.nix
+@@ -1,5 +1,8 @@
+ { stdenv, fetchurl, python, pkgconfig, cmake, bluez, libusb1, curl
+-, libiconv, gettext, sqlite }:
++, libiconv, gettext, sqlite
++, dbiSupport ? false, libdbi ? null, libdbiDrivers ? null
++, postgresSupport ? false, postgresql ? null
++}:
+ 
+ with stdenv.lib;
+ 
+@@ -14,13 +17,15 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./bashcomp-dir.patch ];
+ 
+-  buildInputs = [ python pkgconfig cmake bluez libusb1 curl gettext sqlite libiconv ];
++  buildInputs = [ python pkgconfig cmake bluez libusb1 curl gettext sqlite libiconv ]
++  ++ optionals dbiSupport [ libdbi libdbiDrivers ]
++  ++ optionals postgresSupport [ postgresql ];
+ 
+   enableParallelBuilding = true;
+ 
+   meta = {
+     homepage = "http://wammu.eu/gammu/";
+-    description = "Command line utility and library to control mobil phones";
++    description = "Command line utility and library to control mobile phones";
+     license = licenses.gpl2;
+     platforms = platforms.linux;
+     maintainers = [ maintainers.coroa ];
