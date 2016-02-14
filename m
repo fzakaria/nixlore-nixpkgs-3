@@ -1,19 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update Syncthing to 0.12.x #11329 on stable branch
-Date: Sun, 14 Feb 2016 18:26:18 +0000
-Message-ID: <12982.c183944715@nixpkgs.nixlore.dev>
-In-Reply-To: <12982@nixpkgs.nixlore.dev>
-References: <12982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel2200BGFirmware: init at 3.1
+Date: Sun, 14 Feb 2016 18:29:17 +0000
+Message-ID: <12992.c183945073@nixpkgs.nixlore.dev>
+In-Reply-To: <12992@nixpkgs.nixlore.dev>
+References: <12992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12982#issuecomment-183944715
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12992#issuecomment-183945073
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i compared the code and it seams identical. (not including the one typo fix at the top)
-
-after some hours of compilation it starts sucessfully!
-
-:+1: ready to merge
+@heydojo I don't understand what's your issue. If I said something wrong please enlighten us.
