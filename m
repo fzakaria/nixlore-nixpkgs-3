@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wjlroe" <wjlroe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepass-keefox: 1.5.4 -> 1.6.0b1
-Date: Sun, 14 Feb 2016 00:16:46 +0000
-Message-ID: <12972.c183779264@nixpkgs.nixlore.dev>
-In-Reply-To: <12972@nixpkgs.nixlore.dev>
-References: <12972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [15.09] logstash: fix bin path
+Date: Sun, 14 Feb 2016 00:21:07 +0000
+Message-ID: <12981.c183779420@nixpkgs.nixlore.dev>
+In-Reply-To: <12981@nixpkgs.nixlore.dev>
+References: <12981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12972#issuecomment-183779264
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12981#issuecomment-183779420
+X-GitHub-Login: wjlroe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Push a beta version?  Maybe wait for stable 1.6 release?
+LGTM
