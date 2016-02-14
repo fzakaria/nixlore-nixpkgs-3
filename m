@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [15.09] logstash: fix bin path
-Date: Sun, 14 Feb 2016 12:05:44 +0000
-Message-ID: <12981.merged.1455451544@nixpkgs.nixlore.dev>
-In-Reply-To: <12981@nixpkgs.nixlore.dev>
-References: <12981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix fceux
+Date: Sun, 14 Feb 2016 13:24:17 +0000
+Message-ID: <12971.merged.1455456257@nixpkgs.nixlore.dev>
+In-Reply-To: <12971@nixpkgs.nixlore.dev>
+References: <12971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12981
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12971
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-15.09 as 26701af05d360810d8b1b52dd64c05546f0b03cd.
+Merged into master as ddeb1d8c43fa286348c0e0f9c7c081df3c61da9f.
