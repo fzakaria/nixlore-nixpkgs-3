@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unstable channel hasn't updated in 2+ weeks
-Date: Mon, 15 Feb 2016 20:44:28 +0000
-Message-ID: <12885.c184386682@nixpkgs.nixlore.dev>
-In-Reply-To: <12885@nixpkgs.nixlore.dev>
-References: <12885@nixpkgs.nixlore.dev>
+Subject: Re: Grub config corrupted rendering system unbootable
+Date: Mon, 15 Feb 2016 21:29:48 +0000
+Message-ID: <12949.c184403539@nixpkgs.nixlore.dev>
+In-Reply-To: <12949@nixpkgs.nixlore.dev>
+References: <12949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12885#issuecomment-184386682
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12949#issuecomment-184403539
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests passed now: http://hydra.nixos.org/build/32006252#tabs-summary
+Saving off a prior copy of the grub.cfg would at least make recovery more trivial.
