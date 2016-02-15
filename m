@@ -1,114 +1,86 @@
-From: "Rodney Lorrimar" <dev@rodney.id.au>
+From: "Eric Litak" <elitak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] sonata: init at 1.7b1
-Date: Mon, 15 Feb 2016 12:17:59 +0000
-Message-ID: <13005.patch.7a5db7dd39a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] sunxi-tools: init at 1.3
+Date: Mon, 15 Feb 2016 12:18:00 +0000
+Message-ID: <13005.patch.a8d2ebed544d@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/7a5db7dd39a9a31807f6e6f167156a0dd1b03c36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/a8d2ebed544d86f86341d4093a4f0ba46e81ef3a
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/sonata/default.nix | 73 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  4 ++
- 2 files changed, 77 insertions(+)
- create mode 100644 pkgs/applications/audio/sonata/default.nix
+ lib/maintainers.nix                           |  3 +-
+ .../development/tools/sunxi-tools/default.nix | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 33 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/tools/sunxi-tools/default.nix
 
-diff --git a/pkgs/applications/audio/sonata/default.nix b/pkgs/applications/audio/sonata/default.nix
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index db6a55a283fd..c0b6804f0985 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -94,10 +94,11 @@
+   eduarrrd = "Eduard Bachmakov <e.bachmakov@gmail.com>";
+   edwtjo = "Edward Tjörnhammar <ed@cflags.cc>";
+   eelco = "Eelco Dolstra <eelco.dolstra@logicblox.com>";
++  ehmry = "Emery Hemingway <emery@vfemail.net>";
+   eikek = "Eike Kettner <eike.kettner@posteo.de>";
+   elasticdog = "Aaron Bull Schaefer <aaron@elasticdog.com>";
++  elitak = "Eric Litak <elitak@gmail.com>";
+   ellis = "Ellis Whitehead <nixos@ellisw.net>";
+-  ehmry = "Emery Hemingway <emery@vfemail.net>";
+   epitrochoid = "Mabry Cervin <mpcervin@uncg.edu>";
+   ericbmerritt = "Eric Merritt <eric@afiniate.com>";
+   ericsagnes = "Eric Sagnes <eric.sagnes@gmail.com>";
+diff --git a/pkgs/development/tools/sunxi-tools/default.nix b/pkgs/development/tools/sunxi-tools/default.nix
 new file mode 100644
-index 000000000000..74ce6a2c15f0
+index 000000000000..f27b9500319e
 --- /dev/null
-+++ b/pkgs/applications/audio/sonata/default.nix
-@@ -0,0 +1,73 @@
-+{ pkgs, stdenv, fetchFromGitHub, pkgconfig, intltool, wrapGAppsHook,
-+  python, buildPythonPackage, isPy3k,
-+  gnome3, gtk3, gobjectIntrospection,
-+  dbus, pygobject3, mpd2 }:
++++ b/pkgs/development/tools/sunxi-tools/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchgit, pkgconfig, libusb }:
++stdenv.mkDerivation {
++  name = "sunxi-tools-1.3";
 +
-+with pkgs.lib;
-+
-+buildPythonPackage rec {
-+  name = "sonata-${version}";
-+  version = "1.7b1";
-+  namePrefix = "";
-+
-+  src = fetchFromGitHub {
-+    owner = "multani";
-+    repo = "sonata";
-+    rev = "v${version}";
-+    sha256 = "1npbxlrg6k154qybfd250nq2p96kxdsdkj9wwnp93gljnii3g8wh";
++  src = fetchgit {
++    url = "https://github.com/linux-sunxi/sunxi-tools";
++    rev = "be1b4c7400161b90437432076360c1f99970f54f";
++    sha256 = "0qbl4v66a3mvqai29q2y60zf2b5lj32mh9gyn44gfp0w2bsb10yj";
 +  };
 +
-+  disabled = !isPy3k;
++  buildInputs = [ pkgconfig libusb ];
 +
-+  buildInputs = [
-+    pkgconfig intltool wrapGAppsHook
-+    gnome3.gnome_themes_standard gnome3.defaultIconTheme
-+    gnome3.gsettings_desktop_schemas
-+  ];
-+
-+  postPatch = ''
-+    # Remove "Local MPD" tab which is not suitable for NixOS.
-+    sed -i '/localmpd/d' sonata/consts.py
++  buildPhase = ''
++    make all misc
 +  '';
 +
-+  propagatedUserEnvPkgs = [ gnome3.gnome_themes_standard ];
++  installPhase = ''
++    mkdir -p $out/bin
++    cp bin2fex fex2bin phoenix_info sunxi-bootinfo sunxi-fel sunxi-fexc sunxi-nand-part sunxi-pio $out/bin
++  '';
 +
-+  propagatedBuildInputs = [
-+    gobjectIntrospection gtk3 pygobject3
-+  ];
-+
-+  # The optional tagpy dependency (for editing metadata) is not yet
-+  # included because it's difficult to build.
-+  pythonPath = [ dbus pygobject3 mpd2 ];
-+
-+  meta = {
-+    description = "An elegant client for the Music Player Daemon";
-+    longDescription = ''
-+      Sonata is an elegant client for the Music Player Daemon.
-+
-+      Written in Python and using the GTK+ 3 widget set, its features
-+      include:
-+
-+       - Expanded and collapsed views
-+       - Automatic remote and local album art
-+       - Library browsing by folders, or by genre/artist/album
-+       - User-configurable columns
-+       - Automatic fetching of lyrics
-+       - Playlist and stream support
-+       - Support for editing song tags (not in NixOS version)
-+       - Drag and drop to copy files
-+       - Popup notification
-+       - Library and playlist searching, filter as you type
-+       - Audioscrobbler (last.fm) 1.2 support
-+       - Multiple MPD profiles
-+       - Keyboard friendly
-+       - Support for multimedia keys
-+       - Commandline control
-+       - Available in 24 languages
-+    '';
-+    homepage = "http://www.nongnu.org/sonata/";
-+    license = stdenv.lib.licenses.gpl3;
-+    platforms = stdenv.lib.platforms.linux;
-+    maintainers = [ stdenv.lib.maintainers.rvl ];
++  meta = with stdenv.lib; {
++    description = "Tools for Allwinner A10 devices";
++    homepage = http://linux-sunxi.org/;
++    license = licenses.gpl2Plus;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ elitak ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f8336c5f9131..ac65ce5143b1 100644
+index ac65ce5143b1..c14f4b519068 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3165,6 +3165,10 @@ let
+@@ -3211,6 +3211,8 @@ let
  
-   solvespace = callPackage ../applications/graphics/solvespace { };
+   sundtek = callPackage ../misc/drivers/sundtek { };
  
-+  sonata = callPackage ../applications/audio/sonata {
-+    inherit (python3Packages) buildPythonPackage python isPy3k dbus pygobject3 mpd2;
-+  };
++  sunxi-tools = callPackage ../development/tools/sunxi-tools { };
 +
-   sparsehash = callPackage ../development/libraries/sparsehash { };
+   super = callPackage ../tools/security/super { };
  
-   spiped = callPackage ../tools/networking/spiped { };
+   supertux-editor = callPackage ../applications/editors/supertux-editor { };
