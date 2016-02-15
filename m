@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Bump tint2 to 0.12
-Date: Mon, 15 Feb 2016 22:56:35 +0000
-Message-ID: <13018.c184431155@nixpkgs.nixlore.dev>
-In-Reply-To: <13018@nixpkgs.nixlore.dev>
-References: <13018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: add enablePlexPass
+Date: Mon, 15 Feb 2016 23:27:10 +0000
+Message-ID: <12984.c184439559@nixpkgs.nixlore.dev>
+In-Reply-To: <12984@nixpkgs.nixlore.dev>
+References: <12984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13018#issuecomment-184431155
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12984#issuecomment-184439559
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @mariuswol to be a potential reviewer
+This has been updated to be a flag (`enablePlexPass`) on the existing `plex` package.
+
+This should address your feedback @jagajaga since the meta section is already there. Please let me know if there is a more appropriate commit message then what I have here.
