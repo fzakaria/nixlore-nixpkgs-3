@@ -1,44 +1,79 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] dwarf-fortress-packages.phoebus-theme: 20160118 -> 20160128
-Date: Mon, 15 Feb 2016 12:17:49 +0000
-Message-ID: <13005.patch.ef46a3769189@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] dwarf-fortress-packages.cla-theme: init at 20160128
+Date: Mon, 15 Feb 2016 12:17:50 +0000
+Message-ID: <13005.patch.14e1158273a8@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/ef46a37691899e3fea4f6f7e1e2abf17b20d3e47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/14e1158273a8ce99640d8184f03da47e1c4e5c08
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/dwarf-fortress/themes/phoebus.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/games/dwarf-fortress/default.nix    |  3 +++
+ pkgs/games/dwarf-fortress/themes/cla.nix | 32 ++++++++++++++++++++++++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/games/dwarf-fortress/themes/cla.nix
 
-diff --git a/pkgs/games/dwarf-fortress/themes/phoebus.nix b/pkgs/games/dwarf-fortress/themes/phoebus.nix
-index 2183a6245c0c..ca459c6ef76e 100644
---- a/pkgs/games/dwarf-fortress/themes/phoebus.nix
-+++ b/pkgs/games/dwarf-fortress/themes/phoebus.nix
-@@ -1,16 +1,16 @@
- { stdenv, fetchFromGitHub }:
+diff --git a/pkgs/games/dwarf-fortress/default.nix b/pkgs/games/dwarf-fortress/default.nix
+index d91c110c34c0..bc0b97b139b9 100644
+--- a/pkgs/games/dwarf-fortress/default.nix
++++ b/pkgs/games/dwarf-fortress/default.nix
+@@ -16,6 +16,7 @@ let
+     dwarf-fortress = callPackage ./wrapper {
+       themes = {
+         "phoebus" = phoebus-theme;
++        "cla" = cla-theme;
+       };
+     };
  
--# On upgrade check https://github.com/fricy/Phoebus/blob/master/manifest.json
-+# On upgrade check https://github.com/DFgraphics/Phoebus/blob/master/manifest.json
- # for compatibility information.
+@@ -28,6 +29,8 @@ let
+     dwarf-therapist = callPackage ./dwarf-therapist/wrapper.nix { };
  
- stdenv.mkDerivation {
--  name = "phoebus-theme-20160118";
-+  name = "phoebus-theme-20160128";
- 
-   src = fetchFromGitHub {
--    owner = "fricy";
-+    owner = "DFgraphics";
-     repo = "Phoebus";
--    rev = "2c5777b0f307b1d752a8a484c6a05b67531c84a9";
--    sha256 = "0a5ixm181wz7crr3rpa2mh0drb371j5hvizqninvdnhah2mypz8v";
-+    rev = "52b19b69c7323f9002ad195ecd68ac02ff0099a2";
-+    sha256 = "1pw5l5v7l1bvxzjf4fivmagpmghffvz0wlws2ksc7d5vy48ybcmg";
+     phoebus-theme = callPackage ./themes/phoebus.nix { };
++
++    cla-theme = callPackage ./themes/cla.nix { };
    };
  
-   installPhase = ''
+ in self
+diff --git a/pkgs/games/dwarf-fortress/themes/cla.nix b/pkgs/games/dwarf-fortress/themes/cla.nix
+new file mode 100644
+index 000000000000..f3c6b7dd279a
+--- /dev/null
++++ b/pkgs/games/dwarf-fortress/themes/cla.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchFromGitHub }:
++
++# On upgrade check https://github.com/fricy/Phoebus/blob/master/manifest.json
++# for compatibility information.
++
++stdenv.mkDerivation {
++  name = "cla-theme-20160128";
++
++  src = fetchFromGitHub {
++    owner = "DFgraphics";
++    repo = "CLA";
++    rev = "94088b778ed6f91cbddcd3e33aa1e5efa67f3101";
++    sha256 = "0rx1375x9s791k9wzvj7sxcrv4xaggibxymzirayznvavr7zcsv1";
++  };
++
++  installPhase = ''
++    mkdir $out
++    cp -r data raw $out
++  '';
++
++  passthru.dfVersion = "0.42.05";
++
++  preferLocalBuild = true;
++
++  meta = with stdenv.lib; {
++    description = "CLA graphics set for Dwarf Fortress";
++    homepage = "http://www.bay12forums.com/smf/index.php?topic=105376.0";
++    platforms = platforms.all;
++    maintainers = with maintainers; [ abbradar ];
++    license = licenses.free;
++  };
++}
