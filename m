@@ -1,36 +1,33 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] mediawiki: 1.23.9 -> 1.23.13
-Date: Mon, 15 Feb 2016 12:18:10 +0000
-Message-ID: <13005.patch.83696caf6175@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] php: 5.6.17 -> 5.6.18
+Date: Mon, 15 Feb 2016 12:18:11 +0000
+Message-ID: <13005.patch.ec9d6ebbb5f0@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/83696caf6175676bd6daa1684d41a324dcd82993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/ec9d6ebbb5f0c2fe97ad8fd082b6ddc176491e6b
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-servers/apache-httpd/mediawiki.nix | 4 ++--
+ pkgs/development/interpreters/php/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/apache-httpd/mediawiki.nix b/nixos/modules/services/web-servers/apache-httpd/mediawiki.nix
-index 52d8c89baff2..0fe8d1a89cf3 100644
---- a/nixos/modules/services/web-servers/apache-httpd/mediawiki.nix
-+++ b/nixos/modules/services/web-servers/apache-httpd/mediawiki.nix
-@@ -83,11 +83,11 @@ let
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index c963c01e65bf..66a686d78ecb 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -298,8 +298,8 @@ in {
+   };
  
-   # Unpack Mediawiki and put the config file in its root directory.
-   mediawikiRoot = pkgs.stdenv.mkDerivation rec {
--    name= "mediawiki-1.23.9";
-+    name= "mediawiki-1.23.13";
+   php56 = generic {
+-    version = "5.6.17";
+-    sha256 = "0fyxg95m918ngi6lnxyfb4y0ii4f8f5znb5l4axpagp6l5b5zd3p";
++    version = "5.6.18";
++    sha256 = "1vgl2zjq6ws5cjjb3llhwpfwg9gasq3q84ibdv9hj8snm4llmkf3";
+   };
  
-     src = pkgs.fetchurl {
-       url = "http://download.wikimedia.org/mediawiki/1.23/${name}.tar.gz";
--      sha256 = "1l7k4g0pgz92yvrfr52w26x740s4362v0gc95pk0i30vn2sp5bql";
-+      sha256 = "168wpf53n4ksj2g5q5r0hxapx6238dvsfng5ff9ixk6axsn0j5d0";
-     };
- 
-     skins = config.skins;
+   php70 = generic {
