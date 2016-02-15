@@ -1,47 +1,32 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] php: Remove version 5.4 which is EOL
-Date: Mon, 15 Feb 2016 12:18:13 +0000
-Message-ID: <13005.patch.c80808a5c367@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] dspam service: restart on failure
+Date: Mon, 15 Feb 2016 12:18:14 +0000
+Message-ID: <13005.patch.216654c5d591@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/c80808a5c3671fb26a52334ee88fffb20722fe68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/216654c5d591fa6a14c7fc0c92957a1a02983488
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/php/default.nix | 5 -----
- pkgs/top-level/all-packages.nix               | 1 -
- 2 files changed, 6 deletions(-)
+ nixos/modules/services/mail/dspam.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 1c06ecaef2eb..5503ee9c8870 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -287,11 +287,6 @@ let
+diff --git a/nixos/modules/services/mail/dspam.nix b/nixos/modules/services/mail/dspam.nix
+index 10352ba6abcc..f18fd489f23d 100644
+--- a/nixos/modules/services/mail/dspam.nix
++++ b/nixos/modules/services/mail/dspam.nix
+@@ -109,6 +109,9 @@ in {
+           Group = cfg.group;
+           RuntimeDirectory = optional (cfg.domainSocket == defaultSock) "dspam";
+           PermissionsStartOnly = true;
++          # DSPAM segfaults on just about every error
++          Restart = "on-failure";
++          RestartSec = "1s";
+         };
  
- in {
- 
--  php54 = generic {
--    version = "5.4.45";
--    sha256 = "10k59j7zjx2mrldmgfvjrrcg2cslr2m68azslspcz5acanqjh3af";
--  };
--
-   php55 = generic {
-     version = "5.5.32";
-     sha256 = "1vljdvyqsq0vas4yhvpqycqyxl2gfndbmak6cfgxn1cfvc4c3wmh";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d558a13f99a4..29d9d6b0523e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5315,7 +5315,6 @@ let
-   });
- 
-   inherit (callPackages ../development/interpreters/php { })
--    php54
-     php55
-     php56
-     php70;
+         preStart = ''
