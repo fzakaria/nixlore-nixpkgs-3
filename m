@@ -1,40 +1,35 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] Fix typo
-Date: Mon, 15 Feb 2016 12:18:42 +0000
-Message-ID: <13005.patch.06c988b8ec8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] nixos/tests/simple.nix: Include minimal.nix
+Date: Mon, 15 Feb 2016 12:18:43 +0000
+Message-ID: <13005.patch.cd56de8a634f@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/06c988b8ec8a95673a9e17c683d96327cc86d81f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/cd56de8a634f922fa009a53112eb6c9886f3e970
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reduces the amount of rebuilds (particularly some X11 stuff)
+after changing some dependencies like systemd.
 ---
- nixos/modules/tasks/network-interfaces-scripted.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ nixos/tests/simple.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-index f07e7baeb119..c960e401f9b1 100644
---- a/nixos/modules/tasks/network-interfaces-scripted.nix
-+++ b/nixos/modules/tasks/network-interfaces-scripted.nix
-@@ -144,15 +144,12 @@ in
-                   fi
-                   ${config.systemd.package}/bin/systemctl start ip-up.target
-                 '';
--            preStop =
--              ''
--                echo "releasing configured ip's..."
--              '' + flip concatMapStrings (ips) (ip:
-+            preStop = flip concatMapStrings (ips) (ip:
-                 let
-                   address = "${ip.address}/${toString ip.prefixLength}";
-                 in
-                 ''
--                  echo -n "Deleting ${address}..."
-+                  echo -n "deleting ${address}..."
-                   ip addr del "${address}" dev "${i.name}" >/dev/null 2>&1 || echo -n " Failed"
-                   echo ""
-                 '');
+diff --git a/nixos/tests/simple.nix b/nixos/tests/simple.nix
+index 287712be316d..04d624adcfe9 100644
+--- a/nixos/tests/simple.nix
++++ b/nixos/tests/simple.nix
+@@ -4,7 +4,9 @@ import ./make-test.nix ({ pkgs, ...} : {
+     maintainers = [ eelco ];
+   };
+ 
+-  machine = { config, pkgs, ... }: { };
++  machine = { config, pkgs, ... }: {
++    imports = [ ../modules/profiles/minimal.nix ];
++  };
+ 
+   testScript =
+     ''
