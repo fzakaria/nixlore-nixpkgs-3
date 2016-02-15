@@ -1,39 +1,37 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] haskell-pandoc: drop obsolete override
-Date: Mon, 15 Feb 2016 12:19:02 +0000
-Message-ID: <13005.patch.d5f9652c78f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] calibre: 2.50.1 -> 2.51.0
+Date: Mon, 15 Feb 2016 12:19:03 +0000
+Message-ID: <13005.patch.68e407b34b48@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/d5f9652c78f4b88e02bbae305752992d1a0f0417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/68e407b34b48350c32911354eb023ac0966a1eaf
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix           | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/applications/misc/calibre/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 6030ec11afd9..18b7dbfc03be 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -605,14 +605,8 @@ self: super: {
-   # https://github.com/junjihashimoto/test-sandbox-compose/issues/2
-   test-sandbox-compose = dontCheck super.test-sandbox-compose;
+diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+index 010deb0b17e4..5e1bebf900c2 100644
+--- a/pkgs/applications/misc/calibre/default.nix
++++ b/pkgs/applications/misc/calibre/default.nix
+@@ -5,12 +5,12 @@
+ }:
  
--  # https://github.com/jgm/pandoc/issues/2190
--  pandoc = overrideCabal super.pandoc (drv: {
--    enableSharedExecutables = false;
--    postInstall = ''            # install man pages
--      mv man $out/
--      find $out/man -type f ! -name "*.[0-9]" -exec rm {} +
--    '';
--  });
-+  # https://github.com/jgm/pandoc/issues/2709
-+  pandoc = disableSharedExecutables super.pandoc;
+ stdenv.mkDerivation rec {
+-  version = "2.50.1";
++  version = "2.51.0";
+   name = "calibre-${version}";
  
-   # Tests attempt to use NPM to install from the network into
-   # /homeless-shelter. Disabled.
+   src = fetchurl {
+     url = "http://download.calibre-ebook.com/${version}/${name}.tar.xz";
+-    sha256 = "0fy5fwj53hl8bcl412d2y61xm1nmkry24dlanj07nn6dhmrs0cm9";
++    sha256 = "1rhpcxic4g2zyr5s3xn8dayyb45l9r8zyniaig8j7pl5kmsfjijn";
+   };
+ 
+   inherit python;
