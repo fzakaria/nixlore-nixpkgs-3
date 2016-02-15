@@ -1,31 +1,37 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "JC Brand" <jc@opkode.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] zathura: use mupdf by default
-Date: Mon, 15 Feb 2016 12:17:56 +0000
-Message-ID: <13005.patch.7197ee3f68e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] prosody: 0.9.8 -> 0.9.10
+Date: Mon, 15 Feb 2016 12:17:57 +0000
+Message-ID: <13005.patch.a28fd89f9980@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/7197ee3f68e64077258e3f5969ac511d5269b10b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/a28fd89f99809b22993223d6e00f21b783c0805a
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/xmpp/prosody/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aba2ba006889..f8336c5f9131 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14096,7 +14096,7 @@ let
-   zathuraCollection = recurseIntoAttrs
-     (callPackage ../applications/misc/zathura {
-         callPackage = newScope pkgs.zathuraCollection;
--        useMupdf = config.zathura.useMupdf or false;
-+        useMupdf = config.zathura.useMupdf or true;
-       });
+diff --git a/pkgs/servers/xmpp/prosody/default.nix b/pkgs/servers/xmpp/prosody/default.nix
+index 631073da4d4a..45c42947c5a4 100644
+--- a/pkgs/servers/xmpp/prosody/default.nix
++++ b/pkgs/servers/xmpp/prosody/default.nix
+@@ -19,12 +19,12 @@ let
+ in
  
-   zathura = zathuraCollection.zathuraWrapper;
+ stdenv.mkDerivation rec {
+-  version = "0.9.8";
++  version = "0.9.10";
+   name = "prosody-${version}";
+ 
+   src = fetchurl {
+     url = "http://prosody.im/downloads/source/${name}.tar.gz";
+-    sha256 = "0wbq4ps69l09fjb5dfjzab6i30hzpi4bvyj5kc44gf70arf42w4l";
++    sha256 = "0bv6s5c0iizz015hh1lxlwlw1iwvisywajm2rcrbdfyrskzfwdj8";
+   };
+ 
+   communityModules = fetchhg {
