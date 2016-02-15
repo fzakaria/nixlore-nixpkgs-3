@@ -1,70 +1,54 @@
-From: "Kamil Chmielewski" <kamil.chm@gmail.com>
+From: "Chris Martin" <ch.martin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] qtile: 0.10.2 -> 0.10.4
-Date: Mon, 15 Feb 2016 12:17:25 +0000
-Message-ID: <13005.patch.39b32207313e@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] synaptics: add palmDetect tuning options
+Date: Mon, 15 Feb 2016 12:17:26 +0000
+Message-ID: <13005.patch.c68c4f79f13c@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/39b32207313efc48d748e3e2a71dfad1eb3f0d15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/c68c4f79f13c71b3b85ffb1c332711ca1d053069
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../qtile/0002-Restore-PATH-and-PYTHONPATH.patch   | 14 ++++++--------
- .../applications/window-managers/qtile/default.nix |  4 ++--
- 2 files changed, 8 insertions(+), 10 deletions(-)
+ .../services/x11/hardware/synaptics.nix        | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/window-managers/qtile/0002-Restore-PATH-and-PYTHONPATH.patch b/pkgs/applications/window-managers/qtile/0002-Restore-PATH-and-PYTHONPATH.patch
-index ba408b1f05bb..b620bfb25014 100644
---- a/pkgs/applications/window-managers/qtile/0002-Restore-PATH-and-PYTHONPATH.patch
-+++ b/pkgs/applications/window-managers/qtile/0002-Restore-PATH-and-PYTHONPATH.patch
-@@ -48,13 +48,14 @@ index 84f6a2d..da31b12 100755
-  import logging
-  import os
- diff --git a/libqtile/utils.py b/libqtile/utils.py
--index d5f975b..0fdb080 100644
-+index 284089b..ec3539e 100644
- --- a/libqtile/utils.py
- +++ b/libqtile/utils.py
--@@ -208,3 +208,10 @@ def get_cache_dir():
--     if not os.path.exists(cache_directory):
--         os.makedirs(cache_directory)
--     return cache_directory
-+@@ -227,3 +227,11 @@ def describe_attributes(obj, attrs, func=None):
-+             pairs.append('%s=%s' % (attr, value))
-+ 
-+     return ', '.join(pairs)
-++
- +
- +def restore_os_environment():
- +    pythonpath = os.environ.pop("QTILE_SAVED_PYTHONPATH", "")
-@@ -62,6 +63,3 @@ index d5f975b..0fdb080 100644
- +    path = os.environ.pop("QTILE_SAVED_PATH", None)
- +    if path:
- +        os.environ["PATH"] = path
---- 
--2.6.3
--
-diff --git a/pkgs/applications/window-managers/qtile/default.nix b/pkgs/applications/window-managers/qtile/default.nix
-index 3f38be669274..0dae8a76c77b 100644
---- a/pkgs/applications/window-managers/qtile/default.nix
-+++ b/pkgs/applications/window-managers/qtile/default.nix
-@@ -7,13 +7,13 @@ in
+diff --git a/nixos/modules/services/x11/hardware/synaptics.nix b/nixos/modules/services/x11/hardware/synaptics.nix
+index e50ed08a218a..29cc31d70a09 100644
+--- a/nixos/modules/services/x11/hardware/synaptics.nix
++++ b/nixos/modules/services/x11/hardware/synaptics.nix
+@@ -122,6 +122,20 @@ in {
+         description = "Whether to enable palm detection (hardware support required)";
+       };
  
- buildPythonPackage rec {
-   name = "qtile-${version}";
--  version = "0.10.3";
-+  version = "0.10.4";
- 
-   src = fetchFromGitHub {
-     owner = "qtile";
-     repo = "qtile";
-     rev = "v${version}";
--    sha256 = "02252sfcniijkpk5rfgb800wvdpl223xrx1bhrxpzgggpgfbnmn6";
-+    sha256 = "0rwklzgkp3x242xql6qmfpfnhr788hd3jc1l80pc5ybxlwyfx59i";
-   };
- 
-   patches = [
++      palmMinWidth = mkOption {
++        type = types.nullOr types.int;
++        default = null;
++        example = 5;
++        description = "Minimum finger width at which touch is considered a palm";
++      };
++
++      palmMinZ = mkOption {
++        type = types.nullOr types.int;
++        default = null;
++        example = 20;
++        description = "Minimum finger pressure at which touch is considered a palm";
++      };
++
+       horizontalScroll = mkOption {
+         type = types.bool;
+         default = true;
+@@ -174,7 +188,9 @@ in {
+           Option "HorizTwoFingerScroll" "${if cfg.horizTwoFingerScroll then "1" else "0"}"
+           Option "VertEdgeScroll" "${if cfg.vertEdgeScroll then "1" else "0"}"
+           Option "HorizEdgeScroll" "${if cfg.horizEdgeScroll then "1" else "0"}"
+-          ${if cfg.palmDetect then ''Option "PalmDetect" "1"'' else ""}
++          ${optionalString cfg.palmDetect ''Option "PalmDetect" "1"''}
++          ${optionalString (cfg.palmMinWidth != null) ''Option "PalmMinWidth" "${toString cfg.palmMinWidth}"''}
++          ${optionalString (cfg.palmMinZ != null) ''Option "PalmMinZ" "${toString cfg.palmMinZ}"''}
+           ${if cfg.horizontalScroll then "" else ''Option "HorizScrollDelta" "0"''}
+           ${cfg.additionalOptions}
+         EndSection
