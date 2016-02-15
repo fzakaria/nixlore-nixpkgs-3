@@ -1,65 +1,51 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] unbound service: add fetching root anchor for DNSSEC
-Date: Mon, 15 Feb 2016 03:01:14 +0000
-Message-ID: <13000.patch.483e78d0f078@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] unbound: 1.5.3 -> 1.5.7
+Date: Mon, 15 Feb 2016 03:01:15 +0000
+Message-ID: <13000.patch.7bf80c9875e0@nixpkgs.nixlore.dev>
 In-Reply-To: <13000@nixpkgs.nixlore.dev>
 References: <13000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13000/commits/483e78d0f078d9449f892058b914a864d80d09f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13000/commits/7bf80c9875e0b9fba892c9e50046a9914bf172f5
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/unbound.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ pkgs/tools/networking/unbound/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
-index bad0d2d4e858..e154aed0843a 100644
---- a/nixos/modules/services/networking/unbound.nix
-+++ b/nixos/modules/services/networking/unbound.nix
-@@ -16,6 +16,11 @@ let
-     "forward-zone:\n  name: .\n" +
-     concatMapStrings (x: "  forward-addr: ${x}\n") cfg.forwardAddresses;
+diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
+index b15473ddf4c9..035b637031c7 100644
+--- a/pkgs/tools/networking/unbound/default.nix
++++ b/pkgs/tools/networking/unbound/default.nix
+@@ -2,11 +2,11 @@
  
-+  rootTrustAnchorFile = "${stateDir}/root.key";
-+
-+  trustAnchor = optionalString cfg.enableRootTrustAnchor
-+    "auto-trust-anchor-file: ${rootTrustAnchorFile}";
-+
-   confFile = pkgs.writeText "unbound.conf" ''
-     server:
-       directory: "${stateDir}"
-@@ -24,6 +29,7 @@ let
-       pidfile: ""
-       ${interfaces}
-       ${access}
-+      ${trustAnchor}
-     ${cfg.extraConfig}
-     ${forward}
-   '';
-@@ -61,6 +67,12 @@ in
-         description = "What servers to forward queries to.";
-       };
+ stdenv.mkDerivation rec {
+   name = "unbound-${version}";
+-  version = "1.5.3";
++  version = "1.5.7";
  
-+      enableRootTrustAnchor = mkOption {
-+        default = true;
-+        type = types.bool;
-+        description = "Use and update root trust anchor for DNSSEC validation.";
-+      };
-+
-       extraConfig = mkOption {
-         default = "";
-         type = types.str;
-@@ -94,7 +106,8 @@ in
-       preStart = ''
-         mkdir -m 0755 -p ${stateDir}/dev/
-         cp ${confFile} ${stateDir}/unbound.conf
--        chown unbound ${stateDir}
-+        ${pkgs.unbound}/bin/unbound-anchor -a ${rootTrustAnchorFile}
-+        chown unbound ${stateDir} ${rootTrustAnchorFile}
-         touch ${stateDir}/dev/random
-         ${pkgs.utillinux}/bin/mount --bind -n /dev/random ${stateDir}/dev/random
-       '';
+   src = fetchurl {
+     url = "http://unbound.net/downloads/${name}.tar.gz";
+-    sha256 = "1jly2apag4yg649w3flaq73wdrcfyxnhx5py9j73y7adxmswigbn";
++    sha256 = "1a0wfgp6wqpf7cxlcbprqhnjx6z9ywf0rhrpcf7x98l1mbjqh82b";
+   };
+ 
+   buildInputs = [ openssl expat libevent ];
+@@ -21,11 +21,11 @@ stdenv.mkDerivation rec {
+ 
+   installFlags = [ "configfile=\${out}/etc/unbound/unbound.conf" ];
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Validating, recursive, and caching DNS resolver";
+-    license = stdenv.lib.licenses.bsd3;
++    license = licenses.bsd3;
+     homepage = http://www.unbound.net;
+-    maintainers = [ stdenv.lib.maintainers.ehmry ];
++    maintainers = with maintainers; [ ehmry fpletz ];
+     platforms = stdenv.lib.platforms.unix;
+   };
+ }
