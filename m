@@ -1,51 +1,36 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] libao: add dependencies for Darwin frameworks
-Date: Mon, 15 Feb 2016 12:18:09 +0000
-Message-ID: <13005.patch.7adfa79619b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] mediawiki: 1.23.9 -> 1.23.13
+Date: Mon, 15 Feb 2016 12:18:10 +0000
+Message-ID: <13005.patch.83696caf6175@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/7adfa79619b96778954d21b8b2a259bad9f5027f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/83696caf6175676bd6daa1684d41a324dcd82993
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libao/default.nix | 4 +++-
- pkgs/top-level/all-packages.nix              | 1 +
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ nixos/modules/services/web-servers/apache-httpd/mediawiki.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libao/default.nix b/pkgs/development/libraries/libao/default.nix
-index a8948e8ae8c0..c0a6d4b6b1f1 100644
---- a/pkgs/development/libraries/libao/default.nix
-+++ b/pkgs/development/libraries/libao/default.nix
-@@ -1,4 +1,5 @@
- { lib, stdenv, fetchurl, pkgconfig, libpulseaudio, alsaLib, libcap
-+, CoreAudio, CoreServices, AudioUnit
- , usePulseAudio }:
+diff --git a/nixos/modules/services/web-servers/apache-httpd/mediawiki.nix b/nixos/modules/services/web-servers/apache-httpd/mediawiki.nix
+index 52d8c89baff2..0fe8d1a89cf3 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/mediawiki.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/mediawiki.nix
+@@ -83,11 +83,11 @@ let
  
- stdenv.mkDerivation rec {
-@@ -12,7 +13,8 @@ stdenv.mkDerivation rec {
-   buildInputs =
-     [ pkgconfig ] ++
-     lib.optional stdenv.isLinux (if usePulseAudio then libpulseaudio else alsaLib) ++
--    lib.optional stdenv.isLinux libcap;
-+    lib.optional stdenv.isLinux libcap ++
-+    lib.optionals stdenv.isDarwin [ CoreAudio CoreServices AudioUnit ];
+   # Unpack Mediawiki and put the config file in its root directory.
+   mediawikiRoot = pkgs.stdenv.mkDerivation rec {
+-    name= "mediawiki-1.23.9";
++    name= "mediawiki-1.23.13";
  
-   meta = {
-     longDescription = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f23f99e7bd51..d558a13f99a4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7080,6 +7080,7 @@ let
+     src = pkgs.fetchurl {
+       url = "http://download.wikimedia.org/mediawiki/1.23/${name}.tar.gz";
+-      sha256 = "1l7k4g0pgz92yvrfr52w26x740s4362v0gc95pk0i30vn2sp5bql";
++      sha256 = "168wpf53n4ksj2g5q5r0hxapx6238dvsfng5ff9ixk6axsn0j5d0";
+     };
  
-   libao = callPackage ../development/libraries/libao {
-     usePulseAudio = config.pulseaudio or true;
-+    inherit (darwin.apple_sdk.frameworks) CoreAudio CoreServices AudioUnit;
-   };
- 
-   libabw = callPackage ../development/libraries/libabw { };
+     skins = config.skins;
