@@ -1,37 +1,51 @@
-From: "Louis Taylor" <louis@kragniz.eu>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] htop: 1.0.3-239-229d0058 -> 2.0.0
-Date: Mon, 15 Feb 2016 12:18:08 +0000
-Message-ID: <13005.patch.e3ee1ed0d99b@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] libao: add dependencies for Darwin frameworks
+Date: Mon, 15 Feb 2016 12:18:09 +0000
+Message-ID: <13005.patch.7adfa79619b9@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/e3ee1ed0d99babddd9f284732728c94541a46133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/7adfa79619b96778954d21b8b2a259bad9f5027f
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/htop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libao/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix              | 1 +
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/htop/default.nix b/pkgs/os-specific/linux/htop/default.nix
-index da41c95dda27..b722815f2954 100644
---- a/pkgs/os-specific/linux/htop/default.nix
-+++ b/pkgs/os-specific/linux/htop/default.nix
-@@ -1,11 +1,11 @@
- { fetchFromGitHub, stdenv, autoreconfHook, ncurses }:
+diff --git a/pkgs/development/libraries/libao/default.nix b/pkgs/development/libraries/libao/default.nix
+index a8948e8ae8c0..c0a6d4b6b1f1 100644
+--- a/pkgs/development/libraries/libao/default.nix
++++ b/pkgs/development/libraries/libao/default.nix
+@@ -1,4 +1,5 @@
+ { lib, stdenv, fetchurl, pkgconfig, libpulseaudio, alsaLib, libcap
++, CoreAudio, CoreServices, AudioUnit
+ , usePulseAudio }:
  
  stdenv.mkDerivation rec {
--  name = "htop-1.0.3-239-229d0058";
-+  name = "htop-2.0.0";
+@@ -12,7 +13,8 @@ stdenv.mkDerivation rec {
+   buildInputs =
+     [ pkgconfig ] ++
+     lib.optional stdenv.isLinux (if usePulseAudio then libpulseaudio else alsaLib) ++
+-    lib.optional stdenv.isLinux libcap;
++    lib.optional stdenv.isLinux libcap ++
++    lib.optionals stdenv.isDarwin [ CoreAudio CoreServices AudioUnit ];
  
-   src = fetchFromGitHub {
--    sha256 = "1bym6ligd8db4iyv2m1y7aylh7f9fmk71v67rkhird05hx1xb80r";
--    rev = "229d005851af8dca595b3df8e385375fb9c382b4";
-+    sha256 = "1z8rzf3ndswk3090qypl0bqzq9f32w0ik2k5x4zd7jg4hkx66k7z";
-+    rev = "2.0.0";
-     repo = "htop";
-     owner = "hishamhm";
+   meta = {
+     longDescription = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f23f99e7bd51..d558a13f99a4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7080,6 +7080,7 @@ let
+ 
+   libao = callPackage ../development/libraries/libao {
+     usePulseAudio = config.pulseaudio or true;
++    inherit (darwin.apple_sdk.frameworks) CoreAudio CoreServices AudioUnit;
    };
+ 
+   libabw = callPackage ../development/libraries/libabw { };
