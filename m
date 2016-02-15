@@ -1,31 +1,36 @@
-From: "Eric Litak" <elitak@gmail.com>
+From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] unifi: LD_LIBRARY_PATH hack for embedded libsnappyjava.so, fixes #12897
-Date: Mon, 15 Feb 2016 12:18:19 +0000
-Message-ID: <13005.patch.75d00e136846@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] mcelog: 130 -> 131
+Date: Mon, 15 Feb 2016 12:18:20 +0000
+Message-ID: <13005.patch.d33abce515cc@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/75d00e136846295462c024632bb5bb1c6ee5e49e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/d33abce515cc9c504abcc9f99f968d5a1097b1d3
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Don't error out when MCE write fails.
 ---
- nixos/modules/services/networking/unifi.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/os-specific/linux/mcelog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
-index be8f12ecd32d..4dc0cd96904c 100644
---- a/nixos/modules/services/networking/unifi.nix
-+++ b/nixos/modules/services/networking/unifi.nix
-@@ -61,6 +61,8 @@ in
-       partOf = systemdMountPoints;
-       bindsTo = systemdMountPoints;
-       unitConfig.RequiresMountsFor = stateDir;
-+      # This a HACK to fix missing dependencies of dynamic libs extracted from jars
-+      environment.LD_LIBRARY_PATH = with pkgs.stdenv; "${cc.cc}/lib";
+diff --git a/pkgs/os-specific/linux/mcelog/default.nix b/pkgs/os-specific/linux/mcelog/default.nix
+index 9abd6397e85c..c185d69c5540 100644
+--- a/pkgs/os-specific/linux/mcelog/default.nix
++++ b/pkgs/os-specific/linux/mcelog/default.nix
+@@ -2,10 +2,10 @@
  
-       preStart = ''
-         # Ensure privacy of state
+ stdenv.mkDerivation rec {
+   name = "mcelog-${version}";
+-  version = "130";
++  version = "131";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "05yszlhd6kljx371nlgrzjs0fi44wwgxcv2j5rwwgklm6ifp2zza";
++    sha256 = "1hqb06gdx5bw4jh6xix0z5qhi4956asykf43zk1m1mjsj8lkzaps";
+     rev = "v${version}";
+     repo = "mcelog";
+     owner = "andikleen";
