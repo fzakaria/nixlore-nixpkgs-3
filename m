@@ -1,35 +1,33 @@
 From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] wireless-regdb: 2015-12-14 -> 2016-02-08
-Date: Mon, 15 Feb 2016 12:18:26 +0000
-Message-ID: <13005.patch.6164d53a6672@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] cassandra: 2.1.12 -> 2.1.13
+Date: Mon, 15 Feb 2016 12:18:27 +0000
+Message-ID: <13005.patch.592cd6f23c5f@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/6164d53a6672bfab0225911d996bad8f7239253a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/592cd6f23c5f7a96f132651a4fd7ece43cfc3d0c
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/wireless-regdb/default.nix | 4 ++--
+ pkgs/servers/nosql/cassandra/2.1.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/misc/wireless-regdb/default.nix b/pkgs/data/misc/wireless-regdb/default.nix
-index 123cb7a62089..3c74123d605e 100644
---- a/pkgs/data/misc/wireless-regdb/default.nix
-+++ b/pkgs/data/misc/wireless-regdb/default.nix
-@@ -2,10 +2,10 @@
+diff --git a/pkgs/servers/nosql/cassandra/2.1.nix b/pkgs/servers/nosql/cassandra/2.1.nix
+index cac8eb3fba81..d0f70a554f7e 100644
+--- a/pkgs/servers/nosql/cassandra/2.1.nix
++++ b/pkgs/servers/nosql/cassandra/2.1.nix
+@@ -11,8 +11,8 @@
  
- stdenv.mkDerivation rec {
-   name = "wireless-regdb-${version}";
--  version = "2015-12-14";
-+  version = "2016-02-08";
+ let
  
-   src = fetchgit {
--    sha256 = "1ldfcxn3mdb104czy78b7nj1clsbfp8fc6mshix98zq0bg4k7rsm";
-+    sha256 = "0cqnkkcni27ya6apy2ba4im7xj4nrhbcgrahlarvrzbbjkp740m9";
-     url = https://git.kernel.org/pub/scm/linux/kernel/git/sforshee/wireless-regdb.git;
-     rev = "refs/tags/master-${version}";
-   };
+-  version = "2.1.12";
+-  sha256 = "0ngibzw7lx2nppzsq5hn6adbkyzns6bnhsrkllqpimyjf27sjfq1";
++  version = "2.1.13";
++  sha256 = "09b3vf5jsv70xlfimj30v8l1zw7c5xdgpw5fpmn6jh8n3gigybqh";
+ 
+ in
+ 
