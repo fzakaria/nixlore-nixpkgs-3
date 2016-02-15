@@ -1,31 +1,43 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] bluez5: enable parallel building
-Date: Mon, 15 Feb 2016 12:18:53 +0000
-Message-ID: <13005.patch.4f9bdace073a@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] bluez: default to bluez5
+Date: Mon, 15 Feb 2016 12:18:54 +0000
+Message-ID: <13005.patch.ad2edd2deae9@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/4f9bdace073a5d3c311421f5f583d186d6e476c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/ad2edd2deae9222c045a5848afa84b9afcb414ed
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/bluez/bluez5.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/top-level/all-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/bluez/bluez5.nix b/pkgs/os-specific/linux/bluez/bluez5.nix
-index 21925a5e1dde..2b73dc798c3f 100644
---- a/pkgs/os-specific/linux/bluez/bluez5.nix
-+++ b/pkgs/os-specific/linux/bluez/bluez5.nix
-@@ -73,6 +73,8 @@ stdenv.mkDerivation rec {
-     ln -s ../libexec/bluetooth/obexd $out/sbin/obexd
-   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7793ce587914..a1871f7f5672 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9858,16 +9858,16 @@ let
  
-+  enableParallelBuilding = true;
-+
-   meta = with stdenv.lib; {
-     homepage = http://www.bluez.org/;
-     repositories.git = https://git.kernel.org/pub/scm/bluetooth/bluez.git;
+   batctl = callPackage ../os-specific/linux/batman-adv/batctl.nix { };
+ 
+-  bluez4 = callPackage ../os-specific/linux/bluez {
++  bluez4 = lowPrio (callPackage ../os-specific/linux/bluez {
+     pygobject = pygobject3;
+-  };
++  });
+ 
+-  bluez5 = lowPrio (callPackage ../os-specific/linux/bluez/bluez5.nix { });
++  bluez5 = callPackage ../os-specific/linux/bluez/bluez5.nix { };
+ 
+   # Needed for LibreOffice
+   bluez5_28 = lowPrio (callPackage ../os-specific/linux/bluez/bluez5_28.nix { });
+ 
+-  bluez = bluez4;
++  bluez = bluez5;
+ 
+   inherit (pythonPackages) bedup;
+ 
