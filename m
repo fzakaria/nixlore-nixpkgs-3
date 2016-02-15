@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jamin: init at 0.95.0
-Date: Sun, 14 Feb 2016 23:39:32 +0000
-Message-ID: <12951.merged.1455493172@nixpkgs.nixlore.dev>
-In-Reply-To: <12951@nixpkgs.nixlore.dev>
-References: <12951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesos: 0.23.0 -> 0.26.0
+Date: Mon, 15 Feb 2016 01:04:02 +0000
+Message-ID: <12572.merged.1455498242@nixpkgs.nixlore.dev>
+In-Reply-To: <12572@nixpkgs.nixlore.dev>
+References: <12572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12951
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12572
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 024f3e8d2954ab6472cb78a1b6f22356ddc4dbc0.
+Merged into master as 8b94aaf081302da3f38d1e97d358ac941367ec1b.
