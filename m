@@ -1,53 +1,45 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] obexftp: fix pkgconfig file, add license
-Date: Mon, 15 Feb 2016 12:18:56 +0000
-Message-ID: <13005.patch.4f200d98440e@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] obexfs: cleanup, add license
+Date: Mon, 15 Feb 2016 12:18:57 +0000
+Message-ID: <13005.patch.f41704ffc7dd@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/4f200d98440ec1b4e7265c9031b3afe0aea74233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/f41704ffc7dd648c058e3bd4476261bed31657b0
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/bluetooth/obexftp/default.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ pkgs/tools/bluetooth/obexfs/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/bluetooth/obexftp/default.nix b/pkgs/tools/bluetooth/obexftp/default.nix
-index 4a40b4393c37..12b021d5d3b3 100644
---- a/pkgs/tools/bluetooth/obexftp/default.nix
-+++ b/pkgs/tools/bluetooth/obexftp/default.nix
+diff --git a/pkgs/tools/bluetooth/obexfs/default.nix b/pkgs/tools/bluetooth/obexfs/default.nix
+index aeeeb4bf8d0a..94c011152da6 100644
+--- a/pkgs/tools/bluetooth/obexfs/default.nix
++++ b/pkgs/tools/bluetooth/obexfs/default.nix
 @@ -1,4 +1,4 @@
--{stdenv, fetchurl, pkgconfig, openobex, bluez, cmake}:
-+{ stdenv, fetchurl, pkgconfig, openobex, bluez, cmake }:
+-{stdenv, fetchurl, pkgconfig, fuse, obexftp}:
++{ stdenv, fetchurl, pkgconfig, fuse, obexftp }:
     
  stdenv.mkDerivation rec {
-   name = "obexftp-0.24";
-@@ -8,13 +8,21 @@ stdenv.mkDerivation rec {
-     sha256 = "0szy7p3y75bd5h4af0j5kf0fpzx2w560fpy4kg3603mz11b9c1xr";
+   name = "obexfs-0.12";
+@@ -8,12 +8,13 @@ stdenv.mkDerivation rec {
+     sha256 = "1g3krpygk6swa47vbmp9j9s8ahqqcl9ra8r25ybgzv2d9pmjm9kj";
    };
  
--  buildInputs = [pkgconfig bluez cmake];
-+  nativeBuildInputs = [ pkgconfig cmake ];
+-  buildInputs = [pkgconfig fuse obexftp];
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [ fuse obexftp ];
  
--  propagatedBuildInputs = [openobex];
-+  buildInputs = [ bluez ];
- 
+-  NIX_LDFLAGS = "-lobexftp";
+-
 -  meta = {
-+  propagatedBuildInputs = [ openobex ];
-+
-+  # There's no such thing like "bluetooth" library; possibly they meant "bluez" but it links correctly without this.
-+  postFixup = ''
-+    sed -i 's,^Requires: bluetooth,Requires:,' $out/lib/pkgconfig/obexftp.pc
-+  '';
-+
 +  meta = with stdenv.lib; {
-     homepage = http://dev.zuckschwerdt.org/openobex/wiki/ObexFtp;
-     description = "A library and tool to access files on OBEX-based devices (such as Bluetooth phones)";
--    platforms = stdenv.lib.platforms.linux;
+     homepage = http://dev.zuckschwerdt.org/openobex/wiki/ObexFs;
+     description = "A tool to mount OBEX-based devices (such as Bluetooth phones)";
 +    platforms = platforms.linux;
 +    license = licenses.lgpl2Plus;
    };
