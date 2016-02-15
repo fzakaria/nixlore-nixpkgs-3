@@ -1,43 +1,53 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] bluez: default to bluez5
-Date: Mon, 15 Feb 2016 12:18:54 +0000
-Message-ID: <13005.patch.ad2edd2deae9@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] openobex: cleanup, add license
+Date: Mon, 15 Feb 2016 12:18:55 +0000
+Message-ID: <13005.patch.a5016a410d6d@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/ad2edd2deae9222c045a5848afa84b9afcb414ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/a5016a410d6d9055db6b353d6b7cb6b9573a21d6
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/bluetooth/openobex/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7793ce587914..a1871f7f5672 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9858,16 +9858,16 @@ let
+diff --git a/pkgs/tools/bluetooth/openobex/default.nix b/pkgs/tools/bluetooth/openobex/default.nix
+index 7baf1ac3ed98..ec5ca0706f49 100644
+--- a/pkgs/tools/bluetooth/openobex/default.nix
++++ b/pkgs/tools/bluetooth/openobex/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, pkgconfig, bluez, libusb, cmake}:
++{ stdenv, fetchurl, pkgconfig, bluez, libusb, cmake }:
+    
+ stdenv.mkDerivation rec {
+   name = "openobex-1.7.1";
+@@ -8,18 +8,20 @@ stdenv.mkDerivation rec {
+     sha256 = "0mza0mrdrbcw4yix6qvl31kqy7bdkgxjycr0yx7yl089v5jlc9iv";
+   };
  
-   batctl = callPackage ../os-specific/linux/batman-adv/batctl.nix { };
+-  buildInputs = [pkgconfig bluez libusb cmake];
++  nativeBuildInputs = [ pkgconfig cmake ];
++  buildInputs = [ bluez libusb ];
  
--  bluez4 = callPackage ../os-specific/linux/bluez {
-+  bluez4 = lowPrio (callPackage ../os-specific/linux/bluez {
-     pygobject = pygobject3;
--  };
-+  });
+-  configureFlags = "--enable-apps";
++  configureFlags = [ "--enable-apps" ];
  
--  bluez5 = lowPrio (callPackage ../os-specific/linux/bluez/bluez5.nix { });
-+  bluez5 = callPackage ../os-specific/linux/bluez/bluez5.nix { };
+   patchPhase = ''
+     sed -i "s!/lib/udev!$out/lib/udev!" udev/CMakeLists.txt
+     sed -i "/if ( PKGCONFIG_UDEV_FOUND )/,/endif ( PKGCONFIG_UDEV_FOUND )/d" udev/CMakeLists.txt
+     '';
  
-   # Needed for LibreOffice
-   bluez5_28 = lowPrio (callPackage ../os-specific/linux/bluez/bluez5_28.nix { });
- 
--  bluez = bluez4;
-+  bluez = bluez5;
- 
-   inherit (pythonPackages) bedup;
- 
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = http://dev.zuckschwerdt.org/openobex/;
+     description = "An open source implementation of the Object Exchange (OBEX) protocol";
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = platforms.linux;
++    license = licenses.lgpl2Plus;
+   };
+ }
