@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] U-Boot: 2015.10 -> 2016.01, refactor & support some new boards
-Date: Mon, 15 Feb 2016 14:10:37 +0000
-Message-ID: <12742.merged.1455545437@nixpkgs.nixlore.dev>
-In-Reply-To: <12742@nixpkgs.nixlore.dev>
-References: <12742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrot: 0.8 -> 0.8-17 (Debian patches)
+Date: Mon, 15 Feb 2016 14:43:20 +0000
+Message-ID: <12954.closed.1455547400@nixpkgs.nixlore.dev>
+In-Reply-To: <12954@nixpkgs.nixlore.dev>
+References: <12954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12742
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12954
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb9a85a38909361c5444b72f6fd4e990cca51057.
+Closed without merging.
