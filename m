@@ -1,38 +1,31 @@
-From: "=" <anothersms@gmail.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] non: 2015-12-16 -> 2016-02-07
-Date: Mon, 15 Feb 2016 12:18:52 +0000
-Message-ID: <13005.patch.91859b274566@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] bluez5: enable parallel building
+Date: Mon, 15 Feb 2016 12:18:53 +0000
+Message-ID: <13005.patch.4f9bdace073a@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/91859b27456688b03a4f51e7e6086336fac2b377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/4f9bdace073a5d3c311421f5f583d186d6e476c8
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/non/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/bluez/bluez5.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/audio/non/default.nix b/pkgs/applications/audio/non/default.nix
-index 84fcd50adc05..5a54c94f1f97 100644
---- a/pkgs/applications/audio/non/default.nix
-+++ b/pkgs/applications/audio/non/default.nix
-@@ -4,12 +4,12 @@ ladspaH, liblrdf, liblo, libsigcxx
+diff --git a/pkgs/os-specific/linux/bluez/bluez5.nix b/pkgs/os-specific/linux/bluez/bluez5.nix
+index 21925a5e1dde..2b73dc798c3f 100644
+--- a/pkgs/os-specific/linux/bluez/bluez5.nix
++++ b/pkgs/os-specific/linux/bluez/bluez5.nix
+@@ -73,6 +73,8 @@ stdenv.mkDerivation rec {
+     ln -s ../libexec/bluetooth/obexd $out/sbin/obexd
+   '';
  
- stdenv.mkDerivation rec {
-   name = "non-${version}";
--  version = "2015-12-16";
-+  version = "2016-02-07";
-   src = fetchFromGitHub {
-     owner = "original-male";
-     repo = "non";
--    rev = "5d274f430c867f73ed1dcb306b49be0371d28128";
--    sha256 = "1yckac3r1hqn5p450j4lf4349v4knjj7n9s5p3wdcvxhs0pjv2sy";
-+    rev = "1ef382fbbea598fdb56b25244a703c64ecaf8446";
-+    sha256 = "1mi3nm0nrrqlk36920irvqf5080lbnj1qc8vnxspgwkjjqgdc22g";
-   };
- 
-     buildInputs = [ pkgconfig python2 cairo libjpeg ntk libjack2 libsndfile
++  enableParallelBuilding = true;
++
+   meta = with stdenv.lib; {
+     homepage = http://www.bluez.org/;
+     repositories.git = https://git.kernel.org/pub/scm/bluetooth/bluez.git;
