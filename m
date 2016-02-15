@@ -1,40 +1,39 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] screen-message: add git mirror (darcs fails)
-Date: Mon, 15 Feb 2016 12:17:33 +0000
-Message-ID: <13005.patch.c16e63620124@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] linux-testing: 4.5-rc2 -> 4.5-rc3
+Date: Mon, 15 Feb 2016 12:17:34 +0000
+Message-ID: <13005.patch.3e353d6fa6ca@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/c16e63620124acb8886d3228bef9546a489ea255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/3e353d6fa6cad6208d89c91ba87c6a449e74e904
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in response to #12868
 ---
- pkgs/tools/X11/screen-message/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-testing.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/X11/screen-message/default.nix b/pkgs/tools/X11/screen-message/default.nix
-index 977a82230a52..87487442ada9 100644
---- a/pkgs/tools/X11/screen-message/default.nix
-+++ b/pkgs/tools/X11/screen-message/default.nix
-@@ -1,11 +1,12 @@
--{ stdenv, fetchdarcs, autoreconfHook, pkgconfig, gtk3 }:
-+{ stdenv, fetchgit, autoreconfHook, pkgconfig, gtk3 }:
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
+index 4128edea7c26..8dc55f6e6a84 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, perl, buildLinux, ... } @ args:
  
- stdenv.mkDerivation {
-   name = "screen-message-0.23";
+ import ./generic.nix (args // rec {
+-  version = "4.5-rc2";
+-  modDirVersion = "4.5.0-rc2";
++  version = "4.5-rc3";
++  modDirVersion = "4.5.0-rc3";
+   extraMeta.branch = "4.5";
  
--  src = fetchdarcs {
--    url = "http://darcs.nomeata.de/screen-message.debian";
--    rev = "0.23-1";
-+  srcs = fetchgit {
-+    url = "git://git.nomeata.de/darcs-mirror-screen-message.debian.git";
-+    rev = "refs/tags/0_23-1";
-+    sha256 = "fddddd28703676b2908af71cca7225e6c7bdb15b2fdfd67679cac129028a431c";
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/testing/linux-${version}.tar.xz";
+-    sha256 = "1nq61nimgvl7m7rrimr95ixwkc5sd473m5kvaf5qdyhfnh7m4br3";
++    sha256 = "fae5b3b318d6ca7d142b2947e8df3e4091e2330dc509ba19503abf4b9c314986";
    };
  
-   buildInputs = [ autoreconfHook pkgconfig gtk3 ];
+   features.iwlwifi = true;
