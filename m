@@ -1,31 +1,35 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] all-packages.nix: drop postgresql90 attribute
-Date: Mon, 15 Feb 2016 12:18:45 +0000
-Message-ID: <13005.patch.d7a761629717@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] nix: 1.11.1 -> 1.11.2
+Date: Mon, 15 Feb 2016 12:18:46 +0000
+Message-ID: <13005.patch.4bdb8ab46fde@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/d7a761629717ec7cd87ab066abfcdb1f8898af40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/4bdb8ab46fdef738d884e68998a65cb56e2f3796
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PostgreSQL 9.0 was removed in 0140591eabc8bf7c50adc673da0348313e6d1a2b.
 ---
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/tools/package-management/nix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 881785d6ddeb..7793ce587914 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9606,7 +9606,6 @@ let
-   postgresql = postgresql95;
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index d615ac10646a..60fb6fc7e29b 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -89,10 +89,10 @@ in rec {
+    nix = nixStable;
  
-   inherit (callPackages ../servers/sql/postgresql { })
--    postgresql90
-     postgresql91
-     postgresql92
-     postgresql93
+    nixStable = common rec {
+-     name = "nix-1.11.1";
++     name = "nix-1.11.2";
+      src = fetchurl {
+        url = "http://nixos.org/releases/nix/${name}/${name}.tar.xz";
+-       sha256 = "21a99b3d0afdbe10241aaf506738fd0a81ff868e3d7c666e3cb6b621a926ea7a";
++       sha256 = "fc1233814ebb385a2a991c1fb88c97b344267281e173fea7d9acd3f9caf969d6";
+      };
+    };
+ 
