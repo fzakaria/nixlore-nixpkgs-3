@@ -1,12 +1,12 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] php: 5.6.17 -> 5.6.18
-Date: Mon, 15 Feb 2016 12:18:11 +0000
-Message-ID: <13005.patch.ec9d6ebbb5f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] php: 5.5.31 -> 5.5.32
+Date: Mon, 15 Feb 2016 12:18:12 +0000
+Message-ID: <13005.patch.65ba2ca97ecc@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/ec9d6ebbb5f0c2fe97ad8fd082b6ddc176491e6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/65ba2ca97ecc91c85b2053beb461cd4c493cf172
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index c963c01e65bf..66a686d78ecb 100644
+index 66a686d78ecb..1c06ecaef2eb 100644
 --- a/pkgs/development/interpreters/php/default.nix
 +++ b/pkgs/development/interpreters/php/default.nix
-@@ -298,8 +298,8 @@ in {
+@@ -293,8 +293,8 @@ in {
+   };
+ 
+   php55 = generic {
+-    version = "5.5.31";
+-    sha256 = "0xx23gb70jsgbd772hy8f79wh2rja617s17gnx4vgklxk8mkhjpv";
++    version = "5.5.32";
++    sha256 = "1vljdvyqsq0vas4yhvpqycqyxl2gfndbmak6cfgxn1cfvc4c3wmh";
    };
  
    php56 = generic {
--    version = "5.6.17";
--    sha256 = "0fyxg95m918ngi6lnxyfb4y0ii4f8f5znb5l4axpagp6l5b5zd3p";
-+    version = "5.6.18";
-+    sha256 = "1vgl2zjq6ws5cjjb3llhwpfwg9gasq3q84ibdv9hj8snm4llmkf3";
-   };
- 
-   php70 = generic {
