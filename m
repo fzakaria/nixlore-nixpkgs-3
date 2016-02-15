@@ -1,15 +1,15 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] remove need for Gemfile
-Date: Mon, 15 Feb 2016 12:46:42 +0000
-Message-ID: <12818.closed.1455540402@nixpkgs.nixlore.dev>
-In-Reply-To: <12818@nixpkgs.nixlore.dev>
-References: <12818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alot: Create top-level binding
+Date: Mon, 15 Feb 2016 13:01:22 +0000
+Message-ID: <12937.merged.1455541282@nixpkgs.nixlore.dev>
+In-Reply-To: <12937@nixpkgs.nixlore.dev>
+References: <12937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12818
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12937
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 0378859a751c7eb7ce8e4fead1ab73b595ba7c1f.
