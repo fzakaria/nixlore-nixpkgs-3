@@ -1,36 +1,37 @@
 From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] libpsl: list 2016-02-06 -> 2016-02-09
-Date: Mon, 15 Feb 2016 12:18:24 +0000
-Message-ID: <13005.patch.7dd9a537704a@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] miniupnpd: 1.9.20160113 -> 1.9.20160209
+Date: Mon, 15 Feb 2016 12:18:25 +0000
+Message-ID: <13005.patch.a647b285206a@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/7dd9a537704abf936474cc8d2fbfc3e58fe72f06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/a647b285206a6720d8d3912f73cd07e81f4d8f73
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes: https://github.com/miniupnp/miniupnp/blob/master/miniupnpd/Changelog.txt
 ---
- pkgs/development/libraries/libpsl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/miniupnpd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libpsl/default.nix b/pkgs/development/libraries/libpsl/default.nix
-index d4d24db84b9d..535c5cfeb65b 100644
---- a/pkgs/development/libraries/libpsl/default.nix
-+++ b/pkgs/development/libraries/libpsl/default.nix
-@@ -3,10 +3,10 @@
+diff --git a/pkgs/tools/networking/miniupnpd/default.nix b/pkgs/tools/networking/miniupnpd/default.nix
+index e88ae7a1403e..7334ecc3e92e 100644
+--- a/pkgs/tools/networking/miniupnpd/default.nix
++++ b/pkgs/tools/networking/miniupnpd/default.nix
+@@ -3,11 +3,11 @@
+ assert stdenv.isLinux;
  
- let
+ stdenv.mkDerivation rec {
+-  name = "miniupnpd-1.9.20160113";
++  name = "miniupnpd-1.9.20160209";
  
--  listVersion = "2016-02-06";
-+  listVersion = "2016-02-09";
-   listSources = fetchFromGitHub {
--    sha256 = "0jh1fbfyi9zdhw77brfdkw7mcbr03dqww8yv703kp69fqhyf2pln";
--    rev = "0efc1a2f0ec93163273f6c5c2f511a19f5cd5805";
-+    sha256 = "17jxkwdd2l6aycg2q5img8gad3pb9k6fgikf87dybl3ydn0bpdja";
-+    rev = "73668f743df8125477d38690807e3a9a1e1e9f19";
-     repo = "list";
-     owner = "publicsuffix";
+   src = fetchurl {
+     url = "http://miniupnp.free.fr/files/download.php?file=${name}.tar.gz";
+-    sha256 = "084ii5vb54rr8sg50cqvsw5rj6linj23p3gnxwfyl100dkkgvcaa";
++    sha256 = "0r4giqsr39s17mn9lmmy3zawrfj7kj9im7nzv7mx3rgz2ncw092z";
+     name = "${name}.tar.gz";
    };
+ 
