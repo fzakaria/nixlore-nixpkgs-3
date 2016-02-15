@@ -1,41 +1,36 @@
-From: "tg(x)" <*@tg-x.net>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] pflask: use waf package
-Date: Mon, 15 Feb 2016 12:18:02 +0000
-Message-ID: <13005.patch.1ce68c3fa190@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] gradle: 2.10 -> 2.11
+Date: Mon, 15 Feb 2016 12:18:03 +0000
+Message-ID: <13005.patch.7dc0ad580db7@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/1ce68c3fa190ccca40b156c0abdda23b6432df8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/7dc0ad580db712299db190ae774aa7e02700b35e
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/pflask/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/development/tools/build-managers/gradle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/pflask/default.nix b/pkgs/os-specific/linux/pflask/default.nix
-index 931b074534e2..b4f93e9de3fb 100644
---- a/pkgs/os-specific/linux/pflask/default.nix
-+++ b/pkgs/os-specific/linux/pflask/default.nix
-@@ -1,5 +1,4 @@
--{ lib, stdenv, fetchurl, python
--}:
-+{ lib, stdenv, fetchurl, python, waf }:
+diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+index 8e517930cfcc..82d0d4026988 100644
+--- a/pkgs/development/tools/build-managers/gradle/default.nix
++++ b/pkgs/development/tools/build-managers/gradle/default.nix
+@@ -35,11 +35,11 @@ rec {
+   };
  
- stdenv.mkDerivation rec {
-   name = "pflask-${version}";
-@@ -14,10 +13,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ python ];
+   gradleLatest = gradleGen rec {
+-    name = "gradle-2.10";
++    name = "gradle-2.11";
  
-   configurePhase = ''
--    ln -s ${fetchurl {
--      url = "http://ftp.waf.io/pub/release/waf-1.8.6";
--      sha256 = "81c4e6a3144c7b2021a839e7277bdaf1cedbbc87302186897b4ae03f4effcbf5";
--    }} waf
-+    ln -s ${waf} waf
-     python waf configure --prefix=$out
-   '';
-   buildPhase = ''
+     src = fetchurl {
+       url = "http://services.gradle.org/distributions/${name}-bin.zip";
+-      sha256 = "66406247f745fc6f05ab382d3f8d3e120c339f34ef54b86f6dc5f6efc18fbb13";
++      sha256 = "1mhydg6mj9y7qr2s9bkdaijkjrq7nf6rqix415izvjan4c43fx4d";
+     };
+   };
+ 
