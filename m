@@ -1,35 +1,48 @@
-From: "Michael Fellinger" <m.fellinger@gmail.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] bundix: 2.0.4 -> 2.0.5
-Date: Mon, 15 Feb 2016 12:18:35 +0000
-Message-ID: <13005.patch.0c29bc0bc698@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] Revert "Remove double-backslashes from grub conf file".
+Date: Mon, 15 Feb 2016 12:18:36 +0000
+Message-ID: <13005.patch.080578653195@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/0c29bc0bc698356537de6a509cc9dab6d82bbac9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/08057865319531921ca46abaa0831f77097c9ed7
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes issue with the -d flag creating duplicated `dependencies` properties.
----
- pkgs/development/interpreters/ruby/bundix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This reverts commit b861bf8ddff67703, because according to @mdorman [1] this
+change rendered his NixOS systems unbootable, and we probably don't want that.
 
-diff --git a/pkgs/development/interpreters/ruby/bundix/default.nix b/pkgs/development/interpreters/ruby/bundix/default.nix
-index 88679f74753d..245090e66e1a 100644
---- a/pkgs/development/interpreters/ruby/bundix/default.nix
-+++ b/pkgs/development/interpreters/ruby/bundix/default.nix
-@@ -5,9 +5,9 @@ buildRubyGem rec {
+[1] https://github.com/NixOS/nixpkgs/commit/b861bf8ddff677031e93a8e1c55311be63e0eb63#commitcomment-16058598
+---
+ nixos/modules/system/boot/loader/grub/install-grub.pl | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
+index 8da564bda150..b8ef02da4bc2 100644
+--- a/nixos/modules/system/boot/loader/grub/install-grub.pl
++++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
+@@ -228,7 +228,7 @@ if ($grubVersion == 1) {
+     ";
+     if ($splashImage) {
+         copy $splashImage, "$bootPath/background.xpm.gz" or die "cannot copy $splashImage to $bootPath\n";
+-        $conf .= "splashimage " . Cwd::abs_path($grubBoot->path . "/background.xpm.gz") . "\n";
++        $conf .= "splashimage " . $grubBoot->path . "/background.xpm.gz\n";
+     }
+ }
  
-   name = "${gemName}-${version}";
-   gemName = "bundix";
--  version = "2.0.4";
-+  version = "2.0.5";
+@@ -327,9 +327,9 @@ sub addEntry {
+     my ($name, $path) = @_;
+     return unless -e "$path/kernel" && -e "$path/initrd";
  
--  sha256 = "0i7fdxi6w29yxnblpckczazb79m5x03hja8sfnabndg4yjc868qs";
-+  sha256 = "0bsynhr44jz6nih0xn7v32h1qvywnb5335ka208gn7jp6bjwabhy";
+-    my $kernel = Cwd::abs_path(copyToKernelsDir(Cwd::abs_path("$path/kernel")));
+-    my $initrd = Cwd::abs_path(copyToKernelsDir(Cwd::abs_path("$path/initrd")));
+-    my $xen = -e "$path/xen.gz" ? Cwd::abs_path(copyToKernelsDir(Cwd::abs_path("$path/xen.gz"))) : undef;
++    my $kernel = copyToKernelsDir(Cwd::abs_path("$path/kernel"));
++    my $initrd = copyToKernelsDir(Cwd::abs_path("$path/initrd"));
++    my $xen = -e "$path/xen.gz" ? copyToKernelsDir(Cwd::abs_path("$path/xen.gz")) : undef;
  
-   buildInputs = [bundler];
+     # FIXME: $confName
  
