@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa : 1.0.29 -> 1.1.0
-Date: Mon, 15 Feb 2016 20:29:17 +0000
-Message-ID: <12979.merged.1455568157@nixpkgs.nixlore.dev>
-In-Reply-To: <12979@nixpkgs.nixlore.dev>
-References: <12979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glabels: init at 3.2.1 (git)
+Date: Mon, 15 Feb 2016 20:37:13 +0000
+Message-ID: <13013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12979
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13013
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9200a624257c3426921a81e1852075106f571c43.
+Create labels and business cards
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13013
+base-commit: a6ac8d7915fc3d05e555ef2b0669ade6c8db130e
