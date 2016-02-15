@@ -1,82 +1,31 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] systemd: 228 -> 229
-Date: Mon, 15 Feb 2016 12:18:44 +0000
-Message-ID: <13005.patch.f8415c3d7b02@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] all-packages.nix: drop postgresql90 attribute
+Date: Mon, 15 Feb 2016 12:18:45 +0000
+Message-ID: <13005.patch.d7a761629717@nixpkgs.nixlore.dev>
 In-Reply-To: <13005@nixpkgs.nixlore.dev>
 References: <13005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/f8415c3d7b02c08b0301201b1933b3bd9a9f4998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13005/commits/d7a761629717ec7cd87ab066abfcdb1f8898af40
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+PostgreSQL 9.0 was removed in 0140591eabc8bf7c50adc673da0348313e6d1a2b.
 ---
- pkgs/os-specific/linux/systemd/default.nix | 21 ++++++---------------
- 1 file changed, 6 insertions(+), 15 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index c95e6002e847..ec5a85ef4ada 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromGitHub, pkgconfig, intltool, gperf, libcap, dbus, kmod
- , xz, pam, acl, cryptsetup, libuuid, m4, utillinux
--, glib, kbd, libxslt, coreutils, libgcrypt, libapparmor, audit, lz4
-+, glib, kbd, libxslt, coreutils, libgcrypt, libgpgerror, libapparmor, audit, lz4
- , kexectools, libmicrohttpd, linuxHeaders, libseccomp
- , autoreconfHook, gettext, docbook_xsl, docbook_xml_dtd_42, docbook_xml_dtd_45
- , enableKDbus ? false
-@@ -8,24 +8,22 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 881785d6ddeb..7793ce587914 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9606,7 +9606,6 @@ let
+   postgresql = postgresql95;
  
- assert stdenv.isLinux;
- 
--# FIXME: When updating, please remove makeFlags -- `hwdb_bin` flag is not supported anymore.
--
- stdenv.mkDerivation rec {
--  version = "228";
-+  version = "229";
-   name = "systemd-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "NixOS";
-     repo = "systemd";
--    rev = "b737c07cc0234acfa87282786025d556bca91c3f";
--    sha256 = "0wca8zkn39914c232andvf3v0ni6ylv154kz3s9fcvg47rhpd5n1";
-+    rev = "4936f6e6c05162516a685ebd227b55816cf2b670";
-+    sha256 = "1q0pyrljmq73qcan9rfqsiw66l1g159m5in5qgb8zwlwhl928670";
-   };
- 
-   outputs = [ "out" "man" "doc" ];
- 
-   buildInputs =
-     [ linuxHeaders pkgconfig intltool gperf libcap kmod xz pam acl
--      /* cryptsetup */ libuuid m4 glib libxslt libgcrypt
-+      /* cryptsetup */ libuuid m4 glib libxslt libgcrypt libgpgerror
-       libmicrohttpd kexectools libseccomp audit lz4 libapparmor
-       /* FIXME: we may be able to prevent the following dependencies
-          by generating an autoconf'd tarball, but that's probably not
-@@ -66,7 +64,7 @@ stdenv.mkDerivation rec {
-       "--with-sysvinit-path="
-       "--with-sysvrcnd-path="
-       "--with-rc-local-script-path-stop=/etc/halt.local"
--    ] ++ stdenv.lib.optional enableKDbus "--enable-kdbus";
-+    ] ++ (if enableKDbus then [ "--enable-kdbus" ] else [ "--disable-kdbus" ]);
- 
-   preConfigure =
-     ''
-@@ -109,13 +107,6 @@ stdenv.mkDerivation rec {
-       "-USYSTEMD_BINARY_PATH" "-DSYSTEMD_BINARY_PATH=\"/run/current-system/systemd/lib/systemd/systemd\""
-     ];
- 
--  # Use /var/lib/udev rather than /etc/udev for the generated hardware
--  # database.  Upstream doesn't want this (see commit
--  # 1e1954f53386cb773e2a152748dd31c4d36aa2d8) because using /var is
--  # forbidden in early boot, but in NixOS the initrd guarantees that
--  # /var is mounted.
--  makeFlags = "hwdb_bin=/var/lib/udev/hwdb.bin";
--
-   installFlags =
-     [ "localstatedir=$(TMPDIR)/var"
-       "sysconfdir=$(out)/etc"
+   inherit (callPackages ../servers/sql/postgresql { })
+-    postgresql90
+     postgresql91
+     postgresql92
+     postgresql93
