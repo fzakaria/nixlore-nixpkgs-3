@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jekyll build fails on Darwin on latest master
-Date: Tue, 16 Feb 2016 23:37:01 +0000
-Message-ID: <11741.c184920813@nixpkgs.nixlore.dev>
-In-Reply-To: <11741@nixpkgs.nixlore.dev>
-References: <11741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mopidy-subsonic: init at 1.0.0
+Date: Tue, 16 Feb 2016 23:38:36 +0000
+Message-ID: <11954.closed.1455665916@nixpkgs.nixlore.dev>
+In-Reply-To: <11954@nixpkgs.nixlore.dev>
+References: <11954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11741#issuecomment-184920813
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11954
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you still have such problems?
+Closed without merging.
