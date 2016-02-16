@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backintime: 1.1.6 -> 1.1.12
-Date: Tue, 16 Feb 2016 12:33:54 +0000
-Message-ID: <13025.c184665135@nixpkgs.nixlore.dev>
-In-Reply-To: <13025@nixpkgs.nixlore.dev>
-References: <13025@nixpkgs.nixlore.dev>
+Subject: Re: Can't nest ghcWithPackages environments
+Date: Tue, 16 Feb 2016 12:50:35 +0000
+Message-ID: <13011.c184669413@nixpkgs.nixlore.dev>
+In-Reply-To: <13011@nixpkgs.nixlore.dev>
+References: <13011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13025#issuecomment-184665135
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13011#issuecomment-184669413
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review
+A related discussion is taking place on the nix-dev mailing list: http://lists.science.uu.nl/pipermail/nix-dev/2016-February/019531.html.
