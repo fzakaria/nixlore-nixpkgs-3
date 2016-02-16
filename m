@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-lfs: 1.0.0 -> 1.1.1
-Date: Tue, 16 Feb 2016 08:50:23 +0000
-Message-ID: <13023.merged.1455612623@nixpkgs.nixlore.dev>
-In-Reply-To: <13023@nixpkgs.nixlore.dev>
-References: <13023@nixpkgs.nixlore.dev>
+Subject: Re: systemctl --user not working
+Date: Tue, 16 Feb 2016 09:47:59 +0000
+Message-ID: <13022.c184600408@nixpkgs.nixlore.dev>
+In-Reply-To: <13022@nixpkgs.nixlore.dev>
+References: <13022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13023
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13022#issuecomment-184600408
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1ceca269ebb9c4eba7b97e0f233dc5d55bc7a36.
+This works in KDE 5
