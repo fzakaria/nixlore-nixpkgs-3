@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dropbox: 3.12.6 -> 3.14.7
-Date: Tue, 16 Feb 2016 20:32:11 +0000
-Message-ID: <13049.c184864319@nixpkgs.nixlore.dev>
-In-Reply-To: <13049@nixpkgs.nixlore.dev>
-References: <13049@nixpkgs.nixlore.dev>
+Subject: Re: gettextWithExpat isn't compatible with git
+Date: Tue, 16 Feb 2016 20:45:06 +0000
+Message-ID: <13047.c184868210@nixpkgs.nixlore.dev>
+In-Reply-To: <13047@nixpkgs.nixlore.dev>
+References: <13047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13049#issuecomment-184864319
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13047#issuecomment-184868210
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @ttuegel, @amiddelk and @edolstra to be potential reviewers
+Got a fix in progress, building and testing
