@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "desiderius" <desiderius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pijul: 0.2-6ab9ba
-Date: Tue, 16 Feb 2016 11:02:56 +0000
-Message-ID: <13027.c184630726@nixpkgs.nixlore.dev>
-In-Reply-To: <13027@nixpkgs.nixlore.dev>
-References: <13027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.python3pika: disable unit test
+Date: Tue, 16 Feb 2016 12:00:44 +0000
+Message-ID: <13028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13027#issuecomment-184630726
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13028
+X-GitHub-Login: desiderius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @wizeman and @madjar to be potential reviewers
+The tests adds dependencies to pyev, tornado and twisted (and twisted is disabled for Python 3).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13028
+base-commit: c3f7b6bcf02cd1490bbe0dfa6baf7c1520e37ca5
