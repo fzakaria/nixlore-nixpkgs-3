@@ -1,40 +1,30 @@
-From: "bruceadams" <bruceadams@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 15.09 branch wifi failure (regression)
-Date: Tue, 16 Feb 2016 10:50:14 +0000
-Message-ID: <12361.c184623468@nixpkgs.nixlore.dev>
-In-Reply-To: <12361@nixpkgs.nixlore.dev>
-References: <12361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] Rust support for vimPlugins.youcompleteme
+Date: Tue, 16 Feb 2016 11:59:00 +0000
+Message-ID: <12330.c184655193@nixpkgs.nixlore.dev>
+In-Reply-To: <12330@nixpkgs.nixlore.dev>
+References: <12330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12361#issuecomment-184623468
-X-GitHub-Login: bruceadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12330#issuecomment-184655193
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've seen this problem as well, where running an upgrade for 15.09 breaks WiFi. Before the upgrade (when WiFi was working) I had
+@matthiasbeyer Looks like `racerd` requires the env var `RUST_SRC_PATH` to be set to point at the Rust compiler's sources.
+
+You didn't provide the full output, but I assume the build failed in the check phase?
+
+If so, just add this to `racerd`'s derivation:
 
 ```
-Linux version 3.18.24 (nixbld1@machine) (gcc version 4.9.3 (GCC) ) #1-NixOS SMP Thu Jan 1 00:00:01 UTC 1970
+  preCheck = ''
+    export RUST_SRC_PATH="${rustc.src}/src"
+  '';
 ```
 
-After upgrading (no WiFi) I had
+Depending on whether the `racerd` binary needs `RUST_SRC_PATH` to be set at runtime (or if it simply delegates to `racer`), it may or may not also be necessary to wrap the `racerd` binary just like in the code below (but replace `racer` with `racerd`):
+https://github.com/NixOS/nixpkgs/blob/c3f7b6bcf02cd1490bbe0dfa6baf7c1520e37ca5/pkgs/development/tools/rust/racer/default.nix#L23-L27
 
-```
-Linux version 3.18.25 (nixbld@localhost) (gcc version 4.9.3 (GCC) ) #1-NixOS SMP Thu Jan 1 00:00:01 UTC 1970
-```
-
-`journalctl` for the failure shows
-
-```
-iwlwifi 0000:02:00.0: Detected Intel(R) Dual Band Wireless AC 7265, REV=0x210
-...
-iwlwifi 0000:02:00.0: Failed to start INIT ucode: -110
-iwlwifi 0000:02:00.0: Failed to run INIT ucode: -110
-```
-
-The suggestion of using Linux 4.1 avoids the problem for me as well. Thanks @CMCDragonkai! To be precise, I added this to my `/etc/nixos/configuration.nix`:
-
-```
-boot.kernelPackages = pkgs.linuxPackages_4_1;
-```
+If you use `wrapProgram`, make sure `makeWrapper` is in the list of inputs to the derivation.
