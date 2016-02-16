@@ -1,13 +1,13 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dropbox/unfree ATI drivers: Segementation fault
-Date: Tue, 16 Feb 2016 09:02:27 +0000
-Message-ID: <12893.closed.1455613347@nixpkgs.nixlore.dev>
-In-Reply-To: <12893@nixpkgs.nixlore.dev>
-References: <12893@nixpkgs.nixlore.dev>
+Subject: Re: WideVine is missing even though it's enabled
+Date: Tue, 16 Feb 2016 10:14:16 +0000
+Message-ID: <12840.closed.1455617656@nixpkgs.nixlore.dev>
+In-Reply-To: <12840@nixpkgs.nixlore.dev>
+References: <12840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12893
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12840
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
