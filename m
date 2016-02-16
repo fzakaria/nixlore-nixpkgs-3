@@ -1,20 +1,15 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Rewriting Hashes in replaceDependency should prefer to run locally.
-Date: Tue, 16 Feb 2016 21:51:46 +0000
-Message-ID: <13056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyxml: move to pythonPackages
+Date: Tue, 16 Feb 2016 21:53:19 +0000
+Message-ID: <13057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13056
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13057
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently when distributed builds enabled each derivation is uploaded to the remote server to have their hashes rewritten.
-
-Within pkgs/build-support/replace-dependency.nix the 'replaceHashes; derivation should be marked in such a way so that the replacement is done locally for those people who have enabled distributed builds.  I believe there is a simple way to do this, but I need to look up how it is done.
-
-@shlevy I've assigned myself this issue, but you might also be interested in fixing it.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/13056
+GitHub: https://github.com/NixOS/nixpkgs/pull/13057
+base-commit: 4cb9f662ce8eae9477febdb70ba5f217496a731f
