@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdnsd service: init
-Date: Tue, 16 Feb 2016 17:36:01 +0000
-Message-ID: <12932.merged.1455644161@nixpkgs.nixlore.dev>
-In-Reply-To: <12932@nixpkgs.nixlore.dev>
-References: <12932@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell: what is needed to get -p to work? Are there extra implicit packages?
+Date: Tue, 16 Feb 2016 17:36:32 +0000
+Message-ID: <12880.c184790669@nixpkgs.nixlore.dev>
+In-Reply-To: <12880@nixpkgs.nixlore.dev>
+References: <12880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12932
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12880#issuecomment-184790669
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73b9a9662df21ad7c1a372edfda403a8f4b529aa.
+@fxfactorial did you try with `nix-shell -A folly` ? What branch of nixpkgs are you on ?
