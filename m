@@ -1,27 +1,40 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "bruceadams" <bruceadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] Rust support for vimPlugins.youcompleteme
-Date: Mon, 15 Feb 2016 17:19:19 +0000
-Message-ID: <12330.c184310693@nixpkgs.nixlore.dev>
-In-Reply-To: <12330@nixpkgs.nixlore.dev>
-References: <12330@nixpkgs.nixlore.dev>
+Subject: Re: 15.09 branch wifi failure (regression)
+Date: Tue, 16 Feb 2016 10:50:14 +0000
+Message-ID: <12361.c184623468@nixpkgs.nixlore.dev>
+In-Reply-To: <12361@nixpkgs.nixlore.dev>
+References: <12361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12330#issuecomment-184310693
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12361#issuecomment-184623468
+X-GitHub-Login: bruceadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay... :cry: 
+I've seen this problem as well, where running an upgrade for 15.09 breaks WiFi. Before the upgrade (when WiFi was working) I had
 
 ```
-   Compiling libracerd v0.1.0 (file:///tmp/nix-build-racerd-0.1.1.drv-0/racerd-9b63607132ab7f9aa32eb85eb45707c1b8f70990-src)
-tests/lib.rs:15:38: 15:59 error: environment variable `RUST_SRC_PATH` not defined
-tests/lib.rs:15 const _RUST_SRC_PATH: &'static str = env!("RUST_SRC_PATH");
-                                                     ^~~~~~~~~~~~~~~~~~~~~
-error: aborting due to previous error
-Build failed, waiting for other jobs to finish...
-Could not compile `libracerd`.
+Linux version 3.18.24 (nixbld1@machine) (gcc version 4.9.3 (GCC) ) #1-NixOS SMP Thu Jan 1 00:00:01 UTC 1970
 ```
 
-after 2 H of compiling things.
+After upgrading (no WiFi) I had
+
+```
+Linux version 3.18.25 (nixbld@localhost) (gcc version 4.9.3 (GCC) ) #1-NixOS SMP Thu Jan 1 00:00:01 UTC 1970
+```
+
+`journalctl` for the failure shows
+
+```
+iwlwifi 0000:02:00.0: Detected Intel(R) Dual Band Wireless AC 7265, REV=0x210
+...
+iwlwifi 0000:02:00.0: Failed to start INIT ucode: -110
+iwlwifi 0000:02:00.0: Failed to run INIT ucode: -110
+```
+
+The suggestion of using Linux 4.1 avoids the problem for me as well. Thanks @CMCDragonkai! To be precise, I added this to my `/etc/nixos/configuration.nix`:
+
+```
+boot.kernelPackages = pkgs.linuxPackages_4_1;
+```
