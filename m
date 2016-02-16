@@ -1,23 +1,15 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemctl --user not working
-Date: Tue, 16 Feb 2016 06:08:17 +0000
-Message-ID: <13022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-lfs: 1.0.0 -> 1.1.1
+Date: Tue, 16 Feb 2016 07:35:52 +0000
+Message-ID: <13023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13022
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13023
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the same issue as #11480, but for KDE 4.
-
-```
-$ systemctl --user
-Failed to list units: Process org.freedesktop.systemd1 exited with status 1
-```
-
-Tested in 15.09 and unstable.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/13022
+GitHub: https://github.com/NixOS/nixpkgs/pull/13023
+base-commit: 32eeb8658f32036b262d3a2ac9275d0a7f866bb1
