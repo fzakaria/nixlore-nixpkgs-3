@@ -1,16 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.protobuf doesn't install native libraries
-Date: Tue, 16 Feb 2016 22:03:23 +0000
-Message-ID: <13043.c184892790@nixpkgs.nixlore.dev>
-In-Reply-To: <13043@nixpkgs.nixlore.dev>
-References: <13043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dropbox: 3.12.6 -> 3.14.7 (release 15.09)
+Date: Tue, 16 Feb 2016 22:42:58 +0000
+Message-ID: <13054.c184904852@nixpkgs.nixlore.dev>
+In-Reply-To: <13054@nixpkgs.nixlore.dev>
+References: <13054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13043#issuecomment-184892790
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13054#issuecomment-184904852
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's supposed to be `--install-option="--cpp_implementation"` since we're using pip to install the wheel. https://github.com/google/protobuf/issues/539
-This propagated the option to `setup.py`.
+Thanks! dropbox dying on every update is maddening.
