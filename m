@@ -1,22 +1,42 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: WideVine is missing even though it's enabled
-Date: Tue, 16 Feb 2016 01:41:33 +0000
-Message-ID: <12840.c184469649@nixpkgs.nixlore.dev>
-In-Reply-To: <12840@nixpkgs.nixlore.dev>
-References: <12840@nixpkgs.nixlore.dev>
+Subject: Re: dropbox/unfree ATI drivers: Segementation fault
+Date: Tue, 16 Feb 2016 03:24:38 +0000
+Message-ID: <12893.c184497287@nixpkgs.nixlore.dev>
+In-Reply-To: <12893@nixpkgs.nixlore.dev>
+References: <12893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12840#issuecomment-184469649
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12893#issuecomment-184497287
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe it is related to the lack of expansion of `$widevine`.
+```
+I thought we got all that fixed and merged into unstable?
+```
 
-Here are the flags under three conditions:
-1. `nixos-unstable` + your fixes: https://gist.githubusercontent.com/anonymous/b2d726fd9450cc943d50/raw/a376614af92ee87308438672ed81c623894bc93c/master-flash-nowidevine.flags (note that `$widevine` isn't expanded)
-2. `nixos-unstable` + my hacked fix (with your original change but w/o your fix): https://gist.githubusercontent.com/anonymous/b2d726fd9450cc943d50/raw/a376614af92ee87308438672ed81c623894bc93c/nixos-unstable-myfix-flash-widevine.flags (note that `$widevine` IS expanded)
-3. `nixos-unstable` (same as the original #12710): https://gist.githubusercontent.com/anonymous/b2d726fd9450cc943d50/raw/a376614af92ee87308438672ed81c623894bc93c/nixos-unstable-noflash-netflix.flags (`$widevine` is expanded, but flashVersion is wrong)
+We did. And it has been merged. And it does work. I tested it 4 days ago. I have an AMD Radeon HD 7950 desktop card I am testing with which works with the current version with direct rendering.
+I suspect that you may have some exotic condition or configuration because it does work.
 
-This leads me to think that something about the expansion of `$widevine` broke when you fixed it, since my hacked version on top of your initial implementation works for WideVine...
+I have been re-working fglrx into a new package. If you would like to try it please pull https://github.com/heydojo/nixpkgs/tree/amd-nonfree--testing-r1
+Currently all of the heavy lifting is done and I am now in the process of adding laptop/acpi support and configuration (ati-config) support (both are absent as yet.)
+
+To use the new driver:
+
+```
+services.xserver.videoDrivers = [ "amd-non-free" ];
+```
+
+instead of:
+
+```
+services.xserver.videoDrivers = [ "ati_unfree" ];
+```
+
+and there is no need to set hardware.opengl.driSupport32Bit = true; in configuration.nix.
+P.S. You can go upto kernel 4.4 with this driver.
+
+This driver does not need merging if it does work for you, I have no intention of proposing it for review until xserver 1.18 support lands in fglrx and I have added the rest of the features I want to add.
+I am posting it here for you to test, should you want to. In the hope that it may solve your issue.
+Good luck. :)
