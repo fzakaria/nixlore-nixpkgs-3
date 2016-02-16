@@ -1,15 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pijul is broken in every version - source repo disappeared
-Date: Tue, 16 Feb 2016 11:03:23 +0000
-Message-ID: <12924.c184630916@nixpkgs.nixlore.dev>
-In-Reply-To: <12924@nixpkgs.nixlore.dev>
-References: <12924@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell: what is needed to get -p to work? Are there extra implicit packages?
+Date: Tue, 16 Feb 2016 11:52:03 +0000
+Message-ID: <12880.c184652249@nixpkgs.nixlore.dev>
+In-Reply-To: <12880@nixpkgs.nixlore.dev>
+References: <12880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12924#issuecomment-184630916
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12880#issuecomment-184652249
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat @colemickens @pijul I have it working and packaged in #13027.
+Closing for now. `nix-shell -A folly` works fine on master
