@@ -1,15 +1,15 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backintime: 1.1.6 -> 1.1.12
-Date: Tue, 16 Feb 2016 10:10:45 +0000
-Message-ID: <13025.c184608526@nixpkgs.nixlore.dev>
-In-Reply-To: <13025@nixpkgs.nixlore.dev>
-References: <13025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium/plugins: Fix widevine substitution
+Date: Tue, 16 Feb 2016 10:14:16 +0000
+Message-ID: <13020.merged.1455617656@nixpkgs.nixlore.dev>
+In-Reply-To: <13020@nixpkgs.nixlore.dev>
+References: <13020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13025#issuecomment-184608526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13020
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you also fix the meta.homepage so it matches https://github.com/bit-team/backintime ?
+Merged into master as a6ac8d7915fc3d05e555ef2b0669ade6c8db130e.
