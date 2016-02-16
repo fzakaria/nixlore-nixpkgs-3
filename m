@@ -1,15 +1,16 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docker network / socket issues
-Date: Tue, 16 Feb 2016 15:50:33 +0000
-Message-ID: <11478.c184741417@nixpkgs.nixlore.dev>
-In-Reply-To: <11478@nixpkgs.nixlore.dev>
-References: <11478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Improve and standardize input methods
+Date: Tue, 16 Feb 2016 16:32:35 +0000
+Message-ID: <11254.c184756088@nixpkgs.nixlore.dev>
+In-Reply-To: <11254@nixpkgs.nixlore.dev>
+References: <11254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11478#issuecomment-184741417
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11254#issuecomment-184756088
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker even after five minutes `socketActivation = true` doesn't work for me
+@ttuegel The `fcitx` plugin for Qt5, `pkgs.kde5.fcitx-qt5`, was working on the previous `nixos-unstable`, but not with the most recent one that was released today. 
+Do you know what could be the cause?
