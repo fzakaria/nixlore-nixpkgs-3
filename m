@@ -1,15 +1,16 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] Improve and standardize input methods
-Date: Tue, 16 Feb 2016 16:40:03 +0000
-Message-ID: <11254.c184759810@nixpkgs.nixlore.dev>
+Date: Tue, 16 Feb 2016 17:21:56 +0000
+Message-ID: <11254.c184784732@nixpkgs.nixlore.dev>
 In-Reply-To: <11254@nixpkgs.nixlore.dev>
 References: <11254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11254#issuecomment-184759810
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11254#issuecomment-184784732
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ericsagnes I can't think of any major changes in Qt 5 in that time. What was the last revision you tested where it worked?
+@ttuegel My bad, after some investigation the problem was with the `fcitx` wrapper package. moving `fcitx-qt5` from the service to the wrapper fixed the problem.
+Thanks for the fast reply!
