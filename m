@@ -1,30 +1,20 @@
-From: "Nathan Zadoks" <nathan@nathan7.eu>
+From: "tomjridge" <tomjridge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xclip: add revision to fetchsvn
-Date: Tue, 16 Feb 2016 17:50:31 +0000
-Message-ID: <13045.patch.d4d4779470f9@nixpkgs.nixlore.dev>
-In-Reply-To: <13045@nixpkgs.nixlore.dev>
-References: <13045@nixpkgs.nixlore.dev>
+Subject: libreoffice spellcheck gb uk
+Date: Tue, 16 Feb 2016 18:06:07 +0000
+Message-ID: <13046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13045/commits/d4d4779470f97b6acf7b816635d95b62e2a91919
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13046
+X-GitHub-Login: tomjridge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/xclip/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+I'm in the UK. Installing libreoffice, spellcheck is not working. If I switch to USA language, spellcheck works. Possibly something to do with hunspell missing dictionaries? Any advice?
 
-diff --git a/pkgs/tools/misc/xclip/default.nix b/pkgs/tools/misc/xclip/default.nix
-index e0ad4bbab5fd..85412b331ba4 100644
---- a/pkgs/tools/misc/xclip/default.nix
-+++ b/pkgs/tools/misc/xclip/default.nix
-@@ -6,6 +6,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchsvn {
-     url = "svn://svn.code.sf.net/p/xclip/code/trunk";
-+    rev = 85;
-     sha256 = "0d6r38xas5l79l700sdm14l41vvjqhah613367ha8kcvx54zkddz";
-   };
- 
+I tried all the usual things: installing hunspell into my profile; installing hunspell dictionaries into my profile etc. Couldn't get anything to work.
+
+Uninstalled, installed ubuntu libreoffice via apt. Same problem. Finally, installed myspell-en-gb via apt, and spellcheck works.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13046
