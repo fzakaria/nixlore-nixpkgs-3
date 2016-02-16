@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building weechat fails on Darwin (El Capitan)
-Date: Tue, 16 Feb 2016 14:09:40 +0000
-Message-ID: <13032.c184695413@nixpkgs.nixlore.dev>
-In-Reply-To: <13032@nixpkgs.nixlore.dev>
-References: <13032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: add enablePlexPass
+Date: Tue, 16 Feb 2016 14:13:42 +0000
+Message-ID: <12984.c184696519@nixpkgs.nixlore.dev>
+In-Reply-To: <12984@nixpkgs.nixlore.dev>
+References: <12984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13032#issuecomment-184695413
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12984#issuecomment-184696519
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue might be related to #9156.
+Nice PR! :)
