@@ -1,15 +1,15 @@
-From: "codyopel" <codyopel@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bringing up aarch64 target
-Date: Tue, 16 Feb 2016 23:27:31 +0000
-Message-ID: <13042.c184918618@nixpkgs.nixlore.dev>
-In-Reply-To: <13042@nixpkgs.nixlore.dev>
-References: <13042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dropbox: 3.12.6 -> 3.14.7 (release 15.09)
+Date: Wed, 17 Feb 2016 00:07:40 +0000
+Message-ID: <13054.c184934034@nixpkgs.nixlore.dev>
+In-Reply-To: <13054@nixpkgs.nixlore.dev>
+References: <13054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13042#issuecomment-184918618
-X-GitHub-Login: codyopel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13054#issuecomment-184934034
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related issue https://github.com/NixOS/nixpkgs/issues/909
+Well, older releases sometimes still work for a while, but then stop working at some point and just show the update message. Better to keep ahead with the updates.
