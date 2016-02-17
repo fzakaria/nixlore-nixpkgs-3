@@ -1,15 +1,15 @@
-From: "sheenobu" <sheenobu@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sipsak - init at 4.1.2.1
-Date: Wed, 17 Feb 2016 01:08:38 +0000
-Message-ID: <12901.c184958573@nixpkgs.nixlore.dev>
-In-Reply-To: <12901@nixpkgs.nixlore.dev>
-References: <12901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remove need for Gemfile
+Date: Wed, 17 Feb 2016 02:30:16 +0000
+Message-ID: <12818.c184981883@nixpkgs.nixlore.dev>
+In-Reply-To: <12818@nixpkgs.nixlore.dev>
+References: <12818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12901#issuecomment-184958573
-X-GitHub-Login: sheenobu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12818#issuecomment-184981883
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga Thank you.
+@manveru An alternative has crossed my mind, but I don't know when I'll have time to give it more thought: generate the `Gemfile{,.lock}` from the nix expression. That would at least allow us to elide those two arguments, trimming things down a bit.
