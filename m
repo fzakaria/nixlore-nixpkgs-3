@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-spotify: 2.2.0 -> 2.3.1
-Date: Wed, 17 Feb 2016 13:08:54 +0000
-Message-ID: <13062.merged.1455714534@nixpkgs.nixlore.dev>
-In-Reply-To: <13062@nixpkgs.nixlore.dev>
-References: <13062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.fs: fix to make it work on Python3
+Date: Wed, 17 Feb 2016 13:11:00 +0000
+Message-ID: <13066.c185196299@nixpkgs.nixlore.dev>
+In-Reply-To: <13066@nixpkgs.nixlore.dev>
+References: <13066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13062
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13066#issuecomment-185196299
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b40dec2a67bcfff8f1109fe2692d72b27b0d36f.
+Looking at the comment I disabled it because of a `SyntaxError`. I don't remember where that error occurred, whether it was in the library or in the tests. If you choose to enable the package for all versions then do please add a slightly more detailed comment than my current one.
