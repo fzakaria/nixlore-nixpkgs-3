@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox Branding
-Date: Wed, 17 Feb 2016 17:39:41 +0000
-Message-ID: <13075.c185319898@nixpkgs.nixlore.dev>
-In-Reply-To: <13075@nixpkgs.nixlore.dev>
-References: <13075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.fs: fix to make it work on Python3
+Date: Wed, 17 Feb 2016 18:10:22 +0000
+Message-ID: <13066.c185329510@nixpkgs.nixlore.dev>
+In-Reply-To: <13066@nixpkgs.nixlore.dev>
+References: <13066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13075#issuecomment-185319898
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13066#issuecomment-185329510
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If Debian is able to distribute the branded version, maybe we can too?
-
-Doing so requires approval from Mozilla IIRC. @nbp is likely to know more.
+It's probably picking up tests in source code instead of $out (another reason to do two step generation of code)
