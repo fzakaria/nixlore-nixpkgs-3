@@ -1,49 +1,47 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/20] pythonPackages.awesome-slugify: init at 1.6.5
-Date: Wed, 17 Feb 2016 14:00:25 +0000
-Message-ID: <13069.patch.7c02fc1b5e27@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/20] pythonPackages.sarge: init at 0.1.4
+Date: Wed, 17 Feb 2016 14:00:26 +0000
+Message-ID: <13069.patch.a0c9acb0077e@nixpkgs.nixlore.dev>
 In-Reply-To: <13069@nixpkgs.nixlore.dev>
 References: <13069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13069/commits/7c02fc1b5e2756d37227fb46e6bc74993e69c021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13069/commits/a0c9acb0077e8379bed95cd1c6a45d55bcd2d1c4
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 12a74cf94417..6473f4638046 100644
+index 6473f4638046..35ab388b9fa3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1128,6 +1128,26 @@ in modules // {
-     };
-   }));
+@@ -7125,6 +7125,24 @@ in modules // {
+     doCheck = false;
+   };
  
-+  awesome-slugify = buildPythonPackage rec {
-+    name = "awesome-slugify-${version}";
-+    version = "1.6.5";
++  sarge = buildPythonPackage rec {
++    name = "sarge-${version}";
++    version = "0.1.4";
 +
 +    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/a/awesome-slugify/${name}.tar.gz";
-+      sha256 = "0wgxrhr8s5vk2xmcz9s1z1aml4ppawmhkbggl9rp94c747xc7pmv";
++      url = "https://pypi.python.org/packages/source/s/sarge/${name}.tar.gz";
++      sha256 = "08s8896973bz1gg0pkr592w6g4p6v47bkfvws5i91p9xf8b35yar";
 +    };
 +
-+    propagatedBuildInputs = with self; [ unidecode regex ];
-+
-+    meta = with stdenv.lib; {
-+      homepage = https://github.com/dimka665/awesome-slugify;
-+      description = "Python flexible slugify function";
-+      license = licenses.gpl3;
-+      platforms = platforms.all;
++    meta = {
++      homepage = http://sarge.readthedocs.org/;
++      description = "A wrapper for subprocess which provides command pipeline functionality";
++      license = licenses.bsd3;
++      platform = platforms.all;
 +      maintainers = with maintainers; [ abbradar ];
 +    };
 +  };
 +
-   awscli = buildPythonPackage rec {
-     name = "awscli-${version}";
-     version = "1.10.1";
+   hyp = buildPythonPackage rec {
+     name = "hyp-server-${version}";
+     version = "1.2.0";
