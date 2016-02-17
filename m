@@ -1,26 +1,19 @@
-From: "kklas" <kklas@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: imsm raid 1 cannot mount properly
-Date: Tue, 16 Feb 2016 23:10:51 +0000
-Message-ID: <13058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Make local udev rules higher prioritized
+Date: Wed, 17 Feb 2016 01:57:50 +0000
+Message-ID: <13059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13058
-X-GitHub-Login: kklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13059
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am using intel 'fake' raid 1 array on /home partition on nixos and I cannot boot into the system properly - I get that maintenance screen.
-After some thinkering I found out it's because the raid 1 /home partition can only be mounted as read only, and probably there are other problems with mounting it.
+I've spent some time debugging why wouldn't my udev rule work until I noticed that the rules won't apply because some other ones later override them. I wouldn't expect that user-defined rules would be overridden by anything. This could be changed by naming rules' files `99-local.{rules,hwdb}` which I did and it fixed my issue. I don't have good knowledge of udev so this might not actually be a good idea. cc @edolstra as one who reviewed my udev changes before.
 
-I stumbled into this thread for arch linux: 
-https://bbs.archlinux.org/viewtopic.php?id=137058
-and running the command mdmon md127  as in the thread fixes my problem.
-I can then mount the partition as I would normally be able to, with no problems.
-
-So the solution should be as in the thread - to add  /sbin/mdmon to initrd. But how do I do that on NixOS?
-
-Also, as per arch solution: "you have to make sure that before the last poweroff/reboot command in the shutdown process, the raid mounts are all at least remounted as read-only"
+EDIT: added some sense -- I shouldn't make PRs laaate in the night ^^".
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/13058
+GitHub: https://github.com/NixOS/nixpkgs/pull/13059
+base-commit: deae4eff7b837a51699a10e499c3dc7311fd3ef1
