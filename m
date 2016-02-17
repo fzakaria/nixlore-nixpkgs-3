@@ -1,41 +1,32 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fs: fix to make it work on Python3
-Date: Wed, 17 Feb 2016 13:22:21 +0000
-Message-ID: <13066.c185202862@nixpkgs.nixlore.dev>
-In-Reply-To: <13066@nixpkgs.nixlore.dev>
-References: <13066@nixpkgs.nixlore.dev>
+Subject: LightTable console error
+Date: Wed, 17 Feb 2016 13:22:55 +0000
+Message-ID: <13067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13066#issuecomment-185202862
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13067
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you enable tests and build with Python 3.5 you get
+When I open the console in LightTable, this error is printed:
+
 ```
-running install tests
-E
-======================================================================
-ERROR: fs (unittest.loader._FailedTest)
-----------------------------------------------------------------------
-ImportError: Failed to import test module: fs
-Traceback (most recent call last):
-  File "/nix/store/xm2yjz479faibz2pmhl46asn46kwx9fb-python3-3.5.1/lib/python3.5/unittest/loader.py", line 462, in _find_test_path
-    package = self._get_module_from_name(name)
-  File "/nix/store/xm2yjz479faibz2pmhl46asn46kwx9fb-python3-3.5.1/lib/python3.5/unittest/loader.py", line 369, in _get_module_from_name
-    __import__(name)
-  File "/tmp/nix-build-python3.5-fs-0.5.4.drv-0/fs-0.5.4/fs/__init__.py", line 22, in <module>
-    from fs import errors
-  File "/tmp/nix-build-python3.5-fs-0.5.4.drv-0/fs-0.5.4/fs/errors.py", line 220
-    except ResourceNotFoundError, e:
-                                ^
-SyntaxError: invalid syntax
-
-
-----------------------------------------------------------------------
-Ran 1 test in 0.000s
-
-FAILED (errors=1)
+Error: ENOENT: no such file or directory, open '/nix/store/2fl3mgdh8k5pj2qgjjbc20z7bpqakg00-lighttable-0.8.1/share/LightTable/resources/app/user_compiled.js'
+    at Error (native)
+    at Object.fs.openSync (fs.js:549:18)
+    at Object.module.(anonymous function) [as openSync] (ATOM_SHELL_ASAR.js:137:20)
+    at Object.fs.readFileSync (fs.js:397:15)
+    at Object.fs.readFileSync (ATOM_SHELL_ASAR.js:385:29)
+    at c (file:///nix/store/2fl3mgdh8k5pj2qgjjbc20z7bpqakg00-lighttable-0.8.1/share/LightTable/resources/app/core/node_modules/lighttable/bootstrap.js:19310:91)
+    at a (file:///nix/store/2fl3mgdh8k5pj2qgjjbc20z7bpqakg00-lighttable-0.8.1/share/LightTable/resources/app/core/node_modules/lighttable/bootstrap.js:19318:18)
+    at Function.lt.objs.plugins.__BEH__load_js (file:///nix/store/2fl3mgdh8k5pj2qgjjbc20z7bpqakg00-lighttable-0.8.1/share/LightTable/resources/app/core/node_modules/lighttable/bootstrap.js:29948:33)
+    at c (file:///nix/store/2fl3mgdh8k5pj2qgjjbc20z7bpqakg00-lighttable-0.8.1/share/LightTable/resources/app/core/node_modules/lighttable/bootstrap.js:6196:14)
+    at a (file:///nix/store/2fl3mgdh8k5pj2qgjjbc20z7bpqakg00-lighttable-0.8.1/share/LightTable/resources/app/core/node_modules/lighttable/bootstrap.js:6236:18)
 ```
-When importing the package `__init__.py` is run which fails because a module that it loads is not compatible with Python 3.x. This particular problem is easy to fix though, but should be done upstream.
+
+It goes away after the first start and everything appears to be working nonetheless.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13067
