@@ -1,49 +1,50 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/20] pythonPackages.flask_principal: init at 0.4.0
-Date: Wed, 17 Feb 2016 14:00:30 +0000
-Message-ID: <13069.patch.95ffcafff327@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/20] pythonPackages.flask_script: init at 2.0.5
+Date: Wed, 17 Feb 2016 14:00:31 +0000
+Message-ID: <13069.patch.d7b1ffe9c707@nixpkgs.nixlore.dev>
 In-Reply-To: <13069@nixpkgs.nixlore.dev>
 References: <13069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13069/commits/95ffcafff327bc6af0ca11c2247622b7378a43e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13069/commits/d7b1ffe9c707be1232f7c1afe828b159de328ebb
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ pkgs/top-level/python-packages.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cc36fe7a3ae4..5a6df6a3aba4 100644
+index 5a6df6a3aba4..4daac1ccd94b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8732,6 +8732,26 @@ in modules // {
+@@ -8770,6 +8770,27 @@ in modules // {
      };
    };
  
-+  flask_principal = buildPythonPackage rec {
-+    name = "Flask-Principal-${version}";
-+    version = "0.4.0";
++  flask_script = buildPythonPackage rec {
++    name = "Flask-Script-${version}";
++    version = "2.0.5";
 +
 +    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/F/Flask-Principal/${name}.tar.gz";
-+      sha256 = "0lwlr5smz8vfm5h9a9i7da3q1c24xqc6vm9jdywdpgxfbi5i7mpm";
++      url = "https://pypi.python.org/packages/source/F/Flask-Script/${name}.tar.gz";
++      sha256 = "0zqh2yq8zk7m9b4xw1ryqmrljkdigfb3hk5155a3b5hkfnn6xxyf";
 +    };
 +
-+    propagatedBuildInputs = with self; [ flask blinker nose ];
++    nativeBuildInputs = with self; [ pytest ];
++    propagatedBuildInputs = with self; [ flask ];
 +
 +    meta = {
-+      homepage = http://packages.python.org/Flask-Principal/;
-+      description = "Identity management for flask";
-+      license = licenses.bsd2;
++      homepage = http://github.com/smurfix/flask-script;
++      description = "Scripting support for Flask";
++      license = licenses.bsd3;
 +      platforms = platforms.all;
 +      maintainers = with maintainers; [ abbradar ];
 +    };
 +  };
 +
-   flask-pymongo = buildPythonPackage rec {
-     name = "Flask-PyMongo-${version}";
-     version = "0.3.1";
+   wtforms = buildPythonPackage rec {
+     version = "2.0.2";
+     name = "wtforms-${version}";
