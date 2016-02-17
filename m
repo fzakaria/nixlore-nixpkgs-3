@@ -1,15 +1,15 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "joepie91" <joepie91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSL certificates: figure out how libs/apps find them by default
-Date: Wed, 10 Feb 2016 20:00:48 +0000
-Message-ID: <8247.c182554331@nixpkgs.nixlore.dev>
-In-Reply-To: <8247@nixpkgs.nixlore.dev>
-References: <8247@nixpkgs.nixlore.dev>
+Subject: Re: .tnix file extension for nix files whose only purpose is to be copied elsewhere?
+Date: Wed, 17 Feb 2016 20:04:41 +0000
+Message-ID: <8190.c185380240@nixpkgs.nixlore.dev>
+In-Reply-To: <8190@nixpkgs.nixlore.dev>
+References: <8190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8247#issuecomment-182554331
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8190#issuecomment-185380240
+X-GitHub-Login: joepie91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also of note, setting SSL_CERT_FILE globally or per-service doesn't work in the case of php-fpm, it scrubs the env on startup by default, so it has to be entered into the php.ini file, or compiled in as a default
+Disallowing angle brackets in non-`.tnix` files would interfere with systems running packages from multiple sources, where a secondary source would rely on one or more `nixpkgs` packages. An example would be [this](https://github.com/ArchiveTeam/nix) work-in-progress repository.
