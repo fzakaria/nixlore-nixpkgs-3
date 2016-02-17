@@ -1,49 +1,57 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.cycler: 0.9.0 -> 0.10.0
-Date: Wed, 17 Feb 2016 20:03:40 +0000
-Message-ID: <13078.patch.61f0527694ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.matplotlib: 1.5.0 -> 1.5.1
+Date: Wed, 17 Feb 2016 20:03:41 +0000
+Message-ID: <13078.patch.ddec19c82301@nixpkgs.nixlore.dev>
 In-Reply-To: <13078@nixpkgs.nixlore.dev>
 References: <13078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13078/commits/61f0527694ce4c3395e82ed06c603456ce1fac3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13078/commits/ddec19c82301e86f94ee2c33dd066e4a1e44b254
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 13 +++++++++++--
+ .../python-modules/matplotlib/default.nix           | 13 +++++++++++--
  1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 42eac4716b2b..a8535c8a1f0b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1802,15 +1802,24 @@ in modules // {
+diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+index 152330beac5a..1ebba52ff6f4 100644
+--- a/pkgs/development/python-modules/matplotlib/default.nix
++++ b/pkgs/development/python-modules/matplotlib/default.nix
+@@ -12,11 +12,11 @@ assert enableGtk2 -> pygtk != null;
  
-   cycler = buildPythonPackage rec {
-     name = "cycler-${version}";
--    version = "0.9.0";
-+    version = "0.10.0";
+ buildPythonPackage rec {
+   name = "matplotlib-${version}";
+-  version = "1.5.0";
++  version = "1.5.1";
  
-     src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/C/Cycler/${name}.tar.gz";
--      sha256 = "96dc4ddf27ef62c09990c6196ac1167685e89168042ec0ae4db586de023355bc";
-+      sha256 = "cd7b2d1018258d7247a71425e9f26463dfb444d411c39569972f4ce586b0c9d8";
-     };
+   src = fetchurl {
+     url = "https://pypi.python.org/packages/source/m/matplotlib/${name}.tar.gz";
+-    sha256 = "67b08b1650a00a6317d94b76a30a47320087e5244920604c5462188cba0c2646";
++    sha256 = "3ab8d968eac602145642d0db63dd8d67c85e9a5444ce0e2ecb2a8fedc7224d40";
+   };
  
-+    buildInputs = with self; [ coverage nose ];
-     propagatedBuildInputs = with self; [ six ];
+   NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
+@@ -37,6 +37,14 @@ buildPythonPackage rec {
  
-+    checkPhase = ''
-+      ${python.interpreter} run_tests.py
-+    '';
+   patches = stdenv.lib.optionals stdenv.isDarwin [ ./darwin-stdenv.patch ];
+ 
++  checkPhase = ''
++    ${python.interpreter} tests.py
++  '';
 +
-+    # Tests were not included in release.
-+    # https://github.com/matplotlib/cycler/issues/31
-+    doCheck = false;
++  # The entry point for running tests, tests.py, is not included in the release.
++  # https://github.com/matplotlib/matplotlib/issues/6017
++  doCheck = false;
 +
-     meta = {
-       description = "Composable style cycles";
-       homepage = http://github.com/matplotlib/cycler;
+   prePatch = ''
+     # Failing test: ERROR: matplotlib.tests.test_style.test_use_url
+     sed -i 's/test_use_url/fails/' lib/matplotlib/tests/test_style.py
+@@ -52,4 +60,5 @@ buildPythonPackage rec {
+     maintainers = with maintainers; [ lovek323 ];
+     platforms   = platforms.unix;
+   };
++
+ }
