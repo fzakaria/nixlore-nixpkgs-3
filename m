@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bzip2 package doesn't produce libbz2.dylib on darwin
-Date: Sat, 13 Feb 2016 16:40:21 +0000
-Message-ID: <6504.c183700401@nixpkgs.nixlore.dev>
-In-Reply-To: <6504@nixpkgs.nixlore.dev>
-References: <6504@nixpkgs.nixlore.dev>
+Subject: Re: nixOS: keyboard not working after boot
+Date: Wed, 17 Feb 2016 10:09:34 +0000
+Message-ID: <6132.c185133268@nixpkgs.nixlore.dev>
+In-Reply-To: <6132@nixpkgs.nixlore.dev>
+References: <6132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6504#issuecomment-183700401
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6132#issuecomment-185133268
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I expect it's just like NixOS.org having darwin-specific stuff ;-) (besides BSD, solaris, windows and others)
+I wonder if it's possible to detect the sony laptop in nixos-generate-config to load the right module. It would be helpful to get the `lsusb -vvvv` (install the usbutils package) and `lspci -vvvv` outputs so we can add the detection.
