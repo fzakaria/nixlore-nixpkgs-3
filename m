@@ -1,30 +1,31 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "kcomplexes" <kcomplexes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] Rust support for vimPlugins.youcompleteme
-Date: Tue, 16 Feb 2016 11:59:00 +0000
-Message-ID: <12330.c184655193@nixpkgs.nixlore.dev>
-In-Reply-To: <12330@nixpkgs.nixlore.dev>
-References: <12330@nixpkgs.nixlore.dev>
+Subject: Re: 15.09 branch wifi failure (regression)
+Date: Wed, 17 Feb 2016 07:29:08 +0000
+Message-ID: <12361.c185073650@nixpkgs.nixlore.dev>
+In-Reply-To: <12361@nixpkgs.nixlore.dev>
+References: <12361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12330#issuecomment-184655193
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12361#issuecomment-185073650
+X-GitHub-Login: kcomplexes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer Looks like `racerd` requires the env var `RUST_SRC_PATH` to be set to point at the Rust compiler's sources.
+edit:
+I managed to install over a wired connection, and as above, using the 4.1 kernel resolved the wifi issue.
 
-You didn't provide the full output, but I assume the build failed in the check phase?
+Thanks All.
 
-If so, just add this to `racerd`'s derivation:
+---
 
-```
-  preCheck = ''
-    export RUST_SRC_PATH="${rustc.src}/src"
-  '';
-```
+I may be having a similar problem while trying to connect to wireless using 15.09 from live USB.
+Thinkpad t450
+lspci --nn | grep Wireless shows:
+`03:00.0 Network Controller [0280]: Intel Corporation Wireless 7265 (rev 59)
+Subsystem: Intel Corporation Dual Band Wireless-AC 7265
+Kernel Drive in use: iwlwifi`
 
-Depending on whether the `racerd` binary needs `RUST_SRC_PATH` to be set at runtime (or if it simply delegates to `racer`), it may or may not also be necessary to wrap the `racerd` binary just like in the code below (but replace `racer` with `racerd`):
-https://github.com/NixOS/nixpkgs/blob/c3f7b6bcf02cd1490bbe0dfa6baf7c1520e37ca5/pkgs/development/tools/rust/racer/default.nix#L23-L27
+yet wpa_supplicant and nmcli fail to recognise any wireless interfaces. Likewise, iwconfig reports only enp0s25, wwp0s20u4 and lo - All with "no wireless extensions"
 
-If you use `wrapProgram`, make sure `makeWrapper` is in the list of inputs to the derivation.
+How may I avoid this problem while trying to install nixos?~~
