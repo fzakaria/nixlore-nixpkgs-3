@@ -1,15 +1,20 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] DOC: Overview of Nixpkgs/channels/Hydra/tests
-Date: Wed, 17 Feb 2016 17:57:51 +0000
-Message-ID: <11263.c185325889@nixpkgs.nixlore.dev>
-In-Reply-To: <11263@nixpkgs.nixlore.dev>
-References: <11263@nixpkgs.nixlore.dev>
+Subject: Re: CUDA kernel/userspace interface issue due to cuda.so.1
+Date: Wed, 17 Feb 2016 18:09:26 +0000
+Message-ID: <11390.c185329263@nixpkgs.nixlore.dev>
+In-Reply-To: <11390@nixpkgs.nixlore.dev>
+References: <11390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11263#issuecomment-185325889
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11390#issuecomment-185329263
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I'v updated this PR. The content is now converted to docbook and included.
+Yes.  I was thinking this morning that perhaps what this ticket is really looking for is the installer script to
+1. create a _/nix/lib_ directory (as an example)
+2. attempt to symlink any require impure libraries into it from the host OS (e.g., libGL and libcuda)
+3. have the users ~/.bash_profile add it to LD_LIRBARY_PATH
+
+Cheers!  -Tyson
