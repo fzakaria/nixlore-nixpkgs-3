@@ -1,20 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fs: fix to make it work on Python3
-Date: Wed, 17 Feb 2016 13:59:28 +0000
-Message-ID: <13066.c185216649@nixpkgs.nixlore.dev>
-In-Reply-To: <13066@nixpkgs.nixlore.dev>
-References: <13066@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/20] OctoPrint and plugins and support for M3D Micro 3D-printer
+Date: Wed, 17 Feb 2016 14:00:23 +0000
+Message-ID: <13069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13066#issuecomment-185216649
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13069
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We build and install wheels. While the exact steps are slightly different it's basically
-`pip setup.py bdist_wheel`
-and
-`pip install *.whl --no-index --prefix=$out --no-cache`
+This adds OctoPrint 3D-printing spooler with several plugins, namely M3D-Fio to support M3D Micro printer.Configurations for various other printers will differ, but usually you will need to add an udev rule and maybe package another plugin.
 
-I have no experience in using six like this, but I saw it is done by adding an argument to `setup()` that 2to3 should be used. Apparently this is being ignored.
+My udev rule for M3D Micro:
+
+```
+ACTION=="add", SUBSYSTEMS=="usb", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="2404",  MODE="0660", GROUP="octoprint", ENV{ID_MM_DEVICE_IGNORE}="1"
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13069
+base-commit: 18c3420579b641bfbf8e69651c7268f7866327a5
