@@ -1,15 +1,16 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "aborsu" <aborsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-spotify: 2.2.0 -> 2.3.1
-Date: Wed, 17 Feb 2016 07:41:27 +0000
-Message-ID: <13062.c185080642@nixpkgs.nixlore.dev>
-In-Reply-To: <13062@nixpkgs.nixlore.dev>
-References: <13062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: 1.643 -> 1.647
+Date: Wed, 17 Feb 2016 08:15:19 +0000
+Message-ID: <13061.c185089816@nixpkgs.nixlore.dev>
+In-Reply-To: <13061@nixpkgs.nixlore.dev>
+References: <13061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13062#issuecomment-185080642
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13061#issuecomment-185089816
+X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @fpletz, @rickynils and @pSub to be potential reviewers
+:+1:
+Tested with channels/nixos-unstable
