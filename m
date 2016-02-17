@@ -1,15 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Outdated JRE
-Date: Wed, 17 Feb 2016 02:33:38 +0000
-Message-ID: <11353.c184982645@nixpkgs.nixlore.dev>
-In-Reply-To: <11353@nixpkgs.nixlore.dev>
-References: <11353@nixpkgs.nixlore.dev>
+Subject: Re: CUDA kernel/userspace interface issue due to cuda.so.1
+Date: Wed, 17 Feb 2016 03:21:22 +0000
+Message-ID: <11390.c184996860@nixpkgs.nixlore.dev>
+In-Reply-To: <11390@nixpkgs.nixlore.dev>
+References: <11390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11353#issuecomment-184982645
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11390#issuecomment-184996860
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running with this configuration—works fine.
+Thanks for the feedback everyone.  Timely that vcunat mentioned _/run/opengl-driver/lib_ and #9415 as well.  Just finished running into that the other day fighting to get OpenGL acceleration working.
