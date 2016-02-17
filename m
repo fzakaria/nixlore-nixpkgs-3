@@ -1,19 +1,22 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Gettext.sh
-Date: Wed, 17 Feb 2016 16:11:45 +0000
-Message-ID: <13072.c185276621@nixpkgs.nixlore.dev>
-In-Reply-To: <13072@nixpkgs.nixlore.dev>
-References: <13072@nixpkgs.nixlore.dev>
+Subject: nix-shell: #!-scripts failing
+Date: Wed, 17 Feb 2016 16:15:25 +0000
+Message-ID: <13073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13072#issuecomment-185276621
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13073
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aha, I was wondering how to produce a patch with variable $out.
+Example script: http://sprunge.us/DDJX
 
-Do you know why gettext/expat.nix exists at all ? If it's not needed anymore then it could be removed as well. gettext.sh in that version is broken because of the makeWrapper.
+But no matter what I try to run, I get the same error.
+```
+Use of uninitialized value $line in substitution (s///) at /nix/store/kh16fv1c81f64b3bz5cdqrjxnrkrpx4p-perl-5.20.2/lib/perl5/5.20.2/Text/ParseWords.pm line 20, <SCRIPT> line 2.
+error: getting status of ‘/home/svein/bin/1’: No such file or directory
+```
 
-Since expat has been replaced by libxml2, don't we also have to provide that dependency ? They seem to provide their own version but it might be better to use our own.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13073
