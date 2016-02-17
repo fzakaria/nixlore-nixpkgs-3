@@ -1,15 +1,15 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] virtualbox-image module: autoresize root
-Date: Wed, 17 Feb 2016 17:34:21 +0000
-Message-ID: <12625.c185316715@nixpkgs.nixlore.dev>
-In-Reply-To: <12625@nixpkgs.nixlore.dev>
-References: <12625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add nix packages for plugins for Jenkins + allow using them in the service config.
+Date: Wed, 17 Feb 2016 19:36:46 +0000
+Message-ID: <12743.c185369312@nixpkgs.nixlore.dev>
+In-Reply-To: <12743@nixpkgs.nixlore.dev>
+References: <12743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12625#issuecomment-185316715
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12743#issuecomment-185369312
+X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezgeg mkIf just pushes the `if` down into individual attributes for attribute sets, which doesn't really apply here. Conditional imports are circular no matter what, afaict.
+What was blocking the pull? I would pull but I do not have write access. Does anybody with write access object to this change?
