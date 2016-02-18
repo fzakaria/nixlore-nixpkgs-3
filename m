@@ -1,15 +1,21 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Steam update runtime generation
-Date: Thu, 18 Feb 2016 16:06:45 +0000
-Message-ID: <13096.c185793618@nixpkgs.nixlore.dev>
-In-Reply-To: <13096@nixpkgs.nixlore.dev>
-References: <13096@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_dockerTools:_Fix_issue_where_image_name_with_reposi?= =?utf-8?q?tory_prefix_was_no=E2=80=A6?=
+Date: Thu, 18 Feb 2016 16:18:17 +0000
+Message-ID: <13099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13096#issuecomment-185793618
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13099
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ouch, not nice -- this means that we need to mirror the Runtime (possibly already built) somewhere.
+…t supported
+
+Fixes #12902
+
+/cc @lethalman
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13099
+base-commit: 278663bb77ff957b0bcb403d8b11fc1270f4ecc2
