@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Matplotlib Backend "PySide" SegFaults
-Date: Thu, 18 Feb 2016 13:01:15 +0000
-Message-ID: <12798.c185709643@nixpkgs.nixlore.dev>
-In-Reply-To: <12798@nixpkgs.nixlore.dev>
-References: <12798@nixpkgs.nixlore.dev>
+Subject: Re: Python: build wheel in separate function
+Date: Thu, 18 Feb 2016 14:41:05 +0000
+Message-ID: <12887.c185749799@nixpkgs.nixlore.dev>
+In-Reply-To: <12887@nixpkgs.nixlore.dev>
+References: <12887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12798#issuecomment-185709643
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12887#issuecomment-185749799
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thanks for reporting it was fixed.
+A more generic solution would maybe be to enable some compilation cache in these cases. I would really want this and have seen that one can replace stdenv but if that is done a huge rebuild has to be done (last time I tried) https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L5695. If ccache support is enabled in the build script I think that rebuild can be avoided.
