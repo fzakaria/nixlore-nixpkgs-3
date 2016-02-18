@@ -1,15 +1,16 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: make language plugins optional
-Date: Thu, 18 Feb 2016 06:18:02 +0000
-Message-ID: <13092.c185559731@nixpkgs.nixlore.dev>
-In-Reply-To: <13092@nixpkgs.nixlore.dev>
-References: <13092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.keyring: 3.3 -> 8.4.1
+Date: Thu, 18 Feb 2016 07:10:41 +0000
+Message-ID: <13065.c185574042@nixpkgs.nixlore.dev>
+In-Reply-To: <13065@nixpkgs.nixlore.dev>
+References: <13065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13092#issuecomment-185559731
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13065#issuecomment-185574042
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @pikajude, @cillianderoiste and @garbas to be potential reviewers
+If you run `nox-review wip` before actually putting the changes into a commit, then it will check what differences were made, which packages were affected and thus which packages have to be rebuild. 
+It's possible that in effect only Python packages of a certain version show up. Generally that's because a dependency is only available for that specific Python version, in your case Python 2.7.
