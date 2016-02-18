@@ -1,27 +1,28 @@
-From: "WhyNotHugo" <WhyNotHugo@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vdirsyncer: 0.8.1 -> 0.9.0
-Date: Thu, 18 Feb 2016 20:52:13 +0000
-Message-ID: <13098.c185914025@nixpkgs.nixlore.dev>
-In-Reply-To: <13098@nixpkgs.nixlore.dev>
-References: <13098@nixpkgs.nixlore.dev>
+Subject: php: include opcache module
+Date: Thu, 18 Feb 2016 21:00:22 +0000
+Message-ID: <13105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13098#issuecomment-185914025
-X-GitHub-Login: WhyNotHugo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13105
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, if you _really_ insist on running tests during packaging, these are the additional packages used for tests on the Arch package:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/php/default.nix
+
+./configure --enable-opcache
+
+maybe include APCu to be compatible with APC like
 
 ```
-'python-pytest' 'python-wsgi-intercept' 'radicale' 'python-werkzeug' 'python-pytest-xprocess' 'python-pytest-localserver' 'python-hypothesis'
+# https://pecl.php.net/package/APCu
+yes '' | /usr/local/php56/bin/pecl -C /etc/php56/pear.conf install APCu-4.0.10
+echo "extension=apcu.so" >> /etc/php56/conf.d/apcu.ini
 ```
 
-And this is the command used to run the tests:
+should be easy, i will do that if no one is faster :D
 
-```
-DAV_SERVER=skip REMOTESTORAGE_SERVER=skip python setup.py test
-```
-
-I do feel however, that `radicale` may not be necessary the way we're running right now.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13105
