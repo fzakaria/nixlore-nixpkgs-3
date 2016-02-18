@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: add multitarget option
-Date: Thu, 18 Feb 2016 05:36:40 +0000
-Message-ID: <13087.c185550514@nixpkgs.nixlore.dev>
-In-Reply-To: <13087@nixpkgs.nixlore.dev>
-References: <13087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ugarit: init at 2.0
+Date: Thu, 18 Feb 2016 06:03:44 +0000
+Message-ID: <13088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13087#issuecomment-185550514
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13088
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @abbradar, @edolstra and @nbp to be potential reviewers
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13088
+base-commit: b457b7a7eacb8b7993f3753f73d11923e8650961
