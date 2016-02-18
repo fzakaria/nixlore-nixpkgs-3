@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium/plugins: use jq for extracting the Flash version
-Date: Thu, 18 Feb 2016 10:57:47 +0000
-Message-ID: <13094.c185654982@nixpkgs.nixlore.dev>
-In-Reply-To: <13094@nixpkgs.nixlore.dev>
-References: <13094@nixpkgs.nixlore.dev>
+Subject: Re: Firefox Branding
+Date: Thu, 18 Feb 2016 11:08:53 +0000
+Message-ID: <13075.c185662304@nixpkgs.nixlore.dev>
+In-Reply-To: <13075@nixpkgs.nixlore.dev>
+References: <13075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13094#issuecomment-185654982
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13075#issuecomment-185662304
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @aszlig, @edolstra and @gridaphobe to be potential reviewers
+This decision got made by the history of Debian maintainers, which are by the way Mozilla employee.
+
+Knowing that some contributor attempted to replace the `-O3` by a `-O1` last year.  I do not think we fit in this category yet.
