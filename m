@@ -1,15 +1,15 @@
-From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add nix packages for plugins for Jenkins + allow using them in the service config.
-Date: Thu, 18 Feb 2016 00:00:24 +0000
-Message-ID: <12743.c185466280@nixpkgs.nixlore.dev>
-In-Reply-To: <12743@nixpkgs.nixlore.dev>
-References: <12743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] virtualbox-image module: autoresize root
+Date: Thu, 18 Feb 2016 00:57:04 +0000
+Message-ID: <12625.c185484587@nixpkgs.nixlore.dev>
+In-Reply-To: <12625@nixpkgs.nixlore.dev>
+References: <12625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12743#issuecomment-185466280
-X-GitHub-Login: coreyoconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12625#issuecomment-185484587
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed on both: including the generator script in nixpkgs and exposing mkJenkinsPlugins.
+I've changed the code to use an option with the straw name `bob`, until I come up with something better. Seems to work fine [=
