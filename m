@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlsdated: add missing default value for extraOptions
-Date: Thu, 18 Feb 2016 12:01:21 +0000
-Message-ID: <13086.merged.1455796881@nixpkgs.nixlore.dev>
-In-Reply-To: <13086@nixpkgs.nixlore.dev>
-References: <13086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix sha256 for alsa-tools.
+Date: Thu, 18 Feb 2016 12:02:04 +0000
+Message-ID: <13095.merged.1455796924@nixpkgs.nixlore.dev>
+In-Reply-To: <13095@nixpkgs.nixlore.dev>
+References: <13095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13086
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13095
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a8871a8acc75d226a421c221f807b9362b9c4f5.
+Merged into master as 1a4ecefa3dfc4d4febf2e2a53ec963d6dc97ca1e.
