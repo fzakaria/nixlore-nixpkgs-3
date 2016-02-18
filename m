@@ -1,12 +1,12 @@
 From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.keyring: 3.3 -> 8.4.1
-Date: Thu, 18 Feb 2016 05:02:06 +0000
-Message-ID: <13065.c185543391@nixpkgs.nixlore.dev>
+Date: Thu, 18 Feb 2016 05:02:14 +0000
+Message-ID: <13065.c185543442@nixpkgs.nixlore.dev>
 In-Reply-To: <13065@nixpkgs.nixlore.dev>
 References: <13065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13065#issuecomment-185543391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13065#issuecomment-185543442
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
