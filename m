@@ -1,15 +1,15 @@
-From: "mboes" <mboes@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spark: 1.5 -> 1.6.
-Date: Thu, 18 Feb 2016 17:32:40 +0000
-Message-ID: <12923.c185826826@nixpkgs.nixlore.dev>
+Date: Thu, 18 Feb 2016 17:37:21 +0000
+Message-ID: <12923.merged.1455817041@nixpkgs.nixlore.dev>
 In-Reply-To: <12923@nixpkgs.nixlore.dev>
 References: <12923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12923#issuecomment-185826826
-X-GitHub-Login: mboes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12923
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga conflicts resolved.
+Merged into master as 5a7ff03fe6035f7b493384cb257dd733a0f43bb2.
