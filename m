@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xboxdrv: 0.8.5 -> 0.8.8
-Date: Thu, 18 Feb 2016 06:03:49 +0000
-Message-ID: <13090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xboxdrv: 0.8.5 -> 0.8.8
+Date: Thu, 18 Feb 2016 06:03:50 +0000
+Message-ID: <13090.c185557785@nixpkgs.nixlore.dev>
+In-Reply-To: <13090@nixpkgs.nixlore.dev>
+References: <13090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13090
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13090#issuecomment-185557785
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/13090
-base-commit: de5a233a71213101ccb3e06bad6a33d088f9e7f9
+By analyzing the blame information on this pull request, we identified @Fuuzetsu and @pSub to be potential reviewers
