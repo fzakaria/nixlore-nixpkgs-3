@@ -1,15 +1,15 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: add 1.6 compiler and packages
-Date: Thu, 18 Feb 2016 00:02:36 +0000
-Message-ID: <13084.c185467236@nixpkgs.nixlore.dev>
-In-Reply-To: <13084@nixpkgs.nixlore.dev>
-References: <13084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Gettext.sh
+Date: Thu, 18 Feb 2016 00:12:34 +0000
+Message-ID: <13072.c185471789@nixpkgs.nixlore.dev>
+In-Reply-To: <13072@nixpkgs.nixlore.dev>
+References: <13072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13084#issuecomment-185467236
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13072#issuecomment-185471789
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other concerns: should this bootstrap from Go 1.4 (what it does now) or should it use Go 1.5 to bootstrap?
+cool, I'll keep this PR just for the gettext update then
