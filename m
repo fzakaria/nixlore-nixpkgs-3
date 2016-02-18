@@ -1,15 +1,27 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: make language plugins optional
-Date: Thu, 18 Feb 2016 21:14:22 +0000
-Message-ID: <13092.c185925375@nixpkgs.nixlore.dev>
-In-Reply-To: <13092@nixpkgs.nixlore.dev>
-References: <13092@nixpkgs.nixlore.dev>
+Subject: Cannot install nixos (minimal image) in qemu VM
+Date: Thu, 18 Feb 2016 21:27:02 +0000
+Message-ID: <13106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13092#issuecomment-185925375
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13106
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I've gone ahead and added a commit for that. Can you explain something to me? `pync` is only supported on Darwin, so how am I able to inherit it from the pythonPackages attribute set, pass it through callPackage and build weechat successfully on Linux? I tried installing `pync` itself, and it fails as I expected, but weechat is the same as before.
+I'm getting:
+
+![2016-02-18-222446_1366x768_scrot](https://cloud.githubusercontent.com/assets/427866/13158712/796be94e-d68e-11e5-88e1-bb456b41ea72.png)
+
+(the first call you see is from the history) I clearly have an ext4 system in my qemu, though it complains about ext2 ... ?
+
+The qemu was build like this:
+
+``` bash
+$  qemu-img create -f qcow2 ./nixos-disk 10G 
+$  qemu-system-x86_64 -enable-kvm -m 4G -cdrom ~/dlds/nixos-minimal-15.09.1076.9220f03-x86_64-linux.iso -boot order=d ./nixos-disk
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13106
