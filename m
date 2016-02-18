@@ -1,16 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.keyring: 3.3 -> 8.4.1
-Date: Thu, 18 Feb 2016 07:10:41 +0000
-Message-ID: <13065.c185574042@nixpkgs.nixlore.dev>
-In-Reply-To: <13065@nixpkgs.nixlore.dev>
-References: <13065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Fix GHCJS for cabal-install-1.22.8.0
+Date: Thu, 18 Feb 2016 08:28:27 +0000
+Message-ID: <13093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13065#issuecomment-185574042
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13093
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you run `nox-review wip` before actually putting the changes into a commit, then it will check what differences were made, which packages were affected and thus which packages have to be rebuild. 
-It's possible that in effect only Python packages of a certain version show up. Generally that's because a dependency is only available for that specific Python version, in your case Python 2.7.
+This splits off the stage2 packages from `ghcjs`. As a result, this _should_ fix the build (currently rebuilding this on the latest master).
+
+/cc @Ericson2314 @pikajude @ryantrinkle
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13093
+base-commit: b3f764428f87ad2b4b3fb32de350a404272ce40e
