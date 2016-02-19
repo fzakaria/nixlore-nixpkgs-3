@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make local udev rules higher prioritized
-Date: Fri, 19 Feb 2016 15:50:06 +0000
-Message-ID: <13059.c186270809@nixpkgs.nixlore.dev>
-In-Reply-To: <13059@nixpkgs.nixlore.dev>
-References: <13059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Added boot.initrd.logCommands and boot.logCommands in order to log the command output from early userspace in stage-1 and stage-2
+Date: Fri, 19 Feb 2016 15:59:14 +0000
+Message-ID: <13119.c186276263@nixpkgs.nixlore.dev>
+In-Reply-To: <13119@nixpkgs.nixlore.dev>
+References: <13119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13059#issuecomment-186270809
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13119#issuecomment-186276263
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I went ahead and implemented the proposed idea. In this incarnation I remove `udev.extraRules` completely to prevent further confusion -- is this acceptable?
+I think using /dev/kmsg is far preferrable. Note that systemd also logs early boot messages to kmsg, so there is precedent. 
+
+Maybe /run/log can be used as a fallback if /dev/kmsg doesn't exist / isn't writable, but I don't think this needs to be configurable.
