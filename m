@@ -1,17 +1,22 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: passwd root - installs password hash into world-readable /etc/passwd
-Date: Fri, 19 Feb 2016 10:33:42 +0000
-Message-ID: <13079.c186161449@nixpkgs.nixlore.dev>
-In-Reply-To: <13079@nixpkgs.nixlore.dev>
-References: <13079@nixpkgs.nixlore.dev>
+Subject: nixos-option shows _module attributes
+Date: Fri, 19 Feb 2016 10:34:17 +0000
+Message-ID: <13120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13079#issuecomment-186161449
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13120
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would also be interested in hearing what upstream has to say.
+```
+$ nixos-option foo -I `pwd`
+Value:
+{ _module = { args = { name = "foo"; }; check = true; }; bar = "baz"; }
+```
 
-@tera-torn next time you install nixos, use `nixos-install --chroot`. Nowadays chroots are more complicated that they used to unfortunately.
+We should probably ignore it. cc @nbp
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13120
