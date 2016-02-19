@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Idea: option to make pure wrappers
-Date: Fri, 19 Feb 2016 20:58:37 +0000
-Message-ID: <13130.c186405077@nixpkgs.nixlore.dev>
-In-Reply-To: <13130@nixpkgs.nixlore.dev>
-References: <13130@nixpkgs.nixlore.dev>
+Subject: Re: explicitly give runtime dependency because clang isn't coming up as dependency
+Date: Fri, 19 Feb 2016 21:15:08 +0000
+Message-ID: <13135.c186410082@nixpkgs.nixlore.dev>
+In-Reply-To: <13135@nixpkgs.nixlore.dev>
+References: <13135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13130#issuecomment-186405077
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13135#issuecomment-186410082
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I see restrictions on network and syscalls, it seems more like some heavier sandbox than just a little wrapper similar to our `makeWrapper`.
+If your code itself use clang (execute binary or open .so) you need refer directly ${clang}/bin/clang in your code (via ./configure option, or patching source at build time)
+
+Would be better if you give link to repo to your code which not workign
