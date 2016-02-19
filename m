@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] OctoPrint and plugins and support for M3D Micro 3D-printer
-Date: Fri, 19 Feb 2016 11:27:32 +0000
-Message-ID: <13069.merged.1455881252@nixpkgs.nixlore.dev>
-In-Reply-To: <13069@nixpkgs.nixlore.dev>
-References: <13069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium/plugins: use jq for extracting the Flash version
+Date: Fri, 19 Feb 2016 11:32:56 +0000
+Message-ID: <13094.c186180633@nixpkgs.nixlore.dev>
+In-Reply-To: <13094@nixpkgs.nixlore.dev>
+References: <13094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13069
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13094#issuecomment-186180633
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b457b7a7eacb8b7993f3753f73d11923e8650961.
+@aszlig Here you go!
