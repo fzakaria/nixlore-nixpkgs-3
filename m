@@ -1,15 +1,17 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] requests-toolbelt: add 2 missing dependencies
-Date: Fri, 19 Feb 2016 12:04:16 +0000
-Message-ID: <13071.closed.1455883456@nixpkgs.nixlore.dev>
-In-Reply-To: <13071@nixpkgs.nixlore.dev>
-References: <13071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shadowsocks-libev: init at 2.4.5
+Date: Fri, 19 Feb 2016 12:07:55 +0000
+Message-ID: <13123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13071
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13123
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+[shadowsocks-libev](https://github.com/shadowsocks/shadowsocks-libev) is a C implementation of the [shadowsocks](https://github.com/shadowsocks/shadowsocks) VPN / protocal, which has been very effective for bypassing internet censorship.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13123
+base-commit: 4b581903b3c49a11b7db9358308bed76df7b2ffa
