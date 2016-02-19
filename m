@@ -1,18 +1,15 @@
-From: "a1russell" <a1russell@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildEnv silently ignore the mime files of packages
-Date: Fri, 19 Feb 2016 20:03:21 +0000
-Message-ID: <13134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: init
+Date: Fri, 19 Feb 2016 20:05:12 +0000
+Message-ID: <13100.c186382551@nixpkgs.nixlore.dev>
+In-Reply-To: <13100@nixpkgs.nixlore.dev>
+References: <13100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13134
-X-GitHub-Login: a1russell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13100#issuecomment-186382551
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Thunar file manager doesn't recognize the type of any file be default. All files are treated as having the `text/plain` mime type. [LinuxQuestions suggests to install shared-mime-info](http://www.linuxquestions.org/questions/linux-from-scratch-13/all-file-types-shown-with-same-icon-in-thunar-4175452990/) in order to solve this. This does work when the package is installed into the user profile, but it _doesn't_ work when it's installed as a system package for some reason (even if Thunar is a system package). Also, shouldn't the derivation make this work without any extra work?
-
-Similar issues seem to be #12280 and #9678. Not sure if they might need similar fixes to what we conclude here.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/13134
+Contributing should be easy, this makes it hard. I don't really see that many "bad" PRs that would make something like this necessary.
