@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "goblin" <goblin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: update gssapi patch to match the openssh version
-Date: Fri, 19 Feb 2016 23:00:43 +0000
-Message-ID: <13141.c186442163@nixpkgs.nixlore.dev>
-In-Reply-To: <13141@nixpkgs.nixlore.dev>
-References: <13141@nixpkgs.nixlore.dev>
+Subject: Re: wpa_supplicant starts before wlan interface is ready
+Date: Fri, 19 Feb 2016 23:06:15 +0000
+Message-ID: <13136.c186443629@nixpkgs.nixlore.dev>
+In-Reply-To: <13136@nixpkgs.nixlore.dev>
+References: <13136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13141#issuecomment-186442163
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13136#issuecomment-186443629
+X-GitHub-Login: goblin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @peti, @edolstra and @wkennington to be potential reviewers
+@bennofs hm, I might have had problems with that in the past, but I'm definitely NOT a maintainer of any nixos module
