@@ -1,17 +1,19 @@
-From: "solson" <solson@users.noreply.github.com>
+From: "adevress" <adevress@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Simplify fetchurl assertion logic.
-Date: Fri, 19 Feb 2016 09:12:00 +0000
-Message-ID: <13111.c186124618@nixpkgs.nixlore.dev>
-In-Reply-To: <13111@nixpkgs.nixlore.dev>
-References: <13111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add a new nixpkg vmmlib. A vector and matrix C++ library
+Date: Fri, 19 Feb 2016 09:14:16 +0000
+Message-ID: <13117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13111#issuecomment-186124618
-X-GitHub-Login: solson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13117
+X-GitHub-Login: adevress
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I'll do that. ~~Currently the `url` is ignored if `urls` is nonempty.~~
+Request to include vmmlib in NixOS. vmmlib is a matrix and vector C++ template and header-based library oriented for 3D and geometry.
 
-EDIT: Oh, I totally had it backwards in my head, too. I'll reword my commit message.
+It is already packaged in the major linux distributions ( Debian, RedHat ), this is in order to include it in NixOS.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13117
+base-commit: 360b5ab9b6ef8fd5e61b5362c9c8ad8d1a7fd976
