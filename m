@@ -1,15 +1,18 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape: add numpy to runtime path
-Date: Thu, 18 Feb 2016 19:10:04 +0000
-Message-ID: <13050.c185866728@nixpkgs.nixlore.dev>
-In-Reply-To: <13050@nixpkgs.nixlore.dev>
-References: <13050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Disable networking.firewall by default
+Date: Fri, 19 Feb 2016 01:48:17 +0000
+Message-ID: <12957.c186008337@nixpkgs.nixlore.dev>
+In-Reply-To: <12957@nixpkgs.nixlore.dev>
+References: <12957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13050#issuecomment-185866728
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12957#issuecomment-186008337
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-numpy is 18 MB.
+I am in favor of disabling the firewall by default.
+
+Back as a new user I was astounded that my `python -m http.server` &c. were not working. After some search I found out about the firewall, but it induced a considerable amount of stress.
+I think the principle of least astonishment should be applied in this case.
