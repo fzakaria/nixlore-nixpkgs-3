@@ -1,15 +1,17 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Gazebo multi-robot simulator and dependencies to nixpkgs
-Date: Fri, 19 Feb 2016 10:31:02 +0000
-Message-ID: <13085.c186160928@nixpkgs.nixlore.dev>
-In-Reply-To: <13085@nixpkgs.nixlore.dev>
-References: <13085@nixpkgs.nixlore.dev>
+Subject: Re: passwd root - installs password hash into world-readable /etc/passwd
+Date: Fri, 19 Feb 2016 10:33:42 +0000
+Message-ID: <13079.c186161449@nixpkgs.nixlore.dev>
+In-Reply-To: <13079@nixpkgs.nixlore.dev>
+References: <13079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13085#issuecomment-186160928
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13079#issuecomment-186161449
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Compiled, and it's working, thanks) Travis fails because licence apache is called asl20
+I would also be interested in hearing what upstream has to say.
+
+@tera-torn next time you install nixos, use `nixos-install --chroot`. Nowadays chroots are more complicated that they used to unfortunately.
