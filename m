@@ -1,22 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-option trips upon types.submodule
-Date: Fri, 19 Feb 2016 10:38:13 +0000
-Message-ID: <13121@nixpkgs.nixlore.dev>
+Subject: Re: nodejs default version / outdated nodejs
+Date: Fri, 19 Feb 2016 10:47:01 +0000
+Message-ID: <13103.c186168232@nixpkgs.nixlore.dev>
+In-Reply-To: <13103@nixpkgs.nixlore.dev>
+References: <13103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13121
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13103#issuecomment-186168232
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nixos-option services.mwlib.nslave.http.port
-An error occurred while looking for attribute names.
-8898
-```
-
-cc @nbp
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/13121
+@gilligan sure, hit me on IRC if you want some help. I might not respond quickly so make just to stay logged. The first thing we can do is to update the 5.x node release without changing the default.
