@@ -1,17 +1,34 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "Michael Raitza" <spacefrogg-github@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Evince: Add XPS file support
-Date: Fri, 19 Feb 2016 19:21:46 +0000
-Message-ID: <13133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnome3.libgxps: Fix dependency propagation bug
+Date: Fri, 19 Feb 2016 19:21:47 +0000
+Message-ID: <13133.patch.6d6a7881efea@nixpkgs.nixlore.dev>
+In-Reply-To: <13133@nixpkgs.nixlore.dev>
+References: <13133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13133/commits/6d6a7881efea68cadd1237a4c3f0bb652a7157b1
 X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds optional XPS (XML Paper Specification) file support to `evince`. It fixes `libgxps` in the passing, which did not propagate `libarchive` (but which is needed in order to use `libgxps`).
-
+Packages that want to use libgxps also need libarchive, thus it is moved
+to propagatedBuildInputs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/13133
-base-commit: 5ed9176c52e4ceed2755a19b3e8357a0772de8ff
+ pkgs/desktops/gnome-3/3.18/core/libgxps/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/gnome-3/3.18/core/libgxps/default.nix b/pkgs/desktops/gnome-3/3.18/core/libgxps/default.nix
+index 72d307f4f1a7..5168dec203fa 100644
+--- a/pkgs/desktops/gnome-3/3.18/core/libgxps/default.nix
++++ b/pkgs/desktops/gnome-3/3.18/core/libgxps/default.nix
+@@ -10,7 +10,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1gi0b0x0354jyqc48vspk2hg2q1403cf2p9ibj847nzhkdrh9l9r";
+   };
+ 
+-  buildInputs = [ pkgconfig glib cairo libarchive freetype libjpeg libtiff acl openssl bzip2 attr];
++  buildInputs = [ pkgconfig glib cairo freetype libjpeg libtiff acl openssl bzip2 attr];
++  propagatedBuildInputs = [ libarchive ];
+ 
+   configureFlags = "--without-liblcms2";
+ 
