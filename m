@@ -1,21 +1,19 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: libGL not working on non-NixOS (without setting up)
-Date: Thu, 18 Feb 2016 16:08:34 +0000
-Message-ID: <9415.c185794138@nixpkgs.nixlore.dev>
+Date: Fri, 19 Feb 2016 07:14:55 +0000
+Message-ID: <9415.c186099375@nixpkgs.nixlore.dev>
 In-Reply-To: <9415@nixpkgs.nixlore.dev>
 References: <9415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9415#issuecomment-185794138
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9415#issuecomment-186099375
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope we can come up with something that also works outside of NixOS.
+Why do you think `/nix/*` is more suitable than `/run/*`? When I read FHS item on wiki, `/run` seems to fit very well:
 
-It would, in particular, be nice to avoid paths like _/run/opengl-driver{,-32}/lib_ showing up in the Nix expressions as changing them to something more appropriate for non-NixOS environments means you can't use the binary cache.  To that end I would suggest either
-1. stick it under a _nix_ prefixed directory (e.g., _/run/nix/..._ or _/nix/run/..._) as this is less likely to be objectionable on a non-NixOS system, or
-2. parameterize it in the expressions and have hydra build a NixOS version using _/run/..._ and something else more friendly for non-NixOS such as _/nix/run/..._.
+> Run-time variable data: Information about the running system since last boot, e.g., currently logged-in users and running daemons.
 
-With regard the `LD_LIBRARY_PATH`, possibly we should be doing the indirection through something like the `xorg_sys_opengl` package.  That is, a package that provides symlinks from the store directly to outside libraries or (better) symlinks from the store to a second level of indirection symlinks like _/run/opengl-driver{,-32}/lib_ that then symlink to the final libraries.
+Indirection through a package may seem nice at first, but note that it would have to be an inherently impure package, as the symlinks have to lead to different locations based on _configuration_ of your OS. For example on an Ubuntu instance I see it's just in `/usr/lib/nvidia-352/` which will change even on major driver update (!).
