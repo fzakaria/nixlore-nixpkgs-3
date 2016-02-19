@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: make language plugins optional
-Date: Fri, 19 Feb 2016 22:01:54 +0000
-Message-ID: <13092.c186428277@nixpkgs.nixlore.dev>
-In-Reply-To: <13092@nixpkgs.nixlore.dev>
-References: <13092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pycontracts: init at 1.7.9
+Date: Fri, 19 Feb 2016 22:08:08 +0000
+Message-ID: <13138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13092#issuecomment-186428277
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13138
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aneeshusa tnx!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13138
+base-commit: 17aefb1460f9ac0b9647eae3bf0c5d06a2ed0276
