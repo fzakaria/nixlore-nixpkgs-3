@@ -1,15 +1,16 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emem: 0.2.11 -> 0.2.12
-Date: Sat, 20 Feb 2016 02:18:27 +0000
-Message-ID: <13091.closed.1455934707@nixpkgs.nixlore.dev>
-In-Reply-To: <13091@nixpkgs.nixlore.dev>
-References: <13091@nixpkgs.nixlore.dev>
+Subject: Re: buildEnv silently ignore the mime files of packages
+Date: Sat, 20 Feb 2016 03:55:28 +0000
+Message-ID: <13134.c186501583@nixpkgs.nixlore.dev>
+In-Reply-To: <13134@nixpkgs.nixlore.dev>
+References: <13134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13134#issuecomment-186501583
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+What's the value of `XDG_DATA_DIRS` environment variable?
+It should contain the shared-mime-info's `share/mime` directory.
