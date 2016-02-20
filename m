@@ -1,15 +1,17 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: init
-Date: Sat, 20 Feb 2016 13:50:12 +0000
-Message-ID: <13100.c186602794@nixpkgs.nixlore.dev>
-In-Reply-To: <13100@nixpkgs.nixlore.dev>
-References: <13100@nixpkgs.nixlore.dev>
+Subject: Re: Recent changes in gettext break git (at least git-rebase)
+Date: Sat, 20 Feb 2016 13:50:40 +0000
+Message-ID: <13150.c186602923@nixpkgs.nixlore.dev>
+In-Reply-To: <13150@nixpkgs.nixlore.dev>
+References: <13150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13100#issuecomment-186602794
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13150#issuecomment-186602923
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That looks better, although I'd omit the extra section. The "fixes" part should be in the commit message in order to auto close issues, with this you'd be referencing them twice.
+I can reproduce the issue with master. 
+The original culprit is from me: https://github.com/zimbatm/nixpkgs/commit/c38eb526d59e2fcc985a0459e94a6ad30b1d3706
+I am starting to think that we should maybe revert that change until the whole chain is fixed.
