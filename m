@@ -1,17 +1,39 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Gazebo multi-robot simulator and dependencies to nixpkgs
-Date: Sat, 20 Feb 2016 22:11:07 +0000
-Message-ID: <13085.c186691257@nixpkgs.nixlore.dev>
-In-Reply-To: <13085@nixpkgs.nixlore.dev>
-References: <13085@nixpkgs.nixlore.dev>
+Subject: Add a cleaner way to make package wrappers
+Date: Sat, 20 Feb 2016 23:05:15 +0000
+Message-ID: <13156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13085#issuecomment-186691257
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13156
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the gist I linked (click on yarp on my previuous post), I already build it without ace. They say the functions are limited though. 
-Edit: about ace, I tried copying the AUR [PKGBUILD](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=ace) but the problem is it requires [MakeProjectCreator](http://downloads.ociweb.com/MPC/docs/html/MakeProjectCreator.html).
-I need to develop a couple of things fast, so I went back (:sigh:) to my ubuntu install, I'll restart packaging some time soon)
+The current way to make packages wrappers is to use a `*-with-plugins` package.
+
+The original `*-with-plugin` package, [`pidgin-with-plugins`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/instant-messengers/pidgin/wrapper.nix) is mentioning that part of the code could be avoided if `buildEnv` created the directories.
+
+It feels like the wrapper code could be factored out in a cleaner `stdenv.mkWrapper` function.
+
+List of packages currently using this technique:
+- `./pkgs/applications/audio/deadbeef/wrapper.nix`
+- `./pkgs/applications/audio/puredata/wrapper.nix`
+- `./pkgs/applications/networking/instant-messengers/pidgin/wrapper.nix`
+- `./pkgs/tools/inputmethods/fcitx/wrapper.nix`
+- `./pkgs/tools/inputmethods/ibus/wrapper.nix`
+- `./pkgs/applications/misc/rxvt_unicode/wrapper.nix`
+
+Wrappers also raise lint issues (cf #11254 ) that could be fixed by inheriting some of the base package meta attributes:
+
+```
+22:06:18.262 > ibus-with-plugins: Lacks a maintainer
+22:06:18.263 > ibus-with-plugins: Lacks a platform
+22:06:18.263 > ibus-with-plugins: Lacks a license
+22:06:18.263 > ibus-with-plugins: Lacks a description
+```
+
+cc `pidgin-with-plugins` creator @abbradar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13156
