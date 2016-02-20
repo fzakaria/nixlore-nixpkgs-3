@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recent changes in gettext break git (at least git-rebase)
-Date: Sat, 20 Feb 2016 13:47:27 +0000
-Message-ID: <13150.c186601624@nixpkgs.nixlore.dev>
-In-Reply-To: <13150@nixpkgs.nixlore.dev>
-References: <13150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: init
+Date: Sat, 20 Feb 2016 13:50:12 +0000
+Message-ID: <13100.c186602794@nixpkgs.nixlore.dev>
+In-Reply-To: <13100@nixpkgs.nixlore.dev>
+References: <13100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13150#issuecomment-186601624
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13100#issuecomment-186602794
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit above doesn't affect the git -> gettext.sh link; it affects gettext.sh -> (n)gettext.
+That looks better, although I'd omit the extra section. The "fixes" part should be in the commit message in order to auto close issues, with this you'd be referencing them twice.
