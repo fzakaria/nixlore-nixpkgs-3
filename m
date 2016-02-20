@@ -1,15 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.0.19.106.gb8a7150f to 1.0.23.gd6cae15-30
-Date: Sat, 20 Feb 2016 14:02:57 +0000
-Message-ID: <13139.closed.1455976977@nixpkgs.nixlore.dev>
-In-Reply-To: <13139@nixpkgs.nixlore.dev>
-References: <13139@nixpkgs.nixlore.dev>
+Subject: Re: Recent changes in gettext break git (at least git-rebase)
+Date: Sat, 20 Feb 2016 14:03:27 +0000
+Message-ID: <13150.c186607094@nixpkgs.nixlore.dev>
+In-Reply-To: <13150@nixpkgs.nixlore.dev>
+References: <13150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13139
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13150#issuecomment-186607094
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Possible adding
+
+```
+gettext() {
+   @out@/bin/gettext "$1"
+}
+```
+
+to gettext.sh can help
