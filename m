@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: escape sequences displayed verbatim in man ("xterm" terminfo is used)
-Date: Fri, 19 Feb 2016 08:10:21 +0000
-Message-ID: <7269.c186111542@nixpkgs.nixlore.dev>
-In-Reply-To: <7269@nixpkgs.nixlore.dev>
-References: <7269@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_It=E2=80=99s_easy_to_miss_that_nix-channel_has_different_co?= =?utf-8?q?ntexts?=
+Date: Sat, 20 Feb 2016 18:40:00 +0000
+Message-ID: <7113.c186664610@nixpkgs.nixlore.dev>
+In-Reply-To: <7113@nixpkgs.nixlore.dev>
+References: <7113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7269#issuecomment-186111542
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7113#issuecomment-186664610
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try with `PAGER=less man man`, this breaks on NixOS but works on e.g. Arch and Ubuntu. The reason seems to be that they are pulling the `man` binary from the GNU `man-db` package, whereas we're using something different.
+I can't understand your problem. If you have systemwide channel - surely you need to call `nix-channel` as root..
