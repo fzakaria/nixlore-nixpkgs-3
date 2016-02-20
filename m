@@ -1,15 +1,20 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pijul: 0.2-6ab9ba
-Date: Sat, 20 Feb 2016 14:44:01 +0000
-Message-ID: <13027.c186619366@nixpkgs.nixlore.dev>
-In-Reply-To: <13027@nixpkgs.nixlore.dev>
-References: <13027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Disable networking.firewall by default
+Date: Sat, 20 Feb 2016 16:29:13 +0000
+Message-ID: <12957.c186641905@nixpkgs.nixlore.dev>
+In-Reply-To: <12957@nixpkgs.nixlore.dev>
+References: <12957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13027#issuecomment-186619366
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12957#issuecomment-186641905
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged. Thanks!
+> So blocking avahi functionality (with services.avahi enabled) is the intended behavior? I think not.
+
+When a firewall is turned on it blocks _all_ traffic by default. This _is_ the intended behaviour.
+I am sorry that you are unable to discuss this rationally.
+I don't want to do anything about _that_. I also do not want to discuss this any further.
+This thread is becoming silly.
