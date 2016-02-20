@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "codyopel" <codyopel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcmanx-gtk2: init at 1.3
-Date: Sat, 20 Feb 2016 11:50:59 +0000
-Message-ID: <13149.c186577475@nixpkgs.nixlore.dev>
-In-Reply-To: <13149@nixpkgs.nixlore.dev>
-References: <13149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libinput: 1.1.6 -> 1.2.0
+Date: Sat, 20 Feb 2016 11:55:12 +0000
+Message-ID: <13147.c186577665@nixpkgs.nixlore.dev>
+In-Reply-To: <13147@nixpkgs.nixlore.dev>
+References: <13147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13149#issuecomment-186577475
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13147#issuecomment-186577665
+X-GitHub-Login: codyopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @vcunat, @ip1981 and @7c6f434c to be potential reviewers
+@colemickens 
+
+libinput 1.1.8 is out
