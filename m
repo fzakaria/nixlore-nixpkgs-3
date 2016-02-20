@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: 1.1.6 -> 1.2.0
-Date: Sat, 20 Feb 2016 11:47:19 +0000
-Message-ID: <13147.c186577205@nixpkgs.nixlore.dev>
-In-Reply-To: <13147@nixpkgs.nixlore.dev>
-References: <13147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpv: 0.14.0 -> 0.15.0
+Date: Sat, 20 Feb 2016 11:47:21 +0000
+Message-ID: <13148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13147#issuecomment-186577205
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13148
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @codyopel, @wkennington and @edolstra to be potential reviewers
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13148
+base-commit: c576d1a97bb7aa6165c6e9f50bd21a22bdbd56f9
