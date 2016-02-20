@@ -1,15 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "fxfactorial" <fxfactorial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ugarit-manifest-maker: init at 0.1
-Date: Sat, 20 Feb 2016 00:11:28 +0000
-Message-ID: <13089.merged.1455927088@nixpkgs.nixlore.dev>
-In-Reply-To: <13089@nixpkgs.nixlore.dev>
-References: <13089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ios-cross-compile: init at Feb 16, 2016
+Date: Sat, 20 Feb 2016 00:14:29 +0000
+Message-ID: <13143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13089
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13143
+X-GitHub-Login: fxfactorial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13b416765db46bc114c1fdc44ad00cf53b52040b.
+Provides an armv7 clang cross compiler for Linux for up the latest iOS SDK, iOS 9.2.
+
+Compile iOS code on Linux.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13143
+base-commit: 2919200db320b8d34f074bf5426e4cddddc515a5
