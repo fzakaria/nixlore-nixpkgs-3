@@ -1,31 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildEnv silently ignore the mime files of packages
-Date: Sun, 21 Feb 2016 05:46:20 +0000
-Message-ID: <13134.c186749616@nixpkgs.nixlore.dev>
-In-Reply-To: <13134@nixpkgs.nixlore.dev>
-References: <13134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: update gssapi patch to match the openssh version
+Date: Sun, 21 Feb 2016 06:13:58 +0000
+Message-ID: <13141.c186755618@nixpkgs.nixlore.dev>
+In-Reply-To: <13141@nixpkgs.nixlore.dev>
+References: <13141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13134#issuecomment-186749616
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13141#issuecomment-186755618
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For buildEnv,
-commit 99e825a ignore mime databases from packages, and add a hook to build them.
-commit 3c82466 remove the hook and suggest to do it in `postBuild`.
-
-Hi @a1russell, for now I think you can update the mime database manually, like:
-
-```
-    x = buildEnv {
-      name = "a";
-      paths = [ keepassx shared_mime_info ];
-      postBuild = ''
-        $out/bin/update-mime-database $out/share/mime
-      '';
-    };
-
-
-```
+I don't quite understand what's causing the build breakage - but I'm pretty sure it is not caused by this change.  SSL error connecting to pkgs.fedoraproject.org maybe?
