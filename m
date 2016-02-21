@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: Printers
-Date: Sun, 21 Feb 2016 19:20:21 +0000
-Message-ID: <13300.c186894147@nixpkgs.nixlore.dev>
-In-Reply-To: <13300@nixpkgs.nixlore.dev>
-References: <13300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ddclient: add meta.platforms
+Date: Sun, 21 Feb 2016 19:25:23 +0000
+Message-ID: <13323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13300#issuecomment-186894147
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13323
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Three months ago I used this to configure printing. This is a good article and should go into the manual
+ddclient is Linux only since iproute is.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13323
+base-commit: 9482be59e77721aec98a862de4a2f65382f65fcb
