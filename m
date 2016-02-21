@@ -1,17 +1,16 @@
 From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wiki: Hydra.nixos.org
-Date: Sun, 21 Feb 2016 20:35:40 +0000
-Message-ID: <13352@nixpkgs.nixlore.dev>
+Subject: wiki: Installing Hydra on Ubuntu
+Date: Sun, 21 Feb 2016 20:36:03 +0000
+Message-ID: <13353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13353
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixos.org/wiki/Hydra.nixos.org
-https://nixos.org/wiki/Hydra
+https://nixos.org/wiki/Installing_Hydra_on_Ubuntu
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/13352
+GitHub: https://github.com/NixOS/nixpkgs/issues/13353
