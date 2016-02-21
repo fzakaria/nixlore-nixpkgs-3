@@ -1,16 +1,16 @@
 From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wiki: Xfce
-Date: Sun, 21 Feb 2016 20:31:11 +0000
-Message-ID: <13340@nixpkgs.nixlore.dev>
+Subject: wiki: Setup Mesos
+Date: Sun, 21 Feb 2016 20:31:37 +0000
+Message-ID: <13341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13341
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixos.org/wiki/Xfce
+https://nixos.org/wiki/Setup_Mesos
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/13340
+GitHub: https://github.com/NixOS/nixpkgs/issues/13341
