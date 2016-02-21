@@ -1,15 +1,22 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "solson" <solson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: update gssapi patch to match the openssh version
-Date: Sun, 21 Feb 2016 06:13:58 +0000
-Message-ID: <13141.c186755618@nixpkgs.nixlore.dev>
-In-Reply-To: <13141@nixpkgs.nixlore.dev>
-References: <13141@nixpkgs.nixlore.dev>
+Subject: `gist` package dies looking for `bundler/setup`
+Date: Sun, 21 Feb 2016 06:57:41 +0000
+Message-ID: <13158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13141#issuecomment-186755618
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13158
+X-GitHub-Login: solson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't quite understand what's causing the build breakage - but I'm pretty sure it is not caused by this change.  SSL error connecting to pkgs.fedoraproject.org maybe?
+`nix-shell -p gist --run gist` get me this error:
+```
+/nix/store/h4sibipp5fp83nk100mrp8qhypvd8lr9-ruby-2.3.0-p0/lib/ruby/2.3.0/rubygems/core_ext/kernel_require.rb:55:in `require': cannot load such file -- bundler/setup (LoadError)
+        from /nix/store/h4sibipp5fp83nk100mrp8qhypvd8lr9-ruby-2.3.0-p0/lib/ruby/2.3.0/rubygems/core_ext/kernel_require.rb:55:in `require'
+        from /run/current-system/sw/bin/gist:16:in `<main>'
+```
+`nix-shell -p gist bundler --run gist`, on the other hand, works flawlessly. But I'm not sure if adding the bundler package as a dependency would be the right way to fix this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13158
