@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Idea: option to make pure wrappers
-Date: Sun, 21 Feb 2016 07:16:28 +0000
-Message-ID: <13130.c186763693@nixpkgs.nixlore.dev>
-In-Reply-To: <13130@nixpkgs.nixlore.dev>
-References: <13130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emem: 0.2.11 -> 0.2.12
+Date: Sun, 21 Feb 2016 08:09:57 +0000
+Message-ID: <13091.merged.1456042197@nixpkgs.nixlore.dev>
+In-Reply-To: <13091@nixpkgs.nixlore.dev>
+References: <13091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13130#issuecomment-186763693
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13091
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The wrapping itself is relatively easy, I believe, but it seems hard to decide what variables to leave by default and it's per-package work. It may cause confusion, too, IMHO.
+Merged into master as 7e9a7a3b0fc059dba45db6554c8cdb56c0b74a8c.
