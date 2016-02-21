@@ -1,17 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "volhovm" <volhovm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide a way to localize the NixOS manual
-Date: Sun, 21 Feb 2016 08:46:44 +0000
-Message-ID: <13153.c186776165@nixpkgs.nixlore.dev>
-In-Reply-To: <13153@nixpkgs.nixlore.dev>
-References: <13153@nixpkgs.nixlore.dev>
+Subject: Minitube's play control icons are missing
+Date: Sun, 21 Feb 2016 08:49:40 +0000
+Message-ID: <13159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13153#issuecomment-186776165
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13159
+X-GitHub-Login: volhovm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So you feel that i18n should best start with the manual(s)? (and not e.g. with user-facing strings output by nix*)
+I'm on nixos `16.03pre76756.885acea` with `xmonad` dm. For some reason, button icons in `minitube 2.4` are not working. Here's how it looks like:
 
-/cc @nbp due to mentioning i18n some time ago.
+http://i.imgur.com/jjL7UVB.png
+
+There are play/stop/forward buttons over there.
+
+I'm also experiencing something similar with `thunderbird`:
+
+http://i.imgur.com/yqGrCr2.png
+
+As you can see, there are some artifacts on button images and they change if i press the button. I don't know if these issues are related, but, who knows.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13159
