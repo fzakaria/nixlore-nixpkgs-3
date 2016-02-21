@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment.evisum: 2.0.19 -> 2.0.21
-Date: Mon, 14 Dec 2026 18:54:34 +0000
-Message-ID: <600387.merged.1797274474@nixpkgs.nixlore.dev>
-In-Reply-To: <600387@nixpkgs.nixlore.dev>
-References: <600387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] staruml: init at 2.6.0
+Date: Sun, 21 Feb 2016 18:43:23 +0000
+Message-ID: <13254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600387
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13254
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c8786b8664840531c13958b46ffad2e275bdbf5.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13254
+base-commit: 9482be59e77721aec98a862de4a2f65382f65fcb
