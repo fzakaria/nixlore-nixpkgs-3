@@ -1,16 +1,16 @@
 From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wiki: Gitlab
-Date: Sun, 21 Feb 2016 19:07:23 +0000
-Message-ID: <13303@nixpkgs.nixlore.dev>
+Subject: wiki: Hardened NixOS
+Date: Sun, 21 Feb 2016 19:07:39 +0000
+Message-ID: <13304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13304
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixos.org/wiki/Gitlab
+https://nixos.org/wiki/Hardened_NixOS
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/13303
+GitHub: https://github.com/NixOS/nixpkgs/issues/13304
