@@ -1,41 +1,33 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] buildPythonPackage: add installFlags
-Date: Sun, 21 Feb 2016 16:49:41 +0000
-Message-ID: <13165.patch.895f51222e9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.pip: force installing
+Date: Sun, 21 Feb 2016 16:49:42 +0000
+Message-ID: <13165.patch.b08c0472e1cb@nixpkgs.nixlore.dev>
 In-Reply-To: <13165@nixpkgs.nixlore.dev>
 References: <13165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13165/commits/895f51222e9aa87b11028502d3cd2895c1d91dda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13165/commits/b08c0472e1cb4644cef4532186bac784f60c33b3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/generic/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/generic/default.nix b/pkgs/development/python-modules/generic/default.nix
-index 15f369a44f2d..1fdbd4ffc0bd 100644
---- a/pkgs/development/python-modules/generic/default.nix
-+++ b/pkgs/development/python-modules/generic/default.nix
-@@ -42,6 +42,9 @@
- # generated binaries.
- , makeWrapperArgs ? []
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f925e688933e..17d5bb6d03a4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15067,6 +15067,10 @@ in modules // {
+       sha256 = "46f4bd0d8dfd51125a554568d646fe4200a3c2c6c36b9f2d06d2212148439521";
+     };
  
-+# Additional flags to pass to "pip install".
-+, installFlags ? []
++    # pip detects that we already have bootstrapped_pip "installed", so we need
++    # to force it a little.
++    installFlags = [ "--ignore-installed" ];
 +
- , ... } @ attrs:
+     buildInputs = with self; [ mock scripttest virtualenv pytest ];
+   };
  
- 
-@@ -95,7 +98,7 @@ python.stdenv.mkDerivation (builtins.removeAttrs attrs ["disabled" "doCheck"] //
-     export PYTHONPATH="$out/${python.sitePackages}:$PYTHONPATH"
- 
-     pushd dist
--    ${bootstrapped-pip}/bin/pip install *.whl --no-index --prefix=$out --no-cache
-+    ${bootstrapped-pip}/bin/pip install *.whl --no-index --prefix=$out --no-cache ${toString installFlags}
-     popd
- 
-     runHook postInstall
