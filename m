@@ -1,196 +1,79 @@
 From: "Arnold Krille" <arnold@arnoldarts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] Sort the container tests into two subtests
-Date: Sun, 21 Feb 2016 17:42:18 +0000
-Message-ID: <13181.patch.272eec10b92c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] Try to get the dependencies for containers->veth-pairs to work
+Date: Sun, 21 Feb 2016 17:42:19 +0000
+Message-ID: <13181.patch.ccce2ac7f32c@nixpkgs.nixlore.dev>
 In-Reply-To: <13181@nixpkgs.nixlore.dev>
 References: <13181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13181/commits/272eec10b92cfcacbf61d3a1c0393beb4a58ab74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13181/commits/ccce2ac7f32c4b6a17b2f3f46a29c3e17035ef78
 X-GitHub-Login: kampfschlaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Sadly this doesn't (yet) restart the veth-pairs on the second start of the
+container.
 ---
- nixos/tests/containers.nix | 158 +++++++++++++++++++------------------
- 1 file changed, 82 insertions(+), 76 deletions(-)
+ nixos/modules/tasks/network-interfaces-scripted.nix | 13 ++++++++-----
+ nixos/modules/tasks/network-interfaces.nix          |  2 +-
+ 2 files changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/tests/containers.nix b/nixos/tests/containers.nix
-index ce36a7e0588f..905f8f0d6a3f 100644
---- a/nixos/tests/containers.nix
-+++ b/nixos/tests/containers.nix
-@@ -29,91 +29,97 @@ import ./make-test.nix ({ pkgs, ...} : {
+diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
+index 682a3c6f9548..835cd522a632 100644
+--- a/nixos/modules/tasks/network-interfaces-scripted.nix
++++ b/nixos/modules/tasks/network-interfaces-scripted.nix
+@@ -110,7 +110,7 @@ in
+           { description = "Address configuration of ${i.name}";
+             wantedBy = [ "network-interfaces.target" ];
+             before = [ "network-interfaces.target" ];
+-            bindsTo = [ (subsystemDevice i.name) ];
++            bindsTo = if config.boot.isContainer then [] else [ (subsystemDevice i.name) ];
+             after = [ (subsystemDevice i.name) "network-pre.target" ];
+             serviceConfig.Type = "oneshot";
+             serviceConfig.RemainAfterExit = true;
+@@ -335,14 +335,15 @@ in
+           ({
+             description = "Veth Pair ${n}";
+             wantedBy = [ "network.target" (subsystemDevice n) ];
+-            after = [ "network-pre.target" ] ++ mapAttrsToList (name: container:
++            after = [ "network-pre.target" ];
++            before = [ "network-interfaces.target" (subsystemDevice n) ];
++            requiredBy = mapAttrsToList (name: container:
+               "container@${name}.service"
+             ) (
+               filterAttrs (name: container:
+-                any (i: i == n) container.interfaces
++                any (i: i == v.peername) container.interfaces
+               ) config.containers
+             );
+-            before = [ "network-interfaces.target" (subsystemDevice n) ];
+             serviceConfig.type = "oneshot";
+             serviceConfig.RemainAfterExit = true;
+             path = [ pkgs.iproute ];
+@@ -352,9 +353,11 @@ in
+               ip link add name "${n}" type veth peer name "${v.peername}"
+               ip link set "${n}" up
+               ip link set "${v.peername}" up
++              ip link show "${n}"
+             '';
+             postStop = ''
+-              ip link delete "${n}"
++              # ignore if the device is already gone
++              ip link show "${n}" >/dev/null 2>&1 && ip link delete "${n}" || exit 0
+             '';
+           });
  
-   testScript =
-     ''
--      $machine->succeed("nixos-container list") =~ /webserver/ or die;
--
--      # Start the webserver container.
--      $machine->succeed("nixos-container start webserver");
--
--      # Since "start" returns after the container has reached
--      # multi-user.target, we should now be able to access it.
--      my $ip = $machine->succeed("nixos-container show-ip webserver");
--      chomp $ip;
--      #$machine->succeed("ping -c1 $ip"); # FIXME
--      $machine->succeed("curl --fail http://$ip/ > /dev/null");
--
--      # Stop the container.
--      $machine->succeed("nixos-container stop webserver");
--      $machine->fail("curl --fail --connect-timeout 2 http://$ip/ > /dev/null");
--
--      # Make sure we have a NixOS tree (required by ‘nixos-container create’).
--      $machine->succeed("PAGER=cat nix-env -qa -A nixos.hello >&2");
--
--      # Create some containers imperatively.
--      my $id1 = $machine->succeed("nixos-container create foo --ensure-unique-name");
--      chomp $id1;
--      $machine->log("created container $id1");
--
--      my $id2 = $machine->succeed("nixos-container create foo --ensure-unique-name");
--      chomp $id2;
--      $machine->log("created container $id2");
--
--      die if $id1 eq $id2;
--
--      # Put the root of $id2 into a bind mount.
--      $machine->succeed(
--        "mv /var/lib/containers/$id2 /id2-bindmount",
--        "mount --bind /id2-bindmount /var/lib/containers/$id1"
--      );
--
--      my $ip1 = $machine->succeed("nixos-container show-ip $id1");
--      chomp $ip1;
--      my $ip2 = $machine->succeed("nixos-container show-ip $id2");
--      chomp $ip2;
--      die if $ip1 eq $ip2;
--
--      # Create a directory and a file we can later check if it still exists
--      # after destruction of the container.
--      $machine->succeed(
--        "mkdir /nested-bindmount",
--        "echo important data > /nested-bindmount/dummy",
--      );
--
--      # Create a directory with a dummy file and bind-mount it into both
--      # containers.
--      foreach ($id1, $id2) {
--        my $importantPath = "/var/lib/containers/$_/very/important/data";
-+      $machine->waitForUnit("network.target");
-+
-+      subtest "container webserver", sub {
-+        $machine->succeed("nixos-container list") =~ /webserver/ or die;
-+
-+        # Start the webserver container.
-+        $machine->succeed("nixos-container start webserver");
-+
-+        # Since "start" returns after the container has reached
-+        # multi-user.target, we should now be able to access it.
-+        my $ip = $machine->succeed("nixos-container show-ip webserver");
-+        chomp $ip;
-+        #$machine->succeed("ping -c1 $ip"); # FIXME
-+        $machine->succeed("curl --fail http://$ip/ > /dev/null");
-+
-+        # Stop the container.
-+        $machine->succeed("nixos-container stop webserver");
-+        $machine->fail("curl --fail --connect-timeout 2 http://$ip/ > /dev/null");
-+
-+        # Destroying a declarative container should fail.
-+        $machine->fail("nixos-container destroy webserver");
-+      };
-+
-+      subtest "imperative containers", sub {
-+        # Make sure we have a NixOS tree (required by ‘nixos-container create’).
-+        $machine->succeed("PAGER=cat nix-env -qa -A nixos.hello >&2");
-+
-+        # Create some containers imperatively.
-+        my $id1 = $machine->succeed("nixos-container create foo --ensure-unique-name");
-+        chomp $id1;
-+        $machine->log("created container $id1");
-+
-+        my $id2 = $machine->succeed("nixos-container create foo --ensure-unique-name");
-+        chomp $id2;
-+        $machine->log("created container $id2");
-+
-+        die if $id1 eq $id2;
-+
-+        # Put the root of $id2 into a bind mount.
-+        $machine->succeed(
-+          "mv /var/lib/containers/$id2 /id2-bindmount",
-+          "mount --bind /id2-bindmount /var/lib/containers/$id1"
-+        );
-+
-+        my $ip1 = $machine->succeed("nixos-container show-ip $id1");
-+        chomp $ip1;
-+        my $ip2 = $machine->succeed("nixos-container show-ip $id2");
-+        chomp $ip2;
-+        die if $ip1 eq $ip2;
-+
-+        # Create a directory and a file we can later check if it still exists
-+        # after destruction of the container.
-         $machine->succeed(
--          "mkdir -p $importantPath",
--          "mount --bind /nested-bindmount $importantPath"
-+          "mkdir /nested-bindmount",
-+          "echo important data > /nested-bindmount/dummy",
-         );
--      }
- 
--      # Start one of them.
--      $machine->succeed("nixos-container start $id1");
-+        # Create a directory with a dummy file and bind-mount it into both
-+        # containers.
-+        foreach ($id1, $id2) {
-+          my $importantPath = "/var/lib/containers/$_/very/important/data";
-+          $machine->succeed(
-+            "mkdir -p $importantPath",
-+            "mount --bind /nested-bindmount $importantPath"
-+          );
-+        }
- 
--      # Execute commands via the root shell.
--      $machine->succeed("nixos-container run $id1 -- uname") =~ /Linux/ or die;
-+        # Start one of them.
-+        $machine->succeed("nixos-container start $id1");
- 
--      # Stop and start (regression test for #4989)
--      $machine->succeed("nixos-container stop $id1");
--      $machine->succeed("nixos-container start $id1");
-+        # Execute commands via the root shell.
-+        $machine->succeed("nixos-container run $id1 -- uname") =~ /Linux/ or die;
- 
--      # Execute commands via the root shell.
--      $machine->succeed("nixos-container run $id1 -- uname") =~ /Linux/ or die;
-+        # Stop and start (regression test for #4989)
-+        $machine->succeed("nixos-container stop $id1");
-+        $machine->succeed("nixos-container start $id1");
- 
--      # Destroy the containers.
--      $machine->succeed("nixos-container destroy $id1");
--      $machine->succeed("nixos-container destroy $id2");
-+        # Execute commands via the root shell.
-+        $machine->succeed("nixos-container run $id1 -- uname") =~ /Linux/ or die;
- 
--      $machine->succeed(
--        # Check whether destruction of any container has killed important data
--        "grep -qF 'important data' /nested-bindmount/dummy",
--        # Ensure that the container path is gone
--        "test ! -e /var/lib/containers/$id1"
--      );
-+        # Destroy the containers.
-+        $machine->succeed("nixos-container destroy $id1");
-+        $machine->succeed("nixos-container destroy $id2");
- 
--      # Destroying a declarative container should fail.
--      $machine->fail("nixos-container destroy webserver");
-+        $machine->succeed(
-+          # Check whether destruction of any container has killed important data
-+          "grep -qF 'important data' /nested-bindmount/dummy",
-+          # Ensure that the container path is gone
-+          "test ! -e /var/lib/containers/$id1"
-+        );
-+      };
-     '';
- 
- })
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index 30191359a944..d3de71d66925 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -770,7 +770,7 @@ in
+       { description = "Link configuration of ${i.name}";
+         wantedBy = [ "network-interfaces.target" ];
+         before = [ "network-interfaces.target" ];
+-        bindsTo = [ (subsystemDevice i.name) ];
++        bindsTo = if config.boot.isContainer then [] else [ (subsystemDevice i.name) ];
+         after = [ (subsystemDevice i.name) "network-pre.target" ];
+         path = [ pkgs.iproute ];
+         serviceConfig = {
