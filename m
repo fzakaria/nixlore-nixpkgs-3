@@ -1,15 +1,21 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] staruml: init at 2.6.0
-Date: Sun, 21 Feb 2016 19:56:42 +0000
-Message-ID: <13254.merged.1456084602@nixpkgs.nixlore.dev>
-In-Reply-To: <13254@nixpkgs.nixlore.dev>
-References: <13254@nixpkgs.nixlore.dev>
+Subject: Re: wiki: Vagrant
+Date: Sun, 21 Feb 2016 20:21:40 +0000
+Message-ID: <13292.c186906436@nixpkgs.nixlore.dev>
+In-Reply-To: <13292@nixpkgs.nixlore.dev>
+References: <13292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13254
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13292#issuecomment-186906436
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d1075b8ce96c22097d101a8fb21090a96c56d16.
+I haven't touched those for a while now because I switched to NixOS.
+
+They could be useful for people on other OSes if they want to deploy with nixops for example. Or just try nixos out. If I where to do it again I would try to generate the box from our virtualbox release.
+
+That being said, I never quite managed to setup nixops to use the vagrant image as a remote builder and I could also have used the official Virtualbox image instead.
+
+@garbas imported the wiki page into the issue for posterity. Converted using `pandoc -f mediawiki -t markdown_github Vagrant.mediawiki > Vagrant.md`
