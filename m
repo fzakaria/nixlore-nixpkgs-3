@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add new package neuron. Neuron network simulation framework
-Date: Sun, 21 Feb 2016 15:31:42 +0000
-Message-ID: <13122.merged.1456068702@nixpkgs.nixlore.dev>
-In-Reply-To: <13122@nixpkgs.nixlore.dev>
-References: <13122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Python PIP fix, fixes #12190, closes #13035
+Date: Sun, 21 Feb 2016 16:49:40 +0000
+Message-ID: <13165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13122
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13165
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45c97925ddb7bf24c8bf2a6c0043a6c7d985e4f4.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13165
+base-commit: a6638c62a84a5208251cf40cceade9c472a47217
