@@ -1,20 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wiki: Microsoft Surface Pro 3
-Date: Sun, 21 Feb 2016 17:13:18 +0000
-Message-ID: <13167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] requests2: 2.8.1 -> 2.9.1
+Date: Sun, 21 Feb 2016 17:13:24 +0000
+Message-ID: <13116.c186861953@nixpkgs.nixlore.dev>
+In-Reply-To: <13116@nixpkgs.nixlore.dev>
+References: <13116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13167
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13116#issuecomment-186861953
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixos.org/wiki/Microsoft_Surface_Pro_3
-
-Above configuration for "Microsoft Surface Pro 3" should be moved to [nixos-hardware](https://github.com/ehmry/nixos-hardware) repo.
-
-ping @ehmry
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/13167
+Thanks for the update. Did you test whether all dependents still build?
