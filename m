@@ -1,15 +1,20 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gettext: 0.19.6 -> 0.19.7
-Date: Sun, 21 Feb 2016 13:14:13 +0000
-Message-ID: <13145.c186821017@nixpkgs.nixlore.dev>
-In-Reply-To: <13145@nixpkgs.nixlore.dev>
-References: <13145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thunderbird-bin: 38.5.1 -> 38.6.0
+Date: Sun, 21 Feb 2016 13:18:09 +0000
+Message-ID: <13162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13145#issuecomment-186821017
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13162
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I bet it needs pkgconfig to find it. I agree, let's use the bundled version for now and make gettextWithExpat a deprecated alias.
+- Various security fixes.
+- Filters ran on a different folder than selected
+
+https://www.mozilla.org/en-US/thunderbird/38.6.0/releasenotes/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13162
+base-commit: dc3a1bff576cd73ff7043c113d722842ec360f40
