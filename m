@@ -1,16 +1,16 @@
 From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wiki: Pidgin with OTR
-Date: Sun, 21 Feb 2016 18:41:28 +0000
-Message-ID: <13248@nixpkgs.nixlore.dev>
+Subject: wiki: PHP
+Date: Sun, 21 Feb 2016 18:41:46 +0000
+Message-ID: <13249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13249
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixos.org/wiki/Pidgin_with_OTR
+https://nixos.org/wiki/PHP
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/13248
+GitHub: https://github.com/NixOS/nixpkgs/issues/13249
