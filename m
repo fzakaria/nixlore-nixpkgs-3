@@ -1,79 +1,111 @@
 From: "Arnold Krille" <arnold@arnoldarts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] Try to get the dependencies for containers->veth-pairs to work
-Date: Sun, 21 Feb 2016 17:42:19 +0000
-Message-ID: <13181.patch.ccce2ac7f32c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] Test veth-pairs with containers.
+Date: Sun, 21 Feb 2016 17:42:20 +0000
+Message-ID: <13181.patch.1b7558dd19f6@nixpkgs.nixlore.dev>
 In-Reply-To: <13181@nixpkgs.nixlore.dev>
 References: <13181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13181/commits/ccce2ac7f32c4b6a17b2f3f46a29c3e17035ef78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13181/commits/1b7558dd19f6490972a7f16da6a64879bfedf841
 X-GitHub-Login: kampfschlaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sadly this doesn't (yet) restart the veth-pairs on the second start of the
-container.
 ---
- nixos/modules/tasks/network-interfaces-scripted.nix | 13 ++++++++-----
- nixos/modules/tasks/network-interfaces.nix          |  2 +-
- 2 files changed, 9 insertions(+), 6 deletions(-)
+ nixos/tests/containers.nix | 68 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 68 insertions(+)
 
-diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-index 682a3c6f9548..835cd522a632 100644
---- a/nixos/modules/tasks/network-interfaces-scripted.nix
-+++ b/nixos/modules/tasks/network-interfaces-scripted.nix
-@@ -110,7 +110,7 @@ in
-           { description = "Address configuration of ${i.name}";
-             wantedBy = [ "network-interfaces.target" ];
-             before = [ "network-interfaces.target" ];
--            bindsTo = [ (subsystemDevice i.name) ];
-+            bindsTo = if config.boot.isContainer then [] else [ (subsystemDevice i.name) ];
-             after = [ (subsystemDevice i.name) "network-pre.target" ];
-             serviceConfig.Type = "oneshot";
-             serviceConfig.RemainAfterExit = true;
-@@ -335,14 +335,15 @@ in
-           ({
-             description = "Veth Pair ${n}";
-             wantedBy = [ "network.target" (subsystemDevice n) ];
--            after = [ "network-pre.target" ] ++ mapAttrsToList (name: container:
-+            after = [ "network-pre.target" ];
-+            before = [ "network-interfaces.target" (subsystemDevice n) ];
-+            requiredBy = mapAttrsToList (name: container:
-               "container@${name}.service"
-             ) (
-               filterAttrs (name: container:
--                any (i: i == n) container.interfaces
-+                any (i: i == v.peername) container.interfaces
-               ) config.containers
-             );
--            before = [ "network-interfaces.target" (subsystemDevice n) ];
-             serviceConfig.type = "oneshot";
-             serviceConfig.RemainAfterExit = true;
-             path = [ pkgs.iproute ];
-@@ -352,9 +353,11 @@ in
-               ip link add name "${n}" type veth peer name "${v.peername}"
-               ip link set "${n}" up
-               ip link set "${v.peername}" up
-+              ip link show "${n}"
-             '';
-             postStop = ''
--              ip link delete "${n}"
-+              # ignore if the device is already gone
-+              ip link show "${n}" >/dev/null 2>&1 && ip link delete "${n}" || exit 0
-             '';
-           });
+diff --git a/nixos/tests/containers.nix b/nixos/tests/containers.nix
+index 905f8f0d6a3f..7a59732d0764 100644
+--- a/nixos/tests/containers.nix
++++ b/nixos/tests/containers.nix
+@@ -12,6 +12,15 @@ import ./make-test.nix ({ pkgs, ...} : {
+       virtualisation.writableStore = true;
+       virtualisation.memorySize = 768;
  
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index 30191359a944..d3de71d66925 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -770,7 +770,7 @@ in
-       { description = "Link configuration of ${i.name}";
-         wantedBy = [ "network-interfaces.target" ];
-         before = [ "network-interfaces.target" ];
--        bindsTo = [ (subsystemDevice i.name) ];
-+        bindsTo = if config.boot.isContainer then [] else [ (subsystemDevice i.name) ];
-         after = [ (subsystemDevice i.name) "network-pre.target" ];
-         path = [ pkgs.iproute ];
-         serviceConfig = {
++      networking.veths = {
++        "routeroutside" = {
++          peername = "routerinside";
++        };
++      };
++      networking.interfaces.routeroutside = {
++        ip4 = [{ address = "10.232.130.1"; prefixLength = 24; }];
++      };
++
+       containers.webserver =
+         { privateNetwork = true;
+           hostAddress = "10.231.136.1";
+@@ -24,6 +33,17 @@ import ./make-test.nix ({ pkgs, ...} : {
+             };
+         };
+ 
++      containers.router = {
++        interfaces = [ "routerinside" ];
++        config = {
++          environment.systemPackages = [ pkgs.psmisc ];
++          networking.interfaces.routerinside = {
++            ip4 = [{ address = "10.232.130.2"; prefixLength = 24; }];
++          };
++          networking.firewall.allowPing = true;
++        };
++      };
++
+       virtualisation.pathsInNixDB = [ pkgs.stdenv ];
+     };
+ 
+@@ -52,6 +72,54 @@ import ./make-test.nix ({ pkgs, ...} : {
+         $machine->fail("nixos-container destroy webserver");
+       };
+ 
++      subtest "container router", sub {
++        $machine->execute("systemctl -l |grep router >&2");
++        # Start the router
++        #$machine->succeed("ip link add name router type veth peer name #routerinside >&2");
++        #$machine->succeed("ip link set router up >&2");
++        #$machine->succeed("ip link set routerinside up >&2");
++        #$machine->succeed("ip a add 10.232.130.1/24 dev router >&2");
++
++        $machine->succeed("systemctl list-dependencies container\@router >&2");
++        $machine->succeed("systemctl list-dependencies container\@router |grep routeroutside >&2");
++
++        $machine->succeed("ip link >&2");
++        $machine->succeed("ip link show dev routerinside >&2");
++        $machine->succeed("nixos-container start router");
++
++        # Check that pinging the router works
++        $machine->succeed("ping -n -c 2 10.232.130.2 >&2");
++
++        $machine->succeed("ip link >&2");
++        $machine->fail("ip link show dev routerinside >&2");
++
++        $machine->succeed("nixos-container stop router");
++
++        $machine->execute("systemctl status -l -n 20 routeroutside-netdev.service >&2");
++
++        $machine->succeed("ip link >&2");
++        $machine->fail("ip link show dev routerinside >&2");
++
++        $machine->succeed("systemctl stop routeroutside-netdev >&2");
++
++        $machine->execute("systemctl status -l -n 20 routeroutside-netdev.service >&2");
++        $machine->execute("ip link >&2");
++
++        $machine->execute("sleep 10");
++
++        $machine->succeed("nixos-container start router");
++
++        $machine->succeed("systemctl status -l -n 20 routeroutside-netdev.service >&2");
++        $machine->execute("ip a >&2");
++        $machine->execute("nixos-container run router -- ip a >&2");
++
++        $machine->succeed("ping -n -c 2 10.232.130.2 >&2");
++        $machine->succeed("nixos-container stop router");
++
++        $machine->execute("ip link show dev routerinside >&2");
++        $machine->execute("ip link >&2");
++      };
++
+       subtest "imperative containers", sub {
+         # Make sure we have a NixOS tree (required by ‘nixos-container create’).
+         $machine->succeed("PAGER=cat nix-env -qa -A nixos.hello >&2");
