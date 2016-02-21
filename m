@@ -1,15 +1,16 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Package Ethereum (geth, mist)
-Date: Sun, 21 Feb 2016 18:35:39 +0000
-Message-ID: <13246.c186882635@nixpkgs.nixlore.dev>
-In-Reply-To: <13246@nixpkgs.nixlore.dev>
-References: <13246@nixpkgs.nixlore.dev>
+Subject: wiki: Perl
+Date: Sun, 21 Feb 2016 18:41:10 +0000
+Message-ID: <13247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13246#issuecomment-186882635
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13247
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @vcunat, @ip1981 and @7c6f434c to be potential reviewers
+https://nixos.org/wiki/Perl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13247
