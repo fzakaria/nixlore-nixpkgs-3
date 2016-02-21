@@ -1,16 +1,16 @@
 From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wiki: Prosody
-Date: Sun, 21 Feb 2016 19:06:38 +0000
-Message-ID: <13301@nixpkgs.nixlore.dev>
+Subject: wiki: Encrypted Root on NixOS
+Date: Sun, 21 Feb 2016 19:07:05 +0000
+Message-ID: <13302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13302
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixos.org/wiki/Prosody
+https://nixos.org/wiki/Encrypted_Root_on_NixOS
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/13301
+GitHub: https://github.com/NixOS/nixpkgs/issues/13302
