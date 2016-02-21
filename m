@@ -1,16 +1,16 @@
 From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wiki: How to install NixOS from linux
-Date: Sun, 21 Feb 2016 19:08:01 +0000
-Message-ID: <13305@nixpkgs.nixlore.dev>
+Subject: wiki: Howto develop software on nixos
+Date: Sun, 21 Feb 2016 19:08:22 +0000
+Message-ID: <13306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13306
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixos.org/wiki/How_to_install_NixOS_from_linux
+https://nixos.org/wiki/Howto_develop_software_on_nixos
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/13305
+GitHub: https://github.com/NixOS/nixpkgs/issues/13306
