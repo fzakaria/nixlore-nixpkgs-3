@@ -1,15 +1,19 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddclient: add meta.platforms
-Date: Sun, 21 Feb 2016 21:33:27 +0000
-Message-ID: <13323.c186923163@nixpkgs.nixlore.dev>
-In-Reply-To: <13323@nixpkgs.nixlore.dev>
-References: <13323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curl: fixes installation of 7.15
+Date: Sun, 21 Feb 2016 22:29:24 +0000
+Message-ID: <13357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13323#issuecomment-186923163
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13357
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have only ever used ddclient on NixOS where it works well. Can't speak for Mac or other *nix.
+It was trying to install /etc/ssl/cert/ca-certificates.pem
+
+See https://hydra.nixos.org/build/32167398/nixlog/1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13357
+base-commit: 80131f4731a1f845b6c827fe142a6f5e7af01f6a
