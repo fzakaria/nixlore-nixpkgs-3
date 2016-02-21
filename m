@@ -1,24 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "fxfactorial" <fxfactorial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wiki: Rust
-Date: Sun, 21 Feb 2016 18:28:15 +0000
-Message-ID: <13242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ios-cross-compile: init at Feb 16, 2016
+Date: Sun, 21 Feb 2016 18:28:49 +0000
+Message-ID: <13143.c186881017@nixpkgs.nixlore.dev>
+In-Reply-To: <13143@nixpkgs.nixlore.dev>
+References: <13143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13242
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13143#issuecomment-186881017
+X-GitHub-Login: fxfactorial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixos.org/wiki/Rust
-
-ping @ehegnes @wizeman @globin  we need to move above Rust wiki page to manual.
-
-### Additional Topics for the Manual
-
-- How to package using `buildRustPackage` 
-  - As we package a specific snapshot of `rustRegistry` you can't use newer (or `"*"`) versions in your `Cargo.toml`. Workaround: Check nixpkgs' `rustRegistry` and only use versions lower-or-equal-to the packages there. 
-   - `depsSha256` sometimes needs to be bumped when we bump `rustRegistry`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/13242
+CI failed because I have a `requireFile`
