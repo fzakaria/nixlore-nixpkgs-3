@@ -1,16 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: Vagrant
-Date: Sun, 21 Feb 2016 20:42:38 +0000
-Message-ID: <13292.c186910906@nixpkgs.nixlore.dev>
-In-Reply-To: <13292@nixpkgs.nixlore.dev>
-References: <13292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cide: init at 0.8.1
+Date: Sun, 21 Feb 2016 21:12:07 +0000
+Message-ID: <13356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13292#issuecomment-186910906
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13356
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm lets try to find ppl who use vagrant, ping them, ask them for usecases and invite them to help fix the docs.
-@ctheune i think you are using vagrant images right?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13356
+base-commit: 80131f4731a1f845b6c827fe142a6f5e7af01f6a
