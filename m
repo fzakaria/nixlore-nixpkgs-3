@@ -1,15 +1,18 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make local udev rules higher prioritized
-Date: Mon, 22 Feb 2016 19:48:55 +0000
-Message-ID: <13059.c187349201@nixpkgs.nixlore.dev>
-In-Reply-To: <13059@nixpkgs.nixlore.dev>
-References: <13059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal-netcdf: GDAL with netCDF format support
+Date: Mon, 22 Feb 2016 19:49:32 +0000
+Message-ID: <13129.c187349772@nixpkgs.nixlore.dev>
+In-Reply-To: <13129@nixpkgs.nixlore.dev>
+References: <13129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13059#issuecomment-187349201
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13129#issuecomment-187349772
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another possibility is to do your original proposal, and simply document the changed semantics in the release notes. For instance, in the example I posted, the fix is pretty easy (just remove the `NAME==...` check).
+Thank you very much for your help!
+- I corrected the optional list and name of the variable
+- now, netcdf support is enabled by default into the gdal package, but still may be disabled by netcdfSupport=false.
+- by the way, I updated to version 2.0.2
