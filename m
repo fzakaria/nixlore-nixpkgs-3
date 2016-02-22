@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Shipping Security Updates
-Date: Sun, 21 Feb 2016 18:46:17 +0000
-Message-ID: <10851.c186883842@nixpkgs.nixlore.dev>
+Date: Mon, 22 Feb 2016 04:04:55 +0000
+Message-ID: <10851.c186994934@nixpkgs.nixlore.dev>
 In-Reply-To: <10851@nixpkgs.nixlore.dev>
 References: <10851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10851#issuecomment-186883842
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10851#issuecomment-186994934
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be clear, the fix-point I mean just a saner way to do overrides with `self` and `super` like the Haskell package sets. The "hotfxing part" that replaces a dependency without causing rebuilds downstream uses that but is separate.
+The improved fixpoint is #9400, I have rebased and updated it so it should be ready to merge. After that, I would look at reopening #10307, it is the kind of change that bitrots very quickly. And only after those two have been merged would I look at this again; currently people are using `replaceRuntimeDependencies` which seems to be working OK (not great, as @nbp's presentation points out).
