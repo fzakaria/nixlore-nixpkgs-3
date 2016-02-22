@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: Obsolete pages on wiki
-Date: Mon, 22 Feb 2016 10:32:50 +0000
-Message-ID: <13180.c187115306@nixpkgs.nixlore.dev>
-In-Reply-To: <13180@nixpkgs.nixlore.dev>
-References: <13180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: init
+Date: Mon, 22 Feb 2016 10:47:24 +0000
+Message-ID: <13100.c187120120@nixpkgs.nixlore.dev>
+In-Reply-To: <13100@nixpkgs.nixlore.dev>
+References: <13100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13180#issuecomment-187115306
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13100#issuecomment-187120120
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- There's no (useful) content in _sandbox_.
-- _subpixel rendering_: it is enabled by default for quite a long time. We have `fonts.fontconfig.subpixel.*` options. The only still valid part of the content is that the technology might be patented, but I'm not sure if we should document that. Maybe a section listing patent risks... but personally I'm comfortable with EU not allowing SW patents.
+Going to merge and let's see the results. We can always improve the document anytime.
