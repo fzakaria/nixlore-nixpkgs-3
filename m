@@ -1,18 +1,24 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: proj: Not supported on darwin (Even though it is)
-Date: Mon, 22 Feb 2016 17:31:49 +0000
-Message-ID: <13370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Upgrade the nightly rust on 15.09
+Date: Mon, 22 Feb 2016 17:41:37 +0000
+Message-ID: <13371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13370
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13371
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently the ["proj" nix-expression](https://github.com/NixOS/nixpkgs/blob/788800e437c4a0a25d95e217540bded68804b25e/pkgs/development/libraries/proj/default.nix) only lists 
-`platforms = platforms.linux;` as supported.
-It however also compiles fine on OS X. I don't have a way to check if the package will work for `platforms.all` or `platforms.unix`, so I'm unsure if I should add a pull request which adds only `platforms.darwin` to the supported list or something different.
+- patch prsec for updated tests
+- remove the cc / linker patch
+###### Things done:
+- [X] Tested via `nix.useChroot`.
+- [X] Built on platform(s): x86-64.
+- [ ] Tested compilation of all pkgs that depend on this change.
+- [X] Tested execution of binary products.
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/13370
+GitHub: https://github.com/NixOS/nixpkgs/pull/13371
+base-commit: 478d32d64a3f5ef27319b5ba8efc3fb008d5f630
