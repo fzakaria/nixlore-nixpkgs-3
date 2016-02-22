@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: Printers
-Date: Mon, 22 Feb 2016 17:58:32 +0000
-Message-ID: <13300.c187294923@nixpkgs.nixlore.dev>
-In-Reply-To: <13300@nixpkgs.nixlore.dev>
-References: <13300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Upgrade the nightly rust on 15.09
+Date: Mon, 22 Feb 2016 18:05:55 +0000
+Message-ID: <13371.c187297769@nixpkgs.nixlore.dev>
+In-Reply-To: <13371@nixpkgs.nixlore.dev>
+References: <13371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13300#issuecomment-187294923
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13371#issuecomment-187297769
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notice that with recent updates it's enough just to have `services.printing.gutenprint = true` (and remove it from `drivers` if it's there) -- this will list all the supported printers in CUPS and also update PPDs on Gutenprint updates.
+One thing I'm not sure about is the nix linter says it has a bad name, and has no version. What is an appropriate version and name here?
