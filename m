@@ -1,15 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Gazebo multi-robot simulator and dependencies to nixpkgs
-Date: Mon, 22 Feb 2016 22:43:33 +0000
-Message-ID: <13085.c187422184@nixpkgs.nixlore.dev>
-In-Reply-To: <13085@nixpkgs.nixlore.dev>
-References: <13085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gettext: 0.19.6 -> 0.19.7
+Date: Mon, 22 Feb 2016 22:50:52 +0000
+Message-ID: <13145.c187424358@nixpkgs.nixlore.dev>
+In-Reply-To: <13145@nixpkgs.nixlore.dev>
+References: <13145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13085#issuecomment-187422184
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13145#issuecomment-187424358
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is KDE really required? I'd be interested in making this installable with Nix on OS X.
+Just merged into staging manually: https://github.com/NixOS/nixpkgs/compare/8bfc5d7e724d...f05bc0444aac
