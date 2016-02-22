@@ -1,15 +1,21 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go: 1.5 darwin
-Date: Sat, 13 Feb 2016 14:46:03 +0000
-Message-ID: <9558.closed.1455374763@nixpkgs.nixlore.dev>
-In-Reply-To: <9558@nixpkgs.nixlore.dev>
-References: <9558@nixpkgs.nixlore.dev>
+Subject: Re: Okular now extremely slow at rendering EPUB documents
+Date: Mon, 22 Feb 2016 08:21:52 +0000
+Message-ID: <9644.c187065260@nixpkgs.nixlore.dev>
+In-Reply-To: <9644@nixpkgs.nixlore.dev>
+References: <9644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9558
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9644#issuecomment-187065260
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Searching this over the internet now yields some similar issues and one bug in the KDE bug tracker https://bugs.kde.org/show_bug.cgi?id=350798.
+
+Apparently disconnected network printers may cause issues.
+Do you still experience the slowness when network is disabled or these printers removed ?
+If not, the only hint in the above bug is that our build may be wrong... Not very helpful.
+
+Anyway, could you attach examples of such slow files ?
