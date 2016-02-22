@@ -1,20 +1,15 @@
-From: "akaWolf" <akaWolf@users.noreply.github.com>
+From: "jeaye" <jeaye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update to newer libtoxcore and uTox
-Date: Tue, 16 Feb 2016 13:00:31 +0000
-Message-ID: <7922.c184673755@nixpkgs.nixlore.dev>
-In-Reply-To: <7922@nixpkgs.nixlore.dev>
-References: <7922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [WIP] Add services file for taskwarrior server service
+Date: Mon, 22 Feb 2016 11:45:43 +0000
+Message-ID: <7771.c187138072@nixpkgs.nixlore.dev>
+In-Reply-To: <7771@nixpkgs.nixlore.dev>
+References: <7771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7922#issuecomment-184673755
-X-GitHub-Login: akaWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7771#issuecomment-187138072
+X-GitHub-Login: jeaye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DamienCassou,
-as you can see here, https://github.com/NixOS/nixpkgs/pull/13019
-we are still maintaining two versions of libtoxcore.
-http://git.2f30.org/ratox/log.html have no new commits.
-https://github.com/jin-eld/tox-prpl/issues/54 isn't done yet.
-so...
+Any update on this? I was just looking to get a task server setup for my own use and would love to ride on all the coattails I can find.
