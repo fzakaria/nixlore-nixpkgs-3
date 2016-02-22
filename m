@@ -1,69 +1,88 @@
 From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.result: init at 1.1
-Date: Mon, 22 Feb 2016 20:10:24 +0000
-Message-ID: <13378.patch.abfc9e2afa90@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.tsdl: init at 0.9.0
+Date: Mon, 22 Feb 2016 20:10:25 +0000
+Message-ID: <13378.patch.cac77dafc480@nixpkgs.nixlore.dev>
 In-Reply-To: <13378@nixpkgs.nixlore.dev>
 References: <13378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13378/commits/abfc9e2afa90f30011832e42f25feb9815990200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13378/commits/cac77dafc4809dbdab43b7a5d4dd0f046ffc8269
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/ocaml-result/default.nix    | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/ocaml-result/default.nix
+ .../ocaml-modules/tsdl/default.nix            | 49 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/tsdl/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/ocaml-result/default.nix b/pkgs/development/ocaml-modules/ocaml-result/default.nix
+diff --git a/pkgs/development/ocaml-modules/tsdl/default.nix b/pkgs/development/ocaml-modules/tsdl/default.nix
 new file mode 100644
-index 000000000000..8b6e0966f7e2
+index 000000000000..85ea80aeafef
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/ocaml-result/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchFromGitHub, ocaml, findlib }:
++++ b/pkgs/development/ocaml-modules/tsdl/default.nix
+@@ -0,0 +1,49 @@
++{ stdenv, fetchurl, ocaml, findlib, ctypes, result, SDL2, pkgconfig, opam }:
 +
-+let version = "1.1"; in
++let
++  inherit (stdenv.lib) getVersion;
++
++  pname = "tsdl";
++  version = "0.9.0";
++  webpage = "http://erratique.ch/software/${pname}";
++
++in
 +
 +stdenv.mkDerivation {
-+  name = "ocaml-result-${version}";
++  name = "ocaml-${pname}-${version}";
 +
-+  src = fetchFromGitHub {
-+    owner = "janestreet";
-+    repo = "result";
-+    rev = "${version}";
-+    sha256 = "05y07rxdbkaxsc8cy458y00gq05i8gp35hhwg1b757mam21ccxxz";
++  src = fetchurl {
++    url = "${webpage}/releases/${pname}-${version}.tbz";
++    sha256 = "02x0wsy5nxagxrh07yb2h4yqqy1bxryp2gwrylds0j6ybqsv4shm";
 +  };
 +
-+  buildInputs = [ ocaml findlib ];
++  buildInputs = [ ocaml findlib result pkgconfig opam ];
++  propagatedBuildInputs = [ SDL2 ctypes ];
 +
 +  createFindlibDestdir = true;
 +
-+  meta = {
-+    homepage = https://github.com/janestreet/result;
-+    description = "Compatibility Result module";
-+    longDescription = ''
-+      Projects that want to use the new result type defined in OCaml >= 4.03
-+      while staying compatible with older version of OCaml should use the
-+      Result module defined in this library.
-+    '';
-+    license = stdenv.lib.licenses.bsd3;
++  unpackCmd = "tar xjf $src";
++
++  buildPhase = ''
++    # The following is done to avoid an additional dependency (ncurses)
++    # due to linking in the custom bytecode runtime. Instead, just
++    # compile directly into a native binary, even if it's just a
++    # temporary build product.
++    substituteInPlace myocamlbuild.ml \
++      --replace ".byte" ".native"
++
++    ocaml pkg/build.ml native=true native-dynlink=true
++  '';
++
++  installPhase = ''
++    opam-installer --script --prefix=$out ${pname}.install | sh
++    ln -s $out/lib/${pname} $out/lib/ocaml/${getVersion ocaml}/site-lib/${pname}
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "${webpage}";
++    description = "Thin bindings to the cross-platform SDL library";
++    license = licenses.bsd3;
 +    platforms = ocaml.meta.platforms;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b0e9b022f462..dc20729fc51f 100644
+index dc20729fc51f..e75686e4eb7c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4920,6 +4920,8 @@ let
+@@ -5001,6 +5001,8 @@ let
  
-     re2 = callPackage ../development/ocaml-modules/re2 { };
+     stringext = callPackage ../development/ocaml-modules/stringext { };
  
-+    result = callPackage ../development/ocaml-modules/ocaml-result { };
++    tsdl = callPackage ../development/ocaml-modules/tsdl { };
 +
-     sequence = callPackage ../development/ocaml-modules/sequence { };
+     twt = callPackage ../development/ocaml-modules/twt { };
  
-     tuntap = callPackage ../development/ocaml-modules/tuntap { };
+     typerep = callPackage ../development/ocaml-modules/typerep { };
