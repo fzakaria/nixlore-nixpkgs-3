@@ -1,15 +1,15 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: Python discussion and Python and Plone development
-Date: Mon, 22 Feb 2016 19:02:21 +0000
-Message-ID: <13244.c187321631@nixpkgs.nixlore.dev>
-In-Reply-To: <13244@nixpkgs.nixlore.dev>
-References: <13244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ios-cross-compile: init at Feb 16, 2016
+Date: Mon, 22 Feb 2016 19:10:24 +0000
+Message-ID: <13143.c187324097@nixpkgs.nixlore.dev>
+In-Reply-To: <13143@nixpkgs.nixlore.dev>
+References: <13143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13244#issuecomment-187321631
-X-GitHub-Login: datakurre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13143#issuecomment-187324097
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas Here's the buildout namespace issue, which I mentioned: https://github.com/NixOS/nixpkgs/issues/12141
+Could you change the commit message to: ios-cross-compile: init at 9.2
