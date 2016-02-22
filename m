@@ -1,15 +1,15 @@
-From: "solson" <solson@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustUnstable.rustc: 2015-08-09 -> 2016-02-22
-Date: Mon, 22 Feb 2016 20:15:42 +0000
-Message-ID: <13379.c187365906@nixpkgs.nixlore.dev>
+Date: Mon, 22 Feb 2016 20:18:38 +0000
+Message-ID: <13379.c187366754@nixpkgs.nixlore.dev>
 In-Reply-To: <13379@nixpkgs.nixlore.dev>
 References: <13379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13379#issuecomment-187365906
-X-GitHub-Login: solson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13379#issuecomment-187366754
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`s/2015/2016/` in the commit message and PR title.
+oops :embarrassed: fixed
