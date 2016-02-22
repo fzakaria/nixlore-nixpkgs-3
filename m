@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CUPS update (second attempt)
-Date: Mon, 22 Feb 2016 09:46:36 +0000
-Message-ID: <13365.c187097618@nixpkgs.nixlore.dev>
-In-Reply-To: <13365@nixpkgs.nixlore.dev>
-References: <13365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Converting the wiki to documentation
+Date: Mon, 22 Feb 2016 09:48:15 +0000
+Message-ID: <13324.c187098605@nixpkgs.nixlore.dev>
+In-Reply-To: <13324@nixpkgs.nixlore.dev>
+References: <13324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13365#issuecomment-187097618
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13324#issuecomment-187098605
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @domenkozar, @edolstra and @jgeerds to be potential reviewers
+@zimbatm: does this also closes  #13281 (wiki: Samba)?
+
+and please don't despair, once the content is moved into docbook .. we'll focus on the structure and better discoverability, i promise!! :)
