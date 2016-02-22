@@ -1,21 +1,21 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Okular now extremely slow at rendering EPUB documents
-Date: Mon, 22 Feb 2016 08:21:52 +0000
-Message-ID: <9644.c187065260@nixpkgs.nixlore.dev>
+Date: Mon, 22 Feb 2016 11:01:48 +0000
+Message-ID: <9644.c187124859@nixpkgs.nixlore.dev>
 In-Reply-To: <9644@nixpkgs.nixlore.dev>
 References: <9644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9644#issuecomment-187065260
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9644#issuecomment-187124859
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Searching this over the internet now yields some similar issues and one bug in the KDE bug tracker https://bugs.kde.org/show_bug.cgi?id=350798.
+> Anyway, could you attach examples of such slow files ?
 
-Apparently disconnected network printers may cause issues.
-Do you still experience the slowness when network is disabled or these printers removed ?
-If not, the only hint in the above bug is that our build may be wrong... Not very helpful.
-
-Anyway, could you attach examples of such slow files ?
+I can.
+http://www.spacians.net/files/spacians.epub
+22 seconds to open, scrolling is slow.
+Tested at Fedora 22 (so, this bug is distributive-independent), core2duo(3166) + 4Gb RAM.
+Nexus 7 with Android 6 opens this file in ~8 seconds (tested DocumentViewer and CoolReader).
