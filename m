@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Upgrade the nightly rust on 15.09
-Date: Mon, 22 Feb 2016 17:41:41 +0000
-Message-ID: <13371.c187285075@nixpkgs.nixlore.dev>
-In-Reply-To: <13371@nixpkgs.nixlore.dev>
-References: <13371@nixpkgs.nixlore.dev>
+Subject: Re: proj: Not supported on darwin (Even though it is)
+Date: Mon, 22 Feb 2016 17:52:25 +0000
+Message-ID: <13370.c187291974@nixpkgs.nixlore.dev>
+In-Reply-To: <13370@nixpkgs.nixlore.dev>
+References: <13370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13371#issuecomment-187285075
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13370#issuecomment-187291974
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @wizeman, @woehr and @edolstra to be potential reviewers
+It's fine to change it to `platforms.linux ++ platforms.darwin`.
