@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "michelk" <michelk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE5 Cannot download kde-l10n-ca-15.04.3.tar.xz from any mirror
-Date: Mon, 22 Feb 2016 07:24:14 +0000
-Message-ID: <13359.c187050865@nixpkgs.nixlore.dev>
-In-Reply-To: <13359@nixpkgs.nixlore.dev>
-References: <13359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs manual: add basic R documentation
+Date: Mon, 22 Feb 2016 08:00:52 +0000
+Message-ID: <13362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13359#issuecomment-187050865
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13362
+X-GitHub-Login: michelk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some of the tarballs are on tarballs.nixos.org but not all of them.
+- Revitalization of `README.md` in  #8154. 
+- Addresses #13243.
+- However, R-documentation needs more elaboration.
+
+cc @garbas, @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13362
+base-commit: e713765b53c930fd6ec5e3fbdeb4efe6f14335af
