@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: Using X without a Display Manager
-Date: Mon, 22 Feb 2016 15:15:00 +0000
-Message-ID: <13339.c187224809@nixpkgs.nixlore.dev>
-In-Reply-To: <13339@nixpkgs.nixlore.dev>
-References: <13339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nco: init at 4.5.5
+Date: Mon, 22 Feb 2016 15:26:23 +0000
+Message-ID: <13367.merged.1456154783@nixpkgs.nixlore.dev>
+In-Reply-To: <13367@nixpkgs.nixlore.dev>
+References: <13367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13339#issuecomment-187224809
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13367
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i guess the wiki page says that it is not supported due to lack of interest. mentioning in the manual would be nice but not something we would **need** to do.
+Merged into master as 2d2efceecbc364e4d114c83e8df8dc09d932d74d.
