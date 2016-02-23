@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: 1.1.6 -> 1.2.0
-Date: Tue, 23 Feb 2016 04:25:20 +0000
-Message-ID: <13147.c187518926@nixpkgs.nixlore.dev>
-In-Reply-To: <13147@nixpkgs.nixlore.dev>
-References: <13147@nixpkgs.nixlore.dev>
+Subject: Re: wiki: How to get a chroot close enough to LSB for impure binary packages to work
+Date: Tue, 23 Feb 2016 09:33:46 +0000
+Message-ID: <13227.c187622223@nixpkgs.nixlore.dev>
+In-Reply-To: <13227@nixpkgs.nixlore.dev>
+References: <13227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13147#issuecomment-187518926
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13227#issuecomment-187622223
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the build is fine, it's just taking too long and Travis is killing it. This should be safe to merge.
+@7c6f434 would you be able to read the wiki page and move it to documentation or if is obsolete close it. basically i'm asking if you have time to work on this ticket. if you stop halfway just write in a comment what you discovered.
