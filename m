@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: liferea 1.10.18 (downloaded 22-02-2016) fails to compile
-Date: Tue, 23 Feb 2016 21:56:10 +0000
-Message-ID: <13380.c187931351@nixpkgs.nixlore.dev>
-In-Reply-To: <13380@nixpkgs.nixlore.dev>
-References: <13380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add tcl dependency to newt.
+Date: Tue, 23 Feb 2016 22:00:22 +0000
+Message-ID: <13399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13380#issuecomment-187931351
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13399
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@paulgevers: the upstream (liferea itself) had this reported and fixed already, too.
+###### Things done:
+- [x] Tested via `nix.useChroot`.
+- [x] Built on platform(s): linux.
+- [ ] Tested compilation of all pkgs that depend on this change.
+- [ ] Tested execution of binary products.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13399
+base-commit: cdbaee7d4baf3af8aa1aff90d9cf0d651e77b84b
