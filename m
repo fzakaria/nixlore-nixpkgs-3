@@ -1,15 +1,25 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "fkz" <fkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsonnet: 0.8.5 -> 0.8.6
-Date: Tue, 23 Feb 2016 06:22:43 +0000
-Message-ID: <13385.merged.1456208563@nixpkgs.nixlore.dev>
-In-Reply-To: <13385@nixpkgs.nixlore.dev>
-References: <13385@nixpkgs.nixlore.dev>
+Subject: Re: Spurious syntax error in config.nix
+Date: Tue, 23 Feb 2016 06:29:08 +0000
+Message-ID: <13384.c187566818@nixpkgs.nixlore.dev>
+In-Reply-To: <13384@nixpkgs.nixlore.dev>
+References: <13384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13385
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13384#issuecomment-187566818
+X-GitHub-Login: fkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86ed8dd91920ece55a47489f312f0db2bd01c0a7.
+an empty file (or file only consisting of comments) is not a valid nix file, e. g.
+
+```
+$ echo "" > test.nix
+$ nix-instantiate  --parse test.nix
+error: syntax error, unexpected $end, at test.nix:1:1
+```
+
+A default config.nix would be just the empty set `{}`
+
+Don't see a problem with your line `{pkgs}: {allowUnfree=true;}`
