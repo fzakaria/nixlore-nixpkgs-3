@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Standard gentoo-like "use" flags across nixpkgs
-Date: Tue, 23 Feb 2016 22:32:50 +0000
-Message-ID: <12877.c187944777@nixpkgs.nixlore.dev>
-In-Reply-To: <12877@nixpkgs.nixlore.dev>
-References: <12877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remove unused file bundler-head.nix
+Date: Tue, 23 Feb 2016 22:39:55 +0000
+Message-ID: <12786.merged.1456267195@nixpkgs.nixlore.dev>
+In-Reply-To: <12786@nixpkgs.nixlore.dev>
+References: <12786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12877#issuecomment-187944777
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12786
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good idea! The current implementation of this is basically the profiles like https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/profiles/headless.nix , but having actual boolean values to check would indeed be better
+Merged into master as 49217b724f37e3496fa141ff52b5364e82299a31.
