@@ -1,15 +1,18 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: Using X without a Display Manager
-Date: Tue, 23 Feb 2016 09:47:31 +0000
-Message-ID: <13339.c187628158@nixpkgs.nixlore.dev>
-In-Reply-To: <13339@nixpkgs.nixlore.dev>
-References: <13339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexpass: 0.9.15.4.1679 -> 0.9.15.5.1712
+Date: Tue, 23 Feb 2016 10:11:44 +0000
+Message-ID: <13386.c187637578@nixpkgs.nixlore.dev>
+In-Reply-To: <13386@nixpkgs.nixlore.dev>
+References: <13386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13339#issuecomment-187628158
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13386#issuecomment-187637578
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c it looks like you are the one really hurt for this. would you be willing to document it with pointers to latest development?
+Thanks!
+
+Under NixOS, there is an option `nix.useChroot`,
+under non-NixOS, see `build-use-sandbox` of `man nix.conf`.
