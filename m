@@ -1,17 +1,19 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sublime Text tries to use /bin/bash when executing commands for build systems
-Date: Tue, 23 Feb 2016 22:23:35 +0000
-Message-ID: <12011.c187942434@nixpkgs.nixlore.dev>
-In-Reply-To: <12011@nixpkgs.nixlore.dev>
-References: <12011@nixpkgs.nixlore.dev>
+Subject: Re: gitlab doesn't work on non-NixOS host systems
+Date: Tue, 23 Feb 2016 22:52:08 +0000
+Message-ID: <11592.c187951111@nixpkgs.nixlore.dev>
+In-Reply-To: <11592@nixpkgs.nixlore.dev>
+References: <11592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12011#issuecomment-187942434
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11592#issuecomment-187951111
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree, that patch looks good. Should be pretty easy to apply to the Sublime build. Any takers?
+Additionally, I wouldn't really advise to use the gitlab package on an distribution other than NixOS because there are some changes that require the code from the service module to work correctly. For instance, quite a few environment variables and additional config need to be provided which aren't really documented anywhere except in the code in the service module: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/misc/gitlab.nix
 
-On phone, sorry for brevity…
+This is because gitlab can't write to the nix store as it's mounted read-only. You can't modify the config/gitlab.yml and uploads to gitlab which are hardwired in gitlab to public/uploads won't work as a result.
+
+That's why I think we can close this. If you still feel we should fix this at some point please feel free to reopen.
