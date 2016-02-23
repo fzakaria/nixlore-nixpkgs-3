@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spurious syntax error in config.nix
-Date: Tue, 23 Feb 2016 20:15:26 +0000
-Message-ID: <13384.c187884279@nixpkgs.nixlore.dev>
-In-Reply-To: <13384@nixpkgs.nixlore.dev>
-References: <13384@nixpkgs.nixlore.dev>
+Subject: Re: Last change in openSSH disables every public key type except DSA
+Date: Tue, 23 Feb 2016 20:18:42 +0000
+Message-ID: <13393.c187885627@nixpkgs.nixlore.dev>
+In-Reply-To: <13393@nixpkgs.nixlore.dev>
+References: <13393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13384#issuecomment-187884279
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13393#issuecomment-187885627
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try just declaring your config instead of wrapping it in a function. If you replace it with `{allowUnfree=true;}` it will work. The error message is not really helpful.
+Yes, it does. Thank you.
