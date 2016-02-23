@@ -1,310 +1,170 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] fixup! gitlab: 8.0.5 -> 8.5.0, service improvements
-Date: Tue, 23 Feb 2016 17:16:40 +0000
-Message-ID: <13396.patch.c2412bd700a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] fixup! gitlab: 8.0.5 -> 8.5.0, service improvements
+Date: Tue, 23 Feb 2016 17:16:41 +0000
+Message-ID: <13396.patch.e9393bd42607@nixpkgs.nixlore.dev>
 In-Reply-To: <13396@nixpkgs.nixlore.dev>
 References: <13396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13396/commits/c2412bd700a0481786deb1ccd2f46bc0972ae7ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13396/commits/e9393bd42607d1a6c7c10a835398437b906c008a
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-8.5.0 -> 8.5.1
+Make the gitlab packages and components overrideable.
 ---
- .../version-management/gitlab/Gemfile         |  4 +-
- .../version-management/gitlab/Gemfile.lock    |  5 +-
- .../version-management/gitlab/default.nix     |  4 +-
- .../version-management/gitlab/gemset.nix      | 50 +++++++++++--------
- .../gitlab/remove-hardcoded-locations.patch   | 13 +++--
- 5 files changed, 44 insertions(+), 32 deletions(-)
+ nixos/modules/services/misc/gitlab.nix | 52 +++++++++++++++++---------
+ 1 file changed, 35 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gitlab/Gemfile b/pkgs/applications/version-management/gitlab/Gemfile
-index ec40f2463945..fc7ad47919d4 100644
---- a/pkgs/applications/version-management/gitlab/Gemfile
-+++ b/pkgs/applications/version-management/gitlab/Gemfile
-@@ -218,7 +218,7 @@ gem 'virtus',             '~> 1.0.1'
- gem 'net-ssh',            '~> 3.0.1'
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 132b4348854f..cc50bfbea531 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -7,10 +7,10 @@ with lib;
+ let
+   cfg = config.services.gitlab;
  
- # Sentry integration
--gem 'sentry-raven'
-+gem 'sentry-raven', '~> 0.15'
+-  ruby = pkgs.gitlab.ruby;
++  ruby = cfg.packages.gitlab.ruby;
+   bundler = pkgs.bundler;
  
- # Metrics
- group :metrics do
-@@ -303,6 +303,8 @@ group :production do
-   gem "gitlab_meta", '7.0'
- end
+-  gemHome = "${pkgs.gitlab.env}/${ruby.gemPath}";
++  gemHome = "${cfg.packages.gitlab.env}/${ruby.gemPath}";
  
-+gem "newrelic_rpm", '~> 3.14'
+   gitlabSocket = "${cfg.statePath}/tmp/sockets/gitlab.socket";
+   pathUrlQuote = url: replaceStrings ["/"] ["%2F"] url;
+@@ -91,7 +91,7 @@ let
+         path = "${cfg.backupPath}";
+       };
+       gitlab_shell = {
+-        path = "${pkgs.gitlab-shell}";
++        path = "${cfg.packages.gitlab-shell}";
+         repos_path = "${cfg.statePath}/repositories";
+         hooks_path = "${cfg.statePath}/shell/hooks";
+         secret_file = "${cfg.statePath}/config/gitlab_shell_secret";
+@@ -110,13 +110,13 @@ let
+   gitlabEnv = {
+     HOME = "${cfg.statePath}/home";
+     GEM_HOME = gemHome;
+-    BUNDLE_GEMFILE = "${pkgs.gitlab}/share/gitlab/Gemfile";
++    BUNDLE_GEMFILE = "${cfg.packages.gitlab}/share/gitlab/Gemfile";
+     UNICORN_PATH = "${cfg.statePath}/";
+-    GITLAB_PATH = "${pkgs.gitlab}/share/gitlab/";
++    GITLAB_PATH = "${cfg.packages.gitlab}/share/gitlab/";
+     GITLAB_STATE_PATH = "${cfg.statePath}";
+     GITLAB_UPLOADS_PATH = "${cfg.statePath}/uploads";
+     GITLAB_LOG_PATH = "${cfg.statePath}/log";
+-    GITLAB_SHELL_PATH = "${pkgs.gitlab-shell}";
++    GITLAB_SHELL_PATH = "${cfg.packages.gitlab-shell}";
+     GITLAB_SHELL_CONFIG_PATH = "${cfg.statePath}/shell/config.yml";
+     GITLAB_SHELL_SECRET_PATH = "${cfg.statePath}/config/gitlab_shell_secret";
+     GITLAB_SHELL_HOOKS_PATH = "${cfg.statePath}/shell/hooks";
+@@ -127,7 +127,7 @@ let
+ 
+   gitlab-runner = pkgs.stdenv.mkDerivation rec {
+     name = "gitlab-runner";
+-    buildInputs = with pkgs; [ gitlab bundler makeWrapper ];
++    buildInputs = [ cfg.packages.gitlab bundler pkgs.makeWrapper ];
+     phases = "installPhase fixupPhase";
+     buildPhase = "";
+     installPhase = ''
+@@ -136,7 +136,7 @@ let
+           ${concatStrings (mapAttrsToList (name: value: "--set ${name} '\"${value}\"' ") gitlabEnv)} \
+           --set GITLAB_CONFIG_PATH '"${cfg.statePath}/config"' \
+           --set PATH '"${pkgs.nodejs}/bin:${pkgs.gzip}/bin:${config.services.postgresql.package}/bin:$PATH"' \
+-          --set RAKEOPT '"-f ${pkgs.gitlab}/share/gitlab/Rakefile"'
++          --set RAKEOPT '"-f ${cfg.packages.gitlab}/share/gitlab/Rakefile"'
+     '';
+   };
+ 
+@@ -152,6 +152,24 @@ in {
+         '';
+       };
+ 
++      packages.gitlab = mkOption {
++        type = types.package;
++        default = pkgs.gitlab;
++        description = "Reference to the gitlab package";
++      };
 +
- gem 'octokit', '~> 3.8.0'
++      packages.gitlab-shell = mkOption {
++        type = types.package;
++        default = pkgs.gitlab-shell;
++        description = "Reference to the gitlab-shell package";
++      };
++
++      packages.gitlab-workhorse = mkOption {
++        type = types.package;
++        default = pkgs.gitlab-workhorse;
++        description = "Reference to the gitlab-workhorse package";
++      };
++
+       statePath = mkOption {
+         type = types.str;
+         default = "/var/gitlab/state";
+@@ -263,7 +281,7 @@ in {
  
- gem "mail_room", "~> 0.6.1"
-diff --git a/pkgs/applications/version-management/gitlab/Gemfile.lock b/pkgs/applications/version-management/gitlab/Gemfile.lock
-index ff16e6284fab..2934988f8367 100644
---- a/pkgs/applications/version-management/gitlab/Gemfile.lock
-+++ b/pkgs/applications/version-management/gitlab/Gemfile.lock
-@@ -481,6 +481,7 @@ GEM
-     net-ldap (0.12.1)
-     net-ssh (3.0.1)
-     netrc (0.11.0)
-+    newrelic_rpm (3.14.1.311)
-     nokogiri (1.6.7.2)
-       mini_portile2 (~> 2.0.0.rc2)
-     nprogress-rails (0.1.6.7)
-@@ -724,7 +725,7 @@ GEM
-       activesupport (>= 3.1, < 4.3)
-     select2-rails (3.5.9.3)
-       thor (~> 0.14)
--    sentry-raven (0.15.4)
-+    sentry-raven (0.15.6)
-       faraday (>= 0.7.6)
-     settingslogic (2.0.9)
-     sexp_processor (4.6.0)
-@@ -963,6 +964,7 @@ DEPENDENCIES
-   nested_form (~> 0.3.2)
-   net-ssh (~> 3.0.1)
-   nokogiri (~> 1.6.7, >= 1.6.7.2)
-+  newrelic_rpm (~> 3.14)
-   nprogress-rails (~> 0.1.6.7)
-   oauth2 (~> 1.0.0)
-   octokit (~> 3.8.0)
-@@ -1010,6 +1012,7 @@ DEPENDENCIES
-   sdoc (~> 0.3.20)
-   seed-fu (~> 2.3.5)
-   select2-rails (~> 3.5.9)
-+  sentry-raven (~> 0.15)
-   sentry-raven
-   settingslogic (~> 2.0.9)
-   sham_rack
-diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-index 4e86768e0dd2..5f9983674308 100644
---- a/pkgs/applications/version-management/gitlab/default.nix
-+++ b/pkgs/applications/version-management/gitlab/default.nix
-@@ -24,7 +24,7 @@ in
+   config = mkIf cfg.enable {
  
- stdenv.mkDerivation rec {
-   name = "gitlab-${version}";
--  version = "8.5.0";
-+  version = "8.5.1";
+-    environment.systemPackages = [ pkgs.git gitlab-runner pkgs.gitlab-shell ];
++    environment.systemPackages = [ pkgs.git gitlab-runner cfg.packages.gitlab-shell ];
  
-   buildInputs = [ ruby bundler tzdata git nodejs procps ];
+     assertions = [
+       { assertion = cfg.databasePassword != "";
+@@ -309,7 +327,7 @@ in {
+         User = cfg.user;
+         Group = cfg.group;
+         TimeoutSec = "300";
+-        WorkingDirectory = "${pkgs.gitlab}/share/gitlab";
++        WorkingDirectory = "${cfg.packages.gitlab}/share/gitlab";
+         ExecStart="${bundler}/bin/bundle exec \"sidekiq -q post_receive -q mailer -q system_hook -q project_web_hook -q gitlab_shell -q common -q default -e production -P ${cfg.statePath}/tmp/sidekiq.pid\"";
+       };
+     };
+@@ -334,12 +352,12 @@ in {
+         Group = cfg.group;
+         TimeoutSec = "300";
+         ExecStart =
+-          "${pkgs.gitlab-workhorse}/bin/gitlab-workhorse "
++          "${cfg.packages.gitlab-workhorse}/bin/gitlab-workhorse "
+           + "-listenUmask 0 "
+           + "-listenNetwork unix "
+           + "-listenAddr /run/gitlab/gitlab-workhorse.socket "
+           + "-authSocket ${gitlabSocket} "
+-          + "-documentRoot ${pkgs.gitlab}/share/gitlab/public";
++          + "-documentRoot ${cfg.packages.gitlab}/share/gitlab/public";
+       };
+     };
  
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-     owner = "gitlabhq";
-     repo = "gitlabhq";
-     rev = "v${version}";
--    sha256 = "1rhl906xnvpxkw3ngwfzi80cl3daihx5vizy04b9b39adyd3i5hl";
-+    sha256 = "1pn5r4axzjkgdjr59y3wgxsd2n83zfd5bry1g2w4c2qw0wcw7zqb";
-   };
+@@ -384,9 +402,9 @@ in {
+         chown -R ${cfg.user}:${cfg.group} ${gitlabEnv.HOME}/
+         chmod -R u+rwX,go-rwx+X ${gitlabEnv.HOME}/
  
-   patches = [
-diff --git a/pkgs/applications/version-management/gitlab/gemset.nix b/pkgs/applications/version-management/gitlab/gemset.nix
-index 95905fb7dfc2..f63a356a1f6d 100644
---- a/pkgs/applications/version-management/gitlab/gemset.nix
-+++ b/pkgs/applications/version-management/gitlab/gemset.nix
-@@ -534,12 +534,12 @@
-     version = "2.0.9";
-   };
-   sentry-raven = {
-+    version = "0.15.6";
-     source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "1h0w2ip02zcd3krpddn54vssd7asnbj823r4mlzzqpp28q3r3mcm";
-       type = "gem";
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "0iqnwfmf6rnpgrvl3c8gh2gkix91nhm21j5qf389g4mi2rkc0ky8";
-     };
--    version = "0.15.4";
-   };
-   select2-rails = {
-     dependencies = ["thor"];
-@@ -612,12 +612,12 @@
-     version = "1.0.4";
-   };
-   rugged = {
--    version = "0.24.0b13";
-     source = {
--      type = "gem";
-       remotes = ["https://rubygems.org"];
-       sha256 = "0v0cvdw8cgy1hf5h3cx796zpxhbad8d5cm50nykyhwjc00q80zrr";
-+      type = "gem";
-     };
-+    version = "0.24.0b13";
-   };
-   rufus-scheduler = {
-     source = {
-@@ -1324,20 +1324,20 @@
-     version = "0.0.6";
-   };
-   omniauth = {
--    version = "1.3.1";
-     source = {
--      type = "gem";
-       remotes = ["https://rubygems.org"];
-       sha256 = "0vsqxgzkcfi10b7k6vpv3shmlphbs8grc29hznwl9s0i16n8962p";
-+      type = "gem";
-     };
-+    version = "1.3.1";
-   };
-   octokit = {
--    version = "3.8.0";
-     source = {
--      type = "gem";
-       remotes = ["https://rubygems.org"];
-       sha256 = "0vmknh0vz1g734q32kgpxv0qwz9ifmnw2jfpd2w5rrk6xwq1k7a8";
-+      type = "gem";
-     };
-+    version = "3.8.0";
-   };
-   oauth2 = {
-     dependencies = ["faraday" "jwt" "multi_json" "multi_xml" "rack"];
-@@ -1373,6 +1373,14 @@
-     };
-     version = "1.6.7.2";
-   };
-+  newrelic_rpm = {
-+    version = "3.14.1.311";
-+    source = {
-+      type = "gem";
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "155aj845rxn8ikcs15gphr8svnsrki8wzps794ddbi90h0ypr319";
-+    };
-+  };
-   netrc = {
-     source = {
-       remotes = ["https://rubygems.org"];
-@@ -1840,20 +1848,20 @@
-     version = "7.0";
-   };
-   gitlab_git = {
--    version = "8.2.0";
-     source = {
--      type = "gem";
-       remotes = ["https://rubygems.org"];
-       sha256 = "0311dl4vh6h7k8xarmpr61fndrhbmfskzjzkkj1rr8321gn8znfv";
-+      type = "gem";
-     };
-+    version = "8.2.0";
-   };
-   gitlab_emoji = {
--    version = "0.3.1";
-     source = {
--      type = "gem";
-       remotes = ["https://rubygems.org"];
-       sha256 = "1dy746icdmyc548mb5xkavvkn37pk7vv3gznx0p6hff325pan8dj";
-+      type = "gem";
-     };
-+    version = "0.3.1";
-   };
-   gitlab-grit = {
-     dependencies = ["charlock_holmes" "diff-lcs" "mime-types" "posix-spawn"];
-@@ -1882,12 +1890,12 @@
-     version = "1.3.3";
-   };
-   github-linguist = {
--    version = "4.7.5";
-     source = {
--      type = "gem";
-       remotes = ["https://rubygems.org"];
-       sha256 = "1xxm2lbabkc1xmx2myv56a4fkw3wwg9n8w2bzwrl4s33kf6x62ag";
-+      type = "gem";
-     };
-+    version = "4.7.5";
-   };
-   gherkin-ruby = {
-     source = {
-@@ -1906,12 +1914,12 @@
-     version = "0.2.0";
-   };
-   gemojione = {
--    version = "2.2.1";
-     source = {
--      type = "gem";
-       remotes = ["https://rubygems.org"];
-       sha256 = "0av60lajn64z1csmkzfaf5wvpd3x48lcshiknkqr8m0zx3sg7w3h";
-+      type = "gem";
-     };
-+    version = "2.2.1";
-   };
-   gemnasium-gitlab-service = {
-     dependencies = ["rugged"];
-@@ -2853,20 +2861,20 @@
-     version = "2.6.10";
-   };
-   allocations = {
--    version = "1.0.4";
-     source = {
--      type = "gem";
-       remotes = ["https://rubygems.org"];
-       sha256 = "0iynf7gkbnbr5mgl2wgbgvxmjdiawh7ywwbnyjm94bj3pkybzgkc";
-+      type = "gem";
-     };
-+    version = "1.0.4";
-   };
-   akismet = {
--    version = "2.0.0";
-     source = {
--      type = "gem";
-       remotes = ["https://rubygems.org"];
-       sha256 = "0hqpn25iyypkwkrqaibjm5nss5jmlkrddhia7frmz94prvyjr02w";
-+      type = "gem";
-     };
-+    version = "2.0.0";
-   };
-   after_commit_queue = {
-     dependencies = ["activerecord"];
-diff --git a/pkgs/applications/version-management/gitlab/remove-hardcoded-locations.patch b/pkgs/applications/version-management/gitlab/remove-hardcoded-locations.patch
-index d188070296ca..fbf5a05fc4e6 100644
---- a/pkgs/applications/version-management/gitlab/remove-hardcoded-locations.patch
-+++ b/pkgs/applications/version-management/gitlab/remove-hardcoded-locations.patch
-@@ -18,10 +18,10 @@ index 9095266..694a4c5 100644
-    config.action_mailer.raise_delivery_errors = true
-  
- diff --git a/config/gitlab.yml.example b/config/gitlab.yml.example
--index 05f127d..1daef74 100644
-+index 05f127d..6a4ae68 100644
- --- a/config/gitlab.yml.example
- +++ b/config/gitlab.yml.example
--@@ -423,7 +422,7 @@ production: &base
-+@@ -423,7 +423,7 @@ production: &base
-    # CAUTION!
-    # Use the default values unless you really know what you are doing
-    git:
-@@ -30,7 +30,6 @@ index 05f127d..1daef74 100644
-      # The next value is the maximum memory size grit can use
-      # Given in number of bytes per git object (e.g. a commit)
-      # This value can be increased if you have very large commits
--
- diff --git a/lib/gitlab/logger.rb b/lib/gitlab/logger.rb
- index 59b2114..4f4a39a 100644
- --- a/lib/gitlab/logger.rb
-@@ -73,7 +72,7 @@ index be8fcc7..7642d74 100644
-    end
-  end
- diff --git a/lib/tasks/gitlab/check.rake b/lib/tasks/gitlab/check.rake
--index 81099cb..a40b1ad 100644
-+index d59872d..0b8007f 100644
- --- a/lib/tasks/gitlab/check.rake
- +++ b/lib/tasks/gitlab/check.rake
- @@ -223,7 +223,7 @@ namespace :gitlab do
-@@ -95,8 +94,8 @@ index 81099cb..a40b1ad 100644
- +      unless File.directory?(uploads_dir)
-          puts "no".red
-          try_fixing_it(
---          "sudo -u #{gitlab_user} mkdir -m 750 #{Rails.root}/public/uploads"
--+          "sudo -u #{gitlab_user} mkdir -m 750 #{uploads_dir}"
-+-          "sudo -u #{gitlab_user} mkdir #{Rails.root}/public/uploads"
-++          "sudo -u #{gitlab_user} mkdir #{uploads_dir}"
-          )
-          for_more_information(
-            see_installation_guide_section "GitLab"
-@@ -108,4 +107,4 @@ index 81099cb..a40b1ad 100644
- +      upload_path = File.realpath(Rails.root.join(uploads_dir))
-        upload_path_tmp = File.join(upload_path, 'tmp')
-  
--       if File.stat(upload_path).mode == 040750
-+       if File.stat(upload_path).mode == 040700
+-        cp -rf ${pkgs.gitlab}/share/gitlab/config.dist/* ${cfg.statePath}/config
++        cp -rf ${cfg.packages.gitlab}/share/gitlab/config.dist/* ${cfg.statePath}/config
+         ln -sf ${cfg.statePath}/config /run/gitlab/config
+-        cp ${pkgs.gitlab}/share/gitlab/VERSION ${cfg.statePath}/VERSION
++        cp ${cfg.packages.gitlab}/share/gitlab/VERSION ${cfg.statePath}/VERSION
+ 
+         # JSON is a subset of YAML
+         ln -fs ${pkgs.writeText "gitlab.yml" (builtins.toJSON gitlabConfig)} ${cfg.statePath}/config/gitlab.yml
+@@ -398,8 +416,8 @@ in {
+ 
+         # Install the shell required to push repositories
+         ln -fs ${pkgs.writeText "config.yml" gitlabShellYml} "$GITLAB_SHELL_CONFIG_PATH"
+-        ln -fs ${pkgs.gitlab-shell}/hooks "$GITLAB_SHELL_HOOKS_PATH"
+-        ${pkgs.gitlab-shell}/bin/install
++        ln -fs ${cfg.packages.gitlab-shell}/hooks "$GITLAB_SHELL_HOOKS_PATH"
++        ${cfg.packages.gitlab-shell}/bin/install
+ 
+         if [ "${cfg.databaseHost}" = "127.0.0.1" ]; then
+           if ! test -e "${cfg.statePath}/db-created"; then
+@@ -429,7 +447,7 @@ in {
+         User = cfg.user;
+         Group = cfg.group;
+         TimeoutSec = "300";
+-        WorkingDirectory = "${pkgs.gitlab}/share/gitlab";
++        WorkingDirectory = "${cfg.packages.gitlab}/share/gitlab";
+         ExecStart="${bundler}/bin/bundle exec \"unicorn -c ${cfg.statePath}/config/unicorn.rb -E production\"";
+       };
+ 
