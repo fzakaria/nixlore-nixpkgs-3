@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Improve Unicode coverage
-Date: Tue, 23 Feb 2016 12:20:02 +0000
-Message-ID: <10470.c187678092@nixpkgs.nixlore.dev>
-In-Reply-To: <10470@nixpkgs.nixlore.dev>
-References: <10470@nixpkgs.nixlore.dev>
+Subject: Re: "nix-shell -p qt5.base" fails on 2nd run
+Date: Tue, 23 Feb 2016 18:37:06 +0000
+Message-ID: <10273.c187834038@nixpkgs.nixlore.dev>
+In-Reply-To: <10273@nixpkgs.nixlore.dev>
+References: <10273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10470#issuecomment-187678092
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10273#issuecomment-187834038
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed.
+Any updates?
