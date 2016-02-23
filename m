@@ -1,17 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHCJS fails to build on the latest release-15.09
-Date: Tue, 23 Feb 2016 05:18:51 +0000
-Message-ID: <13364.c187542992@nixpkgs.nixlore.dev>
-In-Reply-To: <13364@nixpkgs.nixlore.dev>
-References: <13364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsonnet: 0.8.5 -> 0.8.6
+Date: Tue, 23 Feb 2016 06:22:43 +0000
+Message-ID: <13385.merged.1456208563@nixpkgs.nixlore.dev>
+In-Reply-To: <13385@nixpkgs.nixlore.dev>
+References: <13385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13364#issuecomment-187542992
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13385
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fix @cstrahan!
-
-Could this be cherry picked in release-15.09 to fix that branch?
+Merged into master as 86ed8dd91920ece55a47489f312f0db2bd01c0a7.
