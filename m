@@ -1,15 +1,15 @@
 From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdap: init at 3.15.1
-Date: Tue, 23 Feb 2016 14:08:33 +0000
-Message-ID: <13375.merged.1456236513@nixpkgs.nixlore.dev>
-In-Reply-To: <13375@nixpkgs.nixlore.dev>
-References: <13375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustUnstable.rustc: 2015-08-09 -> 2016-02-22
+Date: Tue, 23 Feb 2016 14:11:54 +0000
+Message-ID: <13379.c187714518@nixpkgs.nixlore.dev>
+In-Reply-To: <13379@nixpkgs.nixlore.dev>
+References: <13379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13379#issuecomment-187714518
 X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ff3fd305bf3a10fb51717a0a771ea80a6cfe0d5.
+Did you build it locally?
