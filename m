@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Declare slang oniguruma depenency.
-Date: Tue, 23 Feb 2016 21:45:56 +0000
-Message-ID: <13398.c187928239@nixpkgs.nixlore.dev>
-In-Reply-To: <13398@nixpkgs.nixlore.dev>
-References: <13398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gitlab: 8.0.5 -> 8.5.1, service improvements
+Date: Tue, 23 Feb 2016 21:45:58 +0000
+Message-ID: <13396.c187928248@nixpkgs.nixlore.dev>
+In-Reply-To: <13396@nixpkgs.nixlore.dev>
+References: <13396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13398#issuecomment-187928239
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13396#issuecomment-187928248
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @Fuuzetsu and @edolstra to be potential reviewers
+I'm done with reviewing the changes. It's really nice work.
