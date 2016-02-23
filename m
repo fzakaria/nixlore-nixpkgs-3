@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: liferea 1.10.18 (downloaded 22-02-2016) fails to compile
-Date: Tue, 23 Feb 2016 14:54:00 +0000
-Message-ID: <13380.c187728122@nixpkgs.nixlore.dev>
-In-Reply-To: <13380@nixpkgs.nixlore.dev>
-References: <13380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dialog: 1.2-20150920 -> 1.3-20160209
+Date: Tue, 23 Feb 2016 14:55:28 +0000
+Message-ID: <13392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13380#issuecomment-187728122
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13392
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume you're using an older channel? It builds fine for me on master (and 15.09).
+Release update. Tracks changes in ncurses. Adds new features.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13392
+base-commit: a714281b79eb6e674d8b456f0ba58c102a9f0865
