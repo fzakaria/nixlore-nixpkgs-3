@@ -1,15 +1,17 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdap: fixed pkg name (version missing)
-Date: Tue, 23 Feb 2016 14:31:27 +0000
-Message-ID: <13390.c187720272@nixpkgs.nixlore.dev>
-In-Reply-To: <13390@nixpkgs.nixlore.dev>
-References: <13390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-encfs-manager: 1.8.15 -> 1.8.16
+Date: Tue, 23 Feb 2016 14:42:24 +0000
+Message-ID: <13391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13390#issuecomment-187720272
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13391
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Amended, tested
+Translation updates. Nothing serious.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13391
+base-commit: a714281b79eb6e674d8b456f0ba58c102a9f0865
