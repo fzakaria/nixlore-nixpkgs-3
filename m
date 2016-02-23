@@ -1,66 +1,65 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] fixup! gitlab: 8.0.5 -> 8.5.0, service improvements
-Date: Tue, 23 Feb 2016 17:16:38 +0000
-Message-ID: <13396.patch.3fd51a9ab206@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] fixup! gitlab: 8.0.5 -> 8.5.0, service improvements
+Date: Tue, 23 Feb 2016 17:16:39 +0000
+Message-ID: <13396.patch.44a4592a1ca7@nixpkgs.nixlore.dev>
 In-Reply-To: <13396@nixpkgs.nixlore.dev>
 References: <13396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13396/commits/3fd51a9ab20660ef4153436ece24b23dc65bccc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13396/commits/44a4592a1ca763780ad189cfa8ecd20bc1209e3d
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some debugging and development leftovers.
+gitlab-shell is now talking over the unix socket to gitlab, so the TCP
+port isn't needed anymore.
 ---
- nixos/modules/services/misc/gitlab.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/misc/defaultUnicornConfig.rb | 1 -
+ nixos/modules/services/misc/gitlab.nix              | 7 +++++--
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
+diff --git a/nixos/modules/services/misc/defaultUnicornConfig.rb b/nixos/modules/services/misc/defaultUnicornConfig.rb
+index 81abaf336dc0..84622622db70 100644
+--- a/nixos/modules/services/misc/defaultUnicornConfig.rb
++++ b/nixos/modules/services/misc/defaultUnicornConfig.rb
+@@ -187,7 +187,6 @@ working_directory ENV["GITLAB_PATH"]
+ pid ENV["UNICORN_PATH"] + "/tmp/pids/unicorn.pid"
+ 
+ listen ENV["UNICORN_PATH"] + "/tmp/sockets/gitlab.socket", :backlog => 1024
+-listen "127.0.0.1:8080", :tcp_nopush => true
+ 
+ timeout 60
+ 
 diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 074f1a040b8b..eef23a0ae42c 100644
+index eef23a0ae42c..132b4348854f 100644
 --- a/nixos/modules/services/misc/gitlab.nix
 +++ b/nixos/modules/services/misc/gitlab.nix
-@@ -39,6 +39,7 @@ let
-   '';
+@@ -12,6 +12,9 @@ let
  
-   gitlabConfig = {
-+    # These are the default settings from config/gitlab.example.yml
-     production = flip recursiveUpdate cfg.extraConfig {
-       gitlab = {
-         host = cfg.host;
-@@ -52,7 +53,7 @@ let
-         default_projects_features = {
-           issues = true;
-           merge_requests = true;
--          wiki = false;
-+          wiki = true;
-           snippets = false;
-           builds = true;
-         };
-@@ -241,7 +242,7 @@ in {
+   gemHome = "${pkgs.gitlab.env}/${ruby.gemPath}";
  
-       extraConfig = mkOption {
-         type = types.attrs;
--        default = "";
-+        default = {};
-         example = {
-           gitlab = {
-             default_projects_features = {
-@@ -348,7 +349,6 @@ in {
-         gitAndTools.git
-         openssh
-         nodejs
--        sudo
-       ];
-       preStart = ''
-         mkdir -p ${cfg.backupPath}
-@@ -400,7 +400,7 @@ in {
++  gitlabSocket = "${cfg.statePath}/tmp/sockets/gitlab.socket";
++  pathUrlQuote = url: replaceStrings ["/"] ["%2F"] url;
++
+   databaseYml = ''
+     production:
+       adapter: postgresql
+@@ -24,7 +27,7 @@ let
  
-         if [ "${cfg.databaseHost}" = "127.0.0.1" ]; then
-           if ! test -e "${cfg.statePath}/db-created"; then
--            psql postgres -c "CREATE ROLE gitlab WITH LOGIN CREATEDB NOCREATEROLE NOCREATEUSER ENCRYPTED PASSWORD '${cfg.databasePassword}'"
-+            psql postgres -c "CREATE ROLE gitlab WITH LOGIN NOCREATEDB NOCREATEROLE NOCREATEUSER ENCRYPTED PASSWORD '${cfg.databasePassword}'"
-             ${config.services.postgresql.package}/bin/createdb --owner gitlab gitlab || true
-             touch "${cfg.statePath}/db-created"
- 
+   gitlabShellYml = ''
+     user: ${cfg.user}
+-    gitlab_url: "http://localhost:8080/"
++    gitlab_url: "http+unix://${pathUrlQuote gitlabSocket}"
+     http_settings:
+       self_signed_cert: false
+     repos_path: "${cfg.statePath}/repositories"
+@@ -335,7 +338,7 @@ in {
+           + "-listenUmask 0 "
+           + "-listenNetwork unix "
+           + "-listenAddr /run/gitlab/gitlab-workhorse.socket "
+-          + "-authSocket ${cfg.statePath}/tmp/sockets/gitlab.socket "
++          + "-authSocket ${gitlabSocket} "
+           + "-documentRoot ${pkgs.gitlab}/share/gitlab/public";
+       };
+     };
