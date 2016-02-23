@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure: package qemu 2.2.0 to fix VHD creation
-Date: Tue, 23 Feb 2016 22:47:45 +0000
-Message-ID: <13114.merged.1456267665@nixpkgs.nixlore.dev>
-In-Reply-To: <13114@nixpkgs.nixlore.dev>
-References: <13114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add Gazebo multi-robot simulator and dependencies to nixpkgs
+Date: Tue, 23 Feb 2016 23:31:14 +0000
+Message-ID: <13085.c187964889@nixpkgs.nixlore.dev>
+In-Reply-To: <13085@nixpkgs.nixlore.dev>
+References: <13085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13114
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13085#issuecomment-187964889
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfa99e5a992b03c8dd513d40c343fa3d034c27a2.
+Are any further changes required?
