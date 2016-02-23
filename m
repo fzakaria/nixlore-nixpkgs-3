@@ -1,15 +1,17 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Added boot.initrd.logCommands and boot.logCommands in order to log the command output from early userspace in stage-1 and stage-2
-Date: Tue, 23 Feb 2016 03:18:19 +0000
-Message-ID: <13119.c187504101@nixpkgs.nixlore.dev>
-In-Reply-To: <13119@nixpkgs.nixlore.dev>
-References: <13119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add Gazebo multi-robot simulator and dependencies to nixpkgs
+Date: Tue, 23 Feb 2016 03:21:19 +0000
+Message-ID: <13085.c187504641@nixpkgs.nixlore.dev>
+In-Reply-To: <13085@nixpkgs.nixlore.dev>
+References: <13085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13119#issuecomment-187504101
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13085#issuecomment-187504641
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I need to add `-r` option to the read command to allow backslashes to be interpreted literally. While it will work in Bash, I'm not sure about ASH. If Busybox's ash is a derivative of dash, then the `-r` option for `read` should be supported no? No manuals say it there's an option like that. Will need to test it tomorrow.
+It only uses Qt. Qt is in the namespace kde4. Maybe I could change that line at the top.
+
+I am also interested in getting this to work on OS X, but at present I don't have any hardware for testing on Darwin.
