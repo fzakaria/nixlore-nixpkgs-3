@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gitlab: 8.0.5 -> 8.5.1, service improvements
-Date: Tue, 23 Feb 2016 21:45:58 +0000
-Message-ID: <13396.c187928248@nixpkgs.nixlore.dev>
-In-Reply-To: <13396@nixpkgs.nixlore.dev>
-References: <13396@nixpkgs.nixlore.dev>
+Subject: Re: liferea 1.10.18 (downloaded 22-02-2016) fails to compile
+Date: Tue, 23 Feb 2016 21:56:10 +0000
+Message-ID: <13380.c187931351@nixpkgs.nixlore.dev>
+In-Reply-To: <13380@nixpkgs.nixlore.dev>
+References: <13380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13396#issuecomment-187928248
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13380#issuecomment-187931351
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm done with reviewing the changes. It's really nice work.
+@paulgevers: the upstream (liferea itself) had this reported and fixed already, too.
