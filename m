@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine-unstable: 1.9.3 -> 1.9.4
-Date: Tue, 23 Feb 2016 18:09:13 +0000
-Message-ID: <13382.c187821989@nixpkgs.nixlore.dev>
-In-Reply-To: <13382@nixpkgs.nixlore.dev>
-References: <13382@nixpkgs.nixlore.dev>
+Subject: Re: Last change in openSSH disables every public key type except DSA
+Date: Tue, 23 Feb 2016 18:17:46 +0000
+Message-ID: <13393.c187827044@nixpkgs.nixlore.dev>
+In-Reply-To: <13393@nixpkgs.nixlore.dev>
+References: <13393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13382#issuecomment-187821989
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13393#issuecomment-187827044
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TBH, I wasn't that aware of it. Like, I knew nix could do chrooted builds, but I didn't even know the option. I'll play with it in time.
+If this moves the configuration to the bottom of the file it should work. I'm building a vm to test it anyway.
