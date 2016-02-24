@@ -1,17 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Gazebo multi-robot simulator and dependencies to nixpkgs
-Date: Wed, 24 Feb 2016 10:15:02 +0000
-Message-ID: <13085.c188177210@nixpkgs.nixlore.dev>
-In-Reply-To: <13085@nixpkgs.nixlore.dev>
-References: <13085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal-netcdf: GDAL with netCDF format support
+Date: Wed, 24 Feb 2016 11:23:29 +0000
+Message-ID: <13129.merged.1456313009@nixpkgs.nixlore.dev>
+In-Reply-To: <13129@nixpkgs.nixlore.dev>
+References: <13129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13085#issuecomment-188177210
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13129
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good work considering this being your first contribution to NixOS! :beers:
-
-If you add the meta attributes mentioned in my comment above, I'll merge.
+Merged into master as a15f7c018e61c25f6a951bbe96b4798c750136bf.
