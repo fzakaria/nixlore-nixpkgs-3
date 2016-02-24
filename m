@@ -1,15 +1,25 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-testing: 4.5-rc4 -> 4.5-rc5
-Date: Wed, 24 Feb 2016 00:17:30 +0000
-Message-ID: <13403.c187981535@nixpkgs.nixlore.dev>
-In-Reply-To: <13403@nixpkgs.nixlore.dev>
-References: <13403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix darwin tcl tk
+Date: Wed, 24 Feb 2016 00:17:50 +0000
+Message-ID: <13404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13403#issuecomment-187981535
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13404
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @kragniz, @thoughtpolice and @7c6f434c to be potential reviewers
+###### Things done:
+- [ ] Tested via `nix.useChroot`.
+- [x] Built on platform(s): darwin.
+- [ ] Tested compilation of all pkgs that depend on this change.
+- [x] Tested execution of binary products.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### Extra
+
+Fixes #13377
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13404
+base-commit: 77d11ec577810c827f4ee9053d01320c031abe66
