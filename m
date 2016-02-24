@@ -1,15 +1,15 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add nginxModules.brotli
-Date: Wed, 24 Feb 2016 10:59:16 +0000
-Message-ID: <12525.c188192046@nixpkgs.nixlore.dev>
-In-Reply-To: <12525@nixpkgs.nixlore.dev>
-References: <12525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos: Libinput: Add support like there is for synaptics
+Date: Wed, 24 Feb 2016 11:00:07 +0000
+Message-ID: <12540.c188192492@nixpkgs.nixlore.dev>
+In-Reply-To: <12540@nixpkgs.nixlore.dev>
+References: <12540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12525#issuecomment-188192046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12540#issuecomment-188192492
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright. Nothing is depending on brotli so it's fine to go unstable I think. Ping me here or on IRC once you've done the change.
+Hehe
