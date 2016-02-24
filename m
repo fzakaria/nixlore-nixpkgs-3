@@ -1,15 +1,15 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal-netcdf: GDAL with netCDF format support
-Date: Wed, 24 Feb 2016 09:42:32 +0000
-Message-ID: <13129.c188164404@nixpkgs.nixlore.dev>
-In-Reply-To: <13129@nixpkgs.nixlore.dev>
-References: <13129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libinput: 1.1.6 -> 1.2.0
+Date: Wed, 24 Feb 2016 09:58:25 +0000
+Message-ID: <13147.c188171786@nixpkgs.nixlore.dev>
+In-Reply-To: <13147@nixpkgs.nixlore.dev>
+References: <13147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13129#issuecomment-188164404
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13147#issuecomment-188171786
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I'm used to remind default values into config files, but this does not seem to be the policy of the `all-packages.nix` file, so I removed the variable from this file.
+As nobody objects and it builds fine, I think we're should just merge. Thanks!
