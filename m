@@ -1,18 +1,19 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cargo searches specific system directories for SSL certs
-Date: Wed, 24 Feb 2016 06:31:14 +0000
-Message-ID: <13414@nixpkgs.nixlore.dev>
+Subject: Re: Bump Kernel to latest longterm 4.4 for 16.03 release
+Date: Wed, 24 Feb 2016 06:53:47 +0000
+Message-ID: <13394.c188108719@nixpkgs.nixlore.dev>
+In-Reply-To: <13394@nixpkgs.nixlore.dev>
+References: <13394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13414
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13394#issuecomment-188108719
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/sfackler/rust-openssl/blob/3ca5ecac7427cd37947352552cc517c7db8fd4fd/openssl-sys/src/probe.rs#L14
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/ati-drivers/default.nix#L18
+I have a solution, it needs review, maybe some discussion and maybe some help testing would be useful (although it is very well tested and works for me.)
 
-This should be patched out (or env var support patched in), but I'm not familiar enough with the rust builders to figure out where to start.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/13414
+What would be the cut off point for proposing it because I am very busy at the moment.
+Thanks.
