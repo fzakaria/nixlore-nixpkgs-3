@@ -1,15 +1,25 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyelftools: init at 0.23
-Date: Wed, 24 Feb 2016 19:54:06 +0000
-Message-ID: <13397.merged.1456343646@nixpkgs.nixlore.dev>
-In-Reply-To: <13397@nixpkgs.nixlore.dev>
-References: <13397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slock: 1.2 -> 1.3
+Date: Wed, 24 Feb 2016 19:57:06 +0000
+Message-ID: <13429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13397
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13429
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 838805f5c82c3aa886a9bc0ac08f986c0575d4cd.
+###### Things done:
+- [ ] Tested via `nix.useChroot`.
+- [x] Built on platform(s): linux
+- [ ] Tested compilation of all pkgs that depend on this change.
+- [x] Tested execution of binary products.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### Extra
+
+cc @astsmtl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13429
+base-commit: 838805f5c82c3aa886a9bc0ac08f986c0575d4cd
