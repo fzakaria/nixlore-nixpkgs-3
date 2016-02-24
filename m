@@ -1,15 +1,15 @@
-From: "gilligan" <gilligan@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openssl broken on darwin
-Date: Wed, 24 Feb 2016 09:26:31 +0000
-Message-ID: <13401.c188159938@nixpkgs.nixlore.dev>
-In-Reply-To: <13401@nixpkgs.nixlore.dev>
-References: <13401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-1/2: Added -r option to read so that read interprets backslashes literally
+Date: Wed, 24 Feb 2016 09:29:22 +0000
+Message-ID: <13415.c188160750@nixpkgs.nixlore.dev>
+In-Reply-To: <13415@nixpkgs.nixlore.dev>
+References: <13415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13401#issuecomment-188159938
-X-GitHub-Login: gilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13415#issuecomment-188160750
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@knedlsepp @vcunat yes the actual error is obvious: the patch fails. I am just not able to judge this. Since @edolstra made the last changes I hope he could shed some light on this.
+That fix makes sense! :+1:
