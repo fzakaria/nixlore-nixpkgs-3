@@ -1,15 +1,17 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarp (+ libace): init at 2.3.64
-Date: Wed, 24 Feb 2016 22:24:44 +0000
-Message-ID: <13430.c188482141@nixpkgs.nixlore.dev>
-In-Reply-To: <13430@nixpkgs.nixlore.dev>
-References: <13430@nixpkgs.nixlore.dev>
+Subject: Re: The bluedevil shows no adapters when using KDE5 on 15.09 branch
+Date: Wed, 24 Feb 2016 22:38:00 +0000
+Message-ID: <13417.c188491849@nixpkgs.nixlore.dev>
+In-Reply-To: <13417@nixpkgs.nixlore.dev>
+References: <13417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13430#issuecomment-188482141
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13417#issuecomment-188491849
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I usually test it using the yarp-gazebo plugin, so I'd keep this PR waiting until more bindings and other test software will be available
+We fixed this in unstable about a few weeks ago @abbradar made the final changes needed to switch to bluez5 by default unless you use kde4 and I have working bluetooth here in kde5.
+Please look to the next release for this as an added feature.
+https://github.com/NixOS/nixpkgs/commit/ddfb660f7bb2dfc203f9d25be381211271f33238
