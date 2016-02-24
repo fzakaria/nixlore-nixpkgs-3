@@ -1,15 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Added boot.initrd.logCommands and boot.logCommands in order to log the command output from early userspace in stage-1 and stage-2
-Date: Wed, 24 Feb 2016 07:57:29 +0000
-Message-ID: <13119.c188131203@nixpkgs.nixlore.dev>
-In-Reply-To: <13119@nixpkgs.nixlore.dev>
-References: <13119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal-netcdf: GDAL with netCDF format support
+Date: Wed, 24 Feb 2016 09:42:32 +0000
+Message-ID: <13129.c188164404@nixpkgs.nixlore.dev>
+In-Reply-To: <13129@nixpkgs.nixlore.dev>
+References: <13129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13119#issuecomment-188131203
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13129#issuecomment-188164404
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done, it works: https://github.com/NixOS/nixpkgs/pull/13415
+OK, I'm used to remind default values into config files, but this does not seem to be the policy of the `all-packages.nix` file, so I removed the variable from this file.
