@@ -1,21 +1,37 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_3_10: 3.10.96 -> 3.10.97
-Date: Wed, 24 Feb 2016 00:25:49 +0000
-Message-ID: <13405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_3_10: 3.10.96 -> 3.10.97
+Date: Wed, 24 Feb 2016 00:25:50 +0000
+Message-ID: <13405.patch.224a28aedc2b@nixpkgs.nixlore.dev>
+In-Reply-To: <13405@nixpkgs.nixlore.dev>
+References: <13405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13405/commits/224a28aedc2b0a9886e696fc929e39cc35c17785
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the wizardry needed to build 3.10? Neither the previous 3.10.96 nor the new 3.10.97 build for me.
-
-I just get a whole lot of `Error in reading or end of file`
-
-This should be ok, I want to see if Travis has the same errors I am getting.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/13405
-base-commit: bd8f383f156d203803f0f191231821d6607a5dfa
+ pkgs/os-specific/linux/kernel/linux-3.10.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-3.10.nix b/pkgs/os-specific/linux/kernel/linux-3.10.nix
+index afca9b9c35e4..cd7e6f1af74f 100644
+--- a/pkgs/os-specific/linux/kernel/linux-3.10.nix
++++ b/pkgs/os-specific/linux/kernel/linux-3.10.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, perl, buildLinux, ... } @ args:
+ 
+ import ./generic.nix (args // rec {
+-  version = "3.10.96";
++  version = "3.10.97";
+   extraMeta.branch = "3.10";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v3.x/linux-${version}.tar.xz";
+-    sha256 = "0wnlvbyg92q48kz5cn3bznjkkzpsik8z51dqhcxdpddy1k6iqb3k";
++    sha256 = "0z66nbnbhmzjjbvrd7sbg4351x92grk8xja58rxxbb28cj3sy9r9";
+   };
+ 
+   kernelPatches = args.kernelPatches;
