@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_3_10: 3.10.96 -> 3.10.97
-Date: Wed, 24 Feb 2016 00:25:53 +0000
-Message-ID: <13405.c187984990@nixpkgs.nixlore.dev>
-In-Reply-To: <13405@nixpkgs.nixlore.dev>
-References: <13405@nixpkgs.nixlore.dev>
+Subject: Re: openssl broken on darwin
+Date: Wed, 24 Feb 2016 00:28:47 +0000
+Message-ID: <13401.c187985923@nixpkgs.nixlore.dev>
+In-Reply-To: <13401@nixpkgs.nixlore.dev>
+References: <13401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13405#issuecomment-187984990
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13401#issuecomment-187985923
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra and @nathan7 to be potential reviewers
+Doing a `nix-channel --update` and a `nix-env -i openssl` did simply download the openssl-1.0.2f binary and install fine on my OS X machine.
