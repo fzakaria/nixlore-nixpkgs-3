@@ -1,15 +1,25 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS-only packages in nixpkgs
-Date: Thu, 25 Feb 2016 17:28:08 +0000
-Message-ID: <13402.c188891923@nixpkgs.nixlore.dev>
-In-Reply-To: <13402@nixpkgs.nixlore.dev>
-References: <13402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xerces-c: 3.1.1 -> 3.1.3
+Date: Thu, 25 Feb 2016 17:29:47 +0000
+Message-ID: <13454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13402#issuecomment-188891923
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13454
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm. Giving this some more thought I'm not sure if this is the right move. Is there really a reason why such a package will only be useful on NixOS? From a non-technical viewpoint, what makes a service like gitlab different from the standard helloworld is that it needs some extra configuration to work properly and thus may not meaningfully be installed as an ad-hoc via `nix-env -i`. I guess raising an error for trying to install a package which expects additional arguments (the configuration) might be more straightforward than making said package nixOS specific.
+Xerces has had many bugfixes between 3.1.1 and 3.1.3, including a recent buffer overflow. This update is binary compatible with 3.1.1, and should be backported to 15.09.
+
+http://seclists.org/oss-sec/2016/q1/4392
+###### Things done:
+- [X] Tested via `nix.useChroot`.
+- [X] Built on platform(s): linux x86 64.
+- [X] Tested compilation of all pkgs that depend on this change.
+- [ ] Tested execution of binary products.
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13454
+base-commit: 77d11ec577810c827f4ee9053d01320c031abe66
