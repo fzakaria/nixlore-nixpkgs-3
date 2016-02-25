@@ -1,15 +1,19 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: set SSL_CERT_FILE only if it isn't already
-Date: Thu, 25 Feb 2016 16:23:53 +0000
-Message-ID: <13445.merged.1456417433@nixpkgs.nixlore.dev>
-In-Reply-To: <13445@nixpkgs.nixlore.dev>
-References: <13445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simp_le: Bump to b9d95e862536d1242e1ca6d7dac5691f32f11373
+Date: Thu, 25 Feb 2016 16:30:16 +0000
+Message-ID: <13451.c188864330@nixpkgs.nixlore.dev>
+In-Reply-To: <13451@nixpkgs.nixlore.dev>
+References: <13451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13445
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13451#issuecomment-188864330
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fe19d0a3273811549333f624d48d04a8dd406228.
+:+1: We should definitely support changing SANs for existing certs.
+
+One thing I don't like about this is that a new private key will be generated, but I guess there is no way around that with simp_le. I wonder how much time the simp_le devs will need to release a new version so this hack wouldn't be necessary.
+
+cc @abbradar
