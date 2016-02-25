@@ -1,15 +1,24 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "diimpp" <diimpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sw-raid: make mdmon start from initrd
-Date: Thu, 25 Feb 2016 19:03:24 +0000
-Message-ID: <13447.c188932429@nixpkgs.nixlore.dev>
-In-Reply-To: <13447@nixpkgs.nixlore.dev>
-References: <13447@nixpkgs.nixlore.dev>
+Subject: [Security concern] display-managers/sddm uses some fork instead of main repo as source
+Date: Thu, 25 Feb 2016 19:04:52 +0000
+Message-ID: <13459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13447#issuecomment-188932429
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13459
+X-GitHub-Login: diimpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From [the description of `mdmon`](http://www.dsm.fordham.edu/cgi-bin/man-cgi.pl?topic=mdmon&ampsect=8) it seems that this is needed for special metadata formats, such as Intel proprietary format (so-called "Intel fake RAID") -- they are implemented in userspace.
+Hey guys,
+
+I was browsing this repo and noticed, that
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/display-managers/sddm/default.nix
+uses https://github.com/benjarobin/sddm/ repo instead of https://github.com/sddm/sddm
+
+This seems to me as malicious activity attempt or just a purely handled patching process.
+
+Regards.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13459
