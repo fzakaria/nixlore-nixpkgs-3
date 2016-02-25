@@ -1,15 +1,23 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cargo searches specific system directories for SSL certs
-Date: Thu, 25 Feb 2016 09:52:08 +0000
-Message-ID: <13414.c188696714@nixpkgs.nixlore.dev>
-In-Reply-To: <13414@nixpkgs.nixlore.dev>
-References: <13414@nixpkgs.nixlore.dev>
+Subject: Re: openssl broken on darwin
+Date: Thu, 25 Feb 2016 10:01:51 +0000
+Message-ID: <13401.c188701089@nixpkgs.nixlore.dev>
+In-Reply-To: <13401@nixpkgs.nixlore.dev>
+References: <13401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13414#issuecomment-188696714
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13401#issuecomment-188701089
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I've fixed it in https://github.com/abbradar/nixpkgs/commit/57d074525b2dc16001b20ef1501fef845cc474be. I'll merge this along with Rust/Cargo unstable updates if I succeed building all of them.
+Sorry, my bad. Tried again now building the correct version. Works
+
+```
+[nix-shell:~/nixpkgs]$ openssl
+OpenSSL> version
+OpenSSL 1.0.2f  28 Jan 2016
+OpenSSL>
+───────────
+```
