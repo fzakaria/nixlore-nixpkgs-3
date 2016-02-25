@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sqlalchemy: follows upstream, use "sqlalchemy7" for lecagy
-Date: Thu, 25 Feb 2016 14:32:49 +0000
-Message-ID: <13448.c188811021@nixpkgs.nixlore.dev>
-In-Reply-To: <13448@nixpkgs.nixlore.dev>
-References: <13448@nixpkgs.nixlore.dev>
+Subject: Re: Unstable channel hasn't updated in a week
+Date: Thu, 25 Feb 2016 14:46:39 +0000
+Message-ID: <13439.c188816209@nixpkgs.nixlore.dev>
+In-Reply-To: <13439@nixpkgs.nixlore.dev>
+References: <13439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13448#issuecomment-188811021
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13439#issuecomment-188816209
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @domenkozar, @edolstra and @FRidh to be potential reviewers
+nixos:tested job succeeded now: http://hydra.nixos.org/build/32268924#tabs-summary
