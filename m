@@ -1,19 +1,33 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sw-raid: make mdmon start from initrd
-Date: Thu, 25 Feb 2016 20:21:50 +0000
-Message-ID: <13447.c188963026@nixpkgs.nixlore.dev>
-In-Reply-To: <13447@nixpkgs.nixlore.dev>
-References: <13447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ledger-autosync: fix ofxclient propagation
+Date: Thu, 25 Feb 2016 20:22:36 +0000
+Message-ID: <13460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13447#issuecomment-188963026
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13460
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From these descriptions it seems to me that we can add `mdadm-grow-continue` (should be fairly easy to add and useful) -- even if we can't test it now it seems configuration-less and should pose no problem.
+###### Things done:
+- [ ] Tested via `nix.useChroot`.
+- [ ] Built on platform(s): .
+- [ ] Tested compilation of all pkgs that depend on this change.
+- [ ] Tested execution of binary products.
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### Extra
 
-`mdadm-last-resort` looks like it should be ran from initrd, so it won't be so easy -- let's skip on this one for now if everyone doesn't mind. Nevertheless it sounds very important to have it working, or you might be left with an unbootable system when your array is degraded.
+Fixes # .
 
-`mdmonitor` sounds very optional -- let's leave it out completely.
+cc @ .
+
+---
+
+_Please note, that points are not mandatory._
+
+Closes #13411
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13460
+base-commit: 2179b1d4918476a629a60d398b3e41228ae5c94e
