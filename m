@@ -1,17 +1,15 @@
-From: "aespinosa" <aespinosa@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jenkins: 1.649 -> 1.650
-Date: Thu, 25 Feb 2016 08:26:37 +0000
-Message-ID: <13440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: 1.649 -> 1.650
+Date: Thu, 25 Feb 2016 08:26:38 +0000
+Message-ID: <13440.c188667493@nixpkgs.nixlore.dev>
+In-Reply-To: <13440@nixpkgs.nixlore.dev>
+References: <13440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13440
-X-GitHub-Login: aespinosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13440#issuecomment-188667493
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested package on osx 10.10.5
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/13440
-base-commit: e053971d81498526d0cdfdfdc0f03fc6d6050142
+By analyzing the blame information on this pull request, we identified @coreyoconnor and @bjornfor to be potential reviewers
