@@ -1,21 +1,33 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: set SSL_CERT_FILE only if it isn't already
-Date: Thu, 25 Feb 2016 11:19:31 +0000
-Message-ID: <13445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: set SSL_CERT_FILE only if it isn't already
+Date: Thu, 25 Feb 2016 11:19:32 +0000
+Message-ID: <13445.patch.39609a0c9414@nixpkgs.nixlore.dev>
+In-Reply-To: <13445@nixpkgs.nixlore.dev>
+References: <13445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13445/commits/39609a0c9414b398330e42f872e7358e30e133dd
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would fix `fetchcargo` breakage caused by it setting `SSL_CERT_FILE` in the derivation, which would later be overridden by stdenv. This is very low-priority because workaround is available (testing in progress), but sounds nice to fix.
-##### Things done:
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-(Other points are removed because they are not applicable there IMHO)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/13445
-base-commit: 93f6af107114d90d75331e0e60e3748aad46524e
+ pkgs/stdenv/generic/setup.sh | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 8081b69bffd3..b49846fa050c 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -384,7 +384,9 @@ paxmark() { true; }
+ 
+ # Prevent OpenSSL-based applications from using certificates in
+ # /etc/ssl.
+-export SSL_CERT_FILE=/no-cert-file.crt
++if [ -z "$SSL_CERT_FILE" ]; then
++  export SSL_CERT_FILE=/no-cert-file.crt
++fi
+ 
+ 
+ ######################################################################
