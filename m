@@ -1,81 +1,29 @@
-From: "Kamil Chmielewski" <kamil.chm@gmail.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nimble: init at 0.7.2
-Date: Thu, 25 Feb 2016 00:18:23 +0000
-Message-ID: <13438.patch.770f66b2ce50@nixpkgs.nixlore.dev>
-In-Reply-To: <13438@nixpkgs.nixlore.dev>
-References: <13438@nixpkgs.nixlore.dev>
+Subject: Re: The bluedevil shows no adapters when using KDE5 on 15.09 branch
+Date: Thu, 25 Feb 2016 02:03:39 +0000
+Message-ID: <13417.c188560498@nixpkgs.nixlore.dev>
+In-Reply-To: <13417@nixpkgs.nixlore.dev>
+References: <13417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13438/commits/770f66b2ce50e3020139d9662acaa4da0411a14a
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13417#issuecomment-188560498
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/nimble/default.nix | 43 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  1 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/tools/nimble/default.nix
+I see. Why not backport the conditional of switching to bluez5 when using
+kde5.
+On 25/02/2016 9:38 AM, "Tony" notifications@github.com wrote:
 
-diff --git a/pkgs/development/tools/nimble/default.nix b/pkgs/development/tools/nimble/default.nix
-new file mode 100644
-index 000000000000..10a19d9e0963
---- /dev/null
-+++ b/pkgs/development/tools/nimble/default.nix
-@@ -0,0 +1,43 @@
-+{ stdenv, fetchFromGitHub, nim }:
-+
-+let
-+  srcs = {
-+    nimble = fetchFromGitHub {
-+      owner = "nim-lang";
-+      repo = "nimble";
-+      rev = "v0.7.2";
-+      sha256 = "0j9b519cv91xwn6k0alynakh7grbq4m6yy5bdwdrqmc7lag35r0i";
-+    };
-+    nim = fetchFromGitHub {
-+      owner = "nim-lang";
-+      repo = "nim";
-+      rev = "v0.13.0";
-+      sha256 = "14grhkwdva4wmvihm1413ly86sf0qk96bd473pvsbgkp46cg8rii";
-+    };
-+  };
-+in
-+stdenv.mkDerivation rec {
-+  name = "nimble-${version}";
-+  version = "0.7.2";
-+
-+  src = srcs.nimble;
-+
-+  buildInputs = [ nim ];
-+
-+  postUnpack = ''
-+    mkdir -p $sourceRoot/vendor
-+    ln -s ${srcs.nim} $sourceRoot/vendor/nim
-+  '';
-+  buildPhase   = ''
-+    nim c src/nimble
-+  '';
-+  installPhase = "installBin src/nimble";
-+
-+  meta = with stdenv.lib; {
-+    description = "Package manager for the Nim programming language";
-+    homepage = https://github.com/nim-lang/nimble;
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ kamilchm ];
-+    platforms = platforms.linux ++ platforms.darwin;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c8390ee8fb5f..18cfb42324b6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4548,6 +4548,7 @@ let
-   mozart = mozart-binary;
- 
-   nim = callPackage ../development/compilers/nim { };
-+  nimble = callPackage ../development/tools/nimble { };
- 
-   neko = callPackage ../development/compilers/neko { };
- 
+> We fixed this in unstable about a few weeks ago @abbradar
+> https://github.com/abbradar made the final changes needed to switch to
+> bluez5 by default unless you use kde4 and I have working bluetooth here in
+> kde5.
+> Please look to the next release for this as an added feature.
+> ddfb660
+> https://github.com/NixOS/nixpkgs/commit/ddfb660f7bb2dfc203f9d25be381211271f33238
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/13417#issuecomment-188491849.
