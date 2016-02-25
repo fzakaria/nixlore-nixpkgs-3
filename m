@@ -1,15 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eventstore: fix source hash
-Date: Wed, 24 Feb 2016 21:44:38 +0000
-Message-ID: <11732.c188465189@nixpkgs.nixlore.dev>
-In-Reply-To: <11732@nixpkgs.nixlore.dev>
-References: <11732@nixpkgs.nixlore.dev>
+Subject: Re: command-not-found requirements aren't documented
+Date: Thu, 25 Feb 2016 11:39:35 +0000
+Message-ID: <12044.c188745888@nixpkgs.nixlore.dev>
+In-Reply-To: <12044@nixpkgs.nixlore.dev>
+References: <12044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11732#issuecomment-188465189
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12044#issuecomment-188745888
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nrolland I am happy to help you out with that!
+Sadly this doesn't work when `nix.nixPath` is declared as channel doesn't exist. Should `command-not-found` evaluate nix to get the path? cc @edolstra
