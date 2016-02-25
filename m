@@ -1,15 +1,15 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Grub config corrupted rendering system unbootable
-Date: Wed, 24 Feb 2016 15:48:42 +0000
-Message-ID: <12949.c188313417@nixpkgs.nixlore.dev>
-In-Reply-To: <12949@nixpkgs.nixlore.dev>
-References: <12949@nixpkgs.nixlore.dev>
+Subject: Re: Unstable channel hasn't updated in 2+ weeks
+Date: Thu, 25 Feb 2016 07:14:48 +0000
+Message-ID: <12885.c188647268@nixpkgs.nixlore.dev>
+In-Reply-To: <12885@nixpkgs.nixlore.dev>
+References: <12885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12949#issuecomment-188313417
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12885#issuecomment-188647268
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @cleverca22, I thought that was the case.
+The next one: https://github.com/NixOS/nixpkgs/issues/13439
