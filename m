@@ -1,15 +1,21 @@
 From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cargo searches specific system directories for SSL certs
-Date: Thu, 25 Feb 2016 11:15:01 +0000
-Message-ID: <13414.c188734521@nixpkgs.nixlore.dev>
-In-Reply-To: <13414@nixpkgs.nixlore.dev>
-References: <13414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv: set SSL_CERT_FILE only if it isn't already
+Date: Thu, 25 Feb 2016 11:19:31 +0000
+Message-ID: <13445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13414#issuecomment-188734521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13445
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, sorry -- I misunderstood this for another bug where SSL certs are not found for `fetchcargo`. I don't think this should be fixed -- `rust-openssl` honors usual `SSL_CERT_FILE` environment variable, so this would work on both NixOS and non-NixOS now.
+This would fix `fetchcargo` breakage caused by it setting `SSL_CERT_FILE` in the derivation, which would later be overridden by stdenv. This is very low-priority because workaround is available (testing in progress), but sounds nice to fix.
+##### Things done:
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+(Other points are removed because they are not applicable there IMHO)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13445
+base-commit: 93f6af107114d90d75331e0e60e3748aad46524e
