@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Update and add new ZNC modules
-Date: Wed, 24 Feb 2016 15:57:17 +0000
-Message-ID: <12344.merged.1456329437@nixpkgs.nixlore.dev>
-In-Reply-To: <12344@nixpkgs.nixlore.dev>
-References: <12344@nixpkgs.nixlore.dev>
+Subject: Re: e1000e doesn't build for kernels newer than 3.14.58
+Date: Thu, 25 Feb 2016 10:29:37 +0000
+Message-ID: <12515.c188711799@nixpkgs.nixlore.dev>
+In-Reply-To: <12515@nixpkgs.nixlore.dev>
+References: <12515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12344
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12515#issuecomment-188711799
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c84f56e3d35ad014882355de15a9ec0d3da4005a.
+Hi, I have the same issue here with my intel I219-V ethernet. i already download the drivers in https://downloadcenter.intel.com/download/22283/Intel-Ethernet-Connections-CD and it requires e1000e.3.3.3 which greater than 3.14.58 CMIIW.
+
+Is there any way to fix this?
