@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: 1.649 -> 1.650
-Date: Thu, 25 Feb 2016 08:33:26 +0000
-Message-ID: <13440.merged.1456389206@nixpkgs.nixlore.dev>
-In-Reply-To: <13440@nixpkgs.nixlore.dev>
-References: <13440@nixpkgs.nixlore.dev>
+Subject: Re: Unstable channel hasn't updated in a week
+Date: Thu, 25 Feb 2016 08:39:44 +0000
+Message-ID: <13439.c188670582@nixpkgs.nixlore.dev>
+In-Reply-To: <13439@nixpkgs.nixlore.dev>
+References: <13439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13440
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13439#issuecomment-188670582
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e58504d05b0228ee1be1426536d165179bcd5c4f.
+I already requested that we manually push a not-fucked version of nixpkgs to unstable, and I still believe we should do that. We are making it _far_ too easy to end up in an unbootable and un-rollbackable state, and I think we should be considering this an exceptional situation that requires exceptional intervention.
