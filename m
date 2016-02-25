@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xerces-c: 3.1.1 -> 3.1.3
-Date: Thu, 25 Feb 2016 23:28:01 +0000
-Message-ID: <13454.c189033498@nixpkgs.nixlore.dev>
-In-Reply-To: <13454@nixpkgs.nixlore.dev>
-References: <13454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simp_le: Bump to b9d95e862536d1242e1ca6d7dac5691f32f11373
+Date: Thu, 25 Feb 2016 23:34:38 +0000
+Message-ID: <13451.c189034794@nixpkgs.nixlore.dev>
+In-Reply-To: <13451@nixpkgs.nixlore.dev>
+References: <13451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13454#issuecomment-189033498
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13451#issuecomment-189034794
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran `nox-review pr 13454` and it passed just fine. It did take nearly 6 hours though, so I'd be impressed if Travis will pass.
+They actually added a flag for that already, but I missed it. Or else it isn't in a released version, yes. I'll take a poke at that this weekend, I guess.
