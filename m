@@ -1,15 +1,22 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't update rust pkg
-Date: Thu, 25 Feb 2016 10:32:09 +0000
-Message-ID: <13442.c188713417@nixpkgs.nixlore.dev>
-In-Reply-To: <13442@nixpkgs.nixlore.dev>
-References: <13442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] helm: 2015-09-11 -> 0.6.1
+Date: Thu, 25 Feb 2016 10:34:56 +0000
+Message-ID: <13443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13442#issuecomment-188713417
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13443
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possible https://github.com/NixOS/nixpkgs/commit/917ca8920da46b94867a01590423f66390a152c0 is the problem.. @edolstra?
+###### Things done:
+- [ x] Tested via `nix.useChroot`.
+- [x ] Built on platform(s): .
+- [ x] Tested compilation of all pkgs that depend on this change.
+- [x ] Tested execution of binary products.
+- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13443
+base-commit: e054644c2f63ad254a4a107110aaed14fc184289
