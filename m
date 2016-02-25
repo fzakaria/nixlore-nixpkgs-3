@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nimble: init at 0.7.2
-Date: Thu, 25 Feb 2016 17:50:46 +0000
-Message-ID: <13438.merged.1456422646@nixpkgs.nixlore.dev>
-In-Reply-To: <13438@nixpkgs.nixlore.dev>
-References: <13438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sw-raid: make mdmon start from initrd
+Date: Thu, 25 Feb 2016 18:03:15 +0000
+Message-ID: <13447.c188906045@nixpkgs.nixlore.dev>
+In-Reply-To: <13447@nixpkgs.nixlore.dev>
+References: <13447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13438
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13447#issuecomment-188906045
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edeb5480fc21d19c922b70c8b67c48da66cb1a90.
+Sounds good to have in release. cc @edolstra as the original author of `swraid.nix`. Looks good to me but I don't have hardware to test.
