@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "igsha" <igsha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium{,Beta,Dev}: 48.0.2564.97 -> 48.0.2564.116
-Date: Thu, 25 Feb 2016 18:30:21 +0000
-Message-ID: <13455.c188920046@nixpkgs.nixlore.dev>
-In-Reply-To: <13455@nixpkgs.nixlore.dev>
-References: <13455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3pystatus: 3.33 -> 3.34
+Date: Thu, 25 Feb 2016 18:36:25 +0000
+Message-ID: <13431.c188921715@nixpkgs.nixlore.dev>
+In-Reply-To: <13431@nixpkgs.nixlore.dev>
+References: <13431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13455#issuecomment-188920046
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13431#issuecomment-188921715
+X-GitHub-Login: igsha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra I'd like to also update 15.09 due to the number of CVEs. Should I just run the update.sh in the release, or should I try and backport all the changes against master back to release-15.09?
+@FRidh, moved to `i3` folder in `pkgs/applications`. Also added `extraLibs`. This allows to use extra python modules in i3pystatus configuration file.
