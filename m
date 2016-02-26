@@ -1,26 +1,27 @@
-From: "heydojo" <heydojo@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libinput missing libwacom dep
-Date: Fri, 26 Feb 2016 05:23:01 +0000
-Message-ID: <13476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vte-ng: 0.42.1.a -> 0.42.4.a
+Date: Fri, 26 Feb 2016 05:52:00 +0000
+Message-ID: <13477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13476
-X-GitHub-Login: heydojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13477
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-checking for LIBWACOM... no
-configure: error: Package requirements (libwacom >= 0.12) were not met:
+###### Things done:
+- [x] Tested via `nix.useChroot`.
+- [x] Built on platform(s): 64bit Linux.
+- [x] Tested compilation of all pkgs that depend on this change.
+- [x] Tested execution of binary products.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### Extra
 
-No package 'libwacom' found
-```
+This is a follow up to #13464, as `termite` depends on this package.
 
-In the unstable tree. Fixed here by using :
-https://gist.github.com/heydojo/60a24f8944eef01935a0
-
-@wkennington
+cc @zimbatm.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/13476
+GitHub: https://github.com/NixOS/nixpkgs/pull/13477
+base-commit: e08dd09c254cb31216c4e3bc946a8c5b73ab5645
