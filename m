@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autorepeat module: init
-Date: Fri, 26 Feb 2016 22:49:12 +0000
-Message-ID: <13474.c189515203@nixpkgs.nixlore.dev>
-In-Reply-To: <13474@nixpkgs.nixlore.dev>
-References: <13474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Alphabetize
+Date: Fri, 26 Feb 2016 23:17:51 +0000
+Message-ID: <13493.c189522568@nixpkgs.nixlore.dev>
+In-Reply-To: <13493@nixpkgs.nixlore.dev>
+References: <13493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13474#issuecomment-189515203
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13493#issuecomment-189522568
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah in either cases you have to restart the X server unfortunately. I think it's cleaner to have all the configuration in the same file. There is a non-zero risk of getting confusion when things are set at different levels.
+@zimbatm Would you mind setting your real name in Git commits (`git config user.name`)?
