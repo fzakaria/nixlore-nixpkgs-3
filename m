@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unstable channel hasn't updated in a week
-Date: Fri, 26 Feb 2016 13:52:29 +0000
-Message-ID: <13439.c189285340@nixpkgs.nixlore.dev>
-In-Reply-To: <13439@nixpkgs.nixlore.dev>
-References: <13439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libssh2: 1.6.0 -> 1.7.0
+Date: Fri, 26 Feb 2016 14:23:27 +0000
+Message-ID: <13473.c189300575@nixpkgs.nixlore.dev>
+In-Reply-To: <13473@nixpkgs.nixlore.dev>
+References: <13473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13439#issuecomment-189285340
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13473#issuecomment-189300575
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos-unstable channel updated.
+I guess this won't break anything, but I'm building on our hydra for quick testing.
