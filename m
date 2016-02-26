@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add tcl dependency to newt.
-Date: Fri, 26 Feb 2016 13:44:22 +0000
-Message-ID: <13399.closed.1456494262@nixpkgs.nixlore.dev>
-In-Reply-To: <13399@nixpkgs.nixlore.dev>
-References: <13399@nixpkgs.nixlore.dev>
+Subject: Re: Unstable channel hasn't updated in a week
+Date: Fri, 26 Feb 2016 13:52:29 +0000
+Message-ID: <13439.c189285340@nixpkgs.nixlore.dev>
+In-Reply-To: <13439@nixpkgs.nixlore.dev>
+References: <13439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13399
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13439#issuecomment-189285340
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+nixos-unstable channel updated.
