@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qnotero: init at 1.0.0
-Date: Fri, 26 Feb 2016 22:09:41 +0000
-Message-ID: <13482.merged.1456524581@nixpkgs.nixlore.dev>
-In-Reply-To: <13482@nixpkgs.nixlore.dev>
-References: <13482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: provide a default vimrc
+Date: Fri, 26 Feb 2016 22:09:52 +0000
+Message-ID: <13486.merged.1456524592@nixpkgs.nixlore.dev>
+In-Reply-To: <13486@nixpkgs.nixlore.dev>
+References: <13486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13482
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13486
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 951dc5771627923ac338894e6b61e7e8ac07410a.
+Merged into master as c80a1baa15a1732e5d3d828830626d49809b2ecb.
