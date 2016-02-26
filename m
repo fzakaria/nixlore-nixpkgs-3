@@ -1,15 +1,16 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't build working standalone executables using racket
-Date: Thu, 25 Feb 2016 19:20:42 +0000
-Message-ID: <11698.c188938836@nixpkgs.nixlore.dev>
-In-Reply-To: <11698@nixpkgs.nixlore.dev>
-References: <11698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goPackages: start restructuring packages
+Date: Fri, 26 Feb 2016 00:10:24 +0000
+Message-ID: <12010.c189046848@nixpkgs.nixlore.dev>
+In-Reply-To: <12010@nixpkgs.nixlore.dev>
+References: <12010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11698#issuecomment-188938836
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12010#issuecomment-189046848
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates yet?
+This is pretty cool.
+In the end I think the work to maintain a single plane of packages that all work together is exponential. But I like the implementation it's quite clever.
