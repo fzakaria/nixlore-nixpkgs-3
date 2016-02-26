@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unstable channel hasn't updated in a week
-Date: Fri, 26 Feb 2016 09:37:28 +0000
-Message-ID: <13439.c189191269@nixpkgs.nixlore.dev>
-In-Reply-To: <13439@nixpkgs.nixlore.dev>
-References: <13439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ec2-data: ensure providing a SSH host key is actually optional
+Date: Fri, 26 Feb 2016 09:41:44 +0000
+Message-ID: <13472.merged.1456479704@nixpkgs.nixlore.dev>
+In-Reply-To: <13472@nixpkgs.nixlore.dev>
+References: <13472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13439#issuecomment-189191269
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13472
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs:unstable as well. EDIT: it's just waiting for a few thousand darwin jobs to finish.
-
-I really hate how often we have to restart tests; they seem to just time out, presumably because there is too high load on the build slave at that moment.
+Merged into master as 20682386ca01d2687addb725860c8855417a9e09.
