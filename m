@@ -1,18 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autorepeat module: init
-Date: Fri, 26 Feb 2016 22:02:28 +0000
-Message-ID: <13474.c189502335@nixpkgs.nixlore.dev>
-In-Reply-To: <13474@nixpkgs.nixlore.dev>
-References: <13474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: provide a default vimrc
+Date: Fri, 26 Feb 2016 22:07:12 +0000
+Message-ID: <13486.c189503693@nixpkgs.nixlore.dev>
+In-Reply-To: <13486@nixpkgs.nixlore.dev>
+References: <13486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13474#issuecomment-189502335
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13486#issuecomment-189503693
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t understand the X11 devs one bit.
+Done ! The default vimrc is now fetched directly from arch.
 
-@dezgeg so that means it’s either global X11 config or we write a tool that can handle these hickups in a consistent manner.
-I’m fine with a global setting as a first measure (as is probably obvious from the PR. :) ).
+@jagajaga I agree that we shouldn't change defaults. In general we want to maintain a minimal set of changes and try to push to upstream instead. The reason I am proposing this change here is because upstream is not going to adopt these changes and that most distros have caved and also provide their own default vimrc. If we don't do this we provide a strictly worse default experience than other distros. Especially when installing NixOS, the user hadn't had the chance to setup his environment but still needs an editor. I hope that it's alright with you that we make an exception this time.
