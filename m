@@ -1,15 +1,15 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heroku: Update to 4.27.6. Fixes #10298
-Date: Fri, 26 Feb 2016 23:12:40 +0000
-Message-ID: <11249.c189521473@nixpkgs.nixlore.dev>
-In-Reply-To: <11249@nixpkgs.nixlore.dev>
-References: <11249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldap-client: don't break on test failures
+Date: Fri, 26 Feb 2016 23:13:27 +0000
+Message-ID: <11274.merged.1456528407@nixpkgs.nixlore.dev>
+In-Reply-To: <11274@nixpkgs.nixlore.dev>
+References: <11274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11249#issuecomment-189521473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11274
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is nice but heroku-cli is far from complete yet. It might be best to install it as heroku-cli in the top-level instead.
+Merged into master as 4ecb1ce6799d2f99017ba2a941b8d11cb3879f44.
