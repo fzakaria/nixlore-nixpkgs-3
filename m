@@ -1,15 +1,15 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Ruby 2.3.0 package
-Date: Fri, 26 Feb 2016 05:27:34 +0000
-Message-ID: <12610.c189118966@nixpkgs.nixlore.dev>
-In-Reply-To: <12610@nixpkgs.nixlore.dev>
-References: <12610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchurl: support sha512
+Date: Fri, 26 Feb 2016 11:10:11 +0000
+Message-ID: <12645.c189224125@nixpkgs.nixlore.dev>
+In-Reply-To: <12645@nixpkgs.nixlore.dev>
+References: <12645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12610#issuecomment-189118966
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12645#issuecomment-189224125
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still failing for me with regards to qtruby.
+ready?
