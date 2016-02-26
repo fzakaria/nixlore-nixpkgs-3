@@ -1,35 +1,51 @@
 From: "Marius Bakke" <m.bakke@warwick.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] goPackages.liner: git 2016-01-24
-Date: Fri, 26 Feb 2016 18:20:17 +0000
-Message-ID: <13490.patch.5f3d7e2f9427@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] goPackages.oh: 2015-11-21 -> 2016-02-23
+Date: Fri, 26 Feb 2016 18:20:18 +0000
+Message-ID: <13490.patch.37ed480ee2f4@nixpkgs.nixlore.dev>
 In-Reply-To: <13490@nixpkgs.nixlore.dev>
 References: <13490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13490/commits/5f3d7e2f94272646394588692a6caa707cbb1a14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13490/commits/37ed480ee2f434cbaea28ed13cbb1924292c8930
 X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/go-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 ++
+ pkgs/top-level/go-packages.nix  | 6 +++---
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 92fd1d49a661..bc8d0eb25fdb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3773,6 +3773,8 @@ let
+ 
+   mksh = callPackage ../shells/mksh { };
+ 
++  oh = goPackages.oh.bin // { outputs = [ "bin" ]; };
++
+   pash = callPackage ../shells/pash { };
+ 
+   tcsh = callPackage ../shells/tcsh { };
 diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
-index a519233e3af0..4ef89293c4e8 100644
+index 4ef89293c4e8..d0828a415eeb 100644
 --- a/pkgs/top-level/go-packages.nix
 +++ b/pkgs/top-level/go-packages.nix
-@@ -1995,10 +1995,10 @@ let
+@@ -2386,11 +2386,11 @@ let
    };
  
-   liner = buildFromGitHub {
--    rev    = "1bb0d1c1a25ed393d8feb09bab039b2b1b1fbced";
-+    rev    = "ad1edfd30321d8f006ccf05f1e0524adeb943060";
-     owner  = "peterh";
-     repo   = "liner";
--    sha256 = "05ihxpmp6x3hw71xzvjdgxnyvyx2s4lf23xqnfjj16s4j4qidc48";
-+    sha256 = "0c24d9j1gnq7r982h1l2isp3d37379qw155hr8ihx9i2mhpfz317";
-   };
- 
-   odeke-em.log = buildFromGitHub {
+   oh = buildFromGitHub {
+-    rev = "a99b5f1128247014fb2a83a775fa1813be14b67d";
+-    date = "2015-11-21";
++    rev = "f3e482f664e76dcf98d5f94dd93c216da300b78e";
++    date = "2016-02-23";
+     owner = "michaelmacinnis";
+     repo = "oh";
+-    sha256 = "1srl3d1flqlh2k9q9pjss72rxw82msys108x22milfylmr75v03m";
++    sha256 = "1j5g37jjl1kxri44ihb1bsrzx4al07dvl4s5dglb2m7bjia6iqs2";
+     goPackageAliases = [ "github.com/michaelmacinnis/oh" ];
+     buildInputs = [ adapted liner ];
+     disabled = isGo14;
