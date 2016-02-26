@@ -1,15 +1,18 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "diimpp" <diimpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libssh2: 1.6.0 -> 1.7.0
-Date: Fri, 26 Feb 2016 04:15:33 +0000
-Message-ID: <13473.c189105411@nixpkgs.nixlore.dev>
-In-Reply-To: <13473@nixpkgs.nixlore.dev>
-References: <13473@nixpkgs.nixlore.dev>
+Subject: Re: [Security concern] display-managers/sddm uses some fork instead of main repo as source
+Date: Fri, 26 Feb 2016 04:20:05 +0000
+Message-ID: <13459.c189107574@nixpkgs.nixlore.dev>
+In-Reply-To: <13459@nixpkgs.nixlore.dev>
+References: <13459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13473#issuecomment-189105411
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13459#issuecomment-189107574
+X-GitHub-Login: diimpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @wkennington, @mcmtroffaes and @urkud to be potential reviewers
+Indeed it looks like I've overreacted.
+It looked to me yesterday as it was installable from fork, not a just using a specific patch.
+
+Sorry.
