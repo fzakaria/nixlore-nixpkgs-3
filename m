@@ -1,41 +1,25 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `giomodule.cache` conflict / collision
-Date: Fri, 26 Feb 2016 15:49:57 +0000
-Message-ID: <13488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cpio: patch CVE-2016-2037, out of bounds write
+Date: Fri, 26 Feb 2016 15:53:56 +0000
+Message-ID: <13489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13488
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13489
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Basic info
-- Kernel: 3.18.25
-- System: 15.09.git.e83aed4 (Dingo)
-- Nix version: nix-env (Nix) 1.10
-- Nixpkgs version: "16.03.git.c6fcf44"
-## Describe your issue here
+As far as I can tell, it is a 1-byte out of bounds write, so pretty small. Causes an application crash. Not sure if it has far reaching consequences beyond that.
 
-There is the following collision when I install my profile:
-
-```
-collision between `/nix/store/vfqb0prz2ilfksl65k1w3wyp8bsa7zxl-gvfs-1.22.2/lib/gio/modules/giomodule.cache' and `/nix/store/qykzxrzhaj9g5j9nvkcyraqnmr4fdvbp-dconf-0.24.0/lib/gio/modules/giomodule.cache'
-```
-
-there seem to be these `giomodule.cache` files created for gnome3 packages. I'm
-not sure how this should be handled. Should we use similar solution as for the
-`hicolor/icon-theme.cache` issue (See #10370) and delete these cache files?
-### Expected result
-
-No collision.
-### Actual result
-
-Described collision.
-### Steps to reproduce
-
-Install both `dconf` and any package that depends on `gvfs` (I believe
-`gnome3.file-roller` in my case) in the same profile.
+Working on ticking these off:
+###### Things done:
+- [x] Tested via `nix.useChroot`.
+- [x] Built on platform(s): linux x86 64.
+- [ ] Tested compilation of all pkgs that depend on this change.
+- [ ] Tested execution of binary products.
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/13488
+GitHub: https://github.com/NixOS/nixpkgs/pull/13489
+base-commit: 32e954db64c0c0118fbc1c542374a20ba57fccca
