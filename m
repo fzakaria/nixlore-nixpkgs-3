@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix-shell as shebang for ghcWithPackages
-Date: Thu, 25 Feb 2016 15:45:57 +0000
-Message-ID: <11514.closed.1456415157@nixpkgs.nixlore.dev>
-In-Reply-To: <11514@nixpkgs.nixlore.dev>
-References: <11514@nixpkgs.nixlore.dev>
+Subject: Re: Nix method for dynamic resource allocation (CPU cores, PCI devices)?
+Date: Fri, 26 Feb 2016 22:16:49 +0000
+Message-ID: <11217.c189505712@nixpkgs.nixlore.dev>
+In-Reply-To: <11217@nixpkgs.nixlore.dev>
+References: <11217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11514
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11217#issuecomment-189505712
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+If your CI is done with nix I’m sure Hydra can be configured (or patched) to handle something like this for jobsets.
+
+(triage) Is this still an issue @lukego or have you found a different solution in the meantime?
