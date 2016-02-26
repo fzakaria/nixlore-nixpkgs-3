@@ -1,15 +1,26 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "sheenobu" <sheenobu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-stree: init at 0.4.5
-Date: Fri, 26 Feb 2016 08:59:47 +0000
-Message-ID: <13466.merged.1456477187@nixpkgs.nixlore.dev>
-In-Reply-To: <13466@nixpkgs.nixlore.dev>
-References: <13466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clamav: 0.98.7 -> 0.99
+Date: Fri, 26 Feb 2016 09:12:49 +0000
+Message-ID: <13478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13466
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13478
+X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af17efd014220dc3a4141b3aada4b699bb683c27.
+###### Things done:
+- [ ] Tested via `nix.useChroot`.
+- [x] Built on platform(s): 64bit linux/nixos
+- [ ] Tested compilation of all pkgs that depend on this change.
+- [x] Tested execution of binary products.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+_Please note, that points are not mandatory._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13478
+base-commit: 04422bb3ca8f1c09ac45817f6926199f9bfbf84f
