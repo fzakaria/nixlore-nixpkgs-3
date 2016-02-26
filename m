@@ -1,16 +1,15 @@
-From: "heydojo" <heydojo@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libinput missing libwacom dep
-Date: Fri, 26 Feb 2016 20:25:24 +0000
-Message-ID: <13476.c189469022@nixpkgs.nixlore.dev>
-In-Reply-To: <13476@nixpkgs.nixlore.dev>
-References: <13476@nixpkgs.nixlore.dev>
+Subject: Re: build-support ld-wrapper.sh uses wrong readlink on darwin
+Date: Fri, 26 Feb 2016 20:30:58 +0000
+Message-ID: <13492.c189472228@nixpkgs.nixlore.dev>
+In-Reply-To: <13492@nixpkgs.nixlore.dev>
+References: <13492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13476#issuecomment-189469022
-X-GitHub-Login: heydojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13492#issuecomment-189472228
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz with all due respect, I would have if I had the time.
-I created this report 10 minutes before I had to get ready for work this morning. Cheers. :+1:
+Can you try a checkout from `staging`? The PR was merged a while ago, but it's taking a very long time to make it to `nixpkgs-unstable`. I've been using it for a couple months now without issue.
