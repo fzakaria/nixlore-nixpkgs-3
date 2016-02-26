@@ -1,18 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice crashes when trying to open or save file
-Date: Fri, 26 Feb 2016 06:58:51 +0000
-Message-ID: <13452.c189139270@nixpkgs.nixlore.dev>
-In-Reply-To: <13452@nixpkgs.nixlore.dev>
-References: <13452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gitlab: 8.0.5 -> 8.5.1, service improvements
+Date: Fri, 26 Feb 2016 07:59:43 +0000
+Message-ID: <13396.c189153991@nixpkgs.nixlore.dev>
+In-Reply-To: <13396@nixpkgs.nixlore.dev>
+References: <13396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13452#issuecomment-189139270
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13396#issuecomment-189153991
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The derivation switched from `gtk` to `gtk3` in the last version; that should probably be the reason for this @7c6f434c.
+@zimbatm Ready for the final review. I've addressed the issues we discussed above & added documentation. Also, 8.5.1 was released in the meantime.
 
-Yeah, didn't remember about the schema part. I will probably try to make
-a wrapper around LibreOffice for such things…
+If you give your thumbs up on the changes, I would like to proceed to squash the commits, do a final reword of the main commit and push to master.
