@@ -1,17 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix method for dynamic resource allocation (CPU cores, PCI devices)?
-Date: Fri, 26 Feb 2016 22:16:49 +0000
-Message-ID: <11217.c189505712@nixpkgs.nixlore.dev>
-In-Reply-To: <11217@nixpkgs.nixlore.dev>
-References: <11217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Munge is buildable/usable on OS X/most unices
+Date: Fri, 26 Feb 2016 23:10:53 +0000
+Message-ID: <11210.merged.1456528253@nixpkgs.nixlore.dev>
+In-Reply-To: <11210@nixpkgs.nixlore.dev>
+References: <11210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11217#issuecomment-189505712
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11210
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If your CI is done with nix I’m sure Hydra can be configured (or patched) to handle something like this for jobsets.
-
-(triage) Is this still an issue @lukego or have you found a different solution in the meantime?
+Merged into master as 1f00c52880e6f5907d0060eb5d2e739f6b1598e7.
