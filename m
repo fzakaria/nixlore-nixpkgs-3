@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xerces-c: 3.1.1 -> 3.1.3
-Date: Fri, 26 Feb 2016 13:05:40 +0000
-Message-ID: <13454.c189265712@nixpkgs.nixlore.dev>
-In-Reply-To: <13454@nixpkgs.nixlore.dev>
-References: <13454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libssh2: 1.6.0 -> 1.7.0
+Date: Fri, 26 Feb 2016 13:10:09 +0000
+Message-ID: <13473.c189266578@nixpkgs.nixlore.dev>
+In-Reply-To: <13473@nixpkgs.nixlore.dev>
+References: <13473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13454#issuecomment-189265712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13473#issuecomment-189266578
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, @fpletz!
+@vcunat yeah, same problem I think. According to bagder on the `#libssh2` Freenode channel, 1.7.0 is ABI compatible with 1.6.0. Reopening. I don't think I have any hope of it building locally.
