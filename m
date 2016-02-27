@@ -1,15 +1,15 @@
-From: "phunehehe" <phunehehe@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bundler-head is older than bundler
-Date: Sat, 27 Feb 2016 06:57:23 +0000
-Message-ID: <12785.c189589491@nixpkgs.nixlore.dev>
-In-Reply-To: <12785@nixpkgs.nixlore.dev>
-References: <12785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Hardened compiler flags by default
+Date: Sat, 27 Feb 2016 08:17:51 +0000
+Message-ID: <12895.c189604391@nixpkgs.nixlore.dev>
+In-Reply-To: <12895@nixpkgs.nixlore.dev>
+References: <12895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12785#issuecomment-189589491
-X-GitHub-Login: phunehehe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895#issuecomment-189604391
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga I'm still waiting for https://github.com/NixOS/nixpkgs/pull/12787 (release-15.09), not sure it makes sense to wait for that before closing this.
+I merged in master yesterday after a week of changes and a few things need fixing up
