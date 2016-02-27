@@ -1,15 +1,15 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i2p: 0.9.23 -> 0.9.24
-Date: Sat, 27 Feb 2016 16:49:54 +0000
-Message-ID: <13048.c189681040@nixpkgs.nixlore.dev>
-In-Reply-To: <13048@nixpkgs.nixlore.dev>
-References: <13048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepass-keefox: 1.5.4 -> 1.6.0b1
+Date: Sat, 27 Feb 2016 22:31:15 +0000
+Message-ID: <12972.c189739651@nixpkgs.nixlore.dev>
+In-Reply-To: <12972@nixpkgs.nixlore.dev>
+References: <12972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13048#issuecomment-189681040
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12972#issuecomment-189739651
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built & tested locally. Thanks!
+no worries :)
