@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Several CVEs
-Date: Sat, 27 Feb 2016 22:08:24 +0000
-Message-ID: <13513.c189738099@nixpkgs.nixlore.dev>
-In-Reply-To: <13513@nixpkgs.nixlore.dev>
-References: <13513@nixpkgs.nixlore.dev>
+Subject: Re: Private Channels?
+Date: Sat, 27 Feb 2016 22:08:46 +0000
+Message-ID: <13517.c189738124@nixpkgs.nixlore.dev>
+In-Reply-To: <13517@nixpkgs.nixlore.dev>
+References: <13517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13513#issuecomment-189738099
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13517#issuecomment-189738124
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Worth checking in to if the polarssl commit fixes https://github.com/NixOS/nixpkgs/issues/6568
+You should be able to use http basic auth in the url in form of `http://username:password@url
