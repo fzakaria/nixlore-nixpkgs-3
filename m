@@ -1,15 +1,15 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sienna: init at 1.0c
-Date: Sat, 27 Feb 2016 17:23:54 +0000
-Message-ID: <13502.c189686308@nixpkgs.nixlore.dev>
-In-Reply-To: <13502@nixpkgs.nixlore.dev>
-References: <13502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove all dots at end of descriptions
+Date: Sat, 27 Feb 2016 17:32:26 +0000
+Message-ID: <13496.c189686934@nixpkgs.nixlore.dev>
+In-Reply-To: <13496@nixpkgs.nixlore.dev>
+References: <13496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13502#issuecomment-189686308
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13496#issuecomment-189686934
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your submission please have a look at the notes of your other pull request #13504 most of them apply here as well.
+@jagajaga fixed
