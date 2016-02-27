@@ -1,36 +1,46 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] mbedtls: 1.3.14 -> 1.3.16 for CVE-2015-8036
-Date: Sat, 27 Feb 2016 20:18:00 +0000
-Message-ID: <13513.patch.3e1b8935c07a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] libbsd: 0.7.0 -> 0.8.2 for CVE-2016-2090
+Date: Sat, 27 Feb 2016 20:18:01 +0000
+Message-ID: <13513.patch.a1b69275afca@nixpkgs.nixlore.dev>
 In-Reply-To: <13513@nixpkgs.nixlore.dev>
 References: <13513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13513/commits/3e1b8935c07ae44455af893e93f28b4ccc46dbf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13513/commits/a1b69275afca5ec06e930c4605d55778ee6de4b8
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mbedtls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libbsd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/mbedtls/default.nix b/pkgs/development/libraries/mbedtls/default.nix
-index 7c7b82d9eeff..ef0caed69d7e 100644
---- a/pkgs/development/libraries/mbedtls/default.nix
-+++ b/pkgs/development/libraries/mbedtls/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, perl }:
+diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
+index bc88d8dc12cd..541f70cabb84 100644
+--- a/pkgs/development/libraries/libbsd/default.nix
++++ b/pkgs/development/libraries/libbsd/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl }:
  
- stdenv.mkDerivation rec {
--  name = "mbedtls-1.3.14";
-+  name = "mbedtls-1.3.16";
+-let name = "libbsd-0.7.0";
++let name = "libbsd-0.8.2";
+ in stdenv.mkDerivation {
+   inherit name;
  
    src = fetchurl {
-     url = "https://polarssl.org/download/${name}-gpl.tgz";
--    sha256 = "1y3gr3kfai3d13j08r4pv42sh47nbfm4nqi9jq8c9d06qidr2xmy";
-+    sha256 = "f413146c177c52d4ad8f48015e2fb21dd3a029ca30a2ea000cbc4f9bd092c933";
+     url = "http://libbsd.freedesktop.org/releases/${name}.tar.xz";
+-    sha256 = "1fqhbi0vd6xjxazf633x388cc8qyn58l78704s0h6k63wlbhwfqg";
++    sha256 = "02i5brb2007sxq3mn862mr7yxxm0g6nj172417hjyvjax7549xmj";
    };
  
-   nativeBuildInputs = [ perl ];
+   patchPhase = ''
+@@ -15,7 +15,7 @@ in stdenv.mkDerivation {
+       --replace "{exec_prefix}" "{prefix}"
+   '';
+ 
+-  meta = { 
++  meta = {
+     description = "Common functions found on BSD systems";
+     homepage = http://libbsd.freedesktop.org/;
+     license = stdenv.lib.licenses.bsd3;
