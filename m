@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bash autocomplete is too clever
-Date: Fri, 26 Feb 2016 08:16:16 +0000
-Message-ID: <5369.closed.1456474576@nixpkgs.nixlore.dev>
-In-Reply-To: <5369@nixpkgs.nixlore.dev>
-References: <5369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] GNUstep packages for NixOS
+Date: Sat, 27 Feb 2016 19:45:50 +0000
+Message-ID: <5197.c189712383@nixpkgs.nixlore.dev>
+In-Reply-To: <5197@nixpkgs.nixlore.dev>
+References: <5197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5369
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5197#issuecomment-189712383
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ashalkhakov @lethalman any further ideas and progress about this PR?
