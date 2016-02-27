@@ -1,15 +1,16 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager: fix link-local ip addresses
-Date: Fri, 26 Feb 2016 23:55:31 +0000
-Message-ID: <13471.merged.1456530931@nixpkgs.nixlore.dev>
-In-Reply-To: <13471@nixpkgs.nixlore.dev>
-References: <13471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autorepeat module: init
+Date: Sat, 27 Feb 2016 00:03:37 +0000
+Message-ID: <13474.c189531773@nixpkgs.nixlore.dev>
+In-Reply-To: <13474@nixpkgs.nixlore.dev>
+References: <13474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13471
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13474#issuecomment-189531773
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 766ad682f146a755b460dd87006912a96d915bcd.
+I did a bit of research; the `InputDevice` section is not yet included in `xserver.nix` at all, so doing it this way would be a bit of work.
+Since it’s more than a small insertion and I’m not aquainted with Xorg configuration, I’d rather someone else make that change.
