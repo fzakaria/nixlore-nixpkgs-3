@@ -1,52 +1,42 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] xara: broken due to patch-tracker.debian.org being missing.
-Date: Sat, 27 Feb 2016 20:18:05 +0000
-Message-ID: <13513.patch.4a54794d1868@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] pythonmagick: 0.9.11 -> 0.9.12
+Date: Sat, 27 Feb 2016 20:18:06 +0000
+Message-ID: <13513.patch.1aed3948d758@nixpkgs.nixlore.dev>
 In-Reply-To: <13513@nixpkgs.nixlore.dev>
 References: <13513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13513/commits/4a54794d18683db41d2a4203f14c5debf628883c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13513/commits/1aed3948d7584ff594daf35dd8200e1a74f62213
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/xara/default.nix                   | 4 +++-
- .../networking/mailreaders/thunderbird/default.nix            | 2 +-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/PythonMagick/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/graphics/xara/default.nix b/pkgs/applications/graphics/xara/default.nix
-index cd3a09887d0f..cc456465ba63 100644
---- a/pkgs/applications/graphics/xara/default.nix
-+++ b/pkgs/applications/graphics/xara/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation {
-     url = http://downloads2.xara.com/opensource/XaraLX-0.7r1785.tar.bz2;
-     sha256 = "05xbzq1i1vw2mdsv7zjqfpxfv3g1j0g5kks0gq6sh373xd6y8lyh";
+diff --git a/pkgs/applications/graphics/PythonMagick/default.nix b/pkgs/applications/graphics/PythonMagick/default.nix
+index 17bf7d546709..5ab7d4d8a694 100644
+--- a/pkgs/applications/graphics/PythonMagick/default.nix
++++ b/pkgs/applications/graphics/PythonMagick/default.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+ 
+-  version = "0.9.11";
++  version = "0.9.12";
+ 
+ in
+ 
+@@ -10,8 +10,8 @@ stdenv.mkDerivation rec {
+   name = "pythonmagick-${version}";
+ 
+   src = fetchurl {
+-    url = "http://www.imagemagick.org/download/python/releases/PythonMagick-${version}.tar.gz";
+-    sha256 = "01z01mlqkk0lvrh2jsmf84qjw29sq4rpj0653x7nqy7mrszwwp2v";
++    url = "http://www.imagemagick.org/download/python/releases/PythonMagick-${version}.tar.xz";
++    sha256 = "1l1kr3d7l40fkxgs6mrlxj65alv2jizm9hhgg9i9g90a8qj8642b";
    };
--    
-+
-   nativeBuildInputs = [ automake pkgconfig gettext perl zip ];
-   buildInputs = [ wxGTK gtk libxml2 freetype pango ];
  
-@@ -17,4 +17,6 @@ stdenv.mkDerivation {
-   patches = map fetchurl (import ./debian-patches.nix);
- 
-   prePatch = "patchShebangs Scripts";
-+
-+  meta.broken = true;
- }
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index 32f77cfa2c22..093e7a22b921 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -13,7 +13,7 @@
-   enableOfficialBranding ? false
- }:
- 
--let version = "38.3.0"; in
-+let version = "38.6.0"; in
- let verName = "${version}"; in
- 
- stdenv.mkDerivation rec {
+   buildInputs = [python boost pkgconfig imagemagick];
