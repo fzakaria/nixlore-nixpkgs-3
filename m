@@ -1,26 +1,33 @@
-From: "solson" <solson@users.noreply.github.com>
+From: "Scott Olson" <scott@solson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Remove fish's kbd dependency on darwin.
-Date: Sat, 27 Feb 2016 05:27:31 +0000
-Message-ID: <13498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fish: remove kbd dependency on Darwin
+Date: Sat, 27 Feb 2016 05:27:32 +0000
+Message-ID: <13498.patch.a93a2e23609d@nixpkgs.nixlore.dev>
+In-Reply-To: <13498@nixpkgs.nixlore.dev>
+References: <13498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13498/commits/a93a2e23609dcc3fc20c84415219a872222d881f
 X-GitHub-Login: solson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A friend of mine reported this, but I don't own a darwin machine, so I'm not
-able to fully test this. The previous version fails with the following error:
-```
-> nix-build '<nixpkgs>' -A fish --argstr system x86_64-darwin
-error: Package ‘kbd-2.0.3’ in ‘/nix/store/vyy9k62iq5sknszk0xi58pd97p1jngk6-nixpkgs-16.03pre76763.be0abb3/nixpkgs/pkgs/os-specific/linux/kbd/default.nix:58’ is not supported on ‘x86_64-darwin’, refusing to evaluate.
-```
-Now fish should either work or at least be one step closer on darwin. It is able
-to evaluate the package, at least.
-
-cc @ubsan
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/13498
-base-commit: b3faef0d9328446cf819fa897116aff28c10a9f9
+ pkgs/shells/fish/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+index 11eeb18661c0..88754fd95a15 100644
+--- a/pkgs/shells/fish/default.nix
++++ b/pkgs/shells/fish/default.nix
+@@ -22,8 +22,10 @@ stdenv.mkDerivation rec {
+ 
+   postInstall = ''
+     sed -e "s|expr|${coreutils}/bin/expr|" \
++  '' + stdenv.lib.optionalString (!stdenv.isDarwin) ''
+         -e "s|if which unicode_start|if true|" \
+         -e "s|unicode_start|${kbd}/bin/unicode_start|" \
++  '' + ''
+         -i "$out/etc/fish/config.fish"
+     sed -e "s|bc|${bc}/bin/bc|" \
+         -e "s|/usr/bin/seq|${coreutils}/bin/seq|" \
