@@ -1,31 +1,15 @@
-From: "leenaars" <michiel.ml@nlnet.nl>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Added Michiel Leenaars as maintainer
-Date: Sat, 27 Feb 2016 20:45:26 +0000
-Message-ID: <13516.patch.45d2fe1078dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added leenaars as maintainer
+Date: Sat, 27 Feb 2016 20:45:29 +0000
+Message-ID: <13516.c189721501@nixpkgs.nixlore.dev>
 In-Reply-To: <13516@nixpkgs.nixlore.dev>
 References: <13516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13516/commits/45d2fe1078dd491692834ebfe4903201dd4c62c2
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13516#issuecomment-189721501
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As suggested in https://github.com/NixOS/nixpkgs/pull/13504 by @hrdinka.
----
- lib/maintainers.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 3d9fc00ea55d..df5dfced4b43 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -179,6 +179,7 @@
-   lassulus = "Lassulus <lassulus@gmail.com>";
-   layus = "Guillaume Maudoux <layus.on@gmail.com>";
-   lebastr = "Alexander Lebedev <lebastr@gmail.com>";
-+  leenaars = "Michiel Leenaars <ml.software@leenaa.rs>";
-   leonardoce = "Leonardo Cecchi <leonardo.cecchi@gmail.com>";
-   lethalman = "Luca Bruno <lucabru@src.gnome.org>";
-   lewo = "Antoine Eiche <lewo@abesis.fr>";
+By analyzing the blame information on this pull request, we identified @zimbatm, @edolstra and @vcunat to be potential reviewers
