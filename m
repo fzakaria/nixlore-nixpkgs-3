@@ -1,22 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ardour: 4.4-> 4.7
-Date: Sat, 27 Feb 2016 19:36:15 +0000
-Message-ID: <13511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour: 4.4-> 4.7
+Date: Sat, 27 Feb 2016 19:36:16 +0000
+Message-ID: <13511.c189709544@nixpkgs.nixlore.dev>
+In-Reply-To: <13511@nixpkgs.nixlore.dev>
+References: <13511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13511
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13511#issuecomment-189709544
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x ] Tested via `nix.useChroot`.
-- [ x] Built on platform(s): .
-- [ x] Tested compilation of all pkgs that depend on this change.
-- [ x] Tested execution of binary products.
-- [ x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/13511
-base-commit: e6f61b4cf33887a9231a12e8c766404139a277d8
+By analyzing the blame information on this pull request, we identified @fps, @cillianderoiste and @bjornfor to be potential reviewers
