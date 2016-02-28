@@ -1,19 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Document stdlib
-Date: Sun, 28 Feb 2016 15:20:56 +0000
-Message-ID: <13546.c189891326@nixpkgs.nixlore.dev>
-In-Reply-To: <13546@nixpkgs.nixlore.dev>
-References: <13546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avahi: fix test
+Date: Sun, 28 Feb 2016 15:22:07 +0000
+Message-ID: <13548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13546#issuecomment-189891326
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13548
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are builtin functions, so we already document them in a different place. http://nixos.org/nix/manual/#ssec-builtins
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): NixOS / OSX / Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-IMO we should:
-- have a common list of functions from `lib.*` and `builtins.*`, with their description, and organized into sections (we have lib/_section_.nix);
-- keep the descriptions next to the implementation and extract documentation from there. (We already have outdated docs of some builtins. I would hope this should improve the situation over the long term.)
+Fixes issue #<insert id>
+
+cc @<maintainer>
+
+---
+
+_Please note, that points are not mandatory, but rather desired._
+
+Reflects module changes made by cdd7310a503481e3c40266be45b6b8256d95ecbd
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13548
+base-commit: 070dccae7bbb61166fabd7b1cea15c46894ac3aa
