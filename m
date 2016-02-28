@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Style and shellchecks
-Date: Sun, 28 Feb 2016 14:18:21 +0000
-Message-ID: <13543.c189881834@nixpkgs.nixlore.dev>
-In-Reply-To: <13543@nixpkgs.nixlore.dev>
-References: <13543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [please test] ati-drivers: 15.7 -> 15.12, fix newer kernels
+Date: Sun, 28 Feb 2016 14:18:23 +0000
+Message-ID: <13535.c189881838@nixpkgs.nixlore.dev>
+In-Reply-To: <13535@nixpkgs.nixlore.dev>
+References: <13535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13543#issuecomment-189881834
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13535#issuecomment-189881838
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well here you can't, which was the point.
+I will test this as soon as I have internet conncetion in my new flat.
