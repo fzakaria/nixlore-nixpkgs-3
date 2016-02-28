@@ -1,15 +1,15 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 90secondportraits: init at 1.01b
-Date: Sun, 28 Feb 2016 01:37:25 +0000
-Message-ID: <13501.c189761154@nixpkgs.nixlore.dev>
-In-Reply-To: <13501@nixpkgs.nixlore.dev>
-References: <13501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fish: fix hidden dependency on ul(1) on Linux
+Date: Sun, 28 Feb 2016 01:42:56 +0000
+Message-ID: <13368.c189761400@nixpkgs.nixlore.dev>
+In-Reply-To: <13368@nixpkgs.nixlore.dev>
+References: <13368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13501#issuecomment-189761154
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13368#issuecomment-189761400
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built & tested locally. Thanks :+1:
+@zimbatm How's this?
