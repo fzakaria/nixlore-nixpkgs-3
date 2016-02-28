@@ -1,15 +1,15 @@
-From: "phunehehe" <phunehehe@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] override newaliases and mailq with symlinks
-Date: Sun, 28 Feb 2016 08:50:00 +0000
-Message-ID: <12033.c189822330@nixpkgs.nixlore.dev>
-In-Reply-To: <12033@nixpkgs.nixlore.dev>
-References: <12033@nixpkgs.nixlore.dev>
+Subject: Re: darwin: perl: libwww build tests fail on darwin (sandbox)
+Date: Sun, 28 Feb 2016 09:25:05 +0000
+Message-ID: <11624.c189831099@nixpkgs.nixlore.dev>
+In-Reply-To: <11624@nixpkgs.nixlore.dev>
+References: <11624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12033#issuecomment-189822330
-X-GitHub-Login: phunehehe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11624#issuecomment-189831099
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gebner I think that's because they don't define mailq_path and newaliases_path, in that case mailq and newaliases are simply not created. Looks like they are legacy commands.
+Master now has LWP 6.15 which includes some fixes to the test suite. Perhaps this issue got resolved?
