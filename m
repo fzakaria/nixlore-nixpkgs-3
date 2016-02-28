@@ -1,37 +1,15 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] make-wrapper.sh: add an --unset argument
-Date: Sun, 28 Feb 2016 13:53:06 +0000
-Message-ID: <13543.patch.57fb1a979b86@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Style and shellchecks
+Date: Sun, 28 Feb 2016 13:55:44 +0000
+Message-ID: <13543.c189876701@nixpkgs.nixlore.dev>
 In-Reply-To: <13543@nixpkgs.nixlore.dev>
 References: <13543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13543/commits/57fb1a979b860c4ea5450f680360931463bd32e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13543#issuecomment-189876701
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`--set FOO ""` is not strictly equivalent to `--unset FOO`. In the former case
-the environment variable still exists with an empty string as a value.
----
- pkgs/build-support/setup-hooks/make-wrapper.sh | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
-index c58a71ae330f..cdc947ea814b 100644
---- a/pkgs/build-support/setup-hooks/make-wrapper.sh
-+++ b/pkgs/build-support/setup-hooks/make-wrapper.sh
-@@ -21,6 +21,12 @@ makeWrapper() {
-             echo "export $varName=$value" >> "$wrapper"
-             ;;
- 
-+          --unset)
-+            varName=${params[$((n + 1))]}
-+            n=$((n + 1))
-+            echo "unset $varName" >> "$wrapper"
-+            ;;
-+
-           --run)
-             command=${params[$((n + 1))]}
-             n=$((n + 1))
+@dezgeg I have never had the use for `-v`. In d844a10 you could also have used `[[ -n $propagatedOutputs ]]` or `[[ -n "$propagatedOutputs" ]]` for similar result.
