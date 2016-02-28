@@ -1,59 +1,24 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildRustPackage fails with `nix.useChroot = true`
-Date: Sun, 28 Feb 2016 20:14:31 +0000
-Message-ID: <13556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inferno: 645 -> 785
+Date: Sun, 28 Feb 2016 20:21:46 +0000
+Message-ID: <13557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13556
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13557
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Basic info
+###### Things done:
+- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [X] Built on platform(s): NixOS
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip --against nixos-unstable"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-To make sure that we are on the same page:
-- Nixos version: 16.03pre77568.40c586b (Emu)
-## Describe your issue here
-
-Perhaps you have
-
-``` nix
-{ rustPlatform }:
-with rustPlatform;
-
-buildRustPackage rec {
-  name = "foobar";
-  src  = ./.;
-  buildInputs = [ ];
-  depsSha256 = "";
-}
-```
-### Actual result
-
-You tries to build it and if you have `nix.useChroot = true;` in your configuration.nix you will fail:
-
-```
-...
-Fetching /tmp/nix-build-holmes-fetch.drv-0/compiler to /nix/store/59h4lbag5zxhz99d6wxilsp088s69bz4-holmes-fetch
-Using rust registry from /nix/store/1habkfr79gsa8pgwb2qrs57nsdy14z6n-rustRegistry-2016-02-25-a43392d
-    Updating git repository `https://github.com/goffrie/plex.git`
-Unable to update https://github.com/goffrie/plex.git#0956a71b
-
-Caused by:
-  failed to clone into: /nix/store/59h4lbag5zxhz99d6wxilsp088s69bz4-holmes-fetch/git/db/plex-9de35c0f1efd4eaa
-
-Caused by:
-  [12/-1] Failed to resolve address for github.com: Name or service not known
-...
-```
-
-Or you will get another network related error (`Couldn't resolve host name`).
-### Expected result
-
-With no `nix.useChroot = true;` everything builds fine.
-
-cc @wizeman @abbradar @globin @maurer
+cc @doublec
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/13556
+GitHub: https://github.com/NixOS/nixpkgs/pull/13557
+base-commit: 2d05e4d5a4f2edbbe3ba6dcf1dbe5004a008f9f5
