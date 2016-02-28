@@ -1,15 +1,15 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix method for dynamic resource allocation (CPU cores, PCI devices)?
-Date: Sun, 28 Feb 2016 12:03:09 +0000
-Message-ID: <11217.closed.1456660989@nixpkgs.nixlore.dev>
-In-Reply-To: <11217@nixpkgs.nixlore.dev>
-References: <11217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Composable docker images with Nix
+Date: Sun, 28 Feb 2016 21:29:09 +0000
+Message-ID: <11156.c189948522@nixpkgs.nixlore.dev>
+In-Reply-To: <11156@nixpkgs.nixlore.dev>
+References: <11156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11217
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11156#issuecomment-189948522
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@lethalman Would you know, is something special required for hydra on nixos to be able to build image with runAsRoot (requiring kvm)? Images without buildAsRoot build fine. Images with runAsRoot build fine as a user, but not by hydra (on the same machine).
