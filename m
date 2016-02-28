@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recent changes in gettext break git (at least git-rebase)
-Date: Sun, 28 Feb 2016 18:43:07 +0000
-Message-ID: <13150.c189921011@nixpkgs.nixlore.dev>
-In-Reply-To: <13150@nixpkgs.nixlore.dev>
-References: <13150@nixpkgs.nixlore.dev>
+Subject: Re: numpy fails to build on newer CPUs (due to current openblas 0.2.14 dependency)
+Date: Sun, 28 Feb 2016 22:14:55 +0000
+Message-ID: <13163.c189956158@nixpkgs.nixlore.dev>
+In-Reply-To: <13163@nixpkgs.nixlore.dev>
+References: <13163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13150#issuecomment-189921011
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13163#issuecomment-189956158
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit 11733b3 is _not_ contained in 40c586b.
+They put out an RC: https://github.com/xianyi/OpenBLAS/releases/tag/v0.2.16.rc1
