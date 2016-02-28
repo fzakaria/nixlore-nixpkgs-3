@@ -1,23 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NIX_ENFORCE_PURITY breaks `ekam` in hard to diagnose ways
-Date: Sun, 28 Feb 2016 15:44:59 +0000
-Message-ID: <13532.c189893067@nixpkgs.nixlore.dev>
-In-Reply-To: <13532@nixpkgs.nixlore.dev>
-References: <13532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Document stdlib
+Date: Sun, 28 Feb 2016 15:45:04 +0000
+Message-ID: <13546.c189893074@nixpkgs.nixlore.dev>
+In-Reply-To: <13546@nixpkgs.nixlore.dev>
+References: <13546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13532#issuecomment-189893067
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13546#issuecomment-189893074
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> setting NIX_ENFORCE_PURITY="0" in my derivation did nothing, I had to override the preHook. This doesn't seem like it needs to be special (but maybe there's a good reason for it?)
+To be consistent, please follow the established format in `attrsets.nix`, e.g.
 
-In any case, "0" is a wrong value. For checking "booleans" in bash we use `test -n` and `test -z`, so "0" would mean true, as only empty or unset value is considered false. (EDIT: horrible sentence structure.)
+```
+  /* Collect each attribute named `attr' from a list of attribute
+     sets.  Sets that don't contain the named attribute are ignored.
 
-That doesn't change the fact that we might allow configuring this more easily, e.g. only set `$NIX_ENFORCE_PURITY` if it's unset. Then just putting `NIX_ENFORCE_PURITY = false;` into `mkDerivation` would override it.
-
-> Would it be OK to allow include paths outside the nix store, as long as they don't exist at build time?
-
-I don't think we should make the heuristic even wilder than it is now. Better override such things for `ekam` specifically.
+     Example:
+       catAttrs "a" [{a = 1;} {b = 0;} {a = 2;}]
+       => [1 2]
+  */
+```
