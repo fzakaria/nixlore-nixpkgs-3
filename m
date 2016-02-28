@@ -1,15 +1,15 @@
-From: "Zer0-" <Zer0-@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: e1000e doesn't build for kernels newer than 3.14.58
-Date: Sun, 28 Feb 2016 01:49:51 +0000
-Message-ID: <12515.c189763259@nixpkgs.nixlore.dev>
-In-Reply-To: <12515@nixpkgs.nixlore.dev>
-References: <12515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Refactor NSD service and update to 4.1.7
+Date: Sun, 28 Feb 2016 16:01:40 +0000
+Message-ID: <12487.c189894129@nixpkgs.nixlore.dev>
+In-Reply-To: <12487@nixpkgs.nixlore.dev>
+References: <12487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12515#issuecomment-189763259
-X-GitHub-Login: Zer0-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12487#issuecomment-189894129
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You just need to specify e1000e as one the boot.kernelModule option entries and it should work. You might need to reboot.
+@zimbatm do you still want to test this or am I fine with merging it? It would be great to have this pr in 16.03.
