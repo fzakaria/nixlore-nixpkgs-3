@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ati-unfree: Cannot build with kernel 4.{2, 3}
-Date: Sun, 28 Feb 2016 14:18:03 +0000
-Message-ID: <9903.c189881810@nixpkgs.nixlore.dev>
-In-Reply-To: <9903@nixpkgs.nixlore.dev>
-References: <9903@nixpkgs.nixlore.dev>
+Subject: Re: cuneiform not building on unstable
+Date: Sun, 28 Feb 2016 19:56:05 +0000
+Message-ID: <10041.c189934775@nixpkgs.nixlore.dev>
+In-Reply-To: <10041@nixpkgs.nixlore.dev>
+References: <10041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9903#issuecomment-189881810
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10041#issuecomment-189934775
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar I can, though I just moved from the dorm into a new flat and there is no internet yet, so I cannot test this now... I have to wait until I have internet in my new flat, sorry.
+Working nowadays.
