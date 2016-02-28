@@ -1,15 +1,15 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fish: fix hidden dependency on ul(1) on Linux
-Date: Sun, 28 Feb 2016 13:00:42 +0000
-Message-ID: <13368.c189865862@nixpkgs.nixlore.dev>
+Date: Sun, 28 Feb 2016 13:16:20 +0000
+Message-ID: <13368.c189869825@nixpkgs.nixlore.dev>
 In-Reply-To: <13368@nixpkgs.nixlore.dev>
 References: <13368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13368#issuecomment-189865862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13368#issuecomment-189869825
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nathan7 almost, it looks like utillinuxCurses has been renamed to utillinux
+It looks like __fish_print_users depends on /usr/bin/getent if you want to fix that as well
