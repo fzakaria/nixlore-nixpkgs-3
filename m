@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove fish's kbd dependency on darwin.
-Date: Sun, 28 Feb 2016 12:19:37 +0000
-Message-ID: <13498.c189855353@nixpkgs.nixlore.dev>
-In-Reply-To: <13498@nixpkgs.nixlore.dev>
-References: <13498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] use the sourceforge mirrors everywhere
+Date: Sun, 28 Feb 2016 12:20:30 +0000
+Message-ID: <13540.merged.1456662030@nixpkgs.nixlore.dev>
+In-Reply-To: <13540@nixpkgs.nixlore.dev>
+References: <13540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13498#issuecomment-189855353
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13540
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tsion can you just rename the commit to follow our conventions ? `fish: remove kdb dependency on Darwin`
+Merged into master as 11327ac849493d90721f9a36e5f98033dbdeea11.
