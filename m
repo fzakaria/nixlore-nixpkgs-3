@@ -1,8 +1,8 @@
 From: "Pleune" <Pleune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] x11 service: bspwm limit sxhkd freqency
-Date: Sun, 28 Feb 2016 18:58:00 +0000
-Message-ID: <13522.closed.1456685880@nixpkgs.nixlore.dev>
+Date: Sun, 28 Feb 2016 18:58:01 +0000
+Message-ID: <13522.reopened.1456685881@nixpkgs.nixlore.dev>
 In-Reply-To: <13522@nixpkgs.nixlore.dev>
 References: <13522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
