@@ -1,15 +1,20 @@
-From: "skrzyp" <skrzyp@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GTK themes and icons can be selected, but not loading.
-Date: Sun, 28 Feb 2016 10:53:05 +0000
-Message-ID: <13537.c189839135@nixpkgs.nixlore.dev>
-In-Reply-To: <13537@nixpkgs.nixlore.dev>
-References: <13537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nano: build info manual
+Date: Sun, 28 Feb 2016 10:54:10 +0000
+Message-ID: <13527.c189839172@nixpkgs.nixlore.dev>
+In-Reply-To: <13527@nixpkgs.nixlore.dev>
+References: <13527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13537#issuecomment-189839135
-X-GitHub-Login: skrzyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13527#issuecomment-189839172
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we just make single icon-theme template for all of them, which will take care of updating icon cache and so on?
+Why not put the info stuff in a separate output and enable it unconditionally? I.e.
+
+```
+outputs = [ "out" "info" ];
+buildInputs = [ ncurses texinfo ] ++ optional enableNls gettext;
+```
