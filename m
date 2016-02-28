@@ -1,15 +1,22 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fish: fix hidden dependency on ul(1) on Linux
-Date: Sun, 28 Feb 2016 01:42:56 +0000
-Message-ID: <13368.c189761400@nixpkgs.nixlore.dev>
-In-Reply-To: <13368@nixpkgs.nixlore.dev>
-References: <13368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] btfs: 2.7 -> 2.8
+Date: Sun, 28 Feb 2016 01:47:27 +0000
+Message-ID: <13525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13368#issuecomment-189761400
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13525
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm How's this?
+###### Things done:
+- [ ] Tested via `nix.useChroot`.
+- [x] Built on platform(s): linux.
+- [x] Tested compilation of all pkgs that depend on this change.
+- [x] Tested execution of binary products.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13525
+base-commit: 729171eac66f3761c1d58fb7eac96a927aef9d85
