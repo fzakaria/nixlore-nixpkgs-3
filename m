@@ -1,25 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Document stdlib
-Date: Sun, 28 Feb 2016 15:45:04 +0000
-Message-ID: <13546.c189893074@nixpkgs.nixlore.dev>
-In-Reply-To: <13546@nixpkgs.nixlore.dev>
-References: <13546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckmarines: init at 1.0b
+Date: Sun, 28 Feb 2016 15:55:52 +0000
+Message-ID: <13504.merged.1456674952@nixpkgs.nixlore.dev>
+In-Reply-To: <13504@nixpkgs.nixlore.dev>
+References: <13504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13546#issuecomment-189893074
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13504
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be consistent, please follow the established format in `attrsets.nix`, e.g.
-
-```
-  /* Collect each attribute named `attr' from a list of attribute
-     sets.  Sets that don't contain the named attribute are ignored.
-
-     Example:
-       catAttrs "a" [{a = 1;} {b = 0;} {a = 2;}]
-       => [1 2]
-  */
-```
+Merged into master as ae2ad0dfc155833faf3cf922ca73b61c4404193e.
