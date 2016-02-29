@@ -1,37 +1,65 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openal: 1.16.0 -> 1.17.2
-Date: Mon, 29 Feb 2016 18:47:45 +0000
-Message-ID: <13580.patch.f3336a122aca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openal: fix darwin builds
+Date: Mon, 29 Feb 2016 18:47:46 +0000
+Message-ID: <13580.patch.d085a649c231@nixpkgs.nixlore.dev>
 In-Reply-To: <13580@nixpkgs.nixlore.dev>
 References: <13580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13580/commits/f3336a122acafd02fad80af31595c38dfd3133b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13580/commits/d085a649c231f48e4b7f58c0f10d609fd76a7389
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/openal-soft/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/openal-soft/default.nix | 9 ++++++---
+ pkgs/top-level/all-packages.nix                    | 4 +++-
+ 2 files changed, 9 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/libraries/openal-soft/default.nix b/pkgs/development/libraries/openal-soft/default.nix
-index 89dc32b61f27..ff29b2741fbd 100644
+index ff29b2741fbd..4a466ad133ac 100644
 --- a/pkgs/development/libraries/openal-soft/default.nix
 +++ b/pkgs/development/libraries/openal-soft/default.nix
-@@ -9,12 +9,12 @@ assert alsaSupport -> alsaLib != null;
- assert pulseSupport -> libpulseaudio != null;
+@@ -1,6 +1,7 @@
+ { stdenv, fetchurl, cmake
+-, alsaSupport ? true, alsaLib ? null
+-, pulseSupport ? true, libpulseaudio ? null
++, alsaSupport ? !stdenv.isDarwin, alsaLib ? null
++, pulseSupport ? !stdenv.isDarwin, libpulseaudio ? null
++, CoreServices, AudioUnit, AudioToolbox
+ }:
  
- stdenv.mkDerivation rec {
--  version = "1.16.0";
-+  version = "1.17.2";
-   name = "openal-soft-${version}";
- 
-   src = fetchurl {
-     url = "http://kcat.strangesoft.net/openal-releases/${name}.tar.bz2";
--    sha256 = "0pqdykdclycfnk66v166srjrry936y39d1dz9wl92qz27wqwsg9g";
-+    sha256 = "051k5fy8pk4fd9ha3qaqcv08xwbks09xl5qs4ijqq2qz5xaghhd3";
-   };
+ with stdenv.lib;
+@@ -19,7 +20,8 @@ stdenv.mkDerivation rec {
  
    buildInputs = [ cmake ]
+     ++ optional alsaSupport alsaLib
+-    ++ optional pulseSupport libpulseaudio;
++    ++ optional pulseSupport libpulseaudio
++    ++ optional stdenv.isDarwin [ CoreServices AudioUnit AudioToolbox ];
+ 
+   NIX_LDFLAGS = []
+     ++ optional alsaSupport "-lasound"
+@@ -30,5 +32,6 @@ stdenv.mkDerivation rec {
+     homepage = http://kcat.strangesoft.net/openal.html;
+     license = licenses.lgpl2;
+     maintainers = with maintainers; [ftrvxmtrx];
++    platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d014ba393406..ed5bf87643d3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8221,7 +8221,9 @@ let
+   oniguruma = callPackage ../development/libraries/oniguruma { };
+ 
+   openal = openalSoft;
+-  openalSoft = callPackage ../development/libraries/openal-soft { };
++  openalSoft = callPackage ../development/libraries/openal-soft {
++    inherit (darwin.apple_sdk.frameworks) CoreServices AudioUnit AudioToolbox;
++  };
+ 
+   openbabel = callPackage ../development/libraries/openbabel { };
+ 
