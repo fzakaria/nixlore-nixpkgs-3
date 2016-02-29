@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightdm: allow `dm-tool lock` to work properly
-Date: Sun, 28 Feb 2016 17:50:34 +0000
-Message-ID: <11686.c189914361@nixpkgs.nixlore.dev>
-In-Reply-To: <11686@nixpkgs.nixlore.dev>
-References: <11686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos module system: enhance type-checking
+Date: Mon, 29 Feb 2016 00:13:07 +0000
+Message-ID: <11866.c189976824@nixpkgs.nixlore.dev>
+In-Reply-To: <11866@nixpkgs.nixlore.dev>
+References: <11866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11686#issuecomment-189914361
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11866#issuecomment-189976824
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@philandstuff actually I'm pretty sure it's fixed
+Pushed as cad8957eabcbf73062226d28366fd446c15c8737
