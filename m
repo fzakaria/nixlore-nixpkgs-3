@@ -1,15 +1,15 @@
-From: "timbertson" <timbertson@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_stdenv_preHook:_only_define_$NIX=5FENFORCE=5FPU?= =?utf-8?q?RITY_if_it_hasn't_yet_been=E2=80=A6?=
-Date: Mon, 29 Feb 2016 21:21:40 +0000
-Message-ID: <13570.c190402170@nixpkgs.nixlore.dev>
-In-Reply-To: <13570@nixpkgs.nixlore.dev>
-References: <13570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vim-plugins: init vimpreviewpandoc with python plugins and bugfixes
+Date: Mon, 29 Feb 2016 22:25:06 +0000
+Message-ID: <13575.c190426716@nixpkgs.nixlore.dev>
+In-Reply-To: <13575@nixpkgs.nixlore.dev>
+References: <13575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13570#issuecomment-190402170
-X-GitHub-Login: timbertson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13575#issuecomment-190426716
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries, rebased against staging in #13583
+this addon is sadly not compatible with neovim. i would suggest open a ticket to the origin
