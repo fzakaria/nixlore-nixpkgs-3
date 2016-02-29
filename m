@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "afranchuk" <afranchuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cargo searches specific system directories for SSL certs
-Date: Mon, 29 Feb 2016 14:25:02 +0000
-Message-ID: <13414.c190229900@nixpkgs.nixlore.dev>
-In-Reply-To: <13414@nixpkgs.nixlore.dev>
-References: <13414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreswan: add package and service to nixos
+Date: Mon, 29 Feb 2016 14:54:31 +0000
+Message-ID: <13412.c190245286@nixpkgs.nixlore.dev>
+In-Reply-To: <13412@nixpkgs.nixlore.dev>
+References: <13412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13414#issuecomment-190229900
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13412#issuecomment-190245286
+X-GitHub-Login: afranchuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm. Calling cargo with `SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt cargo build` works.
+Thank you for all of your help!
+
+I just tested and made a few changes to fix things, it's good to go now!
