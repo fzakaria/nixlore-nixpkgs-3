@@ -1,27 +1,27 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: modules: How to specify an option is not optional?
-Date: Mon, 29 Feb 2016 00:44:23 +0000
-Message-ID: <13560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: compile with cocoa for darwin support
+Date: Mon, 29 Feb 2016 01:28:15 +0000
+Message-ID: <13561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13560
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13561
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to create a module for the [isso](https://posativ.org/isso) discussion system.
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): NixOS / OSX / Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-When the user enables it, he has to set the config via a `config` option, otherwise isso won’t do anything sensible.
+cc @viric @eelco
 
-The way I do it now is not set any default and simply use it when enabled, so the module system throws the following error:
-
-```
-error: The option `services.isso.config' is used but not defined.
-(use ‘--show-trace’ to show detailed location information)
-```
-
-I think that could be a bit misleading maybe, is it supposed to be done this way?
+_just tested on Mac OS X_
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/13560
+GitHub: https://github.com/NixOS/nixpkgs/pull/13561
+base-commit: b0f70e2ebb445a73f011ab6980a5abbd45d3410b
