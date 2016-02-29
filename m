@@ -1,40 +1,33 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vim-plugins: init vimpreviewpandoc with python plugins and bugfixes
-Date: Mon, 29 Feb 2016 18:01:58 +0000
-Message-ID: <13575.c190312430@nixpkgs.nixlore.dev>
-In-Reply-To: <13575@nixpkgs.nixlore.dev>
-References: <13575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zotero: patch firefox xpi loading
+Date: Mon, 29 Feb 2016 18:18:25 +0000
+Message-ID: <13577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13575#issuecomment-190312430
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13577
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently stuck at getting the plugin working with neovim. When a MD file is opened, the following error occurs:
-```
-Error detected while processing /nix/store/h9mbywpsay03099n6rxyyfzgi6q2lsb5-vimplugin-youcompleteme-2016-01-20/share/vim-plugins/youcompleteme/autoload/youcompleteme.vim:                                                                     
-line  716:                                                                                                                                                                                                                                     
-Traceback (most recent call last):                                                                                                                                                                                                             
-  File "/nix/store/cgfdf69qp432b2ax3nnzcjksdmwr5g2j-vimplugin-vimpreviewpandoc-2015-07-19/share/vim-plugins/vimpreviewpandoc/plugin/graphviz.py", line 12, in <module>                                                                         
-    from pandocfilters import toJSONFilter, Str, Para, Image                                                                                                                                                                                   
-ImportError: No module named pandocfilters                                                                                                                                                                                                     
-pandoc: Error running filter /nix/store/cgfdf69qp432b2ax3nnzcjksdmwr5g2j-vimplugin-vimpreviewpandoc-2015-07-19/share/vim-plugins/vimpreviewpandoc/plugin/graphviz.py                                                                           
-Filter returned error status 1 
-```
-This suggests that the plugin doesn't use the python that's provided for/by neovim.
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): NixOS / OSX / Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-I've added the following to my neovim expressions:
-```
-+ 166       extraPythonPackages = with pkgs.pythonPackages; [                                                                                  
-+ 167         pandocfilters                                                                                                                    
-+ 168         htmltreediff                                                                                                                     
-+ 169         html5lib                                                                                                                         
-+ 170       ]; 
-```
-The python module _pandocfilters_ is available to neovim's python interpreter:
-```
-$ nvim-python -c 'import pandocfilters'; echo $?
-0
-```
+Fixes issue with plugin loading in Zotero
+
+cc @ttuegel 
+
+---
+
+_Please note, that points are not mandatory, but rather desired._
+
+Not sure this actually needs merging since this is merged in FF45, due in about 7 days or something. But it is still a nice thing to be able to use plugins in zotero standalone, if this is merged then after the the FF45 update this can be reverted.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13577
+base-commit: 9af50a2e7d735b4a024cb91e2bf720341675031f
