@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Implement standard interface for user services
-Date: Mon, 29 Feb 2016 10:30:28 +0000
-Message-ID: <2190.closed.1456741828@nixpkgs.nixlore.dev>
-In-Reply-To: <2190@nixpkgs.nixlore.dev>
-References: <2190@nixpkgs.nixlore.dev>
+Subject: Re: Feature request: nixos-assimilate: Turn currently running system into NixOS
+Date: Mon, 29 Feb 2016 12:08:16 +0000
+Message-ID: <2079.c190186825@nixpkgs.nixlore.dev>
+In-Reply-To: <2079@nixpkgs.nixlore.dev>
+References: <2079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2190
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2079#issuecomment-190186825
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@aszlig what's the status on this? Should we bump the milestone?
