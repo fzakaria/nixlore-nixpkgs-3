@@ -1,17 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_stdenv_preHook:_only_define_$NIX=5FENFORCE=5FPU?= =?utf-8?q?RITY_if_it_hasn't_yet_been=E2=80=A6?=
-Date: Mon, 29 Feb 2016 12:02:03 +0000
-Message-ID: <13570.c190183890@nixpkgs.nixlore.dev>
-In-Reply-To: <13570@nixpkgs.nixlore.dev>
-References: <13570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pharo-vm: stop trying to build on darwin
+Date: Mon, 29 Feb 2016 12:14:17 +0000
+Message-ID: <13571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13570#issuecomment-190183890
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13571
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @timbertson can you re-submit the PR against staging ? github doesn't let us change that after the fact.
+###### Things done:
+- [x] Tested using sandboxing
+- [x] Built on platform(s): NixOS
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-staging is regularly merged into master
+---
+
+Building these pharo-vm sources on darwin may be possible but doesn't
+make much sense because native darwin sources exist.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13571
+base-commit: fa4499cc8c8a4d31cf8acff941f3c752fc993bee
