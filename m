@@ -1,54 +1,27 @@
-From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zotero: patch firefox xpi loading
-Date: Mon, 29 Feb 2016 18:18:26 +0000
-Message-ID: <13577.patch.a6d3b3f97ffe@nixpkgs.nixlore.dev>
-In-Reply-To: <13577@nixpkgs.nixlore.dev>
-References: <13577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Prometheus: Misc updates
+Date: Mon, 29 Feb 2016 18:33:55 +0000
+Message-ID: <13578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13577/commits/a6d3b3f97ffe72f84be336aaee02b1be0a04c9dc
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13578
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/zotero/default.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+###### Things done:
+- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [X] Built on platform(s): NixOS
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-diff --git a/pkgs/applications/office/zotero/default.nix b/pkgs/applications/office/zotero/default.nix
-index d74e1ac4b7c8..5939478d695f 100644
---- a/pkgs/applications/office/zotero/default.nix
-+++ b/pkgs/applications/office/zotero/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, bash, firefox, perl, unzipNLS, xorg }:
-+{ stdenv, fetchurl, fetchpatch, bash, firefox, perl, unzipNLS, xorg }:
- 
- let
- 
-@@ -7,6 +7,14 @@ let
-     sha256 = "02h2ja08v8as4fawj683rh5rmxsjf5d0qmvqa77i176nm20y5s7s";
-   };
- 
-+  firefox' = stdenv.lib.overrideDerivation (firefox) (attrs: {
-+    patches = [ (fetchpatch {
-+      url = "https://hg.mozilla.org/releases/mozilla-beta/raw-rev/0558da46f20c";
-+      sha256 = "08ibp7hny78x8ywfvrh56z90kf8fjpf04mibdlrwkw4f1vgm3fc3";
-+      name = "fix-external-xpi-loader";
-+    }) ];
-+  });
-+
-   version = "4.0.28";
- 
- in
-@@ -21,7 +29,9 @@ stdenv.mkDerivation {
- 
-   nativeBuildInputs = [ perl unzipNLS ];
- 
--  inherit bash firefox;
-+  inherit bash;
-+
-+  firefox = firefox';
- 
-   phases = "unpackPhase installPhase fixupPhase";
- 
+cc @benley 
+
+This bumps Prometheus past the recent API change to Alertmanager. 0.17.0 is still a release candidate, but it's been solid in my experience, and the changes are relevant to my plans for integrating it with NixOS. (I don't want to write alertmanager integration twice.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13578
+base-commit: b0f70e2ebb445a73f011ab6980a5abbd45d3410b
