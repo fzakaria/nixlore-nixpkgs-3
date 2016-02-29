@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium does not build on unstable-small
-Date: Sun, 28 Feb 2016 16:46:37 +0000
-Message-ID: <10425.closed.1456677997@nixpkgs.nixlore.dev>
-In-Reply-To: <10425@nixpkgs.nixlore.dev>
-References: <10425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] installer: add graphical GNOME iso
+Date: Mon, 29 Feb 2016 14:56:47 +0000
+Message-ID: <10288.merged.1456757807@nixpkgs.nixlore.dev>
+In-Reply-To: <10288@nixpkgs.nixlore.dev>
+References: <10288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10425
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10288
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 55c20bfe892a33cca331e9419e275e5c212b987d.
