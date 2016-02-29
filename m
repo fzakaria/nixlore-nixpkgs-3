@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-hg: Various bash style improvements
-Date: Tue, 16 Feb 2016 23:36:16 +0000
-Message-ID: <9511.closed.1455665776@nixpkgs.nixlore.dev>
-In-Reply-To: <9511@nixpkgs.nixlore.dev>
-References: <9511@nixpkgs.nixlore.dev>
+Subject: Re: Replace gummi boot with systemd-boot
+Date: Mon, 29 Feb 2016 12:11:22 +0000
+Message-ID: <9523.c190188445@nixpkgs.nixlore.dev>
+In-Reply-To: <9523@nixpkgs.nixlore.dev>
+References: <9523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9511
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9523#issuecomment-190188445
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+We now have systemd-229, so this would could go forward. But not for `16.03`
