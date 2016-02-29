@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plex, plexpass: update to 0.9.15.6.1714
-Date: Mon, 29 Feb 2016 23:26:48 +0000
-Message-ID: <13558.c190447126@nixpkgs.nixlore.dev>
-In-Reply-To: <13558@nixpkgs.nixlore.dev>
-References: <13558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Prometheus: Misc updates
+Date: Mon, 29 Feb 2016 23:54:03 +0000
+Message-ID: <13578.c190454681@nixpkgs.nixlore.dev>
+In-Reply-To: <13578@nixpkgs.nixlore.dev>
+References: <13578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13558#issuecomment-190447126
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13578#issuecomment-190454681
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping. I don't think the build failure is related to my changes at all.
+Thanks! This looks pretty good, just a couple of comments about ldflags.
