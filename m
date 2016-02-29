@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.trivial: add a new importJSON function
-Date: Mon, 29 Feb 2016 13:54:08 +0000
-Message-ID: <13552.merged.1456754048@nixpkgs.nixlore.dev>
-In-Reply-To: <13552@nixpkgs.nixlore.dev>
-References: <13552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-5_x: 5.6.0 -> 5.7.0
+Date: Mon, 29 Feb 2016 13:59:11 +0000
+Message-ID: <13549.c190222777@nixpkgs.nixlore.dev>
+In-Reply-To: <13549@nixpkgs.nixlore.dev>
+References: <13549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13552
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13549#issuecomment-190222777
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05cadcbc9aacbca1013d139f4d599e99703b384b.
+LGTM
