@@ -1,15 +1,15 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages: add tsdl and result
-Date: Mon, 29 Feb 2016 11:17:03 +0000
-Message-ID: <13378.c190160981@nixpkgs.nixlore.dev>
-In-Reply-To: <13378@nixpkgs.nixlore.dev>
-References: <13378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Style and shellchecks
+Date: Mon, 29 Feb 2016 11:19:42 +0000
+Message-ID: <13543.c190161720@nixpkgs.nixlore.dev>
+In-Reply-To: <13543@nixpkgs.nixlore.dev>
+References: <13543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13378#issuecomment-190160981
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13543#issuecomment-190161720
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl Thanks for the feedback, I will fix the issues you mentioned (after we resolve the `ctypes` question).
+@dezgeg for the rare cases where you specifically need to check the existence of a variable I think that `[[ -v varname ]]` is better than `[ -z "${varname+1}" ]`. Hopefully future generations won't have to learn that that weird -z +1 hack.
