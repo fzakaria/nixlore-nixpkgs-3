@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: modules: How to specify an option is not optional?
-Date: Mon, 29 Feb 2016 19:49:22 +0000
-Message-ID: <13560.c190353525@nixpkgs.nixlore.dev>
-In-Reply-To: <13560@nixpkgs.nixlore.dev>
-References: <13560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixman: remove legacy patches
+Date: Mon, 29 Feb 2016 20:13:35 +0000
+Message-ID: <13579.merged.1456776815@nixpkgs.nixlore.dev>
+In-Reply-To: <13579@nixpkgs.nixlore.dev>
+References: <13579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13560#issuecomment-190353525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13579
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch 22.3 sections sounds good
+Merged into master as 03d1e0fb8f6011bc5fab0e1a2909796a84b91ea5.
