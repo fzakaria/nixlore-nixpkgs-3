@@ -1,36 +1,44 @@
 From: "Marius Bakke" <m.bakke@warwick.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] girara: 0.2.4 -> 0.2.5
-Date: Tue, 01 Mar 2016 19:59:28 +0000
-Message-ID: <13599.patch.78b80ee63526@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] zathura: 0.3.3 -> 0.3.5
+Date: Tue, 01 Mar 2016 19:59:29 +0000
+Message-ID: <13599.patch.cbf09c693620@nixpkgs.nixlore.dev>
 In-Reply-To: <13599@nixpkgs.nixlore.dev>
 References: <13599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13599/commits/78b80ee635262ef39ca855bbfd3a348a93bdfee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13599/commits/cbf09c69362023abe0c6f3775de88ebbddf260d7
 X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/girara/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/zathura/core/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/girara/default.nix b/pkgs/applications/misc/girara/default.nix
-index e91e94695f5a..0b721b562b53 100644
---- a/pkgs/applications/misc/girara/default.nix
-+++ b/pkgs/applications/misc/girara/default.nix
-@@ -5,11 +5,11 @@ assert withBuildColors -> ncurses != null;
- with stdenv.lib;
+diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
+index cab6423b77e5..3a88409999fc 100644
+--- a/pkgs/applications/misc/zathura/core/default.nix
++++ b/pkgs/applications/misc/zathura/core/default.nix
+@@ -1,15 +1,17 @@
+-{ stdenv, fetchurl, pkgconfig, gtk, girara, ncurses, gettext, docutils, file, makeWrapper, zathura_icon, sqlite }:
++{ stdenv, fetchurl, pkgconfig, gtk, girara, ncurses, gettext, docutils, file, makeWrapper, zathura_icon, sqlite, glib }:
+ 
  stdenv.mkDerivation rec {
-   name = "girara-${version}";
--  version = "0.2.4";
-+  version = "0.2.5";
+-  version = "0.3.3";
++  version = "0.3.5";
+   name = "zathura-core-${version}";
  
    src = fetchurl {
-     url = "http://pwmt.org/projects/girara/download/${name}.tar.gz";
--    sha256 = "0pnfdsg435b5vc4x8l9pgm77aj7ram1q0bzrp9g4a3bh1r64xq1f";
-+    sha256 = "14m8mfbck49ldwi1w2i47bbg5c9daglcmvz9v2g1hnrq8k8g5x2w";
+     url = "http://pwmt.org/projects/zathura/download/zathura-${version}.tar.gz";
+-    sha256 = "1rywx09qn6ap5hb1z31wxby4lzdrqdbldm51pjk1ifflr37xwirk";
++    sha256 = "031kdr10065q14nixc4p58c4rgvrqcmn9x39b19h2357kzabaw9a";
    };
  
-   preConfigure = ''
+-  buildInputs = [ pkgconfig file gtk girara gettext makeWrapper sqlite ];
++  buildInputs = [ pkgconfig file gtk girara gettext makeWrapper sqlite glib ];
++
++  NIX_CFLAGS_COMPILE = "-I${glib}/include/gio-unix-2.0";
+ 
+   makeFlags = [
+     "PREFIX=$(out)"
