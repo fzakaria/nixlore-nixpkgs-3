@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_stdenv_preHook:_only_define_$NIX=5FENFORCE=5FPU?= =?utf-8?q?RITY_if_it_hasn't_yet_been=E2=80=A6?=
-Date: Tue, 01 Mar 2016 11:55:15 +0000
-Message-ID: <13570.c190686898@nixpkgs.nixlore.dev>
-In-Reply-To: <13570@nixpkgs.nixlore.dev>
-References: <13570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openiscsi: fix download url, add platforms
+Date: Tue, 01 Mar 2016 12:26:55 +0000
+Message-ID: <13574.c190699918@nixpkgs.nixlore.dev>
+In-Reply-To: <13574@nixpkgs.nixlore.dev>
+References: <13574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13570#issuecomment-190686898
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13574#issuecomment-190699918
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not a comment for your changes, GitHub is just showing that since you rebased the branch against staging and this PR has master as the target branch (so it will show anything in staging that's not in master as "related" to this PR). Don't worry about it.
+i am wondering what i should do with it, the website the source was on has expired and been parked, so it looks like even the original devs have abandoned it
