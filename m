@@ -1,27 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of builderDefsPackage
-Date: Mon, 29 Feb 2016 12:45:09 +0000
-Message-ID: <4210.c190195973@nixpkgs.nixlore.dev>
-In-Reply-To: <4210@nixpkgs.nixlore.dev>
-References: <4210@nixpkgs.nixlore.dev>
+Subject: Re: Document release process for NixOS
+Date: Tue, 01 Mar 2016 10:24:32 +0000
+Message-ID: <4442.c190651643@nixpkgs.nixlore.dev>
+In-Reply-To: <4442@nixpkgs.nixlore.dev>
+References: <4442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4210#issuecomment-190195973
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4442#issuecomment-190651643
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @7c6f434c I'll port then `repstopdf` to mkDerivation, hopefully you can combine it with new texlive. Sounds good?
-
-There is no separate `repstopdf` package.
-
-I was asking how to handle this best.
-
-There is `epstopdf` package that works fine, but doesn't create the
-`repstopdf` symlink. If the correct solution is just to have 
-a single-symlink package, I can push such a trivial wrapper myself 
-(I use it already). But initially I wondered whether @vcunat thinks 
-there is a good way to specify such extra fixes in expressions like 
-`epstopdf`, if there is an accepted better way, I would prefer to follow
-it.
+You seem to have forgotten to push `16.03-beta` tag, so I did that now. (EDIT: I think the rest of the list was done, perhaps except for the ZHF issue.)
