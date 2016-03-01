@@ -1,20 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xen fails to build on master
-Date: Tue, 01 Mar 2016 10:36:48 +0000
-Message-ID: <13590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Split up and refactor some NixOS tests
+Date: Tue, 01 Mar 2016 10:39:56 +0000
+Message-ID: <13585.c190656791@nixpkgs.nixlore.dev>
+In-Reply-To: <13585@nixpkgs.nixlore.dev>
+References: <13585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13585#issuecomment-190656791
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried updating it, but no luck. I think the new glibc 2.23 is the reason for configure fail: http://hydra.nixos.org/build/32552024/log/tail-reload
-
-I've only been able to find arch having the same issue, no patch yet.
-
-cc @vcunat
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/13590
+Awesome. Chromium is the most essential tool on my machine, I'd also like to have `chromium.stable` as release blockers in 16.03
