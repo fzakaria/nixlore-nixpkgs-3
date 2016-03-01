@@ -1,24 +1,31 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add MAINTAINERS file + associated policy / tools
-Date: Tue, 01 Mar 2016 22:19:08 +0000
-Message-ID: <13602.c190932551@nixpkgs.nixlore.dev>
-In-Reply-To: <13602@nixpkgs.nixlore.dev>
-References: <13602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add the tool "nixos-typecheck" that can check an option declaration to:
+Date: Tue, 01 Mar 2016 22:25:07 +0000
+Message-ID: <13607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13602#issuecomment-190932551
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13607
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Different proposal**
+Add the tool "nixos-typecheck" that can check an option declaration to:
 
-I think linux long flat file is nice, but maybe there's something better we can think nowadays, and different because of our nixpkgs layout. Also, consider that regexp are not much of any use in our tree because most of stuff is a single file in a directory. 
-- Put a `MAINT.md` in a subtree. The first line of the file looks like: "Maintainer: peti". The second line of the file looks like: "Subtree: Haskell Infrastructure", or something like that.
-- In the `MAINT.md` you can add other stuff that briefly document how that subtree works in terms of maintenance. It might help other people jump on maintaining that subtree as well, or describe some maintenance design decisions that do not belong to any of our current manuals.
-- The little tool would achieve point 1) of the @edolstra proposal by going upwards in the tree until a `MAINT.md` is found, and returning the first line of the file.
+Enforce that an option declaration has a "defaultText" if and only if the
+type of the option derives from "package", "packageSet" or "nixpkgsConfig"
+and if a "default" attribute is defined.
 
-I think this will also make us think about subtrees differently: more maintenance-wise than category-wise. Like, why do we have `pkgs/development/compilers/ghc` and `pkgs/development/haskell-modules` ? Maybe we should just forget about "compilers" category being useful to anybody, and put everything under `pkgs/lang-support/haskell` for example.
+Enforce that the value of the "example" attribute is wrapped with "literalExample"
+if the type of the option derives from "package", "packageSet" or "nixpkgsConfig".
 
-EDIT: slightly changed the header of the MAINT.md, but that's only a detail of this proposal.
+Warn if a "defaultText" is defined in an option declaration if the type of
+the option does not derive from "package", "packageSet" or "nixpkgsConfig".
+
+Warn if no "type" is defined in an option declaration.
+
+Remove all errors that were found by "nixos-typecheck".
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13607
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
