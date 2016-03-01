@@ -1,1063 +1,496 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kde5: consolidate packages into desktops/kde-5
-Date: Tue, 01 Mar 2016 19:43:30 +0000
-Message-ID: <13597.patch.98d8e1a160d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kde5.plasma: 5.5.4 -> 5.5.5
+Date: Tue, 01 Mar 2016 19:43:31 +0000
+Message-ID: <13597.patch.78602b680697@nixpkgs.nixlore.dev>
 In-Reply-To: <13597@nixpkgs.nixlore.dev>
 References: <13597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13597/commits/98d8e1a160d3138e9ef3a51f727b04315ab9e285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13597/commits/78602b68069711b5d9d5904d27f237119e171aae
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .gitignore                                    |    4 +-
- pkgs/applications/kde-apps-15.12/ark.nix      |   58 -
- .../kde-apps-15.12/baloo-widgets.nix          |   35 -
- pkgs/applications/kde-apps-15.12/default.nix  |   58 -
- .../kde-apps-15.12/dolphin-plugins.nix        |   31 -
- pkgs/applications/kde-apps-15.12/dolphin.nix  |   70 -
- pkgs/applications/kde-apps-15.12/fetchsrcs.sh |   56 -
- .../kde-apps-15.12/ffmpegthumbs.nix           |   21 -
- .../applications/kde-apps-15.12/filelight.nix |   35 -
- pkgs/applications/kde-apps-15.12/gpgmepp.nix  |   21 -
- pkgs/applications/kde-apps-15.12/gwenview.nix |   44 -
- pkgs/applications/kde-apps-15.12/kate.nix     |   69 -
- pkgs/applications/kde-apps-15.12/kcalc.nix    |   38 -
- pkgs/applications/kde-apps-15.12/kde-app.nix  |   23 -
- .../kde-apps-15.12/kde-locale-4.nix           |   20 -
- .../kde-apps-15.12/kde-locale-5.nix           |   17 -
- .../kdegraphics-thumbnailers.nix              |   23 -
- .../0001-old-kde4-cmake-policies.patch        |   56 -
- .../kdelibs/0002-polkit-install-path.patch    |   25 -
- .../kdelibs/0003-remove_xdg_impurities.patch  |   47 -
- .../kde-apps-15.12/kdelibs/default.nix        |   43 -
- .../kde-apps-15.12/kdelibs/setup-hook.sh      |   10 -
- .../kde-apps-15.12/kdenetwork-filesharing.nix |   29 -
- pkgs/applications/kde-apps-15.12/kgpg.nix     |   38 -
- .../kde-apps-15.12/kio-extras.nix             |   58 -
- pkgs/applications/kde-apps-15.12/konsole.nix  |   68 -
- pkgs/applications/kde-apps-15.12/l10n.nix     |  237 --
- .../applications/kde-apps-15.12/libkdcraw.nix |   19 -
- .../applications/kde-apps-15.12/libkexiv2.nix |   19 -
- pkgs/applications/kde-apps-15.12/libkipi.nix  |   22 -
- pkgs/applications/kde-apps-15.12/okular.nix   |   41 -
- .../kde-apps-15.12/print-manager.nix          |   47 -
- .../applications/kde-apps-15.12/spectacle.nix |   46 -
- pkgs/applications/kde-apps-15.12/srcs.nix     | 1933 -----------------
- .../desktops/kde-5/applications-15.12/ark.nix |   58 +
- .../applications-15.12/baloo-widgets.nix      |   35 +
- .../kde-5/applications-15.12/default.nix      |   58 +
- .../applications-15.12/dolphin-plugins.nix    |   31 +
- .../kde-5/applications-15.12/dolphin.nix      |   70 +
- .../kde-5/applications-15.12/fetchsrcs.sh     |   56 +
- .../kde-5/applications-15.12/ffmpegthumbs.nix |   21 +
- .../kde-5/applications-15.12/filelight.nix    |   35 +
- .../kde-5/applications-15.12/gpgmepp.nix      |   21 +
- .../kde-5/applications-15.12/gwenview.nix     |   44 +
- .../kde-5/applications-15.12/kate.nix         |   69 +
- .../kde-5/applications-15.12/kcalc.nix        |   38 +
- .../kde-5/applications-15.12/kde-app.nix      |   23 +
- .../kde-5/applications-15.12/kde-locale-4.nix |   20 +
- .../kde-5/applications-15.12/kde-locale-5.nix |   17 +
- .../kdegraphics-thumbnailers.nix              |   23 +
- .../0001-old-kde4-cmake-policies.patch        |   56 +
- .../kdelibs/0002-polkit-install-path.patch    |   25 +
- .../kdelibs/0003-remove_xdg_impurities.patch  |   47 +
- .../applications-15.12/kdelibs/default.nix    |   43 +
- .../applications-15.12/kdelibs/setup-hook.sh  |   10 +
- .../kdenetwork-filesharing.nix                |   29 +
- .../kde-5/applications-15.12/kgpg.nix         |   38 +
- .../kde-5/applications-15.12/kio-extras.nix   |   58 +
- .../kde-5/applications-15.12/konsole.nix      |   68 +
- .../kde-5/applications-15.12/l10n.nix         |  237 ++
- .../kde-5/applications-15.12/libkdcraw.nix    |   19 +
- .../kde-5/applications-15.12/libkexiv2.nix    |   19 +
- .../kde-5/applications-15.12/libkipi.nix      |   22 +
- .../kde-5/applications-15.12/okular.nix       |   41 +
- .../applications-15.12/print-manager.nix      |   47 +
- .../kde-5/applications-15.12/spectacle.nix    |   46 +
- .../kde-5/applications-15.12/srcs.nix         | 1933 +++++++++++++++++
- .../desktops/kde-5/frameworks-5.19/attica.nix |   11 +
- pkgs/desktops/kde-5/frameworks-5.19/baloo.nix |   25 +
- .../kde-5/frameworks-5.19/bluez-qt.nix        |   17 +
- .../kde-5/frameworks-5.19/breeze-icons.nix    |   10 +
- .../kde-5/frameworks-5.19/default.nix         |  118 +
- .../0001-extra-cmake-modules-paths.patch      |   74 +
- .../extra-cmake-modules/default.nix           |   18 +
- .../extra-cmake-modules/setup-hook.sh         |   27 +
- .../kde-5/frameworks-5.19/fetchsrcs.sh        |   57 +
- .../frameworks-5.19/frameworkintegration.nix  |   17 +
- .../kde-5/frameworks-5.19/kactivities.nix     |   22 +
- .../kde-5/frameworks-5.19/kapidox.nix         |   12 +
- .../kde-5/frameworks-5.19/karchive.nix        |   11 +
- .../kde-5/frameworks-5.19/kauth/default.nix   |   16 +
- .../kauth/kauth-policy-install.patch          |   13 +
- .../kde-5/frameworks-5.19/kbookmarks.nix      |   25 +
- .../0001-qdiriterator-follow-symlinks.patch   |   25 +
- .../frameworks-5.19/kcmutils/default.nix      |   17 +
- .../kde-5/frameworks-5.19/kcodecs.nix         |   11 +
- .../kde-5/frameworks-5.19/kcompletion.nix     |   14 +
- .../kde-5/frameworks-5.19/kconfig.nix         |   16 +
- .../0001-qdiriterator-follow-symlinks.patch   |   25 +
- .../kconfigwidgets/default.nix                |   17 +
- .../kde-5/frameworks-5.19/kcoreaddons.nix     |   16 +
- .../desktops/kde-5/frameworks-5.19/kcrash.nix |   16 +
- .../kde-5/frameworks-5.19/kdbusaddons.nix     |   17 +
- .../kde-5/frameworks-5.19/kdeclarative.nix    |   22 +
- pkgs/desktops/kde-5/frameworks-5.19/kded.nix  |   19 +
- .../kde-5/frameworks-5.19/kdelibs4support.nix |   32 +
- .../kde-5/frameworks-5.19/kdesignerplugin.nix |   34 +
- pkgs/desktops/kde-5/frameworks-5.19/kdesu.nix |   13 +
- .../kde-5/frameworks-5.19/kdewebkit.nix       |   13 +
- .../desktops/kde-5/frameworks-5.19/kdnssd.nix |   13 +
- .../frameworks-5.19/kdoctools/default.nix     |   20 +
- .../kdoctools-no-find-docbook-xml.patch       |   12 +
- .../frameworks-5.19/kdoctools/setup-hook.sh   |    5 +
- .../kde-5/frameworks-5.19/kemoticons.nix      |   17 +
- .../kde-5/frameworks-5.19/kfilemetadata.nix   |   13 +
- .../kde-5/frameworks-5.19/kglobalaccel.nix    |   23 +
- .../kde-5/frameworks-5.19/kguiaddons.nix      |   13 +
- pkgs/desktops/kde-5/frameworks-5.19/khtml.nix |   21 +
- pkgs/desktops/kde-5/frameworks-5.19/ki18n.nix |   17 +
- .../kiconthemes/default-theme-breeze.patch    |   13 +
- .../frameworks-5.19/kiconthemes/default.nix   |   18 +
- .../kde-5/frameworks-5.19/kiconthemes/series  |    1 +
- .../kde-5/frameworks-5.19/kidletime.nix       |   15 +
- .../kde-5/frameworks-5.19/kimageformats.nix   |   13 +
- .../kinit/0001-kinit-libpath.patch            |   42 +
- .../kde-5/frameworks-5.19/kinit/default.nix   |   17 +
- .../kde-5/frameworks-5.19/kio/default.nix     |   33 +
- .../kio/samba-search-path.patch               |   28 +
- .../desktops/kde-5/frameworks-5.19/kio/series |    1 +
- .../kde-5/frameworks-5.19/kitemmodels.nix     |   11 +
- .../kde-5/frameworks-5.19/kitemviews.nix      |   11 +
- .../kde-5/frameworks-5.19/kjobwidgets.nix     |   16 +
- pkgs/desktops/kde-5/frameworks-5.19/kjs.nix   |   16 +
- .../kde-5/frameworks-5.19/kjsembed.nix        |   17 +
- .../kde-5/frameworks-5.19/kmediaplayer.nix    |   15 +
- .../kde-5/frameworks-5.19/knewstuff.nix       |   17 +
- .../kde-5/frameworks-5.19/knotifications.nix  |   21 +
- .../kde-5/frameworks-5.19/knotifyconfig.nix   |   13 +
- .../kpackage/allow-external-paths.patch       |   13 +
- .../frameworks-5.19/kpackage/default.nix      |   23 +
- .../qdiriterator-follow-symlinks.patch        |   26 +
- .../kde-5/frameworks-5.19/kpackage/series     |    2 +
- .../desktops/kde-5/frameworks-5.19/kparts.nix |   17 +
- .../kde-5/frameworks-5.19/kpeople.nix         |   15 +
- .../kde-5/frameworks-5.19/kplotting.nix       |   11 +
- pkgs/desktops/kde-5/frameworks-5.19/kpty.nix  |   10 +
- pkgs/desktops/kde-5/frameworks-5.19/kross.nix |   14 +
- .../kde-5/frameworks-5.19/krunner.nix         |   16 +
- .../0001-qdiriterator-follow-symlinks.patch   |   25 +
- .../kservice/0002-no-canonicalize-path.patch  |   25 +
- .../frameworks-5.19/kservice/default.nix      |   19 +
- .../frameworks-5.19/kservice/setup-hook.sh    |   43 +
- .../frameworks-5.19/ktexteditor/default.nix   |   22 +
- .../ktexteditor/no-qcoreapplication.patch     |   36 +
- .../kde-5/frameworks-5.19/ktexteditor/series  |    1 +
- .../kde-5/frameworks-5.19/ktextwidgets.nix    |   16 +
- .../kde-5/frameworks-5.19/kunitconversion.nix |   10 +
- .../kde-5/frameworks-5.19/kwallet.nix         |   21 +
- .../kde-5/frameworks-5.19/kwidgetsaddons.nix  |   11 +
- .../kde-5/frameworks-5.19/kwindowsystem.nix   |   13 +
- .../kde-5/frameworks-5.19/kxmlgui.nix         |   18 +
- .../kde-5/frameworks-5.19/kxmlrpcclient.nix   |   10 +
- .../kde-5/frameworks-5.19/modemmanager-qt.nix |   13 +
- .../frameworks-5.19/networkmanager-qt.nix     |   13 +
- .../kde-5/frameworks-5.19/oxygen-icons5.nix   |   13 +
- .../plasma-framework/default.nix              |   25 +
- pkgs/desktops/kde-5/frameworks-5.19/solid.nix |   17 +
- .../desktops/kde-5/frameworks-5.19/sonnet.nix |   13 +
- pkgs/desktops/kde-5/frameworks-5.19/srcs.nix  |  565 +++++
- .../kde-5/frameworks-5.19/threadweaver.nix    |   11 +
- pkgs/desktops/kde-5/plasma-5.5/bluedevil.nix  |   26 +
- pkgs/desktops/kde-5/plasma-5.5/breeze-gtk.nix |    8 +
- pkgs/desktops/kde-5/plasma-5.5/breeze-qt4.nix |   29 +
- pkgs/desktops/kde-5/plasma-5.5/breeze-qt5.nix |   23 +
- pkgs/desktops/kde-5/plasma-5.5/default.nix    |   84 +
- pkgs/desktops/kde-5/plasma-5.5/fetchsrcs.sh   |   57 +
- .../kde-5/plasma-5.5/kde-cli-tools.nix        |   27 +
- .../kde-gtk-config/0001-follow-symlinks.patch |   39 +
- .../plasma-5.5/kde-gtk-config/default.nix     |   28 +
- .../desktops/kde-5/plasma-5.5/kdecoration.nix |    6 +
- .../kde-5/plasma-5.5/kdeplasma-addons.nix     |   21 +
- pkgs/desktops/kde-5/plasma-5.5/kgamma5.nix    |    9 +
- .../desktops/kde-5/plasma-5.5/khelpcenter.nix |   20 +
- pkgs/desktops/kde-5/plasma-5.5/khotkeys.nix   |   16 +
- .../desktops/kde-5/plasma-5.5/kinfocenter.nix |   24 +
- pkgs/desktops/kde-5/plasma-5.5/kmenuedit.nix  |   19 +
- pkgs/desktops/kde-5/plasma-5.5/kscreen.nix    |   34 +
- .../kde-5/plasma-5.5/kscreenlocker.nix        |   19 +
- .../desktops/kde-5/plasma-5.5/ksshaskpass.nix |   13 +
- pkgs/desktops/kde-5/plasma-5.5/ksysguard.nix  |   20 +
- pkgs/desktops/kde-5/plasma-5.5/kwayland.nix   |   14 +
- .../0001-qdiriterator-follow-symlinks.patch   |   25 +
- .../kde-5/plasma-5.5/kwin/default.nix         |   33 +
- pkgs/desktops/kde-5/plasma-5.5/kwrited.nix    |   10 +
- .../kde-5/plasma-5.5/libkscreen/default.nix   |   18 +
- .../0001-qdiriterator-follow-symlinks.patch   |   25 +
- .../kde-5/plasma-5.5/libksysguard/default.nix |   28 +
- pkgs/desktops/kde-5/plasma-5.5/milou.nix      |   17 +
- pkgs/desktops/kde-5/plasma-5.5/oxygen.nix     |   20 +
- .../0001-qt-5.5-QML-import-paths.patch        |   67 +
- .../plasma-desktop/0002-hwclock.patch         |   36 +
- .../plasma-desktop/0003-tzdir.patch           |   30 +
- .../plasma-5.5/plasma-desktop/default.nix     |   89 +
- .../kde-5/plasma-5.5/plasma-mediacenter.nix   |   23 +
- ...-mobile-broadband-provider-info-path.patch |   25 +
- .../kde-5/plasma-5.5/plasma-nm/default.nix    |   36 +
- pkgs/desktops/kde-5/plasma-5.5/plasma-pa.nix  |   18 +
- .../plasma-workspace-wallpapers.nix           |   10 +
- .../plasma-5.5/plasma-workspace/default.nix   |   65 +
- .../plasma-workspace/qml-import-path.patch    |  104 +
- .../kde-5/plasma-5.5/plasma-workspace/series  |    2 +
- .../plasma-workspace/startkde.patch           |  375 ++++
- .../kde-5/plasma-5.5/polkit-kde-agent.nix     |   31 +
- pkgs/desktops/kde-5/plasma-5.5/powerdevil.nix |   20 +
- pkgs/desktops/kde-5/plasma-5.5/setup-hook.sh  |    1 +
- pkgs/desktops/kde-5/plasma-5.5/srcs.nix       |  309 +++
- .../kde-5/plasma-5.5/systemsettings.nix       |   21 +
- pkgs/desktops/plasma-5.5/bluedevil.nix        |   26 -
- pkgs/desktops/plasma-5.5/breeze-gtk.nix       |    8 -
- pkgs/desktops/plasma-5.5/breeze-qt4.nix       |   29 -
- pkgs/desktops/plasma-5.5/breeze-qt5.nix       |   23 -
- pkgs/desktops/plasma-5.5/default.nix          |   84 -
- pkgs/desktops/plasma-5.5/fetchsrcs.sh         |   57 -
- pkgs/desktops/plasma-5.5/kde-cli-tools.nix    |   27 -
- .../kde-gtk-config/0001-follow-symlinks.patch |   39 -
- .../plasma-5.5/kde-gtk-config/default.nix     |   28 -
- pkgs/desktops/plasma-5.5/kdecoration.nix      |    6 -
- pkgs/desktops/plasma-5.5/kdeplasma-addons.nix |   21 -
- pkgs/desktops/plasma-5.5/kgamma5.nix          |    9 -
- pkgs/desktops/plasma-5.5/khelpcenter.nix      |   20 -
- pkgs/desktops/plasma-5.5/khotkeys.nix         |   16 -
- pkgs/desktops/plasma-5.5/kinfocenter.nix      |   24 -
- pkgs/desktops/plasma-5.5/kmenuedit.nix        |   19 -
- pkgs/desktops/plasma-5.5/kscreen.nix          |   34 -
- pkgs/desktops/plasma-5.5/kscreenlocker.nix    |   19 -
- pkgs/desktops/plasma-5.5/ksshaskpass.nix      |   13 -
- pkgs/desktops/plasma-5.5/ksysguard.nix        |   20 -
- pkgs/desktops/plasma-5.5/kwayland.nix         |   14 -
- .../0001-qdiriterator-follow-symlinks.patch   |   25 -
- pkgs/desktops/plasma-5.5/kwin/default.nix     |   33 -
- pkgs/desktops/plasma-5.5/kwrited.nix          |   10 -
- .../plasma-5.5/libkscreen/default.nix         |   18 -
- .../0001-qdiriterator-follow-symlinks.patch   |   25 -
- .../plasma-5.5/libksysguard/default.nix       |   28 -
- pkgs/desktops/plasma-5.5/milou.nix            |   17 -
- pkgs/desktops/plasma-5.5/oxygen.nix           |   20 -
- .../0001-qt-5.5-QML-import-paths.patch        |   67 -
- .../plasma-desktop/0002-hwclock.patch         |   36 -
- .../plasma-desktop/0003-tzdir.patch           |   30 -
- .../plasma-5.5/plasma-desktop/default.nix     |   89 -
- .../plasma-5.5/plasma-mediacenter.nix         |   23 -
- ...-mobile-broadband-provider-info-path.patch |   25 -
- .../desktops/plasma-5.5/plasma-nm/default.nix |   36 -
- pkgs/desktops/plasma-5.5/plasma-pa.nix        |   18 -
- .../plasma-workspace-wallpapers.nix           |   10 -
- .../plasma-5.5/plasma-workspace/default.nix   |   65 -
- .../plasma-workspace/qml-import-path.patch    |  104 -
- .../plasma-5.5/plasma-workspace/series        |    2 -
- .../plasma-workspace/startkde.patch           |  375 ----
- pkgs/desktops/plasma-5.5/polkit-kde-agent.nix |   31 -
- pkgs/desktops/plasma-5.5/powerdevil.nix       |   20 -
- pkgs/desktops/plasma-5.5/setup-hook.sh        |    1 -
- pkgs/desktops/plasma-5.5/srcs.nix             |  309 ---
- pkgs/desktops/plasma-5.5/systemsettings.nix   |   21 -
- .../libraries/kde-frameworks-5.19/attica.nix  |   11 -
- .../libraries/kde-frameworks-5.19/baloo.nix   |   25 -
- .../kde-frameworks-5.19/bluez-qt.nix          |   17 -
- .../kde-frameworks-5.19/breeze-icons.nix      |   10 -
- .../libraries/kde-frameworks-5.19/default.nix |  118 -
- .../0001-extra-cmake-modules-paths.patch      |   74 -
- .../extra-cmake-modules/default.nix           |   18 -
- .../extra-cmake-modules/setup-hook.sh         |   27 -
- .../kde-frameworks-5.19/fetchsrcs.sh          |   57 -
- .../frameworkintegration.nix                  |   17 -
- .../kde-frameworks-5.19/kactivities.nix       |   22 -
- .../libraries/kde-frameworks-5.19/kapidox.nix |   12 -
- .../kde-frameworks-5.19/karchive.nix          |   11 -
- .../kde-frameworks-5.19/kauth/default.nix     |   16 -
- .../kauth/kauth-policy-install.patch          |   13 -
- .../kde-frameworks-5.19/kbookmarks.nix        |   25 -
- .../0001-qdiriterator-follow-symlinks.patch   |   25 -
- .../kde-frameworks-5.19/kcmutils/default.nix  |   17 -
- .../libraries/kde-frameworks-5.19/kcodecs.nix |   11 -
- .../kde-frameworks-5.19/kcompletion.nix       |   14 -
- .../libraries/kde-frameworks-5.19/kconfig.nix |   16 -
- .../0001-qdiriterator-follow-symlinks.patch   |   25 -
- .../kconfigwidgets/default.nix                |   17 -
- .../kde-frameworks-5.19/kcoreaddons.nix       |   16 -
- .../libraries/kde-frameworks-5.19/kcrash.nix  |   16 -
- .../kde-frameworks-5.19/kdbusaddons.nix       |   17 -
- .../kde-frameworks-5.19/kdeclarative.nix      |   22 -
- .../libraries/kde-frameworks-5.19/kded.nix    |   19 -
- .../kde-frameworks-5.19/kdelibs4support.nix   |   32 -
- .../kde-frameworks-5.19/kdesignerplugin.nix   |   34 -
- .../libraries/kde-frameworks-5.19/kdesu.nix   |   13 -
- .../kde-frameworks-5.19/kdewebkit.nix         |   13 -
- .../libraries/kde-frameworks-5.19/kdnssd.nix  |   13 -
- .../kde-frameworks-5.19/kdoctools/default.nix |   20 -
- .../kdoctools-no-find-docbook-xml.patch       |   12 -
- .../kdoctools/setup-hook.sh                   |    5 -
- .../kde-frameworks-5.19/kemoticons.nix        |   17 -
- .../kde-frameworks-5.19/kfilemetadata.nix     |   13 -
- .../kde-frameworks-5.19/kglobalaccel.nix      |   23 -
- .../kde-frameworks-5.19/kguiaddons.nix        |   13 -
- .../libraries/kde-frameworks-5.19/khtml.nix   |   21 -
- .../libraries/kde-frameworks-5.19/ki18n.nix   |   17 -
- .../kiconthemes/default-theme-breeze.patch    |   13 -
- .../kiconthemes/default.nix                   |   18 -
- .../kde-frameworks-5.19/kiconthemes/series    |    1 -
- .../kde-frameworks-5.19/kidletime.nix         |   15 -
- .../kde-frameworks-5.19/kimageformats.nix     |   13 -
- .../kinit/0001-kinit-libpath.patch            |   42 -
- .../kde-frameworks-5.19/kinit/default.nix     |   17 -
- .../kde-frameworks-5.19/kio/default.nix       |   33 -
- .../kio/samba-search-path.patch               |   28 -
- .../libraries/kde-frameworks-5.19/kio/series  |    1 -
- .../kde-frameworks-5.19/kitemmodels.nix       |   11 -
- .../kde-frameworks-5.19/kitemviews.nix        |   11 -
- .../kde-frameworks-5.19/kjobwidgets.nix       |   16 -
- .../libraries/kde-frameworks-5.19/kjs.nix     |   16 -
- .../kde-frameworks-5.19/kjsembed.nix          |   17 -
- .../kde-frameworks-5.19/kmediaplayer.nix      |   15 -
- .../kde-frameworks-5.19/knewstuff.nix         |   17 -
- .../kde-frameworks-5.19/knotifications.nix    |   21 -
- .../kde-frameworks-5.19/knotifyconfig.nix     |   13 -
- .../kpackage/allow-external-paths.patch       |   13 -
- .../kde-frameworks-5.19/kpackage/default.nix  |   23 -
- .../qdiriterator-follow-symlinks.patch        |   26 -
- .../kde-frameworks-5.19/kpackage/series       |    2 -
- .../libraries/kde-frameworks-5.19/kparts.nix  |   17 -
- .../libraries/kde-frameworks-5.19/kpeople.nix |   15 -
- .../kde-frameworks-5.19/kplotting.nix         |   11 -
- .../libraries/kde-frameworks-5.19/kpty.nix    |   10 -
- .../libraries/kde-frameworks-5.19/kross.nix   |   14 -
- .../libraries/kde-frameworks-5.19/krunner.nix |   16 -
- .../0001-qdiriterator-follow-symlinks.patch   |   25 -
- .../kservice/0002-no-canonicalize-path.patch  |   25 -
- .../kde-frameworks-5.19/kservice/default.nix  |   19 -
- .../kservice/setup-hook.sh                    |   43 -
- .../ktexteditor/default.nix                   |   22 -
- .../ktexteditor/no-qcoreapplication.patch     |   36 -
- .../kde-frameworks-5.19/ktexteditor/series    |    1 -
- .../kde-frameworks-5.19/ktextwidgets.nix      |   16 -
- .../kde-frameworks-5.19/kunitconversion.nix   |   10 -
- .../libraries/kde-frameworks-5.19/kwallet.nix |   21 -
- .../kde-frameworks-5.19/kwidgetsaddons.nix    |   11 -
- .../kde-frameworks-5.19/kwindowsystem.nix     |   13 -
- .../libraries/kde-frameworks-5.19/kxmlgui.nix |   18 -
- .../kde-frameworks-5.19/kxmlrpcclient.nix     |   10 -
- .../kde-frameworks-5.19/modemmanager-qt.nix   |   13 -
- .../kde-frameworks-5.19/networkmanager-qt.nix |   13 -
- .../kde-frameworks-5.19/oxygen-icons5.nix     |   13 -
- .../plasma-framework/default.nix              |   25 -
- .../libraries/kde-frameworks-5.19/solid.nix   |   17 -
- .../libraries/kde-frameworks-5.19/sonnet.nix  |   13 -
- .../libraries/kde-frameworks-5.19/srcs.nix    |  565 -----
- .../kde-frameworks-5.19/threadweaver.nix      |   11 -
- pkgs/top-level/all-packages.nix               |   30 +-
- 348 files changed, 7691 insertions(+), 7683 deletions(-)
- delete mode 100644 pkgs/applications/kde-apps-15.12/ark.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/baloo-widgets.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/default.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/dolphin-plugins.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/dolphin.nix
- delete mode 100755 pkgs/applications/kde-apps-15.12/fetchsrcs.sh
- delete mode 100644 pkgs/applications/kde-apps-15.12/ffmpegthumbs.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/filelight.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/gpgmepp.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/gwenview.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/kate.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/kcalc.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/kde-app.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/kde-locale-4.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/kde-locale-5.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/kdegraphics-thumbnailers.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/kdelibs/0001-old-kde4-cmake-policies.patch
- delete mode 100644 pkgs/applications/kde-apps-15.12/kdelibs/0002-polkit-install-path.patch
- delete mode 100644 pkgs/applications/kde-apps-15.12/kdelibs/0003-remove_xdg_impurities.patch
- delete mode 100644 pkgs/applications/kde-apps-15.12/kdelibs/default.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/kdelibs/setup-hook.sh
- delete mode 100644 pkgs/applications/kde-apps-15.12/kdenetwork-filesharing.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/kgpg.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/kio-extras.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/konsole.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/l10n.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/libkdcraw.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/libkexiv2.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/libkipi.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/okular.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/print-manager.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/spectacle.nix
- delete mode 100644 pkgs/applications/kde-apps-15.12/srcs.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/ark.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/baloo-widgets.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/default.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/dolphin-plugins.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/dolphin.nix
- create mode 100755 pkgs/desktops/kde-5/applications-15.12/fetchsrcs.sh
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/ffmpegthumbs.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/filelight.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/gpgmepp.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/gwenview.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/kate.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/kcalc.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/kde-app.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/kde-locale-4.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/kde-locale-5.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/kdegraphics-thumbnailers.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/kdelibs/0001-old-kde4-cmake-policies.patch
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/kdelibs/0002-polkit-install-path.patch
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/kdelibs/0003-remove_xdg_impurities.patch
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/kdelibs/default.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/kdelibs/setup-hook.sh
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/kdenetwork-filesharing.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/kgpg.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/kio-extras.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/konsole.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/l10n.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/libkdcraw.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/libkexiv2.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/libkipi.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/okular.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/print-manager.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/spectacle.nix
- create mode 100644 pkgs/desktops/kde-5/applications-15.12/srcs.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/attica.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/baloo.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/bluez-qt.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/breeze-icons.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/default.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/extra-cmake-modules/0001-extra-cmake-modules-paths.patch
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/extra-cmake-modules/default.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/extra-cmake-modules/setup-hook.sh
- create mode 100755 pkgs/desktops/kde-5/frameworks-5.19/fetchsrcs.sh
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/frameworkintegration.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kactivities.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kapidox.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/karchive.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kauth/default.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kauth/kauth-policy-install.patch
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kbookmarks.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kcmutils/0001-qdiriterator-follow-symlinks.patch
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kcmutils/default.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kcodecs.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kcompletion.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kconfig.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kconfigwidgets/0001-qdiriterator-follow-symlinks.patch
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kconfigwidgets/default.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kcoreaddons.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kcrash.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kdbusaddons.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kdeclarative.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kded.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kdelibs4support.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kdesignerplugin.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kdesu.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kdewebkit.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kdnssd.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kdoctools/default.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kdoctools/kdoctools-no-find-docbook-xml.patch
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kdoctools/setup-hook.sh
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kemoticons.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kfilemetadata.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kglobalaccel.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kguiaddons.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/khtml.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/ki18n.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kiconthemes/default-theme-breeze.patch
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kiconthemes/default.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kiconthemes/series
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kidletime.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kimageformats.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kinit/0001-kinit-libpath.patch
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kinit/default.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kio/default.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kio/samba-search-path.patch
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kio/series
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kitemmodels.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kitemviews.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kjobwidgets.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kjs.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kjsembed.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kmediaplayer.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/knewstuff.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/knotifications.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/knotifyconfig.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kpackage/allow-external-paths.patch
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kpackage/default.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kpackage/qdiriterator-follow-symlinks.patch
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kpackage/series
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kparts.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kpeople.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kplotting.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kpty.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kross.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/krunner.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kservice/0001-qdiriterator-follow-symlinks.patch
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kservice/0002-no-canonicalize-path.patch
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kservice/default.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kservice/setup-hook.sh
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/ktexteditor/default.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/ktexteditor/no-qcoreapplication.patch
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/ktexteditor/series
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/ktextwidgets.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kunitconversion.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kwallet.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kwidgetsaddons.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kwindowsystem.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kxmlgui.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/kxmlrpcclient.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/modemmanager-qt.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/networkmanager-qt.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/oxygen-icons5.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/plasma-framework/default.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/solid.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/sonnet.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/srcs.nix
- create mode 100644 pkgs/desktops/kde-5/frameworks-5.19/threadweaver.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/bluedevil.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/breeze-gtk.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/breeze-qt4.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/breeze-qt5.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/default.nix
- create mode 100755 pkgs/desktops/kde-5/plasma-5.5/fetchsrcs.sh
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/kde-cli-tools.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/kde-gtk-config/0001-follow-symlinks.patch
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/kde-gtk-config/default.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/kdecoration.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/kdeplasma-addons.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/kgamma5.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/khelpcenter.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/khotkeys.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/kinfocenter.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/kmenuedit.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/kscreen.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/kscreenlocker.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/ksshaskpass.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/ksysguard.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/kwayland.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/kwin/0001-qdiriterator-follow-symlinks.patch
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/kwin/default.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/kwrited.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/libkscreen/default.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/libksysguard/0001-qdiriterator-follow-symlinks.patch
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/libksysguard/default.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/milou.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/oxygen.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/plasma-desktop/0001-qt-5.5-QML-import-paths.patch
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/plasma-desktop/0002-hwclock.patch
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/plasma-desktop/0003-tzdir.patch
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/plasma-desktop/default.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/plasma-mediacenter.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/plasma-nm/0001-mobile-broadband-provider-info-path.patch
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/plasma-nm/default.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/plasma-pa.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/plasma-workspace-wallpapers.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/plasma-workspace/default.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/plasma-workspace/qml-import-path.patch
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/plasma-workspace/series
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/plasma-workspace/startkde.patch
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/polkit-kde-agent.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/powerdevil.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/setup-hook.sh
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/srcs.nix
- create mode 100644 pkgs/desktops/kde-5/plasma-5.5/systemsettings.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/bluedevil.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/breeze-gtk.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/breeze-qt4.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/breeze-qt5.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/default.nix
- delete mode 100755 pkgs/desktops/plasma-5.5/fetchsrcs.sh
- delete mode 100644 pkgs/desktops/plasma-5.5/kde-cli-tools.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/kde-gtk-config/0001-follow-symlinks.patch
- delete mode 100644 pkgs/desktops/plasma-5.5/kde-gtk-config/default.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/kdecoration.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/kdeplasma-addons.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/kgamma5.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/khelpcenter.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/khotkeys.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/kinfocenter.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/kmenuedit.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/kscreen.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/kscreenlocker.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/ksshaskpass.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/ksysguard.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/kwayland.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/kwin/0001-qdiriterator-follow-symlinks.patch
- delete mode 100644 pkgs/desktops/plasma-5.5/kwin/default.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/kwrited.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/libkscreen/default.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/libksysguard/0001-qdiriterator-follow-symlinks.patch
- delete mode 100644 pkgs/desktops/plasma-5.5/libksysguard/default.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/milou.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/oxygen.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/plasma-desktop/0001-qt-5.5-QML-import-paths.patch
- delete mode 100644 pkgs/desktops/plasma-5.5/plasma-desktop/0002-hwclock.patch
- delete mode 100644 pkgs/desktops/plasma-5.5/plasma-desktop/0003-tzdir.patch
- delete mode 100644 pkgs/desktops/plasma-5.5/plasma-desktop/default.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/plasma-mediacenter.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/plasma-nm/0001-mobile-broadband-provider-info-path.patch
- delete mode 100644 pkgs/desktops/plasma-5.5/plasma-nm/default.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/plasma-pa.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/plasma-workspace-wallpapers.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/plasma-workspace/default.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/plasma-workspace/qml-import-path.patch
- delete mode 100644 pkgs/desktops/plasma-5.5/plasma-workspace/series
- delete mode 100644 pkgs/desktops/plasma-5.5/plasma-workspace/startkde.patch
- delete mode 100644 pkgs/desktops/plasma-5.5/polkit-kde-agent.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/powerdevil.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/setup-hook.sh
- delete mode 100644 pkgs/desktops/plasma-5.5/srcs.nix
- delete mode 100644 pkgs/desktops/plasma-5.5/systemsettings.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/attica.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/baloo.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/bluez-qt.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/breeze-icons.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/extra-cmake-modules/0001-extra-cmake-modules-paths.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/extra-cmake-modules/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/extra-cmake-modules/setup-hook.sh
- delete mode 100755 pkgs/development/libraries/kde-frameworks-5.19/fetchsrcs.sh
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/frameworkintegration.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kactivities.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kapidox.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/karchive.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kauth/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kauth/kauth-policy-install.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kbookmarks.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kcmutils/0001-qdiriterator-follow-symlinks.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kcmutils/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kcodecs.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kcompletion.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kconfig.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kconfigwidgets/0001-qdiriterator-follow-symlinks.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kconfigwidgets/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kcoreaddons.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kcrash.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kdbusaddons.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kdeclarative.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kded.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kdelibs4support.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kdesignerplugin.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kdesu.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kdewebkit.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kdnssd.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kdoctools/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kdoctools/kdoctools-no-find-docbook-xml.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kdoctools/setup-hook.sh
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kemoticons.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kfilemetadata.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kglobalaccel.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kguiaddons.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/khtml.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/ki18n.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kiconthemes/default-theme-breeze.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kiconthemes/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kiconthemes/series
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kidletime.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kimageformats.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kinit/0001-kinit-libpath.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kinit/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kio/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kio/samba-search-path.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kio/series
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kitemmodels.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kitemviews.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kjobwidgets.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kjs.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kjsembed.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kmediaplayer.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/knewstuff.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/knotifications.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/knotifyconfig.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kpackage/allow-external-paths.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kpackage/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kpackage/qdiriterator-follow-symlinks.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kpackage/series
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kparts.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kpeople.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kplotting.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kpty.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kross.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/krunner.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kservice/0001-qdiriterator-follow-symlinks.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kservice/0002-no-canonicalize-path.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kservice/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kservice/setup-hook.sh
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/ktexteditor/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/ktexteditor/no-qcoreapplication.patch
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/ktexteditor/series
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/ktextwidgets.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kunitconversion.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kwallet.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kwidgetsaddons.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kwindowsystem.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kxmlgui.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/kxmlrpcclient.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/modemmanager-qt.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/networkmanager-qt.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/oxygen-icons5.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/plasma-framework/default.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/solid.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/sonnet.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/srcs.nix
- delete mode 100644 pkgs/development/libraries/kde-frameworks-5.19/threadweaver.nix
+ pkgs/desktops/kde-5/plasma-5.5/fetchsrcs.sh |   2 +-
+ pkgs/desktops/kde-5/plasma-5.5/srcs.nix     | 304 ++++++++++----------
+ 2 files changed, 153 insertions(+), 153 deletions(-)
 
-[nixlore: this patch is 620897 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/.gitignore b/.gitignore
-diff --git a/pkgs/applications/kde-apps-15.12/ark.nix b/pkgs/applications/kde-apps-15.12/ark.nix
-diff --git a/pkgs/applications/kde-apps-15.12/baloo-widgets.nix b/pkgs/applications/kde-apps-15.12/baloo-widgets.nix
-diff --git a/pkgs/applications/kde-apps-15.12/default.nix b/pkgs/applications/kde-apps-15.12/default.nix
-diff --git a/pkgs/applications/kde-apps-15.12/dolphin-plugins.nix b/pkgs/applications/kde-apps-15.12/dolphin-plugins.nix
-diff --git a/pkgs/applications/kde-apps-15.12/dolphin.nix b/pkgs/applications/kde-apps-15.12/dolphin.nix
-diff --git a/pkgs/applications/kde-apps-15.12/fetchsrcs.sh b/pkgs/applications/kde-apps-15.12/fetchsrcs.sh
-diff --git a/pkgs/applications/kde-apps-15.12/ffmpegthumbs.nix b/pkgs/applications/kde-apps-15.12/ffmpegthumbs.nix
-diff --git a/pkgs/applications/kde-apps-15.12/filelight.nix b/pkgs/applications/kde-apps-15.12/filelight.nix
-diff --git a/pkgs/applications/kde-apps-15.12/gpgmepp.nix b/pkgs/applications/kde-apps-15.12/gpgmepp.nix
-diff --git a/pkgs/applications/kde-apps-15.12/gwenview.nix b/pkgs/applications/kde-apps-15.12/gwenview.nix
-diff --git a/pkgs/applications/kde-apps-15.12/kate.nix b/pkgs/applications/kde-apps-15.12/kate.nix
-diff --git a/pkgs/applications/kde-apps-15.12/kcalc.nix b/pkgs/applications/kde-apps-15.12/kcalc.nix
-diff --git a/pkgs/applications/kde-apps-15.12/kde-app.nix b/pkgs/applications/kde-apps-15.12/kde-app.nix
-diff --git a/pkgs/applications/kde-apps-15.12/kde-locale-4.nix b/pkgs/applications/kde-apps-15.12/kde-locale-4.nix
-diff --git a/pkgs/applications/kde-apps-15.12/kde-locale-5.nix b/pkgs/applications/kde-apps-15.12/kde-locale-5.nix
-diff --git a/pkgs/applications/kde-apps-15.12/kdegraphics-thumbnailers.nix b/pkgs/applications/kde-apps-15.12/kdegraphics-thumbnailers.nix
-diff --git a/pkgs/applications/kde-apps-15.12/kdelibs/0001-old-kde4-cmake-policies.patch b/pkgs/applications/kde-apps-15.12/kdelibs/0001-old-kde4-cmake-policies.patch
-diff --git a/pkgs/applications/kde-apps-15.12/kdelibs/0002-polkit-install-path.patch b/pkgs/applications/kde-apps-15.12/kdelibs/0002-polkit-install-path.patch
-diff --git a/pkgs/applications/kde-apps-15.12/kdelibs/0003-remove_xdg_impurities.patch b/pkgs/applications/kde-apps-15.12/kdelibs/0003-remove_xdg_impurities.patch
-diff --git a/pkgs/applications/kde-apps-15.12/kdelibs/default.nix b/pkgs/applications/kde-apps-15.12/kdelibs/default.nix
-diff --git a/pkgs/applications/kde-apps-15.12/kdelibs/setup-hook.sh b/pkgs/applications/kde-apps-15.12/kdelibs/setup-hook.sh
-diff --git a/pkgs/applications/kde-apps-15.12/kdenetwork-filesharing.nix b/pkgs/applications/kde-apps-15.12/kdenetwork-filesharing.nix
-diff --git a/pkgs/applications/kde-apps-15.12/kgpg.nix b/pkgs/applications/kde-apps-15.12/kgpg.nix
-diff --git a/pkgs/applications/kde-apps-15.12/kio-extras.nix b/pkgs/applications/kde-apps-15.12/kio-extras.nix
-diff --git a/pkgs/applications/kde-apps-15.12/konsole.nix b/pkgs/applications/kde-apps-15.12/konsole.nix
-diff --git a/pkgs/applications/kde-apps-15.12/l10n.nix b/pkgs/applications/kde-apps-15.12/l10n.nix
-diff --git a/pkgs/applications/kde-apps-15.12/libkdcraw.nix b/pkgs/applications/kde-apps-15.12/libkdcraw.nix
-diff --git a/pkgs/applications/kde-apps-15.12/libkexiv2.nix b/pkgs/applications/kde-apps-15.12/libkexiv2.nix
-diff --git a/pkgs/applications/kde-apps-15.12/libkipi.nix b/pkgs/applications/kde-apps-15.12/libkipi.nix
-diff --git a/pkgs/applications/kde-apps-15.12/okular.nix b/pkgs/applications/kde-apps-15.12/okular.nix
-diff --git a/pkgs/applications/kde-apps-15.12/print-manager.nix b/pkgs/applications/kde-apps-15.12/print-manager.nix
-diff --git a/pkgs/applications/kde-apps-15.12/spectacle.nix b/pkgs/applications/kde-apps-15.12/spectacle.nix
-diff --git a/pkgs/applications/kde-apps-15.12/srcs.nix b/pkgs/applications/kde-apps-15.12/srcs.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/ark.nix b/pkgs/desktops/kde-5/applications-15.12/ark.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/baloo-widgets.nix b/pkgs/desktops/kde-5/applications-15.12/baloo-widgets.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/default.nix b/pkgs/desktops/kde-5/applications-15.12/default.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/dolphin-plugins.nix b/pkgs/desktops/kde-5/applications-15.12/dolphin-plugins.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/dolphin.nix b/pkgs/desktops/kde-5/applications-15.12/dolphin.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/fetchsrcs.sh b/pkgs/desktops/kde-5/applications-15.12/fetchsrcs.sh
-diff --git a/pkgs/desktops/kde-5/applications-15.12/ffmpegthumbs.nix b/pkgs/desktops/kde-5/applications-15.12/ffmpegthumbs.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/filelight.nix b/pkgs/desktops/kde-5/applications-15.12/filelight.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/gpgmepp.nix b/pkgs/desktops/kde-5/applications-15.12/gpgmepp.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/gwenview.nix b/pkgs/desktops/kde-5/applications-15.12/gwenview.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/kate.nix b/pkgs/desktops/kde-5/applications-15.12/kate.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/kcalc.nix b/pkgs/desktops/kde-5/applications-15.12/kcalc.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/kde-app.nix b/pkgs/desktops/kde-5/applications-15.12/kde-app.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/kde-locale-4.nix b/pkgs/desktops/kde-5/applications-15.12/kde-locale-4.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/kde-locale-5.nix b/pkgs/desktops/kde-5/applications-15.12/kde-locale-5.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/kdegraphics-thumbnailers.nix b/pkgs/desktops/kde-5/applications-15.12/kdegraphics-thumbnailers.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/kdelibs/0001-old-kde4-cmake-policies.patch b/pkgs/desktops/kde-5/applications-15.12/kdelibs/0001-old-kde4-cmake-policies.patch
-diff --git a/pkgs/desktops/kde-5/applications-15.12/kdelibs/0002-polkit-install-path.patch b/pkgs/desktops/kde-5/applications-15.12/kdelibs/0002-polkit-install-path.patch
-diff --git a/pkgs/desktops/kde-5/applications-15.12/kdelibs/0003-remove_xdg_impurities.patch b/pkgs/desktops/kde-5/applications-15.12/kdelibs/0003-remove_xdg_impurities.patch
-diff --git a/pkgs/desktops/kde-5/applications-15.12/kdelibs/default.nix b/pkgs/desktops/kde-5/applications-15.12/kdelibs/default.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/kdelibs/setup-hook.sh b/pkgs/desktops/kde-5/applications-15.12/kdelibs/setup-hook.sh
-diff --git a/pkgs/desktops/kde-5/applications-15.12/kdenetwork-filesharing.nix b/pkgs/desktops/kde-5/applications-15.12/kdenetwork-filesharing.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/kgpg.nix b/pkgs/desktops/kde-5/applications-15.12/kgpg.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/kio-extras.nix b/pkgs/desktops/kde-5/applications-15.12/kio-extras.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/konsole.nix b/pkgs/desktops/kde-5/applications-15.12/konsole.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/l10n.nix b/pkgs/desktops/kde-5/applications-15.12/l10n.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/libkdcraw.nix b/pkgs/desktops/kde-5/applications-15.12/libkdcraw.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/libkexiv2.nix b/pkgs/desktops/kde-5/applications-15.12/libkexiv2.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/libkipi.nix b/pkgs/desktops/kde-5/applications-15.12/libkipi.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/okular.nix b/pkgs/desktops/kde-5/applications-15.12/okular.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/print-manager.nix b/pkgs/desktops/kde-5/applications-15.12/print-manager.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/spectacle.nix b/pkgs/desktops/kde-5/applications-15.12/spectacle.nix
-diff --git a/pkgs/desktops/kde-5/applications-15.12/srcs.nix b/pkgs/desktops/kde-5/applications-15.12/srcs.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/attica.nix b/pkgs/desktops/kde-5/frameworks-5.19/attica.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/baloo.nix b/pkgs/desktops/kde-5/frameworks-5.19/baloo.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/bluez-qt.nix b/pkgs/desktops/kde-5/frameworks-5.19/bluez-qt.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/breeze-icons.nix b/pkgs/desktops/kde-5/frameworks-5.19/breeze-icons.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/default.nix b/pkgs/desktops/kde-5/frameworks-5.19/default.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/extra-cmake-modules/0001-extra-cmake-modules-paths.patch b/pkgs/desktops/kde-5/frameworks-5.19/extra-cmake-modules/0001-extra-cmake-modules-paths.patch
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/extra-cmake-modules/default.nix b/pkgs/desktops/kde-5/frameworks-5.19/extra-cmake-modules/default.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/extra-cmake-modules/setup-hook.sh b/pkgs/desktops/kde-5/frameworks-5.19/extra-cmake-modules/setup-hook.sh
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/fetchsrcs.sh b/pkgs/desktops/kde-5/frameworks-5.19/fetchsrcs.sh
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/frameworkintegration.nix b/pkgs/desktops/kde-5/frameworks-5.19/frameworkintegration.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kactivities.nix b/pkgs/desktops/kde-5/frameworks-5.19/kactivities.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kapidox.nix b/pkgs/desktops/kde-5/frameworks-5.19/kapidox.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/karchive.nix b/pkgs/desktops/kde-5/frameworks-5.19/karchive.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kauth/default.nix b/pkgs/desktops/kde-5/frameworks-5.19/kauth/default.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kauth/kauth-policy-install.patch b/pkgs/desktops/kde-5/frameworks-5.19/kauth/kauth-policy-install.patch
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kbookmarks.nix b/pkgs/desktops/kde-5/frameworks-5.19/kbookmarks.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kcmutils/0001-qdiriterator-follow-symlinks.patch b/pkgs/desktops/kde-5/frameworks-5.19/kcmutils/0001-qdiriterator-follow-symlinks.patch
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kcmutils/default.nix b/pkgs/desktops/kde-5/frameworks-5.19/kcmutils/default.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kcodecs.nix b/pkgs/desktops/kde-5/frameworks-5.19/kcodecs.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kcompletion.nix b/pkgs/desktops/kde-5/frameworks-5.19/kcompletion.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kconfig.nix b/pkgs/desktops/kde-5/frameworks-5.19/kconfig.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kconfigwidgets/0001-qdiriterator-follow-symlinks.patch b/pkgs/desktops/kde-5/frameworks-5.19/kconfigwidgets/0001-qdiriterator-follow-symlinks.patch
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kconfigwidgets/default.nix b/pkgs/desktops/kde-5/frameworks-5.19/kconfigwidgets/default.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kcoreaddons.nix b/pkgs/desktops/kde-5/frameworks-5.19/kcoreaddons.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kcrash.nix b/pkgs/desktops/kde-5/frameworks-5.19/kcrash.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kdbusaddons.nix b/pkgs/desktops/kde-5/frameworks-5.19/kdbusaddons.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kdeclarative.nix b/pkgs/desktops/kde-5/frameworks-5.19/kdeclarative.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kded.nix b/pkgs/desktops/kde-5/frameworks-5.19/kded.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kdelibs4support.nix b/pkgs/desktops/kde-5/frameworks-5.19/kdelibs4support.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kdesignerplugin.nix b/pkgs/desktops/kde-5/frameworks-5.19/kdesignerplugin.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kdesu.nix b/pkgs/desktops/kde-5/frameworks-5.19/kdesu.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kdewebkit.nix b/pkgs/desktops/kde-5/frameworks-5.19/kdewebkit.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kdnssd.nix b/pkgs/desktops/kde-5/frameworks-5.19/kdnssd.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kdoctools/default.nix b/pkgs/desktops/kde-5/frameworks-5.19/kdoctools/default.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kdoctools/kdoctools-no-find-docbook-xml.patch b/pkgs/desktops/kde-5/frameworks-5.19/kdoctools/kdoctools-no-find-docbook-xml.patch
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kdoctools/setup-hook.sh b/pkgs/desktops/kde-5/frameworks-5.19/kdoctools/setup-hook.sh
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kemoticons.nix b/pkgs/desktops/kde-5/frameworks-5.19/kemoticons.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kfilemetadata.nix b/pkgs/desktops/kde-5/frameworks-5.19/kfilemetadata.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kglobalaccel.nix b/pkgs/desktops/kde-5/frameworks-5.19/kglobalaccel.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kguiaddons.nix b/pkgs/desktops/kde-5/frameworks-5.19/kguiaddons.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/khtml.nix b/pkgs/desktops/kde-5/frameworks-5.19/khtml.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/ki18n.nix b/pkgs/desktops/kde-5/frameworks-5.19/ki18n.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kiconthemes/default-theme-breeze.patch b/pkgs/desktops/kde-5/frameworks-5.19/kiconthemes/default-theme-breeze.patch
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kiconthemes/default.nix b/pkgs/desktops/kde-5/frameworks-5.19/kiconthemes/default.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kiconthemes/series b/pkgs/desktops/kde-5/frameworks-5.19/kiconthemes/series
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kidletime.nix b/pkgs/desktops/kde-5/frameworks-5.19/kidletime.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kimageformats.nix b/pkgs/desktops/kde-5/frameworks-5.19/kimageformats.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kinit/0001-kinit-libpath.patch b/pkgs/desktops/kde-5/frameworks-5.19/kinit/0001-kinit-libpath.patch
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kinit/default.nix b/pkgs/desktops/kde-5/frameworks-5.19/kinit/default.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kio/default.nix b/pkgs/desktops/kde-5/frameworks-5.19/kio/default.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kio/samba-search-path.patch b/pkgs/desktops/kde-5/frameworks-5.19/kio/samba-search-path.patch
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kio/series b/pkgs/desktops/kde-5/frameworks-5.19/kio/series
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kitemmodels.nix b/pkgs/desktops/kde-5/frameworks-5.19/kitemmodels.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kitemviews.nix b/pkgs/desktops/kde-5/frameworks-5.19/kitemviews.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kjobwidgets.nix b/pkgs/desktops/kde-5/frameworks-5.19/kjobwidgets.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kjs.nix b/pkgs/desktops/kde-5/frameworks-5.19/kjs.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kjsembed.nix b/pkgs/desktops/kde-5/frameworks-5.19/kjsembed.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kmediaplayer.nix b/pkgs/desktops/kde-5/frameworks-5.19/kmediaplayer.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/knewstuff.nix b/pkgs/desktops/kde-5/frameworks-5.19/knewstuff.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/knotifications.nix b/pkgs/desktops/kde-5/frameworks-5.19/knotifications.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/knotifyconfig.nix b/pkgs/desktops/kde-5/frameworks-5.19/knotifyconfig.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kpackage/allow-external-paths.patch b/pkgs/desktops/kde-5/frameworks-5.19/kpackage/allow-external-paths.patch
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kpackage/default.nix b/pkgs/desktops/kde-5/frameworks-5.19/kpackage/default.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kpackage/qdiriterator-follow-symlinks.patch b/pkgs/desktops/kde-5/frameworks-5.19/kpackage/qdiriterator-follow-symlinks.patch
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kpackage/series b/pkgs/desktops/kde-5/frameworks-5.19/kpackage/series
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kparts.nix b/pkgs/desktops/kde-5/frameworks-5.19/kparts.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kpeople.nix b/pkgs/desktops/kde-5/frameworks-5.19/kpeople.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kplotting.nix b/pkgs/desktops/kde-5/frameworks-5.19/kplotting.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kpty.nix b/pkgs/desktops/kde-5/frameworks-5.19/kpty.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kross.nix b/pkgs/desktops/kde-5/frameworks-5.19/kross.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/krunner.nix b/pkgs/desktops/kde-5/frameworks-5.19/krunner.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kservice/0001-qdiriterator-follow-symlinks.patch b/pkgs/desktops/kde-5/frameworks-5.19/kservice/0001-qdiriterator-follow-symlinks.patch
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kservice/0002-no-canonicalize-path.patch b/pkgs/desktops/kde-5/frameworks-5.19/kservice/0002-no-canonicalize-path.patch
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kservice/default.nix b/pkgs/desktops/kde-5/frameworks-5.19/kservice/default.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kservice/setup-hook.sh b/pkgs/desktops/kde-5/frameworks-5.19/kservice/setup-hook.sh
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/ktexteditor/default.nix b/pkgs/desktops/kde-5/frameworks-5.19/ktexteditor/default.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/ktexteditor/no-qcoreapplication.patch b/pkgs/desktops/kde-5/frameworks-5.19/ktexteditor/no-qcoreapplication.patch
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/ktexteditor/series b/pkgs/desktops/kde-5/frameworks-5.19/ktexteditor/series
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/ktextwidgets.nix b/pkgs/desktops/kde-5/frameworks-5.19/ktextwidgets.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kunitconversion.nix b/pkgs/desktops/kde-5/frameworks-5.19/kunitconversion.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kwallet.nix b/pkgs/desktops/kde-5/frameworks-5.19/kwallet.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kwidgetsaddons.nix b/pkgs/desktops/kde-5/frameworks-5.19/kwidgetsaddons.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kwindowsystem.nix b/pkgs/desktops/kde-5/frameworks-5.19/kwindowsystem.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kxmlgui.nix b/pkgs/desktops/kde-5/frameworks-5.19/kxmlgui.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/kxmlrpcclient.nix b/pkgs/desktops/kde-5/frameworks-5.19/kxmlrpcclient.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/modemmanager-qt.nix b/pkgs/desktops/kde-5/frameworks-5.19/modemmanager-qt.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/networkmanager-qt.nix b/pkgs/desktops/kde-5/frameworks-5.19/networkmanager-qt.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/oxygen-icons5.nix b/pkgs/desktops/kde-5/frameworks-5.19/oxygen-icons5.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/plasma-framework/default.nix b/pkgs/desktops/kde-5/frameworks-5.19/plasma-framework/default.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/solid.nix b/pkgs/desktops/kde-5/frameworks-5.19/solid.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/sonnet.nix b/pkgs/desktops/kde-5/frameworks-5.19/sonnet.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/srcs.nix b/pkgs/desktops/kde-5/frameworks-5.19/srcs.nix
-diff --git a/pkgs/desktops/kde-5/frameworks-5.19/threadweaver.nix b/pkgs/desktops/kde-5/frameworks-5.19/threadweaver.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/bluedevil.nix b/pkgs/desktops/kde-5/plasma-5.5/bluedevil.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/breeze-gtk.nix b/pkgs/desktops/kde-5/plasma-5.5/breeze-gtk.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/breeze-qt4.nix b/pkgs/desktops/kde-5/plasma-5.5/breeze-qt4.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/breeze-qt5.nix b/pkgs/desktops/kde-5/plasma-5.5/breeze-qt5.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/default.nix b/pkgs/desktops/kde-5/plasma-5.5/default.nix
 diff --git a/pkgs/desktops/kde-5/plasma-5.5/fetchsrcs.sh b/pkgs/desktops/kde-5/plasma-5.5/fetchsrcs.sh
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/kde-cli-tools.nix b/pkgs/desktops/kde-5/plasma-5.5/kde-cli-tools.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/kde-gtk-config/0001-follow-symlinks.patch b/pkgs/desktops/kde-5/plasma-5.5/kde-gtk-config/0001-follow-symlinks.patch
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/kde-gtk-config/default.nix b/pkgs/desktops/kde-5/plasma-5.5/kde-gtk-config/default.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/kdecoration.nix b/pkgs/desktops/kde-5/plasma-5.5/kdecoration.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/kdeplasma-addons.nix b/pkgs/desktops/kde-5/plasma-5.5/kdeplasma-addons.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/kgamma5.nix b/pkgs/desktops/kde-5/plasma-5.5/kgamma5.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/khelpcenter.nix b/pkgs/desktops/kde-5/plasma-5.5/khelpcenter.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/khotkeys.nix b/pkgs/desktops/kde-5/plasma-5.5/khotkeys.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/kinfocenter.nix b/pkgs/desktops/kde-5/plasma-5.5/kinfocenter.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/kmenuedit.nix b/pkgs/desktops/kde-5/plasma-5.5/kmenuedit.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/kscreen.nix b/pkgs/desktops/kde-5/plasma-5.5/kscreen.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/kscreenlocker.nix b/pkgs/desktops/kde-5/plasma-5.5/kscreenlocker.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/ksshaskpass.nix b/pkgs/desktops/kde-5/plasma-5.5/ksshaskpass.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/ksysguard.nix b/pkgs/desktops/kde-5/plasma-5.5/ksysguard.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/kwayland.nix b/pkgs/desktops/kde-5/plasma-5.5/kwayland.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/kwin/0001-qdiriterator-follow-symlinks.patch b/pkgs/desktops/kde-5/plasma-5.5/kwin/0001-qdiriterator-follow-symlinks.patch
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/kwin/default.nix b/pkgs/desktops/kde-5/plasma-5.5/kwin/default.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/kwrited.nix b/pkgs/desktops/kde-5/plasma-5.5/kwrited.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/libkscreen/default.nix b/pkgs/desktops/kde-5/plasma-5.5/libkscreen/default.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/libksysguard/0001-qdiriterator-follow-symlinks.patch b/pkgs/desktops/kde-5/plasma-5.5/libksysguard/0001-qdiriterator-follow-symlinks.patch
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/libksysguard/default.nix b/pkgs/desktops/kde-5/plasma-5.5/libksysguard/default.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/milou.nix b/pkgs/desktops/kde-5/plasma-5.5/milou.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/oxygen.nix b/pkgs/desktops/kde-5/plasma-5.5/oxygen.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/plasma-desktop/0001-qt-5.5-QML-import-paths.patch b/pkgs/desktops/kde-5/plasma-5.5/plasma-desktop/0001-qt-5.5-QML-import-paths.patch
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/plasma-desktop/0002-hwclock.patch b/pkgs/desktops/kde-5/plasma-5.5/plasma-desktop/0002-hwclock.patch
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/plasma-desktop/0003-tzdir.patch b/pkgs/desktops/kde-5/plasma-5.5/plasma-desktop/0003-tzdir.patch
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/plasma-desktop/default.nix b/pkgs/desktops/kde-5/plasma-5.5/plasma-desktop/default.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/plasma-mediacenter.nix b/pkgs/desktops/kde-5/plasma-5.5/plasma-mediacenter.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/plasma-nm/0001-mobile-broadband-provider-info-path.patch b/pkgs/desktops/kde-5/plasma-5.5/plasma-nm/0001-mobile-broadband-provider-info-path.patch
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/plasma-nm/default.nix b/pkgs/desktops/kde-5/plasma-5.5/plasma-nm/default.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/plasma-pa.nix b/pkgs/desktops/kde-5/plasma-5.5/plasma-pa.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/plasma-workspace-wallpapers.nix b/pkgs/desktops/kde-5/plasma-5.5/plasma-workspace-wallpapers.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/plasma-workspace/default.nix b/pkgs/desktops/kde-5/plasma-5.5/plasma-workspace/default.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/plasma-workspace/qml-import-path.patch b/pkgs/desktops/kde-5/plasma-5.5/plasma-workspace/qml-import-path.patch
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/plasma-workspace/series b/pkgs/desktops/kde-5/plasma-5.5/plasma-workspace/series
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/plasma-workspace/startkde.patch b/pkgs/desktops/kde-5/plasma-5.5/plasma-workspace/startkde.patch
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/polkit-kde-agent.nix b/pkgs/desktops/kde-5/plasma-5.5/polkit-kde-agent.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/powerdevil.nix b/pkgs/desktops/kde-5/plasma-5.5/powerdevil.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/setup-hook.sh b/pkgs/desktops/kde-5/plasma-5.5/setup-hook.sh
+index 714e0fc75097..d2b426b85d60 100755
+--- a/pkgs/desktops/kde-5/plasma-5.5/fetchsrcs.sh
++++ b/pkgs/desktops/kde-5/plasma-5.5/fetchsrcs.sh
+@@ -4,7 +4,7 @@
+ set -x
+ 
+ # The trailing slash at the end is necessary!
+-RELEASE_URL="http://download.kde.org/stable/plasma/5.5.4/"
++RELEASE_URL="http://download.kde.org/stable/plasma/5.5.5/"
+ EXTRA_WGET_ARGS='-A *.tar.xz'
+ 
+ mkdir tmp; cd tmp
 diff --git a/pkgs/desktops/kde-5/plasma-5.5/srcs.nix b/pkgs/desktops/kde-5/plasma-5.5/srcs.nix
-diff --git a/pkgs/desktops/kde-5/plasma-5.5/systemsettings.nix b/pkgs/desktops/kde-5/plasma-5.5/systemsettings.nix
-diff --git a/pkgs/desktops/plasma-5.5/bluedevil.nix b/pkgs/desktops/plasma-5.5/bluedevil.nix
-diff --git a/pkgs/desktops/plasma-5.5/breeze-gtk.nix b/pkgs/desktops/plasma-5.5/breeze-gtk.nix
-diff --git a/pkgs/desktops/plasma-5.5/breeze-qt4.nix b/pkgs/desktops/plasma-5.5/breeze-qt4.nix
-diff --git a/pkgs/desktops/plasma-5.5/breeze-qt5.nix b/pkgs/desktops/plasma-5.5/breeze-qt5.nix
-diff --git a/pkgs/desktops/plasma-5.5/default.nix b/pkgs/desktops/plasma-5.5/default.nix
-diff --git a/pkgs/desktops/plasma-5.5/fetchsrcs.sh b/pkgs/desktops/plasma-5.5/fetchsrcs.sh
-diff --git a/pkgs/desktops/plasma-5.5/kde-cli-tools.nix b/pkgs/desktops/plasma-5.5/kde-cli-tools.nix
-diff --git a/pkgs/desktops/plasma-5.5/kde-gtk-config/0001-follow-symlinks.patch b/pkgs/desktops/plasma-5.5/kde-gtk-config/0001-follow-symlinks.patch
-diff --git a/pkgs/desktops/plasma-5.5/kde-gtk-config/default.nix b/pkgs/desktops/plasma-5.5/kde-gtk-config/default.nix
-diff --git a/pkgs/desktops/plasma-5.5/kdecoration.nix b/pkgs/desktops/plasma-5.5/kdecoration.nix
-diff --git a/pkgs/desktops/plasma-5.5/kdeplasma-addons.nix b/pkgs/desktops/plasma-5.5/kdeplasma-addons.nix
-diff --git a/pkgs/desktops/plasma-5.5/kgamma5.nix b/pkgs/desktops/plasma-5.5/kgamma5.nix
-diff --git a/pkgs/desktops/plasma-5.5/khelpcenter.nix b/pkgs/desktops/plasma-5.5/khelpcenter.nix
-diff --git a/pkgs/desktops/plasma-5.5/khotkeys.nix b/pkgs/desktops/plasma-5.5/khotkeys.nix
-diff --git a/pkgs/desktops/plasma-5.5/kinfocenter.nix b/pkgs/desktops/plasma-5.5/kinfocenter.nix
-diff --git a/pkgs/desktops/plasma-5.5/kmenuedit.nix b/pkgs/desktops/plasma-5.5/kmenuedit.nix
-diff --git a/pkgs/desktops/plasma-5.5/kscreen.nix b/pkgs/desktops/plasma-5.5/kscreen.nix
-diff --git a/pkgs/desktops/plasma-5.5/kscreenlocker.nix b/pkgs/desktops/plasma-5.5/kscreenlocker.nix
-diff --git a/pkgs/desktops/plasma-5.5/ksshaskpass.nix b/pkgs/desktops/plasma-5.5/ksshaskpass.nix
-diff --git a/pkgs/desktops/plasma-5.5/ksysguard.nix b/pkgs/desktops/plasma-5.5/ksysguard.nix
-diff --git a/pkgs/desktops/plasma-5.5/kwayland.nix b/pkgs/desktops/plasma-5.5/kwayland.nix
-diff --git a/pkgs/desktops/plasma-5.5/kwin/0001-qdiriterator-follow-symlinks.patch b/pkgs/desktops/plasma-5.5/kwin/0001-qdiriterator-follow-symlinks.patch
-diff --git a/pkgs/desktops/plasma-5.5/kwin/default.nix b/pkgs/desktops/plasma-5.5/kwin/default.nix
-diff --git a/pkgs/desktops/plasma-5.5/kwrited.nix b/pkgs/desktops/plasma-5.5/kwrited.nix
-diff --git a/pkgs/desktops/plasma-5.5/libkscreen/default.nix b/pkgs/desktops/plasma-5.5/libkscreen/default.nix
-diff --git a/pkgs/desktops/plasma-5.5/libksysguard/0001-qdiriterator-follow-symlinks.patch b/pkgs/desktops/plasma-5.5/libksysguard/0001-qdiriterator-follow-symlinks.patch
-diff --git a/pkgs/desktops/plasma-5.5/libksysguard/default.nix b/pkgs/desktops/plasma-5.5/libksysguard/default.nix
-diff --git a/pkgs/desktops/plasma-5.5/milou.nix b/pkgs/desktops/plasma-5.5/milou.nix
-diff --git a/pkgs/desktops/plasma-5.5/oxygen.nix b/pkgs/desktops/plasma-5.5/oxygen.nix
-diff --git a/pkgs/desktops/plasma-5.5/plasma-desktop/0001-qt-5.5-QML-import-paths.patch b/pkgs/desktops/plasma-5.5/plasma-desktop/0001-qt-5.5-QML-import-paths.patch
-diff --git a/pkgs/desktops/plasma-5.5/plasma-desktop/0002-hwclock.patch b/pkgs/desktops/plasma-5.5/plasma-desktop/0002-hwclock.patch
-diff --git a/pkgs/desktops/plasma-5.5/plasma-desktop/0003-tzdir.patch b/pkgs/desktops/plasma-5.5/plasma-desktop/0003-tzdir.patch
-diff --git a/pkgs/desktops/plasma-5.5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5.5/plasma-desktop/default.nix
-diff --git a/pkgs/desktops/plasma-5.5/plasma-mediacenter.nix b/pkgs/desktops/plasma-5.5/plasma-mediacenter.nix
-diff --git a/pkgs/desktops/plasma-5.5/plasma-nm/0001-mobile-broadband-provider-info-path.patch b/pkgs/desktops/plasma-5.5/plasma-nm/0001-mobile-broadband-provider-info-path.patch
-diff --git a/pkgs/desktops/plasma-5.5/plasma-nm/default.nix b/pkgs/desktops/plasma-5.5/plasma-nm/default.nix
-diff --git a/pkgs/desktops/plasma-5.5/plasma-pa.nix b/pkgs/desktops/plasma-5.5/plasma-pa.nix
-diff --git a/pkgs/desktops/plasma-5.5/plasma-workspace-wallpapers.nix b/pkgs/desktops/plasma-5.5/plasma-workspace-wallpapers.nix
-diff --git a/pkgs/desktops/plasma-5.5/plasma-workspace/default.nix b/pkgs/desktops/plasma-5.5/plasma-workspace/default.nix
-diff --git a/pkgs/desktops/plasma-5.5/plasma-workspace/qml-import-path.patch b/pkgs/desktops/plasma-5.5/plasma-workspace/qml-import-path.patch
-diff --git a/pkgs/desktops/plasma-5.5/plasma-workspace/series b/pkgs/desktops/plasma-5.5/plasma-workspace/series
-diff --git a/pkgs/desktops/plasma-5.5/plasma-workspace/startkde.patch b/pkgs/desktops/plasma-5.5/plasma-workspace/startkde.patch
-diff --git a/pkgs/desktops/plasma-5.5/polkit-kde-agent.nix b/pkgs/desktops/plasma-5.5/polkit-kde-agent.nix
-diff --git a/pkgs/desktops/plasma-5.5/powerdevil.nix b/pkgs/desktops/plasma-5.5/powerdevil.nix
-diff --git a/pkgs/desktops/plasma-5.5/setup-hook.sh b/pkgs/desktops/plasma-5.5/setup-hook.sh
-diff --git a/pkgs/desktops/plasma-5.5/srcs.nix b/pkgs/desktops/plasma-5.5/srcs.nix
-diff --git a/pkgs/desktops/plasma-5.5/systemsettings.nix b/pkgs/desktops/plasma-5.5/systemsettings.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/attica.nix b/pkgs/development/libraries/kde-frameworks-5.19/attica.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/baloo.nix b/pkgs/development/libraries/kde-frameworks-5.19/baloo.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/bluez-qt.nix b/pkgs/development/libraries/kde-frameworks-5.19/bluez-qt.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/breeze-icons.nix b/pkgs/development/libraries/kde-frameworks-5.19/breeze-icons.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/default.nix b/pkgs/development/libraries/kde-frameworks-5.19/default.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/extra-cmake-modules/0001-extra-cmake-modules-paths.patch b/pkgs/development/libraries/kde-frameworks-5.19/extra-cmake-modules/0001-extra-cmake-modules-paths.patch
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/extra-cmake-modules/default.nix b/pkgs/development/libraries/kde-frameworks-5.19/extra-cmake-modules/default.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/extra-cmake-modules/setup-hook.sh b/pkgs/development/libraries/kde-frameworks-5.19/extra-cmake-modules/setup-hook.sh
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/fetchsrcs.sh b/pkgs/development/libraries/kde-frameworks-5.19/fetchsrcs.sh
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/frameworkintegration.nix b/pkgs/development/libraries/kde-frameworks-5.19/frameworkintegration.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kactivities.nix b/pkgs/development/libraries/kde-frameworks-5.19/kactivities.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kapidox.nix b/pkgs/development/libraries/kde-frameworks-5.19/kapidox.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/karchive.nix b/pkgs/development/libraries/kde-frameworks-5.19/karchive.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kauth/default.nix b/pkgs/development/libraries/kde-frameworks-5.19/kauth/default.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kauth/kauth-policy-install.patch b/pkgs/development/libraries/kde-frameworks-5.19/kauth/kauth-policy-install.patch
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kbookmarks.nix b/pkgs/development/libraries/kde-frameworks-5.19/kbookmarks.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kcmutils/0001-qdiriterator-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.19/kcmutils/0001-qdiriterator-follow-symlinks.patch
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kcmutils/default.nix b/pkgs/development/libraries/kde-frameworks-5.19/kcmutils/default.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kcodecs.nix b/pkgs/development/libraries/kde-frameworks-5.19/kcodecs.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kcompletion.nix b/pkgs/development/libraries/kde-frameworks-5.19/kcompletion.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kconfig.nix b/pkgs/development/libraries/kde-frameworks-5.19/kconfig.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kconfigwidgets/0001-qdiriterator-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.19/kconfigwidgets/0001-qdiriterator-follow-symlinks.patch
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kconfigwidgets/default.nix b/pkgs/development/libraries/kde-frameworks-5.19/kconfigwidgets/default.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kcoreaddons.nix b/pkgs/development/libraries/kde-frameworks-5.19/kcoreaddons.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kcrash.nix b/pkgs/development/libraries/kde-frameworks-5.19/kcrash.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kdbusaddons.nix b/pkgs/development/libraries/kde-frameworks-5.19/kdbusaddons.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kdeclarative.nix b/pkgs/development/libraries/kde-frameworks-5.19/kdeclarative.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kded.nix b/pkgs/development/libraries/kde-frameworks-5.19/kded.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kdelibs4support.nix b/pkgs/development/libraries/kde-frameworks-5.19/kdelibs4support.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kdesignerplugin.nix b/pkgs/development/libraries/kde-frameworks-5.19/kdesignerplugin.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kdesu.nix b/pkgs/development/libraries/kde-frameworks-5.19/kdesu.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kdewebkit.nix b/pkgs/development/libraries/kde-frameworks-5.19/kdewebkit.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kdnssd.nix b/pkgs/development/libraries/kde-frameworks-5.19/kdnssd.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kdoctools/default.nix b/pkgs/development/libraries/kde-frameworks-5.19/kdoctools/default.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kdoctools/kdoctools-no-find-docbook-xml.patch b/pkgs/development/libraries/kde-frameworks-5.19/kdoctools/kdoctools-no-find-docbook-xml.patch
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kdoctools/setup-hook.sh b/pkgs/development/libraries/kde-frameworks-5.19/kdoctools/setup-hook.sh
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kemoticons.nix b/pkgs/development/libraries/kde-frameworks-5.19/kemoticons.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kfilemetadata.nix b/pkgs/development/libraries/kde-frameworks-5.19/kfilemetadata.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kglobalaccel.nix b/pkgs/development/libraries/kde-frameworks-5.19/kglobalaccel.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kguiaddons.nix b/pkgs/development/libraries/kde-frameworks-5.19/kguiaddons.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/khtml.nix b/pkgs/development/libraries/kde-frameworks-5.19/khtml.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/ki18n.nix b/pkgs/development/libraries/kde-frameworks-5.19/ki18n.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kiconthemes/default-theme-breeze.patch b/pkgs/development/libraries/kde-frameworks-5.19/kiconthemes/default-theme-breeze.patch
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kiconthemes/default.nix b/pkgs/development/libraries/kde-frameworks-5.19/kiconthemes/default.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kiconthemes/series b/pkgs/development/libraries/kde-frameworks-5.19/kiconthemes/series
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kidletime.nix b/pkgs/development/libraries/kde-frameworks-5.19/kidletime.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kimageformats.nix b/pkgs/development/libraries/kde-frameworks-5.19/kimageformats.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kinit/0001-kinit-libpath.patch b/pkgs/development/libraries/kde-frameworks-5.19/kinit/0001-kinit-libpath.patch
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kinit/default.nix b/pkgs/development/libraries/kde-frameworks-5.19/kinit/default.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kio/default.nix b/pkgs/development/libraries/kde-frameworks-5.19/kio/default.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kio/samba-search-path.patch b/pkgs/development/libraries/kde-frameworks-5.19/kio/samba-search-path.patch
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kio/series b/pkgs/development/libraries/kde-frameworks-5.19/kio/series
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kitemmodels.nix b/pkgs/development/libraries/kde-frameworks-5.19/kitemmodels.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kitemviews.nix b/pkgs/development/libraries/kde-frameworks-5.19/kitemviews.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kjobwidgets.nix b/pkgs/development/libraries/kde-frameworks-5.19/kjobwidgets.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kjs.nix b/pkgs/development/libraries/kde-frameworks-5.19/kjs.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kjsembed.nix b/pkgs/development/libraries/kde-frameworks-5.19/kjsembed.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kmediaplayer.nix b/pkgs/development/libraries/kde-frameworks-5.19/kmediaplayer.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/knewstuff.nix b/pkgs/development/libraries/kde-frameworks-5.19/knewstuff.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/knotifications.nix b/pkgs/development/libraries/kde-frameworks-5.19/knotifications.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/knotifyconfig.nix b/pkgs/development/libraries/kde-frameworks-5.19/knotifyconfig.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kpackage/allow-external-paths.patch b/pkgs/development/libraries/kde-frameworks-5.19/kpackage/allow-external-paths.patch
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kpackage/default.nix b/pkgs/development/libraries/kde-frameworks-5.19/kpackage/default.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kpackage/qdiriterator-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.19/kpackage/qdiriterator-follow-symlinks.patch
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kpackage/series b/pkgs/development/libraries/kde-frameworks-5.19/kpackage/series
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kparts.nix b/pkgs/development/libraries/kde-frameworks-5.19/kparts.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kpeople.nix b/pkgs/development/libraries/kde-frameworks-5.19/kpeople.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kplotting.nix b/pkgs/development/libraries/kde-frameworks-5.19/kplotting.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kpty.nix b/pkgs/development/libraries/kde-frameworks-5.19/kpty.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kross.nix b/pkgs/development/libraries/kde-frameworks-5.19/kross.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/krunner.nix b/pkgs/development/libraries/kde-frameworks-5.19/krunner.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kservice/0001-qdiriterator-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.19/kservice/0001-qdiriterator-follow-symlinks.patch
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kservice/0002-no-canonicalize-path.patch b/pkgs/development/libraries/kde-frameworks-5.19/kservice/0002-no-canonicalize-path.patch
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kservice/default.nix b/pkgs/development/libraries/kde-frameworks-5.19/kservice/default.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kservice/setup-hook.sh b/pkgs/development/libraries/kde-frameworks-5.19/kservice/setup-hook.sh
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/ktexteditor/default.nix b/pkgs/development/libraries/kde-frameworks-5.19/ktexteditor/default.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/ktexteditor/no-qcoreapplication.patch b/pkgs/development/libraries/kde-frameworks-5.19/ktexteditor/no-qcoreapplication.patch
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/ktexteditor/series b/pkgs/development/libraries/kde-frameworks-5.19/ktexteditor/series
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/ktextwidgets.nix b/pkgs/development/libraries/kde-frameworks-5.19/ktextwidgets.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kunitconversion.nix b/pkgs/development/libraries/kde-frameworks-5.19/kunitconversion.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kwallet.nix b/pkgs/development/libraries/kde-frameworks-5.19/kwallet.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kwidgetsaddons.nix b/pkgs/development/libraries/kde-frameworks-5.19/kwidgetsaddons.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kwindowsystem.nix b/pkgs/development/libraries/kde-frameworks-5.19/kwindowsystem.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kxmlgui.nix b/pkgs/development/libraries/kde-frameworks-5.19/kxmlgui.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/kxmlrpcclient.nix b/pkgs/development/libraries/kde-frameworks-5.19/kxmlrpcclient.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/modemmanager-qt.nix b/pkgs/development/libraries/kde-frameworks-5.19/modemmanager-qt.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/networkmanager-qt.nix b/pkgs/development/libraries/kde-frameworks-5.19/networkmanager-qt.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/oxygen-icons5.nix b/pkgs/development/libraries/kde-frameworks-5.19/oxygen-icons5.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/plasma-framework/default.nix b/pkgs/development/libraries/kde-frameworks-5.19/plasma-framework/default.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/solid.nix b/pkgs/development/libraries/kde-frameworks-5.19/solid.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/sonnet.nix b/pkgs/development/libraries/kde-frameworks-5.19/sonnet.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/srcs.nix b/pkgs/development/libraries/kde-frameworks-5.19/srcs.nix
-diff --git a/pkgs/development/libraries/kde-frameworks-5.19/threadweaver.nix b/pkgs/development/libraries/kde-frameworks-5.19/threadweaver.nix
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/98d8e1a160d3138e9ef3a51f727b04315ab9e285.patch
+index 3b63c864045d..40fe5618ff8c 100644
+--- a/pkgs/desktops/kde-5/plasma-5.5/srcs.nix
++++ b/pkgs/desktops/kde-5/plasma-5.5/srcs.nix
+@@ -3,307 +3,307 @@
+ 
+ {
+   bluedevil = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/bluedevil-5.5.4.tar.xz";
+-      sha256 = "1r20dlsg83d3lrnbdb92cpd7h0s2fmh0vjv3xi5z6rf741463p14";
+-      name = "bluedevil-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/bluedevil-5.5.5.tar.xz";
++      sha256 = "10fm3gf28c4hwy628z8wy82j6n00z6xf0vad52jahwzz98w5xy9l";
++      name = "bluedevil-5.5.5.tar.xz";
+     };
+   };
+   breeze = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/breeze-5.5.4.tar.xz";
+-      sha256 = "0chlp5z5zz19rh9k4ffjr92hn07dmavfcwx0wwffy8qhiw6qw7w3";
+-      name = "breeze-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/breeze-5.5.5.tar.xz";
++      sha256 = "0xxfykg1gsr65jb8jmkk6qr991cvdfibpb9228kb16kpfn73k45l";
++      name = "breeze-5.5.5.tar.xz";
+     };
+   };
+   breeze-gtk = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/breeze-gtk-5.5.4.tar.xz";
+-      sha256 = "1r6ihmpgha1s4hvgr4jliqvbraw06fnaa4sjrhzqbx9dh00y5d8v";
+-      name = "breeze-gtk-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/breeze-gtk-5.5.5.tar.xz";
++      sha256 = "047b5xrbpk2d1x1srxpx2j5sp0kjzfvgh1xaldirxpcla6jpjj65";
++      name = "breeze-gtk-5.5.5.tar.xz";
+     };
+   };
+   discover = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/discover-5.5.4.tar.xz";
+-      sha256 = "0d5s8b9f5az40ajviijc67rz5l2345wlrqacjm4pdi8fqvxivb1v";
+-      name = "discover-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/discover-5.5.5.tar.xz";
++      sha256 = "0asbn69k4agr0jyw249bnw8xhi9hnj18asij0h1a8r5wlqbqj22a";
++      name = "discover-5.5.5.tar.xz";
+     };
+   };
+   kde-cli-tools = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/kde-cli-tools-5.5.4.tar.xz";
+-      sha256 = "1w9l8lh05k6xjdz0nccfygp76lp3wf3xa6pizmgv27wq21pw4wxy";
+-      name = "kde-cli-tools-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/kde-cli-tools-5.5.5.tar.xz";
++      sha256 = "19iggnanlxz1j2xx9l2p7wwf1471yic9fyjfhhk0wfj2z3ickmsh";
++      name = "kde-cli-tools-5.5.5.tar.xz";
+     };
+   };
+   kdecoration = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/kdecoration-5.5.4.tar.xz";
+-      sha256 = "1ghgvg0lfjjlgl3a9ryw1y8aqihdwrkr7qjph4v3p9brlpqm5326";
+-      name = "kdecoration-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/kdecoration-5.5.5.tar.xz";
++      sha256 = "0ix4jnqm5jpfdhgr6r8j1mwasics22i63hacd6h8gj5klhbgsqvc";
++      name = "kdecoration-5.5.5.tar.xz";
+     };
+   };
+   kde-gtk-config = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/kde-gtk-config-5.5.4.tar.xz";
+-      sha256 = "062jgc2sqd93yz5n1z4n7h50k7zsiayi3z901y2rq0x62nndff1m";
+-      name = "kde-gtk-config-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/kde-gtk-config-5.5.5.tar.xz";
++      sha256 = "0b6xkpfy4da3vign82z186ghg61l6k9sisppmfgmy5ycqjp4yghq";
++      name = "kde-gtk-config-5.5.5.tar.xz";
+     };
+   };
+   kdeplasma-addons = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/kdeplasma-addons-5.5.4.tar.xz";
+-      sha256 = "0yrrjkh632q3ns068j7avaf2rkn2n54sf594jyl30q5fxc22mhq1";
+-      name = "kdeplasma-addons-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/kdeplasma-addons-5.5.5.tar.xz";
++      sha256 = "1l327fi0x3vljkj7f3113ryynxrsk16qhn0vpsdxc7f169vf4isx";
++      name = "kdeplasma-addons-5.5.5.tar.xz";
+     };
+   };
+   kgamma5 = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/kgamma5-5.5.4.tar.xz";
+-      sha256 = "0w63m1sxq2fa0wabyyry4prbzc2c54adc56hfhkh84rflccfbnc2";
+-      name = "kgamma5-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/kgamma5-5.5.5.tar.xz";
++      sha256 = "1597q98iw4dmkzm40525xlcjj3xfrgsmhp8djgm2yk92bjxy7ydj";
++      name = "kgamma5-5.5.5.tar.xz";
+     };
+   };
+   khelpcenter = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/khelpcenter-5.5.4.tar.xz";
+-      sha256 = "01kw97p1xz2gghghykkv953bvypcyd080fxknjrzn4v9gl5mrjv0";
+-      name = "khelpcenter-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/khelpcenter-5.5.5.tar.xz";
++      sha256 = "04q5rj5g882qzdzvxxil6668x77iwvbpqx0z8jzm5z80x0xrg44p";
++      name = "khelpcenter-5.5.5.tar.xz";
+     };
+   };
+   khotkeys = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/khotkeys-5.5.4.tar.xz";
+-      sha256 = "1jlpzqrww2n9zf5cwlvpyvxcz0wv0cyln1xjhm49ayl5iin3m9yn";
+-      name = "khotkeys-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/khotkeys-5.5.5.tar.xz";
++      sha256 = "12rrgs7slais8xagv3rn06him4qq21cahlb1yh3gpz571mhyl1nj";
++      name = "khotkeys-5.5.5.tar.xz";
+     };
+   };
+   kinfocenter = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/kinfocenter-5.5.4.tar.xz";
+-      sha256 = "10qhq76ha1mahpmgrj4kw660zf92k7ys3mz2dkiid7ib6gsimir4";
+-      name = "kinfocenter-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/kinfocenter-5.5.5.tar.xz";
++      sha256 = "1j76cfpilhjy97541l90fm6nsamlwa4q4ap7hrp65cdwi5lb08c2";
++      name = "kinfocenter-5.5.5.tar.xz";
+     };
+   };
+   kmenuedit = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/kmenuedit-5.5.4.tar.xz";
+-      sha256 = "0scsr3isf4d0hlk85pk0snn6j5cwm7qlqnl6iqs0df32g8ysirs6";
+-      name = "kmenuedit-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/kmenuedit-5.5.5.tar.xz";
++      sha256 = "010fdfp7kawwhvg76ypzq4rs047xkc2gxz3cfifaybiz5z1y4mdj";
++      name = "kmenuedit-5.5.5.tar.xz";
+     };
+   };
+   kscreen = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/kscreen-5.5.4.tar.xz";
+-      sha256 = "0ax67gqfjw59jk3wh3sflk3q10xqrjwf2qmvx6jky6q2x4kdixvv";
+-      name = "kscreen-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/kscreen-5.5.5.tar.xz";
++      sha256 = "1a0fq2x30nnrq2r4slgmfziibbdjmbzh1n8q8ym1lj18j5zyhqcz";
++      name = "kscreen-5.5.5.tar.xz";
+     };
+   };
+   kscreenlocker = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/kscreenlocker-5.5.4.tar.xz";
+-      sha256 = "18r53f5vri8xaj53zskadnxqxs60akxmwkq54xnb4lvg5cks9hrr";
+-      name = "kscreenlocker-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/kscreenlocker-5.5.5.tar.xz";
++      sha256 = "00sq4ddb30sxdp6br9h8r4rb07hra3vqv0kxvqfdr50hhcq8dbbw";
++      name = "kscreenlocker-5.5.5.tar.xz";
+     };
+   };
+   ksshaskpass = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/ksshaskpass-5.5.4.tar.xz";
+-      sha256 = "0hlgf7896qksivmf79ks0xcqndjvmmq13ywrkc0l43pcj50ydhj2";
+-      name = "ksshaskpass-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/ksshaskpass-5.5.5.tar.xz";
++      sha256 = "0szw50wfwh8dvwm61m3azk96di6fr0ymvjhjqffy6ja41kslhp4a";
++      name = "ksshaskpass-5.5.5.tar.xz";
+     };
+   };
+   ksysguard = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/ksysguard-5.5.4.tar.xz";
+-      sha256 = "1hbq8ppz9ijkk032aldrxyfwk1yrpjchfy6w6mg836bi8f69i1kc";
+-      name = "ksysguard-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/ksysguard-5.5.5.tar.xz";
++      sha256 = "020b5fkkj3baqg7clhkvpjhqp5xl0gdzyh75b19sx4ba3akpqx5m";
++      name = "ksysguard-5.5.5.tar.xz";
+     };
+   };
+   kwallet-pam = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/kwallet-pam-5.5.4.tar.xz";
+-      sha256 = "0cj9iq7ba24lccgj3h4fpa97bcm3lw3yz43hfhldiwdkzl1pydhl";
+-      name = "kwallet-pam-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/kwallet-pam-5.5.5.tar.xz";
++      sha256 = "0dlkm1dm60fbnwdmfhiql6mkqrqkdpqi04qa6xxpccijb6h57h8r";
++      name = "kwallet-pam-5.5.5.tar.xz";
+     };
+   };
+   kwayland = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/kwayland-5.5.4.tar.xz";
+-      sha256 = "1cprg187h8pny86910m08pzyvknbcqa9x3xbqh7flrpw0rvrg5wp";
+-      name = "kwayland-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/kwayland-5.5.5.tar.xz";
++      sha256 = "04p6m9fgllarh7l449injjn5426bqfjwyab0d739p0ys6kdm9hqh";
++      name = "kwayland-5.5.5.tar.xz";
+     };
+   };
+   kwayland-integration = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/kwayland-integration-5.5.4.tar.xz";
+-      sha256 = "07vv7gjqgmgn766p6nifn2i835rdhs6kvp24a5fqnh8ad24m8fjy";
+-      name = "kwayland-integration-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/kwayland-integration-5.5.5.tar.xz";
++      sha256 = "1ijllnfxy5ackz6bbxffi31ibpsrmgg3abm74x1p2m6a5r4f6bj8";
++      name = "kwayland-integration-5.5.5.tar.xz";
+     };
+   };
+   kwin = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/kwin-5.5.4.tar.xz";
+-      sha256 = "1015a0d3yi5b4isfkrl3w3mdslh0r1xyhvy9z8liz3wnxgrajwj8";
+-      name = "kwin-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/kwin-5.5.5.tar.xz";
++      sha256 = "1i79qq9p0rfz6gjjx9m1kjskrnh2kkpvkgp20cw8akn1cgi755vm";
++      name = "kwin-5.5.5.tar.xz";
+     };
+   };
+   kwrited = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/kwrited-5.5.4.tar.xz";
+-      sha256 = "01d8q3hj5frhmafsavgvyz2nlbd4ma4fsx12dhjyxqsgxdvvgffh";
+-      name = "kwrited-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/kwrited-5.5.5.tar.xz";
++      sha256 = "17hq5jknqaqdf571m3ahdf3dwvphrmxj3jxgl5bhrb9zh5whjsi3";
++      name = "kwrited-5.5.5.tar.xz";
+     };
+   };
+   libkscreen = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/libkscreen-5.5.4.tar.xz";
+-      sha256 = "15q7x844x8cz15b3mkh4lwygvrx66s0fl706b221p3my54n63ymf";
+-      name = "libkscreen-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/libkscreen-5.5.5.tar.xz";
++      sha256 = "1djv0h6vw4ijfsd281pxr3yxi24rjbg7kshpm6qhfn3gbhz7qbqv";
++      name = "libkscreen-5.5.5.tar.xz";
+     };
+   };
+   libksysguard = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/libksysguard-5.5.4.tar.xz";
+-      sha256 = "1irrb3im0gr8yhkp570bqipbqz8igpxr2k4kxb2c04111npkqmw1";
+-      name = "libksysguard-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/libksysguard-5.5.5.tar.xz";
++      sha256 = "16ky6xmd60ga2a09kgd4111rhly1p26dv72xmda4n40zswd6k1j2";
++      name = "libksysguard-5.5.5.tar.xz";
+     };
+   };
+   milou = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/milou-5.5.4.tar.xz";
+-      sha256 = "0dc8jbk0yihqv5jxd4i12rmvfyyp63b6hx9q22qjrj5gkda1cddl";
+-      name = "milou-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/milou-5.5.5.tar.xz";
++      sha256 = "1fzbni8lyrx858pd3b1365x84pmyjamxa5f56q2h3ahzdhb726l5";
++      name = "milou-5.5.5.tar.xz";
+     };
+   };
+   oxygen = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/oxygen-5.5.4.tar.xz";
+-      sha256 = "10fjwk1aznpkrnal961kfwpjjil2iy2n0x96h26bh91l4insix1v";
+-      name = "oxygen-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/oxygen-5.5.5.tar.xz";
++      sha256 = "1hmzvpsh0rpp2aps77cs9w4fqdfa3y5fbq7mpx97sp2z072x6i12";
++      name = "oxygen-5.5.5.tar.xz";
+     };
+   };
+   plasma-desktop = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/plasma-desktop-5.5.4.tar.xz";
+-      sha256 = "0lkjgbqinxy40w6z01akpihljqpm7bachmxqmcp6fjnzawql2xqd";
+-      name = "plasma-desktop-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/plasma-desktop-5.5.5.tar.xz";
++      sha256 = "12za7c6c28iccw0b7ccrwz0hj2pa71387334jdinl2a1f60xljb6";
++      name = "plasma-desktop-5.5.5.tar.xz";
+     };
+   };
+   plasma-mediacenter = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/plasma-mediacenter-5.5.4.tar.xz";
+-      sha256 = "1rn7qffd11dljx1il7cw74wbqf4lwmmlcv19yxj08fdrp5ylqr8a";
+-      name = "plasma-mediacenter-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/plasma-mediacenter-5.5.5.tar.xz";
++      sha256 = "1yixqsajxf9jp5n16n0zg53iypmp9c114lbnhlr5ni1a0dqgfc8j";
++      name = "plasma-mediacenter-5.5.5.tar.xz";
+     };
+   };
+   plasma-nm = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/plasma-nm-5.5.4.tar.xz";
+-      sha256 = "0bjfcsavrqx4i4c0ynfmdna7fnmabm8970h3dnx7ihwsqgjf5q31";
+-      name = "plasma-nm-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/plasma-nm-5.5.5.tar.xz";
++      sha256 = "0xffyfw1pb53h686lfc1v9k5f2p3mjqgzi49h6j46l2zxd2wi9w4";
++      name = "plasma-nm-5.5.5.tar.xz";
+     };
+   };
+   plasma-pa = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/plasma-pa-5.5.4.tar.xz";
+-      sha256 = "0d1cdixgxa2vsgv47hinh5nsbf2bln3ppdlrnzz9vglian0z7879";
+-      name = "plasma-pa-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/plasma-pa-5.5.5.tar.xz";
++      sha256 = "1msmnci4id2qxj1453qizx3zsmdf2rpryy83c7j192izc25ry6sh";
++      name = "plasma-pa-5.5.5.tar.xz";
+     };
+   };
+   plasma-sdk = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/plasma-sdk-5.5.4.tar.xz";
+-      sha256 = "0fdx4f8z00276s1p1v1bkbrhy59jswk2dj8kcj96r2rk3xzcg0ax";
+-      name = "plasma-sdk-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/plasma-sdk-5.5.5.tar.xz";
++      sha256 = "0301h0h1z5id0win0599qwhvxdxz6m881qadyzwxrvhysj3r1sd8";
++      name = "plasma-sdk-5.5.5.tar.xz";
+     };
+   };
+   plasma-workspace = {
+-    version = "5.5.4";
++    version = "5.5.5.1";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/plasma-workspace-5.5.4.tar.xz";
+-      sha256 = "0zh96qq0nl1c6bni7vnciba548f3cjacsi06n2rv05356j1fp87h";
+-      name = "plasma-workspace-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/plasma-workspace-5.5.5.1.tar.xz";
++      sha256 = "1grhw60rd5dl07fl0dr96fq6c6d7076k5m2hjg6w6w9ynb76sg6h";
++      name = "plasma-workspace-5.5.5.1.tar.xz";
+     };
+   };
+   plasma-workspace-wallpapers = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/plasma-workspace-wallpapers-5.5.4.tar.xz";
+-      sha256 = "0p111f95di11k4v19c1mg694c71825najmi8dzj2qrif5sb2vvsn";
+-      name = "plasma-workspace-wallpapers-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/plasma-workspace-wallpapers-5.5.5.tar.xz";
++      sha256 = "01mrrz6y81ypsd33ldpcz1llj13faqmrip5fg9fxqf6vjbh7jlcp";
++      name = "plasma-workspace-wallpapers-5.5.5.tar.xz";
+     };
+   };
+   polkit-kde-agent = {
+-    version = "1-5.5.4";
++    version = "1-5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/polkit-kde-agent-1-5.5.4.tar.xz";
+-      sha256 = "116sj9s45n3qcgfsdz5hh6a73b0hldgcnxbpvi4320xpny316vh2";
+-      name = "polkit-kde-agent-1-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/polkit-kde-agent-1-5.5.5.tar.xz";
++      sha256 = "0pcwzb747gjp2s68i3apv5q2cfl3igkf1hsx0v1j1y7sk4diqkj9";
++      name = "polkit-kde-agent-1-5.5.5.tar.xz";
+     };
+   };
+   powerdevil = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/powerdevil-5.5.4.tar.xz";
+-      sha256 = "0i0i55g72yb9z8agv1yyrx98l3s0fs5wn51kz571vqqrw6m3wn7l";
+-      name = "powerdevil-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/powerdevil-5.5.5.tar.xz";
++      sha256 = "1sb046pyir6x75r2gpqcq6765igpdc0hl9g5jams6j3l65ivzgvk";
++      name = "powerdevil-5.5.5.tar.xz";
+     };
+   };
+   sddm-kcm = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/sddm-kcm-5.5.4.tar.xz";
+-      sha256 = "04vh4f2hg5584acb5ywf1i8z6lvz0fcs7zh085bm7pkx5l60l59b";
+-      name = "sddm-kcm-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/sddm-kcm-5.5.5.tar.xz";
++      sha256 = "0zpl6wfpgvmkf80aqn4b46wrpk1a81yz7srxcnw857xyhvw31m6g";
++      name = "sddm-kcm-5.5.5.tar.xz";
+     };
+   };
+   systemsettings = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/systemsettings-5.5.4.tar.xz";
+-      sha256 = "1i7ljxsnwf2kwd05kzxirbyaxj3w5kyr0jq9j0iy3jlz97p4jkpv";
+-      name = "systemsettings-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/systemsettings-5.5.5.tar.xz";
++      sha256 = "183sb898f1452ljdk11k6wqy4dgzlgnicjlrygjfgvw9sz0vgn90";
++      name = "systemsettings-5.5.5.tar.xz";
+     };
+   };
+   user-manager = {
+-    version = "5.5.4";
++    version = "5.5.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.5.4/user-manager-5.5.4.tar.xz";
+-      sha256 = "17lki4y77rq1n100p74q4n6sm3l5dxvv996wf4w1j2n2aiw89p4j";
+-      name = "user-manager-5.5.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.5.5/user-manager-5.5.5.tar.xz";
++      sha256 = "1g9fm1i05mzmjs3c5fsg45pf8nd28vhh7g5awbpd397z586gr44y";
++      name = "user-manager-5.5.5.tar.xz";
+     };
+   };
+ }
