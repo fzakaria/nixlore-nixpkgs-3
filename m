@@ -1,15 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Okular now extremely slow at rendering EPUB documents
-Date: Mon, 29 Feb 2016 21:19:32 +0000
-Message-ID: <9644.c190401600@nixpkgs.nixlore.dev>
-In-Reply-To: <9644@nixpkgs.nixlore.dev>
-References: <9644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stage-1-init: add support for the ability of specify a name of squashfs image
+Date: Tue, 01 Mar 2016 01:41:18 +0000
+Message-ID: <9722.c190486338@nixpkgs.nixlore.dev>
+In-Reply-To: <9722@nixpkgs.nixlore.dev>
+References: <9722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9644#issuecomment-190401600
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9722#issuecomment-190486338
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra I ran my tests on Arch mainly (my main OS at work), but I just tried again with NixOS 16.03pre75806.77f8f35 (Emu). Both nixos.kde{4,5}.okular have the issue.
+This change doesn't affect existing configs (barring potential syntax errors) and so could probably be merged without @edolstra's explicit approval, esp. seeing as they have not found it necessary to comment. I suppose the only point of contention is whether the use case occurs frequently enough to warrant the increase in code size. I have no use for this myself and so hesitate to merge without ACK from someone who might care.
