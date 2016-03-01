@@ -1,19 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: openssl: it's vulnerable
-Date: Tue, 01 Mar 2016 18:32:45 +0000
-Message-ID: <13506.c190844213@nixpkgs.nixlore.dev>
+Date: Tue, 01 Mar 2016 19:14:56 +0000
+Message-ID: <13506.c190858278@nixpkgs.nixlore.dev>
 In-Reply-To: <13506@nixpkgs.nixlore.dev>
 References: <13506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13506#issuecomment-190844213
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13506#issuecomment-190858278
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.0.1s and 1.0.2g are out now.
-Are you going to update OpenSSL? Otherwise, I can send a PR later in the day. We should do this ASAP considering the severity of the CVEs.
-
-https://github.com/openssl/openssl/releases/tag/OpenSSL_1_0_2g
-https://github.com/openssl/openssl/releases/tag/OpenSSL_1_0_1s
+The staging and release-15.09 branches already have the fix (and the nixos-15.09-small channel is already updated: https://nixos.org/releases/nixos/15.09-small/nixos-15.09.1109.19de563/).
