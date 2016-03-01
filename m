@@ -1,22 +1,15 @@
-From: "gilligan" <gilligan@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sauce-connect: fix hashes and build on linux
-Date: Tue, 01 Mar 2016 20:51:18 +0000
-Message-ID: <13603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sauce-connect: fix hashes and build on linux
+Date: Tue, 01 Mar 2016 20:51:19 +0000
+Message-ID: <13603.c190897682@nixpkgs.nixlore.dev>
+In-Reply-To: <13603@nixpkgs.nixlore.dev>
+References: <13603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13603
-X-GitHub-Login: gilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13603#issuecomment-190897682
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [X] Built on platform(s): OSX / Linux
-- [X] Use `sha256` instead of `sha1`
-- [X] Fixed build on Linux
-
-thanks @grahamc for the help.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/13603
-base-commit: 00ea88220f1cb637b509b539bc5f971ade76b7d7
+By analyzing the blame information on this pull request, we identified @offlinehacker and @nckx to be potential reviewers
