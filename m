@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages: add tsdl and result
-Date: Tue, 01 Mar 2016 09:05:31 +0000
-Message-ID: <13378.merged.1456823131@nixpkgs.nixlore.dev>
-In-Reply-To: <13378@nixpkgs.nixlore.dev>
-References: <13378@nixpkgs.nixlore.dev>
+Subject: Re: how to subscribe to security advisory notices for nixpkgs / nixos?
+Date: Tue, 01 Mar 2016 12:25:41 +0000
+Message-ID: <13515.c190699111@nixpkgs.nixlore.dev>
+In-Reply-To: <13515@nixpkgs.nixlore.dev>
+References: <13515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13378
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13515#issuecomment-190699111
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a99715c83bfe983a2ea6e9d13e84120989f38cb8.
+Agreed - I will propose the priority for 16.09 release should be security updates tooling and advisories.
