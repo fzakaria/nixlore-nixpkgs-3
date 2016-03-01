@@ -1,17 +1,15 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "Magnap" <Magnap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xen: polarssl extfile vulnerable to CVE-2015-1182
-Date: Tue, 01 Mar 2016 07:04:01 +0000
-Message-ID: <6568.c190584280@nixpkgs.nixlore.dev>
-In-Reply-To: <6568@nixpkgs.nixlore.dev>
-References: <6568@nixpkgs.nixlore.dev>
+Subject: Re: GCE NixOS image improvements
+Date: Tue, 01 Mar 2016 08:51:09 +0000
+Message-ID: <6991.c190617868@nixpkgs.nixlore.dev>
+In-Reply-To: <6991@nixpkgs.nixlore.dev>
+References: <6991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6568#issuecomment-190584280
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6991#issuecomment-190617868
+X-GitHub-Login: Magnap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there an upstream mailing list to ask about this? Are all Xen installations worldwide vulnerable?
-
-I don't use Xen; I think I just stumbled across this when searching nixpkgs for vulnerable versions of polarssl.
+The URL used to access metadata has changed, and `google-compute-image.nix` hasn't been updated to follow. It appears that all the files mentioned in the `fetch-ssh-keys` script have changed to a single file: `http://metadata.google.internal/computeMetadata/v1/project/attributes/sshKeys`. Unfortunately, I don't know enough to fix this properly.
