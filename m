@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages/yolk: init at 0.4.3
-Date: Tue, 01 Mar 2016 15:55:13 +0000
-Message-ID: <13588.c190781464@nixpkgs.nixlore.dev>
-In-Reply-To: <13588@nixpkgs.nixlore.dev>
-References: <13588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/copyPathToStore: annotate docstring
+Date: Tue, 01 Mar 2016 15:59:03 +0000
+Message-ID: <13592.c190783586@nixpkgs.nixlore.dev>
+In-Reply-To: <13592@nixpkgs.nixlore.dev>
+References: <13592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13588#issuecomment-190781464
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13592#issuecomment-190783586
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the comments!
+Wait, what's the difference between `copyPathToStore ./foo` and `./foo`?
