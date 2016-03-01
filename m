@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gobject-introspection: Use absolute shared library paths
-Date: Tue, 01 Mar 2016 22:23:35 +0000
-Message-ID: <12558.merged.1456871015@nixpkgs.nixlore.dev>
-In-Reply-To: <12558@nixpkgs.nixlore.dev>
-References: <12558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bspwm: add startThroughSession & sessionScript option
+Date: Tue, 01 Mar 2016 22:36:57 +0000
+Message-ID: <12711.merged.1456871817@nixpkgs.nixlore.dev>
+In-Reply-To: <12711@nixpkgs.nixlore.dev>
+References: <12711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12558
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12711
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 740b30b937ee42a3ae3596e6c9ba0a08742db5d9.
+Merged into master as 893ba22badd7df3560984e8e79644a5c3f713cdb.
