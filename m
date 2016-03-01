@@ -1,16 +1,19 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Usage of nix.useChroot by default
-Date: Tue, 01 Mar 2016 18:32:49 +0000
-Message-ID: <13596@nixpkgs.nixlore.dev>
+Subject: Re: Usage of nix.useChroot by default
+Date: Tue, 01 Mar 2016 18:38:17 +0000
+Message-ID: <13596.c190845864@nixpkgs.nixlore.dev>
+In-Reply-To: <13596@nixpkgs.nixlore.dev>
+References: <13596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13596
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13596#issuecomment-190845864
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why don't we use `nix.useChroot` in NixOS by default? I cannot see any immediate disadvantages of doing this, but I may be missing something. Right now we often advice people to enable it themselves -- I've yet to see one case when someone recommended to disable it.
+I would suggest this very old issue:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/13596
+https://github.com/NixOS/nix/issues/179
+
+TL;DR: Quite a bit of overhead by using a chroot.
