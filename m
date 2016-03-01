@@ -1,37 +1,31 @@
-From: "Marius Bakke" <m.bakke@warwick.ac.uk>
+From: "MtP76" <MtP76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] zathura-pdf-poppler: 0.2.5 -> 0.2.6
-Date: Tue, 01 Mar 2016 19:59:33 +0000
-Message-ID: <13599.patch.df32c2d0c825@nixpkgs.nixlore.dev>
-In-Reply-To: <13599@nixpkgs.nixlore.dev>
-References: <13599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Enabling Media PCI adapters (needed for PCI DVB cards)
+Date: Tue, 01 Mar 2016 20:03:14 +0000
+Message-ID: <13600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13599/commits/df32c2d0c8250e8f0e6bb6ff1eb4d7130012364e
-X-GitHub-Login: mbakke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13600
+X-GitHub-Login: MtP76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/zathura/pdf-poppler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [ ] Built on platform(s): NixOS / OSX / Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-diff --git a/pkgs/applications/misc/zathura/pdf-poppler/default.nix b/pkgs/applications/misc/zathura/pdf-poppler/default.nix
-index caaab9ec3c77..6c390d1ed855 100644
---- a/pkgs/applications/misc/zathura/pdf-poppler/default.nix
-+++ b/pkgs/applications/misc/zathura/pdf-poppler/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, lib, fetchurl, pkgconfig, zathura_core, girara, poppler }:
- 
- stdenv.mkDerivation rec {
--  version = "0.2.5";
-+  version = "0.2.6";
-   name = "zathura-pdf-poppler-${version}";
- 
-   src = fetchurl {
-     url = "http://pwmt.org/projects/zathura/plugins/download/${name}.tar.gz";
--    sha256 = "1b0chsds8iwjm4g629p6a67nb6wgra65pw2vvngd7g35dmcjgcv0";
-+    sha256 = "1maqiv7yv8d8hymlffa688c5z71v85kbzmx2j88i8z349xx0rsyi";
-   };
- 
-   buildInputs = [ pkgconfig poppler zathura_core girara ];
+Fixes issue #<insert id>
+
+cc @<maintainer>
+
+---
+
+_Please note, that points are not mandatory, but rather desired._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13600
+base-commit: f3d94cfc23a2787772a369e2ca9e0cd94e72b8b3
