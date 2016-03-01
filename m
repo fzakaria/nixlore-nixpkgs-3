@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] all-packages: Apply packageOverrides package-by-package
-Date: Tue, 01 Mar 2016 14:11:08 +0000
-Message-ID: <9400.c190736199@nixpkgs.nixlore.dev>
+Date: Tue, 01 Mar 2016 14:52:58 +0000
+Message-ID: <9400.c190754558@nixpkgs.nixlore.dev>
 In-Reply-To: <9400@nixpkgs.nixlore.dev>
 References: <9400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9400#issuecomment-190736199
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9400#issuecomment-190754558
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I reverted it because I haven't had time to review it yet, and this looks like it might have a big impact so I feel I need to give it proper attention. Sorry about that...
+Well, it doesn't do anything to the builds, those are unchanged. I guess it might have done something to the evaluator; there seem to be a lot of aborted and queued builds. I can't say I'm surprised though, reverts seem to be the Nix development style.
