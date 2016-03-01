@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/copyPathToStore: annotate docstring
-Date: Tue, 01 Mar 2016 14:38:11 +0000
-Message-ID: <13592.c190745501@nixpkgs.nixlore.dev>
-In-Reply-To: <13592@nixpkgs.nixlore.dev>
-References: <13592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Prometheus: Misc updates
+Date: Tue, 01 Mar 2016 15:06:06 +0000
+Message-ID: <13578.c190759183@nixpkgs.nixlore.dev>
+In-Reply-To: <13578@nixpkgs.nixlore.dev>
+References: <13578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13592#issuecomment-190745501
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13578#issuecomment-190759183
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+I noticed the change, then copied the necessary update the _wrong way_, overwriting the newer code. ...oops. Thanks for spotting that.
+
+Should be good now. Example Prometheus: https://status.brage.info/status
