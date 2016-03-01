@@ -1,67 +1,31 @@
-From: "aszlig" <aszlig@redmoonstudios.org>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/tests: Remove tests.boot.boot* prefixes
-Date: Tue, 01 Mar 2016 00:06:28 +0000
-Message-ID: <13585.patch.1f89aa6c7f2f@nixpkgs.nixlore.dev>
-In-Reply-To: <13585@nixpkgs.nixlore.dev>
-References: <13585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bats: fixes installation
+Date: Tue, 01 Mar 2016 00:21:13 +0000
+Message-ID: <13586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13585/commits/1f89aa6c7f2f16c8c0834cfa65b8484fecd72af3
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13586
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As @bobvanderlinden suggests in #13585:
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): NixOS
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-"Looks like that cleans things up quite a bit! Just one aesthetics note,
-the boot tests could now be renamed from boot.bootBiosCdrom to
-boot.biosCdrom in nixos/tests/boot.nix:L33.
-
-That makes them more consistent with the other tests."
-
-Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- nixos/release-combined.nix | 2 +-
- nixos/tests/boot.nix       | 8 ++++----
- 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
-index 69cc357078d6..958e587444d8 100644
---- a/nixos/release-combined.nix
-+++ b/nixos/release-combined.nix
-@@ -63,7 +63,7 @@ in rec {
-         (all nixos.tests.installer.btrfsSimple)
-         (all nixos.tests.installer.btrfsSubvols)
-         (all nixos.tests.installer.btrfsSubvolDefault)
--        (all nixos.tests.boot.bootBiosCdrom)
-+        (all nixos.tests.boot.biosCdrom)
-         (all nixos.tests.ipv6)
-         (all nixos.tests.kde4)
-         #(all nixos.tests.lightdm)
-diff --git a/nixos/tests/boot.nix b/nixos/tests/boot.nix
-index 6a1d330155e1..905d16458825 100644
---- a/nixos/tests/boot.nix
-+++ b/nixos/tests/boot.nix
-@@ -30,17 +30,17 @@ let
-         '';
-     };
- in {
--    bootBiosCdrom = makeBootTest "bios-cdrom" ''
-+    biosCdrom = makeBootTest "bios-cdrom" ''
-         cdrom => glob("${iso}/iso/*.iso")
-       '';
--    bootBiosUsb = makeBootTest "bios-usb" ''
-+    biosUsb = makeBootTest "bios-usb" ''
-         usb => glob("${iso}/iso/*.iso")
-       '';
--    bootUefiCdrom = makeBootTest "uefi-cdrom" ''
-+    uefiCdrom = makeBootTest "uefi-cdrom" ''
-         cdrom => glob("${iso}/iso/*.iso"),
-         bios => '${pkgs.OVMF}/FV/OVMF.fd'
-       '';
--    bootUefiUsb = makeBootTest "uefi-usb" ''
-+    uefiUsb = makeBootTest "uefi-usb" ''
-         usb => glob("${iso}/iso/*.iso"),
-         bios => '${pkgs.OVMF}/FV/OVMF.fd'
-       '';
+The build was failing with:
+
+  /...-stdenv/setup: ./install.sh: /usr/bin/env: bad interpreter: No such file
+  or directory
+
+See https://hydra.nixos.org/build/32353411/log
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13586
+base-commit: 3d382e7f22cc0b61306c191a4cbf120a96986c5c
