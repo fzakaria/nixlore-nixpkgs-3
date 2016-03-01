@@ -1,16 +1,22 @@
-From: "heydojo" <heydojo@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add MAINTAINERS file + associated policy / tools
-Date: Tue, 01 Mar 2016 20:43:32 +0000
-Message-ID: <13602.c190892820@nixpkgs.nixlore.dev>
-In-Reply-To: <13602@nixpkgs.nixlore.dev>
-References: <13602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sauce-connect: fix hashes and build on linux
+Date: Tue, 01 Mar 2016 20:51:18 +0000
+Message-ID: <13603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13602#issuecomment-190892820
-X-GitHub-Login: heydojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13603
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
-100% agree @edolstra
+###### Things done:
+- [X] Built on platform(s): OSX / Linux
+- [X] Use `sha256` instead of `sha1`
+- [X] Fixed build on Linux
+
+thanks @grahamc for the help.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13603
+base-commit: 00ea88220f1cb637b509b539bc5f971ade76b7d7
