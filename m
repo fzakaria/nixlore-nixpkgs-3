@@ -1,31 +1,30 @@
-From: "MtP76" <MtP76@users.noreply.github.com>
+From: "Marko Poikonen" <marko@poikonen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Enabling Media PCI adapters (needed for PCI DVB cards)
-Date: Tue, 01 Mar 2016 20:03:14 +0000
-Message-ID: <13600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Enabling Media PCI adapters (needed for PCI DVB cards)
+Date: Tue, 01 Mar 2016 20:03:15 +0000
+Message-ID: <13600.patch.ede005ad3fc1@nixpkgs.nixlore.dev>
+In-Reply-To: <13600@nixpkgs.nixlore.dev>
+References: <13600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13600/commits/ede005ad3fc121042139c7f3a10aca8fb993509c
 X-GitHub-Login: MtP76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- [ ] Built on platform(s): NixOS / OSX / Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-Fixes issue #<insert id>
-
-cc @<maintainer>
-
 ---
+ pkgs/os-specific/linux/kernel/common-config.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-_Please note, that points are not mandatory, but rather desired._
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/13600
-base-commit: f3d94cfc23a2787772a369e2ca9e0cd94e72b8b3
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 4de27fd3000d..254910cf842a 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -478,6 +478,7 @@ with stdenv.lib;
+   ''}
+   ${optionalString (versionAtLeast version "3.7") ''
+     MEDIA_USB_SUPPORT y
++    MEDIA_PCI_SUPPORT y
+   ''}
+ 
+   # Our initrd init uses shebang scripts, so can't be modular.
