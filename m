@@ -1,32 +1,93 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] bundler: 1.10.6 -> 1.11.2
-Date: Tue, 01 Mar 2016 20:10:42 +0000
-Message-ID: <13601.patch.4637cfa51f14@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ruby: add a new .dev output to ruby derivations
+Date: Tue, 01 Mar 2016 20:10:43 +0000
+Message-ID: <13601.patch.19820e9a9633@nixpkgs.nixlore.dev>
 In-Reply-To: <13601@nixpkgs.nixlore.dev>
 References: <13601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13601/commits/4637cfa51f141dfc6daa3d7c4b3d9c12c7c40706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13601/commits/19820e9a9633e68b72e27f173d7b367a99577655
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/ruby/bundler.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The idea is to bundle ruby, bundler and bundix together. I was
+having issues where bundler was installed with ruby 2.3.0 and I wanted to use
+ruby 2.0.0.
 
-diff --git a/pkgs/development/interpreters/ruby/bundler.nix b/pkgs/development/interpreters/ruby/bundler.nix
-index cdcd12990e27..718da20b0068 100644
---- a/pkgs/development/interpreters/ruby/bundler.nix
-+++ b/pkgs/development/interpreters/ruby/bundler.nix
-@@ -4,7 +4,7 @@ buildRubyGem rec {
-   inherit ruby;
-   name = "${gemName}-${version}";
-   gemName = "bundler";
--  version = "1.10.6";
--  sha256 = "1vlzfq0bkkj4jyq6av0y55mh5nj5n0f3mfbmmifwgkh44g8k6agv";
-+  version = "1.11.2";
-+  sha256 = "0s37j1hyngc4shq0in8f9y1knjdqkisdg3dd1mfwgq7n1bz8zan7";
-   dontPatchShebangs = true;
- }
+With this change all the developer has to do is install `ruby_2_0_0.dev`
+either in his environment or in a nix-shell.
+---
+ .../development/interpreters/ruby/default.nix |  8 ++++++-
+ pkgs/development/interpreters/ruby/dev.nix    | 24 +++++++++++++++++++
+ 2 files changed, 31 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/interpreters/ruby/dev.nix
+
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 2085d558df5f..2ff960f6fcc6 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, lib, fetchurl, fetchFromSavannah, fetchFromGitHub
+ , zlib, openssl, gdbm, ncurses, readline, groff, libyaml, libffi, autoreconfHook, bison
+ , autoconf, darwin ? null
++, buildEnv, bundler, bundix
+ } @ args:
+ 
+ let
+@@ -35,6 +36,7 @@ let
+       , libffi, fiddleSupport ? true
+       , autoreconfHook, bison, autoconf
+       , darwin ? null
++      , buildEnv, bundler, bundix
+       }:
+       let rubySrc =
+         if useRailsExpress then fetchFromGitHub {
+@@ -146,11 +148,15 @@ let
+         };
+ 
+         passthru = rec {
+-          inherit majorVersion minorVersion teenyVersion patchLevel;
++          inherit majorVersion minorVersion teenyVersion patchLevel version;
+           rubyEngine = "ruby";
+           baseRuby = baseruby;
+           libPath = "lib/${rubyEngine}/${versionNoPatch}";
+           gemPath = "lib/${rubyEngine}/gems/${versionNoPatch}";
++          dev = import ./dev.nix {
++            inherit buildEnv bundler bundix;
++            ruby = self;
++          };
+         };
+       }
+     ) args; in self;
+diff --git a/pkgs/development/interpreters/ruby/dev.nix b/pkgs/development/interpreters/ruby/dev.nix
+new file mode 100644
+index 000000000000..7787306eb324
+--- /dev/null
++++ b/pkgs/development/interpreters/ruby/dev.nix
+@@ -0,0 +1,24 @@
++/* An environment for development that bundles ruby, bundler and bundix
++   together. This avoids version conflicts where each is using a diferent
++   version of each-other.
++*/
++{ buildEnv, ruby, bundler, bundix }:
++let
++  bundler_ = bundler.override {
++    ruby = ruby;
++  };
++  bundix_ = bundix.override {
++    ruby = ruby;
++    bundler = bundler_;
++  };
++in
++buildEnv {
++  name = "${ruby.rubyEngine}-dev-${ruby.version}";
++  paths = [
++    bundix_
++    bundler_
++    ruby
++  ];
++  pathsToLink = [ "/bin" ];
++  ignoreCollisions = true;
++}
