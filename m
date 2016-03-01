@@ -1,15 +1,15 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Prometheus: Misc updates
-Date: Tue, 01 Mar 2016 15:49:39 +0000
-Message-ID: <13578.c190779034@nixpkgs.nixlore.dev>
-In-Reply-To: <13578@nixpkgs.nixlore.dev>
-References: <13578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages/yolk: init at 0.4.3
+Date: Tue, 01 Mar 2016 15:55:13 +0000
+Message-ID: <13588.c190781464@nixpkgs.nixlore.dev>
+In-Reply-To: <13588@nixpkgs.nixlore.dev>
+References: <13588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13578#issuecomment-190779034
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13588#issuecomment-190781464
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed. Although the packages compile more easily on 1.6 than 1.5, 1.6 is not yet supported.
+Thanks for the comments!
