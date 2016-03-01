@@ -1,15 +1,19 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreswan: add package and service to nixos
-Date: Tue, 01 Mar 2016 17:33:46 +0000
-Message-ID: <13412.c190825597@nixpkgs.nixlore.dev>
-In-Reply-To: <13412@nixpkgs.nixlore.dev>
-References: <13412@nixpkgs.nixlore.dev>
+Subject: Re: openssl: it's vulnerable
+Date: Tue, 01 Mar 2016 18:32:45 +0000
+Message-ID: <13506.c190844213@nixpkgs.nixlore.dev>
+In-Reply-To: <13506@nixpkgs.nixlore.dev>
+References: <13506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13412#issuecomment-190825597
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13506#issuecomment-190844213
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It failed to build for me. Do you use `nix.useChroot`? If not, please enable this option (it enables builds sandboxing) and try again. Also maybe some recent changes has broken the build -- try to rebase onto master.
+1.0.1s and 1.0.2g are out now.
+Are you going to update OpenSSL? Otherwise, I can send a PR later in the day. We should do this ASAP considering the severity of the CVEs.
+
+https://github.com/openssl/openssl/releases/tag/OpenSSL_1_0_2g
+https://github.com/openssl/openssl/releases/tag/OpenSSL_1_0_1s
