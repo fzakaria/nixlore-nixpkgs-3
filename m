@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "timbertson" <timbertson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bats: fixes installation
-Date: Tue, 01 Mar 2016 08:47:30 +0000
-Message-ID: <13586.c190616506@nixpkgs.nixlore.dev>
-In-Reply-To: <13586@nixpkgs.nixlore.dev>
-References: <13586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-git: change the default output to JSON
+Date: Tue, 01 Mar 2016 09:04:42 +0000
+Message-ID: <13584.c190622317@nixpkgs.nixlore.dev>
+In-Reply-To: <13584@nixpkgs.nixlore.dev>
+References: <13584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13586#issuecomment-190616506
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13584#issuecomment-190622317
+X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like I forgot to test this with a chroot
+LGTM :+1:
