@@ -1,37 +1,21 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bats: fixes installation
-Date: Tue, 01 Mar 2016 00:21:14 +0000
-Message-ID: <13586.patch.a3119bd35dba@nixpkgs.nixlore.dev>
-In-Reply-To: <13586@nixpkgs.nixlore.dev>
-References: <13586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] isso: module & init at 0.9.10 WIP
+Date: Tue, 01 Mar 2016 01:22:20 +0000
+Message-ID: <13587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13586/commits/a3119bd35dbaad51b11abcae5cc4e83fb510ca69
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13587
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build was failing with:
+isso commenting server
 
-  /...-stdenv/setup: ./install.sh: /usr/bin/env: bad interpreter: No such file
-  or directory
+not sure if the way I handle misaka 1&2 is the way to go @garbas 
 
-See https://hydra.nixos.org/build/32353411/log
+cc @aszlig (spacing. :) )
+
 ---
- pkgs/development/interpreters/bats/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/interpreters/bats/default.nix b/pkgs/development/interpreters/bats/default.nix
-index 4eb86460be9a..bf262d4f050a 100644
---- a/pkgs/development/interpreters/bats/default.nix
-+++ b/pkgs/development/interpreters/bats/default.nix
-@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
-     sha256 = "05xpvfm0xky1532i3hd2l3wznxzh99bv2hxgykwdpxh18h6jr6jm";
-   };
- 
-+  patchPhase = "patchShebangs ./install.sh";
-+
-   installPhase = "./install.sh $out";
- 
-   meta = with stdenv.lib; {
+GitHub: https://github.com/NixOS/nixpkgs/pull/13587
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
