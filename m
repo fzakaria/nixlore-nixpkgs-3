@@ -1,15 +1,16 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: 7.1p2 -> 7.2p1
-Date: Tue, 01 Mar 2016 17:21:00 +0000
-Message-ID: <13595.c190821175@nixpkgs.nixlore.dev>
-In-Reply-To: <13595@nixpkgs.nixlore.dev>
-References: <13595@nixpkgs.nixlore.dev>
+Subject: Usage of nix.useChroot by default
+Date: Tue, 01 Mar 2016 18:32:49 +0000
+Message-ID: <13596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13595#issuecomment-190821175
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13596
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @k0ral, @edolstra and @wkennington to be potential reviewers
+Why don't we use `nix.useChroot` in NixOS by default? I cannot see any immediate disadvantages of doing this, but I may be missing something. Right now we often advice people to enable it themselves -- I've yet to see one case when someone recommended to disable it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13596
