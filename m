@@ -1,19 +1,27 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add MAINTAINERS file + associated policy / tools
-Date: Tue, 01 Mar 2016 20:56:27 +0000
-Message-ID: <13602.c190900402@nixpkgs.nixlore.dev>
-In-Reply-To: <13602@nixpkgs.nixlore.dev>
-References: <13602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libclc: 2015-03-27 -> 0.2.0
+Date: Tue, 01 Mar 2016 20:58:41 +0000
+Message-ID: <13604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13602#issuecomment-190900402
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13604
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c 
-- Yes there could be multiple maintainers.
-- This would probably fall under a general "Nixpkgs scope" topic (presumably maintained by me).
-- Well, `pkgs/tools/misc` are just regular packages with meta.maintainers attributes, so no need to list them in MAINTAINERS.
-- The kernel's MAINTAINERS file has an "R: ..." field to list designated reviewers, which could be useful for this (and maybe an analogous meta.reviewers attributes). And we could have some way to mark a package that anybody can update (maybe simply something like `meta.maintainers = [ community ]`).
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): NixOS
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
+
+cc @wkennington 
+
+Disclaimer: I have no clue about libclc, I just picked the next stable release with almost only contains the llvm bugfix. If this looks good please cherry-pick into `release-16.03` as well.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13604
+base-commit: d2e15a02d71ec8746d134d2fe5d552d3fb969e6b
