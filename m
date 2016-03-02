@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscrypt-proxy: 1.6.0 -> 1.6.1
-Date: Wed, 02 Mar 2016 18:07:46 +0000
-Message-ID: <13613.c191353902@nixpkgs.nixlore.dev>
-In-Reply-To: <13613@nixpkgs.nixlore.dev>
-References: <13613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gentium-book-basic: init at 1.102
+Date: Wed, 02 Mar 2016 18:20:58 +0000
+Message-ID: <13621.merged.1456942858@nixpkgs.nixlore.dev>
+In-Reply-To: <13621@nixpkgs.nixlore.dev>
+References: <13621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13613#issuecomment-191353902
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13621
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mbakke it occurred to me that it would be nice to have this in the upcoming release as well. If it's not too much to ask, could you open a PR against release-16.03 as well? The way I read the announcement, the NixOS service isn't really affected, because it doesn't have an interface for plugins, but still ...
+Merged into master as 7f422cf872b7d720f9619aabe2887e606cc387fe.
