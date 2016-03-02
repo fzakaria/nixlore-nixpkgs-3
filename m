@@ -1,15 +1,15 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add support for *.dmg archives on OS X
-Date: Wed, 02 Mar 2016 14:21:16 +0000
-Message-ID: <12969.c191254786@nixpkgs.nixlore.dev>
-In-Reply-To: <12969@nixpkgs.nixlore.dev>
-References: <12969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Bump tint2 to 0.12
+Date: Wed, 02 Mar 2016 16:55:32 +0000
+Message-ID: <13018.merged.1456937732@nixpkgs.nixlore.dev>
+In-Reply-To: <13018@nixpkgs.nixlore.dev>
+References: <13018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12969#issuecomment-191254786
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13018
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess this would work. This way we can be sure that we first need to unzip the file. Would you still go with the `undmg` approach (creating a new little package for this) I've outlined above, or do you have something other in mind?
+Merged into master as 0c1ed282f03cbcff8b695acb61872e1bb8a1a6da.
