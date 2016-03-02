@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uzbl: version 20120514 -> v0.9.0
-Date: Wed, 02 Mar 2016 07:54:12 +0000
-Message-ID: <13611.merged.1456905252@nixpkgs.nixlore.dev>
-In-Reply-To: <13611@nixpkgs.nixlore.dev>
-References: <13611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ruby.dev
+Date: Wed, 02 Mar 2016 10:27:09 +0000
+Message-ID: <13601.c191173916@nixpkgs.nixlore.dev>
+In-Reply-To: <13601@nixpkgs.nixlore.dev>
+References: <13601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13611
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13601#issuecomment-191173916
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 999bf7c9c710486b8a92cf8998c385fbc64ac762.
+Now I can run `ruby -e "puts Gem::VERSION"` and get the latest version :)
