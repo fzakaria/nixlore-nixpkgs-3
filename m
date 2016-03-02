@@ -1,30 +1,22 @@
-From: "trane" <trane@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Scala packages are not versioned deterministically
-Date: Wed, 02 Mar 2016 17:44:56 +0000
-Message-ID: <13620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gentium-book-basic: init at 1.102
+Date: Wed, 02 Mar 2016 17:49:15 +0000
+Message-ID: <13621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13620
-X-GitHub-Login: trane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13621
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Basic info
-
-To make sure that we are on the same page:
-- Nix version: https://github.com/NixOS/nixpkgs/commit/ba0582670796acdeeb9ab0001a7edd0b08290d4f
-- Nixpkgs version: https://github.com/NixOS/nixpkgs/commit/ba0582670796acdeeb9ab0001a7edd0b08290d4f
-## Describe your issue here
-
-I can't compile code using specific versions of Scala.
-### Expected result
-
-I can specify buildInputs or package dependencies for specific versions of Scala
-### Actual result
-
-I can only reference the current stable release
-### Steps to reproduce
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): NixOS
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/13620
+GitHub: https://github.com/NixOS/nixpkgs/pull/13621
+base-commit: ba0582670796acdeeb9ab0001a7edd0b08290d4f
