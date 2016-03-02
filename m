@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Allow customizing PS1 in myEnvFun subshell
-Date: Fri, 26 Feb 2016 10:53:13 +0000
-Message-ID: <5562.c189220449@nixpkgs.nixlore.dev>
-In-Reply-To: <5562@nixpkgs.nixlore.dev>
-References: <5562@nixpkgs.nixlore.dev>
+Subject: Re: Fix nixos.tests.installer.grub1 kernel panics in tests
+Date: Wed, 02 Mar 2016 17:35:02 +0000
+Message-ID: <5640.c191342032@nixpkgs.nixlore.dev>
+In-Reply-To: <5640@nixpkgs.nixlore.dev>
+References: <5640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5562#issuecomment-189220449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5640#issuecomment-191342032
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @marcweber
+ba05826
