@@ -1,29 +1,32 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Add MAINTAINERS file + associated policy / tools
-Date: Wed, 02 Mar 2016 00:49:17 +0000
-Message-ID: <13602.c190995728@nixpkgs.nixlore.dev>
+Date: Wed, 02 Mar 2016 01:28:00 +0000
+Message-ID: <13602.c191008390@nixpkgs.nixlore.dev>
 In-Reply-To: <13602@nixpkgs.nixlore.dev>
 References: <13602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13602#issuecomment-190995728
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13602#issuecomment-191008390
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think per-subdirectory files would work well in this specific case which was about cross-cutting concerns, which kind of tend to touch files all across the directory tree. For instance I'd be thinking of something like this for myself:
+Can somebody give perspective on `OWNERS` vs `MAINTAINERS` differences, with respect to encodable information vs tooling? I have seen both things but don't know the first thing about them. https://github.com/bkeepers/OWNERS/issues/1#issuecomment-125322528 seems to suggest that OWNERS is more geared towards machine-readability.
+Their usage seems to be about equal:
 
-```
-ARM AND OTHER ARCHITECTURE SUPPORT
-F: pkgs/misc/uboot
-F: pkgs/top-level/platforms.nix
-F: pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
-F: nixos/modules/installer/cd-dvd/sd-image*.nix
-F: nixos/modules/system/boot/loader/generic-extlinux-compatible
-F: nixos/modules/system/boot/loader/raspberrypi
-```
+---
 
-...which is already all over the place and directories like `pkgs/top-level` contain files that other people maintain.
+MAINTAINERS.md: **1,859**
+https://github.com/search?utf8=%E2%9C%93&q=filename%3AMAINTAINERS.md&type=Code&ref=searchresults
 
-Also if we use the MAINTAINERS format from kernel, we can also steal their script (https://github.com/torvalds/linux/blob/master/scripts/get_maintainer.pl) which does other kinds of useful stuff already (like ignore files and using `git blame` to find additional reviewers like Mention Bot)
+MAINTAINERS: **219,266**
+https://github.com/search?utf8=%E2%9C%93&q=filename%3AMAINTAINERS&type=Code&ref=searchresults
+
+---
+
+OWNERS.md: **323**
+https://github.com/search?utf8=%E2%9C%93&q=filename%3AOWNERS.md&type=Code&ref=searchresults
+
+OWNERS: **224,132**
+https://github.com/search?utf8=%E2%9C%93&q=filename%3AOWNERS&type=Code&ref=searchresults
