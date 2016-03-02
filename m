@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Build i686 mesa with llvm 3.4
-Date: Mon, 29 Feb 2016 20:08:11 +0000
-Message-ID: <9983.c190361253@nixpkgs.nixlore.dev>
-In-Reply-To: <9983@nixpkgs.nixlore.dev>
-References: <9983@nixpkgs.nixlore.dev>
+Subject: Re: fstab "user" and "users" options need setuid mount/umount commands
+Date: Wed, 02 Mar 2016 16:04:24 +0000
+Message-ID: <9848.c191303409@nixpkgs.nixlore.dev>
+In-Reply-To: <9848@nixpkgs.nixlore.dev>
+References: <9848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9983#issuecomment-190361253
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9848#issuecomment-191303409
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what we should do here. Anyone?
+What is the verdict on this issue? Can it be closed? Makes sense to me, fwiw.
