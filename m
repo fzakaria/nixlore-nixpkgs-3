@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document Postgresql upgrade
-Date: Tue, 01 Mar 2016 12:35:03 +0000
-Message-ID: <7454.c190704637@nixpkgs.nixlore.dev>
-In-Reply-To: <7454@nixpkgs.nixlore.dev>
-References: <7454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opendkim and libmilter: hardening with Canary, PIE, Full RELRO and FORTIFY_SOURCE
+Date: Wed, 02 Mar 2016 15:59:41 +0000
+Message-ID: <7211.c191301239@nixpkgs.nixlore.dev>
+In-Reply-To: <7211@nixpkgs.nixlore.dev>
+References: <7211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7454#issuecomment-190704637
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7211#issuecomment-191301239
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can submit the change as a PR but don't use postgresql and it needs testing. Feel free to steal it and do the upgrade process with it.
+While I think it is unfortunate that this was rejected, it seems this PR could be closed?
