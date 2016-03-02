@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bspwm: add startThroughSession & sessionScript option
-Date: Tue, 01 Mar 2016 22:36:57 +0000
-Message-ID: <12711.merged.1456871817@nixpkgs.nixlore.dev>
-In-Reply-To: <12711@nixpkgs.nixlore.dev>
-References: <12711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] [WIP] Nix Java/Maven environment
+Date: Wed, 02 Mar 2016 02:07:32 +0000
+Message-ID: <12770.c191018788@nixpkgs.nixlore.dev>
+In-Reply-To: <12770@nixpkgs.nixlore.dev>
+References: <12770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12711
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12770#issuecomment-191018788
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 893ba22badd7df3560984e8e79644a5c3f713cdb.
+@NeQuissimus Interesting, I'm working on tooling to build leiningen projects with nix. I'll be sure to take some time out to review your take on mvn in depth. One question from reading your description: If you're going for bootstrapping, is it necessary to do binary bootstrapping in case of circular deps? Couldn't you maybe put the source-path of the dependency onto the compile - class-path of the target?
