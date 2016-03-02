@@ -1,15 +1,15 @@
-From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Respect umask settings in Transmission config
-Date: Wed, 02 Mar 2016 17:19:17 +0000
-Message-ID: <10050.c191332437@nixpkgs.nixlore.dev>
-In-Reply-To: <10050@nixpkgs.nixlore.dev>
-References: <10050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] 4 new audio derivations
+Date: Wed, 02 Mar 2016 19:27:59 +0000
+Message-ID: <10006.c191386613@nixpkgs.nixlore.dev>
+In-Reply-To: <10006@nixpkgs.nixlore.dev>
+References: <10006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10050#issuecomment-191332437
-X-GitHub-Login: anderslundstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10006#issuecomment-191386613
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm somehow I closed this one when trying to rebase. New: #13619
+Maybe create a new issue for nixpkgs-restricted, unless one already exists, and close this?
