@@ -1,28 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add MAINTAINERS file + associated policy / tools
-Date: Wed, 02 Mar 2016 12:46:31 +0000
-Message-ID: <13602.c191226987@nixpkgs.nixlore.dev>
-In-Reply-To: <13602@nixpkgs.nixlore.dev>
-References: <13602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Plasma 5.5.5
+Date: Wed, 02 Mar 2016 12:47:41 +0000
+Message-ID: <13597.merged.1456922861@nixpkgs.nixlore.dev>
+In-Reply-To: <13597@nixpkgs.nixlore.dev>
+References: <13597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13602#issuecomment-191226987
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13597
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I like the general idea, though I wouldn't bind that file to the github infrastructure so closely, but allow email entries like so:
-> 
-> ```
-> HASKELL INFRASTRUCTURE
-> H: Github-User-Name
-> M: github_user_name@some_mail.ext
-> F: pkgs/top-level/haskell-packages.nix
-> F: pkgs/development/compilers/ghc/*
-> F: pkgs/development/haskell-modules/lib.nix
-> ```
-> 
-> So we can also be reached by non-github users via email.
-
-Add the name of maintainers.nix entry then. And display name.
+Merged into master as 6a4c8b0a12e9a2508f049434a9b302c108a62a40.
