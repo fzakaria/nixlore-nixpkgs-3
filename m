@@ -1,16 +1,34 @@
-From: "trane" <trane@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make scala versions explicit
-Date: Wed, 02 Mar 2016 20:20:07 +0000
-Message-ID: <13622.c191410511@nixpkgs.nixlore.dev>
-In-Reply-To: <13622@nixpkgs.nixlore.dev>
-References: <13622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sweethome3d: 4.6.2 -> 5.2
+Date: Wed, 02 Mar 2016 20:34:35 +0000
+Message-ID: <13627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13622#issuecomment-191410511
-X-GitHub-Login: trane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13627
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin you don't rename the file, you create a new file - just like is done in other packages like  Erlang or Haskell.
-For example, if `scala-2.11.8` gets released, you create a file `2.11.8.nix` leaving the `2.11.7.nix` where it is. I would have just deleted the references to `scala` and `scala_2_10` and `scala_2_9` since they provide no added value for determinism, but I didn't want to break existing expectations for installed packages.
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): NixOS
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
+
+Also updated editors to latest version.
+
+Tested the applications and everything seem to
+work at least as well as previous version.
+
+cc @edwtjo
+
+---
+
+_Please note, that points are not mandatory, but rather desired._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13627
+base-commit: 17d1cd2efa43258b331868708b56c71f162c8c15
