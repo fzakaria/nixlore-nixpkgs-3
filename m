@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cutegram: 2.7.0 -> 2.7.1
-Date: Wed, 02 Mar 2016 05:46:50 +0000
-Message-ID: <13497.c191075717@nixpkgs.nixlore.dev>
-In-Reply-To: <13497@nixpkgs.nixlore.dev>
-References: <13497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs.motuclient: move application away from pythonPackages
+Date: Wed, 02 Mar 2016 08:42:00 +0000
+Message-ID: <13510.c191129997@nixpkgs.nixlore.dev>
+In-Reply-To: <13510@nixpkgs.nixlore.dev>
+References: <13510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13497#issuecomment-191075717
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13510#issuecomment-191129997
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh my... Now I have figured the problem.
-
-In the github project page of Cutegram, the folder "asemantools" is a submodule or subproject. Maybe some "fetchgit" would be more appropriated - and far slower :-1:
+@FRidh I removed the `pkgs` argument (but had to introduce the both `lib` and `fetchurl`), rebased, retested and repushed.
