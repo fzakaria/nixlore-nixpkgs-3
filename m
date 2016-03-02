@@ -1,8 +1,8 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Do we need LLVM 3.3 through 3.7 in nixpkgs?
-Date: Wed, 02 Mar 2016 15:49:15 +0000
-Message-ID: <12310.reopened.1456933755@nixpkgs.nixlore.dev>
+Date: Wed, 02 Mar 2016 16:55:14 +0000
+Message-ID: <12310.closed.1456937714@nixpkgs.nixlore.dev>
 In-Reply-To: <12310@nixpkgs.nixlore.dev>
 References: <12310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.
