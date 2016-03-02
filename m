@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "kevinmarsh" <kevinmarsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscrypt-proxy: 1.6.0 -> 1.6.1
-Date: Wed, 02 Mar 2016 15:18:48 +0000
-Message-ID: <13613.merged.1456931928@nixpkgs.nixlore.dev>
-In-Reply-To: <13613@nixpkgs.nixlore.dev>
-References: <13613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Django: minor security update (to 1.9.3 and 1.8.10)
+Date: Wed, 02 Mar 2016 15:24:48 +0000
+Message-ID: <13616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13613
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13616
+X-GitHub-Login: kevinmarsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4077af972f6d4daa2b45893ce17f6b299244dde.
+For more info https://www.djangoproject.com/weblog/2016/mar/01/security-releases/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13616
+base-commit: b4077af972f6d4daa2b45893ce17f6b299244dde
