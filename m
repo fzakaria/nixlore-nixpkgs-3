@@ -1,15 +1,15 @@
 From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenSSL 1.0.1s upgrade breaks libmusicbrainz
-Date: Wed, 02 Mar 2016 10:37:06 +0000
-Message-ID: <13605.closed.1456915026@nixpkgs.nixlore.dev>
-In-Reply-To: <13605@nixpkgs.nixlore.dev>
-References: <13605@nixpkgs.nixlore.dev>
+Subject: Re: Add MAINTAINERS file + associated policy / tools
+Date: Wed, 02 Mar 2016 10:59:29 +0000
+Message-ID: <13602.c191188248@nixpkgs.nixlore.dev>
+In-Reply-To: <13602@nixpkgs.nixlore.dev>
+References: <13602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13602#issuecomment-191188248
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@lethalman What @maurer said. Some topics don't correspond to subtrees, in fact some may not correspond to any specific files at all. (E.g., "Nixpkgs coding style", "New packages / modules", ...)
