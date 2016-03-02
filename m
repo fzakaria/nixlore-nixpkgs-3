@@ -1,32 +1,43 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add MAINTAINERS file + associated policy / tools
-Date: Wed, 02 Mar 2016 01:28:00 +0000
-Message-ID: <13602.c191008390@nixpkgs.nixlore.dev>
-In-Reply-To: <13602@nixpkgs.nixlore.dev>
-References: <13602@nixpkgs.nixlore.dev>
+Subject: Add a command_not_found_handler for zsh
+Date: Wed, 02 Mar 2016 03:43:24 +0000
+Message-ID: <13608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13602#issuecomment-191008390
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13608
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can somebody give perspective on `OWNERS` vs `MAINTAINERS` differences, with respect to encodable information vs tooling? I have seen both things but don't know the first thing about them. https://github.com/bkeepers/OWNERS/issues/1#issuecomment-125322528 seems to suggest that OWNERS is more geared towards machine-readability.
-Their usage seems to be about equal:
+## Basic info
+
+To make sure that we are on the same page:
+- Kernel: 4.5.0-rc3
+- System: NixOS 16.03pre76756.885acea (Emu)
+- Nix version: nix-env (Nix) 1.11.1
+- Nixpkgs version: 16.03pre77568.40c586b
+## Describe your issue here
+
+The default /etc/bashrc has a cool function command_not_found_handle().
+The equivalent for zshrc should have a function command_not_found_handler().
+Note the final letter "r" in the name of the function under zsh, unlike in bash.
+See http://zsh.sourceforge.net/Doc/Release/Command-Execution.html for zsh information.
+The body of the function could probably be the same as for bash.
+
+Example:
+$ sox
+### Expected result
+
+The program ‘sox’ is currently not installed. You can install it by typing:
+  nix-env -iA nixos.sox
+zsh: command not found: sox
+### Actual result
+
+zsh: command not found: sox
+### Steps to reproduce
+
+Be sure not to have sox installed, or use another uninstalled command instead.
 
 ---
-
-MAINTAINERS.md: **1,859**
-https://github.com/search?utf8=%E2%9C%93&q=filename%3AMAINTAINERS.md&type=Code&ref=searchresults
-
-MAINTAINERS: **219,266**
-https://github.com/search?utf8=%E2%9C%93&q=filename%3AMAINTAINERS&type=Code&ref=searchresults
-
----
-
-OWNERS.md: **323**
-https://github.com/search?utf8=%E2%9C%93&q=filename%3AOWNERS.md&type=Code&ref=searchresults
-
-OWNERS: **224,132**
-https://github.com/search?utf8=%E2%9C%93&q=filename%3AOWNERS&type=Code&ref=searchresults
+GitHub: https://github.com/NixOS/nixpkgs/issues/13608
