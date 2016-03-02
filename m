@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add MAINTAINERS file + associated policy / tools
-Date: Wed, 02 Mar 2016 13:23:30 +0000
-Message-ID: <13602.c191236854@nixpkgs.nixlore.dev>
-In-Reply-To: <13602@nixpkgs.nixlore.dev>
-References: <13602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Plasma 5.5.5
+Date: Wed, 02 Mar 2016 13:28:15 +0000
+Message-ID: <13598.c191238032@nixpkgs.nixlore.dev>
+In-Reply-To: <13598@nixpkgs.nixlore.dev>
+References: <13598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13602#issuecomment-191236854
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13598#issuecomment-191238032
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga This was just an example. Of course it would be @matthiasbeyer and mail at beyermatthias [dot] de for me.
+I haven't built or tested on the release branch yet.
