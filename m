@@ -1,15 +1,36 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nntp-proxy service: init
-Date: Thu, 03 Mar 2016 17:57:25 +0000
-Message-ID: <13591.merged.1457027845@nixpkgs.nixlore.dev>
-In-Reply-To: <13591@nixpkgs.nixlore.dev>
-References: <13591@nixpkgs.nixlore.dev>
+Subject: (ZSH?) JAVA_HOME isn't set correctly when installed to the system profile
+Date: Thu, 03 Mar 2016 17:58:21 +0000
+Message-ID: <13653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13591
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13653
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa819b8d393625a4dc6b0e525b3215b93c43670c.
+## Basic info
+
+To make sure that we are on the same page:
+- Kernel: Linux madoka.brage.info 4.4.2 #1-NixOS SMP Wed Feb 17 20:31:25 UTC 2016 x86_64 GNU/Linux
+- System: 16.03pre77568.40c586b (Emu)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: "16.03pre77568.40c586b"
+## Describe your issue here
+
+environment.systemPackages includes openjdk. However, the JAVA_HOME environment variable is not set. While this isn't a problem for scripts run through nix-shell -i bash, it breaks scripts that aren't. Possibly part of the reason for this is my use of ZSH as a default shell.
+### Expected result
+
+JAVA_HOME should be set.
+### Actual result
+
+It is not set.
+### Steps to reproduce
+
+echo $JAVA_HOME.
+
+Notice that it isn't set.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13653
