@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice crashes when trying to open or save file
-Date: Thu, 03 Mar 2016 18:22:54 +0000
-Message-ID: <13452.c191894591@nixpkgs.nixlore.dev>
-In-Reply-To: <13452@nixpkgs.nixlore.dev>
-References: <13452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Document stdlib
+Date: Thu, 03 Mar 2016 18:23:53 +0000
+Message-ID: <13546.c191894868@nixpkgs.nixlore.dev>
+In-Reply-To: <13546@nixpkgs.nixlore.dev>
+References: <13546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13452#issuecomment-191894591
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13546#issuecomment-191894868
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@skrzyp As I said, my comment was completely offtopic — I was just answering @viric 's question.
+This is pretty long :grinning: @domenkozar have you reviewed it all? If so :+1: from me.
