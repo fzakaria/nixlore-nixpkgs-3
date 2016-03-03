@@ -1,22 +1,36 @@
-From: "adamgordonbell" <adamgordonbell@users.noreply.github.com>
+From: "Adam Bell" <agbell@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgadmin 1.20.0 -> 1.22.1
-Date: Thu, 03 Mar 2016 21:15:42 +0000
-Message-ID: <13659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgadmin 1.20.0 -> 1.22.1
+Date: Thu, 03 Mar 2016 21:15:43 +0000
+Message-ID: <13659.patch.854b13dc0012@nixpkgs.nixlore.dev>
+In-Reply-To: <13659@nixpkgs.nixlore.dev>
+References: <13659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13659/commits/854b13dc001223b31d426255c2e6a5c4b0452087
 X-GitHub-Login: adamgordonbell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
--  [x] Built on platform(s): NixOS 
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/13659
-base-commit: f71b8461b4cd621627e5dc483aada9197882be04
+ pkgs/applications/misc/pgadmin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/pgadmin/default.nix b/pkgs/applications/misc/pgadmin/default.nix
+index bace31b1b1a6..55db70c1d249 100644
+--- a/pkgs/applications/misc/pgadmin/default.nix
++++ b/pkgs/applications/misc/pgadmin/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "pgadmin3-${version}";
+-  version = "1.20.0";
++  version = "1.22.1";
+ 
+   src = fetchurl {
+     url = "http://ftp.postgresql.org/pub/pgadmin3/release/v${version}/src/pgadmin3-${version}.tar.gz";
+-    sha256 = "133bcbx9a322adldd1498h8bn2wfk45v1sbj9269jylwda1dfwq7";
++    sha256 = "0gkqpj8cg6jd6yhssrij1cbh960rg9fkjbdzcpryi6axwv0ag7ki";
+   };
+ 
+   buildInputs = [ postgresql wxGTK libxml2 libxslt openssl ];
