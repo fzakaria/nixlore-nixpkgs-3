@@ -1,19 +1,32 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "artuuge" <artuuge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] undmg: init at 1.0.0
-Date: Thu, 03 Mar 2016 14:11:20 +0000
-Message-ID: <13636.c191778251@nixpkgs.nixlore.dev>
-In-Reply-To: <13636@nixpkgs.nixlore.dev>
-References: <13636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] epson-escpr: update the package meta
+Date: Thu, 03 Mar 2016 14:12:02 +0000
+Message-ID: <13642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13636#issuecomment-191778251
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13642
+X-GitHub-Login: artuuge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-output path ‘/nix/store/1l2kvkqdx66a1ck7yb73isp6yx69d6ig-undmg’ has r:sha256 hash ‘1lpqhij3x7kk4s3rw2v1ja393hwp09idzzg22jva67wpfmwz5v5c’ when ‘06z83b762xppnc325vqnmf3fq2hbhx6pxgr6mwzjiz01pfksbccs’ was expected
-...
-The invocation of "nix-build -A undmg /home/travis/.nox/nixpkgs" failed
-```
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [X] Built on platform(s): NixOS / OSX / Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
+
+Fixes issue #<insert id>
+Set maintainers attribute in the package meta.
+
+cc @<maintainer>
+
+---
+
+_Please note, that points are not mandatory, but rather desired._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13642
+base-commit: ec85d132572779f4c7acd8104c12ca989e91456b
