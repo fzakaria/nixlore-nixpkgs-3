@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc update problem
-Date: Thu, 03 Mar 2016 11:51:48 +0000
-Message-ID: <13629.c191723497@nixpkgs.nixlore.dev>
-In-Reply-To: <13629@nixpkgs.nixlore.dev>
-References: <13629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xsettingsd: 0.0.1 -> git-2015-06-14
+Date: Thu, 03 Mar 2016 12:05:32 +0000
+Message-ID: <13638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13629#issuecomment-191723497
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13638
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra: I'm afraid the new patchelf is broken in some way. When I cherry-pick 0.8 -> 0.9 to master, it also starts failing with that bus error.
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [ ] Built on platform(s): Linux
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13638
+base-commit: d3ee8298c4517db5b83269f1f6abaf0d9329e76a
