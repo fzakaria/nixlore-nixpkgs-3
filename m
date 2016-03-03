@@ -1,15 +1,17 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (ZSH?) JAVA_HOME isn't set correctly when installed to the system profile
-Date: Thu, 03 Mar 2016 18:50:17 +0000
-Message-ID: <13653.c191910668@nixpkgs.nixlore.dev>
-In-Reply-To: <13653@nixpkgs.nixlore.dev>
-References: <13653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/rkt: bump to v1.1.0
+Date: Thu, 03 Mar 2016 18:54:17 +0000
+Message-ID: <13652.c191911912@nixpkgs.nixlore.dev>
+In-Reply-To: <13652@nixpkgs.nixlore.dev>
+References: <13652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13653#issuecomment-191910668
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13652#issuecomment-191911912
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is quite likely to be an ZSH issue. The exact same (simple) script fails if I use -i zsh, whereas it works with -i bash.
+nit: commit should be named `rkt: 1.0.0 -> 1.1.0` based on [the manual](http://hydra.nixos.org/build/32530109/download/1/nixpkgs/manual.html#chap-submitting-changes).
+
+Otherwise, LGTM.
