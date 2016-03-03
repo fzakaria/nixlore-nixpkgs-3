@@ -1,15 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sqlalchemy: follows upstream, use "sqlalchemy7" for lecagy
-Date: Thu, 03 Mar 2016 11:49:01 +0000
-Message-ID: <13448.c191722706@nixpkgs.nixlore.dev>
-In-Reply-To: <13448@nixpkgs.nixlore.dev>
-References: <13448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] connman-dmenu: init at git-29-9-2015
+Date: Thu, 03 Mar 2016 13:07:44 +0000
+Message-ID: <13531.merged.1457010464@nixpkgs.nixlore.dev>
+In-Reply-To: <13531@nixpkgs.nixlore.dev>
+References: <13531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13448#issuecomment-191722706
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13531
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://headcounter.org/hydra/eval/311097#tabs-now-fail it seems quite fine. The 6 new failing jobs are not sqlalchemy-related (`xen` and `acme`).
+Merged into master as 1b1379a68d0abc60b61c751417dce516866247a3.
