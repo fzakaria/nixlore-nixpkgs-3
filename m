@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Restrict nixpkgs
-Date: Thu, 03 Mar 2016 14:45:13 +0000
-Message-ID: <13625.c191794872@nixpkgs.nixlore.dev>
-In-Reply-To: <13625@nixpkgs.nixlore.dev>
-References: <13625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscrypt-proxy: 1.6.0 -> 1.6.1
+Date: Thu, 03 Mar 2016 14:45:18 +0000
+Message-ID: <13630.merged.1457016318@nixpkgs.nixlore.dev>
+In-Reply-To: <13630@nixpkgs.nixlore.dev>
+References: <13630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13625#issuecomment-191794872
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13630
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also see #10213 for another issue
-
-libfmodex requires you to be logged in to download unfree binaries.
+Merged into release-16.03 as c9f73f8860803479c9af41a04eadee22fdd7ecec.
