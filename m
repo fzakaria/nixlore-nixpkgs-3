@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vdirsyncer: use Python3 by default
-Date: Thu, 03 Mar 2016 15:04:15 +0000
-Message-ID: <13644.c191803307@nixpkgs.nixlore.dev>
-In-Reply-To: <13644@nixpkgs.nixlore.dev>
-References: <13644@nixpkgs.nixlore.dev>
+Subject: Re: Restrict nixpkgs
+Date: Thu, 03 Mar 2016 15:14:01 +0000
+Message-ID: <13625.c191808228@nixpkgs.nixlore.dev>
+In-Reply-To: <13625@nixpkgs.nixlore.dev>
+References: <13625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13644#issuecomment-191803307
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13625#issuecomment-191808228
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you check any other applications depending on it also use python3?
+I propose that the people who want/need proprietary software get together and create a fork for that purpose. Announce it on the ML or something, provide simple step-by-step instructions for end-users.I don't think it needs to be managed by or endorsed by the NixOS org, as long as it is known in the community.
