@@ -1,25 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Restrict nixpkgs
-Date: Thu, 03 Mar 2016 15:57:33 +0000
-Message-ID: <13625.c191825842@nixpkgs.nixlore.dev>
-In-Reply-To: <13625@nixpkgs.nixlore.dev>
-References: <13625@nixpkgs.nixlore.dev>
+Subject: replaceDependency should be recursive
+Date: Thu, 03 Mar 2016 16:02:32 +0000
+Message-ID: <13648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13625#issuecomment-191825842
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13648
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that purging _all/most_ unfree SW from nixpkgs would be a major change, as there's some rather popular stuff, firmware and drivers (e.g. flash, nvidia, skype). Unfree packages are hidden by default and not built by Hydra, but they _are_ there and they're easy to enable. IMHO that's a good compromise.
+According to http://linux.slashdot.org/story/16/03/03/0435200/guix-gets-grafts-timely-delivery-of-security-updates, Guix uses a port of `replaceDependency`. They say it doesn't work recursively. We better check if that's the case also in Nix.
 
-Then there are stronger kinds of restrictions that are less common and make life harder:
-- Non-redistributability. (Even `nix-copy-closure` becomes dangerous.)
-- Some parts can't be downloaded automatically (or doing so is legally dubious). Currently we have ~30 such packages in nixpkgs: `git grep -l requireFile | wc -l`.
-- It can't be used without charge.
+cc @shlevy @edolstra 
 
-##### I suggest:
-1. Agree on where to draw the line, and document that.
-2. Setup a separate nixpkgs-restricted repo. If there's consensus it doesn't belong into official http://github.com/NixOS, I'm willing to accomodate it on http://github.com/vcunat.
-3. Agree on a way how to plug them together smoothly.
+Fix for Guix: http://git.savannah.gnu.org/cgit/guix.git/commit/?id=c22a1324e64d6906be5e9a8e64b8716ad763434a
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13648
