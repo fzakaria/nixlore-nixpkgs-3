@@ -1,17 +1,17 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xsettingsd: 0.0.1 -> git-2015-06-14
-Date: Thu, 03 Mar 2016 13:21:58 +0000
-Message-ID: <13638.c191759037@nixpkgs.nixlore.dev>
-In-Reply-To: <13638@nixpkgs.nixlore.dev>
-References: <13638@nixpkgs.nixlore.dev>
+Subject: Re: Restrict nixpkgs
+Date: Thu, 03 Mar 2016 13:28:52 +0000
+Message-ID: <13625.c191761577@nixpkgs.nixlore.dev>
+In-Reply-To: <13625@nixpkgs.nixlore.dev>
+References: <13625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13638#issuecomment-191759037
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13625#issuecomment-191761577
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should have changed the version "0.0.1" string before my pull request, but I used it for awhile that I probably forgot about the fact that xsettingsd doesn't do any releases and that 0.0.1 is a fake version string. In other words, the revision in this pull request is as arbitrary as mine was.
+As the structure of nixpkgs is open, everybody is free to make their own repositories of packages they want to maintain for their own use. Maybe we could add some infrastructure to easily add repositories from the outside to a user's package universe (like layman for gentoo).
 
-The single real commit upstream looks sane, so this pull request LGTM.
+In any way, we should not add packages to official repositories that cannot be legally (or morally?) supported.
