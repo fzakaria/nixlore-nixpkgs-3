@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nntp-proxy service: init
-Date: Thu, 03 Mar 2016 13:17:54 +0000
-Message-ID: <13591.c191757331@nixpkgs.nixlore.dev>
-In-Reply-To: <13591@nixpkgs.nixlore.dev>
-References: <13591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsettingsd: 0.0.1 -> git-2015-06-14
+Date: Thu, 03 Mar 2016 13:21:58 +0000
+Message-ID: <13638.c191759037@nixpkgs.nixlore.dev>
+In-Reply-To: <13638@nixpkgs.nixlore.dev>
+References: <13638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13591#issuecomment-191757331
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13638#issuecomment-191759037
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just did a round of real life nitpicking with @fadenb. Just missing spaces, capitalization and docs improvements. Waiting for Travis, then I'll merge.
+I should have changed the version "0.0.1" string before my pull request, but I used it for awhile that I probably forgot about the fact that xsettingsd doesn't do any releases and that 0.0.1 is a fake version string. In other words, the revision in this pull request is as arbitrary as mine was.
+
+The single real commit upstream looks sane, so this pull request LGTM.
