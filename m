@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc update problem
-Date: Thu, 03 Mar 2016 12:58:59 +0000
-Message-ID: <13629.c191751823@nixpkgs.nixlore.dev>
-In-Reply-To: <13629@nixpkgs.nixlore.dev>
-References: <13629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsettingsd: 0.0.1 -> git-2015-06-14
+Date: Thu, 03 Mar 2016 13:11:49 +0000
+Message-ID: <13638.c191754694@nixpkgs.nixlore.dev>
+In-Reply-To: <13638@nixpkgs.nixlore.dev>
+References: <13638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13629#issuecomment-191751823
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13638#issuecomment-191754694
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in a6d19c28f158722ce650a3a1ede352ee4179cdcf.
+Generally, releases are preferred. Is there a particular reason to build from git?
+
+I think it makes more sense to use the date of the commit in the version, if dates are to be used at all.
