@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "skrzyp" <skrzyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-testing: 4.5-rc5 -> 4.5-rc6
-Date: Thu, 03 Mar 2016 18:03:17 +0000
-Message-ID: <13555.merged.1457028197@nixpkgs.nixlore.dev>
-In-Reply-To: <13555@nixpkgs.nixlore.dev>
-References: <13555@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice crashes when trying to open or save file
+Date: Thu, 03 Mar 2016 18:16:01 +0000
+Message-ID: <13452.c191892797@nixpkgs.nixlore.dev>
+In-Reply-To: <13452@nixpkgs.nixlore.dev>
+References: <13452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13555
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13452#issuecomment-191892797
+X-GitHub-Login: skrzyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4927ca83974a3532fc82118bfb9dcc9a94998d06.
+@7c6f434c what.
