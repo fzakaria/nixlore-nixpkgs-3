@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Do we need LLVM 3.3 through 3.7 in nixpkgs?
-Date: Wed, 02 Mar 2016 16:55:14 +0000
-Message-ID: <12310.closed.1456937714@nixpkgs.nixlore.dev>
-In-Reply-To: <12310@nixpkgs.nixlore.dev>
-References: <12310@nixpkgs.nixlore.dev>
+Subject: Re: Suggestion: tag all channel releases in nixpkgs-channels repo (example: nixos-unstable-20160122-1505)
+Date: Thu, 03 Mar 2016 13:02:55 +0000
+Message-ID: <12548.c191752555@nixpkgs.nixlore.dev>
+In-Reply-To: <12548@nixpkgs.nixlore.dev>
+References: <12548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12310
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12548#issuecomment-191752555
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+bump
