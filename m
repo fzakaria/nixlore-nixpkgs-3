@@ -1,15 +1,30 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] WIP: cudatoolkit: add version 7.5
-Date: Wed, 02 Mar 2016 22:29:23 +0000
-Message-ID: <9797.c191464927@nixpkgs.nixlore.dev>
+Date: Thu, 03 Mar 2016 06:15:30 +0000
+Message-ID: <9797.c191598289@nixpkgs.nixlore.dev>
 In-Reply-To: <9797@nixpkgs.nixlore.dev>
 References: <9797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9797#issuecomment-191464927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9797#issuecomment-191598289
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see 6d97de951df1c4b80c99c31a81d3ed89a329d999 ("cudatoolkit: Add version 7.5.18") has been added to master. @edolstra: Did you test nsight? Maybe I should turn this into an issue instead of a PR now?
+Just tested on master
+
+```
+$ ./result/bin/nsight 
+CompilerOracle: exclude java/lang/reflect/Array.newInstance
+java.lang.NoClassDefFoundError: Could not initialize class sun.util.calendar.ZoneInfoFile
+    at sun.util.calendar.ZoneInfo.getTimeZone(ZoneInfo.java:663)
+    at java.util.TimeZone.getTimeZone(TimeZone.java:560)
+    at java.util.TimeZone.setDefaultZone(TimeZone.java:657)
+    at java.util.TimeZone.getDefaultRef(TimeZone.java:624)
+    at java.util.Date.normalize(Date.java:1193)
+    at java.util.Date.toString(Date.java:1027)
+    at org.eclipse.equinox.launcher.Main.log(Main.java:2423)
+    at org.eclipse.equinox.launcher.Main.run(Main.java:1476)
+    at org.eclipse.equinox.launcher.Main.main(Main.java:1438)
+```
