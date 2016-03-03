@@ -1,15 +1,31 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove which -> type -P bash alias.
-Date: Thu, 03 Mar 2016 17:27:03 +0000
-Message-ID: <13649.c191872688@nixpkgs.nixlore.dev>
-In-Reply-To: <13649@nixpkgs.nixlore.dev>
-References: <13649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs/rkt: bump to v1.1.0
+Date: Thu, 03 Mar 2016 17:44:26 +0000
+Message-ID: <13652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13649#issuecomment-191872688
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13652
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree, the alternative would be to create a binary that calls `type -P`, but really `which` is just so small. Thanks!
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [ ] Built on platform(s): NixOS / OSX / Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
+
+Fixes issue #<insert id>
+
+cc @<maintainer>
+
+---
+
+_Please note, that points are not mandatory, but rather desired._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13652
+base-commit: 6bd0c3fe9de1572f06ae0b44b6f0c96318246bd1
