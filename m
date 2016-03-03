@@ -1,53 +1,25 @@
-From: "Damien Cassou" <damien@cassou.me>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] khard: force Python2
-Date: Thu, 03 Mar 2016 15:39:05 +0000
-Message-ID: <13647.patch.8a804dfbacc3@nixpkgs.nixlore.dev>
-In-Reply-To: <13647@nixpkgs.nixlore.dev>
-References: <13647@nixpkgs.nixlore.dev>
+Subject: Re: Restrict nixpkgs
+Date: Thu, 03 Mar 2016 15:57:33 +0000
+Message-ID: <13625.c191825842@nixpkgs.nixlore.dev>
+In-Reply-To: <13625@nixpkgs.nixlore.dev>
+References: <13625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13647/commits/8a804dfbacc3212968e186776b7949c90d3e8d02
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13625#issuecomment-191825842
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-setup.py says that khard is only compatible with
-Python 2.
----
- pkgs/applications/misc/khard/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+Note that purging _all/most_ unfree SW from nixpkgs would be a major change, as there's some rather popular stuff, firmware and drivers (e.g. flash, nvidia, skype). Unfree packages are hidden by default and not built by Hydra, but they _are_ there and they're easy to enable. IMHO that's a good compromise.
 
-diff --git a/pkgs/applications/misc/khard/default.nix b/pkgs/applications/misc/khard/default.nix
-index a10d434a70d3..679dc10291a7 100644
---- a/pkgs/applications/misc/khard/default.nix
-+++ b/pkgs/applications/misc/khard/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchurl, pkgs, pythonPackages }:
-+{ stdenv, fetchurl, pkgs, python2Packages }:
- 
--pythonPackages.buildPythonApplication rec {
-+python2Packages.buildPythonApplication rec {
-   version = "0.8.1";
-   name = "khard-${version}";
-   namePrefix = "";
-@@ -10,7 +10,7 @@ pythonPackages.buildPythonApplication rec {
-     sha256 = "13axfrs96isirx0c483545xdmjwwfq1k7yy92xpk7l184v71rgi1";
-   };
- 
--  propagatedBuildInputs = with pythonPackages; [
-+  propagatedBuildInputs = with python2Packages; [
-     atomicwrites
-     configobj
-     vobject
-@@ -18,10 +18,6 @@ pythonPackages.buildPythonApplication rec {
-     pyyaml
-   ];
- 
--  buildInputs = with pythonPackages; [
--    pkgs.vdirsyncer
--  ];
--
-   meta = {
-     homepage = https://github.com/scheibler/khard;
-     description = "Console carddav client";
+Then there are stronger kinds of restrictions that are less common and make life harder:
+- Non-redistributability. (Even `nix-copy-closure` becomes dangerous.)
+- Some parts can't be downloaded automatically (or doing so is legally dubious). Currently we have ~30 such packages in nixpkgs: `git grep -l requireFile | wc -l`.
+- It can't be used without charge.
+
+##### I suggest:
+1. Agree on where to draw the line, and document that.
+2. Setup a separate nixpkgs-restricted repo. If there's consensus it doesn't belong into official http://github.com/NixOS, I'm willing to accomodate it on http://github.com/vcunat.
+3. Agree on a way how to plug them together smoothly.
