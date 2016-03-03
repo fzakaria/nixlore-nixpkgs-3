@@ -1,36 +1,40 @@
-From: "Marius Bakke" <m.bakke@warwick.ac.uk>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnscrypt-proxy: 1.6.0 -> 1.6.1
-Date: Wed, 02 Mar 2016 23:56:14 +0000
-Message-ID: <13630.patch.2d6d111a3e28@nixpkgs.nixlore.dev>
-In-Reply-To: <13630@nixpkgs.nixlore.dev>
-References: <13630@nixpkgs.nixlore.dev>
+Subject: lib/debug: strict, traceSeq and traceValSeq
+Date: Thu, 03 Mar 2016 00:31:23 +0000
+Message-ID: <13631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13630/commits/2d6d111a3e28c46939b64962e17eb72d860ac238
-X-GitHub-Login: mbakke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13631
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dnscrypt-proxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I stumbled across a few things while trying to debug my nixexprs:
+- The function `strict` seems superseded, since we now have `seq` and `deepSeq`. Deprecate?
 
-diff --git a/pkgs/tools/networking/dnscrypt-proxy/default.nix b/pkgs/tools/networking/dnscrypt-proxy/default.nix
-index ca19c335a1c9..b98570a7341b 100644
---- a/pkgs/tools/networking/dnscrypt-proxy/default.nix
-+++ b/pkgs/tools/networking/dnscrypt-proxy/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "dnscrypt-proxy-${version}";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   src = fetchurl {
-     url = "http://download.dnscrypt.org/dnscrypt-proxy/${name}.tar.bz2";
--    sha256 = "0zfw9vi9qbsc55awncyigqfqp25v5adqk6jpg1jdfkmbqqfykk70";
-+    sha256 = "16lif3qhyfjpgg54vjlwpslxk90akmbhlpnn1szxm628bmpw6nl9";
-   };
- 
-   configureFlags = ''
+``` nix
+  # evaluate everything once so that errors will occur earlier
+  # hacky: traverse attrs by adding a dummy
+  # ignores functions (should this behavior change?) See strictf
+  #
+  # Note: This should be a primop! Something like seq of haskell would be nice to
+  # have as well. It's used fore debugging only anyway
+  strict = x :
+```
+- `trace` (and by extension `traceVal`) is very helpful but only prints stuff in WHNF. That’s what one wants (especially with circular data structures), but often it is nice to be able to see deeper. I experimented a bit and found these two functions to be helpful:
+
+``` nix
+{
+  traceSeq = x: y: builtins.trace (deepSeq x x) y;
+  traceValSeq = v: traceVal (deepSeq v v);
+}
+```
+
+As extensions to `trace` and `traceVal`, respectively.
+One might argue that the suffix should be `deepSeq`, but `trace` itself already performs a `seq` on its first argument, so I think it’s fine to “escalate” it one step with the `Seq`. Also these functions are only used in debugging and the shorter debugging functions are to type, the nicer it is for the programmer.
+
+@edolstra @aszlig
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13631
