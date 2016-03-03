@@ -1,15 +1,24 @@
-From: "artuuge" <artuuge@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epson-escpr: 1.6.3 -> 1.6.4
-Date: Thu, 03 Mar 2016 14:14:43 +0000
-Message-ID: <13614.c191779722@nixpkgs.nixlore.dev>
-In-Reply-To: <13614@nixpkgs.nixlore.dev>
-References: <13614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] khal: force Python3
+Date: Thu, 03 Mar 2016 14:19:40 +0000
+Message-ID: <13643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13614#issuecomment-191779722
-X-GitHub-Login: artuuge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13643
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, thanks! See the pull request #13642.
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): NixOS
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Both the README and setup.py agree that khal is only compatible with Python 3.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13643
+base-commit: ec85d132572779f4c7acd8104c12ca989e91456b
