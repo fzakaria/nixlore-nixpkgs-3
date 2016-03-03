@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] letsencrypt: 0.1.0 -> 0.4.0
-Date: Thu, 03 Mar 2016 16:48:58 +0000
-Message-ID: <13467.c191851473@nixpkgs.nixlore.dev>
-In-Reply-To: <13467@nixpkgs.nixlore.dev>
-References: <13467@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice crashes when trying to open or save file
+Date: Thu, 03 Mar 2016 16:57:35 +0000
+Message-ID: <13452.c191858463@nixpkgs.nixlore.dev>
+In-Reply-To: <13452@nixpkgs.nixlore.dev>
+References: <13452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13467#issuecomment-191851473
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13452#issuecomment-191858463
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry, I'll fix it tonight
+@7c6f434c oh, I'm interested in your boot sequence. Is it public?
