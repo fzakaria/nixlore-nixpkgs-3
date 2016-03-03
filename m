@@ -1,17 +1,30 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "skrzyp" <skrzyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove which -> type -P bash alias.
-Date: Thu, 03 Mar 2016 17:24:22 +0000
-Message-ID: <13649.c191871454@nixpkgs.nixlore.dev>
-In-Reply-To: <13649@nixpkgs.nixlore.dev>
-References: <13649@nixpkgs.nixlore.dev>
+Subject: Libreoffice depends on kdelibs by default.
+Date: Thu, 03 Mar 2016 17:26:00 +0000
+Message-ID: <13651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13649#issuecomment-191871454
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13651
+X-GitHub-Login: skrzyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's 400000% more bloated than the alias...
+I think it's a bit too intrusive dependency for people who doesn't use KDE (I use XFCE, for example) and they don't want whole `kdelibs` (which also pulls a long tail of dependencies into my environment) just for so called "KDE integration" in Libreoffice which is actually useless here.
 
-Generally, we want packages to explicitly declare their dependencies, so snapp should depend on `which` explicitly, or be fixed to call `type -p` (AFAIK, `which` is not a standard command).
+But it might be good to implement something like this into `libreoffice` or any other package expression which deserves it:
+
+``` py
+# pseudocode, it might be too shameful to post my poorly written nix code, while I'm still learning it
+if ( services.xserver.kde.enabled == true ) {
+  buildInputs =+ [ kdelibs ];
+  confgureFlags =+ [ "--enable-kde4" ];
+} else {
+  configureFlags =+ [ "--disable-kde4" ];
+}
+```
+
+That can be opened as second issue (for general talk about configuration-aware dependencies) if you wish.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13651
