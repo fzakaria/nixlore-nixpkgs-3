@@ -1,17 +1,40 @@
-From: "trane" <trane@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make scala versions explicit
-Date: Thu, 03 Mar 2016 22:49:49 +0000
-Message-ID: <13622.c192004009@nixpkgs.nixlore.dev>
-In-Reply-To: <13622@nixpkgs.nixlore.dev>
-References: <13622@nixpkgs.nixlore.dev>
+Subject: Re: Add a command_not_found_handler for zsh
+Date: Thu, 03 Mar 2016 23:10:30 +0000
+Message-ID: <13608.c192011896@nixpkgs.nixlore.dev>
+In-Reply-To: <13608@nixpkgs.nixlore.dev>
+References: <13608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13622#issuecomment-192004009
-X-GitHub-Login: trane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13608#issuecomment-192011896
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess there is already a `scala_2_11` name, but the file is the `default.nix` file. I think it's safe to say that the `default.nix` file can change to `2.11.nix` (especially with the pending release of 2.12) and we already have the ease of just installing `pkgs.scala` for whatever the most recent version of Scala is (major or minor).
+I have a `command_not_found_handler` but my shell does not seem to run it(?)
+Edit: Actually, it does run, but `/run/current-system/sw/bin/command-not-found sox` returns `command not found`
 
-If we have agreement on that I can push up a new commit with `default.nix -> 2.11.nix`.
+This is what happens for me:
+
+```
+~> echo $SHELL
+/nix/store/jpwva2ny7n7pl8ffbzcqv5w97318r0w3-zsh-5.2/bin/zsh
+~> sox
+sox: command not found
+~> which command_not_found_handler
+command_not_found_handler () {
+        local p=/run/current-system/sw/bin/command-not-found 
+        if [ -x $p -a -f /nix/var/nix/profiles/per-user/root/channels/nixos/programs.sqlite ]
+        then
+                $p "$@"
+                if [ $? = 126 ]
+                then
+                        "$@"
+                fi
+        else
+                return 127
+        fi
+}
+~> 
+```
