@@ -1,15 +1,22 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Official AWS 15.09 AMIs need to be updated with user-data fix
-Date: Fri, 04 Mar 2016 07:56:22 +0000
-Message-ID: <13628.c192171791@nixpkgs.nixlore.dev>
-In-Reply-To: <13628@nixpkgs.nixlore.dev>
-References: <13628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] click-log: 0.1.1 -> 0.1.3
+Date: Fri, 04 Mar 2016 08:24:57 +0000
+Message-ID: <13666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13628#issuecomment-192171791
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13666
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin The user-data stuff should be available in the next release, right?
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): NixOS 
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of 1 dependency's binary file (vdirsyncer)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13666
+base-commit: 0f5bbe588fab7e8439f2259c3102f2296d6483f9
