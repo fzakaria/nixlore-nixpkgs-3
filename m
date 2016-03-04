@@ -1,31 +1,32 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-daemon: change default to `useChroot = true`
-Date: Fri, 04 Mar 2016 14:38:14 +0000
-Message-ID: <13676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-daemon: change default to `useChroot = true`
+Date: Fri, 04 Mar 2016 14:38:15 +0000
+Message-ID: <13676.patch.a95ee8eaf0ee@nixpkgs.nixlore.dev>
+In-Reply-To: <13676@nixpkgs.nixlore.dev>
+References: <13676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13676/commits/a95ee8eaf0ee5d74f8e749f04580415256b808e0
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- [ ] Built on platform(s): NixOS / OSX / Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Stricter packaging by default means less broken contributions.
 ---
+ nixos/modules/services/misc/nix-daemon.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Is there any reasons that we don't enable sandboxed builds by default ?
-
-I suppose that when they were first introduced, a lot of work was needed to cleanup all the packages.
-Now that hydra has been building packages with sandboxing by default a lot of the issues have been caught and fixed.
-
-What do you think ?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/13676
-base-commit: e2372a4183409920050771e7dc527ca031f05144
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index cf2ee20801ab..0f801678bfa9 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -100,7 +100,7 @@ in
+ 
+       useChroot = mkOption {
+         type = types.bool;
+-        default = false;
++        default = true;
+         description = "
+           If set, Nix will perform builds in a chroot-environment that it
+           will set up automatically for each build.  This prevents
