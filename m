@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-daemon: change default to `useChroot = true`
-Date: Fri, 04 Mar 2016 15:52:41 +0000
-Message-ID: <13676.c192331188@nixpkgs.nixlore.dev>
-In-Reply-To: <13676@nixpkgs.nixlore.dev>
-References: <13676@nixpkgs.nixlore.dev>
+Subject: Re: (ZSH?) JAVA_HOME isn't set correctly when installed to the system profile
+Date: Fri, 04 Mar 2016 16:13:14 +0000
+Message-ID: <13653.c192339068@nixpkgs.nixlore.dev>
+In-Reply-To: <13653@nixpkgs.nixlore.dev>
+References: <13653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13676#issuecomment-192331188
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13653#issuecomment-192339068
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright !
+@bendlas Good question! :)
+
+I've got a temporary fix in the PR referenced above, but if you're comfortable enough with applying that locally then you can probably just use nix-shell until it's fixed properly. Whatever "properly" turns out to mean.
