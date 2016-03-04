@@ -1,15 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Upgrading_to_git-MASTER_on_Mac_OS_X_gives_me_"unknown_pre-b?= =?utf-8?q?uild_hook_command_=E2=80=98=E2=80=99"?=
-Date: Fri, 04 Mar 2016 00:44:04 +0000
-Message-ID: <11632.c192038073@nixpkgs.nixlore.dev>
-In-Reply-To: <11632@nixpkgs.nixlore.dev>
-References: <11632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odroid xu4: kernel + uboot + platform (should also work on xu3)
+Date: Fri, 04 Mar 2016 00:54:09 +0000
+Message-ID: <11633.c192040596@nixpkgs.nixlore.dev>
+In-Reply-To: <11633@nixpkgs.nixlore.dev>
+References: <11633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11632#issuecomment-192038073
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11633#issuecomment-192040596
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) @benley @cresh do you still see that bug on a current master?
+i'm using this branch on two odroid xu4 boards. back in Dec 2015 i asked @viric to review and merge but it appears that there was no interest.
+
+i could port this patch to master if anyone is interested in reviewing this and merging it later on.
