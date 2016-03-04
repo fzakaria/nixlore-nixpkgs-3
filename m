@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdbg: init at 2.5.5
-Date: Fri, 04 Mar 2016 00:58:30 +0000
-Message-ID: <12915.c192042497@nixpkgs.nixlore.dev>
-In-Reply-To: <12915@nixpkgs.nixlore.dev>
-References: <12915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Hardened compiler flags by default
+Date: Fri, 04 Mar 2016 01:09:43 +0000
+Message-ID: <12895.c192044936@nixpkgs.nixlore.dev>
+In-Reply-To: <12895@nixpkgs.nixlore.dev>
+References: <12895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12915#issuecomment-192042497
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895#issuecomment-192044936
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eduarrrd ping
+You guys at mayflower are crazy! Major props. Probably also to @fadenb and @fpletz.
