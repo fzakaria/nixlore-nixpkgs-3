@@ -1,15 +1,16 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonic-pi: 2.8.0 -> 2.9.0
-Date: Fri, 04 Mar 2016 15:34:43 +0000
-Message-ID: <13674.merged.1457105683@nixpkgs.nixlore.dev>
-In-Reply-To: <13674@nixpkgs.nixlore.dev>
-References: <13674@nixpkgs.nixlore.dev>
+Subject: Re: (ZSH?) JAVA_HOME isn't set correctly when installed to the system profile
+Date: Fri, 04 Mar 2016 15:39:52 +0000
+Message-ID: <13653.c192326901@nixpkgs.nixlore.dev>
+In-Reply-To: <13653@nixpkgs.nixlore.dev>
+References: <13653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13674
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13653#issuecomment-192326901
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce9e2012af4c6198538aea1b14714dada6274b3e.
+Ha! I've got `jdk` on my `systemPackages`, but my `$JAVA_HOME` is **not** set, neither in `zsh` nor in `bash`.
+With `nix-shell -p jdk`, it **is** set. I didn't even know about that hook. How is it not present for `systemPackages`?
