@@ -1,23 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "cresh" <cresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odroid xu4: kernel + uboot + platform (should also work on xu3)
-Date: Fri, 04 Mar 2016 03:33:42 +0000
-Message-ID: <11633.c192081700@nixpkgs.nixlore.dev>
-In-Reply-To: <11633@nixpkgs.nixlore.dev>
-References: <11633@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Upgrading_to_git-MASTER_on_Mac_OS_X_gives_me_"unknown_pre-b?= =?utf-8?q?uild_hook_command_=E2=80=98=E2=80=99"?=
+Date: Fri, 04 Mar 2016 07:05:30 +0000
+Message-ID: <11632.c192145980@nixpkgs.nixlore.dev>
+In-Reply-To: <11632@nixpkgs.nixlore.dev>
+References: <11632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11633#issuecomment-192081700
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11632#issuecomment-192145980
+X-GitHub-Login: cresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Fri, Mar 4, 2016, at 01:54 AM, Joachim Schiele wrote:
-
-> i'm using this branch on two odroid xu4 boards. back in Dec 2015 i asked
-> @viric to review and merge but it appears that there was no interest.
-> 
-> i could port this patch to master if anyone is interested in reviewing
-> this and merging it later on.
-> I can't give any useful feedback, but this sounds like a worthwhile
-> patch, would be too bad to see it go to waste.
+@Profpatsch No, I don't see that currently.
