@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ds4drv: init at 0.5.0
-Date: Fri, 04 Mar 2016 22:06:08 +0000
-Message-ID: <13678.c192489698@nixpkgs.nixlore.dev>
-In-Reply-To: <13678@nixpkgs.nixlore.dev>
-References: <13678@nixpkgs.nixlore.dev>
+Subject: Re: Stellarium broken?
+Date: Fri, 04 Mar 2016 22:07:10 +0000
+Message-ID: <13582.closed.1457129230@nixpkgs.nixlore.dev>
+In-Reply-To: <13582@nixpkgs.nixlore.dev>
+References: <13582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13678#issuecomment-192489698
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13582
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the test failure is unrelated to this PR. I think the maintainer of the failing package should fix the tests.
+Closed.
