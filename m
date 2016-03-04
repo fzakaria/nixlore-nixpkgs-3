@@ -1,15 +1,22 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wireshark:_2.0.0_->_2.0.2_for_multiple_CVEs:?= =?utf-8?q?=E2=80=A6?=
-Date: Fri, 04 Mar 2016 20:06:38 +0000
-Message-ID: <13679.merged.1457121998@nixpkgs.nixlore.dev>
-In-Reply-To: <13679@nixpkgs.nixlore.dev>
-References: <13679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluidsynth: fix build errors in darwin builds
+Date: Fri, 04 Mar 2016 20:11:09 +0000
+Message-ID: <13680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13679
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13680
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 247e248a4640681762d873068122cef3fbc53f7e.
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): OS X
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13680
+base-commit: b0f70e2ebb445a73f011ab6980a5abbd45d3410b
