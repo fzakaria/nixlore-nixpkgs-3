@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "eskimor" <eskimor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keepass: improvements
-Date: Thu, 03 Mar 2016 12:30:18 +0000
-Message-ID: <9249.merged.1457008218@nixpkgs.nixlore.dev>
-In-Reply-To: <9249@nixpkgs.nixlore.dev>
-References: <9249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Provide users.setupHomeScript option
+Date: Fri, 04 Mar 2016 11:19:09 +0000
+Message-ID: <9073.c192238323@nixpkgs.nixlore.dev>
+In-Reply-To: <9073@nixpkgs.nixlore.dev>
+References: <9073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9249
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9073#issuecomment-192238323
+X-GitHub-Login: eskimor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 973063c8fe7ee46bf421a717c78de1f561822b91.
+Closing, due to lack of interest.
