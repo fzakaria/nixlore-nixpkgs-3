@@ -1,19 +1,22 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] java program: Init.
-Date: Fri, 04 Mar 2016 01:03:49 +0000
-Message-ID: <13661.c192043557@nixpkgs.nixlore.dev>
-In-Reply-To: <13661@nixpkgs.nixlore.dev>
-References: <13661@nixpkgs.nixlore.dev>
+Subject: zita-resampler: compilation not deterministic
+Date: Fri, 04 Mar 2016 01:04:22 +0000
+Message-ID: <13662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13661#issuecomment-192043557
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13662
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @edwtjo 
+Hi @magnetophon,
+I tried rebuilding zita-resampler with nix-build --check -A zita-resampler and I got
+`error: derivation '...' may not be deterministic: output '...' differs`
 
-This is one way to do it. Another would be to check for the presence of a jdk in the system profile, and unconditionally add it to the environment in that case. And there may be better ways that wouldn't occur to me. Is it possible to set NixOS variables like this from the package itself?
+I tried recompiling because both guitarix and drumgizmo (depending both on zita-resampler) are crashing on one of my systems (because of this: https://bugs.archlinux.org/task/36248) (`Illegal instruction`. I fear zita resampler is doing some kind of optimization on the system is built on).
+Maybe we need to add a flag that prevents this.
+Thanks, Nicolò
 
-Thoughts?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13662
