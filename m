@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] [WIP] Nix Java/Maven environment
-Date: Thu, 03 Mar 2016 17:21:55 +0000
-Message-ID: <12770.c191870146@nixpkgs.nixlore.dev>
-In-Reply-To: <12770@nixpkgs.nixlore.dev>
-References: <12770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdbg: init at 2.5.5
+Date: Fri, 04 Mar 2016 00:58:30 +0000
+Message-ID: <12915.c192042497@nixpkgs.nixlore.dev>
+In-Reply-To: <12915@nixpkgs.nixlore.dev>
+References: <12915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12770#issuecomment-191870146
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12915#issuecomment-192042497
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am mostly doing it because it seems to be "the NixOS way" :)
+@eduarrrd ping
