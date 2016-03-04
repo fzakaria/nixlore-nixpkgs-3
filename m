@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wireshark:_2.0.0_->_2.0.2_for_multiple_CVEs:?= =?utf-8?q?=E2=80=A6?=
-Date: Fri, 04 Mar 2016 19:32:49 +0000
-Message-ID: <13679.c192430278@nixpkgs.nixlore.dev>
-In-Reply-To: <13679@nixpkgs.nixlore.dev>
-References: <13679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ds4drv: init at 0.5.0
+Date: Fri, 04 Mar 2016 19:38:08 +0000
+Message-ID: <13678.c192432146@nixpkgs.nixlore.dev>
+In-Reply-To: <13678@nixpkgs.nixlore.dev>
+References: <13678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13679#issuecomment-192430278
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13678#issuecomment-192432146
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @fpletz, @bjornfor and @peti to be potential reviewers
+@joachifm 
+
+Any idea about the nature of the CI failure?
