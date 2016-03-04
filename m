@@ -1,21 +1,25 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add MAINTAINERS file + associated policy / tools
-Date: Fri, 04 Mar 2016 00:11:08 +0000
-Message-ID: <13602.c192031075@nixpkgs.nixlore.dev>
-In-Reply-To: <13602@nixpkgs.nixlore.dev>
-References: <13602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] guitarix: 0.33 -> 0.34
+Date: Fri, 04 Mar 2016 00:49:53 +0000
+Message-ID: <13660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13602#issuecomment-192031075
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13660
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also make a GitHub bot that applies this tool to incoming PRs and pings/assigns the maintainers.
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): NixOS 
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Will we keep the bot that looks up blame information and cc’s the responsible users then? I like having everyone interested in cc, but I’m afraid of creating too much noise in general.
-Maybe keep both active until too many people complain?
+cc @astsmtl  @cillianderoiste 
 
-Another thing I loathe about the current system is that there is sometimes no connection between mail address, IRC user name and Github user name.
-That bugs me when I look up git information in my local repository and want to find out the handle of that person on Github. Maybe add that to the maintainer file?
+EDIT: added myself as mainteiner
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13660
+base-commit: 4bea06636aa00560f3348e560e0138d5322c4e7e
