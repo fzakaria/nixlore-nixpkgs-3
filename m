@@ -1,15 +1,15 @@
-From: "therealpxc" <therealpxc@users.noreply.github.com>
+From: "sleexyz" <sleexyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ds4drv: init at 0.5.0
-Date: Fri, 04 Mar 2016 17:25:41 +0000
-Message-ID: <13678.c192368456@nixpkgs.nixlore.dev>
-In-Reply-To: <13678@nixpkgs.nixlore.dev>
-References: <13678@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.Agda fails to build due to lifted version restrictions
+Date: Fri, 04 Mar 2016 19:08:04 +0000
+Message-ID: <13594.c192417590@nixpkgs.nixlore.dev>
+In-Reply-To: <13594@nixpkgs.nixlore.dev>
+References: <13594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13678#issuecomment-192368456
-X-GitHub-Login: therealpxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13594#issuecomment-192417590
+X-GitHub-Login: sleexyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, of course! My apologies. How is this?
+What's a workaround for the time being?
