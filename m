@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [WIP] Improving ati_unfree support
-Date: Sun, 28 Feb 2016 07:24:01 +0000
-Message-ID: <3989.c189811267@nixpkgs.nixlore.dev>
-In-Reply-To: <3989@nixpkgs.nixlore.dev>
-References: <3989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add cross-compilation support for go compiler
+Date: Fri, 04 Mar 2016 20:14:32 +0000
+Message-ID: <3603.c192446928@nixpkgs.nixlore.dev>
+In-Reply-To: <3603@nixpkgs.nixlore.dev>
+References: <3603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3989#issuecomment-189811267
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3603#issuecomment-192446928
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nathanielbaxter care to fix this again? `4.4` doesn't work with ati
+Any further ideas? :(
