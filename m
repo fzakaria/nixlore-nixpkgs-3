@@ -1,17 +1,31 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] java program: Init.
-Date: Fri, 04 Mar 2016 11:15:01 +0000
-Message-ID: <13661.c192237122@nixpkgs.nixlore.dev>
-In-Reply-To: <13661@nixpkgs.nixlore.dev>
-References: <13661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kanif: init at 1.2.2
+Date: Fri, 04 Mar 2016 11:27:02 +0000
+Message-ID: <13672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13661#issuecomment-192237122
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13672
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My thought in particular is that it's surprising and distracting for users when JAVA_HOME isn't set, despite installing Java to the system profile. To use this particular solution, they'd have to find it first, and in any case I prefer to have as few ways of getting things wrong as possible.
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [X] Built on platform(s): Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-Maybe we should solve this at a different level. Is there a reason that the setup-hooks aren't all run by default for software installed in the profile, given that they're run when using nix-shell?
+Fixes issue #<insert id>
+
+cc @<maintainer>
+
+---
+
+_Please note, that points are not mandatory, but rather desired._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13672
+base-commit: def18c2408809a6859ef37bf649bef560c75ae6e
