@@ -1,15 +1,18 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (ZSH?) JAVA_HOME isn't set correctly when installed to the system profile
-Date: Fri, 04 Mar 2016 01:04:32 +0000
-Message-ID: <13653.c192043712@nixpkgs.nixlore.dev>
-In-Reply-To: <13653@nixpkgs.nixlore.dev>
-References: <13653@nixpkgs.nixlore.dev>
+Subject: Re: zita-resampler: compilation not deterministic
+Date: Fri, 04 Mar 2016 01:18:46 +0000
+Message-ID: <13662.c192046341@nixpkgs.nixlore.dev>
+In-Reply-To: <13662@nixpkgs.nixlore.dev>
+References: <13662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13653#issuecomment-192043712
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13662#issuecomment-192046341
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope. Not an ZSH issue. I'm not sure why I got the behaviour above earlier, but now I can't reproduce it.
+I can confirm that rebuilding zita-resampler and rebuilding then fixed guitarix.
+Is the `CXXFLAGS += -march=native` Makefile line the "problem"?
+
+Edit: fixed drumgizmo too
