@@ -1,15 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs25pre test suite failures
-Date: Fri, 04 Mar 2016 15:04:48 +0000
-Message-ID: <13573.c192313926@nixpkgs.nixlore.dev>
-In-Reply-To: <13573@nixpkgs.nixlore.dev>
-References: <13573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-daemon: change default to `useChroot = true`
+Date: Fri, 04 Mar 2016 15:06:02 +0000
+Message-ID: <13676.c192314397@nixpkgs.nixlore.dev>
+In-Reply-To: <13676@nixpkgs.nixlore.dev>
+References: <13676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13573#issuecomment-192313926
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13676#issuecomment-192314397
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I disabled `doCheck` for emacs25pre, for now, on my system. I hope this will be resolved upstream before next release ...
+See also: NixOS/nix#179
+
+There are some performance reasons why it was not turned on.
