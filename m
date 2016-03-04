@@ -1,15 +1,25 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "lo1tuma" <lo1tuma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taktuk: init at 3.7.5
-Date: Fri, 04 Mar 2016 09:35:08 +0000
-Message-ID: <13656.c192207234@nixpkgs.nixlore.dev>
-In-Reply-To: <13656@nixpkgs.nixlore.dev>
-References: <13656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs: 5.7.0 -> 5.7.1
+Date: Fri, 04 Mar 2016 09:42:35 +0000
+Message-ID: <13668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13656#issuecomment-192207234
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13668
+X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged, and I also changed the URL for `https://gforge.inria.fr/frs/download.php/33412/${name}.tar.gz` (even it it strangely accepts to fetch "taktuk-3.7.5-3.7.5.tar.gz")
+###### Things done:
+- [X] Built on platform(s): OSX
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md]
+###### More
+
+[Release Notes](https://nodejs.org/en/blog/release/v5.7.1/)
+
+cc: @havvy, @svanderburg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13668
+base-commit: 95f22a6fb5a86be81a32583c0c356fa060917a1c
