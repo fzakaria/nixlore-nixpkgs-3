@@ -1,15 +1,26 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium stable update (48 -> 49)
-Date: Sat, 05 Mar 2016 21:54:18 +0000
-Message-ID: <13665.closed.1457214858@nixpkgs.nixlore.dev>
-In-Reply-To: <13665@nixpkgs.nixlore.dev>
-References: <13665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atom: 1.5.3 -> 1.5.4
+Date: Sat, 05 Mar 2016 22:14:30 +0000
+Message-ID: <13696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13665
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13696
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): NixOS
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+_Please note, that points are not mandatory, but rather desired._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13696
+base-commit: 8b97ca270e84c38bb0fb1da829da318ed7dbda8a
