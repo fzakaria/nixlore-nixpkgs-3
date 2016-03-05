@@ -1,15 +1,15 @@
 From: "simonvandel" <simonvandel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mba6x_bl: init at 2016-02-12
-Date: Sat, 05 Mar 2016 17:51:40 +0000
-Message-ID: <13688.c192698109@nixpkgs.nixlore.dev>
+Date: Sat, 05 Mar 2016 17:55:08 +0000
+Message-ID: <13688.reopened.1457200508@nixpkgs.nixlore.dev>
 In-Reply-To: <13688@nixpkgs.nixlore.dev>
 References: <13688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13688#issuecomment-192698109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13688
 X-GitHub-Login: simonvandel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, i screwed up. Let med restore this..
+Reopened.
