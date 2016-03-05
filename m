@@ -1,17 +1,15 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nvidia: Bump beta driver to 361.18
-Date: Sat, 05 Mar 2016 01:09:56 +0000
-Message-ID: <12719.c192541859@nixpkgs.nixlore.dev>
-In-Reply-To: <12719@nixpkgs.nixlore.dev>
-References: <12719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Hunspell: add wrapper to include dictionaries
+Date: Sat, 05 Mar 2016 13:26:43 +0000
+Message-ID: <12752.merged.1457184403@nixpkgs.nixlore.dev>
+In-Reply-To: <12752@nixpkgs.nixlore.dev>
+References: <12752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12719#issuecomment-192541859
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12752
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat -- It's been somewhat more than a day, but I never could figure out what the problem was, save that it's caused by GLVND.
-
-So for now, I've changed the build script to select the legacy driver. I'm running a system with it right now; OpenGL works. Meanwhile the non-beta driver also bumped, so I'm also including that.
+Merged into master as 932b47ff522ad7f1e69b77758157ea16654c90f6.
