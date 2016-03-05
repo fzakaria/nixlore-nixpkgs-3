@@ -1,15 +1,15 @@
-From: "eskimor" <eskimor@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Provide users.setupHomeScript option
-Date: Fri, 04 Mar 2016 11:19:09 +0000
-Message-ID: <9073.closed.1457090349@nixpkgs.nixlore.dev>
-In-Reply-To: <9073@nixpkgs.nixlore.dev>
-References: <9073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] overrideDerivation: fix meta handling
+Date: Sat, 05 Mar 2016 19:05:46 +0000
+Message-ID: <9312.c192708089@nixpkgs.nixlore.dev>
+In-Reply-To: <9312@nixpkgs.nixlore.dev>
+References: <9312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9073
-X-GitHub-Login: eskimor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9312#issuecomment-192708089
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+ping all
