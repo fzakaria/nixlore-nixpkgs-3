@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rimshot: init at 1.0 (unversioned)
-Date: Sat, 05 Mar 2016 18:35:43 +0000
-Message-ID: <13538.c192704242@nixpkgs.nixlore.dev>
-In-Reply-To: <13538@nixpkgs.nixlore.dev>
-References: <13538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Document stdlib
+Date: Sat, 05 Mar 2016 18:58:22 +0000
+Message-ID: <13546.c192706321@nixpkgs.nixlore.dev>
+In-Reply-To: <13546@nixpkgs.nixlore.dev>
+References: <13546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13538#issuecomment-192704242
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13546#issuecomment-192706321
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No: change the subject of the commit itself (via `git commit --amend`) and force-push it. The desired format is `rimshot: init at 1.0`. I realize that this is nitpicky, but it's the policy ...
+Just squashed all the fixup commits, I think it's good to go now.
