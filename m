@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Document stdlib
-Date: Sat, 05 Mar 2016 18:58:22 +0000
-Message-ID: <13546.c192706321@nixpkgs.nixlore.dev>
-In-Reply-To: <13546@nixpkgs.nixlore.dev>
-References: <13546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixie: init at 0-1333
+Date: Sat, 05 Mar 2016 19:28:41 +0000
+Message-ID: <13528.c192713087@nixpkgs.nixlore.dev>
+In-Reply-To: <13528@nixpkgs.nixlore.dev>
+References: <13528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13546#issuecomment-192706321
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13528#issuecomment-192713087
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just squashed all the fixup commits, I think it's good to go now.
+All good from my part
