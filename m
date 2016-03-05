@@ -1,17 +1,19 @@
-From: "heydojo" <heydojo@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roccat-tools: init at 3.9.0
-Date: Sat, 05 Mar 2016 10:08:46 +0000
-Message-ID: <13682.c192616090@nixpkgs.nixlore.dev>
-In-Reply-To: <13682@nixpkgs.nixlore.dev>
-References: <13682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exim: 4.86 -> 4.86.2
+Date: Sat, 05 Mar 2016 10:44:42 +0000
+Message-ID: <13687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13682#issuecomment-192616090
-X-GitHub-Login: heydojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13687
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@devhell did you find out at all why the apps segfault unless you run them as super user? If you have any suggestions that would make this package better also; please let me know. :)
+I've tested the patch against 40c586b7ce2c559374df435f46d673baf711c543 (nixos-unstable) and it's currently running on all my machines, receiving and sending mail.
 
-I tried to submit something similar to this at the beginning of January because I worked over Christmas on it but I was asked to clean it up because the indentation was a bit wonky. So I did and I also added the ability to specify building only for device X. Worked out OK, I think. It means I don't need to boot into my windows box just to play with my mouse settings. XD
+This patch fixes [CVE-2016-1531](http://www.exim.org/static/doc/CVE-2016-1531.txt).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13687
+base-commit: 676019bd85ecc53a8ea614d329c0aa9a46f8e1bc
