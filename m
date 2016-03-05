@@ -1,19 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Cutegram: add qtimageformats (for sticker support)
-Date: Sat, 05 Mar 2016 15:21:41 +0000
-Message-ID: <13691.c192671062@nixpkgs.nixlore.dev>
-In-Reply-To: <13691@nixpkgs.nixlore.dev>
-References: <13691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] java program: Init.
+Date: Sat, 05 Mar 2016 15:23:47 +0000
+Message-ID: <13661.c192671199@nixpkgs.nixlore.dev>
+In-Reply-To: <13661@nixpkgs.nixlore.dev>
+References: <13661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13691#issuecomment-192671062
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13661#issuecomment-192671199
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If these are stickers, it’s working:
+I would call that an implementation detail. Since it just calls the setup-hook, the actual environment variable may be different... and in fact, JAVA_HOME gets set to a somewhat random subdirectory of jdk.home for openjdk.
 
-![screenshot](https://cloud.githubusercontent.com/assets/3153638/13548296/262a3cb6-e2ed-11e5-891e-6ad9de5cf244.png)
-
-I’ve got the annoyance that I have to type in a new verification key from my phone every time I start cutegram. @AndersonTorres how about you?
+I'll add some more documentation, but I don't think going into that level of detail is useful.
