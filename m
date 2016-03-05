@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suggestion: tag all channel releases in nixpkgs-channels repo (example: nixos-unstable-20160122-1505)
-Date: Thu, 03 Mar 2016 13:02:55 +0000
-Message-ID: <12548.c191752555@nixpkgs.nixlore.dev>
-In-Reply-To: <12548@nixpkgs.nixlore.dev>
-References: <12548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chefdk: enhancement
+Date: Sat, 05 Mar 2016 13:17:15 +0000
+Message-ID: <12484.c192640820@nixpkgs.nixlore.dev>
+In-Reply-To: <12484@nixpkgs.nixlore.dev>
+References: <12484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12548#issuecomment-191752555
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12484#issuecomment-192640820
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump
+Will you please change the commit subject to `pkgname: enhancement`?
