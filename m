@@ -1,15 +1,15 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gyp: Fix sandboxed build on stdenvDarwinPure
-Date: Fri, 04 Mar 2016 19:32:10 +0000
-Message-ID: <10140.closed.1457119930@nixpkgs.nixlore.dev>
-In-Reply-To: <10140@nixpkgs.nixlore.dev>
-References: <10140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchzip: respect the `name` argument
+Date: Sat, 05 Mar 2016 17:54:54 +0000
+Message-ID: <10539.c192698295@nixpkgs.nixlore.dev>
+In-Reply-To: <10539@nixpkgs.nixlore.dev>
+References: <10539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10140
-X-GitHub-Login: datakurre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10539#issuecomment-192698295
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ping
