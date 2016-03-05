@@ -1,15 +1,15 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "igsha" <igsha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orthorobot: init at unversioned
-Date: Sat, 05 Mar 2016 12:04:06 +0000
-Message-ID: <13539.c192626990@nixpkgs.nixlore.dev>
-In-Reply-To: <13539@nixpkgs.nixlore.dev>
-References: <13539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3pystatus: 3.33 -> 3.34
+Date: Sat, 05 Mar 2016 12:11:02 +0000
+Message-ID: <13431.c192627726@nixpkgs.nixlore.dev>
+In-Reply-To: <13431@nixpkgs.nixlore.dev>
+References: <13431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13539#issuecomment-192626990
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13431#issuecomment-192627726
+X-GitHub-Login: igsha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added version 1.0 to the name.
+Can somebody tell me the current status of this merge request?
