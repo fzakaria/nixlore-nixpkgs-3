@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.darcsToGit: 0.2git -> 2015-06-04
-Date: Sat, 05 Mar 2016 19:32:16 +0000
-Message-ID: <13693.merged.1457206336@nixpkgs.nixlore.dev>
-In-Reply-To: <13693@nixpkgs.nixlore.dev>
-References: <13693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mba6x_bl: init at 2016-02-12
+Date: Sat, 05 Mar 2016 20:38:28 +0000
+Message-ID: <13688.c192730394@nixpkgs.nixlore.dev>
+In-Reply-To: <13688@nixpkgs.nixlore.dev>
+References: <13688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13693
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13688#issuecomment-192730394
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bc02af900c6bb6efd0582b97772f4445a366fbb.
+Great. I'd like to get some feedback from others before merging this, though. Feel free to ping me if it ends up lingering for too long.
