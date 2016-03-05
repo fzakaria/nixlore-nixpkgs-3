@@ -1,17 +1,17 @@
-From: "flosse" <flosse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arduino: 1.6.0 -> 1.6.7
-Date: Sat, 05 Mar 2016 14:35:54 +0000
-Message-ID: <13690.c192661270@nixpkgs.nixlore.dev>
-In-Reply-To: <13690@nixpkgs.nixlore.dev>
-References: <13690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Cutegram: add qtimageformats (for sticker support)
+Date: Sat, 05 Mar 2016 14:43:38 +0000
+Message-ID: <13691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13690#issuecomment-192661270
-X-GitHub-Login: flosse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13691
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please don't merge, there is still an error if you wan't to compile a sketch:
+This commit adds preliminary sticker support for Cutegram.
 
-`fork/exec /nix/store/ki0kap5g9rb7m85481900y23zph5ha9p-arduino/share/arduino/hardware/tools/avr/bin/avr-g++: no such file or directory`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13691
+base-commit: 60046c64b4c50b8b0bf3c7d4ad3af1f672442b39
