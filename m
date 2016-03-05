@@ -1,15 +1,15 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heroku: Update to 4.27.6. Fixes #10298
-Date: Fri, 04 Mar 2016 16:13:11 +0000
-Message-ID: <11249.closed.1457107991@nixpkgs.nixlore.dev>
-In-Reply-To: <11249@nixpkgs.nixlore.dev>
-References: <11249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python pykafka: init at 2.0.3
+Date: Sat, 05 Mar 2016 16:04:53 +0000
+Message-ID: <11134.c192679364@nixpkgs.nixlore.dev>
+In-Reply-To: <11134@nixpkgs.nixlore.dev>
+References: <11134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11249
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11134#issuecomment-192679364
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please reopen if you still want to get this in.
