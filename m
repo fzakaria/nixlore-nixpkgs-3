@@ -1,15 +1,15 @@
-From: "simonvandel" <simonvandel@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mba6x_bl: init at 2016-02-12
-Date: Sat, 05 Mar 2016 17:56:52 +0000
-Message-ID: <13688.c192698519@nixpkgs.nixlore.dev>
-In-Reply-To: <13688@nixpkgs.nixlore.dev>
-References: <13688@nixpkgs.nixlore.dev>
+Subject: Re: Documentation is misleading w.r.t. `propagatedBuildInputs`
+Date: Sat, 05 Mar 2016 18:11:49 +0000
+Message-ID: <13686.c192700387@nixpkgs.nixlore.dev>
+In-Reply-To: <13686@nixpkgs.nixlore.dev>
+References: <13686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13688#issuecomment-192698519
-X-GitHub-Login: simonvandel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13686#issuecomment-192700387
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm : I changed the description based on your feedback.
+All library functions should be documented. Not only what they do but how they are allowed to be used in nixpkgs. Just found that the toplevel attr clang is a wrapper and therefore the include paths isn't availible when a package includes just clang, so one then needs to call llvmPackages.clang-unwrapped. I think that should be the other way around for non-applications like clang.
