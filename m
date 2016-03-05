@@ -1,15 +1,19 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Login with installed kcachegrind makes kde fail on openSUSE.
-Date: Sat, 05 Mar 2016 23:01:39 +0000
-Message-ID: <13635.c192756203@nixpkgs.nixlore.dev>
-In-Reply-To: <13635@nixpkgs.nixlore.dev>
-References: <13635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "Documentation: rewrite Python docs"
+Date: Sat, 05 Mar 2016 23:02:09 +0000
+Message-ID: <13699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13635#issuecomment-192756203
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13699
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am the KDE 5 maintainer, but kcachegrind is a KDE 4 package. There is no global KDE 4 maintainer and AFAIK there is no maintainer for kcachegrind in particular.
+Reverts NixOS/nixpkgs#13320
+
+I accidentally merged this; the updated docs don't build yet.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13699
+base-commit: eddbef15bf20a95f12ec0f9f967a15d69e2f5b3b
