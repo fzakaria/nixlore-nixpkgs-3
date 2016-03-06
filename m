@@ -1,24 +1,63 @@
-From: "zohl" <zohl@users.noreply.github.com>
+From: "Al Zohali" <zohl@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] [WIP] Banshee
-Date: Sun, 06 Mar 2016 18:16:19 +0000
-Message-ID: <13717@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] dbus-sharp-2_0: init at 0.8.1
+Date: Sun, 06 Mar 2016 18:16:20 +0000
+Message-ID: <13717.patch.d9a7918055dd@nixpkgs.nixlore.dev>
+In-Reply-To: <13717@nixpkgs.nixlore.dev>
+References: <13717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13717/commits/d9a7918055ddfc11164af72f41d1807f162816f7
 X-GitHub-Login: zohl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This set of patches is an attempt to bring banshee, a musical player, into the nix world.
-
-I managed to compile and run it, so the application window appeared. But many features like playing music and syncing devices didn't work. This was a few weeks ago, now under the current version of nixos-unstable the program fails to run at all. It is the point where I'm out of ideas how to make it work.
-
-According to mono debug information (`MONO_LOG_LEVEL=debug`) there are bunch of missing libraries. Yet at the same time in a debian I get almost the same output. Seems like this messages aren't relevant to the problem. The reason why it fails to create window is also not clear for me. Moreover I do not understand well enough how does mono perform searching and linking the required libraries.
-So I'm seeking for some advice on this problem.
-
-PS. I'm not a mono/dotnet expert (and have no experience in this sphere), so many things I did to make this work are probably dirty hacks and can be improved. Any ideas and comments are welcomed.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/13717
-base-commit: 99a27e7137a232117155e1d8f368761559bc2601
+ .../libraries/dbus-sharp/default.nix          | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/libraries/dbus-sharp/default.nix
+
+diff --git a/pkgs/development/libraries/dbus-sharp/default.nix b/pkgs/development/libraries/dbus-sharp/default.nix
+new file mode 100644
+index 000000000000..ea7d920dc828
+--- /dev/null
++++ b/pkgs/development/libraries/dbus-sharp/default.nix
+@@ -0,0 +1,24 @@
++{stdenv, fetchFromGitHub, pkgconfig, dbus, mono, autoreconfHook }:
++
++stdenv.mkDerivation rec {
++  name = "dbus-sharp-${version}";
++  version = "0.8.1";
++
++  src = fetchFromGitHub {
++    owner = "mono";
++    repo = "dbus-sharp";
++
++    rev = "v${version}";
++    sha256 = "1g5lblrvkd0wnhfzp326by6n3a9mj2bj7a7646g0ziwgsxp5w6y7";
++  };
++
++  nativeBuildInputs = [ pkgconfig autoreconfHook ];
++  buildInputs = [ mono ];
++
++  dontStrip = true;
++
++  meta = with stdenv.lib; {
++    description = "D-Bus for .NET";
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b6c83a3cbbf3..e809d7cb4c57 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6594,6 +6594,8 @@ let
+   dbus_java       = callPackage ../development/libraries/java/dbus-java { };
+   dbus_python     = pythonPackages.dbus;
+ 
++  dbus-sharp-2_0 = callPackage ../development/libraries/dbus-sharp { };
++
+   # Should we deprecate these? Currently there are many references.
+   dbus_tools = pkgs.dbus.tools;
+   dbus_libs = pkgs.dbus.libs;
