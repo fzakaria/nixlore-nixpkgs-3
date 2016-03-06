@@ -1,17 +1,42 @@
-From: "simonvandel" <simonvandel@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mba6x_bl: init at 2016-02-12
-Date: Sun, 06 Mar 2016 19:22:44 +0000
-Message-ID: <13688.c192967310@nixpkgs.nixlore.dev>
-In-Reply-To: <13688@nixpkgs.nixlore.dev>
-References: <13688@nixpkgs.nixlore.dev>
+Subject: Grafana service broken in master
+Date: Sun, 06 Mar 2016 19:25:17 +0000
+Message-ID: <13718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13688#issuecomment-192967310
-X-GitHub-Login: simonvandel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13718
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hrdinka Thanks for your feedback. I will add fixes soon.
+## Basic info
+- Kernel: Linux talisa 4.3.6 #1-NixOS SMP Fri Feb 19 22:35:24 UTC 2016 x86_64 GNU/Linux
+- System: 16.09pre78286.0bf8a1a (Emu)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: "16.09pre78286.0bf8a1a"
+## Describe your issue here
 
-I don't know if it can be justified to make it a module. The driver can be loaded by users by setting `boot.extraModulePackages = [ kernel.mba6x_bl ];` in their config file. I feel it is nicer for a module to do this. The workaround was easily added as a systemd unit to the module, making it work as expected without exposing this to the user.
+Grafana (`services.grafana.enable = true`) doesn't work anymore. It worked fine in 16.03pre77568.40c586b, but as of 16.09pre78286.0bf8a1a (Emu) it fails to start:
+
+```
+$ systemctl status grafana
+● grafana.service - Grafana Service Daemon
+   Loaded: loaded (/nix/store/szvqf6x8fmis1r4vc4j0pqrpgdhnljzh-unit-grafana.service/grafana.service; bad; vendor preset: enabled)
+   Active: failed (Result: exit-code) since Sun 2016-03-06 19:57:32 CET; 20min ago
+  Process: 666 ExecStart=/nix/store/xr947jw82kjjx9xgqq2imybkirdwy2vq-go1.5-grafana-v2.6.0-bin/bin/grafana -homepath /var/lib/grafana (code=exited, status=1/FAILURE)
+  Process: 587 ExecStartPre=/nix/store/dvk2jg3g94g9vkwqzg7bhcn6fbvgilx9-unit-script/bin/grafana-pre-start (code=exited, status=0/SUCCESS)
+ Main PID: 666 (code=exited, status=1/FAILURE)
+
+Mar 06 19:57:29 talisa systemd[1]: Starting Grafana Service Daemon...
+Mar 06 19:57:31 talisa systemd[1]: Started Grafana Service Daemon.
+Mar 06 19:57:32 talisa grafana[666]: 2016/03/06 19:57:32 [log.go:75 Fatal()] [E] Failed to detect generated css or javascript files in static root (%!s(MISSING)), have you executed default grunt task?
+Mar 06 19:57:32 talisa systemd[1]: grafana.service: Main process exited, code=exited, status=1/FAILURE
+Mar 06 19:57:32 talisa systemd[1]: grafana.service: Unit entered failed state.
+Mar 06 19:57:32 talisa systemd[1]: grafana.service: Failed with result 'exit-code'.
+```
+
+Does anyone know how to fix it?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13718
