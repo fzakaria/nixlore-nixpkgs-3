@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Standardize all-packages.nix arguments and stdenv attributes
-Date: Sun, 06 Mar 2016 21:55:54 +0000
-Message-ID: <10874.c193003891@nixpkgs.nixlore.dev>
-In-Reply-To: <10874@nixpkgs.nixlore.dev>
-References: <10874@nixpkgs.nixlore.dev>
+Subject: Re: Pidgin: Voice and video not working
+Date: Sun, 06 Mar 2016 23:15:32 +0000
+Message-ID: <10556.c193014398@nixpkgs.nixlore.dev>
+In-Reply-To: <10556@nixpkgs.nixlore.dev>
+References: <10556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10874#issuecomment-193003891
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10556#issuecomment-193014398
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basically, I see why the current approach was chosen to minimize churn, but long term I'd like to do it what I see is the "right way".
+Please check if https://github.com/NixOS/nixpkgs/pull/13722 fixes your issue.
