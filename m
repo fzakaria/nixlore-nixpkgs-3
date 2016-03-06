@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Collisions between firmware-linux-nonfree-0.41 and linux-3.12.20
-Date: Sat, 05 Mar 2016 22:27:23 +0000
-Message-ID: <2814.closed.1457216843@nixpkgs.nixlore.dev>
-In-Reply-To: <2814@nixpkgs.nixlore.dev>
-References: <2814@nixpkgs.nixlore.dev>
+Subject: Re: nix-collect-garabage causes recompile of emacs24
+Date: Sun, 06 Mar 2016 00:05:38 +0000
+Message-ID: <2852.c192763276@nixpkgs.nixlore.dev>
+In-Reply-To: <2852@nixpkgs.nixlore.dev>
+References: <2852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2814
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2852#issuecomment-192763276
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Probably not happening any more. I suggest to close @domenkozar
