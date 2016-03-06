@@ -1,68 +1,65 @@
 From: "Al Zohali" <zohl@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] mono-addins: init at 1.2
-Date: Sun, 06 Mar 2016 18:16:26 +0000
-Message-ID: <13717.patch.3576a2d54997@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] taglib-sharp: init at 2.1.0.0
+Date: Sun, 06 Mar 2016 18:16:27 +0000
+Message-ID: <13717.patch.a4a19c57ad85@nixpkgs.nixlore.dev>
 In-Reply-To: <13717@nixpkgs.nixlore.dev>
 References: <13717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13717/commits/3576a2d5499701a264a10c0e9c8b5bdf02cdc0a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13717/commits/a4a19c57ad85361bf4d7d89a6440ad54cfd68590
 X-GitHub-Login: zohl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/mono-addins/default.nix         | 29 +++++++++++++++++++
+ .../libraries/taglib-sharp/default.nix        | 26 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/libraries/mono-addins/default.nix
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/libraries/taglib-sharp/default.nix
 
-diff --git a/pkgs/development/libraries/mono-addins/default.nix b/pkgs/development/libraries/mono-addins/default.nix
+diff --git a/pkgs/development/libraries/taglib-sharp/default.nix b/pkgs/development/libraries/taglib-sharp/default.nix
 new file mode 100644
-index 000000000000..e68661b44ec3
+index 000000000000..6da524c23390
 --- /dev/null
-+++ b/pkgs/development/libraries/mono-addins/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, mono, gtk-sharp-2_0 }:
++++ b/pkgs/development/libraries/taglib-sharp/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchFromGitHub, autoreconfHook, which, pkgconfig, mono }:
 +
 +stdenv.mkDerivation rec {
-+  name = "mono-addins-${version}";
-+  version = "1.2";
++  name = "taglib-sharp-${version}";
++  version = "2.1.0.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "mono";
-+    repo = "mono-addins";
++    repo = "taglib-sharp";
 +
-+    rev = "mono-addins-${version}";
-+    sha256 = "1hnn0a2qsjcjprsxas424bzvhsdwy0yc2jj5xbp698c0m9kfk24y";
++    rev = "taglib-sharp-${version}";
++    sha256 = "12pk4z6ag8w7kj6vzplrlasq5lwddxrww1w1ya5ivxrfki15h5cp";
 +  };
 +
-+  nativeBuildInputs = [ pkgconfig autoreconfHook ];
-+  buildInputs = [ mono gtk-sharp-2_0 ];
++  nativeBuildInputs = [ pkgconfig autoreconfHook which ];
++  buildInputs = [ mono ];
 +
 +  dontStrip = true;
 +
++  configureFlags = [ "--disable-docs" ];
++
 +  meta = with stdenv.lib; {
-+    homepage = http://www.mono-project.com/archived/monoaddins/;
-+    description = "A generic framework for creating extensible applications";
-+    longDescription = ''
-+      Mono.Addins is a generic framework for creating extensible applications,
-+      and for creating libraries which extend those applications.
-+    '';
++    description = "Library for reading and writing metadata in media files";
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 09f97b49d9ef..0d3d7818df3b 100644
+index 0d3d7818df3b..1dbd0dfee7d6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8171,6 +8171,8 @@ let
-     qt = qt4;
-   };
+@@ -8824,6 +8824,8 @@ let
  
-+  mono-addins = callPackage ../development/libraries/mono-addins { };
+   taglib_extras = callPackage ../development/libraries/taglib-extras { };
+ 
++  taglib-sharp = callPackage ../development/libraries/taglib-sharp { };
 +
-   movit = callPackage ../development/libraries/movit { };
- 
-   mosquitto = callPackage ../servers/mqtt/mosquitto { };
+   talloc = callPackage ../development/libraries/talloc {
+     python = python2;
+   };
