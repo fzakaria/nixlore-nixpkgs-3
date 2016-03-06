@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spice-vdagentd service : init at version 0.16.0
-Date: Fri, 04 Mar 2016 22:14:22 +0000
-Message-ID: <10863.merged.1457129662@nixpkgs.nixlore.dev>
-In-Reply-To: <10863@nixpkgs.nixlore.dev>
-References: <10863@nixpkgs.nixlore.dev>
+Subject: Re: gstreamer: Plugins are not found
+Date: Sun, 06 Mar 2016 20:21:52 +0000
+Message-ID: <10559.c192981711@nixpkgs.nixlore.dev>
+In-Reply-To: <10559@nixpkgs.nixlore.dev>
+References: <10559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10863
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10559#issuecomment-192981711
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0f70e2ebb445a73f011ab6980a5abbd45d3410b.
+Wasn't this fixed yet?
