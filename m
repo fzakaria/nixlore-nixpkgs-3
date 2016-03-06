@@ -1,19 +1,18 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "vizanto" <vizanto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Find a better pattern for using Nixpkgs config
-Date: Sun, 06 Mar 2016 08:37:41 +0000
-Message-ID: <7446.c192830798@nixpkgs.nixlore.dev>
-In-Reply-To: <7446@nixpkgs.nixlore.dev>
-References: <7446@nixpkgs.nixlore.dev>
+Subject: Re: RFC: Harden(ed) NixOS
+Date: Sun, 06 Mar 2016 15:55:37 +0000
+Message-ID: <7220.c192919737@nixpkgs.nixlore.dev>
+In-Reply-To: <7220@nixpkgs.nixlore.dev>
+References: <7220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7446#issuecomment-192830798
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7220#issuecomment-192919737
+X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agree with @vcunat that everything can be done with `packageOverrides` and the default override functionality right now, so no reason to add boilerplate to the already gigantic all-packages.nix (also one that is entirely conventional!).
+Just noticed that in packages like nginx, hardening and compiler being GCC is checked.
+However, on SmartOS this package now breaks because LD is assumed to be GNU LD when compiler is GCC...
 
-Fabian Schmitthenner has recently posted a WIP of displaying existing optional package options on the package site, which is a solution to the discovery problem, see http://lists.science.uu.nl/pipermail/nix-dev/2016-February/019792.html
-
-I suggest we close this.
+Is there another flag to check for GNU LD?
