@@ -1,65 +1,67 @@
 From: "Al Zohali" <zohl@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] taglib-sharp: init at 2.1.0.0
-Date: Sun, 06 Mar 2016 18:16:27 +0000
-Message-ID: <13717.patch.a4a19c57ad85@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] gio-sharp:init at 0.3
+Date: Sun, 06 Mar 2016 18:16:28 +0000
+Message-ID: <13717.patch.50bd9b01931c@nixpkgs.nixlore.dev>
 In-Reply-To: <13717@nixpkgs.nixlore.dev>
 References: <13717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13717/commits/a4a19c57ad85361bf4d7d89a6440ad54cfd68590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13717/commits/50bd9b01931ca7cc5651a2ee60bbeb0635cbeb94
 X-GitHub-Login: zohl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/taglib-sharp/default.nix        | 26 +++++++++++++++++++
+ .../libraries/gio-sharp/default.nix           | 28 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/libraries/taglib-sharp/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/libraries/gio-sharp/default.nix
 
-diff --git a/pkgs/development/libraries/taglib-sharp/default.nix b/pkgs/development/libraries/taglib-sharp/default.nix
+diff --git a/pkgs/development/libraries/gio-sharp/default.nix b/pkgs/development/libraries/gio-sharp/default.nix
 new file mode 100644
-index 000000000000..6da524c23390
+index 000000000000..ad5220cac4e9
 --- /dev/null
-+++ b/pkgs/development/libraries/taglib-sharp/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, which, pkgconfig, mono }:
++++ b/pkgs/development/libraries/gio-sharp/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchFromGitHub, autoconf, automake, which, pkgconfig, mono, gtk-sharp }:
 +
 +stdenv.mkDerivation rec {
-+  name = "taglib-sharp-${version}";
-+  version = "2.1.0.0";
++  name = "gio-sharp-${version}";
++  version = "0.3";
 +
 +  src = fetchFromGitHub {
 +    owner = "mono";
-+    repo = "taglib-sharp";
++    repo = "gio-sharp";
 +
-+    rev = "taglib-sharp-${version}";
-+    sha256 = "12pk4z6ag8w7kj6vzplrlasq5lwddxrww1w1ya5ivxrfki15h5cp";
++    rev = "${version}";
++    sha256 = "13pc529pjabj7lq23dbndc26ssmg5wkhc7lfvwapm87j711m0zig";
 +  };
 +
-+  nativeBuildInputs = [ pkgconfig autoreconfHook which ];
-+  buildInputs = [ mono ];
++  nativeBuildInputs = [ pkgconfig autoconf automake which ];
++  buildInputs = [ mono gtk-sharp ];
 +
 +  dontStrip = true;
 +
-+  configureFlags = [ "--disable-docs" ];
++  prePatch = ''
++    ./autogen-2.22.sh
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Library for reading and writing metadata in media files";
++    description = "GIO API bindings";
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0d3d7818df3b..1dbd0dfee7d6 100644
+index 1dbd0dfee7d6..e48ed29b5045 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8824,6 +8824,8 @@ let
+@@ -6813,6 +6813,8 @@ let
  
-   taglib_extras = callPackage ../development/libraries/taglib-extras { };
+   giblib = callPackage ../development/libraries/giblib { };
  
-+  taglib-sharp = callPackage ../development/libraries/taglib-sharp { };
++  gio-sharp = callPackage ../development/libraries/gio-sharp { };
 +
-   talloc = callPackage ../development/libraries/talloc {
-     python = python2;
-   };
+   libgit2 = callPackage ../development/libraries/git2 { };
+ 
+   libgit2_0_21 = callPackage ../development/libraries/git2/0.21.nix { };
