@@ -1,15 +1,15 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mba6x_bl: init at 2016-02-12
-Date: Sun, 06 Mar 2016 20:33:05 +0000
-Message-ID: <13688.c192983593@nixpkgs.nixlore.dev>
-In-Reply-To: <13688@nixpkgs.nixlore.dev>
-References: <13688@nixpkgs.nixlore.dev>
+Subject: Re: Grafana service broken in master
+Date: Sun, 06 Mar 2016 20:56:01 +0000
+Message-ID: <13718.c192990938@nixpkgs.nixlore.dev>
+In-Reply-To: <13718@nixpkgs.nixlore.dev>
+References: <13718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13688#issuecomment-192983593
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13718#issuecomment-192990938
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@simonvandel thank's for the link, didn't know that. That's actually what my last propose would do under the hood.
+Fixed in master (d99033beb928edb040e9302904b7a736344e5bbf) and release-16.03 (1db66c9f47c7694c43675dc62f18f7e3395b721c). (Release-15.09 unaffected, AFAIK.)
