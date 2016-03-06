@@ -1,15 +1,22 @@
-From: "skrzyp" <skrzyp@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ahoviewer: init at 1.4.6
-Date: Sun, 06 Mar 2016 13:23:59 +0000
-Message-ID: <13667.c192888183@nixpkgs.nixlore.dev>
-In-Reply-To: <13667@nixpkgs.nixlore.dev>
-References: <13667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marathon: 0.15.1 -> 0.15.3
+Date: Sun, 06 Mar 2016 13:24:31 +0000
+Message-ID: <13713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13667#issuecomment-192888183
-X-GitHub-Login: skrzyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13713
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note about adding all of those `gst-plugins` at `buildInputs`, looks like Autotools can't detect gstreamer without them.
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): NixOS / Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13713
+base-commit: fe37f2893976dbcb417adda19f5d0aa91d92fd7a
