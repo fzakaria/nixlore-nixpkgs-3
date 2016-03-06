@@ -1,20 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unbound: 1.5.7 -> 1.5.8
-Date: Sun, 06 Mar 2016 13:25:56 +0000
-Message-ID: <13711.c192888385@nixpkgs.nixlore.dev>
-In-Reply-To: <13711@nixpkgs.nixlore.dev>
-References: <13711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ahoviewer: init at 1.4.6
+Date: Sun, 06 Mar 2016 13:29:16 +0000
+Message-ID: <13667.c192888782@nixpkgs.nixlore.dev>
+In-Reply-To: <13667@nixpkgs.nixlore.dev>
+References: <13667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13711#issuecomment-192888385
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13667#issuecomment-192888782
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis failure appears unrelated:
+That's the way it should be, yes -- but please move them to `buildInputs` and remove `propagatedBuildInputs` altogether -- it's not applicable here (again, sorry for the confusion from the manual!).
 
-```
-could not download ‘/nix/store/q3zq94vs0j7r21bx19y0dw5f2xv762hl-kwebkitpart’ from any binary cache
-fetching path ‘/nix/store/q3zq94vs0j7r21bx19y0dw5f2xv762hl-kwebkitpart’ failed with exit code 1
-```
+This doesn't install anything because you've replaced default `installPhase`  (which runs `make install`). The proper way to do this is via `postInstall` instead. Also, add `makeWrapper` to `nativeBuildInputs` (and to function arguments) -- without it `wrapProgram` won't be found.
