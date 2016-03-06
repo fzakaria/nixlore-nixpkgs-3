@@ -1,15 +1,15 @@
-From: "skrzyp" <skrzyp@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ahoviewer: init at 1.4.6
-Date: Sun, 06 Mar 2016 13:31:49 +0000
-Message-ID: <13667.c192889740@nixpkgs.nixlore.dev>
-In-Reply-To: <13667@nixpkgs.nixlore.dev>
-References: <13667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marathon: 0.15.1 -> 0.15.3
+Date: Sun, 06 Mar 2016 13:36:08 +0000
+Message-ID: <13713.merged.1457271368@nixpkgs.nixlore.dev>
+In-Reply-To: <13713@nixpkgs.nixlore.dev>
+References: <13713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13667#issuecomment-192889740
-X-GitHub-Login: skrzyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13713
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it picked the wrong commit, sorry.
+Merged into master as 12379f63f9d4e840bcab057fd96a05e9e0404aa3.
