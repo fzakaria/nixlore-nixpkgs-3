@@ -1,52 +1,70 @@
-From: "Mate Kovacs" <mkovaxx@gmail.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.av: init at 0.2.4
-Date: Sun, 06 Mar 2016 07:31:08 +0000
-Message-ID: <13706.patch.215c54c310f5@nixpkgs.nixlore.dev>
-In-Reply-To: <13706@nixpkgs.nixlore.dev>
-References: <13706@nixpkgs.nixlore.dev>
+Subject: Archiveopteryx has hard coded runtime directories pointing to the Nix store
+Date: Sun, 06 Mar 2016 07:32:16 +0000
+Message-ID: <13707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13706/commits/215c54c310f50a7697f44c3c38ecec49e23d43b7
-X-GitHub-Login: mkovaxx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13707
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+## Basic info
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ade98083aa38..2f5daced11e2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1119,6 +1119,29 @@ in modules // {
-     };
-   });
- 
-+  av = buildPythonPackage rec {
-+    name = "av-${version}";
-+    version = "0.2.4";
-+
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/a/av/${name}.tar.gz";
-+      sha256 = "bdc7e2e213cb9041d9c5c0497e6f8c47e84f89f1f2673a46d891cca0fb0d19a0";
-+    };
-+
-+    buildInputs
-+      =  (with self; [ nose pillow numpy ])
-+      ++ (with pkgs; [ ffmpeg git libav pkgconfig ]);
-+
-+    # Because of https://github.com/mikeboers/PyAV/issues/152
-+    doCheck = false;
-+
-+    meta = {
-+      description = "Pythonic bindings for FFmpeg/Libav";
-+      homepage = https://github.com/mikeboers/PyAV/;
-+      license = licenses.bsd2;
-+    };
-+  };
-+
-   avro = buildPythonPackage (rec {
-     name = "avro-1.7.6";
- 
+To make sure that we are on the same page:
+- Kernel: 3.16.0-62-generic
+- System: Ubuntu 14.04.4 LTS
+- Nix version: 1.11.2
+- Nixpkgs version: 014a30d (nixpkgs-unstable)
+## Describe your issue here
+
+While the main process `archiveopteryx` accepts a flag to use an alternate config file, the utility `aox` can only use a compile-time option CONFIGDIR.
+
+PIDFILEDIR has a similar issue, except it can't be configured at run time at all. I recently notices that `archiveopteryx` has been writing to `/nix/store/blah-archiveopteryx-3.2.0/lib/pidfiles/`.
+### Expected result
+
+While it'll be ideal if the package can use an alternative CONFIGDIR and PIDFILEDIR, for now it's better to point them to some runtime places instead of the Nix store. I have a patch that uses /usr/local/archiveopteryx and /usr/local/archiveopteryx/lib/pidfiles respectively. These are default paths. Let me know if you think they should point elsewhere.
+
+```
+$ $(nix-build -A archiveopteryx)/bin/aox show build
+Archiveopteryx version 3.2.0, http://archiveopteryx.org/3.2.0
+Built on Mar 10 2014 13:59:41
+Build source: oryx.git/v3.2.0
+Jamsettings:
+CONFIGDIR = /usr/local/archiveopteryx
+PIDFILEDIR = /usr/local/archiveopteryx/lib/pidfiles
+BINDIR = /nix/store/hlcaqvqnw31zwmmfdq3y8v11kd0n0vfg-archiveopteryx-3.2.0/bin
+SBINDIR = /nix/store/hlcaqvqnw31zwmmfdq3y8v11kd0n0vfg-archiveopteryx-3.2.0/bin
+MANDIR = /nix/store/hlcaqvqnw31zwmmfdq3y8v11kd0n0vfg-archiveopteryx-3.2.0/man
+LIBDIR = /nix/store/hlcaqvqnw31zwmmfdq3y8v11kd0n0vfg-archiveopteryx-3.2.0/lib
+INITDIR = /nix/store/hlcaqvqnw31zwmmfdq3y8v11kd0n0vfg-archiveopteryx-3.2.0/lib
+AOXUSER = aox
+AOXGROUP = aox
+VERSION = 3.2.0
+```
+### Actual result
+
+```
+$ $(nix-build -A archiveopteryx)/bin/aox show build
+Archiveopteryx version 3.2.0, http://archiveopteryx.org/3.2.0
+Built on Mar 10 2014 13:59:41
+Build source: oryx.git/v3.2.0
+Jamsettings:
+CONFIGDIR = /nix/store/92r0y3mci3cpciziwg8zhrim2587m7fp-archiveopteryx-3.2.0
+PIDFILEDIR = /nix/store/92r0y3mci3cpciziwg8zhrim2587m7fp-archiveopteryx-3.2.0/lib/pidfiles
+BINDIR = /nix/store/92r0y3mci3cpciziwg8zhrim2587m7fp-archiveopteryx-3.2.0/bin
+SBINDIR = /nix/store/92r0y3mci3cpciziwg8zhrim2587m7fp-archiveopteryx-3.2.0/sbin
+MANDIR = /nix/store/92r0y3mci3cpciziwg8zhrim2587m7fp-archiveopteryx-3.2.0/man
+LIBDIR = /nix/store/92r0y3mci3cpciziwg8zhrim2587m7fp-archiveopteryx-3.2.0/lib
+INITDIR = /nix/store/92r0y3mci3cpciziwg8zhrim2587m7fp-archiveopteryx-3.2.0/lib
+AOXUSER = aox
+AOXGROUP = aox
+VERSION = 3.2.0
+```
+### Steps to reproduce
+
+See above.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13707
