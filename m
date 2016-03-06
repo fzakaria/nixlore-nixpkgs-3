@@ -1,20 +1,27 @@
-From: "codyopel" <codyopel@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkvtoolnix: GUI is not being built
-Date: Sun, 06 Mar 2016 23:01:41 +0000
-Message-ID: <13714.c193012088@nixpkgs.nixlore.dev>
-In-Reply-To: <13714@nixpkgs.nixlore.dev>
-References: <13714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] pidgin: fix gstreamer plugin path
+Date: Sun, 06 Mar 2016 23:14:55 +0000
+Message-ID: <13722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13714#issuecomment-193012088
-X-GitHub-Login: codyopel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13722
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wxwidgets was dropped completely as of 8.2.0.
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): NixOS (x86_64)
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-qt5 packaging has changed since this build was rewritten, it should now use `qt5.qtbase` (not `qt5`, hence it casting a set to a string )
+This fixes #13719 by adding a wrapper around pidgin. I've also added `gst_plugins_good` to `buildInputs` this should fix #10556 but I haven't confirmed this yet.
 
-For reference:
-https://github.com/triton/triton/blob/master/pkgs/all-pkgs/mkvtoolnix/default.nix
+cc @vcunat, @ben0x539, @fuzzy-id.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13722
+base-commit: e82dcd70e44238dd6a9b30cc3359e5a5f0139e8a
