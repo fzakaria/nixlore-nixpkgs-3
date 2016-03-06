@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python ecosystem improvements (placeholder issue)
-Date: Sun, 06 Mar 2016 20:22:30 +0000
-Message-ID: <1819.c192981913@nixpkgs.nixlore.dev>
-In-Reply-To: <1819@nixpkgs.nixlore.dev>
-References: <1819@nixpkgs.nixlore.dev>
+Subject: Re: Support for reloadable services
+Date: Sun, 06 Mar 2016 22:24:12 +0000
+Message-ID: <1988.c193008215@nixpkgs.nixlore.dev>
+In-Reply-To: <1988@nixpkgs.nixlore.dev>
+References: <1988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1819#issuecomment-192981913
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1988#issuecomment-193008215
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-P-p-p-ping :)
+We don't have a proper solution for this (but I don't see how we could have it). Maybe @shlevy has a better vision here :)
