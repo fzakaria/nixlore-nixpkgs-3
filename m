@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "pjotrp" <pjotrp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: On `environment.systemVariables`
-Date: Sun, 06 Mar 2016 08:58:48 +0000
-Message-ID: <2953.c192839849@nixpkgs.nixlore.dev>
-In-Reply-To: <2953@nixpkgs.nixlore.dev>
-References: <2953@nixpkgs.nixlore.dev>
+Subject: Re: nix-1.7 wants to install in /etc
+Date: Sun, 06 Mar 2016 13:24:24 +0000
+Message-ID: <2824.c192888239@nixpkgs.nixlore.dev>
+In-Reply-To: <2824@nixpkgs.nixlore.dev>
+References: <2824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2953#issuecomment-192839849
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2824#issuecomment-192888239
+X-GitHub-Login: pjotrp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) @kirelagin What’s the status now?
+Thanks. I moved to GNU Guix since then...
