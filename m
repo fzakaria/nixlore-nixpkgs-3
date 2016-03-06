@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Perl5: it is not possible to access the gdbm library
-Date: Sat, 05 Mar 2016 20:12:15 +0000
-Message-ID: <4311.closed.1457208735@nixpkgs.nixlore.dev>
-In-Reply-To: <4311@nixpkgs.nixlore.dev>
-References: <4311@nixpkgs.nixlore.dev>
+Subject: Re: Handle large POST requests in fetchgit
+Date: Sun, 06 Mar 2016 22:26:05 +0000
+Message-ID: <4349.c193008359@nixpkgs.nixlore.dev>
+In-Reply-To: <4349@nixpkgs.nixlore.dev>
+References: <4349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4311
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4349#issuecomment-193008359
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Nope
