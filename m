@@ -1,31 +1,15 @@
-From: "flosse" <flosse@users.noreply.github.com>
+From: "skrzyp" <skrzyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: running kde5 applications without kde as desktop manager
-Date: Sun, 06 Mar 2016 14:09:16 +0000
-Message-ID: <13715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ahoviewer: init at 1.4.6
+Date: Sun, 06 Mar 2016 14:17:50 +0000
+Message-ID: <13667.c192895144@nixpkgs.nixlore.dev>
+In-Reply-To: <13667@nixpkgs.nixlore.dev>
+References: <13667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13715
-X-GitHub-Login: flosse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13667#issuecomment-192895144
+X-GitHub-Login: skrzyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Basic info
-
-To make sure that we are on the same page:
-- Kernel: Linux 4.4.4 / `x86_64 GNU/Linux`
-- System: `16.09pre78286.0bf8a1a (Emu)`
-- Nix version: `1.11.2`
-## Describe your issue here
-
-e.g. running `kile` or `dolphin` causes this error:
-`couldn't create slave: "Keine Verbindung zu klauncher: The name org.kde.klauncher5 was not provided by any .service files"`.
-Running `okular` works fine.
-Moreover the icons don't work (see #11556).
-### Steps to reproduce
-1. Don't use kde as desktop maneger (`desktopManager.kde5.enable = false;`) and
-2. install `kde5.kile` or `kde5.dolphin`
-3. run `kile` or `dolphin`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/13715
+What we'll do with `gnome-keyring` which is marked as runtime depenceny when we use `libsecret` features in this package? I think it's too intrusive as runtime dep, brings whole GTK3 stack and some background services to manage your keyrings (who even used it?), etc etc.
