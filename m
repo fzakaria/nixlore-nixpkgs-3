@@ -1,62 +1,74 @@
 From: "Al Zohali" <zohl@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] dbus-sharp-glib-1_0: init at 0.5
-Date: Sun, 06 Mar 2016 18:16:23 +0000
-Message-ID: <13717.patch.1018e0497ada@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] notify-sharp: init at 3.0.3
+Date: Sun, 06 Mar 2016 18:16:24 +0000
+Message-ID: <13717.patch.ec0ffd907852@nixpkgs.nixlore.dev>
 In-Reply-To: <13717@nixpkgs.nixlore.dev>
 References: <13717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13717/commits/1018e0497adae2f18bbbb77a5c28d2a7201a52a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13717/commits/ec0ffd9078525dfd7a01463ddcbc56d218d1b697
 X-GitHub-Login: zohl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dbus-sharp-glib/dbus-sharp-glib-1.0.nix   | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/libraries/dbus-sharp-glib/dbus-sharp-glib-1.0.nix
+ .../libraries/notify-sharp/default.nix        | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/libraries/notify-sharp/default.nix
 
-diff --git a/pkgs/development/libraries/dbus-sharp-glib/dbus-sharp-glib-1.0.nix b/pkgs/development/libraries/dbus-sharp-glib/dbus-sharp-glib-1.0.nix
+diff --git a/pkgs/development/libraries/notify-sharp/default.nix b/pkgs/development/libraries/notify-sharp/default.nix
 new file mode 100644
-index 000000000000..208288bfca1d
+index 000000000000..c7e133d94b23
 --- /dev/null
-+++ b/pkgs/development/libraries/dbus-sharp-glib/dbus-sharp-glib-1.0.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, mono, dbus-sharp-1_0 }:
++++ b/pkgs/development/libraries/notify-sharp/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook
++, mono, gtk-sharp-3_0, dbus-sharp-1_0, dbus-sharp-glib-1_0 }:
 +
 +stdenv.mkDerivation rec {
-+  name = "dbus-sharp-glib-${version}";
-+  version = "0.5";
++  name = "notify-sharp-${version}";
++  version = "3.0.3";
 +
 +  src = fetchFromGitHub {
-+    owner = "mono";
-+    repo = "dbus-sharp-glib";
++    owner = "GNOME";
++    repo = "notify-sharp";
 +
-+    rev = "v${version}";
-+    sha256 = "0z8ylzby8n5sar7aywc8rngd9ap5qqznadsscp5v34cacdfz1gxm";
++    rev = "${version}";
++    sha256 = "1vm7mnmxdwrgy4mr07lfva8sa6a32f2ah5x7w8yzcmahaks3sj5m";
 +  };
 +
-+  nativeBuildInputs = [ pkgconfig autoreconfHook ];
-+  buildInputs = [ mono dbus-sharp-1_0 ];
++  nativeBuildInputs = [
++    pkgconfig autoreconfHook
++  ];
++
++  buildInputs = [
++    mono gtk-sharp-3_0
++    dbus-sharp-1_0 dbus-sharp-glib-1_0
++  ];
 +
 +  dontStrip = true;
 +
++  postPatch = ''
++    sed -i 's#^[ \t]*DOCDIR=.*$#DOCDIR=$out/lib/monodoc#' ./configure.ac
++  '';
++
 +  meta = with stdenv.lib; {
-+    description = "D-Bus for .NET: GLib integration module";
++    description = "D-Bus for .NET";
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 409a74545b71..6b9dda67ffe8 100644
+index 6b9dda67ffe8..2510cf5acdf2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6597,6 +6597,7 @@ let
-   dbus-sharp-1_0 = callPackage ../development/libraries/dbus-sharp/dbus-sharp-1.0.nix { };
-   dbus-sharp-2_0 = callPackage ../development/libraries/dbus-sharp { };
+@@ -8205,6 +8205,8 @@ let
  
-+  dbus-sharp-glib-1_0 = callPackage ../development/libraries/dbus-sharp-glib/dbus-sharp-glib-1.0.nix { };
-   dbus-sharp-glib-2_0 = callPackage ../development/libraries/dbus-sharp-glib { };
+   nanomsg = callPackage ../development/libraries/nanomsg { };
  
-   # Should we deprecate these? Currently there are many references.
++  notify-sharp = callPackage ../development/libraries/notify-sharp { };
++
+   ncurses = callPackage ../development/libraries/ncurses { };
+ 
+   neardal = callPackage ../development/libraries/neardal { };
