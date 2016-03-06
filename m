@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing /run/opengl-driver/lib/dri/vboxvideo_dri.so
-Date: Sun, 06 Mar 2016 00:27:09 +0000
-Message-ID: <5051.c192767615@nixpkgs.nixlore.dev>
-In-Reply-To: <5051@nixpkgs.nixlore.dev>
-References: <5051@nixpkgs.nixlore.dev>
+Subject: Re: GTK3 apps have no widget themes
+Date: Sun, 06 Mar 2016 10:28:36 +0000
+Message-ID: <5053.c192867131@nixpkgs.nixlore.dev>
+In-Reply-To: <5053@nixpkgs.nixlore.dev>
+References: <5053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5051#issuecomment-192767615
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5053#issuecomment-192867131
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) @lethalman can you still reproduce this?
+I'm not sure. Xfce and e19 set `$GTK_DATA_PREFIX` to the system-env path, so that would e.g. prevent me experiencing the problem.
