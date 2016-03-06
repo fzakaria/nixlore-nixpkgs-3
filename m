@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Documentation: rewrite Python docs
-Date: Sat, 05 Mar 2016 23:00:23 +0000
-Message-ID: <13320.merged.1457218823@nixpkgs.nixlore.dev>
-In-Reply-To: <13320@nixpkgs.nixlore.dev>
-References: <13320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Mesos: 26.0 -> 27.1
+Date: Sun, 06 Mar 2016 04:26:49 +0000
+Message-ID: <13381.c192802740@nixpkgs.nixlore.dev>
+In-Reply-To: <13381@nixpkgs.nixlore.dev>
+References: <13381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13320
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13381#issuecomment-192802740
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eddbef15bf20a95f12ec0f9f967a15d69e2f5b3b.
+Note that this failure is on master as well, it isn't because of this change (#13703)
