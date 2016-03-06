@@ -1,63 +1,62 @@
 From: "Al Zohali" <zohl@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] gtk-sharp-beans: init at 2.14.0
-Date: Sun, 06 Mar 2016 18:16:29 +0000
-Message-ID: <13717.patch.a347e45c545f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] mono-zeroconf: init at 0.9.0
+Date: Sun, 06 Mar 2016 18:16:30 +0000
+Message-ID: <13717.patch.6c9269670e32@nixpkgs.nixlore.dev>
 In-Reply-To: <13717@nixpkgs.nixlore.dev>
 References: <13717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13717/commits/a347e45c545fc3f7b84cd37169385805050e6cbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13717/commits/6c9269670e32e0a0d95547aa21187c6c5917e876
 X-GitHub-Login: zohl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gtk-sharp-beans/default.nix     | 24 +++++++++++++++++++
+ .../libraries/mono-zeroconf/default.nix       | 23 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/libraries/gtk-sharp-beans/default.nix
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/libraries/mono-zeroconf/default.nix
 
-diff --git a/pkgs/development/libraries/gtk-sharp-beans/default.nix b/pkgs/development/libraries/gtk-sharp-beans/default.nix
+diff --git a/pkgs/development/libraries/mono-zeroconf/default.nix b/pkgs/development/libraries/mono-zeroconf/default.nix
 new file mode 100644
-index 000000000000..92578f42e341
+index 000000000000..12b15c4937d7
 --- /dev/null
-+++ b/pkgs/development/libraries/gtk-sharp-beans/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, which, pkgconfig, mono, gtk-sharp, gio-sharp }:
++++ b/pkgs/development/libraries/mono-zeroconf/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchurl, autoreconfHook, which, pkgconfig, mono }:
 +
 +stdenv.mkDerivation rec {
-+  name = "gtk-sharp-beans-${version}";
-+  version = "2.14.0";
++  name = "mono-zeroconf-${version}";
++  version = "0.9.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "mono";
-+    repo = "gtk-sharp-beans";
-+
-+    rev = "${version}";
-+    sha256 = "04sylwdllb6gazzs2m4jjfn14mil9l3cny2q0xf0zkhczzih6ah1";
++  src = fetchurl {
++    url = "http://download.banshee-project.org/mono-zeroconf/mono-zeroconf-${version}.tar.bz2";
++    sha256 = "1qfp4qvsx7rc2shj1chi2y7fxn10rwi70rw2y54b2i8a4jq7gpkb";
 +  };
 +
-+  nativeBuildInputs = [ pkgconfig autoreconfHook which ];
-+  buildInputs = [ mono gtk-sharp gio-sharp ];
++  buildInputs = [ pkgconfig which mono ];
 +
 +  dontStrip = true;
 +
++  configureFlags = [ "--disable-docs" ];
++
 +  meta = with stdenv.lib; {
-+    description = "gtk-sharp-beans binds some API from Gtk+ that isn't in Gtk# 2.12.x";
++    description = "A cross platform Zero Configuration Networking library for Mono and .NET";
++    homepage = http://www.mono-project.com/archived/monozeroconf/;
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e48ed29b5045..45eba8c72d64 100644
+index 45eba8c72d64..2e511dc3ad4b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7060,6 +7060,8 @@ let
+@@ -8177,6 +8177,8 @@ let
  
-   gtk-sharp = gtk-sharp-2_0;
+   mono-addins = callPackage ../development/libraries/mono-addins { };
  
-+  gtk-sharp-beans = callPackage ../development/libraries/gtk-sharp-beans { };
++  mono-zeroconf = callPackage ../development/libraries/mono-zeroconf { };
 +
-   gtkspell = callPackage ../development/libraries/gtkspell { };
+   movit = callPackage ../development/libraries/movit { };
  
-   gtkspell3 = callPackage ../development/libraries/gtkspell/3.nix { };
+   mosquitto = callPackage ../servers/mqtt/mosquitto { };
