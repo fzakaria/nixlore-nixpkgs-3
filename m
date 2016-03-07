@@ -1,8 +1,8 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Latest Splix version breaks printing on Samsung ML-2510
-Date: Mon, 07 Mar 2016 12:38:34 +0000
-Message-ID: <13734.closed.1457354314@nixpkgs.nixlore.dev>
+Date: Mon, 07 Mar 2016 12:38:43 +0000
+Message-ID: <13734.reopened.1457354323@nixpkgs.nixlore.dev>
 In-Reply-To: <13734@nixpkgs.nixlore.dev>
 References: <13734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
