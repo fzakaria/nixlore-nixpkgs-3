@@ -1,15 +1,15 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wheter_=E2=86=92_whether?=
-Date: Mon, 07 Mar 2016 09:51:53 +0000
-Message-ID: <13723.c193185166@nixpkgs.nixlore.dev>
-In-Reply-To: <13723@nixpkgs.nixlore.dev>
-References: <13723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildStackPackage: Fix path to generic-stack-builder.nix.
+Date: Mon, 07 Mar 2016 10:01:24 +0000
+Message-ID: <13709.merged.1457344884@nixpkgs.nixlore.dev>
+In-Reply-To: <13709@nixpkgs.nixlore.dev>
+References: <13709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13723#issuecomment-193185166
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13709
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for fixing this.
+Merged into master as 350b5193c0457d3e239c927fd61f8a935fb558fe.
