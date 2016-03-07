@@ -1,20 +1,21 @@
-From: "barrucadu" <barrucadu@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Document updating the packages in TeXLive
-Date: Mon, 07 Mar 2016 13:42:54 +0000
-Message-ID: <13736@nixpkgs.nixlore.dev>
+Subject: 16.03-beta tag isn't picked up by git describe
+Date: Mon, 07 Mar 2016 13:46:02 +0000
+Message-ID: <13737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13736
-X-GitHub-Login: barrucadu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13737
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both moderncv and fontawesome in the new texlive set-up are from 2013, but they both had updates last year. I tried to fix this myself, but I'm not sure how to generate the files in `pkgs/tools/typesetting/tex/texlive-new` correctly.
+This happens when run on `master`:
 
-I was able to produce a `pkgs.nix` (although `tl2nix.sed` wasn't enough, I then had to use `grep` to filter out a load of lines it didn't handle), but I'm at a loss for how to use `fixHashes.sh`.
-
-Could the process be documented somewhere? It would make it easier for the packages to be kept up-to-date.
+```
+$ git describe 
+15.09-beta-10402-gf39e159
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/13736
+GitHub: https://github.com/NixOS/nixpkgs/issues/13737
