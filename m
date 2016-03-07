@@ -1,20 +1,41 @@
-From: "zohl" <zohl@users.noreply.github.com>
+From: "Al Zohali" <zohl@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] a few descriptions fixups
-Date: Mon, 07 Mar 2016 20:34:26 +0000
-Message-ID: <13748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nix.requireSignedBinaryCaches: description fix
+Date: Mon, 07 Mar 2016 20:34:27 +0000
+Message-ID: <13748.patch.a227bd4e3b9c@nixpkgs.nixlore.dev>
+In-Reply-To: <13748@nixpkgs.nixlore.dev>
+References: <13748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13748/commits/a227bd4e3b9c98f61fa98f305ea191cb20dbbabd
 X-GitHub-Login: zohl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here are a few small description changes.
-
-KDC in the documentation[1] is referred as "Key Distribution Center" not "Kerberos Domain Controller".
-[1] http://web.mit.edu/kerberos/www/krb5-1.2/krb5-1.2.6/doc/install.html
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/13748
-base-commit: 99a27e7137a232117155e1d8f368761559bc2601
+ nixos/modules/services/misc/nix-daemon.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index cf2ee20801ab..78f0cd18040d 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -257,13 +257,11 @@ in
+         type = types.bool;
+         default = true;
+         description = ''
+-          If enabled, Nix will only download binaries from binary
+-          caches if they are cryptographically signed with any of the
+-          keys listed in
+-          <option>nix.binaryCachePublicKeys</option>. If disabled (the
+-          default), signatures are neither required nor checked, so
+-          it's strongly recommended that you use only trustworthy
+-          caches and https to prevent man-in-the-middle attacks.
++          If enabled (the default), Nix will only download binaries from binary caches if
++          they are cryptographically signed with any of the keys listed in
++          <option>nix.binaryCachePublicKeys</option>. If disabled, signatures are neither
++          required nor checked, so it's strongly recommended that you use only
++          trustworthy caches and https to prevent man-in-the-middle attacks.
+         '';
+       };
+ 
