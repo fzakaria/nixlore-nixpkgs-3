@@ -1,17 +1,27 @@
-From: "simonvandel" <simonvandel@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mba6x_bl: init at 2016-02-12
-Date: Mon, 07 Mar 2016 18:09:58 +0000
-Message-ID: <13688.c193374935@nixpkgs.nixlore.dev>
-In-Reply-To: <13688@nixpkgs.nixlore.dev>
-References: <13688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkvtoolnix: 8.4.0 -> 8.9.0
+Date: Mon, 07 Mar 2016 18:24:33 +0000
+Message-ID: <13742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13688#issuecomment-193374935
-X-GitHub-Login: simonvandel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13742
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated this PR to only include the packaging of the driver, and implemented the feedback received. Is this merge-able?
+###### Things done:
+- [x] Tested using sandboxing
+- [x] Built on platform(s): NixOS
+- [x] Tested compilation of all pkgs that depend on this change using: none
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-I will add some documentation to https://github.com/ehmry/nixos-hardware when I get the time.
+Fixes issue #13714
+
+cc @Fuuzetsu @codyopel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13742
+base-commit: 0ee75214f336474e127c2e3546c0406a0c4d5fa7
