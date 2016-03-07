@@ -1,27 +1,30 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacsWithPackages dependency resolution is broken
-Date: Mon, 07 Mar 2016 10:22:13 +0000
-Message-ID: <12962.c193194878@nixpkgs.nixlore.dev>
-In-Reply-To: <12962@nixpkgs.nixlore.dev>
-References: <12962@nixpkgs.nixlore.dev>
+Subject: Re: Rethink CI
+Date: Mon, 07 Mar 2016 11:26:53 +0000
+Message-ID: <12968.c193213271@nixpkgs.nixlore.dev>
+In-Reply-To: <12968@nixpkgs.nixlore.dev>
+References: <12968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12962#issuecomment-193194878
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12968#issuecomment-193213271
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is definitely a bug in Nixpkgs. The dependencies from `melpaPackages.magit` are _not_ resolved within that package set.
+Nice!
 
-I've removed `magit-popup` from `pkgs/top-level/emacs-packages.nix`, and now Nix tries to build
+On Mon, 7 Mar 2016, 09:48 Mayeu - Cast, notifications@github.com wrote:
 
-```
-  /nix/store/0ngdhl7g9wfna83dgl1qgq3dfwkd1i2j-emacs-with-editor-2.5.0.drv
-  /nix/store/f5x95najzw4c5rlifa8r99z4rizv5nsg-emacs-git-commit-2.5.0.drv
-  /nix/store/rc251qhqhk5s2ihsix659bmvmavg3i00-emacs-magit-popup-2.5.0.drv
-  /nix/store/6lrz5glnd1q8d1j8d4m226ayvrnis26d-emacs-magit-20160219.1702.drv
-  /nix/store/sa2b0z5czlxl85rznbb7mjvckavdjv6s-emacs-with-packages-24.5.drv
-```
-
-which is a lot better than before but it's still not correct, because now `magit-popup` comes from `melpaStablePackages` rather than `melpaPackages`, like it should.
+> About this Rethinking CI, did you all see that Travis now allow to use
+> their [
+> https://docs.travis-ci.com/user/migrating-from-legacy/#Caching-available-for-open-source-projects
+> cache feature] for open source project? (I looked at the ml and related
+> ticket but did not find anyone mentioning this).
+> 
+> I remember an issue or email were someone was lamenting that this feature
+> was pay only because it could be used to store the store.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/12968#issuecomment-193183529.
