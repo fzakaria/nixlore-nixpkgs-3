@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ben0x539" <ben0x539@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wheter_=E2=86=92_whether?=
-Date: Sun, 06 Mar 2016 23:56:24 +0000
-Message-ID: <13723.c193018254@nixpkgs.nixlore.dev>
-In-Reply-To: <13723@nixpkgs.nixlore.dev>
-References: <13723@nixpkgs.nixlore.dev>
+Subject: Re: pidgin needs GST_PLUGIN_SYSTEM_PATH for audio notifications
+Date: Mon, 07 Mar 2016 00:05:18 +0000
+Message-ID: <13719.c193019558@nixpkgs.nixlore.dev>
+In-Reply-To: <13719@nixpkgs.nixlore.dev>
+References: <13719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13723#issuecomment-193018254
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13719#issuecomment-193019558
+X-GitHub-Login: ben0x539
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @hrdinka, @bobvanderlinden and @aszlig to be potential reviewers
+Yeah, that fixes it. Thank you!
