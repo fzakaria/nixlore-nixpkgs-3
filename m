@@ -1,15 +1,15 @@
-From: "fkz" <fkz@users.noreply.github.com>
+From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: curl doesn't work in nix-shell because of $SSL_CERT_FILE=/no-cert-file.crt default
-Date: Mon, 07 Mar 2016 18:54:44 +0000
-Message-ID: <13744.c193393896@nixpkgs.nixlore.dev>
-In-Reply-To: <13744@nixpkgs.nixlore.dev>
-References: <13744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amd-non-free: init @ 15.12
+Date: Mon, 07 Mar 2016 19:09:47 +0000
+Message-ID: <13567.c193400276@nixpkgs.nixlore.dev>
+In-Reply-To: <13567@nixpkgs.nixlore.dev>
+References: <13567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13744#issuecomment-193393896
-X-GitHub-Login: fkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13567#issuecomment-193400276
+X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This relates to nixos/nix#777
+tnx @danielfullmer I will fix that asap. I was sure I tested it but obviously it slipped through. :)
