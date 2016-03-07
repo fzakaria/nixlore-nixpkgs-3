@@ -1,16 +1,16 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Developing golang in nix. Advise needed
-Date: Mon, 07 Mar 2016 16:48:15 +0000
-Message-ID: <13670.c193340275@nixpkgs.nixlore.dev>
-In-Reply-To: <13670@nixpkgs.nixlore.dev>
-References: <13670@nixpkgs.nixlore.dev>
+Subject: Re: Latest Splix version breaks printing on Samsung ML-2510
+Date: Mon, 07 Mar 2016 16:54:59 +0000
+Message-ID: <13734.c193343131@nixpkgs.nixlore.dev>
+In-Reply-To: <13734@nixpkgs.nixlore.dev>
+References: <13734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13670#issuecomment-193340275
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13734#issuecomment-193343131
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to do same thing. I got working `nix-build` with my [default.nix](https://github.com/kamilchm/go2nix/blob/master/default.nix) but I can't figure out how to use it with `nix-shell`.
-I want to be able to run commands like `go test`, `go build` ... from `nix-shell`.
+Dang, I had hoped they wouldn't break older printers ... _sigh_. There are newer models, like the SCX-4500, only supported by current svn.
+I guess neither of us is interested in diving into the code base to fix the ML-2510, so I propose reintroducing the svn version separately for the time being.
