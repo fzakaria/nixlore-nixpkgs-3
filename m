@@ -1,15 +1,19 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "henrytill" <henrytill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] backblaze-b2: merge wtih b2 and update to 0.4.4
-Date: Mon, 07 Mar 2016 15:27:57 +0000
-Message-ID: <13716.c193298229@nixpkgs.nixlore.dev>
-In-Reply-To: <13716@nixpkgs.nixlore.dev>
-References: <13716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] racket: fix build error
+Date: Mon, 07 Mar 2016 15:28:19 +0000
+Message-ID: <13740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13716#issuecomment-193298229
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13740
+X-GitHub-Login: henrytill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great. I'm not using bash either but I've tested it by sourcing the completion file from bash. I guess we're ready to merge.
+https://github.com/racket/racket/issues/1222
+
+closes #13733
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13740
+base-commit: 0ee75214f336474e127c2e3546c0406a0c4d5fa7
