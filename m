@@ -1,43 +1,83 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] mplayer: 1.1.1 -> 1.3.0
-Date: Mon, 07 Mar 2016 03:00:30 +0000
-Message-ID: <13727.patch.b7881c80018d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] mplayer: fix darwin build
+Date: Mon, 07 Mar 2016 03:00:31 +0000
+Message-ID: <13727.patch.28bf5ca58199@nixpkgs.nixlore.dev>
 In-Reply-To: <13727@nixpkgs.nixlore.dev>
 References: <13727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13727/commits/b7881c80018d1448bc1a28508f4b105ca7713c1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13727/commits/28bf5ca58199e1c75d09a69b80d22029dc9c8e36
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mplayer/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/video/mplayer/default.nix | 14 +++++++++-----
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 11 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/video/mplayer/default.nix b/pkgs/applications/video/mplayer/default.nix
-index a317e1d4fe52..e05480e6c244 100644
+index e05480e6c244..4234e4a0c042 100644
 --- a/pkgs/applications/video/mplayer/default.nix
 +++ b/pkgs/applications/video/mplayer/default.nix
-@@ -83,7 +83,8 @@ let
- in
+@@ -5,11 +5,11 @@
+ , x11Support ? true, libX11 ? null, libXext ? null, mesa ? null
+ , xineramaSupport ? true, libXinerama ? null
+ , xvSupport ? true, libXv ? null
+-, alsaSupport ? true, alsaLib ? null
++, alsaSupport ? stdenv.isLinux, alsaLib ? null
+ , screenSaverSupport ? true, libXScrnSaver ? null
+ , vdpauSupport ? false, libvdpau ? null
+-, cddaSupport ? true, cdparanoia ? null
+-, dvdnavSupport ? true, libdvdnav ? null
++, cddaSupport ? !stdenv.isDarwin, cdparanoia ? null
++, dvdnavSupport ? !stdenv.isDarwin, libdvdnav ? null
+ , bluraySupport ? true, libbluray ? null
+ , amrSupport ? false, amrnb ? null, amrwb ? null
+ , cacaSupport ? true, libcaca ? null
+@@ -20,6 +20,9 @@
+ , jackaudioSupport ? false, libjack2 ? null
+ , pulseSupport ? false, libpulseaudio ? null
+ , bs2bSupport ? false, libbs2b ? null
++, fbdevSupport ? stdenv.isLinux
++, vidixSupport ? !stdenv.isDarwin
++, IOKit ? null, Carbon ? null, Cocoa ? null
+ # For screenshots
+ , libpngSupport ? true, libpng ? null
+ , libjpegSupport ? true, libjpeg ? null
+@@ -128,6 +131,7 @@ stdenv.mkDerivation rec {
+     ++ optional libpngSupport libpng
+     ++ optional libjpegSupport libjpeg
+     ++ optional bs2bSupport libbs2b
++    ++ optional stdenv.isDarwin [ IOKit Carbon Cocoa ]
+     ;
  
- stdenv.mkDerivation rec {
--  name = "mplayer-1.1.1";
-+  name = "mplayer-${version}";
-+  version = "1.3.0";
+   nativeBuildInputs = [ yasm ];
+@@ -160,11 +164,11 @@ stdenv.mkDerivation rec {
+       ${optionalString (useUnfreeCodecs && codecs != null) "--codecsdir=${codecs}"}
+       ${optionalString (stdenv.isi686 || stdenv.isx86_64) "--enable-runtime-cpudetection"}
+       ${optionalString fribidiSupport "--enable-fribidi"}
++      ${optionalString fbdevSupport "--enable-fbdev"}
++      ${optionalString vidixSupport "--enable-vidix"}
+       --disable-xanim
+       --disable-ivtv
+       --disable-xvid --disable-xvid-lavc
+-      --enable-vidix
+-      --enable-fbdev
+       --disable-ossaudio
+     '';
  
-   src = fetchurl {
-     # Old kind of URL:
-@@ -94,8 +95,8 @@ stdenv.mkDerivation rec {
-     #url = http://www.mplayerhq.hu/MPlayer/releases/mplayer-export-snapshot.tar.bz2;
-     #sha256 = "cc1b3fda75b172f02c3f46581cfb2c17f4090997fe9314ad046e464a76b858bb";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac33fb72b59a..f821840a8190 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13050,6 +13050,8 @@ let
+   mplayer = callPackage ../applications/video/mplayer ({
+     pulseSupport = config.pulseaudio or false;
+     libdvdnav = libdvdnav_4_2_1;
++    inherit (darwin) IOKit;
++    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
+   } // (config.mplayer or {}));
  
--    url = "http://www.mplayerhq.hu/MPlayer/releases/MPlayer-1.1.1.tar.xz";
--    sha256 = "ce8fc7c3179e6a57eb3a58cb7d1604388756b8a61764cc93e095e7aff3798c76";
-+    url = "http://www.mplayerhq.hu/MPlayer/releases/MPlayer-${version}.tar.xz";
-+    sha256 = "0hwqn04bdknb2ic88xd75smffxx63scvz0zvwvjb56nqj9n89l1s";
-   };
- 
-   prePatch = ''
+   MPlayerPlugin = browser:
