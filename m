@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Handle large POST requests in fetchgit
-Date: Sun, 06 Mar 2016 22:26:05 +0000
-Message-ID: <4349.c193008359@nixpkgs.nixlore.dev>
-In-Reply-To: <4349@nixpkgs.nixlore.dev>
-References: <4349@nixpkgs.nixlore.dev>
+Subject: Re: Multiple outputs for haskell ecosystem
+Date: Mon, 07 Mar 2016 13:17:04 +0000
+Message-ID: <4504.c193244166@nixpkgs.nixlore.dev>
+In-Reply-To: <4504@nixpkgs.nixlore.dev>
+References: <4504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4349#issuecomment-193008359
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4504#issuecomment-193244166
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope
+No, we don't support multiple outputs at the moment.
