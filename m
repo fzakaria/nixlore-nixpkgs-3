@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 16.03-beta tag isn't picked up by git describe
-Date: Mon, 07 Mar 2016 15:56:56 +0000
-Message-ID: <13737.c193313520@nixpkgs.nixlore.dev>
-In-Reply-To: <13737@nixpkgs.nixlore.dev>
-References: <13737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jwm: 2.2.2 -> 1406
+Date: Mon, 07 Mar 2016 15:57:08 +0000
+Message-ID: <13739.c193313614@nixpkgs.nixlore.dev>
+In-Reply-To: <13739@nixpkgs.nixlore.dev>
+References: <13739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13737#issuecomment-193313520
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13739#issuecomment-193313614
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think these tags are used for anything except `git describe`. Still, it would be nice if the tag is accurate, i.e. consistent with the 15.09-beta tag, and personally I'd  be willing to live with the inconvenience of having to run `git fetch --tags --force`.
+> Did not test the integration with services.xserver.windowManager because I do not know how to test it.
+
+@romildo what problems do you have testing it? Can I help you with that or answer any questions?
