@@ -1,15 +1,20 @@
-From: "valeriangalliat" <valeriangalliat@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Gogs: init at 20160304-d57a2b9
-Date: Mon, 07 Mar 2016 20:03:12 +0000
-Message-ID: <13566.c193425720@nixpkgs.nixlore.dev>
-In-Reply-To: <13566@nixpkgs.nixlore.dev>
-References: <13566@nixpkgs.nixlore.dev>
+Subject: Eclipse Checkstyle fails to install on 16.03-beta
+Date: Mon, 07 Mar 2016 20:06:43 +0000
+Message-ID: <13746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13566#issuecomment-193425720
-X-GitHub-Login: valeriangalliat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13746
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick update of `gogs-derivation.nix` to remove usage of my fork of go2nix and just use `goPackages.go2nix` since #13741, #13564, and #13533 are merged.
+Upstream has changed the download URL of the Eclipse Checkstyle plugin causing the error
+
+```
+error: cannot download net.sf.eclipsecs-updatesite_6.14.0.201601142217-bin.zip from any mirror
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13746
