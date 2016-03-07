@@ -1,17 +1,26 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rethink CI
-Date: Mon, 07 Mar 2016 11:51:37 +0000
-Message-ID: <12968.c193219275@nixpkgs.nixlore.dev>
-In-Reply-To: <12968@nixpkgs.nixlore.dev>
-References: <12968@nixpkgs.nixlore.dev>
+Subject: Re: emacsWithPackages dependency resolution is broken
+Date: Mon, 07 Mar 2016 13:25:15 +0000
+Message-ID: <12962.c193246985@nixpkgs.nixlore.dev>
+In-Reply-To: <12962@nixpkgs.nixlore.dev>
+References: <12962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12968#issuecomment-193219275
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12962#issuecomment-193246985
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I doubt caching will help much since it is simply uploading to s3. So it should be roughly the same speed as downloading from the binary cache. The one benefit is that you might have more packages cached. 
+> it's still not correct, because now magit-popup comes from melpaStablePackages rather than melpaPackages, like it should.
 
-On another note male sure that you run a gc before the cache is saves to keep it lean and effective.
+That is not how dependency resolution is supposed to work. We can only have one version of every package in the dependency set, so all dependencies are resolved in the top level set. It's true that sometimes packages from `melpaPackages` will have outdated dependencies, but that's a necessary evil of working with an interpreted language (Emacs Lisp). The solution is to do this:
+
+```
+let
+  customEmacsPackages = emacsPackagesNg.override (super: self: {
+    inherit (self.melpaPackages) magit magit-popup;
+  });
+in
+  customEmacsPackages.emacsWithPackages (...)
+```
