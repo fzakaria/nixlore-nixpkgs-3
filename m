@@ -1,34 +1,26 @@
-From: "obadz" <dav-github@odav.org>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pithos: add desktop item
-Date: Mon, 07 Mar 2016 18:48:50 +0000
-Message-ID: <13743.patch.4c1be2b7da9b@nixpkgs.nixlore.dev>
-In-Reply-To: <13743@nixpkgs.nixlore.dev>
-References: <13743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jwm: 2.2.2 -> 1406
+Date: Mon, 07 Mar 2016 18:49:32 +0000
+Message-ID: <13739.c193390962@nixpkgs.nixlore.dev>
+In-Reply-To: <13739@nixpkgs.nixlore.dev>
+References: <13739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13743/commits/4c1be2b7da9bcab6428aaf10b1681c7436a4c12e
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13739#issuecomment-193390962
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pithos/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+@hrdinka, for a package I would use package `nixpkgs.config.packageOverrides` so that the system configuration could use my version of the nix expression for the package. Would that work for a module?
+I have a clone of `nixpkgs` at `/alt/nixpkgs`. The new version for the window manager module is at`/alt/nixpkgs/nixos/modules/services/x11/window-managers/default.nix`. I do not think
 
-diff --git a/pkgs/applications/audio/pithos/default.nix b/pkgs/applications/audio/pithos/default.nix
-index 1083f9434a94..ac42fc716424 100644
---- a/pkgs/applications/audio/pithos/default.nix
-+++ b/pkgs/applications/audio/pithos/default.nix
-@@ -19,6 +19,11 @@ pythonPackages.buildPythonApplication rec {
-     substituteInPlace setup.py --replace "/usr/share" "$out/share"
-   '';
- 
-+  postInstall = ''
-+    mkdir -p $out/share/applications
-+    cp -v data/pithos.desktop $out/share/applications
-+  '';
-+
-   buildInputs = [ wrapGAppsHook ];
- 
-   propagatedBuildInputs =
+```
+nixpkgs.config.packageOverrides = pkgs: rec {
+  window-managers = pkgs.callPackage /alt/nixpkgs/nixos/modules/services/x11/window-managers {};
+}
+```
+
+would work.
+
+So how can I rebuild my system to use my local version of the nix expression so that in the next boot `jwm` will be an option for the display manager?
