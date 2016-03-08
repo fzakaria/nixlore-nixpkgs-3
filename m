@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive-new: build of trivial packageset fails
-Date: Tue, 08 Mar 2016 15:56:25 +0000
-Message-ID: <13764.c193836952@nixpkgs.nixlore.dev>
-In-Reply-To: <13764@nixpkgs.nixlore.dev>
-References: <13764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission: 2.90 -> 2.92
+Date: Tue, 08 Mar 2016 15:59:54 +0000
+Message-ID: <13762.merged.1457452794@nixpkgs.nixlore.dev>
+In-Reply-To: <13762@nixpkgs.nixlore.dev>
+References: <13762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13764#issuecomment-193836952
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13762
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that's known and I don't consider it a problem. See the preliminary user docs: https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/typesetting/tex/texlive-new/default.nix#L1
+Merged into master as 19b92ce265db5b4fa27428e726ab566f7b110ba4.
