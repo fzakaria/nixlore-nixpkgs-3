@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "skrzyp" <skrzyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: Setup Mesos
-Date: Tue, 08 Mar 2016 22:12:23 +0000
-Message-ID: <13341.c193989467@nixpkgs.nixlore.dev>
-In-Reply-To: <13341@nixpkgs.nixlore.dev>
-References: <13341@nixpkgs.nixlore.dev>
+Subject: Re: GTK themes and icons can be selected, but not loading.
+Date: Tue, 08 Mar 2016 23:31:20 +0000
+Message-ID: <13537.c194022445@nixpkgs.nixlore.dev>
+In-Reply-To: <13537@nixpkgs.nixlore.dev>
+References: <13537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13341#issuecomment-193989467
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13537#issuecomment-194022445
+X-GitHub-Login: skrzyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't appear to have permission to edit pages. I don't know if this is because I haven't confirmed my email address (sending mail is failing) but if it is a permissions issue could you give write permission to `kevincox`. Thanks.
+What's going on with that?
