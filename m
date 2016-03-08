@@ -1,27 +1,22 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [wip] Darwin fixes
-Date: Tue, 08 Mar 2016 16:18:16 +0000
-Message-ID: <13727.c193845098@nixpkgs.nixlore.dev>
-In-Reply-To: <13727@nixpkgs.nixlore.dev>
-References: <13727@nixpkgs.nixlore.dev>
+Subject: Re: texlive-new: build of trivial packageset fails
+Date: Tue, 08 Mar 2016 16:49:15 +0000
+Message-ID: <13764.c193859702@nixpkgs.nixlore.dev>
+In-Reply-To: <13764@nixpkgs.nixlore.dev>
+References: <13764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13727#issuecomment-193845098
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13764#issuecomment-193859702
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe you should update the `meta.platforms` attributes of `gnubg` and `mplayer` to reflect that they are supported on darwin.
+Are you sure that’s how it should work? I used exactly the same statement around half a year ago and it worked fine.
 
-When trying to build `mplayer` on mac osx 10.11.3, I get the following error:
+Especially those two lines weren’t there the last time I checked:
 
 ```
-In file included from input/ar.c:26:
-In file included from /nix/store/dfvrzc0p99vp3gx2q7w79iiq14drj851-IOKit-osx-10.10.5/Library/Frameworks/IOKit.framework/Headers/hid/IOHIDLib.h:31:
-/nix/store/dfvrzc0p99vp3gx2q7w79iiq14drj851-IOKit-osx-10.10.5/Library/Frameworks/IOKit.framework/Headers/hid/IOHIDDevice.h:315:1: error: expected function body after function declarator
-AVAILABLE_MAC_OS_X_VERSION_10_10_AND_LATER;
-^
+/nix/store/xqlf0dmmzi79mhn7b51shmfqw6lq59y3-stdenv/setup: line 849: cd: ./share/texmf/web2c/: No such file or directory
+builder for ‘/nix/store/q7jhlcqn9cmbdqjkgnax67qk1qwxd2hf-texlive-combined-2015.drv’ failed with exit code 
 ```
-
-I have no clue what that means.
