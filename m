@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Add sinopia, npm registry server
-Date: Mon, 07 Mar 2016 20:52:08 +0000
-Message-ID: <8304.closed.1457383928@nixpkgs.nixlore.dev>
-In-Reply-To: <8304@nixpkgs.nixlore.dev>
-References: <8304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ripple-data-api: use new importer from ripple historical database, that actually works
+Date: Tue, 08 Mar 2016 05:55:00 +0000
+Message-ID: <8225.c193619688@nixpkgs.nixlore.dev>
+In-Reply-To: <8225@nixpkgs.nixlore.dev>
+References: <8225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8304
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8225#issuecomment-193619688
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+(triage) @offlinehacker travis originally failed because something was referencing a missing ripple-data.nix but restarting the build just started tarball creation which is not impacted.
+
+The PR LGTM, :+1:, merge when you like.
