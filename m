@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "nix-shell -p qt5.base" fails on 2nd run
-Date: Mon, 07 Mar 2016 16:20:07 +0000
-Message-ID: <10273.c193325030@nixpkgs.nixlore.dev>
-In-Reply-To: <10273@nixpkgs.nixlore.dev>
-References: <10273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetch-cargo-deps: sh -> bash
+Date: Tue, 08 Mar 2016 11:44:25 +0000
+Message-ID: <10123.c193746033@nixpkgs.nixlore.dev>
+In-Reply-To: <10123@nixpkgs.nixlore.dev>
+References: <10123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10273#issuecomment-193325030
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10123#issuecomment-193746033
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's fixed in unstable, but I can't backport the fix to 15.09 based on our policies. Luckily, 16.03 will come out soon.
+@maurer are you still working on this or can it be closed?
