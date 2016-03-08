@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 16.03-beta tag isn't picked up by git describe
-Date: Tue, 08 Mar 2016 15:55:03 +0000
-Message-ID: <13737.c193836144@nixpkgs.nixlore.dev>
-In-Reply-To: <13737@nixpkgs.nixlore.dev>
-References: <13737@nixpkgs.nixlore.dev>
+Subject: Re: texlive-new: build of trivial packageset fails
+Date: Tue, 08 Mar 2016 15:56:25 +0000
+Message-ID: <13764.c193836952@nixpkgs.nixlore.dev>
+In-Reply-To: <13764@nixpkgs.nixlore.dev>
+References: <13764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13737#issuecomment-193836144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13764#issuecomment-193836952
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, but the main point is to have `git describe` or something similar.
+Yes, that's known and I don't consider it a problem. See the preliminary user docs: https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/typesetting/tex/texlive-new/default.nix#L1
