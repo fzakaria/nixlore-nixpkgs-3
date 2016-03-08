@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zohl" <zohl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: racket: Cannot build, neiter 6.3 nor 6.2.1
-Date: Tue, 08 Mar 2016 09:23:30 +0000
-Message-ID: <13733.c193685376@nixpkgs.nixlore.dev>
-In-Reply-To: <13733@nixpkgs.nixlore.dev>
-References: <13733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_chromiumos_3_14: kernel option fix
+Date: Tue, 08 Mar 2016 09:31:52 +0000
+Message-ID: <13745.c193687493@nixpkgs.nixlore.dev>
+In-Reply-To: <13745@nixpkgs.nixlore.dev>
+References: <13745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13733#issuecomment-193685376
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13745#issuecomment-193687493
+X-GitHub-Login: zohl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just picked it to 16.03 as it was broken there as well. I assume the other guys use workflow that involves rebasing.
+@abbradar, the patch was updated according to your comment, thanks for the advice!
