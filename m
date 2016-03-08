@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: 2.90 -> 2.92
-Date: Tue, 08 Mar 2016 14:55:11 +0000
-Message-ID: <13762.c193813354@nixpkgs.nixlore.dev>
-In-Reply-To: <13762@nixpkgs.nixlore.dev>
-References: <13762@nixpkgs.nixlore.dev>
+Subject: Re: 16.03-beta tag isn't picked up by git describe
+Date: Tue, 08 Mar 2016 15:00:40 +0000
+Message-ID: <13737.c193815027@nixpkgs.nixlore.dev>
+In-Reply-To: <13737@nixpkgs.nixlore.dev>
+References: <13737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13762#issuecomment-193813354
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13737#issuecomment-193815027
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @domenkozar, @vcunat and @astsmtl to be potential reviewers
+When I checkout some random commit, it seems useful to me to have a way to determine the number of commits since the last release branching point and which release was last branched.
