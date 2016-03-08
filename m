@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "mboes" <mboes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spark: Fix tarball hash.
-Date: Tue, 08 Mar 2016 07:29:33 +0000
-Message-ID: <13752.c193646119@nixpkgs.nixlore.dev>
+Date: Tue, 08 Mar 2016 07:30:24 +0000
+Message-ID: <13752.c193646856@nixpkgs.nixlore.dev>
 In-Reply-To: <13752@nixpkgs.nixlore.dev>
 References: <13752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13752#issuecomment-193646119
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13752#issuecomment-193646856
+X-GitHub-Login: mboes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @thoughtpolice, @offlinehacker and @samuelrivas to be potential reviewers
+cc @kevincox
