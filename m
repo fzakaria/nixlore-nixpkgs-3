@@ -1,15 +1,29 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 16.03-beta tag isn't picked up by git describe
-Date: Tue, 08 Mar 2016 14:54:17 +0000
-Message-ID: <13737.c193813070@nixpkgs.nixlore.dev>
-In-Reply-To: <13737@nixpkgs.nixlore.dev>
-References: <13737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] transmission: 2.90 -> 2.92
+Date: Tue, 08 Mar 2016 14:55:09 +0000
+Message-ID: <13762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13737#issuecomment-193813070
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13762
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do we need that tag for anyway? Given that we have rolling releases it's not really clear what the meaning of a "16.03-beta" tag is.
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): NixOS (x
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review transmission"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
+
+This update is mandatory because the old version has been removed from the download servers.
+
+Old link: https://transmission.cachefly.net/transmission-2.90.tar.xz
+
+cc @astsmtl @vcunat @wizeman
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13762
+base-commit: 39305795a775d96377358f263d56fd2d990b13e4
