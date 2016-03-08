@@ -1,23 +1,37 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] modules/users-groups: add shell example
-Date: Tue, 08 Mar 2016 17:04:44 +0000
-Message-ID: <13765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] modules/users-groups: add shell example
+Date: Tue, 08 Mar 2016 17:04:45 +0000
+Message-ID: <13765.patch.56664c5fc65e@nixpkgs.nixlore.dev>
+In-Reply-To: <13765@nixpkgs.nixlore.dev>
+References: <13765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13765/commits/56664c5fc65ee7e474e1c096e0d6c0dd04b52852
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #9872
-
-Cannot use the example attribute, because using $ results in:
-Example: "\${pkgs.bash}/bin/bash"
-Not sure if it’s an escaping bug in the docbook tranformation.
-
-cc @peti
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/13765
-base-commit: 1e2d8bdb790e4acfe74b264ac959241538f34f10
+ nixos/modules/config/users-groups.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+index 277a4264137b..d92deb85d2a5 100644
+--- a/nixos/modules/config/users-groups.nix
++++ b/nixos/modules/config/users-groups.nix
+@@ -121,7 +121,13 @@ let
+         default = pkgs.nologin;
+         defaultText = "pkgs.nologin";
+         example = literalExample "pkgs.bashInteractive";
+-        description = "The path to the user's shell.";
++        description = ''
++          The path to the user's shell. Can use shell derivations,
++          like <literal>pkgs.bashInteractive</literal>. Don’t
++          forget to enable your shell in
++          <literal>programs</literal> if necessary,
++          like <code>programs.zsh.enable = true;</code>.
++        '';
+       };
+ 
+       subUidRanges = mkOption {
