@@ -1,38 +1,32 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?15.09_=E2=86=92_16.03_update_breaks_syncthing_service_with_cust?= =?utf-8?q?om_dataDir?=
-Date: Tue, 08 Mar 2016 20:08:38 +0000
-Message-ID: <13768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openssh: decouple gssapi patch from kerberos
+Date: Tue, 08 Mar 2016 20:22:21 +0000
+Message-ID: <13769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13768
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13769
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When upgrading my system from 15.09 to 16.03-beta the `syncthing` service failed, it was working fine under 15.09 with the following configuration
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): Nix on Arch Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-  services.syncthing = {
-    enable = true;
-    dataDir = "/home/rycee";
-    user = "rycee";
-  };
-```
+Apparently openssh_with_kerberos is prone to breakage when updating the openssh version; see #13595 and #13140.
 
-Turns out that 44788bb2ce5ecb025b63c71226ab613a05a334d3 changed the way the `dataDir` attribute works and changing the configuration to
+cc @benley for the GSSAPI patch and @jxy since I broke openssh_with_kerberos for you :(
 
-```
-  services.syncthing = {
-    enable = true;
-    dataDir = "/home/rycee/.syncthing";
-    user = "rycee";
-  };
-```
-
-fixed the issue. I didn't find any mention of this backwards incompatible change in the corresponding [release log](https://nixos.org/releases/nixos/16.03-beta/nixos-16.03.30.2068621/manual/release-notes.html#sec-releasel/release-notes.html#sec-release-16.03-16.03). It would be nice with an entry for this in the release log.
-
-CC: @garbas, @fazo96
+The GSSAPI patch is useful but maintained by Debian, not upstream, and
+can be slow to update. To avoid breaking openssh_with_kerberos when
+the openssh version is bumped but the GSSAPI patch has not been updated,
+don't enable the GSSAPI patch implicitly but require it to be explicitly
+enabled.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/13768
+GitHub: https://github.com/NixOS/nixpkgs/pull/13769
+base-commit: 52ddcb264b40038b911142bc6945ca331d85c7e1
