@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive-new: build of trivial packageset fails
-Date: Tue, 08 Mar 2016 16:52:16 +0000
-Message-ID: <13764.c193862542@nixpkgs.nixlore.dev>
-In-Reply-To: <13764@nixpkgs.nixlore.dev>
-References: <13764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [wip] Darwin fixes
+Date: Tue, 08 Mar 2016 16:58:14 +0000
+Message-ID: <13727.c193866753@nixpkgs.nixlore.dev>
+In-Reply-To: <13727@nixpkgs.nixlore.dev>
+References: <13727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13764#issuecomment-193862542
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13727#issuecomment-193866753
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe some things were changed, but the TeX stuff is probably useless if you don't plug any packages at all into it. It seems better to fail early. (EDITED to have cleaner wording.)
+@vbgl I'm getting that too now. You can manually edit the file to comment out AVAILABLE_MAC_OS_X_VERSION_10_10_AND_LATER and everything works ok.
+
+I think it has to do with IOKit being 10.10 but Libsystem is still at 10.9. Not a nice fix for it...
