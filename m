@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/cupsd: clarify how to set gutenprint
-Date: Tue, 08 Mar 2016 15:43:01 +0000
-Message-ID: <13763.c193828836@nixpkgs.nixlore.dev>
-In-Reply-To: <13763@nixpkgs.nixlore.dev>
-References: <13763@nixpkgs.nixlore.dev>
+Subject: Re: 16.03-beta tag isn't picked up by git describe
+Date: Tue, 08 Mar 2016 15:51:04 +0000
+Message-ID: <13737.c193833432@nixpkgs.nixlore.dev>
+In-Reply-To: <13737@nixpkgs.nixlore.dev>
+References: <13737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13763#issuecomment-193828836
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13737#issuecomment-193833432
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra, @abbradar and @jgeerds to be potential reviewers
+`git merge-base` can be used to find the branch point as well.
