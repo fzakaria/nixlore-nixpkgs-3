@@ -1,12 +1,12 @@
 From: "heydojo" <heydojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amd-non-free: init @ 15.12
-Date: Tue, 08 Mar 2016 05:10:00 +0000
-Message-ID: <13749.closed.1457413800@nixpkgs.nixlore.dev>
-In-Reply-To: <13749@nixpkgs.nixlore.dev>
-References: <13749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roccat-tools: init at 3.9.0
+Date: Tue, 08 Mar 2016 05:50:52 +0000
+Message-ID: <13682.closed.1457416252@nixpkgs.nixlore.dev>
+In-Reply-To: <13682@nixpkgs.nixlore.dev>
+References: <13682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13682
 X-GitHub-Login: heydojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
