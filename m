@@ -1,16 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Topydo
-Date: Tue, 08 Mar 2016 12:51:18 +0000
-Message-ID: <13751.c193773333@nixpkgs.nixlore.dev>
-In-Reply-To: <13751@nixpkgs.nixlore.dev>
-References: <13751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spark: Fix tarball hash.
+Date: Tue, 08 Mar 2016 13:22:38 +0000
+Message-ID: <13752.c193783017@nixpkgs.nixlore.dev>
+In-Reply-To: <13752@nixpkgs.nixlore.dev>
+References: <13752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13751#issuecomment-193773333
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13752#issuecomment-193783017
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you also add meta information? 
-I don't think there are any other packages depending on `arrow` so updating it shouldn't be an issue.
+Is it possible to change the url then?  Travis appears to be downloading from http://www.eu.apache.org/dist/spark/spark-1.6.0/spark-1.6.0-bin-cdh4.tgz which has the error.
