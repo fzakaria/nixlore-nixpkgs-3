@@ -1,15 +1,22 @@
-From: "kklas" <kklas@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: imsm raid 1 cannot mount properly
-Date: Wed, 09 Mar 2016 18:40:31 +0000
-Message-ID: <13058.closed.1457548831@nixpkgs.nixlore.dev>
-In-Reply-To: <13058@nixpkgs.nixlore.dev>
-References: <13058@nixpkgs.nixlore.dev>
+Subject: Re: wpa_supplicant starts before wlan interface is ready
+Date: Wed, 09 Mar 2016 19:32:49 +0000
+Message-ID: <13136.c194469216@nixpkgs.nixlore.dev>
+In-Reply-To: <13136@nixpkgs.nixlore.dev>
+References: <13136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13058
-X-GitHub-Login: kklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13136#issuecomment-194469216
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@globin looks like it's broken again on nixos-unstable, even with the changes from that commit. 
+
+```
+~/nixos (master↑) sudo systemctl show wpa_supplicant | grep network
+WantedBy=network.target
+Before=shutdown.target network.target
+After=sysinit.target network-interfaces.target systemd-journald.socket system.slice basic.target
+```
