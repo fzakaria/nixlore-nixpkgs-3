@@ -1,17 +1,28 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chrome segfault
-Date: Wed, 09 Mar 2016 21:16:11 +0000
-Message-ID: <13782.c194509829@nixpkgs.nixlore.dev>
-In-Reply-To: <13782@nixpkgs.nixlore.dev>
-References: <13782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ruby.dev
+Date: Wed, 09 Mar 2016 21:21:56 +0000
+Message-ID: <13601.c194511534@nixpkgs.nixlore.dev>
+In-Reply-To: <13601@nixpkgs.nixlore.dev>
+References: <13601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13782#issuecomment-194509829
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13601#issuecomment-194511534
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  I already checked that, sse2 appears in the ouput (Ivy Bridge hardware, so yea..)
+Thanks for the inspiration. How about like this ^ 0135df8adb4e365cafc629d3c812870ff6da8a65
 
-But unless I'm missing something, it doesn't actually appear in any of the output you list. There's ssse3, sse4_1, and sse4_2, but no sse2. If it's blindly checking for sse2, that could confuse it.
+I think the rubyEngine passthrough covers the name already. On jruby's irb I get:
+
+```
+irb(main):001:0> RUBY_ENGINE
+=> "jruby"
+irb(main):002:0> RUBY_ENGINE_VERSION
+=> "9.0.5.0"
+irb(main):003:0> RUBY_VERSION
+=> "2.2.3"
+```
+
+I also had a brief look to produce a jruby.dev version and if gems could be installed by swapping ruby = jruby but it's a bit too much effort for now. Do you know what all the passtrough are for ? It seems to me that we should just be exporting the ruby.engine ruby.engineVersion and ruby.version and infer the libPath and gemPath ? I'm happy do discuss all of this on IRC if you want.
