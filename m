@@ -1,19 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: faust2 won't build anymore
-Date: Tue, 08 Mar 2016 22:50:24 +0000
-Message-ID: <12749.c194004552@nixpkgs.nixlore.dev>
-In-Reply-To: <12749@nixpkgs.nixlore.dev>
-References: <12749@nixpkgs.nixlore.dev>
+Subject: Re: EC2 EBS instances use ephemeral disks for /nix unionfs
+Date: Wed, 09 Mar 2016 20:18:42 +0000
+Message-ID: <12613.c194489835@nixpkgs.nixlore.dev>
+In-Reply-To: <12613@nixpkgs.nixlore.dev>
+References: <12613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12749#issuecomment-194004552
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12613#issuecomment-194489835
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the problem is that the makefile passes `-D$(llvm-config --version)` to gcc, which ends up being an invalid macro name (cannot start with a digit), resulting in the `macro names must be identifiers` error.Patching out `-D$(LLVM_VERSION)` from `Makefile.unix` makes the problem go away.
+Hmm, I also hit the same problem as @cransom that my EC2 machine has become unbootable after upgrading it to 15.09 with exactly the same error that is shown in the system log... :(
 
-Beyond that hurdle is another issue with undefined references. There are some conditonals in a header file that depend on macro symbols that are never defined, resulting in undefined reference errors; I manually patched the makefile to pass these as appropriate for the detected llvm version. Feels like a terrible hack, but it fixes the build (on my system, anyway).
-
-Does this sound crazy or should I create a PR for this?
+Is this fix already part of the 15.09 release? I tried building against the latest 15.09 branch but it didn't seem to work for me :(
