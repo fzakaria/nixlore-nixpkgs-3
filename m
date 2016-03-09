@@ -1,15 +1,25 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] thttpd: update from 2.26 to 2.27
-Date: Wed, 09 Mar 2016 01:16:30 +0000
-Message-ID: <13775.c194053686@nixpkgs.nixlore.dev>
-In-Reply-To: <13775@nixpkgs.nixlore.dev>
-References: <13775@nixpkgs.nixlore.dev>
+Subject: Re: Github's response to the issues with the CocoaPods repository may be relevant to this repository
+Date: Wed, 09 Mar 2016 01:24:24 +0000
+Message-ID: <13774.c194055002@nixpkgs.nixlore.dev>
+In-Reply-To: <13774@nixpkgs.nixlore.dev>
+References: <13774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13775#issuecomment-194053686
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13774#issuecomment-194055002
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @aristidb, @aszlig and @edolstra to be potential reviewers
+Quoting from GitHub's response, linked above:
+
+```
+there have been approximately 1.1 Million clones/fetches from CocoaPods/Specs in the past week.
+```
+
+For comparison, the nixpkgs repo has seen 2319 clones in the time period 02.25--03.09, peaking at 298 clones (according to https://github.com/NixOS/nixpkgs/graphs/traffic).
+
+EDIT: to be clear, I'm not dismissing the issue, only comparing numbers. Also the traffic page lacks data on fetches, it's not quite an apples to apples comparison.
+
+EDIT 2: end users should use channels, which are served by nixos.org; even if NixOS became super popular, github traffic might not increase that much.
