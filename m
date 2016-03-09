@@ -1,22 +1,50 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libotr: upgrade v4, remove v3, and pidgin-otr for CVE-2016-2851
-Date: Wed, 09 Mar 2016 21:45:59 +0000
-Message-ID: <13795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libotr_3_2: remove, not updated since 2012, and unused.
+Date: Wed, 09 Mar 2016 21:46:00 +0000
+Message-ID: <13795.patch.6b4a70c67240@nixpkgs.nixlore.dev>
+In-Reply-To: <13795@nixpkgs.nixlore.dev>
+References: <13795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13795/commits/6b4a70c67240097a669ba3660e2aebde7074e4ee
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- [x] Built on platform(s): NixOS
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/13795
-base-commit: 728cf25e168072212ba5aed51be386170e608bc4
+ pkgs/development/libraries/libotr/3.2.nix | 11 -----------
+ pkgs/top-level/all-packages.nix           |  2 --
+ 2 files changed, 13 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libotr/3.2.nix
+
+diff --git a/pkgs/development/libraries/libotr/3.2.nix b/pkgs/development/libraries/libotr/3.2.nix
+deleted file mode 100644
+index 7dd6226a6981..000000000000
+--- a/pkgs/development/libraries/libotr/3.2.nix
++++ /dev/null
+@@ -1,11 +0,0 @@
+-{stdenv, fetchurl, libgcrypt}:
+-
+-stdenv.mkDerivation {
+-  name = "libotr-3.2.1";
+-  src = fetchurl {
+-    url = http://www.cypherpunks.ca/otr/libotr-3.2.0.tar.gz;
+-    sha256 = "14v6idnqpp2vhgir9bzp1ay2gmhqsb8iavrkwmallakfwch9sfyq";
+-  };
+-
+-  propagatedBuildInputs = [libgcrypt];
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 011bfdd5459b..84fbd463fddf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7805,8 +7805,6 @@ let
+ 
+   libotr = callPackage ../development/libraries/libotr { };
+ 
+-  libotr_3_2 = callPackage ../development/libraries/libotr/3.2.nix { };
+-
+   libp11 = callPackage ../development/libraries/libp11 { };
+ 
+   libpar2 = callPackage ../development/libraries/libpar2 { };
