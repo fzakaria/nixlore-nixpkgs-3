@@ -1,74 +1,63 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rgbds: init at 0.2.4
-Date: Wed, 09 Mar 2016 04:43:54 +0000
-Message-ID: <13784.patch.f0e5910c24f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wla-dx: init at 8189fe8d
+Date: Wed, 09 Mar 2016 04:43:55 +0000
+Message-ID: <13784.patch.4939b6848f60@nixpkgs.nixlore.dev>
 In-Reply-To: <13784@nixpkgs.nixlore.dev>
 References: <13784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13784/commits/f0e5910c24f36a36d11ec70b6f1713056067cb28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13784/commits/4939b6848f600e20baad00a31bd9734554a6191e
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix                          |  1 +
- pkgs/development/compilers/rgbds/default.nix | 22 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 3 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/compilers/rgbds/default.nix
+ pkgs/development/compilers/wla-dx/default.nix | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/compilers/wla-dx/default.nix
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 4c552946667b..1d3544b1077b 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -212,6 +212,7 @@
-   matejc = "Matej Cotman <cotman.matej@gmail.com>";
-   mathnerd314 = "Mathnerd314 <mathnerd314.gph+hs@gmail.com>";
-   matthiasbeyer = "Matthias Beyer <mail@beyermatthias.de>";
-+  mbauer = "Matthew Bauer <mjbauer95@gmail.com>";
-   maurer = "Matthew Maurer <matthew.r.maurer+nix@gmail.com>";
-   mbakke = "Marius Bakke <ymse@tuta.io>";
-   mbe = "Brandon Edens <brandonedens@gmail.com>";
-diff --git a/pkgs/development/compilers/rgbds/default.nix b/pkgs/development/compilers/rgbds/default.nix
+diff --git a/pkgs/development/compilers/wla-dx/default.nix b/pkgs/development/compilers/wla-dx/default.nix
 new file mode 100644
-index 000000000000..827dd774e788
+index 000000000000..535868bee3ba
 --- /dev/null
-+++ b/pkgs/development/compilers/rgbds/default.nix
-@@ -0,0 +1,22 @@
-+{stdenv, fetchFromGitHub, yacc}:
++++ b/pkgs/development/compilers/wla-dx/default.nix
+@@ -0,0 +1,24 @@
++{stdenv, fetchFromGitHub, cmake}:
 +
 +stdenv.mkDerivation rec {
-+  name = "rgbds-${version}";
-+  version = "0.2.4";
++  name = "wla-dx-git-2016-02-27";
 +  src = fetchFromGitHub {
-+    owner = "bentley";
-+    repo = "rgbds";
-+    rev = "v${version}";
-+    sha256 = "0dwq0p9g1lci8sm12a2rfk0g33z2vr75x78zdf1g84djwbz8ipc6";
++    owner = "vhelin";
++    repo = "wla-dx";
++    rev = "8189fe8d5620584ea16563875ff3c5430527c86a";
++    sha256 = "02zgkcyfx7y8j6jvyi12lm29fydnd7m3rxv6g2psv23fyzmpkkir";
 +  };
-+  nativeBuildInputs = [ yacc ];
-+  installFlags = "PREFIX=\${out}";
++  installPhase = ''
++    mkdir -p $out/bin
++    install binaries/* $out/bin
++  '';
++  nativeBuildInputs = [ cmake ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = "https://www.anjbe.name/rgbds/";
-+    description = "An assembler/linker package that produces Game Boy programs";
-+    license = licenses.free;
++    homepage = "http://www.villehelin.com/wla.html";
++    description = "Yet Another GB-Z80/Z80/6502/65C02/6510/65816/HUC6280/SPC-700 Multi Platform Cross Assembler Package";
++    license = licenses.gpl2;
 +    maintainers = with maintainers; [ mbauer ];
 +    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 512471b40578..07ab3a6f773c 100644
+index 07ab3a6f773c..a75516439c74 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5107,6 +5107,8 @@ let
-     ocaml = ocaml_3_08_0;
-   };
+@@ -5227,6 +5227,8 @@ let
  
-+  rgbds = callPackage ../development/compilers/rgbds { };
+   win32hello = callPackage ../development/compilers/visual-c++/test { };
+ 
++  wla-dx = callPackage ../development/compilers/wla-dx { };
 +
-   rtags = callPackage ../development/tools/rtags/default.nix {};
- 
-   rustcMaster = callPackage ../development/compilers/rustc/head.nix {};
+   wrapCCWith = ccWrapper: libc: extraBuildCommands: baseCC: ccWrapper {
+     nativeTools = stdenv.cc.nativeTools or false;
+     nativeLibc = stdenv.cc.nativeLibc or false;
