@@ -1,15 +1,15 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chrome segfault
-Date: Thu, 10 Mar 2016 06:59:55 +0000
-Message-ID: <13782.c194704143@nixpkgs.nixlore.dev>
-In-Reply-To: <13782@nixpkgs.nixlore.dev>
-References: <13782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11_legacy304: fix evaluation on 16.03
+Date: Thu, 10 Mar 2016 07:54:30 +0000
+Message-ID: <13799.c194720886@nixpkgs.nixlore.dev>
+In-Reply-To: <13799@nixpkgs.nixlore.dev>
+References: <13799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13782#issuecomment-194704143
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13799#issuecomment-194720886
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To me, this looks like grep segfaults and therefore the return code != 0. Again, if I execute the launch script without the wrapper, it works just fine.
+Did you try running with the updated driver?
