@@ -1,50 +1,50 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] colord: fix udev rules, add sane support
-Date: Thu, 10 Mar 2016 23:03:06 +0000
-Message-ID: <13823.patch.cf9ddb27d6aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] colord-kde: fix build
+Date: Thu, 10 Mar 2016 23:03:07 +0000
+Message-ID: <13823.patch.4ebc7f74f7b8@nixpkgs.nixlore.dev>
 In-Reply-To: <13823@nixpkgs.nixlore.dev>
 References: <13823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13823/commits/cf9ddb27d6aa53826f7191cbddb561a05554018c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13823/commits/4ebc7f74f7b80a44218bbc272c4d4b9350efac6b
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/colord/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/colord-kde/default.nix                   | 3 +++
+ pkgs/tools/misc/colord-kde/fix_check_include_files.patch | 9 +++++++++
+ 2 files changed, 12 insertions(+)
+ create mode 100644 pkgs/tools/misc/colord-kde/fix_check_include_files.patch
 
-diff --git a/pkgs/tools/misc/colord/default.nix b/pkgs/tools/misc/colord/default.nix
-index 3ba5a138e5a7..7e6c3f30784e 100644
---- a/pkgs/tools/misc/colord/default.nix
-+++ b/pkgs/tools/misc/colord/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchzip, fetchgit, bashCompletion
- , glib, polkit, pkgconfig, intltool, gusb, libusb1, lcms2, sqlite, systemd, dbus
- , automake, autoconf, libtool, gtk_doc, which, gobjectIntrospection, argyllcms
--, libgudev }:
-+, libgudev, sane-backends }:
+diff --git a/pkgs/tools/misc/colord-kde/default.nix b/pkgs/tools/misc/colord-kde/default.nix
+index 606595f46057..52e1845b300f 100644
+--- a/pkgs/tools/misc/colord-kde/default.nix
++++ b/pkgs/tools/misc/colord-kde/default.nix
+@@ -14,6 +14,9 @@ stdenv.mkDerivation {
  
- stdenv.mkDerivation rec {
-   name = "colord-1.2.12";
-@@ -14,7 +14,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [ colord libX11 libXrandr lcms2 kdelibs ];
+ 
++  patches = [ ./fix_check_include_files.patch ];
++  patchFlags = [ "-p0" ];
++
    enableParallelBuilding = true;
  
-   configureFlags = [
--    "--with-udevrulesdir=$out/lib/udev/rules.d"
-+    "--enable-sane"
-+    "--with-udevrulesdir=$(out)/lib/udev/rules.d"
-     "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
-     "--localstatedir=/var"
-     "--disable-bash-completion"
-@@ -27,7 +28,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   buildInputs = [ glib polkit pkgconfig intltool gusb libusb1 lcms2 sqlite systemd dbus gobjectIntrospection
--                  bashCompletion argyllcms automake autoconf libgudev ];
-+                  bashCompletion argyllcms automake autoconf libgudev sane-backends ];
- 
-   postInstall = ''
-     mkdir -p $out/etc/bash_completion.d
+   meta = {
+diff --git a/pkgs/tools/misc/colord-kde/fix_check_include_files.patch b/pkgs/tools/misc/colord-kde/fix_check_include_files.patch
+new file mode 100644
+index 000000000000..16d14a6a647a
+--- /dev/null
++++ b/pkgs/tools/misc/colord-kde/fix_check_include_files.patch
+@@ -0,0 +1,9 @@
++--- CMakeLists.txt.orig	2013-05-01 05:04:34.000000000 +1000
+++++ CMakeLists.txt	2015-12-10 20:43:51.351800988 +1100
++@@ -9,6 +9,7 @@
++ include(FindPkgConfig)
++ include(KDE4Defaults)
+++include(CheckIncludeFiles)
++ include(ConfigureChecks.cmake)
++ 
++ message(STATUS "X randr is required, found: " ${XRANDR_1_3_FOUND})
+\ No newline at end of file
