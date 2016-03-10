@@ -1,37 +1,30 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kernel: 4.4.4 -> 4.4.5
-Date: Thu, 10 Mar 2016 01:39:57 +0000
-Message-ID: <13803.patch.7c904201197a@nixpkgs.nixlore.dev>
-In-Reply-To: <13803@nixpkgs.nixlore.dev>
-References: <13803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia_x11_legacy304: 304.125 -> 304.131
+Date: Thu, 10 Mar 2016 01:42:38 +0000
+Message-ID: <13804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13803/commits/7c904201197ac9cc440748c60b78b1ec4d9113d2
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13804
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-4.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done:
+- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [X] Built on platform(s): NixOS
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+  github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.4.nix b/pkgs/os-specific/linux/kernel/linux-4.4.nix
-index 6819dfedb137..36181308a8be 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.4.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, perl, buildLinux, ... } @ args:
- 
- import ./generic.nix (args // rec {
--  version = "4.4.4";
-+  version = "4.4.5";
-   extraMeta.branch = "4.4";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0b4190mwmxf329n16yl32my7dfi02pi7qf39a8v61sl9b2gxffad";
-+    sha256 = "1daavrj2msl85aijh1izfm1cwf14c7mi75hldzidr1h2v629l89h";
-   };
- 
-   kernelPatches = args.kernelPatches;
+---
+
+Thanks to the great commit message in 6257425dabe7ad9190d7e5d5fab3d0bc5dad366e
+(thank you edwtjo) I was able to go back and find out the patch which
+was causing build failures is no longer necessary after upgrading
+this legacy driver.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13804
+base-commit: 8c44d5bea3836ec96a8ea76c8c3466d99ddec182
