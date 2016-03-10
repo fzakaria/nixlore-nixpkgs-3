@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "yokto" <yokto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] man-db > man
-Date: Thu, 10 Mar 2016 15:56:01 +0000
-Message-ID: <13816.c194919776@nixpkgs.nixlore.dev>
-In-Reply-To: <13816@nixpkgs.nixlore.dev>
-References: <13816@nixpkgs.nixlore.dev>
+Subject: Re: KDE shutting down when idle
+Date: Thu, 10 Mar 2016 15:59:37 +0000
+Message-ID: <13808.c194923174@nixpkgs.nixlore.dev>
+In-Reply-To: <13808@nixpkgs.nixlore.dev>
+References: <13808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13816#issuecomment-194919776
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13808#issuecomment-194923174
+X-GitHub-Login: yokto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra, @jgillich and @gridaphobe to be potential reviewers
+I think it's the Screen Energy Saving option. Just now, I turned it to one minute and after it comes back plasma isn't there anymore (only the windows are left).
