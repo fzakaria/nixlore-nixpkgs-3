@@ -1,15 +1,22 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fzf: 0.11.1 -> 0.11.4
-Date: Thu, 10 Mar 2016 12:03:33 +0000
-Message-ID: <13793.c194813048@nixpkgs.nixlore.dev>
-In-Reply-To: <13793@nixpkgs.nixlore.dev>
-References: <13793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustRegistry: 2016-02-25 -> 2016-03-10
+Date: Thu, 10 Mar 2016 12:05:46 +0000
+Message-ID: <13811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13793#issuecomment-194813048
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13811
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the inclusion of the second commit intentional? Seems sensible, just making sure.
+###### Things done:
+- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [X] Built on platform(s): NixOS
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13811
+base-commit: d30b6f6a7b9df6fe4a64841248a6fd287472cb33
