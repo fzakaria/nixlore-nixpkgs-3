@@ -1,38 +1,31 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Use HTTPS for all URLs
-Date: Thu, 10 Mar 2016 11:08:21 +0000
-Message-ID: <13809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xpra: 0.14.19/0.15.3 -> 0.16.2
+Date: Thu, 10 Mar 2016 11:09:29 +0000
+Message-ID: <13810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13809
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13810
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did some searching for previous discussion on this, but it's hard to search for, so let me know if there is some.
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [ ] Built on platform(s): NixOS / OSX / Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-We should use HTTPS for all URLs (for URLs that aren't available over HTTPS, we should push the webmasters to adopt it ASAP). Unfortunately, there are a lot of URLs to change (see below).
+Fixes issue #<insert id>
 
-I'm going to start by working on the generated URLs first, e.g. inside emacs packages, because these take up a huge chunk of the load and can be remedied with little effort. However, there are lot of other URLs that will likely require individual attention, so I thought it would be nice to open a tracking issue to keep tabs on progress.
-
-Is a check for this something we should add to the `CONTRIBUTING.md` or the pull request template?
-### Steps to reproduce
-
-```
-$ cd workspace/nixpkgs
-$ grep -r 'http://' * | wc -l
-```
-### Expected result
-
-```
-0
-```
-### Actual result
-
-```
-24415
-```
+cc @<maintainer>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/13809
+
+_Please note, that points are not mandatory, but rather desired._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13810
+base-commit: f412fb1e876ec8787ee33b277f0c55c7b807826a
