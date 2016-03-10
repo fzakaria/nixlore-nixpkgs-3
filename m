@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "yokto" <yokto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust2: fix build
-Date: Thu, 10 Mar 2016 15:32:13 +0000
-Message-ID: <13815.merged.1457623933@nixpkgs.nixlore.dev>
-In-Reply-To: <13815@nixpkgs.nixlore.dev>
-References: <13815@nixpkgs.nixlore.dev>
+Subject: Re: KDE shutting down when idle
+Date: Thu, 10 Mar 2016 15:38:09 +0000
+Message-ID: <13808.c194908741@nixpkgs.nixlore.dev>
+In-Reply-To: <13808@nixpkgs.nixlore.dev>
+References: <13808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13815
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13808#issuecomment-194908741
+X-GitHub-Login: yokto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 585a9c2fa75a4c3dd4223928eab522f91465c275.
+It logs the user out
