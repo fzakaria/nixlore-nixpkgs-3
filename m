@@ -1,45 +1,40 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] colord color management daemon
-Date: Thu, 10 Mar 2016 23:03:02 +0000
-Message-ID: <13823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] argyllcms: 1.8.2 -> 1.8.3
+Date: Thu, 10 Mar 2016 23:03:03 +0000
+Message-ID: <13823.patch.e81c487ba275@nixpkgs.nixlore.dev>
+In-Reply-To: <13823@nixpkgs.nixlore.dev>
+References: <13823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13823/commits/e81c487ba275ca1af7a81bcd287fd51380d277d0
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- [x] Built on platform(s): NixOS
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-This should bring color management support to NixOS. We might want to enable it by default in GNOME3 and KDE{4,5} -- they have (supposedly) good integration with it and allow users to control it via their control panels. This would benefit even people who don't know anything about color management because it can load color profiles from monitors via EDID. I haven't however tested it in GNOME3/KDE -- instead I use XFCE + xiccd (a helper daemon for DEs without color management support).
-
-Testing procedure:
-
-a) Setup (in DEs this can be done via control panels):
-1. Build with this enabled, log in into DE with color management support (or run xiccd)
-2. `colormgr import-profile ${colord}/share/color/icc/colord/SwappedRedAndGreen.icc`;
-3. `colormgr get-devices`;
-4. `colormgr device-add-profile your_device_path imported_profile_path`;
-5. `colormgr device-make-profile-default your_device_path imported_profile_path`.
-
-b) Actual test:
-1. Open GIMP and some image;
-2. Preferences -> Color management;
-3. Tick and untick "Attempt to use system color profile", verify that color distorts.
-
-c) Teardown:
-1. `colormgr delete-profile imported_profile_path`.
-
-cc @lethalman (GNOME)
-cc @ttuegel (KDE, notice that `colord-kde` for KDE4 is broken now)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/13823
-base-commit: cc53e62644db04ed4536e8bd1b54af1b2ead4d0f
+ pkgs/tools/graphics/argyllcms/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/argyllcms/default.nix b/pkgs/tools/graphics/argyllcms/default.nix
+index fce383dcc9c4..3c7af45f81dd 100644
+--- a/pkgs/tools/graphics/argyllcms/default.nix
++++ b/pkgs/tools/graphics/argyllcms/default.nix
+@@ -2,7 +2,7 @@
+ , libXrender, libXext, libtiff, libjpeg, libpng, libXScrnSaver, writeText
+ , libXdmcp, libXau, lib, openssl, zlib }:
+ let
+-  version = "1.8.2";
++  version = "1.8.3";
+  in
+ stdenv.mkDerivation rec {
+   name = "argyllcms-${version}";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     # Kind of flacky URL, it was reaturning 406 and inconsistent binaries for a
+     # while on me. It might be good to find a mirror
+     url = "http://www.argyllcms.com/Argyll_V${version}_src.zip";
+-    sha256 = "0hnsciwak5chy4a421l8fz7amxzg8kbmy57a07dn460gdg6r63cy";
++    sha256 = "00ggh47qzb3xyl8rnppwxa6j113lr38aiwvsfyxwgs51aqmvq7bd";
+ 
+     # The argyllcms web server doesn't like curl ...
+     curlOpts = "--user-agent 'Mozilla/5.0'";
