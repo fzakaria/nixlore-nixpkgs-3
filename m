@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] man-db > man
-Date: Thu, 10 Mar 2016 16:17:51 +0000
-Message-ID: <13816.c194931294@nixpkgs.nixlore.dev>
-In-Reply-To: <13816@nixpkgs.nixlore.dev>
-References: <13816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11_legacy304: fix evaluation on 16.03
+Date: Thu, 10 Mar 2016 16:22:01 +0000
+Message-ID: <13799.c194933035@nixpkgs.nixlore.dev>
+In-Reply-To: <13799@nixpkgs.nixlore.dev>
+References: <13799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13816#issuecomment-194931294
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13799#issuecomment-194933035
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I prefer having a pager by default so I'm :-1: on this.
+You're welcome! nox-review was trying to build it :) glad to help out.
