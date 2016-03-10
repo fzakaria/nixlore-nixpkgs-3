@@ -1,24 +1,30 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11_legacy304: fix evaluation on 16.03
-Date: Thu, 10 Mar 2016 12:35:50 +0000
-Message-ID: <13799.c194820837@nixpkgs.nixlore.dev>
-In-Reply-To: <13799@nixpkgs.nixlore.dev>
-References: <13799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] add go-upower-notify
+Date: Thu, 10 Mar 2016 12:37:19 +0000
+Message-ID: <13812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13799#issuecomment-194820837
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13812
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I don't have any compatible hardware. 
+Adding go-upower-notify
+Upgrading go-dbus was a prereq.
+Also adding yeshup which is very useful to launch upower-notify.
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): NixOS / ~~OSX~~ / Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-Sent from my iPhone
+---
 
-> On Mar 10, 2016, at 1:54 AM, Vladimír Čunát notifications@github.com wrote:
-> 
-> Did you try running with the updated driver?
-> 
-> —
-> Reply to this email directly or view it on GitHub.
+_Please note, that points are not mandatory, but rather desired._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13812
+base-commit: 0f6e93d9d04762da2385b2bb4837139077f91183
