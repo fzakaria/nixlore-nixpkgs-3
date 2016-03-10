@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add wla-dx and rgbds
-Date: Thu, 10 Mar 2016 10:04:47 +0000
-Message-ID: <13784.merged.1457604287@nixpkgs.nixlore.dev>
-In-Reply-To: <13784@nixpkgs.nixlore.dev>
-References: <13784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thttpd: update from 2.26 to 2.27
+Date: Thu, 10 Mar 2016 10:05:41 +0000
+Message-ID: <13802.c194768468@nixpkgs.nixlore.dev>
+In-Reply-To: <13802@nixpkgs.nixlore.dev>
+References: <13802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13784
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13802#issuecomment-194768468
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73de4019f025d6d1e77f5e530799a7a34e2015f9.
+This package lacks a maintainer in the meta attributes—would you like to maintain it? If you decide to become a maintainer you can add your github handle & name in `lib/maintainers.nix`
