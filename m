@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python34 pillow: add build input lcms2
-Date: Thu, 10 Mar 2016 09:43:11 +0000
-Message-ID: <13806.c194758259@nixpkgs.nixlore.dev>
-In-Reply-To: <13806@nixpkgs.nixlore.dev>
-References: <13806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thttpd: update from 2.26 to 2.27
+Date: Thu, 10 Mar 2016 09:49:02 +0000
+Message-ID: <13802.c194760607@nixpkgs.nixlore.dev>
+In-Reply-To: <13802@nixpkgs.nixlore.dev>
+References: <13802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13806#issuecomment-194758259
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13802#issuecomment-194760607
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's just remove it as a conditional then. It now covers all interpreters we support.
+I have tested your changes locally and everything works fine :+1: . However to get this commit merged it has to follow our commit naming rules over [here](http://hydra.nixos.org/build/32966504/download/1/nixpkgs/manual.html#idm140737318930112) (`thttpd: 2.26 -> 2.27`).
