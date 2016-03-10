@@ -1,15 +1,15 @@
-From: "pjotrp" <pjotrp@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-1.7 wants to install in /etc
-Date: Tue, 08 Mar 2016 09:48:10 +0000
-Message-ID: <2824.c193692179@nixpkgs.nixlore.dev>
-In-Reply-To: <2824@nixpkgs.nixlore.dev>
-References: <2824@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_ristretto_misbehaves_=E2=80=93_no_image_display,_can't_brow?= =?utf-8?q?se_images?=
+Date: Thu, 10 Mar 2016 13:02:03 +0000
+Message-ID: <2946.c194832690@nixpkgs.nixlore.dev>
+In-Reply-To: <2946@nixpkgs.nixlore.dev>
+References: <2946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2824#issuecomment-193692179
-X-GitHub-Login: pjotrp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2946#issuecomment-194832690
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, very usable. See my https://github.com/pjotrp/guix-notes
+`ristretto` works on xmonad nowadays.
