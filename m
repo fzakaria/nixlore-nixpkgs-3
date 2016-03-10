@@ -1,15 +1,24 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "yokto" <yokto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calligra: 2.9.8 -> 2.9.11
-Date: Thu, 10 Mar 2016 10:13:10 +0000
-Message-ID: <13807.c194773340@nixpkgs.nixlore.dev>
-In-Reply-To: <13807@nixpkgs.nixlore.dev>
-References: <13807@nixpkgs.nixlore.dev>
+Subject: KDE shutting down when idle
+Date: Thu, 10 Mar 2016 10:21:02 +0000
+Message-ID: <13808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13807#issuecomment-194773340
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13808
+X-GitHub-Login: yokto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @abbradar, @Phreedom and @urkud to be potential reviewers
+## Basic info
+
+unstable branch
+loginmanager: sddm
+## Describe your issue here
+
+KDE just randomly shuts down when i'm afk. As far as I can see there are no errors anywhere it just shutsdown.
+
+[xsession-errors.txt](https://github.com/NixOS/nixpkgs/files/166920/xsession-errors.txt)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13808
