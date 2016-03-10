@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: expected function body after function declarator AVAILABLE_MAC_OS_X_VERSION_10_10_AND_LATER in IOHIDDevice.h
-Date: Thu, 10 Mar 2016 04:21:08 +0000
-Message-ID: <13779.c194656726@nixpkgs.nixlore.dev>
-In-Reply-To: <13779@nixpkgs.nixlore.dev>
-References: <13779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add wla-dx and rgbds
+Date: Thu, 10 Mar 2016 04:39:24 +0000
+Message-ID: <13784.c194659533@nixpkgs.nixlore.dev>
+In-Reply-To: <13784@nixpkgs.nixlore.dev>
+References: <13784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13779#issuecomment-194656726
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13784#issuecomment-194659533
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Main reason is that it wasn't trivial when I tried bumping the versions, so I made them inconsistent instead. I'd love for someone to take care of bumping the remaining ones and ironing out issues that arise. It can be a bit of a delicate dance though, given the relationship with the bootstrap tools.
+Could someone just confirm for me that it works on a Linux system? There's no reason why it shouldn't work I just don't want to run into any weird compatibility issues. I'll be home over the weekend to get to my NixOS laptop.
