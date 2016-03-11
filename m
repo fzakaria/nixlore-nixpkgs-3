@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sqalchemy: 1.0.10 -> 1.0.12
-Date: Fri, 11 Mar 2016 09:50:16 +0000
-Message-ID: <13817.c195299495@nixpkgs.nixlore.dev>
-In-Reply-To: <13817@nixpkgs.nixlore.dev>
-References: <13817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh: 7.2p1 -> 7.2p2 for OSA x11fwd.adv
+Date: Fri, 11 Mar 2016 09:52:14 +0000
+Message-ID: <13824.merged.1457689934@nixpkgs.nixlore.dev>
+In-Reply-To: <13824@nixpkgs.nixlore.dev>
+References: <13824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13817#issuecomment-195299495
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13824
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've compiled it locally, merging.
+Merged into master as b7fe9712ddb95969d2e8fc33715d553e19995c70.
