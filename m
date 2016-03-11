@@ -1,17 +1,21 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add jo
-Date: Fri, 11 Mar 2016 12:39:11 +0000
-Message-ID: <13834.c195350318@nixpkgs.nixlore.dev>
-In-Reply-To: <13834@nixpkgs.nixlore.dev>
-References: <13834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] hypothesis: 1.14.0 -> 3.1.0
+Date: Fri, 11 Mar 2016 12:44:22 +0000
+Message-ID: <13835.c195351198@nixpkgs.nixlore.dev>
+In-Reply-To: <13835@nixpkgs.nixlore.dev>
+References: <13835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13834#issuecomment-195350318
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13835#issuecomment-195351198
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm I don't like this either. The output looks totally quirky and it introduces just another build description file with a different less flexible syntax (`.upstream` instead of nix—great). It further makes judging about expressions hard because I assume that all manual changes (like the redundant `buildInputs`) will be undone by the next auto update. I don't think that this is generally accepted either. I have first heard about it in this pr https://github.com/NixOS/nixpkgs/pull/13819.
+I think the best option would be to fix errors as much as possible (which could require some work). An alternative would be to 1) rename `hypothesis` into `hypothesis1` 2) make sure that all derivations that did depend on  `hypothesis`  now depend on `hypothesis1` and then 3) introduce `hypothesis` with the desired version.
 
-@markus1189 I am curious why you have decided to use `update-walker`. How have you heard of it?
+`hypothesis` could be an alias to `hypothesis3` but I am not sure if this will be the best option on the long run (we tend to prefer one version maintained).
+
+Considering the amount of changes, the `python-wip` (build by this hydra instance https://headcounter.org/hydra/jobset/iElectric/python-wip) could be a good first destination.
+
+Also, could it be possible to have 1 commit for each package update (makes it easier to track down)?
