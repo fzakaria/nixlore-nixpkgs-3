@@ -1,39 +1,55 @@
 From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] glance: 11.0.0 -> 11.0.1
-Date: Fri, 11 Mar 2016 12:07:23 +0000
-Message-ID: <13835.patch.a6fb48aadfe7@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] gmusicapi: fix dependency to gpsoauth
+Date: Fri, 11 Mar 2016 12:07:24 +0000
+Message-ID: <13835.patch.614af92b0e71@nixpkgs.nixlore.dev>
 In-Reply-To: <13835@nixpkgs.nixlore.dev>
 References: <13835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13835/commits/a6fb48aadfe763fe3a5213f4a1bee44e158ade91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13835/commits/614af92b0e719ff48047293f46b2d67fbe31626a
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+There is a newer version of gmusicapi depending on a newer version of
+gpsoauth but I had problems building it. I leave updating gmusicapi as
+an exercise to the maintainer.
 ---
- pkgs/applications/virtualization/openstack/glance.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/openstack/glance.nix b/pkgs/applications/virtualization/openstack/glance.nix
-index 3cfe8dc527c9..312c63ac1171 100644
---- a/pkgs/applications/virtualization/openstack/glance.nix
-+++ b/pkgs/applications/virtualization/openstack/glance.nix
-@@ -3,14 +3,14 @@
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 494ecb3ed2cd..a02687ff562a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5646,6 +5646,18 @@ in modules // {
+       sha256 = "1zji4cgylyzz97cz69lywkbsn5nvvzrhk7iaqnpqpfvj9gwdchwn";
+     };
  
- pythonPackages.buildPythonApplication rec {
-   name = "glance-${version}";
--  version = "11.0.0";
-+  version = "11.0.1";
-   namePrefix = "";
++    disabled = isPy3k;
++
++    gpsoauth-old = buildPythonPackage rec {
++      version = "0.0.4";
++      name = "gpsoauth-${version}";
++      src = pkgs.fetchurl {
++        url = "https://pypi.python.org/packages/source/g/gpsoauth/${name}.tar.gz";
++        sha256 = "1mhd2lkl1f4fmia1cwxwik8gvqr5q16scjip7kfwzadh9a11n9kw";
++      };
++      propagatedBuildInputs = with self; [cffi cryptography enum34 idna ipaddress ndg-httpsclient pyopenssl pyasn1 pycparser pycrypto requests2 six];
++    };
++
+     propagatedBuildInputs = with self; [
+       validictory
+       decorator
+@@ -5659,9 +5671,8 @@ in modules // {
+       appdirs
+       oauth2client
+       pyopenssl
+-      gpsoauth
+       MechanicalSoup
+-    ];
++    ] ++ [ gpsoauth-old ];
  
-   PBR_VERSION = "${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/openstack/glance/archive/${version}.tar.gz";
--    sha256 = "05rz1lmzdmpnw8sf87vvi0l6q9g6s840z934zyinw17yfcvmqrdg";
-+    sha256 = "062y3g0wbyaca1hq4ll7yiylj0pk7z84r2y5wbr2a5ysiak7a8sk";
-   };
- 
-   # https://github.com/openstack/glance/blob/stable/liberty/requirements.txt
+     meta = {
+       description = "An unofficial API for Google Play Music";
