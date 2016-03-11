@@ -1,29 +1,17 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: EC2 instance bricked after nixos-rebuild switch --upgrade (unstable channel)
-Date: Fri, 11 Mar 2016 18:10:30 +0000
-Message-ID: <13839.c195482205@nixpkgs.nixlore.dev>
-In-Reply-To: <13839@nixpkgs.nixlore.dev>
-References: <13839@nixpkgs.nixlore.dev>
+Subject: Re: Restrict nixpkgs
+Date: Fri, 11 Mar 2016 18:24:05 +0000
+Message-ID: <13625.c195487832@nixpkgs.nixlore.dev>
+In-Reply-To: <13625@nixpkgs.nixlore.dev>
+References: <13625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13839#issuecomment-195482205
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13625#issuecomment-195487832
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes https://github.com/NixOS/nixpkgs/commit/ed5920ec6552be6a1e03b15a21db9f3c792898eb seems to be the solution.
+I also question we why need to steer people towards free alternatives. IMO any software running with wine will be inherently more clunky. The experience of using such software should change more "hearts and minds" than a blanket prohibition of "redundant" proprietary software that only invites suspicion.
 
-It's best not to run `nix-collect-garbage -d` until you are 100% that everything works. If you still have an old generation of your system lying around you can simple choose it in your boot loader.
-
-You can patch your initrd by editing the init file. Afterwards repack it with:
-
-```
-cd ${initrdRoot}
-ls # should show: dev  etc  init  nix  proc  sys
-find * -print0 | cpio -o -H newc -R 0:0 --null | gzip > new-initrd
-```
-
-Backup your old initrd and replace it with your new one.
-
-As an alternative you can boot into a live system mount your filesystems and rerun `nixos-install` or rebuild nixos after chrooting into your old system.
+I do agree however that packages that rely on files that cannot be downloaded are really not true packages. Just as one might not want to accidentally install unfree software, one might not want to accidentally install packages that require extra manual setup. With enough mind tricks :), these are orthogonal concerns, and thus I think should be handled with orthogonal package metadata.
