@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add nginxModules.brotli
-Date: Fri, 11 Mar 2016 10:05:24 +0000
-Message-ID: <12525.c195304736@nixpkgs.nixlore.dev>
-In-Reply-To: <12525@nixpkgs.nixlore.dev>
-References: <12525@nixpkgs.nixlore.dev>
+Subject: Re: graphite: web and api module do not work
+Date: Fri, 11 Mar 2016 13:21:29 +0000
+Message-ID: <12467.c195359853@nixpkgs.nixlore.dev>
+In-Reply-To: <12467@nixpkgs.nixlore.dev>
+References: <12467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12525#issuecomment-195304736
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12467#issuecomment-195359853
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis passed, thanks.
+@fpletz Sorry to poke again, any updates on this one?
