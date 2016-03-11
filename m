@@ -1,36 +1,31 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] libxkbdcommon: sha1 to sha256, also: upstream sha1 changed?
-Date: Fri, 11 Mar 2016 21:55:59 +0000
-Message-ID: <13845.patch.00078e317e63@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] pyusb: md5sum changed upstream?
+Date: Fri, 11 Mar 2016 21:56:00 +0000
+Message-ID: <13845.patch.f8225925981c@nixpkgs.nixlore.dev>
 In-Reply-To: <13845@nixpkgs.nixlore.dev>
 References: <13845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13845/commits/00078e317e63d1d934806efd62f56e48150a4f64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13845/commits/f8225925981c9aa9777aef5118da0ac2f78d4aad
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libxkbcommon/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
-index 5543b05ce9d1..ea74bea152c2 100644
---- a/pkgs/development/libraries/libxkbcommon/default.nix
-+++ b/pkgs/development/libraries/libxkbcommon/default.nix
-@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 57e79d174437..7af8a4e3f831 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -23529,7 +23529,7 @@ in modules // {
  
-   src = fetchurl {
-     url = "http://xkbcommon.org/download/${name}.tar.xz";
--    sha1 = "z9dvxrkcyb4b7f2zybgkrqb9zcxrj9vi";
-+    sha256 = "176ii5dn2wh74q48sd8ac37ljlvgvp5f506glr96z6ibfhj7igch";
-   };
+     src = pkgs.fetchurl {
+       url = "https://pypi.python.org/packages/source/p/pyusb/${name}.tar.gz";
+-      md5 = "5cc9c7dd77b4d12fcc22fee3b39844bc";
++      md5 = "bc12e83ff3ef1045d4306d13a9955fc1";
+     };
  
-   buildInputs = [ pkgconfig yacc flex xkeyboard_config libxcb ];
-@@ -23,4 +23,3 @@ stdenv.mkDerivation rec {
-     homepage = http://xkbcommon.org;
-   };
- }
--
+     # Fix the USB backend library lookup
