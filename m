@@ -1,31 +1,31 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "aespinosa" <aespinosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pkgs.darktable: use https in homepage
-Date: Fri, 11 Mar 2016 08:12:15 +0000
-Message-ID: <13831.patch.5fac723799b0@nixpkgs.nixlore.dev>
-In-Reply-To: <13831@nixpkgs.nixlore.dev>
-References: <13831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apt-cacher-ng: 0.8.6 -> 0.8.9
+Date: Fri, 11 Mar 2016 08:50:43 +0000
+Message-ID: <13832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13831/commits/5fac723799b04c3f1596989614a9d7b94274e23d
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13832
+X-GitHub-Login: aespinosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/darktable/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): OSX
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-diff --git a/pkgs/applications/graphics/darktable/default.nix b/pkgs/applications/graphics/darktable/default.nix
-index cba19ba11a20..d0a1f7b78d3b 100644
---- a/pkgs/applications/graphics/darktable/default.nix
-+++ b/pkgs/applications/graphics/darktable/default.nix
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Virtual lighttable and darkroom for photographers";
--    homepage = http://www.darktable.org;
-+    homepage = https://www.darktable.org;
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.goibhniu maintainers.rickynils maintainers.flosse ];
+Fixes issue #<insert id>
+
+cc @<maintainer>
+
+---
+
+_Please note, that points are not mandatory, but rather desired._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13832
+base-commit: 3c11b5d91fdb0199fe372a68a85410d04ce127fc
