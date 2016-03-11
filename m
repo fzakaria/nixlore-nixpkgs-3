@@ -1,15 +1,17 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "a1russell" <a1russell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpa_supplicant starts before wlan interface is ready
-Date: Thu, 10 Mar 2016 18:39:21 +0000
-Message-ID: <13136.c194995228@nixpkgs.nixlore.dev>
-In-Reply-To: <13136@nixpkgs.nixlore.dev>
-References: <13136@nixpkgs.nixlore.dev>
+Subject: Re: buildEnv silently ignore the mime files of packages
+Date: Fri, 11 Mar 2016 17:07:12 +0000
+Message-ID: <13134.c195457384@nixpkgs.nixlore.dev>
+In-Reply-To: <13134@nixpkgs.nixlore.dev>
+References: <13134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13136#issuecomment-194995228
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13134#issuecomment-195457384
+X-GitHub-Login: a1russell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Odd, mine worked fine after a reboot
+Alright, installing `shared_mime_info` explicitly in `systemPackages` on my 15.09 system does create `/run/current-system/sw/share/mime/packages/freedesktop.org.xml`, although nothing else exists in `/run/current-system/sw/share/mime` besides that.
+
+I still am not aware of how to manually add a `postBuild` for `systemPackages`.
