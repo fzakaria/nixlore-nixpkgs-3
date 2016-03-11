@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: escape sequences displayed verbatim in man ("xterm" terminfo is used)
-Date: Thu, 10 Mar 2016 16:00:07 +0000
-Message-ID: <7269.c194923624@nixpkgs.nixlore.dev>
-In-Reply-To: <7269@nixpkgs.nixlore.dev>
-References: <7269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added afpfs-ng
+Date: Fri, 11 Mar 2016 05:23:17 +0000
+Message-ID: <7324.c195198604@nixpkgs.nixlore.dev>
+In-Reply-To: <7324@nixpkgs.nixlore.dev>
+References: <7324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7269#issuecomment-194923624
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7324#issuecomment-195198604
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-^ PR that implements the suggestion
+@chetant would you please change the commit subject to `afpfs-ng: init at 0.8.2`?
