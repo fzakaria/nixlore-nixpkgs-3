@@ -1,28 +1,30 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] hypothesis: 1.14.0 -> 3.1.0
-Date: Fri, 11 Mar 2016 12:07:16 +0000
-Message-ID: <13835@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] betamax: fix test dependencies in Python 3.5
+Date: Fri, 11 Mar 2016 12:07:17 +0000
+Message-ID: <13835.patch.508d2889343a@nixpkgs.nixlore.dev>
+In-Reply-To: <13835@nixpkgs.nixlore.dev>
+References: <13835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13835/commits/508d2889343a63414233733ef22088f6e29ddc4d
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- [x] Built on platform(s): NixOS
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-nox-review is still not finished, I fixed everything that got reported until now.
-
-Question: should I continue to fix every problem found by nox-review in the process of updating hypothesis, or should I better create an hypothesis3 derivation? I'm ok with both.
-
-/cc @domenkozar @vcunat @edolstra
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/13835
-base-commit: c386927d8bfa9ffcfe0016e133108751bfbb33ce
+ pkgs/top-level/python-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 392b4af4c565..38627bc0e48e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1676,6 +1676,7 @@ in modules // {
+     };
+ 
+     propagatedBuildInputs = [ self.requests2 ];
++    buildInputs = optionals isPy35 [ self.pytest ];
+ 
+     meta = with stdenv.lib; {
+       homepage = https://betamax.readthedocs.org/en/latest/;
