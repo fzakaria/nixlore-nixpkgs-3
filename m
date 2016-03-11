@@ -1,48 +1,59 @@
 From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] detox: 0.9.3 -> 0.10.0
-Date: Fri, 11 Mar 2016 12:07:28 +0000
-Message-ID: <13835.patch.eba6e7d0b8f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] hypothesis: 1.14.0 -> 3.1.0
+Date: Fri, 11 Mar 2016 12:07:29 +0000
+Message-ID: <13835.patch.3c2ed9354c0b@nixpkgs.nixlore.dev>
 In-Reply-To: <13835@nixpkgs.nixlore.dev>
 References: <13835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13835/commits/eba6e7d0b8f183f7daf75f12597898e6997a0964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13835/commits/3c2ed9354c0bb7136d3208fe72656ccd36c1c3c6
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I kept version 1.14.0 in hypothesis1 because at least one project
+depends on it.
 ---
- pkgs/top-level/python-packages.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/top-level/python-packages.nix | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4156e9bd5c9b..08145ef16155 100644
+index 08145ef16155..14c742f80b06 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3914,17 +3914,21 @@ in modules // {
- 
- 
-   detox = self.buildPythonPackage rec {
--    name = "detox-0.9.3";
-+    name = "detox-0.10.0";
- 
-     propagatedBuildInputs = with self; [ tox py eventlet ];
- 
-+    # detox does not yet officially supports Python 3:
-+    # "detox runs only on python2.6 and python2.7" (in setup.py)
-+    disabled = isPy3k;
-+
-     src = pkgs.fetchurl {
--      url = "https://pypi.python.org/packages/source/d/detox/detox-0.9.3.tar.gz";
--      sha256 = "39d48b6758c43ba579f694507d54da96931195eb1b72ad79b46f50af9520b2f3";
-+      url = "https://pypi.python.org/packages/source/d/detox/${name}.tar.gz";
-+      sha256 = "1v5sq3ak1b6388k1q31cd4pds56z76l2myvj022ncwv5lp109drk";
-     };
- 
-     meta = {
--      description = "What is detox?";
-+      description = "Distributed version of tox, a generic virtualenv management and test command line tool";
-       homepage = http://bitbucket.org/hpk42/detox;
-     };
+@@ -10115,6 +10115,24 @@ in modules // {
    };
+ 
+   hypothesis = buildPythonPackage rec {
++    name = "hypothesis-3.1.0";
++
++    buildInputs = with self; [fake_factory django numpy pytz flake8 pytest ];
++    propagatedBuildInputs = with self; optionals isPy27 [enum34];
++
++    src = pkgs.fetchurl {
++      url = "https://pypi.python.org/packages/source/h/hypothesis/${name}.tar.gz";
++      sha256 = "0qyqq9akm4vshhn8cngjc1qykcvsn7cz6dlm6njfsgpbraqrmbbw";
++    };
++
++    meta = {
++      description = "A Python library for property based testing";
++      homepage = https://github.com/DRMacIver/hypothesis;
++      license = licenses.mpl20;
++    };
++  };
++
++  hypothesis1 = buildPythonPackage rec {
+     name = "hypothesis-1.14.0";
+ 
+     buildInputs = with self; [fake_factory django numpy pytz flake8 pytest ];
+@@ -17182,7 +17200,8 @@ in modules // {
+       sha256 = "0jgyhkkq36wn36rymn4jiyqh2vdslmradq4a2mjkxfbk2cz6wpi5";
+     };
+ 
+-    buildInputs = with self; [ six pytest hypothesis ] ++ optional (!isPy3k) modules.sqlite3;
++    # Stuck at hypothesis version 1: https://github.com/tobgu/pyrsistent/issues/82
++    buildInputs = with self; [ six pytest hypothesis1 ] ++ optional (!isPy3k) modules.sqlite3;
+ 
+     checkPhase = ''
+       py.test
