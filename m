@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Restrict nixpkgs
-Date: Fri, 11 Mar 2016 16:26:49 +0000
-Message-ID: <13625.c195438843@nixpkgs.nixlore.dev>
-In-Reply-To: <13625@nixpkgs.nixlore.dev>
-References: <13625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [closure-size] Fix evaluation errors on Darwin
+Date: Fri, 11 Mar 2016 16:34:11 +0000
+Message-ID: <13840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13625#issuecomment-195438843
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13840
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Practically, separate repositories is a _huge_ pain because either they need to kept firmly in sync, and/or abstractions and refactors won't take both into account. Just using the unfree flag, or something to indicate missing files, is _much_ better IMO.
+@vcunat This fixes all the Darwin evaluation errors on closure-size. Could you take a quick look to see if this is correct? There is a change in `stdenv`. I don't believe it's a mass-rebuild because it shouldn't change the hash, but I thought you should take a look first.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13840
+base-commit: cd5e923f550950fa85ec409cc992460032ddd684
