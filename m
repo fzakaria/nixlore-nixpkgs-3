@@ -1,49 +1,31 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "eskimor" <eskimor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: EC2 instance bricked after nixos-rebuild switch --upgrade (unstable channel)
-Date: Fri, 11 Mar 2016 17:28:12 +0000
-Message-ID: <13839.c195466417@nixpkgs.nixlore.dev>
-In-Reply-To: <13839@nixpkgs.nixlore.dev>
-References: <13839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs: Made git-crypt installable
+Date: Fri, 11 Mar 2016 17:41:40 +0000
+Message-ID: <13841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13839#issuecomment-195466417
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13841
+X-GitHub-Login: eskimor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I have some `postDeviceCommands` in my initrd
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-```
-echo "starting device mapper and LVM..."
-lvm vgchange -ay
+Fixes issue #<insert id>
 
-if test -n "$debug1devices"; then fail; fi
+cc @<maintainer>
 
+---
 
-if [ -e /dev/xvda ] && [ -e /dev/xvda1 ]; then
-  TMPDIR=/run sh $(type -P growpart) /dev/xvda 1
-  udevadm settle
-fi
+_Please note, that points are not mandatory, but rather desired._
 
-# Force udev to exit to prevent random "Device or resource busy
-# while trying to open /dev/xvda" errors from fsck.
-udevadm control --exit || true
-kill -9 -1
-
-# Hacky!!! fuse hard-codes the path to mount
-mkdir -p /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-util-linux-2.27.1/bin
-ln -s $(which mount) /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-util-linux-2.27.1/bin
-ln -s $(which umount) /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-util-linux-2.27.1/bin
-```
-
-The `filesystems` config is simple (from https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/amazon-image.nix):
-
-```
-fileSystems."/" = {
-      device = "/dev/disk/by-label/nixos";
-      autoResize = true;
-    };
-```
-
-Now I've found a commit in master https://github.com/NixOS/nixpkgs/commit/ed5920ec6552be6a1e03b15a21db9f3c792898eb which removes the `kill -9 -1` line. I think this is the root cause of system not booting, but I don't know how to make system bootable again (do I have to patch initrd?)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13841
+base-commit: cc3cd8ba0e7fb1ac1e138d46879559b5c20d8cf9
