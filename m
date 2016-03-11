@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 49.0.2626.75 -> 50.0.2661.26 for CVE-2016-1643 CVE-2016-1644 CVE-2016-1645
-Date: Fri, 11 Mar 2016 16:16:16 +0000
-Message-ID: <13821.c195435567@nixpkgs.nixlore.dev>
-In-Reply-To: <13821@nixpkgs.nixlore.dev>
-References: <13821@nixpkgs.nixlore.dev>
+Subject: Re: Restrict nixpkgs
+Date: Fri, 11 Mar 2016 16:26:49 +0000
+Message-ID: <13625.c195438843@nixpkgs.nixlore.dev>
+In-Reply-To: <13625@nixpkgs.nixlore.dev>
+References: <13625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13821#issuecomment-195435567
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13625#issuecomment-195438843
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running all builds and tests in https://headcounter.org/hydra/eval/312166.
+Practically, separate repositories is a _huge_ pain because either they need to kept firmly in sync, and/or abstractions and refactors won't take both into account. Just using the unfree flag, or something to indicate missing files, is _much_ better IMO.
