@@ -1,12 +1,12 @@
 From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] oslo-messaging: 2.7.0 -> 3.0.0
-Date: Fri, 11 Mar 2016 12:07:20 +0000
-Message-ID: <13835.patch.16f6c5e7a461@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] oslo-service: 0.10.0 -> 0.13.0
+Date: Fri, 11 Mar 2016 12:07:21 +0000
+Message-ID: <13835.patch.54fac9548535@nixpkgs.nixlore.dev>
 In-Reply-To: <13835@nixpkgs.nixlore.dev>
 References: <13835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13835/commits/16f6c5e7a461eecbb7ee2c1bedf6b4cdbbef8161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13835/commits/54fac9548535b43ed7eb59ccdb468da43cd58b81
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,29 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c6901e6412a9..1b270c336ad2 100644
+index 1b270c336ad2..bbc3231129d3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13646,11 +13646,11 @@ in modules // {
+@@ -13910,11 +13910,11 @@ in modules // {
  
-   oslo-messaging = buildPythonPackage rec {
-     name = "oslo.messaging-${version}";
--    version = "2.7.0";
-+    version = "3.0.0";
+   oslo-service = buildPythonPackage rec {
+     name = "oslo.service-${version}";
+-    version = "0.10.0";
++    version = "0.13.0";
  
      src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/o/oslo.messaging/${name}.tar.gz";
--      sha256 = "1af7l4ri3xfjcnjp2yhngz34h3ls00yyj1x8i64dxb86ryy43kd1";
-+      sha256 = "0759687x1axvkny64fgsv28vz28c9wfq8j27giqyyjhwvk1jwgsn";
+-      url = "https://pypi.python.org/packages/source/o/oslo.service/oslo.service-0.10.0.tar.gz";
+-      sha256 = "1pcnimc2a50arcgq355ad9lramf6y1yv974swgfj6w90v5c6p9gz";
++      url = "https://pypi.python.org/packages/source/o/oslo.service/${name}.tar.gz";
++      sha256 = "1ci6sxdp92l6b591xf24lfmhzs75cvj1hiv4kpwhx97837xqdps4";
      };
  
      propagatedBuildInputs = with self; [
-@@ -13662,7 +13662,7 @@ in modules // {
- 
-     buildInputs = with self; [
-       oslotest mock mox3 subunit testtools testscenarios testrepository
--      fixtures oslosphinx
-+      fixtures oslosphinx kafka
-     ];
- 
-     preBuild = ''
