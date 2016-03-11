@@ -1,15 +1,19 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pax-utils: 1.1.1 -> 1.1.6
-Date: Fri, 11 Mar 2016 20:42:37 +0000
-Message-ID: <13842.c195543553@nixpkgs.nixlore.dev>
-In-Reply-To: <13842@nixpkgs.nixlore.dev>
-References: <13842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdevelop: 4.7.1 -> 4.7.3
+Date: Fri, 11 Mar 2016 21:07:29 +0000
+Message-ID: <13843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13842#issuecomment-195543553
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13843
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you also please add a commit to update the `src.url` and `meta.homepage` attributes to use HTTPS? Refs #13809.
+Tested on channels/nixos-15.09 but not this PR as-is (I have cherry-picked it to master).
+
+The new patches fix some cmake error having something to do with a target name conflict related to gettext.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13843
+base-commit: ab2b2670c8b9addd675d77941db60ae45f9c672f
