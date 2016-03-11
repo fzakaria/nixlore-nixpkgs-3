@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chefdk: 0.10.0 -> 0.11.2
-Date: Fri, 11 Mar 2016 04:25:21 +0000
-Message-ID: <13828.merged.1457670321@nixpkgs.nixlore.dev>
-In-Reply-To: <13828@nixpkgs.nixlore.dev>
-References: <13828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg-full: 2.8.5 -> 3.0
+Date: Fri, 11 Mar 2016 05:39:27 +0000
+Message-ID: <13822.c195202059@nixpkgs.nixlore.dev>
+In-Reply-To: <13822@nixpkgs.nixlore.dev>
+References: <13822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13828
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13822#issuecomment-195202059
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0273ff59e267550a04374e5423662e15218f9a56.
+Could you please update the `meta.homepage` attribute to an HTTPS URL (`https://www.ffmpeg.org/`) as well? Refs #13809.
