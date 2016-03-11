@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pax-utils: 1.1.1 -> 1.1.6
-Date: Fri, 11 Mar 2016 19:30:22 +0000
-Message-ID: <13842.c195512213@nixpkgs.nixlore.dev>
-In-Reply-To: <13842@nixpkgs.nixlore.dev>
-References: <13842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs: Made git-crypt installable
+Date: Fri, 11 Mar 2016 19:35:58 +0000
+Message-ID: <13841.c195514839@nixpkgs.nixlore.dev>
+In-Reply-To: <13841@nixpkgs.nixlore.dev>
+References: <13841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13842#issuecomment-195512213
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13841#issuecomment-195514839
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @thoughtpolice and @wizeman to be potential reviewers
+@hrdinka this PR is ok anyway.
