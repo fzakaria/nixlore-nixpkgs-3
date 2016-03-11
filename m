@@ -1,27 +1,40 @@
-From: "tg-x" <tg-x@users.noreply.github.com>
+From: "tg(x)" <*@tg-x.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pax-utils: 1.1.1 -> 1.1.6
-Date: Fri, 11 Mar 2016 19:30:14 +0000
-Message-ID: <13842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pax-utils: 1.1.1 -> 1.1.6
+Date: Fri, 11 Mar 2016 19:30:15 +0000
+Message-ID: <13842.patch.184aca39077f@nixpkgs.nixlore.dev>
+In-Reply-To: <13842@nixpkgs.nixlore.dev>
+References: <13842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13842/commits/184aca39077f4c3184b255ce10e55bbca0f0caf6
 X-GitHub-Login: tg-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- [x] Built on platform(s): NixOS / OSX / Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-Also fixes install path, used to end up in $out/$out/bin thus was not available in $PATH
-
-cc @thoughtpolice
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/13842
-base-commit: 2d38f13f4c1f45a4831a2df9facc2b28b851f1fa
+ pkgs/os-specific/linux/pax-utils/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/pax-utils/default.nix b/pkgs/os-specific/linux/pax-utils/default.nix
+index a35b8181544f..1351a4417638 100644
+--- a/pkgs/os-specific/linux/pax-utils/default.nix
++++ b/pkgs/os-specific/linux/pax-utils/default.nix
+@@ -2,15 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "pax-utils-${version}";
+-  version = "1.1.1";
++  version = "1.1.6";
+ 
+   src = fetchurl {
+     url = "http://dev.gentoo.org/~vapier/dist/${name}.tar.xz";
+-    sha256 = "0gldvyr96jgbcahq7rl3k4krzyhvlz95ckiqh3yhink56s5z58cy";
++    sha256 = "04hvsizzspfzfq6hhfif7ya9nwsc0cs6z6n2bq1zfh7agd8nqhzm";
+   };
+ 
+   makeFlags = [
+-    "DESTDIR=$(out)"
+     "PREFIX=$(out)"
+   ];
+ 
