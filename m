@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python selinux not in Python path
-Date: Fri, 11 Mar 2016 12:51:45 +0000
-Message-ID: <13787.closed.1457700705@nixpkgs.nixlore.dev>
-In-Reply-To: <13787@nixpkgs.nixlore.dev>
-References: <13787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add jo
+Date: Fri, 11 Mar 2016 13:05:01 +0000
+Message-ID: <13834.c195356072@nixpkgs.nixlore.dev>
+In-Reply-To: <13834@nixpkgs.nixlore.dev>
+References: <13834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13787
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13834#issuecomment-195356072
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I copied the `default.nix` from `jq` ;)  Thanks for all the comments, I'll have a look now.
