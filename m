@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Designing a port-knocking NixOS module
-Date: Wed, 09 Mar 2016 16:43:41 +0000
-Message-ID: <8938.c194389529@nixpkgs.nixlore.dev>
-In-Reply-To: <8938@nixpkgs.nixlore.dev>
-References: <8938@nixpkgs.nixlore.dev>
+Subject: Re: [WIP] Make GCC 5.x the default
+Date: Fri, 11 Mar 2016 15:05:09 +0000
+Message-ID: <8729.c195404303@nixpkgs.nixlore.dev>
+In-Reply-To: <8729@nixpkgs.nixlore.dev>
+References: <8729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8938#issuecomment-194389529
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8729#issuecomment-195404303
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping
+GCC 5 is now in staging (dd53c65).
