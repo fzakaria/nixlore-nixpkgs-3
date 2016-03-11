@@ -1,26 +1,20 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "devhell" <^@regexmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libzen: 0.4.32 -> 0.4.33
-Date: Fri, 11 Mar 2016 22:17:20 +0000
-Message-ID: <13846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libzen: 0.4.32 -> 0.4.33
+Date: Fri, 11 Mar 2016 22:17:21 +0000
+Message-ID: <13846.patch.7b32e5497cc5@nixpkgs.nixlore.dev>
+In-Reply-To: <13846@nixpkgs.nixlore.dev>
+References: <13846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13846/commits/7b32e5497cc523bc4d2fd74c0a7edeeb52bb19cb
 X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- [x] Built on platform(s): NixOS
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 Built and tested locally.
 
 From the changelog:
-
 ```
 Version 0.4.33, 2016-02-29
 
@@ -33,6 +27,51 @@ x autogen.sh: Adding missing shebang
 x Dir/Create: create the parents directory if not existing
 ```
 
+Additionally, the package was cleaned up, now using `autoreconfHook` and
+with some helpful pointers by @hrdinka.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/13846
-base-commit: 11b99a4ef6491b1894717f2ae3eb2f240b0ed4e3
+ pkgs/development/libraries/libzen/default.nix | 23 +++++++++----------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/libraries/libzen/default.nix b/pkgs/development/libraries/libzen/default.nix
+index 127eeaeaca9e..23597c2e03b1 100644
+--- a/pkgs/development/libraries/libzen/default.nix
++++ b/pkgs/development/libraries/libzen/default.nix
+@@ -1,26 +1,25 @@
+-{ stdenv, fetchurl, automake, autoconf, libtool, pkgconfig }:
++{ stdenv, fetchurl, autoreconfHook }:
+ 
+-let version = "0.4.32"; in
+-
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
++  version = "0.4.33";
+   name = "libzen-${version}";
+   src = fetchurl {
+-    url = "http://mediaarea.net/download/source/libzen/${version}/libzen_${version}.tar.bz2";
+-    sha256 = "0rhbiaywij6jj8d7vkc4v7y21ic1kv9fbn9lk82mm12yjwzlhhyd";
++    url = "https://mediaarea.net/download/source/libzen/${version}/libzen_${version}.tar.bz2";
++    sha256 = "0py5iagajz6m5zh26svkjyy85k1dmyhi6cdbmc3cb56a4ix1k2d2";
+   };
+ 
+-  buildInputs = [ automake autoconf libtool pkgconfig ];
++  nativeBuildInputs = [ autoreconfHook ];
+   configureFlags = [ "--enable-shared" ];
+ 
+   sourceRoot = "./ZenLib/Project/GNU/Library/";
+ 
+   preConfigure = "sh autogen.sh";
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Shared library for libmediainfo and mediainfo";
+-    homepage = http://mediaarea.net/;
+-    license = stdenv.lib.licenses.bsd2;
+-    platforms = stdenv.lib.platforms.unix;
+-    maintainers = [ stdenv.lib.maintainers.devhell ];
++    homepage = https://mediaarea.net/;
++    license = licenses.bsd2;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.devhell ];
+   };
+ }
