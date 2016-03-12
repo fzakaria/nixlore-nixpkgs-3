@@ -1,15 +1,23 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Apache HTTP/2
-Date: Sat, 12 Mar 2016 10:49:16 +0000
-Message-ID: <13857.c195713963@nixpkgs.nixlore.dev>
-In-Reply-To: <13857@nixpkgs.nixlore.dev>
-References: <13857@nixpkgs.nixlore.dev>
+Subject: Re: containers with extraModules in host
+Date: Sat, 12 Mar 2016 10:50:41 +0000
+Message-ID: <13852.c195714270@nixpkgs.nixlore.dev>
+In-Reply-To: <13852@nixpkgs.nixlore.dev>
+References: <13852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13857#issuecomment-195713963
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13852#issuecomment-195714270
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @fpletz, @wkennington and @peti to be potential reviewers
+@hrdinka , i mix declarative and imperative. At first, i did imperative and it has IPv4 when i do 
+
+> show-ip
+
+. But, i cannot connect to the internet, because my "imperative" way does not recognize my ethernet card. 
+
+That's when i remember that i added extraModules to my host configuration.nix. So, I added these extraModules to the containers via "declarative" way, and suddenly, the IPv4 is missing and produce the above error even when i did not put the localAddress and hostAddress in my host configuration.nix.
+
+So, now the IPv4 is missing because i added the extraModules in declarative way via my host configuration.nix
