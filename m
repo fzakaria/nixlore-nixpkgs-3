@@ -1,15 +1,22 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "ericbmerritt" <ericbmerritt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python-sipsimple: 2.6.0 -> 3.0.0 (with all dependencies)
-Date: Sat, 12 Mar 2016 21:36:54 +0000
-Message-ID: <13858.c195811953@nixpkgs.nixlore.dev>
-In-Reply-To: <13858@nixpkgs.nixlore.dev>
-References: <13858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cuter: init at 0.1
+Date: Sat, 12 Mar 2016 21:51:56 +0000
+Message-ID: <13867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13858#issuecomment-195811953
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13867
+X-GitHub-Login: ericbmerritt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has the whole chain of dependencies (which indeed I don't think are used by other applications) up and including blinkqt, which (for me) now builds.
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [ ] Built on platform(s): NixOS / OSX / Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13867
+base-commit: 77ae55308c0e4521fdf46391e71d5d16c5dee2bc
