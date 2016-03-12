@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python-sipsimple: 2.6.0 -> 3.0.0 (with all dependencies)
-Date: Sat, 12 Mar 2016 13:14:38 +0000
-Message-ID: <13858.c195739598@nixpkgs.nixlore.dev>
-In-Reply-To: <13858@nixpkgs.nixlore.dev>
-References: <13858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg-full: 2.8.5 -> 3.0
+Date: Sat, 12 Mar 2016 13:19:24 +0000
+Message-ID: <13822.c195740689@nixpkgs.nixlore.dev>
+In-Reply-To: <13822@nixpkgs.nixlore.dev>
+References: <13822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13858#issuecomment-195739598
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13822#issuecomment-195740689
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've readded the bullet points of the template, please stick to it next time and update it.
+```
+ERROR: libx265 version must be >= 68.
+```
