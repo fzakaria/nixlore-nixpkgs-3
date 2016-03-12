@@ -1,28 +1,55 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "leenaars" <michiel.ml@nlnet.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python-otr: init at 1.2.0
-Date: Sat, 12 Mar 2016 21:12:15 +0000
-Message-ID: <13864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python-otr: init at 1.2.0
+Date: Sat, 12 Mar 2016 21:12:16 +0000
+Message-ID: <13864.patch.8eed67a0f1e3@nixpkgs.nixlore.dev>
+In-Reply-To: <13864@nixpkgs.nixlore.dev>
+References: <13864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13864/commits/8eed67a0f1e31cc560b23484c58e431bf7a5cc21
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- [x] Built on platform(s): NixOS / OSX / Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
 This package implements the version 2 and 3 of the OTR protocol in pure python.
 For more details see https://otr.cypherpunks.ca/
-
-It is a new dependency for python-sipsimple ...
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/13864
-base-commit: 77ae55308c0e4521fdf46391e71d5d16c5dee2bc
+ pkgs/top-level/python-packages.nix | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1263e4adef96..f0c442153d0c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16672,6 +16672,30 @@ in modules // {
+     };
+   };
+ 
++  python-otr = buildPythonPackage rec {
++    name = pname + "-" + version;
++    pname = "python-otr";
++    version = "1.2.0";
++
++    disabled = isPy3k;
++
++    src = pkgs.fetchFromGitHub {
++      owner = "AGProjects";
++      repo = pname;
++      rev = "release-" + version;
++      sha256 = "0p3b1n8jlxwd65gbk2k5007fkhdyjwcvr4982s42hncivxvabzzy";
++    };
++
++    propagatedBuildInputs = with self; [ zope_interface cryptography application gmpy2 ];
++
++    meta = {
++      description = "A pure python implementation of OTR";
++      homepage = https://github.com/AGProjects/otr;
++      license = licenses.lgpl21Plus;
++      maintainers = with maintainers; [ leenaars ];
++    };
++  };
++
+   pyx = buildPythonPackage rec {
+     name = "pyx-${version}";
+     version = "0.14.1";
