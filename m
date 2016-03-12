@@ -1,12 +1,12 @@
 From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libzen: 0.4.32 -> 0.4.33
-Date: Sat, 12 Mar 2016 02:08:54 +0000
-Message-ID: <13846.c195635148@nixpkgs.nixlore.dev>
-In-Reply-To: <13846@nixpkgs.nixlore.dev>
-References: <13846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {lib}mediainfo{-gui}: 0.7.82 -> 0.7.83
+Date: Sat, 12 Mar 2016 02:11:58 +0000
+Message-ID: <13847.c195636383@nixpkgs.nixlore.dev>
+In-Reply-To: <13847@nixpkgs.nixlore.dev>
+References: <13847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13846#issuecomment-195635148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13847#issuecomment-195636383
 X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
