@@ -1,23 +1,15 @@
-From: "rizary" <rizary@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: containers with extraModules in host
-Date: Sat, 12 Mar 2016 10:50:41 +0000
-Message-ID: <13852.c195714270@nixpkgs.nixlore.dev>
-In-Reply-To: <13852@nixpkgs.nixlore.dev>
-References: <13852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libinput: 1.2.0 -> 1.2.1
+Date: Sat, 12 Mar 2016 11:00:54 +0000
+Message-ID: <13851.c195715989@nixpkgs.nixlore.dev>
+In-Reply-To: <13851@nixpkgs.nixlore.dev>
+References: <13851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13852#issuecomment-195714270
-X-GitHub-Login: rizary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13851#issuecomment-195715989
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hrdinka , i mix declarative and imperative. At first, i did imperative and it has IPv4 when i do 
-
-> show-ip
-
-. But, i cannot connect to the internet, because my "imperative" way does not recognize my ethernet card. 
-
-That's when i remember that i added extraModules to my host configuration.nix. So, I added these extraModules to the containers via "declarative" way, and suddenly, the IPv4 is missing and produce the above error even when i did not put the localAddress and hostAddress in my host configuration.nix.
-
-So, now the IPv4 is missing because i added the extraModules in declarative way via my host configuration.nix
+Started nox-review, this is the list: kde5.plasma-desktop kde5_latest.kwin e19.elementary kde5_latest.plasma-workspace kde5_latest.powerdevil kde5.plasma-workspace xorg.xf86inputlibinput e19.efl kde5_latest.khotkeys sway orbment kde5.powerdevil kde5.kwin dmenu-wayland kde5.khotkeys e19.evas wlc e19.terminology libinput kde5_latest.plasma-desktop e19.rage python35Packages.pythonefl_1_16 e19.econnman velox e19.emotion weston swc westonLite e19.enlightenment python27Packages.pythonefl_1_16
