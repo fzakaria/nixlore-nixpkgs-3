@@ -1,15 +1,15 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Yubico U2F
-Date: Fri, 11 Mar 2016 20:27:44 +0000
-Message-ID: <10382.c195536574@nixpkgs.nixlore.dev>
-In-Reply-To: <10382@nixpkgs.nixlore.dev>
-References: <10382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] digikam: improvements
+Date: Sat, 12 Mar 2016 16:27:45 +0000
+Message-ID: <10219.c195769388@nixpkgs.nixlore.dev>
+In-Reply-To: <10219@nixpkgs.nixlore.dev>
+References: <10219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10382#issuecomment-195536574
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10219#issuecomment-195769388
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/11886
+@jraygauthier are you happy to merge ? There are still some possible improvements but it seems to be working and better than before so that could be done in another round of development.
