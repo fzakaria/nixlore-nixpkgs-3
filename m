@@ -1,74 +1,98 @@
 From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python-gnutls: 2.0.1 -> 3.0.0
-Date: Sat, 12 Mar 2016 11:41:05 +0000
-Message-ID: <13858.patch.2f24bef78287@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] blinkqt: 1.4.1 -> 2.0.0
+Date: Sat, 12 Mar 2016 11:41:06 +0000
+Message-ID: <13858.patch.6db4b907b8df@nixpkgs.nixlore.dev>
 In-Reply-To: <13858@nixpkgs.nixlore.dev>
 References: <13858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13858/commits/2f24bef7828736466b5cb5a553be447ad75cb4d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13858/commits/6db4b907b8df946eb668aa01c997ecac4509a03e
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 31 +++++++++++++++++++++++++++---
- 1 file changed, 28 insertions(+), 3 deletions(-)
+ .../instant-messengers/blink/default.nix      |  4 +-
+ .../instant-messengers/blink/pythonpath.patch | 45 +++++++++++++++----
+ 2 files changed, 39 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3746f860b66d..5287d9a47e4c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5695,8 +5695,8 @@ in modules // {
-   gnutls = buildPythonPackage rec {
-     name = "python-gnutls";
-     src = pkgs.fetchurl {
--      url = "https://pypi.python.org/packages/source/p/python-gnutls/python-gnutls-2.0.1.tar.gz";
--      sha256 = "d8fb368c6a4dd58bc6cd5e61d4a12d119c4506fd344a371b3429b3ac2623b9ac";
-+      url = "https://pypi.python.org/packages/source/p/python-gnutls/python-gnutls-3.0.0.tar.gz";
-+      sha256 = "1yrdxcj5rzvz8iglircz6icvyggz5fmdcd010n6w3j60yp4p84kc";
-     };
+diff --git a/pkgs/applications/networking/instant-messengers/blink/default.nix b/pkgs/applications/networking/instant-messengers/blink/default.nix
+index 7b0e4d70fd93..0a6d04aef642 100644
+--- a/pkgs/applications/networking/instant-messengers/blink/default.nix
++++ b/pkgs/applications/networking/instant-messengers/blink/default.nix
+@@ -3,11 +3,11 @@
  
-     propagatedBuildInputs = with self; [ pkgs.gnutls ];
-@@ -13288,6 +13288,31 @@ in modules // {
-     };
+ pythonPackages.buildPythonApplication rec {
+   name = "blink-${version}";
+-  version = "1.4.2";
++  version = "2.0.0";
+   
+   src = fetchurl {
+     url = "http://download.ag-projects.com/BlinkQt/${name}.tar.gz";
+-    sha256 = "0ia5hgwyg6cm393ik4ggzhcmc957ncswycs07ilwj6vrrzraxfk7";
++    sha256 = "07hvy45pavgkvdlh4wbz3shsxh4fapg96qlqmfymdi1nfhwghb05";
    };
  
-+  python-otr = buildPythonPackage rec {
-+    name = "${pname}-${version}";
-+    pname = "python-otr";
-+    version = "1.2.0";
-+
-+    disabled = isPy3k;
-+
-+    src = pkgs.fetchFromGitHub {
-+      owner = "AGProjects";
-+      repo = pname;
-+      rev = "release-" + version;
-+      sha256 = "0p3b1n8jlxwd65gbk2k5007fkhdyjwcvr4982s42hncivxvabzzy";
-+    };
-+
-+    propagatedBuildInputs = with self; [ zope_interface cryptography application gmpy2 ];
-+
-+    meta = {
-+      description = "A pure python implementation of OTR";
-+      homepage = https://github.com/AGProjects/otr;
-+      license = licenses.lgpl21Plus;
-+      platforms = platforms.linux;
-+      maintainers = with maintainers; [ edwtjo ];
-+    };
-+  };
-+
-   ply = buildPythonPackage (rec {
-     name = "ply-3.8";
- 
-@@ -19950,7 +19975,7 @@ in modules // {
-       sha256 = "1q35kgz151rr99240jq55rs39y741m8shh9yihl3x95rkjxchji4";
-     };
- 
--    propagatedBuildInputs = with self; [ cython pkgs.openssl dns dateutil xcaplib msrplib lxml ];
-+    propagatedBuildInputs = with self; [ cython pkgs.openssl dns dateutil xcaplib msrplib lxml python-otr ];
-     buildInputs = with pkgs; [ alsaLib ffmpeg libv4l pkgconfig sqlite libvpx ];
-   };
- 
+   patches = [ ./pythonpath.patch ];
+diff --git a/pkgs/applications/networking/instant-messengers/blink/pythonpath.patch b/pkgs/applications/networking/instant-messengers/blink/pythonpath.patch
+index 723e097ea826..0df8bc84ff30 100644
+--- a/pkgs/applications/networking/instant-messengers/blink/pythonpath.patch
++++ b/pkgs/applications/networking/instant-messengers/blink/pythonpath.patch
+@@ -1,14 +1,44 @@
+-diff -rupN a/blink/resources.py b/blink/resources.py
+---- a/blink/resources.py	2015-03-17 03:24:06.000000000 -0600
+-+++ b/blink/resources.py	2015-04-07 22:52:06.101096413 -0600
+-@@ -60,14 +60,7 @@ class Resources(object):
++--- blink-2.0.0/blink/resources.py	2016-03-09 14:39:07.000000000 +0100
+++++ blink-2.0.0/blink/resources-patched.py	2016-03-12 21:34:14.965476623 +0100
++@@ -1,7 +1,10 @@
+++# Copyright (C) 2010-2013 AG Projects. See LICENSE for details.
+++#
++ 
++ """Provide access to Blink's resources"""
++ 
++-import __main__
+++__all__ = ['ApplicationData', 'Resources', 'IconManager']
+++
++ import imghdr
++ import os
++ import platform
++@@ -19,14 +22,10 @@
++ from blink.util import run_in_gui_thread
++ 
++ 
++-__all__ = ['ApplicationData', 'Resources', 'IconManager']
++-
++-
++ class DirectoryContextManager(unicode):
++     def __enter__(self):
++         self.directory = os.getcwdu()
++         os.chdir(self)
++-
++     def __exit__(self, type, value, traceback):
++         os.chdir(self.directory)
++ 
++@@ -61,18 +60,7 @@
+      @classproperty
+      def directory(cls):
+          if cls._cached_directory is None:
+--            if sys.path[0] == '':
+--                application_directory = os.path.realpath('') # executed in interactive interpreter
++-            try:
++-                binary_directory = os.path.dirname(os.path.realpath(__main__.__file__))
++-            except AttributeError:
++-                if hasattr(sys, 'frozen'):
++-                    application_directory = os.path.dirname(os.path.realpath(sys.executable))
++-                else:
++-                    application_directory = os.path.realpath('')  # executed in interactive interpreter
+ -            else:
+--                binary_directory = os.path.dirname(os.path.realpath(sys.argv[0]))
+ -                if os.path.basename(binary_directory) == 'bin':
+ -                    application_directory = os.path.dirname(binary_directory)
+ -                else:
+@@ -17,4 +47,3 @@ diff -rupN a/blink/resources.py b/blink/resources.py
+              if os.path.exists(os.path.join(application_directory, 'resources', 'blink.ui')):
+                  cls._cached_directory = os.path.join(application_directory, 'resources').decode(sys.getfilesystemencoding())
+              else:
+-Binary files a/blink/.resources.py.swp and b/blink/.resources.py.swp differ
