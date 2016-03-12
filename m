@@ -1,35 +1,39 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] enlightenment.emotion: 1.16.0 -> 1.17.0
-Date: Sat, 12 Mar 2016 00:08:03 +0000
-Message-ID: <13850.patch.94a2187cc001@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] enlightenment.elementary: 1.16.1 -> 1.17.0
+Date: Sat, 12 Mar 2016 00:08:04 +0000
+Message-ID: <13850.patch.42285cb36d78@nixpkgs.nixlore.dev>
 In-Reply-To: <13850@nixpkgs.nixlore.dev>
 References: <13850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13850/commits/94a2187cc001ee50d6dfdda4e75095a7e9d6df57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13850/commits/42285cb36d78e064fa951acc405cc9aef143ad81
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/enlightenment/emotion.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/enlightenment/elementary.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/enlightenment/emotion.nix b/pkgs/desktops/enlightenment/emotion.nix
-index 282ef81ab4e2..39b3b1620751 100644
---- a/pkgs/desktops/enlightenment/emotion.nix
-+++ b/pkgs/desktops/enlightenment/emotion.nix
-@@ -1,10 +1,10 @@
- { stdenv, fetchurl, pkgconfig, efl, vlc }:
+diff --git a/pkgs/desktops/enlightenment/elementary.nix b/pkgs/desktops/enlightenment/elementary.nix
+index a1a4b955d9ea..ffb0d70920eb 100644
+--- a/pkgs/desktops/enlightenment/elementary.nix
++++ b/pkgs/desktops/enlightenment/elementary.nix
+@@ -1,12 +1,12 @@
+-{ stdenv, fetchurl, pkgconfig, efl, libcap, automake114x, autoconf, libdrm, gdbm }:
++{ stdenv, fetchurl, pkgconfig, efl, libcap, automake, autoconf, libdrm, gdbm }:
  stdenv.mkDerivation rec {
-   name = "emotion_generic_players-${version}";
--  version = "1.16.0";
+   name = "elementary-${version}";
+-  version = "1.16.1";
 +  version = "1.17.0";
    src = fetchurl {
-     url = "http://download.enlightenment.org/rel/libs/emotion_generic_players/${name}.tar.xz";
--    sha256 = "163ay26c6dx49m1am7vsxxn0gy877zhayxq0yxn9zkbq2srzvjym";
-+    sha256 = "03kaql95mk0c5j50v3c5i5lmlr3gz7xlh8p8q87xz8zf9j5h1pp7";
+     url = "http://download.enlightenment.org/rel/libs/elementary/${name}.tar.xz";
+-    sha256 = "0q58imh7s35q6cq5hsa6gqj84rkckh8s61iass8zyvcw19j66f3y";
++    sha256 = "0avb0d6nk4d88l81c2j6py13vdfnvg080ycw2y3qvawyjf1mhska";
    };
-   buildInputs = [ pkgconfig efl vlc ];
-   NIX_CFLAGS_COMPILE = [ "-I${efl}/include/eo-1" ];
+-  buildInputs = [ pkgconfig efl libdrm gdbm automake114x autoconf ] ++ stdenv.lib.optionals stdenv.isLinux [ libcap ];
++  buildInputs = [ pkgconfig efl libdrm gdbm automake autoconf ] ++ stdenv.lib.optionals stdenv.isLinux [ libcap ];
+   NIX_CFLAGS_COMPILE = [ "-I${libdrm}/include/libdrm" ];
+   patches = [ ./elementary.patch ];
+   enableParallelBuilding = true;
