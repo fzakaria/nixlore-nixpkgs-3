@@ -1,28 +1,35 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for release-16.03 branch
-Date: Sat, 12 Mar 2016 10:24:36 +0000
-Message-ID: <13559.c195710634@nixpkgs.nixlore.dev>
-In-Reply-To: <13559@nixpkgs.nixlore.dev>
-References: <13559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Apache HTTP/2
+Date: Sat, 12 Mar 2016 10:49:06 +0000
+Message-ID: <13857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13559#issuecomment-195710634
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13857
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've pushed a fix https://github.com/NixOS/nixpkgs/commit/dbcb9010360aa421fddbeee14d6de8d1aef187a5 to release-16.03, but now I'm getting some really weird errors on idempotent nixos-install invokations:
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): NixOS
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`). https://zimbatm.com now supports http/2
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+In NixOS you can enable HTTP/2 like this:
+
 ```
-machine# Installation finished. No error reported.                                                                                                                                                                                                 [132/1924]
-machine# setting up /etc...
-machine# Initializing machine ID from random generator.
-machine# installation finished!
-machine: exit status 0
-machine: must succeed: nixos-install < /dev/null >&2
-machine# building the system configuration...
-machine# error: anonymous function at /tmp/root/nix/store/mix539jcyx47h4s0agp66zd9583m1vp2-nixos-16.03.git.58f9896/nixos/pkgs/development/libraries/polkit/default.nix:1:1 called with unexpected argument ‘spidermonkey’, at /tmp/root/nix/store/mix539jcyx4
-7h4s0agp66zd9583m1vp2-nixos-16.03.git.58f9896/nixos/lib/customisation.nix:56:12
-machine# (use ‘--show-trace’ to show detailed location information)
+services.httpd.extraModules = [ "http2" ];
+services.httpd.extraConfig = ''
+  Protocols h2 http/1.1
+'';
 ```
-Happens a;so on 16.03 channel commit (that passed tests), so I'm really confused.
+
+And configure SSL.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13857
+base-commit: ab2b2670c8b9addd675d77941db60ae45f9c672f
