@@ -1,31 +1,33 @@
-From: "aespinosa" <aespinosa@users.noreply.github.com>
+From: "Allan Espinosa" <allan.espinosa@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unrar: build on darwin
-Date: Sat, 12 Mar 2016 00:46:27 +0000
-Message-ID: <13853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unrar: build on darwin
+Date: Sat, 12 Mar 2016 00:46:28 +0000
+Message-ID: <13853.patch.b80f82378997@nixpkgs.nixlore.dev>
+In-Reply-To: <13853@nixpkgs.nixlore.dev>
+References: <13853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13853/commits/b80f82378997b1c88b42df45ad2213cc89a050db
 X-GitHub-Login: aespinosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- [x] Built on platform(s): OSX / Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-Fixes issue #<insert id>
-
-cc @ehmry
-
 ---
+ pkgs/tools/archivers/unrar/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-_Please note, that points are not mandatory, but rather desired._
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/13853
-base-commit: 5e6798d7b7efbd14fb250ad9003d2977146d30d6
+diff --git a/pkgs/tools/archivers/unrar/default.nix b/pkgs/tools/archivers/unrar/default.nix
+index cbfced7aa6b2..768c7afd7eb7 100644
+--- a/pkgs/tools/archivers/unrar/default.nix
++++ b/pkgs/tools/archivers/unrar/default.nix
+@@ -9,6 +9,10 @@ stdenv.mkDerivation rec {
+     sha256 = "0qw77gvr57azjbn76cjlm4sv1hf2hh90g7n7n33gfvlpnbs7mf3p";
+   };
+ 
++  postPatch = ''
++    sed 's/^CXX=g++/#CXX/' -i makefile
++  '';
++
+   buildPhase = ''
+     make unrar
+     make clean
