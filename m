@@ -1,51 +1,58 @@
 From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] flaky: init at 3.1.0
-Date: Sun, 13 Mar 2016 07:25:26 +0000
-Message-ID: <13876.patch.94f1fe35f880@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] hypothesis: init at 3.1.0
+Date: Sun, 13 Mar 2016 07:25:27 +0000
+Message-ID: <13876.patch.4909c56b6929@nixpkgs.nixlore.dev>
 In-Reply-To: <13876@nixpkgs.nixlore.dev>
 References: <13876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13876/commits/94f1fe35f880a04ced6e9c5ecdae911647593118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13876/commits/4909c56b69295e12f4973f4fe96467d768b4a851
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ pkgs/top-level/python-packages.nix | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 53b816232320..5b74146330a6 100644
+index 5b74146330a6..5d9b88fb9e31 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8719,6 +8719,28 @@ in modules // {
+@@ -10066,6 +10066,35 @@ in modules // {
      };
    };
  
-+  flaky = buildPythonPackage rec {
-+    name = "flaky-${version}";
++  hypothesis = buildPythonPackage rec {
++    # http://hypothesis.readthedocs.org/en/latest/packaging.html
++
++    name = "hypothesis-${version}";
 +    version = "3.1.0";
 +
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/f/flaky/${name}.tar.gz";
-+      sha256 = "1x9ixika7wqjj52x8wnsh1vk7jadkdqpx01plj7mlh8slwyq4s41";
++    # Upstream prefers github tarballs
++    src = pkgs.fetchFromGitHub {
++      owner = "DRMacIver";
++      repo = "hypothesis";
++      rev = "${version}";
++      sha256 = "1fhdb2vwc4blas5fvcly6pmha8psqm4bhi67jz32ypjryzk09iyf";
 +    };
 +
-+    propagatedBuildInputs = with self; [ pytest ];
-+    buildInputs = with self; [ mock ];
++    buildInputs = with self; [ flake8 pytest flaky ];
++    propagatedBuildInputs = with self; ([ pytz fake_factory django numpy ] ++ optionals isPy27 [ enum34 modules.sqlite3 ]);
 +
-+    # waiting for feedback https://github.com/box/flaky/issues/97
-+    doCheck = false;
++    # https://github.com/DRMacIver/hypothesis/issues/300
++    checkPhase = ''
++      ${python.interpreter} -m pytest tests/cover
++    '';
 +
 +    meta = {
-+      homepage = https://github.com/box/flaky;
-+      description = "Plugin for nose or py.test that automatically reruns flaky tests";
-+      license = licenses.asl20;
++      description = "A Python library for property based testing";
++      homepage = https://github.com/DRMacIver/hypothesis;
++      license = licenses.mpl20;
 +    };
 +  };
 +
-   flask = buildPythonPackage {
-     name = "flask-0.10.1";
- 
+   httpretty = buildPythonPackage rec {
+     name = "httpretty-${version}";
+     version = "0.8.6";
