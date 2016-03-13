@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django: 1.8.10 -> 1.8.11, 1.9.3 -> 1.9.4 security updates
-Date: Sun, 13 Mar 2016 14:50:16 +0000
-Message-ID: <13885.c195968131@nixpkgs.nixlore.dev>
-In-Reply-To: <13885@nixpkgs.nixlore.dev>
-References: <13885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] django security updates (backport to release-16.03)
+Date: Sun, 13 Mar 2016 14:50:53 +0000
+Message-ID: <13888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13885#issuecomment-195968131
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13888
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13888
+base-commit: 8b39b045d87123e60809603a50267841cf3cc456
