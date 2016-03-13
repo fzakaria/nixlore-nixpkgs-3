@@ -1,67 +1,21 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] django: 1.9 -> 1.9.4, 1.8.4 -> 1.8.11, 1.7.10 -> 1.7.11
-Date: Sun, 13 Mar 2016 14:45:39 +0000
-Message-ID: <13887.patch.9512e2a963f7@nixpkgs.nixlore.dev>
-In-Reply-To: <13887@nixpkgs.nixlore.dev>
-References: <13887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add hypothesis 3.1
+Date: Sun, 13 Mar 2016 14:46:12 +0000
+Message-ID: <13876.c195967168@nixpkgs.nixlore.dev>
+In-Reply-To: <13876@nixpkgs.nixlore.dev>
+References: <13876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13887/commits/9512e2a963f72d4cc46742a971704168a8406711
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13876#issuecomment-195967168
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+@DamienCassou The tests don't fail because the tests are not included in the archive :)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e104435aa51c..82aa2479192d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5168,12 +5168,12 @@ let
- 
-   django_1_9 = buildPythonPackage rec {
-     name = "Django-${version}";
--    version = "1.9";
-+    version = "1.9.4";
-     disabled = pythonOlder "2.7";
- 
-     src = pkgs.fetchurl {
-       url = "http://www.djangoproject.com/m/releases/1.9/${name}.tar.gz";
--      sha256 = "0rkwdxh63y7pwx9larl2g7m1z206675dzx7ipd44p3bpm0clpzh5";
-+      sha256 = "1sdxixj4p3wx245dm608bqw5bdabl701qab0ar5wjivyd6mfga5d";
-     };
- 
-     # patch only $out/bin to avoid problems with starter templates (see #3134)
-@@ -5189,12 +5189,12 @@ let
- 
-   django_1_8 = buildPythonPackage rec {
-     name = "Django-${version}";
--    version = "1.8.4";
-+    version = "1.8.11";
-     disabled = pythonOlder "2.7";
- 
-     src = pkgs.fetchurl {
-       url = "http://www.djangoproject.com/m/releases/1.8/${name}.tar.gz";
--      sha256 = "1n3hb80v7wl5j2mry5pfald6i9z42a9c3m9405877iqw3v49csc2";
-+      sha256 = "1yrmlj3h2hp5kc5m11ybya21x2wfr5bqqbkcsw6hknj86pkqn57c";
-     };
- 
-     # error: invalid command 'test'
-@@ -5214,12 +5214,12 @@ let
- 
-   django_1_7 = buildPythonPackage rec {
-     name = "Django-${version}";
--    version = "1.7.10";
-+    version = "1.7.11";
-     disabled = pythonOlder "2.7";
- 
-     src = pkgs.fetchurl {
-       url = "http://www.djangoproject.com/m/releases/1.7/${name}.tar.gz";
--      sha256 = "0xbwg6nyvwcbp2hvk0x3s5y823k5kizn0za1bl2rf6g6xcn7sddr";
-+      sha256 = "18arf0zr98q2gxhimm2fgh0avwcdax1mcnps0cyn06wgrr7i8f90";
-     };
- 
-     # error: invalid command 'test'
+In the last setuptools update there has been a change in how setuptools behaves when calling `python setup.py test`. Often upstream wants us to test explicitly with either `py.test` or `nosetests` instead of using `python setup.py test`. We do this by overriding the checkPhase. This is often forgotten though by contributors. When `setup.py` doesn't mention a test suite runner, then since this setuptools update, it will always run unittest. Before, it would just silently pass (!!).
+
+This is great, because it helps us find cases where we invoke the test runner incorrectly. However, sometimes tests still silently pass with `python setup.py test`. But there have also been cases where errors occurred...
+
+I think it is good to be explicit about the test runner and whether tests work. When it says, `doCheck = False;`, then you know the package is not tested. When it is not `False`, then it might mean it passes tests but it could also mean there simply weren't any tests to check whether is actually builds. You simply wouldn't know because of the before mentioned 'bugs'
