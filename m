@@ -1,15 +1,20 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abook: fix build with gcc5
+Subject: [PATCH 0/1] abook: fix build with gcc5
 Date: Sun, 13 Mar 2016 08:53:28 +0000
-Message-ID: <13883.c195918148@nixpkgs.nixlore.dev>
-In-Reply-To: <13883@nixpkgs.nixlore.dev>
-References: <13883@nixpkgs.nixlore.dev>
+Message-ID: <13883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13883#issuecomment-195918148
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13883
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edwtjo, @bjornfor and @Fuuzetsu to be potential reviewers
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [x] Built on platform(s): Linux
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13883
+base-commit: dd53c65dccb6f3e45262909cd2d4548014214f12
