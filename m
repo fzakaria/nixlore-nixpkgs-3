@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should make-wrapper.sh reset the extraFlagsArray?
-Date: Tue, 08 Mar 2016 22:17:53 +0000
-Message-ID: <2537.c193993459@nixpkgs.nixlore.dev>
-In-Reply-To: <2537@nixpkgs.nixlore.dev>
-References: <2537@nixpkgs.nixlore.dev>
+Subject: Re: General fixupPhase patchShebangs strategy is in conflict with OS X (and BSD flavor) for wrapped interpreter
+Date: Sun, 13 Mar 2016 18:26:57 +0000
+Message-ID: <2146.c196016143@nixpkgs.nixlore.dev>
+In-Reply-To: <2146@nixpkgs.nixlore.dev>
+References: <2146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2537#issuecomment-193993459
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2146#issuecomment-196016143
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't find a reference to it in nix and nixops either…
+ping
