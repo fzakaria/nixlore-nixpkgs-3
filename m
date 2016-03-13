@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "zgrep" <zgrep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django: 1.8.10 -> 1.8.11, 1.9.3 -> 1.9.4 security updates
-Date: Sun, 13 Mar 2016 21:47:40 +0000
-Message-ID: <13885.c196058275@nixpkgs.nixlore.dev>
-In-Reply-To: <13885@nixpkgs.nixlore.dev>
-References: <13885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Floats Library
+Date: Sun, 13 Mar 2016 21:51:08 +0000
+Message-ID: <13892.c196058609@nixpkgs.nixlore.dev>
+In-Reply-To: <13892@nixpkgs.nixlore.dev>
+References: <13892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13885#issuecomment-196058275
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13892#issuecomment-196058609
+X-GitHub-Login: zgrep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah yes good point
+The only use I've found for it is for calculating things related to DPI (128 / 96, et cetera), but yeah, most of the time it's completely useless.
