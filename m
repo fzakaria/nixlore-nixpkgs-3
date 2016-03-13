@@ -1,16 +1,15 @@
-From: "tg-x" <tg-x@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: mark as broken
-Date: Sun, 13 Mar 2016 22:23:22 +0000
-Message-ID: <13900.c196067984@nixpkgs.nixlore.dev>
-In-Reply-To: <13900@nixpkgs.nixlore.dev>
-References: <13900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Update Enlightenment, rename e19 -> enlightenment, drop e16
+Date: Sun, 13 Mar 2016 23:28:58 +0000
+Message-ID: <13850.merged.1457911738@nixpkgs.nixlore.dev>
+In-Reply-To: <13850@nixpkgs.nixlore.dev>
+References: <13850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13900#issuecomment-196067984
-X-GitHub-Login: tg-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13850
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it does build here..
-tried on 16.03 and master
+Merged into master as 305fa260052f51b50ae61e6419f8c9ec7bc94d0b.
