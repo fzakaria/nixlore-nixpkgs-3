@@ -1,15 +1,20 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: fix failing build
-Date: Sun, 13 Mar 2016 06:48:11 +0000
-Message-ID: <13873.merged.1457851691@nixpkgs.nixlore.dev>
-In-Reply-To: <13873@nixpkgs.nixlore.dev>
-References: <13873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] abook: fix build with gcc5
+Date: Sun, 13 Mar 2016 07:03:53 +0000
+Message-ID: <13875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13875
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d01e94f2e772c7ed587b188cf98369526b409fa.
+###### Things done:
+- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [X] Built on platform(s):  Linux
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13875
+base-commit: fbf59749d355292ddee549b367b93fdef281c139
