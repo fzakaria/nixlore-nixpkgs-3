@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add hypothesis 3.1
-Date: Sun, 13 Mar 2016 15:37:44 +0000
-Message-ID: <13876.c195980054@nixpkgs.nixlore.dev>
-In-Reply-To: <13876@nixpkgs.nixlore.dev>
-References: <13876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia: darwin compatibility
+Date: Sun, 13 Mar 2016 15:38:04 +0000
+Message-ID: <13880.merged.1457883484@nixpkgs.nixlore.dev>
+In-Reply-To: <13880@nixpkgs.nixlore.dev>
+References: <13880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13876#issuecomment-195980054
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13880
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I read hypothesis packaging instructions and updated the derivation accordingly. I still have to check everything is fine, but you can already give feedback if you have some.
+Merged into master as d39b1db400bb2ab79a83964d54eec6535427f078.
