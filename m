@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] digikam: improvements
-Date: Sat, 12 Mar 2016 16:27:45 +0000
-Message-ID: <10219.c195769388@nixpkgs.nixlore.dev>
-In-Reply-To: <10219@nixpkgs.nixlore.dev>
-References: <10219@nixpkgs.nixlore.dev>
+Subject: Re: texlive: `chktex` cannot find its configuration file
+Date: Sun, 13 Mar 2016 18:25:52 +0000
+Message-ID: <10377.c196016076@nixpkgs.nixlore.dev>
+In-Reply-To: <10377@nixpkgs.nixlore.dev>
+References: <10377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10219#issuecomment-195769388
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10377#issuecomment-196016076
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jraygauthier are you happy to merge ? There are still some possible improvements but it seems to be working and better than before so that could be done in another round of development.
+cc @vcunat
