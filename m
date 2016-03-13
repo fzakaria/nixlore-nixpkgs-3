@@ -1,39 +1,21 @@
-From: "ben0x539" <ben0x539@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: apulse doesnt work w/ skype
-Date: Sun, 13 Mar 2016 17:54:21 +0000
-Message-ID: <13895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add the tool "nixos-typecheck" that can check an option declaration to:
+Date: Sun, 13 Mar 2016 18:00:25 +0000
+Message-ID: <13607.c196013057@nixpkgs.nixlore.dev>
+In-Reply-To: <13607@nixpkgs.nixlore.dev>
+References: <13607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13895
-X-GitHub-Login: ben0x539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13607#issuecomment-196013057
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Basic info
-```
-$ uname -a
-Linux $hostname 4.4.4 #1-NixOS SMP Thu Mar 3 23:10:04 UTC 20
-$ nixos-version
-16.09pre78286.0bf8a1a (Emu)
-$ nix-env --version
-nix-env (Nix) 1.11.2
-$ nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
-"16.09pre78286.0bf8a1a"
-```
-## Describe your issue here
+@ts468 ,
 
-Skype started with `apulse skype` with pulseaudio disabled doesn't output sound.
-### Expected result
+The suggested change is highly intrusive.  I can understand the will of adding the `typerep` attribute, such that we can better way of handling time in a computer friendly manner.  If you want to make another pull-request with the `typerep` attribute, that would be fine.
 
-Skype plays sounds, eg. notification sounds and voice calls, or the test sound in the configuration window.
-### Actual result
+But I do not understand what is this type inference story or how it influence in plays in the module evaluation.
 
-Skype is entirely silent.
-### Steps to reproduce
-1. Install nixos without pulseaudio, maybe just with openbox or something.
-2. Install apulse and skype
-3. Run `apulse skype`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/13895
+All values, definitions, declarations are available for introspection without the need to make such invasive changes.  This is how `nixos-option` is made, as an external tool.  If we are looking at a sanitizer / linter tool, I do not see why we would need such instrumentation.
