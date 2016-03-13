@@ -1,24 +1,19 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox Branding
-Date: Sat, 12 Mar 2016 20:03:44 +0000
-Message-ID: <13075.c195800807@nixpkgs.nixlore.dev>
-In-Reply-To: <13075@nixpkgs.nixlore.dev>
-References: <13075@nixpkgs.nixlore.dev>
+Subject: Re: numpy fails to build on newer CPUs (due to current openblas 0.2.14 dependency)
+Date: Sun, 13 Mar 2016 14:07:33 +0000
+Message-ID: <13163.c195961903@nixpkgs.nixlore.dev>
+In-Reply-To: <13163@nixpkgs.nixlore.dev>
+References: <13163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13075#issuecomment-195800807
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13163#issuecomment-195961903
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you implying they are able to use the branding because they have Mozilla employees as contributors? I don't think that is true, neither do I think it is appropriate to just close this issue with such a nasty comment.
+Evaluation with openblas 0.2.15: https://headcounter.org/hydra/eval/312337
+Evaluation with openblas 0.2.16.rc1: https://headcounter.org/hydra/eval/312284
 
-No, they enabled the branding because the license of the logo is fine now, and because they do respect the quality requirement mentioned by Mozilla.  Then as a side note, the Firefox package is maintained by Mozilla employee, on their spare time.
-
-This requirement used to claim that if you were compiling your-self or making a custom version of Firefox, then you are not not supposed to use the branding.
-
-Knowing that we still have the following hack:
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/browsers/firefox/default.nix#L76
-
-I still do not think we respect the quality requirement imposed by Mozilla.
+We get a segfault with scikitlearn when using 0.2.15, but not anymore with 0.2.16.rc1.
+@bjornfor , could you try building the current PR?
