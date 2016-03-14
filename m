@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: mark as broken
-Date: Mon, 14 Mar 2016 14:05:51 +0000
-Message-ID: <13900.closed.1457964351@nixpkgs.nixlore.dev>
-In-Reply-To: <13900@nixpkgs.nixlore.dev>
-References: <13900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: fix build
+Date: Mon, 14 Mar 2016 14:11:22 +0000
+Message-ID: <13915.merged.1457964682@nixpkgs.nixlore.dev>
+In-Reply-To: <13915@nixpkgs.nixlore.dev>
+References: <13915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13900
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13915
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 0713c1c6303b4ab292bcaaddb4d67dcc0f976fb2.
