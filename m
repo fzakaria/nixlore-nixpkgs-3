@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: mark as broken
-Date: Mon, 14 Mar 2016 09:55:23 +0000
-Message-ID: <13900.c196232176@nixpkgs.nixlore.dev>
-In-Reply-To: <13900@nixpkgs.nixlore.dev>
-References: <13900@nixpkgs.nixlore.dev>
+Subject: Re: EC2 instance bricked after nixos-rebuild switch --upgrade (unstable channel)
+Date: Mon, 14 Mar 2016 09:56:30 +0000
+Message-ID: <13839.c196232517@nixpkgs.nixlore.dev>
+In-Reply-To: <13839@nixpkgs.nixlore.dev>
+References: <13839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13900#issuecomment-196232176
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13839#issuecomment-196232517
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also on hydra https://hydra.nixos.org/build/33234589/nixlog/1/raw
+Glad that I could help.
