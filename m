@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] samba: 4.3.1 -> 4.3.6 for CVE-2015-7560 CVE-2016-0771
-Date: Mon, 14 Mar 2016 16:51:44 +0000
-Message-ID: <13919.c196407841@nixpkgs.nixlore.dev>
-In-Reply-To: <13919@nixpkgs.nixlore.dev>
-References: <13919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh: 7.2p1 -> 7.2p2 for OSA x11fwd.adv
+Date: Mon, 14 Mar 2016 16:54:44 +0000
+Message-ID: <13824.c196409284@nixpkgs.nixlore.dev>
+In-Reply-To: <13824@nixpkgs.nixlore.dev>
+References: <13824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13919#issuecomment-196407841
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13824#issuecomment-196409284
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also: Can these fixes please be backported to 15.09 and 16.03?
+@joachifm can you link me release notes? I'd like to avoid breakages.
