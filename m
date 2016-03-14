@@ -1,17 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Compiz is broken
-Date: Mon, 14 Mar 2016 02:35:48 +0000
-Message-ID: <13735.c196112364@nixpkgs.nixlore.dev>
-In-Reply-To: <13735@nixpkgs.nixlore.dev>
-References: <13735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] icon-conv-tools: init at 0.0.0
+Date: Mon, 14 Mar 2016 03:04:16 +0000
+Message-ID: <13905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13735#issuecomment-196112364
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13905
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ccsm` is now inside `compiz` package (an upstream change).
+###### Things done:
+- [x] Tested using `nix-shell --pure` sandboxing
+- [x] Built on platform(s): NixOS
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-I have no idea about the NixOS module — I have stopped using NixOS (but not NixPkgs) precisely because systemd conflicts with how I use Xorg.
+A nix specific set of tools for converting icon files
+that are not in a freedesktop ready format.
+
+I plan on using these tools for both `keepass` and
+`retroarch` packages. It may benifit many other packages.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13905
+base-commit: 5c7131213e6529bced8a6426245a3ed968a19d3c
