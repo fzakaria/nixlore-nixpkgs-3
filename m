@@ -1,47 +1,105 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "Roger Qiu" <roger.qiu@polycademy.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_nixos/xserver:_Changed_xrandrHeads_to_support_corre?= =?utf-8?q?sponding_monitor_s=E2=80=A6?=
-Date: Mon, 14 Mar 2016 13:10:52 +0000
-Message-ID: <13916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/xserver: Changed xrandrHeads to support corresponding monitor section configuration in Xorg
+Date: Mon, 14 Mar 2016 13:10:53 +0000
+Message-ID: <13916.patch.a6611603a82a@nixpkgs.nixlore.dev>
+In-Reply-To: <13916@nixpkgs.nixlore.dev>
+References: <13916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13916/commits/a6611603a82ad7550315528fc0a8e51b9dc0e63d
 X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a breaking change (actually it is no longer breaking) to `services.xserver.xrandrHeads`, however it is a necessary change. This allows xrandrHeads to support per-monitor section configuation in Xorg.conf. There's currently no other way to set the primary monitor or per monitor section configuration when using the `xrandrHeads` option.
-
-Requested by: https://github.com/NixOS/nixpkgs/issues/7463
-
-What it fixes:
-
-When you multiple monitors setup. By default, the first monitor detected by `xrandr` is set to the primary monitor. However this may not be the monitor you need to be set as primary. In fact this monitor set to primary may in fact be disconnected. Which is exactly what happened to me. This has affected 3 programs for me:
-1. XMonad  - gets confused with `Super + {w,e,r}`
-2. SDDM - puts the login screen on the wrong monitor, and does not currently duplicate the login screen on all monitors
-3. XMobar - puts the xmobar on the wrong monitor, as it only puts the taskbar on the primary monitor
-
-This PR fixes all of the above 3 problems (Xmonad is no longer confused, SDDM puts the login screen on my primary monitor (laptop), Xmobar is working. It is simple to use. And simple to change. Previously you would do something like:
-
-```
-services.xserver.xrandrHeads = [ "DP-0" "HDMI-0" ];
-```
-
-Now you can do:
-
-```
-services.xserver.xrandrHeads = {
-    DP-0 =  ''
-        Option "Primary" "true"
-    '';
-    HDMI-0 = "";
-};
-```
-
-The reason why I did this, is to allow other per-monitor configuration options when using xrandrHeads (such as per-monitor DPI in the future). Note that the `services.xserver.monitorSection` setting does not work in conjunction with `xrandrHeads`.
-
-I have tested this in current 15.09-small and it works.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/13916
-base-commit: d2387e3c4a71ee83f29733710bd9af7ca0a7ce49
+ nixos/modules/services/x11/xserver.nix | 57 +++++++++++++++++++++-----
+ 1 file changed, 47 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+index 9cb9c8de31d7..1535e9f5ca9e 100644
+--- a/nixos/modules/services/x11/xserver.nix
++++ b/nixos/modules/services/x11/xserver.nix
+@@ -32,12 +32,30 @@ let
+ 
+ 
+   # Just enumerate all heads without discarding XRandR output information.
+-  xrandrHeads = let
+-    mkHead = num: output: {
+-      name = "multihead${toString num}";
+-      inherit output;
+-    };
+-  in imap mkHead cfg.xrandrHeads;
++  xrandrHeads = (
++    fold
++      (nextHead: { index, alreadyPrimary, processedHeads }:
++        let
++          processedHead = { name = "multihead${toString index}"; } // 
++            (if isAttrs nextHead then
++              {
++                output = nextHead.output;
++                primary = if alreadyPrimary then false else nextHead.primary || index == 0;
++                monitorConfig = nextHead.monitorConfig;
++              }
++            else
++              {
++                output = nextHead;
++                primary = if alreadyPrimary then false else index == 0;
++                monitorConfig = "";
++              }
++            );
++          primariness = if alreadyPrimary then true else processedHead.primary;
++        in
++          { index = index - 1; alreadyPrimary = primariness; processedHeads = ([ processedHead ] ++ processedHeads); })
++      { index = (length cfg.xrandrHeads) - 1; alreadyPrimary = false; processedHeads = []; }
++      cfg.xrandrHeads
++  ).processedHeads;
+ 
+   xrandrDeviceSection = let
+     monitors = flip map xrandrHeads (h: ''
+@@ -61,9 +79,13 @@ let
+       value = ''
+         Section "Monitor"
+           Identifier "${current.name}"
++          ${optionalString (current.primary) ''
++          Option "Primary" "true"
++          ''}
+           ${optionalString (previous != []) ''
+           Option "RightOf" "${(head previous).name}"
+           ''}
++          ${current.monitorConfig}
+         EndSection
+       '';
+     } ++ previous;
+@@ -317,12 +339,27 @@ in
+ 
+       xrandrHeads = mkOption {
+         default = [];
+-        example = [ "HDMI-0" "DVI-0" ];
+-        type = with types; listOf string;
++        example = [ "HDMI-0" { output = "DVI-0"; primary = true; monitorConfig = ""; } ];
++        type = with types; listOf (either
++          str
++          (submodule {
++            options.output = str;
++            options.primary = bool;
++            options.monitorConfig = lines;
++          })
++        );
+         description = ''
+           Simple multiple monitor configuration, just specify a list of XRandR
+-          outputs which will be mapped from left to right in the order of the
+-          list.
++          outputs as the values of the list. The monitors will be mapped from
++          left to right in the order of the list.
++
++          By default, the first monitor will be set as the primary monitor.
++          However instead of a list, you can give an attribute set. That set
++          can contain a primary monitor specification and a custom monitor
++          configuration section.
++
++          Only one monitor is allowed to be primary. If multiple monitors are
++          specified as primary, only the last monitor will be primary.
+ 
+           Be careful using this option with multiple graphic adapters or with
+           drivers that have poor support for XRandR, unexpected things might
