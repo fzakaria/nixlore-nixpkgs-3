@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Tortoisehg 3.7.1 and icon_path fix
-Date: Sun, 13 Mar 2016 21:08:47 +0000
-Message-ID: <13523.c196054925@nixpkgs.nixlore.dev>
-In-Reply-To: <13523@nixpkgs.nixlore.dev>
-References: <13523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: init at 2.12
+Date: Mon, 14 Mar 2016 02:08:21 +0000
+Message-ID: <13545.c196106991@nixpkgs.nixlore.dev>
+In-Reply-To: <13545@nixpkgs.nixlore.dev>
+References: <13545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13523#issuecomment-196054925
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13545#issuecomment-196106991
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if it doesn't work out, let me know.
+I think WebKit is breaking enough things between releases to have the upcoming version available…
+
+Why would anyone want to fix all the small things related to reverse dependencies only after the WebKit release?
