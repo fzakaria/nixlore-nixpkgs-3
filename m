@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htop: 2.0.0 -> 2.0.1
-Date: Mon, 14 Mar 2016 06:43:57 +0000
-Message-ID: <13910.c196168810@nixpkgs.nixlore.dev>
-In-Reply-To: <13910@nixpkgs.nixlore.dev>
-References: <13910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Ensure that we can evaluate the platform attribute of ocaml packages.
+Date: Mon, 14 Mar 2016 08:45:36 +0000
+Message-ID: <13897.c196206927@nixpkgs.nixlore.dev>
+In-Reply-To: <13897@nixpkgs.nixlore.dev>
+References: <13897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13910#issuecomment-196168810
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13897#issuecomment-196206927
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @nckx, @peti and @urkud to be potential reviewers
+Which interpreter does not have the a `meta.platforms` attribute?
