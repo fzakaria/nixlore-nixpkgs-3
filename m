@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] samba: 4.3.1 -> 4.3.6 for CVE-2015-7560 CVE-2016-0771
-Date: Mon, 14 Mar 2016 16:32:00 +0000
-Message-ID: <13919.merged.1457973120@nixpkgs.nixlore.dev>
-In-Reply-To: <13919@nixpkgs.nixlore.dev>
-References: <13919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: simplify packaging
+Date: Mon, 14 Mar 2016 16:39:52 +0000
+Message-ID: <13848.c196402963@nixpkgs.nixlore.dev>
+In-Reply-To: <13848@nixpkgs.nixlore.dev>
+References: <13848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13919
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13848#issuecomment-196402963
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06bebedf662a20ea3cff61be27b181587abcf8a2.
+Well, on closure-size branch the sizes (of `curl*.out`) are 22 MiB vs. 53MiB. There it seems reasonable to me to only have the big one, as much of the closure will be typically needed by something else anyway.
