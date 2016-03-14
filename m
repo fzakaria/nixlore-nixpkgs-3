@@ -1,17 +1,23 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] samba: 4.3.1 -> 4.3.6 for CVE-2015-7560 CVE-2016-0771
-Date: Mon, 14 Mar 2016 15:00:18 +0000
-Message-ID: <13919.c196353201@nixpkgs.nixlore.dev>
-In-Reply-To: <13919@nixpkgs.nixlore.dev>
-References: <13919@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/xserver:_Changed_xrandrHeads_to_support_c?= =?utf-8?q?orresponding_monitor_s=E2=80=A6?=
+Date: Mon, 14 Mar 2016 15:00:23 +0000
+Message-ID: <13916.c196353288@nixpkgs.nixlore.dev>
+In-Reply-To: <13916@nixpkgs.nixlore.dev>
+References: <13916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13919#issuecomment-196353201
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13916#issuecomment-196353288
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-g-wrap pushed a new version a couple days after we updated our sha256 (back in july??) kmicu on irc verified the gpg signature matched so updated.
+Oh they are not functions. Read it wrong. Ok looks easy.
+On 15/03/2016 1:57 AM, "aszlig" notifications@github.com wrote:
 
-Now stardict is failing to build, because they deleted 3.0.3 from upstream. Marked as broken, and ping @qknight who is the maintainer.
+> @CMCDragonkai https://github.com/CMCDragonkai: You mean the type
+> information?
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/13916#issuecomment-196351127.
