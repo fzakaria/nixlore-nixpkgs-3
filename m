@@ -1,15 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] samba: 4.3.1 -> 4.3.6 for CVE-2015-7560 CVE-2016-0771
-Date: Mon, 14 Mar 2016 15:21:16 +0000
-Message-ID: <13919.c196365546@nixpkgs.nixlore.dev>
-In-Reply-To: <13919@nixpkgs.nixlore.dev>
-References: <13919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: simplify packaging
+Date: Mon, 14 Mar 2016 15:22:39 +0000
+Message-ID: <13848.c196366005@nixpkgs.nixlore.dev>
+In-Reply-To: <13848@nixpkgs.nixlore.dev>
+References: <13848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13919#issuecomment-196365546
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13848#issuecomment-196366005
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe @wkennington can be of help on this :)
+Having a `curl` with a closure size of 378 MiB rather than 55 MiB is not a good thing IMHO. We're trying to reduce closure sizes, and this would kind of negate that. So I'm :-1: on changing `curlFull` to `curl`.
+
+We could mark `curl` as low priority so that `nix-env -i curl` will install `curlFull`, but I'm not sure even that is desirable - users expect curl to be a small utility, to a 1/3 GiB monstrosity.
