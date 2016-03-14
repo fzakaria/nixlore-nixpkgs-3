@@ -1,38 +1,21 @@
-From: "Kamil Chmielewski" <kamil.chm@gmail.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heroku: FIX for node not found https://github.com/NixOS/nixpkgs/issues/10298
-Date: Mon, 14 Mar 2016 10:54:34 +0000
-Message-ID: <13914.patch.918ed0b8345c@nixpkgs.nixlore.dev>
-In-Reply-To: <13914@nixpkgs.nixlore.dev>
-References: <13914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add the tool "nixos-typecheck" that can check an option declaration to:
+Date: Mon, 14 Mar 2016 10:54:35 +0000
+Message-ID: <13607.c196256863@nixpkgs.nixlore.dev>
+In-Reply-To: <13607@nixpkgs.nixlore.dev>
+References: <13607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13914/commits/918ed0b8345cad114d0f9b4fb44cd1fb99084639
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13607#issuecomment-196256863
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/heroku/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+@nbp 
+Thank you very much for reviewing that PR. It's highly appreciated!
 
-diff --git a/pkgs/development/tools/heroku/default.nix b/pkgs/development/tools/heroku/default.nix
-index f41ad639e45b..d3e115708cc2 100644
---- a/pkgs/development/tools/heroku/default.nix
-+++ b/pkgs/development/tools/heroku/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, postgresql, ruby }:
-+{ stdenv, fetchurl, postgresql, ruby, makeWrapper, nodejs-5_x }:
- 
- with stdenv.lib;
- stdenv.mkDerivation rec {
-@@ -20,7 +20,8 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     mkdir -p $out
-     cp -R * $out/
-+    wrapProgram $out/bin/heroku --set HEROKU_NODE_PATH ${nodejs-5_x}/bin/node
-   '';
- 
--  buildInputs = [ ruby postgresql ];
-+  buildInputs = [ ruby postgresql makeWrapper ];
- }
+So what I want to achieve is to make sure that all options of the module system are permanently checked to always have a 'type'. And if an option contains a derivation, it should also be checked to use 'defaultText' and 'literalExample' if a default or example is given.
+The reason I wanted to tie such checks into the module system is to enforce that the module options are always fully specified. I think having that guarantee on the module options is important for external tools processing them.
+
+So I don't know whether that approach is the best one, and I'm very open for any suggestions on how to ensure the options are fully specified.
