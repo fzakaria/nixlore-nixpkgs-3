@@ -1,15 +1,15 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdevelop: 4.7.1 -> 4.7.3
-Date: Mon, 14 Mar 2016 19:25:18 +0000
-Message-ID: <13843.c196485522@nixpkgs.nixlore.dev>
-In-Reply-To: <13843@nixpkgs.nixlore.dev>
-References: <13843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Ensure that we can evaluate the platform attribute of ocaml packages.
+Date: Mon, 14 Mar 2016 19:25:40 +0000
+Message-ID: <13897.merged.1457983540@nixpkgs.nixlore.dev>
+In-Reply-To: <13897@nixpkgs.nixlore.dev>
+References: <13897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13843#issuecomment-196485522
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13897
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I confirm this works on top of channels/nixos-unstable, I think it's OK to merge.
+Merged into master as 9504992e1d19815a5ffc3e778275184dc118e3de.
