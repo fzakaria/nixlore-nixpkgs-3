@@ -1,79 +1,150 @@
 From: "Sergey Mironov" <grrwlf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] torch: use default luajit
-Date: Mon, 14 Mar 2016 10:15:50 +0000
-Message-ID: <13913.patch.a56b9ab5bebf@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] torch: unhardcode references to luajit
+Date: Mon, 14 Mar 2016 10:15:51 +0000
+Message-ID: <13913.patch.4a36a0c5047e@nixpkgs.nixlore.dev>
 In-Reply-To: <13913@nixpkgs.nixlore.dev>
 References: <13913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13913/commits/a56b9ab5bebf9534404cd46f6b61f82e17164a0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13913/commits/4a36a0c5047e64e7e5227e1b77cc87b177e47f75
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../machine-learning/torch/torch-distro.nix   | 44 +------------------
- 1 file changed, 1 insertion(+), 43 deletions(-)
+ .../machine-learning/torch/default.nix        |  4 ++--
+ .../machine-learning/torch/torch-distro.nix   | 22 +++++++++----------
+ pkgs/top-level/all-packages.nix               |  5 ++++-
+ 3 files changed, 17 insertions(+), 14 deletions(-)
 
+diff --git a/pkgs/applications/science/machine-learning/torch/default.nix b/pkgs/applications/science/machine-learning/torch/default.nix
+index 0444e6645025..bdeeaad189a7 100644
+--- a/pkgs/applications/science/machine-learning/torch/default.nix
++++ b/pkgs/applications/science/machine-learning/torch/default.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, fetchgit } :
++{ callPackage, fetchgit, lua } :
+ let
+   src = fetchgit {
+     url = "https://github.com/grwlf/torch-distro";
+@@ -7,4 +7,4 @@ let
+   };
+ 
+ in
+-  callPackage (import ./torch-distro.nix) { inherit src; }
++  callPackage (import ./torch-distro.nix) { inherit lua src; }
 diff --git a/pkgs/applications/science/machine-learning/torch/torch-distro.nix b/pkgs/applications/science/machine-learning/torch/torch-distro.nix
-index 2204af0597e4..1de2b51a19d9 100644
+index 1de2b51a19d9..617ba53e516a 100644
 --- a/pkgs/applications/science/machine-learning/torch/torch-distro.nix
 +++ b/pkgs/applications/science/machine-learning/torch/torch-distro.nix
-@@ -1,7 +1,6 @@
+@@ -1,6 +1,6 @@
  { luarocks, lib , stdenv,  writeText , readline,  makeWrapper,
    less, ncurses, cmake, openblas, coreutils, fetchgit, libuuid, czmq, openssl,
--  gnuplot, fetchurl,
--  src
-+  gnuplot, fetchurl, luajit, src
+-  gnuplot, fetchurl, luajit, src
++  gnuplot, fetchurl, lua, src
  } :
  
  let
-@@ -21,47 +20,6 @@ let
- 
+@@ -21,7 +21,7 @@ let
    luapkgs = rec {
  
--
--    luajit =
--      stdenv.mkDerivation rec {
--        name    = "luajit-${version}";
--        version = "2.1.0-beta1";
--        luaversion = "5.1";
--
--        src = fetchurl {
--          url    = "http://luajit.org/download/LuaJIT-${version}.tar.gz";
--          sha256 = "06170d38387c59d1292001a166e7f5524f5c5deafa8705a49a46fa42905668dd";
--        };
--
--        enableParallelBuilding = true;
--
--        patchPhase = ''
--          substituteInPlace Makefile \
--            --replace /usr/local $out
--
--          substituteInPlace src/Makefile --replace gcc cc
--        '' + stdenv.lib.optionalString (stdenv.cc.libc != null)
--        ''
--          substituteInPlace Makefile \
--            --replace ldconfig ${stdenv.cc.libc}/sbin/ldconfig
--        '';
--
--        configurePhase = false;
--        buildFlags     = [ "amalg" ]; # Build highly optimized version
--        installPhase   = ''
--          make install INSTALL_INC=$out/include PREFIX=$out
--          ln -s $out/bin/luajit* $out/bin/luajit
--        '';
--
--        meta = with stdenv.lib; {
--          description = "high-performance JIT compiler for Lua 5.1";
--          homepage    = http://luajit.org;
--          license     = licenses.mit;
--          platforms   = platforms.linux ++ platforms.darwin;
--          maintainers = [ maintainers.thoughtpolice ];
--        };
--      };
--
      luarocks = default_luarocks.override {
-       lua = luajit;
+-      lua = luajit;
++      inherit lua;
      };
+ 
+     buildLuaRocks = { rockspec ? "", luadeps ? [] , buildInputs ? []
+@@ -36,7 +36,7 @@ let
+         runtimeDeps_ =
+           runtimeDeps ++
+           (lib.concatMap (d : if d ? runtimeDeps then d.runtimeDeps else []) luadeps) ++
+-          [ luajit coreutils ];
++          [ lua coreutils ];
+ 
+         mkcfg = ''
+           export LUAROCKS_CONFIG=config.lua
+@@ -49,7 +49,7 @@ let
+             variables = {
+               LUA_BINDIR = "$out/bin";
+               LUA_INCDIR = "$out/include";
+-              LUA_LIBDIR = "$out/lib/lua/${luajit.luaversion}";
++              LUA_LIBDIR = "$out/lib/lua/${lua.luaversion}";
+             };
+           EOF
+         '';
+@@ -63,7 +63,7 @@ let
+ 
+         phases = [ "unpackPhase" "patchPhase" "buildPhase"];
+ 
+-        buildInputs = runtimeDeps ++ buildInputs ++ [ makeWrapper luajit ];
++        buildInputs = runtimeDeps ++ buildInputs ++ [ makeWrapper lua ];
+ 
+         buildPhase = ''
+           eval "$preBuild"
+@@ -76,9 +76,9 @@ let
+               --set LD_LIBRARY_PATH "${lib.makeSearchPath "lib" runtimeDeps_}" \
+               --set PATH "${lib.makeSearchPath "bin" runtimeDeps_}" \
+               --suffix LUA_PATH ';' "\"$LUA_PATH\"" \
+-              --suffix LUA_PATH ';' "\"$out/share/lua/${luajit.luaversion}/?.lua;$out/share/lua/${luajit.luaversion}/?/init.lua\"" \
++              --suffix LUA_PATH ';' "\"$out/share/lua/${lua.luaversion}/?.lua;$out/share/lua/${lua.luaversion}/?/init.lua\"" \
+               --suffix LUA_CPATH ';' "\"$LUA_CPATH\"" \
+-              --suffix LUA_CPATH ';' "\"$out/lib/lua/${luajit.luaversion}/?.so;$out/lib/lua/${luajit.luaversion}/?/init.so\""
++              --suffix LUA_CPATH ';' "\"$out/lib/lua/${lua.luaversion}/?.so;$out/lib/lua/${lua.luaversion}/?/init.so\""
+           done
+ 
+           eval "$postInstall"
+@@ -100,7 +100,7 @@ let
+         makeFlags="PREFIX=$out LUA_LIBRARY=$out/lib/lua"
+       '';
+ 
+-      buildInputs = [luajit];
++      buildInputs = [lua];
+ 
+       installPhase = ''
+         make install-extra $makeFlags
+@@ -260,7 +260,7 @@ let
+       runtimeDeps = [ ncurses readline ];
+       src = "${distro_src}/exe/trepl";
+       meta = common_meta // {
+-        description = "A pure Lua REPL for LuaJIT, with heavy support for Torch types.";
++        description = "A pure Lua REPL for Lua(JIT), with heavy support for Torch types.";
+       };
+     };
+ 
+@@ -281,10 +281,10 @@ let
+       };
+ 
+       preConfigure = ''
+-        cmakeFlags="-DLUA_LIBRARY=${luajit}/lib/lua/${luajit.luaversion} -DINSTALL_CMOD=$out/lib/lua/${luajit.luaversion} -DINSTALL_MOD=$out/lib/lua/${luajit.luaversion}"
++        cmakeFlags="-DLUA_LIBRARY=${lua}/lib/lua/${lua.luaversion} -DINSTALL_CMOD=$out/lib/lua/${lua.luaversion} -DINSTALL_MOD=$out/lib/lua/${lua.luaversion}"
+       '';
+ 
+-      buildInputs = [cmake libuuid luajit];
++      buildInputs = [cmake libuuid lua];
+       meta = {
+         # FIXME: set the exact revision for src
+         broken = true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a1d5a683c3db..f540404b5051 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5159,6 +5159,7 @@ let
+ 
+   lua51Packages = recurseIntoAttrs (callPackage ./lua-packages.nix { lua = lua5_1; });
+   lua52Packages = recurseIntoAttrs (callPackage ./lua-packages.nix { lua = lua5_2; });
++  luajitPackages = recurseIntoAttrs (callPackage ./lua-packages.nix { lua = luajit; });
+ 
+   luaPackages = lua52Packages;
+ 
+@@ -13427,7 +13428,9 @@ let
+     quazip = qt5.quazip.override { qt = qt4; };
+   };
+ 
+-  torch-packages = recurseIntoAttrs ( callPackage ../applications/science/machine-learning/torch { } );
++  torchPackages = recurseIntoAttrs ( callPackage ../applications/science/machine-learning/torch {
++    lua = luajit ;
++  } );
+ 
+   torchat = callPackage ../applications/networking/instant-messengers/torchat {
+     wrapPython = pythonPackages.wrapPython;
