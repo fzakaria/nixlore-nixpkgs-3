@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] samba: 4.3.1 -> 4.3.6 for CVE-2015-7560 CVE-2016-0771
-Date: Mon, 14 Mar 2016 15:29:43 +0000
-Message-ID: <13919.c196368886@nixpkgs.nixlore.dev>
-In-Reply-To: <13919@nixpkgs.nixlore.dev>
-References: <13919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix ntfy
+Date: Mon, 14 Mar 2016 15:31:28 +0000
+Message-ID: <13894.c196369436@nixpkgs.nixlore.dev>
+In-Reply-To: <13894@nixpkgs.nixlore.dev>
+References: <13894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13919#issuecomment-196368886
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13894#issuecomment-196369436
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do `stardict` and `g-wrap` have to do with `samba`?
+> Is this the same as `nix-build --option build-use-sandbox true`? I tried it and I don't get any errors.
+
+Only if you don't have the nix daemon running. So it won't work on NixOS where you have to use nix.useChroot
