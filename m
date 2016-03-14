@@ -1,24 +1,39 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eduke32: 20150420-5160 moved to the old releases directory
-Date: Mon, 14 Mar 2016 19:43:04 +0000
-Message-ID: <13922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eduke32: 20150420-5160 moved to the old releases directory
+Date: Mon, 14 Mar 2016 19:43:05 +0000
+Message-ID: <13922.patch.46884ef36dcf@nixpkgs.nixlore.dev>
+In-Reply-To: <13922@nixpkgs.nixlore.dev>
+References: <13922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13922/commits/46884ef36dcfd354c3f91f69bef04fc687e43be5
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- [x] Built on platform(s): NixOS
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Fixes build issues in https://github.com/NixOS/nixpkgs/pull/13918
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/13922
-base-commit: 9504992e1d19815a5ffc3e778275184dc118e3de
+ pkgs/games/eduke32/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/eduke32/default.nix b/pkgs/games/eduke32/default.nix
+index beb2bb579089..a4f296da0390 100644
+--- a/pkgs/games/eduke32/default.nix
++++ b/pkgs/games/eduke32/default.nix
+@@ -2,6 +2,7 @@
+ , pkgconfig, SDL2, SDL2_mixer }:
+ 
+ let
++  year = "2015";
+   date = "20150420";
+   rev = "5160";
+ in stdenv.mkDerivation rec {
+@@ -9,7 +10,7 @@ in stdenv.mkDerivation rec {
+   version = "${date}-${rev}";
+ 
+   src = fetchurl {
+-    url = "http://dukeworld.duke4.net/eduke32/synthesis/${version}/eduke32_src_${version}.tar.xz";
++    url = "http://dukeworld.duke4.net/eduke32/synthesis/old/${year}/${version}/eduke32_src_${version}.tar.xz";
+     sha256 = "1nlq5jbglg00c1z1vsyl627fh0mqfxvk5qyxav5vzla2b4svik2v";
+   };
+ 
