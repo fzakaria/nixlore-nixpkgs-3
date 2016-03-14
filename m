@@ -2,14 +2,14 @@ From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sway: mark as broken
 Date: Mon, 14 Mar 2016 14:05:51 +0000
-Message-ID: <13900.c196322522@nixpkgs.nixlore.dev>
+Message-ID: <13900.closed.1457964351@nixpkgs.nixlore.dev>
 In-Reply-To: <13900@nixpkgs.nixlore.dev>
 References: <13900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13900#issuecomment-196322522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13900
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing if favor of #13915
+Closed without merging.
