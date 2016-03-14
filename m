@@ -1,15 +1,33 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "PierreR" <PierreR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] khal: add setuptools_scm to dependencies
-Date: Mon, 14 Mar 2016 14:41:33 +0000
-Message-ID: <13917.c196342467@nixpkgs.nixlore.dev>
-In-Reply-To: <13917@nixpkgs.nixlore.dev>
-References: <13917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove ruby_2_1 constraint on hruby
+Date: Mon, 14 Mar 2016 14:42:05 +0000
+Message-ID: <13920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13917#issuecomment-196342467
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13920
+X-GitHub-Login: PierreR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAIU, [`setuptools_scm`](https://github.com/pypa/setuptools_scm) lets upstream developers use their version control system to assign numbers to releases without changing their `setup.py`. `khal` [uses that](https://github.com/geier/khal/blob/master/setup.py#L41) so `setuptools_scm` is a build-time dependency of `khal`. Before my [change to `vdirsyncer`](https://github.com/NixOS/nixpkgs/pull/13911), things were working fine because `vdirsyncer` had `setuptools_scm` as a runtime dependency. But I fixed that because `setuptools_scm` is not needed at runtime, only when building vdirsyncer. This PR, re-adds `setuptools_scm` as dependency to `khal`, but this time only at build-time, not at runtime.
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [ ] Built on platform(s): NixOS / OSX / Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
+
+Fixes issue #<insert id>
+
+cc @<maintainer>
+
+---
+
+_Please note, that points are not mandatory, but rather desired._
+
+The current default nixos ruby is now up to 2.x so it should be safe to remove the constraint.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13920
+base-commit: b9f7bb15e578e418aa6794533dfd6c49b9a479ed
