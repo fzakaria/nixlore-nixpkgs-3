@@ -1,15 +1,15 @@
-From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcjs: on Darwin, build unix-compat with libiconv
-Date: Tue, 15 Mar 2016 05:11:02 +0000
-Message-ID: <13931.merged.1458018662@nixpkgs.nixlore.dev>
-In-Reply-To: <13931@nixpkgs.nixlore.dev>
-References: <13931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] distcc: 3.1 -> 2016-02-16
+Date: Tue, 15 Mar 2016 05:43:23 +0000
+Message-ID: <13932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13931
-X-GitHub-Login: ryantrinkle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13932
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 440b301d0a296e07025a082fdaf199c104bbe967.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13932
+base-commit: 72f2a1ac64cde2ea59a3f139e9ed6f1afd50bafb
