@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Stopping display-manager leads to black screen on 15.09
-Date: Mon, 14 Mar 2016 16:44:42 +0000
-Message-ID: <9755.c196405305@nixpkgs.nixlore.dev>
-In-Reply-To: <9755@nixpkgs.nixlore.dev>
-References: <9755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Natron: init at 1.2.1
+Date: Tue, 15 Mar 2016 22:28:21 +0000
+Message-ID: <9846.c197052844@nixpkgs.nixlore.dev>
+In-Reply-To: <9846@nixpkgs.nixlore.dev>
+References: <9846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9755#issuecomment-196405305
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9846#issuecomment-197052844
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK. As noone else here seems to complain, I think this issue certainly won't block the release.
+@puffnfresh ping?
