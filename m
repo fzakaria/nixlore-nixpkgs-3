@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Ensure that we can evaluate the platform attribute of ocaml packages.
-Date: Tue, 15 Mar 2016 11:51:31 +0000
-Message-ID: <13897.c196785199@nixpkgs.nixlore.dev>
-In-Reply-To: <13897@nixpkgs.nixlore.dev>
-References: <13897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Documentation: rewrite Python
+Date: Tue, 15 Mar 2016 12:11:24 +0000
+Message-ID: <13700.c196792899@nixpkgs.nixlore.dev>
+In-Reply-To: <13700@nixpkgs.nixlore.dev>
+References: <13700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13897#issuecomment-196785199
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13700#issuecomment-196792899
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then hydraPlatforms should simply be forwarded, too, I'm not happy with the state it's in now, we have hydraPlatforms exactly for this reason.
+Oh, my apologies then!
