@@ -1,22 +1,38 @@
-From: "kragniz" <kragniz@users.noreply.github.com>
+From: "Louis Taylor" <louis@kragniz.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfs: 0.6.5.4 -> 0.6.5.5
-Date: Tue, 15 Mar 2016 15:43:47 +0000
-Message-ID: <13937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfs: 0.6.5.4 -> 0.6.5.5
+Date: Tue, 15 Mar 2016 15:43:48 +0000
+Message-ID: <13937.patch.e99eeb4c3f9f@nixpkgs.nixlore.dev>
+In-Reply-To: <13937@nixpkgs.nixlore.dev>
+References: <13937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13937/commits/e99eeb4c3f9f2a9aecb06675353def10c4e77b3a
 X-GitHub-Login: kragniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- [x] Built on platform(s): NixOS / OSX / Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/13937
-base-commit: 8fed57e765bf751c01b3e6072e9e83f7079c82a9
+ pkgs/os-specific/linux/zfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 42da97a7a7b7..d29a7560771e 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -20,13 +20,13 @@ assert buildKernel -> kernel != null && spl != null;
+ stdenv.mkDerivation rec {
+   name = "zfs-${configFile}-${version}${optionalString buildKernel "-${kernel.version}"}";
+ 
+-  version = "0.6.5.4";
++  version = "0.6.5.5";
+ 
+   src = fetchFromGitHub {
+     owner = "zfsonlinux";
+     repo = "zfs";
+     rev = "zfs-${version}";
+-    sha256 = "10zf1kdgmdiaaa3zmz4sz5aj5ql6v24wcwixlxbwhwc51mr46k50";
++    sha256 = "0np03p5zkx87a0a5rw629f9m4wp5gd01c1jkh5p7h63mmvaxfdda";
+   };
+ 
+   patches = [ ./nix-build.patch ];
