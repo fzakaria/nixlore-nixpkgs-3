@@ -1,27 +1,35 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcl: fix gcc5 build
-Date: Tue, 15 Mar 2016 15:03:59 +0000
-Message-ID: <13936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcl: fix gcc5 build
+Date: Tue, 15 Mar 2016 15:04:00 +0000
+Message-ID: <13936.patch.92892c0c74a8@nixpkgs.nixlore.dev>
+In-Reply-To: <13936@nixpkgs.nixlore.dev>
+References: <13936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13936/commits/92892c0c74a80d95a895ee550659b82f08f7b005
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- [ ] Built on platform(s): NixOS / OSX / Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
 Apply patch from Gentoo
-
-I can't build this due to address space randomization, which I can't be bothered to disable just for this.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/13936
-base-commit: d05a3cd763cedce9690ec21b2180425e8d70dabf
+ pkgs/development/compilers/gcl/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/compilers/gcl/default.nix b/pkgs/development/compilers/gcl/default.nix
+index 25b1599fbea0..1cbae9b81f50 100644
+--- a/pkgs/development/compilers/gcl/default.nix
++++ b/pkgs/development/compilers/gcl/default.nix
+@@ -16,6 +16,11 @@ stdenv.mkDerivation rec {
+     url = "http://gnu.spinellicreations.com/gcl/${name}.tar.gz";
+   };
+ 
++  patches = [(fetchurl {
++    url = https://gitweb.gentoo.org/repo/gentoo.git/plain/dev-lisp/gcl/files/gcl-2.6.12-gcc5.patch;
++    sha256 = "00jbsn0qp8ki2w7dx8caha7g2hr9076xa6bg48j3qqqncff93zdh";
++  })];
++
+   buildInputs = [
+     mpfr m4 binutils emacs gmp
+     libX11 xproto inputproto libXi
