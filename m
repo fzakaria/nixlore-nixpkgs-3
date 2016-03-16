@@ -1,83 +1,60 @@
-From: "Ryan Artecona" <ryanartecona@gmail.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yamdi: init at 1.9
-Date: Wed, 16 Mar 2016 14:38:45 +0000
-Message-ID: <13962.patch.9da04035271f@nixpkgs.nixlore.dev>
-In-Reply-To: <13962@nixpkgs.nixlore.dev>
-References: <13962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zotero: 4.0.28 -> 4.0.29
+Date: Wed, 16 Mar 2016 14:57:46 +0000
+Message-ID: <13963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13962/commits/9da04035271f559ac4d643fe97b0a88b6bd024da
-X-GitHub-Login: ryanartecona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13963
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix                |  1 +
- pkgs/tools/video/yamdi/default.nix | 31 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 3 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/video/yamdi/default.nix
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 09f928be20a8..df6a3b36a7d9 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -295,6 +295,7 @@
-   rushmorem = "Rushmore Mushambi <rushmore@webenchanter.com>";
-   rvl = "Rodney Lorrimar <dev+nix@rodney.id.au>";
-   rvlander = "Gaëtan André <rvlander@gaetanandre.eu>";
-+  ryanartecona = "Ryan Artecona <ryanartecona@gmail.com>";
-   ryantm = "Ryan Mulligan <ryan@ryantm.com>";
-   rycee = "Robert Helgesson <robert@rycee.net>";
-   samuelrivas = "Samuel Rivas <samuelrivas@gmail.com>";
-diff --git a/pkgs/tools/video/yamdi/default.nix b/pkgs/tools/video/yamdi/default.nix
-new file mode 100644
-index 000000000000..a0594141adfe
---- /dev/null
-+++ b/pkgs/tools/video/yamdi/default.nix
-@@ -0,0 +1,31 @@
-+{
-+  stdenv,
-+  fetchurl,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "yamdi-${version}";
-+  version = "1.9";
-+
-+  # Source repo is also available here:
-+  # https://github.com/ioppermann/yamdi
-+  src = fetchurl {
-+    url = "https://downloads.sourceforge.net/project/yamdi/yamdi/${version}/yamdi-${version}.tar.gz";
-+    sha256 = "4a6630f27f6c22bcd95982bf3357747d19f40bd98297a569e9c77468b756f715";
-+  };
-+
-+  buildFlags = "CC=cc";
-+
-+  installPhase = ''
-+    install -D {,$out/bin/}yamdi
-+    install -D {,$out/share/man/}man1/yamdi.1
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Yet Another MetaData Injector for FLV";
-+    homepage = http://yamdi.sourceforge.net/;
-+    license = licenses.bsd3;
-+    platforms = platforms.all;
-+    maintainers = [ maintainers.ryanartecona ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cbc2bfd8d305..ef2bb17b046b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16388,6 +16388,8 @@ let
- 
-   yafc = callPackage ../applications/networking/yafc { };
- 
-+  yamdi = callPackage ../tools/video/yamdi { };
-+
-   yandex-disk = callPackage ../tools/filesystems/yandex-disk { };
- 
-   yara = callPackage ../tools/security/yara { };
+cc @ttuegel 
+
+---
+
+Built and tested locally.
+
+From the changelog:
+
+```
+Firefox 45/46 compatibility
+  * [Zotero Standalone] Save PDFs directly from browsers via the Save to
+    Zotero button
+  * Requires Chrome connector version 4.0.29; updated Safari connector
+    coming soon
+  * To convert a standalone PDF attachment to a full item, right-click
+    the item and choose “Retrieve Metadata for PDF” or “Create Parent
+    Item”.
+  * [Zotero for Firefox] Don't show Firefox open/save dialog when
+    showing style installation prompt
+  * Retry additional file sync failures automatically
+  * Fixed potential crash when dragging in files on some systems
+  * Fixed potential crash when dragging collections to another library
+  * Miscellaneous bibliographic output and word processor integration
+    fixes
+  * Updated citeproc-js to version 1.1.71
+  * Fixed spacing of toolbar icons on Windows/Linux in Firefox 43+
+  * Use larger text field for Book Title
+  * Make highlight color of selected items list rows on Linux more
+    distinct when items pane doesn't have focus
+  * [Zotero for Firefox] Improved error message on Firefox login manager
+    failure
+  * Improved error message when trying to use a later database version
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13963
+base-commit: 76dead2099e6c4b804f2d5a5057fc45991f96768
