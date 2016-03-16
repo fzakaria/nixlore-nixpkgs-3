@@ -1,17 +1,19 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "ryanartecona" <ryanartecona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yamdi: new package
-Date: Wed, 16 Mar 2016 16:14:12 +0000
-Message-ID: <13962.c197403971@nixpkgs.nixlore.dev>
-In-Reply-To: <13962@nixpkgs.nixlore.dev>
-References: <13962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yamdi: change src url to sourceforge mirror
+Date: Wed, 16 Mar 2016 16:43:39 +0000
+Message-ID: <13965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13962#issuecomment-197403971
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13965
+X-GitHub-Login: ryanartecona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryanartecona Ok @jagajaga was faster with the merge. Please still change the url in a separate PR. We just got rid of non mirrored sourceforge urls in https://github.com/NixOS/nixpkgs/pull/13540.
+The PR introducing the yamdi package ( #13962 ) was merged before a final comment could be addressed. This fixes the sourforge src URL to use our sourceforge mirror instead of sourceforge directly.
 
-And welcome on board!
+cc @hrdinka
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13965
+base-commit: 954925771482b50493a24615c6e7e82e044a4fdf
