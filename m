@@ -1,15 +1,15 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-packages/power: Fix build due to falsely declared dependency.
-Date: Wed, 16 Mar 2016 22:48:15 +0000
-Message-ID: <13959.c197591292@nixpkgs.nixlore.dev>
-In-Reply-To: <13959@nixpkgs.nixlore.dev>
-References: <13959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeradius: optional dependency support, pcap and cap enabled
+Date: Wed, 16 Mar 2016 22:50:36 +0000
+Message-ID: <13952.merged.1458168636@nixpkgs.nixlore.dev>
+In-Reply-To: <13952@nixpkgs.nixlore.dev>
+References: <13952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13959#issuecomment-197591292
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13952
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see there's still an error with Python 3.5 (but not 3.4). I've disable the tests, this should make it pass (I think the tests can't work because they want access to real power information).
+Merged into master as 2c19812cc9826e5f060a258a1e07568d4eeca69c.
