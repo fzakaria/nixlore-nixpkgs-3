@@ -1,17 +1,27 @@
-From: "lewisl9029" <lewisl9029@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issues with NixOS 15.09 installation on a Hyper-V Generation 2 VM on Windows 10 64-Bit
-Date: Wed, 16 Mar 2016 20:38:07 +0000
-Message-ID: <13971.c197537778@nixpkgs.nixlore.dev>
-In-Reply-To: <13971@nixpkgs.nixlore.dev>
-References: <13971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] popcorntime: 0.3.8-3 -> 0.3.9
+Date: Wed, 16 Mar 2016 20:47:12 +0000
+Message-ID: <13972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13971#issuecomment-197537778
-X-GitHub-Login: lewisl9029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13972
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I did come across that issue as well, but I suspect it was for Generation 1 Hyper-V VMs (since they mentioned Azure). 
+###### Things done:
+- [x] Tested using sandboxing
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md)
+###### notes
 
-I have tried installing on a Generation 1 VM as well, and did not run into these issues, so I assumed https://github.com/NixOS/nixpkgs/issues/9899 has been fixed, and that this is probably a separate issue (that might need a different set of modules to work around?).
+This uses the build from [popcorntime.sh](https://popcorntime.sh), which should be run by (part of) the previous dev team of [popcorntime.io](https://popcorntime.sh). It's mostly unchanged but the problems regarding the metadata api endpoints has been fixed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13972
+base-commit: abcf57a8db2d052abc2d715bc53b88ea4f703076
