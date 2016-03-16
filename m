@@ -1,15 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sheenobu" <sheenobu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amd-non-free: init @ 15.12
-Date: Wed, 16 Mar 2016 07:02:10 +0000
-Message-ID: <13749.c197186692@nixpkgs.nixlore.dev>
-In-Reply-To: <13749@nixpkgs.nixlore.dev>
-References: <13749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freeradius: optional dependency support, pcap and cap enabled
+Date: Wed, 16 Mar 2016 07:22:32 +0000
+Message-ID: <13952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13749#issuecomment-197186692
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13952
+X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a lot code to decide quickly (and drivers can be tricky). I still don't understand why this issue was closed, too. I'll certainly first review #13950, as I know that stuff much better.
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [ ] Built on platform(s): NixOS / OSX / Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+_Please note, that points are not mandatory, but rather desired._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13952
+base-commit: 9f944fb642a2d19f4d388e04376878fccdbe6cc7
