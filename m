@@ -1,30 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "lewisl9029" <lewisl9029@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-packages/power: Fix build due to falsely declared dependency.
-Date: Wed, 16 Mar 2016 20:16:20 +0000
-Message-ID: <13959.c197527372@nixpkgs.nixlore.dev>
-In-Reply-To: <13959@nixpkgs.nixlore.dev>
-References: <13959@nixpkgs.nixlore.dev>
+Subject: Re: Issues with NixOS 15.09 installation on a Hyper-V Generation 2 VM on Windows 10 64-Bit
+Date: Wed, 16 Mar 2016 20:38:07 +0000
+Message-ID: <13971.c197537778@nixpkgs.nixlore.dev>
+In-Reply-To: <13971@nixpkgs.nixlore.dev>
+References: <13971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13959#issuecomment-197527372
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13971#issuecomment-197537778
+X-GitHub-Login: lewisl9029
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis error looks legit:
-```
-  File "/tmp/nix-build-python3.5-power-1.2.drv-0/power-1.2/power/win32.py", line 9, in <module>
+Yes I did come across that issue as well, but I suspect it was for Generation 1 Hyper-V VMs (since they mentioned Azure). 
 
-    from ctypes import Structure, wintypes, POINTER, windll, WinError, pointer, WINFUNCTYPE
-
-  File "/nix/store/ln2cn6g6rf116vaq1fgngaqzpzfq495x-python3-3.5.1/lib/python3.5/ctypes/wintypes.py", line 20, in <module>
-
-    class VARIANT_BOOL(ctypes._SimpleCData):
-
-ValueError: _type_ 'v' not supported
-
-builder for ‘/nix/store/b97b169wh2xms79qk8vgh4agfv0xk57f-python3.5-power-1.2.drv’ failed with exit code 1
-
-error: build of ‘/nix/store/b97b169wh2xms79qk8vgh4agfv0xk57f-python3.5-power-1.2.drv’ failed
-```
+I have tried installing on a Generation 1 VM as well, and did not run into these issues, so I assumed https://github.com/NixOS/nixpkgs/issues/9899 has been fixed, and that this is probably a separate issue (that might need a different set of modules to work around?).
