@@ -1,21 +1,15 @@
-From: "lo1tuma" <lo1tuma@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs: 5.8.0 -> 5.9.0
-Date: Wed, 16 Mar 2016 22:29:15 +0000
-Message-ID: <13974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: 5.8.0 -> 5.9.0
+Date: Wed, 16 Mar 2016 22:29:16 +0000
+Message-ID: <13974.c197585567@nixpkgs.nixlore.dev>
+In-Reply-To: <13974@nixpkgs.nixlore.dev>
+References: <13974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13974
-X-GitHub-Login: lo1tuma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13974#issuecomment-197585567
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- Built on platform(s)
-  - [X] OS X
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/13974
-base-commit: c2013ea4ec9e6c5fbf9bf1e36259eff3283030d1
+By analyzing the blame information on this pull request, we identified @svanderburg and @capicue to be potential reviewers
