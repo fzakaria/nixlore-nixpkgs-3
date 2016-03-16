@@ -1,17 +1,35 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "sheenobu" <sheenobu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesos service script missing \
-Date: Wed, 16 Mar 2016 01:34:59 +0000
-Message-ID: <13925.c197102210@nixpkgs.nixlore.dev>
-In-Reply-To: <13925@nixpkgs.nixlore.dev>
-References: <13925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meta: Add sheenobu as maintainer for relevant packages.
+Date: Wed, 16 Mar 2016 01:47:05 +0000
+Message-ID: <13949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13925#issuecomment-197102210
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13949
+X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is that your config has a newline after the zk url. Please don't have any whitespace around it.
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- [ ] Built on platform(s): NixOS / OSX / Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-If you want to be a little hacky you could add the backslash in your config but I would recommend just removing the whitespace, in particular the newline.
+Fixes issue #<insert id>
+
+cc @<maintainer>
+
+---
+
+_Please note, that points are not mandatory, but rather desired._
+
+freeradius: add sheenobu as maintainer
+
+sipsak: add sheenobu as maintainer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13949
+base-commit: 3794654c000cf778dff75ca1ffdcf56f880bbb66
