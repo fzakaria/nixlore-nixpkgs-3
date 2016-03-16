@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "uralbash" <uralbash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: add option to skip flags for native optimizations
-Date: Wed, 16 Mar 2016 04:15:27 +0000
-Message-ID: <13941.c197144235@nixpkgs.nixlore.dev>
-In-Reply-To: <13941@nixpkgs.nixlore.dev>
-References: <13941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pencil: 2.0.15 -> 2.0.18
+Date: Wed, 16 Mar 2016 04:38:21 +0000
+Message-ID: <13951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13941#issuecomment-197144235
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13951
+X-GitHub-Login: uralbash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, it seems I miss something but those flags are added to plain `g++`, so there's no `-m*=native` in the first place there.
+Fixes issue #13755
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13951
+base-commit: 47df80e1bdb61807f292dace8cf741a28978fba4
