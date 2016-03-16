@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] keepass: 2.31 -> 2.32
-Date: Wed, 16 Mar 2016 15:32:58 +0000
-Message-ID: <13964.c197385044@nixpkgs.nixlore.dev>
+Date: Wed, 16 Mar 2016 15:40:14 +0000
+Message-ID: <13964.merged.1458142814@nixpkgs.nixlore.dev>
 In-Reply-To: <13964@nixpkgs.nixlore.dev>
 References: <13964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13964#issuecomment-197385044
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13964
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @ktosiek, @anicole and @fignuts to be potential reviewers
+Merged into master as 249201fe581cc2dbd962b3953e21869b0518b380.
