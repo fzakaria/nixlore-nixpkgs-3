@@ -1,17 +1,20 @@
-From: "aragnon" <aragnon@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (ZSH?) JAVA_HOME isn't set correctly when installed to the system profile
-Date: Wed, 16 Mar 2016 22:55:06 +0000
-Message-ID: <13653.c197592619@nixpkgs.nixlore.dev>
-In-Reply-To: <13653@nixpkgs.nixlore.dev>
-References: <13653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add hydraPlatform to all ocaml modules and ocaml versions.
+Date: Wed, 16 Mar 2016 22:55:21 +0000
+Message-ID: <13976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13653#issuecomment-197592619
-X-GitHub-Login: aragnon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13976
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`JAVA_HOME` should not be set globally. There should be some java wrapper which sets it to whatever value of `JAVA_HOME` is desirable for that application.
+This is a followup to https://github.com/NixOS/nixpkgs/pull/13897#issuecomment-196785199
+Which adds the `hydraPlatforms` attribute to all ocaml modules, and to all ocaml derivations too.
 
-As a concrete test case: `env | grep -q JAVA_HOME` should return an exit status of 1 regardless of how it is installed in any shell like zsh or bash.
+cc @zimbatm, @vbgl and @globin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13976
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
