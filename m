@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Python: update pandas, and other packages
-Date: Wed, 16 Mar 2016 21:56:56 +0000
-Message-ID: <13870.c197568393@nixpkgs.nixlore.dev>
-In-Reply-To: <13870@nixpkgs.nixlore.dev>
-References: <13870@nixpkgs.nixlore.dev>
+Subject: Re: why does got not contain the send-email subcmd?
+Date: Wed, 16 Mar 2016 21:57:05 +0000
+Message-ID: <13973.c197568452@nixpkgs.nixlore.dev>
+In-Reply-To: <13973@nixpkgs.nixlore.dev>
+References: <13973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13870#issuecomment-197568393
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13973#issuecomment-197568452
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I split off the commit with numpy+openblas_2_16.
+gitFull has it
