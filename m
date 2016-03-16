@@ -1,15 +1,15 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml: 8012 -> 8037
-Date: Wed, 16 Mar 2016 11:35:04 +0000
-Message-ID: <13934.c197276392@nixpkgs.nixlore.dev>
-In-Reply-To: <13934@nixpkgs.nixlore.dev>
-References: <13934@nixpkgs.nixlore.dev>
+Subject: Re: Add documentation for xorg override behavior
+Date: Wed, 16 Mar 2016 11:35:54 +0000
+Message-ID: <13946.c197276560@nixpkgs.nixlore.dev>
+In-Reply-To: <13946@nixpkgs.nixlore.dev>
+References: <13946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13934#issuecomment-197276392
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13946#issuecomment-197276560
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you both :)
+I think that might be because of self vs. super. This is probably closely related: https://github.com/NixOS/nixpkgs/issues/13625.
