@@ -1,17 +1,15 @@
-From: "codyopel" <codyopel@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X won't start with Nvidia or Nouveau drivers on GTX 860M
-Date: Wed, 16 Mar 2016 03:00:28 +0000
-Message-ID: <7696.c197128623@nixpkgs.nixlore.dev>
-In-Reply-To: <7696@nixpkgs.nixlore.dev>
-References: <7696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] WIP: splitting packages into multiple outputs
+Date: Wed, 16 Mar 2016 07:52:28 +0000
+Message-ID: <7701.c197200589@nixpkgs.nixlore.dev>
+In-Reply-To: <7701@nixpkgs.nixlore.dev>
+References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7696#issuecomment-197128623
-X-GitHub-Login: codyopel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701#issuecomment-197200589
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sjmackenzie 
-The beta driver is currently just an alias to the default driver.
-https://github.com/NixOS/nixpkgs/blob/2ac4dba0fb4d82d526ece4d99937330b428ccbf5/pkgs/top-level/all-packages.nix#L10643
+Hydra was almost idle now, so let's try [an evaluation](http://hydra.nixos.org/eval/1244288). It's possible for closure-size to get to master sooner than current staging which breaks darwin completely.
