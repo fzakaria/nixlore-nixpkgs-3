@@ -1,17 +1,15 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issues with NixOS 15.09 installation on a Hyper-V Generation 2 VM on Windows 10 64-Bit
-Date: Wed, 16 Mar 2016 20:08:38 +0000
-Message-ID: <13971.c197524610@nixpkgs.nixlore.dev>
-In-Reply-To: <13971@nixpkgs.nixlore.dev>
-References: <13971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle: 2.11 -> 2.12
+Date: Wed, 16 Mar 2016 20:12:11 +0000
+Message-ID: <13970.merged.1458159131@nixpkgs.nixlore.dev>
+In-Reply-To: <13970@nixpkgs.nixlore.dev>
+References: <13970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13971#issuecomment-197524610
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13970
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unless I'm missing something, the required kernel modules still aren't loaded by default, so you'd have to build your own iso.
-
-https://github.com/NixOS/nixpkgs/issues/9899#issuecomment-162539673
+Merged into master as 065a758ef4e9f1ad478cd1392e83fcec8043a4b1.
