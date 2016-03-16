@@ -1,34 +1,15 @@
-From: "Nathan Zadoks" <nathan@nathan7.eu>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github/PULL_REQUEST_TEMPLATE.md: use individual checkboxes for tested OSes
-Date: Wed, 16 Mar 2016 08:47:42 +0000
-Message-ID: <13955.patch.d0b808006240@nixpkgs.nixlore.dev>
-In-Reply-To: <13955@nixpkgs.nixlore.dev>
-References: <13955@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/xserver:_Changed_xrandrHeads_to_support_c?= =?utf-8?q?orresponding_monitor_s=E2=80=A6?=
+Date: Wed, 16 Mar 2016 09:17:04 +0000
+Message-ID: <13916.c197222811@nixpkgs.nixlore.dev>
+In-Reply-To: <13916@nixpkgs.nixlore.dev>
+References: <13916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13955/commits/d0b8080062405665157865c0213572a85411082b
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13916#issuecomment-197222811
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/PULL_REQUEST_TEMPLATE.md | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-index 6ef9a4d21e8d..aac1650ae7ae 100644
---- a/.github/PULL_REQUEST_TEMPLATE.md
-+++ b/.github/PULL_REQUEST_TEMPLATE.md
-@@ -1,7 +1,10 @@
- ###### Things done:
- 
- - [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
--- [ ] Built on platform(s): NixOS / OSX / Linux
-+- Built on platform(s)
-+   - [ ] NixOS
-+   - [ ] OS X
-+   - [ ] Linux
- - [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
- - [ ] Tested execution of all binary files (usually in `./result/bin/`)
- - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+Hm, maybe we should then feed even the simple strings into the submodule, imply a `rightOf` and do the generation at the submodule level. That way it's also easier to follow while reading the manual and you can do things as `{ output = "foo"; above = "another output"; }`, which then does the right thing and doesn't imply the defaults.
