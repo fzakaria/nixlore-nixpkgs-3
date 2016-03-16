@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Private Channels?
-Date: Tue, 15 Mar 2016 15:46:18 +0000
-Message-ID: <13517.c196889191@nixpkgs.nixlore.dev>
-In-Reply-To: <13517@nixpkgs.nixlore.dev>
-References: <13517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] use the sourceforge mirrors everywhere
+Date: Wed, 16 Mar 2016 16:14:58 +0000
+Message-ID: <13540.c197404558@nixpkgs.nixlore.dev>
+In-Reply-To: <13540@nixpkgs.nixlore.dev>
+References: <13540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13517#issuecomment-196889191
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13540#issuecomment-197404558
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: https://github.com/Profpatsch/nix-http-serve/
+:+1:
