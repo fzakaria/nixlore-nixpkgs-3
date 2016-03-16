@@ -1,40 +1,44 @@
-From: "Mathias Schreck" <schreck.mathias@googlemail.com>
+From: "aespinosa" <aespinosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs: 5.8.0 -> 5.9.0
-Date: Wed, 16 Mar 2016 22:29:16 +0000
-Message-ID: <13974.patch.cd38a38316b1@nixpkgs.nixlore.dev>
-In-Reply-To: <13974@nixpkgs.nixlore.dev>
-References: <13974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildRubyGem: use Gem.use_paths to load gems
+Date: Wed, 16 Mar 2016 22:34:22 +0000
+Message-ID: <13975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13974/commits/cd38a38316b120a6932d2f061c565196e68ba4bc
-X-GitHub-Login: lo1tuma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13975
+X-GitHub-Login: aespinosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-diff --git a/pkgs/development/web/nodejs/v5.nix b/pkgs/development/web/nodejs/v5.nix
-index 6e9b0bbf49ee..0c48ed86e792 100644
---- a/pkgs/development/web/nodejs/v5.nix
-+++ b/pkgs/development/web/nodejs/v5.nix
-@@ -7,7 +7,7 @@
- assert stdenv.system != "armv5tel-linux";
- 
- let
--  version = "5.8.0";
-+  version = "5.9.0";
- 
-   deps = {
-     inherit openssl zlib libuv;
-@@ -31,7 +31,7 @@ in stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "http://nodejs.org/dist/v${version}/node-v${version}.tar.gz";
--    sha256 = "165q4bbq1fjrr82ciiczbgyz37fl8sg3nqspccz0aqhwxh65ikg8";
-+    sha256 = "0ghgfqs64794g6ggrvsdcqwz2lnhck0yiy2fyyg3in8z91k5l5z5";
-   };
- 
-   configureFlags = concatMap sharedConfigureFlags (builtins.attrNames deps) ++ [ "--without-dtrace" ];
+Fixes issue #<insert id>
+
+cc @cstrahan
+
+---
+
+After ruby initializes, rubygems no longer reads the GEM_PATH. Before,
+we have the following scenario:
+```
+Gem.path # => ["a"]
+ENV['GEM_PATH'] = ["b"]
+Gem.path # => ["a"] # Still returns the same
+```
+Gem.use_paths is the documented way to create isolated environments as
+documented in [1].
+
+[1] http://www.rubydoc.info/github/rubygems/rubygems/Gem.use_paths
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13975
+base-commit: c2013ea4ec9e6c5fbf9bf1e36259eff3283030d1
