@@ -1,113 +1,54 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/44] Move stdenvDefault into its own file.
-Date: Thu, 17 Mar 2016 21:35:51 +0000
-Message-ID: <14000.patch.054327729cfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/44] Move the merge of the overrides from pkgsFun to applyGlobalOverrides.
+Date: Thu, 17 Mar 2016 21:35:52 +0000
+Message-ID: <14000.patch.007500f2ece2@nixpkgs.nixlore.dev>
 In-Reply-To: <14000@nixpkgs.nixlore.dev>
 References: <14000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14000/commits/054327729cfe043587f4a0cff86fb4f5f5f20ec5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14000/commits/007500f2ece22ab43b6c73e33cb39c4c29221745
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 38 ++++++---------------------------
- pkgs/top-level/stdenv.nix       | 31 +++++++++++++++++++++++++++
- 2 files changed, 37 insertions(+), 32 deletions(-)
- create mode 100644 pkgs/top-level/stdenv.nix
+ pkgs/top-level/all-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a0bae697db2f..f0bb6a7ee7b8 100644
+index f0bb6a7ee7b8..5f94da4b6e40 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -83,6 +83,11 @@ let
-   platform = if platform_ != null then platform_
-     else config.platform or platformAuto;
+@@ -109,7 +109,7 @@ let
+       (pkgs.stdenv.overrides pkgs);
  
-+  topLevelArguments = {
-+    inherit system bootStdenv noSysDirs gccWithCC gccWithProfiling config
-+      crossSystem platform lib;
-+  };
-+
-   # Allow packages to be overriden globally via the `packageOverrides'
-   # configuration option, which must be a function that takes `pkgs'
-   # as an argument and returns a set of new or overriden packages.
-@@ -130,38 +135,7 @@ let
-       stdenvAdapters =
-         import ../stdenv/adapters.nix pkgs;
+   # The un-overriden packages, passed to `overrider'.
+-  pkgsInit = pkgsFun pkgs {};
++  pkgsInit = pkgsFun pkgs;
  
--      stdenvDefault = with pkgs; with stdenvDefault; {
--
--
--  ### STANDARD ENVIRONMENT
--
--
--  allStdenvs = import ../stdenv {
--    inherit system platform config lib;
--    allPackages = args: import ./../.. ({ inherit config system; } // args);
--  };
--
--  defaultStdenv = allStdenvs.stdenv // { inherit platform; };
--
--  stdenv =
--    if bootStdenv != null then (bootStdenv // {inherit platform;}) else
--      if crossSystem != null then
--        stdenvCross
--      else
--        let
--            changer = config.replaceStdenv or null;
--        in if changer != null then
--          changer {
--            # We import again all-packages to avoid recursivities.
--            pkgs = import ./../.. {
--              # We remove packageOverrides to avoid recursivities
--              config = removeAttrs config [ "replaceStdenv" ];
--            };
--          }
--      else
--        defaultStdenv;
--
--};
-+      stdenvDefault = (import ./stdenv.nix topLevelArguments) {} pkgs;
+   # Return the complete set of packages, after applying the overrides
+   # returned by the `overrider' function (see above).  Warning: this
+@@ -119,11 +119,11 @@ let
+       overrides = overrider pkgs pkgsOrig // stdenvOverrides pkgsOrig;
  
-       self = with pkgs; {
+       # The overriden, final packages.
+-      pkgs = pkgsFun pkgs overrides;
++      pkgs = pkgsFun pkgs // overrides;
+     in pkgs;
  
-diff --git a/pkgs/top-level/stdenv.nix b/pkgs/top-level/stdenv.nix
-new file mode 100644
-index 000000000000..aeb36b8edc35
---- /dev/null
-+++ b/pkgs/top-level/stdenv.nix
-@@ -0,0 +1,31 @@
-+{ system, bootStdenv, crossSystem, config, platform, lib, ... }:
-+self: super:
-+
-+with super;
-+
-+rec {
-+  allStdenvs = import ../stdenv {
-+    inherit system platform config lib;
-+    allPackages = args: import ./../.. ({ inherit config system; } // args);
-+  };
-+
-+  defaultStdenv = allStdenvs.stdenv // { inherit platform; };
-+
-+  stdenv =
-+    if bootStdenv != null then (bootStdenv // {inherit platform;}) else
-+      if crossSystem != null then
-+        stdenvCross
-+      else
-+        let
-+            changer = config.replaceStdenv or null;
-+        in if changer != null then
-+          changer {
-+            # We import again all-packages to avoid recursivities.
-+            pkgs = import ./../.. {
-+              # We remove packageOverrides to avoid recursivities
-+              config = removeAttrs config [ "replaceStdenv" ];
-+            };
-+          }
-+      else
-+        defaultStdenv;
-+}
+   # The package compositions.  Yes, this isn't properly indented.
+-  pkgsFun = pkgs: overrides:
++  pkgsFun = pkgs:
+     let
+       defaultScope = pkgs // pkgs.xorg;
+ 
+@@ -16449,7 +16449,7 @@ let
+ aliases = import ./aliases.nix self;
+ 
+ in
+-  helperFunctions // stdenvDefault // self // aliases // overrides;
++  helperFunctions // stdenvDefault // self // aliases;
+ 
+ in
+   pkgs
