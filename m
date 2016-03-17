@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-sct: init at 2016-01-11
-Date: Thu, 17 Mar 2016 12:53:22 +0000
-Message-ID: <13982.merged.1458219202@nixpkgs.nixlore.dev>
-In-Reply-To: <13982@nixpkgs.nixlore.dev>
-References: <13982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hipchat: 2.2.1388 -> 4.0.1631
+Date: Thu, 17 Mar 2016 12:54:33 +0000
+Message-ID: <13989.c197866594@nixpkgs.nixlore.dev>
+In-Reply-To: <13989@nixpkgs.nixlore.dev>
+References: <13989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13982
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13989#issuecomment-197866594
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d1ccfac7ed6eda2e16233da73e78ab459406ca3.
+@joachifm it would be great if you posted the linker problems. I'd love to get this working on more systems than mine.
