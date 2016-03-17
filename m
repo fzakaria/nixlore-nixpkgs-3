@@ -1,34 +1,45 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Dynamic colors
-Date: Thu, 17 Mar 2016 09:07:55 +0000
-Message-ID: <13986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prepare for 16.03
+Date: Thu, 17 Mar 2016 09:07:56 +0000
+Message-ID: <13986.patch.74f22ff827d7@nixpkgs.nixlore.dev>
+In-Reply-To: <13986@nixpkgs.nixlore.dev>
+References: <13986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13986/commits/74f22ff827d7c91fe26a62c69a53556a62ecc70c
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi all,
-
-first contribution from here. I wanted to try things out with an easy packaging task, so here goes:
-- new upstream for package
-- changes to packaging:
-  - no longer depend on tmux and vim
-  - do not inject env variable (and thus we do not use wrapProgram) as upstream does not need it
-- we do not have to patch the source
-- added myself as maintainer (there was previously none)
-###### Things done:
-- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/13986
-base-commit: 7475728593a49f09c4b7b959b15513aee38ab4b4
+ nixos/modules/misc/version.nix | 2 +-
+ nixos/release.nix              | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+index 18f270cd531b..c062e81c69b0 100644
+--- a/nixos/modules/misc/version.nix
++++ b/nixos/modules/misc/version.nix
+@@ -89,7 +89,7 @@ in
+     defaultChannel = mkOption {
+       internal = true;
+       type = types.str;
+-      default = https://nixos.org/channels/nixos-unstable;
++      default = https://nixos.org/channels/nixos-16.03;
+       description = "Default NixOS channel to which the root user is subscribed.";
+     };
+ 
+diff --git a/nixos/release.nix b/nixos/release.nix
+index cfe152cc163d..a0ed18c36786 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -9,7 +9,7 @@ let
+ 
+   version = builtins.readFile ../.version;
+   versionSuffix =
+-    (if stableBranch then "." else "pre") + "${toString nixpkgs.revCount}.${nixpkgs.shortRev}";
++    (if stableBranch then "." else "pre") + "${toString (nixpkgs.revCount - 77900)}.${nixpkgs.shortRev}";
+ 
+   forAllSystems = genAttrs supportedSystems;
+ 
