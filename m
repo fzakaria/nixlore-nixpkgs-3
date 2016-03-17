@@ -1,15 +1,15 @@
-From: "codyopel" <codyopel@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: 2.8.5 -> 3.0
-Date: Wed, 16 Mar 2016 23:37:21 +0000
-Message-ID: <13977.c197606473@nixpkgs.nixlore.dev>
-In-Reply-To: <13977@nixpkgs.nixlore.dev>
-References: <13977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg-full: 2.8.5 -> 3.0
+Date: Thu, 17 Mar 2016 00:42:24 +0000
+Message-ID: <13822.c197623920@nixpkgs.nixlore.dev>
+In-Reply-To: <13822@nixpkgs.nixlore.dev>
+References: <13822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13977#issuecomment-197606473
-X-GitHub-Login: codyopel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13822#issuecomment-197623920
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a heads up that there will be a bit of fallout with this ffmpeg update.  3.x introduces numerous API changes.  It still should be the default, but applications such as vlc & mixxx are tied to 2.x  at the moment.  I know there were others I came across, but I don't have a list. However most everything works with 3.x.
+Thanks @andrewrk! I didn't get around to the `ffmpeg` package yet as I'm wrestling with darwinian issues and wanted to reduce my pain vectors :stuck_out_tongue_winking_eye:
