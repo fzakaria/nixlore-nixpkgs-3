@@ -1,77 +1,45 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/44] Add extra argument to better identity with the extend function later.
-Date: Thu, 17 Mar 2016 21:36:06 +0000
-Message-ID: <14000.patch.598ed874df09@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/44] Add bootStdenv condition around the overrider.
+Date: Thu, 17 Mar 2016 21:36:07 +0000
+Message-ID: <14000.patch.9e8c5208a137@nixpkgs.nixlore.dev>
 In-Reply-To: <14000@nixpkgs.nixlore.dev>
 References: <14000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14000/commits/598ed874df099987545bfb96fe0f8d076321bdea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14000/commits/9e8c5208a1370be720ccce8c42e17e0922ba0159
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This condition used to be implicit in the sense that the stdenvOverrides
+uses pkgs_6, instead of pkgs_7 as its super set, and also that each stage of
+the compiler is build again the bootstrap packages of the previous stage,
+thus overriden by the stdenv.override function.
 ---
- pkgs/top-level/default.nix | 25 +++++++++++++------------
- 1 file changed, 13 insertions(+), 12 deletions(-)
+ pkgs/top-level/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
-index 36f0ce0ab3b0..f1082226d76c 100644
+index f1082226d76c..b641d54a5ae7 100644
 --- a/pkgs/top-level/default.nix
 +++ b/pkgs/top-level/default.nix
-@@ -104,7 +104,7 @@ let
-   # We don't want stdenv overrides in the case of cross-building, or
-   # otherwise the basic overrided packages will not be built with the
-   # crossStdenv adapter.
--  stdenvOverrides = pkgs:
-+  stdenvOverrides = self: pkgs:
-     lib.optionalAttrs (crossSystem == null && pkgs.stdenv ? overrides)
-       (pkgs.stdenv.overrides pkgs);
+@@ -130,6 +130,9 @@ let
  
-@@ -113,33 +113,34 @@ let
-   # function is very expensive!
-   pkgsWithOverrides = overrider:
-     let
--      stdenvAdapters =
-+      stdenvAdapters = self: super:
-         let res = import ../stdenv/adapters.nix pkgs; in res // {
-           stdenvAdapters = res;
-         };
+       aliases = self: super: import ./aliases.nix super;
  
--      trivialBuilders =
-+      trivialBuilders = self: super:
-         (import ../build-support/trivial-builders.nix { inherit lib; inherit (pkgs) stdenv; inherit (pkgs.xorg) lndir; });
++      customOverrides = self: super:
++        lib.optionalAttrs (bootStdenv == null) (overrider self super);
++
+       pkgs_1 = {};
+       pkgs_2 = pkgs_1 // stdenvAdapters pkgs pkgs_1;
+       pkgs_3 = pkgs_2 // trivialBuilders pkgs pkgs_2;
+@@ -137,7 +140,7 @@ let
+       pkgs_5 = pkgs_4 // allPackages pkgs pkgs_4;
+       pkgs_6 = pkgs_5 // aliases pkgs pkgs_5;
  
--      stdenvDefault = (import ./stdenv.nix topLevelArguments) {} pkgs;
-+      stdenvDefault = self: super: (import ./stdenv.nix topLevelArguments) {} pkgs;
- 
-       allPackagesArgs = topLevelArguments // { inherit pkgsWithOverrides; };
--      allPackages =
-+      allPackages = self: super:
-         let res = import ./all-packages.nix allPackagesArgs res pkgs;
-         in res;
- 
--      aliases = super: import ./aliases.nix super;
-+      aliases = self: super: import ./aliases.nix super;
- 
--      pkgs_2 = stdenvAdapters;
--      pkgs_3 = pkgs_2 // trivialBuilders;
--      pkgs_4 = pkgs_3 // stdenvDefault;
--      pkgs_5 = pkgs_4 // allPackages;
--      pkgs_6 = pkgs_5 // aliases pkgs_5;
-+      pkgs_1 = {};
-+      pkgs_2 = pkgs_1 // stdenvAdapters pkgs pkgs_1;
-+      pkgs_3 = pkgs_2 // trivialBuilders pkgs pkgs_2;
-+      pkgs_4 = pkgs_3 // stdenvDefault pkgs pkgs_3;
-+      pkgs_5 = pkgs_4 // allPackages pkgs pkgs_4;
-+      pkgs_6 = pkgs_5 // aliases pkgs pkgs_5;
- 
-       pkgs_7 = pkgs_6 // overrider pkgs pkgs_6;
+-      pkgs_7 = pkgs_6 // overrider pkgs pkgs_6;
++      pkgs_7 = pkgs_6 // customOverrides pkgs pkgs_6;
  
        # The overriden, final packages.
--      pkgs =   pkgs_7 // stdenvOverrides pkgs_6;
-+      pkgs =   pkgs_7 // stdenvOverrides pkgs pkgs_6;
-     in pkgs;
- 
- in
+       pkgs =   pkgs_7 // stdenvOverrides pkgs pkgs_6;
