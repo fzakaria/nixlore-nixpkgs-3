@@ -1,17 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium fails to build when NaCl is enabled
-Date: Thu, 17 Mar 2016 06:12:38 +0000
-Message-ID: <13983.c197724085@nixpkgs.nixlore.dev>
-In-Reply-To: <13983@nixpkgs.nixlore.dev>
-References: <13983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencsg: Fix build related to missing libX11 linking the example.
+Date: Thu, 17 Mar 2016 07:27:14 +0000
+Message-ID: <13957.c197738321@nixpkgs.nixlore.dev>
+In-Reply-To: <13957@nixpkgs.nixlore.dev>
+References: <13957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13983#issuecomment-197724085
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13957#issuecomment-197738321
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We might need to review the following page and make sure we're doing the right thing:
-
-https://www.chromium.org/nativeclient/pnacl/building-pnacl-components-for-distribution-packagers
+Ah, no, it's a failed build but the link was wrong and I couldn't verify due to Hydra being down. Correct link: https://hydra.nixos.org/build/33120256
