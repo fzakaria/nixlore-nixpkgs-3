@@ -1,38 +1,33 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/44] Build aliases based on the previous set including all-packages, instead of only using all-packages.
-Date: Thu, 17 Mar 2016 21:36:03 +0000
-Message-ID: <14000.patch.f8dedbb10108@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/44] Internalize the recursion over the set of all packages.
+Date: Thu, 17 Mar 2016 21:36:04 +0000
+Message-ID: <14000.patch.5783f66bc838@nixpkgs.nixlore.dev>
 In-Reply-To: <14000@nixpkgs.nixlore.dev>
 References: <14000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14000/commits/f8dedbb10108898672dce84386b4c9f675c3a82a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14000/commits/5783f66bc838317bbd6b78e22eb12bac958c25b1
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
-index 0e9f7ecf056f..ae0d38fc7afb 100644
+index ae0d38fc7afb..6370bf57e139 100644
 --- a/pkgs/top-level/default.nix
 +++ b/pkgs/top-level/default.nix
-@@ -126,13 +126,13 @@ let
+@@ -124,7 +124,9 @@ let
+       stdenvDefault = (import ./stdenv.nix topLevelArguments) {} pkgs;
+ 
        selfArgs = topLevelArguments // { inherit pkgsWithOverrides; };
-       self = (import ./all-packages.nix selfArgs) self pkgs;
+-      self = (import ./all-packages.nix selfArgs) self pkgs;
++      self =
++        let res = import ./all-packages.nix selfArgs res pkgs;
++        in res;
  
--      aliases = import ./aliases.nix self;
-+      aliases = super: import ./aliases.nix super;
- 
-       pkgs_2 = stdenvAdapters;
-       pkgs_3 = pkgs_2 // trivialBuilders;
-       pkgs_4 = pkgs_3 // stdenvDefault;
-       pkgs_5 = pkgs_4 // self;
--      pkgs_6 = pkgs_5 // aliases;
-+      pkgs_6 = pkgs_5 // aliases pkgs_5;
- 
-       pkgs_7 = pkgs_6 // overrider pkgs pkgs_6;
+       aliases = super: import ./aliases.nix super;
  
