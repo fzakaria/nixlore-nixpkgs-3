@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "D01B0EB" <D01B0EB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Dynamic colors
-Date: Thu, 17 Mar 2016 09:08:34 +0000
-Message-ID: <13986.closed.1458205714@nixpkgs.nixlore.dev>
-In-Reply-To: <13986@nixpkgs.nixlore.dev>
-References: <13986@nixpkgs.nixlore.dev>
+Subject: BOINC client package: please add to client the UI manager
+Date: Thu, 17 Mar 2016 09:41:18 +0000
+Message-ID: <13987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13986
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13987
+X-GitHub-Login: D01B0EB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+To the my disappointment I found that BOINC client package does't contains UI manager.
+Could you please add.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/13987
