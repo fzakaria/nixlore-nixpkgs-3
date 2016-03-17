@@ -1,15 +1,19 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg-full: 2.8.5 -> 3.0
-Date: Thu, 17 Mar 2016 00:42:24 +0000
-Message-ID: <13822.c197623920@nixpkgs.nixlore.dev>
-In-Reply-To: <13822@nixpkgs.nixlore.dev>
-References: <13822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matplotlib: declare missing runtime packages
+Date: Thu, 17 Mar 2016 00:56:42 +0000
+Message-ID: <13939.c197626452@nixpkgs.nixlore.dev>
+In-Reply-To: <13939@nixpkgs.nixlore.dev>
+References: <13939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13822#issuecomment-197623920
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13939#issuecomment-197626452
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @andrewrk! I didn't get around to the `ffmpeg` package yet as I'm wrestling with darwinian issues and wanted to reduce my pain vectors :stuck_out_tongue_winking_eye:
+Yes I want to make python packages from Nixpkgs available to use in a ipython notebook.
+
+I want to be able to add/remove packages for this ipython environment without restarting the server or rebuilding nixos and rebooting. AFAIK there is no way other than using nix-env to solve this problem. 
+
+And as I said before a nix-shell pulls in build dependencies, seems suboptimal?
