@@ -1,17 +1,26 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: 2.8.5 -> 3.0
-Date: Thu, 17 Mar 2016 07:33:03 +0000
-Message-ID: <13977.c197739628@nixpkgs.nixlore.dev>
-In-Reply-To: <13977@nixpkgs.nixlore.dev>
-References: <13977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] moreutils : 0.57 -> 0.58
+Date: Thu, 17 Mar 2016 08:04:18 +0000
+Message-ID: <13984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13977#issuecomment-197739628
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13984
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cody, what do you think about notifying everyone who is a maintainer of a package that breaks with this new version of ffmpeg and politely asking them if they would like to A) update and/or fix their package to work with ffmpeg 3.0, or B) lock in to ffmpeg 2.x?
+This PR updates moreutils and fixes the download link (the version 0.57 isn't on the mirror anymore)
+###### Things done:
+- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` : unrelated failure due to the dwarf-fortress derivation
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-That way we can distribute the work among the relevant and knowledgeable parties.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13984
+base-commit: 7475728593a49f09c4b7b959b15513aee38ab4b4
