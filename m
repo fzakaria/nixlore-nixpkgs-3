@@ -1,43 +1,30 @@
-From: "msackman" <msackman@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: go packages capture paths under /tmp
-Date: Thu, 17 Mar 2016 16:27:12 +0000
-Message-ID: <13995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bundix: 2.0.6 -> 2.0.8
+Date: Thu, 17 Mar 2016 17:13:26 +0000
+Message-ID: <13996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13995
-X-GitHub-Login: msackman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13996
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Basic info
-- Kernel: (run `uname -a`)
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-  Linux nixos 4.4.4 #1-NixOS SMP Thu Mar 3 23:10:04 UTC 2016 x86_64 GNU/Linux
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+Fixes issue with changed nix-prefetch-git output.
 
-  16.09pre78848.9549257 (Flounder)
-- Nix version: (run `nix-env --version`)
-
-  nix-env (Nix) 1.11.2
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-
-  "16.09pre78848.9549257"
-## The compiled output of Go packages contains paths within /tmp which reflect the state of the build system outside the `buildInputs`
-
-For example:
-```
-$ nix-build '<nixpkgs>' -A go15Packages.glog
-$ strings result/share/go/pkg/linux_amd64/github.com/golang/glog.a|grep nix-build
-```
-The problem here is really the `.drv-0` in the paths as it is capturing the state of the system during the build, so different people will get different results regardless of the build inputs
-### Expected result
-
-There should be no results from the above command, or at least the results should be sanitised to not leak details of the build system
-### Actual result
-
-Lots of lines including things like:
-`/tmp/nix-build-go1.5-glog-2015-07-31.drv-0/go/src/github.com/golang/glog/glog.go`
+cc @zimbatm
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/13995
+GitHub: https://github.com/NixOS/nixpkgs/pull/13996
+base-commit: 62b28abd5b7702b35592900118348bb67406f2db
