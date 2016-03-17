@@ -1,19 +1,19 @@
 From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-prefetch-git: fails with rev containing "/"
-Date: Thu, 17 Mar 2016 19:05:33 +0000
-Message-ID: <13921.c198036565@nixpkgs.nixlore.dev>
-In-Reply-To: <13921@nixpkgs.nixlore.dev>
-References: <13921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add hydraPlatform to all ocaml modules and ocaml versions.
+Date: Thu, 17 Mar 2016 19:26:07 +0000
+Message-ID: <13976.c198046080@nixpkgs.nixlore.dev>
+In-Reply-To: <13976@nixpkgs.nixlore.dev>
+References: <13976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13921#issuecomment-198036565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13976#issuecomment-198046080
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I did not noticed the first issue, I only looked at the second. I think you are right about commit 02f5a01.
+@vbgl We need this to prevent hydra from doing extra work while providing correct platforms information.
 
-Thanks for the report. :)
+I noticed this issue while making an attempt to list all packages available in Nix, which apparently ended-up evaluating the platforms list. As requested by @globin , it would be better to have correct platforms information, and add the hydraPlatforms attribute to filter, instead of using the `or []` notation.
 
-@zimbatm Do you got time to investigate this issue?
+This patch does that, it adds the hydraPlatforms information, such that we do not build where we do not intend to build, and add the platform field, such that we do not get errors while listing all packages.
