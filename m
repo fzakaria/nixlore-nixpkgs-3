@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.containers: 0.15 -> 0.16
-Date: Thu, 17 Mar 2016 13:30:10 +0000
-Message-ID: <13990.merged.1458221410@nixpkgs.nixlore.dev>
-In-Reply-To: <13990@nixpkgs.nixlore.dev>
-References: <13990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hipchat: 2.2.1388 -> 4.0.1631
+Date: Thu, 17 Mar 2016 14:46:47 +0000
+Message-ID: <13989.c197911071@nixpkgs.nixlore.dev>
+In-Reply-To: <13989@nixpkgs.nixlore.dev>
+References: <13989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13990
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13989#issuecomment-197911071
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57da3d86ffafb8ea218ceb66132b9a764b065daa.
+Can we have the HipChat server in Nix as well? :smile:
