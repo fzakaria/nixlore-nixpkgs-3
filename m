@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add saws python package
-Date: Tue, 15 Mar 2016 23:06:53 +0000
-Message-ID: <10007.closed.1458083213@nixpkgs.nixlore.dev>
-In-Reply-To: <10007@nixpkgs.nixlore.dev>
-References: <10007@nixpkgs.nixlore.dev>
+Subject: Re: OpenVPN service doesn't fail if there are startup errors
+Date: Thu, 17 Mar 2016 14:42:47 +0000
+Message-ID: <9774.closed.1458225767@nixpkgs.nixlore.dev>
+In-Reply-To: <9774@nixpkgs.nixlore.dev>
+References: <9774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10007
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9774
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
