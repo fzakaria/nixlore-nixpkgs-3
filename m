@@ -1,15 +1,35 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "sheenobu" <sheenobu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing oraclejdk is worse than on Debian
-Date: Thu, 17 Mar 2016 02:08:45 +0000
-Message-ID: <13978.c197653386@nixpkgs.nixlore.dev>
-In-Reply-To: <13978@nixpkgs.nixlore.dev>
-References: <13978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcollectdclient: init at 5.5.0
+Date: Thu, 17 Mar 2016 04:00:58 +0000
+Message-ID: <13981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13978#issuecomment-197653386
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13981
+X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We talked about doing something like that but I think people voted against it due it being slightly legally iffy. I'd be all for adding it, but I see it more as a community issue than a technical one.
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`) - no binaries
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
+
+Fixes issue #13953
+
+cc @bjornfor - added you as maintainer as you are listed in the collectd package.
+cc @sheenobu
+
+---
+
+_Please note, that points are not mandatory, but rather desired._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/13981
+base-commit: 38579a1cc967340dd0b52f7bc315a9b1cb771183
