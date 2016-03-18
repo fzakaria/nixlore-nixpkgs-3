@@ -1,67 +1,53 @@
 From: "Arnold Krille" <arnold@arnoldarts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] containers: Add more tests for ipv6 and hostbridge
-Date: Fri, 18 Mar 2016 14:55:21 +0000
-Message-ID: <14018.patch.3b31c52d4b27@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] containers tests: Distinguish declarative and imperative containers
+Date: Fri, 18 Mar 2016 14:55:22 +0000
+Message-ID: <14018.patch.2d6a2b413134@nixpkgs.nixlore.dev>
 In-Reply-To: <14018@nixpkgs.nixlore.dev>
 References: <14018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14018/commits/3b31c52d4b2784de33280feb9949f2ab8241ac50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14018/commits/2d6a2b41313464ba82297c4f6e86c7026c7d132e
 X-GitHub-Login: kampfschlaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A testcase each for
-- declarative ipv6-only container
-  Seems odd to define the container IPs with their prefix length attached.
-  There should be a better way…
-- declarative bridged container
-
-Also fix the ping test by waiting for the container to start
-
-When the ping was executed, the container might not have finished starting. Or
-the host-side of the container wasn't finished with config. Waiting for
-2 seconds in between fixes this.
 ---
- nixos/release.nix                 |  2 +
- nixos/tests/containers-bridge.nix | 81 +++++++++++++++++++++++++++++++
- nixos/tests/containers-ipv6.nix   | 61 +++++++++++++++++++++++
- nixos/tests/containers.nix        |  5 +-
- 4 files changed, 148 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/containers-bridge.nix
- create mode 100644 nixos/tests/containers-ipv6.nix
+ nixos/release.nix                     |   3 +-
+ nixos/tests/containers-imperative.nix |  87 ++++++++++++++++++
+ nixos/tests/containers-ipv4.nix       |  55 ++++++++++++
+ nixos/tests/containers.nix            | 122 --------------------------
+ 4 files changed, 144 insertions(+), 123 deletions(-)
+ create mode 100644 nixos/tests/containers-imperative.nix
+ create mode 100644 nixos/tests/containers-ipv4.nix
+ delete mode 100644 nixos/tests/containers.nix
 
 diff --git a/nixos/release.nix b/nixos/release.nix
-index 8a01b2685a78..2dc1b21daaf7 100644
+index 2dc1b21daaf7..7ef4ca8f934b 100644
 --- a/nixos/release.nix
 +++ b/nixos/release.nix
-@@ -200,6 +200,8 @@ in rec {
+@@ -199,9 +199,10 @@ in rec {
+   tests.cadvisor = hydraJob (import tests/cadvisor.nix { system = "x86_64-linux"; });
    tests.chromium = callSubTests tests/chromium.nix {};
    tests.cjdns = callTest tests/cjdns.nix {};
-   tests.containers = callTest tests/containers.nix {};
-+  tests.containers-ipv6 = callTest tests/containers-ipv6.nix {};
-+  tests.containers-bridge = callTest tests/containers-bridge.nix {};
+-  tests.containers = callTest tests/containers.nix {};
++  tests.containers-ipv4 = callTest tests/containers-ipv4.nix {};
+   tests.containers-ipv6 = callTest tests/containers-ipv6.nix {};
+   tests.containers-bridge = callTest tests/containers-bridge.nix {};
++  tests.containers-imperative = callTest tests/containers-imperative.nix {};
    tests.docker = hydraJob (import tests/docker.nix { system = "x86_64-linux"; });
    tests.dockerRegistry = hydraJob (import tests/docker-registry.nix { system = "x86_64-linux"; });
    tests.dnscrypt-proxy = callTest tests/dnscrypt-proxy.nix { system = "x86_64-linux"; };
-diff --git a/nixos/tests/containers-bridge.nix b/nixos/tests/containers-bridge.nix
+diff --git a/nixos/tests/containers-imperative.nix b/nixos/tests/containers-imperative.nix
 new file mode 100644
-index 000000000000..8c3340b60a7c
+index 000000000000..8d100fedf78c
 --- /dev/null
-+++ b/nixos/tests/containers-bridge.nix
-@@ -0,0 +1,81 @@
++++ b/nixos/tests/containers-imperative.nix
+@@ -0,0 +1,87 @@
 +# Test for NixOS' container support.
 +
-+let
-+  hostIp = "192.168.0.1";
-+  containerIp = "192.168.0.100/24";
-+  hostIp6 = "fc00::1";
-+  containerIp6 = "fc00::2/7";
-+in
-+
 +import ./make-test.nix ({ pkgs, ...} : {
-+  name = "containers-bridge";
++  name = "containers-imperative";
 +  meta = with pkgs.stdenv.lib.maintainers; {
 +    maintainers = [ aristid aszlig eelco chaoflow ];
 +  };
@@ -71,82 +57,90 @@ index 000000000000..8c3340b60a7c
 +    { imports = [ ../modules/installer/cd-dvd/channel.nix ];
 +      virtualisation.writableStore = true;
 +      virtualisation.memorySize = 768;
-+
-+      networking.bridges = {
-+        br0 = {
-+          interfaces = [];
-+        };
-+      };
-+      networking.interfaces = {
-+        br0 = {
-+          ip4 = [{ address = hostIp; prefixLength = 24; }];
-+          ip6 = [{ address = hostIp6; prefixLength = 7; }];
-+        };
-+      };
-+
-+      containers.webserver =
-+        {
-+          autoStart = true;
-+          privateNetwork = true;
-+          hostBridge = "br0";
-+          localAddress = containerIp;
-+          localAddress6 = containerIp6;
-+          config =
-+            { services.httpd.enable = true;
-+              services.httpd.adminAddr = "foo@example.org";
-+              networking.firewall.allowedTCPPorts = [ 80 ];
-+              networking.firewall.allowPing = true;
-+            };
-+        };
-+
 +      virtualisation.pathsInNixDB = [ pkgs.stdenv ];
 +    };
 +
 +  testScript =
 +    ''
-+      $machine->waitForUnit("default.target");
-+      $machine->succeed("nixos-container list") =~ /webserver/ or die;
++      # Make sure we have a NixOS tree (required by ‘nixos-container create’).
++      $machine->succeed("PAGER=cat nix-env -qa -A nixos.hello >&2");
 +
-+      # Start the webserver container.
-+      $machine->succeed("nixos-container status webserver") =~ /up/ or die;
++      # Create some containers imperatively.
++      my $id1 = $machine->succeed("nixos-container create foo --ensure-unique-name");
++      chomp $id1;
++      $machine->log("created container $id1");
 +
-+      "${containerIp}" =~ /([^\/]+)\/([0-9+])/;
-+      my $ip = $1;
-+      chomp $ip;
-+      $machine->succeed("ping -n -c 1 $ip");
-+      $machine->succeed("curl --fail http://$ip/ > /dev/null");
++      my $id2 = $machine->succeed("nixos-container create foo --ensure-unique-name");
++      chomp $id2;
++      $machine->log("created container $id2");
 +
-+      "${containerIp6}" =~ /([^\/]+)\/([0-9+])/;
-+      my $ip6 = $1;
-+      chomp $ip6;
-+      $machine->succeed("ping6 -n -c 1 $ip6");
-+      $machine->succeed("curl --fail http://[$ip6]/ > /dev/null");
++      die if $id1 eq $id2;
 +
-+      # Stop the container.
-+      $machine->succeed("nixos-container stop webserver");
-+      $machine->fail("curl --fail --connect-timeout 2 http://$ip/ > /dev/null");
-+      $machine->fail("curl --fail --connect-timeout 2 http://[$ip6]/ > /dev/null");
++      # Put the root of $id2 into a bind mount.
++      $machine->succeed(
++        "mv /var/lib/containers/$id2 /id2-bindmount",
++        "mount --bind /id2-bindmount /var/lib/containers/$id1"
++      );
 +
-+      # Destroying a declarative container should fail.
-+      $machine->fail("nixos-container destroy webserver");
++      my $ip1 = $machine->succeed("nixos-container show-ip $id1");
++      chomp $ip1;
++      my $ip2 = $machine->succeed("nixos-container show-ip $id2");
++      chomp $ip2;
++      die if $ip1 eq $ip2;
++
++      # Create a directory and a file we can later check if it still exists
++      # after destruction of the container.
++      $machine->succeed(
++        "mkdir /nested-bindmount",
++        "echo important data > /nested-bindmount/dummy",
++      );
++
++      # Create a directory with a dummy file and bind-mount it into both
++      # containers.
++      foreach ($id1, $id2) {
++        my $importantPath = "/var/lib/containers/$_/very/important/data";
++        $machine->succeed(
++          "mkdir -p $importantPath",
++          "mount --bind /nested-bindmount $importantPath"
++        );
++      }
++
++      # Start one of them.
++      $machine->succeed("nixos-container start $id1");
++
++      # Execute commands via the root shell.
++      $machine->succeed("nixos-container run $id1 -- uname") =~ /Linux/ or die;
++
++      # Stop and start (regression test for #4989)
++      $machine->succeed("nixos-container stop $id1");
++      $machine->succeed("nixos-container start $id1");
++
++      # Execute commands via the root shell.
++      $machine->succeed("nixos-container run $id1 -- uname") =~ /Linux/ or die;
++
++      # Destroy the containers.
++      $machine->succeed("nixos-container destroy $id1");
++      $machine->succeed("nixos-container destroy $id2");
++
++      $machine->succeed(
++        # Check whether destruction of any container has killed important data
++        "grep -qF 'important data' /nested-bindmount/dummy",
++        # Ensure that the container path is gone
++        "test ! -e /var/lib/containers/$id1"
++      );
 +    '';
 +
 +})
-diff --git a/nixos/tests/containers-ipv6.nix b/nixos/tests/containers-ipv6.nix
+diff --git a/nixos/tests/containers-ipv4.nix b/nixos/tests/containers-ipv4.nix
 new file mode 100644
-index 000000000000..0c1b8e88564d
+index 000000000000..8f1ab40221a8
 --- /dev/null
-+++ b/nixos/tests/containers-ipv6.nix
-@@ -0,0 +1,61 @@
++++ b/nixos/tests/containers-ipv4.nix
+@@ -0,0 +1,55 @@
 +# Test for NixOS' container support.
 +
-+let
-+  hostIp = "fc00::2";
-+  localIp = "fc00::1";
-+in
-+
 +import ./make-test.nix ({ pkgs, ...} : {
-+  name = "containers-ipv6";
++  name = "containers-ipv4";
 +  meta = with pkgs.stdenv.lib.maintainers; {
 +    maintainers = [ aristid aszlig eelco chaoflow ];
 +  };
@@ -159,8 +153,8 @@ index 000000000000..0c1b8e88564d
 +
 +      containers.webserver =
 +        { privateNetwork = true;
-+          hostAddress6 = hostIp;
-+          localAddress6 = localIp;
++          hostAddress = "10.231.136.1";
++          localAddress = "10.231.136.2";
 +          config =
 +            { services.httpd.enable = true;
 +              services.httpd.adminAddr = "foo@example.org";
@@ -174,7 +168,6 @@ index 000000000000..0c1b8e88564d
 +
 +  testScript =
 +    ''
-+      $machine->waitForUnit("default.target");
 +      $machine->succeed("nixos-container list") =~ /webserver/ or die;
 +
 +      # Start the webserver container.
@@ -185,14 +178,14 @@ index 000000000000..0c1b8e88564d
 +
 +      # Since "start" returns after the container has reached
 +      # multi-user.target, we should now be able to access it.
-+      my $ip = "${localIp}";
++      my $ip = $machine->succeed("nixos-container show-ip webserver");
 +      chomp $ip;
-+      $machine->succeed("ping6 -n -c 1 $ip");
-+      $machine->succeed("curl --fail http://[$ip]/ > /dev/null");
++      $machine->succeed("ping -n -c1 $ip");
++      $machine->succeed("curl --fail http://$ip/ > /dev/null");
 +
 +      # Stop the container.
 +      $machine->succeed("nixos-container stop webserver");
-+      $machine->fail("curl --fail --connect-timeout 2 http://[$ip]/ > /dev/null");
++      $machine->fail("curl --fail --connect-timeout 2 http://$ip/ > /dev/null");
 +
 +      # Destroying a declarative container should fail.
 +      $machine->fail("nixos-container destroy webserver");
@@ -200,22 +193,130 @@ index 000000000000..0c1b8e88564d
 +
 +})
 diff --git a/nixos/tests/containers.nix b/nixos/tests/containers.nix
-index ce36a7e0588f..108feba0891a 100644
+deleted file mode 100644
+index 108feba0891a..000000000000
 --- a/nixos/tests/containers.nix
-+++ b/nixos/tests/containers.nix
-@@ -34,11 +34,14 @@ import ./make-test.nix ({ pkgs, ...} : {
-       # Start the webserver container.
-       $machine->succeed("nixos-container start webserver");
- 
-+      # wait two seconds for the container to start and the network to be up
-+      sleep 2;
-+
-       # Since "start" returns after the container has reached
-       # multi-user.target, we should now be able to access it.
-       my $ip = $machine->succeed("nixos-container show-ip webserver");
-       chomp $ip;
--      #$machine->succeed("ping -c1 $ip"); # FIXME
-+      $machine->succeed("ping -n -c1 $ip");
-       $machine->succeed("curl --fail http://$ip/ > /dev/null");
- 
-       # Stop the container.
++++ /dev/null
+@@ -1,122 +0,0 @@
+-# Test for NixOS' container support.
+-
+-import ./make-test.nix ({ pkgs, ...} : {
+-  name = "containers";
+-  meta = with pkgs.stdenv.lib.maintainers; {
+-    maintainers = [ aristid aszlig eelco chaoflow ];
+-  };
+-
+-  machine =
+-    { config, pkgs, ... }:
+-    { imports = [ ../modules/installer/cd-dvd/channel.nix ];
+-      virtualisation.writableStore = true;
+-      virtualisation.memorySize = 768;
+-
+-      containers.webserver =
+-        { privateNetwork = true;
+-          hostAddress = "10.231.136.1";
+-          localAddress = "10.231.136.2";
+-          config =
+-            { services.httpd.enable = true;
+-              services.httpd.adminAddr = "foo@example.org";
+-              networking.firewall.allowedTCPPorts = [ 80 ];
+-              networking.firewall.allowPing = true;
+-            };
+-        };
+-
+-      virtualisation.pathsInNixDB = [ pkgs.stdenv ];
+-    };
+-
+-  testScript =
+-    ''
+-      $machine->succeed("nixos-container list") =~ /webserver/ or die;
+-
+-      # Start the webserver container.
+-      $machine->succeed("nixos-container start webserver");
+-
+-      # wait two seconds for the container to start and the network to be up
+-      sleep 2;
+-
+-      # Since "start" returns after the container has reached
+-      # multi-user.target, we should now be able to access it.
+-      my $ip = $machine->succeed("nixos-container show-ip webserver");
+-      chomp $ip;
+-      $machine->succeed("ping -n -c1 $ip");
+-      $machine->succeed("curl --fail http://$ip/ > /dev/null");
+-
+-      # Stop the container.
+-      $machine->succeed("nixos-container stop webserver");
+-      $machine->fail("curl --fail --connect-timeout 2 http://$ip/ > /dev/null");
+-
+-      # Make sure we have a NixOS tree (required by ‘nixos-container create’).
+-      $machine->succeed("PAGER=cat nix-env -qa -A nixos.hello >&2");
+-
+-      # Create some containers imperatively.
+-      my $id1 = $machine->succeed("nixos-container create foo --ensure-unique-name");
+-      chomp $id1;
+-      $machine->log("created container $id1");
+-
+-      my $id2 = $machine->succeed("nixos-container create foo --ensure-unique-name");
+-      chomp $id2;
+-      $machine->log("created container $id2");
+-
+-      die if $id1 eq $id2;
+-
+-      # Put the root of $id2 into a bind mount.
+-      $machine->succeed(
+-        "mv /var/lib/containers/$id2 /id2-bindmount",
+-        "mount --bind /id2-bindmount /var/lib/containers/$id1"
+-      );
+-
+-      my $ip1 = $machine->succeed("nixos-container show-ip $id1");
+-      chomp $ip1;
+-      my $ip2 = $machine->succeed("nixos-container show-ip $id2");
+-      chomp $ip2;
+-      die if $ip1 eq $ip2;
+-
+-      # Create a directory and a file we can later check if it still exists
+-      # after destruction of the container.
+-      $machine->succeed(
+-        "mkdir /nested-bindmount",
+-        "echo important data > /nested-bindmount/dummy",
+-      );
+-
+-      # Create a directory with a dummy file and bind-mount it into both
+-      # containers.
+-      foreach ($id1, $id2) {
+-        my $importantPath = "/var/lib/containers/$_/very/important/data";
+-        $machine->succeed(
+-          "mkdir -p $importantPath",
+-          "mount --bind /nested-bindmount $importantPath"
+-        );
+-      }
+-
+-      # Start one of them.
+-      $machine->succeed("nixos-container start $id1");
+-
+-      # Execute commands via the root shell.
+-      $machine->succeed("nixos-container run $id1 -- uname") =~ /Linux/ or die;
+-
+-      # Stop and start (regression test for #4989)
+-      $machine->succeed("nixos-container stop $id1");
+-      $machine->succeed("nixos-container start $id1");
+-
+-      # Execute commands via the root shell.
+-      $machine->succeed("nixos-container run $id1 -- uname") =~ /Linux/ or die;
+-
+-      # Destroy the containers.
+-      $machine->succeed("nixos-container destroy $id1");
+-      $machine->succeed("nixos-container destroy $id2");
+-
+-      $machine->succeed(
+-        # Check whether destruction of any container has killed important data
+-        "grep -qF 'important data' /nested-bindmount/dummy",
+-        # Ensure that the container path is gone
+-        "test ! -e /var/lib/containers/$id1"
+-      );
+-
+-      # Destroying a declarative container should fail.
+-      $machine->fail("nixos-container destroy webserver");
+-    '';
+-
+-})
