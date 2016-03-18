@@ -1,15 +1,32 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ryanartecona" <ryanartecona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rr: 4.0.3 -> 4.2.0
-Date: Fri, 18 Mar 2016 11:04:40 +0000
-Message-ID: <14013.c198308763@nixpkgs.nixlore.dev>
-In-Reply-To: <14013@nixpkgs.nixlore.dev>
-References: <14013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libav: support Darwin & install docs/manpages
+Date: Fri, 18 Mar 2016 12:17:31 +0000
+Message-ID: <14005.c198327446@nixpkgs.nixlore.dev>
+In-Reply-To: <14005@nixpkgs.nixlore.dev>
+References: <14005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14013#issuecomment-198308763
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14005#issuecomment-198327446
+X-GitHub-Login: ryanartecona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @wizeman, @the-kenny and @thoughtpolice to be potential reviewers
+Oh, for sure. I meant those two were already being installed, since they
+don't require special treatment.
+
+On Friday, March 18, 2016, Vladimír Čunát notifications@github.com wrote:
+
+> Not including the main avconv and avprobe executables.
+> 
+> The current state does install those two executables to the main output,
+> at least on Linux.
+> 
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/14005#issuecomment-198251002
+
+## 
+
+Ryan Artecona
