@@ -1,32 +1,28 @@
-From: "ryanartecona" <ryanartecona@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libav: support Darwin & install docs/manpages
-Date: Fri, 18 Mar 2016 12:17:31 +0000
-Message-ID: <14005.c198327446@nixpkgs.nixlore.dev>
-In-Reply-To: <14005@nixpkgs.nixlore.dev>
-References: <14005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] subtitleeditor: 0.41.0 -> 0.52.1
+Date: Fri, 18 Mar 2016 12:17:43 +0000
+Message-ID: <14014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14005#issuecomment-198327446
-X-GitHub-Login: ryanartecona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14014
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, for sure. I meant those two were already being installed, since they
-don't require special treatment.
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-On Friday, March 18, 2016, Vladimír Čunát notifications@github.com wrote:
+Also added `gstreamermm-1.4.3`, a dependency to `subtitleeditor-0.52.1`.
 
-> Not including the main avconv and avprobe executables.
-> 
-> The current state does install those two executables to the main output,
-> at least on Linux.
-> 
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/14005#issuecomment-198251002
-
-## 
-
-Ryan Artecona
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14014
+base-commit: 27e23486bbfb1093d6d7eb4d051988d1eb9c4163
