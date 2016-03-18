@@ -1,24 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "msackman" <msackman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Nix daemon: allow setting sshPublicHostKey for buildMachines
-Date: Fri, 18 Mar 2016 14:34:29 +0000
-Message-ID: <14017.c198388462@nixpkgs.nixlore.dev>
-In-Reply-To: <14017@nixpkgs.nixlore.dev>
-References: <14017@nixpkgs.nixlore.dev>
+Subject: Re: go packages capture paths under /tmp
+Date: Fri, 18 Mar 2016 14:42:53 +0000
+Message-ID: <13995.c198391305@nixpkgs.nixlore.dev>
+In-Reply-To: <13995@nixpkgs.nixlore.dev>
+References: <13995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14017#issuecomment-198388462
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13995#issuecomment-198391305
+X-GitHub-Login: msackman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I usually configure
-
-```
-  programs.ssh = {
-    knownHosts."foo.cryp.to".publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIObJL16zTudDie5u3Bu0XuC3BVlqeleb/9Ru8pObo9Bf";
-    knownHosts."bar.cryp.to".publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIF999GR+egNpI67jLR2A0zuyMp2iSVME/oDUNjeqZVa";
-  };
-```
-
-in `configuration.nix`. Is that not sufficient?
+Thinking further about this, editing the binary at the end is going to be hard - ensuring that `drv-10` and `drv-9` end up with the same paths and thus binary isn't going to be easy. I suspect the only hope here is using some sort of fs namespace / chroot to make the `drv` directory become `/`
