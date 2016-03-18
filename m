@@ -1,41 +1,53 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] pythonPackages.pyparsing: 2.0.1 -> 2.1.0
-Date: Fri, 18 Mar 2016 09:00:01 +0000
-Message-ID: <14007.patch.0babe915d747@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pythonPackages.django_1_9: fix gdal dependency
+Date: Fri, 18 Mar 2016 09:00:02 +0000
+Message-ID: <14007.patch.be37a105892f@nixpkgs.nixlore.dev>
 In-Reply-To: <14007@nixpkgs.nixlore.dev>
 References: <14007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14007/commits/0babe915d7477062820af25c50fcf3447dae17e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14007/commits/be37a105892f18a55e07b1404cfb67d75434b315
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5f014ae3d3de..693fba6aeba2 100644
+index 693fba6aeba2..295aa665935e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17194,14 +17194,15 @@ in modules // {
+@@ -7937,7 +7937,9 @@ in modules // {
+     ];
+   };
  
- 
-   pyparsing = buildPythonPackage rec {
--    name = "pyparsing-2.0.1";
-+    name = "pyparsing-${version}";
-+    version = "2.1.0";
- 
-     src = pkgs.fetchurl {
-       url = "http://pypi.python.org/packages/source/p/pyparsing/${name}.tar.gz";
--      sha256 = "1r742rjbagf2i166k2w0r192adfw7l9lnsqz7wh4mflf00zws1q0";
-+      sha256 = "0099k2aj7y7bd4kgkd2nj6ah6af0xkvlgnwrqv1lf4s9bb42pjzn";
+-  django_1_9 = buildPythonPackage rec {
++  django_1_9 =
++  let gdal = (pkgs.gdal.override { pythonPackages = self; });
++  in buildPythonPackage rec {
+     name = "Django-${version}";
+     version = "1.9.4";
+     disabled = pythonOlder "2.7";
+@@ -7947,6 +7949,10 @@ in modules // {
+       sha256 = "1sdxixj4p3wx245dm608bqw5bdabl701qab0ar5wjivyd6mfga5d";
      };
  
--    # error: invalid command 'test'
-+    # Not everything necessary to run the tests is included in the distribution
++    patchPhase = ''
++      sed -e 's#    lib_path = None#    lib_path = "${gdal}/lib/libgdal.so"#' -i django/contrib/gis/gdal/libgdal.py
++    '';
++
+     # patch only $out/bin to avoid problems with starter templates (see #3134)
+     postFixup = ''
+       wrapPythonProgramsIn $out/bin "$out $pythonPath"
+@@ -7955,6 +7961,8 @@ in modules // {
+     # too complicated to setup
      doCheck = false;
  
++    propagatedBuildInputs = [ gdal ];
++
      meta = {
+       description = "A high-level Python Web framework";
+       homepage = https://www.djangoproject.com/;
