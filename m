@@ -1,15 +1,15 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rr: 4.0.3 -> 4.2.0
-Date: Fri, 18 Mar 2016 15:03:18 +0000
-Message-ID: <14013.c198399702@nixpkgs.nixlore.dev>
-In-Reply-To: <14013@nixpkgs.nixlore.dev>
-References: <14013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mfcj470dw: fix missing file error
+Date: Fri, 18 Mar 2016 15:04:39 +0000
+Message-ID: <14010.c198400208@nixpkgs.nixlore.dev>
+In-Reply-To: <14010@nixpkgs.nixlore.dev>
+References: <14010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14013#issuecomment-198399702
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14010#issuecomment-198400208
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The jenkins error looks unrelated, trying on my machine.
+I don't understand how hard-coding `/run/current-system/sw/bin` paths helps; won't it be in `PATH` already on NixOS? Also, I believe hard-coding store paths will be more portable (so `${coreutils}/bin/rm` instead of `/run/current-system/sw/bin/rm` &c).
