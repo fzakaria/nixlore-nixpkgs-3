@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs.boost: 1.59 -> 1.60
-Date: Thu, 17 Mar 2016 18:45:45 +0000
-Message-ID: <11878.merged.1458240345@nixpkgs.nixlore.dev>
+Date: Fri, 18 Mar 2016 01:51:39 +0000
+Message-ID: <11878.c198160845@nixpkgs.nixlore.dev>
 In-Reply-To: <11878@nixpkgs.nixlore.dev>
 References: <11878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11878
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11878#issuecomment-198160845
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73f53ddf9ccc1ce93dde784dfbc4a7a238320837.
+I think this broke mongodb: https://hydra.nixos.org/build/33395929/nixlog/1/raw
