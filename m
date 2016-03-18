@@ -1,30 +1,33 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mongodb: pin boost version to 1.59
-Date: Fri, 18 Mar 2016 16:22:12 +0000
-Message-ID: <14022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mongodb: pin boost version to 1.59
+Date: Fri, 18 Mar 2016 16:22:13 +0000
+Message-ID: <14022.patch.06ec9d4660b7@nixpkgs.nixlore.dev>
+In-Reply-To: <14022@nixpkgs.nixlore.dev>
+References: <14022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14022/commits/06ec9d4660b79f53d801ba38caefad61779ec52c
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
 See https://hydra.nixos.org/build/33395929/nixlog/1/raw
 
 Fix suggested by @peti
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14022
-base-commit: 1941c806106c64ffe3b37734d23b8e3835b86c8f
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9610976ca2b4..3a85206aa94d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9801,6 +9801,7 @@ let
+ 
+   mongodb = callPackage ../servers/nosql/mongodb {
+     sasl = cyrus_sasl;
++    boost = boost159;
+   };
+ 
+   riak = callPackage ../servers/nosql/riak/1.3.1.nix { };
