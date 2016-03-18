@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update default version of gnupg to 2.1.x
-Date: Fri, 18 Mar 2016 10:04:49 +0000
-Message-ID: <14012.c198288343@nixpkgs.nixlore.dev>
-In-Reply-To: <14012@nixpkgs.nixlore.dev>
-References: <14012@nixpkgs.nixlore.dev>
+Subject: Re: Latest Splix version breaks printing on Samsung ML-2510
+Date: Fri, 18 Mar 2016 10:37:59 +0000
+Message-ID: <13734.closed.1458297479@nixpkgs.nixlore.dev>
+In-Reply-To: <13734@nixpkgs.nixlore.dev>
+References: <13734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14012#issuecomment-198288343
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13734
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra, @wkennington and @ArdaXi to be potential reviewers
+Closed.
