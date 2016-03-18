@@ -1,16 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Expose arguments provided by callPackage on the derivation.
-Date: Fri, 18 Mar 2016 23:15:25 +0000
-Message-ID: <13890.c198578891@nixpkgs.nixlore.dev>
-In-Reply-To: <13890@nixpkgs.nixlore.dev>
-References: <13890@nixpkgs.nixlore.dev>
+Subject: Re: elm fails to build on unstable
+Date: Fri, 18 Mar 2016 23:19:37 +0000
+Message-ID: <14028.c198580064@nixpkgs.nixlore.dev>
+In-Reply-To: <14028@nixpkgs.nixlore.dev>
+References: <14028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13890#issuecomment-198578891
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14028#issuecomment-198580064
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you watched my NixCon talk?
-https://www.youtube.com/watch?v=RhcKXS00zEE
+Well, it's not strongly "upstream" problem -- I think some dependency has updated and broken Elm, so they need to tighten upper bounds for a library that causes this. The problem is -- we don't know which one.
