@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosage: Init at 2016.03.17
-Date: Fri, 18 Mar 2016 21:01:14 +0000
-Message-ID: <14020.c198541198@nixpkgs.nixlore.dev>
-In-Reply-To: <14020@nixpkgs.nixlore.dev>
-References: <14020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Move all aliases into their own file.
+Date: Fri, 18 Mar 2016 21:11:13 +0000
+Message-ID: <14029.c198543238@nixpkgs.nixlore.dev>
+In-Reply-To: <14029@nixpkgs.nixlore.dev>
+References: <14029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14020#issuecomment-198541198
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14029#issuecomment-198543238
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apart from the obligatory nitpick, I think this is ready to go.
+I will apply the comments, and merge the patch.
