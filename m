@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcollectdclient: make client derive from collectd package
-Date: Fri, 18 Mar 2016 09:44:01 +0000
-Message-ID: <14002.merged.1458294241@nixpkgs.nixlore.dev>
-In-Reply-To: <14002@nixpkgs.nixlore.dev>
-References: <14002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dynamic-colors: 2013-12-28 -> 0.2.0
+Date: Fri, 18 Mar 2016 09:47:14 +0000
+Message-ID: <13988.c198283726@nixpkgs.nixlore.dev>
+In-Reply-To: <13988@nixpkgs.nixlore.dev>
+References: <13988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14002
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13988#issuecomment-198283726
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57f4646fd13397483b2429b2501712ffc8ab5e98.
+@peterhoeg it does but you have to follow trough CONTRIBUTIN.md -> manual link and then scan the text to find the right info. We should probably bring it closer.
