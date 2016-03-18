@@ -1,56 +1,52 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] pythonPakcages.django-colorful: init at 1.1.0
-Date: Fri, 18 Mar 2016 09:00:04 +0000
-Message-ID: <14007.patch.f3992ef6f643@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] pythonPackages.django-raster: init at 0.1.7a1
+Date: Fri, 18 Mar 2016 09:00:05 +0000
+Message-ID: <14007.patch.484d4d338435@nixpkgs.nixlore.dev>
 In-Reply-To: <14007@nixpkgs.nixlore.dev>
 References: <14007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14007/commits/f3992ef6f64346dc58edef74967d1c4df2f60e70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14007/commits/484d4d33843574b98dd13d3e21275c41707ef2a6
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ pkgs/top-level/python-packages.nix | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dbf476ef410e..81dc744244a5 100644
+index 81dc744244a5..572bf471d711 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8091,6 +8091,33 @@ in modules // {
+@@ -8176,6 +8176,29 @@ in modules // {
      };
    };
  
-+  django_colorful = buildPythonPackage rec {
-+    name = "django-colorful-${version}";
-+    version = "1.1.0";
++  django_raster = buildPythonPackage rec {
++    name = "django-raster-${version}";
++    version = "0.1.7a1";
 +
-+    disabled = isPy35;
++    # Test data is missing
++    doCheck = false;
 +
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/d/django-colorful/${name}.tar.gz";
-+      sha256 = "1s8nrd9nhfyv0ixmbkw6hcm5zwn4id16asncbfghd1arp0j42zsh";
++    src = pkgs.fetchFromGitHub {
++      sha256 = "1ssvs3yf3wsk0yjsbzg9bla6kfr8dqv3hxbm2g4f3bfkxp4kj5gq";
++      rev = "011cd72d1308164b133db72123cdd2cd86fd9ed6";
++      repo = "django-raster";
++      owner = "geodesign";
 +    };
 +
-+    # variable used during test
-+    DJANGO_SETTINGS_MODULE="colorful.tests.settings";
-+    # remove one assertion failing because of un-initialized i18n infrastructure
-+    patchPhase = ''
-+      sed -i -e '26,31d' colorful/tests/tests.py
-+    '';
-+
-+    buildInputs = with self ; [ sqlite3 django ];
++    propagatedBuildInputs = with self ; [ numpy django_colorful pillow psycopg2 pyparsing celery
++                                          django_1_9 ];
 +
 +    meta = {
-+      description = "Django extension that provides database and form color fields";
-+      homepage = https://github.com/charettes/django-colorful;
++      description = "Basic raster data integration for Django";
++      homepage = https://github.com/geodesign/django-raster;
 +      license = licenses.mit;
 +    };
 +  };
-+
-   django_compressor = buildPythonPackage rec {
-     name = "django-compressor-${version}";
-     version = "1.5";
+ 
+   django_tagging = buildPythonPackage rec {
+     name = "django-tagging-0.3.1";
