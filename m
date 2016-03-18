@@ -1,67 +1,89 @@
 From: "Anthony Cowley" <acowley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ApplicationServices: add CoreGraphics child
-Date: Fri, 18 Mar 2016 22:54:04 +0000
-Message-ID: <14036.patch.ca1d46f98a71@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ffmpeg-full: avfoundation indev support on darwin
+Date: Fri, 18 Mar 2016 22:54:05 +0000
+Message-ID: <14036.patch.184a3957e6a4@nixpkgs.nixlore.dev>
 In-Reply-To: <14036@nixpkgs.nixlore.dev>
 References: <14036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14036/commits/ca1d46f98a71d3b21de0b9a30f759a7af2514f61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14036/commits/184a3957e6a476e6f81abee552856861118ce85b
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The AVFoundation framework uses a relative path that presumes that
-CoreGraphics is a child framework of ApplicationServices. It is not in
-the 10.9 SDK.
+Adds support for camera input devices on OS X.
 
-This patch makes it one by tweaking the framework derivation generator
-with special support to address this problem.
+This required fixing links in output libraries and executables to pull
+in the system's CoreFoundation.framework rather than the open source CF
+one.
 ---
- pkgs/os-specific/darwin/apple-sdk/default.nix | 24 +++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+ .../libraries/ffmpeg-full/default.nix         | 22 +++++++++++++++----
+ pkgs/top-level/all-packages.nix               |  4 +++-
+ 2 files changed, 21 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
-index c18d3f6cc6d3..c1e09c201114 100644
---- a/pkgs/os-specific/darwin/apple-sdk/default.nix
-+++ b/pkgs/os-specific/darwin/apple-sdk/default.nix
-@@ -66,7 +66,18 @@ let
-         mkdir -p "$dest"
-         pushd "$dest" >/dev/null
+diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
+index 91974a311756..0f6ffe51d854 100644
+--- a/pkgs/development/libraries/ffmpeg-full/default.nix
++++ b/pkgs/development/libraries/ffmpeg-full/default.nix
+@@ -141,7 +141,7 @@
+ /*
+  *  Darwin frameworks
+  */
+-, Cocoa, CoreServices
++, Cocoa, CoreServices, AVFoundation, MediaToolbox, VideoDecodeAcceleration, CF
+ }:
  
--        cp -R "${sdk}/Library/Frameworks/$path/Versions/$current/Headers" .
-+        # Keep track of if this is a child or a child rescue as with
-+        # ApplicationServices in the 10.9 SDK
-+        local isChild
+ /* Maintainer notes:
+@@ -177,7 +177,7 @@
+ 
+ let
+   inherit (stdenv) isCygwin isFreeBSD isLinux;
+-  inherit (stdenv.lib) optional optionals enableFeature;
++  inherit (stdenv.lib) optional optionals optionalString enableFeature;
+ in
+ 
+ /*
+@@ -410,11 +410,25 @@ stdenv.mkDerivation rec {
+     ++ optionals nonfreeLicensing [ faac fdk_aac openssl ]
+     ++ optional ((isLinux || isFreeBSD) && libva != null) libva
+     ++ optionals isLinux [ alsaLib libraw1394 libv4l ]
+-    ++ optionals stdenv.isDarwin [ Cocoa CoreServices ];
++    ++ optionals stdenv.isDarwin [ Cocoa CoreServices AVFoundation MediaToolbox
++                                   VideoDecodeAcceleration ];
+ 
+   # Build qt-faststart executable
+   buildPhase = optional qtFaststartProgram ''make tools/qt-faststart'';
+-  postInstall = optional qtFaststartProgram ''cp -a tools/qt-faststart $out/bin/'';
 +
-+        if [ -d "${sdk}/Library/Frameworks/$path/Versions/$current/Headers" ]; then
-+          isChild=1
-+          cp -R "${sdk}/Library/Frameworks/$path/Versions/$current/Headers" .
-+        else
-+          isChild=0
-+          current="$(readlink "/System/Library/Frameworks/$name.framework/Versions/Current")"
-+          cp -R "${sdk}/Library/Frameworks/$name.framework/Versions/$current/Headers" .
-+        fi
-         ln -s -L "/System/Library/Frameworks/$path/Versions/$current/$name"
-         ln -s -L "/System/Library/Frameworks/$path/Versions/$current/Resources"
++  # Hacky framework patching technique borrowed from the phantomjs2 package
++  postInstall = optionalString qtFaststartProgram ''
++    cp -a tools/qt-faststart $out/bin/
++  '' + optionalString stdenv.isDarwin ''
++    FILES=($(ls $out/bin/*))
++    FILES+=($(ls $out/lib/*.dylib))
++    for f in ''${FILES[@]}; do
++      if [ ! -h "$f" ]; then
++        install_name_tool -change ${CF}/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation "$f"
++      fi
++    done
++  '';
++
  
-@@ -74,8 +85,17 @@ let
-           ln -s "/System/Library/Frameworks/$path/module.map"
-         fi
+   enableParallelBuilding = true;
  
--        pushd "${sdk}/Library/Frameworks/$path/Versions/$current" >/dev/null
-+        if [ $isChild -eq 1 ]; then
-+          pushd "${sdk}/Library/Frameworks/$path/Versions/$current" >/dev/null
-+        else
-+          pushd "${sdk}/Library/Frameworks/$name.framework/Versions/$current" >/dev/null
-+        fi
-         local children=$(echo Frameworks/*.framework)
-+        if [ "$name" == "ApplicationServices" ]; then
-+          # Fixing up ApplicationServices which is missing
-+          # CoreGraphics in the 10.9 SDK
-+          children="$children Frameworks/CoreGraphics.framework"
-+        fi
-         popd >/dev/null
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9e44ac3e0bb4..5cf8a5b74486 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6705,7 +6705,9 @@ in
+     vid-stab = if stdenv.isDarwin then null else vid-stab;
+     x265 = if stdenv.isDarwin then null else x265;
+     xavs = if stdenv.isDarwin then null else xavs;
+-    inherit (darwin.apple_sdk.frameworks) Cocoa CoreServices;
++    inherit (darwin) CF;
++    inherit (darwin.apple_sdk.frameworks) Cocoa CoreServices AVFoundation
++                                          MediaToolbox VideoDecodeAcceleration;
+   };
  
-         for child in $children; do
+   ffmpegthumbnailer = callPackage ../development/libraries/ffmpegthumbnailer { };
