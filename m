@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb: fix build against boost-1.60
-Date: Fri, 18 Mar 2016 17:55:31 +0000
-Message-ID: <14025.c198470494@nixpkgs.nixlore.dev>
-In-Reply-To: <14025@nixpkgs.nixlore.dev>
-References: <14025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb: pin boost version to 1.59
+Date: Fri, 18 Mar 2016 17:55:35 +0000
+Message-ID: <14022.c198470517@nixpkgs.nixlore.dev>
+In-Reply-To: <14022@nixpkgs.nixlore.dev>
+References: <14022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14025#issuecomment-198470494
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14022#issuecomment-198470517
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @wkennington, @cstrahan and @peti to be potential reviewers
+@wkennington ah, I'll submit a new PR, thanks
