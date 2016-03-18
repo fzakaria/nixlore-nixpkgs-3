@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gobject-introspection wants to use darwin host otool instead of our stdenv one
-Date: Fri, 18 Mar 2016 09:54:33 +0000
-Message-ID: <12670.c198285828@nixpkgs.nixlore.dev>
-In-Reply-To: <12670@nixpkgs.nixlore.dev>
-References: <12670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [RFC] hostbridge and IPv6 for containers
+Date: Fri, 18 Mar 2016 14:56:08 +0000
+Message-ID: <12736.c198396684@nixpkgs.nixlore.dev>
+In-Reply-To: <12736@nixpkgs.nixlore.dev>
+References: <12736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12670#issuecomment-198285828
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12736#issuecomment-198396684
+X-GitHub-Login: kampfschlaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package marked broken in 1c49f8fe33b5079bdc1371ba5d2c8dc206a8ad2a.
+superseeded by #14018
