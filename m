@@ -1,69 +1,35 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sqlite update broke pythonPackages.sqlalchemy[7-9]
-Date: Fri, 18 Mar 2016 19:10:44 +0000
-Message-ID: <14026.c198499575@nixpkgs.nixlore.dev>
-In-Reply-To: <14026@nixpkgs.nixlore.dev>
-References: <14026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Ruby modules
+Date: Fri, 18 Mar 2016 19:12:52 +0000
+Message-ID: <14027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14026#issuecomment-198499575
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14027
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be complete, the build problem is a test failure:
-```
-patching script interpreter paths in /nix/store/v8lq5q24j1isy0i5dclg2kiiwrbmv45z-python2.7-SQLAlchemy-0.7.10
-running install tests
-/tmp/nix-build-python2.7-SQLAlchemy-0.7.10.drv-0/SQLAlchemy-0.7.10/./lib/sqlalchemy/dialects/access/base.py:163: SAWarning: The access dialect is not yet ported to SQLAlchemy 0.6/0.7
-  super(AccessDialect, self).__init__(**params)
-....SSS.......S.....................SS.....................................................................................................S......SSS.SSS...............................SS.SS.....
-.......SSSS.............S.......SSS.SS...............SSS..........S.......SSSSSS.SSSSS......................SSSSSSSS.SSS.SSSSS....................................................................
-...........................................S.............................S..S.....................................................S..................SS...........S..S.S..S..SSS.S.S.S....SS......
-.............................S...SS....SSSS..................SS......S.S....SS.SS....S.SS.........................................................................................................
-..................................................................................................................................................................................................
-..................................................................................................................................................................................................
-..................................................................................................................................................................................................
-..................................................................................................................................................................................................
-...................................................................................................................................................................................................................................................................................................................................................................................................$.................................................................................................................................................................................................$...................................................................................................................................S.............................................................$....................................................................................................................................................................................S............$.................................................................................................................................................................................................$.................................................................................................................................................................................................$.................................................................................................................................................................................................$.................................S.............S..S.................S...................................................................................SSSSSSSS...SSSSSSS...S..SS...SS..........$....S.............................S...........................................................................................................S..................................................$.......................................................................................................S...SS...S.S...S....SS....................................................................$................................................................................................................................................................................................S$.....S...............FE...........................S..........S..................S..SSS...........................................................................................................$....................................................SSSSSS
-======================================================================
-ERROR: test.sql.test_query.QueryTest.test_column_accessor_sqlite_translated
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/nix/store/4rdqlx810h9484h7cricwmyinkm9x3r6-python2.7-nose-1.3.7/lib/python2.7/site-packages/nose/case.py", line 197, in runTest
-    self.test(*self.arg)
-  File "<string>", line 1, in <lambda>
-  File "/tmp/nix-build-python2.7-SQLAlchemy-0.7.10.drv-0/SQLAlchemy-0.7.10/./test/lib/exclusions.py", line 45, in decorate
-    return fn(*args, **kw)
-  File "/tmp/nix-build-python2.7-SQLAlchemy-0.7.10.drv-0/SQLAlchemy-0.7.10/./test/sql/test_query.py", line 800, in test_column_accessor_sqlite_translated
-    eq_(r['query_users.user_id'], 1)
-  File "/tmp/nix-build-python2.7-SQLAlchemy-0.7.10.drv-0/SQLAlchemy-0.7.10/./lib/sqlalchemy/engine/base.py", line 2615, in __getitem__
-    processor, obj, index = self._parent._key_fallback(key)
-  File "/tmp/nix-build-python2.7-SQLAlchemy-0.7.10.drv-0/SQLAlchemy-0.7.10/./lib/sqlalchemy/engine/base.py", line 2834, in _key_fallback
-    expression._string_or_unprintable(key))
-NoSuchColumnError: "Could not locate column in row for column 'query_users.user_id'"
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-======================================================================
-FAIL: test.sql.test_query.QueryTest.test_column_accessor_sqlite_raw
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/nix/store/4rdqlx810h9484h7cricwmyinkm9x3r6-python2.7-nose-1.3.7/lib/python2.7/site-packages/nose/case.py", line 197, in runTest
-    self.test(*self.arg)
-  File "<string>", line 1, in <lambda>
-  File "/tmp/nix-build-python2.7-SQLAlchemy-0.7.10.drv-0/SQLAlchemy-0.7.10/./test/lib/exclusions.py", line 45, in decorate
-    return fn(*args, **kw)
-  File "/tmp/nix-build-python2.7-SQLAlchemy-0.7.10.drv-0/SQLAlchemy-0.7.10/./test/sql/test_query.py", line 783, in test_column_accessor_sqlite_raw
-    assert 'user_id' not in r
-AssertionError
+---
 
-----------------------------------------------------------------------
-Ran 4069 tests in 224.118s
+The start of a proper `pkgs/developments/ruby-modules`. What do you think ?
 
-FAILED (SKIP=145, errors=1, failures=1)
-builder for ‘/nix/store/7clj3bcixsjw8pl1rq65bv75n2kn8nwh-python2.7-SQLAlchemy-0.7.10.drv’ failed with exit code 1
-error: build of ‘/nix/store/7clj3bcixsjw8pl1rq65bv75n2kn8nwh-python2.7-SQLAlchemy-0.7.10.drv’ failed
-```
-I also checked, we cannot downgrade sqlite only for few pythonPackages, the entire python (and package set) have to be changed.
+I don't think that all ruby projects should go in there. Only the ones that are specific to ruby development. That way we can keep the `pkgs/development/interpreters/ruby` just about MRI and potentially also allow to use jruby in the future.
 
-Any preferred way to go?
+Potentially we could also add a `pkgs/top-level/ruby-packages.nix` file that includes all of these dependencies and let `ruby` be overwritten by any of the implementations.
+
+/cc @cstrahan @manveru
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14027
+base-commit: 06e4186f4e4ceb624bed7cec4172e7c653ba8a87
