@@ -1,34 +1,35 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Add django raster
-Date: Fri, 18 Mar 2016 08:59:59 +0000
-Message-ID: <14007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] pythonPackages.anyjson: Enable for python3
+Date: Fri, 18 Mar 2016 09:00:00 +0000
+Message-ID: <14007.patch.d5b4097d609c@nixpkgs.nixlore.dev>
+In-Reply-To: <14007@nixpkgs.nixlore.dev>
+References: <14007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14007/commits/d5b4097d609c732769008448f9b03fe770cbbe9f
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-Fixes issue #<insert id>
-
-cc @<maintainer>
-
+Only the tests are unvalid for anyjson. The module itself is python3
+valid.
 ---
+ pkgs/top-level/python-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-_Please note, that points are not mandatory, but rather desired._
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14007
-base-commit: d7e87db0c7f8d0ed759261cdfbdd2c71a7933bf0
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a8e309953365..5f014ae3d3de 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -622,7 +622,9 @@ in modules // {
+ 
+   anyjson = buildPythonPackage rec {
+     name = "anyjson-0.3.3";
+-    disabled = isPy3k;
++
++    # The tests are written in a python2 syntax but anyjson is python3 valid
++    doCheck = !isPy3k;
+ 
+     src = pkgs.fetchurl {
+       url = "http://pypi.python.org/packages/source/a/anyjson/${name}.tar.gz";
