@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to properly setup a shared (home) printer?
-Date: Fri, 18 Mar 2016 01:05:30 +0000
-Message-ID: <13901.c198149684@nixpkgs.nixlore.dev>
-In-Reply-To: <13901@nixpkgs.nixlore.dev>
-References: <13901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libibverbs: added mlx4 and mthca userspace driver plugins
+Date: Fri, 18 Mar 2016 02:01:20 +0000
+Message-ID: <13968.c198162872@nixpkgs.nixlore.dev>
+In-Reply-To: <13968@nixpkgs.nixlore.dev>
+References: <13968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13901#issuecomment-198149684
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13968#issuecomment-198162872
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, I've tried just now to set proper PPD on both the server and client, and it works! Looks like ArchWiki note at https://wiki.archlinux.org/index.php/CUPS#Local_CUPS_server might be invalid.
+According to hydra, the accelio kernel has been broken for a while, it has nothing to do with this change.
