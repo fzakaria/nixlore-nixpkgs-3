@@ -1,25 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catfish: init at 1.4.1
-Date: Fri, 18 Mar 2016 23:01:59 +0000
-Message-ID: <14001.c198572602@nixpkgs.nixlore.dev>
-In-Reply-To: <14001@nixpkgs.nixlore.dev>
-References: <14001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Expose arguments provided by callPackage on the derivation.
+Date: Fri, 18 Mar 2016 23:03:03 +0000
+Message-ID: <13890.c198572749@nixpkgs.nixlore.dev>
+In-Reply-To: <13890@nixpkgs.nixlore.dev>
+References: <13890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14001#issuecomment-198572602
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13890#issuecomment-198572749
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like there are missing build inputs, resulting in import errors during the test phase:
-
-```
-/tmp/nix-build-catfish-1.4.1.drv-0/catfish-1.4.1/catfish_lib/helpers.py:23: PyGIWarning: Gtk was imported without specifying a version first. Use gi.require_version('Gtk', '3.0') before import to ensure that the right version gets loaded.
-  from gi.repository import Gtk, GObject
-ERROR: Python module zeitgeist.client not found
-ERROR: Python module zeitgeist.datamodel not found
-ERROR: Python module zeitgeist not found
-```
-
-Also, there are some errors related to SQLAlchemy; no idea if that's related to this change or not.
+I think I need a concrete example (ideally of an actual historical vulnerability) walking through how you'd use this info and why it's significantly better than what we have. I think the idea of NixOS being accessible to people unable to edit a config file is nice, but far off in the future, and in any case it would make much more sense IMO to just write a script that takes the current system config and runs replaceDependencies automatically and switches the config.
