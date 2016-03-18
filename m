@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Nix prefetch git fixes
-Date: Fri, 18 Mar 2016 21:59:18 +0000
-Message-ID: <14030.closed.1458338358@nixpkgs.nixlore.dev>
-In-Reply-To: <14030@nixpkgs.nixlore.dev>
-References: <14030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-git: shellcheck fixes
+Date: Fri, 18 Mar 2016 22:02:04 +0000
+Message-ID: <14031.c198561232@nixpkgs.nixlore.dev>
+In-Reply-To: <14031@nixpkgs.nixlore.dev>
+References: <14031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14030
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14031#issuecomment-198561232
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yes, that's what I mean.
