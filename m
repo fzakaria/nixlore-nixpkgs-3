@@ -1,15 +1,15 @@
-From: "ryanartecona" <ryanartecona@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libav: support Darwin & install docs/manpages
-Date: Fri, 18 Mar 2016 17:59:56 +0000
-Message-ID: <14005.c198472590@nixpkgs.nixlore.dev>
-In-Reply-To: <14005@nixpkgs.nixlore.dev>
-References: <14005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mfcj470dw: fix missing file error
+Date: Fri, 18 Mar 2016 18:02:27 +0000
+Message-ID: <14010.c198473891@nixpkgs.nixlore.dev>
+In-Reply-To: <14010@nixpkgs.nixlore.dev>
+References: <14010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14005#issuecomment-198472590
-X-GitHub-Login: ryanartecona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14010#issuecomment-198473891
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the travis build failed because the `install-doc` target wasn't there in libav v9.18. I'll take a look next chance I get.
+Please squash the commits (PS: subscribers are not notified when you update the PR). I still don't quite understand how this would fix anything, but if it does for you, then I guess it makes sense. Feel free to ping me when you're ready to merge.
