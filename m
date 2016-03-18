@@ -1,15 +1,15 @@
-From: "ip1981" <ip1981@users.noreply.github.com>
+From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql_tzinfo_to_sql errors with tzdata 2013f and above
-Date: Tue, 15 Mar 2016 03:56:45 +0000
-Message-ID: <5981.closed.1458014205@nixpkgs.nixlore.dev>
-In-Reply-To: <5981@nixpkgs.nixlore.dev>
-References: <5981@nixpkgs.nixlore.dev>
+Subject: Re: Add support for bridged networks in `nixos-container`
+Date: Fri, 18 Mar 2016 15:10:32 +0000
+Message-ID: <5857.c198402630@nixpkgs.nixlore.dev>
+In-Reply-To: <5857@nixpkgs.nixlore.dev>
+References: <5857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5981
-X-GitHub-Login: ip1981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5857#issuecomment-198402630
+X-GitHub-Login: kampfschlaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi, just a heads up: I implemented ipv6 and host-bridge support for declarative containers in #14018. Maybe thats already what you want?
