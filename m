@@ -1,233 +1,221 @@
 From: "Arnold Krille" <arnold@arnoldarts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] containers: Add a hostbridge and ipv6 addresses
-Date: Fri, 18 Mar 2016 14:55:20 +0000
-Message-ID: <14018.patch.aa46904490ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] containers: Add more tests for ipv6 and hostbridge
+Date: Fri, 18 Mar 2016 14:55:21 +0000
+Message-ID: <14018.patch.3b31c52d4b27@nixpkgs.nixlore.dev>
 In-Reply-To: <14018@nixpkgs.nixlore.dev>
 References: <14018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14018/commits/aa46904490cadc55817ec32695c484026ddf3e15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14018/commits/3b31c52d4b2784de33280feb9949f2ab8241ac50
 X-GitHub-Login: kampfschlaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows the containers to have their interface in a bridge on the host.
-Also this adds IPv6 addresses to the containers both with bridged and unbridged
-network.
----
- nixos/modules/virtualisation/containers.nix | 100 ++++++++++++++++----
- 1 file changed, 81 insertions(+), 19 deletions(-)
+A testcase each for
+- declarative ipv6-only container
+  Seems odd to define the container IPs with their prefix length attached.
+  There should be a better way…
+- declarative bridged container
 
-diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-index 121ecbc9bf2c..4c20ee27de2c 100644
---- a/nixos/modules/virtualisation/containers.nix
-+++ b/nixos/modules/virtualisation/containers.nix
-@@ -28,14 +28,23 @@ let
- 
-       # Initialise the container side of the veth pair.
-       if [ "$PRIVATE_NETWORK" = 1 ]; then
+Also fix the ping test by waiting for the container to start
+
+When the ping was executed, the container might not have finished starting. Or
+the host-side of the container wasn't finished with config. Waiting for
+2 seconds in between fixes this.
+---
+ nixos/release.nix                 |  2 +
+ nixos/tests/containers-bridge.nix | 81 +++++++++++++++++++++++++++++++
+ nixos/tests/containers-ipv6.nix   | 61 +++++++++++++++++++++++
+ nixos/tests/containers.nix        |  5 +-
+ 4 files changed, 148 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/containers-bridge.nix
+ create mode 100644 nixos/tests/containers-ipv6.nix
+
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 8a01b2685a78..2dc1b21daaf7 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -200,6 +200,8 @@ in rec {
+   tests.chromium = callSubTests tests/chromium.nix {};
+   tests.cjdns = callTest tests/cjdns.nix {};
+   tests.containers = callTest tests/containers.nix {};
++  tests.containers-ipv6 = callTest tests/containers-ipv6.nix {};
++  tests.containers-bridge = callTest tests/containers-bridge.nix {};
+   tests.docker = hydraJob (import tests/docker.nix { system = "x86_64-linux"; });
+   tests.dockerRegistry = hydraJob (import tests/docker-registry.nix { system = "x86_64-linux"; });
+   tests.dnscrypt-proxy = callTest tests/dnscrypt-proxy.nix { system = "x86_64-linux"; };
+diff --git a/nixos/tests/containers-bridge.nix b/nixos/tests/containers-bridge.nix
+new file mode 100644
+index 000000000000..8c3340b60a7c
+--- /dev/null
++++ b/nixos/tests/containers-bridge.nix
+@@ -0,0 +1,81 @@
++# Test for NixOS' container support.
 +
-         ip link set host0 name eth0
-         ip link set dev eth0 up
++let
++  hostIp = "192.168.0.1";
++  containerIp = "192.168.0.100/24";
++  hostIp6 = "fc00::1";
++  containerIp6 = "fc00::2/7";
++in
 +
-+        if [ -n "$LOCAL_ADDRESS" ]; then
-+          ip addr add $LOCAL_ADDRESS dev eth0
-+        fi
-+        if [ -n "$LOCAL_ADDRESS6" ]; then
-+          ip -6 addr add $LOCAL_ADDRESS6 dev eth0
-+        fi
-         if [ -n "$HOST_ADDRESS" ]; then
-           ip route add $HOST_ADDRESS dev eth0
-           ip route add default via $HOST_ADDRESS
-         fi
--        if [ -n "$LOCAL_ADDRESS" ]; then
--          ip addr add $LOCAL_ADDRESS dev eth0
-+        if [ -n "$HOST_ADDRESS6" ]; then
-+          ip -6 route add $HOST_ADDRESS6 dev eth0
-+          ip -6 route add default via $HOST_ADDRESS6
-         fi
-       fi
- 
-@@ -48,7 +57,7 @@ let
-   system = config.nixpkgs.system;
- 
-   bindMountOpts = { name, config, ... }: {
--  
++import ./make-test.nix ({ pkgs, ...} : {
++  name = "containers-bridge";
++  meta = with pkgs.stdenv.lib.maintainers; {
++    maintainers = [ aristid aszlig eelco chaoflow ];
++  };
 +
-     options = {
-       mountPoint = mkOption {
-         example = "/mnt/usb";
-@@ -68,13 +77,13 @@ let
-         description = "Determine whether the mounted path will be accessed in read-only mode.";
-       };
-     };
--    
++  machine =
++    { config, pkgs, ... }:
++    { imports = [ ../modules/installer/cd-dvd/channel.nix ];
++      virtualisation.writableStore = true;
++      virtualisation.memorySize = 768;
 +
-     config = {
-       mountPoint = mkDefault name;
-     };
--    
++      networking.bridges = {
++        br0 = {
++          interfaces = [];
++        };
++      };
++      networking.interfaces = {
++        br0 = {
++          ip4 = [{ address = hostIp; prefixLength = 24; }];
++          ip6 = [{ address = hostIp6; prefixLength = 7; }];
++        };
++      };
 +
-   };
--  
-+
-   mkBindFlag = d:
-                let flagPrefix = if d.isReadOnly then " --bind-ro=" else " --bind=";
-                    mountstr = if d.hostPath != null then "${d.hostPath}:${d.mountPoint}" else "${d.mountPoint}";
-@@ -142,12 +151,33 @@ in
-               '';
-             };
- 
-+            hostBridge = mkOption {
-+              type = types.nullOr types.string;
-+              default = null;
-+              example = "br0";
-+              description = ''
-+                Put the host-side of the veth-pair into the named bridge.
-+                Only one of hostAddress* or hostBridge can be given.
-+              '';
++      containers.webserver =
++        {
++          autoStart = true;
++          privateNetwork = true;
++          hostBridge = "br0";
++          localAddress = containerIp;
++          localAddress6 = containerIp6;
++          config =
++            { services.httpd.enable = true;
++              services.httpd.adminAddr = "foo@example.org";
++              networking.firewall.allowedTCPPorts = [ 80 ];
++              networking.firewall.allowPing = true;
 +            };
++        };
 +
-             hostAddress = mkOption {
-               type = types.nullOr types.str;
-               default = null;
-               example = "10.231.136.1";
-               description = ''
-                 The IPv4 address assigned to the host interface.
-+                (Not used when hostBridge is set.)
-+              '';
++      virtualisation.pathsInNixDB = [ pkgs.stdenv ];
++    };
++
++  testScript =
++    ''
++      $machine->waitForUnit("default.target");
++      $machine->succeed("nixos-container list") =~ /webserver/ or die;
++
++      # Start the webserver container.
++      $machine->succeed("nixos-container status webserver") =~ /up/ or die;
++
++      "${containerIp}" =~ /([^\/]+)\/([0-9+])/;
++      my $ip = $1;
++      chomp $ip;
++      $machine->succeed("ping -n -c 1 $ip");
++      $machine->succeed("curl --fail http://$ip/ > /dev/null");
++
++      "${containerIp6}" =~ /([^\/]+)\/([0-9+])/;
++      my $ip6 = $1;
++      chomp $ip6;
++      $machine->succeed("ping6 -n -c 1 $ip6");
++      $machine->succeed("curl --fail http://[$ip6]/ > /dev/null");
++
++      # Stop the container.
++      $machine->succeed("nixos-container stop webserver");
++      $machine->fail("curl --fail --connect-timeout 2 http://$ip/ > /dev/null");
++      $machine->fail("curl --fail --connect-timeout 2 http://[$ip6]/ > /dev/null");
++
++      # Destroying a declarative container should fail.
++      $machine->fail("nixos-container destroy webserver");
++    '';
++
++})
+diff --git a/nixos/tests/containers-ipv6.nix b/nixos/tests/containers-ipv6.nix
+new file mode 100644
+index 000000000000..0c1b8e88564d
+--- /dev/null
++++ b/nixos/tests/containers-ipv6.nix
+@@ -0,0 +1,61 @@
++# Test for NixOS' container support.
++
++let
++  hostIp = "fc00::2";
++  localIp = "fc00::1";
++in
++
++import ./make-test.nix ({ pkgs, ...} : {
++  name = "containers-ipv6";
++  meta = with pkgs.stdenv.lib.maintainers; {
++    maintainers = [ aristid aszlig eelco chaoflow ];
++  };
++
++  machine =
++    { config, pkgs, ... }:
++    { imports = [ ../modules/installer/cd-dvd/channel.nix ];
++      virtualisation.writableStore = true;
++      virtualisation.memorySize = 768;
++
++      containers.webserver =
++        { privateNetwork = true;
++          hostAddress6 = hostIp;
++          localAddress6 = localIp;
++          config =
++            { services.httpd.enable = true;
++              services.httpd.adminAddr = "foo@example.org";
++              networking.firewall.allowedTCPPorts = [ 80 ];
++              networking.firewall.allowPing = true;
 +            };
++        };
 +
-+            hostAddress6 = mkOption {
-+              type = types.nullOr types.string;
-+              default = null;
-+              example = "fc00::1";
-+              description = ''
-+                The IPv6 address assigned to the host interface.
-+                (Not used when hostBridge is set.)
-               '';
-             };
- 
-@@ -161,6 +191,16 @@ in
-               '';
-             };
- 
-+            localAddress6 = mkOption {
-+              type = types.nullOr types.string;
-+              default = null;
-+              example = "fc00::2";
-+              description = ''
-+                The IPv6 address assigned to <literal>eth0</literal>
-+                in the container.
-+              '';
-+            };
++      virtualisation.pathsInNixDB = [ pkgs.stdenv ];
++    };
 +
-             interfaces = mkOption {
-               type = types.listOf types.string;
-               default = [];
-@@ -185,7 +225,7 @@ in
-               example = { "/home" = { hostPath = "/home/alice";
-                                       isReadOnly = false; };
-                         };
--                        
++  testScript =
++    ''
++      $machine->waitForUnit("default.target");
++      $machine->succeed("nixos-container list") =~ /webserver/ or die;
 +
-               description =
-                 ''
-                   An extra list of directories that is bound to the container.
-@@ -257,11 +297,7 @@ in
- 
-             if [ "$PRIVATE_NETWORK" = 1 ]; then
-               ip link del dev "ve-$INSTANCE" 2> /dev/null || true
--            fi
--
--
--            if [ "$PRIVATE_NETWORK" = 1 ]; then
--              ip link del dev "ve-$INSTANCE" 2> /dev/null || true
-+              ip link del dev "vb-$INSTANCE" 2> /dev/null || true
-             fi
-          '';
- 
-@@ -281,6 +317,9 @@ in
- 
-             if [ "$PRIVATE_NETWORK" = 1 ]; then
-               extraFlags+=" --network-veth"
-+              if [ -n "$HOST_BRIDGE" ]; then
-+                extraFlags+=" --network-bridge=$HOST_BRIDGE"
-+              fi
-             fi
- 
-             for iface in $INTERFACES; do
-@@ -315,8 +354,11 @@ in
-               --bind="/nix/var/nix/profiles/per-container/$INSTANCE:/nix/var/nix/profiles" \
-               --bind="/nix/var/nix/gcroots/per-container/$INSTANCE:/nix/var/nix/gcroots" \
-               --setenv PRIVATE_NETWORK="$PRIVATE_NETWORK" \
-+              --setenv HOST_BRIDGE="$HOST_BRIDGE" \
-               --setenv HOST_ADDRESS="$HOST_ADDRESS" \
-               --setenv LOCAL_ADDRESS="$LOCAL_ADDRESS" \
-+              --setenv HOST_ADDRESS6="$HOST_ADDRESS6" \
-+              --setenv LOCAL_ADDRESS6="$LOCAL_ADDRESS6" \
-               --setenv PATH="$PATH" \
-               ${containerInit} "''${SYSTEM_PATH:-/nix/var/nix/profiles/system}/init"
-           '';
-@@ -324,13 +366,21 @@ in
-         postStart =
-           ''
-             if [ "$PRIVATE_NETWORK" = 1 ]; then
--              ifaceHost=ve-$INSTANCE
--              ip link set dev $ifaceHost up
--              if [ -n "$HOST_ADDRESS" ]; then
--                ip addr add $HOST_ADDRESS dev $ifaceHost
--              fi
--              if [ -n "$LOCAL_ADDRESS" ]; then
--                ip route add $LOCAL_ADDRESS dev $ifaceHost
-+              if [ -z "$HOST_BRIDGE" ]; then
-+                ifaceHost=ve-$INSTANCE
-+                ip link set dev $ifaceHost up
-+                if [ -n "$HOST_ADDRESS" ]; then
-+                  ip addr add $HOST_ADDRESS dev $ifaceHost
-+                fi
-+                if [ -n "$HOST_ADDRESS6" ]; then
-+                  ip -6 addr add $HOST_ADDRESS6 dev $ifaceHost
-+                fi
-+                if [ -n "$LOCAL_ADDRESS" ]; then
-+                  ip route add $LOCAL_ADDRESS dev $ifaceHost
-+                fi
-+                if [ -n "$LOCAL_ADDRESS6" ]; then
-+                  ip -6 route add $LOCAL_ADDRESS6 dev $ifaceHost
-+                fi
-               fi
-             fi
- 
-@@ -353,6 +403,9 @@ in
-         restartIfChanged = false;
-         #reloadIfChanged = true; # FIXME
- 
-+        wants = [ "netwprk.target" ];
-+        after = [ "network.target" ];
++      # Start the webserver container.
++      $machine->succeed("nixos-container start webserver");
 +
-         serviceConfig = {
-           ExecReload = pkgs.writeScript "reload-container"
-             ''
-@@ -396,12 +449,21 @@ in
-             SYSTEM_PATH=${cfg.path}
-             ${optionalString cfg.privateNetwork ''
-               PRIVATE_NETWORK=1
-+              ${optionalString (cfg.hostBridge != null) ''
-+                HOST_BRIDGE=${cfg.hostBridge}
-+              ''}
-               ${optionalString (cfg.hostAddress != null) ''
-                 HOST_ADDRESS=${cfg.hostAddress}
-               ''}
-+              ${optionalString (cfg.hostAddress6 != null) ''
-+                HOST_ADDRESS6=${cfg.hostAddress6}
-+              ''}
-               ${optionalString (cfg.localAddress != null) ''
-                 LOCAL_ADDRESS=${cfg.localAddress}
-               ''}
-+              ${optionalString (cfg.localAddress6 != null) ''
-+                LOCAL_ADDRESS6=${cfg.localAddress6}
-+              ''}
-             ''}
-              INTERFACES="${toString cfg.interfaces}"
-            ${optionalString cfg.autoStart ''
++      # wait two seconds for the container to start and the network to be up
++      sleep 2;
++
++      # Since "start" returns after the container has reached
++      # multi-user.target, we should now be able to access it.
++      my $ip = "${localIp}";
++      chomp $ip;
++      $machine->succeed("ping6 -n -c 1 $ip");
++      $machine->succeed("curl --fail http://[$ip]/ > /dev/null");
++
++      # Stop the container.
++      $machine->succeed("nixos-container stop webserver");
++      $machine->fail("curl --fail --connect-timeout 2 http://[$ip]/ > /dev/null");
++
++      # Destroying a declarative container should fail.
++      $machine->fail("nixos-container destroy webserver");
++    '';
++
++})
+diff --git a/nixos/tests/containers.nix b/nixos/tests/containers.nix
+index ce36a7e0588f..108feba0891a 100644
+--- a/nixos/tests/containers.nix
++++ b/nixos/tests/containers.nix
+@@ -34,11 +34,14 @@ import ./make-test.nix ({ pkgs, ...} : {
+       # Start the webserver container.
+       $machine->succeed("nixos-container start webserver");
+ 
++      # wait two seconds for the container to start and the network to be up
++      sleep 2;
++
+       # Since "start" returns after the container has reached
+       # multi-user.target, we should now be able to access it.
+       my $ip = $machine->succeed("nixos-container show-ip webserver");
+       chomp $ip;
+-      #$machine->succeed("ping -c1 $ip"); # FIXME
++      $machine->succeed("ping -n -c1 $ip");
+       $machine->succeed("curl --fail http://$ip/ > /dev/null");
+ 
+       # Stop the container.
