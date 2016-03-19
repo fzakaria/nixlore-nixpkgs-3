@@ -1,13 +1,13 @@
-From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [RFC] hostbridge and IPv6 for containers
-Date: Fri, 18 Mar 2016 14:56:08 +0000
-Message-ID: <12736.closed.1458312968@nixpkgs.nixlore.dev>
-In-Reply-To: <12736@nixpkgs.nixlore.dev>
-References: <12736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] use File::Spec to remove double backslashes from grub conf file
+Date: Sat, 19 Mar 2016 10:07:45 +0000
+Message-ID: <12956.closed.1458382065@nixpkgs.nixlore.dev>
+In-Reply-To: <12956@nixpkgs.nixlore.dev>
+References: <12956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12736
-X-GitHub-Login: kampfschlaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12956
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
