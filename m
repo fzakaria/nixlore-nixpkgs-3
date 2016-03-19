@@ -1,36 +1,36 @@
 From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mutt doesn't find the user mailbox at /var/mail/$USER on NixOS
-Date: Sat, 19 Mar 2016 15:04:42 +0000
-Message-ID: <14050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Set a default value for MAIL in environment.variables
+Date: Sat, 19 Mar 2016 15:17:18 +0000
+Message-ID: <14051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14051
 X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Basic info
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-To make sure that we are on the same page:
-- Kernel: `Linux tux 3.18.26 #1-NixOS SMP Thu Jan 1 00:00:01 UTC 1970 x86_64 GNU/Linux`
-- System: `15.09.1151.d8a1eaa (Dingo)`
-- Nix version: `nix-env (Nix) 1.10`
-- Nixpkgs version: `"15.09.1151.d8a1eaa"`
-## Describe your issue here
-
-MUA (eg `mutt`) doesn't find the correct spool mailbox
-### Expected result
-
-MUA opens on `/var/spool/$USER`
-### Actual result
-
-MUA opens on `$HOME/mailbox` which doesn't exist and isn't used by the MTA
-### Steps to reproduce
-
-`mutt`
-
-I'm using `postfix` for the MTA, but `/var/mail/$USER` is considered the standard, and is reflected in the fact that `postfix` symlinks its actual spool directory (`/var/spool/mail`) into that location. This was done in #8206, and there's mention there of `bash` setting `MAIL` but that doesn't seem to be happening any more, and in any case it's fragile to rely on that.
+Fixes issue #14050
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/14050
+
+_Please note, that points are not mandatory, but rather desired._
+
+---
+
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/14051)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14051
+base-commit: 89284c21bcad61d7877faa025fca160209375a3a
