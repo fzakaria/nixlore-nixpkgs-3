@@ -1,15 +1,16 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php security updates (5.5.32 -> 5.5.33, 5.6.18 -> 5.6.19)
-Date: Sat, 19 Mar 2016 11:58:04 +0000
-Message-ID: <14047.c198689958@nixpkgs.nixlore.dev>
-In-Reply-To: <14047@nixpkgs.nixlore.dev>
-References: <14047@nixpkgs.nixlore.dev>
+Subject: Re: fcitx input method do not work on unstable and 16.03
+Date: Sat, 19 Mar 2016 12:00:05 +0000
+Message-ID: <14019.c198690667@nixpkgs.nixlore.dev>
+In-Reply-To: <14019@nixpkgs.nixlore.dev>
+References: <14019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14047#issuecomment-198689958
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14019#issuecomment-198690667
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll build it
+@sifmelcara What are the applications that didn't worked? 
+I couldn't reproduce with `gnome3.gedit` (gtk3) and `geany` (gtk2) using `mozc`, `hangul` and `chewing`.
