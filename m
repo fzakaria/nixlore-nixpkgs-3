@@ -1,15 +1,17 @@
-From: "dvc94ch" <dvc94ch@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Julia compiler is missing zlib in LD_LIBRARY_PATH
-Date: Sat, 19 Mar 2016 15:42:46 +0000
-Message-ID: <14049.closed.1458402166@nixpkgs.nixlore.dev>
-In-Reply-To: <14049@nixpkgs.nixlore.dev>
-References: <14049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Set a default value for MAIL in environment.variables
+Date: Sat, 19 Mar 2016 15:43:29 +0000
+Message-ID: <14051.c198732709@nixpkgs.nixlore.dev>
+In-Reply-To: <14051@nixpkgs.nixlore.dev>
+References: <14051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14049
-X-GitHub-Login: dvc94ch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14051#issuecomment-198732709
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Did you test it? I was just thinking that maybe $USER would be (wrongly) expanded at the time of nixos-rebuild and not when the user logs in...
+
+If the variable expansion works correctly, +1 from me.
