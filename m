@@ -1,17 +1,22 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Set a default value for MAIL in environment.variables
-Date: Sat, 19 Mar 2016 15:43:29 +0000
-Message-ID: <14051.c198732709@nixpkgs.nixlore.dev>
-In-Reply-To: <14051@nixpkgs.nixlore.dev>
-References: <14051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/manpages: enable linebreaking after slashes
+Date: Sat, 19 Mar 2016 16:21:56 +0000
+Message-ID: <14052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14051#issuecomment-198732709
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14052
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you test it? I was just thinking that maybe $USER would be (wrongly) expanded at the time of nixos-rebuild and not when the user logs in...
+Allow linebreaks after slashes in long URLs. The option used
+is documented at
 
-If the variable expansion works correctly, +1 from me.
+   http://docbook.sourceforge.net/release/xsl/current/doc/manpages/man.break.after.slash.html
+
+This commit fixes #4538.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14052
+base-commit: 3c060b93b6486e3e40b0709f507291135b9776a6
