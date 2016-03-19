@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lp_solve: mark as broken
-Date: Sat, 19 Mar 2016 18:22:21 +0000
-Message-ID: <14037.c198761392@nixpkgs.nixlore.dev>
-In-Reply-To: <14037@nixpkgs.nixlore.dev>
-References: <14037@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/xserver:_Changed_xrandrHeads_to_support_c?= =?utf-8?q?orresponding_monitor_s=E2=80=A6?=
+Date: Sat, 19 Mar 2016 18:26:40 +0000
+Message-ID: <13916.c198761924@nixpkgs.nixlore.dev>
+In-Reply-To: <13916@nixpkgs.nixlore.dev>
+References: <13916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14037#issuecomment-198761392
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13916#issuecomment-198761924
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, we can always mark it as unbroken if a fix is submitted.
+@nbp: Alright, pull request is in #14053.
