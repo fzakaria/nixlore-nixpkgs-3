@@ -1,17 +1,24 @@
-From: "aespinosa" <aespinosa@users.noreply.github.com>
+From: "fkz" <fkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRubyGem: use Gem.use_paths to load gems
-Date: Sat, 19 Mar 2016 20:23:13 +0000
-Message-ID: <13975.c198779419@nixpkgs.nixlore.dev>
-In-Reply-To: <13975@nixpkgs.nixlore.dev>
-References: <13975@nixpkgs.nixlore.dev>
+Subject: Re: curl doesn't work in nix-shell because of $SSL_CERT_FILE=/no-cert-file.crt default
+Date: Sat, 19 Mar 2016 20:27:03 +0000
+Message-ID: <13744.c198779626@nixpkgs.nixlore.dev>
+In-Reply-To: <13744@nixpkgs.nixlore.dev>
+References: <13744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13975#issuecomment-198779419
-X-GitHub-Login: aespinosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13744#issuecomment-198779626
+X-GitHub-Login: fkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my pleasure. I'll take a look at bundlerEnv when I have time.
+Well, we could do something, like don't set `$SSL_CERT_FILE` when there's a `$IN_NIX_SHELL` (which wouldn't exactly do the right thing either, because it also triggers in `nix-shell --pure`). 
 
-These days I just manually craft a bunch of `buildRubyGem`s as my bundler replacement like in https://github.com/aespinosa/dot-nix/commit/20fe54dc8fd9ca8e6d1558b6a231072fb6c1bf92 . So I tend to exercise this part of the ruby infrastructure more.
+I've now set
+
+```
+environment.variables."SSL_CERT_FILE" = "/etc/ssl/certs/ca-bundle.crt";
+```
+
+in `configuration.nix` and that works quite well for me.
+Maybe we should set something like that in default nixos.
