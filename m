@@ -1,18 +1,22 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "dvc94ch" <dvc94ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx input method do not work on unstable and 16.03
-Date: Sat, 19 Mar 2016 14:11:44 +0000
-Message-ID: <14019.c198709942@nixpkgs.nixlore.dev>
-In-Reply-To: <14019@nixpkgs.nixlore.dev>
-References: <14019@nixpkgs.nixlore.dev>
+Subject: Julia compiler is missing zlib in LD_LIBRARY_PATH
+Date: Sat, 19 Mar 2016 14:20:26 +0000
+Message-ID: <14049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14019#issuecomment-198709942
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14049
+X-GitHub-Login: dvc94ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ericsagnes 
-gnome3.gedit, chromium, and firefox didn't work.
-I can reproduce the problem if I make a new NixOS install.
-I tested on none+xmonad, kde4  and kde4+xmonad, all of them break fcitx in gtk applications.
+`using GZip` in julia causes a libz not found error. Gzip uses dlopen("libz") to load zlib. Gzip is used by popular libraries like Gadfly.
+
+Imo zlib should be added to LD_LIBRARY_PATH.
+
+P.S. I think I am misunderstanding a key concept. Am I supposed to have to recompile julia anytime I try to use a julia package that has a C dependency?
+
+P.S.S Never mind - sry for the spam
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14049
