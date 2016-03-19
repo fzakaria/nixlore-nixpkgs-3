@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansifilter: add @ 1.15
-Date: Sat, 19 Mar 2016 17:50:04 +0000
-Message-ID: <14023.c198757331@nixpkgs.nixlore.dev>
-In-Reply-To: <14023@nixpkgs.nixlore.dev>
-References: <14023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipse: add eclipse platform 4.5.2
+Date: Sat, 19 Mar 2016 17:51:28 +0000
+Message-ID: <14046.c198757390@nixpkgs.nixlore.dev>
+In-Reply-To: <14046@nixpkgs.nixlore.dev>
+References: <14046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14023#issuecomment-198757331
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14046#issuecomment-198757390
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No trouble. Apart from the final nitpick, I think this is ready to merge.
+Thanks for your contribution! I've merged the pull request in c2dc5a3e9848d13e83572bcf5be76ea7216a4c9f.
