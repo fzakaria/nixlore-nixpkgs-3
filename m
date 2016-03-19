@@ -1,15 +1,18 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundlerEnv: fix wrapping of programs
-Date: Sat, 19 Mar 2016 22:03:12 +0000
-Message-ID: <14061.merged.1458424992@nixpkgs.nixlore.dev>
-In-Reply-To: <14061@nixpkgs.nixlore.dev>
-References: <14061@nixpkgs.nixlore.dev>
+Subject: dnscrypt-proxy build broken on darwin
+Date: Sat, 19 Mar 2016 22:10:35 +0000
+Message-ID: <14064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14061
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14064
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06e4186f4e4ceb624bed7cec4172e7c653ba8a87.
+See https://hydra.nixos.org/build/32705849
+
+I am unable to debug this myself and would be much obliged if someone with a darwin system could help me out, as I'd like to avoid having to mark the package as broken on darwin (it is supported by upstream).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14064
