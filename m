@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] php security updates (5.5.32 -> 5.5.33, 5.6.18 -> 5.6.19)
-Date: Sat, 19 Mar 2016 13:16:12 +0000
-Message-ID: <14047.c198701863@nixpkgs.nixlore.dev>
+Date: Sat, 19 Mar 2016 13:26:28 +0000
+Message-ID: <14047.c198703307@nixpkgs.nixlore.dev>
 In-Reply-To: <14047@nixpkgs.nixlore.dev>
 References: <14047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14047#issuecomment-198701863
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14047#issuecomment-198703307
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool. All seems to work for me.
+Builds for me, too, so probably ok
