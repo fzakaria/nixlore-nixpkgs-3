@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torbrowser: 5.5.3 -> 5.5.4
-Date: Sat, 19 Mar 2016 21:43:17 +0000
-Message-ID: <14063.c198788522@nixpkgs.nixlore.dev>
-In-Reply-To: <14063@nixpkgs.nixlore.dev>
-References: <14063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipxe: fix gcc5 build
+Date: Sat, 19 Mar 2016 21:46:36 +0000
+Message-ID: <14059.merged.1458423996@nixpkgs.nixlore.dev>
+In-Reply-To: <14059@nixpkgs.nixlore.dev>
+References: <14059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14063#issuecomment-198788522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14059
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me, thanks
+Merged into staging as 6d2c7b3926ee96c1be3867238139838934602977.
