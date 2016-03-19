@@ -1,25 +1,16 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipxe: fix gcc5 build
-Date: Sat, 19 Mar 2016 18:59:04 +0000
-Message-ID: <14059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipxe: fix gcc5 build
+Date: Sat, 19 Mar 2016 18:59:05 +0000
+Message-ID: <14059.patch.8dfb8d06f0b2@nixpkgs.nixlore.dev>
+In-Reply-To: <14059@nixpkgs.nixlore.dev>
+References: <14059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14059/commits/8dfb8d06f0b2f6b4792d012e929da43b21cfeec9
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
 
 gcc5 enables additional warnings, causing the build to fail with
 -Werror.  The build could be fixed by specifically disabling errors
@@ -27,7 +18,20 @@ for `discarded-array-qualifiers` and `logical-not-parentheses` warnings,
 but simply passing -Wno-error is more future proof.
 
 See https://hydra.nixos.org/build/33274006/nixlog/1/raw
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14059
-base-commit: ae487615a635cc5cde0dc500a3c44b25a1dfdb40
+ pkgs/tools/misc/ipxe/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/misc/ipxe/default.nix b/pkgs/tools/misc/ipxe/default.nix
+index e4c161b2e51c..4346d25ca07c 100644
+--- a/pkgs/tools/misc/ipxe/default.nix
++++ b/pkgs/tools/misc/ipxe/default.nix
+@@ -18,6 +18,8 @@ stdenv.mkDerivation {
+ 
+   preConfigure = "cd src";
+ 
++  NIX_CFLAGS_COMPILE = "-Wno-error";
++
+   makeFlags =
+     [ "ECHO_E_BIN_ECHO=echo" "ECHO_E_BIN_ECHO_E=echo" # No /bin/echo here.
+       "ISOLINUX_BIN_LIST=${syslinux}/share/syslinux/isolinux.bin"
