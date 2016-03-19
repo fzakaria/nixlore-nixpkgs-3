@@ -1,63 +1,30 @@
-From: "aszlig" <aszlig@redmoonstudios.org>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/types: Handle submodules for type "either"
-Date: Sat, 19 Mar 2016 18:11:17 +0000
-Message-ID: <14053.patch.154b7a65437d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Handle submodules for type "either"
+Date: Sat, 19 Mar 2016 18:15:16 +0000
+Message-ID: <14053.c198760667@nixpkgs.nixlore.dev>
 In-Reply-To: <14053@nixpkgs.nixlore.dev>
 References: <14053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14053/commits/154b7a65437de23c12e744a76cfa10d0fc6f51ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14053#issuecomment-198760667
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far the "either" type only handled "flat" types, so you couldn't do
-something like:
+For reference, I'm adding the concerns [raised by @nbp](https://github.com/NixOS/nixpkgs/commit/0f0805b51ad651f9f75e858edb77cf3a078f402d#commitcomment-16773390) here:
 
-type = either int (submodule {
-  options = ...;
-});
-
-Not only caused this the submodule's options not being checked but also
-not show up in the documentation.
-
-This was something we stumbled on with #13916.
-
-Signed-off-by: aszlig <aszlig@redmoonstudios.org>
-Cc: @edolstra
----
- lib/types.nix | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
-
-diff --git a/lib/types.nix b/lib/types.nix
-index b4d29ac84d28..3495f34804cc 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -246,7 +246,25 @@ rec {
-     either = t1: t2: mkOptionType {
-       name = "${t1.name} or ${t2.name}";
-       check = x: t1.check x || t2.check x;
--      merge = mergeOneOption;
-+      merge = loc: defs:
-+             if all t1.check (getValues defs) then t1.merge loc defs
-+        else if all t2.check (getValues defs) then t2.merge loc defs
-+        else throw ( "The option `${showOption loc}' has conflicting"
-+                   + " definitions for type either, in"
-+                   + " ${showFiles (getFiles defs)}.");
-+
-+      getSubOptions = prefix: t1.getSubOptions prefix
-+                           // t2.getSubOptions prefix;
-+
-+      getSubModules = concatLists (remove null [
-+        t1.getSubModules
-+        t2.getSubModules
-+      ]);
-+
-+      substSubModules = m: let
-+        maybeDef = def: r: if r == null then def else r;
-+      in either (maybeDef t1 (t1.substSubModules m))
-+                (maybeDef t2 (t2.substSubModules m));
-     };
- 
-     # Obsolete alternative to configOf.  It takes its option
+> This patch adds ambiguous behaviour in the way options are processed. One simple value can  change the way all other values are interpreted without any warning.
+> 
+> ```
+> foo = {
+>   value = 42;
+> };
+> ```
+> 
+> from one module can make the change the semantic of value if it is defined in both submodules.
+> 
+> If we are going to do so, I think the merge function should ensure that the set of options are completely disjoint.
+> 
+> In the mean time, I do not think this is a good idea, and suggest we should not accept this patch.
+> Also, why did this patch went into master without requesting a review?
