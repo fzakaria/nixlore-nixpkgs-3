@@ -1,57 +1,21 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx input method do not work on unstable and 16.03
-Date: Sun, 20 Mar 2016 10:42:28 +0000
-Message-ID: <14019.c198893459@nixpkgs.nixlore.dev>
-In-Reply-To: <14019@nixpkgs.nixlore.dev>
-References: <14019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matplotlib: declare missing runtime packages
+Date: Sun, 20 Mar 2016 10:59:56 +0000
+Message-ID: <13939.c198897106@nixpkgs.nixlore.dev>
+In-Reply-To: <13939@nixpkgs.nixlore.dev>
+References: <13939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14019#issuecomment-198893459
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13939#issuecomment-198897106
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-  i18n = {
-    # consoleFont = "Lat2-Terminus16";
-    consoleKeyMap = "us";
-    defaultLocale = "en_US.UTF-8";
-    inputMethod = {
-      enabled = "fcitx" ; 
-      fcitx.engines = with pkgs.fcitx-engines; [ chewing ] ; 
-    } ; 
-  };
-   environment.systemPackages = with pkgs; [
-     wget
-     vim
-     gnome3.gedit
-     terminator
-   ];
+This is what Python also used to do until recent refactoring. 
 
-  services.xserver = {
-    enable = true;
-    displayManager.kdm.enable = true ; 
-    desktopManager.kde4.enable = true ; 
-  } ; 
+We (the Python maintainers, mainly being me and @FRidh) decided not to maintain and support this feature, because there're lots of things to fix already and imperative package management is very limited.
 
-  users.extraUsers.sys9mm = {
-    isNormalUser = true;
-    home = "/home/sys9mm" ; 
-    extraGroups = [ "wheel" "networkmanager" ] ;
-  };
+Nevertheless, you should be possible to write a simple stdenv adapter to suit such needs. I'm +1 linking the github repository that supports this feature and willing to direct issues/questions there.
 
-  # The NixOS release to be compatible with for stateful data such as databases.
-  system.stateVersion = "15.09";
-}
-```
-
-Above is the configuration that reproduce the problem.
-steps:
-1. rm -rf /home/sys9mm
-2. mkdir /home/sys9mm ; chown sys9mm:users -R /home/sys9mm
-2. login with kde4 desktop environment
-3. open fcitx-config-gtk3 and add chewing to input method list
-4. open konsole and gedit, then I can find that fcitx only works in konsole, but not gedit.
-
-Thank you
+Note: you can still use `python.buildEnv` and using relative paths to `$PREFIX` should achieve the same effect as Nix profiles.
