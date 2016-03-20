@@ -1,42 +1,43 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] openssl: 1.0.1q -> 1.0.1r
-Date: Sun, 20 Mar 2016 23:44:48 +0000
-Message-ID: <14094.patch.b637eb857b5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] colordiff: add archive URL
+Date: Sun, 20 Mar 2016 23:44:49 +0000
+Message-ID: <14094.patch.a017286bfe02@nixpkgs.nixlore.dev>
 In-Reply-To: <14094@nixpkgs.nixlore.dev>
 References: <14094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/b637eb857b5bf4395a3b87cbe97a5ea2d0747f12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/a017286bfe0261dbe5edf180abd16e72fbc5a53c
 X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2015-3197 (low severity)
-
-(cherry picked from commit 2ecb6b4574399cf710f09061357ae59526743a05)
+When a new version of colordiff is released the old tarball is moved to
+the archive directory. This breaks builds until the derivation is
+updated to the new version. This commit lets fetchurl know about the
+archive URL.
 ---
- pkgs/development/libraries/openssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/text/colordiff/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index dc69b39a61ce..c796919d0c5d 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -8,14 +8,14 @@ let
-     stdenv.cross;
- in
- stdenv.mkDerivation rec {
--  name = "openssl-1.0.1q";
-+  name = "openssl-1.0.1r";
+diff --git a/pkgs/tools/text/colordiff/default.nix b/pkgs/tools/text/colordiff/default.nix
+index 89bbd862dadd..ee70f84453c5 100644
+--- a/pkgs/tools/text/colordiff/default.nix
++++ b/pkgs/tools/text/colordiff/default.nix
+@@ -1,11 +1,14 @@
+ { stdenv, fetchurl, perl /*, xmlto */}:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   name = "colordiff-1.0.15";
  
    src = fetchurl {
-     urls = [
-       "http://www.openssl.org/source/${name}.tar.gz"
-       "http://openssl.linux-mirror.org/source/${name}.tar.gz"
-     ];
--    sha256 = "1dvz0hx7fjxag06b51pawy154y6d2xajm5rwxmfnlq7ax628nrdk";
-+    sha256 = "0iik7a3b0mrfrxzngdf7ywfscg9inbw77y0jp2ccw0gdap9xhjvq";
+-    url = http://www.colordiff.org/colordiff-1.0.15.tar.gz;
+     sha256 = "0icx4v2h1gy08vhh3qqi2qfyfjp37vgj27hq1fnjz83bg7ly8pjr";
++    urls = [
++      "http://www.colordiff.org/${name}.tar.gz"
++      "http://www.colordiff.org/archive/${name}.tar.gz"
++    ];
    };
  
-   outputs = [ "out" "man" ];
+   buildInputs = [ perl /* xmlto */ ];
