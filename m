@@ -1,33 +1,22 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] php: 5.6.18 -> 5.6.19 (security update)
-Date: Sun, 20 Mar 2016 11:28:51 +0000
-Message-ID: <14075.patch.b07d941c8e66@nixpkgs.nixlore.dev>
-In-Reply-To: <14075@nixpkgs.nixlore.dev>
-References: <14075@nixpkgs.nixlore.dev>
+Subject: buildRustPackage does not execute unpackPhase
+Date: Sun, 20 Mar 2016 12:45:00 +0000
+Message-ID: <14076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14075/commits/b07d941c8e66581374dce16411a059e936d39932
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14076
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I need to define `unpackPhase` since the sources are in a subdirectory, but it appears `buildRustPackage` just ignores it entirely. I tried patching it in, but it's not working and I'm running out of ideas.
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 19ddd67d90e7..f15aed484519 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -293,8 +293,8 @@ in {
-   };
- 
-   php56 = generic {
--    version = "5.6.18";
--    sha256 = "1vgl2zjq6ws5cjjb3llhwpfwg9gasq3q84ibdv9hj8snm4llmkf3";
-+    version = "5.6.19";
-+    sha256 = "0s61fncsdgr1mqgh8jma6pi6xxz4gl350467lk00ls3i97wa691a";
-   };
- 
-   php70 = generic {
+Diff to reproduce: https://gist.githubusercontent.com/jgillich/efa27aa93ab76c6e07cd/raw/220309ea5eaa2ddc8cba4d88dcfc921d5fd151e4/gistfile1.txt
+
+Then just `nix-env -iA diesel` and it **should** fail at `unpackPhase = "false";` - unfortunately it doesn't.
+
+cc @wizeman @abbradar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14076
