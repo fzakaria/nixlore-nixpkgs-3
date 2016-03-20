@@ -1,25 +1,24 @@
-From: "joelmo" <joelmo@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matplotlib: declare missing runtime packages
-Date: Sun, 20 Mar 2016 12:13:53 +0000
-Message-ID: <13939.c198914720@nixpkgs.nixlore.dev>
-In-Reply-To: <13939@nixpkgs.nixlore.dev>
-References: <13939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Expose arguments provided by callPackage on the derivation.
+Date: Sun, 20 Mar 2016 12:21:39 +0000
+Message-ID: <13890.c198917218@nixpkgs.nixlore.dev>
+In-Reply-To: <13890@nixpkgs.nixlore.dev>
+References: <13890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13939#issuecomment-198914720
-X-GitHub-Login: joelmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13890#issuecomment-198917218
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do I use `python.buildEnv`? I suppose the use is similar as `buildEnv`.
+@shlevy 
 
-```
-nix-repl> python.buildEnv { extraLibs = [ python2Packages.lxml ]; }
-error: attempt to call something which is not a function but a set, at (string):1:1
+> I've watched 15 minutes so far and it hasn't gotten to the solution. Is it written up anywhere?
 
-nix-repl> python.buildEnv 
-«derivation /nix/store/6awmwpdb5s36hpkb5783h4sc7hawnfyg-python-2.7.11-env.drv»
-```
+Too bad, I start the explanations of why our current solution is bad around 16:00, and walk the audience to the solution that I am proposing right after.
 
-edit: ok I found how to use it
+Also, I guess the slides won't help much, I usually make my slides as a support, not as a substitute.
+
+So, what do you think of the proposal I made at NixCon?
+Do you understand why this changes are needed?
