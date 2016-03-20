@@ -1,32 +1,26 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gitFull has msmtp not wrapped successfully
-Date: Sun, 20 Mar 2016 22:02:19 +0000
-Message-ID: <14092@nixpkgs.nixlore.dev>
+Subject: Re: gitFull has msmtp not wrapped successfully
+Date: Sun, 20 Mar 2016 22:07:45 +0000
+Message-ID: <14092.c199043536@nixpkgs.nixlore.dev>
+In-Reply-To: <14092@nixpkgs.nixlore.dev>
+References: <14092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14092
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14092#issuecomment-199043536
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Basic info
+Does it look for /usr/bin/msmtp by itself? I was under the impression that the user has to tell git where to look:
 
-To make sure that we are on the same page:
-- Kernel: `Linux yuu 4.3.6 #1-NixOS SMP Fri Feb 19 22:35:24 UTC 2016 x86_64 GNU/Linux`
-- System: `16.09pre78286.0bf8a1a (Emu)`
-- Nix version: `nix-env (Nix) 1.11.2`
-- Nixpkgs version: `"16.09pre78286.0bf8a1a"`
-## Describe your issue here
+```
+$ cat ~/.gitconfig
+...
+[sendemail]
+    smtpserver = /run/current-system/sw/bin/msmtp
+```
 
-`gitFull` has `msmtp` not wrapped and looks for `/usr/bin/msmtp`.
-### Steps to reproduce
+(That's how I've configured it.)
 
-Try to `git send-email` a patch generated with `git format-patch`
-
----
-
-Maintainers of git: @peti , @the-kenny , @wmertens
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/14092
+I've always thought that a good solution to this would be to let git look in $PATH for msmtp, so that the same .gitconfig file can work on NixOS and any other distro. I never found the energy to suggest that upstream though. :-)
