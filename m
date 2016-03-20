@@ -1,33 +1,38 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] zeroad: do not build on Hydra
-Date: Sun, 20 Mar 2016 23:43:59 +0000
-Message-ID: <14094.patch.0d95c80b22e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] make-tarball.nix: Allow passing in a different Nix
+Date: Sun, 20 Mar 2016 23:44:00 +0000
+Message-ID: <14094.patch.a58217a4a94f@nixpkgs.nixlore.dev>
 In-Reply-To: <14094@nixpkgs.nixlore.dev>
 References: <14094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/0d95c80b22e867ecec7de5ee19d274d3b1bc239b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/a58217a4a94f1f2a3d6fe60d620e09b9ef8b8075
 X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be possible to build binaries without data and then compose by
-a wrapper, e.g. similarly to what simutrans does.
+Used by the Nix tests (https://github.com/NixOS/nix/commit/9fff4925613d44ac12775ad8840709130b9498d1).
 
-(cherry picked from commit c860e27ef22e29a19aac205942223b8dfefe90ce)
+(cherry picked from commit ac0c49970b7356d9fc4ccaeeed69a44705bf23b0)
 ---
- pkgs/games/0ad/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/top-level/make-tarball.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/games/0ad/default.nix b/pkgs/games/0ad/default.nix
-index 5a0bdcd70a7e..0ee8d53c1b98 100644
---- a/pkgs/games/0ad/default.nix
-+++ b/pkgs/games/0ad/default.nix
-@@ -120,5 +120,6 @@ stdenv.mkDerivation rec {
-       licenses.zlib # otherwise masked by pkgs.zlib
-     ];
-     platforms = [ "x86_64-linux" "i686-linux" ];
-+    hydraPlatforms = []; # the data are too big (~1.5 GB)
-   };
- }
+diff --git a/pkgs/top-level/make-tarball.nix b/pkgs/top-level/make-tarball.nix
+index cc6e87103350..1c8bb4607e55 100644
+--- a/pkgs/top-level/make-tarball.nix
++++ b/pkgs/top-level/make-tarball.nix
+@@ -2,7 +2,11 @@
+    also builds the documentation and tests whether the Nix expressions
+    evaluate correctly. */
+ 
+-{ nixpkgs, officialRelease }:
++{ nixpkgs
++, officialRelease
++, pkgs ? import nixpkgs.outPath {}
++, nix ? pkgs.nix
++}:
+ 
+ with import nixpkgs.outPath {};
+ 
