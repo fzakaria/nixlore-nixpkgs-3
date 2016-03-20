@@ -1,24 +1,21 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Expose arguments provided by callPackage on the derivation.
-Date: Sun, 20 Mar 2016 12:21:39 +0000
-Message-ID: <13890.c198917218@nixpkgs.nixlore.dev>
-In-Reply-To: <13890@nixpkgs.nixlore.dev>
-References: <13890@nixpkgs.nixlore.dev>
+Subject: Re: fcitx input method do not work on unstable and 16.03
+Date: Sun, 20 Mar 2016 12:23:53 +0000
+Message-ID: <14019.c198917449@nixpkgs.nixlore.dev>
+In-Reply-To: <14019@nixpkgs.nixlore.dev>
+References: <14019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13890#issuecomment-198917218
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14019#issuecomment-198917449
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy 
+@sifmelcara ok, I found the cause but not yet a way to fix it.
+`i18n.defaultLocale` being set to `en_US.UTF-8` seem to be the cause, if set to something else like `ja_JP.UTF-8`, `ctrl+space` is working.
+There is a mention about the locale set to english and `ctrl+space` not working in the [archlinux wiki](https://wiki.archlinux.org/index.php/fcitx#Ctrl.2BSpace_fail_to_work_in_GTK_programs) but no real directions on a fix other than setting the env variables that are already set in NixOS.
 
-> I've watched 15 minutes so far and it hasn't gotten to the solution. Is it written up anywhere?
+A quick workaround would be to use a locale other than english.
 
-Too bad, I start the explanations of why our current solution is bad around 16:00, and walk the audience to the solution that I am proposing right after.
-
-Also, I guess the slides won't help much, I usually make my slides as a support, not as a substitute.
-
-So, what do you think of the proposal I made at NixCon?
-Do you understand why this changes are needed?
+I will update the issue as soon as I find a real fix.
