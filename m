@@ -1,39 +1,21 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "guaraqe" <guaraqe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] gnuradio: 3.7.8 -> 3.7.8.1
-Date: Sun, 20 Mar 2016 23:45:14 +0000
-Message-ID: <14094.patch.f6e55c29ca1e@nixpkgs.nixlore.dev>
-In-Reply-To: <14094@nixpkgs.nixlore.dev>
-References: <14094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grive2: init at 0.5.0
+Date: Sun, 20 Mar 2016 23:52:46 +0000
+Message-ID: <14095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/f6e55c29ca1e11c471bdd3ee06777c0a4cf8ae2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14095
 X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with nox-review.
+The package `grive` has been deprecated and does not work anymore, this is its successor.
 
-(cherry picked from commit 1909a6335e0c9f26433efb3bff791be359fe72db)
+Package built with NixOS 15.09. I tried sandboxing but I'm not sure if I managed, since it was already built once.
+
+The binaries have been tested and work as expected.
+
 ---
- pkgs/applications/misc/gnuradio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/gnuradio/default.nix b/pkgs/applications/misc/gnuradio/default.nix
-index e7817dc5b524..ab02238606ab 100644
---- a/pkgs/applications/misc/gnuradio/default.nix
-+++ b/pkgs/applications/misc/gnuradio/default.nix
-@@ -23,11 +23,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "gnuradio-${version}";
--  version = "3.7.8";
-+  version = "3.7.8.1";
- 
-   src = fetchurl {
-     url = "http://gnuradio.org/releases/gnuradio/${name}.tar.gz";
--    sha256 = "0wj1rp8fdrmsfqbcaicvfxk71vkd9hcczmb1vrnvfzypnmacn6gy";
-+    sha256 = "1ap5gbgisnbny3jbnm2i5wm2sy6qkbhz747av3sjxp2z12fz81l4";
-   };
- 
-   buildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/14095
+base-commit: 4e356cefd7cc2b4f581db53203222ee495f7285f
