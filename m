@@ -1,41 +1,44 @@
 From: "Jakob Gillich" <jakob@gillich.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] rustPackages: 2016-03-10 -> 2016-03-22
-Date: Sun, 20 Mar 2016 20:50:47 +0000
-Message-ID: <14088.patch.f215a71c6ce1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] rustfmt: 2016-02-15 -> 2016-03-22
+Date: Sun, 20 Mar 2016 20:50:48 +0000
+Message-ID: <14088.patch.02b20eecc2ad@nixpkgs.nixlore.dev>
 In-Reply-To: <14088@nixpkgs.nixlore.dev>
 References: <14088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14088/commits/f215a71c6ce1c80500f298f5a17748068ec51a32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14088/commits/02b20eecc2ad99ee5e3f23d2e67be40592c70f45
 X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/rust-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/rust/rustfmt/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
-index 3acd9c4843de..2b3b98dba63d 100644
---- a/pkgs/top-level/rust-packages.nix
-+++ b/pkgs/top-level/rust-packages.nix
-@@ -7,15 +7,15 @@
- { runCommand, fetchFromGitHub, git }:
+diff --git a/pkgs/development/tools/rust/rustfmt/default.nix b/pkgs/development/tools/rust/rustfmt/default.nix
+index 28c88d6c15a2..55e721306cec 100644
+--- a/pkgs/development/tools/rust/rustfmt/default.nix
++++ b/pkgs/development/tools/rust/rustfmt/default.nix
+@@ -3,15 +3,17 @@
+ with rustPlatform;
  
- let
--  version = "2016-03-10";
--  rev = "5e78a14c1b82522e019586687f7dbfd36ce67fa5";
+ buildRustPackage rec {
+-  name = "rustfmt-git-2016-02-15";
++  name = "rustfmt-${version}";
 +  version = "2016-03-22";
-+  rev = "f28cdedb698cf76f513fb4514b5ed2892ec89b2f";
- 
++
    src = fetchFromGitHub {
-       inherit rev;
- 
-       owner = "rust-lang";
-       repo = "crates.io-index";
--      sha256 = "0hzhfhlv8qbqb5nm9id36dlzvhalhlrh2k82ks67ap4mdcs3c650";
-+      sha256 = "05j43pgdlf554y9r781xdc5la55anwiq6k7vml9icak699ywfxqq";
+     owner = "rust-lang-nursery";
+     repo = "rustfmt";
+-    rev = "65bc5c242de86f0651b34fd913ca338a880696e8";
+-    sha256 = "02rdim0y5zg1r2zkfy6kj53idlbdybf3ckardbjsvdna5idc1hpz";
++    rev = "ca757183fedf8e89286372b91ca074c11d99c4f4";
++    sha256 = "0ngg5m002hwwmsqy9wr50dj3l3zgwk39701wzszm3nrhz6x13dmj";
    };
  
- in
+-  depsSha256 = "1297vy5sgiq4xqdm27pa8f99qiwrl15hb2r1dydzgk7n4iqyir6c";
++  depsSha256 = "0mg4z197iiwjlgqs5izacld25cr11qi3bcrqq204f0jzrnj3y8ag";
+ 
+   meta = with stdenv.lib; {
+     description = "A tool for formatting Rust code according to style guidelines";
