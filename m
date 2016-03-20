@@ -1,15 +1,15 @@
-From: "jefdaj" <jefdaj@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] update bitcoin-xt and add bitcoin-classic
-Date: Sat, 19 Mar 2016 20:56:06 +0000
-Message-ID: <12706.c198785148@nixpkgs.nixlore.dev>
-In-Reply-To: <12706@nixpkgs.nixlore.dev>
-References: <12706@nixpkgs.nixlore.dev>
+Subject: Re: Get rid of chromium-source
+Date: Sun, 20 Mar 2016 16:01:28 +0000
+Message-ID: <12794.c198952734@nixpkgs.nixlore.dev>
+In-Reply-To: <12794@nixpkgs.nixlore.dev>
+References: <12794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12706#issuecomment-198785148
-X-GitHub-Login: jefdaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12794#issuecomment-198952734
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I kind of abandoned this! Just got super busy. Finally have some free time and came back to fix it, but no need now. Thanks @vcunat! (And @zimbatm for the directions)
+Working on this right now.
