@@ -1,44 +1,39 @@
-From: "Nathan Zadoks" <nathan@nathan7.eu>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] go: 1.5.1 -> 1.5.3 (close #12384)
-Date: Sun, 20 Mar 2016 23:43:46 +0000
-Message-ID: <14094.patch.b3bba0088579@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] gst_all: add dashed-named aliases
+Date: Sun, 20 Mar 2016 23:43:47 +0000
+Message-ID: <14094.patch.aad16cf876d1@nixpkgs.nixlore.dev>
 In-Reply-To: <14094@nixpkgs.nixlore.dev>
 References: <14094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/b3bba0088579a537be1076ed2a5d1645d771fba0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/aad16cf876d17f8b6ca7035a49cfd16765b14b8c
 X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This addresses CVE-2015-8618 (a vulnerability in math/big)
-This issue can affect RSA computations in crypto/rsa, which is used by
-crypto/tls. TLS servers on 32-bit systems could plausibly leak their RSA
-private key due to this issue. Other protocol implementations that
-create many RSA signatures could also be impacted in the same way.
-https://groups.google.com/forum/#!topic/golang-dev/MEATuOi_ei4
-
-Backported to 15.09 from 174221b744358438fd108f19dfab81a2844be538
+(cherry picked from commit 521ed1802fdf66ad46e27eaad55057a7e645c581)
+This should break nothing.
 ---
- pkgs/development/compilers/go/1.5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/compilers/go/1.5.nix b/pkgs/development/compilers/go/1.5.nix
-index 3858d2566f44..2d5812045903 100644
---- a/pkgs/development/compilers/go/1.5.nix
-+++ b/pkgs/development/compilers/go/1.5.nix
-@@ -15,11 +15,11 @@ in
- 
- stdenv.mkDerivation rec {
-   name = "go-${version}";
--  version = "1.5.1";
-+  version = "1.5.3";
- 
-   src = fetchurl {
-     url = "https://github.com/golang/go/archive/go${version}.tar.gz";
--    sha256 = "1xd1nd1li7pdl72vq8zkh6m7ms3ajgyqz9a5d61gagm0cgj8zilz";
-+    sha256 = "1n2niq0147pqflqh8j1s5wv8aq3vlh58ni3bp9add261z5q1g50k";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cd0c0b2d2eb0..e61948a9dae6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6478,6 +6478,14 @@ let
+     gstPluginsGood = pkgs.gst_plugins_good;
+     gstPluginsUgly = pkgs.gst_plugins_ugly;
+     gstFfmpeg = pkgs.gst_ffmpeg;
++
++    # aliases with the dashed naming, same as in gst_all_1
++    gst-plugins-base = pkgs.gst_plugins_base;
++    gst-plugins-bad = pkgs.gst_plugins_bad;
++    gst-plugins-good = pkgs.gst_plugins_good;
++    gst-plugins-ugly = pkgs.gst_plugins_ugly;
++    gst-ffmpeg = pkgs.gst_ffmpeg;
++    gst-python = pkgs.gst_python;
    };
  
-   # perl is used for testing go vet
+   gstreamer = callPackage ../development/libraries/gstreamer/legacy/gstreamer {
