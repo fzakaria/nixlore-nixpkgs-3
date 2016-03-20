@@ -1,43 +1,46 @@
-From: "Lancelot SIX" <lancelot@lancelotsix.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] pkgs.gdb: 7.10 -> 7.10.1
-Date: Sun, 20 Mar 2016 23:43:37 +0000
-Message-ID: <14094.patch.bc4bba68ace0@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] gnome-terminal: enable GNOME Shell search provider
+Date: Sun, 20 Mar 2016 23:43:38 +0000
+Message-ID: <14094.patch.53286a888625@nixpkgs.nixlore.dev>
 In-Reply-To: <14094@nixpkgs.nixlore.dev>
 References: <14094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/bc4bba68ace0d20593a06ab6df17f34a895fe921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/53286a8886250ec1afce3364b44f048cd8e3cc12
 X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://lists.gnu.org/archive/html/info-gnu/2015-12/msg00003.html
+Silly ./configure, it looks for dbus file from gnome-shell in the
+installation tree of the package it is configuring. Fix by copying the
+needed file from gnome-shell before ./configure is run.
 
-(cherry picked from commit 5aa99f680e71918c58ade6299e06aba3f331c41a)
+This change makes gnome-shell a build time dependency (not runtime).
+
+(cherry picked from commit 3d81213509e1933f03f3ad85b17e568ecc23bfd5)
 ---
- pkgs/development/tools/misc/gdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../gnome-3/3.16/core/gnome-terminal/default.nix         | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
-index f90fcb817b18..a48ee75c1891 100644
---- a/pkgs/development/tools/misc/gdb/default.nix
-+++ b/pkgs/development/tools/misc/gdb/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/desktops/gnome-3/3.16/core/gnome-terminal/default.nix b/pkgs/desktops/gnome-3/3.16/core/gnome-terminal/default.nix
+index c7432a760cf6..8be614f7397c 100644
+--- a/pkgs/desktops/gnome-3/3.16/core/gnome-terminal/default.nix
++++ b/pkgs/desktops/gnome-3/3.16/core/gnome-terminal/default.nix
+@@ -19,8 +19,15 @@ stdenv.mkDerivation rec {
  
- let
+   nativeBuildInputs = [ pkgconfig intltool gnome_doc_utils which libuuid libxml2 desktop_file_utils ];
  
--  basename = "gdb-7.10";
-+  basename = "gdb-7.10.1";
++  # Silly ./configure, it looks for dbus file from gnome-shell in the
++  # installation tree of the package it is configuring.
++  preConfigure = ''
++    mkdir -p "$out/share/dbus-1/interfaces"
++    cp "${gnome3.gnome_shell}/share/dbus-1/interfaces/org.gnome.ShellSearchProvider2.xml" "$out/share/dbus-1/interfaces"
++  '';
++
+   # FIXME: enable for gnome3
+-  configureFlags = [ "--disable-search-provider" "--disable-migration" ];
++  configureFlags = [ "--disable-migration" ];
  
-   # Whether (cross-)building for GNU/Hurd.  This is an approximation since
-   # having `stdenv ? cross' doesn't tell us if we're building `crossDrv' and
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://gnu/gdb/${basename}.tar.xz";
--    sha256 = "1a08c9svaihqmz2mm44il1gwa810gmwkckns8b0y0v3qz52amgby";
-+    sha256 = "1mfnjcwnwm5cg4rc9pncs9v356a0bz6ymjyac56mbj6784yjzir5";
-   };
- 
-   # I think python is not a native input, but I leave it
+   preFixup = ''
+     for f in "$out/libexec/gnome-terminal-server"; do
