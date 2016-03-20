@@ -1,42 +1,44 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] gnome3.epiphany: fix https when not running gnome-3
-Date: Sun, 20 Mar 2016 23:44:04 +0000
-Message-ID: <14094.patch.7406bb37c731@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] glib-networking: fix certificate problems
+Date: Sun, 20 Mar 2016 23:44:05 +0000
+Message-ID: <14094.patch.68768baf5d35@nixpkgs.nixlore.dev>
 In-Reply-To: <14094@nixpkgs.nixlore.dev>
 References: <14094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/7406bb37c7313fa40a550f47716b33e4a1455060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/68768baf5d358b5ca49d19dde57a761391965db6
 X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This (only) fixes the probem of not finding glib_networking,
-not any certificate problems. Discussion: #12518.
-
-(cherry picked from commit 97f4fa51965705ff34053cef41fd5d5bf28ef619)
+... by upstream patch. Discussed on
+https://github.com/NixOS/nixpkgs/issues/12518#issuecomment-173531178
+https://bugzilla.redhat.com/show_bug.cgi?id=1284655
 ---
- pkgs/desktops/gnome-3/3.16/core/epiphany/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/glib-networking/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.16/core/epiphany/default.nix b/pkgs/desktops/gnome-3/3.16/core/epiphany/default.nix
-index 5ec07d01b2e0..7dcba4173644 100644
---- a/pkgs/desktops/gnome-3/3.16/core/epiphany/default.nix
-+++ b/pkgs/desktops/gnome-3/3.16/core/epiphany/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, intltool, fetchurl, pkgconfig, gtk3, glib, nspr, icu
- , bash, makeWrapper, gnome3, libwnck3, libxml2, libxslt, libtool
--, webkitgtk, libsoup, libsecret, gnome_desktop, libnotify, p11_kit
-+, webkitgtk, libsoup, glib_networking, libsecret, gnome_desktop, libnotify, p11_kit
- , sqlite, gcr, avahi, nss, isocodes, itstool, file, which
- , gdk_pixbuf, librsvg, gnome_common }:
+diff --git a/pkgs/development/libraries/glib-networking/default.nix b/pkgs/development/libraries/glib-networking/default.nix
+index a17b7a21409b..dec291864a35 100644
+--- a/pkgs/development/libraries/glib-networking/default.nix
++++ b/pkgs/development/libraries/glib-networking/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, glib, intltool, gnutls, libproxy
++{ stdenv, fetchurl, fetchpatch, pkgconfig, glib, intltool, gnutls, libproxy
+ , gsettings_desktop_schemas }:
  
-@@ -39,6 +39,7 @@ stdenv.mkDerivation rec {
-     for f in $out/bin/* $out/libexec/*; do
-       wrapProgram "$f" \
-         --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
-+        --prefix GIO_EXTRA_MODULES : "${glib_networking}/lib/gio/modules" \
-         --prefix XDG_DATA_DIRS : "${gnome3.gnome_themes_standard}/share:$out/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
-     done
-   '';
+ let
+@@ -12,6 +12,12 @@ stdenv.mkDerivation rec {
+     url = "mirror://gnome/sources/glib-networking/${ver_maj}/${name}.tar.xz";
+     sha256 = "8f8a340d3ba99bfdef38b653da929652ea6640e27969d29f7ac51fbbe11a4346";
+   };
++  patches = [(fetchpatch {
++    name = "fix-certificates.patch";
++    url = "https://git.gnome.org/browse/glib-networking/patch"
++      + "/?id=44d02b8c57e24f0a796d75b6270ecee265f35f6f";
++    sha256 = "0kfvk4ci786hca794c1c3c8ihh9lgp7qrj887c28ik5ndm4w55i3";
++  })];
+ 
+   configureFlags = "--with-ca-certificates=/etc/ssl/certs/ca-certificates.crt";
+ 
