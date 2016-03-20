@@ -1,38 +1,39 @@
-From: "William A. Kennington III" <william@wkennington.com>
+From: "Tim Steinbach" <steinbach.tim@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] kernel: 4.2.5 -> 4.2.6
-Date: Sun, 20 Mar 2016 23:43:55 +0000
-Message-ID: <14094.patch.b26d95b0cd1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] kernel: 4.3.2 -> 4.3.3
+Date: Sun, 20 Mar 2016 23:43:56 +0000
+Message-ID: <14094.patch.b4c64b9f375c@nixpkgs.nixlore.dev>
 In-Reply-To: <14094@nixpkgs.nixlore.dev>
 References: <14094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/b26d95b0cd1ce7c6ed4b459b8cdb5b4ac608501f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/b4c64b9f375c5810f3d84ed5130fd5917dff0dbf
 X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3950ab9eb9f9d5216ac31b47bd8df261934a4656)
+(cherry picked from commit f31804996462f9fd90560d91744e9e6bccc11603)
 ---
- pkgs/os-specific/linux/kernel/linux-4.2.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.3.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.2.nix b/pkgs/os-specific/linux/kernel/linux-4.2.nix
-index e62ce955f54a..39b37f3b8bba 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.2.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.2.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, ... } @ args:
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.3.nix b/pkgs/os-specific/linux/kernel/linux-4.3.nix
+index 00d46761b2af..1a33f4828cd1 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.3.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.3.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, perl, buildLinux, ... } @ args:
  
  import ./generic.nix (args // rec {
--  version = "4.2.5";
-+  version = "4.2.6";
-   extraMeta.branch = "4.2";
+-  version = "4.3.2";
++  version = "4.3.3";
+ 
+   extraMeta.branch = "4.3";
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "11riafz0nljlgx8fpbfwlb5kb07naca2p07vk2wrcwyzil1vnhvw";
-+    sha256 = "0p7v6v3v9kn7w5iragi5hx0dylhis0jy6xmk77gka486q1ynpnqp";
+-    sha256 = "27689c993943f21b4a34d45889fbd02daa7edabf00561eebee1ca0670e31ae9d";
++    sha256 = "8cad4ce7d049c2ecc041b0844bd478bf85f0d3071c93e0c885a776d57cbca3cf";
    };
  
    features.iwlwifi = true;
