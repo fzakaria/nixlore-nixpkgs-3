@@ -1,17 +1,19 @@
-From: "ryanartecona" <ryanartecona@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libav: support Darwin & install docs/manpages
-Date: Sun, 20 Mar 2016 21:42:12 +0000
-Message-ID: <14005.c199033443@nixpkgs.nixlore.dev>
-In-Reply-To: <14005@nixpkgs.nixlore.dev>
-References: <14005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/44] Use fix and extend function for all-packages.nix
+Date: Sun, 20 Mar 2016 21:44:00 +0000
+Message-ID: <14000.c199033851@nixpkgs.nixlore.dev>
+In-Reply-To: <14000@nixpkgs.nixlore.dev>
+References: <14000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14005#issuecomment-199033443
-X-GitHub-Login: ryanartecona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14000#issuecomment-199033851
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see any references to `libav_9` anywhere, so that should be safe to drop. A couple packages still depend on `libav_0_8` specifically, though (keyfinder and oraclejdk/jdk-linux-base). 
+> Once we agree on the changes most of this should be squashed into bigger commits don't you think ?
 
-Looks like the `install-doc` target is missing in older versions, but `install-man` is still there. I was more interested in at least getting the manpages installing, so I can just drop `install-doc` for now. I'll push a new commit and see if that passes.
+I do not think there is much value in squashing the commits, as once merged we would have a single commit in nixpkgs.
+
+This would also be bad if we ever want to bisect through the changes, since this might help us investigate the issue better.
