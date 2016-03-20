@@ -1,35 +1,15 @@
-From: "aragnon" <aragnon@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to do NFSv4 with restricted exports?
-Date: Sun, 20 Mar 2016 21:37:49 +0000
-Message-ID: <14090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htop: fix platforms attribute
+Date: Sun, 20 Mar 2016 21:40:15 +0000
+Message-ID: <14089.merged.1458510015@nixpkgs.nixlore.dev>
+In-Reply-To: <14089@nixpkgs.nixlore.dev>
+References: <14089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14090
-X-GitHub-Login: aragnon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14089
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the following setup:
-
-```
-fileSystems."/export/a" = {
-    device = "/mnt/exported_data/a";
-      options = "bind";
-   };
-
-   fileSystems."/export/b" = {
-     device = "/mnt/exported_data/b";
-      options = "bind";
-   };
-
-services.nfs.server.exports = ''
-  /export/a                192.168.3.45(rw,fsid=0,no_subtree_check,root_squash)
-  /export/b          192.168.3.45(rw,fsid=0,no_subtree_check,root_squash)
-'';
-```
-
-However, on a client machine user `b` sees the data in `/mnt/exported_data` and not as desired only the data in `/mnt/exported_data/b`. In short, information (e.g. a file `/mnt/exported_data/test_file`) is shared which shouldn't be.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/14090
+Merged into master as 1bf6628ee52f98b4abd85245ab245bbeec0ce55e.
