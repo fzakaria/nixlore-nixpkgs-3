@@ -1,21 +1,29 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx input method do not work on unstable and 16.03
-Date: Sun, 20 Mar 2016 12:23:53 +0000
-Message-ID: <14019.c198917449@nixpkgs.nixlore.dev>
-In-Reply-To: <14019@nixpkgs.nixlore.dev>
-References: <14019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Expose arguments provided by callPackage on the derivation.
+Date: Sun, 20 Mar 2016 12:35:37 +0000
+Message-ID: <13890.c198919761@nixpkgs.nixlore.dev>
+In-Reply-To: <13890@nixpkgs.nixlore.dev>
+References: <13890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14019#issuecomment-198917449
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13890#issuecomment-198919761
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sifmelcara ok, I found the cause but not yet a way to fix it.
-`i18n.defaultLocale` being set to `en_US.UTF-8` seem to be the cause, if set to something else like `ja_JP.UTF-8`, `ctrl+space` is working.
-There is a mention about the locale set to english and `ctrl+space` not working in the [archlinux wiki](https://wiki.archlinux.org/index.php/fcitx#Ctrl.2BSpace_fail_to_work_in_GTK_programs) but no real directions on a fix other than setting the env variables that are already set in NixOS.
+> I think the idea of NixOS being accessible to people […] is nice, but far off in the future, […]
 
-A quick workaround would be to use a locale other than english.
+This is the worst argument I've ever read in a long time.
 
-I will update the issue as soon as I find a real fix.
+I guess based on this argumentation we should probably revert the module system, because it makes things way too easy for people who have no idea how the guts of Nix are made.
+
+> it would make much more sense IMO to just write a script that takes the current system config and runs replaceDependencies automatically and switches the config.
+
+The problem of replace dependencies, is that you cannot apply it in a clean way to `nix-env`, `nix-build` and `nix-shell`.  Because then you are faced with the problem for which I have a solution.
+
+Aslo replaceDependencies is a bad solution, because as you keep it around, you have to recall that you are stuck on this one version of the glibc/openssl/bash/… which might be worst as you will replace you newer version of these packages with an old one.
+
+Then having these mutations, managed next to nixpkgs moves us into the world that Nix is trying to avoid, by not having state a-part from what is described with one notation.
+
+The work I am doing in #10851 is to ensure that making security updates as easy as making an update to a package, and cherry-picking the changes to the security branch which would be rebased on top of the latest channel update.  This cherry-picking and rebase mechanism is way easier to mechanize than any other system which implies managing additional state.
