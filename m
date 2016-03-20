@@ -1,42 +1,42 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] openssl_1_0_2: high-severity security update e -> f
-Date: Sun, 20 Mar 2016 23:44:47 +0000
-Message-ID: <14094.patch.79d63be7a53d@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] openssl: 1.0.1q -> 1.0.1r
+Date: Sun, 20 Mar 2016 23:44:48 +0000
+Message-ID: <14094.patch.b637eb857b5b@nixpkgs.nixlore.dev>
 In-Reply-To: <14094@nixpkgs.nixlore.dev>
 References: <14094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/79d63be7a53ddb41a9da9af1f88454df251a00ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/b637eb857b5bf4395a3b87cbe97a5ea2d0747f12
 X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2016-0701 and CVE-2015-3197.
+CVE-2015-3197 (low severity)
 
-(cherry picked from commit a92c2cb994788ff362fdf27f72beea32d773affc)
+(cherry picked from commit 2ecb6b4574399cf710f09061357ae59526743a05)
 ---
- pkgs/development/libraries/openssl/1.0.2.x.nix | 4 ++--
+ pkgs/development/libraries/openssl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/openssl/1.0.2.x.nix b/pkgs/development/libraries/openssl/1.0.2.x.nix
-index e23da3c67aae..5b99807bb9d4 100644
---- a/pkgs/development/libraries/openssl/1.0.2.x.nix
-+++ b/pkgs/development/libraries/openssl/1.0.2.x.nix
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index dc69b39a61ce..c796919d0c5d 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
 @@ -8,14 +8,14 @@ let
      stdenv.cross;
  in
  stdenv.mkDerivation rec {
--  name = "openssl-1.0.2e";
-+  name = "openssl-1.0.2f";
+-  name = "openssl-1.0.1q";
++  name = "openssl-1.0.1r";
  
    src = fetchurl {
      urls = [
        "http://www.openssl.org/source/${name}.tar.gz"
        "http://openssl.linux-mirror.org/source/${name}.tar.gz"
      ];
--    sha256 = "1zqb1rff1wikc62a7vj5qxd1k191m8qif5d05mwdxz2wnzywlg72";
-+    sha256 = "932b4ee4def2b434f85435d9e3e19ca8ba99ce9a065a61524b429a9d5e9b2e9c";
+-    sha256 = "1dvz0hx7fjxag06b51pawy154y6d2xajm5rwxmfnlq7ax628nrdk";
++    sha256 = "0iik7a3b0mrfrxzngdf7ywfscg9inbw77y0jp2ccw0gdap9xhjvq";
    };
  
-   patches = optional stdenv.isCygwin ./1.0.1-cygwin64.patch;
+   outputs = [ "out" "man" ];
