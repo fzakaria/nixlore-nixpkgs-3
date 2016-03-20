@@ -1,39 +1,43 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] eclipse-plugin-checkstyle: 6.9.0 -> 6.11.0
-Date: Sun, 20 Mar 2016 23:44:23 +0000
-Message-ID: <14094.patch.09948681516c@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] eclipse-plugin-testng: 6.9.7 -> 6.9.8
+Date: Sun, 20 Mar 2016 23:44:24 +0000
+Message-ID: <14094.patch.0b70ac102900@nixpkgs.nixlore.dev>
 In-Reply-To: <14094@nixpkgs.nixlore.dev>
 References: <14094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/09948681516c1f9a85ddea46a2f5962d2bce9d86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/0b70ac102900aee93f131d7475784bb4740aa900
 X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e2acc25cbcdf00de8ce534d64f0c4ad4cb266ae3)
+(cherry picked from commit 3a6439f8d51e145cc37a6bd8fe3458be588dafe9)
 ---
  pkgs/applications/editors/eclipse/plugins.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-index ea29561f7e67..493858f93c8a 100644
+index 493858f93c8a..d437c222fa84 100644
 --- a/pkgs/applications/editors/eclipse/plugins.nix
 +++ b/pkgs/applications/editors/eclipse/plugins.nix
-@@ -171,12 +171,12 @@ rec {
+@@ -335,16 +335,16 @@ rec {
  
-   checkstyle = buildEclipseUpdateSite rec {
-     name = "checkstyle-${version}";
--    version = "6.9.0.201508291549";
-+    version = "6.11.0.201510052139";
+   testng = buildEclipsePlugin rec {
+     name = "testng-${version}";
+-    version = "6.9.7.201510070420";
++    version = "6.9.8.201510130443";
  
-     src = fetchzip {
-       stripRoot = false;
--      url = "mirror://sourceforge/project/eclipse-cs/Eclipse%20Checkstyle%20Plug-in/6.9.0/net.sf.eclipsecs-updatesite_${version}-bin.zip";
--      sha256 = "0r6lfbyhqcwa628i6wjp9d6mfp4jnc46bmwp9j7v02m79f8wx74g";
-+      url = "mirror://sourceforge/project/eclipse-cs/Eclipse%20Checkstyle%20Plug-in/6.11.0/net.sf.eclipsecs-updatesite_${version}-bin.zip";
-+      sha256 = "166nasgv3zsys7rlafvfnldfb6hiwiq3vil3papd59prwvky75fz";
+     srcFeature = fetchurl {
+       url = "http://beust.com/eclipse/features/org.testng.eclipse_${version}.jar";
+-      sha256 = "185m6zcz1havhl94qgwms9szcs7vhrrq8rckbrb1vz02208yyhpn";
++      sha256 = "0g0dva1zpqk0rz0vgr025g2cfc47snr857fsqcrssmp9qmy8x0i0";
+     };
+ 
+     srcPlugin = fetchurl {
+       url = "http://beust.com/eclipse/plugins/org.testng.eclipse_${version}.jar";
+-      sha256 = "1rw678cd9nm623dvaddncadaclif62zcb15jl7ryzcmck2y380l5";
++      sha256 = "16mnvqkakixqp3bcnyx6x2iwkhnv3k4q561c97kssz98xsrr8f54";
      };
  
      meta = with stdenv.lib; {
