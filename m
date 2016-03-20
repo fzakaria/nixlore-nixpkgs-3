@@ -1,46 +1,46 @@
-From: "Eric Sagnes" <eric.sagnes@gmail.com>
+From: "Louis Taylor" <louis@kragniz.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] newsbeuter: patch memory leak (close #12374)
-Date: Sun, 20 Mar 2016 23:43:39 +0000
-Message-ID: <14094.patch.28b60a660e5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] source-code-pro: use fetchFromGitHub to fix hash
+Date: Sun, 20 Mar 2016 23:43:40 +0000
+Message-ID: <14094.patch.1f3d32e9934a@nixpkgs.nixlore.dev>
 In-Reply-To: <14094@nixpkgs.nixlore.dev>
 References: <14094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/28b60a660e5c587dfd5d07e036ec12ad8ec5ddac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/1f3d32e9934ab61cb1b0abd53d0fe7716cf8344f
 X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vcunat fixed the patch hash.
+Fixes #12372, Close #12376.
 
-(cherry picked from commit 0eeda4e36fda48ad369e69f8c3b1678c2c46bdd6)
+(cherry picked from commit f917a7f90877332ba5d041bd2be46f0ff24eb76c)
 ---
- .../networking/feedreaders/newsbeuter/default.nix        | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/data/fonts/source-code-pro/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/feedreaders/newsbeuter/default.nix b/pkgs/applications/networking/feedreaders/newsbeuter/default.nix
-index 8158c458afc7..ec604e9918bf 100644
---- a/pkgs/applications/networking/feedreaders/newsbeuter/default.nix
-+++ b/pkgs/applications/networking/feedreaders/newsbeuter/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, sqlite, curl, pkgconfig, libxml2, stfl, json-c-0-11, ncurses
--, gettext, libiconv, makeWrapper, perl }:
-+, gettext, libiconv, makeWrapper, perl, fetchpatch }:
+diff --git a/pkgs/data/fonts/source-code-pro/default.nix b/pkgs/data/fonts/source-code-pro/default.nix
+index a0b31b89c91a..aac66188cca7 100644
+--- a/pkgs/data/fonts/source-code-pro/default.nix
++++ b/pkgs/data/fonts/source-code-pro/default.nix
+@@ -1,13 +1,15 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchFromGitHub }:
  
  stdenv.mkDerivation rec {
-   name = "newsbeuter-2.9";
-@@ -22,6 +22,13 @@ stdenv.mkDerivation rec {
-     export LDFLAGS=-lncursesw
-   '';
+   name = "source-code-pro-${version}";
+   version = "2.010";
+-  version_italic = "1.030";
  
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/akrennmair/newsbeuter/commit/cdacfbde9fe3ae2489fc96d35dfb7d263ab03f50.patch";
-+      sha256 = "1lhvn63cqjpikwsr6zzndb1p5y140vvphlg85fazwx4xpzd856d9";
-+    })
-+  ];
-+
-   installFlags = [ "DESTDIR=$(out)" "prefix=" ];
+-  src = fetchurl {
+-    url="https://github.com/adobe-fonts/source-code-pro/archive/${version}R-ro/${version_italic}R-it.tar.gz";
+-    sha256="12wijgxrdzqxpw2q420nsq9aj454vhg3rq6n81jbqvgzxhxjpf7w";
++  src = fetchFromGitHub {
++    owner = "adobe-fonts";
++    repo = "source-code-pro";
++    rev = "2.010R-ro/1.030R-it";
++    name = "2.010R-ro-1.030R-it";
++    sha256 = "0f40g23lfcajpd5m9r1z7v8x011dsfs6ba7fihjal6yzaf5hb6mh";
+   };
  
-   installPhase = stdenv.lib.optionalString stdenv.isDarwin ''
+   phases = "unpackPhase installPhase";
