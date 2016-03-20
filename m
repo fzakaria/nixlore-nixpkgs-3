@@ -1,41 +1,45 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] eclipse-plugin-gnuarmeclipse: 2.8.1-201504061754 -> 2.11.1-201512141335
-Date: Sun, 20 Mar 2016 23:44:57 +0000
-Message-ID: <14094.patch.6951305e65cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] clawsMail: 3.13.1 -> 3.13.2 (security fix)
+Date: Sun, 20 Mar 2016 23:44:58 +0000
+Message-ID: <14094.patch.ac3cad235806@nixpkgs.nixlore.dev>
 In-Reply-To: <14094@nixpkgs.nixlore.dev>
 References: <14094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/6951305e65cb1c737056c9a7afba1df95d366f1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/ac3cad235806ca175bab4732466bc8f0d42bc381
 X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream switched from sourceforge to github.
-
-(cherry picked from commit bdc9bfc3fae515f695e1962e787725eb9fa44f06)
+(cherry picked from commit ead58a86ba8f7bc1aac95171fb0505c439351281)
 ---
- pkgs/applications/editors/eclipse/plugins.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/mailreaders/claws-mail/default.nix          | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-index c8da869f0f32..211dba85c430 100644
---- a/pkgs/applications/editors/eclipse/plugins.nix
-+++ b/pkgs/applications/editors/eclipse/plugins.nix
-@@ -318,12 +318,12 @@ rec {
+diff --git a/pkgs/applications/networking/mailreaders/claws-mail/default.nix b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
+index 3d8d0b3b1eed..52cbf2a789bb 100644
+--- a/pkgs/applications/networking/mailreaders/claws-mail/default.nix
++++ b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
+@@ -30,10 +30,9 @@
  
-   gnuarmeclipse = buildEclipseUpdateSite rec {
-     name = "gnuarmeclipse-${version}";
--    version = "2.8.1-201504061754";
-+    version = "2.11.1-201512141335";
+ with stdenv.lib;
  
-     src = fetchzip {
-       stripRoot = false;
--      url = "mirror://sourceforge/project/gnuarmeclipse/Current%20Releases/2.x/ilg.gnuarmeclipse.repository-${version}.zip";
--      sha256 = "08jsnyis1ry62cidr9sl11ylyxbkwh834nlhx6qp31gh1l439px9";
-+      url = "https://github.com/gnuarmeclipse/plug-ins/releases/download/v${version}/ilg.gnuarmeclipse.repository-${version}.zip";
-+      sha256 = "1ijvnahfw2wc860la7kj8b52z2sfm8k1yk62bl0d4lq60y3aycg9";
-     };
+-let version = "3.13.1"; in
+-
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   name = "claws-mail-${version}";
++  version = "3.13.2";
  
-     meta = with stdenv.lib; {
+   meta = {
+     description = "The user-friendly, lightweight, and fast email client";
+@@ -46,7 +45,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "http://www.claws-mail.org/download.php?file=releases/claws-mail-${version}.tar.xz";
+-    sha256 = "049av7r0xhjjjm1p93l2ns3xisvn125v3ncqar23cqjzgcichg5d";
++    sha256 = "1l8ankx0qpq1ix1an8viphcf11ksh53jsrm1xjmq8cjbh5910wva";
+   };
+ 
+   patches = [ ./mime.patch ];
