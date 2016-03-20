@@ -1,43 +1,49 @@
-From: "Jakob Gillich" <jakob@gillich.me>
+From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] axis2: 1.6.3 -> 1.6.4
-Date: Sun, 20 Mar 2016 23:44:41 +0000
-Message-ID: <14094.patch.30eba9222c46@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] disnix: add a target for services activated and deactivated by dysnomia
+Date: Sun, 20 Mar 2016 23:44:42 +0000
+Message-ID: <14094.patch.23ab2f1bc7ca@nixpkgs.nixlore.dev>
 In-Reply-To: <14094@nixpkgs.nixlore.dev>
 References: <14094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/30eba9222c46ed88137fe1c985c880ef6328af4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/23ab2f1bc7cae276d88d57591ec2d2e0946fe086
 X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVE-2013-0248
-
-(cherry picked from commit ff02a4e3c22a74ac4704f455aa538df6ac219cc4)
+(cherry picked from commit a744aa74aa693a76193dd412c826b1190735551a)
 ---
- pkgs/servers/http/tomcat/axis2/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ nixos/modules/services/misc/disnix.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/servers/http/tomcat/axis2/default.nix b/pkgs/servers/http/tomcat/axis2/default.nix
-index cf64ba2d3c69..50e6b2987045 100644
---- a/pkgs/servers/http/tomcat/axis2/default.nix
-+++ b/pkgs/servers/http/tomcat/axis2/default.nix
-@@ -1,11 +1,12 @@
--{stdenv, fetchurl, apacheAnt, jdk, unzip}:
-+{ stdenv, fetchurl, apacheAnt, jdk, unzip }:
+diff --git a/nixos/modules/services/misc/disnix.nix b/nixos/modules/services/misc/disnix.nix
+index c439efe9f8e7..0534c4fc942d 100644
+--- a/nixos/modules/services/misc/disnix.nix
++++ b/nixos/modules/services/misc/disnix.nix
+@@ -121,6 +121,7 @@ in
+       disnix =
+         { description = "Disnix server";
+         
++          wants = [ "dysnomia.target" ];
+           wantedBy = [ "multi-user.target" ];
+           after = [ "dbus.service" ]
+             ++ optional config.services.httpd.enable "httpd.service"
+@@ -137,6 +138,17 @@ in
+           environment = {
+             HOME = "/root";
+           };
++          
++          preStart = ''
++            mkdir -p /etc/systemd-mutable/system
++            if [ ! -f /etc/systemd-mutable/system/dysnomia.target ]
++            then
++                ( echo "[Unit]"
++                  echo "Description=Services that are activated and deactivated by Dysnomia"
++                  echo "After=final.target"
++                ) > /etc/systemd-mutable/system/dysnomia.target
++            fi
++          '';
  
--stdenv.mkDerivation {
--  name = "axis2-1.6.2";
-+stdenv.mkDerivation rec {
-+  name = "axis2-${version}";
-+  version = "1.6.4";
- 
-   src = fetchurl {
--    url = http://apache.proserve.nl/axis/axis2/java/core/1.6.2/axis2-1.6.2-bin.zip;
--    sha256 = "02i6fv11ksd5ql81i501bcb11ib5gyhq3zxwrz5jm4ic80r097fp";
-+    url = "http://apache.proserve.nl/axis/axis2/java/core/${version}/${name}-bin.zip";
-+    sha256 = "12ir706dn95567j6lkxdwrh28vnp6292h59qwjyqjm7ckglkmgyr";
-   };
- 
-   buildInputs = [ unzip apacheAnt jdk ];
+           exec = "disnix-service";
+         };
