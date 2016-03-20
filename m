@@ -1,49 +1,31 @@
-From: "Sander van der Burg" <svanderburg@gmail.com>
+From: "Rob Vermaas" <rob.vermaas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] disnix: add a target for services activated and deactivated by dysnomia
-Date: Sun, 20 Mar 2016 23:44:42 +0000
-Message-ID: <14094.patch.23ab2f1bc7ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] Fix fetchbower by quoting arguments.
+Date: Sun, 20 Mar 2016 23:44:43 +0000
+Message-ID: <14094.patch.c833f5e537d7@nixpkgs.nixlore.dev>
 In-Reply-To: <14094@nixpkgs.nixlore.dev>
 References: <14094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/23ab2f1bc7cae276d88d57591ec2d2e0946fe086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/c833f5e537d773afe45d6401362bc0c22e3841ac
 X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a744aa74aa693a76193dd412c826b1190735551a)
 ---
- nixos/modules/services/misc/disnix.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/build-support/fetchbower/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/disnix.nix b/nixos/modules/services/misc/disnix.nix
-index c439efe9f8e7..0534c4fc942d 100644
---- a/nixos/modules/services/misc/disnix.nix
-+++ b/nixos/modules/services/misc/disnix.nix
-@@ -121,6 +121,7 @@ in
-       disnix =
-         { description = "Disnix server";
-         
-+          wants = [ "dysnomia.target" ];
-           wantedBy = [ "multi-user.target" ];
-           after = [ "dbus.service" ]
-             ++ optional config.services.httpd.enable "httpd.service"
-@@ -137,6 +138,17 @@ in
-           environment = {
-             HOME = "/root";
-           };
-+          
-+          preStart = ''
-+            mkdir -p /etc/systemd-mutable/system
-+            if [ ! -f /etc/systemd-mutable/system/dysnomia.target ]
-+            then
-+                ( echo "[Unit]"
-+                  echo "Description=Services that are activated and deactivated by Dysnomia"
-+                  echo "After=final.target"
-+                ) > /etc/systemd-mutable/system/dysnomia.target
-+            fi
-+          '';
- 
-           exec = "disnix-service";
-         };
+diff --git a/pkgs/build-support/fetchbower/default.nix b/pkgs/build-support/fetchbower/default.nix
+index 7c6b1a8a0983..057beb999b23 100644
+--- a/pkgs/build-support/fetchbower/default.nix
++++ b/pkgs/build-support/fetchbower/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetch-bower, git }: name: version: target: outputHash: stdenv.mkDerivation {
+   name = "${name}-${version}";
+   buildCommand = ''
+-    out=$PWD/out fetch-bower ${name} ${version} ${target}
++    out=$PWD/out fetch-bower "${name}" "${version}" "${target}"
+     cp -R out $out
+   '';
+   outputHashMode = "recursive";
