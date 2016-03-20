@@ -1,29 +1,45 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quassel: 0.12.2 -> 0.12.3
-Date: Sun, 20 Mar 2016 15:42:53 +0000
-Message-ID: <14080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quassel: 0.12.2 -> 0.12.3
+Date: Sun, 20 Mar 2016 15:42:54 +0000
+Message-ID: <14080.patch.f48cde5b74b4@nixpkgs.nixlore.dev>
+In-Reply-To: <14080@nixpkgs.nixlore.dev>
+References: <14080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14080/commits/f48cde5b74b41ada8785738312117f402e429d2e
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/irc/quassel/default.nix | 2 +-
+ pkgs/applications/networking/irc/quassel/qt-5.nix    | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Needs testing
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14080
-base-commit: f59998055b1a18a59172fe5a9ab3d6ef3e6bff71
+diff --git a/pkgs/applications/networking/irc/quassel/default.nix b/pkgs/applications/networking/irc/quassel/default.nix
+index aca68f94670d..0c89b002f47c 100644
+--- a/pkgs/applications/networking/irc/quassel/default.nix
++++ b/pkgs/applications/networking/irc/quassel/default.nix
+@@ -25,7 +25,7 @@ let
+ 
+ in with stdenv; mkDerivation rec {
+ 
+-  version = "0.12.2";
++  version = "0.12.3";
+   name = "quassel${tag}-${version}";
+ 
+   src = fetchurl {
+diff --git a/pkgs/applications/networking/irc/quassel/qt-5.nix b/pkgs/applications/networking/irc/quassel/qt-5.nix
+index 19e0c475c665..f401cace06ec 100644
+--- a/pkgs/applications/networking/irc/quassel/qt-5.nix
++++ b/pkgs/applications/networking/irc/quassel/qt-5.nix
+@@ -36,7 +36,7 @@ let
+ 
+ in with stdenv; mkDerivation rec {
+ 
+-  version = "0.12.2";
++  version = "0.12.3";
+   name = "quassel${tag}-${version}";
+ 
+   src = fetchurl {
