@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update default version of gnupg to 2.1.x
-Date: Sun, 20 Mar 2016 00:05:15 +0000
-Message-ID: <14012.merged.1458432315@nixpkgs.nixlore.dev>
-In-Reply-To: <14012@nixpkgs.nixlore.dev>
-References: <14012@nixpkgs.nixlore.dev>
+Subject: Re: elm fails to build on unstable
+Date: Sun, 20 Mar 2016 00:14:11 +0000
+Message-ID: <14028.c198813297@nixpkgs.nixlore.dev>
+In-Reply-To: <14028@nixpkgs.nixlore.dev>
+References: <14028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14012
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14028#issuecomment-198813297
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 008f170bcb0966087f8ee9d5be12f979251f0dc8.
+@jgillich Thanks for opening a bug. I spent some time to play around with this but no luck. Developers might know better what generates those strings (and spaces) in the first place.
