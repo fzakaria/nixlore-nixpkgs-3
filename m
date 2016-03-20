@@ -1,140 +1,67 @@
-From: "Aaron Schif" <aaronschif@gmail.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] homesick: init at 1.1.3 (close #12465)
-Date: Sun, 20 Mar 2016 23:44:18 +0000
-Message-ID: <14094.patch.3253257467db@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] nixos-generate-config: fix #12595: broadcom quoting
+Date: Sun, 20 Mar 2016 23:44:19 +0000
+Message-ID: <14094.patch.55b03266cfc2@nixpkgs.nixlore.dev>
 In-Reply-To: <14094@nixpkgs.nixlore.dev>
 References: <14094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/3253257467db342324b5f1402eda30a86b6fd192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/55b03266cfc25ae019af3cdd2cfcad0facdc68f2
 X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9aac99ccb07ced3fe4f75a43b8934549580d5c85)
-Adding a package should break nothing.
+(cherry picked from commit 3e1599f57bbc9a83222ba0cbd91e55f09ce48875)
 ---
- lib/maintainers.nix                   |  1 +
- pkgs/tools/misc/homesick/Gemfile      |  3 +++
- pkgs/tools/misc/homesick/Gemfile.lock | 15 ++++++++++++++
- pkgs/tools/misc/homesick/default.nix  | 28 +++++++++++++++++++++++++++
- pkgs/tools/misc/homesick/gemset.nix   | 16 +++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 6 files changed, 65 insertions(+)
- create mode 100644 pkgs/tools/misc/homesick/Gemfile
- create mode 100644 pkgs/tools/misc/homesick/Gemfile.lock
- create mode 100644 pkgs/tools/misc/homesick/default.nix
- create mode 100644 pkgs/tools/misc/homesick/gemset.nix
+ .../installer/tools/nixos-generate-config.pl    | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 4193bafb8c0b..a75425f30f1a 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -7,6 +7,7 @@
-      so it's easy to ping a package @maintainer.
-   */
+diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+index 39ef4c51ba10..fb20acfe5a2f 100644
+--- a/nixos/modules/installer/tools/nixos-generate-config.pl
++++ b/nixos/modules/installer/tools/nixos-generate-config.pl
+@@ -148,7 +148,7 @@ sub pciCheck {
+          $device eq "0x4331" || $device eq "0x43a0" || $device eq "0x43b1"
+         ) )
+      {
+-        push @modulePackages, "\${config.boot.kernelPackages.broadcom_sta}";
++        push @modulePackages, "config.boot.kernelPackages.broadcom_sta";
+         push @kernelModules, "wl";
+      }
  
-+  aaronschif = "Aaron Schif <aaronschif@gmail.com>";
-   abaldeau = "Andreas Baldeau <andreas@baldeau.net>";
-   abbradar = "Nikolay Amiantov <ab@fmap.me>";
-   adev	   = "Adrien Devresse <adev@adev.name>";
-diff --git a/pkgs/tools/misc/homesick/Gemfile b/pkgs/tools/misc/homesick/Gemfile
-new file mode 100644
-index 000000000000..fb1d6a5584f9
---- /dev/null
-+++ b/pkgs/tools/misc/homesick/Gemfile
-@@ -0,0 +1,3 @@
-+source "https://rubygems.org"
-+
-+gem "homesick"
-diff --git a/pkgs/tools/misc/homesick/Gemfile.lock b/pkgs/tools/misc/homesick/Gemfile.lock
-new file mode 100644
-index 000000000000..cac0e8d083ef
---- /dev/null
-+++ b/pkgs/tools/misc/homesick/Gemfile.lock
-@@ -0,0 +1,15 @@
-+GEM
-+  remote: https://rubygems.org/
-+  specs:
-+    homesick (1.1.3)
-+      thor (>= 0.14.0)
-+    thor (0.19.1)
-+
-+PLATFORMS
-+  ruby
-+
-+DEPENDENCIES
-+  homesick
-+
-+BUNDLED WITH
-+   1.10.6
-diff --git a/pkgs/tools/misc/homesick/default.nix b/pkgs/tools/misc/homesick/default.nix
-new file mode 100644
-index 000000000000..9ea54f1f0b32
---- /dev/null
-+++ b/pkgs/tools/misc/homesick/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, bundlerEnv, git}:
-+bundlerEnv {
-+  name = "homesick-1.1.3";
-+
-+  gemfile = ./Gemfile;
-+  lockfile = ./Gemfile.lock;
-+  gemset = ./gemset.nix;
-+
-+  # Cannot use `wrapProgram` because the the help is aware of the file name.
-+  postInstall = ''
-+    rm $out/bin/thor
-+    sed 1a'ENV["PATH"] = "${git}/bin:#{ENV["PATH"] ? ":#{ENV["PATH"]}" : "" }"' -i $out/bin/homesick
-+  '';
-+
-+  meta = with lib; {
-+    description = "Your home directory is your castle. Don't leave your dotfiles behind.";
-+    long_description =
-+      ''
-+        Homesick is sorta like rip, but for dotfiles. It uses git to clone a repository containing
-+        dotfiles, and saves them in ~/.homesick. It then allows you to symlink all the dotfiles into
-+        place with a single command.
-+      '';
-+    homepage = https://github.com/technicalpickles/homesick;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ aaronschif ];
-+    platforms = platforms.unix;
-+  };
+@@ -406,13 +406,20 @@ EOF
+ 
+ # Generate the hardware configuration file.
+ 
+-sub toNixExpr {
++sub toNixStringList {
+     my $res = "";
+     foreach my $s (@_) {
+         $res .= " \"$s\"";
+     }
+     return $res;
+ }
++sub toNixList {
++    my $res = "";
++    foreach my $s (@_) {
++        $res .= " $s";
++    }
++    return $res;
 +}
-diff --git a/pkgs/tools/misc/homesick/gemset.nix b/pkgs/tools/misc/homesick/gemset.nix
-new file mode 100644
-index 000000000000..b4a3b608bcb1
---- /dev/null
-+++ b/pkgs/tools/misc/homesick/gemset.nix
-@@ -0,0 +1,16 @@
-+{
-+  homesick = {
-+    version = "1.1.3";
-+    source = {
-+        type = "gem";
-+        sha256 = "1pqsnbykisc6qamkz1gcbgis4az95sggxfdkq9v5hjr1a46q0s91";
-+    };
-+  };
-+  thor = {
-+      version = "0.19.1";
-+      source = {
-+          type = "gem";
-+          sha256 = "08p5gx18yrbnwc6xc0mxvsfaxzgy2y9i78xq7ds0qmdm67q39y4z";
-+      };
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c7eb4ac25f3e..742e77977556 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1880,6 +1880,8 @@ let
-     lua = lua5;
-   };
  
-+  homesick = callPackage ../tools/misc/homesick { };
-+
-   honcho = callPackage ../tools/system/honcho { };
+ sub multiLineList {
+     my $indent = shift;
+@@ -428,9 +435,9 @@ sub multiLineList {
+     return $res;
+ }
  
-   horst = callPackage ../tools/networking/horst { };
+-my $initrdAvailableKernelModules = toNixExpr(uniq @initrdAvailableKernelModules);
+-my $kernelModules = toNixExpr(uniq @kernelModules);
+-my $modulePackages = toNixExpr(uniq @modulePackages);
++my $initrdAvailableKernelModules = toNixStringList(uniq @initrdAvailableKernelModules);
++my $kernelModules = toNixStringList(uniq @kernelModules);
++my $modulePackages = toNixList(uniq @modulePackages);
+ 
+ my $fsAndSwap = "";
+ if (!$noFilesystems) {
