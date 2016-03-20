@@ -1,42 +1,30 @@
-From: "Jakob Gillich" <jakob@gillich.me>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] exa: 2016-02-15 -> 2016-03-22
-Date: Sun, 20 Mar 2016 20:50:49 +0000
-Message-ID: <14088.patch.74ef06dab6fc@nixpkgs.nixlore.dev>
-In-Reply-To: <14088@nixpkgs.nixlore.dev>
-References: <14088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] htop: fix platforms attribute
+Date: Sun, 20 Mar 2016 21:31:08 +0000
+Message-ID: <14089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14088/commits/74ef06dab6fc312c000fb05309b901ac79b61a56
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14089
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/exa/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/tools/misc/exa/default.nix b/pkgs/tools/misc/exa/default.nix
-index 8518a7331b95..af6f70e2f5c1 100644
---- a/pkgs/tools/misc/exa/default.nix
-+++ b/pkgs/tools/misc/exa/default.nix
-@@ -4,15 +4,15 @@ with rustPlatform;
- 
- buildRustPackage rec {
-   name = "exa-${version}";
--  version = "2016-02-15";
-+  version = "2016-03-22";
- 
--  depsSha256 = "1925nhpfph82wn755zf2nmad24f1hzbxq60gpva9sic6rnap4c1x";
-+  depsSha256 = "18anwh235kzziq6z7md8f3rl2xl4l9d4ivsqw9grkb7yivd5j0jk";
- 
-   src = fetchFromGitHub {
-     owner = "ogham";
-     repo = "exa";
--    rev = "252eba484476369bb966fb1af7f739732b968fc0";
--    sha256 = "1smyy32z44zgmhyhlbjaxcgfnlbcwz7am9225yppqfdsiqqgdybf";
-+    rev = "8805ce9e3bcd4b56f8811a686dd56c47202cdbab";
-+    sha256 = "0dkvk0rsf068as6zcd01p7959rdjzm26mlkpid6z0j168gp4kh4q";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+See comments at https://github.com/NixOS/nixpkgs/commit/57dd725e853b54c578e3b73f520756be3ff2359c.
+
+These values are already lists and need to be concatenated together
+instead of placed in another list.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14089
+base-commit: e5343cd9e63ab54bde55ef69bd9f0eebed3b07dc
