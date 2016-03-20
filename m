@@ -1,47 +1,34 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] eclipse-cpp: 4.5 -> 4.5.1
-Date: Sun, 20 Mar 2016 23:45:06 +0000
-Message-ID: <14094.patch.79eaf9fe44eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] eclipse-scala-sdk: fix typo in package name
+Date: Sun, 20 Mar 2016 23:45:07 +0000
+Message-ID: <14094.patch.b604d217d3c2@nixpkgs.nixlore.dev>
 In-Reply-To: <14094@nixpkgs.nixlore.dev>
 References: <14094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/79eaf9fe44eb4a6ad525359f01d039724ebd4f85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/b604d217d3c267d8fa7d87537bc2cf93b557b583
 X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b0b7fe2cce91be1441cfd987d5c6738359fde765)
+Change underscore to hyphen.
+
+(cherry picked from commit ee0dc911579bdebb9c75a58727ba52c896ae8e79)
 ---
- pkgs/applications/editors/eclipse/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/editors/eclipse/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/editors/eclipse/default.nix b/pkgs/applications/editors/eclipse/default.nix
-index 70bae3c0bb7e..e9ffe8babad1 100644
+index e9ffe8babad1..815e092c9d5b 100644
 --- a/pkgs/applications/editors/eclipse/default.nix
 +++ b/pkgs/applications/editors/eclipse/default.nix
-@@ -182,18 +182,18 @@ rec {
-   eclipse_cpp_44 = eclipse-cpp-44; # backward compatibility, added 2016-01-30
+@@ -47,7 +47,7 @@ rec {
+   eclipse_sdk_36 = eclipse-sdk-36; # backward compatibility, added 2016-01-30
  
-   eclipse-cpp-45 = buildEclipse {
--    name = "eclipse-cpp-4.5";
-+    name = "eclipse-cpp-4.5.1";
-     description = "Eclipse IDE for C/C++ Developers, Mars release";
+   eclipse-scala-sdk-40 = buildEclipse {
+-    name = "eclipse-scala_sdk-4.0.0";
++    name = "eclipse-scala-sdk-4.0.0";
+     description = "Eclipse IDE for Scala Developers";
      src =
        if stdenv.system == "x86_64-linux" then
-         fetchurl {
--          url = http://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/technology/epp/downloads/release/mars/R/eclipse-cpp-mars-R-linux-gtk-x86_64.tar.gz;
--          sha1 = "11f9583e23ae68eb675107e6c9acc48e0a2520ae";
-+          url = http://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/technology/epp/downloads/release/mars/1/eclipse-cpp-mars-1-linux-gtk-x86_64.tar.gz;
-+          sha256 = "1j6rsgr44kya2v7y34ifscajqk7lnq1w9m9fx4i0qgby84sy4xj7";
-         }
-       else if stdenv.system == "i686-linux" then
-         fetchurl {
--          url = http://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/technology/epp/downloads/release/mars/R/eclipse-cpp-mars-R-linux-gtk.tar.gz;
--          sha1 = "45dddb8c8f2ec79b7e25cc13d93785863ffe4791";
-+          url = http://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/technology/epp/downloads/release/mars/1/eclipse-cpp-mars-1-linux-gtk.tar.gz;
-+          sha256 = "0qsbvjkq0ssxbnafh4gs8pfclynqis3nf7xlxx4w3k20jcjx7sr2";
-         }
-       else throw "Unsupported system: ${stdenv.system}";
-   };
