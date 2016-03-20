@@ -1,62 +1,43 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "Lancelot SIX" <lancelot@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] linux: Make Unix domain sockets builtin
-Date: Sun, 20 Mar 2016 23:43:36 +0000
-Message-ID: <14094.patch.90f79de9ef11@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] pkgs.gdb: 7.10 -> 7.10.1
+Date: Sun, 20 Mar 2016 23:43:37 +0000
+Message-ID: <14094.patch.bc4bba68ace0@nixpkgs.nixlore.dev>
 In-Reply-To: <14094@nixpkgs.nixlore.dev>
 References: <14094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/90f79de9ef11316047405fb8da135f678c83d26c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/bc4bba68ace0d20593a06ab6df17f34a895fe921
 X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This hopefully fixes intermittent initrd failures where udevd cannot
-create a Unix domain socket:
+See https://lists.gnu.org/archive/html/info-gnu/2015-12/msg00003.html
 
-  machine# running udev...
-  machine# error getting socket: Address family not supported by protocol
-  machine# error initializing udev control socket
-  machine# error getting socket: Address family not supported by protocol
-
-The "unix" kernel module is supposed to be loaded automatically, and
-clearly that works most of the time, but maybe there is a race
-somewhere. In any case, no sane person would run a kernel without Unix
-domain sockets, so we may as well make it builtin.
-
-http://hydra.nixos.org/build/30001448
-(cherry picked from commit e4b4e9b9866758d7843cafe941cb7b59132bd673)
+(cherry picked from commit 5aa99f680e71918c58ade6299e06aba3f331c41a)
 ---
- nixos/modules/system/boot/kernel.nix            | 3 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 3 +++
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/misc/gdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
-index 17e3a038221c..bef18fc8771b 100644
---- a/nixos/modules/system/boot/kernel.nix
-+++ b/nixos/modules/system/boot/kernel.nix
-@@ -197,9 +197,6 @@ in
-         "hid_generic" "hid_lenovo"
-         "hid_apple" "hid_logitech_dj" "hid_lenovo_tpkbd" "hid_roccat"
+diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+index f90fcb817b18..a48ee75c1891 100644
+--- a/pkgs/development/tools/misc/gdb/default.nix
++++ b/pkgs/development/tools/misc/gdb/default.nix
+@@ -8,7 +8,7 @@
  
--        # Unix domain sockets (needed by udev).
--        "unix"
--
-         # Misc. stuff.
-         "pcips2" "atkbd"
+ let
  
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index f7beff30cff4..64101013c4d4 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -36,6 +36,9 @@ with stdenv.lib;
-   SCHEDSTATS n
-   DETECT_HUNG_TASK y
+-  basename = "gdb-7.10";
++  basename = "gdb-7.10.1";
  
-+  # Unix domain sockets.
-+  UNIX y
-+
-   # Power management.
-   ${optionalString (versionOlder version "3.19") ''
-     PM_RUNTIME y
+   # Whether (cross-)building for GNU/Hurd.  This is an approximation since
+   # having `stdenv ? cross' doesn't tell us if we're building `crossDrv' and
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gdb/${basename}.tar.xz";
+-    sha256 = "1a08c9svaihqmz2mm44il1gwa810gmwkckns8b0y0v3qz52amgby";
++    sha256 = "1mfnjcwnwm5cg4rc9pncs9v356a0bz6ymjyac56mbj6784yjzir5";
+   };
+ 
+   # I think python is not a native input, but I leave it
