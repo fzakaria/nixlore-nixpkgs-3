@@ -1,45 +1,47 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Demin Dmitriy" <demindf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] clawsMail: 3.13.1 -> 3.13.2 (security fix)
-Date: Sun, 20 Mar 2016 23:44:58 +0000
-Message-ID: <14094.patch.ac3cad235806@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] build-dotnet-package: add optional makeWrapperArgs argument
+Date: Sun, 20 Mar 2016 23:44:59 +0000
+Message-ID: <14094.patch.7af2a9b5a0dd@nixpkgs.nixlore.dev>
 In-Reply-To: <14094@nixpkgs.nixlore.dev>
 References: <14094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/ac3cad235806ca175bab4732466bc8f0d42bc381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/7af2a9b5a0dd64a4244dae928fe777d97885e7b8
 X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ead58a86ba8f7bc1aac95171fb0505c439351281)
----
- .../networking/mailreaders/claws-mail/default.nix          | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+3 lines of code are shamelessly stolen from buildPythonPackage
 
-diff --git a/pkgs/applications/networking/mailreaders/claws-mail/default.nix b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-index 3d8d0b3b1eed..52cbf2a789bb 100644
---- a/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-+++ b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-@@ -30,10 +30,9 @@
+(cherry picked from commit dc70fcd94b2839f3ad2976613733eef3862d029a)
+---
+ pkgs/build-support/build-dotnet-package/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/build-dotnet-package/default.nix b/pkgs/build-support/build-dotnet-package/default.nix
+index 00be987af752..3d24f6fb4340 100644
+--- a/pkgs/build-support/build-dotnet-package/default.nix
++++ b/pkgs/build-support/build-dotnet-package/default.nix
+@@ -9,6 +9,9 @@ attrsOrig @
+ , outputFiles ? [ "bin/Release/*" ]
+ , dllFiles ? [ "*.dll" ]
+ , exeFiles ? [ "*.exe" ]
++# Additional arguments to pass to the makeWrapper function, which wraps
++# generated binaries.
++, makeWrapperArgs ? [ ]
+ , ... }:
+   let
+     arrayToShell = (a: toString (map (lib.escape (lib.stringToCharacters "\\ ';$`()|<>\t") ) a));
+@@ -98,7 +101,10 @@ attrsOrig @
+             [ -f "$exe" ] || continue
+             mkdir -p "$out"/bin
+             commandName="$(basename -s .exe "$(echo "$exe" | tr "[A-Z]" "[a-z]")")"
+-            makeWrapper "${mono}/bin/mono \"$exe\"" "$out"/bin/"$commandName"
++            makeWrapper \
++              "${mono}/bin/mono \"$exe\"" \
++              "$out"/bin/"$commandName" \
++              ''${makeWrapperArgs}
+           done
+         done
  
- with stdenv.lib;
- 
--let version = "3.13.1"; in
--
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   name = "claws-mail-${version}";
-+  version = "3.13.2";
- 
-   meta = {
-     description = "The user-friendly, lightweight, and fast email client";
-@@ -46,7 +45,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "http://www.claws-mail.org/download.php?file=releases/claws-mail-${version}.tar.xz";
--    sha256 = "049av7r0xhjjjm1p93l2ns3xisvn125v3ncqar23cqjzgcichg5d";
-+    sha256 = "1l8ankx0qpq1ix1an8viphcf11ksh53jsrm1xjmq8cjbh5910wva";
-   };
- 
-   patches = [ ./mime.patch ];
