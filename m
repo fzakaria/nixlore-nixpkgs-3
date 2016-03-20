@@ -1,69 +1,93 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Matthew O'Gorman" <mog@rldn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] gnuradio: rename *-wrapper and *-full attributes to *-with-packages
-Date: Sun, 20 Mar 2016 23:45:12 +0000
-Message-ID: <14094.patch.0d2419a880ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] gnuradio-nacl: init at 2015-11-05
+Date: Sun, 20 Mar 2016 23:45:13 +0000
+Message-ID: <14094.patch.afc221b5d781@nixpkgs.nixlore.dev>
 In-Reply-To: <14094@nixpkgs.nixlore.dev>
 References: <14094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/0d2419a880abee6e76939c609d11f0f5e75079cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/afc221b5d78194c129f66d41b091972a9f7d82e2
 X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having both *-wrapper and *-full attribute names is rather confusing
-(what's the difference?). And further, both packages are named
-gnuradio-with-packages:
-
-  $ nix-env -f. -qaP ".*gnuradio.*"
-  gnuradio          gnuradio-3.7.7.1
-  gnuradio-osmosdr  gnuradio-osmosdr-0.1.4
-  gnuradio-full     gnuradio-with-packages-3.7.7.1
-  gnuradio-wrapper  gnuradio-with-packages-3.7.7.1
-
-Get rid of *-wrapper and rename *-full to *-with-packages, to align it
-with the package name.
-
-Now:
-
-  $ nix-env -f. -qaP ".*gnuradio.*"
-  gnuradio                gnuradio-3.7.7.1
-  gnuradio-osmosdr        gnuradio-osmosdr-0.1.4
-  gnuradio-with-packages  gnuradio-with-packages-3.7.7.1
-
-And you can customize the *-with-packages variant like this:
-
-  gnuradio-with-packages.override { extraPackages = [...]; }
-
-(cherry picked from commit e9ad37e231987d2834f4ba6c83375d424e574218)
-
-FOR STABLE BRANCH: I added backward compatibility aliases.
+(cherry picked from commit f761f0698872193afe9e2fbf6bedc66c05f79875)
 ---
- pkgs/top-level/all-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ lib/maintainers.nix                           |  1 +
+ .../misc/gnuradio-nacl/default.nix            | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++-
+ 3 files changed, 40 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/misc/gnuradio-nacl/default.nix
 
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 5f1714b242ba..bbaf2bf53ae8 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -177,6 +177,7 @@
+   mirdhyn = "Merlin Gaillard <mirdhyn@gmail.com>";
+   mschristiansen = "Mikkel Christiansen <mikkel@rheosystems.com>";
+   modulistic = "Pablo Costa <modulistic@gmail.com>";
++  mog = "Matthew O'Gorman <mog-lists@rldn.net>";
+   mornfall = "Petr Ročkai <me@mornfall.net>";
+   MP2E = "Cray Elliott <MP2E@archlinux.us>";
+   msackman = "Matthew Sackman <matthew@wellquite.org>";
+diff --git a/pkgs/applications/misc/gnuradio-nacl/default.nix b/pkgs/applications/misc/gnuradio-nacl/default.nix
+new file mode 100644
+index 000000000000..6298e083617f
+--- /dev/null
++++ b/pkgs/applications/misc/gnuradio-nacl/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, boost, gnuradio, uhd
++, makeWrapper, libsodium, cppunit
++, pythonSupport ? true, python, swig
++}:
++
++assert pythonSupport -> python != null && swig != null;
++
++stdenv.mkDerivation rec {
++  name = "gnuradio-nacl-${version}";
++  version = "2015-11-05";
++
++  src = fetchFromGitHub {
++    owner = "stwunsch";
++    repo = "gr-nacl";
++    rev = "d6dd3c02dcda3f601979908b61b1595476f6bf95";
++    sha256 = "0q28lgkndcw9921hm6cw5ilxd83n65hjajwl78j50mh6yc3bim35";
++  };
++
++  buildInputs = [
++    cmake pkgconfig boost gnuradio uhd makeWrapper libsodium cppunit
++  ] ++ stdenv.lib.optionals pythonSupport [ python swig ];
++
++  postInstall = ''
++    for prog in "$out"/bin/*; do
++        wrapProgram "$prog" --set PYTHONPATH $PYTHONPATH:$(toPythonPath "$out")
++    done
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Gnuradio block for encryption";
++    homepage = https://github.com/stwunsch/gr-nacl;
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ mog ];
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2f99ac499920..54b78d0c2a63 100644
+index 54b78d0c2a63..5d0344d057d9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11460,9 +11460,7 @@ let
-     fftw = fftwFloat;
+@@ -11461,9 +11461,11 @@ let
    };
  
--  gnuradio-wrapper = callPackage ../applications/misc/gnuradio/wrapper.nix { };
--
--  gnuradio-full = gnuradio-wrapper.override {
-+  gnuradio-with-packages = callPackage ../applications/misc/gnuradio/wrapper.nix {
-     extraPackages = [ gnuradio-osmosdr ];
+   gnuradio-with-packages = callPackage ../applications/misc/gnuradio/wrapper.nix {
+-    extraPackages = [ gnuradio-osmosdr ];
++    extraPackages = [ gnuradio-nacl gnuradio-osmosdr ];
    };
  
-@@ -15346,6 +15344,8 @@ aliases = with self; rec {
-   cool-old-term = cool-retro-term; # added 2015-01-31
-   cupsBjnp = cups-bjnp; # added 2016-01-02
-   firefoxWrapper = firefox-wrapper;
-+  gnuradio-full = gnuradio-with-packages; # 2016-01-30, deleted in master @ 2015-08
-+  gnuradio-wrapper = gnuradio-with-packages; # 2016-01-30, deleted in master @ 2015-08
-   haskell-ng = haskell;                 # 2015-04-19
-   haskellngPackages = haskellPackages;  # 2015-04-19
-   htmlTidy = html-tidy;  # added 2014-12-06
++  gnuradio-nacl = callPackage ../applications/misc/gnuradio-nacl { };
++
+   gnuradio-osmosdr = callPackage ../applications/misc/gnuradio-osmosdr { };
+ 
+   goldendict = callPackage ../applications/misc/goldendict { };
