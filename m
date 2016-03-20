@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make mkDerivation lazier
-Date: Thu, 17 Mar 2016 22:25:18 +0000
-Message-ID: <11094.c198108327@nixpkgs.nixlore.dev>
-In-Reply-To: <11094@nixpkgs.nixlore.dev>
-References: <11094@nixpkgs.nixlore.dev>
+Subject: Re: leksah does not start
+Date: Sun, 20 Mar 2016 22:58:48 +0000
+Message-ID: <11304.c199055873@nixpkgs.nixlore.dev>
+In-Reply-To: <11304@nixpkgs.nixlore.dev>
+References: <11304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11094#issuecomment-198108327
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11304#issuecomment-199055873
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti I’m sorry, I should have just implemented the function. I still intend to do this, but it hasn’t been on my priority list.
+Confirmed it didn't work in 15.09 but now works for me on master :+1:
