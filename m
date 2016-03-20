@@ -1,15 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "mbakke" <mbakke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crashplan: 3.6.4 -> 4.6.0
-Date: Sun, 20 Mar 2016 17:58:50 +0000
-Message-ID: <14066.c198974682@nixpkgs.nixlore.dev>
-In-Reply-To: <14066@nixpkgs.nixlore.dev>
-References: <14066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goPackages.oh: 2016-02-23 -> 2016-03-02
+Date: Sun, 20 Mar 2016 18:37:12 +0000
+Message-ID: <14085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14066#issuecomment-198974682
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14085
+X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-figured out the problem with `CrashPlan.desktop`, 447c97f has the fix for it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14085
+base-commit: 0e05d552f8cd88cf79750ab4e6af559e9ee6d88f
