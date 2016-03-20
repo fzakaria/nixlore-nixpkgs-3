@@ -1,37 +1,69 @@
-From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] gnuradio: 3.7.7.1 -> 3.7.8
-Date: Sun, 20 Mar 2016 23:45:11 +0000
-Message-ID: <14094.patch.bdecd50588c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] gnuradio: rename *-wrapper and *-full attributes to *-with-packages
+Date: Sun, 20 Mar 2016 23:45:12 +0000
+Message-ID: <14094.patch.0d2419a880ab@nixpkgs.nixlore.dev>
 In-Reply-To: <14094@nixpkgs.nixlore.dev>
 References: <14094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/bdecd50588c34afa047488d0025a8f8847673545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/0d2419a880abee6e76939c609d11f0f5e75079cf
 X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a4df29aee3a7d4a3955f42e64b9a4a0bb5c6585f)
----
- pkgs/applications/misc/gnuradio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Having both *-wrapper and *-full attribute names is rather confusing
+(what's the difference?). And further, both packages are named
+gnuradio-with-packages:
 
-diff --git a/pkgs/applications/misc/gnuradio/default.nix b/pkgs/applications/misc/gnuradio/default.nix
-index a5cc1ae09328..e7817dc5b524 100644
---- a/pkgs/applications/misc/gnuradio/default.nix
-+++ b/pkgs/applications/misc/gnuradio/default.nix
-@@ -23,11 +23,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "gnuradio-${version}";
--  version = "3.7.7.1";
-+  version = "3.7.8";
- 
-   src = fetchurl {
-     url = "http://gnuradio.org/releases/gnuradio/${name}.tar.gz";
--    sha256 = "0kjqav1rdyi60vq85djmigyrgh606ga625icwj15iarlqwzv29rb";
-+    sha256 = "0wj1rp8fdrmsfqbcaicvfxk71vkd9hcczmb1vrnvfzypnmacn6gy";
+  $ nix-env -f. -qaP ".*gnuradio.*"
+  gnuradio          gnuradio-3.7.7.1
+  gnuradio-osmosdr  gnuradio-osmosdr-0.1.4
+  gnuradio-full     gnuradio-with-packages-3.7.7.1
+  gnuradio-wrapper  gnuradio-with-packages-3.7.7.1
+
+Get rid of *-wrapper and rename *-full to *-with-packages, to align it
+with the package name.
+
+Now:
+
+  $ nix-env -f. -qaP ".*gnuradio.*"
+  gnuradio                gnuradio-3.7.7.1
+  gnuradio-osmosdr        gnuradio-osmosdr-0.1.4
+  gnuradio-with-packages  gnuradio-with-packages-3.7.7.1
+
+And you can customize the *-with-packages variant like this:
+
+  gnuradio-with-packages.override { extraPackages = [...]; }
+
+(cherry picked from commit e9ad37e231987d2834f4ba6c83375d424e574218)
+
+FOR STABLE BRANCH: I added backward compatibility aliases.
+---
+ pkgs/top-level/all-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2f99ac499920..54b78d0c2a63 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11460,9 +11460,7 @@ let
+     fftw = fftwFloat;
    };
  
-   buildInputs = [
+-  gnuradio-wrapper = callPackage ../applications/misc/gnuradio/wrapper.nix { };
+-
+-  gnuradio-full = gnuradio-wrapper.override {
++  gnuradio-with-packages = callPackage ../applications/misc/gnuradio/wrapper.nix {
+     extraPackages = [ gnuradio-osmosdr ];
+   };
+ 
+@@ -15346,6 +15344,8 @@ aliases = with self; rec {
+   cool-old-term = cool-retro-term; # added 2015-01-31
+   cupsBjnp = cups-bjnp; # added 2016-01-02
+   firefoxWrapper = firefox-wrapper;
++  gnuradio-full = gnuradio-with-packages; # 2016-01-30, deleted in master @ 2015-08
++  gnuradio-wrapper = gnuradio-with-packages; # 2016-01-30, deleted in master @ 2015-08
+   haskell-ng = haskell;                 # 2015-04-19
+   haskellngPackages = haskellPackages;  # 2015-04-19
+   htmlTidy = html-tidy;  # added 2014-12-06
