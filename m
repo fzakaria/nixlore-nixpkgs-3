@@ -1,46 +1,46 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] gnome-terminal: enable GNOME Shell search provider
-Date: Sun, 20 Mar 2016 23:43:38 +0000
-Message-ID: <14094.patch.53286a888625@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] newsbeuter: patch memory leak (close #12374)
+Date: Sun, 20 Mar 2016 23:43:39 +0000
+Message-ID: <14094.patch.28b60a660e5c@nixpkgs.nixlore.dev>
 In-Reply-To: <14094@nixpkgs.nixlore.dev>
 References: <14094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/53286a8886250ec1afce3364b44f048cd8e3cc12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14094/commits/28b60a660e5c587dfd5d07e036ec12ad8ec5ddac
 X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Silly ./configure, it looks for dbus file from gnome-shell in the
-installation tree of the package it is configuring. Fix by copying the
-needed file from gnome-shell before ./configure is run.
+vcunat fixed the patch hash.
 
-This change makes gnome-shell a build time dependency (not runtime).
-
-(cherry picked from commit 3d81213509e1933f03f3ad85b17e568ecc23bfd5)
+(cherry picked from commit 0eeda4e36fda48ad369e69f8c3b1678c2c46bdd6)
 ---
- .../gnome-3/3.16/core/gnome-terminal/default.nix         | 9 ++++++++-
+ .../networking/feedreaders/newsbeuter/default.nix        | 9 ++++++++-
  1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.16/core/gnome-terminal/default.nix b/pkgs/desktops/gnome-3/3.16/core/gnome-terminal/default.nix
-index c7432a760cf6..8be614f7397c 100644
---- a/pkgs/desktops/gnome-3/3.16/core/gnome-terminal/default.nix
-+++ b/pkgs/desktops/gnome-3/3.16/core/gnome-terminal/default.nix
-@@ -19,8 +19,15 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/networking/feedreaders/newsbeuter/default.nix b/pkgs/applications/networking/feedreaders/newsbeuter/default.nix
+index 8158c458afc7..ec604e9918bf 100644
+--- a/pkgs/applications/networking/feedreaders/newsbeuter/default.nix
++++ b/pkgs/applications/networking/feedreaders/newsbeuter/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, sqlite, curl, pkgconfig, libxml2, stfl, json-c-0-11, ncurses
+-, gettext, libiconv, makeWrapper, perl }:
++, gettext, libiconv, makeWrapper, perl, fetchpatch }:
  
-   nativeBuildInputs = [ pkgconfig intltool gnome_doc_utils which libuuid libxml2 desktop_file_utils ];
+ stdenv.mkDerivation rec {
+   name = "newsbeuter-2.9";
+@@ -22,6 +22,13 @@ stdenv.mkDerivation rec {
+     export LDFLAGS=-lncursesw
+   '';
  
-+  # Silly ./configure, it looks for dbus file from gnome-shell in the
-+  # installation tree of the package it is configuring.
-+  preConfigure = ''
-+    mkdir -p "$out/share/dbus-1/interfaces"
-+    cp "${gnome3.gnome_shell}/share/dbus-1/interfaces/org.gnome.ShellSearchProvider2.xml" "$out/share/dbus-1/interfaces"
-+  '';
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/akrennmair/newsbeuter/commit/cdacfbde9fe3ae2489fc96d35dfb7d263ab03f50.patch";
++      sha256 = "1lhvn63cqjpikwsr6zzndb1p5y140vvphlg85fazwx4xpzd856d9";
++    })
++  ];
 +
-   # FIXME: enable for gnome3
--  configureFlags = [ "--disable-search-provider" "--disable-migration" ];
-+  configureFlags = [ "--disable-migration" ];
+   installFlags = [ "DESTDIR=$(out)" "prefix=" ];
  
-   preFixup = ''
-     for f in "$out/libexec/gnome-terminal-server"; do
+   installPhase = stdenv.lib.optionalString stdenv.isDarwin ''
