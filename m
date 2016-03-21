@@ -1,8 +1,8 @@
 From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins: youcompleteme FIX #14006 No rule to make target 'ycm_support_libs'
-Date: Mon, 21 Mar 2016 18:13:02 +0000
-Message-ID: <14044.closed.1458583982@nixpkgs.nixlore.dev>
+Date: Mon, 21 Mar 2016 18:13:06 +0000
+Message-ID: <14044.reopened.1458583986@nixpkgs.nixlore.dev>
 In-Reply-To: <14044@nixpkgs.nixlore.dev>
 References: <14044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
