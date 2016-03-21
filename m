@@ -1,15 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: result symlink stops buildPythonPackage
-Date: Sun, 20 Mar 2016 22:19:58 +0000
-Message-ID: <14043.c199047252@nixpkgs.nixlore.dev>
-In-Reply-To: <14043@nixpkgs.nixlore.dev>
-References: <14043@nixpkgs.nixlore.dev>
+Subject: Re: Chromium is not built on unstable or master
+Date: Mon, 21 Mar 2016 08:00:33 +0000
+Message-ID: <14034.c199164056@nixpkgs.nixlore.dev>
+In-Reply-To: <14034@nixpkgs.nixlore.dev>
+References: <14034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14043#issuecomment-199047252
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14034#issuecomment-199164056
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the git history, I think I should cc @vcunat.
+This is not limited to unstable/master. 16.03 is also affected, but I just saw that @aszlig committed a bunch of changes related to https://github.com/NixOS/nixpkgs/issues/12794. Not sure if they fix this?
