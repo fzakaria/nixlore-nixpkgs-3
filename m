@@ -1,67 +1,33 @@
-From: "guaraqe" <guaraqe@openmailbox.org>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grive2: init at 0.5.0
-Date: Sun, 20 Mar 2016 23:52:47 +0000
-Message-ID: <14095.patch.1d09c97ac40d@nixpkgs.nixlore.dev>
-In-Reply-To: <14095@nixpkgs.nixlore.dev>
-References: <14095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [WIP] Gem with config
+Date: Mon, 21 Mar 2016 00:06:14 +0000
+Message-ID: <14096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14095/commits/1d09c97ac40dc3c1b780055409d57281c49f234a
-X-GitHub-Login: guaraqe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14096
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-grive2: update 0.5.0
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-grive2: various cosmetic changes
 ---
- pkgs/tools/filesystems/grive2/default.nix | 25 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/tools/filesystems/grive2/default.nix
 
-diff --git a/pkgs/tools/filesystems/grive2/default.nix b/pkgs/tools/filesystems/grive2/default.nix
-new file mode 100644
-index 000000000000..a3ee1b67bab2
---- /dev/null
-+++ b/pkgs/tools/filesystems/grive2/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchFromGitHub, pkgconfig, fetchurl, yajl, cmake, libgcrypt, curl, expat, boost, binutils }:
-+
-+stdenv.mkDerivation rec {
-+  version = "0.5.0";
-+  name = "grive2-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "vitalif";
-+    repo = "grive2";
-+    rev =  "v${version}";
-+    sha256 = "0gyic9228j25l5x8qj9xxxp2cgbw6y4skxqx0xrq6qilhv4lj23c";
-+  };
-+
-+  nativeBuildInputs = [ cmake pkgconfig ];
-+
-+  buildInputs = [ libgcrypt yajl curl expat stdenv boost binutils ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A console Google Drive client";
-+    homepage = https://github.com/vitalif/grive2;
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9729e2945d31..c3a689035244 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1867,6 +1867,8 @@ let
-     json_c = json-c-0-11; # won't configure with 0.12; others are vulnerable
-   };
- 
-+  grive2 = callPackage ../tools/filesystems/grive2 { };
-+
-   groff = callPackage ../tools/text/groff {
-     ghostscript = null;
-   };
+The goal of this PR was to move the application of the gemConfig inside of buildRubyGem so we can also benefit from those patches if buildRubyGem is used directly.
+
+The implementation is not entirely satisfying and I'm looking for feedback if it's possible to make it any shorter.
+
+The last commit is a different project and is WIP but I used it to test my changes.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14096
+base-commit: e45c1aad669f1aa1556f947a87dc9b5b7109243e
