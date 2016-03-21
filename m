@@ -1,15 +1,23 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Let the postfix package to use be customized
-Date: Mon, 21 Mar 2016 10:17:36 +0000
-Message-ID: <14101.c199211944@nixpkgs.nixlore.dev>
-In-Reply-To: <14101@nixpkgs.nixlore.dev>
-References: <14101@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: How to purge a packages state?
+Date: Mon, 21 Mar 2016 10:18:49 +0000
+Message-ID: <14099.c199212427@nixpkgs.nixlore.dev>
+In-Reply-To: <14099@nixpkgs.nixlore.dev>
+References: <14099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14101#issuecomment-199211944
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14099#issuecomment-199212427
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have mixed feelings about this PR. It is true that some packages offer this kind of `cfg.package` option and that adding such an option for Postfix, too, is consistent with that practice. On the other hand, the `package` option is genuinely redundant. One can achieve the exact same effect (and more) with the override from https://github.com/NixOS/nixpkgs/issues/14097#issue-142231484. So I wonder: given the fact that the `package` option doesn't add any functionality, why should we have it?
+@vcunat certainly! Yet what happens to state that gets stale because the package that introduced that state was removed? Are you guaranteed that the state is going to work across versions even with multiple intermediate ones skipped?
+
+This is probably getting even tricker as you have to keep track of the state introduced by each package (as future package might introduce different state, and won't be able to clean up state left behind by previous versions).
+
+And you also run into the following issue:
+
+Say version `A` introduces sate: `[W,X,Z]`, and version `B` introduces state: `[X, Y]`.
+
+When going from `A` to `B`, would you want to have `[W,Z]` purged? If it's not used with `B` anymore, it could be considered garbage, I assume? This is certainly quite a hard thing to get right.
