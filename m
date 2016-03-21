@@ -1,32 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: result symlink stops buildPythonPackage
-Date: Mon, 21 Mar 2016 09:57:03 +0000
-Message-ID: <14043.c199202397@nixpkgs.nixlore.dev>
-In-Reply-To: <14043@nixpkgs.nixlore.dev>
-References: <14043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] torch: add expression for Torch7 the machine-learning framework
+Date: Mon, 21 Mar 2016 10:03:35 +0000
+Message-ID: <13913.c199208031@nixpkgs.nixlore.dev>
+In-Reply-To: <13913@nixpkgs.nixlore.dev>
+References: <13913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14043#issuecomment-199202397
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13913#issuecomment-199208031
+X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, although if some python sources contained a symlink, we might get into problems. @domenkozar: any estimate if that's likely to happen?
+Travis failed to run the build due to some unrelated file `.../chromium/source/update.nix` which is missing. Could you please re-check?
 
-If that's possible, this should be a surer way:
-
-``` diff
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9729e29..d5381db 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -264,7 +264,7 @@ let
-       postUnpackHooks+=(_ensureNewerSources)
-       _ensureNewerSources() {
-         '${findutils}/bin/find' "$sourceRoot" \
--          '!' -newermt '${year}-01-01' -exec touch -d '${year}-01-02' '{}' '+'
-+          '!' -newermt '${year}-01-01' -exec touch -h -d '${year}-01-02' '{}' '+'
-       }
-     '');
-```
+Besides that, I think the request is ready for merging. It now shares luajit with luajitPackages which is an instance of luaPackages. This way, we may combine packages installed into ~/.luarocks with torch libaraies.
