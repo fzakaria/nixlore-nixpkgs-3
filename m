@@ -1,39 +1,38 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] virtinst: remove sqlalchemy7 dependency
-Date: Mon, 21 Mar 2016 22:48:58 +0000
-Message-ID: <14110.patch.8dd955cc1032@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] pythonPackages.webtest: 2.0.15 -> 2.0.20
+Date: Mon, 21 Mar 2016 22:48:59 +0000
+Message-ID: <14110.patch.41729a907476@nixpkgs.nixlore.dev>
 In-Reply-To: <14110@nixpkgs.nixlore.dev>
 References: <14110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14110/commits/8dd955cc10329cbe0461b69bd796ecbd06b8b441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14110/commits/41729a9074769ee5119d3ceb67547b93af03f8c9
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sqlalchemy is never used:
-
-```
-$ nix-shell default.nix -A virtinst
-$ unpackPhase && cd virtinst-*
-$ grep -r sqlalchemy .
-$
-```
 ---
- pkgs/applications/virtualization/virtinst/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/virtinst/default.nix b/pkgs/applications/virtualization/virtinst/default.nix
-index c9a62ce5f92b..6064972fe956 100644
---- a/pkgs/applications/virtualization/virtinst/default.nix
-+++ b/pkgs/applications/virtualization/virtinst/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a8e309953365..7b28cbceaadf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -22376,12 +22376,12 @@ in modules // {
  
-   pythonPath = with pythonPackages;
--    [ setuptools eventlet greenlet gflags netaddr sqlalchemy7 carrot routes
-+    [ setuptools eventlet greenlet gflags netaddr carrot routes
-       PasteDeploy m2crypto ipy twisted sqlalchemy_migrate
-       distutils_extra simplejson readline glanceclient cheetah lockfile httplib2
-       # !!! should libvirt be a build-time dependency?  Note that
+ 
+   webtest = buildPythonPackage rec {
+-    version = "2.0.15";
++    version = "2.0.20";
+     name = "webtest-${version}";
+ 
+     src = pkgs.fetchurl {
+-      url = "http://pypi.python.org/packages/source/W/WebTest/WebTest-${version}.zip";
+-      sha256 = "c320adc2cd862ea71ca9e2012e6157eb12f5f8d1632d1541f2eabf984aaa3ecc";
++      url = "http://pypi.python.org/packages/source/W/WebTest/WebTest-${version}.tar.gz";
++      sha256 = "0bv0qhdjakdsdgj4sk21gnpp8xp8bga4x03p6gjb83ihrsb7n4xv";
+     };
+ 
+     preConfigure = ''
