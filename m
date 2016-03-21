@@ -1,22 +1,19 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "mbakke" <mbakke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Documentation: How to use lib.optional keys with configuration.nix
-Date: Mon, 21 Mar 2016 01:20:23 +0000
-Message-ID: <14097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goPackages: rename "date" to "version"
+Date: Mon, 21 Mar 2016 01:27:25 +0000
+Message-ID: <14098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14097
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14098
+X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packages like `postfix` and `dovecot` come with `withMySQL` and `withPgSQL` options. 
+There are several goPackages with a `version` argument that is not currently used. And some put their semantic version in `date` to make it part of derivative name.
 
-I was unable to find the corresponding documentation on how to set those through the `configuration.nix` file. What I ended up with was (which feels wrong though):
-
-```
-  nixpkgs.config.packageOverrides = pkgs: { postfix = pkgs.postfix.override { withPgSQL = true; }; };
-```
+This PR renames "date" to "version" to make `buildFromGitHub` more consistent.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/14097
+GitHub: https://github.com/NixOS/nixpkgs/pull/14098
+base-commit: 9d629f52c8af151dc8f6ab4d5f347699bd1eea2a
