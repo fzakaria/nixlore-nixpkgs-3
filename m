@@ -1,15 +1,25 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grive2: init at 0.5.0
-Date: Mon, 21 Mar 2016 15:02:07 +0000
-Message-ID: <14095.c199327942@nixpkgs.nixlore.dev>
-In-Reply-To: <14095@nixpkgs.nixlore.dev>
-References: <14095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] grepmail: init at 5.3104 and some dependencies
+Date: Mon, 21 Mar 2016 15:11:14 +0000
+Message-ID: <14104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14095#issuecomment-199327942
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14104
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you please provide a gist/paste of the build error and the run-time error?
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14104
+base-commit: 4295ad5ee8a2dbe5c382f31f7fab2a14dc3eb751
