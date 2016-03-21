@@ -1,15 +1,26 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: How to use lib.optional keys with configuration.nix
-Date: Mon, 21 Mar 2016 10:19:02 +0000
-Message-ID: <14097.c199212508@nixpkgs.nixlore.dev>
-In-Reply-To: <14097@nixpkgs.nixlore.dev>
-References: <14097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Let the postfix package to use be customized
+Date: Mon, 21 Mar 2016 10:23:43 +0000
+Message-ID: <14101.c199213786@nixpkgs.nixlore.dev>
+In-Reply-To: <14101@nixpkgs.nixlore.dev>
+References: <14101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14097#issuecomment-199212508
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14101#issuecomment-199213786
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dovevot `package` option seems redundant to me and I'd be in favor of removing it.
+I'm all for a unified approach. Ideally, I'd prefer to actually just set `withPgSQL` in the `configuration.nix` file and not have to deal with explicitly overriding packages. The whole `withXXX` concept was quite hard to get working.
+
+Yet the `package` approach allows to write the services in a more compact fashion:
+
+```
+services.postfix {
+  enable = true;
+  package = pgks.postgres.override { withPgSQL = true };
+  hostname = "...";
+  ...
+}
+```
