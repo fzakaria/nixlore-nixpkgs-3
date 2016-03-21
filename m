@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/44] Use fix and extend function for all-packages.nix
-Date: Mon, 21 Mar 2016 21:29:25 +0000
-Message-ID: <14000.c199494038@nixpkgs.nixlore.dev>
-In-Reply-To: <14000@nixpkgs.nixlore.dev>
-References: <14000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] torch: add expression for Torch7 the machine-learning framework
+Date: Mon, 21 Mar 2016 22:16:40 +0000
+Message-ID: <13913.c199513435@nixpkgs.nixlore.dev>
+In-Reply-To: <13913@nixpkgs.nixlore.dev>
+References: <13913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14000#issuecomment-199494038
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13913#issuecomment-199513435
+X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been a major fan of these changes through their many iterations, but the way this is split up is just beautiful. I will recommend this PR as a followup to anyone wishing to learn more about how nixpkgs is structured after reading the nix pills.
+Unfortunately, introducing luajitPackages was a bit optimistic. Travis shows that some packages don't work with luajit. For example, lua-zlib links with -llua which AFAIK is not required when using luajit. I'll revert this change.
