@@ -1,15 +1,15 @@
-From: "namore" <namore@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rake: init at 11.1.1
-Date: Mon, 21 Mar 2016 13:35:32 +0000
-Message-ID: <13998.c199280285@nixpkgs.nixlore.dev>
-In-Reply-To: <13998@nixpkgs.nixlore.dev>
-References: <13998@nixpkgs.nixlore.dev>
+Subject: Re: result symlink stops buildPythonPackage
+Date: Mon, 21 Mar 2016 13:46:36 +0000
+Message-ID: <14043.c199287168@nixpkgs.nixlore.dev>
+In-Reply-To: <14043@nixpkgs.nixlore.dev>
+References: <14043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13998#issuecomment-199280285
-X-GitHub-Login: namore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14043#issuecomment-199287168
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm sorry if pull request was against wrong branch. I am still not quite sure which branch is best, staging or master perhaps? Will the package be available in the "15.09 channel" if it is merged into master or staging?
+The effect should be that the symlink _itself_ is touched instead of its target (no removals such as in your work-around). A quick search suggested that Linux and Darwin does support that.
