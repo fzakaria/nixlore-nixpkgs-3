@@ -1,15 +1,27 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustPackage does not execute unpackPhase
-Date: Mon, 21 Mar 2016 16:23:08 +0000
-Message-ID: <14076.c199364240@nixpkgs.nixlore.dev>
-In-Reply-To: <14076@nixpkgs.nixlore.dev>
-References: <14076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Rspamd 1.2.0
+Date: Mon, 21 Mar 2016 16:23:53 +0000
+Message-ID: <14106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14076#issuecomment-199364240
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14106
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aha, got it -- actually it fails not in `buildRustPackage`, but in `fetchcargo`!
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14106
+base-commit: e2cbf68786f288417f99d4a2ddc30c66ba5a807c
