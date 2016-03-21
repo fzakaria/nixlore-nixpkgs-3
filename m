@@ -1,19 +1,44 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libav: drop unused version 9.
-Date: Mon, 21 Mar 2016 17:32:54 +0000
-Message-ID: <14107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libav: drop unused version 9.
+Date: Mon, 21 Mar 2016 17:32:55 +0000
+Message-ID: <14107.patch.9ba1afb94b3f@nixpkgs.nixlore.dev>
+In-Reply-To: <14107@nixpkgs.nixlore.dev>
+References: <14107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14107/commits/9ba1afb94b3f5dda8bb171c56a7f60d15689b495
 X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-
-`nix-env -f . -qa --json >/dev/null`
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14107
-base-commit: d55248f4b45e82764d54e5bf5413632f7a0aa27a
+ pkgs/development/libraries/libav/default.nix | 1 -
+ pkgs/top-level/all-packages.nix              | 2 +-
+ 2 files changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libav/default.nix b/pkgs/development/libraries/libav/default.nix
+index 5b6e9c024b5c..4d5563adab02 100644
+--- a/pkgs/development/libraries/libav/default.nix
++++ b/pkgs/development/libraries/libav/default.nix
+@@ -27,7 +27,6 @@ with { inherit (stdenv.lib) optional optionals; };
+ let
+   result = {
+     libav_0_8 = libavFun "0.8.17" "31ace2daeb8c105deed9cd3476df47318d417714";
+-    libav_9   = libavFun   "9.18" "e10cde4587c4d4d3bb11d30c7b47e953664cd714";
+     libav_11  = libavFun  "11.6"  "2296cbd7afe98591eb164cebe436dcb5582efc9d";
+   };
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8d8a007525a9..7a9d4da264e3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7333,7 +7333,7 @@ let
+ 
+   libav = libav_11; # branch 11 is API-compatible with branch 10
+   libav_all = callPackage ../development/libraries/libav { };
+-  inherit (libav_all) libav_0_8 libav_9 libav_11;
++  inherit (libav_all) libav_0_8 libav_11;
+ 
+   libavc1394 = callPackage ../development/libraries/libavc1394 { };
+ 
