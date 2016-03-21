@@ -1,27 +1,21 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "guaraqe" <guaraqe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Documentation: How to purge a packages state?
-Date: Mon, 21 Mar 2016 08:20:09 +0000
-Message-ID: <14099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grive2: init at 0.5.0
+Date: Mon, 21 Mar 2016 08:43:27 +0000
+Message-ID: <14095.c199178709@nixpkgs.nixlore.dev>
+In-Reply-To: <14095@nixpkgs.nixlore.dev>
+References: <14095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14099
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14095#issuecomment-199178709
+X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I just ran into the issue of trying to do a force reinstall of gitlab (which brings in redis). I failed to find a command that would take care of purging all the state, should I have wanted to.
+So I:
+- changed to `fetchFromGitHub` and `sha256`
+- removed `buildPhase`
+- changed the platform to `linux`
+- built with sandboxing
 
-What I ended up with was:
-
-``` bash
-$ rm -fR /var/lib/redis
-$ rm -fR /var/gitlab
-$ dropdb gitlab
-$ dropuser gitlab
-```
-
-This seems far from perfect. Maybe I've just missed some documentation?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/14099
+I tried to remove either `stdenv` or `binutils` from `buildInputs`, but without binutils it didn't build and without `stdenv` it had runtime problems (I don't know how to explain).
