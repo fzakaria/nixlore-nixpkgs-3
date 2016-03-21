@@ -1,12 +1,12 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ruby-1.9.3 and bundler install issues
-Date: Sat, 19 Mar 2016 11:33:27 +0000
-Message-ID: <6577.closed.1458387207@nixpkgs.nixlore.dev>
-In-Reply-To: <6577@nixpkgs.nixlore.dev>
-References: <6577@nixpkgs.nixlore.dev>
+Subject: Re: document design behind `/run/opengl-driver`
+Date: Mon, 21 Mar 2016 13:18:08 +0000
+Message-ID: <6802.closed.1458566288@nixpkgs.nixlore.dev>
+In-Reply-To: <6802@nixpkgs.nixlore.dev>
+References: <6802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6802
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
