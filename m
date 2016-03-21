@@ -1,15 +1,19 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update Squid, Remove Old Versions for CVE-2016-2571
-Date: Mon, 21 Mar 2016 17:31:10 +0000
-Message-ID: <14087.c199390657@nixpkgs.nixlore.dev>
-In-Reply-To: <14087@nixpkgs.nixlore.dev>
-References: <14087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libav: drop unused version 9.
+Date: Mon, 21 Mar 2016 17:32:54 +0000
+Message-ID: <14107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14087#issuecomment-199390657
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14107
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll do the cherry-pickings as well, unless someone beats me to it
+###### Things done:
+
+`nix-env -f . -qa --json >/dev/null`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14107
+base-commit: d55248f4b45e82764d54e5bf5413632f7a0aa27a
