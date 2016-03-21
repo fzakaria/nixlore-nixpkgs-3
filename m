@@ -1,15 +1,15 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Rust updates
-Date: Mon, 21 Mar 2016 13:30:27 +0000
-Message-ID: <14088.c199277920@nixpkgs.nixlore.dev>
-In-Reply-To: <14088@nixpkgs.nixlore.dev>
-References: <14088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd: Pass `cryptsetup` to allow usage of `systemd-cryptsetup-generator` for `/etc/crypttab`
+Date: Mon, 21 Mar 2016 14:02:04 +0000
+Message-ID: <14074.c199297655@nixpkgs.nixlore.dev>
+In-Reply-To: <14074@nixpkgs.nixlore.dev>
+References: <14074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14088#issuecomment-199277920
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14074#issuecomment-199297655
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out I also had to update cargo-snapshot, now this is blocked by https://github.com/alexcrichton/git2-rs/issues/119
+Yes, move `systemd-cryptsetup-generator` into a separate derivation.
