@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Update Squid, Remove Old Versions for CVE-2016-2571
-Date: Mon, 21 Mar 2016 17:51:36 +0000
-Message-ID: <14087.c199400843@nixpkgs.nixlore.dev>
+Date: Mon, 21 Mar 2016 17:52:23 +0000
+Message-ID: <14087.c199401073@nixpkgs.nixlore.dev>
 In-Reply-To: <14087@nixpkgs.nixlore.dev>
 References: <14087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14087#issuecomment-199400843
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14087#issuecomment-199401073
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done
+Thank you!
