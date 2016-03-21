@@ -1,27 +1,38 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Rspamd 1.2.0
-Date: Mon, 21 Mar 2016 16:23:53 +0000
-Message-ID: <14106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rspamd: 1.1.3 -> 1.2.0
+Date: Mon, 21 Mar 2016 16:23:54 +0000
+Message-ID: <14106.patch.883f73f39d32@nixpkgs.nixlore.dev>
+In-Reply-To: <14106@nixpkgs.nixlore.dev>
+References: <14106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14106/commits/883f73f39d32c0acda63a20465601eedac34c5f2
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mail/rspamd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14106
-base-commit: e2cbf68786f288417f99d4a2ddc30c66ba5a807c
+diff --git a/pkgs/servers/mail/rspamd/default.nix b/pkgs/servers/mail/rspamd/default.nix
+index bd4f3db3ab5d..f3156afd97ac 100644
+--- a/pkgs/servers/mail/rspamd/default.nix
++++ b/pkgs/servers/mail/rspamd/default.nix
+@@ -6,13 +6,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "rspamd-${version}";
+-  version = "1.1.3";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "vstakhov";
+     repo = "rspamd";
+     rev = version;
+-    sha256 = "0mvh812a91yqynmcpv159dmkipx72fwg7rgscq7virzphchkbzvj";
++    sha256 = "00d9c9b8w6j0ls1w08bfghn4635as779b45vhhlv1f5wfzhxz6a1";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig perl ];
