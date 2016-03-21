@@ -1,72 +1,37 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "guaraqe" <guaraqe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] grepm: init at 0.6
-Date: Mon, 21 Mar 2016 15:11:18 +0000
-Message-ID: <14104.patch.a95583e7fd15@nixpkgs.nixlore.dev>
-In-Reply-To: <14104@nixpkgs.nixlore.dev>
-References: <14104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grive2: init at 0.5.0
+Date: Mon, 21 Mar 2016 15:19:02 +0000
+Message-ID: <14095.c199335253@nixpkgs.nixlore.dev>
+In-Reply-To: <14095@nixpkgs.nixlore.dev>
+References: <14095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14104/commits/a95583e7fd157ea9ef51f32a2e437be301ca751e
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14095#issuecomment-199335253
+X-GitHub-Login: guaraqe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/search/grepm/default.nix | 33 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/applications/search/grepm/default.nix
+The build error (no `binutils`) is due to the lack of `bfd.h`.
 
-diff --git a/pkgs/applications/search/grepm/default.nix b/pkgs/applications/search/grepm/default.nix
-new file mode 100644
-index 000000000000..99c149b79d9d
---- /dev/null
-+++ b/pkgs/applications/search/grepm/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchurl, perlPackages, mutt }:
-+
-+stdenv.mkDerivation rec {
-+  name = "grepm-${version}";
-+  version = "0.6";
-+
-+  src = fetchurl {
-+    url = "http://www.barsnick.net/sw/grepm";
-+    sha256 = "0ppprhfw06779hz1b10qvq62gsw73shccsav982dyi6xmqb6jqji";
-+  };
-+
-+  phases = [ "installPhase" ];
-+
-+  buildInputs = [ perlPackages.grepmail mutt ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp -a $src $out/bin/grepm
-+    chmod +x $out/bin/grepm
-+    sed -i \
-+      -e "s:^grepmail:${perlPackages.grepmail}/bin/grepmail:" \
-+      -e "s:^\( *\)mutt:\1${mutt}/bin/mutt:" \
-+      $out/bin/grepm
-+  '';
-+  
-+  meta = with stdenv.lib; {
-+    description = "Wrapper for grepmail utilizing mutt";
-+    homepage = http://www.barsnick.net/sw/grepm.html;
-+    license = licenses.free;
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.romildo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9729e2945d31..f21b30866107 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12318,6 +12318,8 @@ let
- 
-   grass = callPackage ../applications/gis/grass { };
- 
-+  grepm = callPackage ../applications/search/grepm { };
-+
-   grip = callPackage ../applications/misc/grip {
-     inherit (gnome) libgnome libgnomeui vte;
-   };
+The runtime error (no `stdenv`) is:
+```
+exception: /tmp/nix-build-grive2-0.5.0.drv-0/grive2-ae06eccb38b2fe250c9ddeac3e3973f80b8a0aa9-src/libgrive/src/util/OS.cc(57): Throw in function void gr::os::Stat(const string&, gr::DateTime*, off_t*, bool*)
+Dynamic exception type: boost::exception_detail::clone_impl<gr::os::Error>
+[gr::expt::BacktraceTag*] = #0 0x4a21a9 :0 gr::Exception::Exception()
+#1 0x49dda1 :0 gr::os::Error::Error()
+#2 0x49dc39 :0 gr::os::Stat(boost::filesystem::path const&, gr::DateTime*, long*, bool*)
+#3 0x468fcc :0 gr::Resource::FromLocal(gr::Val&)
+#4 0x449ead :0 gr::State::FromLocal(boost::filesystem::path const&, gr::Resource*, gr::Val&)
+#5 0x449eff :0 gr::State::FromLocal(boost::filesystem::path const&, gr::Resource*, gr::Val&)
+#6 0x44a602 :0 gr::State::FromLocal(boost::filesystem::path const&)
+#7 0x44782c :0 gr::Drive::DetectChanges()
+#8 0x43a1cb :0 Main(int, char**)
+#9 0x4385fb :0 main
+#10 0x7ff2e6cc1985 /nix/store/pv9sza1cf2kpawck7wbwdnhlip5h57lg-glibc-2.23/lib64/libc.so.6 __libc_start_main
+#11 0x4391e9 :0 _start
+
+2, "No such file or directory"[boost::errinfo_file_name_*] = ./CellDynamics(J. Simoes)/.#clustering-article.org
+[boost::errinfo_api_function_*] = stat
+```
+The same test works when both are there.
