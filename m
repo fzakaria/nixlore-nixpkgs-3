@@ -1,16 +1,15 @@
-From: "volhovm" <volhovm@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Minitube's play control icons are missing
-Date: Fri, 18 Mar 2016 16:39:44 +0000
-Message-ID: <13159.c198444811@nixpkgs.nixlore.dev>
-In-Reply-To: <13159@nixpkgs.nixlore.dev>
-References: <13159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Refactor uWSGI
+Date: Mon, 21 Mar 2016 16:13:38 +0000
+Message-ID: <13125.c199361040@nixpkgs.nixlore.dev>
+In-Reply-To: <13125@nixpkgs.nixlore.dev>
+References: <13125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13159#issuecomment-198444811
-X-GitHub-Login: volhovm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13125#issuecomment-199361040
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now having the same problem with `DeadBeef-0.7.0`:
-http://i.imgur.com/n5YwFFd.png
+@makefu I've applied your suggestion in (soon to be merged) https://github.com/abbradar/nixpkgs/commit/cd86f800cf9405eb24e5ee97086a70b451f70a17 . Thanks!
