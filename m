@@ -1,45 +1,23 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should make-wrapper.sh reset the extraFlagsArray?
-Date: Mon, 21 Mar 2016 15:25:08 +0000
-Message-ID: <2537.c199337965@nixpkgs.nixlore.dev>
-In-Reply-To: <2537@nixpkgs.nixlore.dev>
-References: <2537@nixpkgs.nixlore.dev>
+Subject: Re: Feature request: nixos-assimilate: Turn currently running system into NixOS
+Date: Tue, 22 Mar 2016 16:22:33 +0000
+Message-ID: <2079.c199888894@nixpkgs.nixlore.dev>
+In-Reply-To: <2079@nixpkgs.nixlore.dev>
+References: <2079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2537#issuecomment-199337965
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2079#issuecomment-199888894
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reasoning behind it is that you can programmatically change argument flags by invoking other programs in the wrapper (which is quite sensible):
-``` nix
-with import <nixpkgs> {};
+@aszlig I appreciate the update. I will have a cursory look at those test suites to see if there's anything easy to fix.
 
-stdenv.mkDerivation {
-  name = "test";
-  src = ./.;
+Where is the device-mapper module that will do the inode/block tagging? Is that part of libblockdev or is it still unwritten?
 
-  buildInputs = [ makeWrapper ];
+I still have a very nebulous picture of how it will all fit together. A repository tying them all together would be helpful. To that end, where can I find nixpart commits newer than 3 years ago?
 
-  installPhase = ''
-    mkdir -p $out/bin
-    echo -e '#!/bin/sh \necho "hello world, it’s a me, $@"' > $out/bin/hello
-    chmod +x $out/bin/hello
-    wrapProgram $out/bin/hello --run 'echo "WRAPPED!"' \
-                               --run 'extraFlagsArray+="Mario!"'
-  '';
-}
-```
-I tested it, making it local seems to work well and should decrease the likelyhood of an accidental bug:
-``` patch
-@@ -2,7 +2,7 @@ makeWrapper() {
-     local original=$1
-     local wrapper=$2
-     local params varName value command separator n fileNames
--    local argv0 flagsBefore flags
-+    local argv0 flagsBefore flags extraFlagsArray
+If the answers to most of these questions are going to be self-evident in two weeks or so, I'm fine with waiting. I don't want to distract you from actual progress when its unlikely I'll be able to contribute without the groundwork you're doing anyway.
 
-     mkdir -p "$(dirname $wrapper)"
-```
-A bit of documentation would be nice, though, _cf._ https://github.com/NixOS/nixpkgs/issues/12693
+Thanks for your efforts on what I consider a real killer app for NixOS.
