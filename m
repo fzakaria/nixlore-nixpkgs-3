@@ -1,47 +1,29 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "sheenobu" <sheenobu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Emacs freezes when loading tramp package
-Date: Tue, 22 Mar 2016 05:21:32 +0000
-Message-ID: <14113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mednaffe: init at 0.8
+Date: Tue, 22 Mar 2016 05:36:56 +0000
+Message-ID: <14114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14113
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14114
+X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Basic info
-
-To make sure that we are on the same page:
-- Kernel: (run `uname -a`)
-  - `Linux nixos 4.4.5 #1-NixOS SMP Wed Mar 9 23:35:58 UTC 2016 x86_64 GNU/Linux`
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-  - NixOS
-- Nix version: (run `nix-env --version`)
-  - `nix-env (Nix) 1.11.2`
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-  - `"16.09pre78848.9549257"`
-## Describe your issue here
-
-Emacs freezes when loading `tramp`.  I can't press any keys except `C-g` which quits the loading and there is still no `tramp` available.  Other packages that also depend on `tramp` therefore lead to a frozen emacs on startup and it won't be loaded.
-### Expected result
-
-Emacs loads the `tramp` package
-### Actual result
-
-Emacs freezes completely`
-### Steps to reproduce
-
-I am using `-Q` to tell emacs that it should not use any of my user config.
-```
-$ emacs -Q
-M-x eval-expression
-(require 'tramp)
-```
- or one-liner:
-```
-emacs -Q --eval "(require 'tramp)" 
-```
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/14113
+
+_Please note, that points are not mandatory, but rather desired._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14114
+base-commit: 6f5a71dec80142adea90f88d99e60bde3f566c00
