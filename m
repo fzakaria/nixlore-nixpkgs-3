@@ -1,15 +1,15 @@
-From: "joelmo" <joelmo@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: command-not-found is broken
-Date: Tue, 22 Mar 2016 09:16:12 +0000
-Message-ID: <14115.c199711358@nixpkgs.nixlore.dev>
-In-Reply-To: <14115@nixpkgs.nixlore.dev>
-References: <14115@nixpkgs.nixlore.dev>
+Subject: Re: Emacs freezes when loading tramp package
+Date: Tue, 22 Mar 2016 10:03:11 +0000
+Message-ID: <14113.c199728911@nixpkgs.nixlore.dev>
+In-Reply-To: <14113@nixpkgs.nixlore.dev>
+References: <14113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14115#issuecomment-199711358
-X-GitHub-Login: joelmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14113#issuecomment-199728911
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixos-channel-scripts/issues/4
+Okay just tried it in nixpkgs HEAD from github and it works.
