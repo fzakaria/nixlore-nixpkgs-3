@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive-new: deps for minted
-Date: Sun, 20 Mar 2016 22:16:27 +0000
-Message-ID: <10478.closed.1458512187@nixpkgs.nixlore.dev>
-In-Reply-To: <10478@nixpkgs.nixlore.dev>
-References: <10478@nixpkgs.nixlore.dev>
+Subject: Re: Lightdm does not "remember" user session
+Date: Tue, 22 Mar 2016 11:58:14 +0000
+Message-ID: <10349.c199778334@nixpkgs.nixlore.dev>
+In-Reply-To: <10349@nixpkgs.nixlore.dev>
+References: <10349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10478
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10349#issuecomment-199778334
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+On my unstable NixOS system `lightdm` is always pre-selecting the first entry in the sessions menu, and never remembers my last choice,
