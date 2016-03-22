@@ -1,17 +1,15 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Darwin ffmpeg
-Date: Tue, 22 Mar 2016 05:56:26 +0000
-Message-ID: <14036.c199649696@nixpkgs.nixlore.dev>
-In-Reply-To: <14036@nixpkgs.nixlore.dev>
-References: <14036@nixpkgs.nixlore.dev>
+Subject: Re: dropbox can't start due to missing libGL.so.1
+Date: Tue, 22 Mar 2016 06:14:34 +0000
+Message-ID: <13859.c199652445@nixpkgs.nixlore.dev>
+In-Reply-To: <13859@nixpkgs.nixlore.dev>
+References: <13859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14036#issuecomment-199649696
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13859#issuecomment-199652445
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@acowley as far as your third point goes, the `install_name_tool` mangling is only avoidable if we manage to reverse-engineer all of Apple's frameworks. Any volunteers? :)
-
-:+1:
+That issue _is_ open, and it has some "solutions", although not very user-friendly ones. Note that this has really not much to do with dropbox; various programs use libGL nowadays.
