@@ -1,50 +1,49 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] gnome-calculator: refactor wrapping variables in binaries
-Date: Tue, 22 Mar 2016 18:02:04 +0000
-Message-ID: <14121.patch.877a08b7d5b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] nautilus: refactor wrapping variables in binaries
+Date: Tue, 22 Mar 2016 18:02:05 +0000
+Message-ID: <14121.patch.4fc7fa9d1d85@nixpkgs.nixlore.dev>
 In-Reply-To: <14121@nixpkgs.nixlore.dev>
 References: <14121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14121/commits/877a08b7d5b7a50779539d6d41b81c7a80162a5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14121/commits/4fc7fa9d1d852065ff70d291e9748c410583b367
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/3.18/core/gnome-calculator/default.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ .../gnome-3/3.18/core/nautilus/default.nix       | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.18/core/gnome-calculator/default.nix b/pkgs/desktops/gnome-3/3.18/core/gnome-calculator/default.nix
-index 7ca66863d867..fef820010af9 100644
---- a/pkgs/desktops/gnome-3/3.18/core/gnome-calculator/default.nix
-+++ b/pkgs/desktops/gnome-3/3.18/core/gnome-calculator/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, intltool, fetchurl, pkgconfig, libxml2
--, bash, gtk3, glib, makeWrapper
-+, bash, gtk3, glib, wrapGAppsHook
- , itstool, gnome3, librsvg, gdk_pixbuf, mpfr, gmp }:
+diff --git a/pkgs/desktops/gnome-3/3.18/core/nautilus/default.nix b/pkgs/desktops/gnome-3/3.18/core/nautilus/default.nix
+index ff9f847d3cdd..e8fc41df9c07 100644
+--- a/pkgs/desktops/gnome-3/3.18/core/nautilus/default.nix
++++ b/pkgs/desktops/gnome-3/3.18/core/nautilus/default.nix
+@@ -1,21 +1,15 @@
+ { stdenv, fetchurl, pkgconfig, libxml2, dbus_glib, shared_mime_info, libexif
+ , gtk, gnome3, libunique, intltool, gobjectIntrospection
+-, libnotify, makeWrapper, exempi, librsvg, tracker }:
++, libnotify, wrapGAppsHook, exempi, librsvg, tracker }:
  
  stdenv.mkDerivation rec {
-@@ -9,16 +9,12 @@ stdenv.mkDerivation rec {
+   inherit (import ./src.nix fetchurl) name src;
  
-   propagatedUserEnvPkgs = [ gnome3.gnome_themes_standard ];
- 
--  buildInputs = [ bash pkgconfig gtk3 glib intltool itstool
+-  buildInputs = [ pkgconfig libxml2 dbus_glib shared_mime_info libexif gtk libunique intltool exempi librsvg
+-                  gnome3.gnome_desktop gnome3.adwaita-icon-theme
+-                  gnome3.gsettings_desktop_schemas libnotify makeWrapper tracker ];
 +  nativeBuildInputs = [ pkgconfig wrapGAppsHook ];
-+
-+  buildInputs = [ bash gtk3 glib intltool itstool
-                   libxml2 gnome3.gtksourceview mpfr gmp
-                   gdk_pixbuf gnome3.defaultIconTheme librsvg
--                  gnome3.gsettings_desktop_schemas makeWrapper ];
--
--  preFixup = ''
--    wrapProgram "$out/bin/gnome-calculator" \
--      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
--      --prefix XDG_DATA_DIRS : "${gnome3.gnome_themes_standard}/share:$out/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
--  '';
-+                  gnome3.gsettings_desktop_schemas gnome3.dconf ];
  
-   meta = with stdenv.lib; {
-     homepage = https://wiki.gnome.org/action/show/Apps/Calculator;
+-  preFixup = ''
+-    wrapProgram "$out/bin/nautilus" \
+-      --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
+-      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
+-      --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:$out/share" \
+-      --suffix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
+-  '';
++  buildInputs = [ libxml2 dbus_glib shared_mime_info libexif gtk libunique intltool exempi librsvg
++                  gnome3.gnome_desktop gnome3.adwaita-icon-theme
++                  gnome3.gsettings_desktop_schemas gnome3.dconf libnotify tracker ];
+ 
+   patches = [ ./extension_dir.patch ];
+ 
