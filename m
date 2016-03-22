@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: network-manager: uses hardcoded path to ping
-Date: Tue, 22 Mar 2016 20:35:55 +0000
-Message-ID: <14103.c200010068@nixpkgs.nixlore.dev>
-In-Reply-To: <14103@nixpkgs.nixlore.dev>
-References: <14103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capybara-webkit: gem needs qt5Full
+Date: Tue, 22 Mar 2016 20:42:47 +0000
+Message-ID: <14102.merged.1458679367@nixpkgs.nixlore.dev>
+In-Reply-To: <14102@nixpkgs.nixlore.dev>
+References: <14102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14103#issuecomment-200010068
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14102
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg To apply it to the system profile, do the following (assuming that you have made your changes on top of `nixos-unstable` or your other channel of choice to minimize rebuilds): `nixos-rebuild switch -I nixpkgs=path/to/your/nixpkgs`
+Merged into master as b6c5879549c9c8a7bec04bde97ba320ae04ffbae.
