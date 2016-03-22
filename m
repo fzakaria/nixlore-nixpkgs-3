@@ -1,23 +1,31 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: network-manager: uses hardcoded path to ping
-Date: Tue, 22 Mar 2016 12:05:37 +0000
-Message-ID: <14103.c199781654@nixpkgs.nixlore.dev>
-In-Reply-To: <14103@nixpkgs.nixlore.dev>
-References: <14103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quassel: fix sources
+Date: Tue, 22 Mar 2016 12:11:40 +0000
+Message-ID: <14118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14103#issuecomment-199781654
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14118
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, I don't know what exactly network-manager is trying to do, but I had a quick look through the nm source, and it seems like adding this to the preConfigure phase does the trick:
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Refer to: https://github.com/peterhoeg/nixpkgs/blob/nm_ping/pkgs/tools/networking/network-manager/default.nix#L18-L19
+---
 
-```
-substituteInPlace src/devices/nm-device.c --replace /usr/bin/ping /var/setuid-wrappers/ping
-```
+Fixes changes after #14080 where the updated hash was missing.
 
-I have managed to build a new packge with this, but as I haven't figured out how to install that to the system profile for it to actually take effect, I haven't tested it yet.
+Put the source in a common file so there is only one place to update.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14118
+base-commit: 9bb2dd5e10adcf78cd6a0aa13ae04e1a9e429903
