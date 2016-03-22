@@ -1,16 +1,15 @@
-From: "seanstrom" <seanstrom@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of chromium-source
-Date: Mon, 21 Mar 2016 06:16:22 +0000
-Message-ID: <12794.c199144151@nixpkgs.nixlore.dev>
-In-Reply-To: <12794@nixpkgs.nixlore.dev>
-References: <12794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Hardened compiler flags by default
+Date: Tue, 22 Mar 2016 02:13:09 +0000
+Message-ID: <12895.c199586166@nixpkgs.nixlore.dev>
+In-Reply-To: <12895@nixpkgs.nixlore.dev>
+References: <12895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12794#issuecomment-199144151
-X-GitHub-Login: seanstrom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12895#issuecomment-199586166
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aszlig There's reference to the old path of the update.nix file on line 33 of this file:
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/browsers/google-chrome/default.nix
+Merged in staging to add gcc 5 again.
