@@ -1,25 +1,40 @@
-From: "cgonyeo" <cgonyeo@users.noreply.github.com>
+From: "Derek Gonyeo" <derek@gonyeo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rkt: v1.1.0 -> v1.2.0
-Date: Tue, 22 Mar 2016 22:01:00 +0000
-Message-ID: <14130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rkt: v1.1.0 -> v1.2.0
+Date: Tue, 22 Mar 2016 22:01:01 +0000
+Message-ID: <14130.patch.587fbb5b158b@nixpkgs.nixlore.dev>
+In-Reply-To: <14130@nixpkgs.nixlore.dev>
+References: <14130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14130/commits/587fbb5b158b92ed7ed47737aab0c126bd225f87
 X-GitHub-Login: cgonyeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14130
-base-commit: ba78130c21568d94ca4fddb5e9048194fd541945
+ pkgs/applications/virtualization/rkt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/rkt/default.nix b/pkgs/applications/virtualization/rkt/default.nix
+index 713928eafedd..4845d0b6065d 100644
+--- a/pkgs/applications/virtualization/rkt/default.nix
++++ b/pkgs/applications/virtualization/rkt/default.nix
+@@ -9,7 +9,7 @@ let
+   stage1Flavours = [ "coreos" "fly" "host" ];
+ 
+ in stdenv.mkDerivation rec {
+-  version = "1.1.0";
++  version = "1.2.0";
+   name = "rkt-${version}";
+   BUILDDIR="build-${name}";
+ 
+@@ -17,7 +17,7 @@ in stdenv.mkDerivation rec {
+       rev = "v${version}";
+       owner = "coreos";
+       repo = "rkt";
+-      sha256 = "1pl5gbfd9wr8nh2h249g7sjs31jz21g24mw375zki9gdhhnpn570";
++      sha256 = "0icsrh118mm3rabbcr0gd3b22m5rizdbqlrfp9d79g591p7bjh38";
+   };
+ 
+   stage1BaseImage = fetchurl {
