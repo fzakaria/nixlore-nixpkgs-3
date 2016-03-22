@@ -1,64 +1,50 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] evince: refactor wrapping variables in binaries
-Date: Tue, 22 Mar 2016 18:02:03 +0000
-Message-ID: <14121.patch.e4d8d4d23459@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] gnome-calculator: refactor wrapping variables in binaries
+Date: Tue, 22 Mar 2016 18:02:04 +0000
+Message-ID: <14121.patch.877a08b7d5b7@nixpkgs.nixlore.dev>
 In-Reply-To: <14121@nixpkgs.nixlore.dev>
 References: <14121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14121/commits/e4d8d4d234597cd5bc92776b7119fef8a1c388e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14121/commits/877a08b7d5b7a50779539d6d41b81c7a80162a5f
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/3.18/core/evince/default.nix        | 17 +++++------------
- 1 file changed, 5 insertions(+), 12 deletions(-)
+ .../gnome-3/3.18/core/gnome-calculator/default.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.18/core/evince/default.nix b/pkgs/desktops/gnome-3/3.18/core/evince/default.nix
-index 3220e9060643..3229d10104da 100644
---- a/pkgs/desktops/gnome-3/3.18/core/evince/default.nix
-+++ b/pkgs/desktops/gnome-3/3.18/core/evince/default.nix
-@@ -1,6 +1,6 @@
- { fetchurl, stdenv, pkgconfig, intltool, perl, perlXMLParser, libxml2
- , glib, gtk3, pango, atk, gdk_pixbuf, shared_mime_info, itstool, gnome3
--, poppler, ghostscriptX, djvulibre, libspectre, libsecret , makeWrapper
-+, poppler, ghostscriptX, djvulibre, libspectre, libsecret , wrapGAppsHook
- , librsvg, gobjectIntrospection
- , recentListSize ? null # 5 is not enough, allow passing a different number
- , supportXPS ? false    # Open XML Paper Specification via libgxps
-@@ -9,13 +9,15 @@
- stdenv.mkDerivation rec {
-   inherit (import ./src.nix fetchurl) name src;
+diff --git a/pkgs/desktops/gnome-3/3.18/core/gnome-calculator/default.nix b/pkgs/desktops/gnome-3/3.18/core/gnome-calculator/default.nix
+index 7ca66863d867..fef820010af9 100644
+--- a/pkgs/desktops/gnome-3/3.18/core/gnome-calculator/default.nix
++++ b/pkgs/desktops/gnome-3/3.18/core/gnome-calculator/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, intltool, fetchurl, pkgconfig, libxml2
+-, bash, gtk3, glib, makeWrapper
++, bash, gtk3, glib, wrapGAppsHook
+ , itstool, gnome3, librsvg, gdk_pixbuf, mpfr, gmp }:
  
+ stdenv.mkDerivation rec {
+@@ -9,16 +9,12 @@ stdenv.mkDerivation rec {
+ 
+   propagatedUserEnvPkgs = [ gnome3.gnome_themes_standard ];
+ 
+-  buildInputs = [ bash pkgconfig gtk3 glib intltool itstool
 +  nativeBuildInputs = [ pkgconfig wrapGAppsHook ];
 +
-   buildInputs = [
--    pkgconfig intltool perl perlXMLParser libxml2
-+    intltool perl perlXMLParser libxml2
-     glib gtk3 pango atk gdk_pixbuf gobjectIntrospection
-     itstool gnome3.adwaita-icon-theme
-     gnome3.libgnome_keyring gnome3.gsettings_desktop_schemas
-     poppler ghostscriptX djvulibre libspectre
--    makeWrapper libsecret librsvg gnome3.adwaita-icon-theme
-+    libsecret librsvg gnome3.adwaita-icon-theme gnome3.dconf
-   ] ++ stdenv.lib.optional supportXPS gnome3.libgxps;
- 
-   configureFlags = [
-@@ -37,15 +39,6 @@ stdenv.mkDerivation rec {
-       sed -i 's/\(if (++n_items == \)5\(.*\)/\1${builtins.toString recentListSize}\2/' shell/ev-window.c
-     '';
- 
++  buildInputs = [ bash gtk3 glib intltool itstool
+                   libxml2 gnome3.gtksourceview mpfr gmp
+                   gdk_pixbuf gnome3.defaultIconTheme librsvg
+-                  gnome3.gsettings_desktop_schemas makeWrapper ];
+-
 -  preFixup = ''
--    # Tell Glib/GIO about the MIME info directory, which is used
--    # by `g_file_info_get_content_type ()'.
--    wrapProgram "$out/bin/evince" \
+-    wrapProgram "$out/bin/gnome-calculator" \
 -      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
--      --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:${gtk3}/share:${shared_mime_info}/share:$out/share:$GSETTINGS_SCHEMAS_PATH"
--
+-      --prefix XDG_DATA_DIRS : "${gnome3.gnome_themes_standard}/share:$out/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
 -  '';
--
-   doCheck = false; # would need pythonPackages.dogTail, which is missing
++                  gnome3.gsettings_desktop_schemas gnome3.dconf ];
  
    meta = with stdenv.lib; {
+     homepage = https://wiki.gnome.org/action/show/Apps/Calculator;
