@@ -1,30 +1,60 @@
-From: "otwieracz" <otwieracz@users.noreply.github.com>
+From: "Slawomir Gonet" <slawek@otwiera.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] utox: 0.5.0 -> 0.7.0, libtoxcore: 20160131 -> 20160319
-Date: Tue, 22 Mar 2016 07:43:03 +0000
-Message-ID: <14116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] utox: 0.5.0 -> 0.7.0, libtoxcore: 20160131 -> 20160319
+Date: Tue, 22 Mar 2016 07:43:04 +0000
+Message-ID: <14116.patch.eddb7a55f8e0@nixpkgs.nixlore.dev>
+In-Reply-To: <14116@nixpkgs.nixlore.dev>
+References: <14116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14116/commits/eddb7a55f8e04ee418f721c0353c46eddf42178d
 X-GitHub-Login: otwieracz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
 ---
+ .../networking/instant-messengers/utox/default.nix          | 4 ++--
+ pkgs/development/libraries/libtoxcore/new-api/default.nix   | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-_Please note, that points are not mandatory, but rather desired._
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14116
-base-commit: 4aca172b19a4f5958a1b60aeb51816ae341a2c71
+diff --git a/pkgs/applications/networking/instant-messengers/utox/default.nix b/pkgs/applications/networking/instant-messengers/utox/default.nix
+index 55ec1560c5e5..0ae0cca59918 100644
+--- a/pkgs/applications/networking/instant-messengers/utox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/utox/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "utox-${version}";
+-  version = "0.5.0";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "GrayHatter";
+     repo = "uTox";
+     rev = "v${version}";
+-    sha256 = "074wa0np8hyqwy9xqgyyds94pdfv2i1jh019m98d8apxc5vn36wk";
++    sha256 = "1md8fw6zqd3giskd89i56dgrsl83vn27xwr8k22263wkj1fxxw4c";
+   };
+ 
+   buildInputs = [ pkgconfig libtoxcore-dev dbus libvpx libX11 openal freetype
+diff --git a/pkgs/development/libraries/libtoxcore/new-api/default.nix b/pkgs/development/libraries/libtoxcore/new-api/default.nix
+index 5bb0427f1813..9702fbd02da3 100644
+--- a/pkgs/development/libraries/libtoxcore/new-api/default.nix
++++ b/pkgs/development/libraries/libtoxcore/new-api/default.nix
+@@ -2,13 +2,13 @@
+ , libvpx, check, libconfig, pkgconfig }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "tox-core-dev-20160131";
++  name = "tox-core-dev-20160319";
+ 
+   src = fetchFromGitHub {
+     owner  = "irungentoo";
+     repo   = "toxcore";
+-    rev    = "94cc8b11ff473064526737936f64b6f9a19c239d";
+-    sha256 = "0njara08p5vmhs6kp04b7gxw8l6xrlmwnlb76n2g96v0rn0i9k2w";
++    rev    = "532629d486e3361c7d8d95b38293cc7d61dc4ee5";
++    sha256 = "0x8mjrjiafgia9vy7w4zhfzicr2fljx8xgm2ppi4kva2r2z1wm2f";
+   };
+ 
+   NIX_LDFLAGS = "-lgcc_s";
