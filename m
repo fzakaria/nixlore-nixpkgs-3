@@ -1,30 +1,43 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] Use wrapGAppsHook to wrap environment variables in some gnome3 applications
-Date: Tue, 22 Mar 2016 18:02:00 +0000
-Message-ID: <14121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] dconf-editor: refactor wrapping variables in binaries
+Date: Tue, 22 Mar 2016 18:02:01 +0000
+Message-ID: <14121.patch.416f10528a64@nixpkgs.nixlore.dev>
+In-Reply-To: <14121@nixpkgs.nixlore.dev>
+References: <14121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14121/commits/416f10528a64515f20715001bdfdcdf2c1b9b7fd
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-Partially fixes issue #14120 
-
-cc @lethalman
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14121
-base-commit: f881bb06b1c0e0f36239a05af8472e0d3828667a
+ .../gnome-3/3.18/core/dconf-editor/default.nix        | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/3.18/core/dconf-editor/default.nix b/pkgs/desktops/gnome-3/3.18/core/dconf-editor/default.nix
+index 5b2b055fe668..bf39965bf779 100644
+--- a/pkgs/desktops/gnome-3/3.18/core/dconf-editor/default.nix
++++ b/pkgs/desktops/gnome-3/3.18/core/dconf-editor/default.nix
+@@ -1,16 +1,13 @@
+ { stdenv, fetchurl, vala, libxslt, pkgconfig, glib, dbus_glib, gnome3
+-, libxml2, intltool, docbook_xsl_ns, docbook_xsl, makeWrapper }:
++, libxml2, intltool, docbook_xsl_ns, docbook_xsl, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   inherit (import ./src.nix fetchurl) name src;
+ 
+-  buildInputs = [ vala libxslt pkgconfig glib dbus_glib gnome3.gtk libxml2 gnome3.defaultIconTheme
+-                  intltool docbook_xsl docbook_xsl_ns makeWrapper gnome3.dconf ];
++  nativeBuildInputs = [ pkgconfig wrapGAppsHook ];
+ 
+-  preFixup = ''
+-    wrapProgram "$out/bin/dconf-editor" \
+-      --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
+-  '';
++  buildInputs = [ vala libxslt glib dbus_glib gnome3.gtk libxml2 gnome3.defaultIconTheme
++                  intltool docbook_xsl docbook_xsl_ns gnome3.dconf ];
+ 
+   meta = with stdenv.lib; {
+     platforms = platforms.linux;
