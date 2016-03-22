@@ -1,25 +1,38 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oh-my-zsh: 2016-03-11 -> 2016-03-19
-Date: Tue, 22 Mar 2016 22:05:19 +0000
-Message-ID: <14131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oh-my-zsh: 2016-03-11 -> 2016-03-19
+Date: Tue, 22 Mar 2016 22:05:20 +0000
+Message-ID: <14131.patch.00db6a67f1a0@nixpkgs.nixlore.dev>
+In-Reply-To: <14131@nixpkgs.nixlore.dev>
+References: <14131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14131/commits/00db6a67f1a0d4b1604b050397115f9bb41727af
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14131
-base-commit: ba78130c21568d94ca4fddb5e9048194fd541945
+ pkgs/shells/oh-my-zsh/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/oh-my-zsh/default.nix b/pkgs/shells/oh-my-zsh/default.nix
+index 715c5ab767b9..e8c0aef8c78f 100644
+--- a/pkgs/shells/oh-my-zsh/default.nix
++++ b/pkgs/shells/oh-my-zsh/default.nix
+@@ -7,12 +7,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "oh-my-zsh-git-${version}";
+-  version = "2016-03-11";
++  version = "2016-03-19";
+ 
+   src = fetchgit {
+     url = "https://github.com/robbyrussell/oh-my-zsh";
+-    rev = "83cf8dc16f51babbb0193c5b97e568739c1f40de";
+-    sha256 = "0lxs7c89c7ib7a1rfsdpc30gxi2q35mapcv2q44rlclv26nikkjv";
++    rev = "8ac1859f377b5292597f11f5973bae1ebc8e2dce";
++    sha256 = "1zq3rps1jqw1gmhqsmcz38c0c1mk5d3z3n8m34v8k5zsfh5y4bha";
+   };
+ 
+   phases = "installPhase";
