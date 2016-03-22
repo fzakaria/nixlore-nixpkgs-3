@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-terminal: refactor wrapping variables in binaries
-Date: Tue, 22 Mar 2016 12:33:42 +0000
-Message-ID: <14117.c199788640@nixpkgs.nixlore.dev>
-In-Reply-To: <14117@nixpkgs.nixlore.dev>
-References: <14117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mednaffe: init at 0.8
+Date: Tue, 22 Mar 2016 12:40:06 +0000
+Message-ID: <14114.c199791801@nixpkgs.nixlore.dev>
+In-Reply-To: <14114@nixpkgs.nixlore.dev>
+References: <14114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14117#issuecomment-199788640
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14114#issuecomment-199791801
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks fine thanks.
+The `meta.version` attribute is still present. Other than that, this looks ready to go.
