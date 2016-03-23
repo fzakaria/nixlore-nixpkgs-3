@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vacuum: port to mkDerivation, add zlib for hydra failure
-Date: Wed, 23 Mar 2016 14:26:26 +0000
-Message-ID: <14161.merged.1458743186@nixpkgs.nixlore.dev>
-In-Reply-To: <14161@nixpkgs.nixlore.dev>
-References: <14161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeblocks: add libX11 build dependency to fix 16.03 hydra build
+Date: Wed, 23 Mar 2016 14:26:38 +0000
+Message-ID: <14154.c200367185@nixpkgs.nixlore.dev>
+In-Reply-To: <14154@nixpkgs.nixlore.dev>
+References: <14154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14161
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14154#issuecomment-200367185
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b7df9032c723bd7fb681c4b82d3061f4d8ac9c3.
+Travis failure is due to exceeding the log length, this looks ok to me.
