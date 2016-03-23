@@ -1,28 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slic3r: Add ModuleBuild to BuildInputs, to fix hydra build
-Date: Wed, 23 Mar 2016 02:02:35 +0000
-Message-ID: <14136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slic3r: Add ModuleBuild to BuildInputs, due to http://hydra.nixos.org/build/33298227/nixlog/1
+Date: Wed, 23 Mar 2016 02:02:36 +0000
+Message-ID: <14136.patch.29cf3ecd7816@nixpkgs.nixlore.dev>
+In-Reply-To: <14136@nixpkgs.nixlore.dev>
+References: <14136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14136/commits/29cf3ecd78166fa1affd6a8202080ceb0b6dfcd2
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing on 16.03, please backport.
-###### Things done:
-- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-http://hydra.nixos.org/build/33298227/nixlog/1
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14136
-base-commit: 6f5a71dec80142adea90f88d99e60bde3f566c00
+ pkgs/applications/misc/slic3r/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/slic3r/default.nix b/pkgs/applications/misc/slic3r/default.nix
+index 1a5fa03c54ca..5dd9795fba05 100644
+--- a/pkgs/applications/misc/slic3r/default.nix
++++ b/pkgs/applications/misc/slic3r/default.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     EncodeLocale MathClipper ExtUtilsXSpp threads
+     MathConvexHullMonotoneChain MathGeometryVoronoi MathPlanePath Moo
+     IOStringy ClassXSAccessor Wx GrowlGNTP NetDBus ImportInto XMLSAX
+-    ExtUtilsMakeMaker OpenGL WxGLCanvas
++    ExtUtilsMakeMaker OpenGL WxGLCanvas ModuleBuild
+   ];
+ 
+   desktopItem = makeDesktopItem {
