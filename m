@@ -1,32 +1,32 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "sheenobu" <sheenobu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arangodb: fix gcc5 build
-Date: Wed, 23 Mar 2016 05:11:16 +0000
-Message-ID: <14141.patch.037e815787ab@nixpkgs.nixlore.dev>
-In-Reply-To: <14141@nixpkgs.nixlore.dev>
-References: <14141@nixpkgs.nixlore.dev>
+Subject: i3-gaps as a package/package option?
+Date: Wed, 23 Mar 2016 05:13:04 +0000
+Message-ID: <14142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14141/commits/037e815787abbb0955ea3d954794e0eac0493bc2
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14142
+X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/33263863/nixlog/1/raw
----
- pkgs/servers/nosql/arangodb/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Basic info
 
-diff --git a/pkgs/servers/nosql/arangodb/default.nix b/pkgs/servers/nosql/arangodb/default.nix
-index 4ff12f630c9b..7ccd29bc783a 100644
---- a/pkgs/servers/nosql/arangodb/default.nix
-+++ b/pkgs/servers/nosql/arangodb/default.nix
-@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
-     openssl zlib python gyp go readline
-   ];
- 
-+  NIX_CFLAGS_COMPILE = "-Wno-error=strict-overflow";
-+
-   configureFlagsArray = [ "--with-openssl-lib=${openssl}/lib" ];
- 
-   patchPhase = ''
+Does it make sense to have i3-gaps as a package and/or windowManager option? If I understand the releases seem to match up (i3-4.11 and i3-gaps-4.11 are the same aside from the gaps additions).
+ide from the gaps additions).
+
+Maybe:
+
+```
+services.xserver = {
+  windowManager = {
+    i3 {
+       enable = true;
+       gaps = true;
+    }
+  }
+}
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14142
