@@ -1,21 +1,35 @@
-From: "jefdaj" <jefdaj@users.noreply.github.com>
+From: "Jeffrey David Johnson" <jefdaj@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] r-modules: update CRAN, add Bioconductor data packages
-Date: Wed, 23 Mar 2016 06:11:53 +0000
-Message-ID: <14144@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] r-modules: update CRAN, add Bioconductor data pkgs
+Date: Wed, 23 Mar 2016 06:11:54 +0000
+Message-ID: <14144.patch.66bcbfb93df1@nixpkgs.nixlore.dev>
+In-Reply-To: <14144@nixpkgs.nixlore.dev>
+References: <14144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14144/commits/66bcbfb93df1a8950a548dfa83eaf16fb729efbb
 X-GitHub-Login: jefdaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main change is I added the Bioconductor Annotation and Experiment data repositories. Many of the currently "broken" Bioconductor packages just depend on them, so they can be un-broken soon!
-
-I'm also writing a big shell script (see [here](https://gist.github.com/jefdaj/613bc2fca9a140159263) for current version) that will help test builds of the individual packages and mark them as broken/unbroken, but I think it's cleaner if I put that in a different PR once it's ready. For now, I just checked that rPackages evaluates using `nix-build test-evaluation.nix --dry-run`, and removed a few old packages from `default.nix` that were preventing it.
-
-I also tweaked `generate-r-packages.R` to download using `wget` instead of `nix-prefetch-url` and removed the "s" in some `https://` repository urls because they were causing errors. If that's just my machine though, feel free to remove those changes!
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14144
-base-commit: bcb030a5a430ef6b2f4af848c5c146f054ed495f
+ .../r-modules/bioc-annotation-packages.nix    |  904 ++++++
+ .../r-modules/bioc-experiment-packages.nix    |  266 ++
+ pkgs/development/r-modules/bioc-packages.nix  |  582 ++--
+ pkgs/development/r-modules/cran-packages.nix  | 2837 +++++++++--------
+ pkgs/development/r-modules/default.nix        |   21 +-
+ .../r-modules/generate-r-packages.R           |   48 +-
+ 6 files changed, 3098 insertions(+), 1560 deletions(-)
+ create mode 100644 pkgs/development/r-modules/bioc-annotation-packages.nix
+ create mode 100644 pkgs/development/r-modules/bioc-experiment-packages.nix
+
+[nixlore: this patch is 1614900 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/r-modules/bioc-annotation-packages.nix b/pkgs/development/r-modules/bioc-annotation-packages.nix
+diff --git a/pkgs/development/r-modules/bioc-experiment-packages.nix b/pkgs/development/r-modules/bioc-experiment-packages.nix
+diff --git a/pkgs/development/r-modules/bioc-packages.nix b/pkgs/development/r-modules/bioc-packages.nix
+diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+diff --git a/pkgs/development/r-modules/generate-r-packages.R b/pkgs/development/r-modules/generate-r-packages.R
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/66bcbfb93df1a8950a548dfa83eaf16fb729efbb.patch
