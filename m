@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clementineFree: fix gcc5 build
-Date: Wed, 23 Mar 2016 12:31:52 +0000
-Message-ID: <14152.c200328674@nixpkgs.nixlore.dev>
-In-Reply-To: <14152@nixpkgs.nixlore.dev>
-References: <14152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: init at 2.0.1
+Date: Wed, 23 Mar 2016 12:32:12 +0000
+Message-ID: <14124.c200328729@nixpkgs.nixlore.dev>
+In-Reply-To: <14124@nixpkgs.nixlore.dev>
+References: <14124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14152#issuecomment-200328674
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14124#issuecomment-200328729
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @ttuegel and @jraygauthier to be potential reviewers
+My understanding is the policies aren't so well defined or strictly enforced. I've counted many people in #nixos on Freenode wanting to use and bundle slack, and until recently was broken. Other than policy, many users will be happy for this. Other than policy, is there a reason to _not_ backport it to the next release? This isn't a small program few people use.
