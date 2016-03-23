@@ -1,25 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pptp: 1.7.2 -> 1.8.0
-Date: Wed, 23 Mar 2016 23:03:05 +0000
-Message-ID: <14171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pptp: 1.7.2 -> 1.8.0
+Date: Wed, 23 Mar 2016 23:03:06 +0000
+Message-ID: <14171.c200576045@nixpkgs.nixlore.dev>
+In-Reply-To: <14171@nixpkgs.nixlore.dev>
+References: <14171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14171
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14171#issuecomment-200576045
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14171
-base-commit: c18106a223fe73dcb95b3d66b5a435a85126293e
+By analyzing the blame information on this pull request, we identified @urkud and @edolstra to be potential reviewers
