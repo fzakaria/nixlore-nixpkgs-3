@@ -1,15 +1,25 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mednaffe: init at 0.8
-Date: Wed, 23 Mar 2016 02:23:23 +0000
-Message-ID: <14114.c200134989@nixpkgs.nixlore.dev>
-In-Reply-To: <14114@nixpkgs.nixlore.dev>
-References: <14114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.Mouse: 2.3.0 -> 2.4.5 to fix build issues
+Date: Wed, 23 Mar 2016 02:27:45 +0000
+Message-ID: <14138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14114#issuecomment-200134989
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14138
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I was just about to hit the button but I just had to pick a few more nits, sorry.
+###### Things done:
+- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14138
+base-commit: 6f5a71dec80142adea90f88d99e60bde3f566c00
