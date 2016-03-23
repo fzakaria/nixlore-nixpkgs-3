@@ -1,25 +1,45 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.Mouse: 2.3.0 -> 2.4.5 to fix build issues
-Date: Wed, 23 Mar 2016 02:27:45 +0000
-Message-ID: <14138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.mouse: 2.3.0 -> 2.4.5 to fix build issues
+Date: Wed, 23 Mar 2016 02:27:46 +0000
+Message-ID: <14138.patch.06b1dce1bfe2@nixpkgs.nixlore.dev>
+In-Reply-To: <14138@nixpkgs.nixlore.dev>
+References: <14138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14138/commits/06b1dce1bfe2822227cbb23ef6ba5905bf8229ca
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14138
-base-commit: 6f5a71dec80142adea90f88d99e60bde3f566c00
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index bcb118ed68fc..e1cf8ca63bf1 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -8514,10 +8514,10 @@ let self = _self // overrides; _self = with self; {
+   };
+ 
+   Mouse = buildPerlModule rec {
+-    name = "Mouse-2.3.0";
++    name = "Mouse-v2.4.5";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/G/GF/GFUJI/${name}.tar.gz";
+-      sha256 = "0ycl521mmc5989934502730rzsi9xqihdpnjihrkhflqmrzmaqwq";
++      url = "mirror://cpan/authors/id/S/SY/SYOHEX/${name}.tar.gz";
++      sha256 = "1f4dps68f2w1fwqjfpr4kllbcbwd744v3h1r9rkpwc2fhvq3q8hl";
+     };
+     buildInputs = [
+       ModuleBuildXSUtil TestException TestLeakTrace TestRequires TestOutput
+@@ -10494,7 +10494,7 @@ let self = _self // overrides; _self = with self; {
+       platforms = stdenv.lib.platforms.linux;
+     };
+   };
+-  
++
+   PackageVariant = buildPerlPackage {
+     name = "Package-Variant-1.002002";
+     src = fetchurl {
