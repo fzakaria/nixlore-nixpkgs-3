@@ -1,538 +1,511 @@
 From: "Jeffrey David Johnson" <jefdaj@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] work on fixing up bioconductor packages
-Date: Wed, 23 Mar 2016 06:11:58 +0000
-Message-ID: <14144.patch.e98a231af8f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] work on fixing up bioconductor packages
+Date: Wed, 23 Mar 2016 06:11:59 +0000
+Message-ID: <14144.patch.518fd135edf5@nixpkgs.nixlore.dev>
 In-Reply-To: <14144@nixpkgs.nixlore.dev>
 References: <14144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14144/commits/e98a231af8f3d6bd70f05f588a153b9e20eaa73f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14144/commits/518fd135edf559b4fe517391e6b427326aa5bf33
 X-GitHub-Login: jefdaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 344 ++-----------------------
- 1 file changed, 26 insertions(+), 318 deletions(-)
+ pkgs/development/r-modules/default.nix | 331 ++++++++++++++++++++++---
+ 1 file changed, 303 insertions(+), 28 deletions(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index c2fd00c8d78e..3f0553de85ea 100644
+index 3f0553de85ea..fbed3cff8463 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -698,12 +698,35 @@ let
+@@ -698,6 +698,309 @@ let
  
    # Packages which cannot be installed due to lack of dependencies or other reasons.
    brokenPackages = [
--    "RareVariantVis" # broken build
-+    "TransView" # broken build
-+    "Starr" # broken build
-+    "SICtools" # broken build
-+    "ReQON" # depends on broken package seqbias
-+    "seqbias" # broken build
-+    "Repitools" # broken build
-+    "QuasR" # broken build
-+    "qrqc" # broken build
-+    "ProteomicsAnnotationHubData" # broken build
-+    "podkat" # broken build
-+    "PING" # depends on broken package PICS
-+    "PICS" # broken build
-+    "mcaGUI" # broken build
-+    "deepSNV" # broken build
-+    "motifbreakR" # depends on broken package MotIV
-+    "LowMACA" # depends on broken package MotIV
-+    "dagLogo" # depends on broken package MotIV
-+    "motifStack" # depends on broken package MotIV
-+    "MotIV" # broken build
-+    "CNEr" # broken build
-+    "canceR" # broken build
-+    "BubbleTree" # broken build
-+    "arrayQualityMetrics" # broken build
-+    "ArrayExpressHTS" # broken build
-+    "TargetSearchData" # depends on broken package TargetSearch
-+    "TargetSearch" # broken build
-     "ptw" # depends on broken package nloptr
--    "INSPEcT" # broken build
-     "gpuR" # broken build
-     "erma" # broken build
--    "CNVPanelizer" # broken build
-     "MBmca" # depends on broken package chipPCR
-     "dpcR" # depends on broken package chipPCR
-     "chipPCR" # broken build
-@@ -721,294 +744,9 @@ let
-     "categoryCompare" # depends on broken package RCytoscape
-     "preseqR" # depends on broken package polynom
-     "permutations" # depends on broken package partitions
--    "yummlyr" # depends on broken package openssl
--    "yhatr" # depends on broken package openssl
--    "WufooR" # depends on broken package openssl
--    "WikiSocio" # depends on broken package openssl
--    "WikipediR" # depends on broken package openssl
--    "WikipediaR" # depends on broken package openssl
--    "WikidataR" # depends on broken package openssl
--    "whoapi" # depends on broken package openssl
--    "whoami" # depends on broken package openssl
--    "WHO" # depends on broken package openssl
--    "WaterML" # depends on broken package openssl
--    "vegdata" # depends on broken package openssl
--    "twitteR" # depends on broken package openssl
--    "tumblR" # depends on broken package openssl
--    "tuber" # depends on broken package openssl
--    "translateR" # depends on broken package openssl
--    "transcribeR" # depends on broken package openssl
--    "TMDb" # depends on broken package openssl
--    "tigris" # depends on broken package openssl
--    "threewords" # depends on broken package openssl
--    "SWMPr" # depends on broken package openssl
--    "swirlify" # depends on broken package openssl
--    "swirl" # depends on broken package openssl
--    "stplanr" # depends on broken package openssl
--    "stmBrowser" # depends on broken package openssl
--    "spareserver" # depends on broken package openssl
--    "solrium" # depends on broken package openssl
--    "solr" # depends on broken package openssl
--    "SocialMediaMineR" # depends on broken package openssl
--    "PogromcyDanych" # depends on broken package openssl
--    "SmarterPoland" # depends on broken package openssl
--    "slackr" # depends on broken package openssl
--    "sbgr" # depends on broken package openssl
--    "RYandexTranslate" # depends on broken package openssl
--    "rwunderground" # depends on broken package openssl
--    "rWBclimate" # depends on broken package openssl
--    "wikipediatrend" # depends on broken package openssl
--    "webchem" # depends on broken package openssl
--    "sejmRP" # depends on broken package openssl
--    "scholar" # depends on broken package openssl
--    "RTCGA_rnaseq" # depends on broken package openssl
--    "RTCGA_mutations" # depends on broken package openssl
--    "RTCGA_clinical" # depends on broken package openssl
--    "RTCGA" # depends on broken package openssl
--    "rNOMADS" # depends on broken package openssl
--    "nhanesA" # depends on broken package openssl
--    "MazamaSpatialUtils" # depends on broken package openssl
--    "gsheet" # depends on broken package openssl
--    "rvest" # depends on broken package openssl
--    "rvertnet" # depends on broken package openssl
--    "rusda" # depends on broken package openssl
--    "rtimes" # depends on broken package openssl
--    "rsunlight" # depends on broken package openssl
--    "rstatscn" # depends on broken package openssl
--    "RSocrata" # depends on broken package openssl
--    "rsnps" # depends on broken package openssl
--    "RSiteCatalyst" # depends on broken package openssl
--    "rscopus" # depends on broken package openssl
--    "rredlist" # depends on broken package openssl
--    "RPublica" # depends on broken package openssl
--    "RPresto" # depends on broken package openssl
--    "rplos" # depends on broken package openssl
--    "rotl" # depends on broken package openssl
--    "rorcid" # depends on broken package openssl
--    "ROptimizely" # depends on broken package openssl
--    "ROpenWeatherMap" # depends on broken package openssl
--    "robotstxt" # depends on broken package openssl
--    "rnoaa" # depends on broken package openssl
--    "RNeo4j" # depends on broken package openssl
--    "rnbn" # depends on broken package openssl
--    "Rmonkey" # depends on broken package openssl
--    "Rlinkedin" # depends on broken package openssl
--    "rinat" # depends on broken package openssl
--    "ridigbio" # depends on broken package openssl
--    "rHealthDataGov" # depends on broken package openssl
--    "RGoogleAnalyticsPremium" # depends on broken package openssl
--    "RGoogleAnalytics" # depends on broken package openssl
--    "heemod" # depends on broken package openssl
--    "rgho" # depends on broken package openssl
--    "rgeolocate" # depends on broken package openssl
--    "RGA" # depends on broken package openssl
--    "RForcecom" # depends on broken package openssl
--    "rfoaas" # depends on broken package openssl
--    "rfml" # depends on broken package openssl
--    "rfisheries" # depends on broken package openssl
--    "rfishbase" # depends on broken package openssl
--    "zoon" # depends on broken package openssl
--    "rfigshare" # depends on broken package openssl
--    "Rfacebook" # depends on broken package openssl
--    "rerddap" # depends on broken package openssl
--    "request" # depends on broken package openssl
--    "repmis" # depends on broken package openssl
--    "rentrez" # depends on broken package openssl
--    "REDCapR" # depends on broken package openssl
--    "redcapAPI" # depends on broken package openssl
--    "rechonest" # depends on broken package openssl
--    "rebird" # depends on broken package openssl
--    "rdrop2" # depends on broken package openssl
--    "rdian" # depends on broken package openssl
--    "RCy3" # depends on broken package openssl
--    "rcrossref" # depends on broken package openssl
--    "RCriteo" # depends on broken package openssl
--    "Rcolombos" # depends on broken package openssl
--    "rclinicaltrials" # depends on broken package openssl
--    "rbison" # depends on broken package openssl
--    "rbhl" # depends on broken package openssl
--    "randNames" # depends on broken package openssl
--    "quickmapr" # depends on broken package openssl
--    "qrmtools" # depends on broken package openssl
--    "Quandl" # depends on broken package openssl
--    "pxweb" # depends on broken package openssl
--    "pvsR" # depends on broken package openssl
--    "pushoverr" # depends on broken package openssl
--    "PSICQUIC" # depends on broken package openssl
--    "prism" # depends on broken package openssl
--    "primerTree" # depends on broken package openssl
--    "pollstR" # depends on broken package openssl
--    "plotly" # depends on broken package openssl
--    "pinnacle_API" # depends on broken package openssl
--    "pdftables" # depends on broken package openssl
--    "pdfetch" # depends on broken package openssl
--    "paxtoolsr" # depends on broken package openssl
--    "pageviews" # depends on broken package openssl
--    "packagetrackr" # depends on broken package openssl
--    "ores" # depends on broken package openssl
--    "OECD" # depends on broken package openssl
--    "rdryad" # depends on broken package openssl
--    "rdatacite" # depends on broken package openssl
--    "pangaear" # depends on broken package openssl
--    "oai" # depends on broken package openssl
--    "neotoma" # depends on broken package openssl
--    "myvariant" # depends on broken package openssl
--    "mygene" # depends on broken package openssl
--    "EMbC" # depends on broken package openssl
--    "move" # depends on broken package openssl
--    "miRLAB" # depends on broken package openssl
--    "AzureML" # depends on broken package openssl
--    "miniCRAN" # depends on broken package openssl
--    "markmyassignment" # depends on broken package openssl
--    "manifestoR" # depends on broken package openssl
--    "TLdating" # depends on broken package openssl
--    "RLumShiny" # depends on broken package openssl
--    "Luminescence" # depends on broken package openssl
--    "lumendb" # depends on broken package openssl
--    "lucr" # depends on broken package openssl
--    "longurl" # depends on broken package openssl
--    "lintr" # depends on broken package openssl
--    "LightningR" # depends on broken package openssl
--    "interAdapt" # depends on broken package openssl
--    "knitcitations" # depends on broken package openssl
--    "ROntoTools" # depends on broken package openssl
--    "RnaSeqSampleSize" # depends on broken package openssl
--    "CompGO" # depends on broken package openssl
--    "pathview" # depends on broken package openssl
--    "PAPi" # depends on broken package openssl
--    "mmnet" # depends on broken package openssl
--    "KEGGprofile" # depends on broken package openssl
--    "Hiiragi2013" # depends on broken package openssl
--    "gage" # depends on broken package openssl
--    "clusterProfiler" # depends on broken package openssl
--    "KEGGREST" # depends on broken package openssl
--    "internetarchive" # depends on broken package openssl
--    "SocialMediaLab" # depends on broken package openssl
--    "instaR" # depends on broken package openssl
--    "imguR" # depends on broken package openssl
--    "idbr" # depends on broken package openssl
--    "httping" # depends on broken package openssl
--    "httpcache" # depends on broken package openssl
--    "htmltab" # depends on broken package openssl
--    "hoardeR" # depends on broken package openssl
--    "googlesheets" # depends on broken package openssl
--    "GoogleGenomics" # depends on broken package openssl
--    "googleformr" # depends on broken package openssl
--    "searchConsoleR" # depends on broken package openssl
--    "googleAuthR" # depends on broken package openssl
--    "gmailr" # depends on broken package openssl
--    "gitlabr" # depends on broken package openssl
--    "switchrGist" # depends on broken package openssl
--    "spoccutils" # depends on broken package openssl
--    "rbokeh" # depends on broken package openssl
--    "mapr" # depends on broken package openssl
--    "gistr" # depends on broken package openssl
--    "geoknife" # depends on broken package openssl
--    "geocodeHERE" # depends on broken package openssl
--    "genderizeR" # depends on broken package openssl
--    "NLPutils" # depends on broken package openssl
--    "qdap" # depends on broken package openssl
--    "gender" # depends on broken package openssl
--    "GAR" # depends on broken package openssl
--    "flora" # depends on broken package openssl
--    "fitbitScraper" # depends on broken package openssl
--    "federalregister" # depends on broken package openssl
--    "eurostat" # depends on broken package openssl
--    "enigma" # depends on broken package openssl
--    "elastic" # depends on broken package openssl
--    "ecoengine" # depends on broken package openssl
--    "ecb" # depends on broken package openssl
--    "dpmr" # depends on broken package openssl
--    "distcomp" # depends on broken package openssl
--    "diezeit" # depends on broken package openssl
--    "wru" # depends on broken package openssl
--    "TCGAbiolinks" # depends on broken package openssl
--    "regionReport" # depends on broken package openssl
--    "rbundler" # depends on broken package openssl
--    "pacman" # depends on broken package openssl
--    "x_ent" # depends on broken package openssl
--    "opencpu" # depends on broken package openssl
--    "inpdfr" # depends on broken package openssl
--    "metacom" # depends on broken package openssl
--    "FedData" # depends on broken package openssl
--    "easypackages" # depends on broken package openssl
--    "demi" # depends on broken package openssl
--    "creditr" # depends on broken package openssl
--    "cogena" # depends on broken package openssl
--    "bisectr" # depends on broken package openssl
--    "devtools" # depends on broken package openssl
--    "ddeploy" # depends on broken package openssl
--    "EGRETci" # depends on broken package openssl
--    "EGRET" # depends on broken package openssl
--    "dataRetrieval" # depends on broken package openssl
--    "dataonderivatives" # depends on broken package openssl
--    "crunch" # depends on broken package openssl
--    "cranlogs" # depends on broken package openssl
--    "covr" # depends on broken package openssl
--    "couchDB" # depends on broken package openssl
--    "ckanr" # depends on broken package openssl
--    "chromer" # depends on broken package openssl
--    "chillR" # depends on broken package openssl
--    "censusr" # depends on broken package openssl
--    "cdcfluview" # depends on broken package openssl
--    "boxr" # depends on broken package openssl
--    "traits" # depends on broken package openssl
--    "TR8" # depends on broken package openssl
--    "SigTree" # depends on broken package openssl
--    "phyext2" # depends on broken package openssl
--    "PCPS" # depends on broken package openssl
--    "BMhyd" # depends on broken package openssl
--    "BioGeoBEARS" # depends on broken package openssl
--    "treescape" # depends on broken package openssl
--    "phylosignal" # depends on broken package openssl
--    "adephylo" # depends on broken package openssl
--    "phylobase" # depends on broken package openssl
--    "RNeXML" # depends on broken package openssl
--    "myTAI" # depends on broken package openssl
--    "MonoPhy" # depends on broken package openssl
--    "brranching" # depends on broken package openssl
--    "bdvis" # depends on broken package openssl
--    "taxize" # depends on broken package openssl
--    "bold" # depends on broken package openssl
--    "biomartr" # depends on broken package openssl
--    "BiocCheck" # depends on broken package openssl
--    "bigrquery" # depends on broken package openssl
--    "benchmarkme" # depends on broken package openssl
--    "atsd" # depends on broken package openssl
--    "fulltext" # depends on broken package openssl
--    "aRxiv" # depends on broken package openssl
--    "SpaDES" # depends on broken package openssl
--    "archivist_github" # depends on broken package openssl
--    "archivist" # depends on broken package openssl
--    "AntWeb" # depends on broken package openssl
--    "RefNet" # depends on broken package openssl
--    "pwOmics" # depends on broken package openssl
--    "grasp2db" # depends on broken package openssl
--    "EnsDb_Rnorvegicus_v79" # depends on broken package openssl
--    "EnsDb_Rnorvegicus_v75" # depends on broken package openssl
--    "EnsDb_Mmusculus_v79" # depends on broken package openssl
--    "EnsDb_Mmusculus_v75" # depends on broken package openssl
--    "EnsDb_Hsapiens_v79" # depends on broken package openssl
--    "EnsDb_Hsapiens_v75" # depends on broken package openssl
--    "REDseq" # depends on broken package openssl
--    "GUIDEseq" # depends on broken package openssl
--    "ggtut" # depends on broken package openssl
--    "FunciSNP" # depends on broken package openssl
--    "ChIPpeakAnno" # depends on broken package openssl
--    "ensembldb" # depends on broken package openssl
--    "ProteomicsAnnotationHubData" # depends on broken package openssl
--    "AnnotationHubData" # depends on broken package openssl
--    "AnnotationHub" # depends on broken package openssl
--    "analogsea" # depends on broken package openssl
--    "alm" # depends on broken package openssl
--    "abbyyR" # depends on broken package openssl
--    "httr" # depends on broken package openssl
--    "bcrypt" # depends on broken package openssl
++    "rsvg" # broken build
++    "Rothermel" # broken build
++    "rfPermute" # broken build
++    "redland" # broken build
++    "RAppArmor" # broken build
++    "permGPU" # broken build
++    "pdftools" # broken build
++    "OceanView" # broken build
++    "MSeasyTkGUI" # broken build
++    "mrMLM" # broken build
++    "MonetDBLite" # broken build
++    "MixGHD" # broken build
++    "LCMCR" # broken build
++    "hunspell" # broken build
++    "googleformr" # broken build
++    "ggseas" # depends on broken package x13binary
++    "seasonal" # depends on broken package x13binary
++    "gunsales" # depends on broken package x13binary
++    "x13binary" # broken build
++    "fds" # broken build
++    "exifr" # broken build
++    "TTAinterfaceTrendAnalysis" # depends on broken package euroMix
++    "stylo" # depends on broken package euroMix
++    "stosim" # depends on broken package euroMix
++    "SRRS" # depends on broken package euroMix
++    "rite" # depends on broken package euroMix
++    "MBCB" # depends on broken package euroMix
++    "forensim" # depends on broken package euroMix
++    "dynBiplotGUI" # depends on broken package euroMix
++    "cncaGUI" # depends on broken package euroMix
++    "biplotbootGUI" # depends on broken package euroMix
++    "AnthropMMD" # depends on broken package euroMix
++    "ilc" # depends on broken package demography
++    "demography" # broken build
++    "webbioc" # depends on broken package limma
++    "davidTiling" # depends on broken package limma
++    "tilingArray" # depends on broken package limma
++    "NAPPA" # depends on broken package limma
++    "NanoStringNorm" # depends on broken package limma
++    "synapterdata" # depends on broken package limma
++    "synapter" # depends on broken package limma
++    "RforProteomics" # depends on broken package limma
++    "pRolocdata" # depends on broken package limma
++    "ProCoNA" # depends on broken package limma
++    "Pbase" # depends on broken package limma
++    "MSnID" # depends on broken package limma
++    "msmsEDA" # depends on broken package limma
++    "MSnbase" # depends on broken package limma
++    "staRank" # depends on broken package limma
++    "phenoDist" # depends on broken package limma
++    "imageHTS" # depends on broken package limma
++    "Mulder2012" # depends on broken package limma
++    "HTSanalyzeR" # depends on broken package limma
++    "gespeR" # depends on broken package limma
++    "cellHTS2" # depends on broken package limma
++    "affyPara" # depends on broken package limma
++    "vsn" # depends on broken package limma
++    "ttScreening" # depends on broken package limma
++    "metaX" # depends on broken package limma
++    "SSPA" # depends on broken package limma
++    "SQDA" # depends on broken package limma
++    "ADaCGH2" # depends on broken package limma
++    "snapCGH" # depends on broken package limma
++    "Shrinkage" # depends on broken package limma
++    "SafeQuant" # depends on broken package limma
++    "RTopper" # depends on broken package limma
++    "RTCGAToolbox" # depends on broken package limma
++    "RPPanalyzer" # depends on broken package limma
++    "Rnits" # depends on broken package limma
++    "RNAinteractMAPK" # depends on broken package limma
++    "RNAinteract" # depends on broken package limma
++    "SimBindProfiles" # depends on broken package limma
++    "ccTutorial" # depends on broken package limma
++    "Ringo" # depends on broken package limma
++    "rCGH" # depends on broken package limma
++    "qusage" # depends on broken package limma
++    "qpcrNorm" # depends on broken package limma
++    "prot2D" # depends on broken package limma
++    "polyester" # depends on broken package limma
++    "plmDE" # depends on broken package limma
++    "phenoTest" # depends on broken package limma
++    "RANKS" # depends on broken package limma
++    "PerfMeas" # depends on broken package limma
++    "pepStat" # depends on broken package limma
++    "PECA" # depends on broken package limma
++    "PADOG" # depends on broken package limma
++    "OGSA" # depends on broken package limma
++    "nethet" # depends on broken package limma
++    "lpNet" # depends on broken package limma
++    "nem" # depends on broken package limma
++    "monocle" # depends on broken package limma
++    "MmPalateMiRNA" # depends on broken package limma
++    "miRtest" # depends on broken package limma
++    "miRLAB" # depends on broken package limma
++    "mGSZ" # depends on broken package limma
++    "MAMA" # depends on broken package limma
++    "metaMA" # depends on broken package limma
++    "msd16s" # depends on broken package limma
++    "metagenomeSeq" # depends on broken package limma
++    "metabolomics" # depends on broken package limma
++    "maSigPro" # depends on broken package limma
++    "timecourse" # depends on broken package limma
++    "stepNorm" # depends on broken package limma
++    "RBM" # depends on broken package limma
++    "saps" # depends on broken package limma
++    "PharmacoGx" # depends on broken package limma
++    "piano" # depends on broken package limma
++    "OLINgui" # depends on broken package limma
++    "OLIN" # depends on broken package limma
++    "nnNorm" # depends on broken package limma
++    "ListerEtAlBSseq" # depends on broken package limma
++    "compEpiTools" # depends on broken package limma
++    "methylPipe" # depends on broken package limma
++    "dyebiasexamples" # depends on broken package limma
++    "dyebias" # depends on broken package limma
++    "CluMix" # depends on broken package limma
++    "HCsnip" # depends on broken package limma
++    "sigaR" # depends on broken package limma
++    "plrs" # depends on broken package limma
++    "CGHregions" # depends on broken package limma
++    "QDNAseq_mm10" # depends on broken package limma
++    "QDNAseq_hg19" # depends on broken package limma
++    "QDNAseq" # depends on broken package limma
++    "GeneBreak" # depends on broken package limma
++    "focalCall" # depends on broken package limma
++    "CGHnormaliter" # depends on broken package limma
++    "CGHcall" # depends on broken package limma
++    "CGHbase" # depends on broken package limma
++    "beta7" # depends on broken package limma
++    "marray" # depends on broken package limma
++    "LVSmiRNA" # depends on broken package limma
++    "lmdme" # depends on broken package limma
++    "limmaGUI" # depends on broken package limma
++    "InPAS" # depends on broken package limma
++    "iChip" # depends on broken package limma
++    "unifiedWMWqPCR" # depends on broken package limma
++    "nondetects" # depends on broken package limma
++    "HTqPCR" # depends on broken package limma
++    "HD2013SGI" # depends on broken package limma
++    "vtpnet" # depends on broken package limma
++    "gwascat" # depends on broken package limma
++    "gQTLstats" # depends on broken package limma
++    "GOsummaries" # depends on broken package limma
++    "yri1kgv" # depends on broken package limma
++    "hmyriB36" # depends on broken package limma
++    "cheung2010" # depends on broken package limma
++    "GGtools" # depends on broken package limma
++    "GGdata" # depends on broken package limma
++    "encoDnaseI" # depends on broken package limma
++    "dsQTL" # depends on broken package limma
++    "ceuhm3" # depends on broken package limma
++    "ceu1kgv" # depends on broken package limma
++    "ceu1kg" # depends on broken package limma
++    "GGBase" # depends on broken package limma
++    "GeneSelector" # depends on broken package limma
++    "GeneSelectMMD" # depends on broken package limma
++    "gCMAPWeb" # depends on broken package limma
++    "gCMAP" # depends on broken package limma
++    "flowBin" # depends on broken package limma
++    "Fletcher2013a" # depends on broken package limma
++    "FEM" # depends on broken package limma
++    "explorase" # depends on broken package limma
++    "ExiMiR" # depends on broken package limma
++    "tweeDEseq" # depends on broken package limma
++    "tRanslatome" # depends on broken package limma
++    "ToPASeq" # depends on broken package limma
++    "timeSeq" # depends on broken package limma
++    "TCGAbiolinks" # depends on broken package limma
++    "TCC" # depends on broken package limma
++    "systemPipeR" # depends on broken package limma
++    "STATegRa" # depends on broken package limma
++    "ssizeRNA" # depends on broken package limma
++    "RUVSeq" # depends on broken package limma
++    "RnaSeqSampleSizeData" # depends on broken package limma
++    "RnaSeqSampleSize" # depends on broken package limma
++    "rnaSeqMap" # depends on broken package limma
++    "ReportingTools" # depends on broken package limma
++    "QuasiSeq" # depends on broken package limma
++    "PROPER" # depends on broken package limma
++    "myTAI" # depends on broken package limma
++    "msmsTests" # depends on broken package limma
++    "methylMnM" # depends on broken package limma
++    "metaseqR" # depends on broken package limma
++    "MEDIPS" # depends on broken package limma
++    "manta" # depends on broken package limma
++    "HTSFilter" # depends on broken package limma
++    "HTSCluster" # depends on broken package limma
++    "GSAgm" # depends on broken package limma
++    "fdrDiscreteNull" # depends on broken package limma
++    "erccdashboard" # depends on broken package limma
++    "EnrichmentBrowser" # depends on broken package limma
++    "edgeRun" # depends on broken package limma
++    "EDDA" # depends on broken package limma
++    "RnaSeqTutorial" # depends on broken package limma
++    "easyRNASeq" # depends on broken package limma
++    "DEGreport" # depends on broken package limma
++    "Imetagene" # depends on broken package limma
++    "metagene" # depends on broken package limma
++    "DBChIP" # depends on broken package limma
++    "babel" # depends on broken package limma
++    "apmsWAPP" # depends on broken package limma
++    "ampliQueso" # depends on broken package limma
++    "edgeR" # depends on broken package limma
++    "MMDiff" # depends on broken package limma
++    "ChIPQC" # depends on broken package limma
++    "DiffBind" # depends on broken package limma
++    "DCGL" # depends on broken package limma
++    "Prostar" # depends on broken package limma
++    "DAPAR" # depends on broken package limma
++    "DAAGbio" # depends on broken package limma
++    "csaw" # depends on broken package limma
++    "cp4p" # depends on broken package limma
++    "coRNAi" # depends on broken package limma
++    "Cormotif" # depends on broken package limma
++    "CORM" # depends on broken package limma
++    "TurboNorm" # depends on broken package limma
++    "maigesPack" # depends on broken package limma
++    "convert" # depends on broken package limma
++    "compcodeR" # depends on broken package limma
++    "codelink" # depends on broken package limma
++    "clippda" # depends on broken package limma
++    "REDseq" # depends on broken package limma
++    "GUIDEseq" # depends on broken package limma
++    "ggtut" # depends on broken package limma
++    "FunciSNP" # depends on broken package limma
++    "ChIPpeakAnno" # depends on broken package limma
++    "ChIPComp" # depends on broken package limma
++    "ChimpHumanBrainData" # depends on broken package limma
++    "charmData" # depends on broken package limma
++    "charm" # depends on broken package limma
++    "cghMCR" # depends on broken package limma
++    "CCl4" # depends on broken package limma
++    "casper" # depends on broken package limma
++    "CancerMutationAnalysis" # depends on broken package limma
++    "CALIB" # depends on broken package limma
++    "quantro" # depends on broken package limma
++    "RnBeads" # depends on broken package limma
++    "mvoutData" # depends on broken package limma
++    "MineICA" # depends on broken package limma
++    "methyAnalysis" # depends on broken package limma
++    "MAQCsubsetILM" # depends on broken package limma
++    "MAQCsubset" # depends on broken package limma
++    "lumiRatIDMapping" # depends on broken package limma
++    "lumiMouseIDMapping" # depends on broken package limma
++    "lumiHumanIDMapping" # depends on broken package limma
++    "lumiBarnes" # depends on broken package limma
++    "iCheck" # depends on broken package limma
++    "ffpeExampleData" # depends on broken package limma
++    "arrayMvout" # depends on broken package limma
++    "lumi" # depends on broken package limma
++    "ffpe" # depends on broken package limma
++    "methylumi" # depends on broken package limma
++    "shinyMethyl" # depends on broken package limma
++    "MethylAidData" # depends on broken package limma
++    "MethylAid" # depends on broken package limma
++    "IlluminaHumanMethylation450kmanifest" # depends on broken package limma
++    "skewr" # depends on broken package limma
++    "wateRmelon" # depends on broken package limma
++    "missMethyl" # depends on broken package limma
++    "minfiData" # depends on broken package limma
++    "IlluminaHumanMethylation450kanno_ilmn12_hg19" # depends on broken package limma
++    "IlluminaHumanMethylation27kmanifest" # depends on broken package limma
++    "FlowSorted_DLPFC_450k" # depends on broken package limma
++    "FlowSorted_Blood_450k" # depends on broken package limma
++    "ENmix" # depends on broken package limma
++    "ELMER" # depends on broken package limma
++    "MEAL" # depends on broken package limma
++    "DMRcate" # depends on broken package limma
++    "CopyNumber450kData" # depends on broken package limma
++    "CopyNumber450k" # depends on broken package limma
++    "conumee" # depends on broken package limma
++    "ChAMP" # depends on broken package limma
++    "minfi" # depends on broken package limma
++    "regionReport" # depends on broken package limma
++    "derfinderPlot" # depends on broken package limma
++    "derfinder" # depends on broken package limma
++    "bumphunter" # depends on broken package limma
++    "birta" # depends on broken package limma
++    "betr" # depends on broken package limma
++    "beadarrayMSV" # depends on broken package limma
++    "RobLoxBioC" # depends on broken package limma
++    "maGUI" # depends on broken package limma
++    "epigenomix" # depends on broken package limma
++    "blima" # depends on broken package limma
++    "BeadArrayUseCases" # depends on broken package limma
++    "beadarrayFilter" # depends on broken package limma
++    "beadarrayExampleData" # depends on broken package limma
++    "beadarray" # depends on broken package limma
++    "ballgown" # depends on broken package limma
++    "attract" # depends on broken package limma
++    "ArrayTools" # depends on broken package limma
++    "arrayQuality" # depends on broken package limma
++    "DrugVsDisease" # depends on broken package limma
++    "ArrayExpress" # depends on broken package limma
++    "oneChannelGUI" # depends on broken package limma
++    "affylmGUI" # depends on broken package limma
++    "AffyExpress" # depends on broken package limma
++    "AgiMicroRna" # depends on broken package limma
++    "affycoretools" # depends on broken package limma
++    "ABSSeq" # depends on broken package limma
++    "a4" # depends on broken package limma
++    "a4Base" # depends on broken package limma
++    "limma" # broken build
+     "TransView" # broken build
+     "Starr" # broken build
+     "SICtools" # broken build
+@@ -747,11 +1050,8 @@ let
      "GLMMRR" # depends on broken package lme4
      "replicationInterval" # depends on broken package lme4
      "GWASdata" # depends on broken package GWASTools
--    "vtpnet" # depends on broken package gQTLBase
--    "geuvStore" # depends on broken package gQTLBase
-     "LLSR" # depends on broken package ggtern
-     "ggtern" # broken build
+-    "LLSR" # depends on broken package ggtern
+-    "ggtern" # broken build
      "EnsemblePCReg" # depends on broken package EnsembleBase
-@@ -1016,9 +754,6 @@ let
-     "popprxl" # depends on broken package poppr
+     "EnsembleCV" # depends on broken package EnsembleBase
+-    "popprxl" # depends on broken package poppr
      "cpgen" # depends on broken package pedigreemm
      "mitml" # depends on broken package jomo
--    "gwascat" # depends on broken package gQTLBase
--    "gQTLstats" # depends on broken package gQTLBase
--    "gQTLBase" # broken build
      "IlluminaHumanMethylation450k_db" # broken build
-     "gahgu95ecdf" # broken build
-     "gahgu95dcdf" # broken build
-@@ -1091,7 +826,6 @@ let
-     "abd" # depends on broken package nlopt
-     "adabag" # depends on broken package nlopt
-     "adhoc" # broken build
--    "adSplit" # build is broken
-     "AER" # depends on broken package nlopt
-     "afex" # depends on broken package nlopt
-     "agRee" # depends on broken package nlopt
-@@ -1112,9 +846,7 @@ let
-     "AtelieR" # broken build
-     "auRoc" # depends on broken package rjags
-     "AutoModel" # depends on broken package car
--    "BAGS" # build is broken
-     "bamdit" # broken build
--    "bamsignals" # build is broken
-     "BANOVA" # broken build
-     "bapred" # depends on broken package lme4
-     "bartMachine" # depends on broken package nlopt
-@@ -1217,7 +949,6 @@ let
+@@ -864,7 +1164,6 @@ let
+     "BEST" # broken build
+     "bgmm" # depends on broken package nlopt
+     "BIFIEsurvey" # depends on broken package nlopt
+-    "bigGP" # build is broken
+     "BiGGR" # depends on broken package rsbml
+     "bioassayR" # broken build
+     "BiodiversityR" # depends on broken package nlopt
+@@ -908,12 +1207,10 @@ let
+     "ClustGeo" # depends on broken FactoMineR
+     "CNORfuzzy" # depends on broken package nlopt
+     "CNVPanelizer" # depends on broken cn.mops
+-    "coefplot" # build is broken
+     "COHCAP" # build is broken
+     "colorscience" # broken build
+     "compendiumdb" # broken build
+     "conformal" # depends on broken package nlopt
+-    "CopulaDTA" # depends on broken package rstan
+     "corHMM" # depends on broken package nlopt
+     "CosmoPhotoz" # depends on broken package nlopt
+     "covmat" # depends on broken package VIM
+@@ -939,17 +1236,14 @@ let
+     "DeducerSurvival" # depends on broken package nlopt
+     "DeducerText" # depends on broken package nlopt
+     "DEGraph" # depends on broken package RCytoscape
+-    "DescribeDisplay" # build is broken
+     "destiny" # depends on broken package VIM
+     "DiagTest3Grp" # depends on broken package nlopt
+     "diffHic" # depends on broken package rhdf5
+     "difR" # depends on broken package nlopt
+     "DirichletMultinomial" # Build Is Broken
+-    "discSurv" # depends on broken package nlopt
      "DistatisR" # depends on broken package nlopt
      "diveRsity" # depends on broken package nlopt
      "DJL" # depends on broken package car
--    "domainsignatures" # build is broken
-     "doMPI" # build is broken
+-    "doMPI" # build is broken
      "dpa" # depends on broken package nlopt
      "dpcR" # depends on broken nloptr
-@@ -1237,7 +968,6 @@ let
-     "embryogrowth" # broken build
-     "emg" # broken build
-     "EnQuireR" # depends on broken package nlopt
--    "EnrichmentBrowser" # depends on broken package EDASeq
-     "episplineDensity" # depends on broken package nlopt
-     "epr" # depends on broken package nlopt
-     "erer" # depends on broken package nlopt
-@@ -1252,10 +982,8 @@ let
-     "FactoMineR" # depends on broken package nlopt
-     "Factoshiny" # depends on broken package nlopt
-     "faoutlier" # depends on broken package nlopt
--    "fastLiquidAssociation" # depends on broken package LiquidAssociation
-     "fastR" # depends on broken package nlopt
-     "FDRreg" # depends on broken package nlopt
--    "FEM" # build is broken
-     "fishmethods" # depends on broken package lme4
-     "flipflop" # broken build
-     "flowDensity" # depends on broken package nlopt
-@@ -1292,11 +1020,7 @@ let
-     "gmatrix" # depends on broken package cudatoolkit
-     "gMCP" # build is broken
-     "gmum_r" # broken build
--    "GOFunction" # build is broken
--    "goProfiles" # build is broken
--    "goseq" # build is broken
-     "Goslate" # depends on broken package PythonInR
--    "goTools" # build is broken
-     "GPC" # broken build
-     "gplm" # depends on broken package nlopt
-     "gpuR" # depends on GPU-specific header files
-@@ -1327,7 +1051,6 @@ let
-     "hysteresis" # depends on broken package nlopt
-     "IATscores" # depends on broken package nlopt
-     "ibd" # depends on broken package nlopt
--    "ibh" # build is broken
-     "iccbeta" # depends on broken package nlopt
-     "iClick" # depends on broken package rugarch
-     "ifaTools" # depends on broken package OpenMx
-@@ -1352,7 +1075,6 @@ let
-     "joda" # depends on broken package nlopt
-     "jomo" # build is broken
-     "js" # depends on broken package V8
--    "keggorthology" # build is broken
-     "KoNLP" # broken build
-     "kzft" # broken build
-     "LaplaceDeconv" # depends on broken package orthopolynom
-@@ -1365,10 +1087,8 @@ let
+     "drc" # depends on broken package nlopt
+@@ -1033,7 +1327,6 @@ let
+     "GUIDE" # depends on broken package rpanel
+     "GWAF" # depends on broken package nlopt
+     "GWASTools" # broken build
+-    "h2o" # build is broken
+     "h5" # build is broken
+     "h5vc" # depends on broken package rhdf5
+     "hbsae" # depends on broken package nlopt
+@@ -1083,7 +1376,6 @@ let
+     "learnstats" # depends on broken package nlopt
+     "lefse" # build is broken
+     "lessR" # depends on broken package nlopt
+-    "lfe" # build is broken
      "lgcp" # depends on broken package rpanel
      "Libra" # broken build
      "LinRegInteractive" # depends on broken package rpanel
--    "LiquidAssociation" # build is broken
-     "lira" # broken build
-     "littler" # broken build
--    "lmdme" # build is broken
-     "lme4" # depends on broken package nlopt
+@@ -1093,7 +1385,6 @@ let
      "LMERConvenienceFunctions" # depends on broken package nlopt
      "lmerTest" # depends on broken package nlopt
-@@ -1388,8 +1108,6 @@ let
-     "mbest" # depends on broken package nlopt
-     "MBmca" # depends on broken nloptr
-     "mBvs" # build is broken
--    "MCRestimate" # build is broken
--    "mdgsa" # build is broken
-     "meboot" # depends on broken package nlopt
-     "medflex" # depends on broken package car
-     "mediation" # depends on broken package lme4
-@@ -1404,7 +1122,6 @@ let
+     "lmSupport" # depends on broken package nlopt
+-    "LogisticDx" # depends on broken package nlopt
+     "LOGIT" # depends on broken package caret
+     "longpower" # depends on broken package nlopt
+     "LPTime" # broken build
+@@ -1118,7 +1409,6 @@ let
+     "metagear" # build is broken
+     "metaheur" # depends on broken package preprocomb
+     "metamisc" # broken build
+-    "metaMix" # build is broken
      "metaplus" # depends on broken package nlopt
      "metaSEM" # depends on broken package OpenMx
      "Metatron" # depends on broken package nlopt
--    "metaX" # depends on broken package CAMERA
-     "miceadds" # depends on broken package nlopt
-     "micEconAids" # depends on broken package nlopt
-     "micEconCES" # depends on broken package nlopt
-@@ -1413,7 +1130,6 @@ let
-     "MigClim" # Build Is Broken
-     "migui" # depends on broken package nlopt
-     "minimist" # depends on broken package V8
--    "mirIntegrator" # build is broken
-     "missMDA" # depends on broken package nlopt
+@@ -1134,7 +1424,6 @@ let
      "mitoODE" # build is broken
      "mixAK" # depends on broken package nlopt
-@@ -1427,7 +1143,6 @@ let
-     "mlVAR" # depends on broken package nlopt
-     "MM" # broken build
-     "mongolite" # build is broken
--    "monocle" # build is broken
-     "morse" # broken build
-     "mosaic" # depends on broken package nlopt
-     "mpoly" # broken build
-@@ -1447,7 +1162,6 @@ let
-     "nCal" # depends on broken package nlopt
-     "ncdfFlow" # build is broken
-     "NCIgraph" # depends on broken package RCytoscape
--    "netbenchmark" # build is broken
-     "NHPoisson" # depends on broken package nlopt
-     "nloptr" # depends on broken package nlopt
-     "nlsem" # broken build
-@@ -1462,7 +1176,6 @@ let
-     "OpenCL" # build is broken
-     "openCyto" # depends on broken package ncdfFlow
-     "OpenMx" # build is broken
--    "openssl" # broken build
-     "optBiomarker" # depends on broken package rpanel
-     "ora" # depends on broken package ROracle
-     "ordBTL" # depends on broken package nlopt
-@@ -1471,7 +1184,6 @@ let
-     "OUwie" # depends on broken package nlopt
+     "MixedPoisson" # broken build
+-    "MIXFIM" # build is broken
+     "mixlm" # depends on broken package nlopt
+     "MixMAP" # depends on broken package nlopt
+     "mlma" # depends on broken package lme4
+@@ -1185,7 +1474,6 @@ let
      "oz" # broken build
      "PAA" # broken build
--    "PADOG" # build is broken
      "pamm" # depends on broken package nlopt
-     "PANDA" # build is broken
+-    "PANDA" # build is broken
      "panelAR" # depends on broken package nlopt
-@@ -1479,14 +1191,12 @@ let
+     "papeR" # depends on broken package nlopt
      "parboost" # depends on broken package nlopt
-     "parma" # depends on broken package nlopt
+@@ -1193,13 +1481,11 @@ let
      "partitions" # broken build
--    "pathRender" # build is broken
      "PatternClass" # build is broken
      "PBImisc" # depends on broken package nlopt
-     "PBSddesolve" # build is broken
+-    "PBSddesolve" # build is broken
      "pcaBootPlot" # depends on broken FactoMineR
      "pcaL1" # build is broken
      "pcnetmeta" # broken build
--    "pdmclass" # build is broken
      "PDQutils" # broken build
      "pedigreemm" # depends on broken package nlopt
-     "pedometrics" # depends on broken package nlopt
-@@ -1520,7 +1230,6 @@ let
+-    "pedometrics" # depends on broken package nlopt
+     "pequod" # depends on broken package nlopt
+     "pglm" # depends on broken package car
+     "PhenStat" # depends on broken package nlopt
+@@ -1212,11 +1498,9 @@ let
+     "plsRbeta" # depends on broken package nlopt
+     "plsRcox" # depends on broken package nlopt
+     "plsRglm" # depends on broken package nlopt
+-    "pmclust" # build is broken
+     "pmm" # depends on broken package nlopt
+     "polynom" # broken build
+     "pomp" # depends on broken package nlopt
+-    "poppr" # depends on broken package  Biostrings
+     "predictmeans" # depends on broken package nlopt
+     "preprocomb" # depends on broken package caret
+     "prevalence" # broken build
+@@ -1226,7 +1510,6 @@ let
+     "PSAboot" # depends on broken package nlopt
+     "ptw" # depends on broken nloptr
+     "PurBayes" # broken build
+-    "purge" # depends on broken package lme4
      "PVAClone" # broken build
      "pvca" # depends on broken package nlopt
      "PythonInR" # broken build
--    "qcmetrics" # build is broken
-     "QFRM" # broken build
-     "qgraph" # depends on broken package nlopt
-     "qtbase" # build is broken
-@@ -1606,7 +1315,6 @@ let
+@@ -1296,7 +1579,6 @@ let
+     "Rcpi" # depends on broken package ChemmineR
+     "Rcplex" # Build Is Broken
+     "RcppAPT" # Build Is Broken
+-    "RcppOctave" # build is broken
+     "RcppRedis" # build is broken
+     "rcrypt" # broken build
+     "RCytoscape" # Build Is Broken
+@@ -1313,8 +1595,6 @@ let
+     "REST" # depends on broken package nlopt
+     "rgbif" # depends on broken package V8
      "Rgnuplot" # broken build
-     "rgp" # build is broken
-     "rgpui" # depends on broken package rgp
--    "rgsepd" # depends on broken package goseq
+-    "rgp" # build is broken
+-    "rgpui" # depends on broken package rgp
      "rhdf5" # build is broken
      "rjade" # depends on broken package V8
      "rjags" # broken build
+@@ -1326,7 +1606,6 @@ let
+     "rmgarch" # depends on broken package nlopt
+     "rminer" # depends on broken package nlopt
+     "Rmosek" # build is broken
+-    "rmumps" # build is broken
+     "RMySQL" # broken build
+     "RNAither" # depends on broken package nlopt
+     "RnavGraph" # build is broken
+@@ -1344,10 +1623,8 @@ let
+     "RRreg" # depends on broken package lme4
+     "RSAP" # build is broken
+     "rsbml" # build is broken
+-    "rscala" # build is broken
+     "RSDA" # depends on broken package nlopt
+     "Rsomoclu" # broken build
+-    "rstan" # build is broken
+     "RStoolbox" # depends on broken package caret
+     "Rsymphony" # build is broken
+     "rTableICC" # broken build
+@@ -1403,9 +1680,7 @@ let
+     "splm" # depends on broken package car
+     "spocc" # depends on broken package V8
+     "spoccutils" # depends on broken spocc
+-    "spsann" # depends on broken package pedometrics
+     "ssmrob" # depends on broken package nlopt
+-    "stagePop" # depends on broken package PBSddesolve
+     "StatMethRank" # broken build
+     "stepp" # depends on broken package nlopt
+     "stringgaussnet" # build is broken
