@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "chanoch" <chanoch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fix nixos.tests.installer.grub1 kernel panics in tests
-Date: Wed, 02 Mar 2016 17:35:02 +0000
-Message-ID: <5640.c191342032@nixpkgs.nixlore.dev>
-In-Reply-To: <5640@nixpkgs.nixlore.dev>
-References: <5640@nixpkgs.nixlore.dev>
+Subject: Re: missing awscli dependency
+Date: Wed, 23 Mar 2016 10:03:00 +0000
+Message-ID: <5596.c200276921@nixpkgs.nixlore.dev>
+In-Reply-To: <5596@nixpkgs.nixlore.dev>
+References: <5596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5640#issuecomment-191342032
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5596#issuecomment-200276921
+X-GitHub-Login: chanoch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ba05826
+This is still an issue for me on docker quick start
