@@ -1,29 +1,30 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] calamares: mark broken
-Date: Wed, 23 Mar 2016 14:14:59 +0000
-Message-ID: <14160.patch.b8db5897c757@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] kwin: allow CMake to set RPATH during build
+Date: Wed, 23 Mar 2016 14:15:00 +0000
+Message-ID: <14160.patch.3ff6d0492a9f@nixpkgs.nixlore.dev>
 In-Reply-To: <14160@nixpkgs.nixlore.dev>
 References: <14160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14160/commits/b8db5897c757a9a828e4bc64786ac508e8a950bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14160/commits/3ff6d0492a9fa939f559580dc841239a8f75142c
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/calamares/default.nix | 1 +
+ pkgs/desktops/kde-5/plasma-5.5/kwin/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/misc/calamares/default.nix b/pkgs/tools/misc/calamares/default.nix
-index ab00d52c7779..f9f9f06eb518 100644
---- a/pkgs/tools/misc/calamares/default.nix
-+++ b/pkgs/tools/misc/calamares/default.nix
-@@ -51,5 +51,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3;
-     maintainers = with stdenv.lib.maintainers; [ tstrobel ];
-     platforms = platforms.linux;
-+    broken = true;
-   };
- }
+diff --git a/pkgs/desktops/kde-5/plasma-5.5/kwin/default.nix b/pkgs/desktops/kde-5/plasma-5.5/kwin/default.nix
+index 2e86068b486f..a09acb88aade 100644
+--- a/pkgs/desktops/kde-5/plasma-5.5/kwin/default.nix
++++ b/pkgs/desktops/kde-5/plasma-5.5/kwin/default.nix
+@@ -26,6 +26,7 @@ plasmaPackage {
+     kwindowsystem plasma-framework qtdeclarative qtmultimedia qtx11extras
+   ];
+   patches = [ ./0001-qdiriterator-follow-symlinks.patch ];
++  cmakeFlags = [ "-DCMAKE_SKIP_BUILD_RPATH=OFF" ];
+   postInstall = ''
+     wrapQtProgram "$out/bin/kwin_x11"
+     wrapQtProgram "$out/bin/kwin_wayland"
