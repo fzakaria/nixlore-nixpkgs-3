@@ -1,15 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libav: drop unused version 9.
-Date: Wed, 23 Mar 2016 12:54:47 +0000
-Message-ID: <14107.merged.1458737687@nixpkgs.nixlore.dev>
-In-Reply-To: <14107@nixpkgs.nixlore.dev>
-References: <14107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clisp: fix i686 build
+Date: Wed, 23 Mar 2016 13:02:16 +0000
+Message-ID: <14153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14107
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14153
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1c9f20db10289fccc473d96806b8893194aa52c.
+Requires -falign-functions=4
+
+See https://hydra.nixos.org/build/33256640/nixlog/1/raw
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14153
+base-commit: d752865e84ce530ff98af4053ebbbc40df011df0
