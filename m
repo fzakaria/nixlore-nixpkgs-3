@@ -1,15 +1,28 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bugseverywhere: init at 1.1.1
-Date: Wed, 23 Mar 2016 22:16:18 +0000
-Message-ID: <14093.c200565345@nixpkgs.nixlore.dev>
-In-Reply-To: <14093@nixpkgs.nixlore.dev>
-References: <14093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chessx: install chessx.desktop file
+Date: Wed, 23 Mar 2016 22:30:29 +0000
+Message-ID: <14169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14093#issuecomment-200565345
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14169
+X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please set `doCheck = false;` and include a note that tests have been disabled because none are included in the archive. It would be nice if you could ask upstream if they could include tests in future releases and include a link to the issue in the code.
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x ] NixOS
+  - [x ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` : none do
+- [x ] Tested execution of all binary files (usually in `./result/bin/`): yes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
+
+_Please note, that points are not mandatory, but rather desired._
+
+This installs the chessx.desktop file associating `chessx` with .pgn files.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14169
+base-commit: c18106a223fe73dcb95b3d66b5a435a85126293e
