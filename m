@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "mcmtroffaes" <mcmtroffaes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: init at 2.0.1
-Date: Wed, 23 Mar 2016 12:08:36 +0000
-Message-ID: <14124.c200323737@nixpkgs.nixlore.dev>
-In-Reply-To: <14124@nixpkgs.nixlore.dev>
-References: <14124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: 3.8.0 -> 3.9.0
+Date: Wed, 23 Mar 2016 12:29:44 +0000
+Message-ID: <14147.c200328252@nixpkgs.nixlore.dev>
+In-Reply-To: <14147@nixpkgs.nixlore.dev>
+References: <14147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14124#issuecomment-200323737
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14147#issuecomment-200328252
+X-GitHub-Login: mcmtroffaes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc AFAIK we do backport updates to pkgs that were already in `16.03` there. If you need to use it then use unstable channel.
+Thanks @zimbatm for the quick merge!
