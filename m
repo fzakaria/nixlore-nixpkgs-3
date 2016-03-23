@@ -1,36 +1,15 @@
-From: "Sheena Artrip" <sheena.artrip@gmail.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3: 4.11 -> 4.12
-Date: Wed, 23 Mar 2016 05:17:49 +0000
-Message-ID: <14143.patch.7fb57383fcb7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3: 4.11 -> 4.12
+Date: Wed, 23 Mar 2016 05:17:50 +0000
+Message-ID: <14143.c200185614@nixpkgs.nixlore.dev>
 In-Reply-To: <14143@nixpkgs.nixlore.dev>
 References: <14143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14143/commits/7fb57383fcb786e1f8f2a177af9f2b5630f70596
-X-GitHub-Login: sheenobu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14143#issuecomment-200185614
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/i3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/window-managers/i3/default.nix b/pkgs/applications/window-managers/i3/default.nix
-index 0833fde8c9e2..ada6e8e742e2 100644
---- a/pkgs/applications/window-managers/i3/default.nix
-+++ b/pkgs/applications/window-managers/i3/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "i3-${version}";
--  version = "4.11";
-+  version = "4.12";
- 
-   src = fetchurl {
-     url = "http://i3wm.org/downloads/${name}.tar.bz2";
--    sha256 = "0bwqklb6irgjmgvj7mlyz4brr4lggfm3zqmvclvxcbyrzc31xkkq";
-+    sha256 = "1d3q3lgpjbkmcwzjhp0dfr0jq847silcfg087slcnj95ikh1r7p1";
-   };
- 
-   buildInputs = [
+By analyzing the blame information on this pull request, we identified @anderspapitto, @modulistic and @aszlig to be potential reviewers
