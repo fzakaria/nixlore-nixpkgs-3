@@ -1,28 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zam-plugins: sha256 changed
-Date: Wed, 23 Mar 2016 01:54:15 +0000
-Message-ID: <14135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zam-plugins: sha256 changed
+Date: Wed, 23 Mar 2016 01:54:16 +0000
+Message-ID: <14135.patch.587ae0f63fb8@nixpkgs.nixlore.dev>
+In-Reply-To: <14135@nixpkgs.nixlore.dev>
+References: <14135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14135/commits/587ae0f63fb8d8338bd85a615b70328d32c0594c
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Breaking on 16.03 too, please backport
-###### Things done:
-- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/zam-plugins/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14135
-base-commit: 6f5a71dec80142adea90f88d99e60bde3f566c00
+diff --git a/pkgs/applications/audio/zam-plugins/default.nix b/pkgs/applications/audio/zam-plugins/default.nix
+index 48f559dfd86d..0710e7f942af 100644
+--- a/pkgs/applications/audio/zam-plugins/default.nix
++++ b/pkgs/applications/audio/zam-plugins/default.nix
+@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
+     url = "https://github.com/zamaudio/zam-plugins.git";
+     deepClone = true;
+     rev = "91fe56931a3e57b80f18c740d2dde6b44f962aee";
+-    sha256 = "0n29zxg4l2m3jsnfw6q2alyzaw7ibbv9nvk57k07sv3lh2yy3f30";
++    sha256 = "1s0s028h3z3pfd4qvi63fsg6bv33bvz0p5fbmbmhypzqjlx6mlkb";
+   };
+ 
+   buildInputs = [ boost libX11 mesa liblo libjack2 ladspaH lv2 pkgconfig rubberband libsndfile ];
