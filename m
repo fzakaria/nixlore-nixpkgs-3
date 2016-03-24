@@ -1,28 +1,77 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@speartail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmux nixos module: add nixos program module for tmux
-Date: Thu, 24 Mar 2016 14:00:11 +0000
-Message-ID: <14175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmux nixos module: add nixos program module for tmux
+Date: Thu, 24 Mar 2016 14:00:12 +0000
+Message-ID: <14175.patch.a314814c19fa@nixpkgs.nixlore.dev>
+In-Reply-To: <14175@nixpkgs.nixlore.dev>
+References: <14175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14175/commits/a314814c19fa9744ee3f3c333a1c00b27574b90e
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An extremely simple program module that allows specifying tmux configuration as it comes with some rather annoying defaults.
+This basic module allows you to specify the tmux configuration.
 
-I'm not sure what the policy is on setting defaults for programs, but for now we don't touch them.
-###### Things done:
-- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+As great as tmux is, some of the defaults are pretty awful, so having a
+way to specify the config really helps.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14175
-base-commit: 32b7b0009f168cb7e020d297c2f336ef352e9ec1
+ nixos/modules/module-list.nix   |  1 +
+ nixos/modules/programs/tmux.nix | 35 +++++++++++++++++++++++++++++++++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 nixos/modules/programs/tmux.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 3dd60ad99dca..934fb56bc10d 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -77,6 +77,7 @@
+   ./programs/shell.nix
+   ./programs/ssh.nix
+   ./programs/ssmtp.nix
++  ./programs/tmux.nix
+   ./programs/venus.nix
+   ./programs/wvdial.nix
+   ./programs/xfs_quota.nix
+diff --git a/nixos/modules/programs/tmux.nix b/nixos/modules/programs/tmux.nix
+new file mode 100644
+index 000000000000..4220a2e17b3f
+--- /dev/null
++++ b/nixos/modules/programs/tmux.nix
+@@ -0,0 +1,35 @@
++{ config, pkgs, lib, ... }:
++
++let
++  inherit (lib) mkOption mkEnableOption mkIf mkMerge types;
++
++  cfg = config.programs.tmux;
++
++in
++{
++  ###### interface
++
++  options = {
++    programs.tmux = {
++
++      enable = mkEnableOption "<command>tmux</command> - a <command>screen</command> replacement.";
++
++      tmuxconf = mkOption {
++        default = "";
++        description = ''
++          The contents of /etc/tmux.conf
++        '';
++        type = types.lines;
++      };
++    };
++  };
++
++  ###### implementation
++
++  config = mkIf cfg.enable {
++    environment = {
++      systemPackages = [ pkgs.tmux ];
++      etc."tmux.conf".text = cfg.tmuxconf;
++    };
++  };
++}
