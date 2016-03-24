@@ -1,36 +1,55 @@
 From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] systemd-cryptsetup-generator: Cleaner install phase.
-Date: Thu, 24 Mar 2016 14:49:13 +0000
-Message-ID: <14178.patch.5c770c4c0bce@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] systemd.generators: Generate folders via environment.etc.
+Date: Thu, 24 Mar 2016 14:49:14 +0000
+Message-ID: <14178.patch.e366d8294ee3@nixpkgs.nixlore.dev>
 In-Reply-To: <14178@nixpkgs.nixlore.dev>
 References: <14178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14178/commits/5c770c4c0bce80fabdf0bc69c6a9bfc0ff012a1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14178/commits/e366d8294ee3afedfd951222ec8a8fc8c60c1063
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/systemd/cryptsetup-generator.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/system/boot/systemd.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/systemd/cryptsetup-generator.nix b/pkgs/os-specific/linux/systemd/cryptsetup-generator.nix
-index 69ba39616d7d..2935990755c6 100644
---- a/pkgs/os-specific/linux/systemd/cryptsetup-generator.nix
-+++ b/pkgs/os-specific/linux/systemd/cryptsetup-generator.nix
-@@ -16,10 +16,10 @@ stdenv.lib.overrideDerivation systemd (p: {
-   '';
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 244a4cd61f0f..3f497566ff11 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -636,11 +636,16 @@ in
+     environment.systemPackages = [ systemd ];
  
-   installPhase = ''
--    mkdir -p $out/lib/systemd/system-generators/
--    cp systemd-cryptsetup-generator $out/lib/systemd/system-generators/systemd-cryptsetup-generator
--
-     mkdir -p $out/lib/systemd/
-     cp systemd-cryptsetup $out/lib/systemd/systemd-cryptsetup
+     environment.etc = let
+-      generators = (fold (p: attrs: let path = "${p}/lib/systemd/system-generators";
+-                                    in attrs // (mapAttrs' (name: _: nameValuePair name "${path}/${toString name}")
+-                                                           (builtins.readDir "${path}")))
+-                         cfg.generators
+-                         cfg.generator-packages);
++      # generate contents for /etc/systemd/system-generators from
++      # systemd.generators and systemd.generator-packages
++      generators = pkgs.runCommand "system-generators" { packages = cfg.generator-packages; } ''
++        mkdir -p $out
++        for package in $packages
++        do
++          ln -s $package/lib/systemd/system-generators/* $out/
++        done;
++        ${concatStrings (mapAttrsToList (generator: target: "ln -s ${target} $out/${generator};\n") cfg.generators)}
++      '';
+     in ({
+       "systemd/system".source = generateUnits "system" cfg.units upstreamSystemUnits upstreamSystemWants;
+ 
+@@ -680,7 +685,9 @@ in
+ 
+         ${concatStringsSep "\n" cfg.tmpfiles.rules}
+       '';
+-    } // mapAttrs' (n: v: nameValuePair "systemd/system-generators/${n}" {"source"=v;}) generators);
 +
-+    mkdir -p $out/lib/systemd/system-generators/
-+    cp systemd-cryptsetup-generator $out/lib/systemd/system-generators/systemd-cryptsetup-generator
-   '';
- })
++      "systemd/system-generators" = { source = generators; };
++    });
+ 
+     system.activationScripts.systemd = stringAfter [ "groups" ]
+       ''
