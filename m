@@ -1,17 +1,34 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: Pass `cryptsetup` to allow usage of `systemd-cryptsetup-generator` for `/etc/crypttab`
-Date: Thu, 24 Mar 2016 11:31:02 +0000
-Message-ID: <14074.c200797331@nixpkgs.nixlore.dev>
-In-Reply-To: <14074@nixpkgs.nixlore.dev>
-References: <14074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ecryptfs: 108 -> 110
+Date: Thu, 24 Mar 2016 12:13:28 +0000
+Message-ID: <14173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14074#issuecomment-200797331
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14173
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm totally for enabling it by default :) I'm just trying to find a nice way to do it. 
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-Right now I've got a second branch where `systemd-cryptsetup-generator` is a separate derivation - I just can't figure out how to merge it into systemd for use in `systemd.package`. Simple stuff like `buildEnv` doesn't work (fails with some kind of initrd-error). I suppose I have to introduce a separate option (or somehow extend/improve `systemd.generators`)
+Fixes issue #<insert id>
+
+cc @<maintainer>
+
+---
+
+_Please note, that points are not mandatory, but rather desired._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14173
+base-commit: 1f8ffdde5bd1a7f3d985bbb62478c21670e60e11
