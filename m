@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kde5 konsole terminal isn't working: displaying hundreds of tiny unreadable lines
-Date: Tue, 22 Mar 2016 10:34:59 +0000
-Message-ID: <13519.c199744169@nixpkgs.nixlore.dev>
-In-Reply-To: <13519@nixpkgs.nixlore.dev>
-References: <13519@nixpkgs.nixlore.dev>
+Subject: Re: wiki: Installing Hydra on Ubuntu
+Date: Thu, 24 Mar 2016 15:44:46 +0000
+Message-ID: <13353.c200894460@nixpkgs.nixlore.dev>
+In-Reply-To: <13353@nixpkgs.nixlore.dev>
+References: <13353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13519#issuecomment-199744169
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13353#issuecomment-200894460
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I still haven't been able to reproduce this. Can you take a screenshot? Also, are you using a HiDPI display?
+This description is inaccurate. Starting with the `nix-env -i hydra`  - and even if you install hydra otherwise it will fail because there is no `.nix-profile/share/hydra` directory after successful installation. The postgres configuration is also not correct anymore.
