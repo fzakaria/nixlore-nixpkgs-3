@@ -1,33 +1,26 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtualbox service: fix use of deprecated option names
-Date: Thu, 24 Mar 2016 14:17:57 +0000
-Message-ID: <14176.patch.8d1660ce1498@nixpkgs.nixlore.dev>
-In-Reply-To: <14176@nixpkgs.nixlore.dev>
-References: <14176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] toggle.sg-download: init at 2016-02-08
+Date: Thu, 24 Mar 2016 14:24:35 +0000
+Message-ID: <14177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14176/commits/8d1660ce1498343df366b40c4821cf0cc7b0640c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14177
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/virtualbox.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Initial packaging of a basic toggle.sg download script.
+###### Things done:
+- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/nixos/modules/programs/virtualbox.nix b/nixos/modules/programs/virtualbox.nix
-index a00b1e5f64d0..be96cf23b396 100644
---- a/nixos/modules/programs/virtualbox.nix
-+++ b/nixos/modules/programs/virtualbox.nix
-@@ -1,8 +1,8 @@
- let
-   msg = "Importing <nixpkgs/nixos/modules/programs/virtualbox.nix> is "
--      + "deprecated, please use `services.virtualboxHost.enable = true' "
-+      + "deprecated, please use `virtualisation.virtualbox.host.enable = true' "
-       + "instead.";
- in {
-   config.warnings = [ msg ];
--  config.services.virtualboxHost.enable = true;
-+  config.virtualisation.virtualbox.host.enable = true;
- }
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14177
+base-commit: 32b7b0009f168cb7e020d297c2f336ef352e9ec1
