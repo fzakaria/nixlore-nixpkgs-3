@@ -1,51 +1,48 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Systemd: Allow specifying external generators
-Date: Thu, 24 Mar 2016 14:49:05 +0000
-Message-ID: <14178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] systemd: Try adding cryptsetup to buildInputs.
+Date: Thu, 24 Mar 2016 14:49:06 +0000
+Message-ID: <14178.patch.215b5f6282a0@nixpkgs.nixlore.dev>
+In-Reply-To: <14178@nixpkgs.nixlore.dev>
+References: <14178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14178/commits/215b5f6282a02044b928a9a4fcf361beabba11ab
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is a replacement for #14074. Please take a look at it for my motivation.
-
-My goal was to enable `cryptsetup`-support in our systemd. This wasn't as easy as hoped because of a circular dependency between `systemd`, `lvm2`, and `cryptsetup`.
-
-This PR implements a new approach: It adds support for external generator packages, allowing users to enable support for `cryptsetup` (and therefore `/etc/crypttab`) via:
-```
-systemd.generator-packages = [ 
-  pkgs.systemd-cryptsetup-generator
-];
-```
-This has the benefit over #14074 that we don't have to rebuild `systemd` anymore. Nor pulls it two instances of systemd into the system closure.
-
-One thing to note is that it's possible to replicate the same behavior via:
-```
-systemd.generators = { 
-  "systemd-cryptsetup-generator" = "${pkgs.systemd-cryptsetup-generator}/lib/systemd/system-generators/systemd-cryptsetup-generator";
-};
-```
-Which I dislike quite a bit because you have to know about the internal directory structure of the generator package in order to use this. My implementation of `systemd.generator-packages` generates the paths automatically.
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-cc @<maintainer>
-
 ---
+ pkgs/os-specific/linux/systemd/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix            | 5 +++++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-_Please note, that points are not mandatory, but rather desired._
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14178
-base-commit: f1f79505fc854a4eda421ab4d97d713bc6a2329b
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index cb1521a4005e..7620fef0aa62 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs =
+     [ linuxHeaders pkgconfig intltool gperf libcap kmod xz pam acl
+-      /* cryptsetup */ libuuid m4 glib libxslt libgcrypt libgpgerror
++      cryptsetup libuuid m4 glib libxslt libgcrypt libgpgerror
+       libmicrohttpd kexectools libseccomp audit lz4 libapparmor
+       /* FIXME: we may be able to prevent the following dependencies
+          by generating an autoconf'd tarball, but that's probably not
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dfb1d258ba3a..d9507a189820 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10990,6 +10990,11 @@ in
+ 
+   systemd = callPackage ../os-specific/linux/systemd {
+     linuxHeaders = linuxHeaders_3_18;
++    cryptsetup = null; # Infinite recusion
++  };
++
++  systemd-with-cryptsetup = systemd.override {
++    inherit cryptsetup;
+   };
+ 
+   # In nixos, you can set systemd.package = pkgs.systemd_with_lvm2 to get
