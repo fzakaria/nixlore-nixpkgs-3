@@ -1,34 +1,31 @@
 From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] systemd-with-cryptsetup: append '-with-cryptsetup' to name.
-Date: Thu, 24 Mar 2016 14:49:07 +0000
-Message-ID: <14178.patch.8cbf4bb70b50@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] systemd-with-cryptsetup -> systemd_with_cryptsetup.
+Date: Thu, 24 Mar 2016 14:49:08 +0000
+Message-ID: <14178.patch.2e9a0b21f458@nixpkgs.nixlore.dev>
 In-Reply-To: <14178@nixpkgs.nixlore.dev>
 References: <14178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14178/commits/8cbf4bb70b50da07f15a1bfb07fd866c14312bf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14178/commits/2e9a0b21f458f8f56cec9c8dd42af87e78630d9f
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d9507a189820..736cb2f2db6a 100644
+index 736cb2f2db6a..c0a453797939 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10993,9 +10993,9 @@ in
+@@ -10993,7 +10993,7 @@ in
      cryptsetup = null; # Infinite recusion
    };
  
--  systemd-with-cryptsetup = systemd.override {
-+  systemd-with-cryptsetup = appendToName "-with-cryptsetup" (systemd.override {
+-  systemd-with-cryptsetup = appendToName "-with-cryptsetup" (systemd.override {
++  systemd_with_cryptsetup = appendToName "-with-cryptsetup" (systemd.override {
      inherit cryptsetup;
--  };
-+  });
+   });
  
-   # In nixos, you can set systemd.package = pkgs.systemd_with_lvm2 to get
-   # LVM2 working in systemd.
