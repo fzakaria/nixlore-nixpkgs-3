@@ -1,60 +1,53 @@
 From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] systemd.generator-packages: Option to specify packages providing generators.
-Date: Thu, 24 Mar 2016 14:49:11 +0000
-Message-ID: <14178.patch.88e2cc480f58@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] Revert "systemd: Try adding cryptsetup to buildInputs."
+Date: Thu, 24 Mar 2016 14:49:12 +0000
+Message-ID: <14178.patch.7503ee71fcbb@nixpkgs.nixlore.dev>
 In-Reply-To: <14178@nixpkgs.nixlore.dev>
 References: <14178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14178/commits/88e2cc480f588be7514ea3953c42facd34e0f123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14178/commits/7503ee71fcbb2088d49f9736ded445f0dcf4e57a
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit eda8d21d8b0a69e4b7a3bc215e2215ffc6526495.
 ---
- nixos/modules/system/boot/systemd.nix | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/systemd/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix            | 7 +------
+ 2 files changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index a3c83521c354..244a4cd61f0f 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -472,6 +472,13 @@ in
-       '';
-     };
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 7620fef0aa62..cb1521a4005e 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
  
-+    systemd.generator-packages = mkOption {
-+      default = [];
-+      type = types.listOf types.package;
-+      example = literalExample "[ pkgs.systemd-cryptsetup-generator ]";
-+      description = "Packages providing systemd generators.";
-+    };
-+
-     systemd.defaultUnit = mkOption {
-       default = "multi-user.target";
-       type = types.str;
-@@ -628,7 +635,13 @@ in
+   buildInputs =
+     [ linuxHeaders pkgconfig intltool gperf libcap kmod xz pam acl
+-      cryptsetup libuuid m4 glib libxslt libgcrypt libgpgerror
++      /* cryptsetup */ libuuid m4 glib libxslt libgcrypt libgpgerror
+       libmicrohttpd kexectools libseccomp audit lz4 libapparmor
+       /* FIXME: we may be able to prevent the following dependencies
+          by generating an autoconf'd tarball, but that's probably not
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 392ead817f07..65ca5c3a58d9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10990,14 +10990,9 @@ in
  
-     environment.systemPackages = [ systemd ];
+   systemd = callPackage ../os-specific/linux/systemd {
+     linuxHeaders = linuxHeaders_3_18;
+-    cryptsetup = null; # Infinite recusion
+   };
  
--    environment.etc = {
-+    environment.etc = let
-+      generators = (fold (p: attrs: let path = "${p}/lib/systemd/system-generators";
-+                                    in attrs // (mapAttrs' (name: _: nameValuePair name "${path}/${toString name}")
-+                                                           (builtins.readDir "${path}")))
-+                         cfg.generators
-+                         cfg.generator-packages);
-+    in ({
-       "systemd/system".source = generateUnits "system" cfg.units upstreamSystemUnits upstreamSystemWants;
+-  systemd_with_cryptsetup = appendToName "-with-cryptsetup" (systemd.override {
+-    inherit cryptsetup;
+-  });
+-
+-  # The standalone cryptsetup generator for systemd
++  # standalone cryptsetup generator for systemd
+   systemd-cryptsetup-generator = callPackage ../os-specific/linux/systemd/cryptsetup-generator.nix { };
  
-       "systemd/user".source = generateUnits "user" cfg.user.units upstreamUserUnits [];
-@@ -667,7 +680,7 @@ in
- 
-         ${concatStringsSep "\n" cfg.tmpfiles.rules}
-       '';
--    } // mapAttrs' (n: v: nameValuePair "systemd/system-generators/${n}" {"source"=v;}) cfg.generators;
-+    } // mapAttrs' (n: v: nameValuePair "systemd/system-generators/${n}" {"source"=v;}) generators);
- 
-     system.activationScripts.systemd = stringAfter [ "groups" ]
-       ''
+   # In nixos, you can set systemd.package = pkgs.systemd_with_lvm2 to get
