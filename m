@@ -1,44 +1,26 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "mbakke" <mbakke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests: implement a trivial test for sudo
-Date: Fri, 25 Mar 2016 05:37:14 +0000
-Message-ID: <14190.patch.ea443d719c62@nixpkgs.nixlore.dev>
-In-Reply-To: <14190@nixpkgs.nixlore.dev>
-References: <14190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] p7zip: 9.38 -> 15.14.1
+Date: Fri, 25 Mar 2016 06:10:13 +0000
+Message-ID: <14191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14190/commits/ea443d719c62ae7bf9b4acac95e34ee4e1cdf62e
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14191
+X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an alternative to NixOS/nixpkgs#6721, with
-improvements suggested by @edolstra
----
- nixos/tests/misc.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Changes here: https://github.com/lvsti/p7zip/blob/master/ChangeLog (unofficial mirror)
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/nixos/tests/misc.nix b/nixos/tests/misc.nix
-index 73af0cfad21f..b926a62194b4 100644
---- a/nixos/tests/misc.nix
-+++ b/nixos/tests/misc.nix
-@@ -23,6 +23,8 @@ import ./make-test.nix ({ pkgs, ...} : {
-         { wantedBy = [ "multi-user.target" ];
-           where = "/tmp2";
-         };
-+      users.users.sybil = { isNormalUser = true; group = "wheel"; };
-+      security.sudo = { enable = true; wheelNeedsPassword = false; };
-     };
- 
-   testScript =
-@@ -110,5 +112,10 @@ import ./make-test.nix ({ pkgs, ...} : {
-       subtest "nix-db", sub {
-           $machine->succeed("nix-store -qR /run/current-system | grep nixos-");
-       };
-+
-+      # Test sudo
-+      subtest "sudo", sub {
-+          $machine->succeed("su - sybil -c 'sudo true'");
-+      };
-     '';
- })
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14191
+base-commit: 64a16dee9f35cbf54eeda66833c20bc917b6e9cf
