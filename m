@@ -1,15 +1,23 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Darwin ffmpeg
-Date: Fri, 25 Mar 2016 18:00:24 +0000
-Message-ID: <14036.c201391913@nixpkgs.nixlore.dev>
-In-Reply-To: <14036@nixpkgs.nixlore.dev>
-References: <14036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/44] Use fix and extend function for all-packages.nix
+Date: Fri, 25 Mar 2016 19:35:12 +0000
+Message-ID: <14000.c201448121@nixpkgs.nixlore.dev>
+In-Reply-To: <14000@nixpkgs.nixlore.dev>
+References: <14000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14036#issuecomment-201391913
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14000#issuecomment-201448121
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything I can do to help move this along? I appreciate it's rather gnarly, but I think it's all necessary to get ffmpeg to work with AVFoundation.
+@vcunat 
+
+> so this should finally remove the distinction between using foo and pkgs.foo in the inside of the file :-)
+
+Mainly, yes, but with the security branch which is coming we should default to `pkgs.foo` for dependencies, and default to `self.foo` for statically linked packages, or for overridden packages.
+
+> Maybe it would be useful to have a variant of the // operator that would throw an error on collision instead of overriding...
+
+I guess we could add a check for that as part of the `aliases.nix` file.
