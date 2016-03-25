@@ -1,15 +1,15 @@
-From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Improvements for declarative nixos containers
-Date: Mon, 21 Mar 2016 16:37:20 +0000
-Message-ID: <3021.c199369910@nixpkgs.nixlore.dev>
-In-Reply-To: <3021@nixpkgs.nixlore.dev>
-References: <3021@nixpkgs.nixlore.dev>
+Subject: Re: hydra hashed mirror / tarballs.nixos.org ignores the name & version
+Date: Fri, 25 Mar 2016 03:20:05 +0000
+Message-ID: <2565.c201120621@nixpkgs.nixlore.dev>
+In-Reply-To: <2565@nixpkgs.nixlore.dev>
+References: <2565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3021#issuecomment-199369910
-X-GitHub-Login: kampfschlaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2565#issuecomment-201120621
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz Thanks for showing me this PR. I might take a look at it but I would like to get my PR with its less changes into master sooner than later if possible.
+I move to close this issue.
