@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] torch: add expression for Torch7 the machine-learning framework
-Date: Fri, 25 Mar 2016 17:47:31 +0000
-Message-ID: <13913.c201383508@nixpkgs.nixlore.dev>
-In-Reply-To: <13913@nixpkgs.nixlore.dev>
-References: <13913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Darwin ffmpeg
+Date: Fri, 25 Mar 2016 18:00:24 +0000
+Message-ID: <14036.c201391913@nixpkgs.nixlore.dev>
+In-Reply-To: <14036@nixpkgs.nixlore.dev>
+References: <14036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13913#issuecomment-201383508
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14036#issuecomment-201391913
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Restarted travis
+Is there anything I can do to help move this along? I appreciate it's rather gnarly, but I think it's all necessary to get ffmpeg to work with AVFoundation.
