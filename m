@@ -1,32 +1,37 @@
-From: "benmont" <benmont@users.noreply.github.com>
+From: "Michael Phillips" <michaelalanphillips@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmus: add gcc build dep for darwin
-Date: Fri, 25 Mar 2016 17:00:33 +0000
-Message-ID: <14204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmus: add gcc build dep for darwin
+Date: Fri, 25 Mar 2016 17:00:34 +0000
+Message-ID: <14204.patch.597a3898fca1@nixpkgs.nixlore.dev>
+In-Reply-To: <14204@nixpkgs.nixlore.dev>
+References: <14204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14204/commits/597a3898fca1a2dd5875bc6bcf37b6e4e4d37279
 X-GitHub-Login: benmont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [X] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-cc @oxij
-
 ---
+ pkgs/applications/audio/cmus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-_Please note, that points are not mandatory, but rather desired._
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14204
-base-commit: 511ad5e5bfe1b29e56f0b15f15732c7c8c8e6ef1
+diff --git a/pkgs/applications/audio/cmus/default.nix b/pkgs/applications/audio/cmus/default.nix
+index 4aba1a530757..8ed591d4a5c2 100644
+--- a/pkgs/applications/audio/cmus/default.nix
++++ b/pkgs/applications/audio/cmus/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, ncurses, pkgconfig
++{ stdenv, fetchFromGitHub, ncurses, pkgconfig, gcc
+ 
+ , alsaSupport ? stdenv.isLinux, alsaLib ? null
+ # simple fallback for everyone else
+@@ -109,7 +109,7 @@ stdenv.mkDerivation rec {
+     "CONFIG_WAV=y"
+   ] ++ concatMap (a: a.flags) opts);
+ 
+-  buildInputs = [ ncurses pkgconfig ] ++ concatMap (a: a.deps) opts;
++  buildInputs = [ ncurses pkgconfig gcc ] ++ concatMap (a: a.deps) opts;
+ 
+   meta = {
+     description = "Small, fast and powerful console music player for Linux and *BSD";
