@@ -1,37 +1,50 @@
 From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] docker-py: 1.5.0 -> 1.7.2
-Date: Fri, 25 Mar 2016 09:40:12 +0000
-Message-ID: <14194.patch.bdbdb03a160a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] docker-compose: 1.5.2 -> 1.6.2
+Date: Fri, 25 Mar 2016 09:40:13 +0000
+Message-ID: <14194.patch.e3f00861dfe9@nixpkgs.nixlore.dev>
 In-Reply-To: <14194@nixpkgs.nixlore.dev>
 References: <14194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14194/commits/bdbdb03a160a99f071c8884099f4f30369d034af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14194/commits/e3f00861dfe92d12df93dd9123ef72033206160a
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bdf2b7d13173..1438e48ddd38 100644
+index 1438e48ddd38..62dd47cba92e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4912,11 +4912,12 @@ in modules // {
+@@ -8839,14 +8839,13 @@ in modules // {
    };
  
-   docker = buildPythonPackage rec {
--    name = "docker-py-1.5.0";
-+    name = "docker-py-${version}";
-+    version = "1.7.2";
+   docker_compose = buildPythonPackage rec {
+-    version = "1.5.2";
++    version = "1.6.2";
+     name = "docker-compose-${version}";
+     namePrefix = "";
+-    disabled = isPy3k || isPyPy;
  
      src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/d/docker-py/${name}.tar.gz";
--      sha256 = "1l7q0179y4lmv24z4q12653141wc1b1zzgbfw46yzbs6mj7i4939";
-+      sha256 = "0k6hm3vmqh1d3wr9rryyif5n4rzvcffdlb1k4jvzp7g4996d3ccm";
+       url = "https://pypi.python.org/packages/source/d/docker-compose/${name}.tar.gz";
+-      sha256 = "79aa7e2e6ef9ab1936f8777476ffd4bb329875ec3d3664d239896d2f2a3c4f4f";
++      sha256 = "10i4032d99hm5nj1p74pcad9i3gz1h5x3096byklncgssfyjqki6";
      };
  
-     propagatedBuildInputs = with self; [ six requests2 websocket_client ];
+     # lots of networking and other fails
+@@ -8854,8 +8853,9 @@ in modules // {
+     buildInputs = with self; [ mock pytest nose ];
+     propagatedBuildInputs = with self; [
+       requests2 six pyyaml texttable docopt docker dockerpty websocket_client
+-      enum34 jsonschema
++      enum34 jsonschema cached-property
+     ];
++
+     patchPhase = ''
+       sed -i "s/'requests >= 2.6.1, < 2.8'/'requests'/" setup.py
+     '';
