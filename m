@@ -1,13 +1,13 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: binutils update to 2.23.2 breaks builds
-Date: Fri, 11 Mar 2016 15:06:42 +0000
-Message-ID: <909.closed.1457708802@nixpkgs.nixlore.dev>
-In-Reply-To: <909@nixpkgs.nixlore.dev>
-References: <909@nixpkgs.nixlore.dev>
+Subject: Re: kstars - INDI Drivers directory
+Date: Fri, 25 Mar 2016 03:45:49 +0000
+Message-ID: <714.closed.1458877549@nixpkgs.nixlore.dev>
+In-Reply-To: <714@nixpkgs.nixlore.dev>
+References: <714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/909
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/714
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
