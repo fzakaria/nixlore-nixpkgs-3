@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl3: fix build against recent openssl
-Date: Fri, 25 Mar 2016 13:24:42 +0000
-Message-ID: <14196.c201274905@nixpkgs.nixlore.dev>
-In-Reply-To: <14196@nixpkgs.nixlore.dev>
-References: <14196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opengl.extraPackages32: pkgsi686Linux in example
+Date: Fri, 25 Mar 2016 13:51:19 +0000
+Message-ID: <14197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14196#issuecomment-201274905
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14197
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @jcumming
+Issue #12616 uses this example but the commit doesn't.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14197
+base-commit: 7a89a856224e00558033e975699b8b4486630b36
