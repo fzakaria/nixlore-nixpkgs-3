@@ -1,15 +1,25 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p7zip: 9.38 -> 15.14.1
-Date: Fri, 25 Mar 2016 06:52:43 +0000
-Message-ID: <14191.c201173038@nixpkgs.nixlore.dev>
-In-Reply-To: <14191@nixpkgs.nixlore.dev>
-References: <14191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jsonnet: 0.8.6 -> 0.8.7
+Date: Fri, 25 Mar 2016 07:48:47 +0000
+Message-ID: <14193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14191#issuecomment-201173038
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14193
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the reverse dependencies fails for an unrelated reason and so can be ignored. There are a few that look kind of important, though, unetbootin in particular. Could you build those yourself/comment on whether they are likely to break due to this update?
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [x] Linux
+- [n/a] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14193
+base-commit: 1c40dc1bd285b3c68c1da58f9c3719576a607cc2
