@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Build fixes for staging
-Date: Sat, 26 Mar 2016 15:56:41 +0000
-Message-ID: <14220.c201868070@nixpkgs.nixlore.dev>
-In-Reply-To: <14220@nixpkgs.nixlore.dev>
-References: <14220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] io: fix gcc5 build
+Date: Sat, 26 Mar 2016 16:02:36 +0000
+Message-ID: <14221.c201870583@nixpkgs.nixlore.dev>
+In-Reply-To: <14221@nixpkgs.nixlore.dev>
+References: <14221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14220#issuecomment-201868070
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14221#issuecomment-201870583
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like travis couldn't build io, either, without running out of memory. Factored it out into its own PR.
+By analyzing the blame information on this pull request, we identified @maggesi and @7c6f434c to be potential reviewers
