@@ -1,40 +1,42 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] hugin: add missing dependencies
-Date: Sat, 26 Mar 2016 15:20:50 +0000
-Message-ID: <14220.patch.29c3314fe4d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] udftools: fix gcc5 build
+Date: Sat, 26 Mar 2016 15:20:51 +0000
+Message-ID: <14220.patch.c13ddd14bda4@nixpkgs.nixlore.dev>
 In-Reply-To: <14220@nixpkgs.nixlore.dev>
 References: <14220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14220/commits/29c3314fe4d547f5f21e228a26d41e6aa1db45a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14220/commits/c13ddd14bda4905bb9eebff5ab30c10516869baf
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/33609995/nixlog/2/raw
----
- pkgs/applications/graphics/hugin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+-fgnu89-inline was insufficient, revert to -std=gnu90
+See https://hydra.nixos.org/build/33103604/nixlog/1/raw
 
-diff --git a/pkgs/applications/graphics/hugin/default.nix b/pkgs/applications/graphics/hugin/default.nix
-index 97181cb0d1bf..338b3cf0f97e 100644
---- a/pkgs/applications/graphics/hugin/default.nix
-+++ b/pkgs/applications/graphics/hugin/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, cmake, fetchurl, gnumake, pkgconfig, makeWrapper
- , boost, gettext, tclap, wxGTK
--, freeglut, glew, libXi, libXmu, mesa
-+, freeglut, glew, libX11, libXi, libXmu, mesa, cairo
- , autopanosiftc, enblend-enfuse, exiv2, fftw, ilmbase, lensfun, libpng, libtiff
- , openexr, panotools, perlPackages, sqlite, vigra
- }:
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   NIX_CFLAGS_COMPILE = "-I${ilmbase}/include/OpenEXR";
+Also fix various undefined reference errors by ad-hoc patching
+---
+ pkgs/tools/filesystems/udftools/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/tools/filesystems/udftools/default.nix b/pkgs/tools/filesystems/udftools/default.nix
+index 329950f8969b..7cb924c6cf13 100644
+--- a/pkgs/tools/filesystems/udftools/default.nix
++++ b/pkgs/tools/filesystems/udftools/default.nix
+@@ -10,9 +10,15 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [ boost gettext tclap wxGTK
--                  freeglut glew libXi libXmu mesa
-+                  freeglut glew libX11 libXi libXmu mesa cairo
-                   exiv2 fftw ilmbase lensfun libtiff libpng openexr panotools
-                   sqlite vigra
-                   perlPackages.ImageExifTool makeWrapper
+   buildInputs = [ ncurses readline ];
+ 
++  NIX_CFLAGS_COMPILE = "-std=gnu90";
++
+   preConfigure = ''
+     sed -e '1i#include <limits.h>' -i cdrwtool/cdrwtool.c -i pktsetup/pktsetup.c
+     sed -e 's@[(]char[*][)]spm [+]=@spm = ((char*) spm) + @' -i wrudf/wrudf.c
++    sed -e '27i#include <string.h>' -i include/udf_endian.h
++    sed -e '38i#include <string.h>' -i wrudf/wrudf-cdrw.c
++    sed -e '12i#include <string.h>' -i wrudf/wrudf-cdr.c
++    sed -e '37i#include <stdlib.h>' -i wrudf/ide-pc.c
+   '';
+ 
+   meta = with stdenv.lib; {
