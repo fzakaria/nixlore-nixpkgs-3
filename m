@@ -1,30 +1,57 @@
-From: "fkz" <fkz@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Printer driver for Canon MG5650 missing
-Date: Sat, 26 Mar 2016 08:10:49 +0000
-Message-ID: <14214@nixpkgs.nixlore.dev>
+Subject: Re: Unexpected binary substitution of a leaf package with binary caches disabled
+Date: Sat, 26 Mar 2016 08:29:53 +0000
+Message-ID: <14201.c201734316@nixpkgs.nixlore.dev>
+In-Reply-To: <14201@nixpkgs.nixlore.dev>
+References: <14201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14214
-X-GitHub-Login: fkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14201#issuecomment-201734316
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Basic info
+```
+[root@andromedae:~]# nixos-option nix.binaryCaches
+Value:
+[ ]
 
-To make sure that we are on the same page:
-- Kernel: Linux nixos 4.4.4 #1-NixOS SMP Thu Mar 3 23:10:04 UTC 2016 x86_64 GNU/Linux
-- System: 16.09pre78286.0bf8a1a (Emu)
-## Describe your issue here
+Default:
+[ "https://cache.nixos.org/" ]
 
-added the printer Canon MG6600 series. The cups status page (http://localhost:631/printers) shows the following error:
+Description:
 
-Idle - "File "/nix/store/z2szc1awwxdv71hpxb1n5awsf25k3zjm-cups-progs/lib/cups/filter/cmdtocanonij2" not available: No such file or directory"
+List of binary cache URLs used to obtain pre-built binaries
+of Nix packages.
 
-Indeed, cmdtocanonij2 doesn't exist in this directory.
-### Steps to reproduce
+Declared by:
+  "/nix/store/j51hfyifmilpazdrjxc0yy0qhgc7qp7n-nixos-16.09pre78848.9549257/nixos/nixpkgs/nixos/modules/services/misc/nix-daemon.nix"
 
-I'm not completely sure anymore how I added the printer since it's already a while ago, I'm not sure if I downloaded a driver from the canon page. I'll try to add reproducable steps later.
+Defined by:
+  "/etc/nixos/configuration.nix"
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/14214
+
+[root@andromedae:~]# nixos-option nix.trustedBinaryCaches
+Value:
+[ ]
+
+Default:
+[ ]
+
+Example:
+[ "http://hydra.nixos.org/" ]
+
+Description:
+
+List of binary cache URLs that non-root users can use (in
+addition to those specified using
+<option>nix.binaryCaches</option> by passing
+<literal>--option binary-caches</literal> to Nix commands.
+
+Declared by:
+  "/nix/store/j51hfyifmilpazdrjxc0yy0qhgc7qp7n-nixos-16.09pre78848.9549257/nixos/nixpkgs/nixos/modules/services/misc/nix-daemon.nix"
+
+Defined by:
+  "/etc/nixos/configuration.nix"
+```
