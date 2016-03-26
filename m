@@ -1,25 +1,33 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Pleune" <Pleune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] io: fix gcc5 build
-Date: Sat, 26 Mar 2016 16:11:43 +0000
-Message-ID: <14221.c201874787@nixpkgs.nixlore.dev>
-In-Reply-To: <14221@nixpkgs.nixlore.dev>
-References: <14221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iodine service: add client mode implimentation
+Date: Sat, 26 Mar 2016 16:16:30 +0000
+Message-ID: <14222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14221#issuecomment-201874787
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14222
+X-GitHub-Login: Pleune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-builder for ‘/nix/store/7d87nbh6ac3lpc80mama6v5i0k5fr891-io-2013.12.04.drv’ failed with exit code 2
-error: build of ‘/nix/store/7d87nbh6ac3lpc80mama6v5i0k5fr891-io-2013.12.04.drv’ failed
-The invocation of "nix-build -A io /home/travis/.nox/nixpkgs" failed
-=== The build failed due to running out of memory:
-[  444.589545] Out of memory: Kill process 8813 (io_static) score 932 or sacrifice child
-[  444.597522] Killed process 8813 (io_static) total-vm:15172616kB, anon-rss:7116312kB, file-rss:864kB
-=== Please disregard the result of this Travis build.
-```
+##### Description
 
-At least the build progressed beyond the point of the hydra failure ...
+I noticed that the `services.iodined.client` does nothing other than throw an assert under invalid conditions. This is my attempt at adding functionality to the above. However, this has ended up leading to much more than just enabling the option. Old server configurations will continue to work under the name `services.iodined` by rename. However the new configuration lives in `services.iodine`.
+###### Server config
+
+A single server can be configured with `services.iodine.server`. It uses the same configuration as the old `services.iodined`.
+###### Client config
+
+Any number of clients can now be configured with `services.iodine.clients.*`. They use a very similar configuration as the server. A service called iodine-_name_.service is started for every configuration in place of the astrix above.
+##### Tests
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+
+I have tested both the client and server functionality on my computers running NixOS
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14222
+base-commit: 32b7b0009f168cb7e020d297c2f336ef352e9ec1
