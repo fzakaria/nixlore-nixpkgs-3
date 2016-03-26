@@ -1,19 +1,24 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx input method do not work on unstable and 16.03
-Date: Sat, 26 Mar 2016 19:22:00 +0000
-Message-ID: <14019.c201913378@nixpkgs.nixlore.dev>
-In-Reply-To: <14019@nixpkgs.nixlore.dev>
-References: <14019@nixpkgs.nixlore.dev>
+Subject: Re: chromium causes lots of audit messages in dmesg
+Date: Sat, 26 Mar 2016 21:53:28 +0000
+Message-ID: <13710.c201936768@nixpkgs.nixlore.dev>
+In-Reply-To: <13710@nixpkgs.nixlore.dev>
+References: <13710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14019#issuecomment-201913378
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13710#issuecomment-201936768
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ericsagnes OK, can we do a partial revert of a91161a by bringing back `gtkPlugins` only? I can tell you (as one of the Qt maintainers) that `qtPlugins` isn't necessary, breaks things for KDE users, and doesn't work in many cases anyway.
+Google-chome does this on ubuntu 14.04 as well
+On Sat, Mar 26, 2016 at 8:07 AM Profpatsch notifications@github.com wrote:
 
-> I personally like @wengxt GTK3_IM_MODULE_FILE proposition, and I wonder if in the gtk3 builder it could be possible to enable it for only for NixOS so it won't affect nix users on other platforms?
-
-No, there isn't a way to determine NixOS vs. other Linux in the builder. We could patch GTK 3 so that it will fallback to `GTK_IM_MODULE_FILE` if `GTK3_IM_MODULE_FILE` is unset. If we're going to do this, we should also patch it for all the other environment variables it reads.
+> Same issue here. How does chromium get access to dmesg anyway‽ It also
+> spams the same messages into the journal.
+> 
+> —
+> You are receiving this because you commented.
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/13710#issuecomment-201851789
