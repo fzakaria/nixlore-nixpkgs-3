@@ -1,34 +1,40 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] yad: ad-hoc patching to fix undefined reference errors
-Date: Sat, 26 Mar 2016 15:20:49 +0000
-Message-ID: <14220.patch.cb896a1e7f64@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] hugin: add missing dependencies
+Date: Sat, 26 Mar 2016 15:20:50 +0000
+Message-ID: <14220.patch.29c3314fe4d5@nixpkgs.nixlore.dev>
 In-Reply-To: <14220@nixpkgs.nixlore.dev>
 References: <14220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14220/commits/cb896a1e7f64697639a9cbfa05f9d05232573454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14220/commits/29c3314fe4d547f5f21e228a26d41e6aa1db45a4
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://hydra.nixos.org/build/33609995/nixlog/2/raw
 ---
- pkgs/tools/misc/yad/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/graphics/hugin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/yad/default.nix b/pkgs/tools/misc/yad/default.nix
-index d874d9b4b146..2c8660a49139 100644
---- a/pkgs/tools/misc/yad/default.nix
-+++ b/pkgs/tools/misc/yad/default.nix
-@@ -20,6 +20,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/graphics/hugin/default.nix b/pkgs/applications/graphics/hugin/default.nix
+index 97181cb0d1bf..338b3cf0f97e 100644
+--- a/pkgs/applications/graphics/hugin/default.nix
++++ b/pkgs/applications/graphics/hugin/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, cmake, fetchurl, gnumake, pkgconfig, makeWrapper
+ , boost, gettext, tclap, wxGTK
+-, freeglut, glew, libXi, libXmu, mesa
++, freeglut, glew, libX11, libXi, libXmu, mesa, cairo
+ , autopanosiftc, enblend-enfuse, exiv2, fftw, ilmbase, lensfun, libpng, libtiff
+ , openexr, panotools, perlPackages, sqlite, vigra
+ }:
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+   NIX_CFLAGS_COMPILE = "-I${ilmbase}/include/OpenEXR";
  
-   nativeBuildInputs = [ pkgconfig intltool ];
- 
-+  postPatch = ''
-+    sed -i src/file.c -e '21i#include <glib/gprintf.h>'
-+    sed -i src/form.c -e '21i#include <stdlib.h>'
-+  '';
-+
-   preFixup = "rm $out/share/icons/hicolor/icon-theme.cache";
- 
-   meta = {
+   buildInputs = [ boost gettext tclap wxGTK
+-                  freeglut glew libXi libXmu mesa
++                  freeglut glew libX11 libXi libXmu mesa cairo
+                   exiv2 fftw ilmbase lensfun libtiff libpng openexr panotools
+                   sqlite vigra
+                   perlPackages.ImageExifTool makeWrapper
