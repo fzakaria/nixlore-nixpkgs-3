@@ -1,40 +1,15 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openafsClient: mark as broken on unsupported kernels
-Date: Sat, 26 Mar 2016 22:22:38 +0000
-Message-ID: <14235.patch.b741198116cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Openafs client
+Date: Sat, 26 Mar 2016 22:48:11 +0000
+Message-ID: <14235.c201945099@nixpkgs.nixlore.dev>
 In-Reply-To: <14235@nixpkgs.nixlore.dev>
 References: <14235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14235/commits/b741198116cc7c6d3df5c38b8f4531069bdbb13d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14235#issuecomment-201945099
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sandboxed builds against linux 3.14 and 4.4 fail; 3.18.29 and 4.3
-succeed.  From this, I conclude that 4.3 is the latest supported
-version, while the lower bound is set to the oldest kernel in
-nixpkgs >3.14 (the changelog does not indicate otherwise).
-
-It appears that openafs-client is simply incompatible with grsec;
-all hydra builds of openafs-client on grsec fail; local sandboxed
-builds against grsec with the most recent openafs-client also fail.
----
- pkgs/servers/openafs-client/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/servers/openafs-client/default.nix b/pkgs/servers/openafs-client/default.nix
-index a6581612e1d7..abc6d78f20c7 100644
---- a/pkgs/servers/openafs-client/default.nix
-+++ b/pkgs/servers/openafs-client/default.nix
-@@ -44,5 +44,9 @@ stdenv.mkDerivation rec {
-     license = licenses.ipl10;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.z77z ];
-+    broken =
-+      (builtins.compareVersions kernel.version  "3.18" == -1) ||
-+      (builtins.compareVersions kernel.version "4.4" != -1) ||
-+      (kernel.features.grsecurity or false);
-   };
- }
+Ah, also fails for 3.14
