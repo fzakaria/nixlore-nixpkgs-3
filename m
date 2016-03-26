@@ -1,15 +1,25 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "yokto" <yokto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Build fixes for staging
-Date: Sat, 26 Mar 2016 17:17:47 +0000
-Message-ID: <14220.merged.1459012667@nixpkgs.nixlore.dev>
-In-Reply-To: <14220@nixpkgs.nixlore.dev>
-References: <14220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ibus-libpinyin: init at 1.7.4
+Date: Sat, 26 Mar 2016 17:20:34 +0000
+Message-ID: <14224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14220
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14224
+X-GitHub-Login: yokto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a3d56866521730a4e44c8e8e2ae4bee392622dd3.
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14224
+base-commit: 17e75a1993bcbbc7c5882c47ee0ee7d986be7277
