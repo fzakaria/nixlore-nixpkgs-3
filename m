@@ -1,44 +1,47 @@
 From: "Robin Bate Boerop" <me@robinbb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Add JSONWebToken Perl package 0.10
-Date: Sat, 26 Mar 2016 17:58:01 +0000
-Message-ID: <14226.patch.362ff555527e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Update imapsync 1.644 -> 1.678
+Date: Sat, 26 Mar 2016 17:58:02 +0000
+Message-ID: <14226.patch.5fae2a0bb68f@nixpkgs.nixlore.dev>
 In-Reply-To: <14226@nixpkgs.nixlore.dev>
 References: <14226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14226/commits/362ff555527eeb83257fc8f0a8a1fdfe9cc05a78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14226/commits/5fae2a0bb68f3b7f92d03c3cc0a79e5aefd43dc9
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/tools/networking/imapsync/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a8f7fa330a09..c9e7f5ccd70f 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -6500,6 +6500,21 @@ let self = _self // overrides; _self = with self; {
-     };
+diff --git a/pkgs/tools/networking/imapsync/default.nix b/pkgs/tools/networking/imapsync/default.nix
+index 877f71bc37b4..66f50a77f129 100644
+--- a/pkgs/tools/networking/imapsync/default.nix
++++ b/pkgs/tools/networking/imapsync/default.nix
+@@ -1,10 +1,10 @@
+ {stdenv, makeWrapper, fetchurl, perl, openssl, perlPackages }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "imapsync-1.644";
++  name = "imapsync-1.678";
+   src = fetchurl {
+     url = "https://fedorahosted.org/released/imapsync/${name}.tgz";
+-    sha256 = "1lni950qyp841277dnzb43pxpzqyfcl6sachd8j6a0j08826gfky";
++    sha256 = "1xx9brizz997i6cmsy8gzm349kgf35qm1vxh5zq4cv84gfy23k1r";
    };
  
-+ JSONWebToken = buildPerlModule rec {
-+    name = "JSON-WebToken-0.10";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/X/XA/XAICRON/${name}.tar.gz";
-+      sha256 = "77c182a98528f1714d82afc548d5b3b4dc93e67069128bb9b9413f24cf07248b";
-+    };
-+    buildInputs = [ TestMockGuard TestRequires ];
-+    propagatedBuildInputs = [ JSON ];
-+    meta = {
-+      homepage = https://github.com/xaicron/p5-JSON-WebToken;
-+      description = "JSON Web Token (JWT) implementation";
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   JSONXS = buildPerlPackage {
-     name = "JSON-XS-2.34";
-     src = fetchurl {
+   patchPhase = ''
+@@ -18,7 +18,10 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   buildInputs = with perlPackages; [ perl openssl MailIMAPClient TermReadKey
+-    IOSocketSSL DigestHMAC URI FileCopyRecursive IOTee UnicodeString ];
++    IOSocketSSL DigestHMAC URI FileCopyRecursive IOTee UnicodeString
++    DataUniqid JSONWebToken TestMockGuard LWP CryptOpenSSLRSA
++    LWPProtocolHttps
++  ];
+ 
+   meta = with stdenv.lib; {
+     homepage = http://www.linux-france.org/prj/imapsync/;
