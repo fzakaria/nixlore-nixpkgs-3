@@ -1,19 +1,38 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Build fixes for staging
-Date: Sat, 26 Mar 2016 15:20:45 +0000
-Message-ID: <14220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] leocad: work around cmath problem
+Date: Sat, 26 Mar 2016 15:20:46 +0000
+Message-ID: <14220.patch.6448c94e5789@nixpkgs.nixlore.dev>
+In-Reply-To: <14220@nixpkgs.nixlore.dev>
+References: <14220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14220/commits/6448c94e5789a108dc9e9c5f6e5d67669dcf27c3
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested these on the release branch; some of them are too big for me to build to completion, however.
+introduced by recent glibc
 
-Ref: https://github.com/NixOS/nixpkgs/issues/13559
-
+https://hydra.nixos.org/build/33610365/nixlog/1/raw
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14220
-base-commit: 6745a568e7af6b070918d2aa6d3374fed45158e2
+ pkgs/applications/graphics/leocad/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/graphics/leocad/default.nix b/pkgs/applications/graphics/leocad/default.nix
+index eaaf047c9bb3..9ca9c5921028 100644
+--- a/pkgs/applications/graphics/leocad/default.nix
++++ b/pkgs/applications/graphics/leocad/default.nix
+@@ -16,8 +16,11 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ qt4 zlib ];
+ 
+-  prefixKey="INSTALL_PREFIX=";
++  prefixKey = "INSTALL_PREFIX=";
+   configureScript = "qmake leocad.pro";
++  postPatch = ''
++    substituteInPlace common/camera.cpp --replace "isnan(" "std::isnan("
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "CAD program for creating virtual LEGO models";
