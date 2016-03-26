@@ -1,36 +1,25 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] io: fix gcc5 build
-Date: Sat, 26 Mar 2016 16:02:37 +0000
-Message-ID: <14221.patch.3fe86ac5821a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] io: fix gcc5 build
+Date: Sat, 26 Mar 2016 16:11:43 +0000
+Message-ID: <14221.c201874787@nixpkgs.nixlore.dev>
 In-Reply-To: <14221@nixpkgs.nixlore.dev>
 References: <14221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14221/commits/3fe86ac5821aa4fadbfc6a41c5cde24273491e27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14221#issuecomment-201874787
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-c11 inline semantics breaks the build
+```
+builder for ‘/nix/store/7d87nbh6ac3lpc80mama6v5i0k5fr891-io-2013.12.04.drv’ failed with exit code 2
+error: build of ‘/nix/store/7d87nbh6ac3lpc80mama6v5i0k5fr891-io-2013.12.04.drv’ failed
+The invocation of "nix-build -A io /home/travis/.nox/nixpkgs" failed
+=== The build failed due to running out of memory:
+[  444.589545] Out of memory: Kill process 8813 (io_static) score 932 or sacrifice child
+[  444.597522] Killed process 8813 (io_static) total-vm:15172616kB, anon-rss:7116312kB, file-rss:864kB
+=== Please disregard the result of this Travis build.
+```
 
-See https://github.com/stevedekorte/io/issues/316
-and https://hydra.nixos.org/build/33606216/nixlog/1/raw
----
- pkgs/development/interpreters/io/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/interpreters/io/default.nix b/pkgs/development/interpreters/io/default.nix
-index f4854c237bd2..4f4880aaca72 100644
---- a/pkgs/development/interpreters/io/default.nix
-+++ b/pkgs/development/interpreters/io/default.nix
-@@ -18,7 +18,8 @@ stdenv.mkDerivation {
-     freeglut libsamplerate pcre libevent libedit yajl
-   ];
- 
--  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=release" ];
-+  # for gcc5; c11 inline semantics breaks the build
-+  NIX_CFLAGS_COMPILE = "-fgnu89-inline";
- 
-   meta = {
-     description = "Io programming language";
+At least the build progressed beyond the point of the hydra failure ...
