@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add openssl-1.0.2g
-Date: Sat, 26 Mar 2016 14:55:09 +0000
-Message-ID: <14219.c201842220@nixpkgs.nixlore.dev>
-In-Reply-To: <14219@nixpkgs.nixlore.dev>
-References: <14219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl3 broken
+Date: Sat, 26 Mar 2016 14:56:03 +0000
+Message-ID: <14216.c201842779@nixpkgs.nixlore.dev>
+In-Reply-To: <14216@nixpkgs.nixlore.dev>
+References: <14216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14219#issuecomment-201842220
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14216#issuecomment-201842779
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since openssl-1.0.2g is already in staging this pull request can be closed.
+Does it matter? I've spent too many cycles on this already. Feel free to provide an alternative fix and close this in deference to it.
