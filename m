@@ -1,21 +1,32 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crashplan: 3.6.4 -> 4.6.0
-Date: Sat, 26 Mar 2016 00:39:23 +0000
-Message-ID: <14066.c201618685@nixpkgs.nixlore.dev>
-In-Reply-To: <14066@nixpkgs.nixlore.dev>
-References: <14066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] genromfs: init at 0.5.2
+Date: Sat, 26 Mar 2016 02:09:24 +0000
+Message-ID: <14210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14066#issuecomment-201618685
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14210
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure.  Even weirder, I have two local copies of the tarball in my `/nix/store/`, and neither one has either of those hashes:
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-```
-$ sha256sum /nix/store/*-CrashPlan_4.6.0_Linux.tgz
-8730b5333549c18329a8b3898b679d9ce0134d279b50c4020874b71ba2993f41  /nix/store/kljk3yhfaax0b8acvqb8c97bvy900lrh-CrashPlan_4.6.0_Linux.tgz
-8730b5333549c18329a8b3898b679d9ce0134d279b50c4020874b71ba2993f41  /nix/store/sr0rwfxhlyj9mfsxvsjyffnjqaxrzpsw-CrashPlan_4.6.0_Linux.tgz
-```
+Genromfs is used by PX4, an open-source autopilot stack. I need genromfs for the development environment I use with it, which I also hope to eventually turn into a package.
+
+---
+
+_Please note, that points are not mandatory, but rather desired._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14210
+base-commit: daf787a96df6109e167fbc617810997b8f71b4a2
