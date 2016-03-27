@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc-arm-embedded: 4.9 -> 5.2
-Date: Sun, 27 Mar 2016 16:29:07 +0000
-Message-ID: <14251.c202098577@nixpkgs.nixlore.dev>
-In-Reply-To: <14251@nixpkgs.nixlore.dev>
-References: <14251@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lttng-modules: mark as broken on kernel version <3.18
+Date: Sun, 27 Mar 2016 18:15:39 +0000
+Message-ID: <14252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14251#issuecomment-202098577
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14252
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @bjornfor to be a potential reviewer
+Ref: https://github.com/NixOS/nixpkgs/issues/13559
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14252
+base-commit: 7b82f5a3fb81aa3c413aa05554a1fa85c14776e3
