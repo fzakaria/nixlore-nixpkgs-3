@@ -1,25 +1,48 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmlto: 0.0.26 -> 0.0.28
-Date: Sun, 27 Mar 2016 15:10:00 +0000
-Message-ID: <14248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmlto: 0.0.26 -> 0.0.28
+Date: Sun, 27 Mar 2016 15:10:01 +0000
+Message-ID: <14248.patch.aef650aa57cf@nixpkgs.nixlore.dev>
+In-Reply-To: <14248@nixpkgs.nixlore.dev>
+References: <14248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14248/commits/aef650aa57cfd13db68d3f66619015525f638607
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14248
-base-commit: 3a0533b38ad75f2307db9356a07682353f75f215
+ pkgs/tools/typesetting/xmlto/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/xmlto/default.nix b/pkgs/tools/typesetting/xmlto/default.nix
+index 49fe7dc681fe..9d050558f6dd 100644
+--- a/pkgs/tools/typesetting/xmlto/default.nix
++++ b/pkgs/tools/typesetting/xmlto/default.nix
+@@ -1,12 +1,12 @@
+ { fetchurl, stdenv, flex, libxml2, libxslt
+-, docbook_xml_dtd_42, docbook_xsl, w3m
++, docbook_xml_dtd_45, docbook_xsl, w3m
+ , bash, getopt, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "xmlto-0.0.26";
++  name = "xmlto-0.0.28";
+   src = fetchurl {
+     url = "http://fedorahosted.org/releases/x/m/xmlto/${name}.tar.bz2";
+-    sha256 = "1v5mahfg5k9lh3anykl482xnrgxn36zlmqsgwahw29xwncprpd7g";
++    sha256 = "0xhj8b2pwp4vhl9y16v3dpxpsakkflfamr191mprzsspg4xdyc0i";
+   };
+ 
+   patchPhase = ''
+@@ -20,7 +20,8 @@ stdenv.mkDerivation rec {
+ 
+   # `libxml2' provides `xmllint', needed at build-time and run-time.
+   # `libxslt' provides `xsltproc', used by `xmlto' at run-time.
+-  buildInputs = [ libxml2 libxslt docbook_xml_dtd_42 docbook_xsl getopt makeWrapper ];
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = [ libxml2 libxslt docbook_xml_dtd_45 docbook_xsl getopt ];
+ 
+   postInstall = ''
+     wrapProgram "$out/bin/xmlto" \
