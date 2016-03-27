@@ -1,15 +1,17 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jupyter Notebook service
-Date: Wed, 23 Mar 2016 12:11:37 +0000
-Message-ID: <10713.c200324271@nixpkgs.nixlore.dev>
-In-Reply-To: <10713@nixpkgs.nixlore.dev>
-References: <10713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Shipping Security Updates
+Date: Sun, 27 Mar 2016 15:33:00 +0000
+Message-ID: <10851.c202089956@nixpkgs.nixlore.dev>
+In-Reply-To: <10851@nixpkgs.nixlore.dev>
+References: <10851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10713#issuecomment-200324271
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10851#issuecomment-202089956
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would also be rather nice to have nix handle the installation of Jupyter extensions (e.g. https://github.com/ipython-contrib/IPython-notebook-extensions). This might need to be recorded as a separate issue though, I'm not sure?
+I have updated the first comment, to better describe the motivations, goals, and approach taken in this pull-requets.
+
+I will make a test case to ensure that we have do not introduce issues similar to the `chicken` package.
