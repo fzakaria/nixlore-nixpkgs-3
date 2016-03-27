@@ -1,32 +1,48 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] bower2nix 2.1.0 -> 3.0.1
-Date: Sun, 27 Mar 2016 10:12:29 +0000
-Message-ID: <14243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nodePackages.bower: 1.4.1 -> 1.7.7
+Date: Sun, 27 Mar 2016 10:12:30 +0000
+Message-ID: <14243.patch.5ca8c23b2ab9@nixpkgs.nixlore.dev>
+In-Reply-To: <14243@nixpkgs.nixlore.dev>
+References: <14243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14243/commits/5ca8c23b2ab96164bb8652d95c740ebc0e498d52
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates `bower2nix` and `fetch-bower` to fix some bugs ([release notes](https://github.com/rvl/bower2nix/releases/tag/v3.0.1)).
-
-There is a new `buildBowerComponents` function which wraps `fetchBower` and makes it easier to use in a project.
-
-I have also written some documentation.
-
-cc @shlevy @rbvermaa @svanderburg 
-###### Things done:
-- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [X] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip --against master"`.
-  :question: Have run this, with a `Result in /run/user/1000/nox-review-5mnpj70p`. What is the expected output of `nox-review`?
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14243
-base-commit: 8ffe6817134e6ccbad2cd1a69a420182649938cd
+ pkgs/top-level/node-packages-generated.nix | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/node-packages-generated.nix b/pkgs/top-level/node-packages-generated.nix
+index 12d0aff2616e..dbe500aea5e6 100644
+--- a/pkgs/top-level/node-packages-generated.nix
++++ b/pkgs/top-level/node-packages-generated.nix
+@@ -4477,7 +4477,24 @@
+     os = [ ];
+     cpu = [ ];
+   };
+-  "bower" = self.by-version."bower"."1.4.1";
++  by-version."bower"."1.7.7" = self.buildNodePackage {
++    name = "bower-1.7.7";
++    version = "1.7.7";
++    bin = true;
++    src = fetchurl {
++      url = "http://registry.npmjs.org/bower/-/bower-1.7.7.tgz";
++      name = "bower-1.7.7.tgz";
++      sha1 = "2fd7ff3ebdcba5a8ffcd84c397c8fdfe9f825f92";
++    };
++    deps = {
++    };
++    optionalDependencies = {
++    };
++    peerDependencies = [];
++    os = [ ];
++    cpu = [ ];
++  };
++  "bower" = self.by-version."bower"."1.7.7";
+   by-spec."bower".">=1.2.8 <2" =
+     self.by-version."bower"."1.4.1";
+   by-spec."bower-config"."^0.6.1" =
