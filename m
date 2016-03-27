@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Modules broken on grsec
-Date: Sun, 27 Mar 2016 00:49:04 +0000
-Message-ID: <14236.merged.1459039744@nixpkgs.nixlore.dev>
-In-Reply-To: <14236@nixpkgs.nixlore.dev>
-References: <14236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Openafs client
+Date: Sun, 27 Mar 2016 01:04:20 +0000
+Message-ID: <14235.c201965511@nixpkgs.nixlore.dev>
+In-Reply-To: <14235@nixpkgs.nixlore.dev>
+References: <14235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14236
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14235#issuecomment-201965511
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32b7b0009f168cb7e020d297c2f336ef352e9ec1.
+Okay, this exceeds the log length. It fails before completing the build against 3.18, which I've built sandboxed locally.
