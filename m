@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osrm-backend: 4.5.0 -> 4.9.1
-Date: Sun, 27 Mar 2016 21:05:34 +0000
-Message-ID: <14255.c202145163@nixpkgs.nixlore.dev>
-In-Reply-To: <14255@nixpkgs.nixlore.dev>
-References: <14255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Osrm build fixes (r15.09 backport)
+Date: Sun, 27 Mar 2016 21:06:43 +0000
+Message-ID: <14254.c202145219@nixpkgs.nixlore.dev>
+In-Reply-To: <14254@nixpkgs.nixlore.dev>
+References: <14254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14255#issuecomment-202145163
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14254#issuecomment-202145219
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @pSub to be a potential reviewer
+I'll do that in master, not here...
