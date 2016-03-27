@@ -1,18 +1,30 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] docker-compose: 1.5.2 -> 1.6.2
-Date: Sun, 27 Mar 2016 01:51:12 +0000
-Message-ID: <14194.c201971032@nixpkgs.nixlore.dev>
-In-Reply-To: <14194@nixpkgs.nixlore.dev>
-References: <14194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codeblocks: fix build
+Date: Sun, 27 Mar 2016 01:51:38 +0000
+Message-ID: <14238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14194#issuecomment-201971032
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14238
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar `cached-property` test was failing because of missing `freezegun`, I updated the PR so it should work now.
-`docker-compose` support python 3 so I removed the `disabled = isPy3k || isPyPy;` line. (I am not sure if the `isPyPy` was ok to remove but it seems to work fine)
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-It is my first contribution to python packages so any review is welcome.
+Ref: https://github.com/NixOS/nixpkgs/issues/13559
+
+Built on release branch.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14238
+base-commit: 23432166abda2be6336c8021f52b06f401dff3c8
