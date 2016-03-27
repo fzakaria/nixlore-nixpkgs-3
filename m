@@ -1,33 +1,33 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] rtl8812au: mark as broken on grsec kernels
-Date: Sun, 27 Mar 2016 00:40:35 +0000
-Message-ID: <14236.patch.2182fd52addf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] lttng-modules: mark as broken on grsec
+Date: Sun, 27 Mar 2016 00:40:36 +0000
+Message-ID: <14236.patch.193925655069@nixpkgs.nixlore.dev>
 In-Reply-To: <14236@nixpkgs.nixlore.dev>
 References: <14236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14236/commits/2182fd52addfdd83dc999fdcb36651aedf5f1877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14236/commits/1939256550691bdaa39df3080d9afd1bdf9e6b65
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All hydra builds against grsec kernels fail; builds against vanilla
-kernels work.
+All hydra builds against grsec kernels fail; seemingly because
+the PaX hardening plugins are incompatible with lttng-modules
+(the code writes to locations marked as read-only).
 ---
- pkgs/os-specific/linux/rtl8812au/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/lttng-modules/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/rtl8812au/default.nix b/pkgs/os-specific/linux/rtl8812au/default.nix
-index 6279deac60ab..bc6a97029c7e 100644
---- a/pkgs/os-specific/linux/rtl8812au/default.nix
-+++ b/pkgs/os-specific/linux/rtl8812au/default.nix
-@@ -27,5 +27,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/csssuf/rtl8812au";
-     license = stdenv.lib.licenses.gpl2;
-     platforms = [ "x86_64-linux" "i686-linux" ];
+diff --git a/pkgs/os-specific/linux/lttng-modules/default.nix b/pkgs/os-specific/linux/lttng-modules/default.nix
+index dc21176fa3ca..91a3464d1fa9 100644
+--- a/pkgs/os-specific/linux/lttng-modules/default.nix
++++ b/pkgs/os-specific/linux/lttng-modules/default.nix
+@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
+     license = with licenses; [ lgpl21 gpl2 mit ];
+     platforms = platforms.linux;
+     maintainers = [ maintainers.bjornfor ];
 +    broken = (kernel.features.grsecurity or false);
    };
--}
-\ No newline at end of file
-+}
+ 
+ }
