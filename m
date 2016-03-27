@@ -1,15 +1,35 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox service: fix use of deprecated option names
-Date: Sun, 27 Mar 2016 03:56:34 +0000
-Message-ID: <14176.c201982080@nixpkgs.nixlore.dev>
-In-Reply-To: <14176@nixpkgs.nixlore.dev>
-References: <14176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] network-manager: use ping/ping6 from the nix store
+Date: Sun, 27 Mar 2016 04:03:40 +0000
+Message-ID: <14242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14176#issuecomment-201982080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14242
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok @joachifm, here you go. Just realized that amending a commit message does not require opening a new PR. Neat.
+###### Things done:
+- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
+
+Fixes issue #14103 and #14155 
+
+NM upstream has a hardcoded path to /usr/bin/ping. One alternative is to replace that with a link to the suid wrapper for ping/ping6, but that breaks !NixOS. @abbradar excellent suggestion was to use the unwrapped version from the nix store as networkmanager runs as root anyway.
+
+This patch changes:
+- ping/ping6 are now used from the nix store
+- we no longer try to make substitutions on a missing file
+- we use file from the nix store instead of /usr/bin/file in the configure script
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14242
+base-commit: 32b7b0009f168cb7e020d297c2f336ef352e9ec1
