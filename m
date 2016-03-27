@@ -1,33 +1,33 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] lttng-modules: mark as broken on grsec
-Date: Sun, 27 Mar 2016 00:40:36 +0000
-Message-ID: <14236.patch.193925655069@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] accelio: mark as broken on grsec kernels
+Date: Sun, 27 Mar 2016 00:40:37 +0000
+Message-ID: <14236.patch.8f261d717d76@nixpkgs.nixlore.dev>
 In-Reply-To: <14236@nixpkgs.nixlore.dev>
 References: <14236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14236/commits/1939256550691bdaa39df3080d9afd1bdf9e6b65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14236/commits/8f261d717d76ede4bf52e35e717522dbbd11029e
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All hydra builds against grsec kernels fail; seemingly because
-the PaX hardening plugins are incompatible with lttng-modules
-(the code writes to locations marked as read-only).
+All hydra builds against grsec kernels fail.
 ---
- pkgs/os-specific/linux/lttng-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/accelio/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/lttng-modules/default.nix b/pkgs/os-specific/linux/lttng-modules/default.nix
-index dc21176fa3ca..91a3464d1fa9 100644
---- a/pkgs/os-specific/linux/lttng-modules/default.nix
-+++ b/pkgs/os-specific/linux/lttng-modules/default.nix
-@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
-     license = with licenses; [ lgpl21 gpl2 mit ];
-     platforms = platforms.linux;
-     maintainers = [ maintainers.bjornfor ];
-+    broken = (kernel.features.grsecurity or false);
+diff --git a/pkgs/development/libraries/accelio/default.nix b/pkgs/development/libraries/accelio/default.nix
+index 8aa2dc6bb798..76c5cf32bbdb 100644
+--- a/pkgs/development/libraries/accelio/default.nix
++++ b/pkgs/development/libraries/accelio/default.nix
+@@ -56,6 +56,8 @@ stdenv.mkDerivation rec {
+     platforms = with platforms; linux ++ freebsd;
+     maintainers = with maintainers; [ wkennington ];
+     # kernel 4.2 is the most recent supported kernel
+-    broken = kernel != null && builtins.compareVersions kernel.version "4.2" == 1;
++    broken = kernel != null &&
++      (builtins.compareVersions kernel.version "4.2" == 1 ||
++       (kernel.features.grsecurity or false));
    };
- 
  }
