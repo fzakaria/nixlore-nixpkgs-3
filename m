@@ -1,32 +1,50 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skype: use clang-built qt4 to fix segfault
-Date: Sun, 27 Mar 2016 12:45:04 +0000
-Message-ID: <14246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skype: use clang-built qt4 to fix segfault
+Date: Sun, 27 Mar 2016 12:45:05 +0000
+Message-ID: <14246.patch.28af80fcc05f@nixpkgs.nixlore.dev>
+In-Reply-To: <14246@nixpkgs.nixlore.dev>
+References: <14246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14246/commits/28af80fcc05fba494c2b0c143169cb47177ac704
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-This is one possible solution to the problem. I'm not sure if I've done everything correctly to force Hydra to build `qt4-clang` only on i686.
-
-Fixes issue #14234, continues #14245 (rebased atop master).
-
-cc @rycee @domenkozar
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14246
-base-commit: 1b30674165928d853203e12fdd74afb3c9ea68a9
+ pkgs/top-level/all-packages.nix | 8 +++++++-
+ pkgs/top-level/release.nix      | 1 +
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 380b698236f1..79eab4733a38 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13544,7 +13544,13 @@ in
+ 
+   siproxd = callPackage ../applications/networking/siproxd { };
+ 
+-  skype = callPackage_i686 ../applications/networking/instant-messengers/skype { };
++  # Needed for skype
++  qt4-clang = qt4.override {
++    stdenv = clangStdenv;
++  };
++  skype = callPackage_i686 ../applications/networking/instant-messengers/skype {
++    qt4 = pkgsi686Linux.qt4-clang;
++  };
+ 
+   skype4pidgin = callPackage ../applications/networking/instant-messengers/pidgin-plugins/skype4pidgin { };
+ 
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index cc1e9b791f77..94dabc76f164 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -184,6 +184,7 @@ let
+       pythonFull = linux;
+       sbcl = linux;
+       qt3 = linux;
++      qt4-clang = [ "i686-linux" ];
+       quake3demo = linux;
+       reiserfsprogs = linux;
+       rubber = allBut cygwin;
