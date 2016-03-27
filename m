@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docbook-xsl: 1.78.1 -> 1.79.1
-Date: Sun, 27 Mar 2016 11:34:29 +0000
-Message-ID: <14244.c202044553@nixpkgs.nixlore.dev>
-In-Reply-To: <14244@nixpkgs.nixlore.dev>
-References: <14244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bower2nix 2.1.0 -> 3.0.1
+Date: Sun, 27 Mar 2016 11:58:06 +0000
+Message-ID: <14243.c202051264@nixpkgs.nixlore.dev>
+In-Reply-To: <14243@nixpkgs.nixlore.dev>
+References: <14243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14244#issuecomment-202044553
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14243#issuecomment-202051264
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra to be a potential reviewer
+Why is `bower2nix` not just a normal node package?
