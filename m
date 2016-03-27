@@ -1,15 +1,32 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bower2nix 2.1.0 -> 3.0.1
-Date: Sun, 27 Mar 2016 11:58:59 +0000
-Message-ID: <14243.c202051626@nixpkgs.nixlore.dev>
-In-Reply-To: <14243@nixpkgs.nixlore.dev>
-References: <14243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Workaround Skype segfault
+Date: Sun, 27 Mar 2016 12:33:19 +0000
+Message-ID: <14245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14243#issuecomment-202051626
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14245
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, why are its inputs pegged by version instead of by spec respecting semver?
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
+
+This is one possible solution to the problem. I'm not sure if I've done everything correctly to force Hydra to build `qt4-clang` only on i686.
+
+Fixes issue #14234
+
+cc @rycee @domenkozar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14245
+base-commit: 843d11b29297cb7a4470721b0a5e3a3ffe8a3b26
