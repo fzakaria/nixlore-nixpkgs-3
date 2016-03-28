@@ -1,15 +1,19 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genromfs: init at 0.5.2
-Date: Mon, 28 Mar 2016 03:41:38 +0000
-Message-ID: <14210.merged.1459136498@nixpkgs.nixlore.dev>
-In-Reply-To: <14210@nixpkgs.nixlore.dev>
-References: <14210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idea.idea15-ultimate: init at 15.0.5
+Date: Mon, 28 Mar 2016 04:53:46 +0000
+Message-ID: <14258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14210
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14258
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4989fd85d480526d5dc607944bd1b5684ec96020.
+This adds back idea-ultimate version 15, which 5bb0aa3 upgraded away from.
+
+Personally, I can't upgrade past 15 right now, because it's the latest version I have a license key for. Due to JetBrains' recent changes to their license terms, I suspect there are others in this situation as well.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14258
+base-commit: 070b123d4b0b15801861e2e37c554190bc61d48b
