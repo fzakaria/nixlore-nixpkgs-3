@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox service: fix use of deprecated option names
-Date: Mon, 28 Mar 2016 03:04:25 +0000
-Message-ID: <14176.c202211416@nixpkgs.nixlore.dev>
-In-Reply-To: <14176@nixpkgs.nixlore.dev>
-References: <14176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] network-manager: use ping/ping6 from the nix store
+Date: Mon, 28 Mar 2016 03:06:04 +0000
+Message-ID: <14242.c202211732@nixpkgs.nixlore.dev>
+In-Reply-To: <14242@nixpkgs.nixlore.dev>
+References: <14242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14176#issuecomment-202211416
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14242#issuecomment-202211732
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The deprecated option is aliased to the new one, so `services.virtualboxHost.enable = true;` is a valid config. Anyway, if you're happy with this, I don't care enough to hold off on merging this, given the lack of protests from others. The commit message as-is doesn't make any sense to me, but whatever.
+I've noticed from Travis, that this triggers a MASSIVE rebuild exercise, which takes too long for Travis to complete. Am I doing something wrong?
+
+And if we are going to be rebuilding the whole thing anyway, it might make sense to upgrade to the latest version of nm anyway. Should I include that here or do you guys prefer a separate patch?
