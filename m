@@ -1,28 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] ikiwiki: Fix failing dependency builds (16.03)
-Date: Mon, 28 Mar 2016 14:18:39 +0000
-Message-ID: <14268@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] perlPackages.DataInteger: depend on ModuleBuild
+Date: Mon, 28 Mar 2016 14:18:40 +0000
+Message-ID: <14268.patch.f45acd3831bc@nixpkgs.nixlore.dev>
+In-Reply-To: <14268@nixpkgs.nixlore.dev>
+References: <14268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14268/commits/f45acd3831bc87891bb10d810fbc4f9449e0e3ec
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-See also #14257.
-
+(cherry picked from commit f11fd4a4763251d677eb54d3cada85b2b6618c82)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14268
-base-commit: e7ffa6c42e0b47869a35c3f589521df2168f2342
+ pkgs/top-level/perl-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index d465fdf2d446..88450973b0c0 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -2741,6 +2741,7 @@ let self = _self // overrides; _self = with self; {
+       url = "mirror://cpan/authors/id/Z/ZE/ZEFRAM/${name}.tar.gz";
+       sha256 = "1dk04jf78sv63lww1qzagxlywcc04cfd3cfvzz168d24db9cr5bz";
+     };
++    buildInputs = [ ModuleBuild ];
+   };
+ 
+   DataOptList = buildPerlPackage {
