@@ -1,144 +1,15 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget nixos module: run the service and specify configuration
-Date: Mon, 28 Mar 2016 10:20:19 +0000
-Message-ID: <14262.patch.d80126bb93a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget service: create service module - backport to 16.03
+Date: Mon, 28 Mar 2016 10:20:21 +0000
+Message-ID: <14262.c202333596@nixpkgs.nixlore.dev>
 In-Reply-To: <14262@nixpkgs.nixlore.dev>
 References: <14262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14262/commits/d80126bb93a0436440fa4e17ec2a28368b3840ce
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14262#issuecomment-202333596
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This module adds support for defining a flexget service.
-
-Due to flexget insisting on being able to write all over where it finds
-its configuration file, we use a ExecStartPre hook to copy the generated
-configuration file into place under the user's home. It's fairly ugly
-and I'm very open to suggestions
----
- nixos/modules/module-list.nix              |   1 +
- nixos/modules/services/torrent/flexget.nix | 100 +++++++++++++++++++++
- 2 files changed, 101 insertions(+)
- create mode 100644 nixos/modules/services/torrent/flexget.nix
-
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 7cc6f9c47286..4b6217ed7ccf 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -416,6 +416,7 @@
-   ./services/system/nscd.nix
-   ./services/system/uptimed.nix
-   ./services/torrent/deluge.nix
-+  ./services/torrent/flexget.nix
-   ./services/torrent/peerflix.nix
-   ./services/torrent/transmission.nix
-   ./services/ttys/agetty.nix
-diff --git a/nixos/modules/services/torrent/flexget.nix b/nixos/modules/services/torrent/flexget.nix
-new file mode 100644
-index 000000000000..696710fcd451
---- /dev/null
-+++ b/nixos/modules/services/torrent/flexget.nix
-@@ -0,0 +1,100 @@
-+{ config, lib, pkgs, timezone, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.flexget;
-+  pkg = pkgs.python27Packages.flexget;
-+  ymlFile = pkgs.writeText "flexget.yml" ''
-+    ${cfg.config}
-+
-+    ${optionalString cfg.systemScheduler "schedules: no"}
-+'';
-+  configFile = "${toString cfg.homeDir}/flexget.yml";
-+in {
-+  options = {
-+    services.flexget = {
-+      enable = mkEnableOption "Run FlexGet Daemon";
-+
-+      user = mkOption {
-+        default = "deluge";
-+        example = "some_user";
-+        type = types.string;
-+        description = "The user under which to run flexget.";
-+      };
-+
-+      homeDir = mkOption {
-+        default = /var/lib/deluge;
-+        example = "/home/flexget";
-+        type = types.path;
-+        description = "Where files live.";
-+      };
-+
-+      interval = mkOption {
-+        default = "10m";
-+        example = "1h";
-+        type = types.string;
-+        description = "When to perform a <command>flexget</command> run. See <command>man 7 systemd.time</command> for the format.";
-+      };
-+
-+      systemScheduler = mkOption {
-+        default = true;
-+        example = "false";
-+        type = types.bool;
-+        description = "When true, execute the runs via the flexget-runner.timer. If false, you have to specify the settings yourself in the YML file.";
-+      };
-+
-+      config = mkOption {
-+        default = "";
-+        type = types.lines;
-+        description = "The YAML configuration for FlexGet.";
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+
-+    environment.systemPackages = [ pkgs.python27Packages.flexget ];
-+
-+    systemd.services = {
-+      flexget = {
-+        description = "FlexGet Daemon";
-+        path = [ pkgs.pythonPackages.flexget ];
-+        serviceConfig = {
-+          User = cfg.user;
-+          Environment = "TZ=${config.time.timeZone}";
-+          ExecStartPre = "${pkgs.coreutils}/bin/install -m644 ${ymlFile} ${configFile}";
-+          ExecStart = "${pkg}/bin/flexget -c ${configFile} daemon start";
-+          ExecStop = "${pkg}/bin/flexget -c ${configFile} daemon stop";
-+          ExecReload = "${pkg}/bin/flexget -c ${configFile} daemon reload";
-+          Restart = "on-failure";
-+          PrivateTmp = true;
-+          WorkingDirectory = toString cfg.homeDir;
-+        };
-+        wantedBy = [ "multi-user.target" ];
-+      };
-+
-+      flexget-runner = mkIf cfg.systemScheduler {
-+        description = "FlexGet Runner";
-+        after = [ "flexget.service" ];
-+        wants = [ "flexget.service" ];
-+        serviceConfig = {
-+          User = cfg.user;
-+          ExecStart = "${pkg}/bin/flexget -c ${configFile} execute";
-+          PrivateTmp = true;
-+          WorkingDirectory = toString cfg.homeDir;
-+        };
-+      };
-+    };
-+
-+    systemd.timers.flexget-runner = mkIf cfg.systemScheduler {
-+      description = "Run FlexGet every ${cfg.interval}";
-+      wantedBy = [ "timers.target" ];
-+      timerConfig = {
-+        OnBootSec = "5m";
-+        OnUnitInactiveSec = cfg.interval;
-+        Unit = "flexget-runner.service";
-+      };
-+    };
-+  };
-+}
+By analyzing the blame information on this pull request, we identified @edolstra, @bjornfor and @offlinehacker to be potential reviewers
