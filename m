@@ -1,15 +1,15 @@
-From: "bradediger" <bradediger@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.0.25.127 -> 1.0.26.125
-Date: Mon, 28 Mar 2016 16:22:20 +0000
-Message-ID: <14273.c202470107@nixpkgs.nixlore.dev>
-In-Reply-To: <14273@nixpkgs.nixlore.dev>
-References: <14273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add Telegram Desktop
+Date: Mon, 28 Mar 2016 16:25:15 +0000
+Message-ID: <14266.c202471153@nixpkgs.nixlore.dev>
+In-Reply-To: <14266@nixpkgs.nixlore.dev>
+References: <14266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14273#issuecomment-202470107
-X-GitHub-Login: bradediger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14266#issuecomment-202471153
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sheenobu Yeah, the `unfree` license inhibits binary distribution in channels. If it were redistributable, the `unfreeRedistributable` license allows binary builds, but I haven't reviewed the license to see whether that is possible (I assume not).
+Yes, I've taken extra care to ensure plain `pcre` is not affected. Travis error is due to log growing too much. I'll merge this in several days to leave a window for review.
