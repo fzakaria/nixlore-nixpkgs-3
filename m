@@ -1,32 +1,87 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Add Telegram Desktop
-Date: Mon, 28 Mar 2016 13:58:42 +0000
-Message-ID: <14266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] pcre: add 16- and 32-bit character size versions
+Date: Mon, 28 Mar 2016 13:58:43 +0000
+Message-ID: <14266.patch.c091e61a098c@nixpkgs.nixlore.dev>
+In-Reply-To: <14266@nixpkgs.nixlore.dev>
+References: <14266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14266/commits/c091e61a098c5cab1f5b6b850d8fc05741cb112e
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-Adds Telegram Desktop and required packages.
-
-P.S.: In my personal rating of packages with completely crazy, "because f*ck you that's why" build sequences this would make a top, and for a long time I feel. The most funny thing is that, modulo several improvements for using more system libraries and more `INCLUDEPATH`s than expected (Because why use pkg-config? Let's just hardcode FHS paths for all packages we use and their dependencies by hand!), this is _an official building procedure_ (see [1](https://github.com/telegramdesktop/tdesktop/blob/master/doc/building-qmake.md)). _Yes_, with a statically built Qt with custom patches "because our font rendering engine uses internal Qt calls". _Yes_, with sed-patches and manual adding of `LIBS` to link to. _Yes_, with this `grep ... | sed ... | xargs make` -- because why spend time to figure out how to properly list dependencies in QMake? And even -- _yes_, with Arch AUR package as an official source for .desktop files.
-
-Not a nice package, certainly. If you spot any profanity in the code, please excuse me -- I was forced.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14266
-base-commit: 3d1523ebe2b7433cfc4a9d3c5f0552647285403b
+ pkgs/development/libraries/pcre/default.nix | 25 +++++++++++++++------
+ pkgs/top-level/all-packages.nix             |  8 +++++++
+ 2 files changed, 26 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/pcre/default.nix b/pkgs/development/libraries/pcre/default.nix
+index 92f53b067204..afeffae3e5fa 100644
+--- a/pkgs/development/libraries/pcre/default.nix
++++ b/pkgs/development/libraries/pcre/default.nix
+@@ -1,14 +1,24 @@
+-{ stdenv, fetchurl, unicodeSupport ? true, cplusplusSupport ? true
++{ stdenv, lib, fetchurl, unicodeSupport ? true, cplusplusSupport ? true
+ , windows ? null
++, withCharSize ? 8
+ }:
+ 
+ with stdenv.lib;
+ 
+-stdenv.mkDerivation rec {
+-  name = "pcre-8.38";
++assert withCharSize != 8 -> !cplusplusSupport;
++
++let
++  charFlags = if withCharSize == 8 then [ ]
++              else if withCharSize == 16 then [ "--enable-pcre16" "--disable-pcre8" ]
++              else if withCharSize == 32 then [ "--enable-pcre32" "--disable-pcre8" ]
++              else abort "Invalid character size";
++
++in stdenv.mkDerivation rec {
++  name = "pcre${lib.optionalString (withCharSize != 8) (toString withCharSize)}-8.38";
++  # FIXME: add "version" attribute and use it in URL
+ 
+   src = fetchurl {
+-    url = "ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/${name}.tar.bz2";
++    url = "ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre-8.38.tar.bz2";
+     sha256 = "1pvra19ljkr5ky35y2iywjnsckrs9ch2anrf5b0dc91hw8v2vq5r";
+   };
+ 
+@@ -17,11 +27,12 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "doc" "man" ];
+ 
++  # FIXME: Refactor into list!
+   configureFlags = ''
+     --enable-jit
+-    ${if unicodeSupport then "--enable-unicode-properties" else ""}
+-    ${if !cplusplusSupport then "--disable-cpp" else ""}
+-  '';
++    ${lib.optionalString unicodeSupport "--enable-unicode-properties"}
++    ${lib.optionalString (!cplusplusSupport) "--disable-cpp"}
++  '' + lib.optionalString (charFlags != []) " ${toString charFlags}";
+ 
+   doCheck = with stdenv; !(isCygwin || isFreeBSD);
+     # XXX: test failure on Cygwin
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 795f593653ec..4bb16b69dcaf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8345,6 +8345,14 @@ in
+   pcre = callPackage ../development/libraries/pcre {
+     unicodeSupport = config.pcre.unicode or true;
+   };
++  pcre16 = pcre.override {
++    cplusplusSupport = false;
++    withCharSize = 16;
++  };
++  pcre32 = pcre.override {
++    cplusplusSupport = false;
++    withCharSize = 32;
++  };
+ 
+   pcre2 = callPackage ../development/libraries/pcre2 { };
+ 
