@@ -1,17 +1,15 @@
-From: "bradediger" <bradediger@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.0.25.127 -> 1.0.26.125
-Date: Mon, 28 Mar 2016 16:38:00 +0000
-Message-ID: <14273.c202476187@nixpkgs.nixlore.dev>
-In-Reply-To: <14273@nixpkgs.nixlore.dev>
-References: <14273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget service: create service module - backport to 16.03
+Date: Mon, 28 Mar 2016 16:46:23 +0000
+Message-ID: <14262.c202480225@nixpkgs.nixlore.dev>
+In-Reply-To: <14262@nixpkgs.nixlore.dev>
+References: <14262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14273#issuecomment-202476187
-X-GitHub-Login: bradediger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14262#issuecomment-202480225
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm That was my guess as well. Same problems that I'm currently having with `dropbox-cli`, which has the additional wrinkle that it tries (and fails) to auto-upgrade to bleeding edge every time it starts. 
-
-I wish we had a better story for staying up to date in situations like this without having to experience breakage every few weeks, but for now I'll do my part :-)
+One alternative to copying into the homedir is to copy the configuration file into a volatile location, like `RuntimeDirectory`, but seeing as this runs under a non-login user anyway, it hardly makes a difference.
