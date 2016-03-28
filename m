@@ -1,36 +1,34 @@
-From: "Anthony Cowley" <acowley@gmail.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doxygen: fix on darwin
-Date: Mon, 28 Mar 2016 22:24:48 +0000
-Message-ID: <14279.patch.8db6998a0a74@nixpkgs.nixlore.dev>
-In-Reply-To: <14279@nixpkgs.nixlore.dev>
-References: <14279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Backport new robotics pkgs
+Date: Mon, 28 Mar 2016 22:46:35 +0000
+Message-ID: <14280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14279/commits/8db6998a0a744f6f94d68aa28bebdfe13ba00222
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14280
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This avoids an issue where an old OS X SDK is assumed, leading to a
-linker error of the form:
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-Undefined symbols: __Unwind_Resume
+Except for the upgrade to Ogre3D (the current version of which no longer builds in 16.03 anyway), all of these commits add new packages I recently submitted to master. 16.03 is the release I actually use them on.
+
+cc @domenkozar 
+
 ---
- pkgs/development/tools/documentation/doxygen/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/tools/documentation/doxygen/default.nix b/pkgs/development/tools/documentation/doxygen/default.nix
-index c843f0d2eefd..0b16723866bf 100644
---- a/pkgs/development/tools/documentation/doxygen/default.nix
-+++ b/pkgs/development/tools/documentation/doxygen/default.nix
-@@ -20,6 +20,9 @@ stdenv.mkDerivation rec {
-   cmakeFlags =
-     stdenv.lib.optional (qt4 != null) "-Dbuild_wizard=YES";
- 
-+  NIX_CFLAGS_COMPILE =
-+    stdenv.lib.optional stdenv.isDarwin "-mmacosx-version-min=10.9";
-+
-   enableParallelBuilding = true;
- 
-   meta = {
+_Please note, that points are not mandatory, but rather desired._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14280
+base-commit: 4e2f29507fd0b5b07e92c9d7ad0a56e66d483461
