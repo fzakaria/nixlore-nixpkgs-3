@@ -1,63 +1,66 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] breakpad: init at 2016-03-28
-Date: Mon, 28 Mar 2016 13:58:46 +0000
-Message-ID: <14266.patch.e0ee6dc8fca8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] libunity: init at 6.12.0
+Date: Mon, 28 Mar 2016 13:58:47 +0000
+Message-ID: <14266.patch.a8f5991db775@nixpkgs.nixlore.dev>
 In-Reply-To: <14266@nixpkgs.nixlore.dev>
 References: <14266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14266/commits/e0ee6dc8fca8a511280084ad2fc35537ed68c4b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14266/commits/a8f5991db775a89b0ce8cb3673828c6ec0d4a91e
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/breakpad/default.nix            | 24 +++++++++++++++++++
+ .../libraries/libunity/default.nix            | 27 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/libraries/breakpad/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/libraries/libunity/default.nix
 
-diff --git a/pkgs/development/libraries/breakpad/default.nix b/pkgs/development/libraries/breakpad/default.nix
+diff --git a/pkgs/development/libraries/libunity/default.nix b/pkgs/development/libraries/libunity/default.nix
 new file mode 100644
-index 000000000000..f5876d09a714
+index 000000000000..94e19f97e80c
 --- /dev/null
-+++ b/pkgs/development/libraries/breakpad/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchgit }:
++++ b/pkgs/development/libraries/libunity/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchurl, vala, python, intltool, pkgconfig
++, glib, libgee_0_6, gtk3, dee, libdbusmenu-glib
++}:
 +
-+stdenv.mkDerivation {
-+  name = "breakpad-2016-03-28";
-+  
-+  src = fetchgit {
-+    url = "https://chromium.googlesource.com/breakpad/breakpad";
-+    rev = "512cac3a1b69721ab727f3079f4d29e4580467b1";
-+    sha256 = "0v7k7racdl2f16mbi3r0vkbkagh0gf6ksnpf3ri28b9pjfngkl5s";
++stdenv.mkDerivation rec {
++  name = "libunity-${version}";
++  version = "6.12.0";
++
++  src = fetchurl {
++    url = "https://launchpad.net/libunity/6.0/${version}/+download/${name}.tar.gz";
++    sha256 = "1nadapl3390x98q1wv2yarh60hzi7ck0d1s8zz9xsiq3zz6msbjd";
 +  };
 +
-+  breakpad_lss = fetchgit {
-+    url = "https://chromium.googlesource.com/linux-syscall-support";
-+    rev = "08056836f2b4a5747daff75435d10d649bed22f6";
-+    sha256 = "1ryshs2nyxwa0kn3rlbnd5b3fhna9vqm560yviddcfgdm2jyg0hz";
-+  };
++  buildInputs = [ glib libgee_0_6 gtk3 ];
++  propagatedBuildInputs = [ dee libdbusmenu-glib ];
++  nativeBuildInputs = [ vala python intltool pkgconfig ];
 +
 +  enableParallelBuilding = true;
 +
-+  prePatch = ''
-+    cp -r $breakpad_lss src/third_party/lss
-+    chmod +w -R src/third_party/lss
-+  '';
++  meta = with stdenv.lib; {
++    description = "A library for instrumenting- and integrating with all aspects of the Unity shell";
++    homepage = "https://launchpad.net/libunity";
++    license = licenses.lgpl3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ abbradar ];
++  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9801434578bb..675a9dca673f 100644
+index 675a9dca673f..9449ae4035c5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6389,6 +6389,8 @@ in
-   box2d = callPackage ../development/libraries/box2d { };
-   box2d_2_0_1 = callPackage ../development/libraries/box2d/2.0.1.nix { };
+@@ -7906,6 +7906,8 @@ in
  
-+  breakpad = callPackage ../development/libraries/breakpad { };
+   libu2f-server = callPackage ../development/libraries/libu2f-server { };
+ 
++  libunity = callPackage ../development/libraries/libunity { };
 +
-   buddy = callPackage ../development/libraries/buddy { };
+   libunistring = callPackage ../development/libraries/libunistring { };
  
-   bwidget = callPackage ../development/libraries/bwidget { };
+   libupnp = callPackage ../development/libraries/pupnp { };
