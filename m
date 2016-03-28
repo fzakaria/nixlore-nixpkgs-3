@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.0.25.127 -> 1.0.26.125
-Date: Mon, 28 Mar 2016 16:14:50 +0000
-Message-ID: <14273.c202466601@nixpkgs.nixlore.dev>
-In-Reply-To: <14273@nixpkgs.nixlore.dev>
-References: <14273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osrm-backend: 4.5.0 -> 4.9.1
+Date: Mon, 28 Mar 2016 16:15:16 +0000
+Message-ID: <14255.merged.1459181716@nixpkgs.nixlore.dev>
+In-Reply-To: <14255@nixpkgs.nixlore.dev>
+References: <14255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14273#issuecomment-202466601
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14255
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @ttuegel, @edolstra and @rickynils to be potential reviewers
+Merged into master as 3d9d2f15b3217f41141f3e75e117bcc4f6fd6f17.
