@@ -1,37 +1,50 @@
 From: "Patrick Callahan" <pxcallahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] ogre: 1.9.0 -> 1.9-hg
-Date: Mon, 28 Mar 2016 22:46:37 +0000
-Message-ID: <14280.patch.20aa39d18d09@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] tinyxml-2: init at 3.0.0
+Date: Mon, 28 Mar 2016 22:46:38 +0000
+Message-ID: <14280.patch.a6f5f1efadc0@nixpkgs.nixlore.dev>
 In-Reply-To: <14280@nixpkgs.nixlore.dev>
 References: <14280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14280/commits/20aa39d18d098cda0fb8269d59a60be0478030a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14280/commits/a6f5f1efadc015621ebe484c760e7875afb130bd
 X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ogre/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/tinyxml-2/default.nix | 11 +++++++++++
+ pkgs/top-level/all-packages.nix                  |  2 ++
+ 2 files changed, 13 insertions(+)
+ create mode 100644 pkgs/development/libraries/tinyxml-2/default.nix
 
-diff --git a/pkgs/development/libraries/ogre/default.nix b/pkgs/development/libraries/ogre/default.nix
-index 51782449a252..89d694cc497c 100644
---- a/pkgs/development/libraries/ogre/default.nix
-+++ b/pkgs/development/libraries/ogre/default.nix
-@@ -8,11 +8,11 @@
- , nvidia_cg_toolkit }:
+diff --git a/pkgs/development/libraries/tinyxml-2/default.nix b/pkgs/development/libraries/tinyxml-2/default.nix
+new file mode 100644
+index 000000000000..29fa2739f24d
+--- /dev/null
++++ b/pkgs/development/libraries/tinyxml-2/default.nix
+@@ -0,0 +1,11 @@
++{ stdenv, fetchurl, cmake }:
++let version = "3.0.0";
++in stdenv.mkDerivation rec {
++  name = "tinyxml-2-${version}";
++  src = fetchurl {
++    url = "https://github.com/leethomason/tinyxml2/archive/${version}.tar.gz";
++    sha256 = "0ispg7ngkry8vhzzawbq42y8gkj53xjipkycw0rkhh487ras32hj";
++  };
++
++  nativeBuildInputs = [ cmake ];
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 11f96c29f983..f611a8535907 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8809,6 +8809,8 @@ let
  
- stdenv.mkDerivation {
--  name = "ogre-1.9.0";
-+  name = "ogre-1.9-hg-20160322";
+   tinyxml2 = callPackage ../development/libraries/tinyxml/2.6.2.nix { };
  
-   src = fetchurl {
--     url = "https://bitbucket.org/sinbad/ogre/get/v1-9-0.tar.gz";
--     sha256 = "0p8gyn293qn3iyiy1smfmjd9zpnjb8h2zgvff8778fwh0ylbmlpa";
-+     url = "https://bitbucket.org/sinbad/ogre/get/v1-9.tar.gz";
-+     sha256 = "0w3argjy1biaxwa3c80zxxgll67wjp8czd83p87awlcvwzdk5mz9";
-   };
++  tinyxml-2 = callPackage ../development/libraries/tinyxml-2 { };
++
+   tk = tk-8_6;
  
-   cmakeFlags = [ "-DOGRE_INSTALL_SAMPLES=yes" ]
+   tk-8_6 = callPackage ../development/libraries/tk/8.6.nix { };
