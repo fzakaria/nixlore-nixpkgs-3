@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ppp: Include convenience scripts
-Date: Mon, 28 Mar 2016 12:19:27 +0000
-Message-ID: <14182.c202361396@nixpkgs.nixlore.dev>
-In-Reply-To: <14182@nixpkgs.nixlore.dev>
-References: <14182@nixpkgs.nixlore.dev>
+Subject: Re: i3-gaps as a package/package option?
+Date: Mon, 28 Mar 2016 12:21:54 +0000
+Message-ID: <14142.c202362358@nixpkgs.nixlore.dev>
+In-Reply-To: <14142@nixpkgs.nixlore.dev>
+References: <14142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14182#issuecomment-202361396
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14142#issuecomment-202362358
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, this is ready, I am using it as we speak. The CI build failed for some other reason.
+cc i3wm maintainers @garbas @modulistic
