@@ -1,41 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "adnelson" <adnelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] django_reversion: 1.8.5 -> 1.10.1
-Date: Mon, 28 Mar 2016 14:57:21 +0000
-Message-ID: <14271.patch.46d26e82f48f@nixpkgs.nixlore.dev>
-In-Reply-To: <14271@nixpkgs.nixlore.dev>
-References: <14271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: 0.2.15 -> 0.2.17
+Date: Mon, 28 Mar 2016 14:59:00 +0000
+Message-ID: <14267.c202428184@nixpkgs.nixlore.dev>
+In-Reply-To: <14267@nixpkgs.nixlore.dev>
+References: <14267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14271/commits/46d26e82f48f930311ac2f25d00444fd12f3603c
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14267#issuecomment-202428184
+X-GitHub-Login: adnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 814a2c56dd1a..78fe4bbe56ce 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8301,14 +8301,14 @@ in modules // {
- 
-   django_reversion = buildPythonPackage rec {
-     name = "django-reversion-${version}";
--    version = "1.8.5";
-+    version = "1.10.1";
- 
-     src = pkgs.fetchurl {
--      url = "http://pypi.python.org/packages/source/d/django-reversion/${name}.tar.gz";
--      sha256 = "0z8fxvxgbxfnalr5br74rsw6g42nry2q656rx7rsgmicd8n42v2r";
-+      url = "https://pypi.python.org/packages/source/d/django-reversion/${name}.tar.gz";
-+      sha256 = "01iv8w6lmmq98qjhxmnp8ddjxifmhxcmp612ijd91wc8nv8lk12w";
-     };
- 
--    propagatedBuildInputs = with self; [ django_1_7 ] ++
-+    propagatedBuildInputs = with self; [ django ] ++
-       (optionals (pythonOlder "2.7") [ importlib ordereddict ]);
- 
-     meta = {
+Have we test-built some of the downstream packages? In particular (due to my experience) it's important that numpy/scipy/pandas build with this.
