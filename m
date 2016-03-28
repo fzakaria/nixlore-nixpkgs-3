@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] ikiwiki: Fix failing dependency builds
-Date: Mon, 28 Mar 2016 02:32:50 +0000
-Message-ID: <14257.c202198019@nixpkgs.nixlore.dev>
-In-Reply-To: <14257@nixpkgs.nixlore.dev>
-References: <14257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox service: fix use of deprecated option names
+Date: Mon, 28 Mar 2016 02:54:45 +0000
+Message-ID: <14176.c202207767@nixpkgs.nixlore.dev>
+In-Reply-To: <14176@nixpkgs.nixlore.dev>
+References: <14176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14257#issuecomment-202198019
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14176#issuecomment-202207767
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could open two pull requests
+It is actually a bugfix. The old deprecated module in addition to raising a warning also tries to set the correct variable, which turns out to be wrong.
