@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "BernardNotarianni" <BernardNotarianni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Question: How do I make a main library available to cmake sub directory builds?
-Date: Fri, 25 Mar 2016 22:10:09 +0000
-Message-ID: <11948.closed.1458943809@nixpkgs.nixlore.dev>
-In-Reply-To: <11948@nixpkgs.nixlore.dev>
-References: <11948@nixpkgs.nixlore.dev>
+Subject: Re: lxml header files location problem
+Date: Mon, 28 Mar 2016 17:20:08 +0000
+Message-ID: <11993.c202494194@nixpkgs.nixlore.dev>
+In-Reply-To: <11993@nixpkgs.nixlore.dev>
+References: <11993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11948
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11993#issuecomment-202494194
+X-GitHub-Login: BernardNotarianni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hello @spinus
+
+I have the same issue. Could you please describe how you solved it?
