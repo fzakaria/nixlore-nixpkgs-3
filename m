@@ -1,29 +1,30 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] ikiwiki: Fix failing dependency builds
-Date: Mon, 28 Mar 2016 01:18:51 +0000
-Message-ID: <14257@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] perlPackages.DataInteger: depend on ModuleBuild
+Date: Mon, 28 Mar 2016 01:18:52 +0000
+Message-ID: <14257.patch.f11fd4a47632@nixpkgs.nixlore.dev>
+In-Reply-To: <14257@nixpkgs.nixlore.dev>
+References: <14257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14257/commits/f11fd4a4763251d677eb54d3cada85b2b6618c82
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-My theory here is ModuleBuild is a build dependency, but CGI is needed by anything using it.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14257
-base-commit: d5207802faacaf895fe3f653e9dbef2ae40183d5
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 64fb80ed06d4..d2261814e152 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -2766,6 +2766,7 @@ let self = _self // overrides; _self = with self; {
+       url = "mirror://cpan/authors/id/Z/ZE/ZEFRAM/${name}.tar.gz";
+       sha256 = "1dk04jf78sv63lww1qzagxlywcc04cfd3cfvzz168d24db9cr5bz";
+     };
++    buildInputs = [ ModuleBuild ];
+   };
+ 
+   DataOptList = buildPerlPackage {
