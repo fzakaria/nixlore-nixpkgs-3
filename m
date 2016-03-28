@@ -1,17 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Document release process for NixOS
-Date: Mon, 28 Mar 2016 10:33:24 +0000
-Message-ID: <4442.c202335472@nixpkgs.nixlore.dev>
+Date: Mon, 28 Mar 2016 11:12:42 +0000
+Message-ID: <4442.c202343632@nixpkgs.nixlore.dev>
 In-Reply-To: <4442@nixpkgs.nixlore.dev>
 References: <4442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4442#issuecomment-202335472
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4442#issuecomment-202343632
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Improvement for next release: use `16.09-beta` for version name until the final release.
-
-The downside is, folks have to change the channel first for the beta, then for the final release. (currently @edolstra just renamed the channel which gives some unfortunate consequences and inconsistencies).
+It would seem better to me to call the channel the same all the time, just as it's still the same branch. The beta/stable/... status isn't really black or white and seems better handled by _announcing_ we consider it stable/released and changing the default download links. (But the naming is an unimportant nitpick to me personally.)
