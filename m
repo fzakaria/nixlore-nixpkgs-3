@@ -1,15 +1,23 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bower2nix 2.1.0 -> 3.0.1
-Date: Mon, 28 Mar 2016 22:08:14 +0000
-Message-ID: <14243.c202599641@nixpkgs.nixlore.dev>
-In-Reply-To: <14243@nixpkgs.nixlore.dev>
-References: <14243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steam: enable hardware decoding (for In-Home Streaming)
+Date: Mon, 28 Mar 2016 22:18:53 +0000
+Message-ID: <14278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14243#issuecomment-202599641
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14278
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah yes I mucked up the 2nd rebase. Are you able to fix it on master? A commit you could cherry pick is a109d827b77cfad0b17e8ba227baea40003f5a00.
+Previous to this patch I was getting software decoding when I used In-Home Streaming. I had a look around and according to:
+
+https://bbs.archlinux.org/viewtopic.php?id=187922
+
+> It seems that the libva version Steam comes with, is not compatible anymore to the newer libva 1.4.0.
+
+Substituting in our version of libva gives me hardware decoding!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14278
+base-commit: dcae10ebdac761005c6ce3fc33ea6d958faa3bb0
