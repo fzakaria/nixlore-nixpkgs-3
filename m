@@ -1,83 +1,104 @@
 From: "Patrick Callahan" <pxcallahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] sdformat: init at 3.7.0 and 4.0.0
-Date: Mon, 28 Mar 2016 22:46:40 +0000
-Message-ID: <14280.patch.f50a79045cbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] ignition.transport: init at 0.9.0 and 1.0.1
+Date: Mon, 28 Mar 2016 22:46:41 +0000
+Message-ID: <14280.patch.3fd3be44088b@nixpkgs.nixlore.dev>
 In-Reply-To: <14280@nixpkgs.nixlore.dev>
 References: <14280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14280/commits/f50a79045cbfc10892cff0cc6d87dc08f8e12e8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14280/commits/3fd3be44088ba1688bb34dc8c95de09ed9bb2787
 X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/sdformat/3.nix     |  7 ++++++
- .../libraries/sdformat/default.nix            | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  8 +++++++
- 3 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/libraries/sdformat/3.nix
- create mode 100644 pkgs/development/libraries/sdformat/default.nix
+ .../libraries/ignition-transport/0.9.0.nix    |  9 +++++++
+ .../libraries/ignition-transport/1.0.1.nix    |  9 +++++++
+ .../libraries/ignition-transport/generic.nix  | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  6 +++++
+ 4 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/libraries/ignition-transport/0.9.0.nix
+ create mode 100644 pkgs/development/libraries/ignition-transport/1.0.1.nix
+ create mode 100644 pkgs/development/libraries/ignition-transport/generic.nix
 
-diff --git a/pkgs/development/libraries/sdformat/3.nix b/pkgs/development/libraries/sdformat/3.nix
+diff --git a/pkgs/development/libraries/ignition-transport/0.9.0.nix b/pkgs/development/libraries/ignition-transport/0.9.0.nix
 new file mode 100644
-index 000000000000..116f248b3b4e
+index 000000000000..3452c72839fd
 --- /dev/null
-+++ b/pkgs/development/libraries/sdformat/3.nix
-@@ -0,0 +1,7 @@
-+{ stdenv, fetchurl, callPackage, ... } @ args:
++++ b/pkgs/development/libraries/ignition-transport/0.9.0.nix
+@@ -0,0 +1,9 @@
++{ stdenv, fetchurl, callPackage, ... } @ args :
 +
-+callPackage ./default.nix (args // rec {
-+  version = "3.7.0";
-+  srchash-sha256 = "07kn8bgvj9mwwinsp2cbmz11z7zw2lgnj61mi1gi1pjg7q9in98q";
-+})
-+
-diff --git a/pkgs/development/libraries/sdformat/default.nix b/pkgs/development/libraries/sdformat/default.nix
-new file mode 100644
-index 000000000000..0245b47815e5
---- /dev/null
-+++ b/pkgs/development/libraries/sdformat/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchurl, cmake, boost, ruby_1_9, ignition, tinyxml
-+  , name ? "sdformat-${version}"
-+  , version ? "4.0.0" # versions known to work with this expression include 3.7.0
-+  , srchash-sha256 ? "b0f94bb40b0d83e35ff250a7916fdfd6df5cdc1e60c47bc53dd2da5e2378163e"
-+  , ...
-+  }:
-+
-+let 
-+  ruby = ruby_1_9;
-+in
-+stdenv.mkDerivation rec {
-+  src = fetchurl { 
-+      url = "http://osrf-distributions.s3.amazonaws.com/sdformat/releases/${name}.tar.bz2";
-+      sha256 = srchash-sha256;
++callPackage ./generic.nix (args // rec {
++  version = "0.9.0";
++  src = fetchurl {
++    url = "http://gazebosim.org/distributions/ign-transport/releases/ignition-transport-${version}.tar.bz2";
++    sha256 = "15a8lkxri8q2gc7h0pj1dg2kivhy46v8d3mlxpjy90l77788bw1z";
 +  };
++})
+diff --git a/pkgs/development/libraries/ignition-transport/1.0.1.nix b/pkgs/development/libraries/ignition-transport/1.0.1.nix
+new file mode 100644
+index 000000000000..2f9605a3a72f
+--- /dev/null
++++ b/pkgs/development/libraries/ignition-transport/1.0.1.nix
+@@ -0,0 +1,9 @@
++{ stdenv, fetchurl, callPackage, ... } @ args :
 +
-+  inherit name;
++callPackage ./generic.nix (args // rec {
++  version = "1.0.1";
++  src = fetchurl {
++    url = "http://gazebosim.org/distributions/ign-transport/releases/ignition-transport-${version}.tar.bz2";
++    sha256 = "08qyd70vlymms1g4smblags9f057zsn62xxrx29rhd4wy8prnjsq";
++  };
++})
+diff --git a/pkgs/development/libraries/ignition-transport/generic.nix b/pkgs/development/libraries/ignition-transport/generic.nix
+new file mode 100644
+index 000000000000..0b10c2cdb52f
+--- /dev/null
++++ b/pkgs/development/libraries/ignition-transport/generic.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchurl, cmake, pkgconfig, utillinux,
++  protobuf, zeromq, cppzmq,
++  version, src    # parametrize version and src so we can easily have pkgs
++                  # for different versions
++  , ...
++}:
 +
-+  enableParallelBuilding = true;
-+  buildInputs = [
-+    cmake boost ruby ignition.math2 tinyxml
++stdenv.mkDerivation rec {
++  name = "ign-transport-${version}";
++  inherit src;
++
++  buildInputs = [ cmake protobuf zeromq pkgconfig
++    utillinux # we need utillinux/e2fsprogs uuid/uuid.h
 +  ];
++
++  propagatedBuildInputs = [ cppzmq ];
++
++  meta = with stdenv.lib; {
++    homepage = http://ignitionrobotics.org/libraries/math;
++    description = "Math library by Ingition Robotics, created for the Gazebo project";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ pxc ];
++    platforms = platforms.all;
++  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0c730fb11cff..be31f2615eab 100644
+index be31f2615eab..4b1ba31ed26d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1687,6 +1687,14 @@ let
- 
-   gawp = goPackages.gawp.bin // { outputs = [ "bin" ]; };
- 
-+  gazeboSimulator = recurseIntoAttrs {
-+    sdformat = gazeboSimulator.sdformat4;
+@@ -2035,8 +2035,14 @@ let
+   
+     math2 = ignition.math;
+   
++    transport0 = callPackage ../development/libraries/ignition-transport/0.9.0.nix { };
 +
-+    sdformat3 = callPackage ../development/libraries/sdformat/3.nix { };
++    transport1 = callPackage ../development/libraries/ignition-transport/1.0.1.nix { };
 +
-+    sdformat4 = callPackage ../development/libraries/sdformat { };
-+  };
-+
-   gbdfed = callPackage ../tools/misc/gbdfed {
-     gtk = gtk2;
++    transport = ignition.transport0;
    };
+ 
++
+   ihaskell = callPackage ../development/tools/haskell/ihaskell/wrapper.nix {
+     inherit (haskellPackages) ihaskell ghcWithPackages;
+ 
