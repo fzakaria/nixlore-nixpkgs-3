@@ -1,12 +1,12 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] perlPackages.DataFloat: Depend on ModuleBuild
-Date: Mon, 28 Mar 2016 01:19:00 +0000
-Message-ID: <14257.patch.9fc9ede52d23@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] perlPackages.HTMLTemplate: Depend on CGI
+Date: Mon, 28 Mar 2016 01:19:01 +0000
+Message-ID: <14257.patch.2a44c63c43e3@nixpkgs.nixlore.dev>
 In-Reply-To: <14257@nixpkgs.nixlore.dev>
 References: <14257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14257/commits/9fc9ede52d230cbc156d1ebb0e39c26949eca6a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14257/commits/2a44c63c43e3a85d22c8c24077fca09ff72e0962
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,14 +17,14 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f33bb25f20cb..70a3e3cf16e1 100644
+index 70a3e3cf16e1..5f975359f2b6 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2717,6 +2717,7 @@ let self = _self // overrides; _self = with self; {
-       url = "mirror://cpan/authors/id/Z/ZE/ZEFRAM/${name}.tar.gz";
-       sha256 = "698ecb092a3284e260cd3c3208408feb791d7d0f06a02673f9125ab2d51cc2d8";
+@@ -5761,6 +5761,7 @@ let self = _self // overrides; _self = with self; {
+       url = "mirror://cpan/authors/id/W/WO/WONKO/${name}.tar.gz";
+       sha256 = "07ahpfgidxsw2yb7y8i7bbr8s64aq6qgq832h9jswmksxbd0l43q";
      };
-+    buildInputs = [ ModuleBuild ];
++    propagatedBuildInputs = [ CGI ];
    };
  
-   DataGUID = buildPerlPackage {
+   HTMLTidy = buildPerlPackage rec {
