@@ -1,37 +1,39 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] scribus: 1.4.5 -> 1.4.6
-Date: Tue, 29 Mar 2016 03:12:30 +0000
-Message-ID: <14282.patch.b40a25b9224a@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] whois: 5.2.10 -> 5.2.11
+Date: Tue, 29 Mar 2016 03:12:31 +0000
+Message-ID: <14282.patch.bf9f211ae39f@nixpkgs.nixlore.dev>
 In-Reply-To: <14282@nixpkgs.nixlore.dev>
 References: <14282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14282/commits/b40a25b9224a36ab5e45a81813e35a50d9e0df20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14282/commits/bf9f211ae39f05c57913e368ba19a5a724f2eb1f
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/scribus/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/whois/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/scribus/default.nix b/pkgs/applications/office/scribus/default.nix
-index 720a07afcfa3..d592e149588a 100644
---- a/pkgs/applications/office/scribus/default.nix
-+++ b/pkgs/applications/office/scribus/default.nix
-@@ -3,11 +3,11 @@
- , zlib, libpng, xorg, cairo, podofo, aspell, boost, cmake }:
+diff --git a/pkgs/tools/networking/whois/default.nix b/pkgs/tools/networking/whois/default.nix
+index bab487f5fab8..cf755b354917 100644
+--- a/pkgs/tools/networking/whois/default.nix
++++ b/pkgs/tools/networking/whois/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, perl, gettext }:
  
  stdenv.mkDerivation rec {
--  name = "scribus-1.4.5";
-+  name = "scribus-1.4.6";
+-  version = "5.2.10";
++  version = "5.2.11";
+   name = "whois-${version}";
  
-   src = fetchurl {
--    url = "mirror://sourceforge/scribus/scribus/${name}.tar.bz2";
--    sha256 = "1644ym79q7a1m5xf3xl1wf4kdk870np911jmpqdv2syjc42nyw4z";
-+    url = "mirror://sourceforge/scribus/scribus/${name}.tar.xz";
-+    sha256 = "16m1g38dig37ag0zxjx3wk1rxx9xxzjqfc7prj89rp4y1m83dqr1";
+   src = fetchFromGitHub {
+     owner = "rfc1036";
+     repo = "whois";
+     rev = "v${version}";
+-    sha256 = "0fqxbys3ssyplh70wjs83jsljqhmrnjic02ayaznw9m9l6fzhkkr";
++    sha256 = "0yjzssy1nfj314hqbhfjljpb74c5aqvx5pbpsba5qsx7rrwy7n4z";
    };
  
-   enableParallelBuilding = true;
+   buildInputs = [ perl gettext ];
