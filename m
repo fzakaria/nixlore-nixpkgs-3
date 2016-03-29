@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Python kombu, billiard & celery updates
-Date: Tue, 29 Mar 2016 10:09:10 +0000
-Message-ID: <14270.merged.1459246150@nixpkgs.nixlore.dev>
-In-Reply-To: <14270@nixpkgs.nixlore.dev>
-References: <14270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] r-modules: update CRAN, add Bioconductor data packages
+Date: Tue, 29 Mar 2016 10:23:20 +0000
+Message-ID: <14144.c202823247@nixpkgs.nixlore.dev>
+In-Reply-To: <14144@nixpkgs.nixlore.dev>
+References: <14144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14270
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14144#issuecomment-202823247
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 572a723ee5fa28242beacf2428f93a9b9dd4e311.
+I've pushed 518fd13 for test-building on Hydra.
