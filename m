@@ -1,53 +1,70 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] gnuradio: 3.7.8.1 -> 3.7.9.1
-Date: Tue, 29 Mar 2016 03:12:34 +0000
-Message-ID: <14282.patch.441f8a84c077@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] gqrx: 2.3.2 -> 2.5.3
+Date: Tue, 29 Mar 2016 03:12:35 +0000
+Message-ID: <14282.patch.29275f974028@nixpkgs.nixlore.dev>
 In-Reply-To: <14282@nixpkgs.nixlore.dev>
 References: <14282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14282/commits/441f8a84c07741e4f76b5517378f7e94992c0295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14282/commits/29275f9740283a7feee649ba29ef55ef88d2da93
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/gnuradio/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/gqrx/default.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/misc/gnuradio/default.nix b/pkgs/applications/misc/gnuradio/default.nix
-index ab02238606ab..734ffee51e23 100644
---- a/pkgs/applications/misc/gnuradio/default.nix
-+++ b/pkgs/applications/misc/gnuradio/default.nix
-@@ -23,11 +23,11 @@
+diff --git a/pkgs/applications/misc/gqrx/default.nix b/pkgs/applications/misc/gqrx/default.nix
+index d3e61da4fab0..d30b6b8e8f96 100644
+--- a/pkgs/applications/misc/gqrx/default.nix
++++ b/pkgs/applications/misc/gqrx/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, qt4, gnuradio, boost, gnuradio-osmosdr
++{ stdenv, fetchFromGitHub, qt4, gnuradio, boost, gnuradio-osmosdr
+ # drivers (optional):
+ , rtl-sdr, hackrf
+ , pulseaudioSupport ? true, libpulseaudio
+@@ -8,11 +8,13 @@ assert pulseaudioSupport -> libpulseaudio != null;
  
  stdenv.mkDerivation rec {
-   name = "gnuradio-${version}";
--  version = "3.7.8.1";
-+  version = "3.7.9.1";
+   name = "gqrx-${version}";
+-  version = "2.3.2";
++  version = "2.5.3";
  
-   src = fetchurl {
-     url = "http://gnuradio.org/releases/gnuradio/${name}.tar.gz";
--    sha256 = "1ap5gbgisnbny3jbnm2i5wm2sy6qkbhz747av3sjxp2z12fz81l4";
-+    sha256 = "0zlnxyqq3dyrg0nz2hpydlhyzv26vlkdavs8w01k448lxkqz01lw";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/project/gqrx/${version}/${name}.tar.xz";
+-    sha256 = "1vfqqa976xlbapqkpc9nka364zydvsy18xiwfqjy015kpasshdz1";
++  src = fetchFromGitHub {
++    owner = "csete";
++    repo = "gqrx";
++    rev = "v${version}";
++    sha256 = "02pavd1kc0gsnrl18bfa01r2f3j4j05zly4a8zwss9yrsgf8432x";
    };
  
    buildInputs = [
-@@ -39,6 +39,8 @@ stdenv.mkDerivation rec {
-     cheetahTemplate numpy scipy matplotlib pyqt4 pygtk wxPython pyopengl
-   ];
+@@ -21,12 +23,14 @@ stdenv.mkDerivation rec {
+ 
+   configurePhase = ''qmake PREFIX="$out"'';
  
 +  enableParallelBuilding = true;
 +
-   preConfigure = ''
-     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -Wno-unused-variable"
+   postInstall = ''
+     mkdir -p "$out/share/applications"
+     mkdir -p "$out/share/icons"
+ 
+     cp gqrx.desktop "$out/share/applications/"
+-    cp icons/gqrx.svg "$out/share/icons/"
++    cp resources/icons/gqrx.svg "$out/share/icons/"
    '';
-@@ -72,6 +74,6 @@ stdenv.mkDerivation rec {
-     homepage = http://www.gnuradio.org;
-     license = licenses.gpl3;
-     platforms = platforms.linux;
--    maintainers = [ maintainers.bjornfor ];
-+    maintainers = with maintainers; [ bjornfor fpletz ];
+ 
+   meta = with stdenv.lib; {
+@@ -42,6 +46,6 @@ stdenv.mkDerivation rec {
+     # it's currently unknown which version of the BSD license that is.
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;  # should work on Darwin / OS X too
+-    maintainers = with maintainers; [ bjornfor the-kenny ];
++    maintainers = with maintainers; [ bjornfor the-kenny fpletz ];
    };
  }
