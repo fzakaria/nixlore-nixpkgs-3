@@ -1,39 +1,68 @@
 From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/35] gnome-calculator: add missing dependency
-Date: Tue, 29 Mar 2016 08:33:43 +0000
-Message-ID: <14290.patch.8d54d5542194@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/35] gspell: init at 1.0.0
+Date: Tue, 29 Mar 2016 08:33:44 +0000
+Message-ID: <14290.patch.691b7a0a94ed@nixpkgs.nixlore.dev>
 In-Reply-To: <14290@nixpkgs.nixlore.dev>
 References: <14290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14290/commits/8d54d554219484ce8dce2edb29bf045803b318cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14290/commits/691b7a0a94ed71284695757383167cf5561f47ea
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/3.20/core/gnome-calculator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/3.20/default.nix             |  2 ++
+ pkgs/desktops/gnome-3/3.20/misc/gspell/default.nix | 11 +++++++++++
+ pkgs/desktops/gnome-3/3.20/misc/gspell/src.nix     | 10 ++++++++++
+ 3 files changed, 23 insertions(+)
+ create mode 100644 pkgs/desktops/gnome-3/3.20/misc/gspell/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.20/misc/gspell/src.nix
 
-diff --git a/pkgs/desktops/gnome-3/3.20/core/gnome-calculator/default.nix b/pkgs/desktops/gnome-3/3.20/core/gnome-calculator/default.nix
-index fef820010af9..5458f933a755 100644
---- a/pkgs/desktops/gnome-3/3.20/core/gnome-calculator/default.nix
-+++ b/pkgs/desktops/gnome-3/3.20/core/gnome-calculator/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, intltool, fetchurl, pkgconfig, libxml2
- , bash, gtk3, glib, wrapGAppsHook
--, itstool, gnome3, librsvg, gdk_pixbuf, mpfr, gmp }:
-+, itstool, gnome3, librsvg, gdk_pixbuf, mpfr, gmp, libsoup }:
+diff --git a/pkgs/desktops/gnome-3/3.20/default.nix b/pkgs/desktops/gnome-3/3.20/default.nix
+index e1de3a0abe1c..9d213894ded1 100644
+--- a/pkgs/desktops/gnome-3/3.20/default.nix
++++ b/pkgs/desktops/gnome-3/3.20/default.nix
+@@ -371,6 +371,8 @@ let
+     webkitgtk = webkitgtk24x;
+   };
  
- stdenv.mkDerivation rec {
-   inherit (import ./src.nix fetchurl) name src;
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ bash gtk3 glib intltool itstool
-                   libxml2 gnome3.gtksourceview mpfr gmp
-                   gdk_pixbuf gnome3.defaultIconTheme librsvg
--                  gnome3.gsettings_desktop_schemas gnome3.dconf ];
-+                  gnome3.gsettings_desktop_schemas gnome3.dconf libsoup ];
++  gspell = callPackage ./misc/gspell { };
++
+   libgames-support = callPackage ./misc/libgames-support { };
  
-   meta = with stdenv.lib; {
-     homepage = https://wiki.gnome.org/action/show/Apps/Calculator;
+   libgda = callPackage ./misc/libgda { };
+diff --git a/pkgs/desktops/gnome-3/3.20/misc/gspell/default.nix b/pkgs/desktops/gnome-3/3.20/misc/gspell/default.nix
+new file mode 100644
+index 000000000000..fbb95efb27ac
+--- /dev/null
++++ b/pkgs/desktops/gnome-3/3.20/misc/gspell/default.nix
+@@ -0,0 +1,11 @@
++{ stdenv, fetchurl, pkgconfig, glib, gtk3, enchant, isocodes }:
++
++stdenv.mkDerivation rec {
++  inherit (import ./src.nix fetchurl) name src;
++
++  buildInputs = [ pkgconfig glib gtk3 enchant isocodes ];
++
++  meta = with stdenv.lib; {
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/desktops/gnome-3/3.20/misc/gspell/src.nix b/pkgs/desktops/gnome-3/3.20/misc/gspell/src.nix
+new file mode 100644
+index 000000000000..3758936d175b
+--- /dev/null
++++ b/pkgs/desktops/gnome-3/3.20/misc/gspell/src.nix
+@@ -0,0 +1,10 @@
++fetchurl: rec {
++  major = "1.0";
++  minor = "0";
++  name = "gspell-${major}.${minor}";
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/gspell/${major}/${name}.tar.xz";
++    sha256 = "1nkpy005qyrfdklrjnvx5xksd3dv27fmn48wi12q8c8whxy2al3a";
++  };
++}
