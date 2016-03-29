@@ -1,58 +1,37 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] fail2ban: 0.9.3 -> 0.9.4
-Date: Tue, 29 Mar 2016 03:12:37 +0000
-Message-ID: <14282.patch.f03993366e38@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] nix-prefetch-scripts: make nix-prefetch-git report fetchSubmodules in its JSON output
+Date: Tue, 29 Mar 2016 03:12:38 +0000
+Message-ID: <14282.patch.be30ba8e0eab@nixpkgs.nixlore.dev>
 In-Reply-To: <14282@nixpkgs.nixlore.dev>
 References: <14282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14282/commits/f03993366e38bde45f5464a9223073229b77014a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14282/commits/be30ba8e0eabbc2483122ddf9d5911484df3a578
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Previously, nix-prefetch-git would report the same JSON whether submodules were being fetched or not; with this change, the --fetch-submodules option will cause the JSON output to include "fetchSubmodules": true, so that fetchgit (builtins.fromJSON (builtins.readFile ./path/to/output.json)) will work.
 ---
- pkgs/tools/security/fail2ban/default.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/build-support/fetchgit/nix-prefetch-git | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/fail2ban/default.nix b/pkgs/tools/security/fail2ban/default.nix
-index 9443eac01da7..c886b10e2201 100644
---- a/pkgs/tools/security/fail2ban/default.nix
-+++ b/pkgs/tools/security/fail2ban/default.nix
-@@ -1,19 +1,18 @@
--{ stdenv, fetchzip, python, pythonPackages, unzip, gamin }:
-+{ stdenv, fetchFromGitHub, python, pythonPackages, gamin }:
- 
--let version = "0.9.3"; in
-+let version = "0.9.4"; in
- 
- pythonPackages.buildPythonApplication {
-   name = "fail2ban-${version}";
-   namePrefix = "";
- 
--  src = fetchzip {
--    name   = "fail2ban-${version}-src";
--    url    = "https://github.com/fail2ban/fail2ban/archive/${version}.tar.gz";
--    sha256 = "1pwgr56i6l6wh2ap8b5vknxgsscfzjqy2nmd1c3vzdii5kf72j0f";
-+  src = fetchFromGitHub {
-+    owner  = "fail2ban";
-+    repo   = "fail2ban";
-+    rev    = version;
-+    sha256 = "1m8gqj35kwrn30rqwd488sgakaisz22xa5v9llvz6gwf4f7ps0a9";
-   };
- 
--  buildInputs = [ unzip ];
--
-   propagatedBuildInputs = [ python.modules.sqlite3 gamin ]
-     ++ (stdenv.lib.optional stdenv.isLinux pythonPackages.systemd);
- 
-@@ -48,7 +47,7 @@ pythonPackages.buildPythonApplication {
-     homepage    = http://www.fail2ban.org/;
-     description = "A program that scans log files for repeated failing login attempts and bans IP addresses";
-     license     = licenses.gpl2Plus;
--    maintainers = with maintainers; [ eelco lovek323 ];
-+    maintainers = with maintainers; [ eelco lovek323 fpletz ];
-     platforms   = platforms.linux ++ platforms.darwin;
-   };
+diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
+index 2c9d61504ed2..2af01ee5373b 100755
+--- a/pkgs/build-support/fetchgit/nix-prefetch-git
++++ b/pkgs/build-support/fetchgit/nix-prefetch-git
+@@ -327,7 +327,12 @@ print_results() {
+         echo "{"
+         echo "  \"url\": \"$url\","
+         echo "  \"rev\": \"$fullRev\","
+-        echo "  \"$hashType\": \"$hash\""
++        echo -n "  \"$hashType\": \"$hash\""
++        if test -n "$fetchSubmodules"; then
++            echo ","
++            echo -n "  \"fetchSubmodules\": true"
++        fi
++        echo ""
+         echo "}"
+     fi
  }
