@@ -1,67 +1,40 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "Charles Strahan" <charles@cstrahan.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] cataclysm-dda: build recipe enhancements & gcc5 support
-Date: Tue, 29 Mar 2016 03:13:25 +0000
-Message-ID: <14282.patch.18b35bd74173@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] go-1.6: fix the build
+Date: Tue, 29 Mar 2016 03:13:26 +0000
+Message-ID: <14282.patch.0547fd247f99@nixpkgs.nixlore.dev>
 In-Reply-To: <14282@nixpkgs.nixlore.dev>
 References: <14282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14282/commits/18b35bd7417368cebacefea4a10c920a8e5516c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14282/commits/0547fd247f9960eeffd01973c55ed99112a57205
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Remove redundant platform check; meta.platforms is sufficient
-- Use postPatch rather than override patchPhase entirely
-- Strip -Werror
-- Move build-time only dependencies to nativeBuildInputs
+One of the test scripts dynamically creates and executes a bash script,
+which attempts to use `/usr/bin/env bash`. This patches the file to
+use the stdenv's shell instead.
 
-This also fixes gcc5 build, which fails due to a deprecated-declarations
-warning (see https://hydra.nixos.org/build/33117020/nixlog/2/raw).
+Otherwise, the only way this could have worked was by building go_1_6
+outside of the sandbox.
 ---
- pkgs/games/cataclysm-dda/default.nix | 22 ++++++++--------------
- 1 file changed, 8 insertions(+), 14 deletions(-)
+ pkgs/development/compilers/go/1.6.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/games/cataclysm-dda/default.nix b/pkgs/games/cataclysm-dda/default.nix
-index ed4aed35e115..3956c994531e 100644
---- a/pkgs/games/cataclysm-dda/default.nix
-+++ b/pkgs/games/cataclysm-dda/default.nix
-@@ -1,15 +1,7 @@
- { fetchFromGitHub, stdenv, makeWrapper, pkgconfig, ncurses, lua, SDL2, SDL2_image, SDL2_ttf,
- SDL2_mixer, freetype, gettext }:
+diff --git a/pkgs/development/compilers/go/1.6.nix b/pkgs/development/compilers/go/1.6.nix
+index 122f0d336f71..e941910a41b2 100644
+--- a/pkgs/development/compilers/go/1.6.nix
++++ b/pkgs/development/compilers/go/1.6.nix
+@@ -46,6 +46,11 @@ stdenv.mkDerivation rec {
+     cd go
+     patchShebangs ./ # replace /bin/bash
  
--let architecture =
--      if stdenv.system == "i686-linux" then
--        "linux32"
--      else if stdenv.system == "x86_64-linux" then
--        "linux64"
--      else
--        abort "currently only linux 32-bit and 64-bit are supported";
--
--in stdenv.mkDerivation rec {
-+stdenv.mkDerivation rec {
-   version = "0.C";
-   name = "cataclysm-dda-${version}";
- 
-@@ -20,13 +12,15 @@ in stdenv.mkDerivation rec {
-     sha256 = "03sdzsk4qdq99qckq0axbsvg1apn6xizscd8pwp5w6kq2fyj5xkv";
-   };
- 
--  buildInputs = [ makeWrapper pkgconfig ncurses lua SDL2 SDL2_image SDL2_ttf SDL2_mixer freetype gettext ];
-+  nativeBuildInputs = [ makeWrapper pkgconfig ];
++    # This script produces another script at run time,
++    # and thus it is not corrected by patchShebangs.
++    substituteInPlace misc/cgo/testcarchive/test.bash \
++      --replace '#!/usr/bin/env bash' '#!${stdenv.shell}'
 +
-+  buildInputs = [ ncurses lua SDL2 SDL2_image SDL2_ttf SDL2_mixer freetype gettext ];
- 
--  patchPhase = ''
-+  postPatch = ''
-     patchShebangs .
--    substituteAllInPlace lang/compile_mo.sh \
--      --replace msgfmt ${gettext}/msgfmt
--    sed -i -e 's|DATA_PREFIX=$(PREFIX)/share/cataclysm-dda/|DATA_PREFIX=$(PREFIX)/share/|g' Makefile
-+    sed -i Makefile \
-+      -e 's,-Werror,,g' \
-+      -e 's,\(DATA_PREFIX=$(PREFIX)/share/\)cataclysm-dda/,\1,g'
-   '';
- 
-   makeFlags = "PREFIX=$(out) LUA=1 TILES=1 SOUND=1 RELEASE=1 USE_HOME_DIR=1";
+     # Disabling the 'os/http/net' tests (they want files not available in
+     # chroot builds)
+     rm src/net/{listen,parse}_test.go
