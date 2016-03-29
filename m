@@ -1,79 +1,35 @@
-From: "Maxwell" <mhuan13@gmail.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] ansifilter: init at 1.15
-Date: Tue, 29 Mar 2016 03:12:06 +0000
-Message-ID: <14282.patch.5c740539a889@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] squid: 3.5.1 -> 3.5.15 for CVE-2016-2571
+Date: Tue, 29 Mar 2016 03:12:07 +0000
+Message-ID: <14282.patch.75c90fff3952@nixpkgs.nixlore.dev>
 In-Reply-To: <14282@nixpkgs.nixlore.dev>
 References: <14282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14282/commits/5c740539a889298ff285afc86584231d608e2893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14282/commits/75c90fff3952ca90a1b6ee35a8efc6ab6ea6a8b5
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix                    |  1 +
- pkgs/tools/text/ansifilter/default.nix | 27 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 3 files changed, 30 insertions(+)
- create mode 100644 pkgs/tools/text/ansifilter/default.nix
+ pkgs/servers/squid/squids.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 0b5883f291e1..498f0c21439a 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -12,6 +12,7 @@
-   abbradar = "Nikolay Amiantov <ab@fmap.me>";
-   aboseley = "Adam Boseley <adam.boseley@gmail.com>";
-   adev = "Adrien Devresse <adev@adev.name>";
-+  Adjective-Object = "Maxwell Huang-Hobbs <mhuan13@gmail.com>";
-   aespinosa = "Allan Espinosa <allan.espinosa@outlook.com>";
-   aflatter = "Alexander Flatter <flatter@fastmail.fm>";
-   aforemny = "Alexander Foremny <alexanderforemny@googlemail.com>";
-diff --git a/pkgs/tools/text/ansifilter/default.nix b/pkgs/tools/text/ansifilter/default.nix
-new file mode 100644
-index 000000000000..e47369f47559
---- /dev/null
-+++ b/pkgs/tools/text/ansifilter/default.nix
-@@ -0,0 +1,27 @@
-+{ fetchurl, stdenv, pkgconfig, boost, lua }:
-+let version = "1.15";
-+    pkgsha = "65dc20cc1a03d4feba990f830186404c90462d599e5f4b37610d4d822d67aec4";
-+in stdenv.mkDerivation {
-+  name = "ansifilter-${version}";
-+  buildInputs = [
-+    pkgconfig boost lua
-+  ];
-+  src = fetchurl {
-+    url = "http://www.andre-simon.de/zip/ansifilter-${version}.tar.bz2";
-+    sha256 = pkgsha;
-+  };
-+  meta = {
-+    description = "Tool to convert ANSI to other formats";
-+    longDescription = ''
-+    Tool to remove ANSI or convert them to another format 
-+    (HTML, TeX, LaTeX, RTF, Pango or BBCode)
-+    '';
-+
-+    license = stdenv.lib.licenses.gpl1;
-+    maintainers = [ stdenv.lib.maintainers.Adjective-Object ];
-+  };
-+
-+  makeFlags="PREFIX=$(out) conf_dir=$(out)/etc/ansifilter/";
-+
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c540ff849c8a..8d0c7bc1632d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -540,6 +540,8 @@ let
- 
-   analog = callPackage ../tools/admin/analog {};
- 
-+  ansifilter = callPackage ../tools/text/ansifilter {};
-+
-   apktool = callPackage ../development/tools/apktool {
-     buildTools = androidenv.buildTools;
+diff --git a/pkgs/servers/squid/squids.nix b/pkgs/servers/squid/squids.nix
+index 35aea7aa1308..948621de35bd 100644
+--- a/pkgs/servers/squid/squids.nix
++++ b/pkgs/servers/squid/squids.nix
+@@ -53,10 +53,10 @@ rec {
    };
+ 
+   squid35 = squid30.merge rec {
+-    name = "squid-3.5.1";
++    name = "squid-3.5.15";
+     src = args.fetchurl {
+       url = "http://www.squid-cache.org/Versions/v3/3.5/${name}.tar.bz2";
+-      sha256 = "0rfv1v5vkk7l08v4j16l0lz2grrzd8qf2n25i73qd7c8rgwd6a3x";
++      sha256 = "1cgy6ffyarqd35plqmqi3mrsp0941c6n55pr3zavp07ksj46wgzm";
+     };
+     buildInputs = [openldap pam db cyrus_sasl libcap expat libxml2
+       libtool openssl];
