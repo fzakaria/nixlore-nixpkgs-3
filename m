@@ -1,37 +1,35 @@
-From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] nix-prefetch-scripts: make nix-prefetch-git report fetchSubmodules in its JSON output
-Date: Tue, 29 Mar 2016 03:12:38 +0000
-Message-ID: <14282.patch.be30ba8e0eab@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] plex: plexpass: 0.9.16.2.1827 -> 0.9.16.3.1840
+Date: Tue, 29 Mar 2016 03:12:39 +0000
+Message-ID: <14282.patch.ead287939b77@nixpkgs.nixlore.dev>
 In-Reply-To: <14282@nixpkgs.nixlore.dev>
 References: <14282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14282/commits/be30ba8e0eabbc2483122ddf9d5911484df3a578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14282/commits/ead287939b77b31954adea9554c18ca01dbd8e55
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, nix-prefetch-git would report the same JSON whether submodules were being fetched or not; with this change, the --fetch-submodules option will cause the JSON output to include "fetchSubmodules": true, so that fetchgit (builtins.fromJSON (builtins.readFile ./path/to/output.json)) will work.
 ---
- pkgs/build-support/fetchgit/nix-prefetch-git | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/servers/plex/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
-index 2c9d61504ed2..2af01ee5373b 100755
---- a/pkgs/build-support/fetchgit/nix-prefetch-git
-+++ b/pkgs/build-support/fetchgit/nix-prefetch-git
-@@ -327,7 +327,12 @@ print_results() {
-         echo "{"
-         echo "  \"url\": \"$url\","
-         echo "  \"rev\": \"$fullRev\","
--        echo "  \"$hashType\": \"$hash\""
-+        echo -n "  \"$hashType\": \"$hash\""
-+        if test -n "$fetchSubmodules"; then
-+            echo ","
-+            echo -n "  \"fetchSubmodules\": true"
-+        fi
-+        echo ""
-         echo "}"
-     fi
- }
+diff --git a/pkgs/servers/plex/default.nix b/pkgs/servers/plex/default.nix
+index 672e441875ab..11f1bc4a988c 100644
+--- a/pkgs/servers/plex/default.nix
++++ b/pkgs/servers/plex/default.nix
+@@ -5,9 +5,9 @@
+ 
+ let
+   plexpkg = if enablePlexPass then {
+-    version = "0.9.16.0.1754";
+-    vsnHash = "23623fb";
+-    sha256 = "0yn5bqpgz28ig6y3qw3zxzm8gfvwaw7nh5krmav8h1ryws98cc6g";
++    version = "0.9.16.3.1840";
++    vsnHash = "cece46d";
++    sha256 = "0p1rnia18a67h05f7l7smkpry1ldkpdkyvs9fgrqpay3w0jfk9gd";
+   } else {
+     version = "0.9.15.6.1714";
+     vsnHash = "7be11e1";
