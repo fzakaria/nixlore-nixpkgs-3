@@ -1,60 +1,25 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weather: fix file locations, add python dependency
-Date: Tue, 29 Mar 2016 11:19:59 +0000
-Message-ID: <14292.patch.27eaa3775784@nixpkgs.nixlore.dev>
-In-Reply-To: <14292@nixpkgs.nixlore.dev>
-References: <14292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] gnome3.20: init at 3.20.0
+Date: Tue, 29 Mar 2016 11:49:27 +0000
+Message-ID: <14290.c202847194@nixpkgs.nixlore.dev>
+In-Reply-To: <14290@nixpkgs.nixlore.dev>
+References: <14290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14292/commits/27eaa3775784fd520a61611e7cab1ef39345115a
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14290#issuecomment-202847194
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/weather/default.nix | 23 ++++++++++++++++------
- 1 file changed, 17 insertions(+), 6 deletions(-)
+@lethalman what do you think about adding that to `all-packages.nix`:
 
-diff --git a/pkgs/applications/misc/weather/default.nix b/pkgs/applications/misc/weather/default.nix
-index dec18aea961d..192e4406b6d8 100644
---- a/pkgs/applications/misc/weather/default.nix
-+++ b/pkgs/applications/misc/weather/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgs }:
-+{ stdenv, fetchurl, pythonPackages }:
- 
- stdenv.mkDerivation rec {
-     version = "2.0";
-@@ -9,15 +9,26 @@ stdenv.mkDerivation rec {
-         sha256 = "0yil363y9iyr4mkd7xxq0p2260wh50f9i5p0map83k9i5l0gyyl0";
-     };
- 
-+    nativeBuildInputs = [ pythonPackages.wrapPython ];
+``` diff
+
++  webkitgtk_gtk3_20 = callPackage ../development/libraries/webkitgtk {
++    harfbuzz = harfbuzz-icu;
++    gst-plugins-base = gst_all_1.gst-plugins-base;
++    gtk3 = gtk3_20;
++  };
 +
-+    buildInputs = [ pythonPackages.python ];
-+
-     phases = [ "unpackPhase" "installPhase" ];
- 
-     installPhase = ''
--        mkdir $out/{share,man,bin} -p
--        cp weather{,.py} $out/bin/
--        cp {airports,overrides.{conf,log},places,slist,stations,weatherrc,zctas,zlist,zones} $out/share/
-+        site_packages=$out/${pythonPackages.python.sitePackages}
-+        mkdir -p $out/{share/{man,weather-util},bin,etc} $site_packages
-+        cp weather $out/bin/
-+        cp weather.py $site_packages/
-         chmod +x $out/bin/weather
--        cp ./weather.1 $out/man/
--        cp ./weatherrc.5 $out/man/
-+        cp airports overrides.{conf,log} places slist stations zctas zlist zones $out/share/weather-util/
-+        cp weatherrc $out/etc
-+        cp weather.1 weatherrc.5 $out/share/man/
-+        sed -i \
-+          -e "s|/etc|$out/etc|g" \
-+          -e "s|else: default_setpath = \".:~/.weather|&:$out/share/weather-util|" \
-+          $site_packages/weather.py
-+        wrapPythonPrograms
-     '';
- 
-     meta = {
+```
