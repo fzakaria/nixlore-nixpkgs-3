@@ -1,33 +1,38 @@
 From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/35] gnome3_20: use latest clutter
-Date: Tue, 29 Mar 2016 08:33:58 +0000
-Message-ID: <14290.patch.6051b6406727@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/35] json-glib: 1.0.2 -> 1.2.0
+Date: Tue, 29 Mar 2016 08:33:59 +0000
+Message-ID: <14290.patch.98b01795042a@nixpkgs.nixlore.dev>
 In-Reply-To: <14290@nixpkgs.nixlore.dev>
 References: <14290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14290/commits/6051b6406727dc516d614e5b6f4eb604509607bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14290/commits/98b01795042adaa5a868f7bf473a49f4d4da6d21
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/3.20/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/json-glib/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.20/default.nix b/pkgs/desktops/gnome-3/3.20/default.nix
-index 9d213894ded1..967ee6d08164 100644
---- a/pkgs/desktops/gnome-3/3.20/default.nix
-+++ b/pkgs/desktops/gnome-3/3.20/default.nix
-@@ -52,8 +52,8 @@ let
-   libchamplain = pkgs.libchamplain.override { libsoup = libsoup; };
-   orbit = ORBit2;
-   gnome3 = self // { recurseForDerivations = false; };
--  clutter = pkgs.clutter_1_24;
--  clutter_gtk = pkgs.clutter_gtk_1_6.override { inherit clutter gtk3; };
-+  clutter = pkgs.clutter_1_26;
-+  clutter_gtk = pkgs.clutter_gtk_1_8.override { inherit clutter gtk3; };
-   clutter-gst_2 = pkgs.clutter-gst;
-   clutter-gst = pkgs.clutter-gst_3_0.override { inherit clutter cogl; };
-   cogl = pkgs.cogl_1_22;
+diff --git a/pkgs/development/libraries/json-glib/default.nix b/pkgs/development/libraries/json-glib/default.nix
+index e49063a9de91..5cfafc8e69ae 100644
+--- a/pkgs/development/libraries/json-glib/default.nix
++++ b/pkgs/development/libraries/json-glib/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, glib, pkgconfig, gobjectIntrospection, dbus }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "json-glib-${minVer}.2";
+-  minVer = "1.0";
++  name = "json-glib-${minVer}.0";
++  minVer = "1.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/json-glib/${minVer}/${name}.tar.xz";
+-    sha256 = "887bd192da8f5edc53b490ec51bf3ffebd958a671f5963e4f3af32c22e35660a";
++    sha256 = "1lx7p1c7cl21byvfgw92n8dhm09vi6qxrs0zkx9dg3y096zdzmlr";
+   };
+ 
+   configureflags= "--with-introspection";
