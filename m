@@ -1,40 +1,40 @@
 From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/35] gnome-control-center: add missing dependency
-Date: Tue, 29 Mar 2016 08:33:53 +0000
-Message-ID: <14290.patch.16fbf7149340@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/35] cantarell-fonts: 0.0.17 -> 0.0.24
+Date: Tue, 29 Mar 2016 08:33:54 +0000
+Message-ID: <14290.patch.016b39f8f774@nixpkgs.nixlore.dev>
 In-Reply-To: <14290@nixpkgs.nixlore.dev>
 References: <14290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14290/commits/16fbf71493404804c617cf6b91754f9bc543878c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14290/commits/016b39f8f774e02ce76fd37f42a20750bea293df
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/3.20/core/gnome-control-center/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/data/fonts/cantarell-fonts/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.20/core/gnome-control-center/default.nix b/pkgs/desktops/gnome-3/3.20/core/gnome-control-center/default.nix
-index eab991f90a22..c0f5d454d378 100644
---- a/pkgs/desktops/gnome-3/3.20/core/gnome-control-center/default.nix
-+++ b/pkgs/desktops/gnome-3/3.20/core/gnome-control-center/default.nix
-@@ -5,7 +5,7 @@
- , cracklib, python, libkrb5, networkmanagerapplet, networkmanager
- , libwacom, samba, shared_mime_info, tzdata, icu, libtool, udev
- , docbook_xsl, docbook_xsl_ns, modemmanager, clutter, clutter_gtk
--, fontconfig, sound-theme-freedesktop }:
-+, fontconfig, sound-theme-freedesktop, grilo }:
+diff --git a/pkgs/data/fonts/cantarell-fonts/default.nix b/pkgs/data/fonts/cantarell-fonts/default.nix
+index 34434f601720..65df7fc1f95a 100644
+--- a/pkgs/data/fonts/cantarell-fonts/default.nix
++++ b/pkgs/data/fonts/cantarell-fonts/default.nix
+@@ -1,11 +1,13 @@
+ { stdenv, fetchurl }:
  
- # http://ftp.gnome.org/pub/GNOME/teams/releng/3.10.2/gnome-suites-core-3.10.2.modules
- # TODO: bluetooth, wacom, printers
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-       shared_mime_info icu libtool docbook_xsl docbook_xsl_ns gnome3.grilo
-       gdk_pixbuf gnome3.defaultIconTheme librsvg clutter clutter_gtk
-       gnome3.vino udev libcanberra_gtk3 libgudev
--      networkmanager modemmanager makeWrapper gnome3.gnome-bluetooth ];
-+      networkmanager modemmanager makeWrapper gnome3.gnome-bluetooth grilo ];
+-stdenv.mkDerivation {
+-  name = "cantarell-fonts-0.0.17";
++stdenv.mkDerivation rec {
++  major = "0.0";
++  minor = "24";
++  name = "cantarell-fonts-${major}.${minor}";
  
-   preBuild = ''
-     substituteInPlace tz.h --replace "/usr/share/zoneinfo/zone.tab" "${tzdata}/share/zoneinfo/zone.tab"
+   src = fetchurl {
+-    url = mirror://gnome/sources/cantarell-fonts/0.0/cantarell-fonts-0.0.17.tar.xz;
+-    sha256 = "0kx05fw1i11zcqx5yv9y9iprpl49k51sibz86bc58a50n1w6gcwn";
++    url = "mirror://gnome/sources/cantarell-fonts/${major}/${name}.tar.xz";
++    sha256 = "0r4jnc2x9yncf40lixjb1pqgpq8rzbi2fz33pshlqzjgx2d69bcw";
+   };
+ 
+   meta = {
