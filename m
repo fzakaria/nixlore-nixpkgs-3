@@ -1,37 +1,36 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "obadz" <dav-github@odav.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Minor upgrades
-Date: Tue, 29 Mar 2016 13:22:22 +0000
-Message-ID: <14298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gapi-ocaml: 0.2.6 -> 0.2.10
+Date: Tue, 29 Mar 2016 13:22:23 +0000
+Message-ID: <14298.patch.14fd473894b8@nixpkgs.nixlore.dev>
+In-Reply-To: <14298@nixpkgs.nixlore.dev>
+References: <14298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14298/commits/14fd473894b82194a1c2904c9b8642f5c8b2c03f
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- spacefm: 1.0.4 -> 1.0.5
-- google-drive-ocamlfuse: 0.5.18 -> 0.5.22
-- gapi-ocaml: 0.2.6 -> 0.2.10
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-Fixes issue #<insert id>
-
-cc @<maintainer>
-
 ---
+ pkgs/development/ocaml-modules/gapi-ocaml/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-_Please note, that points are not mandatory, but rather desired._
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14298
-base-commit: c56c3b65964b5d06ef1cf576aa609cd76c6edf78
+diff --git a/pkgs/development/ocaml-modules/gapi-ocaml/default.nix b/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
+index ac85a03cc985..06a67e9cb8b6 100644
+--- a/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
++++ b/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv, fetchurl, ocaml, findlib, ocurl, cryptokit, ocaml_extlib, yojson, ocamlnet, xmlm }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gapi-ocaml-0.2.6";
++  name = "gapi-ocaml-0.2.10";
+   src = fetchurl {
+-    url = "https://forge.ocamlcore.org/frs/download.php/1468/${name}.tar.gz";
+-    sha256 = "1sqsir07xxk9xy723l206r7d10sp6rfid9dvi0g34vbkvshm50y2";
++    url = "https://forge.ocamlcore.org/frs/download.php/1601/${name}.tar.gz";
++    sha256 = "0kg4j7dhr7jynpy8x53bflqjf78jyl14j414l6px34xz7c9qx5fl";
+   };
+   buildInputs = [ ocaml findlib ];
+   propagatedBuildInputs = [ ocurl cryptokit ocaml_extlib yojson ocamlnet xmlm ];
