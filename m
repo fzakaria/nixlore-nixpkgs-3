@@ -1,15 +1,15 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vim-plugins: init vimpreviewpandoc with python plugins and bugfixes
-Date: Tue, 29 Mar 2016 10:01:02 +0000
-Message-ID: <13575.c202815398@nixpkgs.nixlore.dev>
-In-Reply-To: <13575@nixpkgs.nixlore.dev>
-References: <13575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add django raster
+Date: Tue, 29 Mar 2016 11:06:08 +0000
+Message-ID: <14007.c202833364@nixpkgs.nixlore.dev>
+In-Reply-To: <14007@nixpkgs.nixlore.dev>
+References: <14007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13575#issuecomment-202815398
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14007#issuecomment-202833364
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas @jagajaga ping. how should I proceed here?
+updated to use `django_1_9` in `propagatedBuildInputs` for django-raster.
