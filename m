@@ -1,56 +1,95 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] gnome-terminal: refactor wrapping variables in binaries
-Date: Tue, 29 Mar 2016 03:12:43 +0000
-Message-ID: <14282.patch.fdc0edff3e5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] quassel: fix sources
+Date: Tue, 29 Mar 2016 03:12:44 +0000
+Message-ID: <14282.patch.23b9d037dee4@nixpkgs.nixlore.dev>
 In-Reply-To: <14282@nixpkgs.nixlore.dev>
 References: <14282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14282/commits/fdc0edff3e5fa0f900e3b296ec3c0285b9708115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14282/commits/23b9d037dee4b847b90697bbcc1235d1847473ba
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../3.18/core/gnome-terminal/default.nix        | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+Fixes changes after #14080 where the updated hash was missing.
 
-diff --git a/pkgs/desktops/gnome-3/3.18/core/gnome-terminal/default.nix b/pkgs/desktops/gnome-3/3.18/core/gnome-terminal/default.nix
-index 3bbb25ca5c19..052a16affdc0 100644
---- a/pkgs/desktops/gnome-3/3.18/core/gnome-terminal/default.nix
-+++ b/pkgs/desktops/gnome-3/3.18/core/gnome-terminal/default.nix
-@@ -1,27 +1,22 @@
- { stdenv, fetchurl, pkgconfig, cairo, libxml2, gnome3, pango
- , gnome_doc_utils, intltool, libX11, which, libuuid, vala
--, desktop_file_utils, itstool, makeWrapper, appdata-tools }:
-+, desktop_file_utils, itstool, wrapGAppsHook, appdata-tools }:
+Put the source in a common file so there is only one place to update.
+---
+ .../networking/irc/quassel/default.nix           |  8 ++------
+ .../applications/networking/irc/quassel/qt-5.nix | 16 ++--------------
+ .../networking/irc/quassel/source.nix            |  9 +++++++++
+ 3 files changed, 13 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/applications/networking/irc/quassel/source.nix
+
+diff --git a/pkgs/applications/networking/irc/quassel/default.nix b/pkgs/applications/networking/irc/quassel/default.nix
+index 0c89b002f47c..f48309d0b049 100644
+--- a/pkgs/applications/networking/irc/quassel/default.nix
++++ b/pkgs/applications/networking/irc/quassel/default.nix
+@@ -22,17 +22,13 @@ assert !buildClient -> !withKDE; # KDE is used by the client only
  
- stdenv.mkDerivation rec {
-   inherit (import ./src.nix fetchurl) name src;
+ let
+   edf = flag: feature: [("-D" + feature + (if flag then "=ON" else "=OFF"))];
++  source = import ./source.nix { inherit fetchurl; };
  
-   buildInputs = [ gnome3.gtk gnome3.gsettings_desktop_schemas gnome3.vte appdata-tools
--                  gnome3.dconf itstool makeWrapper gnome3.nautilus vala ];
-+                  gnome3.dconf itstool gnome3.nautilus vala ];
+ in with stdenv; mkDerivation rec {
++  inherit (source) src version;
  
--  nativeBuildInputs = [ pkgconfig intltool gnome_doc_utils which libuuid libxml2 desktop_file_utils ];
-+  nativeBuildInputs = [ pkgconfig intltool gnome_doc_utils which libuuid libxml2
-+                        desktop_file_utils wrapGAppsHook ];
+-  version = "0.12.3";
+   name = "quassel${tag}-${version}";
  
-   # FIXME: enable for gnome3
-   configureFlags = [ "--disable-search-provider" "--disable-migration" ];
- 
--  preFixup = ''
--    for f in "$out/libexec/gnome-terminal-server"; do
--      wrapProgram "$f" \
--        --prefix XDG_DATA_DIRS : "$out/share:$GSETTINGS_SCHEMAS_PATH" \
--        --prefix GIO_EXTRA_MODULES : "${gnome3.dconf}/lib/gio/modules"
--    done
--  '';
+-  src = fetchurl {
+-    url = "http://quassel-irc.org/pub/quassel-${version}.tar.bz2";
+-    sha256 = "15vqjiw38mifvnc95bhvy0zl23xxldkwg2byx9xqbyw8rfgggmkb";
+-  };
 -
-   meta = with stdenv.lib; {
-+    description = "The GNOME Terminal Emulator";
-+    homepage = https://wiki.gnome.org/Apps/Terminal/;
-     platforms = platforms.linux;
-     maintainers = gnome3.maintainers;
-   };
+   enableParallelBuilding = true;
+ 
+   buildInputs =
+diff --git a/pkgs/applications/networking/irc/quassel/qt-5.nix b/pkgs/applications/networking/irc/quassel/qt-5.nix
+index f401cace06ec..c80624ac0510 100644
+--- a/pkgs/applications/networking/irc/quassel/qt-5.nix
++++ b/pkgs/applications/networking/irc/quassel/qt-5.nix
+@@ -33,25 +33,13 @@ assert !buildClient -> !withKDE; # KDE is used by the client only
+ 
+ let
+   edf = flag: feature: [("-D" + feature + (if flag then "=ON" else "=OFF"))];
++  source = import ./source.nix { inherit fetchurl; };
+ 
+ in with stdenv; mkDerivation rec {
++  inherit (source) src version;
+ 
+-  version = "0.12.3";
+   name = "quassel${tag}-${version}";
+ 
+-  src = fetchurl {
+-    url = "http://quassel-irc.org/pub/quassel-${version}.tar.bz2";
+-    sha256 = "15vqjiw38mifvnc95bhvy0zl23xxldkwg2byx9xqbyw8rfgggmkb";
+-  };
+-
+-  patches = [
+-    # fix build with Qt 5.5
+-    (fetchurl {
+-      url = "https://github.com/quassel/quassel/commit/078477395aaec1edee90922037ebc8a36b072d90.patch";
+-      sha256 = "1njwnay7pjjw0g7m0x5cwvck8xcznc7jbdfyhbrd121nc7jgpbc5";
+-    })
+-  ];
+-
+   enableParallelBuilding = true;
+ 
+   buildInputs =
+diff --git a/pkgs/applications/networking/irc/quassel/source.nix b/pkgs/applications/networking/irc/quassel/source.nix
+new file mode 100644
+index 000000000000..17d12b575d75
+--- /dev/null
++++ b/pkgs/applications/networking/irc/quassel/source.nix
+@@ -0,0 +1,9 @@
++{ fetchurl }:
++
++rec {
++  version = "0.12.3";
++  src = fetchurl {
++    url = "http://quassel-irc.org/pub/quassel-${version}.tar.bz2";
++    sha256 = "0d6lwf6qblj1ia5j9mjy112zrmpbbg9mmxgscbgxiqychldyjgjd";
++  };
++}
