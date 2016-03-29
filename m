@@ -1,69 +1,41 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] eclipse-plugin-cup: init at 1.0.0.201412081321
-Date: Tue, 29 Mar 2016 14:52:39 +0000
-Message-ID: <14301.patch.508496f6bd7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] eclipse-plugin-gnuarmeclipse: 2.8.1-201504061754 -> 2.11.1-201512141335
+Date: Tue, 29 Mar 2016 14:52:40 +0000
+Message-ID: <14301.patch.6951305e65cb@nixpkgs.nixlore.dev>
 In-Reply-To: <14301@nixpkgs.nixlore.dev>
 References: <14301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14301/commits/508496f6bd7f9f93ce4d66fa27388c74f588b4fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14301/commits/6951305e65cb1c737056c9a7afba1df95d366f1f
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a654e783c65bcdfcfb701ddf168949bc29e884e1)
+Upstream switched from sourceforge to github.
+
+(cherry picked from commit bdc9bfc3fae515f695e1962e787725eb9fa44f06)
 ---
- pkgs/applications/editors/eclipse/plugins.nix | 39 +++++++++++++++++++
- 1 file changed, 39 insertions(+)
+ pkgs/applications/editors/eclipse/plugins.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-index 627266b6af0b..c8da869f0f32 100644
+index c8da869f0f32..211dba85c430 100644
 --- a/pkgs/applications/editors/eclipse/plugins.nix
 +++ b/pkgs/applications/editors/eclipse/plugins.nix
-@@ -212,6 +212,45 @@ rec {
-     };
-   };
+@@ -318,12 +318,12 @@ rec {
  
-+  cup = buildEclipsePluginBase rec {
-+    name = "cup-${version}";
-+    version = "1.0.0.201412081321";
-+
-+    srcFeature = fetchurl {
-+      url = "http://www2.in.tum.de/projects/cup/eclipse/features/CupEclipsePluginFeature_${version}.jar";
-+      sha256 = "353513445f77ed144687bafc20ab85dc31f2f95ffdc47f102ab773ab0b7afb8b";
-+    };
-+
-+    srcPlugin1 = fetchurl {
-+      url = "http://www2.in.tum.de/projects/cup/eclipse/plugins/CupReferencedLibraries_${version}.jar";
-+      sha256 = "082b5ed8730ad065efaac6ea2812dae15669ae74a49778911125b171bea41187";
-+    };
-+
-+    srcPlugin2 = fetchurl {
-+      url = "http://www2.in.tum.de/projects/cup/eclipse/plugins/de.tum.in.www2.CupPlugin_${version}.jar";
-+      sha256 = "6b67937fa11944b0330173a9d8564a19eccd705e76b96291d80077a1d7344939";
-+    };
-+
-+    srcs = [ srcFeature srcPlugin1 srcPlugin2 ];
-+
-+    phases = [ "installPhase" ];
-+
-+    installPhase = ''
-+      dropinDir="$out/eclipse/dropins/${name}"
-+      mkdir -p $dropinDir/features
-+      unzip ${srcFeature} -d $dropinDir/features/
-+      mkdir -p $dropinDir/plugins
-+      cp -v ${srcPlugin1} ${srcPlugin2} $dropinDir/plugins/
-+    '';
-+
-+    meta = with stdenv.lib; {
-+      homepage = http://www2.cs.tum.edu/projects/cup/eclipse.php;
-+      description = "IDE for developing CUP based parsers";
-+      platforms = platforms.all;
-+      maintainers = [ maintainers.romildo ];
-+    };
-+  };
-+
-   eclemma = buildEclipseUpdateSite rec {
-     name = "eclemma-${version}";
-     version = "2.3.2.201409141915";
+   gnuarmeclipse = buildEclipseUpdateSite rec {
+     name = "gnuarmeclipse-${version}";
+-    version = "2.8.1-201504061754";
++    version = "2.11.1-201512141335";
+ 
+     src = fetchzip {
+       stripRoot = false;
+-      url = "mirror://sourceforge/project/gnuarmeclipse/Current%20Releases/2.x/ilg.gnuarmeclipse.repository-${version}.zip";
+-      sha256 = "08jsnyis1ry62cidr9sl11ylyxbkwh834nlhx6qp31gh1l439px9";
++      url = "https://github.com/gnuarmeclipse/plug-ins/releases/download/v${version}/ilg.gnuarmeclipse.repository-${version}.zip";
++      sha256 = "1ijvnahfw2wc860la7kj8b52z2sfm8k1yk62bl0d4lq60y3aycg9";
+     };
+ 
+     meta = with stdenv.lib; {
