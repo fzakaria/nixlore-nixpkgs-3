@@ -1,34 +1,39 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] eclipse-scala-sdk: fix typo in package name
-Date: Tue, 29 Mar 2016 14:52:50 +0000
-Message-ID: <14301.patch.b604d217d3c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] eclipse-plugin-checkstyle: 6.11.1 -> 6.14.0
+Date: Tue, 29 Mar 2016 14:52:51 +0000
+Message-ID: <14301.patch.8773ffd94e22@nixpkgs.nixlore.dev>
 In-Reply-To: <14301@nixpkgs.nixlore.dev>
 References: <14301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14301/commits/b604d217d3c267d8fa7d87537bc2cf93b557b583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14301/commits/8773ffd94e22b0bc1a0d19596e0f767dd0835c6d
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change underscore to hyphen.
-
-(cherry picked from commit ee0dc911579bdebb9c75a58727ba52c896ae8e79)
+(cherry picked from commit 057e54f2ad6d99f792c6a69e739b40efa04b6836)
 ---
- pkgs/applications/editors/eclipse/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/editors/eclipse/plugins.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/eclipse/default.nix b/pkgs/applications/editors/eclipse/default.nix
-index e9ffe8babad1..815e092c9d5b 100644
---- a/pkgs/applications/editors/eclipse/default.nix
-+++ b/pkgs/applications/editors/eclipse/default.nix
-@@ -47,7 +47,7 @@ rec {
-   eclipse_sdk_36 = eclipse-sdk-36; # backward compatibility, added 2016-01-30
+diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
+index 211dba85c430..40aa6b8385ec 100644
+--- a/pkgs/applications/editors/eclipse/plugins.nix
++++ b/pkgs/applications/editors/eclipse/plugins.nix
+@@ -171,12 +171,12 @@ rec {
  
-   eclipse-scala-sdk-40 = buildEclipse {
--    name = "eclipse-scala_sdk-4.0.0";
-+    name = "eclipse-scala-sdk-4.0.0";
-     description = "Eclipse IDE for Scala Developers";
-     src =
-       if stdenv.system == "x86_64-linux" then
+   checkstyle = buildEclipseUpdateSite rec {
+     name = "checkstyle-${version}";
+-    version = "6.11.1.201510102004";
++    version = "6.14.0.201601142217";
+ 
+     src = fetchzip {
+       stripRoot = false;
+-      url = "mirror://sourceforge/project/eclipse-cs/Eclipse%20Checkstyle%20Plug-in/6.11.1/net.sf.eclipsecs-updatesite_${version}-bin.zip";
+-      sha256 = "0l9nfx7a3qdx1pvjgc6ck4rxh7yrvqsskr190yrxxwmpnyj9cjs4";
++      url = "mirror://sourceforge/project/eclipse-cs/Eclipse%20Checkstyle%20Plug-in/6.14.0/net.sf.eclipsecs-updatesite_${version}-bin.zip";
++      sha256 = "0ysxir1fv0mb9xnidc9hv6llnk48lkav0sryjbx7pw7vy1f8nd4c";
+     };
+ 
+     meta = with stdenv.lib; {
