@@ -1,62 +1,119 @@
 From: "Demin Dmitriy" <demindf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] dotnet Mono.Addins: init at 1.2
-Date: Tue, 29 Mar 2016 14:52:43 +0000
-Message-ID: <14301.patch.3b77306288c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] pinta: 1.4 -> 1.6
+Date: Tue, 29 Mar 2016 14:52:44 +0000
+Message-ID: <14301.patch.4d455825ca65@nixpkgs.nixlore.dev>
 In-Reply-To: <14301@nixpkgs.nixlore.dev>
 References: <14301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14301/commits/3b77306288c82e66bb7a826c2f12ef625e79fc80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14301/commits/4d455825ca6579d73ba2def415c2bcffdf6e396f
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f67184e9a9b2b65c6ad9452a2dc0ac28bc9a3667)
+(cherry picked from commit 0ec62e075949fb0e71b9ae3eb4f01e16bfe6a7b1)
 ---
- pkgs/top-level/dotnet-packages.nix | 32 ++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ pkgs/applications/graphics/pinta/default.nix | 83 ++++++++++++--------
+ 1 file changed, 51 insertions(+), 32 deletions(-)
 
-diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
-index bef3f9c0a01b..1f22ea09288d 100644
---- a/pkgs/top-level/dotnet-packages.nix
-+++ b/pkgs/top-level/dotnet-packages.nix
-@@ -420,6 +420,38 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
-     };
+diff --git a/pkgs/applications/graphics/pinta/default.nix b/pkgs/applications/graphics/pinta/default.nix
+index 6958c94f7e18..0084ddffb1d7 100644
+--- a/pkgs/applications/graphics/pinta/default.nix
++++ b/pkgs/applications/graphics/pinta/default.nix
+@@ -1,44 +1,63 @@
+-{stdenv, fetchurl, mono, gtksharp, pkgconfig}:
++{ stdenv, fetchFromGitHub, buildDotnetPackage, dotnetPackages, gtksharp }:
+ 
+-stdenv.mkDerivation {
+-  name = "pinta-1.4";
++let
++  mono-addins = dotnetPackages.MonoAddins;
++in
++buildDotnetPackage rec {
++  name = "pinta-1.6";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/PintaProject/Pinta/tarball/3f7ccfa93d";
+-    name = "pinta-1.4.tar.gz";
+-    sha256 = "1kgb4gy5l6bd0akniwhiqqkvqayr5jgdsvn2pgg1038q9raafnpn";
++  baseName = "Pinta";
++  version = "1.6";
++  outputFiles = [ "bin/*" ];
++  buildInputs = [ gtksharp mono-addins ];
++  xBuildFiles = [ "Pinta.sln" ];
++
++  src = fetchFromGitHub {
++    owner = "PintaProject";
++    repo = "Pinta";
++    rev = version;
++    sha256 = "0vgswy981c7ys4q7js5k85sky7bz8v32wsfq3br4j41vg92pw97d";
    };
  
-+  MonoAddins = buildDotnetPackage rec {
-+    baseName = "Mono.Addins";
-+    version = "1.2";
-+
-+    xBuildFiles = [
-+      "Mono.Addins/Mono.Addins.csproj"
-+      "Mono.Addins.Setup/Mono.Addins.Setup.csproj"
-+      "Mono.Addins.Gui/Mono.Addins.Gui.csproj"
-+      "Mono.Addins.CecilReflector/Mono.Addins.CecilReflector.csproj"
+-  buildInputs = [mono gtksharp pkgconfig];
+-
+-  buildPhase = ''
+-    # xbuild understands pkgconfig, but gtksharp does not give .pc for gdk-sharp
+-    # So we have to go the GAC-way
+-    export MONO_GAC_PREFIX=${gtksharp}
+-    xbuild Pinta.sln
+-  '';
+-
+-  # Very ugly - I don't know enough Mono to improve this. Isn't there any rpath in binaries?
+-  installPhase = ''
+-    mkdir -p $out/lib/pinta $out/bin
+-    cp bin/*.{dll,exe} $out/lib/pinta
+-    cat > $out/bin/pinta << EOF
+-    #!/bin/sh
+-    export MONO_GAC_PREFIX=${gtksharp}:\$MONO_GAC_PREFIX
+-    export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:${gtksharp}/lib:${gtksharp.gtk}/lib:${mono}/lib
+-    exec ${mono}/bin/mono $out/lib/pinta/Pinta.exe
+-    EOF
+-    chmod +x $out/bin/pinta
+-  '';
+-
+-  # Always needed on Mono, otherwise nothing runs
+-  dontStrip = true; 
++  # Remove version information from nodes <Reference Include="... Version=... ">
++  postPatch = with stdenv.lib; let
++    csprojFiles = [
++      "Pinta/Pinta.csproj"
++      "Pinta.Core/Pinta.Core.csproj"
++      "Pinta.Effects/Pinta.Effects.csproj"
++      "Pinta.Gui.Widgets/Pinta.Gui.Widgets.csproj"
++      "Pinta.Resources/Pinta.Resources.csproj"
++      "Pinta.Tools/Pinta.Tools.csproj"
 +    ];
-+    outputFiles = [ "bin/*" ];
++    versionedNames = [
++      "Mono\\.Addins"
++      "Mono\\.Posix"
++      "Mono\\.Addins\\.Gui"
++      "Mono\\.Addins\\.Setup"
++    ];
 +
-+    src = fetchFromGitHub {
-+      owner = "mono";
-+      repo = "mono-addins";
-+      rev = "mono-addins-${version}";
-+      sha256 = "1hnn0a2qsjcjprsxas424bzvhsdwy0yc2jj5xbp698c0m9kfk24y";
-+    };
++    stripVersion = name: file: let
++        match = ''<Reference Include="${name}([ ,][^"]*)?"'';
++        replace = ''<Reference Include="${name}"'';
++      in "sed -i -re 's/${match}/${replace}/g' ${file}\n";
 +
-+    buildInputs = [ pkgs.gtk-sharp ];
++    # Map all possible pairs of two lists
++    map2 = f: listA: listB: concatMap (a: map (f a) listB) listA;
++    concatMap2Strings = f: listA: listB: concatStrings (map2 f listA listB);
++  in
++    concatMap2Strings stripVersion versionedNames csprojFiles;
 +
-+    meta = {
-+      description = "A generic framework for creating extensible applications";
-+      homepage = http://www.mono-project.com/Mono.Addins;
-+      longDescription = ''
-+        A generic framework for creating extensible applications,
-+        and for creating libraries which extend those applications.
-+      '';
-+      license = stdenv.lib.licenses.mit;
-+    };
-+  };
-+
-   MonoDevelopFSharpBinding = buildDotnetPackage rec {
-     baseName = "MonoDevelop.FSharpBinding";
-     version = "git-a09c8185eb";
++  makeWrapperArgs = [
++    ''--prefix MONO_GAC_PREFIX ':' "${gtksharp}"''
++    ''--prefix LD_LIBRARY_PATH ':' "${gtksharp}/lib"''
++    ''--prefix LD_LIBRARY_PATH ':' "${gtksharp.gtk}/lib"''
++  ];
+ 
+   meta = {
+     homepage = http://www.pinta-project.com/;
+     description = "Drawing/editing program modeled after Paint.NET";
+     license = stdenv.lib.licenses.mit;
+-    maintainers = with stdenv.lib.maintainers; [viric];
++    maintainers = with stdenv.lib.maintainers; [ viric ];
+     platforms = with stdenv.lib.platforms; linux;
+   };
+ }
