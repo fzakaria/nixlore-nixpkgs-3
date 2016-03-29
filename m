@@ -1,64 +1,110 @@
-From: "Matthew O'Gorman" <mog@rldn.net>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] gerbv: init at git-2015-10-07
-Date: Tue, 29 Mar 2016 14:53:00 +0000
-Message-ID: <14301.patch.1def2d06c800@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] liberation-fonts: fix meta after 2012 changes
+Date: Tue, 29 Mar 2016 14:53:01 +0000
+Message-ID: <14301.patch.3d8399189230@nixpkgs.nixlore.dev>
 In-Reply-To: <14301@nixpkgs.nixlore.dev>
 References: <14301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14301/commits/1def2d06c800d518095f19fabba25be3dc0ac57c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14301/commits/3d83991892303810ffa58b898a542148eb50b5e9
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a76241c6cb3431e9517750db642760baee626187)
----
- .../science/electronics/gerbv/default.nix     | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/applications/science/electronics/gerbv/default.nix
+/cc maintainer @7c6f434c.
 
-diff --git a/pkgs/applications/science/electronics/gerbv/default.nix b/pkgs/applications/science/electronics/gerbv/default.nix
-new file mode 100644
-index 000000000000..5a86ff3e5f83
---- /dev/null
-+++ b/pkgs/applications/science/electronics/gerbv/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchgit, pkgconfig, gettext, libtool, automake, autoconf, cairo, gtk, autoreconfHook }:
-+
-+stdenv.mkDerivation rec {
-+  name = "gerbv-${version}";
-+  version = "2015-10-08";
-+
-+  src = fetchgit {
-+    url = git://git.geda-project.org/gerbv.git;
-+    rev = "76b8b67bfa10823ce98f1c4c3b49a2afcadf7659";
-+    sha256 = "1l2x8sb1c3gq00i71fdndkqwa7148mrranayafqw9pq63869l92w";
-+  };
-+
-+  buildInputs = [ pkgconfig gettext libtool automake autoconf cairo gtk autoreconfHook ];
-+
-+  configureFlags = ["--disable-update-desktop-database"];
-+
+(cherry picked from commit 576746970e8fe9232bd34a446321ec7f42c3eb9d)
+This doesn't even change hashes.
+---
+ .../fonts/redhat-liberation-fonts/binary.nix  | 29 ++-----------------
+ .../fonts/redhat-liberation-fonts/default.nix | 14 +++------
+ 2 files changed, 6 insertions(+), 37 deletions(-)
+
+diff --git a/pkgs/data/fonts/redhat-liberation-fonts/binary.nix b/pkgs/data/fonts/redhat-liberation-fonts/binary.nix
+index 369ab3493f34..8a6002aef425 100644
+--- a/pkgs/data/fonts/redhat-liberation-fonts/binary.nix
++++ b/pkgs/data/fonts/redhat-liberation-fonts/binary.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl}:
++{ stdenv, fetchurl, liberation_ttf_from_source }:
+ 
+ stdenv.mkDerivation rec {
+   version = "2.00.1";
+@@ -16,33 +16,8 @@ stdenv.mkDerivation rec {
+     cp -v AUTHORS ChangeLog COPYING License.txt README "$out/doc/${name}" || true
+   '';
+ 
+-  meta = {
+-    description = "Liberation Fonts, replacements for Times New Roman, Arial, and Courier New";
++  inherit (liberation_ttf_from_source) meta;
+ 
+-    longDescription = ''
+-      The Liberation Fonts are intended to be replacements for the three most
+-      commonly used fonts on Microsoft systems: Times New Roman, Arial, and
+-      Courier New.
+ 
+-      There are three sets: Sans (a substitute for Arial, Albany, Helvetica,
+-      Nimbus Sans L, and Bitstream Vera Sans), Serif (a substitute for Times
+-      New Roman, Thorndale, Nimbus Roman, and Bitstream Vera Serif) and Mono
+-      (a substitute for Courier New, Cumberland, Courier, Nimbus Mono L, and
+-      Bitstream Vera Sans Mono).
+ 
+-      You are free to use these fonts on any system you would like.  You are
+-      free to redistribute them under the GPL+exception license found in the
+-      download.  Using these fonts does not subject your documents to the
+-      GPL---it liberates them from any proprietary claim.
+-    '';
+-
+-    # See `License.txt' for details.
+-    license = stdenv.lib.licenses.gpl2Oss;
+-
+-    homepage = https://fedorahosted.org/liberation-fonts/;
+-
+-    maintainers = [
+-      stdenv.lib.maintainers.raskin
+-    ];
+-  };
+ }
+diff --git a/pkgs/data/fonts/redhat-liberation-fonts/default.nix b/pkgs/data/fonts/redhat-liberation-fonts/default.nix
+index a9304769378d..5cf7b521051f 100644
+--- a/pkgs/data/fonts/redhat-liberation-fonts/default.nix
++++ b/pkgs/data/fonts/redhat-liberation-fonts/default.nix
+@@ -18,33 +18,27 @@ stdenv.mkDerivation rec {
+     cp -v AUTHORS ChangeLog COPYING License.txt README "$out/doc/${name}" || true
+   '';
+ 
+-  meta = {
 +  meta = with stdenv.lib; {
-+    description = "A Gerber (RS-274X) viewer";
-+    homepage = http://gerbv.geda-project.org/;
-+    maintainers = with maintainers; [ mog ];
-+    platforms = platforms.linux;
-+    license = licenses.gpl2;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e59c6f0ff0b5..04c4afee691a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14666,6 +14666,8 @@ let
+     description = "Liberation Fonts, replacements for Times New Roman, Arial, and Courier New";
  
-   geda = callPackage ../applications/science/electronics/geda { };
+     longDescription = ''
+       The Liberation Fonts are intended to be replacements for the three most
+       commonly used fonts on Microsoft systems: Times New Roman, Arial, and
+-      Courier New.
++      Courier New. Since 2012 they are based on croscore fonts.
  
-+  gerbv = callPackage ../applications/science/electronics/gerbv { };
-+
-   gtkwave = callPackage ../applications/science/electronics/gtkwave { };
+       There are three sets: Sans (a substitute for Arial, Albany, Helvetica,
+       Nimbus Sans L, and Bitstream Vera Sans), Serif (a substitute for Times
+       New Roman, Thorndale, Nimbus Roman, and Bitstream Vera Serif) and Mono
+       (a substitute for Courier New, Cumberland, Courier, Nimbus Mono L, and
+       Bitstream Vera Sans Mono).
+-
+-      You are free to use these fonts on any system you would like.  You are
+-      free to redistribute them under the GPL+exception license found in the
+-      download.  Using these fonts does not subject your documents to the
+-      GPL---it liberates them from any proprietary claim.
+     '';
  
-   kicad = callPackage ../applications/science/electronics/kicad {
+-    # See `License.txt' for details.
+-    license = stdenv.lib.licenses.gpl2Oss;
++    license = licenses.ofl;
+ 
+     homepage = https://fedorahosted.org/liberation-fonts/;
+ 
+     maintainers = [
+-      stdenv.lib.maintainers.raskin
++      maintainers.raskin
+     ];
+   };
+ }
