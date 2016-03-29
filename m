@@ -1,56 +1,67 @@
-From: "Mitchell Pleune" <mitchpleune@gmail.com>
+From: "Sheena Artrip" <sheena.artrip@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] iodined service: wantedBy ip-up.target
-Date: Tue, 29 Mar 2016 03:13:31 +0000
-Message-ID: <14282.patch.927aaecbcb35@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] mednaffe: init at 0.8
+Date: Tue, 29 Mar 2016 03:13:32 +0000
+Message-ID: <14282.patch.ef2f2de53a47@nixpkgs.nixlore.dev>
 In-Reply-To: <14282@nixpkgs.nixlore.dev>
 References: <14282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14282/commits/927aaecbcb35ec98db904e8d977b37d05e3a31d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14282/commits/ef2f2de53a4737febdd85ccd9ebcab926d2a4830
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When iodined tries to start before any interface other than loopback has an ip, iodined fails.
-Wait for ip-up.target
-
-The above is because of the following:
-in iodined's code: src/common.c line 157
-	the flag AI_ADDRCONFIG is passed as a flag to getaddrinfo.
-	Iodine uses the function
-
-		get_addr(char *host,
-			int port,
-			int addr_family,
-			int flags,
-			struct sockaddr_storage *out);
-
-	to get address information via getaddrinfo().
-
-	Within get_addr, the flag AI_ADDRCONFIG is forced.
-
-	What this flag does, is cause getaddrinfo to return
-	"Name or service not known" as an error explicitly if no ip
-	has been assigned to the computer.
-	see getaddrinfo(3)
-
-Wait for an ip before starting iodined.
 ---
- nixos/modules/services/networking/iodined.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/misc/emulators/mednaffe/default.nix | 28 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/misc/emulators/mednaffe/default.nix
 
-diff --git a/nixos/modules/services/networking/iodined.nix b/nixos/modules/services/networking/iodined.nix
-index 6bfe62e6261c..20d371c4e2d1 100644
---- a/nixos/modules/services/networking/iodined.nix
-+++ b/nixos/modules/services/networking/iodined.nix
-@@ -64,8 +64,7 @@ in
+diff --git a/pkgs/misc/emulators/mednaffe/default.nix b/pkgs/misc/emulators/mednaffe/default.nix
+new file mode 100644
+index 000000000000..7777e73d3375
+--- /dev/null
++++ b/pkgs/misc/emulators/mednaffe/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchFromGitHub, pkgconfig, gtk2, mednafen }:
++
++stdenv.mkDerivation rec {
++
++  version = "0.8";
++  name = "mednaffe-${version}";
++
++  src = fetchFromGitHub {
++	repo = "mednaffe";
++	owner = "AmatCoder";
++	rev = "v${version}";
++	sha256 = "1j4py4ih14fa6dv0hka03rs4mq19ir83qkbxsz3695a4phmip0jr";
++  };
++
++  prePatch = ''
++    substituteInPlace src/mednaffe.c --replace "binpath = NULL" "binpath = \"${mednafen}/bin/mednafen\""
++  '';
++
++  buildInputs = [ pkgconfig gtk2 mednafen ];
++
++  meta = with stdenv.lib; {
++    description = "A GTK based frontend for mednafen";
++    homepage = https://github.com/AmatCoder/mednaffe;
++    license = licenses.gpl3;
++    maintainers = [ maintainers.sheenobu ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 486583a2a1a6..c2a68176ebb7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2428,6 +2428,8 @@ let
  
-     systemd.services.iodined = {
-       description = "iodine, ip over dns daemon";
--      after = [ "network.target" ];
--      wantedBy = [ "multi-user.target" ];
-+      wantedBy = [ "ip-up.target" ];
-       serviceConfig.ExecStart = "${pkgs.iodine}/sbin/iodined -f -u ${iodinedUser} ${cfg.extraConfig} ${cfg.ip} ${cfg.domain}";
-     };
+   mednafen-server = callPackage ../misc/emulators/mednafen/server.nix { };
  
++  mednaffe = callPackage ../misc/emulators/mednaffe/default.nix { };
++
+   megacli = callPackage ../tools/misc/megacli { };
+ 
+   megatools = callPackage ../tools/networking/megatools { };
