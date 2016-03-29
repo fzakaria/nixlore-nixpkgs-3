@@ -1,100 +1,52 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] slim: Sort sessions
-Date: Tue, 29 Mar 2016 14:52:37 +0000
-Message-ID: <14301.patch.42c71bb1f01e@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] debian: 8.2 -> 8.3
+Date: Tue, 29 Mar 2016 14:52:38 +0000
+Message-ID: <14301.patch.b943435cd7e3@nixpkgs.nixlore.dev>
 In-Reply-To: <14301@nixpkgs.nixlore.dev>
 References: <14301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14301/commits/42c71bb1f01e0cd3c23969b771e405a583226a1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14301/commits/b943435cd7e38ee94002d5a795e3af6b1e9e53ac
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ensures that xfce and most others DMs are preferred over
-xterm. Previously slim used directory order, which is undefined.
-
-Of course, it's just lucky that xfce < xterm lexicographically, but
-that also applies to the other display managers, AFAIK. We should have
-a way to specify a DM order, but that can be accomodated by generating
-desktop entries like "<NN>-session.desktop".
-
-Fixes #4300. Parenthetical to #12516.
-
-(cherry picked from commit eeb9231009f9e121fc59c7f4ff8aa474fcda5079)
+(cherry picked from commit 9855cbcbf890e3a3a37eae7a200a43264cbe923e)
 ---
- .../display-managers/slim/default.nix         |  6 ++-
- .../display-managers/slim/sort-sessions.patch | 40 +++++++++++++++++++
- 2 files changed, 45 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/display-managers/slim/sort-sessions.patch
+ pkgs/build-support/vm/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/display-managers/slim/default.nix b/pkgs/applications/display-managers/slim/default.nix
-index 42d2c777aea2..8020ecb12a55 100644
---- a/pkgs/applications/display-managers/slim/default.nix
-+++ b/pkgs/applications/display-managers/slim/default.nix
-@@ -18,13 +18,17 @@ stdenv.mkDerivation rec {
-       # slim's broken PAM session handling (see
-       # http://developer.berlios.de/bugs/?func=detailbug&bug_id=19102&group_id=2663).
-       ./run-once.patch
-+
-+      # Ensure that sessions appear in sort order, rather than in
-+      # directory order.
-+      ./sort-sessions.patch
-     ];
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index 250f2b0fbce7..26e2692bbaf8 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -1770,22 +1770,22 @@ rec {
+     };
  
-   preConfigure = "substituteInPlace CMakeLists.txt --replace /lib $out/lib";
+     debian8i386 = {
+-      name = "debian-8.2-jessie-i386";
+-      fullName = "Debian 8.2 Jessie (i386)";
++      name = "debian-8.3-jessie-i386";
++      fullName = "Debian 8.3 Jessie (i386)";
+       packagesList = fetchurl {
+         url = mirror://debian/dists/jessie/main/binary-i386/Packages.xz;
+-        sha256 = "f7eda33a296d792d467b84ba608a33f00ff249cb9a385c005586925645d83778";
++        sha256 = "1240d404bd99afbeec042c08fdab049f0b5a984a393cac7c221553ab08f637f5";
+       };
+       urlPrefix = mirror://debian;
+       packages = commonDebianPackages;
+     };
  
-   cmakeFlags = [ "-DUSE_PAM=1" ];
- 
--  NIX_CFLAGS_COMPILE = "-I${freetype}/include/freetype";
-+  NIX_CFLAGS_COMPILE = "-I${freetype}/include/freetype -std=c++11";
- 
-   enableParallelBuilding = true;
- 
-diff --git a/pkgs/applications/display-managers/slim/sort-sessions.patch b/pkgs/applications/display-managers/slim/sort-sessions.patch
-new file mode 100644
-index 000000000000..cab5610f44fb
---- /dev/null
-+++ b/pkgs/applications/display-managers/slim/sort-sessions.patch
-@@ -0,0 +1,40 @@
-+diff -ru -x '*~' slim-1.3.6-orig/cfg.cpp slim-1.3.6/cfg.cpp
-+--- slim-1.3.6-orig/cfg.cpp	2013-10-02 00:38:05.000000000 +0200
-++++ slim-1.3.6/cfg.cpp	2016-01-30 10:35:51.108766802 +0100
-+@@ -14,6 +14,7 @@
-+ #include <iostream>
-+ #include <unistd.h>
-+ #include <stdlib.h>
-++#include <algorithm>
-+ 
-+ #include <sys/types.h>
-+ #include <sys/stat.h>
-+@@ -293,6 +294,8 @@
-+ 
-+ 	sessions.clear();
-+ 
-++        typedef pair<string,string> session_t;
-++
-+ 	if( !strSessionDir.empty() ) {
-+ 		DIR *pDir = opendir(strSessionDir.c_str());
-+ 
-+@@ -325,7 +328,7 @@
-+                                      }
-+                              }
-+                              desktop_file.close();
-+-                             pair<string,string> session(session_name,session_exec);
-++                             session_t session(session_name,session_exec);
-+                              sessions.push_back(session);
-+                              cout << session_exec << " - " << session_name << endl;
-+                         }
-+@@ -341,6 +344,10 @@
-+         pair<string,string> session("","");
-+         sessions.push_back(session);
-+ 	}
-++
-++        std::sort(sessions.begin(), sessions.end(), [](session_t& a, session_t& b) -> bool{
-++                return a.first < b.first;
-++        });
-+ }
-+ 
-+ pair<string,string> Cfg::nextSession() {
+     debian8x86_64 = {
+-      name = "debian-8.2-jessie-amd64";
+-      fullName = "Debian 8.2 Jessie (amd64)";
++      name = "debian-8.3-jessie-amd64";
++      fullName = "Debian 8.3 Jessie (amd64)";
+       packagesList = fetchurl {
+         url = mirror://debian/dists/jessie/main/binary-amd64/Packages.xz;
+-        sha256 = "ff1b82b4c767769e594fd482de4ef8f70bce8e9f01fa8ef2d6952def0b071ba0";
++        sha256 = "ec937c1b3bbfe4803f0fa43681b19d089eb6b355455ac7caa17ec8e9ff604e56";
+       };
+       urlPrefix = mirror://debian;
+       packages = commonDebianPackages;
