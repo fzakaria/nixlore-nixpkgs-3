@@ -1,45 +1,38 @@
 From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/35] gpaste: 3.18.3 -> 3.20
-Date: Tue, 29 Mar 2016 08:33:48 +0000
-Message-ID: <14290.patch.7249a55830d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/35] gnome-nibbles: add missing dependencies
+Date: Tue, 29 Mar 2016 08:33:49 +0000
+Message-ID: <14290.patch.fca8cc38b5b5@nixpkgs.nixlore.dev>
 In-Reply-To: <14290@nixpkgs.nixlore.dev>
 References: <14290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14290/commits/7249a55830d2781d6d950d1b45e8f2d90abe5bcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14290/commits/fca8cc38b5b50baa096dd5d1a2aeaf42f9a6238c
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/3.20/misc/gpaste/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/desktops/gnome-3/3.20/games/gnome-nibbles/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.20/misc/gpaste/default.nix b/pkgs/desktops/gnome-3/3.20/misc/gpaste/default.nix
-index eeb2cee86cdd..8309ab4ab593 100644
---- a/pkgs/desktops/gnome-3/3.20/misc/gpaste/default.nix
-+++ b/pkgs/desktops/gnome-3/3.20/misc/gpaste/default.nix
-@@ -1,18 +1,18 @@
- { stdenv, fetchurl, intltool, autoreconfHook, pkgconfig, vala, glib
--, pango, gtk3, gnome3, dbus, clutter, appstream-glib, makeWrapper }:
-+, pango, gtk3, gnome3, dbus, clutter, appstream-glib, makeWrapper, systemd, gobjectIntrospection }:
+diff --git a/pkgs/desktops/gnome-3/3.20/games/gnome-nibbles/default.nix b/pkgs/desktops/gnome-3/3.20/games/gnome-nibbles/default.nix
+index 85ffeb3c50fd..cf2282188782 100644
+--- a/pkgs/desktops/gnome-3/3.20/games/gnome-nibbles/default.nix
++++ b/pkgs/desktops/gnome-3/3.20/games/gnome-nibbles/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, pkgconfig, gnome3, gtk3, wrapGAppsHook
+ , librsvg, libcanberra_gtk3, clutter_gtk, intltool, itstool
+-, libxml2 }:
++, libxml2, libgee, libgames-support }:
  
  stdenv.mkDerivation rec {
--  version = "${gnome3.version}.3";
-+  version = "${gnome3.version}";
-   name = "gpaste-${version}";
+   inherit (import ./src.nix fetchurl) name src;
+@@ -8,6 +8,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     pkgconfig gtk3 wrapGAppsHook intltool itstool libxml2
+     librsvg libcanberra_gtk3 clutter_gtk gnome3.defaultIconTheme
++    libgee libgames-support
+   ];
  
-   src = fetchurl {
-     url = "https://github.com/Keruspe/GPaste/archive/v${version}.tar.gz";
--    sha256 = "1fyrdgsn4m3fh8450qcic243sl7llfs44cdbspwpn5zb4h2hk8rj";
-+    sha256 = "129bz9ph398n1n43qggr8xfrd7y30nm8gdgn1hq0xq7a4v1fb2dj";
-   };
- 
-   buildInputs = [ intltool autoreconfHook pkgconfig vala glib
-                   gtk3 gnome3.gnome_control_center dbus.libs
--                  clutter pango appstream-glib makeWrapper ];
-+                  clutter pango appstream-glib makeWrapper systemd gobjectIntrospection ];
- 
-   preConfigure = "intltoolize -f";
- 
+   meta = with stdenv.lib; {
