@@ -1,41 +1,52 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] ghc-8.0.1: drop unused docbooc-related build inputs
-Date: Tue, 29 Mar 2016 14:51:57 +0000
-Message-ID: <14301.patch.678359493ccc@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] nixpart0: Fix race condition in formatting devices
+Date: Tue, 29 Mar 2016 14:51:58 +0000
+Message-ID: <14301.patch.b962204fc2e4@nixpkgs.nixlore.dev>
 In-Reply-To: <14301@nixpkgs.nixlore.dev>
 References: <14301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14301/commits/678359493ccc81cb686c66451694862f8dc67614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14301/commits/b962204fc2e49d17b113e0225e8e33d1fd97f05a
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The documentation is now built via Sphinx (todo).
+This adds a backport of rhinstaller/blivet#39 to the pinned blivet
+version 0.17, it's addressing the following upstream bug:
 
-(cherry picked from commit 623664daaa96a2366d120f19bbe6e1afee785ad9)
+https://bugzilla.redhat.com/show_bug.cgi?id=1196397
+
+It has been reported at aszlig/nixpart#7 and tested by @manveru (the
+issue reporter), thanks a lot.
+
+Thanks also to @domenkozar for finding the upstream issue.
+
+Signed-off-by: aszlig <aszlig@redmoonstudios.org>
+Reported-by: Michael Fellinger <m.fellinger@gmail.com>
+Fixes: aszlig/nixpart#7
+(cherry picked from commit 24ae34c0d7a762d2b56a687e8770e8250d7c3382)
 ---
- pkgs/development/compilers/ghc/8.0.1.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/filesystems/nixpart/0.4/blivet.patch | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/development/compilers/ghc/8.0.1.nix b/pkgs/development/compilers/ghc/8.0.1.nix
-index 9a1fc56dd88f..7f337c019531 100644
---- a/pkgs/development/compilers/ghc/8.0.1.nix
-+++ b/pkgs/development/compilers/ghc/8.0.1.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, fetchpatch, ghc, perl, gmp, ncurses, libiconv, binutils, coreutils
--, libxml2, libxslt, docbook_xsl, docbook_xml_dtd_45, docbook_xml_dtd_42, hscolour
-+, hscolour
- }:
- 
- stdenv.mkDerivation rec {
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-     ./dont-pass-linker-flags-via-response-files.patch   # https://github.com/NixOS/nixpkgs/issues/10752
-   ];
- 
--  buildInputs = [ ghc perl libxml2 libxslt docbook_xsl docbook_xml_dtd_45 docbook_xml_dtd_42 hscolour ];
-+  buildInputs = [ ghc perl hscolour ];
- 
-   enableParallelBuilding = true;
- 
+diff --git a/pkgs/tools/filesystems/nixpart/0.4/blivet.patch b/pkgs/tools/filesystems/nixpart/0.4/blivet.patch
+index 1758d18442d2..d53231a84fd6 100644
+--- a/pkgs/tools/filesystems/nixpart/0.4/blivet.patch
++++ b/pkgs/tools/filesystems/nixpart/0.4/blivet.patch
+@@ -37,3 +37,15 @@ index 705b93d..7268d71 100644
+  
+  # load the udev library
+  libudev = CDLL(libudev)
++diff --git a/blivet/deviceaction.py b/blivet/deviceaction.py
++index 705b93d..60f8f32 100644
++--- a/blivet/deviceaction.py
+++++ b/blivet/deviceaction.py
++@@ -467,6 +467,7 @@ def execute(self):
++ 
++                 self.device.disk.format.commitToDisk()
++ 
+++            self.device.setup()
++             self.device.format.create(device=self.device.path,
++                                       options=self.device.formatArgs)
++ 
