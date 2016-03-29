@@ -1,42 +1,33 @@
 From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/35] glib: 2.46.1 -> 2.48.0
-Date: Tue, 29 Mar 2016 08:33:41 +0000
-Message-ID: <14290.patch.9a2a512dfb50@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/35] Gnome now references gtk+3.20 based webkitgtk
+Date: Tue, 29 Mar 2016 08:33:42 +0000
+Message-ID: <14290.patch.edc9b8bf4a2a@nixpkgs.nixlore.dev>
 In-Reply-To: <14290@nixpkgs.nixlore.dev>
 References: <14290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14290/commits/9a2a512dfb50ab7ac64f338665df0cf697cf6706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14290/commits/edc9b8bf4a2abc7022e8cbb4fc54526cbfd5a375
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/glib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/gnome-3/3.20/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 9a3303684a15..55b5a071ec42 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -39,8 +39,8 @@ let
-     ln -sr -t "$out/include/" "$out"/lib/*/include/* 2>/dev/null || true
-   '';
+diff --git a/pkgs/desktops/gnome-3/3.20/default.nix b/pkgs/desktops/gnome-3/3.20/default.nix
+index 417ca7da5c13..e1de3a0abe1c 100644
+--- a/pkgs/desktops/gnome-3/3.20/default.nix
++++ b/pkgs/desktops/gnome-3/3.20/default.nix
+@@ -45,8 +45,9 @@ let
+     hitori gnome-taquin
+   ];
  
--  ver_maj = "2.46";
--  ver_min = "2";
-+  ver_maj = "2.48";
-+  ver_min = "0";
- in
- 
- stdenv.mkDerivation rec {
-@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${ver_maj}/${name}.tar.xz";
--    sha256 = "5031722e37036719c1a09163cc6cf7c326e4c4f1f1e074b433c156862bd733db";
-+    sha256 = "0d3w2hblrw7vvpx60l1kbvb830ygn3v8zhwdz65cc5593j9ycjvl";
-   };
- 
-   patches = optional stdenv.isDarwin ./darwin-compilation.patch ++ optional doCheck ./skip-timer-test.patch;
+-  inherit (pkgs) glib gtk2 webkitgtk24x gtk3 gtkmm3 libcanberra;
++  inherit (pkgs) glib gtk2 webkitgtk24x webkitgtk_gtk3_20 gtk3 gtkmm3 libcanberra;
+   inherit (pkgs.gnome2) ORBit2;
++  webkitgtk = webkitgtk_gtk3_20;
+   libsoup = pkgs.libsoup.override { gnomeSupport = true; };
+   libchamplain = pkgs.libchamplain.override { libsoup = libsoup; };
+   orbit = ORBit2;
