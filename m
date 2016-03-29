@@ -1,62 +1,38 @@
-From: "Peter Jones" <pjones@pmade.com>
+From: "Matthew O'Gorman" <mog@rldn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] geda: init at 1.8.2-20130925
-Date: Tue, 29 Mar 2016 14:52:58 +0000
-Message-ID: <14301.patch.3bfd411a6fee@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] geda: refdes_renum called /usr/bin/perl
+Date: Tue, 29 Mar 2016 14:52:59 +0000
+Message-ID: <14301.patch.6d206ea3e4f9@nixpkgs.nixlore.dev>
 In-Reply-To: <14301@nixpkgs.nixlore.dev>
 References: <14301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14301/commits/3bfd411a6feeeaa0a2c3ab164b9a51877b25f60b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14301/commits/6d206ea3e4f9eb1b8f723718e696f00efacaa711
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1d4135eab9d470d8e697dd03914570947834a608)
+(cherry picked from commit f076a0867feb51fb87c527389c48fb90ac5fd25f)
 ---
- .../science/electronics/geda/default.nix      | 22 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/applications/science/electronics/geda/default.nix
+ pkgs/applications/science/electronics/geda/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/science/electronics/geda/default.nix b/pkgs/applications/science/electronics/geda/default.nix
-new file mode 100644
-index 000000000000..03ddf835343d
---- /dev/null
+index 03ddf835343d..25934c71e8eb 100644
+--- a/pkgs/applications/science/electronics/geda/default.nix
 +++ b/pkgs/applications/science/electronics/geda/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchurl, pkgconfig, guile, gtk, flex, gawk }:
-+
-+stdenv.mkDerivation rec {
-+  name = "geda-${version}";
-+  version = "1.8.2-20130925";
-+
-+  src = fetchurl {
-+    url = "http://ftp.geda-project.org/geda-gaf/stable/v1.8/1.8.2/geda-gaf-1.8.2.tar.gz";
-+    sha256 = "08dpa506xk4gjbbi8vnxcb640wq4ihlgmhzlssl52nhvxwx7gx5v";
-+  };
-+
-+  configureFlags = "--disable-update-xdg-database";
-+  buildInputs = [ pkgconfig guile gtk flex gawk ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Full GPL'd suite of Electronic Design Automation tools";
-+    homepage = http://www.geda-project.org/;
-+    maintainers = with maintainers; [ pjones ];
-+    platforms = platforms.linux;
-+    license = licenses.gpl2;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5d0344d057d9..e59c6f0ff0b5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14664,6 +14664,8 @@ let
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, guile, gtk, flex, gawk }:
++{ stdenv, fetchurl, pkgconfig, guile, gtk, flex, gawk, perl }:
  
-   caneda = callPackage ../applications/science/electronics/caneda { };
+ stdenv.mkDerivation rec {
+   name = "geda-${version}";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+   };
  
-+  geda = callPackage ../applications/science/electronics/geda { };
-+
-   gtkwave = callPackage ../applications/science/electronics/gtkwave { };
+   configureFlags = "--disable-update-xdg-database";
+-  buildInputs = [ pkgconfig guile gtk flex gawk ];
++  buildInputs = [ pkgconfig guile gtk flex gawk perl ];
  
-   kicad = callPackage ../applications/science/electronics/kicad {
+   meta = with stdenv.lib; {
+     description = "Full GPL'd suite of Electronic Design Automation tools";
