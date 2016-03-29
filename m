@@ -1,40 +1,71 @@
-From: "Charles Strahan" <charles@cstrahan.com>
+From: "Ryan Artecona" <ryanartecona@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] go-1.6: fix the build
-Date: Tue, 29 Mar 2016 03:13:26 +0000
-Message-ID: <14282.patch.0547fd247f99@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] gobjectIntrospection: fix darwin build
+Date: Tue, 29 Mar 2016 03:13:27 +0000
+Message-ID: <14282.patch.bb63c6a4c455@nixpkgs.nixlore.dev>
 In-Reply-To: <14282@nixpkgs.nixlore.dev>
 References: <14282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14282/commits/0547fd247f9960eeffd01973c55ed99112a57205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14282/commits/bb63c6a4c45556dbe284d40b8c088ccb37bb7cec
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the test scripts dynamically creates and executes a bash script,
-which attempts to use `/usr/bin/env bash`. This patches the file to
-use the stdenv's shell instead.
+Stop using obsolete `otool` package, preferring `cctools` (which
+includes otool), on darwin.
 
-Otherwise, the only way this could have worked was by building go_1_6
-outside of the sandbox.
+Remove autoconf & automake from reqs, as they were unused.
+
+Fixes #12670
 ---
- pkgs/development/compilers/go/1.6.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../libraries/gobject-introspection/default.nix          | 9 ++++-----
+ pkgs/top-level/all-packages.nix                          | 1 +
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/compilers/go/1.6.nix b/pkgs/development/compilers/go/1.6.nix
-index 122f0d336f71..e941910a41b2 100644
---- a/pkgs/development/compilers/go/1.6.nix
-+++ b/pkgs/development/compilers/go/1.6.nix
-@@ -46,6 +46,11 @@ stdenv.mkDerivation rec {
-     cd go
-     patchShebangs ./ # replace /bin/bash
+diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
+index 0f828653858c..959abc44d248 100644
+--- a/pkgs/development/libraries/gobject-introspection/default.nix
++++ b/pkgs/development/libraries/gobject-introspection/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, glib, flex, bison, pkgconfig, libffi, python
+-, libintlOrEmpty, autoconf, automake, otool
++, libintlOrEmpty, cctools
+ , substituteAll, nixStoreDir ? builtins.storeDir
+ }:
+ # now that gobjectIntrospection creates large .gir files (eg gtk3 case)
+@@ -20,11 +20,11 @@ stdenv.mkDerivation rec {
  
-+    # This script produces another script at run time,
-+    # and thus it is not corrected by patchShebangs.
-+    substituteInPlace misc/cgo/testcarchive/test.bash \
-+      --replace '#!/usr/bin/env bash' '#!${stdenv.shell}'
-+
-     # Disabling the 'os/http/net' tests (they want files not available in
-     # chroot builds)
-     rm src/net/{listen,parse}_test.go
+   buildInputs = [ flex bison pkgconfig python ]
+     ++ libintlOrEmpty
+-    ++ stdenv.lib.optional stdenv.isDarwin otool;
++    ++ stdenv.lib.optional stdenv.isDarwin cctools;
+   propagatedBuildInputs = [ libffi glib ];
+ 
+-  # Tests depend on cairo, which is undesirable (it pulls in lots of
+-  # other dependencies).
++  # The '--disable-tests' flag is no longer recognized, so can be safely removed
++  # next time this package changes.
+   configureFlags = [ "--disable-tests" ];
+ 
+   preConfigure = ''
+@@ -45,7 +45,6 @@ stdenv.mkDerivation rec {
+     homepage    = http://live.gnome.org/GObjectIntrospection;
+     maintainers = with maintainers; [ lovek323 urkud lethalman ];
+     platforms   = platforms.unix;
+-    broken      = stdenv.isDarwin;
+ 
+     longDescription = ''
+       GObject introspection is a middleware layer between C libraries (using
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f1b1977d4ab5..26e33e9c62fe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6934,6 +6934,7 @@ let
+ 
+   gobjectIntrospection = callPackage ../development/libraries/gobject-introspection {
+     nixStoreDir = config.nix.storeDir or builtins.storeDir;
++    inherit (darwin) cctools;
+   };
+ 
+   goocanvas = callPackage ../development/libraries/goocanvas { };
