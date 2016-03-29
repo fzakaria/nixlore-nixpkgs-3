@@ -1,39 +1,63 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] opensubdiv: 3.0.3 -> 3.0.4
-Date: Tue, 29 Mar 2016 03:13:09 +0000
-Message-ID: <14282.patch.5759b447dc45@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] blender: 2.76b -> 2.77
+Date: Tue, 29 Mar 2016 03:13:10 +0000
+Message-ID: <14282.patch.4f47fe2f9c86@nixpkgs.nixlore.dev>
 In-Reply-To: <14282@nixpkgs.nixlore.dev>
 References: <14282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14282/commits/5759b447dc45d1f003da66549974432490dea0db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14282/commits/4f47fe2f9c861ad8edb9fa290f876312b49226ac
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/opensubdiv/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/blender/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix            | 8 +++++---
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/opensubdiv/default.nix b/pkgs/development/libraries/opensubdiv/default.nix
-index 91ebc7cc6618..c9bf9a725030 100644
---- a/pkgs/development/libraries/opensubdiv/default.nix
-+++ b/pkgs/development/libraries/opensubdiv/default.nix
-@@ -3,13 +3,13 @@
- }:
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index 0b9cbe029998..7eb30bf76dc7 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -10,11 +10,11 @@
+ with lib;
  
- stdenv.mkDerivation {
--  name = "opensubdiv-3.0.3";
-+  name = "opensubdiv-3.0.4";
+ stdenv.mkDerivation rec {
+-  name = "blender-2.76b";
++  name = "blender-2.77";
  
-   src = fetchFromGitHub {
-     owner = "PixarAnimationStudios";
-     repo = "OpenSubdiv";
--    rev = "v3_0_3";
--    sha256 = "1pd7xsz4lx5l2hdixfgqx9yijchw108wqkvxj78rbblkkawvqhmx";
-+    rev = "v3_0_4";
-+    sha256 = "14ylpzk4121gi3fl02dwmqjp5sbaqpkm4gd0lh6jijccdih0xsc0";
+   src = fetchurl {
+     url = "http://download.blender.org/source/${name}.tar.gz";
+-    sha256 = "0pb0mlj4vj0iir528ifqq67nsh3ca1942933d9cwlbpcja2jm1dx";
++    sha256 = "0aynm249xgrnm6h5hlp9x40ww0hn391d9ka2mg9mmqrdzhih286n";
    };
  
-   patches =
+   buildInputs =
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 486583a2a1a6..b9f2b9575e6f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8410,7 +8410,9 @@ let
+     };
+   };
+ 
+-  opensubdiv = callPackage ../development/libraries/opensubdiv { };
++  opensubdiv = callPackage ../development/libraries/opensubdiv {
++    cudatoolkit = cudatoolkit75;
++  };
+ 
+   openwsman = callPackage ../development/libraries/openwsman {};
+ 
+@@ -11690,8 +11692,8 @@ let
+   bleachbit = callPackage ../applications/misc/bleachbit { };
+ 
+   blender = callPackage  ../applications/misc/blender {
+-    cudatoolkit = cudatoolkit7;
+-    python = python34;
++    cudatoolkit = cudatoolkit75;
++    python = python35;
+   };
+ 
+   bluefish = callPackage ../applications/editors/bluefish {
