@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weather: fix file locations, add python dependency
-Date: Tue, 29 Mar 2016 12:02:02 +0000
-Message-ID: <14292.c202855517@nixpkgs.nixlore.dev>
-In-Reply-To: <14292@nixpkgs.nixlore.dev>
-References: <14292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] gnome3.20: init at 3.20.0
+Date: Tue, 29 Mar 2016 12:02:28 +0000
+Message-ID: <14290.c202855973@nixpkgs.nixlore.dev>
+In-Reply-To: <14290@nixpkgs.nixlore.dev>
+References: <14290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14292#issuecomment-202855517
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14290#issuecomment-202855973
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure whether we can turn this into a `pythonPackage`, actually?
+@DamienCassou ok, but what about using `.override` instead?
