@@ -1,47 +1,62 @@
 From: "Demin Dmitriy" <demindf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] build-dotnet-package: add optional makeWrapperArgs argument
-Date: Tue, 29 Mar 2016 14:52:42 +0000
-Message-ID: <14301.patch.7af2a9b5a0dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] dotnet Mono.Addins: init at 1.2
+Date: Tue, 29 Mar 2016 14:52:43 +0000
+Message-ID: <14301.patch.3b77306288c8@nixpkgs.nixlore.dev>
 In-Reply-To: <14301@nixpkgs.nixlore.dev>
 References: <14301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14301/commits/7af2a9b5a0dd64a4244dae928fe777d97885e7b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14301/commits/3b77306288c82e66bb7a826c2f12ef625e79fc80
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-3 lines of code are shamelessly stolen from buildPythonPackage
-
-(cherry picked from commit dc70fcd94b2839f3ad2976613733eef3862d029a)
+(cherry picked from commit f67184e9a9b2b65c6ad9452a2dc0ac28bc9a3667)
 ---
- pkgs/build-support/build-dotnet-package/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/top-level/dotnet-packages.nix | 32 ++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/pkgs/build-support/build-dotnet-package/default.nix b/pkgs/build-support/build-dotnet-package/default.nix
-index 00be987af752..3d24f6fb4340 100644
---- a/pkgs/build-support/build-dotnet-package/default.nix
-+++ b/pkgs/build-support/build-dotnet-package/default.nix
-@@ -9,6 +9,9 @@ attrsOrig @
- , outputFiles ? [ "bin/Release/*" ]
- , dllFiles ? [ "*.dll" ]
- , exeFiles ? [ "*.exe" ]
-+# Additional arguments to pass to the makeWrapper function, which wraps
-+# generated binaries.
-+, makeWrapperArgs ? [ ]
- , ... }:
-   let
-     arrayToShell = (a: toString (map (lib.escape (lib.stringToCharacters "\\ ';$`()|<>\t") ) a));
-@@ -98,7 +101,10 @@ attrsOrig @
-             [ -f "$exe" ] || continue
-             mkdir -p "$out"/bin
-             commandName="$(basename -s .exe "$(echo "$exe" | tr "[A-Z]" "[a-z]")")"
--            makeWrapper "${mono}/bin/mono \"$exe\"" "$out"/bin/"$commandName"
-+            makeWrapper \
-+              "${mono}/bin/mono \"$exe\"" \
-+              "$out"/bin/"$commandName" \
-+              ''${makeWrapperArgs}
-           done
-         done
+diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
+index bef3f9c0a01b..1f22ea09288d 100644
+--- a/pkgs/top-level/dotnet-packages.nix
++++ b/pkgs/top-level/dotnet-packages.nix
+@@ -420,6 +420,38 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+     };
+   };
  
++  MonoAddins = buildDotnetPackage rec {
++    baseName = "Mono.Addins";
++    version = "1.2";
++
++    xBuildFiles = [
++      "Mono.Addins/Mono.Addins.csproj"
++      "Mono.Addins.Setup/Mono.Addins.Setup.csproj"
++      "Mono.Addins.Gui/Mono.Addins.Gui.csproj"
++      "Mono.Addins.CecilReflector/Mono.Addins.CecilReflector.csproj"
++    ];
++    outputFiles = [ "bin/*" ];
++
++    src = fetchFromGitHub {
++      owner = "mono";
++      repo = "mono-addins";
++      rev = "mono-addins-${version}";
++      sha256 = "1hnn0a2qsjcjprsxas424bzvhsdwy0yc2jj5xbp698c0m9kfk24y";
++    };
++
++    buildInputs = [ pkgs.gtk-sharp ];
++
++    meta = {
++      description = "A generic framework for creating extensible applications";
++      homepage = http://www.mono-project.com/Mono.Addins;
++      longDescription = ''
++        A generic framework for creating extensible applications,
++        and for creating libraries which extend those applications.
++      '';
++      license = stdenv.lib.licenses.mit;
++    };
++  };
++
+   MonoDevelopFSharpBinding = buildDotnetPackage rec {
+     baseName = "MonoDevelop.FSharpBinding";
+     version = "git-a09c8185eb";
