@@ -1,15 +1,25 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "kragniz" <kragniz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos timezone: set /etc/timezone which is needed by python
-Date: Tue, 29 Mar 2016 06:37:02 +0000
-Message-ID: <14285.c202740373@nixpkgs.nixlore.dev>
-In-Reply-To: <14285@nixpkgs.nixlore.dev>
-References: <14285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencpn: init at 4.2.0
+Date: Tue, 29 Mar 2016 06:37:14 +0000
+Message-ID: <14288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14285#issuecomment-202740373
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14288
+X-GitHub-Login: kragniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But we set $TZ, no? Why is that not enough?
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14288
+base-commit: ebf21fd29ee7df613b86f1c4f54873c4d592ba61
