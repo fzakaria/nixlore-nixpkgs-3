@@ -1,36 +1,42 @@
 From: "obadz" <dav-github@odav.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gapi-ocaml: 0.2.6 -> 0.2.10
-Date: Tue, 29 Mar 2016 13:22:23 +0000
-Message-ID: <14298.patch.14fd473894b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] google-drive-ocamlfuse: 0.5.18 -> 0.5.22
+Date: Tue, 29 Mar 2016 13:22:24 +0000
+Message-ID: <14298.patch.b48a6fea80a4@nixpkgs.nixlore.dev>
 In-Reply-To: <14298@nixpkgs.nixlore.dev>
 References: <14298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14298/commits/14fd473894b82194a1c2904c9b8642f5c8b2c03f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14298/commits/b48a6fea80a4571e4e8d832087bb1da6d9cd4ff2
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/gapi-ocaml/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/google-drive-ocamlfuse/default.nix    | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/gapi-ocaml/default.nix b/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
-index ac85a03cc985..06a67e9cb8b6 100644
---- a/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
-+++ b/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, fetchurl, ocaml, findlib, ocurl, cryptokit, ocaml_extlib, yojson, ocamlnet, xmlm }:
+diff --git a/pkgs/applications/networking/google-drive-ocamlfuse/default.nix b/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
+index e085adbdcda7..532ab3613138 100644
+--- a/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
++++ b/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
+@@ -1,14 +1,12 @@
+-{ stdenv, fetchFromGitHub, ocamlPackages, zlib }:
++{ stdenv, fetchurl, ocamlPackages, zlib }:
  
  stdenv.mkDerivation rec {
--  name = "gapi-ocaml-0.2.6";
-+  name = "gapi-ocaml-0.2.10";
-   src = fetchurl {
--    url = "https://forge.ocamlcore.org/frs/download.php/1468/${name}.tar.gz";
--    sha256 = "1sqsir07xxk9xy723l206r7d10sp6rfid9dvi0g34vbkvshm50y2";
-+    url = "https://forge.ocamlcore.org/frs/download.php/1601/${name}.tar.gz";
-+    sha256 = "0kg4j7dhr7jynpy8x53bflqjf78jyl14j414l6px34xz7c9qx5fl";
+   name = "google-drive-ocamlfuse-${version}";
+-  version = "0.5.18";
++  version = "0.5.22";
+ 
+-  src = fetchFromGitHub {
+-    owner  = "astrada";
+-    repo   = "google-drive-ocamlfuse";
+-    rev    = "v${version}";
+-    sha256 = "0a545zalsqw3jndrvkc0bsn4aab74cf8lwnsw09b5gjm8pm79b9r";
++  src = fetchurl {
++    url = "https://forge.ocamlcore.org/frs/download.php/1587/${name}.tar.gz";
++    sha256 = "1hjm6hyva9sl6lddb0372wsy7f76105iaxh976yyzfn3b4ran6ab";
    };
-   buildInputs = [ ocaml findlib ];
-   propagatedBuildInputs = [ ocurl cryptokit ocaml_extlib yojson ocamlnet xmlm ];
+ 
+   buildInputs = [ zlib ] ++ (with ocamlPackages; [ocaml ocamlfuse findlib gapi_ocaml ocaml_sqlite3 camlidl]);
