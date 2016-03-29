@@ -1,40 +1,51 @@
 From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/35] gobject-introspection: 1.46.0 -> 1.48.0
-Date: Tue, 29 Mar 2016 08:34:02 +0000
-Message-ID: <14290.patch.2fd9c5a4fd51@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/35] (todo) gnome-maps: remove libsoup patch
+Date: Tue, 29 Mar 2016 08:34:03 +0000
+Message-ID: <14290.patch.e5cde2dfad30@nixpkgs.nixlore.dev>
 In-Reply-To: <14290@nixpkgs.nixlore.dev>
 References: <14290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14290/commits/2fd9c5a4fd51640cfbe58336d31abc7a5f0bd330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14290/commits/e5cde2dfad30376a5a13480f06606939d3fa8afd
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This patch breaks the build and I have the impression it is not
+necessary anymore. I should check.
 ---
- pkgs/development/libraries/gobject-introspection/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/3.20/apps/gnome-maps/default.nix |  2 --
+ pkgs/desktops/gnome-3/3.20/apps/gnome-maps/soup.patch  | 10 ----------
+ 2 files changed, 12 deletions(-)
+ delete mode 100644 pkgs/desktops/gnome-3/3.20/apps/gnome-maps/soup.patch
 
-diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
-index 959abc44d248..6de477d55991 100644
---- a/pkgs/development/libraries/gobject-introspection/default.nix
-+++ b/pkgs/development/libraries/gobject-introspection/default.nix
-@@ -7,7 +7,7 @@
- # In that case its about 6MB which could be separated
+diff --git a/pkgs/desktops/gnome-3/3.20/apps/gnome-maps/default.nix b/pkgs/desktops/gnome-3/3.20/apps/gnome-maps/default.nix
+index b9aac0539ae5..7e35ac9094eb 100644
+--- a/pkgs/desktops/gnome-3/3.20/apps/gnome-maps/default.nix
++++ b/pkgs/desktops/gnome-3/3.20/apps/gnome-maps/default.nix
+@@ -13,8 +13,6 @@ stdenv.mkDerivation rec {
+                   gdk_pixbuf librsvg autoreconfHook
+                   gnome3.gnome_online_accounts gnome3.defaultIconTheme ];
  
- let
--  ver_maj = "1.46";
-+  ver_maj = "1.48";
-   ver_min = "0";
- in
- stdenv.mkDerivation rec {
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gobject-introspection/${ver_maj}/${name}.tar.xz";
--    sha256 = "6658bd3c2b8813eb3e2511ee153238d09ace9d309e4574af27443d87423e4233";
-+    sha256 = "0xsqwxhfqzr79av89mg766kxpb2i41bd0vwspk01xjdzrnn5l9zs";
-   };
- 
-   buildInputs = [ flex bison pkgconfig python ]
+-  patches = [ ./soup.patch ];
+-
+   meta = with stdenv.lib; {
+     homepage = https://wiki.gnome.org/Apps/Maps;
+     description = "A map application for GNOME 3";
+diff --git a/pkgs/desktops/gnome-3/3.20/apps/gnome-maps/soup.patch b/pkgs/desktops/gnome-3/3.20/apps/gnome-maps/soup.patch
+deleted file mode 100644
+index e7e86ba76c75..000000000000
+--- a/pkgs/desktops/gnome-3/3.20/apps/gnome-maps/soup.patch
++++ /dev/null
+@@ -1,10 +0,0 @@
+---- gnome-maps-3.18.0/configure.ac.orig	2015-09-24 18:38:31.912498368 +0200
+-+++ gnome-maps-3.18.0/configure.ac	2015-09-24 18:38:40.783320413 +0200
+-@@ -50,6 +50,7 @@
+-     folks                        >= $FOLKS_MIN_VERSION
+-     geocode-glib-1.0             >= $GEOCODE_MIN_VERSION
+-     champlain-0.12               >= $CHAMPLAIN_MIN_VERSION
+-+    libsoup-2.4
+- ])
+- AC_SUBST(GNOME_MAPS_LIB_CFLAGS)
+- AC_SUBST(GNOME_MAPS_LIB_LIBS)
