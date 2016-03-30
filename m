@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jenkins package breaks nix-shell
-Date: Wed, 30 Mar 2016 17:19:41 +0000
-Message-ID: <14137.closed.1459358381@nixpkgs.nixlore.dev>
-In-Reply-To: <14137@nixpkgs.nixlore.dev>
-References: <14137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manual: use a better relaxng validation tool #4966
+Date: Wed, 30 Mar 2016 17:20:31 +0000
+Message-ID: <14320.c203537236@nixpkgs.nixlore.dev>
+In-Reply-To: <14320@nixpkgs.nixlore.dev>
+References: <14320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14137
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14320#issuecomment-203537236
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+IMO here the dependency is easily added, in comparison to the nixos manual...
