@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: copy .war to $out, fixes #14137
-Date: Wed, 30 Mar 2016 17:19:08 +0000
-Message-ID: <14319.merged.1459358348@nixpkgs.nixlore.dev>
-In-Reply-To: <14319@nixpkgs.nixlore.dev>
-References: <14319@nixpkgs.nixlore.dev>
+Subject: Re: Jenkins package breaks nix-shell
+Date: Wed, 30 Mar 2016 17:19:41 +0000
+Message-ID: <14137.closed.1459358381@nixpkgs.nixlore.dev>
+In-Reply-To: <14137@nixpkgs.nixlore.dev>
+References: <14137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14137
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 253af9a0a4f2a8fa7a36151d7dd89a7a93f7dfb5.
+Closed.
