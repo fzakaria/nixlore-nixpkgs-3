@@ -1,24 +1,17 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Ubuntu Fan patches
-Date: Wed, 30 Mar 2016 23:50:16 +0000
-Message-ID: <14328@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_fix_nesting_error_resulting_in_topydo_metadata_bein?= =?utf-8?q?g_attached_to_the_=E2=80=A6?=
+Date: Wed, 30 Mar 2016 23:51:31 +0000
+Message-ID: <14329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14328
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14329
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#9188 needs some follow up now that Canonical has updated their Fan Networking components.
-
-To do:
-- [x] Add this to the set of kernel patches: http://kernel.ubuntu.com/git/ubuntu/ubuntu-xenial.git/commit/?id=14aba409d044e3a314c09c650e1c42de699700b8
-- [x] Update `fanctl`: https://launchpad.net/ubuntu/+source/ubuntu-fan/0.9.0
-- [x] Update `iproute2` patch: https://launchpad.net/ubuntu/xenial/+source/iproute2
-- [x] Make sure each kernel patch applies cleanly
-
-Among other things, the latest changes in Ubuntu bring support for using vxlan (in addtion to the existing ipip support). It also appears that they have removed the /8 overlay and /16 underlay restriction (now allowing for arbitrary netmasks) giving a trade-off between larger (or smaller) overlay subnets and fewer (or more) underlay hosts.
+…enclosing set
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/14328
+GitHub: https://github.com/NixOS/nixpkgs/pull/14329
+base-commit: 016d523d8260d867ea4a2f2e4a6675c873fb9866
