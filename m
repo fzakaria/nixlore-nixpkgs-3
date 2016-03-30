@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] torch: add expression for Torch7 the machine-learning framework
-Date: Wed, 30 Mar 2016 14:29:32 +0000
-Message-ID: <13913.merged.1459348172@nixpkgs.nixlore.dev>
-In-Reply-To: <13913@nixpkgs.nixlore.dev>
-References: <13913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neuronpy python: init at 0.1.6
+Date: Wed, 30 Mar 2016 15:50:49 +0000
+Message-ID: <14041.c203498394@nixpkgs.nixlore.dev>
+In-Reply-To: <14041@nixpkgs.nixlore.dev>
+References: <14041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13913
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14041#issuecomment-203498394
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 532beaa2a3268db91d08288e0aecfcee435c814a.
+Try setting `nix.useChroot` to `true` in `configuration.nix`
