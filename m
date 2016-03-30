@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: Fix gradle-2.12 on Linux to find libstdc++.so.6 reference.
-Date: Wed, 30 Mar 2016 22:21:59 +0000
-Message-ID: <14326.c203664798@nixpkgs.nixlore.dev>
-In-Reply-To: <14326@nixpkgs.nixlore.dev>
-References: <14326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oidentd: Set C dialect to gnu89 (broken by GCC 5)
+Date: Wed, 30 Mar 2016 22:22:17 +0000
+Message-ID: <14325.merged.1459376537@nixpkgs.nixlore.dev>
+In-Reply-To: <14325@nixpkgs.nixlore.dev>
+References: <14325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14326#issuecomment-203664798
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14325
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @volhovM, @iyzsong and @MarcWeber to be potential reviewers
+Merged into master as 207549ec9d24d0742bd6381e0afd1b35573afffa.
