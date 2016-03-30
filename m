@@ -1,36 +1,49 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dhcpcd: 6.9.4 -> 6.10.1 (security)
-Date: Wed, 30 Mar 2016 05:01:25 +0000
-Message-ID: <14313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dhcpcd: 6.9.4 -> 6.10.1 (security)
+Date: Wed, 30 Mar 2016 05:01:26 +0000
+Message-ID: <14313.patch.5aa986fba2d9@nixpkgs.nixlore.dev>
+In-Reply-To: <14313@nixpkgs.nixlore.dev>
+References: <14313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14313/commits/5aa986fba2d9da27e0ddadcee3c17f81371b6817
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-cc @edolstra 
-
----
-
 Fixes CVE-2016-1503 & CVE-2016-1504.
 
 Changelog:
-- http://roy.marples.name/archives/dhcpcd-discuss/2016/1143.html
-- http://roy.marples.name/archives/dhcpcd-discuss/2016/1146.html
-
+  - http://roy.marples.name/archives/dhcpcd-discuss/2016/1143.html
+  - http://roy.marples.name/archives/dhcpcd-discuss/2016/1146.html
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14313
-base-commit: 13e83a493e5e358a8a0a2677fc24b7e4b8436da8
+ pkgs/tools/networking/dhcpcd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
+index 856f75f06333..578fe6ea4f7a 100644
+--- a/pkgs/tools/networking/dhcpcd/default.nix
++++ b/pkgs/tools/networking/dhcpcd/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, udev }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "dhcpcd-6.9.4";
++  name = "dhcpcd-6.10.1";
+ 
+   src = fetchurl {
+     url = "mirror://roy/dhcpcd/${name}.tar.xz";
+-    sha256 = "184vpid8m5175xa2nkh6mmvk8b6z4isfm6nvf4g8l5ggfdsgzwy3";
++    sha256 = "0yxfx3r6ik47rsv1f8q7siw0vas6jcsrbjpaqnx0nn707f6byji8";
+   };
+ 
+   buildInputs = [ pkgconfig udev ];
+@@ -28,6 +28,6 @@ stdenv.mkDerivation rec {
+     description = "A client for the Dynamic Host Configuration Protocol (DHCP)";
+     homepage = http://roy.marples.name/projects/dhcpcd;
+     platforms = stdenv.lib.platforms.linux;
+-    maintainers = [ stdenv.lib.maintainers.eelco ];
++    maintainers = with stdenv.lib.maintainers; [ eelco fpletz ];
+   };
+ }
