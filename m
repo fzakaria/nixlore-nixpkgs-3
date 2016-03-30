@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cola: 2.2.1 -> 2.5
-Date: Wed, 30 Mar 2016 19:17:32 +0000
-Message-ID: <14321.c203591700@nixpkgs.nixlore.dev>
-In-Reply-To: <14321@nixpkgs.nixlore.dev>
-References: <14321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add Telegram Desktop
+Date: Wed, 30 Mar 2016 19:25:25 +0000
+Message-ID: <14266.merged.1459365925@nixpkgs.nixlore.dev>
+In-Reply-To: <14266@nixpkgs.nixlore.dev>
+References: <14266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14321#issuecomment-203591700
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14266
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks
+Merged into master as 5d37118109eeeb926d07f4e1605e5fbde49712b7.
