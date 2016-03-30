@@ -1,17 +1,15 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add Telegram Desktop
-Date: Wed, 30 Mar 2016 20:27:46 +0000
-Message-ID: <14266.c203619705@nixpkgs.nixlore.dev>
-In-Reply-To: <14266@nixpkgs.nixlore.dev>
-References: <14266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] gnome3.20: init at 3.20.0
+Date: Wed, 30 Mar 2016 20:35:37 +0000
+Message-ID: <14290.c203623483@nixpkgs.nixlore.dev>
+In-Reply-To: <14290@nixpkgs.nixlore.dev>
+References: <14290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14266#issuecomment-203619705
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14290#issuecomment-203623483
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> our font rendering engine uses internal Qt calls
-
-Waow. Because a chat app is so complicated, of course they couldn't use the regular Qt API.
+@lethalman no, I'm focusing on packagnig gnome 3.20 right now.
