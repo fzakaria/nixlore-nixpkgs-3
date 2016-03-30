@@ -1,32 +1,39 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "Christian Albrecht" <christian.albrecht@mayflower.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh: fix $out/etc/zprofile #14256
-Date: Wed, 30 Mar 2016 10:14:43 +0000
-Message-ID: <14315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh: fix $out/etc/zprofile #14256
+Date: Wed, 30 Mar 2016 10:14:44 +0000
+Message-ID: <14315.patch.617cd9aeeb50@nixpkgs.nixlore.dev>
+In-Reply-To: <14315@nixpkgs.nixlore.dev>
+References: <14315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14315/commits/617cd9aeeb5089e4dd72192e8bd27782e900cb85
 X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ x ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [ x ] NixOS
-  - [ ] OS X
-  - [ x ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Fixes issue #14256
-
-cc @fpletz
-
 ---
+ pkgs/shells/zsh/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-_Please note, that points are not mandatory, but rather desired._
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14315
-base-commit: 24d68896e46ce3d229f7df03d9c21df24ac70916
+diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
+index 5ce686cb8fcf..3ee4d5e3f0b7 100644
+--- a/pkgs/shells/zsh/default.nix
++++ b/pkgs/shells/zsh/default.nix
+@@ -21,13 +21,9 @@ stdenv.mkDerivation {
+ 
+   buildInputs = [ ncurses coreutils pcre ];
+ 
+-  configureFlags = [
+-    "--enable-maildir-support"
+-    "--enable-multibyte"
+-    "--enable-zprofile=$out/etc/zprofile"
+-    "--with-tcsetpgrp"
+-    "--enable-pcre"
+-  ];
++  preConfigure = ''
++    configureFlags="--enable-maildir-support --enable-multibyte --enable-zprofile=$out/etc/zprofile --with-tcsetpgrp --enable-pcre"
++  '';
+ 
+   # the zsh/zpty module is not available on hydra
+   # so skip groups Y Z
