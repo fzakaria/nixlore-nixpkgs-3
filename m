@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: add openssh as a runtime dependency
-Date: Wed, 30 Mar 2016 21:53:58 +0000
-Message-ID: <14207.c203652273@nixpkgs.nixlore.dev>
-In-Reply-To: <14207@nixpkgs.nixlore.dev>
-References: <14207@nixpkgs.nixlore.dev>
+Subject: Re: syncthing service doesn't work with default settings
+Date: Wed, 30 Mar 2016 21:57:23 +0000
+Message-ID: <14304.c203654875@nixpkgs.nixlore.dev>
+In-Reply-To: <14304@nixpkgs.nixlore.dev>
+References: <14304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14207#issuecomment-203652273
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14304#issuecomment-203654875
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This probabably breaks the openssh test: http://hydra.nixos.org/build/33903212/nixlog/1/raw
+I agree. I run it as my user because I keep synced folders in my home but it make sense running it as `syncthing` in `/var/lib/syncthing` and definitely should run out of the box.
+Enabling syncthing should create the user `syncthing.user` and create/setting the ownership of `syncthing.dataDir` if it's not existing already.
+I'll look into it, though I don't know how to do this exactly.
