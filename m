@@ -1,15 +1,15 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS Azure image
-Date: Sun, 27 Mar 2016 18:08:22 +0000
-Message-ID: <3986.c202116228@nixpkgs.nixlore.dev>
+Date: Wed, 30 Mar 2016 14:46:48 +0000
+Message-ID: <3986.closed.1459349208@nixpkgs.nixlore.dev>
 In-Reply-To: <3986@nixpkgs.nixlore.dev>
 References: <3986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3986#issuecomment-202116228
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3986
+X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cherry-picked all the relevant commits into 16.03 and tested
+Closed.
