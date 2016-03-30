@@ -1,17 +1,15 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jenkins: copy .war to $out, fixes #14137
-Date: Wed, 30 Mar 2016 20:19:35 +0000
-Message-ID: <14319.c203614905@nixpkgs.nixlore.dev>
+Date: Wed, 30 Mar 2016 20:21:12 +0000
+Message-ID: <14319.c203615389@nixpkgs.nixlore.dev>
 In-Reply-To: <14319@nixpkgs.nixlore.dev>
 References: <14319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14319#issuecomment-203614905
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14319#issuecomment-203615389
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @grahamc!
-
-Would `mv` instead of `cp` accomplish the same thing slightly faster?
+Well ... maybe? I don't have any idea, but can you `mv` from the store?
