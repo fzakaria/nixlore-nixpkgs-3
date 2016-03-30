@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-install cannot run unattended because interactive passwd
-Date: Wed, 30 Mar 2016 08:09:30 +0000
-Message-ID: <14312.c203310858@nixpkgs.nixlore.dev>
-In-Reply-To: <14312@nixpkgs.nixlore.dev>
-References: <14312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idea.idea15-ultimate: init at 15.0.5
+Date: Wed, 30 Mar 2016 08:10:20 +0000
+Message-ID: <14258.c203311030@nixpkgs.nixlore.dev>
+In-Reply-To: <14258@nixpkgs.nixlore.dev>
+References: <14258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14312#issuecomment-203310858
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14258#issuecomment-203311030
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't it already not ask the root password if the script is running non-interactively (i.e. stdin is not a terminal)?
+That's fine, then just initialize at 15.0.5 instead.
