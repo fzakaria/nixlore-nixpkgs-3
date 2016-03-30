@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-install cannot run unattended because interactive passwd
-Date: Wed, 30 Mar 2016 17:58:19 +0000
-Message-ID: <14312.c203553573@nixpkgs.nixlore.dev>
-In-Reply-To: <14312@nixpkgs.nixlore.dev>
-References: <14312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbatticon: 1.4.2 -> 1.6.4
+Date: Wed, 30 Mar 2016 18:00:54 +0000
+Message-ID: <14317.merged.1459360854@nixpkgs.nixlore.dev>
+In-Reply-To: <14317@nixpkgs.nixlore.dev>
+References: <14317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14312#issuecomment-203553573
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14317
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't feel to me like using `nixos-install` for making images is really the best way to do it. We have a lot of image-building machinery in nixpkgs already that just uses Nix to construct appropriately structured filesystems.
+Merged into master as 7f90eabe612cadedafc9bf0ebb8178e659407e06.
