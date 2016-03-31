@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ne0phyte" <ne0phyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fix_nesting_error_resulting_in_topydo_metadata_?= =?utf-8?q?being_attached_to_the_=E2=80=A6?=
-Date: Thu, 31 Mar 2016 07:05:58 +0000
-Message-ID: <14329.c203790224@nixpkgs.nixlore.dev>
-In-Reply-To: <14329@nixpkgs.nixlore.dev>
-References: <14329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: 2013 stable -> 4.0.2
+Date: Thu, 31 Mar 2016 07:13:27 +0000
+Message-ID: <14334.c203792120@nixpkgs.nixlore.dev>
+In-Reply-To: <14334@nixpkgs.nixlore.dev>
+References: <14334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14329#issuecomment-203790224
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14334#issuecomment-203792120
+X-GitHub-Login: ne0phyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ouch...that I didn't notice that. Thanks.
+Just noticed that the KiCAD standard footprints and components are missing. Don't merge yet, I will add those to the build.
