@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesos: 0.27.1 -> 0.28.0
-Date: Thu, 31 Mar 2016 08:18:30 +0000
-Message-ID: <14336.c203814144@nixpkgs.nixlore.dev>
-In-Reply-To: <14336@nixpkgs.nixlore.dev>
-References: <14336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Clean sqlalchemy legacy
+Date: Thu, 31 Mar 2016 08:20:10 +0000
+Message-ID: <14110.c203814930@nixpkgs.nixlore.dev>
+In-Reply-To: <14110@nixpkgs.nixlore.dev>
+References: <14110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14336#issuecomment-203814144
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14110#issuecomment-203814930
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @kevincox, @offlinehacker and @pSub to be potential reviewers
+It is OK for me.
+
+We still have the problem of `buildbot` which will continue to fail building, and I will do the same work for `sqlalchemy8` and `sqlalchemy9` ASAP.
