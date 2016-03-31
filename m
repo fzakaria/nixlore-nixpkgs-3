@@ -1,15 +1,28 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt55.qtbase: use more system libraries
-Date: Thu, 31 Mar 2016 16:35:29 +0000
-Message-ID: <14340.c204011999@nixpkgs.nixlore.dev>
-In-Reply-To: <14340@nixpkgs.nixlore.dev>
-References: <14340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] php: default package php56 -> php70
+Date: Thu, 31 Mar 2016 16:44:45 +0000
+Message-ID: <14347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14340#issuecomment-204011999
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14347
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is big enough to deserve the mass-rebuild tag. I have another Qt patch that I was sitting on, so I'll merge them together.
+PHP7 is becoming the default in Ubuntu 16.04, and many devs are already moving to php7 as their baseline dependency. Is there a good argument to defaulting to 5.6?
+
+Please backport to 16.03.
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14347
+base-commit: d8abfc87c62477fb8e9afaa22bec1c763f80c62e
