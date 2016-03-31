@@ -1,17 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "sivertb" <sivertb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] chromium: Support building with NaCl
-Date: Thu, 31 Mar 2016 01:48:00 +0000
-Message-ID: <8560.c203712672@nixpkgs.nixlore.dev>
+Date: Thu, 31 Mar 2016 17:59:00 +0000
+Message-ID: <8560.c204055119@nixpkgs.nixlore.dev>
 In-Reply-To: <8560@nixpkgs.nixlore.dev>
 References: <8560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8560#issuecomment-203712672
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8560#issuecomment-204055119
+X-GitHub-Login: sivertb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What I really meant with "separate derivation" was not to separate the NaCl toolchain sources but the whole NaCl helper as a separate derivation.
-
-Moreover, shouldn't NaCl be able to be used completely separate from Chromium and also its releases? I mean it has its own bytecode so it should be more or less something like "throw some bytecode at the NaCl black box and wait for something to happen", which shouldn't depend on the browser version. Am I right in this regard?
+As far as I can tell it's not possible to split out NaCl as a separate component. We can't just combine the NaCl runtime with a chromium binary built without NaCl and expect it to work. If you have a look at e.g. `chrome/chrome_browser.gypi` in the chromium source you'll see that it includes some extra code if NaCl is enabled. The same goes for several of the other gypi files for components that end up in the chromium binary.
