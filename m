@@ -1,68 +1,37 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] xapian-bindings: build against php56
-Date: Thu, 31 Mar 2016 21:09:54 +0000
-Message-ID: <14350.patch.5f3e19229de4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] xapian-bindings:1.2.8 -> 1.2.23
+Date: Thu, 31 Mar 2016 21:09:55 +0000
+Message-ID: <14350.patch.240d5ee283e7@nixpkgs.nixlore.dev>
 In-Reply-To: <14350@nixpkgs.nixlore.dev>
 References: <14350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14350/commits/5f3e19229de4f16a757b9954d2a69763cb01da57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14350/commits/240d5ee283e71c49246476e679dd0df473570c2b
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xapian-bindings does not support php7, as SWIG doesn't support PHP 7.0
-yet, according to https://xapian.org/docs/bindings/php/
 ---
- pkgs/development/libraries/xapian/bindings/default.nix | 10 +++++-----
- pkgs/top-level/all-packages.nix                        |  1 +
- 2 files changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/xapian/bindings/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/libraries/xapian/bindings/default.nix b/pkgs/development/libraries/xapian/bindings/default.nix
-index 740b71c59a7d..7abf5a1a063b 100644
+index 7abf5a1a063b..a1274b380f73 100644
 --- a/pkgs/development/libraries/xapian/bindings/default.nix
 +++ b/pkgs/development/libraries/xapian/bindings/default.nix
-@@ -24,8 +24,8 @@ composableDerivation.composableDerivation {} rec {
-             preConfigure = ''
-               export PYTHON_LIB=$out/lib/${python.libPrefix}/site-packages
-               mkdir -p $out/nix-support
--              echo "export NIX_PYTHON_SITES=\"$out:\$NIX_PYTHON_SITES\"" >> $out/nix-support/setup-hook 
--              echo "export PYTHONPATH=\"$PYTHON_LIB:\$PYTHONPATH\"" >> $out/nix-support/setup-hook 
-+              echo "export NIX_PYTHON_SITES=\"$out:\$NIX_PYTHON_SITES\"" >> $out/nix-support/setup-hook
-+              echo "export PYTHONPATH=\"$PYTHON_LIB:\$PYTHONPATH\"" >> $out/nix-support/setup-hook
-             '';
-            };
-          }
-@@ -46,8 +46,8 @@ composableDerivation.composableDerivation {} rec {
-                export RUBY_LIB=$out/${ruby.libPath}
-                export RUBY_LIB_ARCH=$RUBY_LIB
-                mkdir -p $out/nix-support
--               echo "export RUBYLIB=\"$RUBY_LIB:\$RUBYLIB\"" >> $out/nix-support/setup-hook 
--               echo "export GEM_PATH=\"$out:\$GEM_PATH\"" >> $out/nix-support/setup-hook 
-+               echo "export RUBYLIB=\"$RUBY_LIB:\$RUBYLIB\"" >> $out/nix-support/setup-hook
-+               echo "export GEM_PATH=\"$out:\$GEM_PATH\"" >> $out/nix-support/setup-hook
-              '';
-            };
-          }
-@@ -64,7 +64,7 @@ composableDerivation.composableDerivation {} rec {
-     rubySupport = true;
+@@ -5,11 +5,11 @@ let inherit (composableDerivation) wwf; in
+ 
+ composableDerivation.composableDerivation {} rec {
+ 
+-  name = "xapian-bindings-1.2.8";
++  name = "xapian-bindings-1.2.23";
+ 
+   src = fetchurl {
+-    url = "http://oligarchy.co.uk/xapian/1.2.8/${name}.tar.gz";
+-    sha256 = "eb740c619c75d288e65a1c2f86faecdca53d44d3f9896bcc080085839887b124";
++    url = "http://oligarchy.co.uk/xapian/1.2.23/${name}.tar.xz";
++    sha256 = "05929d9bq9df25kh2i6gk2w09w7p5qknf9cc7mrm2g46finbbd0r";
    };
  
--  meta = { 
-+  meta = {
-     description = "Bindings for the Xapian library";
-     homepage = xapian.meta.homepage;
-     license = stdenv.lib.licenses.gpl2Plus;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 996aee710b76..9936e311f80d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9024,6 +9024,7 @@ in
-   xapian = callPackage ../development/libraries/xapian { };
- 
-   xapianBindings = callPackage ../development/libraries/xapian/bindings {  # TODO perl php Java, tcl, C#, python
-+    php = php56;
-   };
- 
-   xapian-omega = callPackage ../tools/misc/xapian-omega {};
+   buildInputs = [ xapian pkgconfig zlib ];
