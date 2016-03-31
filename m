@@ -1,34 +1,26 @@
-From: "philip-wernersbach" <philip-wernersbach@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Installing OpenJDK pulls in X11 libraries even on servers
-Date: Thu, 31 Mar 2016 15:54:24 +0000
-Message-ID: <14345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: run daemon with dedicated user as default
+Date: Thu, 31 Mar 2016 16:23:49 +0000
+Message-ID: <14346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14345
-X-GitHub-Login: philip-wernersbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14346
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Basic info
-- Kernel: N/A
-- System: NixOS (Any Version)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: 16.09pre79463.d88ae10
-## Describe your issue here
+###### Things done:
+- [x] Tested in a NixOS vm
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-Installing OpenJDK on NixOS pulls in X11 libraries even when the system is a GUI-less server. This results in unnecessary dependencies, as any package that depends on a JDK will cause OpenJDK to be installed, which will in turn cause the X11 libraries to be pulled in, which will in turn cause the dependencies of the X11 libraries to be pulled in and so on and so forth.
+Fixes issue #14304
 
-The unnecessary dependencies are installed regardless of if the program that depends on the JDK uses the Java GUI libraries.
-### Expected result
+This PR creates a user and a group (defaults to "syncthing") to run syncthing when none is given. This way the service works just by setting `services.syncthing.enable = true;`
 
-X11 libraries and their dependencies are only installed if the system has GUI functionality enabled.
-### Actual result
-
-X11 libraries and their dependencies are always installed.
-### Steps to reproduce
-
-Install any package on NixOS that depends on a JDK.
+I also tried setting the permissions of `dataDir` to allow user access just by adding "syncthing" to `<username>.extraGroups` however it seems these changes are overwritten by syncthing when it starts: I tried with `postStart` and `facl -R -m` but it won't work. If no one can figure this out I'll just remove it.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/14345
+GitHub: https://github.com/NixOS/nixpkgs/pull/14346
+base-commit: d8abfc87c62477fb8e9afaa22bec1c763f80c62e
