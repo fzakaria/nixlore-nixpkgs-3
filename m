@@ -1,46 +1,15 @@
-From: "Charles Strahan" <charles@cstrahan.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: don't complain about configure script not existing
-Date: Thu, 31 Mar 2016 07:02:08 +0000
-Message-ID: <14335.patch.43e8c2419394@nixpkgs.nixlore.dev>
-In-Reply-To: <14335@nixpkgs.nixlore.dev>
-References: <14335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librecad: 2.0.8 -> 2.0.9
+Date: Thu, 31 Mar 2016 07:04:45 +0000
+Message-ID: <14331.merged.1459407885@nixpkgs.nixlore.dev>
+In-Reply-To: <14331@nixpkgs.nixlore.dev>
+References: <14331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14335/commits/43e8c241939445fa828b932e262f66b262b88266
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14331
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 89036ef76ab09a, when a package doesn't include a configure script,
-the build complains with:
-
-    grep: : No such file or directory
-    grep: : No such file or directory
-
-This prevents that.
----
- pkgs/stdenv/generic/setup.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 97eb855d3594..cca4648d2375 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -649,14 +649,14 @@ configurePhase() {
- 
-     # Add --disable-dependency-tracking to speed up some builds.
-     if [ -z "$dontAddDisableDepTrack" ]; then
--        if grep -q dependency-tracking "$configureScript"; then
-+        if [ -f "$configureScript" ] && grep -q dependency-tracking "$configureScript"; then
-             configureFlags="--disable-dependency-tracking $configureFlags"
-         fi
-     fi
- 
-     # By default, disable static builds.
-     if [ -z "$dontDisableStatic" ]; then
--        if grep -q enable-static "$configureScript"; then
-+        if [ -f "$configureScript" ] && grep -q enable-static "$configureScript"; then
-             configureFlags="--disable-static $configureFlags"
-         fi
-     fi
+Merged into master as 1281a1bd5ce59afd4fb520a12f090bcc686e4a7a.
