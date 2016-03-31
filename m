@@ -1,28 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] php: default package php56 -> php70
-Date: Thu, 31 Mar 2016 16:44:45 +0000
-Message-ID: <14347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] php: default package php56 -> php70
+Date: Thu, 31 Mar 2016 16:44:46 +0000
+Message-ID: <14347.patch.3fbf7a318938@nixpkgs.nixlore.dev>
+In-Reply-To: <14347@nixpkgs.nixlore.dev>
+References: <14347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14347/commits/3fbf7a3189387e353f5a39b5d5465af187fe865c
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PHP7 is becoming the default in Ubuntu 16.04, and many devs are already moving to php7 as their baseline dependency. Is there a good argument to defaulting to 5.6?
-
-Please backport to 16.03.
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14347
-base-commit: d8abfc87c62477fb8e9afaa22bec1c763f80c62e
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9148bef349e6..1f5a751e7790 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5377,7 +5377,7 @@ in
+ 
+   inherit (callPackages ../development/interpreters/perl {}) perl perl520 perl522;
+ 
+-  php = php56;
++  php = php70;
+ 
+   phpPackages = php56Packages;
+ 
