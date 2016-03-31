@@ -1,15 +1,18 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Watchman on OS X doesn't build with FSEvents
-Date: Thu, 31 Mar 2016 07:18:55 +0000
-Message-ID: <14309.c203793283@nixpkgs.nixlore.dev>
-In-Reply-To: <14309@nixpkgs.nixlore.dev>
-References: <14309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-app-engine-python-sdk: init at 1.9.35
+Date: Thu, 31 Mar 2016 07:19:36 +0000
+Message-ID: <14237.c203793574@nixpkgs.nixlore.dev>
+In-Reply-To: <14237@nixpkgs.nixlore.dev>
+References: <14237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14309#issuecomment-203793283
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14237#issuecomment-203793574
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're still using the 10.9 headers for CF which is at v855.17. It looks like it needs to be above 1070. That could be why it's not working. You could try forcing it to use the "CF_new" attribute although that might still be broken.
+`wrapPythonPrograms` is intended for `buildPythonPackage` and `buildPythonApplication`. It indeed works only with scripts that have `python` in the shebang.
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/generic/wrap.sh
+
+Because you're not using `buildPythonPackage` you might want to use `pythonPath` instead of, or additionally to, `propagatedBuildInputs` to get `sqlite3` working.
