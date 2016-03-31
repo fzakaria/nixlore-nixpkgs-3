@@ -1,23 +1,46 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "Jakob Gillich" <jakob@gillich.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simplify ISSUE_TEMPLATE
-Date: Thu, 31 Mar 2016 14:20:43 +0000
-Message-ID: <14342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simplify ISSUE_TEMPLATE
+Date: Thu, 31 Mar 2016 14:20:44 +0000
+Message-ID: <14342.patch.0d091ffd4abb@nixpkgs.nixlore.dev>
+In-Reply-To: <14342@nixpkgs.nixlore.dev>
+References: <14342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14342/commits/0d091ffd4abb6c7f5fea060e41e8b7d91c4a7b8d
 X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This removes a few things that I feel don't really make sense for most of the reported issues:
-- Expected & actual result. Usually this ends up as `X should work` / `X doesn't work`.
-- Kernel version. Rarely matters.
-
-Also moved the description to the top, because that's what you want to read first, right?
-
-Discuss!
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14342
-base-commit: fc1e886f1b97d5eebd267a6bf7af2205a889b381
+ .github/ISSUE_TEMPLATE.md | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
+
+diff --git a/.github/ISSUE_TEMPLATE.md b/.github/ISSUE_TEMPLATE.md
+index 327959fe7a3c..5d99147051f1 100644
+--- a/.github/ISSUE_TEMPLATE.md
++++ b/.github/ISSUE_TEMPLATE.md
+@@ -1,17 +1,13 @@
+-## Basic info
++## Issue description
+ 
+-To make sure that we are on the same page:
+ 
+-* Kernel: (run `uname -a`)
+-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+-* Nix version: (run `nix-env --version`)
+-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+ 
+-## Describe your issue here
++### Steps to reproduce
+ 
+-### Expected result
+ 
+-### Actual result
+ 
+-### Steps to reproduce
++## Technical details
+ 
++* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
++* Nix version: (run `nix-env --version`)
++* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
