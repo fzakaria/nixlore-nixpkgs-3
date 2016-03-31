@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] php: default package php56 -> php70
-Date: Thu, 31 Mar 2016 19:04:19 +0000
-Message-ID: <14347.c204082019@nixpkgs.nixlore.dev>
-In-Reply-To: <14347@nixpkgs.nixlore.dev>
-References: <14347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services: Add Tahoe-LAFS service.
+Date: Thu, 31 Mar 2016 19:43:40 +0000
+Message-ID: <14145.c204096312@nixpkgs.nixlore.dev>
+In-Reply-To: <14145@nixpkgs.nixlore.dev>
+References: <14145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14347#issuecomment-204082019
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14145#issuecomment-204096312
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(not WIP anymore) This is definitely a WIP due to the Xapian breakage here: https://github.com/NixOS/nixpkgs/issues/13899
+Can you please squash commits?
