@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh: fix configureFlags #14256
-Date: Thu, 31 Mar 2016 17:45:20 +0000
-Message-ID: <14343.c204047187@nixpkgs.nixlore.dev>
-In-Reply-To: <14343@nixpkgs.nixlore.dev>
-References: <14343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] php: default package php56 -> php70
+Date: Thu, 31 Mar 2016 17:46:02 +0000
+Message-ID: <14347.c204047526@nixpkgs.nixlore.dev>
+In-Reply-To: <14347@nixpkgs.nixlore.dev>
+References: <14347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14343#issuecomment-204047187
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14347#issuecomment-204047526
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin Nope.
+Well okay :) I'm going to fix the build failures. A little bit disappointed we can't brag about php7 default, but OK.
