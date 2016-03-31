@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rrdtool: RRDs package not visible to buildPerlPackage rule
-Date: Mon, 28 Mar 2016 09:35:15 +0000
-Message-ID: <12801.c202321261@nixpkgs.nixlore.dev>
-In-Reply-To: <12801@nixpkgs.nixlore.dev>
-References: <12801@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell: what is needed to get -p to work? Are there extra implicit packages?
+Date: Thu, 31 Mar 2016 15:42:18 +0000
+Message-ID: <12880.c203991500@nixpkgs.nixlore.dev>
+In-Reply-To: <12880@nixpkgs.nixlore.dev>
+References: <12880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12801#issuecomment-202321261
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12880#issuecomment-203991500
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed
+@fxfactorial Did you manage to solve your problem?
