@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ne0phyte" <ne0phyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: youtube-dl is broken
-Date: Thu, 31 Mar 2016 14:24:38 +0000
-Message-ID: <14341.c203962442@nixpkgs.nixlore.dev>
-In-Reply-To: <14341@nixpkgs.nixlore.dev>
-References: <14341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: 2013 stable -> 4.0.2
+Date: Thu, 31 Mar 2016 14:40:11 +0000
+Message-ID: <14334.c203968982@nixpkgs.nixlore.dev>
+In-Reply-To: <14334@nixpkgs.nixlore.dev>
+References: <14334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14341#issuecomment-203962442
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14334#issuecomment-203968982
+X-GitHub-Login: ne0phyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is being wrapped twice. First, `buildPythonApplication` wraps it, and then it is wrapped again manually.
+Added the official KiCAD 4.0.2 component and footprint libraries to the commit.
