@@ -1,31 +1,31 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ibus-engines.mozc: build protobuf dependency using clang.
-Date: Fri, 01 Apr 2016 17:06:05 +0000
-Message-ID: <14373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ibus-engines.mozc: build protobuf dependency using clang.
+Date: Fri, 01 Apr 2016 17:06:06 +0000
+Message-ID: <14373.patch.e5c4d29f7940@nixpkgs.nixlore.dev>
+In-Reply-To: <14373@nixpkgs.nixlore.dev>
+References: <14373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14373/commits/e5c4d29f7940f319d70fab8466873e2f119aa19a
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the moment, `ibus-engines.mozc` fails to build because it cannot link protobuf.  mozc is built with clang (upstream requirement), and libprotobuf is built using g++ (at least on Linux).  This PR overrides the protobuf dependency to always be built with clang.
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-cc @ericsagnes 
-
 Fixes #14261.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14373
-base-commit: 17f41a799699480135bc19a4971aa0c957a85b33
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d70da4ebf411..abdbce9b13c4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1067,6 +1067,7 @@ in
+ 
+     mozc = callPackage ../tools/inputmethods/ibus-engines/ibus-mozc {
+       inherit (pythonPackages) gyp;
++      protobuf = protobuf.override { stdenv = clangStdenv; };
+     };
+ 
+     table = callPackage ../tools/inputmethods/ibus-engines/ibus-table {
