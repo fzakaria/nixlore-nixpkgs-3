@@ -1,15 +1,15 @@
 From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {lib}mediainfo{-gui}: 0.7.83 -> 0.7.84
-Date: Fri, 01 Apr 2016 12:16:22 +0000
-Message-ID: <14352.merged.1459512982@nixpkgs.nixlore.dev>
-In-Reply-To: <14352@nixpkgs.nixlore.dev>
-References: <14352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: 2016-03-24 -> 2016-03-31
+Date: Fri, 01 Apr 2016 12:16:59 +0000
+Message-ID: <14365.merged.1459513019@nixpkgs.nixlore.dev>
+In-Reply-To: <14365@nixpkgs.nixlore.dev>
+References: <14365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14365
 X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e16485533bbcc8d131f376f66b4456b326e2f945.
+Merged into master as f6b227cf085f4e2cf108a46365854390c54055f4.
