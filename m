@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] gnome3.20: init at 3.20.0
-Date: Fri, 01 Apr 2016 07:52:23 +0000
-Message-ID: <14290.c204298153@nixpkgs.nixlore.dev>
-In-Reply-To: <14290@nixpkgs.nixlore.dev>
-References: <14290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: run daemon with dedicated user as default
+Date: Fri, 01 Apr 2016 08:14:51 +0000
+Message-ID: <14346.c204302836@nixpkgs.nixlore.dev>
+In-Reply-To: <14346@nixpkgs.nixlore.dev>
+References: <14346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14290#issuecomment-204298153
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14346#issuecomment-204302836
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created http://hydra.nixos.org/jobset/nixos/gnome-3.20. It gets lower priority than the usual branches so it will be slower, but we should see build breakages in there and get binaries into the official cache immediately.
+@grwlf makes sense to me, patches welcome :)
