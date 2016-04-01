@@ -1,37 +1,52 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] xapian-bindings:1.2.8 -> 1.2.23
-Date: Fri, 01 Apr 2016 13:28:35 +0000
-Message-ID: <14367.patch.e3a335dd3769@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] xapian: 1.2.21 -> 1.2.23 and disable PHP support in xapianBindings
+Date: Fri, 01 Apr 2016 13:28:36 +0000
+Message-ID: <14367.patch.374709f30817@nixpkgs.nixlore.dev>
 In-Reply-To: <14367@nixpkgs.nixlore.dev>
 References: <14367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14367/commits/e3a335dd37693b5d06adc7065b1395b36b049730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14367/commits/374709f30817e8aa3c006cda9003c4559a9c3013
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+xapianBindings hasn't been building against PHP for a few months now,
+and no other packages in nixpkgs expects PHP support at this time.
 ---
- pkgs/development/libraries/xapian/bindings/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/xapian/bindings/default.nix | 2 +-
+ pkgs/development/libraries/xapian/default.nix          | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/libraries/xapian/bindings/default.nix b/pkgs/development/libraries/xapian/bindings/default.nix
-index 7abf5a1a063b..a1274b380f73 100644
+index a1274b380f73..ed7c1e046d55 100644
 --- a/pkgs/development/libraries/xapian/bindings/default.nix
 +++ b/pkgs/development/libraries/xapian/bindings/default.nix
-@@ -5,11 +5,11 @@ let inherit (composableDerivation) wwf; in
+@@ -60,7 +60,7 @@ composableDerivation.composableDerivation {} rec {
  
- composableDerivation.composableDerivation {} rec {
- 
--  name = "xapian-bindings-1.2.8";
-+  name = "xapian-bindings-1.2.23";
- 
-   src = fetchurl {
--    url = "http://oligarchy.co.uk/xapian/1.2.8/${name}.tar.gz";
--    sha256 = "eb740c619c75d288e65a1c2f86faecdca53d44d3f9896bcc080085839887b124";
-+    url = "http://oligarchy.co.uk/xapian/1.2.23/${name}.tar.xz";
-+    sha256 = "05929d9bq9df25kh2i6gk2w09w7p5qknf9cc7mrm2g46finbbd0r";
+   cfg = {
+     pythonSupport = true;
+-    phpSupport = true;
++    phpSupport = false;
+     rubySupport = true;
    };
  
-   buildInputs = [ xapian pkgconfig zlib ];
+diff --git a/pkgs/development/libraries/xapian/default.nix b/pkgs/development/libraries/xapian/default.nix
+index 89f97292d39d..8a09d835f3da 100644
+--- a/pkgs/development/libraries/xapian/default.nix
++++ b/pkgs/development/libraries/xapian/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "xapian-${version}";
+-  version = "1.2.21";
++  version = "1.2.23";
+ 
+   src = fetchurl {
+     url = "http://oligarchy.co.uk/xapian/${version}/xapian-core-${version}.tar.xz";
+-    sha256 = "0grd2s6gf8yzqwdaa50g57j9d81mxkrrpkyldm2shgyizdc8gx33";
++    sha256 = "0z9lhvfaazzmd611bnii9a0d19sqnjs0s9vbcgjhcv8s9spax0wp";
+   };
+ 
+   outputs = [ "out" "doc" ];
