@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "ne0phyte" <ne0phyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.mozc: build protobuf dependency using clang.
-Date: Fri, 01 Apr 2016 17:08:49 +0000
-Message-ID: <14373.c204473828@nixpkgs.nixlore.dev>
-In-Reply-To: <14373@nixpkgs.nixlore.dev>
-References: <14373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avr-gcc-libc: binutils 2.25->2.26, gcc 4.8.4->5.3.0, avr-libc 1.8.1->2.0
+Date: Fri, 01 Apr 2016 17:11:28 +0000
+Message-ID: <14332.c204474502@nixpkgs.nixlore.dev>
+In-Reply-To: <14332@nixpkgs.nixlore.dev>
+References: <14332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14373#issuecomment-204473828
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14332#issuecomment-204474502
+X-GitHub-Login: ne0phyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not really sure whether overriding protobuf's stdenv is the right solution here.  Should we expect clang to be able to link against system C++ libraries?
+I removed the `--silent` flags and updated the commit. I didn't test all resulting binaries, but I was able to build a couple of personal projects, including one targeting a previously unsupported Atmel MCU, so it seems to be working fine.
