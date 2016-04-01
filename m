@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Xapian: Remove 1.0, Upgrade 1.2, and pin bindings to php 5.6, Fix `sup`, and mark `Kiwix` as Broken
-Date: Fri, 01 Apr 2016 15:05:24 +0000
-Message-ID: <14367.c204431339@nixpkgs.nixlore.dev>
-In-Reply-To: <14367@nixpkgs.nixlore.dev>
-References: <14367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r8168: init at 8.041.01
+Date: Fri, 01 Apr 2016 15:05:38 +0000
+Message-ID: <14274.c204431459@nixpkgs.nixlore.dev>
+In-Reply-To: <14274@nixpkgs.nixlore.dev>
+References: <14274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14367#issuecomment-204431339
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14274#issuecomment-204431459
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is also a WIP as I build and verify locally.
+@sheenobu have you had the opportunity to test kernel v4.5? I'm unsure when 4.5 will become the default, so I think including a more recent version of the driver makes sense in the interim, if it is semi-broken in older kernel versions.
