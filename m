@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] gnome3.20: init at 3.20.0
-Date: Fri, 01 Apr 2016 06:14:14 +0000
-Message-ID: <14290.c204265889@nixpkgs.nixlore.dev>
-In-Reply-To: <14290@nixpkgs.nixlore.dev>
-References: <14290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: add vim-jsonnet and zenburn
+Date: Fri, 01 Apr 2016 06:20:11 +0000
+Message-ID: <14358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14290#issuecomment-204265889
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14358
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you feel a Hydra jobset would help?
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14358
+base-commit: f58de47cd000f1df43bbd24addd35fd8064a4ab7
