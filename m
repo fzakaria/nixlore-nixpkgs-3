@@ -1,25 +1,36 @@
-From: "kragniz" <kragniz@users.noreply.github.com>
+From: "Louis Taylor" <louis@kragniz.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jython: 2.7-rc3 -> 2.7.0
-Date: Fri, 01 Apr 2016 00:52:27 +0000
-Message-ID: <14355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jython: 2.7-rc3 -> 2.7.0
+Date: Fri, 01 Apr 2016 00:52:28 +0000
+Message-ID: <14355.patch.4cd54c5ce9ad@nixpkgs.nixlore.dev>
+In-Reply-To: <14355@nixpkgs.nixlore.dev>
+References: <14355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14355/commits/4cd54c5ce9ad608a3d7a2fbcd726565b5f8b6781
 X-GitHub-Login: kragniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14355
-base-commit: ba90ae904eb8fd0c98845420c5d84132483d14ee
+ pkgs/development/interpreters/jython/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/jython/default.nix b/pkgs/development/interpreters/jython/default.nix
+index f9d6271e5d86..80661c3feb9e 100644
+--- a/pkgs/development/interpreters/jython/default.nix
++++ b/pkgs/development/interpreters/jython/default.nix
+@@ -3,11 +3,11 @@
+ stdenv.mkDerivation rec {
+   name = "jython-${version}";
+ 
+-  version = "2.7-rc3";
++  version = "2.7.0";
+ 
+   src = fetchurl {
+     url = "http://search.maven.org/remotecontent?filepath=org/python/jython-standalone/${version}/jython-standalone-${version}.jar";
+-    sha256 = "89fcaf53f1bda6124f836065c1e318e2e853d5a9a1fbf0e96a387c6d38828c78";
++    sha256 = "0sk4myh9v7ma7nmzb8khg41na77xfi2zck7876bs7kq18n8nc1nx";
+   };
+ 
+   buildInputs = [ makeWrapper ];
