@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: add option to restrict process information to process owners
-Date: Fri, 01 Apr 2016 18:44:36 +0000
-Message-ID: <14372.c204513394@nixpkgs.nixlore.dev>
-In-Reply-To: <14372@nixpkgs.nixlore.dev>
-References: <14372@nixpkgs.nixlore.dev>
+Subject: Re: syncthing service doesn't work with default settings
+Date: Fri, 01 Apr 2016 18:52:17 +0000
+Message-ID: <14304.c204520832@nixpkgs.nixlore.dev>
+In-Reply-To: <14304@nixpkgs.nixlore.dev>
+References: <14304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14372#issuecomment-204513394
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14304#issuecomment-204520832
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: in principle, didn't know this is possible :-)
+This can be closed now.
