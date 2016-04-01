@@ -1,41 +1,51 @@
 From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] glibmm: 2.46.3 -> 2.48.1
-Date: Fri, 01 Apr 2016 12:26:32 +0000
-Message-ID: <14366.patch.793ffb14a4e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] gtkmm: 3.18.0 -> 3.20.0
+Date: Fri, 01 Apr 2016 12:26:33 +0000
+Message-ID: <14366.patch.e28a8c6d6cae@nixpkgs.nixlore.dev>
 In-Reply-To: <14366@nixpkgs.nixlore.dev>
 References: <14366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14366/commits/793ffb14a4e976080d74f1d22ceb945aff1309dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14366/commits/e28a8c6d6caea9ec87a3fe3a875e88225126c470
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/glibmm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/gtkmm/3.x.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/glibmm/default.nix b/pkgs/development/libraries/glibmm/default.nix
-index 6d15faf95490..e96665dbccb4 100644
---- a/pkgs/development/libraries/glibmm/default.nix
-+++ b/pkgs/development/libraries/glibmm/default.nix
-@@ -1,15 +1,15 @@
- { stdenv, fetchurl, pkgconfig, gnum4, glib, libsigcxx }:
+diff --git a/pkgs/development/libraries/gtkmm/3.x.nix b/pkgs/development/libraries/gtkmm/3.x.nix
+index 1401f763c3d2..37b1f816923e 100644
+--- a/pkgs/development/libraries/gtkmm/3.x.nix
++++ b/pkgs/development/libraries/gtkmm/3.x.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, pkgconfig, gtk3, glibmm, cairomm, pangomm, atkmm, epoxy }:
  
  let
--  ver_maj = "2.46";
--  ver_min = "3";
-+  ver_maj = "2.48";
-+  ver_min = "1";
+-  ver_maj = "3.18";
++  ver_maj = "3.20";
+   ver_min = "0";
  in
  stdenv.mkDerivation rec {
-   name = "glibmm-${ver_maj}.${ver_min}";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/glibmm/${ver_maj}/${name}.tar.xz";
--    sha256 = "c78654addeb27a1213bedd7cd21904a45bbb98a5ba2f2f0de2b2f1a5682d86cf";
-+    sha256 = "1pvw2mrm03p51p03179rb6fk9p42iykkwj1jcdv7jr265xymy8nw";
+     url = "mirror://gnome/sources/gtkmm/${ver_maj}/${name}.tar.xz";
+-    sha256 = "829fa113daed74398c49c3f2b7672807f58ba85d0fa463f5bc726e1b0138b86b";
++    sha256 = "12h2kd22iayvjfhmgjccm33igrbvqdj7hym31fsa1y0dhwzmf8gh";
    };
  
-   outputs = [ "dev" "out" ];
+   nativeBuildInputs = [ pkgconfig ];
+@@ -18,7 +18,9 @@ stdenv.mkDerivation rec {
+   propagatedBuildInputs = [ glibmm gtk3 atkmm cairomm pangomm ];
+ 
+   enableParallelBuilding = true;
+-  doCheck = true;
++
++  # https://bugzilla.gnome.org/show_bug.cgi?id=764521
++  doCheck = false;
+ 
+   meta = with stdenv.lib; {
+     description = "C++ interface to the GTK+ graphical user interface library";
