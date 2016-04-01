@@ -1,39 +1,63 @@
 From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] clutter-gst: 3.0.4 -> 3.0.18
-Date: Fri, 01 Apr 2016 12:26:37 +0000
-Message-ID: <14366.patch.47b19b5645d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] uhttpmock: init at 0.5.0
+Date: Fri, 01 Apr 2016 12:26:38 +0000
+Message-ID: <14366.patch.e148cf2bcacd@nixpkgs.nixlore.dev>
 In-Reply-To: <14366@nixpkgs.nixlore.dev>
 References: <14366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14366/commits/47b19b5645d61e35a30a41f999ca710e57a52273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14366/commits/e148cf2bcacd10fb257610c006eef3d88c1f3286
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/clutter-gst/3.0.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../libraries/uhttpmock/default.nix           | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/libraries/uhttpmock/default.nix
 
-diff --git a/pkgs/development/libraries/clutter-gst/3.0.nix b/pkgs/development/libraries/clutter-gst/3.0.nix
-index 617501130ca3..c2bec3a7f1de 100644
---- a/pkgs/development/libraries/clutter-gst/3.0.nix
-+++ b/pkgs/development/libraries/clutter-gst/3.0.nix
-@@ -1,11 +1,13 @@
- { fetchurl, stdenv, pkgconfig, clutter, gtk3, glib, cogl }:
+diff --git a/pkgs/development/libraries/uhttpmock/default.nix b/pkgs/development/libraries/uhttpmock/default.nix
+new file mode 100644
+index 000000000000..81ca7e750212
+--- /dev/null
++++ b/pkgs/development/libraries/uhttpmock/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, lib, fetchFromGitLab, autoconf, gtk_doc, automake, libtool, pkgconfig, glib, libsoup, gobjectIntrospection }:
++
++stdenv.mkDerivation rec {
++  version="0.5.0";
++  name = "uhttpmock-${version}";
++
++  src = fetchFromGitLab {
++    repo = "uhttpmock";
++    owner = "uhttpmock";
++    rev = version;
++    sha256 = "0kkf670abkq5ikm3mqls475lydfsd9by1kv5im4k757xrl1br1d4";
++  };
++
++  buildInputs = [ autoconf gtk_doc automake libtool pkgconfig glib libsoup gobjectIntrospection ];
++
++  preConfigure = "./autogen.sh";
++
++  meta = with lib; {
++    description = "Project for mocking web service APIs which use HTTP or HTTPS";
++    homepage = https://gitlab.com/groups/uhttpmock/;
++    license = licenses.lgpl21;
++    maintainers = with maintainers; [ DamienCassou ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 85b48c63d344..94d06e9c7979 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3786,6 +3786,8 @@ in
  
- stdenv.mkDerivation rec {
--  name = "clutter-gst-3.0.4";
-+  major = "3.0";
-+  minor = "18";
-+  name = "clutter-gst-${major}.${minor}";
+   udunits = callPackage ../development/libraries/udunits { };
  
-   src = fetchurl {
--    url = "mirror://gnome/sources/clutter-gst/3.0/${name}.tar.xz";
--    sha256 = "0ahn6m9ca78cgf7xad16sb50x4dx0fcn5ircllilkir84iri2466";
-+    url = "mirror://gnome/sources/clutter-gst/${major}/${name}.tar.xz";
-+    sha256 = "14w0pi9myvcn1yxzmk9sk8dghj17m5ji3aqdpfjikk90c060vv0a";
++  uhttpmock = callPackage ../development/libraries/uhttpmock { };
++
+   uim = callPackage ../tools/inputmethods/uim {
+     inherit (pkgs.kde4) kdelibs;
    };
- 
-   propagatedBuildInputs = [ clutter gtk3 glib cogl ];
