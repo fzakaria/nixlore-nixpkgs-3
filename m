@@ -1,25 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atom: 1.6.0 -> 1.6.1
-Date: Fri, 01 Apr 2016 12:10:03 +0000
-Message-ID: <14364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atom: 1.6.0 -> 1.6.1
+Date: Fri, 01 Apr 2016 12:10:04 +0000
+Message-ID: <14364.c204371899@nixpkgs.nixlore.dev>
+In-Reply-To: <14364@nixpkgs.nixlore.dev>
+References: <14364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14364
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14364#issuecomment-204371899
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [X] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14364
-base-commit: fd2273e41918f2b6bb72356b20c8cb6186251e37
+By analyzing the blame information on this pull request, we identified @offlinehacker, @chris-martin and @vcunat to be potential reviewers
