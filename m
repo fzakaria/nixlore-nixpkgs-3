@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus-libpinyin: init at 1.7.4
-Date: Fri, 01 Apr 2016 13:58:32 +0000
-Message-ID: <14224.c204406203@nixpkgs.nixlore.dev>
-In-Reply-To: <14224@nixpkgs.nixlore.dev>
-References: <14224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] release-16.03: note KDE 5 upgrades in release notes
+Date: Fri, 01 Apr 2016 13:59:02 +0000
+Message-ID: <14368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14224#issuecomment-204406203
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14368
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please change the description per @fpletz's suggestion, otherwise this looks ok.
+@domenkozar Is this a suitable note for the changelog?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14368
+base-commit: 8a8e3cec76d9a234989b9370296f6b98df63a45f
