@@ -1,15 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbb: darwin compatibility
-Date: Fri, 01 Apr 2016 17:32:28 +0000
-Message-ID: <14353.c204481209@nixpkgs.nixlore.dev>
-In-Reply-To: <14353@nixpkgs.nixlore.dev>
-References: <14353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle: Fix gradle-2.12 on Linux to find libstdc++.so.6 reference.
+Date: Fri, 01 Apr 2016 17:37:26 +0000
+Message-ID: <14326.c204483669@nixpkgs.nixlore.dev>
+In-Reply-To: <14326@nixpkgs.nixlore.dev>
+References: <14326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14353#issuecomment-204481209
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14326#issuecomment-204483669
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for catching that, @copumpkin. It was the result of an impure nix-shell debugging session.
+Seeing as this has been up for a couple of days without serious objections, I'm inclined to merge it as it is now, if it works for you. When you're happy to merge, please squash the commits.
