@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add Caddy and its NixOS module
-Date: Thu, 31 Mar 2016 20:36:38 +0000
-Message-ID: <11987.c204115762@nixpkgs.nixlore.dev>
-In-Reply-To: <11987@nixpkgs.nixlore.dev>
-References: <11987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fail2ban:Enable jails by default
+Date: Fri, 01 Apr 2016 05:13:35 +0000
+Message-ID: <11958.c204251745@nixpkgs.nixlore.dev>
+In-Reply-To: <11958@nixpkgs.nixlore.dev>
+References: <11958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11987#issuecomment-204115762
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11958#issuecomment-204251745
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks just about ready, if you apply @davidak's suggestion. Please re-base onto current master & re-open.
+:beers:
