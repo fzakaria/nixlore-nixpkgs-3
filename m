@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distcc: add libiberty as a buildInput
-Date: Fri, 01 Apr 2016 15:53:10 +0000
-Message-ID: <14259.c204446593@nixpkgs.nixlore.dev>
-In-Reply-To: <14259@nixpkgs.nixlore.dev>
-References: <14259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update skarnet.org packages
+Date: Fri, 01 Apr 2016 15:59:14 +0000
+Message-ID: <14371.merged.1459526354@nixpkgs.nixlore.dev>
+In-Reply-To: <14371@nixpkgs.nixlore.dev>
+References: <14371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14259#issuecomment-204446593
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14371
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've recently added `libiberty_static` on master, that's probably what this package wants.
+Merged into master as 90d0b082374023c98cefba137efe7e232846d24d.
