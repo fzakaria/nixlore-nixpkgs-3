@@ -1,17 +1,25 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mozc packages not building
-Date: Fri, 01 Apr 2016 08:19:37 +0000
-Message-ID: <14261.c204303808@nixpkgs.nixlore.dev>
-In-Reply-To: <14261@nixpkgs.nixlore.dev>
-References: <14261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] godep: 2015-10-15 -> 60
+Date: Fri, 01 Apr 2016 08:20:45 +0000
+Message-ID: <14361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14261#issuecomment-204303808
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14361
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have spend some trying to fix the issue, but was unsuccessful.
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-@gebner As the original commiter of `ibus-engines.mozc` I think you have a better understanding of the problem than I have. Could you look at this issue when you have some time?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14361
+base-commit: 3e23865bbef2bc965ad70d0cc1d06663948ae98c
