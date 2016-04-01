@@ -1,15 +1,32 @@
-From: "sheenobu" <sheenobu@users.noreply.github.com>
+From: "ben0x539" <ben0x539@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r8168: init at 8.041.01
-Date: Fri, 01 Apr 2016 21:38:04 +0000
-Message-ID: <14274.c204573576@nixpkgs.nixlore.dev>
-In-Reply-To: <14274@nixpkgs.nixlore.dev>
-References: <14274@nixpkgs.nixlore.dev>
+Subject: sqlite-interactive doesn't actually link against readline
+Date: Fri, 01 Apr 2016 21:48:47 +0000
+Message-ID: <14378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14274#issuecomment-204573576
-X-GitHub-Login: sheenobu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14378
+X-GitHub-Login: ben0x539
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm This is the newest r8168 driver. I'm shocked it even compiled for 4.x kernels at all. r8169 (the default) is the semi broken one, and this is just a replacement for those effected. I'll see about testing the defaults for kernel 4.5. If successful, this driver will only be necessary for kernels 4.3 and lower.
+## Basic info
+- Kernel: Linux $hostname 4.4.6 #1-NixOS SMP Wed Mar 16 15:43:17 UTC 2016 x86_64 GNU/Linux
+- System: 16.09pre79453.32b7b00 (Flounder)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: "16.09pre79453.32b7b00"
+## Describe your issue here
+
+sqlite-interactive isn't interactive. I think it needs to conditionally add `--enable-readline` to `configureFlags`.
+### Expected result
+
+cursor moves left
+### Actual result
+
+^[[D appears
+### Steps to reproduce
+
+say sqlite3, type a few letters and use left arrow key
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14378
