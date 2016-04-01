@@ -1,41 +1,93 @@
 From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] pangomm: 2.38.1 -> 2.40.0
-Date: Fri, 01 Apr 2016 12:26:34 +0000
-Message-ID: <14366.patch.fbbe6e24974f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] clutter_1_26: init at 1.26.0
+Date: Fri, 01 Apr 2016 12:26:35 +0000
+Message-ID: <14366.patch.289aadc542e9@nixpkgs.nixlore.dev>
 In-Reply-To: <14366@nixpkgs.nixlore.dev>
 References: <14366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14366/commits/fbbe6e24974f4bf6bda118e203d0c31402f51031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14366/commits/289aadc542e9e98c28613d824fa58ee0741ae4c9
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/pangomm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/clutter/1.26.nix | 52 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  4 ++
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/libraries/clutter/1.26.nix
 
-diff --git a/pkgs/development/libraries/pangomm/default.nix b/pkgs/development/libraries/pangomm/default.nix
-index c13af349d43e..0de99ece5c43 100644
---- a/pkgs/development/libraries/pangomm/default.nix
-+++ b/pkgs/development/libraries/pangomm/default.nix
-@@ -1,15 +1,15 @@
- { stdenv, fetchurl, pkgconfig, pango, glibmm, cairomm }:
- 
- let
--  ver_maj = "2.38";
--  ver_min = "1";
-+  ver_maj = "2.40";
+diff --git a/pkgs/development/libraries/clutter/1.26.nix b/pkgs/development/libraries/clutter/1.26.nix
+new file mode 100644
+index 000000000000..07f63e1e603c
+--- /dev/null
++++ b/pkgs/development/libraries/clutter/1.26.nix
+@@ -0,0 +1,52 @@
++{ stdenv, fetchurl, glib, pkgconfig, mesa, libX11, libXext, libXfixes
++, libXdamage, libXcomposite, libXi, cogl, pango, atk, json_glib, 
++gobjectIntrospection 
++}:
++
++let
++  ver_maj = "1.26";
 +  ver_min = "0";
- in
- stdenv.mkDerivation rec {
-   name = "pangomm-${ver_maj}.${ver_min}";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/pangomm/${ver_maj}/${name}.tar.xz";
--    sha256 = "effb18505b36d81fc32989a39ead8b7858940d0533107336a30bc3eef096bc8b";
-+    sha256 = "03fpqdjp7plybf4zsgszbm8yhgl28vmajzfpmaqcsmyfvjlszl3x";
++in
++stdenv.mkDerivation rec {
++  name = "clutter-${ver_maj}.${ver_min}";
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/clutter/${ver_maj}/${name}.tar.xz";
++    sha256 = "01nfjd4k7j2n3agpx2d9ncff86nfsqv4n23465rb9zmk4iw4wlb7";
++  };
++
++  nativeBuildInputs = [ pkgconfig ];
++  propagatedBuildInputs =
++    [ libX11 mesa libXext libXfixes libXdamage libXcomposite libXi cogl pango
++      atk json_glib gobjectIntrospection
++    ];
++
++  configureFlags = [ "--enable-introspection" ]; # needed by muffin AFAIK
++
++  #doCheck = true; # no tests possible without a display
++
++  meta = {
++    description = "Clutter, a library for creating fast, dynamic graphical user interfaces";
++
++    longDescription =
++      '' Clutter is free software library for creating fast, compelling,
++         portable, and dynamic graphical user interfaces.  It is a core part
++         of MeeGo, and is supported by the open source community.  Its
++         development is sponsored by Intel.
++
++         Clutter uses OpenGL for rendering (and optionally OpenGL|ES for use
++         on mobile and embedded platforms), but wraps an easy to use,
++         efficient, flexible API around GL's complexity.
++
++         Clutter enforces no particular user interface style, but provides a
++         rich, generic foundation for higher-level toolkits tailored to
++         specific needs.
++      '';
++
++    license = stdenv.lib.licenses.lgpl2Plus;
++    homepage = http://www.clutter-project.org/;
++
++    maintainers = with stdenv.lib.maintainers; [ urkud lethalman ];
++    platforms = stdenv.lib.platforms.mesaPlatforms;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dc6087252b9e..5f453d6a7194 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6769,6 +6769,10 @@ in
+     cogl = cogl_1_22;
    };
  
-   nativeBuildInputs = [ pkgconfig ];
++  clutter_1_26 = callPackage ../development/libraries/clutter/1.26.nix {
++    cogl = cogl_1_22;
++  };
++
+   clutter-gst = callPackage ../development/libraries/clutter-gst { };
+ 
+   clutter-gst_3_0 = callPackage ../development/libraries/clutter-gst/3.0.nix {
