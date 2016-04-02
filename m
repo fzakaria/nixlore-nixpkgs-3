@@ -1,17 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librest 0.7.92 -> 0.7.93
-Date: Fri, 01 Apr 2016 15:58:44 +0000
-Message-ID: <14021.c204449296@nixpkgs.nixlore.dev>
-In-Reply-To: <14021@nixpkgs.nixlore.dev>
-References: <14021@nixpkgs.nixlore.dev>
+Subject: Re: sqlite update broke pythonPackages.sqlalchemy[7-9]
+Date: Sat, 02 Apr 2016 13:45:21 +0000
+Message-ID: <14026.reopened.1459604721@nixpkgs.nixlore.dev>
+In-Reply-To: <14026@nixpkgs.nixlore.dev>
+References: <14026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14021#issuecomment-204449296
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14026
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built locally, thanks.
-
-cc @DamienCassou let's make sure this change is not lost with gnome 3.20
+Reopened.
