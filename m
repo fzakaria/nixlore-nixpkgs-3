@@ -1,23 +1,23 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rebar3-nix-bootstrap: correct homepage URL
-Date: Sat, 02 Apr 2016 08:58:34 +0000
-Message-ID: <14384.c204676055@nixpkgs.nixlore.dev>
-In-Reply-To: <14384@nixpkgs.nixlore.dev>
-References: <14384@nixpkgs.nixlore.dev>
+Subject: Re: Switch default KDE to 5.5 Plasma.
+Date: Sat, 02 Apr 2016 09:51:29 +0000
+Message-ID: <14369.c204683973@nixpkgs.nixlore.dev>
+In-Reply-To: <14369@nixpkgs.nixlore.dev>
+References: <14369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14384#issuecomment-204676055
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14369#issuecomment-204683973
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can likely do it tomorrow. The manual was unclear to me and I think...
+Hopefully 5.6 make it in before the release, I have a few issues with kde 5.5.5 but haven't reported them as I hope 5.6 might fix them. I don't know how to debug these.
 
-> format the commit in a following way
+On my desktop, these may happen after having the computer running for a longer time:
+The window switcher dies
+Panels die
 
-... should instead read...
-
-> format the commit message as follows
-
-I'll make similar changes to my other PRs, too. Thanks for the feedback.
+On my laptop:
+Maybe unrelated to KDE, the network manager always ask for my user password before I connect to networks.
+The issues I have on my desktop doesn't apply on this laptop.
