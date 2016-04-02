@@ -1,12 +1,12 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] Security: Remove pkgs aliases of gecode.
-Date: Sat, 02 Apr 2016 16:44:55 +0000
-Message-ID: <14398.patch.212778844809@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] Remove useless makeOverridable from geoipWithDatabase.
+Date: Sat, 02 Apr 2016 16:44:56 +0000
+Message-ID: <14398.patch.3600d665b62e@nixpkgs.nixlore.dev>
 In-Reply-To: <14398@nixpkgs.nixlore.dev>
 References: <14398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/21277884480934200346778c89fd9b1a10036d79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/3600d665b62e805b2e66114a083bd4676b8be852
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 23e7d6c4ff50..dbabe81a32b4 100644
+index dbabe81a32b4..42c479a983c5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6746,7 +6746,7 @@ in
+@@ -6756,7 +6756,7 @@ in
  
-   gecode_3 = callPackage ../development/libraries/gecode/3.nix { };
-   gecode_4 = callPackage ../development/libraries/gecode { };
--  gecode = gecode_4;
-+  gecode = self.gecode_4;
+   geoclue2 = callPackage ../development/libraries/geoclue/2.0.nix {};
  
-   gegl = callPackage ../development/libraries/gegl { };
- 
+-  geoipWithDatabase = makeOverridable (callPackage ../development/libraries/geoip) {
++  geoipWithDatabase = callPackage ../development/libraries/geoip {
+     drvName = "geoip-tools";
+     geoipDatabase = geolite-legacy;
+   };
