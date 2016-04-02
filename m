@@ -1,12 +1,12 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] Security: Remove pkgs aliases of ardour.
-Date: Sat, 02 Apr 2016 16:43:54 +0000
-Message-ID: <14398.patch.efceb31ba7db@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] Security: Remove pkgs aliases of arduino.
+Date: Sat, 02 Apr 2016 16:43:55 +0000
+Message-ID: <14398.patch.cb35547f0fbf@nixpkgs.nixlore.dev>
 In-Reply-To: <14398@nixpkgs.nixlore.dev>
 References: <14398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/efceb31ba7db91150515cf74cfa2f95adab83896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/cb35547f0fbf6da74221e772d7b53c4a47a63af3
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3b87bc0dbaad..a1039774db2c 100644
+index a1039774db2c..d0d6d436ba70 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11530,7 +11530,7 @@ in
+@@ -410,7 +410,7 @@ in
  
-   antiword = callPackage ../applications/office/antiword {};
+   arcanist = callPackage ../development/tools/misc/arcanist {};
  
--  ardour = ardour4;
-+  ardour = self.ardour4;
+-  arduino = arduino-core.override { withGui = true; };
++  arduino = self.arduino-core.override { withGui = true; };
  
-   ardour3 =  callPackage ../applications/audio/ardour/ardour3.nix {
-     inherit (gnome) libgnomecanvas libgnomecanvasmm;
+   arduino-core = callPackage ../development/arduino/arduino-core {
+     jdk = jdk;
