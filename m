@@ -1,12 +1,12 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] Security: Remove pkgs aliases of cdparanioa.
-Date: Sat, 02 Apr 2016 16:44:13 +0000
-Message-ID: <14398.patch.f507656aebfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] Security: Remove pkgs aliases of ceph-dev.
+Date: Sat, 02 Apr 2016 16:44:14 +0000
+Message-ID: <14398.patch.6bd7b48f35d4@nixpkgs.nixlore.dev>
 In-Reply-To: <14398@nixpkgs.nixlore.dev>
 References: <14398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/f507656aebfa4162c6f9a1a0f0ab3d6c6a1e8a28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/6bd7b48f35d4c93ff00f06a2309e54fce4e54964
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a19e8c496a97..4fd2606bb635 100644
+index 4fd2606bb635..907d819c901c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11718,7 +11718,7 @@ in
+@@ -959,7 +959,7 @@ in
  
-   cddiscid = callPackage ../applications/audio/cd-discid { };
+   libceph = ceph.lib;
+   ceph = callPackage ../tools/filesystems/ceph { boost = boost159; };
+-  ceph-dev = ceph;
++  ceph-dev = self.ceph;
+   #ceph-dev = lowPrio (callPackage ../tools/filesystems/ceph/dev.nix { });
  
--  cdparanoia = cdparanoiaIII;
-+  cdparanoia = self.cdparanoiaIII;
- 
-   cdparanoiaIII = callPackage ../applications/audio/cdparanoia {
-     inherit (darwin) IOKit;
+   cfdg = callPackage ../tools/graphics/cfdg { };
