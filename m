@@ -1,30 +1,29 @@
-From: "benmont" <benmont@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmus: add gcc build dep for darwin
-Date: Fri, 01 Apr 2016 23:43:58 +0000
-Message-ID: <14204.c204608889@nixpkgs.nixlore.dev>
-In-Reply-To: <14204@nixpkgs.nixlore.dev>
-References: <14204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ccacheStdenv: provide working example config in docs
+Date: Sat, 02 Apr 2016 00:31:20 +0000
+Message-ID: <14382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14204#issuecomment-204608889
-X-GitHub-Login: benmont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14382
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't had a chance to look into this since I submitted the PR. When I
-attempted to build on darwin, it failed on a gcc check in the configuration
-script. If it can build with clang, something else needs to change for that
-to work on darwin.
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Michael
+I just turned on ccacheStdenv; the config in the current documentation comment doesn't work, but this updated one works for me.
 
-On Fri, Apr 1, 2016 at 5:30 PM, joachifm notifications@github.com wrote:
+Refs #2387.
 
-> Looks to me like cmus actively supports building with clang. Without
-> explication, I move to close this.
-> 
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/14204#issuecomment-204593019
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14382
+base-commit: 6a4ca7e43a54fccc6ecbb0f195e5123098fc4976
