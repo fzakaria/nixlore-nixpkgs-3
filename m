@@ -1,31 +1,36 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] Security: Remove pkgs aliases of apacheHttp.
-Date: Sat, 02 Apr 2016 16:43:52 +0000
-Message-ID: <14398.patch.f966390d613d@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] Security: Remove pkgs aliases of apparmor.
+Date: Sat, 02 Apr 2016 16:43:53 +0000
+Message-ID: <14398.patch.eb373620cc9a@nixpkgs.nixlore.dev>
 In-Reply-To: <14398@nixpkgs.nixlore.dev>
 References: <14398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/f966390d613d5462bbfb43202c87eb617a78a4d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/eb373620cc9aacb78b964503cf691b5eacbe2bbf
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d4ff9b54a48f..1a475891aada 100644
+index 1a475891aada..3b87bc0dbaad 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9461,7 +9461,7 @@ in
+@@ -10060,11 +10060,8 @@ in
+   microcodeIntel = callPackage ../os-specific/linux/microcode/intel.nix { };
  
-   rdf4store = callPackage ../servers/http/4store { };
+   apparmor = callPackage ../os-specific/linux/apparmor { swig = swig2; };
+-  libapparmor = apparmor.libapparmor;
+-  apparmor-pam = apparmor.apparmor-pam;
+-  apparmor-parser = apparmor.apparmor-parser;
+-  apparmor-profiles = apparmor.apparmor-profiles;
+-  apparmor-utils = apparmor.apparmor-utils;
++  inherit (self.apparmor) libapparmor apparmor-pam apparmor-parser
++    apparmor-profiles apparmor-utils;
  
--  apacheHttpd = pkgs.apacheHttpd_2_4;
-+  apacheHttpd = self.apacheHttpd_2_4;
+   atop = callPackage ../os-specific/linux/atop { };
  
-   apacheHttpd_2_2 = callPackage ../servers/http/apache-httpd/2.2.nix {
-     sslSupport = true;
