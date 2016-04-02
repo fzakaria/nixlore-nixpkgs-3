@@ -1,37 +1,19 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] picosat: enable proof output and install various utils
-Date: Sat, 02 Apr 2016 17:04:21 +0000
-Message-ID: <14399.patch.e336cd003a03@nixpkgs.nixlore.dev>
-In-Reply-To: <14399@nixpkgs.nixlore.dev>
-References: <14399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Remove pkgs aliases
+Date: Sat, 02 Apr 2016 17:06:33 +0000
+Message-ID: <14398.c204758548@nixpkgs.nixlore.dev>
+In-Reply-To: <14398@nixpkgs.nixlore.dev>
+References: <14398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14399/commits/e336cd003a03611a0e04a6d77547c912f4252205
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398#issuecomment-204758548
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/picosat/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+In my nixpkgs config I make heavy use of `packageOverrides`, using `override` and `overrideDerivation`, as well as redefining some aliases, e.g. I set `openssl = pkgs.libressl_2_3`. Does this PR change the best way to set aliases with custom overrides? Is there a way I can run the static analysis myself?
 
-diff --git a/pkgs/applications/science/logic/picosat/default.nix b/pkgs/applications/science/logic/picosat/default.nix
-index e2b347798c2b..070664980dcc 100644
---- a/pkgs/applications/science/logic/picosat/default.nix
-+++ b/pkgs/applications/science/logic/picosat/default.nix
-@@ -9,12 +9,11 @@ stdenv.mkDerivation rec {
-     sha256 = "0m578rpa5rdn08d10kr4lbsdwp4402hpavrz6n7n53xs517rn5hm";
-   };
- 
--  configurePhase = "./configure.sh --shared";
-+  configurePhase = "./configure.sh --shared --trace";
- 
-   installPhase = ''
-    mkdir -p $out/bin $out/lib $out/include/picosat
--   cp picomus "$out"/bin
--   cp picosat "$out"/bin
-+   cp picomus picomcs picosat picogcnf "$out"/bin
- 
-    cp libpicosat.a "$out"/lib
-    cp libpicosat.so "$out"/lib
+`packageOverrides` doesn't seem to make a `self` available in scope, but `pkgs.overridePackages` does. Should I switch which function I'm using?
+
+Current docs: https://nixos.org/nixpkgs/manual/#sec-modify-via-packageOverrides
