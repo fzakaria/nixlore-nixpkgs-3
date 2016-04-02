@@ -1,37 +1,35 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] Security: Remove pkgs aliases of ffmpeg.
-Date: Sat, 02 Apr 2016 16:44:47 +0000
-Message-ID: <14398.patch.00600a0ee98e@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] Security: Remove pkgs aliases of fftw.
+Date: Sat, 02 Apr 2016 16:44:48 +0000
+Message-ID: <14398.patch.6626acaf5b75@nixpkgs.nixlore.dev>
 In-Reply-To: <14398@nixpkgs.nixlore.dev>
 References: <14398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/00600a0ee98e0de0116c5e04a462691a56dca8c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/6626acaf5b75ebd102c8b8a2f0ff82446cc00a64
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/all-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c3fdb5b619b7..b8dd45cf452c 100644
+index b8dd45cf452c..382b799d650b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6648,10 +6648,10 @@ in
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
-   };
-   # Aliases
--  ffmpeg_0 = ffmpeg_0_10;
--  ffmpeg_1 = ffmpeg_1_2;
--  ffmpeg_2 = ffmpeg_2_8;
--  ffmpeg = ffmpeg_2;
-+  ffmpeg_0 = self.ffmpeg_0_10;
-+  ffmpeg_1 = self.ffmpeg_1_2;
-+  ffmpeg_2 = self.ffmpeg_2_8;
-+  ffmpeg = self.ffmpeg_2;
+@@ -6674,9 +6674,9 @@ in
+   ffms = callPackage ../development/libraries/ffms { };
  
-   ffmpeg-full = callPackage ../development/libraries/ffmpeg-full {
-     # The following need to be fixed on Darwin
+   fftw = callPackage ../development/libraries/fftw { };
+-  fftwSinglePrec = fftw.override { precision = "single"; };
+-  fftwFloat = fftwSinglePrec; # the configure option is just an alias
+-  fftwLongDouble = fftw.override { precision = "long-double"; };
++  fftwSinglePrec = self.fftw.override { precision = "single"; };
++  fftwFloat = self.fftwSinglePrec; # the configure option is just an alias
++  fftwLongDouble = self.fftw.override { precision = "long-double"; };
+ 
+   filter-audio = callPackage ../development/libraries/filter-audio {};
+ 
