@@ -1,31 +1,40 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] Security: Remove pkgs aliases of icedtea_web.
-Date: Sat, 02 Apr 2016 16:45:22 +0000
-Message-ID: <14398.patch.4c638ce8191e@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] Security: Remove pkgs aliases of imagemagick.
+Date: Sat, 02 Apr 2016 16:45:23 +0000
+Message-ID: <14398.patch.7e22d48fc7d4@nixpkgs.nixlore.dev>
 In-Reply-To: <14398@nixpkgs.nixlore.dev>
 References: <14398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/4c638ce8191ed37336553e5ed38d82b5349fc0a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/7e22d48fc7d4bbe2f2d7ce23b7c662fa761f6cb1
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d387812e401f..957f3cfd753f 100644
+index 957f3cfd753f..f94fe7efbb1b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4348,7 +4348,7 @@ in
-     xulrunner = firefox-unwrapped;
+@@ -12695,7 +12695,7 @@ in
+     inherit (perlPackages.override { pkgs = pkgs // { imagemagick = imagemagickBig;}; }) PerlMagick;
    };
  
--  icedtea_web = icedtea8_web;
-+  icedtea_web = self.icedtea8_web;
+-  imagemagick_light = imagemagick.override {
++  imagemagick_light = self.imagemagick.override {
+     bzip2 = null;
+     zlib = null;
+     libX11 = null;
+@@ -12713,7 +12713,7 @@ in
+     libxml2 = null;
+   };
  
-   idrisPackages = callPackage ../development/idris-modules {
-     inherit (haskellPackages) idris;
+-  imagemagick = imagemagickBig.override {
++  imagemagick = self.imagemagickBig.override {
+     ghostscript = null;
+   };
+ 
