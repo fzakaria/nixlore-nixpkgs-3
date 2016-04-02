@@ -1,17 +1,25 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [WIP] Force no undefined symbols in shared libraries by default
-Date: Sat, 02 Apr 2016 08:29:24 +0000
-Message-ID: <14379.c204672042@nixpkgs.nixlore.dev>
-In-Reply-To: <14379@nixpkgs.nixlore.dev>
-References: <14379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Python: fix sphinx
+Date: Sat, 02 Apr 2016 08:31:53 +0000
+Message-ID: <14389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14379#issuecomment-204672042
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14389
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahh, now I get it. The problem is not that the libraries are not linked; the problem is that we have them listed in `-L`, but _not_ in `-rpath`. So the linker sees no problem -- it finds libraries where pointed, but the resulting library fails to find what's needed.
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I think this can only be detected by `ldd` (but I'm not sure). Maybe we also can change `-rpath`-adding algorithm to take them from `-L`s if a path in `-L` is in the Nix store...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14389
+base-commit: eafeedc1d17c0ef19967ff57fd8485a319dbb13b
