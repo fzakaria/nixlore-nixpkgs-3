@@ -1,12 +1,12 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] Security: Remove pkgs aliases of apacheAnt.
-Date: Sat, 02 Apr 2016 16:43:51 +0000
-Message-ID: <14398.patch.1c7e9c3f1096@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] Security: Remove pkgs aliases of apacheHttp.
+Date: Sat, 02 Apr 2016 16:43:52 +0000
+Message-ID: <14398.patch.f966390d613d@nixpkgs.nixlore.dev>
 In-Reply-To: <14398@nixpkgs.nixlore.dev>
 References: <14398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/1c7e9c3f1096d472855cf191764818b3af1ed970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/f966390d613d5462bbfb43202c87eb617a78a4d0
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 08b99e4b831d..d4ff9b54a48f 100644
+index d4ff9b54a48f..1a475891aada 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5645,7 +5645,7 @@ in
+@@ -9461,7 +9461,7 @@ in
  
-   antlr3 = callPackage ../development/tools/parsing/antlr { };
+   rdf4store = callPackage ../servers/http/4store { };
  
--  ant = apacheAnt;
-+  ant = self.apacheAnt;
+-  apacheHttpd = pkgs.apacheHttpd_2_4;
++  apacheHttpd = self.apacheHttpd_2_4;
  
-   apacheAnt = callPackage ../development/tools/build-managers/apache-ant { };
- 
+   apacheHttpd_2_2 = callPackage ../servers/http/apache-httpd/2.2.nix {
+     sslSupport = true;
