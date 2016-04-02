@@ -1,12 +1,12 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] Security: Remove pkgs aliases of amule.
-Date: Sat, 02 Apr 2016 16:43:49 +0000
-Message-ID: <14398.patch.a9ed16d4d3c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] Security: Remove pkgs aliases of androidnenv.
+Date: Sat, 02 Apr 2016 16:43:50 +0000
+Message-ID: <14398.patch.4bfcecfaecbb@nixpkgs.nixlore.dev>
 In-Reply-To: <14398@nixpkgs.nixlore.dev>
 References: <14398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/a9ed16d4d3c7e03c041b4897da5105e2f2f5e107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/4bfcecfaecbbb70a70ca748ce4428aa7063b3e4d
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,18 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 86657520c9e3..40b030be3f49 100644
+index 40b030be3f49..08b99e4b831d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -457,12 +457,12 @@ in
+@@ -495,9 +495,9 @@ in
+     pkgs_i686 = pkgsi686Linux;
+   };
  
-   amule = callPackage ../tools/networking/p2p/amule { };
+-  inherit (androidenv) androidsdk_4_4 androidndk;
++  inherit (self.androidenv) androidsdk_4_4 androidndk;
  
--  amuleDaemon = appendToName "daemon" (amule.override {
-+  amuleDaemon = appendToName "daemon" (self.amule.override {
-     monolithic = false;
-     daemon = true;
-   });
+-  androidsdk = androidenv.androidsdk_6_0;
++  androidsdk = self.androidenv.androidsdk_6_0;
  
--  amuleGui = appendToName "gui" (amule.override {
-+  amuleGui = appendToName "gui" (self.amule.override {
-     monolithic = false;
-     client = true;
-   });
+   arc-gtk-theme = callPackage ../misc/themes/arc { };
+ 
