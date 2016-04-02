@@ -1,15 +1,15 @@
-From: "test-account-0" <test-account-0@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot create a thin volume
-Date: Sat, 02 Apr 2016 16:39:39 +0000
-Message-ID: <14394.c204755640@nixpkgs.nixlore.dev>
-In-Reply-To: <14394@nixpkgs.nixlore.dev>
-References: <14394@nixpkgs.nixlore.dev>
+Subject: Re: okular cannot open PDF files outside of KDE
+Date: Sat, 02 Apr 2016 16:42:27 +0000
+Message-ID: <14390.c204755806@nixpkgs.nixlore.dev>
+In-Reply-To: <14390@nixpkgs.nixlore.dev>
+References: <14390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14394#issuecomment-204755640
-X-GitHub-Login: test-account-0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14390#issuecomment-204755806
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a workaround I've linked it to /usr/sbin. But there should be a better way.
+It does work without KDE for me, but that's likely just because mime works in my setup. By recent reports it's not so for everyone, even when installing `shared_mime_info`, though I don't know why exactly.
