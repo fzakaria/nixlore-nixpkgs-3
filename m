@@ -1,31 +1,42 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] Security: Remove pkgs aliases of darcs.
-Date: Sat, 02 Apr 2016 16:44:27 +0000
-Message-ID: <14398.patch.fd96e4a12375@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] Security: Remove pkgs aliases of db.
+Date: Sat, 02 Apr 2016 16:44:28 +0000
+Message-ID: <14398.patch.4a4027d1583e@nixpkgs.nixlore.dev>
 In-Reply-To: <14398@nixpkgs.nixlore.dev>
 References: <14398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/fd96e4a1237532ccc745ec0681d8984e274c4dfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/4a4027d1583e1b43788ce9fa4bc047111e93c983
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 731c20460d2a..e67bf28be0ec 100644
+index e67bf28be0ec..0b0e259cafa4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11844,7 +11844,7 @@ in
+@@ -6545,15 +6545,15 @@ in
  
-   d4x = callPackage ../applications/misc/d4x { };
+   # Make bdb5 the default as it is the last release under the custom
+   # bsd-like license
+-  db = db5;
+-  db4 = db48;
++  db = self.db5;
++  db4 = self.db48;
+   db44 = callPackage ../development/libraries/db/db-4.4.nix { };
+   db45 = callPackage ../development/libraries/db/db-4.5.nix { };
+   db47 = callPackage ../development/libraries/db/db-4.7.nix { };
+   db48 = callPackage ../development/libraries/db/db-4.8.nix { };
+-  db5 = db53;
++  db5 = self.db53;
+   db53 = callPackage ../development/libraries/db/db-5.3.nix { };
+-  db6 = db60;
++  db6 = self.db60;
+   db60 = callPackage ../development/libraries/db/db-6.0.nix { };
  
--  darcs = haskell.lib.overrideCabal haskellPackages.darcs (drv: {
-+  darcs = haskell.lib.overrideCabal self.haskellPackages.darcs (drv: {
-     configureFlags = (stdenv.lib.remove "-flibrary" drv.configureFlags or []) ++ ["-f-library"];
-     enableSharedExecutables = false;
-     enableSharedLibraries = false;
+   dbus = callPackage ../development/libraries/dbus { };
