@@ -1,31 +1,41 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] picosat: 960 -> 965, add proof support
-Date: Sat, 02 Apr 2016 17:04:19 +0000
-Message-ID: <14399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] picosat: 960 -> 965
+Date: Sat, 02 Apr 2016 17:04:20 +0000
+Message-ID: <14399.patch.659c240be805@nixpkgs.nixlore.dev>
+In-Reply-To: <14399@nixpkgs.nixlore.dev>
+References: <14399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14399/commits/659c240be805f004e4cc3a436d32f91a1894a956
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PicoSAT only supports proof output when compiled with the `--trace` flag.
-
-There are quite a few packages that have optional proof/etc. output that is disabled at compile-time (for example CVC4 comes to mind).  If there are no objections, I'm going to go through the logic packages and enable at least some of the optional features.
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-cc @roconnor @thoughtpolice
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14399
-base-commit: cbca7d5707cc409c60cfc517feb679a80c82e5e2
+ pkgs/applications/science/logic/picosat/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/picosat/default.nix b/pkgs/applications/science/logic/picosat/default.nix
+index fb5acc64c4dc..e2b347798c2b 100644
+--- a/pkgs/applications/science/logic/picosat/default.nix
++++ b/pkgs/applications/science/logic/picosat/default.nix
+@@ -2,15 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name    = "picosat-${version}";
+-  version = "960";
++  version = "965";
+ 
+   src = fetchurl {
+     url = "http://fmv.jku.at/picosat/${name}.tar.gz";
+-    sha256 = "05z8cfjk84mkna5ryqlq2jiksjifg3jhlgbijaq36sbn0i51iczd";
++    sha256 = "0m578rpa5rdn08d10kr4lbsdwp4402hpavrz6n7n53xs517rn5hm";
+   };
+ 
+-  dontAddPrefix = true;
+-  configureFlags = "--shared";
++  configurePhase = "./configure.sh --shared";
+ 
+   installPhase = ''
+    mkdir -p $out/bin $out/lib $out/include/picosat
