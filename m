@@ -1,15 +1,30 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ktosiek" <ktosiek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: 1.2.3 -> 1.2.4
-Date: Sat, 02 Apr 2016 20:49:33 +0000
-Message-ID: <14406.c204803055@nixpkgs.nixlore.dev>
-In-Reply-To: <14406@nixpkgs.nixlore.dev>
-References: <14406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnaural: build with gcc49
+Date: Sat, 02 Apr 2016 21:12:35 +0000
+Message-ID: <14407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14406#issuecomment-204803055
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14407
+X-GitHub-Login: ktosiek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @Mayeu, @the-kenny and @couchemar to be potential reviewers
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
+
+Fixes building gnaural
+
+cc @ehmry
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14407
+base-commit: 04cfea8f8f3562a98059954a6ed404020fb74b6f
