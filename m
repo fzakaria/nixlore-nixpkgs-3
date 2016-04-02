@@ -1,12 +1,12 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] Security: Remove pkgs aliases of gpm.
-Date: Sat, 02 Apr 2016 16:45:12 +0000
-Message-ID: <14398.patch.bfe97b80a1fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] Security: Remove pkgs aliases of qt5.
+Date: Sat, 02 Apr 2016 16:45:13 +0000
+Message-ID: <14398.patch.95f3254a7e32@nixpkgs.nixlore.dev>
 In-Reply-To: <14398@nixpkgs.nixlore.dev>
 References: <14398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/bfe97b80a1fdfc52b02b15147337624b52a61297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/95f3254a7e32ab784e8ba5d2bfdf0f97b182d505
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 04fff06d4f6d..ce7af31c6ab5 100644
+index ce7af31c6ab5..c0c9bed7d63a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10256,7 +10256,7 @@ in
-     ncurses = null;  # Keep curses disabled for lack of value
-   };
+@@ -8504,7 +8504,7 @@ in
+     let imported = import ../development/libraries/qt-5/5.5 { inherit pkgs; };
+     in recurseIntoAttrs (imported.override (super: qt5LibsFun));
  
--  gpm-ncurses = gpm.override { inherit ncurses; };
-+  gpm-ncurses = self.gpm.override { inherit ncurses; };
+-  qt5 = qt54;
++  qt5 = self.qt54;
  
-   gradm = callPackage ../os-specific/linux/gradm {
-     flex = flex_2_5_35;
+   qt5LibsFun = self: with self; {
+ 
