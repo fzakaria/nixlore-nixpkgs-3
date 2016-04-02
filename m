@@ -1,40 +1,31 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] Security: Remove pkgs aliases of imagemagick.
-Date: Sat, 02 Apr 2016 16:45:23 +0000
-Message-ID: <14398.patch.7e22d48fc7d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] Security: Remove pkgs aliases of iperf.
+Date: Sat, 02 Apr 2016 16:45:24 +0000
+Message-ID: <14398.patch.79fe1201d609@nixpkgs.nixlore.dev>
 In-Reply-To: <14398@nixpkgs.nixlore.dev>
 References: <14398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/7e22d48fc7d4bbe2f2d7ce23b7c662fa761f6cb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/79fe1201d609d5c58148be75508ce8daeca800f2
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 957f3cfd753f..f94fe7efbb1b 100644
+index f94fe7efbb1b..32bdc038aa4e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12695,7 +12695,7 @@ in
-     inherit (perlPackages.override { pkgs = pkgs // { imagemagick = imagemagickBig;}; }) PerlMagick;
-   };
+@@ -1986,7 +1986,7 @@ in
  
--  imagemagick_light = imagemagick.override {
-+  imagemagick_light = self.imagemagick.override {
-     bzip2 = null;
-     zlib = null;
-     libX11 = null;
-@@ -12713,7 +12713,7 @@ in
-     libxml2 = null;
-   };
+   iperf2 = callPackage ../tools/networking/iperf/2.nix { };
+   iperf3 = callPackage ../tools/networking/iperf/3.nix { };
+-  iperf = iperf3;
++  iperf = self.iperf3;
  
--  imagemagick = imagemagickBig.override {
-+  imagemagick = self.imagemagickBig.override {
-     ghostscript = null;
-   };
+   ipfs = goPackages.ipfs.bin // { outputs = [ "bin" ]; };
  
