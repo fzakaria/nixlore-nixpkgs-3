@@ -1,25 +1,44 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] albert: 0.8.0 -> 0.8.7.2
-Date: Sat, 02 Apr 2016 04:32:45 +0000
-Message-ID: <14387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] albert: 0.8.0 -> 0.8.7.2
+Date: Sat, 02 Apr 2016 04:32:46 +0000
+Message-ID: <14387.patch.1ae7281cc31c@nixpkgs.nixlore.dev>
+In-Reply-To: <14387@nixpkgs.nixlore.dev>
+References: <14387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14387/commits/1ae7281cc31cff834414c07d38df3fa12cc43a74
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14387
-base-commit: 838217332baed839667a99fd79323eff3099c849
+ pkgs/applications/misc/albert/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/albert/default.nix b/pkgs/applications/misc/albert/default.nix
+index b6c0feede6cd..5e6931ce78e2 100644
+--- a/pkgs/applications/misc/albert/default.nix
++++ b/pkgs/applications/misc/albert/default.nix
+@@ -1,17 +1,17 @@
+-{ stdenv, fetchFromGitHub, qtbase, qtx11extras, makeQtWrapper, muparser, cmake }:
++{ stdenv, fetchFromGitHub, qtbase, qtsvg, qtx11extras, makeQtWrapper, muparser, cmake }:
+ 
+ stdenv.mkDerivation rec {
+   name    = "albert-${version}";
+-  version = "0.8.0";
++  version = "0.8.7.2";
+ 
+   src = fetchFromGitHub {
+     owner  = "manuelschneid3r";
+     repo   = "albert";
+     rev    = "v${version}";
+-    sha256 = "0lzj1gbcc5sp2x1c0d3s21y55kcnnn4dmy8d205mrgnyavjrak7n";
++    sha256 = "04k6cawil6kqkmsilq5mpjy8lwgk0g08s0v23d5a83calpq3ljpc";
+   };
+ 
+-  buildInputs = [ cmake qtbase qtx11extras muparser makeQtWrapper ];
++  buildInputs = [ cmake qtbase qtsvg qtx11extras muparser makeQtWrapper ];
+ 
+   fixupPhase = ''
+     wrapQtProgram $out/bin/albert
