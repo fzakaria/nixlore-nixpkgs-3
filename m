@@ -1,15 +1,15 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Visual Studio Code editor
-Date: Sat, 02 Apr 2016 15:50:05 +0000
-Message-ID: <14354.c204741828@nixpkgs.nixlore.dev>
-In-Reply-To: <14354@nixpkgs.nixlore.dev>
-References: <14354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt4: build with clang on i686 to fix Skype
+Date: Sat, 02 Apr 2016 15:52:41 +0000
+Message-ID: <14339.c204742999@nixpkgs.nixlore.dev>
+In-Reply-To: <14339@nixpkgs.nixlore.dev>
+References: <14339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14354#issuecomment-204741828
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14339#issuecomment-204742999
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm :-1: on building from source on this one. The extension gallery only works with the unfree version, and without it, the editor is just a glorified notepad.
+Ouch, thanks! Fixed.
