@@ -1,15 +1,19 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "kototama" <kototama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt4: build with clang on i686 to fix Skype
-Date: Sat, 02 Apr 2016 15:52:41 +0000
-Message-ID: <14339.c204742999@nixpkgs.nixlore.dev>
-In-Reply-To: <14339@nixpkgs.nixlore.dev>
-References: <14339@nixpkgs.nixlore.dev>
+Subject: Re: Container does not start after switching to 16.03
+Date: Sat, 02 Apr 2016 16:02:03 +0000
+Message-ID: <14381.c204744427@nixpkgs.nixlore.dev>
+In-Reply-To: <14381@nixpkgs.nixlore.dev>
+References: <14381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14339#issuecomment-204742999
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14381#issuecomment-204744427
+X-GitHub-Login: kototama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ouch, thanks! Fixed.
+Yes, firefox will not work like this but that's another story.
+
+Thanks for your help, I think you are on the right track.
+
+ For some reason it works for me now ; also I tried rebooting yesterday but it didn't solve the problem.
