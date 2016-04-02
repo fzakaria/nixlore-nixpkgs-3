@@ -1,15 +1,43 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "test-account-0" <test-account-0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [WIP] Force no undefined symbols in shared libraries by default
-Date: Sat, 02 Apr 2016 14:26:51 +0000
-Message-ID: <14379.c204726101@nixpkgs.nixlore.dev>
-In-Reply-To: <14379@nixpkgs.nixlore.dev>
-References: <14379@nixpkgs.nixlore.dev>
+Subject: Cannot create a thin volume
+Date: Sat, 02 Apr 2016 14:27:18 +0000
+Message-ID: <14394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14379#issuecomment-204726101
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14394
+X-GitHub-Login: test-account-0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From our wrapper it seems that we already do it like this, but filter paths to include only those that contain some library listed in `-l` flags. However, this doesn't work for wxGTK because `X11` and `pango` are not listed! I'm not sure how they are linked to (a linker script?), but avoiding that filtering may help -- I don't see much reason in it anyway, we filter redundant paths with patchelf's `--shrink-rpath` later. What do others think?
+## Basic info
+- Kernel:  4.4.6  1-NixOS
+- System:  NixOS 16.03.498.f8a5d1e
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: "16.03.498.f8a5d1e"
+## Issue
+
+This command:
+
+```
+lvcreate -V 200G -T vgthin/thinpool -n backup
+```
+
+complains that it cannot create a thin volume.
+Also it does not load kernel module dm-thin-pool.
+### Expected result
+
+I expected that thin volume will be created.
+### Actual result
+
+  /usr/sbin/thin_check: execvp failed: No such file or directory
+  WARNING: Integrity check of metadata for pool vgthin/thinpool failed.
+  /usr/sbin/thin_check: execvp failed: No such file or directory
+  Check of pool vgthin/thinpool failed (status:2). Manual repair required!
+  Failed to activate thin pool vgthin/thinpool.
+### Steps to reproduce
+
+Just run the command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14394
