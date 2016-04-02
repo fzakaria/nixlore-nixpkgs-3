@@ -1,12 +1,12 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] Security: Remove pkgs aliases of gimp.
-Date: Sat, 02 Apr 2016 16:45:00 +0000
-Message-ID: <14398.patch.e7b2ff4758f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] Security: Remove pkgs aliases of gitAndTools.
+Date: Sat, 02 Apr 2016 16:45:01 +0000
+Message-ID: <14398.patch.8e6f2387ea4f@nixpkgs.nixlore.dev>
 In-Reply-To: <14398@nixpkgs.nixlore.dev>
 References: <14398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/e7b2ff4758f42c2f54082f1c99d12ceceea148c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/8e6f2387ea4fca4acbde7d27097a5216b24b642c
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index baceba1e2cc6..100247dc0ef1 100644
+index 100247dc0ef1..e4f756d20ac1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12416,7 +12416,7 @@ in
-     wrapPython = pythonPackages.wrapPython;
-   };
+@@ -12427,7 +12427,7 @@ in
  
--  gimp = gimp_2_8;
-+  gimp = self.gimp_2_8;
+   gitAndTools = recurseIntoAttrs (callPackage ../applications/version-management/git-and-tools {});
  
-   gimp-with-plugins = callPackage ../applications/graphics/gimp/wrapper.nix {
-     gimp = gimp_2_8;
+-  inherit (gitAndTools) git gitFull gitSVN git-cola svn2git git-radar transcrypt git-crypt;
++  inherit (self.gitAndTools) git gitFull gitSVN git-cola svn2git git-radar transcrypt git-crypt;
+ 
+   gitMinimal = git.override {
+     withManual = false;
