@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox 45.0.1 fails to compile
-Date: Sat, 02 Apr 2016 18:05:25 +0000
-Message-ID: <14402.c204767073@nixpkgs.nixlore.dev>
-In-Reply-To: <14402@nixpkgs.nixlore.dev>
-References: <14402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPackages: 2016-03-22 -> 2016-04-02
+Date: Sat, 02 Apr 2016 18:09:05 +0000
+Message-ID: <14403.c204767470@nixpkgs.nixlore.dev>
+In-Reply-To: <14403@nixpkgs.nixlore.dev>
+References: <14403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14402#issuecomment-204767073
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14403#issuecomment-204767470
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get errors like that if my system OOMs (out of memory). Probably this is what happened to you too?
+:+1: @abbradar
+
+Automating this is something I've thought about as well, but I think it would be best to integrate this into nixpkgs. Like a script at `maintainers/daily.sh` that gets run every day by the build farm and then automatically pushes to the repo (or does a PR). Doing regular commits for the rust index alone would create too much noise I think.
