@@ -1,36 +1,45 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] pythonPackages.flake8: 2.5.1 -> 2.5.4
-Date: Sat, 02 Apr 2016 08:31:55 +0000
-Message-ID: <14389.patch.15a2c7e66737@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] pythonPackages.mccabe: 0.3 -> 0.4.0
+Date: Sat, 02 Apr 2016 08:31:56 +0000
+Message-ID: <14389.patch.aed9eb04d030@nixpkgs.nixlore.dev>
 In-Reply-To: <14389@nixpkgs.nixlore.dev>
 References: <14389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14389/commits/15a2c7e667371c474c6faec93fc60c2e2c658745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14389/commits/aed9eb04d03013be34986ce159984e2393c7ddf1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 86e719b9a819..43270204e2e7 100644
+index 43270204e2e7..ec52499e6266 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8935,11 +8935,11 @@ in modules // {
+@@ -11665,11 +11665,11 @@ in modules // {
  
-   flake8 = buildPythonPackage rec {
-     name = "flake8-${version}";
--    version = "2.5.1";
-+    version = "2.5.4";
+ 
+   mccabe = buildPythonPackage (rec {
+-    name = "mccabe-0.3";
++    name = "mccabe-0.4.0";
  
      src = pkgs.fetchurl {
-       url = "http://pypi.python.org/packages/source/f/flake8/${name}.tar.gz";
--      sha256 = "448aed48b0671fe6062f47b98c3081f3a4b36fbe99ddb8ac2a3be6e6cb135603";
-+      sha256 = "0bs9cz4fr99r2rwig1b8jwaadl1nan7kgpdzqwj0bwbckwbmh7nc";
+       url = "http://pypi.python.org/packages/source/m/mccabe/${name}.tar.gz";
+-      sha256 = "3d8ca9bf65c5014f469180544d1dd5bb5b9df709aad6304f9c2e4370ae0a7b7c";
++      sha256 = "0yr08a36h8lqlif10l4xcikbbig7q8f41gqywir7rrvnv3mi4aws";
      };
  
-     buildInputs = with self; [ nose mock ];
+     # See https://github.com/flintwork/mccabe/issues/31
+@@ -11681,6 +11681,8 @@ in modules // {
+       }}" test_mccabe.py
+     '';
+ 
++    buildInputs = with self; [ pytestrunner pytest ];
++
+     meta = {
+       description = "McCabe checker, plugin for flake8";
+       homepage = "https://github.com/flintwork/mccabe";
