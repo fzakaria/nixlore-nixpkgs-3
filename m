@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx-engines.mozc: build protobuf dependency using clang
-Date: Sat, 02 Apr 2016 07:20:04 +0000
-Message-ID: <14388.merged.1459581604@nixpkgs.nixlore.dev>
-In-Reply-To: <14388@nixpkgs.nixlore.dev>
-References: <14388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Xapian: Remove 1.0, Upgrade 1.2, and pin bindings to php 5.6, Fix `sup`, and mark `Kiwix` as Broken
+Date: Sat, 02 Apr 2016 07:30:11 +0000
+Message-ID: <14367.c204666390@nixpkgs.nixlore.dev>
+In-Reply-To: <14367@nixpkgs.nixlore.dev>
+References: <14367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14388
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14367#issuecomment-204666390
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98d76ef7bac2b10c1a72483a050eca7d2948eb53.
+I will have a look at those Python packages.
