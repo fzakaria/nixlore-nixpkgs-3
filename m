@@ -1,28 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] A couple of vulkan utilities
-Date: Sat, 02 Apr 2016 19:58:39 +0000
-Message-ID: <14404.c204790486@nixpkgs.nixlore.dev>
+Date: Sat, 02 Apr 2016 20:09:35 +0000
+Message-ID: <14404.c204793044@nixpkgs.nixlore.dev>
 In-Reply-To: <14404@nixpkgs.nixlore.dev>
 References: <14404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14404#issuecomment-204790486
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14404#issuecomment-204793044
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With 358.16 on NixOS I get
+I get the correct behaviour with version 355.00.29 of the nvidia drivers.
 
-```
-===========
-VULKAN INFO
-===========
+Version 364.12 which claims to have vulkan support can be downloaded here https://developer.nvidia.com/vulkan-driver
 
-Vulkan API Version: 1.0.7
-
-Cannot create Vulkan instance.
-/tmp/nix-build-vulkan-loader-1.0.7.0.drv-0/Vulkan-LoaderAndValidationLayers-cd99e567ae76ae6a6900b80b2c8f6031a194003a-src/demos/vulkaninfo.c:633: failed with VK_ERROR_INCOMPATIBLE_DRIVER
-```
-
-Apparently it's a too old driver.
+I don't know what pains that will take to be installable on NixOS however.
