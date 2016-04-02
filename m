@@ -1,19 +1,38 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "ldesgoui" <ldesgoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Remove pkgs aliases
-Date: Sat, 02 Apr 2016 17:06:33 +0000
-Message-ID: <14398.c204758548@nixpkgs.nixlore.dev>
-In-Reply-To: <14398@nixpkgs.nixlore.dev>
-References: <14398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord: init at 0.0.1
+Date: Sat, 02 Apr 2016 17:14:27 +0000
+Message-ID: <14400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398#issuecomment-204758548
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14400
+X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my nixpkgs config I make heavy use of `packageOverrides`, using `override` and `overrideDerivation`, as well as redefining some aliases, e.g. I set `openssl = pkgs.libressl_2_3`. Does this PR change the best way to set aliases with custom overrides? Is there a way I can run the static analysis myself?
+###### Things done:
+- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` (No dependencies, this is a new package)
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-`packageOverrides` doesn't seem to make a `self` available in scope, but `pkgs.overridePackages` does. Should I switch which function I'm using?
+Fixes issue #<insert id>
 
-Current docs: https://nixos.org/nixpkgs/manual/#sec-modify-via-packageOverrides
+cc @<maintainer>
+
+---
+
+Canary build reddit thread: https://www.reddit.com/r/discordapp/comments/4bu7lm/discord_linux_very_experimental_canary_release/
+
+Voice might play around with your input settings, I recommend disabling Automatic Gain Control in Settings -> Voice -> Advanced
+
+Their post-crash upload-log routine assumes /usr/bin/wget is present, this has been reported.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14400
+base-commit: 15434be579bb5257944b9e632422e73cfffa7551
