@@ -1,12 +1,12 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] Security: Remove pkgs aliases of arduino.
-Date: Sat, 02 Apr 2016 16:43:55 +0000
-Message-ID: <14398.patch.cb35547f0fbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] Security: Remove pkgs aliases of aria.
+Date: Sat, 02 Apr 2016 16:43:56 +0000
+Message-ID: <14398.patch.0fe1609b45ed@nixpkgs.nixlore.dev>
 In-Reply-To: <14398@nixpkgs.nixlore.dev>
 References: <14398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/cb35547f0fbf6da74221e772d7b53c4a47a63af3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/0fe1609b45ed60786902e348193494d941205b37
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a1039774db2c..d0d6d436ba70 100644
+index d0d6d436ba70..71644aae370e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -410,7 +410,7 @@ in
+@@ -504,7 +504,7 @@ in
+   aria2 = callPackage ../tools/networking/aria2 {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+-  aria = aria2;
++  aria = self.aria2;
  
-   arcanist = callPackage ../development/tools/misc/arcanist {};
+   at = callPackage ../tools/system/at { };
  
--  arduino = arduino-core.override { withGui = true; };
-+  arduino = self.arduino-core.override { withGui = true; };
- 
-   arduino-core = callPackage ../development/arduino/arduino-core {
-     jdk = jdk;
