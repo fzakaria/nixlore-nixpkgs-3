@@ -1,23 +1,24 @@
-From: "joelmo" <joelmo@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch default KDE to 5.5 Plasma.
-Date: Sat, 02 Apr 2016 09:51:29 +0000
-Message-ID: <14369.c204683973@nixpkgs.nixlore.dev>
-In-Reply-To: <14369@nixpkgs.nixlore.dev>
-References: <14369@nixpkgs.nixlore.dev>
+Subject: okular cannot open PDF files outside of KDE
+Date: Sat, 02 Apr 2016 10:44:13 +0000
+Message-ID: <14390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14369#issuecomment-204683973
-X-GitHub-Login: joelmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14390
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully 5.6 make it in before the release, I have a few issues with kde 5.5.5 but haven't reported them as I hope 5.6 might fix them. I don't know how to debug these.
+On my unstable NixOS system, `okular` (KDE document viewer) is not able to open PDF files when run outside of the KDE desktop.
 
-On my desktop, these may happen after having the computer running for a longer time:
-The window switcher dies
-Panels die
+When trying to do so it shows a notification saying the file cannot be opened, and gives the following messages in the terminal:
 
-On my laptop:
-Maybe unrelated to KDE, the network manager always ask for my user password before I connect to networks.
-The issues I have on my desktop doesn't apply on this laptop.
+```
+okular(13454)/okular (app) Okular::Document::openDocument: No plugin for mimetype '"application/pdf"'.
+```
+
+I has been installed by adding `kde5.okular` to `environment.systemPackages`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14390
