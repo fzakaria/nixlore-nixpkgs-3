@@ -1,15 +1,30 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "ktosiek" <ktosiek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux config: enable the Yama LSM
-Date: Sat, 02 Apr 2016 22:42:13 +0000
-Message-ID: <14392.c204815425@nixpkgs.nixlore.dev>
-In-Reply-To: <14392@nixpkgs.nixlore.dev>
-References: <14392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mini-httpd: add -ansi to CFLAGS
+Date: Sat, 02 Apr 2016 22:53:56 +0000
+Message-ID: <14410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14392#issuecomment-204815425
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14410
+X-GitHub-Login: ktosiek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is that if GDB can attach to another process owned by the same user, the same is possible for any other process. If some process becomes compromised, this could allow an attacker to access secret memory, such as SSH key material from a `ssh-agent` process, browser cookies, GPG keys, etc. Other real attacks include session hijacking and arbitrary code injection.
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
+
+Fixes  building mini-httpd. I've tested starting it and fetching a small file.
+
+cc @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14410
+base-commit: 4559bff785455adcca28ae483676dcc5ef508df1
