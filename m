@@ -1,12 +1,12 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] Security: Remove pkgs aliases of automake.
-Date: Sat, 02 Apr 2016 16:44:00 +0000
-Message-ID: <14398.patch.2061d2b681ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] Security: Remove pkgs aliases of awesome.
+Date: Sat, 02 Apr 2016 16:44:01 +0000
+Message-ID: <14398.patch.75e0bb2ac164@nixpkgs.nixlore.dev>
 In-Reply-To: <14398@nixpkgs.nixlore.dev>
 References: <14398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/2061d2b681ef2d3894e663ea9cca0e2c38b57ee6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/75e0bb2ac1643a679ef95ed81b9257504227299d
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 67f2742a92a8..37398a840ed8 100644
+index 37398a840ed8..79b0f371d5c5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5668,7 +5668,7 @@ in
+@@ -11602,7 +11602,7 @@ in
+     cairo = cairo.override { xcbSupport = true; };
+     luaPackages = luaPackages.override { inherit lua; };
+   };
+-  awesome = awesome-3-5;
++  awesome = self.awesome-3-5;
  
-   autocutsel = callPackage ../tools/X11/autocutsel{ };
- 
--  automake = automake115x;
-+  automake = self.automake115x;
- 
-   automake110x = callPackage ../development/tools/misc/automake/automake-1.10.x.nix { };
+   awesomebump = qt5.callPackage ../applications/graphics/awesomebump { };
  
