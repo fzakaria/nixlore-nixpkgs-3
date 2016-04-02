@@ -1,31 +1,42 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] Security: Remove pkgs aliases of guile.
-Date: Sat, 02 Apr 2016 16:45:17 +0000
-Message-ID: <14398.patch.b957e53b2ecc@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] Security: Remove pkgs aliases of hdf5.
+Date: Sat, 02 Apr 2016 16:45:18 +0000
+Message-ID: <14398.patch.bacf8e66c9e9@nixpkgs.nixlore.dev>
 In-Reply-To: <14398@nixpkgs.nixlore.dev>
 References: <14398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/b957e53b2ecc770050c1c0ed78f69c592c6ca00c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14398/commits/bacf8e66c9e92875a5844716a8cfc2958f1bddd9
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e8af2f9c3d4f..7f473024ee49 100644
+index 7f473024ee49..1d8410c8146f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5286,7 +5286,7 @@ in
+@@ -1865,16 +1865,16 @@ in
+     mpi = null;
+   };
  
-   guile_2_0 = callPackage ../development/interpreters/guile { };
+-  hdf5-mpi = appendToName "mpi" (hdf5.override {
++  hdf5-mpi = appendToName "mpi" (self.hdf5.override {
+     szip = null;
+     mpi = pkgs.openmpi;
+   });
  
--  guile = guile_2_0;
-+  guile = self.guile_2_0;
+-  hdf5-cpp = appendToName "cpp" (hdf5.override {
++  hdf5-cpp = appendToName "cpp" (self.hdf5.override {
+     cpp = true;
+   });
  
-   hadoop = callPackage ../applications/networking/cluster/hadoop { };
+-  hdf5-fortran = appendToName "fortran" (hdf5.override {
++  hdf5-fortran = appendToName "fortran" (self.hdf5.override {
+     inherit gfortran;
+   });
  
