@@ -1,17 +1,25 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Xapian: Remove 1.0, Upgrade 1.2, and pin bindings to php 5.6, Fix `sup`, and mark `Kiwix` as Broken
-Date: Sat, 02 Apr 2016 04:25:44 +0000
-Message-ID: <14367.c204642370@nixpkgs.nixlore.dev>
-In-Reply-To: <14367@nixpkgs.nixlore.dev>
-References: <14367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] albert: 0.8.0 -> 0.8.7.2
+Date: Sat, 02 Apr 2016 04:32:45 +0000
+Message-ID: <14387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14367#issuecomment-204642370
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14387
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Affected by https://github.com/NixOS/nixpkgs/issues/14380
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Related: https://github.com/NixOS/nixpkgs/issues/14026
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14387
+base-commit: 838217332baed839667a99fd79323eff3099c849
