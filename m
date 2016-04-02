@@ -1,25 +1,46 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] Python: fix sphinx
-Date: Sat, 02 Apr 2016 08:31:53 +0000
-Message-ID: <14389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] pythonPackages.imagesize: init at 0.7.0
+Date: Sat, 02 Apr 2016 08:31:54 +0000
+Message-ID: <14389.patch.3d8f7ccc0977@nixpkgs.nixlore.dev>
+In-Reply-To: <14389@nixpkgs.nixlore.dev>
+References: <14389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14389/commits/3d8f7ccc09776fc43c0955e46c341a58f75375a4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14389
-base-commit: eafeedc1d17c0ef19967ff57fd8485a319dbb13b
+ pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e39a23b58d16..86e719b9a819 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6115,6 +6115,23 @@ in modules // {
+     };
+   };
+ 
++  imagesize = buildPythonPackage rec {
++    name = "imagesize-${version}";
++    version = "0.7.0";
++
++    src = pkgs.fetchurl {
++      url = "https://pypi.python.org/packages/source/i/imagesize/${name}.tar.gz";
++      sha256 = "0msgz4ncp2nb5nbsxnf8kvxsl6nhwvc3b46ik097fvznl3y10gdv";
++    };
++
++    meta = {
++      description = "Getting image size from png/jpeg/jpeg2000/gif file";
++      homepage = https://github.com/shibukawa/imagesize_py;
++      license = with licenses; [ mit ];
++    };
++
++  };
++
+   imread = buildPythonPackage rec {
+     name = "python-imread-${version}";
+     version = "0.5.1";
