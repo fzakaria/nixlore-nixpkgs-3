@@ -1,15 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] input methods: use GTK3_IM_MODULE_FILE
-Date: Sun, 03 Apr 2016 11:37:07 +0000
-Message-ID: <14417.c204948449@nixpkgs.nixlore.dev>
-In-Reply-To: <14417@nixpkgs.nixlore.dev>
-References: <14417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] network-manager: use ping/ping6 from the nix store
+Date: Sun, 03 Apr 2016 11:43:18 +0000
+Message-ID: <14242.c204948995@nixpkgs.nixlore.dev>
+In-Reply-To: <14242@nixpkgs.nixlore.dev>
+References: <14242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14417#issuecomment-204948449
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14242#issuecomment-204948995
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at previous discussions on the topic (#2450), I think that @lethalman might be interested by this PR.
+Going to merge this in few days if noone beats me -- we should also port this to stable, I think.
