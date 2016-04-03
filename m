@@ -1,150 +1,40 @@
-From: "Eric Sagnes" <eric.sagnes@gmail.com>
+From: "mucaho" <mucaho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] input methods: use GTK3_IM_MODULE_FILE
-Date: Sun, 03 Apr 2016 03:27:36 +0000
-Message-ID: <14417.patch.81bb24965f55@nixpkgs.nixlore.dev>
-In-Reply-To: <14417@nixpkgs.nixlore.dev>
-References: <14417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add visual studio code editor
+Date: Sun, 03 Apr 2016 03:42:58 +0000
+Message-ID: <14418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14417/commits/81bb24965f5570840737a49670ea2114bfb8686b
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14418
+X-GitHub-Login: mucaho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/i18n/inputMethod/default.nix | 53 ++++++++++++++++++++--
- nixos/modules/i18n/inputMethod/fcitx.nix   |  2 +-
- nixos/modules/i18n/inputMethod/ibus.nix    |  4 +-
- nixos/modules/i18n/inputMethod/nabi.nix    |  2 +-
- nixos/modules/i18n/inputMethod/uim.nix     |  2 +-
- 5 files changed, 56 insertions(+), 7 deletions(-)
+This is the 3rd implementation variant as proposed in #14354. See that issue for details:
+- [x] Still need to adapt the configuration file, which enables a vital part of the application - the extension manager. Seems like it can stay FOSS even with the configuration file pointing at official marketplace.
+- [x] This PR downgrades current version of `electron` to be compatible with `vscode`. `electron` will have to follow `vscode`s version requirement in future. TODO: make seperate `electron` nix expression, just for `vscode`.
+- [x] This PR shifts the injection of shared library lookup paths from the `wrapProgram` utility to `patchELF` itself. The flag `dontPatchELF` is needed, because in the `fixupPhase` the added `$out/bin` rpath is automatically removed. Additionally, both `dontPatchELF` & `dontStrip` need to be set to `false` in order for the binary to run without segfault. TODO: Move `patchELF` to `postFixup`.
+###### Things done:
+- [x] Tested using buildtime sandboxing (`nix-build . --option build-use-chroot true -A vscode`)
+- [x] Tested using runtime sandboxing (`nix-shell -I nixpkgs=/path/to/vscode/branch --pure -p vscode`)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip --against HEAD~2"` from root of nixpkgs fork
+  - [x] dependent pkg `electron` compiles & runs
+  - [x] dependent pkg `vscode` compiles & runs
+  - [x] Tested using `electron-quick-start`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-diff --git a/nixos/modules/i18n/inputMethod/default.nix b/nixos/modules/i18n/inputMethod/default.nix
-index 7e6a25bfb084..ad3296e6c9d6 100644
---- a/nixos/modules/i18n/inputMethod/default.nix
-+++ b/nixos/modules/i18n/inputMethod/default.nix
-@@ -1,10 +1,30 @@
- { config, pkgs, lib, ... }:
- 
- with lib;
--
-+let
-+  cfg = config.i18n.inputMethod;
-+  gtk2_cache = pkgs.stdenv.mkDerivation {
-+    preferLocalBuild = true; 
-+    allowSubstitutes = false;
-+    name = "gtk2-immodule.cache";
-+    buildInputs = [ pkgs.gtk cfg.package ];
-+    buildCommand = ''
-+      GTK_PATH=${cfg.package}/lib/gtk-2.0/ gtk-query-immodules-2.0 > $out
-+    '';
-+  };
-+  gtk3_cache = pkgs.stdenv.mkDerivation {
-+    preferLocalBuild = true; 
-+    allowSubstitutes = false;
-+    name = "gtk3-immodule.cache";
-+    buildInputs = [ pkgs.gtk3 cfg.package ];
-+    buildCommand = ''
-+      GTK_PATH=${cfg.package}/lib/gtk-3.0/ gtk-query-immodules-3.0 > $out
-+    '';
-+  };
-+in
- {
--  options = {
--    i18n.inputMethod = {
-+  options.i18n = {
-+    inputMethod = {
-       enabled = mkOption {
-         type    = types.nullOr (types.enum [ "ibus" "fcitx" "nabi" "uim" ]);
-         default = null;
-@@ -24,6 +44,33 @@ with lib;
-           </itemizedlist>
-         '';
-       };
-+
-+      package = mkOption {
-+        internal = true;
-+        type     = types.path;
-+        default  = null;
-+        description = ''
-+          The input method method package.
-+        '';
-+      };
-     };
-   };
-+
-+  config = mkIf (cfg.enabled != null) {
-+    environment.systemPackages = [ cfg.package ];
-+
-+    environment.variables = {
-+      GTK_IM_MODULE_FILE  = "/etc/gtk2.0/immodules.cache";
-+      GTK3_IM_MODULE_FILE = "/etc/gtk3.0/immodules.cache";
-+    };
-+
-+    environment.etc = [
-+      { source = gtk2_cache;
-+        target = "gtk2.0/immodules.cache"; }
-+      { source = gtk3_cache;
-+        target = "gtk3.0/immodules.cache"; }
-+    ];
-+
-+  };
-+
- }
-diff --git a/nixos/modules/i18n/inputMethod/fcitx.nix b/nixos/modules/i18n/inputMethod/fcitx.nix
-index 8e31743504f1..bdefd2d2d596 100644
---- a/nixos/modules/i18n/inputMethod/fcitx.nix
-+++ b/nixos/modules/i18n/inputMethod/fcitx.nix
-@@ -32,7 +32,7 @@ in
-   };
- 
-   config = mkIf (config.i18n.inputMethod.enabled == "fcitx") {
--    environment.systemPackages = [ fcitxPackage ];
-+    i18n.inputMethod.package = fcitxPackage;
- 
-     environment.variables = {
-       GTK_IM_MODULE = "fcitx";
-diff --git a/nixos/modules/i18n/inputMethod/ibus.nix b/nixos/modules/i18n/inputMethod/ibus.nix
-index bb80f43634d3..097a662c3c6d 100644
---- a/nixos/modules/i18n/inputMethod/ibus.nix
-+++ b/nixos/modules/i18n/inputMethod/ibus.nix
-@@ -41,9 +41,11 @@ in
-   };
- 
-   config = mkIf (config.i18n.inputMethod.enabled == "ibus") {
-+    i18n.inputMethod.package = ibusPackage;
-+
-     # Without dconf enabled it is impossible to use IBus
-     environment.systemPackages = with pkgs; [
--      ibusPackage ibus-qt gnome3.dconf ibusAutostart
-+      ibus-qt gnome3.dconf ibusAutostart
-     ];
- 
-     environment.variables = {
-diff --git a/nixos/modules/i18n/inputMethod/nabi.nix b/nixos/modules/i18n/inputMethod/nabi.nix
-index c6708365effa..87620ae4e7b2 100644
---- a/nixos/modules/i18n/inputMethod/nabi.nix
-+++ b/nixos/modules/i18n/inputMethod/nabi.nix
-@@ -3,7 +3,7 @@
- with lib;
- {
-   config = mkIf (config.i18n.inputMethod.enabled == "nabi") {
--    environment.systemPackages = [ pkgs.nabi ];
-+    i18n.inputMethod.package = pkgs.nabi;
- 
-     environment.variables = {
-       GTK_IM_MODULE = "nabi";
-diff --git a/nixos/modules/i18n/inputMethod/uim.nix b/nixos/modules/i18n/inputMethod/uim.nix
-index f8a3e560656d..7ad68bf851fe 100644
---- a/nixos/modules/i18n/inputMethod/uim.nix
-+++ b/nixos/modules/i18n/inputMethod/uim.nix
-@@ -22,7 +22,7 @@ in
-   };
- 
-   config = mkIf (config.i18n.inputMethod.enabled == "uim") {
--    environment.systemPackages = [ pkgs.uim ];
-+    i18n.inputMethod.package = pkgs.uim;
- 
-     environment.variables = {
-       GTK_IM_MODULE = "uim";
+Fixes issue #14354 
+
+cc @travisbhartwell
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14418
+base-commit: c68c0a3c7c3c5c35371fd448fb19c9e9702f6850
