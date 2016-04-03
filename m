@@ -1,15 +1,15 @@
-From: "valeriangalliat" <valeriangalliat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] IPv6 containers and NAT
-Date: Fri, 18 Mar 2016 15:24:30 +0000
-Message-ID: <6208.closed.1458314670@nixpkgs.nixlore.dev>
-In-Reply-To: <6208@nixpkgs.nixlore.dev>
-References: <6208@nixpkgs.nixlore.dev>
+Subject: Re: Move /pkgs/development/web/nodejs/ to /pkgs/development/interpreters/js/nodejs
+Date: Sun, 03 Apr 2016 04:00:42 +0000
+Message-ID: <6488.closed.1459656042@nixpkgs.nixlore.dev>
+In-Reply-To: <6488@nixpkgs.nixlore.dev>
+References: <6488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6208
-X-GitHub-Login: valeriangalliat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6488
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
