@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Relaxng error output from xmllint is useless
-Date: Wed, 30 Mar 2016 17:17:43 +0000
-Message-ID: <4966.closed.1459358263@nixpkgs.nixlore.dev>
-In-Reply-To: <4966@nixpkgs.nixlore.dev>
-References: <4966@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request for Zoneminder
+Date: Sun, 03 Apr 2016 03:47:48 +0000
+Message-ID: <5005.c204861628@nixpkgs.nixlore.dev>
+In-Reply-To: <5005@nixpkgs.nixlore.dev>
+References: <5005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4966
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5005#issuecomment-204861628
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Looks like this has been abandoned, I see no benefit to keeping this open.
