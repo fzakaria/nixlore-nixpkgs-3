@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incorrect example in builtinsreadDir path in Nix Package Manager Guide (Version 1.9pre4103_1f795f9)
-Date: Sun, 03 Apr 2016 04:10:40 +0000
-Message-ID: <7690.closed.1459656640@nixpkgs.nixlore.dev>
-In-Reply-To: <7690@nixpkgs.nixlore.dev>
-References: <7690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] WIP: splitting packages into multiple outputs
+Date: Sun, 03 Apr 2016 17:21:26 +0000
+Message-ID: <7701.c205014909@nixpkgs.nixlore.dev>
+In-Reply-To: <7701@nixpkgs.nixlore.dev>
+References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7690
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701#issuecomment-205014909
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@edolstra: shall we update the bootstrapping tarballs then? I'm eager to get this to master finally, before another such catch appears.
+
+I wrote some documentation that should be enough to support merging to master: [html](http://lipa.ms.mff.cuni.cz/~cunav5am/nix/multiple-outputs/share/doc/nixpkgs/manual.html#chap-multiple-output) + code ab63fc3. Reviewers welcome, especially now when I've got it fresh in my mind.
