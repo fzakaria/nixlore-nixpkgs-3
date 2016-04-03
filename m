@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: modifying a service in systemd.user.services does not cause daemon-reload
-Date: Sun, 03 Apr 2016 20:39:51 +0000
-Message-ID: <7326.c205051200@nixpkgs.nixlore.dev>
-In-Reply-To: <7326@nixpkgs.nixlore.dev>
-References: <7326@nixpkgs.nixlore.dev>
+Subject: Re: unarj probably vulnerable to buffer overflows, directory traversal
+Date: Sun, 03 Apr 2016 20:43:35 +0000
+Message-ID: <7332.c205051430@nixpkgs.nixlore.dev>
+In-Reply-To: <7332@nixpkgs.nixlore.dev>
+References: <7332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7326#issuecomment-205051200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7332#issuecomment-205051430
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another systemd user service UX problem, see also https://github.com/NixOS/nixpkgs/issues/7329
+unarj in nixpkgs is already at the latest version, if you have concerns about it, seems like an upstream issue.
