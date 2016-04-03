@@ -1,13 +1,13 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Upgrading_to_git-MASTER_on_Mac_OS_X_gives_me_"unknown_pre-b?= =?utf-8?q?uild_hook_command_=E2=80=98=E2=80=99"?=
-Date: Sat, 02 Apr 2016 21:00:20 +0000
-Message-ID: <11632.closed.1459630820@nixpkgs.nixlore.dev>
-In-Reply-To: <11632@nixpkgs.nixlore.dev>
-References: <11632@nixpkgs.nixlore.dev>
+Subject: Re: Mousepad texteditor with dbus-daemon use ~100 CPU.
+Date: Sun, 03 Apr 2016 20:53:14 +0000
+Message-ID: <12016.closed.1459716794@nixpkgs.nixlore.dev>
+In-Reply-To: <12016@nixpkgs.nixlore.dev>
+References: <12016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11632
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12016
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
