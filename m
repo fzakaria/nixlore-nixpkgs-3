@@ -1,25 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_testing: 4.6-rc1 -> 4.6-rc2
-Date: Sun, 03 Apr 2016 19:14:57 +0000
-Message-ID: <14428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_testing: 4.6-rc1 -> 4.6-rc2
+Date: Sun, 03 Apr 2016 19:14:58 +0000
+Message-ID: <14428.c205037169@nixpkgs.nixlore.dev>
+In-Reply-To: <14428@nixpkgs.nixlore.dev>
+References: <14428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14428
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14428#issuecomment-205037169
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14428
-base-commit: a703bd49a9a528fb451b69b707c463f474d2d660
+By analyzing the blame information on this pull request, we identified @kragniz, @thoughtpolice and @7c6f434c to be potential reviewers
