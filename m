@@ -1,40 +1,69 @@
-From: "mucaho" <mucaho@users.noreply.github.com>
+From: "mucaho" <mkucko@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add visual studio code editor
-Date: Sun, 03 Apr 2016 03:42:58 +0000
-Message-ID: <14418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] electron: make it compatible with vscode
+Date: Sun, 03 Apr 2016 03:42:59 +0000
+Message-ID: <14418.patch.7b06260c1ccf@nixpkgs.nixlore.dev>
+In-Reply-To: <14418@nixpkgs.nixlore.dev>
+References: <14418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14418/commits/7b06260c1ccfacc43bf9ba6f9209e7679a52b611
 X-GitHub-Login: mucaho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the 3rd implementation variant as proposed in #14354. See that issue for details:
-- [x] Still need to adapt the configuration file, which enables a vital part of the application - the extension manager. Seems like it can stay FOSS even with the configuration file pointing at official marketplace.
-- [x] This PR downgrades current version of `electron` to be compatible with `vscode`. `electron` will have to follow `vscode`s version requirement in future. TODO: make seperate `electron` nix expression, just for `vscode`.
-- [x] This PR shifts the injection of shared library lookup paths from the `wrapProgram` utility to `patchELF` itself. The flag `dontPatchELF` is needed, because in the `fixupPhase` the added `$out/bin` rpath is automatically removed. Additionally, both `dontPatchELF` & `dontStrip` need to be set to `false` in order for the binary to run without segfault. TODO: Move `patchELF` to `postFixup`.
-###### Things done:
-- [x] Tested using buildtime sandboxing (`nix-build . --option build-use-chroot true -A vscode`)
-- [x] Tested using runtime sandboxing (`nix-shell -I nixpkgs=/path/to/vscode/branch --pure -p vscode`)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip --against HEAD~2"` from root of nixpkgs fork
-  - [x] dependent pkg `electron` compiles & runs
-  - [x] dependent pkg `vscode` compiles & runs
-  - [x] Tested using `electron-quick-start`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-Fixes issue #14354 
-
-cc @travisbhartwell
-
+Use patchelf instead of wrapProgram to inject lookup path of shared
+libraries.
+Allow the nix expression to be called with optional version argument.
 ---
+ pkgs/development/tools/electron/default.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14418
-base-commit: c68c0a3c7c3c5c35371fd448fb19c9e9702f6850
+diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
+index dd7dabf2bf28..aae4b413c3d9 100644
+--- a/pkgs/development/tools/electron/default.nix
++++ b/pkgs/development/tools/electron/default.nix
+@@ -1,7 +1,8 @@
+-{ stdenv, fetchurl, buildEnv, makeDesktopItem, makeWrapper, zlib, glib, alsaLib
++{ stdenv, fetchurl, buildEnv, zlib, glib, alsaLib
+ , dbus, gtk, atk, pango, freetype, fontconfig, libgnome_keyring3, gdk_pixbuf
+ , cairo, cups, expat, libgpgerror, nspr, gconf, nss, xorg, libcap, unzip
+ , systemd, libnotify
++, version ? "0.36.2", sha256 ? "01d78j8dfrdygm1r141681b3bfz1f1xqg9vddz7j52z1mlfv9f1d", ...
+ }:
+ let
+   atomEnv = buildEnv {
+@@ -16,15 +17,15 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   name = "electron-${version}";
+-  version = "0.36.2";
++  inherit version;
+ 
+   src = fetchurl {
+     url = "https://github.com/atom/electron/releases/download/v${version}/electron-v${version}-linux-x64.zip";
+-    sha256 = "01d78j8dfrdygm1r141681b3bfz1f1xqg9vddz7j52z1mlfv9f1d";
++    inherit sha256;
+     name = "${name}.zip";
+   };
+ 
+-  buildInputs = [ atomEnv makeWrapper unzip ];
++  buildInputs = [ atomEnv unzip ];
+ 
+   phases = [ "installPhase" "fixupPhase" ];
+ 
+@@ -35,8 +36,12 @@ in stdenv.mkDerivation rec {
+     unzip -d $out/bin $src
+     patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+     $out/bin/electron
+-    wrapProgram $out/bin/electron \
+-    --prefix "LD_LIBRARY_PATH" : "${atomEnv}/lib:${atomEnv}/lib64"
++  '';
++
++  postFixup = ''
++    patchelf \
++    --set-rpath "${atomEnv}/lib:${atomEnv}/lib64:$out/bin:$(patchelf --print-rpath $out/bin/electron)" \
++    $out/bin/electron
+   '';
+ 
+   meta = with stdenv.lib; {
