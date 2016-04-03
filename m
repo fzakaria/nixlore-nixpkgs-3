@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] input methods: use GTK3_IM_MODULE_FILE
-Date: Sun, 03 Apr 2016 12:08:04 +0000
-Message-ID: <14417.c204952186@nixpkgs.nixlore.dev>
-In-Reply-To: <14417@nixpkgs.nixlore.dev>
-References: <14417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] network-manager: use ping/ping6 from the nix store
+Date: Sun, 03 Apr 2016 12:09:45 +0000
+Message-ID: <14242.c204953306@nixpkgs.nixlore.dev>
+In-Reply-To: <14242@nixpkgs.nixlore.dev>
+References: <14242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14417#issuecomment-204952186
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14242#issuecomment-204953306
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From cursory glance, some of these may be unnecessary (for example, `GTK_DEBUG` or `GTK_TEST_TOUCHSCREEN`). I'm not sure, however.
+@abbradar you probably also want #14421 to avoid 2 massive rebuilds instead of 1.
