@@ -1,15 +1,15 @@
-From: "valeriangalliat" <valeriangalliat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add support for bridged networks in `nixos-container`
-Date: Fri, 18 Mar 2016 15:28:17 +0000
-Message-ID: <5857.c198409082@nixpkgs.nixlore.dev>
-In-Reply-To: <5857@nixpkgs.nixlore.dev>
-References: <5857@nixpkgs.nixlore.dev>
+Subject: Re: Can we make "mtr" use a setuid wrapper?
+Date: Sun, 03 Apr 2016 03:58:48 +0000
+Message-ID: <6034.closed.1459655928@nixpkgs.nixlore.dev>
+In-Reply-To: <6034@nixpkgs.nixlore.dev>
+References: <6034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5857#issuecomment-198409082
-X-GitHub-Login: valeriangalliat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6034
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thnaks @kampfschlaefer, this should solve the problem I had back in the days (#6208)!
+Closed.
