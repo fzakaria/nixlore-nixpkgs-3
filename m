@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Most alternative gem servers actually use /gems/<gem>-<version>.gem
-Date: Sun, 20 Mar 2016 00:32:23 +0000
-Message-ID: <12149.closed.1458433943@nixpkgs.nixlore.dev>
-In-Reply-To: <12149@nixpkgs.nixlore.dev>
-References: <12149@nixpkgs.nixlore.dev>
+Subject: Re: Owncloud webdav issue
+Date: Sun, 03 Apr 2016 22:30:47 +0000
+Message-ID: <12087.c205068187@nixpkgs.nixlore.dev>
+In-Reply-To: <12087@nixpkgs.nixlore.dev>
+References: <12087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12149
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12087#issuecomment-205068187
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Could you elaborate on the breakage?
