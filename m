@@ -1,36 +1,45 @@
-From: "phunehehe" <phunehehe@users.noreply.github.com>
+From: "Hoang Xuan Phu" <phuhimself@phunehehe.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsPackages: remove outdated helm
-Date: Sun, 03 Apr 2016 07:04:00 +0000
-Message-ID: <14420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages: remove outdated helm
+Date: Sun, 03 Apr 2016 07:04:01 +0000
+Message-ID: <14420.patch.9f882729bff0@nixpkgs.nixlore.dev>
+In-Reply-To: <14420@nixpkgs.nixlore.dev>
+References: <14420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14420/commits/9f882729bff0380a171b97cb096c86fb2d7cb60d
 X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true -A emacsPackagesNg.helm`)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [x] Tested compilation of some pkgs that depend on this change using `emacsWithPackages (epkgs: [ epkgs.helm epkgs.helm-projectile ])`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-`helm-20150105` was added in https://github.com/NixOS/nixpkgs/pull/6250, which looks like an abandoned path since we now have automatically generated melpa packages.
-
-Meanwhile, `helm-projectile` (probably among other packages) requires a newer `helm` (one that has `helm-types.el` i.e. 1.7.7 onwards). `helm-1.9.2` is already in `melpa-stable-generated.nix`. This removal makes that work (and hopefully others).
-
-Question: is there any plan for `emacs-packages.nix`? IIUC it's just there for overrides (e.g. when some auto generated melpa packages are broken). If there are melpa generated packages that aren't broken, they should be removed from `emacs-packages.nix`, is that correct?
-
 ---
+ pkgs/top-level/emacs-packages.nix | 16 ----------------
+ 1 file changed, 16 deletions(-)
 
-_Please note, that points are not mandatory, but rather desired._
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14420
-base-commit: bcc8e0ca1e48747cc54cc7c50fbd50bb341d2f89
+diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
+index 49a4c6ffb1e0..3407a92e6a02 100644
+--- a/pkgs/top-level/emacs-packages.nix
++++ b/pkgs/top-level/emacs-packages.nix
+@@ -963,22 +963,6 @@ let
+     };
+   };
+ 
+-  helm = melpaBuild rec {
+-    pname   = "helm";
+-    version = "20150105";
+-    src = fetchFromGitHub {
+-      owner  = "emacs-helm";
+-      repo   = pname;
+-      rev    = "e5608ad86e7ca72446a4b1aa0faf604200ffe895";
+-      sha256 = "0n2kr6pyzcsi8pq6faxz2y8kicz1gmvj98fzzlq3a107dqqp25ay";
+-    };
+-    packageRequires = [ async ];
+-    meta = {
+-      description = "An incremental completion and selection narrowing framework for Emacs";
+-      license = gpl3Plus;
+-    };
+-  };
+-
+   helm-bibtex = melpaBuild rec {
+     pname = "helm-bibtex";
+     version = "20151125";
