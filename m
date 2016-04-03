@@ -1,33 +1,36 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pharo vm: Add cairo as runtime dependency
-Date: Sun, 03 Apr 2016 05:58:49 +0000
-Message-ID: <14414.c204880336@nixpkgs.nixlore.dev>
-In-Reply-To: <14414@nixpkgs.nixlore.dev>
-References: <14414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacsPackages: remove outdated helm
+Date: Sun, 03 Apr 2016 07:04:00 +0000
+Message-ID: <14420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14414#issuecomment-204880336
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14420
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lukego How is `propagatedBuildInput` helping you? Which additional change do you do in your image to make this work? What I do is that I execute this bash function:
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true -A emacsPackagesNg.helm`)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [x] Tested compilation of some pkgs that depend on this change using `emacsWithPackages (epkgs: [ epkgs.helm epkgs.helm-projectile ])`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-``` bash
-function libcairo32 () {
-    find /nix/store/*cairo* -name 'libcairo.so*' | xargs file | grep 'ELF 32' | head -n 1 | cut --delimiter=':' --fields=1 | xclip -in -filter -selection clipboard
-    echo "Path to libcairo.so 32bits copied to clipboard"
-}
-```
+`helm-20150105` was added in https://github.com/NixOS/nixpkgs/pull/6250, which looks like an abandoned path since we now have automatically generated melpa packages.
 
-It copies in the clipboard the path to the `.so` file. This means you have to manually fix all your new images and you have to fix all your old images each time you garbage collect the nix paths. This is far from satisfactory. A better solution would be:
-- all VMs come with a specific text file that would map library names to paths. Something like:
-  
-  ``` json
-  {
-      "cairo": "/nix/store/..",
-      "libgit2": "/nix/store/..."
-  }
-  ```
-- then, the image would look into this file before trying hard-coded paths
+Meanwhile, `helm-projectile` (probably among other packages) requires a newer `helm` (one that has `helm-types.el` i.e. 1.7.7 onwards). `helm-1.9.2` is already in `melpa-stable-generated.nix`. This removal makes that work (and hopefully others).
+
+Question: is there any plan for `emacs-packages.nix`? IIUC it's just there for overrides (e.g. when some auto generated melpa packages are broken). If there are melpa generated packages that aren't broken, they should be removed from `emacs-packages.nix`, is that correct?
+
+---
+
+_Please note, that points are not mandatory, but rather desired._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14420
+base-commit: bcc8e0ca1e48747cc54cc7c50fbd50bb341d2f89
