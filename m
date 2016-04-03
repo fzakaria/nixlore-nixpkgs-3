@@ -1,15 +1,15 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] picosat: 960 -> 965, add proof support
-Date: Sun, 03 Apr 2016 13:57:29 +0000
-Message-ID: <14399.merged.1459691849@nixpkgs.nixlore.dev>
-In-Reply-To: <14399@nixpkgs.nixlore.dev>
-References: <14399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages: remove outdated helm
+Date: Sun, 03 Apr 2016 14:03:55 +0000
+Message-ID: <14420.c204982470@nixpkgs.nixlore.dev>
+In-Reply-To: <14420@nixpkgs.nixlore.dev>
+References: <14420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14420#issuecomment-204982470
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b69564af4fdcf39c133dcd019e144337384f8fa.
+Can you rebase on top of master ? It looks like there is a merge conflict
