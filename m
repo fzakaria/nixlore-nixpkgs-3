@@ -1,69 +1,64 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: "dsferruzza" <dsferruzza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] networkmanager: 1.0.6 -> 1.0.12
-Date: Sun, 03 Apr 2016 10:53:05 +0000
-Message-ID: <14421.patch.64a9bd37e65c@nixpkgs.nixlore.dev>
-In-Reply-To: <14421@nixpkgs.nixlore.dev>
-References: <14421@nixpkgs.nixlore.dev>
+Subject: Can't build wkhtmltopdf since upgraded to 16.03 channel
+Date: Sun, 03 Apr 2016 11:18:28 +0000
+Message-ID: <14422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14421/commits/64a9bd37e65cc7856a5ef4d74be395682699e1e8
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14422
+X-GitHub-Login: dsferruzza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also pulls in networkmanager-applet at 1.0.10 as it is no longer in sync with the NM version.
----
- pkgs/tools/networking/network-manager-applet/default.nix | 6 ++++--
- pkgs/tools/networking/network-manager/default.nix        | 6 ++++--
- 2 files changed, 8 insertions(+), 4 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/networking/network-manager-applet/default.nix b/pkgs/tools/networking/network-manager-applet/default.nix
-index 93ab1266c6ba..d2e2215831b7 100644
---- a/pkgs/tools/networking/network-manager-applet/default.nix
-+++ b/pkgs/tools/networking/network-manager-applet/default.nix
-@@ -6,7 +6,9 @@
- let
-   pn = "network-manager-applet";
-   major = "1.0";
--  version = networkmanager.version;
-+  # With version 1.0.12 of NM, we are no longer in sync
-+  # version = "${networkmanager.version}.10";
-+  version = "${major}.10";
- in
- 
- stdenv.mkDerivation rec {
-@@ -14,7 +16,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pn}/${major}/${name}.tar.xz";
--    sha256 = "1yj0m6fb9v12d0di0rfmk3hx1vmygjkiff2c476rf792sbh56kax";
-+    sha256 = "1szh5jyijxm6z55irkp5s44pwah0nikss40mx7pvpk38m8zaqidh";
-   };
- 
-   configureFlags = [ "--sysconfdir=/etc" ];
-diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
-index c23b818e048f..eeaff6337791 100644
---- a/pkgs/tools/networking/network-manager/default.nix
-+++ b/pkgs/tools/networking/network-manager/default.nix
-@@ -6,16 +6,18 @@
- 
- stdenv.mkDerivation rec {
-   name = "network-manager-${version}";
--  version = "1.0.6";
-+  version = "1.0.12";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/NetworkManager/1.0/NetworkManager-${version}.tar.xz";
--    sha256 = "38ea002403e3b884ffa9aae25aea431d2a8420f81f4919761c83fb92648254bd";
-+    sha256 = "17jan0g5jzp8mrpklyacwdgnnw016m1c5pc4az5im6qhc260yirs";
-   };
- 
-   preConfigure = ''
-     substituteInPlace tools/glib-mkenums --replace /usr/bin/perl ${perl}/bin/perl
-     substituteInPlace src/NetworkManagerUtils.c --replace /sbin/modprobe /run/current-system/sw/sbin/modprobe
-+    substituteInPlace data/84-nm-drivers.rules \
-+      --replace /bin/sh ${stdenv.shell}
-     substituteInPlace data/85-nm-unmanaged.rules \
-       --replace /bin/sh ${stdenv.shell} \
-       --replace /usr/sbin/ethtool ${ethtool}/sbin/ethtool \
+Hi!
+- I tried to upgrade NixOS to the `16.03` channel
+- I got an error while building `wkhtmltopdf`
+- I removed `wkhtmltopdf` from my package list to finish the upgrade
+- I finished the upgrade and rebooted
+- I still can't build `wkhtmltopdf` and get the following error:
+
+```
+building path(s) ‘/nix/store/fyg8qkyflj5wsidzbkwz34kijhfdw58k-wkhtmltopdf-0.12.2.4’
+unpacking sources
+unpacking source archive /nix/store/jk6nqx2jyv3f16bg38kmpwqcg0svr787-wkhtmltopdf
+source root is wkhtmltopdf
+patching sources
+applying patch /nix/store/2b3ar6qspk9y65ml2df5bjzypyb970nj-makefix.patch
+patching file src/image/image.pro
+patching file src/pdf/pdf.pro
+configuring
+building
+make flags: SHELL=/nix/store/w6rc026a5kw9zyvvapqq6li157ckvwq7-bash-4.3-p42/bin/bash
+cd src/lib/ && /nix/store/rr5gf9daz1vfx7z7xsbz0az8685w475a-qt-mod-4.8.6/bin/qmake /tmp/nix-build-wkhtmltopdf-0.12.2.4.drv-0/wkhtmltopdf/src/lib/lib.pro INSTALLBASE=/nix/store/fyg8qkyflj5wsidzbkwz34kijhfdw58k-wkhtmltopdf-0.12.2.4 -o Makefile
+cd src/lib/ && make -f Makefile
+make[1]: Entering directory '/tmp/nix-build-wkhtmltopdf-0.12.2.4.drv-0/wkhtmltopdf/src/lib'
+g++ -c -pipe -O2 -Wall -W -D_REENTRANT -fPIC -DQT4_STATICPLUGIN_TEXTCODECS -DVERSION=0.12.2.4 -DFULL_VERSION=0.12.2.4 -DBUILDING_DLL -DQT_NODLL -DQT_NO_DEBUG -DQT_WEBKIT_LIB -DQT_SVG_LIB -DQT_XMLPATTERNS_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I/nix/store/rr5gf9daz1vfx7z7xsbz0az8685w475a-qt-mod-4.8.6/share/qt-4.8.7/mkspecs/linux-g++ -I. -I/nix/store/rr5gf9daz1vfx7z7xsbz0az8685w475a-qt-mod-4.8.6/include/QtCore -I/nix/store/rr5gf9daz1vfx7z7xsbz0az8685w475a-qt-mod-4.8.6/include/QtNetwork -I/nix/store/rr5gf9daz1vfx7z7xsbz0az8685w475a-qt-mod-4.8.6/include/QtGui -I/nix/store/rr5gf9daz1vfx7z7xsbz0az8685w475a-qt-mod-4.8.6/include/QtXmlPatterns -I/nix/store/rr5gf9daz1vfx7z7xsbz0az8685w475a-qt-mod-4.8.6/include/QtSvg -I/nix/store/rr5gf9daz1vfx7z7xsbz0az8685w475a-qt-mod-4.8.6/include/QtWebKit -I/nix/store/rr5gf9daz1vfx7z7xsbz0az8685w475a-qt-mod-4.8.6/include -I../../include -I. -o loadsettings.o ../lib/loadsettings.cc
+g++ -c -pipe -O2 -Wall -W -D_REENTRANT -fPIC -DQT4_STATICPLUGIN_TEXTCODECS -DVERSION=0.12.2.4 -DFULL_VERSION=0.12.2.4 -DBUILDING_DLL -DQT_NODLL -DQT_NO_DEBUG -DQT_WEBKIT_LIB -DQT_SVG_LIB -DQT_XMLPATTERNS_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I/nix/store/rr5gf9daz1vfx7z7xsbz0az8685w475a-qt-mod-4.8.6/share/qt-4.8.7/mkspecs/linux-g++ -I. -I/nix/store/rr5gf9daz1vfx7z7xsbz0az8685w475a-qt-mod-4.8.6/include/QtCore -I/nix/store/rr5gf9daz1vfx7z7xsbz0az8685w475a-qt-mod-4.8.6/include/QtNetwork -I/nix/store/rr5gf9daz1vfx7z7xsbz0az8685w475a-qt-mod-4.8.6/include/QtGui -I/nix/store/rr5gf9daz1vfx7z7xsbz0az8685w475a-qt-mod-4.8.6/include/QtXmlPatterns -I/nix/store/rr5gf9daz1vfx7z7xsbz0az8685w475a-qt-mod-4.8.6/include/QtSvg -I/nix/store/rr5gf9daz1vfx7z7xsbz0az8685w475a-qt-mod-4.8.6/include/QtWebKit -I/nix/store/rr5gf9daz1vfx7z7xsbz0az8685w475a-qt-mod-4.8.6/include -I../../include -I. -o multipageloader.o ../lib/multipageloader.cc
+In file included from ../lib/multipageloader_p.hh:24:0,
+                 from ../lib/multipageloader.cc:22:
+../lib/multipageloader.hh:30:20: fatal error: QWebPage: No such file or directory
+compilation terminated.
+Makefile:385: recipe for target 'multipageloader.o' failed
+make[1]: *** [multipageloader.o] Error 1
+make[1]: Leaving directory '/tmp/nix-build-wkhtmltopdf-0.12.2.4.drv-0/wkhtmltopdf/src/lib'
+Makefile:41: recipe for target 'sub-src-lib-make_default-ordered' failed
+make: *** [sub-src-lib-make_default-ordered] Error 2
+builder for ‘/nix/store/8yhw5sa5nyj0i09kdyyqypxb8v89w65v-wkhtmltopdf-0.12.2.4.drv’ failed with exit code 2
+cannot build derivation ‘/nix/store/fnfgc47cpw0p6zrqmsci5wsy7axg124l-system-path.drv’: 1 dependencies couldn't be built
+cannot build derivation ‘/nix/store/wslr5dy1v0afrks2r0l6h9gpxsmnvz4w-nixos-system-nixos-hosting-16.03.498.f8a5d1e.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/wslr5dy1v0afrks2r0l6h9gpxsmnvz4w-nixos-system-nixos-hosting-16.03.498.f8a5d1e.drv’ failed
+```
+
+I believe the maintainer of the `wkhtmltopdf` package is @jb55 ; do you have any idea I could try to solve this?
+### Steps to reproduce
+
+I believe you just need to build `wkhtmltopdf` from the `16.03` channel.
+## Technical details
+- System: NixOS `16.03.498.f8a5d1e (Emu)`
+- Nix version: `nix-env (Nix) 1.11.2`
+- Nixpkgs version: `16.03.498.f8a5d1e`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14422
