@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srtp: 1.5.2 -> 1.5.4 for CVE-2015-6360
-Date: Sun, 03 Apr 2016 14:11:08 +0000
-Message-ID: <14425.c204983663@nixpkgs.nixlore.dev>
-In-Reply-To: <14425@nixpkgs.nixlore.dev>
-References: <14425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [WIP] Force no undefined symbols in shared libraries by default
+Date: Sun, 03 Apr 2016 14:14:39 +0000
+Message-ID: <14379.c204984384@nixpkgs.nixlore.dev>
+In-Reply-To: <14379@nixpkgs.nixlore.dev>
+References: <14379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14425#issuecomment-204983663
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14379#issuecomment-204984384
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @wkennington and @7c6f434c to be potential reviewers
+Could you check if #12895 has the same effect? I think bindnow (`ld -z now`) should essentially do the same, i.e. fail hard if there are missing libraries.
