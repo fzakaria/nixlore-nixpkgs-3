@@ -1,69 +1,138 @@
 From: "mucaho" <mkucko@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] electron: make it compatible with vscode
-Date: Sun, 03 Apr 2016 03:42:59 +0000
-Message-ID: <14418.patch.7b06260c1ccf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode: init at 0.10.10
+Date: Sun, 03 Apr 2016 03:43:00 +0000
+Message-ID: <14418.patch.aa38510267ff@nixpkgs.nixlore.dev>
 In-Reply-To: <14418@nixpkgs.nixlore.dev>
 References: <14418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14418/commits/7b06260c1ccfacc43bf9ba6f9209e7679a52b611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14418/commits/aa38510267ffb2e67ec2825b5f74dcb6fe5ea154
 X-GitHub-Login: mucaho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use patchelf instead of wrapProgram to inject lookup path of shared
-libraries.
-Allow the nix expression to be called with optional version argument.
 ---
- pkgs/development/tools/electron/default.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/applications/editors/vscode/default.nix | 97 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  4 +
+ 2 files changed, 101 insertions(+)
+ create mode 100644 pkgs/applications/editors/vscode/default.nix
 
-diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
-index dd7dabf2bf28..aae4b413c3d9 100644
---- a/pkgs/development/tools/electron/default.nix
-+++ b/pkgs/development/tools/electron/default.nix
-@@ -1,7 +1,8 @@
--{ stdenv, fetchurl, buildEnv, makeDesktopItem, makeWrapper, zlib, glib, alsaLib
-+{ stdenv, fetchurl, buildEnv, zlib, glib, alsaLib
- , dbus, gtk, atk, pango, freetype, fontconfig, libgnome_keyring3, gdk_pixbuf
- , cairo, cups, expat, libgpgerror, nspr, gconf, nss, xorg, libcap, unzip
- , systemd, libnotify
-+, version ? "0.36.2", sha256 ? "01d78j8dfrdygm1r141681b3bfz1f1xqg9vddz7j52z1mlfv9f1d", ...
- }:
- let
-   atomEnv = buildEnv {
-@@ -16,15 +17,15 @@ let
-   };
- in stdenv.mkDerivation rec {
-   name = "electron-${version}";
--  version = "0.36.2";
-+  inherit version;
- 
-   src = fetchurl {
-     url = "https://github.com/atom/electron/releases/download/v${version}/electron-v${version}-linux-x64.zip";
--    sha256 = "01d78j8dfrdygm1r141681b3bfz1f1xqg9vddz7j52z1mlfv9f1d";
-+    inherit sha256;
-     name = "${name}.zip";
-   };
- 
--  buildInputs = [ atomEnv makeWrapper unzip ];
-+  buildInputs = [ atomEnv unzip ];
- 
-   phases = [ "installPhase" "fixupPhase" ];
- 
-@@ -35,8 +36,12 @@ in stdenv.mkDerivation rec {
-     unzip -d $out/bin $src
-     patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-     $out/bin/electron
--    wrapProgram $out/bin/electron \
--    --prefix "LD_LIBRARY_PATH" : "${atomEnv}/lib:${atomEnv}/lib64"
-+  '';
+diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
+new file mode 100644
+index 000000000000..c1903f0c5cf2
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/default.nix
+@@ -0,0 +1,97 @@
++{ callPackage, stdenv, fetchurl, makeWrapper
++, jq, xlibs, gtk, python, nodejs
++, ...
++} @ args:
 +
-+  postFixup = ''
-+    patchelf \
-+    --set-rpath "${atomEnv}/lib:${atomEnv}/lib64:$out/bin:$(patchelf --print-rpath $out/bin/electron)" \
-+    $out/bin/electron
-   '';
++let
++  electron = callPackage ../../../development/tools/electron/default.nix (args // rec {
++    version = "0.35.6";
++    sha256 = "1bwn14769nby04zkza9jphsya2p6fjnkm1k2y4h5y2l4gnqdvmx0";
++  });
++in
++  stdenv.mkDerivation rec {
++    name = "vscode-${version}";
++    version = "0.10.10";
++
++    src = fetchurl {
++      url = "https://github.com/Microsoft/vscode/archive/${version}.tar.gz";
++      sha256 = "1mzkip6621111xwwksqjad1kgpbhna4dhpkf6cnj2r18dkk2jmcw";
++    };
++
++    buildInputs = [ makeWrapper jq xlibs.libX11 xlibs.xproto gtk python nodejs electron ];
++
++    extensionGalleryJSON = ''
++      {
++        \"extensionsGallery\": {
++          \"serviceUrl\": \"https://marketplace.visualstudio.com/_apis/public/gallery\",
++          \"cacheUrl\": \"https://vscode.blob.core.windows.net/gallery/index\",
++          \"itemUrl\": \"https://marketplace.visualstudio.com/items\"
++        }
++      }
++    '';
++
++    configurePhase = ''
++      # PATCH SCRIPT SHEBANGS
++      echo "PATCH SCRIPT SHEBANGS"
++      patchShebangs ./scripts
++
++      # ADD EXTENSION GALLERY URLS TO APPLICATION CONFIGURATION
++      echo "AUGMENT APPLICATION CONFIGURATION"
++      echo "$(cat ./product.json) ${extensionGalleryJSON}" | jq -s add  > tmpFile && \
++        mv tmpFile ./product.json
++    '';
++
++    buildPhase  = ''
++      # INSTALL COMPILE- & RUN-TIME DEPENDENCIES
++      echo "INSTALL COMPILE- & RUN-TIME DEPENDENCIES"
++      mkdir -p ./tmp
++      HOME=./tmp ./scripts/npm.sh install
++
++      # COMPILE SOURCES
++      echo "COMPILE SOURCES"
++      ./node_modules/.bin/gulp
++    '';
++
++    doCheck = true;
++    checkPhase = ''
++      # CHECK APPLICATION
++      echo "CHECK APPLICATION"
++      ATOM_SHELL_INTERNAL_RUN_AS_NODE=1 ${electron}/bin/electron ./node_modules/.bin/_mocha
++    '';
++
++    installPhase = ''
++      # COPY FILES NEEDED FOR RUNNING APPLICATION TO OUT DIRECTORY
++      echo "COPY FILES NEEDED FOR RUNNING APPLICATION TO OUT DIRECTORY"
++      mkdir -p "$out"
++      cp -R ./.vscode "$out"/.vscode
++      cp -R ./extensions "$out"/extensions
++      cp -R ./out "$out"/out
++      cp -R ./node_modules "$out"/node_modules
++      cp ./package.json "$out"/package.json
++      cp ./product.json "$out"/product.json
++      cp ./tslint.json "$out"/tslint.json
++      # COPY LEGAL STUFF
++      cp ./LICENSE.txt "$out"/LICENSE.txt
++      cp ./OSSREADME.json "$out"/OSSREADME.json
++      cp ./ThirdPartyNotices.txt "$out"/ThirdPartyNotices.txt
++
++      # CREATE RUNNER SCRIPT
++      echo "CREATE RUNNER SCRIPT"
++      mkdir -p "$out"/bin
++      makeWrapper "${electron}/bin/electron" "$out/bin/vscode" \
++      --set VSCODE_DEV 1 \
++      --add-flags "$out"
++    '';
++
++    meta = with stdenv.lib; {
++      description = "Visual Studio Code is an open source source code editor developed by Microsoft for Windows, Linux and OS X.";
++      longDescription = ''
++        Visual Studio Code is an open source source code editor developed by Microsoft for Windows, Linux and OS X.
++        It includes support for debugging, embedded Git control, syntax highlighting, intelligent code completion, snippets, and code refactoring.
++        It is also customizable, so users can change the editor's theme, keyboard shortcuts, and preferences.
++      '';
++      homepage = http://code.visualstudio.com/;
++      license = licenses.mit;
++      platforms = [ "x86_64-linux" ];
++    };
++  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4628630b533b..fdd9eb8f9e3b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14111,6 +14111,10 @@ in
  
-   meta = with stdenv.lib; {
+   vorbis-tools = callPackage ../applications/audio/vorbis-tools { };
+ 
++  vscode = callPackage ../applications/editors/vscode {
++    gconf = pkgs.gnome.GConf;
++  };
++
+   vue = callPackage ../applications/misc/vue { };
+ 
+   vwm = callPackage ../applications/window-managers/vwm { };
