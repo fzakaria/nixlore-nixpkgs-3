@@ -1,75 +1,19 @@
-From: "yokto" <yokto@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Spellchecking - Hyphenation - Thesaurus
-Date: Sun, 03 Apr 2016 21:16:05 +0000
-Message-ID: <14430@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild dry-run` should sort by package name, not path
+Date: Sun, 03 Apr 2016 21:31:52 +0000
+Message-ID: <14324.c205059468@nixpkgs.nixlore.dev>
+In-Reply-To: <14324@nixpkgs.nixlore.dev>
+References: <14324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14430
-X-GitHub-Login: yokto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14324#issuecomment-205059468
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Spelling - Hyphenation - Thesaurus
+The `dry-build` command is mainly a tool to be used when making changes to the configuration, to get a feel for the implications of the change. Updating via `nixos-rebuild` is an all-or-nothing deal, so I don't see how the ordering of the outputs is of any importance.
 
-Make spellchecking work properly in all languages. I think the focus should be on hunspell.
-FF, Libreoffice, KDE (sonnet) all use hunspell.
-### Relevant Components
-#### spellchecking
-- Hunspell (supersedes MySpell, probably most common, lots of languages)
-- Aspell (supersedes ISpell, probably second most common, lots of languages)
-- HSpell (spell checking for Hebrew)
-- voikko (spell checking for Finnish)
-- Enchant (meta: can use Hunspell/Aspell/HSpell)
-- Sonnet (KDE: can use Hunspell, voikko, HSpell)
-- Firefox (uses Hunspell)
-- LibreOffice (uses Hunspell)
-- ... various others
-#### Hyphenation - Thesaurus (TODO)
-### Current state
-#### Spellchecking
-- _hunspell_: has some languages but not all available / files are found by some programs and not by others
-- _aspell_: (TODO)
-### Sources for hunspell
+Furthermore, `nixos-rebuild` doesn't do any sorting, so you'd either have to add a bunch of logic to the shell script or fix the underlying tooling (which would make this a Nix issue). This is simply not worth it, in my opinion.
 
-_hunspell_: Libreoffice has a nice collection https://github.com/LibreOffice/dictionaries. This also contains Thesaurus and Hyphenation
-
-...
-### Paths
-
-_Aspell_: probably works with the variable $ASPELL_CONF
-
-_Hunspell_: is more problematic because the callee decides on where it searches for the files.
-
-Hunspell files go in (as is the case currently):
-/run/current-system/sw/share/myspell/dict && /run/current-system/sw/share/hunspell/
-~/.nix-profile/share/myspell/dict && ~/.nix-profile/share/hunspell
-
-enchant and firefox (maybe throught enchant) are smart enough to find them there because of $XDG_DATA_DIRS
-
-sonnet (KDEs spellchecker) and LibreOffice are not smart enough.
-
-...
-### Packages
-#### Spellchecking
-
-hunspell-dict-en-us (exist in NixOS)
-aspell-dict-en (exist in NixOS)
-#### Thesaurus
-
-mythes-en (name in Debian)
-#### Hyphenation
-
-hyphen-en (name in Debian)
-#### Meta packages
-
-Should there be meta packages for languages? Or for all languages?
-#### Tasks
-- [ ] make hunspell, hyphen and mythes packages from LibreOffice/dictionaries
-- [ ] ensure files are found for hyphen and mythes
-- [x] fix sonnet: complain upsteam about them not obeying XDG Standard?
-- [ ] fix libreoffice: (TODO)
-- [ ] package: voikko
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/14430
+Now, whether we need better ways of communicating changes between channel updates or whatever is a broader discussion, but the `nixos-rebuild` tool's `dry-build` command isn't the place to start.
