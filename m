@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "NicolasPetton" <NicolasPetton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustc: 1.6.0 -> 1.7.0. Enable Darwin platform.
-Date: Sun, 03 Apr 2016 15:02:31 +0000
-Message-ID: <14408.c204993474@nixpkgs.nixlore.dev>
-In-Reply-To: <14408@nixpkgs.nixlore.dev>
-References: <14408@nixpkgs.nixlore.dev>
+Subject: Re: Firefox 45.0.1 fails to compile
+Date: Sun, 03 Apr 2016 15:28:15 +0000
+Message-ID: <14402.c204995448@nixpkgs.nixlore.dev>
+In-Reply-To: <14402@nixpkgs.nixlore.dev>
+References: <14402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14408#issuecomment-204993474
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14402#issuecomment-204995448
+X-GitHub-Login: NicolasPetton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@retrry I don't generally expect the sandbox stuff to work on OSX right now. We'll fix it eventually, but for now I'd just disregard.
+indeed, that was it. Thank you!
