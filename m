@@ -1,38 +1,82 @@
-From: "mucaho" <mucaho@users.noreply.github.com>
+From: "mucaho" <mkucko@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode: switch to unfree, binary package
-Date: Mon, 04 Apr 2016 16:54:55 +0000
-Message-ID: <14447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] electron: abstract out atom-env
+Date: Mon, 04 Apr 2016 16:54:56 +0000
+Message-ID: <14447.patch.dc2a4e209762@nixpkgs.nixlore.dev>
+In-Reply-To: <14447@nixpkgs.nixlore.dev>
+References: <14447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14447/commits/dc2a4e20976243700e5d684d51e84ec4098c5fb4
 X-GitHub-Login: mucaho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation:
-
-As described in [#14354](https://github.com/NixOS/nixpkgs/issues/14354#issuecomment-205269346), the current `vscode` derivation fails to build on hydra, due to the expression depending on `npm install`.
-There are a lot `nodePackage` dependencies that are missing in the `nixpkgs` collection (some of them must be natively build). I guess that would take quite some effort to get `vscode` to successfully build from source.
-Hence, this PR switches the drv to use the unfree, pre-built binary and patchElf it accordingly. That could be changed in future of course.
-###### Questions:
-
-I don't have a Mac to test this, how does the binary find the shared libraries on a darwin architecture? AFAIU, patchELF only works on linux platforms. Should I remove `darwin` as a build target for this derivation?
-###### Things done:
-- [x] Tested using buildtime sandboxing (`nix-build . --option build-use-chroot true -A vscode`)
-- [x] Tested using runtime sandboxing (`nix-shell -I nixpkgs=. --pure -p vscode`)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` from root of nixpkgs fork
-  - [x] dependent pkg `vscode` compiles & runs
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-Fixes issue #14354
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14447
-base-commit: c5741f5f52247e871e9615ecbd024dd3aafd2548
+ pkgs/development/tools/electron/default.nix  | 25 ++++++--------------
+ pkgs/development/tools/electron/env-atom.nix | 17 +++++++++++++
+ 2 files changed, 24 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/tools/electron/env-atom.nix
+
+diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
+index aae4b413c3d9..d7d338f7f60e 100644
+--- a/pkgs/development/tools/electron/default.nix
++++ b/pkgs/development/tools/electron/default.nix
+@@ -1,27 +1,16 @@
+-{ stdenv, fetchurl, buildEnv, zlib, glib, alsaLib
+-, dbus, gtk, atk, pango, freetype, fontconfig, libgnome_keyring3, gdk_pixbuf
+-, cairo, cups, expat, libgpgerror, nspr, gconf, nss, xorg, libcap, unzip
+-, systemd, libnotify
+-, version ? "0.36.2", sha256 ? "01d78j8dfrdygm1r141681b3bfz1f1xqg9vddz7j52z1mlfv9f1d", ...
+-}:
++{ stdenv, callPackage, fetchurl, unzip
++, ...
++} @ args:
++
+ let
+-  atomEnv = buildEnv {
+-    name = "env-atom";
+-    paths = [
+-      stdenv.cc.cc zlib glib dbus gtk atk pango freetype libgnome_keyring3
+-      fontconfig gdk_pixbuf cairo cups expat libgpgerror alsaLib nspr gconf nss
+-      xorg.libXrender xorg.libX11 xorg.libXext xorg.libXdamage xorg.libXtst
+-      xorg.libXcomposite xorg.libXi xorg.libXfixes xorg.libXrandr
+-      xorg.libXcursor libcap systemd libnotify
+-    ];
+-  };
++  atomEnv = callPackage ./env-atom.nix (args);
+ in stdenv.mkDerivation rec {
+   name = "electron-${version}";
+-  inherit version;
++  version = "0.36.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/atom/electron/releases/download/v${version}/electron-v${version}-linux-x64.zip";
+-    inherit sha256;
++    sha256 = "01d78j8dfrdygm1r141681b3bfz1f1xqg9vddz7j52z1mlfv9f1d";
+     name = "${name}.zip";
+   };
+ 
+diff --git a/pkgs/development/tools/electron/env-atom.nix b/pkgs/development/tools/electron/env-atom.nix
+new file mode 100644
+index 000000000000..6c69b2e52ccb
+--- /dev/null
++++ b/pkgs/development/tools/electron/env-atom.nix
+@@ -0,0 +1,17 @@
++{ stdenv, buildEnv, zlib, glib, alsaLib
++, dbus, gtk, atk, pango, freetype, fontconfig, libgnome_keyring3, gdk_pixbuf
++, cairo, cups, expat, libgpgerror, nspr, gconf, nss, xorg, libcap
++, systemd, libnotify
++, ...
++}:
++
++buildEnv {
++  name = "env-atom";
++  paths = [
++    stdenv.cc.cc zlib glib dbus gtk atk pango freetype libgnome_keyring3
++    fontconfig gdk_pixbuf cairo cups expat libgpgerror alsaLib nspr gconf nss
++    xorg.libXrender xorg.libX11 xorg.libXext xorg.libXdamage xorg.libXtst
++    xorg.libXcomposite xorg.libXi xorg.libXfixes xorg.libXrandr
++    xorg.libXcursor libcap systemd libnotify
++  ];
++}
