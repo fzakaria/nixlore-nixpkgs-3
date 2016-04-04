@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosh: fix segfaulting issue
-Date: Mon, 04 Apr 2016 14:21:26 +0000
-Message-ID: <14441.c205318054@nixpkgs.nixlore.dev>
-In-Reply-To: <14441@nixpkgs.nixlore.dev>
-References: <14441@nixpkgs.nixlore.dev>
+Subject: Re: patchelf now refuses to edit read-only files (was: Citrix Receiver fails to install on 16.03)
+Date: Mon, 04 Apr 2016 14:24:08 +0000
+Message-ID: <14440.c205319263@nixpkgs.nixlore.dev>
+In-Reply-To: <14440@nixpkgs.nixlore.dev>
+References: <14440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14441#issuecomment-205318054
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14440#issuecomment-205319263
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not yet experience any issues with mosh server. I'd would test this in the next two days and report back then, if you don't mind waiting.
+I suspect it's related to https://github.com/NixOS/patchelf/pull/48 cc @darealshinji @edolstra
