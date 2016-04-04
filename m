@@ -1,15 +1,25 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] README: 15.09 -> 16.03
-Date: Mon, 04 Apr 2016 22:02:50 +0000
-Message-ID: <14451.c205516466@nixpkgs.nixlore.dev>
-In-Reply-To: <14451@nixpkgs.nixlore.dev>
-References: <14451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] japa: init at 0.8.4
+Date: Mon, 04 Apr 2016 22:17:55 +0000
+Message-ID: <14458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14451#issuecomment-205516466
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14458
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks :)
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14458
+base-commit: eb860f96974fdf9ad3f9829809236cbecec6bbd0
