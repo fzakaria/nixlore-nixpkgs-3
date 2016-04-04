@@ -1,15 +1,17 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] input methods: use GTK3_IM_MODULE_FILE
-Date: Mon, 04 Apr 2016 12:36:57 +0000
-Message-ID: <14417.c205279267@nixpkgs.nixlore.dev>
-In-Reply-To: <14417@nixpkgs.nixlore.dev>
-References: <14417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Avoid conflicts in emacs withpackages
+Date: Mon, 04 Apr 2016 12:39:30 +0000
+Message-ID: <14429.c205280242@nixpkgs.nixlore.dev>
+In-Reply-To: <14429@nixpkgs.nixlore.dev>
+References: <14429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14417#issuecomment-205279267
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14429#issuecomment-205280242
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It crashes when I try to input to an text field of `uim-pref-gtk` or `uim-pref-gtk3` but not crashes on `firefox-bin` or `emacs`. So it would be fine for daily use.
+> Maybe a better solution would be to create a path in the store with links to all the dependencies and add that single path to site-start.
+
+I agree this would be ideal, but I think this suffices for now. Thanks!
