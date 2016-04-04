@@ -1,31 +1,28 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: open-vm-tools fails to compile on nixos-unstable
-Date: Mon, 04 Apr 2016 06:20:18 +0000
-Message-ID: <14436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloud9: init at 1.0.0-alpha
+Date: Mon, 04 Apr 2016 07:21:23 +0000
+Message-ID: <14437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14436
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14437
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-open-vm-tools fails to build on nixos-unstable
-
-Fails with a lot of `'Bool' does not name a type` messages:
-
-```
-/tmp/nix-build-open-vm-tools-9.10.0-2476743.drv-0/open-vm-tools-9.10.0-2476743/lib/include/unicodeTypes.h:476:1: error: 'Bool' does not name a type
-```
-### Steps to reproduce
-1. Set `services.vmwareGuest.enable = true;`
-2. `nixos-rebuild test`
-## Technical details
-- System: 16.09pre79453.32b7b00 (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: "16.09pre79453.32b7b00"
+I am not very familiar with NPM packaging and this also seems to be a non-standard packaging setup. I would welcome any help to figure out a way to use the proper build tools. I did test this and it works as a service on NixOS.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/14436
+GitHub: https://github.com/NixOS/nixpkgs/pull/14437
+base-commit: bcc8e0ca1e48747cc54cc7c50fbd50bb341d2f89
