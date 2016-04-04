@@ -1,19 +1,16 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: kdepim requires gnupg at runtime
-Date: Mon, 04 Apr 2016 07:23:42 +0000
-Message-ID: <5709.c205171434@nixpkgs.nixlore.dev>
+Date: Mon, 04 Apr 2016 07:41:54 +0000
+Message-ID: <5709.c205177155@nixpkgs.nixlore.dev>
 In-Reply-To: <5709@nixpkgs.nixlore.dev>
 References: <5709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5709#issuecomment-205171434
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5709#issuecomment-205177155
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As long as the program can run without gnupg, it's an optional dependency. That KMail crashes upon use of an optional feature because of a missing binary, is an upstream bug.
-
-All the distributions I've looked at treat gnupg as an optional/recommended dependency, I see no reason why nixpkgs should be different.
-
-Does installing gnupg into the environment fix the problem? If it does, there's nothing more to be done here.
+KMail will crash when you _receive_ a signed mail and dont have gnupg installed. The user has no idea why the crash happens, so the average user cannot fix it. The user does not consciously choose to use gnpgp. KMail is hardcoded to use it when there is a signed mail.
+ I'm a long time kmail user and it took me half an hour to figure out that installing gnupg would fix the issue. You get a mail and when you click on it, kmail crashes.
