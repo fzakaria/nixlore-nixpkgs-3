@@ -1,36 +1,30 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "Svein Ove Aas" <sveina@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gradle: Fix gradle on Linux to find libstdc++.so.6 reference.
-Date: Mon, 04 Apr 2016 20:09:31 +0000
-Message-ID: <14454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gradle: Fix gradle on Linux to find libstdc++.so.6 reference.
+Date: Mon, 04 Apr 2016 20:09:32 +0000
+Message-ID: <14454.patch.58846ffd2753@nixpkgs.nixlore.dev>
+In-Reply-To: <14454@nixpkgs.nixlore.dev>
+References: <14454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14454/commits/58846ffd27538abfd50ff2d4f04ec678540ad8d7
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-Fixes issue #11915
-
-(Unlike the previous fix, this allows gradle to be used from the command line.)
-
-cc @NeQuissimus 
-
 ---
+ pkgs/development/tools/build-managers/gradle/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-_Please note, that points are not mandatory, but rather desired._
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14454
-base-commit: cf39ca1950a8cd6277ca357b862731d1f6db3e19
+diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+index 96477e55d26a..b653aaa92768 100644
+--- a/pkgs/development/tools/build-managers/gradle/default.nix
++++ b/pkgs/development/tools/build-managers/gradle/default.nix
+@@ -14,6 +14,7 @@ rec {
+       test -f $gradle_launcher_jar
+       makeWrapper ${jdk}/bin/java $out/bin/gradle \
+         --set JAVA_HOME ${jdk} \
++        --set LD_LIBRARY_PATH ${stdenv.cc.cc}/lib \
+         --add-flags "-classpath $gradle_launcher_jar org.gradle.launcher.GradleMain"
+     '';
+ 
