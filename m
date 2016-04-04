@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.trivial: add a new importJSON function
-Date: Mon, 04 Apr 2016 11:59:50 +0000
-Message-ID: <13552.c205263771@nixpkgs.nixlore.dev>
-In-Reply-To: <13552@nixpkgs.nixlore.dev>
-References: <13552@nixpkgs.nixlore.dev>
+Subject: Re: NixOS-only packages in nixpkgs
+Date: Mon, 04 Apr 2016 18:08:41 +0000
+Message-ID: <13402.c205425252@nixpkgs.nixlore.dev>
+In-Reply-To: <13402@nixpkgs.nixlore.dev>
+References: <13402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13552#issuecomment-205263771
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13402#issuecomment-205425252
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't thought much about the name, as I could find almost no places to use it.
+I would prefer that nixpkgs gives a warning when trying to do something unsupported. The user may know how to fix that and giving them an error and aborting everything would be annoying.
