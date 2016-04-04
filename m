@@ -1,19 +1,15 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: kdepim requires gnupg at runtime
-Date: Mon, 04 Apr 2016 08:10:26 +0000
-Message-ID: <5709.c205184267@nixpkgs.nixlore.dev>
+Date: Mon, 04 Apr 2016 12:36:17 +0000
+Message-ID: <5709.c205278786@nixpkgs.nixlore.dev>
 In-Reply-To: <5709@nixpkgs.nixlore.dev>
 References: <5709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5709#issuecomment-205184267
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5709#issuecomment-205278786
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right. I think the options are:
- 1) ship code that crashes reproducibly for very normal mail (if you have one signed mail, kmail will always crash on it)
- 2) make gnupg a required dep, is there othere pgp software or is pgp still considered an optional feature for mail clients?
- 3) add a patch that stops the crash in the nix package
- 4) stop shipping kmail
+I am not the maintainer, but I will comment briefly on KDE and Nixpkgs policies. KDE expects downstream distributions to do any integration that is required. In Nixpkgs, we try to provide the best experience for our users by default. In many cases, that means enabling "optional" dependencies by default. The correct solution in this case is to wrap KMail, setting PATH so that it can find gnupg.
