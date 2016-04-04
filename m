@@ -1,15 +1,27 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix typo in service.syncthing.dataDir description.
-Date: Mon, 04 Apr 2016 10:43:35 +0000
-Message-ID: <14426.c205237429@nixpkgs.nixlore.dev>
-In-Reply-To: <14426@nixpkgs.nixlore.dev>
-References: <14426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] travis: init at 1.8.2
+Date: Mon, 04 Apr 2016 10:56:31 +0000
+Message-ID: <14439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14426#issuecomment-205237429
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14439
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Picked to release at 3420ac1b2eff590d1583425f0854fec724a2142c
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14439
+base-commit: 0d39f485f07f0e8583b7183583442021f65dfc32
