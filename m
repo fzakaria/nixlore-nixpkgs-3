@@ -1,34 +1,34 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: imgurbash no longer works (and seems unlikely to get fixed?)
-Date: Mon, 04 Apr 2016 15:18:45 +0000
-Message-ID: <14444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openmpi: patch for legitimate zero size messages
+Date: Mon, 04 Apr 2016 15:20:08 +0000
+Message-ID: <14445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14444
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14445
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Things done:
+- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-The Imgur API has changed.
+This patch is required in order to make python-mpi4py tests pass.
+It is also a bug in the openmpi implementation to see full discussion
+see https://www.open-mpi.org/community/lists/users/2015/11/28030.php
 
-See the discussion in https://aur.archlinux.org/packages/imgurbash/ .
-### Steps to reproduce
+I will be releasing an python-mpi4py change that depends on this patch. 
 
-```
-% nix-shell -p scrot imgurbash --run 't=$(mktemp) ; scrot $t.png ; imgurbash $t.png'
-
-Delete page:
-% curl -Ssf http://imgur.com/api/upload.xml
-curl: (22) The requested URL returned error: 404 Not Found
-%
-```
-## Technical details
-- System: NixOS 16.09pre79453.32b7b00 (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: "16.09pre79453.32b7b00"
+Please note that this patch will NOT be required when openmpi upgrades to 2.0.0.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/14444
+GitHub: https://github.com/NixOS/nixpkgs/pull/14445
+base-commit: 84f3cd3e9bf90720c9d7067ae4f00ba61e4678ad
