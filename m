@@ -1,25 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Instructions to install in home dir result in 404 Not Found
-Date: Mon, 04 Apr 2016 20:39:54 +0000
-Message-ID: <14450.c205484010@nixpkgs.nixlore.dev>
-In-Reply-To: <14450@nixpkgs.nixlore.dev>
-References: <14450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conkeror: 1.0pre-20150730 -> 1.0pre-20160130
+Date: Mon, 04 Apr 2016 20:44:50 +0000
+Message-ID: <14453.c205487408@nixpkgs.nixlore.dev>
+In-Reply-To: <14453@nixpkgs.nixlore.dev>
+References: <14453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14450#issuecomment-205484010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14453#issuecomment-205487408
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See, this is why I think the wiki going down was a good thing. The instructions are a bit unclear, you're supposed to go to hydra and find the latest nix build,not enter the command verbatim.
-
-The _sane_ way to do this, however, is
-
-```
-$ curl https://nixos.org/nix/install | sh
-```
-
-Granted, it's not quite the same, because it installs into `/nix` and not the homedir, but it gives you a single-user nix experience with minimal input.
-
-Given that the wiki is going away, I'm not sure it's even worth updating this page, but I suppose you can do so if you're motivated.
+Would you mind sticking to using the ISO date of the revision? Ideally, versions should satisfy `new_version > old_version`, it's not clear to me that the pattern you're using here will do so. Otherwise, this looks good to me. Presumably, this affects the release as well and so ought to be backported there once merged.
