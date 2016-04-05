@@ -1,29 +1,26 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos 16.03 gitlab won't start
-Date: Tue, 05 Apr 2016 20:39:53 +0000
-Message-ID: <14478.c205980465@nixpkgs.nixlore.dev>
-In-Reply-To: <14478@nixpkgs.nixlore.dev>
-References: <14478@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/15] Backport #14367 and #14389 fixing Sup, sphinx, and xapian to 16.03.
+Date: Tue, 05 Apr 2016 20:42:39 +0000
+Message-ID: <14480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14478#issuecomment-205980465
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14480
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-something else that doesn't make sense to me, this is a fresh install I rm -rf /var/lib/containers/gitlab
+Working on evaluating this. However, if this isn't going to be accepted let me know and I'll cancel it. This isn't a small compile.
+###### Things done:
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-However when I logged in via nixos-container root-login
-
-[root@gitlab:~]# nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
-"15.09.911.53286a8"
-
-Why is it not 16.03 like the core os? is my system somehow tainted?  I was running 15.09 and just upgraded to 16.03.  When I run it locally I get what I would expect
-
-[root@toadman:~]# nixos-version
-16.03.503.3f96280 (Emu)
-[root@toadman:~]# nix-env --version
-nix-env (Nix) 1.11.2
-[root@toadman:~]# nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
-"16.03.503.3f96280"
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14480
+base-commit: 8777eb989a68ed15bbae5ad4d669b484e09a1729
