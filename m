@@ -1,26 +1,47 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] Backport #14367 and #14389 fixing Sup, sphinx, and xapian to 16.03.
-Date: Tue, 05 Apr 2016 20:42:39 +0000
-Message-ID: <14480@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] pythonPackages.imagesize: init at 0.7.0
+Date: Tue, 05 Apr 2016 20:42:40 +0000
+Message-ID: <14480.patch.ef62636311fa@nixpkgs.nixlore.dev>
+In-Reply-To: <14480@nixpkgs.nixlore.dev>
+References: <14480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14480/commits/ef62636311fa32a4f7629b33de66dfcf96877ec5
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working on evaluating this. However, if this isn't going to be accepted let me know and I'll cancel it. This isn't a small compile.
-###### Things done:
-- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 3d8f7ccc09776fc43c0955e46c341a58f75375a4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14480
-base-commit: 8777eb989a68ed15bbae5ad4d669b484e09a1729
+ pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2559d695bfff..66ee7d8ab577 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5917,6 +5917,23 @@ in modules // {
+     };
+   };
+ 
++  imagesize = buildPythonPackage rec {
++    name = "imagesize-${version}";
++    version = "0.7.0";
++
++    src = pkgs.fetchurl {
++      url = "https://pypi.python.org/packages/source/i/imagesize/${name}.tar.gz";
++      sha256 = "0msgz4ncp2nb5nbsxnf8kvxsl6nhwvc3b46ik097fvznl3y10gdv";
++    };
++
++    meta = {
++      description = "Getting image size from png/jpeg/jpeg2000/gif file";
++      homepage = https://github.com/shibukawa/imagesize_py;
++      license = with licenses; [ mit ];
++    };
++
++  };
++
+   imread = buildPythonPackage rec {
+     name = "python-imread-${version}";
+     version = "0.5.1";
