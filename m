@@ -1,31 +1,50 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: running tinc via systemd does not seem to able to use dns
-Date: Tue, 05 Apr 2016 17:52:33 +0000
-Message-ID: <14433.c205918341@nixpkgs.nixlore.dev>
-In-Reply-To: <14433@nixpkgs.nixlore.dev>
-References: <14433@nixpkgs.nixlore.dev>
+Subject: Heroku toolbelt can't find nodejs in your home directory
+Date: Tue, 05 Apr 2016 18:16:25 +0000
+Message-ID: <14477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14433#issuecomment-205918341
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14477
+X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/triton/triton/commit/da08fa64b3900a084a12744a94e3a552260d6bc9
-On Tue, Apr 5, 2016 at 7:02 AM mogorman notifications@github.com wrote:
+## Issue description
 
-> 5c19830
-> https://github.com/NixOS/nixpkgs/commit/5c19830b77c00f87fa67121dadeb16096a6d18e2
-> 
-> so before there was no chroot flag being passed, so tincs default was to
-> set it false. now the service is passing it and setting it to true by
-> default. which is fine it adds more security just a change from 15.07 to
-> 16.03, and at least currently im not sure how to enable this feature and
-> still get dns correctly into the chroot.
-> 
-> —
-> You are receiving this because you are subscribed to this thread.
-> 
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/14433#issuecomment-205821564
+The heroku toolbelt appears to look for nodejs in your home directory, but does not find it.
+### Steps to reproduce
+
+```
+$ nix-shell -p heroku
+
+[nix-shell] $ heroku --version
+heroku-toolbelt/3.42.45 (x86_64-linux) ruby/2.3.0
+heroku-cli/4.28.3-144406a (amd64-linux) go1.6
+=== Installed Plugins
+heroku-apps@1.7.3
+heroku-cli-addons@0.3.0
+heroku-fork@4.1.1
+heroku-git@2.4.5
+heroku-local@5.0.1
+heroku-orgs@1.0.5
+heroku-papertrail@1.0.2
+heroku-pipelines@1.1.2
+heroku-redisgreen
+heroku-run@3.0.0
+heroku-spaces@2.1.2
+heroku-status@2.1.2
+
+[nix-shell] $ heroku logs
+ERROR: fork/exec /home/myusername/.heroku/node-v5.9.1-linux-x64/bin/node: no such file or directory
+
+[nix-shell] $  ls -l /home/myusername/.heroku/node-v5.9.1-linux-x64/bin/node
+-rwxr-xr-x 1 myusername users 25134356 Apr  2 11:51 /home/myusername/.heroku/node-v5.9.1-linux-x64/bin/node
+```
+## Technical details
+- System: 16.03.503.3f96280 (Emu)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: 16.03.503.3f96280
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14477
