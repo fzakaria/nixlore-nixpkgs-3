@@ -1,15 +1,25 @@
-From: "angus-g" <angus-g@users.noreply.github.com>
+From: "hellertime" <hellertime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add Caddy and its NixOS module
-Date: Tue, 05 Apr 2016 01:34:03 +0000
-Message-ID: <11987.c205582824@nixpkgs.nixlore.dev>
-In-Reply-To: <11987@nixpkgs.nixlore.dev>
-References: <11987@nixpkgs.nixlore.dev>
+Subject: Re: timerecurrence not building
+Date: Tue, 05 Apr 2016 03:06:38 +0000
+Message-ID: <11582.c205620585@nixpkgs.nixlore.dev>
+In-Reply-To: <11582@nixpkgs.nixlore.dev>
+References: <11582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11987#issuecomment-205582824
-X-GitHub-Login: angus-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11582#issuecomment-205620585
+X-GitHub-Login: hellertime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I've updated caddy to v0.8.2 (it's actually a commit slightly past that, otherwise there's a lot of dependency awkwardness), and the service is now using ambient capabilities through systemd instead of the capwrap.c program.
+Thanks. I'll have a look.
+
+Sent from my iPhone
+
+> On Apr 4, 2016, at 4:20 PM, Peter Simons notifications@github.com wrote:
+> 
+> @hellertime, this issue has all the information you'll need.
+> 
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly or view it on GitHub
