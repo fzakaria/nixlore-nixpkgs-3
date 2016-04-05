@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: elfutils and stack packages conflict
-Date: Mon, 04 Apr 2016 13:22:18 +0000
-Message-ID: <11494.c205294168@nixpkgs.nixlore.dev>
-In-Reply-To: <11494@nixpkgs.nixlore.dev>
-References: <11494@nixpkgs.nixlore.dev>
+Subject: Re: The SpiderOak version in 15.09 doesn't work cause it is too old.
+Date: Tue, 05 Apr 2016 14:55:59 +0000
+Message-ID: <11229.c205844571@nixpkgs.nixlore.dev>
+In-Reply-To: <11229@nixpkgs.nixlore.dev>
+References: <11229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11494#issuecomment-205294168
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11229#issuecomment-205844571
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra is listed as the maintainer of elfutils
+Fixed in `16.03`.
