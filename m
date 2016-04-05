@@ -1,55 +1,49 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/60] nixos/taskserver: Set up service namespaces
-Date: Tue, 05 Apr 2016 17:20:54 +0000
-Message-ID: <14476.patch.bb7a8197351e@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/60] nixos/taskserver: Improve service dependencies
+Date: Tue, 05 Apr 2016 17:20:55 +0000
+Message-ID: <14476.patch.cf46256bbbf5@nixpkgs.nixlore.dev>
 In-Reply-To: <14476@nixpkgs.nixlore.dev>
 References: <14476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14476/commits/bb7a8197351e151d1e7918fe2c54de705fa65cc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14476/commits/cf46256bbbf559f8cc0c8c9c8a6dd7fdb0af82fd
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Taskserver doesn't need access to the full /dev nor does it need a
-shared /tmp. In addition, the initialisation services don't need network
-access, so let's constrain them to the loopback device.
+Using requiredBy is a bad idea for the initialisation units, because
+whenever the Taskserver service is restarted the initialisation units
+get restarted as well.
+
+Also, make sure taskserver-init.service will be ordered *before*
+taskserver.service.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- nixos/modules/services/misc/taskserver/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ nixos/modules/services/misc/taskserver/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/misc/taskserver/default.nix b/nixos/modules/services/misc/taskserver/default.nix
-index 8054dbe9f662..e0e94dac48f1 100644
+index e0e94dac48f1..261d4d4d4b0d 100644
 --- a/nixos/modules/services/misc/taskserver/default.nix
 +++ b/nixos/modules/services/misc/taskserver/default.nix
-@@ -417,6 +417,9 @@ in {
-         serviceConfig.User = cfg.user;
-         serviceConfig.Group = cfg.group;
-         serviceConfig.PermissionsStartOnly = true;
-+        serviceConfig.PrivateNetwork = true;
-+        serviceConfig.PrivateDevices = true;
-+        serviceConfig.PrivateTmp = true;
+@@ -395,7 +395,8 @@ in {
        };
  
-       systemd.services.taskserver = {
-@@ -437,6 +440,8 @@ in {
-           ExecStart = "@${taskd} taskd server";
-           ExecReload = "${pkgs.coreutils}/bin/kill -USR1 $MAINPID";
-           PermissionsStartOnly = true;
-+          PrivateTmp = true;
-+          PrivateDevices = true;
-           User = cfg.user;
-           Group = cfg.group;
-         };
-@@ -450,6 +455,8 @@ in {
-         description = "Initialize CA for TaskServer";
-         serviceConfig.Type = "oneshot";
-         serviceConfig.UMask = "0077";
-+        serviceConfig.PrivateNetwork = true;
-+        serviceConfig.PrivateTmp = true;
+       systemd.services.taskserver-init = {
+-        requiredBy = [ "taskserver.service" ];
++        wantedBy = [ "taskserver.service" ];
++        before = [ "taskserver.service" ];
+         description = "Initialize Taskserver Data Directory";
  
-         script = ''
-           silent_certtool() {
+         preStart = ''
+@@ -449,7 +450,7 @@ in {
+     })
+     (mkIf needToCreateCA {
+       systemd.services.taskserver-ca = {
+-        requiredBy = [ "taskserver.service" ];
++        wantedBy = [ "taskserver.service" ];
+         after = [ "taskserver-init.service" ];
+         before = [ "taskserver.service" ];
+         description = "Initialize CA for TaskServer";
