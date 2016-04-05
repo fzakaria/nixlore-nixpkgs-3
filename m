@@ -1,37 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] why3: 0.86.3 -> 0.87.0
-Date: Tue, 05 Apr 2016 07:42:21 +0000
-Message-ID: <14468.patch.9dfa26d2cee4@nixpkgs.nixlore.dev>
-In-Reply-To: <14468@nixpkgs.nixlore.dev>
-References: <14468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs25pre: 25.0.50-1b5630e -> 25.0.92
+Date: Tue, 05 Apr 2016 07:57:43 +0000
+Message-ID: <14467.c205709198@nixpkgs.nixlore.dev>
+In-Reply-To: <14467@nixpkgs.nixlore.dev>
+References: <14467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14468/commits/9dfa26d2cee4c5309f24e5cc4a5b5185cccbd08a
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14467#issuecomment-205709198
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/why3/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/science/logic/why3/default.nix b/pkgs/applications/science/logic/why3/default.nix
-index 0eb51ff1620b..7825fc2761ed 100644
---- a/pkgs/applications/science/logic/why3/default.nix
-+++ b/pkgs/applications/science/logic/why3/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name    = "why3-${version}";
--  version = "0.86.3";
-+  version = "0.87.0";
- 
-   src = fetchurl {
--    url    = https://gforge.inria.fr/frs/download.php/file/35537/why3-0.86.3.tar.gz;
--    sha256 = "0sph6i4ga9450bk60wpm5cq3psw3g8xprnac7yjfq64iqz1dyz03";
-+    url    = https://gforge.inria.fr/frs/download.php/file/35643/why3-0.87.0.tar.gz;
-+    sha256 = "0c3vhcb70ay7iwvmq0m25fqh38y40c5x7mki4r9pxf13vgbs3xb0";
-   };
- 
-   buildInputs = (with ocamlPackages; [
+@peti done
