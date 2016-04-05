@@ -1,64 +1,264 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/60] nixos/taskserver: Remove options for log/pidFile
-Date: Tue, 05 Apr 2016 17:20:07 +0000
-Message-ID: <14476.patch.8081c791e97b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/60] nixos/taskserver: Improve module options
+Date: Tue, 05 Apr 2016 17:20:08 +0000
+Message-ID: <14476.patch.6d38a59c2d87@nixpkgs.nixlore.dev>
 In-Reply-To: <14476@nixpkgs.nixlore.dev>
 References: <14476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14476/commits/8081c791e97b05e916a7c8697d3bf795fea5b407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14476/commits/6d38a59c2d87dfdb8a80d38d5f74b3c692c1ce3b
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're aiming for a proper integration into systemd/journald, so we
-really don't want zillions of separate log files flying around in our
-system.
+The descriptions for the options previously seem to be from the
+taskdrc(5) manual page. So in cases where they didn't make sense for us
+I changed the wording a bit (for example for client.deny we don't have a
+"comma-separated list".
 
-Same as with the pidFile. The latter is only needed for taskdctl, which
-is a SysV-style initscript and all of its functionality plus a lot more
-is handled by systemd already.
+Also, I've reordered things a bit for consistency (type, default,
+example and then description) and add missing types, examples and
+docbook tags.
+
+Options that are not used by default now have a null value, so that we
+can generate a configuration file out of all the options defined for the
+module.
+
+The dataDir default value is now /var/lib/taskserver, because it doesn't
+make sense to put just yet another empty subdirectory in it and "data"
+doesn't quite make sense anyway, because it also contains the
+configuration file as well.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- nixos/modules/services/misc/taskserver.nix | 19 -------------------
- 1 file changed, 19 deletions(-)
+ nixos/modules/services/misc/taskserver.nix | 110 ++++++++++++---------
+ 1 file changed, 63 insertions(+), 47 deletions(-)
 
 diff --git a/nixos/modules/services/misc/taskserver.nix b/nixos/modules/services/misc/taskserver.nix
-index 519b6bb30fd9..73d9ef567f45 100644
+index 73d9ef567f45..3be547863e5d 100644
 --- a/nixos/modules/services/misc/taskserver.nix
 +++ b/nixos/modules/services/misc/taskserver.nix
-@@ -73,23 +73,6 @@ in {
-         type = types.bool;
+@@ -9,159 +9,175 @@ in {
+   options = {
+     services.taskserver = {
+ 
+-      enable = mkEnableOption "Taskwarrior server.";
++      enable = mkEnableOption "the Taskwarrior server";
+ 
+       user = mkOption {
++        type = types.str;
+         default = "taskd";
+-        description = "User for taskserver.";
++        description = "User for Taskserver.";
        };
  
--      log = mkOption {
--        default = "/tmp/taskd.log";
--        description = ''
--          Fully-qualified path name to the Taskserver log file.
--        '';
+       group = mkOption {
++        type = types.str;
+         default = "taskd";
+-        description = "Group for taskserver.";
++        description = "Group for Taskserver.";
+       };
+ 
+       dataDir = mkOption {
+-        default = "/var/lib/taskserver/data/";
+-        description = "Data directory for taskserver.";
+         type = types.path;
++        default = "/var/lib/taskserver";
++        description = "Data directory for Taskserver.";
+       };
+ 
+       caCert = mkOption {
+-        description = "Fully qualified path to the CA certificate. Optional.";
+-        type = types.path;
++        type = types.nullOr types.path;
++        default = null;
++        description = "Fully qualified path to the CA certificate.";
+       };
+ 
+       ciphers = mkOption {
+-        default = "NORMAL";
++        type = types.nullOr types.string;
++        default = null;
++        example = "NORMAL";
+         description = ''
+-          List of GnuTLS ciphers to use. See your
+-          GnuTLS documentation for full details.
++          List of GnuTLS ciphers to use. See the GnuTLS documentation for full
++          details.
+         '';
 -        type = types.string;
--      };
--
--      pidFile = mkOption {
--        default = "/tmp/taskd.pid";
--        description = ''
--          Fully-qualified path name to the Taskserver PID file. This is used
--          by the 'taskdctl' script to start/stop the daemon.
--        '';
--        type = types.string;
--      };
--
+       };
+ 
+       confirmation = mkOption {
++        type = types.bool;
+         default = true;
+         description = ''
+           Determines whether certain commands are confirmed.
+         '';
+-        type = types.bool;
+       };
+ 
+       debug = mkOption {
++        type = types.bool;
+         default = false;
+         description = ''
+           Logs debugging information.
+         '';
+-        type = types.bool;
+       };
+ 
+       extensions = mkOption {
++        type = types.nullOr types.path;
++        default = null;
+         description = ''
+-          Fully qualified path of the Taskserver extension scripts.  Currently
+-          there are none.
++          Fully qualified path of the Taskserver extension scripts.
++          Currently there are none.
+         '';
+-        type = types.path;
+       };
+ 
+       ipLog = mkOption {
+-        default = true;
++        type = types.bool;
++        default = false;
+         description = ''
+           Logs the IP addresses of incoming requests.
+         '';
+-        type = types.bool;
+       };
+ 
        queueSize = mkOption {
++        type = types.int;
          default = 10;
          description = ''
-@@ -221,8 +204,6 @@ in {
-               $file "${cfg.dataDir}/$file.pem"
-           done
+-          Size of the connection backlog.  See 'man listen'.
++          Size of the connection backlog, see <citerefentry>
++            <refentrytitle>listen</refentrytitle>
++            <manvolnum>2</manvolnum>
++          </citerefentry>.
+         '';
+-        type = types.int;
+       };
  
--          ${pkgs.taskserver}/bin/taskd config --force log "${cfg.log}"
--          ${pkgs.taskserver}/bin/taskd config --force pid.file "${cfg.pidFile}"
-           ${pkgs.taskserver}/bin/taskd config --force server ${cfg.server.host}:${toString cfg.server.port}
+       requestLimit = mkOption {
++        type = types.int;
+         default = 1048576;
+         description = ''
+           Size limit of incoming requests, in bytes.
+         '';
+-        type = types.int;
+       };
  
-           touch "${cfg.dataDir}/.is_initialized"
+       client = {
+ 
+         allow = mkOption {
+-          default = [ "[Tt]ask [2-9]+" ];
++          type = types.listOf types.str;
++          default = [];
++          example = [ "[Tt]ask [2-9]+" ];
+           description = ''
+-             A comma-separated list of regular expressions that are matched
+-             against the reported client id (such as "task 2.3.0").  The values
+-             'all' or 'none' have special meaning. Overidden by any
+-             'client.deny' entry.
++            A list of regular expressions that are matched against the reported
++            client id (such as <literal>task 2.3.0</literal>).
++
++            The values <literal>all</literal> or <literal>none</literal> have
++            special meaning. Overidden by any entry in the option
++            <option>services.taskserver.client.deny</option>.
+           '';
+-          type = types.listOf types.str;
+         };
+ 
+         cert = mkOption {
++          type = types.nullOr types.path;
++          default = null;
+           description = ''
+-             Fully qualified path of the client cert.  This is used by the
+-             'client' command.
++            Fully qualified path of the client cert. This is used by the
++            <command>client</command> command.
+           '';
+-          type = types.path;
+         };
+ 
+         deny = mkOption {
+-          default = [ "[Tt]ask [2-9]+" ];
++          type = types.listOf types.str;
++          default = [];
++          example = [ "[Tt]ask [2-9]+" ];
+           description = ''
+-            A comma-separated list of regular expressions that are matched
+-            against the reported client id (such as "task 2.3.0"). The values
+-            'all' or 'none' have special meaning.  Any 'client.deny' entry
+-            overrides any 'client.allow' entry.
++            A list of regular expressions that are matched against the reported
++            client id (such as <literal>task 2.3.0</literal>).
++
++            The values <literal>all</literal> or <literal>none</literal> have
++            special meaning. Any entry here overrides these in
++            <option>services.taskserver.client.allow</option>.
+           '';
+-          type = types.listOf types.str;
+         };
+ 
+       };
+ 
+       server = {
+         host = mkOption {
++          type = types.string;
+           default = "localhost";
+           description = ''
+             The address (IPv4, IPv6 or DNS) of the Taskserver.
+           '';
+-          type = types.string;
+         };
+ 
+         port = mkOption {
++          type = types.int;
+           default = 53589;
+           description = ''
+-            Portnumber of the Taskserver.
++            Port number of the Taskserver.
+           '';
+-          type = types.int;
+         };
+ 
+         cert = mkOption {
++          type = types.nullOr types.path;
++          default = null;
+           description = "Fully qualified path to the server certificate";
+-          type = types.path;
+         };
+ 
+         crl = mkOption {
++          type = types.nullOr types.path;
++          default = null;
+           description = ''
+-            Fully qualified path to the server certificate
+-            revocation list.
++            Fully qualified path to the server certificate revocation list.
+           '';
+-          type = types.path;
+         };
+ 
+         key = mkOption {
++          type = types.nullOr types.path;
++          default = null;
+           description = ''
+             Fully qualified path to the server key.
+ 
+-            Note that sending the HUP signal to the Taskserver
+-            causes a configuration file reload before the next
+-            request is handled.
++            Note that reloading the <literal>taskserver.service</literal> causes
++            a configuration file reload before the next request is handled.
+           '';
+-          type = types.path;
+         };
+       };
+     };
