@@ -1,71 +1,19 @@
-From: "Tim Steinbach" <tim.steinbach@exinda.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liquibase: init at 3.4.2
-Date: Tue, 05 Apr 2016 14:22:24 +0000
-Message-ID: <14473.patch.54d93ab15a46@nixpkgs.nixlore.dev>
-In-Reply-To: <14473@nixpkgs.nixlore.dev>
-References: <14473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle: Fix gradle on Linux to find libstdc++.so.6 reference.
+Date: Tue, 05 Apr 2016 14:26:40 +0000
+Message-ID: <14454.c205832687@nixpkgs.nixlore.dev>
+In-Reply-To: <14454@nixpkgs.nixlore.dev>
+References: <14454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14473/commits/54d93ab15a46dd82aa8aa5ca7ec3e37088ba63d9
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14454#issuecomment-205832687
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/database/liquibase/default.nix      | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/tools/database/liquibase/default.nix
+> What's the context of the build where you would like this work? Is it using a nix-shell development environment? Can the recommended practice in those cases just be to add a shellHook which sets LD_LIBRARY_PATH appropriately for the native plugin dependencies which the build ends up pulling in?
 
-diff --git a/pkgs/development/tools/database/liquibase/default.nix b/pkgs/development/tools/database/liquibase/default.nix
-new file mode 100644
-index 000000000000..7d89555085d7
---- /dev/null
-+++ b/pkgs/development/tools/database/liquibase/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchurl, jre, makeWrapper }:
-+
-+stdenv.mkDerivation rec {
-+  name = "${pname}-${version}";
-+  pname = "liquibase";
-+  version = "3.4.2";
-+
-+  src = fetchurl {
-+    url = "https://github.com/liquibase/liquibase/releases/download/${pname}-parent-${version}/${name}-bin.tar.gz";
-+    sha256 = "1kvxqjz8jmqpmb1clhp2asxmgfk6ynqjir8fldc321v9a5wnqby5";
-+  };
-+
-+  buildInputs = [ jre makeWrapper ];
-+
-+  unpackPhase = ''
-+    tar xfz ${src}
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/{bin,lib,sdk}
-+    mv ./* $out/
-+    wrapProgram $out/liquibase --prefix PATH ":" ${jre}/bin --set LIQUIBASE_HOME $out;
-+    ln -s $out/liquibase $out/bin/liquibase
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Version Control for your database";
-+    homepage = "http://www.liquibase.org/";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ nequissimus ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b336c9f1a87..3891c41048c3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4464,6 +4464,8 @@ in
- 
-   lessc = callPackage ../development/compilers/lessc { };
- 
-+  liquibase = callPackage ../development/tools/database/liquibase { };
-+
-   llvm = llvmPackages.llvm;
- 
-   llvm_38 = llvmPackages_38.llvm;
+Running gradle through IDEA, or running gradle from the normal command-line. In either case nix-shell isn't invoked.
+
+It's normal for native gradle plugins to depend on libstdc++, as they're written in C++. It's not normal for them to depend on anything else, as no other libraries can normally be assumed to exist.
