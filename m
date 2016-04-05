@@ -1,16 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] japa: init at 0.8.4
-Date: Tue, 05 Apr 2016 19:09:03 +0000
-Message-ID: <14458.c205951470@nixpkgs.nixlore.dev>
-In-Reply-To: <14458@nixpkgs.nixlore.dev>
-References: <14458@nixpkgs.nixlore.dev>
+Subject: Re: running tinc via systemd does not seem to able to use dns
+Date: Tue, 05 Apr 2016 19:13:58 +0000
+Message-ID: <14433.c205953715@nixpkgs.nixlore.dev>
+In-Reply-To: <14433@nixpkgs.nixlore.dev>
+References: <14433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14458#issuecomment-205951470
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14433#issuecomment-205953715
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga like so?
-I can squash the commits if you want.
+that looks like a good fix if chroot is enabled we should do that
