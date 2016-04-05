@@ -1,17 +1,25 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: running tinc via systemd does not seem to able to use dns
-Date: Tue, 05 Apr 2016 14:01:59 +0000
-Message-ID: <14433.c205821564@nixpkgs.nixlore.dev>
-In-Reply-To: <14433@nixpkgs.nixlore.dev>
-References: <14433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liquibase: init at 3.4.2
+Date: Tue, 05 Apr 2016 14:22:23 +0000
+Message-ID: <14473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14433#issuecomment-205821564
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14473
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/commit/5c19830b77c00f87fa67121dadeb16096a6d18e2
+###### Things done:
+- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-so before there was no chroot flag being passed, so tincs default was to set it false.  now the service is passing it and setting it to true by default.  which is fine it adds more security just a change from 15.07 to 16.03, and at least currently im not sure how to enable this feature and still get dns correctly into the chroot.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14473
+base-commit: 81e23c5ab1c492ea1732919abb9a8a2b77d9f9c1
