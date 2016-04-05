@@ -1,45 +1,31 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] pythonPackages.ColanderAlchemy: 0.2.0 -> 0.3.3
-Date: Tue, 05 Apr 2016 12:48:04 +0000
-Message-ID: <14471.patch.7da757abfbe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] pythonPackages.pymysqlsa: update sqlalchemy dependency
+Date: Tue, 05 Apr 2016 12:48:05 +0000
+Message-ID: <14471.patch.3d7d1c4d73c7@nixpkgs.nixlore.dev>
 In-Reply-To: <14471@nixpkgs.nixlore.dev>
 References: <14471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14471/commits/7da757abfbe3b745e5ee3e028b22db5364ed5f20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14471/commits/3d7d1c4d73c72e029a4447ebece70ca4cc687ee2
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d99977c54b5d..4d5787159d2b 100644
+index 4d5787159d2b..0976ff3dc26f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3383,18 +3383,16 @@ in modules // {
+@@ -12438,7 +12438,7 @@ in modules // {
+     name = "pymysqlsa-${version}";
+     version = "1.0";
  
- 
-   ColanderAlchemy = buildPythonPackage rec {
--    name = "ColanderAlchemy-0.2.0";
-+    name = "ColanderAlchemy-${version}";
-+    version = "0.3.3";
+-    propagatedBuildInputs = with self; [ pymysql sqlalchemy9 ];
++    propagatedBuildInputs = with self; [ pymysql sqlalchemy ];
  
      src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/C/ColanderAlchemy/${name}.tar.gz";
--      sha256 = "d10e97b5f4648dcdc38c5e5c9f9b77fe39c8fa7f594d89d558b0d82e5631bfd7";
-+      sha256 = "11wcni2xmfmy001rj62q2pwf305vvngkrfm5c4zlwvgbvlsrvnnw";
-     };
- 
-     buildInputs = with self; [ unittest2 ];
--    propagatedBuildInputs = with self; [ colander sqlalchemy9 ];
--
--    # string: argument name cannot be overridden via info kwarg.
--    doCheck = false;
-+    propagatedBuildInputs = with self; [ colander sqlalchemy ];
- 
-     meta = {
-       description = "Autogenerate Colander schemas based on SQLAlchemy models";
+       url = "https://pypi.python.org/packages/source/p/pymysql_sa/pymysql_sa-1.0.tar.gz";
