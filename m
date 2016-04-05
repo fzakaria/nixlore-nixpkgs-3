@@ -1,49 +1,37 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/60] nixos/taskserver: Fix wrong option doc references
-Date: Tue, 05 Apr 2016 17:20:57 +0000
-Message-ID: <14476.patch.e06dd999f785@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/60] nixos/taskserver/helper: Fix docstring of add_user
+Date: Tue, 05 Apr 2016 17:20:58 +0000
+Message-ID: <14476.patch.394e64e4fbc7@nixpkgs.nixlore.dev>
 In-Reply-To: <14476@nixpkgs.nixlore.dev>
 References: <14476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14476/commits/e06dd999f7858c7a924cec552bcd5ac90193e00d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14476/commits/394e64e4fbc7ff4f77fd241d5811acf2bdd5a998
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The options client.allow and client.deny are gone since the commit
-8b793d1916387c67f8eeb137789b1b41a1f94537, so let's fix that.
+We have already revamped the CLI subcommands in commit
+e2383b84f88e0e7d35f6a3a846b54c69e3bee6ee.
 
-No feature changes, only fixes the descriptions of allowedClientIDs and
-disallowedClientIDs.
+This was just an artifact that was left because of this.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- nixos/modules/services/misc/taskserver/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/misc/taskserver/helper-tool.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/taskserver/default.nix b/nixos/modules/services/misc/taskserver/default.nix
-index 4d3afdeedfa7..0b86b42f2cc7 100644
---- a/nixos/modules/services/misc/taskserver/default.nix
-+++ b/nixos/modules/services/misc/taskserver/default.nix
-@@ -303,7 +303,7 @@ in {
+diff --git a/nixos/modules/services/misc/taskserver/helper-tool.py b/nixos/modules/services/misc/taskserver/helper-tool.py
+index f5d3c2ecbd37..03e7cdf8987a 100644
+--- a/nixos/modules/services/misc/taskserver/helper-tool.py
++++ b/nixos/modules/services/misc/taskserver/helper-tool.py
+@@ -570,7 +570,7 @@ def add_user(organisation, user):
+     and print the key of the new user.
  
-           The values <literal>all</literal> or <literal>none</literal> have
-           special meaning. Overidden by any entry in the option
--          <option>services.taskserver.client.deny</option>.
-+          <option>services.taskserver.disallowedClientIDs</option>.
-         '';
-       };
- 
-@@ -316,8 +316,8 @@ in {
-           client id (such as <literal>task 2.3.0</literal>).
- 
-           The values <literal>all</literal> or <literal>none</literal> have
--          special meaning. Any entry here overrides these in
--          <option>services.taskserver.client.allow</option>.
-+          special meaning. Any entry here overrides those in
-+          <option>services.taskserver.allowedClientIDs</option>.
-         '';
-       };
- 
+     The client certificate along with it's public key can be shown via the
+-    'export-user' subcommand.
++    'user export' subcommand.
+     """
+     userobj = organisation.add_user(user)
+     if userobj is None:
