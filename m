@@ -1,99 +1,76 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/60] nixos/taskserver: Move .pki.fqdn to .fqdn
-Date: Tue, 05 Apr 2016 17:20:30 +0000
-Message-ID: <14476.patch.3affead91bd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/60] nixos/taskserver: Move .trust out of .pki
+Date: Tue, 05 Apr 2016 17:20:31 +0000
+Message-ID: <14476.patch.6df374910f64@nixpkgs.nixlore.dev>
 In-Reply-To: <14476@nixpkgs.nixlore.dev>
 References: <14476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14476/commits/3affead91bd15345788554bdf1157393488a514e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14476/commits/6df374910f64cd66b3d55652a4c2368c418dca50
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not necessarily related to the PKI options, because this is also
-used for setting the server address on the Taskwarrior client.
-
-So if someone doesn't have his/her own certificates from another CA, all
-options that need to be adjusted are in .pki. And if someone doesn't
-want to bother with getting certificates from another CA, (s)he just
-doesn't set anything in .pki.
+This is clearly a server configuration option and has nothing to do with
+certificate creation and signing, so let's move it away from the .pki
+namespace.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- .../services/misc/taskserver/default.nix      | 25 +++++++++----------
- nixos/tests/taskserver.nix                    |  2 +-
- 2 files changed, 13 insertions(+), 14 deletions(-)
+ .../services/misc/taskserver/default.nix      | 28 +++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
 diff --git a/nixos/modules/services/misc/taskserver/default.nix b/nixos/modules/services/misc/taskserver/default.nix
-index 063002167cf5..c5c3600c1a61 100644
+index c5c3600c1a61..4dc5027b4bda 100644
 --- a/nixos/modules/services/misc/taskserver/default.nix
 +++ b/nixos/modules/services/misc/taskserver/default.nix
-@@ -88,8 +88,7 @@ let
-         src = ./helper-tool.py;
-         certtool = "${pkgs.gnutls}/bin/certtool";
-         inherit taskd;
--        inherit (cfg) dataDir user group;
--        inherit (cfg.pki) fqdn;
-+        inherit (cfg) dataDir user group fqdn;
-       }}" > "$out/main.py"
-       cat > "$out/setup.py" <<EOF
-       from setuptools import setup
-@@ -253,16 +252,16 @@ in {
+@@ -44,7 +44,7 @@ let
+     ${mkConfLine "server.crl" cfg.pki.crl}
+ 
+     # certificates
+-    ${mkConfLine "trust" cfg.pki.trust}
++    ${mkConfLine "trust" cfg.trust}
+     ${if needToCreateCA then ''
+       ca.cert = ${cfg.dataDir}/keys/ca.cert
+       server.cert = ${cfg.dataDir}/keys/server.cert
+@@ -261,6 +261,19 @@ in {
          '';
        };
  
--      pki = {
--        fqdn = mkOption {
--          type = types.str;
--          default = "localhost";
--          description = ''
--            The fully qualified domain name of this server, which is used as the
--            common name in the certificates.
--          '';
--        };
-+      fqdn = mkOption {
-+        type = types.str;
-+        default = "localhost";
++      trust = mkOption {
++        type = types.enum [ "allow all" "strict" ];
++        default = "strict";
 +        description = ''
-+          The fully qualified domain name of this server, which is also used
-+          as the common name in the certificates.
++          Determines how client certificates are validated.
++
++          The value <literal>allow all</literal> performs no client
++          certificate validation. This is not recommended. The value
++          <literal>strict</literal> causes the client certificate to be
++          validated against a CA.
 +        '';
 +      };
- 
-+      pki = {
++
+       pki = {
          cert = mkOption {
            type = types.nullOr types.path;
-           default = null;
-@@ -345,7 +344,7 @@ in {
-             --outfile "${cfg.dataDir}/keys/ca.key"
-           ${pkgs.gnutls}/bin/certtool -s \
-             --template "${pkgs.writeText "taskserver-ca.template" ''
--              cn = ${cfg.pki.fqdn}
-+              cn = ${cfg.fqdn}
-               cert_signing_key
-               ca
-             ''}" \
-@@ -363,7 +362,7 @@ in {
- 
-           ${pkgs.gnutls}/bin/certtool -c \
-             --template "${pkgs.writeText "taskserver-cert.template" ''
--              cn = ${cfg.pki.fqdn}
-+              cn = ${cfg.fqdn}
-               tls_www_server
-               encryption_key
-               signing_key
-diff --git a/nixos/tests/taskserver.nix b/nixos/tests/taskserver.nix
-index ad8347a3987e..1a9c8dfaca25 100644
---- a/nixos/tests/taskserver.nix
-+++ b/nixos/tests/taskserver.nix
-@@ -6,7 +6,7 @@ import ./make-test.nix {
-       networking.firewall.enable = false;
-       services.taskserver.enable = true;
-       services.taskserver.listenHost = "::";
--      services.taskserver.pki.fqdn = "server";
-+      services.taskserver.fqdn = "server";
-       services.taskserver.organisations = {
-         testOrganisation.users = [ "alice" "foo" ];
-         anotherOrganisation.users = [ "bob" ];
+@@ -292,19 +305,6 @@ in {
+             a configuration file reload before the next request is handled.
+           '';
+         };
+-
+-        trust = mkOption {
+-          type = types.enum [ "allow all" "strict" ];
+-          default = "strict";
+-          description = ''
+-            Determines how client certificates are validated.
+-
+-            The value <literal>allow all</literal> performs no client
+-            certificate validation. This is not recommended. The value
+-            <literal>strict</literal> causes the client certificate to be
+-            validated against a CA.
+-          '';
+-        };
+       };
+     };
+   };
