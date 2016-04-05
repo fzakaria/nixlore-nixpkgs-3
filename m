@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Backport #14367 and #14389 fixing Sup, sphinx, and xapian to 16.03.
-Date: Tue, 05 Apr 2016 21:47:13 +0000
-Message-ID: <14480.c205997647@nixpkgs.nixlore.dev>
-In-Reply-To: <14480@nixpkgs.nixlore.dev>
-References: <14480@nixpkgs.nixlore.dev>
+Subject: Re: 16.03 stage-1-init.sh should not be testing for `logCommands`
+Date: Tue, 05 Apr 2016 21:54:40 +0000
+Message-ID: <14386.closed.1459893280@nixpkgs.nixlore.dev>
+In-Reply-To: <14386@nixpkgs.nixlore.dev>
+References: <14386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14480#issuecomment-205997647
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14386
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK I'm ... somewhat ... ? ... of the way through nox-rebuild.
+Closed.
