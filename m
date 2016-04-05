@@ -1,15 +1,15 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: running tinc via systemd does not seem to able to use dns
-Date: Tue, 05 Apr 2016 19:13:58 +0000
-Message-ID: <14433.c205953715@nixpkgs.nixlore.dev>
-In-Reply-To: <14433@nixpkgs.nixlore.dev>
-References: <14433@nixpkgs.nixlore.dev>
+Subject: Re: Heroku toolbelt can't find nodejs in your home directory
+Date: Tue, 05 Apr 2016 19:20:25 +0000
+Message-ID: <14477.c205956279@nixpkgs.nixlore.dev>
+In-Reply-To: <14477@nixpkgs.nixlore.dev>
+References: <14477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14433#issuecomment-205953715
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14477#issuecomment-205956279
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that looks like a good fix if chroot is enabled we should do that
+Fixed in #13914
