@@ -1,17 +1,17 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove ruby_2_1 constraint on hruby
-Date: Mon, 04 Apr 2016 21:34:24 +0000
-Message-ID: <13920.c205506835@nixpkgs.nixlore.dev>
-In-Reply-To: <13920@nixpkgs.nixlore.dev>
-References: <13920@nixpkgs.nixlore.dev>
+Subject: Re: Add MAINTAINERS file + associated policy / tools
+Date: Tue, 05 Apr 2016 09:41:59 +0000
+Message-ID: <13602.c205732161@nixpkgs.nixlore.dev>
+In-Reply-To: <13602@nixpkgs.nixlore.dev>
+References: <13602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13920#issuecomment-205506835
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13602#issuecomment-205732161
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti @zimbatm Thanks my bad. I have just learned the hard way the limit of github repository search ;-)
+I'd like to push this forward and help with the implementation. We need to get maintainer-ship (a bit) under control. 
 
-I will need to read some doc to understand how `hackage2nix` figures out the system dependencies.
+@edolstra any objections writing the policy logic in Nix reusing maintainers.nix?
