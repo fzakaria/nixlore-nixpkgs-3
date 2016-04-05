@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] japa: init at 0.8.4
-Date: Tue, 05 Apr 2016 23:14:51 +0000
-Message-ID: <14458.merged.1459898091@nixpkgs.nixlore.dev>
-In-Reply-To: <14458@nixpkgs.nixlore.dev>
-References: <14458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add option to restrict process information to process owners
+Date: Tue, 05 Apr 2016 23:50:57 +0000
+Message-ID: <14372.c206039223@nixpkgs.nixlore.dev>
+In-Reply-To: <14372@nixpkgs.nixlore.dev>
+References: <14372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14372#issuecomment-206039223
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76ad245b8ed363019e00ebdd848f97e37a487337.
+I've changed the implementation to a `systemd.service` that undoes the process hiding on stop. Also, I've added an option to make members of a named group exempt from process hiding. Will do some vm testing and then merge (in a squashed form, ofc) barring objections.
