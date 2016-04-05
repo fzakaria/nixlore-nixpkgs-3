@@ -1,51 +1,38 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/60] nixos/taskserver: Generate a cert revocation list
-Date: Tue, 05 Apr 2016 17:20:40 +0000
-Message-ID: <14476.patch.b6643102d61b@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/60] nixos/taskserver: Add a command to reload service
+Date: Tue, 05 Apr 2016 17:20:41 +0000
+Message-ID: <14476.patch.3008836feeed@nixpkgs.nixlore.dev>
 In-Reply-To: <14476@nixpkgs.nixlore.dev>
 References: <14476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14476/commits/b6643102d61b466b0395c8f89eab3acfc2c2438d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14476/commits/3008836feeed905908027c0d36340bc4b64246f5
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we want to revoke client certificates and want the server to actually
-notice the revocation, we need to have a valid certificate revocation
-list.
+Unfortunately we don't have a better way to check whether the reload has
+been done successfully, but at least we now *can* reload it without
+figuring out the exact signal to send to the process.
 
-Right now the expiration_days is set to 10 years, but that's merely to
-actually get certtool to actually generate the CRL without trying to
-prompt for user input.
+Note that on reload, Taskserver will not reload the CRL file. For that
+to work, a full restart needs to be done.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- nixos/modules/services/misc/taskserver/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ nixos/modules/services/misc/taskserver/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/nixos/modules/services/misc/taskserver/default.nix b/nixos/modules/services/misc/taskserver/default.nix
-index b0e05340e3b7..e2a2b896ec6a 100644
+index e2a2b896ec6a..3a53431939bc 100644
 --- a/nixos/modules/services/misc/taskserver/default.nix
 +++ b/nixos/modules/services/misc/taskserver/default.nix
-@@ -397,6 +397,19 @@ in {
-             "${cfg.dataDir}/keys/server.cert"
-         fi
+@@ -454,6 +454,7 @@ in {
  
-+        if [ ! -e "${cfg.dataDir}/keys/server.crl" ]; then
-+          ${pkgs.gnutls}/bin/certtool --generate-crl \
-+            --template "${pkgs.writeText "taskserver-crl.template" ''
-+              expiration_days = 3650
-+            ''}" \
-+            --load-ca-privkey "${cfg.dataDir}/keys/ca.key" \
-+            --load-ca-certificate "${cfg.dataDir}/keys/ca.cert" \
-+            --outfile "${cfg.dataDir}/keys/server.crl"
-+
-+          chgrp "${cfg.group}" "${cfg.dataDir}/keys/server.crl"
-+          chmod g+r "${cfg.dataDir}/keys/server.crl"
-+        fi
-+
-         chmod go+x "${cfg.dataDir}/keys"
-       '';
-     };
+       serviceConfig = {
+         ExecStart = "@${taskd} taskd server";
++        ExecReload = "${pkgs.coreutils}/bin/kill -USR1 $MAINPID";
+         PermissionsStartOnly = true;
+         User = cfg.user;
+         Group = cfg.group;
