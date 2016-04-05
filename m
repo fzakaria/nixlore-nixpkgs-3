@@ -1,31 +1,28 @@
-From: "Brian McKenna" <brian@brianmckenna.org>
+From: "micxjo" <micxjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hipchat: fix links being broken
-Date: Tue, 05 Apr 2016 00:04:07 +0000
-Message-ID: <14460.patch.b39fd4f97bd5@nixpkgs.nixlore.dev>
-In-Reply-To: <14460@nixpkgs.nixlore.dev>
-References: <14460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] playerctl: 0.4.2 -> 0.5.0
+Date: Tue, 05 Apr 2016 00:57:47 +0000
+Message-ID: <14461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14460/commits/b39fd4f97bd529f69604b1610256594b48b1de04
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14461
+X-GitHub-Login: micxjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/hipchat/default.nix           | 2 ++
- 1 file changed, 2 insertions(+)
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
 
-diff --git a/pkgs/applications/networking/instant-messengers/hipchat/default.nix b/pkgs/applications/networking/instant-messengers/hipchat/default.nix
-index 3ff93c35dcd1..6449c9d3d1a5 100644
---- a/pkgs/applications/networking/instant-messengers/hipchat/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/hipchat/default.nix
-@@ -70,6 +70,8 @@ stdenv.mkDerivation {
-         patchelf --set-rpath ${rpath}:$out/libexec/hipchat/lib:\$ORIGIN $file || true
-     done
- 
-+    patchShebangs $d/linuxbrowserlaunch.sh
-+
-     substituteInPlace $out/share/applications/hipchat4.desktop \
-       --replace /opt/HipChat4/bin/HipChat4 $out/bin/hipchat
- 
+I added the version to the derivation name, but I'm new at this so correct me if it was left off for a reason.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14461
+base-commit: 95afec55a2cdecec937d13bde49b9fe11ce02929
