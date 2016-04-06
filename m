@@ -1,25 +1,17 @@
-From: "micxjo" <micxjo@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opam missing 'unzip' runtime dependency
-Date: Wed, 06 Apr 2016 15:13:24 +0000
-Message-ID: <14466.c206420723@nixpkgs.nixlore.dev>
-In-Reply-To: <14466@nixpkgs.nixlore.dev>
-References: <14466@nixpkgs.nixlore.dev>
+Subject: Re: Heroku toolbelt is broken (in an unrecoverable manner) after deleting your ~/.heroku directory
+Date: Wed, 06 Apr 2016 15:31:18 +0000
+Message-ID: <14496.c206430938@nixpkgs.nixlore.dev>
+In-Reply-To: <14496@nixpkgs.nixlore.dev>
+References: <14496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14466#issuecomment-206420723
-X-GitHub-Login: micxjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14496#issuecomment-206430938
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A runtime dependency on ocaml isn't necessary if your use case is to let opam itself compile and manage your ocaml, e.g.:
+Someone want to try preserve `HEROKU_NODE_PATH` for heroku command here https://github.com/heroku/heroku/blob/master/lib/heroku/jsplugin.rb#L171 ?
 
-```
-$ nix-shell --pure -p gnumake gcc unzip curl opam
-$ opam init --comp=4.04.0+trunk
-$ eval `opam config env`
-$ ocaml -version
-The OCaml toplevel, version 4.04.0+dev0-2016-02-18
-```
-
-works fine. Either `curl` or `wget` is always necessary, however.
+I'm not Ruby dev but it looks like possible solution http://stackoverflow.com/a/9357883
