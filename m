@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: add option to restrict process information to process owners
-Date: Wed, 06 Apr 2016 01:11:48 +0000
-Message-ID: <14372.c206061701@nixpkgs.nixlore.dev>
-In-Reply-To: <14372@nixpkgs.nixlore.dev>
-References: <14372@nixpkgs.nixlore.dev>
+Subject: Re: nixos 16.03 gitlab won't start
+Date: Wed, 06 Apr 2016 01:16:05 +0000
+Message-ID: <14478.c206062934@nixpkgs.nixlore.dev>
+In-Reply-To: <14478@nixpkgs.nixlore.dev>
+References: <14478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14372#issuecomment-206061701
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14478#issuecomment-206062934
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`systemd-remount-fs.service` should take care of it, but it looks to me like that service is disabled in containers, which may be an issue
+ya i looked at diff it used to set  environment.GITLAB_APPLICATION_LOG_PATH = "${cfg.stateDir}/log/application.log
