@@ -1,29 +1,34 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "obadz" <dav-github@odav.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_haskellPackages.dnssd:_override_the_dns=5Fsd_depend?= =?utf-8?q?ency_to_point_to_ava=E2=80=A6?=
-Date: Wed, 06 Apr 2016 21:09:15 +0000
-Message-ID: <14503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.dnssd: override the dns_sd dependency to point to avahi built with the right flags.
+Date: Wed, 06 Apr 2016 21:09:16 +0000
+Message-ID: <14503.patch.8c2e8ec13ce7@nixpkgs.nixlore.dev>
+In-Reply-To: <14503@nixpkgs.nixlore.dev>
+References: <14503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14503/commits/8c2e8ec13ce717ff83eeb7992068f30dab7ff685
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-@chris-martin: here you go
-cc @peti
-
+Fixes #14502
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14503
-base-commit: d2d3ef953e191bf0f3465dd422f6e4433822b12b
+ pkgs/development/haskell-modules/configuration-common.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index ba48becf5747..8f3c2ad1a6f8 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -960,4 +960,10 @@ self: super: {
+     hint = self.hint_0_4_3;
+   };
+ 
++  # Looks like Avahi provides the missing library
++  dnssd = super.dnssd.override {
++    dns_sd = pkgs.avahi.override {
++      withLibdnssdCompat = true;
++    };
++  };
+ }
