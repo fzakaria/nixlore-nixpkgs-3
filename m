@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building octave-4.0.1 results in segfault in one of the tests
-Date: Wed, 06 Apr 2016 11:01:37 +0000
-Message-ID: <14490.c206310835@nixpkgs.nixlore.dev>
-In-Reply-To: <14490@nixpkgs.nixlore.dev>
-References: <14490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srtp: 1.5.2 -> 1.5.4 for CVE-2015-6360
+Date: Wed, 06 Apr 2016 11:18:38 +0000
+Message-ID: <14425.merged.1459941518@nixpkgs.nixlore.dev>
+In-Reply-To: <14425@nixpkgs.nixlore.dev>
+References: <14425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14490#issuecomment-206310835
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14425
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same on Hydra: http://hydra.nixos.org/build/33847600/nixlog/1/raw
+Merged into master as 04f480a98ff9c6c65e7351642b42384195dcb712.
