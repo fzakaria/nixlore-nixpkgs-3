@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-cli: 2015-07-30 -> 2016-03-23
-Date: Wed, 06 Apr 2016 07:50:22 +0000
-Message-ID: <14491.c206190491@nixpkgs.nixlore.dev>
-In-Reply-To: <14491@nixpkgs.nixlore.dev>
-References: <14491@nixpkgs.nixlore.dev>
+Subject: Re: opam missing 'unzip' runtime dependency
+Date: Wed, 06 Apr 2016 08:06:50 +0000
+Message-ID: <14466.c206202916@nixpkgs.nixlore.dev>
+In-Reply-To: <14466@nixpkgs.nixlore.dev>
+References: <14466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14491#issuecomment-206190491
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14466#issuecomment-206202916
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @jagajaga, @rnhmjoj and @pSub to be potential reviewers
+I have a stupid question (this is not to troll nor to say that what you report is not an issue): why do you want to or need to use opam as a package manager when you already use nix?
