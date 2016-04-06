@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: add option to restrict process information to process owners
-Date: Tue, 05 Apr 2016 23:50:57 +0000
-Message-ID: <14372.c206039223@nixpkgs.nixlore.dev>
-In-Reply-To: <14372@nixpkgs.nixlore.dev>
-References: <14372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] input methods: use GTK3_IM_MODULE_FILE
+Date: Wed, 06 Apr 2016 00:04:10 +0000
+Message-ID: <14417.c206041755@nixpkgs.nixlore.dev>
+In-Reply-To: <14417@nixpkgs.nixlore.dev>
+References: <14417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14372#issuecomment-206039223
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14417#issuecomment-206041755
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've changed the implementation to a `systemd.service` that undoes the process hiding on stop. Also, I've added an option to make members of a named group exempt from process hiding. Will do some vm testing and then merge (in a squashed form, ofc) barring objections.
+I will try to test on this weekend.
