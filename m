@@ -1,17 +1,15 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos 16.03 gitlab won't start
-Date: Wed, 06 Apr 2016 04:15:08 +0000
-Message-ID: <14478.c206111462@nixpkgs.nixlore.dev>
-In-Reply-To: <14478@nixpkgs.nixlore.dev>
-References: <14478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Backport #14367 and #14389 fixing Sup, sphinx, and xapian to 16.03.
+Date: Wed, 06 Apr 2016 04:25:13 +0000
+Message-ID: <14480.c206113455@nixpkgs.nixlore.dev>
+In-Reply-To: <14480@nixpkgs.nixlore.dev>
+References: <14480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14478#issuecomment-206111462
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14480#issuecomment-206113455
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i have modifed my configs https://github.com/mogorman/dotfiles/blob/master/nixos/containers.nix  and when I curl the url i get a redirect to an invalid page <html><body>You are being redirected <https://10.137.137.3/users/sign_in>.</body></html>
-
-I have it set to be just http
+@joachifm most of the packages built okay, some didn't. I can provide a report of the ones which didn't tomorrow. Spot-checking, it looked like most of them were failing before this patch set.
