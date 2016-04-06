@@ -1,17 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Heroku toolbelt is broken (in an unrecoverable manner) after deleting your ~/.heroku directory
-Date: Wed, 06 Apr 2016 15:31:18 +0000
-Message-ID: <14496.c206430938@nixpkgs.nixlore.dev>
-In-Reply-To: <14496@nixpkgs.nixlore.dev>
-References: <14496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uncertainties: 2.4.6.1 -> 2.4.8.1
+Date: Wed, 06 Apr 2016 16:14:34 +0000
+Message-ID: <14499.merged.1459959274@nixpkgs.nixlore.dev>
+In-Reply-To: <14499@nixpkgs.nixlore.dev>
+References: <14499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14496#issuecomment-206430938
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14499
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Someone want to try preserve `HEROKU_NODE_PATH` for heroku command here https://github.com/heroku/heroku/blob/master/lib/heroku/jsplugin.rb#L171 ?
-
-I'm not Ruby dev but it looks like possible solution http://stackoverflow.com/a/9357883
+Merged into master as dbcf4673f146460a0cf2c98f098da3192c1b94ac.
