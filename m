@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building octave-4.0.1 results in segfault in one of the tests
-Date: Wed, 06 Apr 2016 12:03:12 +0000
-Message-ID: <14490.c206340330@nixpkgs.nixlore.dev>
-In-Reply-To: <14490@nixpkgs.nixlore.dev>
-References: <14490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Continue sqlalchemy legacy cleanup
+Date: Wed, 06 Apr 2016 12:05:28 +0000
+Message-ID: <14471.merged.1459944328@nixpkgs.nixlore.dev>
+In-Reply-To: <14471@nixpkgs.nixlore.dev>
+References: <14471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14490#issuecomment-206340330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14471
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to fix the package and would also mean we could get rid of openblas 2.14 for numpy on stable so yes, I think we should. We just need to test it again first.
+Merged into master as 77103edec2456984ee3c7aae8adb29aefe36af8e.
