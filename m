@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtv: 1.8.0 -> 1.9.0
-Date: Wed, 06 Apr 2016 16:20:46 +0000
-Message-ID: <14500.c206448305@nixpkgs.nixlore.dev>
-In-Reply-To: <14500@nixpkgs.nixlore.dev>
-References: <14500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.cgkit: init at 2.0.0
+Date: Wed, 06 Apr 2016 16:29:24 +0000
+Message-ID: <14498.c206450844@nixpkgs.nixlore.dev>
+In-Reply-To: <14498@nixpkgs.nixlore.dev>
+References: <14498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14500#issuecomment-206448305
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14498#issuecomment-206450844
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please use PyPI package https://pypi.python.org/pypi/rtv/1.9.0
+@FRidh I'm afraid that I'm not well versed in Python to act as a maintainer for a package; the only interest I have in this package is compiling someone else's code which depends on `cgkit`. If being able to program in Python isn't a requirement for maintainership then I could do it, although I fear that the only maintenance I'd be able to do would be to remove the package.
