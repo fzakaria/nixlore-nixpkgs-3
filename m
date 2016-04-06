@@ -1,61 +1,63 @@
 From: "AndersonTorres" <torres.anderson.85@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libast: init at 0.7
-Date: Wed, 06 Apr 2016 05:57:29 +0000
-Message-ID: <14487.patch.3e9b101522c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Eterm: init at 0.9.6
+Date: Wed, 06 Apr 2016 05:57:30 +0000
+Message-ID: <14487.patch.bd7ce5ac7f34@nixpkgs.nixlore.dev>
 In-Reply-To: <14487@nixpkgs.nixlore.dev>
 References: <14487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14487/commits/3e9b101522c164dd7c5fa4a17a21d6d834b7cf25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14487/commits/bd7ce5ac7f34c4230762903e414a990f212f2d59
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libast/default.nix | 22 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/libraries/libast/default.nix
+ pkgs/applications/misc/eterm/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/misc/eterm/default.nix
 
-diff --git a/pkgs/development/libraries/libast/default.nix b/pkgs/development/libraries/libast/default.nix
+diff --git a/pkgs/applications/misc/eterm/default.nix b/pkgs/applications/misc/eterm/default.nix
 new file mode 100644
-index 000000000000..d392f9a38e1d
+index 000000000000..b622cf46cc82
 --- /dev/null
-+++ b/pkgs/development/libraries/libast/default.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/applications/misc/eterm/default.nix
+@@ -0,0 +1,24 @@
 +{ stdenv, fetchurl
-+, pkgconfig }:
++, libX11, libXext, libXaw
++, pkgconfig, imlib2, libast }:
 +
 +stdenv.mkDerivation rec {
-+  name = "libast-${version}";
-+  version = "0.7";
-+  
++  name = "eterm-${version}";
++  version = "0.9.6";
++  srcName = "Eterm-${version}";
++
 +  src = fetchurl {
-+    url = "http://www.eterm.org/download/${name}.tar.gz";
-+    sha256 = "1w7bs46r4lykfd83kc3bg9i1rxzzlb4ydk23ikf8mx8avz05q1aj";
++    url = "http://www.eterm.org/download/${srcName}.tar.gz";
++    sha256 = "0g71szjklkiczxwzbjjfm59y6v9w4hp8mg7cy99z1g7qcjm0gfbj";
 +  };
 +
-+  buildInputs = [ pkgconfig ];
++  buildInputs = [ libX11 libXext libXaw pkgconfig imlib2 ];
++  propagatedBuildInputs = [ libast ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Library of Assorted Spiffy Things";
++    description = "Terminal emulator";
 +    homepage = "http://www.eterm.org";
 +    license = licenses.bsd2;
 +    maintainers = [ maintainers.AndersonTorres ];
 +  };
 +}
-+
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 58cb5d5af746..6d65344de93e 100644
+index 6d65344de93e..40984e5ea022 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7259,6 +7259,8 @@ in
+@@ -12210,6 +12210,8 @@ in
  
-   libass = callPackage ../development/libraries/libass { };
+   esniper = callPackage ../applications/networking/esniper { };
  
-+  libast = callPackage ../development/libraries/libast { };
++  eterm = callPackage ../applications/misc/eterm { };
 +
-   libassuan = callPackage ../development/libraries/libassuan { };
- 
-   libasyncns = callPackage ../development/libraries/libasyncns { };
+   etherape = callPackage ../applications/networking/sniffers/etherape {
+     inherit (gnome) gnomedocutils libgnome libglade libgnomeui scrollkeeper;
+   };
