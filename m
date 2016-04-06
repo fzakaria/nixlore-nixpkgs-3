@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ben0x539" <ben0x539@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-timesyncd.service clutters /tmp and /var/tmp with junk
-Date: Tue, 05 Apr 2016 08:58:38 +0000
-Message-ID: <10054.closed.1459846718@nixpkgs.nixlore.dev>
-In-Reply-To: <10054@nixpkgs.nixlore.dev>
-References: <10054@nixpkgs.nixlore.dev>
+Subject: Re: Wine 64+WoW bins from Hydra
+Date: Wed, 06 Apr 2016 20:09:39 +0000
+Message-ID: <9887.c206538074@nixpkgs.nixlore.dev>
+In-Reply-To: <9887@nixpkgs.nixlore.dev>
+References: <9887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10054
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9887#issuecomment-206538074
+X-GitHub-Login: ben0x539
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Having to spend all that time compiling wine to be able to run 32bit exe files on a x86_64 system is pretty offputting.
