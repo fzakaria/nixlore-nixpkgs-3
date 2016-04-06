@@ -1,15 +1,25 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Backport #14367 and #14389 fixing Sup, sphinx, and xapian to 16.03.
-Date: Wed, 06 Apr 2016 05:15:24 +0000
-Message-ID: <14480.c206121614@nixpkgs.nixlore.dev>
-In-Reply-To: <14480@nixpkgs.nixlore.dev>
-References: <14480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Eterm
+Date: Wed, 06 Apr 2016 05:57:28 +0000
+Message-ID: <14487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14480#issuecomment-206121614
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14487
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assuming no regressions, this gets :+1: from me.
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14487
+base-commit: 8eaa5fb824c8d86261800a28e664e326620aa90b
