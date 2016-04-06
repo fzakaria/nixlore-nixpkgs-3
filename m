@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sopel: 6.3.0 -> 6.3.1
-Date: Wed, 06 Apr 2016 03:56:30 +0000
-Message-ID: <14485.merged.1459914990@nixpkgs.nixlore.dev>
-In-Reply-To: <14485@nixpkgs.nixlore.dev>
-References: <14485@nixpkgs.nixlore.dev>
+Subject: Re: nixos 16.03 gitlab won't start
+Date: Wed, 06 Apr 2016 04:15:08 +0000
+Message-ID: <14478.c206111462@nixpkgs.nixlore.dev>
+In-Reply-To: <14478@nixpkgs.nixlore.dev>
+References: <14478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14485
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14478#issuecomment-206111462
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8eaa5fb824c8d86261800a28e664e326620aa90b.
+i have modifed my configs https://github.com/mogorman/dotfiles/blob/master/nixos/containers.nix  and when I curl the url i get a redirect to an invalid page <html><body>You are being redirected <https://10.137.137.3/users/sign_in>.</body></html>
+
+I have it set to be just http
