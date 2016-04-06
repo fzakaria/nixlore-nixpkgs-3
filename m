@@ -1,25 +1,31 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "Kamil Chmielewski" <kamil.chm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildGoPackage: we don't need to build vendored packages
-Date: Wed, 06 Apr 2016 08:51:22 +0000
-Message-ID: <14493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildGoPackage: we don't need to build vendored packages
+Date: Wed, 06 Apr 2016 08:51:23 +0000
+Message-ID: <14493.patch.bf9f60fe747b@nixpkgs.nixlore.dev>
+In-Reply-To: <14493@nixpkgs.nixlore.dev>
+References: <14493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14493/commits/bf9f60fe747b0847adbdc3d29beaa7f6a07dfcee
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14493
-base-commit: c245d1478e7e9c72b159816ad35684b28101477f
+ pkgs/development/go-modules/generic/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index 93b09acbda1b..89258062f263 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -106,7 +106,7 @@ go.stdenv.mkDerivation (
+         echo "$subPackages" | sed "s,\(^\| \),\1$goPackagePath/,g"
+       else
+         pushd go/src >/dev/null
+-        find "$goPackagePath" -type f -name \*$type.go -exec dirname {} \; | sort | uniq
++        find "$goPackagePath" -type f -name \*$type.go -exec dirname {} \; | grep -v "/vendor/" | sort | uniq
+         popd >/dev/null
+       fi
+     }
