@@ -1,35 +1,15 @@
-From: "cumber" <cumber@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: TortoiseHG version included in nixpkgs is incompatible with the Mercurial version included
-Date: Wed, 06 Apr 2016 00:43:28 +0000
-Message-ID: <14481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add option to restrict process information to process owners
+Date: Wed, 06 Apr 2016 00:44:51 +0000
+Message-ID: <14372.c206052072@nixpkgs.nixlore.dev>
+In-Reply-To: <14372@nixpkgs.nixlore.dev>
+References: <14372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14481
-X-GitHub-Login: cumber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14372#issuecomment-206052072
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've installed both Mercurial and TortoiseHG from nixpkgs in nixos-16.03, but starting up TortoiseHG just aborts with this error message:
-
-```
-#!python
-** Mercurial version (3.7.1).  TortoiseHg version (3.6)
-** Command: 
-** CWD: /home/benme
-** Encoding: UTF-8
-** Extensions loaded: 
-** Python version: 2.7.11 (default, Dec  5 2015, 19:47:20) [GCC 5.3.0]
-** System: Linux benme-nixos 4.4.6 #1-NixOS SMP Wed Mar 16 15:43:17 UTC 2016 x86_64
-** Qt-4.8.7 PyQt-4.11.3 QScintilla-2.9
-
-This version of TortoiseHg requires Mercurial version 3.5.n to 3.6.n, but found 3.7.1
-```
-
-They're both installed by being listed in the `paths` of a `buildEnv` in my config.nix (`mercurialFull` and `tortoisehg`). I haven't done any overriding of either.
-- System: NixOS: 16.03.503.3f96280 (Emu)
-- Nix version: 1.11.2
-- Nixpkgs version: 16.03.503.3f96280
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/14481
+Maybe we want to do this as an `filesystems."/proc".options` entry instead? `systemd` service seems a wrong tool for the job -- I'm not sure, however.
