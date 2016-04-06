@@ -1,38 +1,53 @@
-From: "Matthew O'Gorman" <mog@rldn.net>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] platformio: 2.8.3 -> 2.8.6
-Date: Wed, 06 Apr 2016 02:41:45 +0000
-Message-ID: <14484.patch.64205427ce0d@nixpkgs.nixlore.dev>
-In-Reply-To: <14484@nixpkgs.nixlore.dev>
-References: <14484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add option to restrict process information to process owners
+Date: Wed, 06 Apr 2016 02:42:40 +0000
+Message-ID: <14372.c206089801@nixpkgs.nixlore.dev>
+In-Reply-To: <14372@nixpkgs.nixlore.dev>
+References: <14372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14484/commits/64205427ce0dabd7c81db17fec3462d9fa0a5137
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14372#issuecomment-206089801
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I've tested this. With this patch, it works in a container _but_ doesn't switch configuration properly. This is because we need to fix `switch-to-configuration.pl` so that it would restart `systemd-remount-fs.service` when `/proc` or `/sys` are touched (this looks like a bug).
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f55d60a21ba5..0e854f0b459d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15595,13 +15595,13 @@ in modules // {
- 
-   platformio =  buildPythonPackage rec {
-     name = "platformio-${version}";
--    version="2.8.3";
-+    version="2.8.6";
- 
-     disabled = isPy3k || isPyPy;
- 
-     src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/p/platformio/platformio-${version}.tar.gz";
--      sha256 = "1lz5f7xc53bk8ri4806xfpisvhyqdxdniwk0ywifinnhzx47jgp7";
-+      sha256 = "1l8jcwf8flmx8xcsvly2my8al8nzjr67h3mg5c9wvdr7a42q7dil";
-      };
- 
-      propagatedBuildInputs = with self; [ click_5 requests2 bottle pyserial lockfile colorama];
+```
+diff --git a/nixos/modules/security/hidepid.nix b/nixos/modules/security/hidepid.nix
+index 0e8bf1c..1795878 100644
+--- a/nixos/modules/security/hidepid.nix
++++ b/nixos/modules/security/hidepid.nix
+@@ -33,9 +33,13 @@ in
+     # Note: these options must be set regardless of whether the module is
+     # "enabled" to ensure that the effect of enabling process information hiding
+     # is undone when the module is disabled.
+-    fileSystems."/proc".options = [
+-      ''hidepid=${if cfg.enable then "2" else "0"}''
+-      ''gid=${if (cfg.enable && cfg.procGID != null) then "${toString cfg.procGID}" else "0"}''
+-    ];
++    fileSystems."/proc" = {
++      device = "proc";
++      fsType = "proc";
++      options = [
++        ''hidepid=${if cfg.enable then "2" else "0"}''
++        ''gid=${if (cfg.enable && cfg.procGID != null) then "${toString cfg.procGID}" else "0"}''
++      ];
++    };
+   };
+ }
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index a3c8352..4505ad7 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -783,7 +783,6 @@ in
+     systemd.services.systemd-binfmt.wants = [ "proc-sys-fs-binfmt_misc.automount" ];
+
+     # Don't bother with certain units in containers.
+-    systemd.services.systemd-remount-fs.unitConfig.ConditionVirtualization = "!container";
+     systemd.services.systemd-random-seed.unitConfig.ConditionVirtualization = "!container";
+
+   };
+(END)
+```
