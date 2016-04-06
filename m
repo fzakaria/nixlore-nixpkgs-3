@@ -1,15 +1,24 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "lo1tuma" <lo1tuma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opam missing 'unzip' runtime dependency
-Date: Wed, 06 Apr 2016 08:06:50 +0000
-Message-ID: <14466.c206202916@nixpkgs.nixlore.dev>
-In-Reply-To: <14466@nixpkgs.nixlore.dev>
-References: <14466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs: 5.10.0 -> 5.10.1
+Date: Wed, 06 Apr 2016 08:07:28 +0000
+Message-ID: <14492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14466#issuecomment-206202916
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14492
+X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a stupid question (this is not to troll nor to say that what you report is not an issue): why do you want to or need to use opam as a package manager when you already use nix?
+###### Things done:
+- Built on platform(s)
+  - [x] OS X
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+###### More
+
+[Release Notes](https://nodejs.org/en/blog/release/v5.10.1/)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14492
+base-commit: a8ac2eaa40d67d5b815b9531df758c503909d7fc
