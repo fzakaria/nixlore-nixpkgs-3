@@ -1,15 +1,15 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twkhtmltopdf: 0.12.2.4 -> 0.12.3.2.
-Date: Thu, 07 Apr 2016 17:10:23 +0000
-Message-ID: <14516.c206997732@nixpkgs.nixlore.dev>
-In-Reply-To: <14516@nixpkgs.nixlore.dev>
-References: <14516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apt-cacher-ng: disable on OSX
+Date: Thu, 07 Apr 2016 17:15:30 +0000
+Message-ID: <14519.c207001140@nixpkgs.nixlore.dev>
+In-Reply-To: <14519@nixpkgs.nixlore.dev>
+References: <14519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14516#issuecomment-206997732
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14519#issuecomment-207001140
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've only tested on 16.03, just going to do a quick test on master then do a PR
+looks good to me - weird though only @joachifm was mentioned
