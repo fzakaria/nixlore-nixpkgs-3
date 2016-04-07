@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xorg.libX11 does not compile on darwin
-Date: Thu, 07 Apr 2016 08:54:34 +0000
-Message-ID: <14510.c206767437@nixpkgs.nixlore.dev>
-In-Reply-To: <14510@nixpkgs.nixlore.dev>
-References: <14510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: kernel config for extended BPF support
+Date: Thu, 07 Apr 2016 09:01:34 +0000
+Message-ID: <14509.merged.1460019694@nixpkgs.nixlore.dev>
+In-Reply-To: <14509@nixpkgs.nixlore.dev>
+References: <14509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14510#issuecomment-206767437
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14509
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think nixpkgs-unstable channel should contain it already. It updated today.
+Merged into master as 4907fc9e8d0d82b28b3c56e3a478a2882f1d700f.
