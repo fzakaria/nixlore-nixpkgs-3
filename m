@@ -1,15 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taskserver: integrate pki scripts
-Date: Thu, 07 Apr 2016 10:17:32 +0000
-Message-ID: <14506.c206798926@nixpkgs.nixlore.dev>
-In-Reply-To: <14506@nixpkgs.nixlore.dev>
-References: <14506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.cgkit: init at 2.0.0
+Date: Thu, 07 Apr 2016 10:20:13 +0000
+Message-ID: <14498.c206799485@nixpkgs.nixlore.dev>
+In-Reply-To: <14498@nixpkgs.nixlore.dev>
+References: <14498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14506#issuecomment-206798926
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14498#issuecomment-206799485
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer as i wrote in the in comments above - i saw the PR being open but i think providing the original scripts from upstream to be usable has some advantages - especially when running on a non-nixos machine.
+Ok, that's done.
