@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wkhtmltopdf: 0.12.2.4 -> 0.12.3.2
-Date: Thu, 07 Apr 2016 19:12:36 +0000
-Message-ID: <14520.c207053919@nixpkgs.nixlore.dev>
-In-Reply-To: <14520@nixpkgs.nixlore.dev>
-References: <14520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apt-cacher-ng: disable on OSX
+Date: Thu, 07 Apr 2016 19:19:31 +0000
+Message-ID: <14519.merged.1460056771@nixpkgs.nixlore.dev>
+In-Reply-To: <14519@nixpkgs.nixlore.dev>
+References: <14519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14520#issuecomment-207053919
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14519
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Merged into master as b5e4f31cd61f9db4310531b009123e6b00d62ad6.
