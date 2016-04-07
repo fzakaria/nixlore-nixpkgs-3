@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.cgkit: init at 2.0.0
-Date: Thu, 07 Apr 2016 10:20:13 +0000
-Message-ID: <14498.c206799485@nixpkgs.nixlore.dev>
-In-Reply-To: <14498@nixpkgs.nixlore.dev>
-References: <14498@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.MySQL_python seems broken in 16.03
+Date: Thu, 07 Apr 2016 10:20:52 +0000
+Message-ID: <14512.c206799780@nixpkgs.nixlore.dev>
+In-Reply-To: <14512@nixpkgs.nixlore.dev>
+References: <14512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14498#issuecomment-206799485
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14512#issuecomment-206799780
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, that's done.
+@edolstra any objections for a full rebuild of 16.03? (Maybe there's a workaround for this bug)
