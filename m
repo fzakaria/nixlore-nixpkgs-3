@@ -1,67 +1,363 @@
 From: "Silvio Frischknecht" <github@lupux.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] kwin: fix wayland support
-Date: Thu, 07 Apr 2016 15:28:10 +0000
-Message-ID: <14517.patch.bb80b9658963@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] plasma-workspace: fix wayland support
+Date: Thu, 07 Apr 2016 15:28:11 +0000
+Message-ID: <14517.patch.85fbdd0efdeb@nixpkgs.nixlore.dev>
 In-Reply-To: <14517@nixpkgs.nixlore.dev>
 References: <14517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14517/commits/bb80b9658963d1af131e5b9e684050a05bab3d42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14517/commits/85fbdd0efdebdcbeaef20c1215f47ab0ebefebaf
 X-GitHub-Login: yokto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../kwin/0002_permissive_application_path.patch      | 12 ++++++++++++
- pkgs/desktops/kde-5/plasma-5.6/kwin/default.nix      |  6 +++---
- 2 files changed, 15 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/desktops/kde-5/plasma-5.6/kwin/0002_permissive_application_path.patch
+ .../plasma-5.6/plasma-workspace/default.nix   |  12 +-
+ .../plasma-workspace/qml-import-path.patch    |   1 +
+ .../kde-5/plasma-5.6/plasma-workspace/series  |   1 +
+ .../plasma-workspace/startkde.patch           |  14 -
+ .../plasma-workspace/startplasma.patch        | 248 ++++++++++++++++++
+ 5 files changed, 254 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/desktops/kde-5/plasma-5.6/plasma-workspace/startplasma.patch
 
-diff --git a/pkgs/desktops/kde-5/plasma-5.6/kwin/0002_permissive_application_path.patch b/pkgs/desktops/kde-5/plasma-5.6/kwin/0002_permissive_application_path.patch
-new file mode 100644
-index 000000000000..38e7e38ee2d4
---- /dev/null
-+++ b/pkgs/desktops/kde-5/plasma-5.6/kwin/0002_permissive_application_path.patch
-@@ -0,0 +1,12 @@
-+diff -ur kwin-5.5.5.orig/plugins/qpa/main.cpp kwin-5.5.5/plugins/qpa/main.cpp
-+--- kwin-5.5.5.orig/plugins/qpa/main.cpp	2016-04-06 15:24:05.705736356 +0200
-++++ kwin-5.5.5/plugins/qpa/main.cpp	2016-04-06 15:48:47.142816105 +0200
-+@@ -33,7 +33,7 @@
-+ QPlatformIntegration *KWinIntegrationPlugin::create(const QString &system, const QStringList &paramList)
-+ {
-+     Q_UNUSED(paramList)
-+-    if (!QCoreApplication::applicationFilePath().endsWith(QLatin1Literal("kwin_wayland")) && !qEnvironmentVariableIsSet("KWIN_FORCE_OWN_QPA")) {
-++    if (!QCoreApplication::applicationFilePath().contains(QLatin1Literal("kwin_wayland"), Qt::CaseSensitive) && !qEnvironmentVariableIsSet("KWIN_FORCE_OWN_QPA")) {
-+         // Not KWin
-+         return nullptr;
-+     }
-diff --git a/pkgs/desktops/kde-5/plasma-5.6/kwin/default.nix b/pkgs/desktops/kde-5/plasma-5.6/kwin/default.nix
-index a09acb88aade..332d2c44db22 100644
---- a/pkgs/desktops/kde-5/plasma-5.6/kwin/default.nix
-+++ b/pkgs/desktops/kde-5/plasma-5.6/kwin/default.nix
-@@ -5,7 +5,7 @@
- , kpackage, kscreenlocker, kservice, kwayland, kwidgetsaddons, kwindowsystem
- , kxmlgui, libinput, libICE, libSM, plasma-framework, qtdeclarative
- , qtmultimedia, qtscript, qtx11extras, udev, wayland, xcb-util-cursor
--, makeQtWrapper
-+, makeQtWrapper, qtwayland, xwayland
+diff --git a/pkgs/desktops/kde-5/plasma-5.6/plasma-workspace/default.nix b/pkgs/desktops/kde-5/plasma-5.6/plasma-workspace/default.nix
+index 2d9364d446eb..8b678afdf6e2 100644
+--- a/pkgs/desktops/kde-5/plasma-5.6/plasma-workspace/default.nix
++++ b/pkgs/desktops/kde-5/plasma-5.6/plasma-workspace/default.nix
+@@ -8,7 +8,7 @@
+ , pam, phonon, plasma-framework, qtquick1, qtscript, qtx11extras, wayland
+ , libksysguard, bash, coreutils, gnused, gnugrep, socat, kconfig
+ , kinit, kservice, qttools, dbus_tools, mkfontdir, xmessage
+-, xprop, xrdb, xset, xsetroot, solid, qtquickcontrols
++, xprop, xrdb, xset, xsetroot, solid, qtquickcontrols, oxygen
  }:
  
- plasmaPackage {
-@@ -19,13 +19,13 @@ plasmaPackage {
-     epoxy kcompletion kcmutils kconfig kconfigwidgets kcoreaddons
-     kcrash kdecoration kiconthemes kidletime kinit knewstuff knotifications
-     kpackage kservice kwayland kwidgetsaddons kxmlgui libinput libICE
--    libSM qtscript udev wayland xcb-util-cursor
-+    libSM qtscript udev wayland xcb-util-cursor qtwayland xwayland
+ plasmaPackage rec {
+@@ -23,7 +23,7 @@ plasmaPackage rec {
+     kcmutils kcrash kdbusaddons kdesu kdewebkit kjsembed knewstuff
+     knotifyconfig kpackage ktextwidgets kwallet kwayland kxmlrpcclient
+     libdbusmenu libSM libXcursor networkmanager-qt pam phonon
+-    qtscript wayland
++    qtscript wayland oxygen
    ];
    propagatedBuildInputs = [
-     kactivities kdeclarative kglobalaccel ki18n kio kscreenlocker
-     kwindowsystem plasma-framework qtdeclarative qtmultimedia qtx11extras
-   ];
--  patches = [ ./0001-qdiriterator-follow-symlinks.patch ];
-+  patches = [ ./0001-qdiriterator-follow-symlinks.patch ./0002_permissive_application_path.patch ];
-   cmakeFlags = [ "-DCMAKE_SKIP_BUILD_RPATH=OFF" ];
-   postInstall = ''
-     wrapQtProgram "$out/bin/kwin_x11"
+     baloo kactivities kdeclarative kdelibs4support kglobalaccel
+@@ -37,16 +37,12 @@ plasmaPackage rec {
+   inherit dbus_tools mkfontdir xmessage xprop xrdb xset xsetroot;
+   postPatch = ''
+     substituteAllInPlace startkde/startkde.cmake
++    substituteAllInPlace startkde/startplasmacompositor.cmake
++    substituteAllInPlace startkde/startplasma.cmake
+     substituteInPlace startkde/kstartupconfig/kstartupconfig.cpp \
+       --replace kdostartupconfig5 $out/bin/kdostartupconfig5
+   '';
+ 
+-  postInstall = ''
+-    rm "$out/bin/startplasmacompositor"
+-    rm "$out/lib/libexec/startplasma"
+-    rm -r "$out/share/wayland-sessions"
+-  '';
+-
+   postFixup = ''
+     wrapQtProgram "$out/bin/ksmserver"
+     wrapQtProgram "$out/bin/plasmawindowed"
+diff --git a/pkgs/desktops/kde-5/plasma-5.6/plasma-workspace/qml-import-path.patch b/pkgs/desktops/kde-5/plasma-5.6/plasma-workspace/qml-import-path.patch
+index 1d34001be597..0f8831e2e227 100644
+--- a/pkgs/desktops/kde-5/plasma-5.6/plasma-workspace/qml-import-path.patch
++++ b/pkgs/desktops/kde-5/plasma-5.6/plasma-workspace/qml-import-path.patch
+@@ -6,6 +6,7 @@ Index: plasma-workspace-5.5.1/applets/analog-clock/contents/ui/analogclock.qml
+  import QtQuick.Layouts 1.1
+  
+  import org.kde.plasma.core 2.0 as PlasmaCore
++ import org.kde.plasma.components 2.0 as PlasmaComponents
+ -import "logic.js" as Logic
+ +import "../code/logic.js" as Logic
+  
+diff --git a/pkgs/desktops/kde-5/plasma-5.6/plasma-workspace/series b/pkgs/desktops/kde-5/plasma-5.6/plasma-workspace/series
+index 88b54af793e7..0b7b501f099d 100644
+--- a/pkgs/desktops/kde-5/plasma-5.6/plasma-workspace/series
++++ b/pkgs/desktops/kde-5/plasma-5.6/plasma-workspace/series
+@@ -1,2 +1,3 @@
+ startkde.patch
++startplasma.patch
+ qml-import-path.patch
+diff --git a/pkgs/desktops/kde-5/plasma-5.6/plasma-workspace/startkde.patch b/pkgs/desktops/kde-5/plasma-5.6/plasma-workspace/startkde.patch
+index 802c92da64d0..a05f4da1e21e 100644
+--- a/pkgs/desktops/kde-5/plasma-5.6/plasma-workspace/startkde.patch
++++ b/pkgs/desktops/kde-5/plasma-5.6/plasma-workspace/startkde.patch
+@@ -278,20 +278,6 @@ Index: plasma-workspace-5.5.1/startkde/startkde.cmake
+  
+  KDE_SESSION_UID=`id -ru`
+  export KDE_SESSION_UID
+-@@ -332,11 +294,11 @@ export XDG_CURRENT_DESKTOP
+- 
+- # At this point all the environment is ready, let's send it to kwalletd if running
+- if test -n "$PAM_KWALLET_LOGIN" ; then
+--    env | socat STDIN UNIX-CONNECT:$PAM_KWALLET_LOGIN
+-+    env | @socat@/bin/socat STDIN UNIX-CONNECT:$PAM_KWALLET_LOGIN
+- fi
+- # ...and also to kwalletd5
+- if test -n "$PAM_KWALLET5_LOGIN" ; then
+--    env | socat STDIN UNIX-CONNECT:$PAM_KWALLET5_LOGIN
+-+    env | @socat@/bin/socat STDIN UNIX-CONNECT:$PAM_KWALLET5_LOGIN
+- fi
+- 
+- # At this point all environment variables are set, let's send it to the DBus session server to update the activation environment
+ @@ -349,21 +311,26 @@ if test $? -ne 0; then
+    # Startup error
+    echo 'startkde: Could not sync environment to dbus.'  1>&2
+diff --git a/pkgs/desktops/kde-5/plasma-5.6/plasma-workspace/startplasma.patch b/pkgs/desktops/kde-5/plasma-5.6/plasma-workspace/startplasma.patch
+new file mode 100644
+index 000000000000..3104d1f3c66a
+--- /dev/null
++++ b/pkgs/desktops/kde-5/plasma-5.6/plasma-workspace/startplasma.patch
+@@ -0,0 +1,248 @@
++diff -ur plasma-workspace-5.6.1.orig/startkde/startplasma.cmake plasma-workspace-5.6.1/startkde/startplasma.cmake
++--- plasma-workspace-5.6.1.orig/startkde/startplasma.cmake	2016-04-05 16:02:38.171589424 +0200
+++++ plasma-workspace-5.6.1/startkde/startplasma.cmake	2016-04-06 23:26:48.218952829 +0200
++@@ -26,12 +26,6 @@
++ 
++ [ -r $configDir/startupconfig ] && . $configDir/startupconfig
++ 
++-if test "$kcmfonts_general_forcefontdpi" -ne 0; then
++-    xrdb -quiet -merge -nocpp <<EOF
++-Xft.dpi: $kcmfonts_general_forcefontdpi
++-EOF
++-fi
++-
++ dl=$DESKTOP_LOCKED
++ unset DESKTOP_LOCKED # Don't want it in the environment
++ 
++@@ -40,7 +34,7 @@
++   # the splashscreen and progress indicator
++   case "$ksplashrc_ksplash_engine" in
++     KSplashQML)
++-      ksplash_pid=`ksplashqml "${ksplashrc_ksplash_theme}" --pid`
+++      ksplash_pid=`@out@/bin/ksplashqml "${ksplashrc_ksplash_theme}" --pid`
++       ;;
++     None)
++       ;;
++@@ -71,7 +65,7 @@
++ usr_fdir=$HOME/.fonts
++ 
++ if test -n "$KDEDIRS"; then
++-  kdedirs_first=`echo "$KDEDIRS"|sed -e 's/:.*//'`
+++  kdedirs_first=`echo "$KDEDIRS" | @gnused@/bin/sed -e 's/:.*//'`
++   sys_odir=$kdedirs_first/share/fonts/override
++   sys_fdir=$kdedirs_first/share/fonts
++ else
++@@ -84,13 +78,13 @@
++ # add the user's dirs to the font path, as they might simply have been made
++ # read-only by the administrator, for whatever reason.
++ 
++-test -d "$sys_odir" && xset +fp "$sys_odir"
++-test -d "$usr_odir" && (mkfontdir "$usr_odir" ; xset +fp "$usr_odir")
++-test -d "$usr_fdir" && (mkfontdir "$usr_fdir" ; xset fp+ "$usr_fdir")
++-test -d "$sys_fdir" && xset fp+ "$sys_fdir"
+++test -d "$sys_odir" && @xset@/bin/xset +fp "$sys_odir"
+++test -d "$usr_odir" && ( @mkfontdir@/bin/mkfontdir "$usr_odir" ; @xset@/bin/xset +fp "$usr_odir")
+++test -d "$usr_fdir" && ( @mkfontdir@/bin/mkfontdir "$usr_fdir" ; @xset@/bin/xset fp+ "$usr_fdir")
+++test -d "$sys_fdir" && @xset@/bin/xset fp+ "$sys_fdir"
++ 
++ # Ask X11 to rebuild its font list.
++-xset fp rehash
+++@xset@/bin/xset fp rehash
++ 
++ # Set a left cursor instead of the standard X11 "X" cursor, since I've heard
++ # from some users that they're confused and don't know what to do. This is
++@@ -100,7 +94,7 @@
++ # If the user has overwritten fonts, the cursor font may be different now
++ # so don't move this up.
++ #
++-xsetroot -cursor_name left_ptr
+++@xsetroot@/bin/xsetroot -cursor_name left_ptr
++ 
++ # Get Ghostscript to look into user's KDE fonts dir for additional Fontmap
++ if test -n "$GS_LIB" ; then
++@@ -114,20 +108,26 @@
++ echo 'startplasma: Starting up...'  1>&2
++ 
++ # export our session variables to the Xwayland server
++-xprop -root -f KDE_FULL_SESSION 8t -set KDE_FULL_SESSION true
++-xprop -root -f KDE_SESSION_VERSION 32c -set KDE_SESSION_VERSION 5
+++@xprop@/bin/xprop -root -f KDE_FULL_SESSION 8t -set KDE_FULL_SESSION true
+++@xprop@/bin/xprop -root -f KDE_SESSION_VERSION 32c -set KDE_SESSION_VERSION 5
++ 
++ # We set LD_BIND_NOW to increase the efficiency of kdeinit.
++ # kdeinit unsets this variable before loading applications.
++-LD_BIND_NOW=true @CMAKE_INSTALL_FULL_LIBEXECDIR_KF5@/start_kdeinit_wrapper --kded +kcminit_startup
+++# XDG_DATA_DIRS= is to long (>4096) for kdeinit
+++XDG_DATA_DIRS=$XDG_DATA_DIRS_OLD XDG_DATA_DIRS_OLD= LD_BIND_NOW=true @kinit@/lib/libexec/kf5/start_kdeinit_wrapper --kded +kcminit_startup
++ if test $? -ne 0; then
++   # Startup error
++   echo 'startplasma: Could not start kdeinit5. Check your installation.'  1>&2
++   test -n "$ksplash_pid" && kill "$ksplash_pid" 2>/dev/null
++-  xmessage -geometry 500x100 "Could not start kdeinit5. Check your installation."
+++  @xmessage@/bin/xmessage -geometry 500x100 "Could not start kdeinit5. Check your installation."
++   exit 1
++ fi
++ 
+++# (NixOS) We run kbuildsycoca5 before starting the user session because things
+++# may be missing or moved if they have run nixos-rebuild and it may not be
+++# possible for them to start Konsole to run it manually!
+++@kservice@/bin/kbuildsycoca5
+++
++ # finally, give the session control to the session manager
++ # see kdebase/ksmserver for the description of the rest of the startup sequence
++ # if the KDEWM environment variable has been set, then it will be used as KDE's
++@@ -141,27 +141,27 @@
++ # If the session should be locked from the start (locked autologin),
++ # lock now and do the rest of the KDE startup underneath the locker.
++ KSMSERVEROPTIONS=" --no-lockscreen"
++-kwrapper5 @CMAKE_INSTALL_FULL_BINDIR@/ksmserver $KDEWM $KSMSERVEROPTIONS
+++@kinit@/bin/kwrapper5 @CMAKE_INSTALL_FULL_BINDIR@/ksmserver $KDEWM $KSMSERVEROPTIONS
++ if test $? -eq 255; then
++   # Startup error
++   echo 'startplasma: Could not start ksmserver. Check your installation.'  1>&2
++   test -n "$ksplash_pid" && kill "$ksplash_pid" 2>/dev/null
++-  xmessage -geometry 500x100 "Could not start ksmserver. Check your installation."
+++  @xmessage@/bin/xmessage -geometry 500x100 "Could not start ksmserver. Check your installation."
++ fi
++ 
++-wait_drkonqi=`kreadconfig5 --file startkderc --group WaitForDrKonqi --key Enabled --default true`
+++wait_drkonqi=`@kconfig@/bin/kreadconfig5 --file startkderc --group WaitForDrKonqi --key Enabled --default true`
++ 
++ if test x"$wait_drkonqi"x = x"true"x ; then
++     # wait for remaining drkonqi instances with timeout (in seconds)
++-    wait_drkonqi_timeout=`kreadconfig5 --file startkderc --group WaitForDrKonqi --key Timeout --default 900`
+++    wait_drkonqi_timeout=`@kinit@/bin/kreadconfig5 --file startkderc --group WaitForDrKonqi --key Timeout --default 900`
++     wait_drkonqi_counter=0
++-    while $qdbus | grep "^[^w]*org.kde.drkonqi" > /dev/null ; do
+++    while @qttools@/bin/qdbus | grep "^[^w]*org.kde.drkonqi" > /dev/null ; do
++         sleep 5
++         wait_drkonqi_counter=$((wait_drkonqi_counter+5))
++         if test "$wait_drkonqi_counter" -ge "$wait_drkonqi_timeout" ; then
++             # ask remaining drkonqis to die in a graceful way
++-            $qdbus | grep 'org.kde.drkonqi-' | while read address ; do
++-                $qdbus "$address" "/MainApplication" "quit"
+++            @qttools@/bin/qdbus | @gnugrep@/bin/grep 'org.kde.drkonqi-' | while read address ; do
+++                @qttools@/bin/qdbus "$address" "/MainApplication" "quit"
++             done
++             break
++         fi
++@@ -173,12 +173,12 @@
++ test -n "$ksplash_pid" && kill "$ksplash_pid" 2>/dev/null
++ 
++ # Clean up
++-kdeinit5_shutdown
+++@kinit@/bin/kdeinit5_shutdown
++ 
++ unset KDE_FULL_SESSION
++-xprop -root -remove KDE_FULL_SESSION
+++@xprop@/bin/xprop -root -remove KDE_FULL_SESSION
++ unset KDE_SESSION_VERSION
++-xprop -root -remove KDE_SESSION_VERSION
+++@xprop@/bin/xprop -root -remove KDE_SESSION_VERSION
++ unset KDE_SESSION_UID
++ 
++ echo 'startplasma: Done.'  1>&2
++diff -ur plasma-workspace-5.6.1.orig/startkde/startplasmacompositor.cmake plasma-workspace-5.6.1/startkde/startplasmacompositor.cmake
++--- plasma-workspace-5.6.1.orig/startkde/startplasmacompositor.cmake	2016-04-05 16:02:38.171589424 +0200
+++++ plasma-workspace-5.6.1/startkde/startplasmacompositor.cmake	2016-04-06 23:54:02.495264026 +0200
++@@ -3,19 +3,6 @@
++ #  DEFAULT KDE STARTUP SCRIPT ( @PROJECT_VERSION@ )
++ #
++ 
++-# in case we have been started with full pathname spec without being in PATH
++-bindir=`echo "$0" | sed -n 's,^\(/.*\)/[^/][^/]*$,\1,p'`
++-if [ -n "$bindir" ]; then
++-  qbindir=`qtpaths --binaries-dir`
++-  qdbus=$qbindir/qdbus
++-  case $PATH in
++-    $bindir|$bindir:*|*:$bindir|*:$bindir:*) ;;
++-    *) PATH=$bindir:$PATH; export PATH;;
++-  esac
++-else
++-  qdbus=qdbus
++-fi
++-
++ # We need to create config folder so we can write startupconfigkeys
++ if [  ${XDG_CONFIG_HOME} ]; then
++   configDir=$XDG_CONFIG_HOME;
++@@ -62,39 +49,7 @@
++ EOF
++ }
++ 
++-# Make sure the Oxygen font is installed
++-# This is necessary for setups where CMAKE_INSTALL_PREFIX
++-# is not in /usr. fontconfig looks in /usr, ~/.fonts and
++-# $XDG_DATA_HOME for fonts. In this case, we symlink the
++-# Oxygen font under ${XDG_DATA_HOME} and make it known to
++-# fontconfig
++-
++-usr_share="/usr/share"
++-install_share="@KDE_INSTALL_FULL_DATADIR@"
++-
++-if [ ! $install_share = $usr_share ]; then
++-
++-    if [ ${XDG_DATA_HOME} ]; then
++-        fontsDir="${XDG_DATA_HOME}/fonts"
++-    else
++-        fontsDir="${HOME}/.fonts"
++-    fi
++-
++-    test -d $fontsDir || {
++-        mkdir -p $fontsDir
++-    }
++-
++-    oxygenDir=$fontsDir/truetype/oxygen
++-    prefixDir="@KDE_INSTALL_FULL_DATADIR@/fonts/truetype/oxygen"
++-
++-    # if the oxygen dir doesn't exist, create a symlink to be sure that the
++-    # Oxygen font is available to the user
++-    test -d $oxygenDir || test -d $prefixDir && {
++-        test -h $oxygenDir || ln -s $prefixDir $oxygenDir && fc-cache $oxygenDir
++-    }
++-fi
++-
++-kstartupconfig5
+++@out@/bin/kstartupconfig5
++ returncode=$?
++ if test $returncode -ne 0; then
++     exit 1
++@@ -105,9 +60,11 @@
++     export QT_DEVICE_PIXEL_RATIO=$kdeglobals_kscreen_scalefactor
++ fi
++ 
+++XCURSOR_PATH=~/.icons:$(echo "$XDG_DATA_DIRS" | @coreutils@/bin/tr ":" "\n" | @gnused@/bin/sed 's,$,/icons,g' | @coreutils@/bin/tr "\n" ":")
+++export XCURSOR_PATH
+++
++ # XCursor mouse theme needs to be applied here to work even for kded or ksmserver
++ if test -n "$kcminputrc_mouse_cursortheme" -o -n "$kcminputrc_mouse_cursorsize" ; then
++-    @EXPORT_XCURSOR_PATH@
++ 
++     # TODO: is kapplymousetheme a core app?
++     #kapplymousetheme "$kcminputrc_mouse_cursortheme" "$kcminputrc_mouse_cursorsize"
++@@ -139,7 +96,7 @@
++ # better use the Autostart folder.
++ 
++ # TODO: Use GenericConfigLocation once we depend on Qt 5.4
++-scriptpath=`qtpaths --paths ConfigLocation | tr ':' '\n' | sed 's,$,/plasma-workspace,g'`
+++scriptpath=`@qttools@/bin/qtpaths --paths ConfigLocation | tr ':' '\n' | sed 's,$,/plasma-workspace,g'`
++ 
++ # Add /env/ to the directory to locate the scripts to be sourced
++ for prefix in `echo $scriptpath`; do
++@@ -160,7 +117,7 @@
++ export XDG_DATA_DIRS
++ 
++ # Make sure that D-Bus is running
++-if $qdbus >/dev/null 2>/dev/null; then
+++if @qttools@/bin/qdbus >/dev/null 2>/dev/null; then
++     : # ok
++ else
++     echo 'startplasmacompositor: Could not start D-Bus. Can you call qdbus?'  1>&2
++@@ -219,7 +176,7 @@
++   exit 1
++ fi
++ 
++-@KWIN_WAYLAND_BIN_PATH@ --xwayland --libinput --exit-with-session=@CMAKE_INSTALL_FULL_LIBEXECDIR@/startplasma
+++XDG_DATA_DIRS_OLD=$XDG_DATA_DIRS @KWIN_WAYLAND_BIN_PATH@ --xwayland --libinput --exit-with-session=@CMAKE_INSTALL_FULL_LIBEXECDIR@/startplasma
++ 
++ echo 'startplasmacompositor: Shutting down...'  1>&2
++ 
