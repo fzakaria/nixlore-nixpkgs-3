@@ -1,18 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "fakedrake" <fakedrake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: android-studio/android-sdk: cannot install/upgrade Android SDK packages
-Date: Sun, 03 Apr 2016 21:46:01 +0000
-Message-ID: <8650.c205060988@nixpkgs.nixlore.dev>
-In-Reply-To: <8650@nixpkgs.nixlore.dev>
-References: <8650@nixpkgs.nixlore.dev>
+Subject: Re: Can't install ghc-7.8.4 with packages (cabal-install, cabal2nix, ghc-mod) on osx
+Date: Thu, 07 Apr 2016 10:58:53 +0000
+Message-ID: <9004.c206813458@nixpkgs.nixlore.dev>
+In-Reply-To: <9004@nixpkgs.nixlore.dev>
+References: <9004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8650#issuecomment-205060988
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9004#issuecomment-206813458
+X-GitHub-Login: fakedrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jgillich Agreed.
-@geraldus I'm sad to say that I don't use Nix for Android development at the moment :( It wasn't really practical.
-
-I recently became aware of `buildFHSChrootEnv`. Maybe it is a good idea to have Android Studio running inside of a 'normal' FHS chroot where tools like `android` and `mksdcard` and binaries that will reside in your home dir can operate properly. It isn't the ideal solution, but it might be a practical one?
+In case anyone else looks for this the link @peti provides no longer works. Look [here](http://nixos.org/nixpkgs/manual/#how-to-recover-from-ghcs-infamous-non-deterministic-library-id-bug)
