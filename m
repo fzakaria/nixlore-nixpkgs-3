@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twkhtmltopdf: 0.12.2.4 -> 0.12.3.2.
-Date: Thu, 07 Apr 2016 14:29:11 +0000
-Message-ID: <14516.c206931589@nixpkgs.nixlore.dev>
-In-Reply-To: <14516@nixpkgs.nixlore.dev>
-References: <14516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syncthing: 0.12.19 -> 0.12.21 + nixos module user support
+Date: Thu, 07 Apr 2016 15:02:19 +0000
+Message-ID: <14489.c206943059@nixpkgs.nixlore.dev>
+In-Reply-To: <14489@nixpkgs.nixlore.dev>
+References: <14489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14516#issuecomment-206931589
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14489#issuecomment-206943059
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @jb55, @monocell and @edolstra to be potential reviewers
+syncthing-inotify runs but can't communicate with syncthing (the log says it may be missing the API key). Is this supposed to work out of the box or should be configured manually?
