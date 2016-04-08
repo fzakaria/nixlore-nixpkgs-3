@@ -1,37 +1,19 @@
-From: "Alexander Ried" <ried@mytum.de>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libinput: propagate udev dependency
-Date: Fri, 08 Apr 2016 21:13:49 +0000
-Message-ID: <14544.patch.9722fa06e996@nixpkgs.nixlore.dev>
-In-Reply-To: <14544@nixpkgs.nixlore.dev>
-References: <14544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wraith: init at 1.4.6
+Date: Fri, 08 Apr 2016 21:16:41 +0000
+Message-ID: <14545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14544/commits/9722fa06e996fcc043439cafbf1c62ff3d4424d4
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14545
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libinput/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Built and tested on NixOS.
 
-diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
-index d903dfefcca0..18dbd2de38bf 100644
---- a/pkgs/development/libraries/libinput/default.nix
-+++ b/pkgs/development/libraries/libinput/default.nix
-@@ -30,11 +30,13 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
--  buildInputs = [ libevdev mtdev udev libwacom ]
-+  buildInputs = [ libevdev mtdev libwacom ]
-     ++ optionals eventGUISupport [ cairo glib gtk3 ]
-     ++ optionals documentationSupport [ doxygen graphviz ]
-     ++ optionals testsSupport [ check valgrind ];
- 
-+  propagatedBuildInputs = [ udev ];
-+
-   meta = {
-     description = "Handles input devices in Wayland compositors and provides a generic X.Org input driver";
-     homepage    = http://www.freedesktop.org/wiki/Software/libinput;
+I noted possible difficulties in the "meta" section. Is this the proper spot for such comments?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14545
+base-commit: bd4720a7d6248ca01996fe801e5edfe5ce1804b7
