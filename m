@@ -1,25 +1,24 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "nshalman" <nshalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashplayer: 11.2.202.577 -> 11.2.202.616
-Date: Fri, 08 Apr 2016 14:35:01 +0000
-Message-ID: <14535.c207454977@nixpkgs.nixlore.dev>
-In-Reply-To: <14535@nixpkgs.nixlore.dev>
-References: <14535@nixpkgs.nixlore.dev>
+Subject: RFC: Live environment with nix store included in initrd
+Date: Fri, 08 Apr 2016 14:36:13 +0000
+Message-ID: <14538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14535#issuecomment-207454977
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14538
+X-GitHub-Login: nshalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[del]
-We cannot build `flashplayer-standalone-debugger` unless debug is enabled. Fixed bc5b43480dab8128c15490a8c359d3ff8ca00f61. Now we can build them:
+## Issue description
 
-```
-nix-build -I nixpkgs=~/src/nixpkgs -A flashplayer-standalone &&
-nix-build -I nixpkgs=~/src/nixpkgs -A flashplayer-standalone-debugger
-```
+I'm working on a new Linux based project that is currently using a different build system and I'm evaluating Nix as a replacement.
 
-[/del]
+Our system runs mostly from a stripped down Linux image in memory that includes the full system in the initrd which makes it very very simple to boot with network booting. No need to fetch an additional squashfs (and it's practical because our image is so lean.) We then put a ZFS pool on the disks to use as storage for the workloads we run on the machines.
 
-[edit] I missed the cleanup d45ac41. [/edit]
+I've been flailing around (see https://github.com/NixOS/nixpkgs/compare/master...nshalman:cerana-test1) trying to get something that works and coming up short.
+
+I think Nix/NixOS is a very good project  for us to collaborate with. A much more elegant version of what I've been working on is something that I'd want to get merged into nixpkgs so that we can collaborate further with NixOS.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14538
