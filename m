@@ -1,15 +1,29 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11: 358.16 -> 361.42
-Date: Fri, 08 Apr 2016 20:45:15 +0000
-Message-ID: <14541.c207597975@nixpkgs.nixlore.dev>
-In-Reply-To: <14541@nixpkgs.nixlore.dev>
-References: <14541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] minidlna: logging via journalctl, use systemd runtimedirectory, install manpages
+Date: Fri, 08 Apr 2016 21:06:08 +0000
+Message-ID: <14543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14541#issuecomment-207597975
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14543
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was a bit surprised to see literally the entire system rebuild on this one. Then I remembered the binutils being patched in this branch a few hours earlier, so feedback will probably ... take a while ...
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+_Please note, that points are not mandatory, but rather desired._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14543
+base-commit: bd4720a7d6248ca01996fe801e5edfe5ce1804b7
