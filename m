@@ -1,64 +1,52 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fish: pick up completion files from other packages
-Date: Fri, 08 Apr 2016 02:23:50 +0000
-Message-ID: <14526.patch.a011083cdaaa@nixpkgs.nixlore.dev>
-In-Reply-To: <14526@nixpkgs.nixlore.dev>
-References: <14526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mercurial: 3.7.1 -> 3.7.3 for multiple CVEs
+Date: Fri, 08 Apr 2016 02:25:38 +0000
+Message-ID: <14527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14526/commits/a011083cdaaa08acdc44578272b9a3adcd3f74ac
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14527
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some packages bring their own completions in
-/share/fish/vendor_completions.d. Now they are picked up by fish from
-every path in NIX_PROFILES.
----
- nixos/modules/programs/fish.nix      | 3 +++
- pkgs/shells/fish/default.nix         | 3 +++
- pkgs/tools/security/pass/default.nix | 2 +-
- 3 files changed, 7 insertions(+), 1 deletion(-)
+Please backport to 16.03
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
-index b4259f7ec87d..7a4b78118ce6 100644
---- a/nixos/modules/programs/fish.nix
-+++ b/nixos/modules/programs/fish.nix
-@@ -101,6 +101,9 @@ in
-       end
-     '';
- 
-+    # include programs that bring their own completions
-+    environment.pathsToLink = [ "/share/fish/vendor_completions.d" ];
-+
-     environment.systemPackages = [ pkgs.fish ];
- 
-     environment.shells = [
-diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-index 521212940672..63f5dbd05ddb 100644
---- a/pkgs/shells/fish/default.nix
-+++ b/pkgs/shells/fish/default.nix
-@@ -59,6 +59,9 @@ stdenv.mkDerivation rec {
-   '' + ''
-     sed -i "s|/sbin /usr/sbin||" \
-            "$out/share/fish/functions/__fish_complete_subcommand_root.fish"
-+
-+    # make fish pick up completions from nix profile
-+    echo "set fish_complete_path (echo \$NIX_PROFILES | tr ' ' '\n')\"/share/fish/vendor_completions.d\" \$fish_complete_path" >> $out/share/fish/config.fish
-   '';
- 
-   meta = with stdenv.lib; {
-diff --git a/pkgs/tools/security/pass/default.nix b/pkgs/tools/security/pass/default.nix
-index 56e20726793d..2f6769b929b8 100644
---- a/pkgs/tools/security/pass/default.nix
-+++ b/pkgs/tools/security/pass/default.nix
-@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
-   preInstall = ''
-     mkdir -p "$out/share/bash-completion/completions"
-     mkdir -p "$out/share/zsh/site-functions"
--    mkdir -p "$out/share/fish/completions"
-+    mkdir -p "$out/share/fish/vendor_completions.d"
-   '';
- 
-   installFlags = [ "PREFIX=$(out)" ];
+---
+
+CVE-2016-3068
+
+```
+Blake Burkhart discovered that Mercurial allows URLs for Git
+subrepositories that could result in arbitrary code execution on
+clone.
+```
+
+CVE-2016-3069
+
+```
+Blake Burkhart discovered that Mercurial allows arbitrary code
+execution when converting Git repositories with specially
+crafted names.
+```
+
+CVE-2016-3630
+
+```
+It was discovered that Mercurial does not properly perform bounds-
+checking in its binary delta decoder, which may be exploitable for
+remote code execution via clone, push or pull.
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14527
+base-commit: 0db23cf75cdcb80f4d238b8487026e8d602c8a0f
