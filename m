@@ -1,21 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: remove node packages
-Date: Fri, 08 Apr 2016 14:13:49 +0000
-Message-ID: <14532.c207447298@nixpkgs.nixlore.dev>
-In-Reply-To: <14532@nixpkgs.nixlore.dev>
-References: <14532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashplayer: 11.2.202.577 -> 11.2.202.616
+Date: Fri, 08 Apr 2016 14:20:15 +0000
+Message-ID: <14535.c207450019@nixpkgs.nixlore.dev>
+In-Reply-To: <14535@nixpkgs.nixlore.dev>
+References: <14535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14532#issuecomment-207447298
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14535#issuecomment-207450019
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1
-
-We should take the same approach as ruby where default patches are provided for common packages, mostly for adding the missing buildInputs.
-
-Then developers use npm2nix (bundix with ruby) to generate the dependency list for each program that is going to be added to nixpkgs (or their own programs). Each program has their own dependency set but that's fine. Building a single plane of all the node packages, all working together is not a tenable solution as it's exponential in complexity and probably even not possible.
-
-Note that if each npm package is in it's own derivation then it's still possible to share code between projects even if the dependency set is declared independently. Hopefully in the future we will have some tool that is capable to run over all of our node projects and tries to nudge versions together to reduce the overall closure size.
+I've pushed a cleanup at d45ac41e8740a96d59860dfe7c404041a2ed962b. I've noticed that if you build `flashplayer-standalone` and `flashplayer-standalone-debugger` it would also test all possible branches. It's simpler, so I've advertised that in a comment.
