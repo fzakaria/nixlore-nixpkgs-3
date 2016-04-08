@@ -1,33 +1,36 @@
-From: "micxjo" <micxjo@users.noreply.github.com>
+From: "Micxjo Funkcio" <micxjo@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] optipng: 0.7.5 -> 0.7.6 (CVE-2016-2191)
-Date: Fri, 08 Apr 2016 07:01:54 +0000
-Message-ID: <14529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] optipng: 0.7.5 -> 0.7.6 (CVE-2016-2191)
+Date: Fri, 08 Apr 2016 07:01:55 +0000
+Message-ID: <14529.patch.eda65083e866@nixpkgs.nixlore.dev>
+In-Reply-To: <14529@nixpkgs.nixlore.dev>
+References: <14529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14529/commits/eda65083e866c2fc2f2371836fe3620fd24aba26
 X-GitHub-Login: micxjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-0.7.6 contains a fix for CVE-2016-2191:
-
-> An invalid write may occur in optipng before version 0.7.6 while
-> processing bitmap images due to `crt_row' being (inc|dec)remented
-> without any boundary checking when encountering delta escapes. This
-> issue can possibly be used to execute arbitrary code.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14529
-base-commit: ab58c22d6ad6c8c26c5c8b65e4f7be73158208e6
+ pkgs/tools/graphics/optipng/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/optipng/default.nix b/pkgs/tools/graphics/optipng/default.nix
+index 08f99469d255..767ea0e54254 100644
+--- a/pkgs/tools/graphics/optipng/default.nix
++++ b/pkgs/tools/graphics/optipng/default.nix
+@@ -5,11 +5,11 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  name = "optipng-0.7.5";
++  name = "optipng-0.7.6";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/optipng/${name}.tar.gz";
+-    sha256 = "17b197437z5wn29llpwklk7ihgx8bhc913gvjf4zyb81idwlprbl";
++    sha256 = "105yk5qykvhiahzag67gm36s2kplxf6qn5hay02md0nkrcgn6w28";
+   };
+ 
+   buildInputs = [ libpng ];
