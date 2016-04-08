@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iodine service: add client mode implimentation
-Date: Fri, 08 Apr 2016 00:19:33 +0000
-Message-ID: <14222.merged.1460074773@nixpkgs.nixlore.dev>
-In-Reply-To: <14222@nixpkgs.nixlore.dev>
-References: <14222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: 0.12.20 -> 0.12.28
+Date: Fri, 08 Apr 2016 00:23:22 +0000
+Message-ID: <14126.c207147588@nixpkgs.nixlore.dev>
+In-Reply-To: <14126@nixpkgs.nixlore.dev>
+References: <14126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14126#issuecomment-207147588
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d2df6d578f903e79d00b8d9de7d6dfdce32bb4f.
+No real objections thus far, assuming this is okay.
