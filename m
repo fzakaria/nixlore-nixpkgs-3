@@ -1,29 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: Live environment with nix store included in initrd
-Date: Fri, 08 Apr 2016 16:51:24 +0000
-Message-ID: <14538.c207510862@nixpkgs.nixlore.dev>
-In-Reply-To: <14538@nixpkgs.nixlore.dev>
-References: <14538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gambit: 4.7.3 -> 4.8.5
+Date: Fri, 08 Apr 2016 17:23:36 +0000
+Message-ID: <14531.c207525152@nixpkgs.nixlore.dev>
+In-Reply-To: <14531@nixpkgs.nixlore.dev>
+References: <14531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14538#issuecomment-207510862
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14531#issuecomment-207525152
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe in this part:
-
-```
-+    # Individual files to be included
-+    cerana.contents =
-...
-+        { source = config.system.build.initialRamdisk + "/initrd";
-+          target = "/boot/initrd";
-+        }
-...
-+      ];
-+
-```
-
-instead of using `config.system.build.initialRamdisk` directly, you create a new initrd based on that.
+I've tested this briefly, works for me.
