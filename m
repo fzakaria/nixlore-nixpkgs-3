@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcl: buildable without GUI components
-Date: Fri, 08 Apr 2016 01:37:37 +0000
-Message-ID: <14525.merged.1460079457@nixpkgs.nixlore.dev>
-In-Reply-To: <14525@nixpkgs.nixlore.dev>
-References: <14525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Backport #14367 and #14389 fixing Sup, sphinx, and xapian to 16.03.
+Date: Fri, 08 Apr 2016 02:13:00 +0000
+Message-ID: <14480.c207177268@nixpkgs.nixlore.dev>
+In-Reply-To: <14480@nixpkgs.nixlore.dev>
+References: <14480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14525
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14480#issuecomment-207177268
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0db23cf75cdcb80f4d238b8487026e8d602c8a0f.
+Many regressions. I'll keep working on it, and try and submit smaller PRs which are more likely to get accepted.
