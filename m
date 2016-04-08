@@ -1,84 +1,15 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beancount: init at 2016-04-10-b5721f1c6f01bd168a5781652e5e3167f7f8ceb3
-Date: Fri, 08 Apr 2016 10:50:48 +0000
-Message-ID: <14533.patch.d3ab51674ccc@nixpkgs.nixlore.dev>
-In-Reply-To: <14533@nixpkgs.nixlore.dev>
-References: <14533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_grsec.kernelHeaders: fix build
+Date: Fri, 08 Apr 2016 11:05:20 +0000
+Message-ID: <14530.c207379323@nixpkgs.nixlore.dev>
+In-Reply-To: <14530@nixpkgs.nixlore.dev>
+References: <14530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14533/commits/d3ab51674ccc8a06d6bbd67b97eb104936986649
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14530#issuecomment-207379323
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/office/beancount/default.nix | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/applications/office/beancount/default.nix
-
-diff --git a/pkgs/applications/office/beancount/default.nix b/pkgs/applications/office/beancount/default.nix
-new file mode 100644
-index 000000000000..8811183dfc8f
---- /dev/null
-+++ b/pkgs/applications/office/beancount/default.nix
-@@ -0,0 +1,43 @@
-+{ stdenv, fetchhg, pkgs, pythonPackages }:
-+
-+pythonPackages.buildPythonApplication rec {
-+  version = "2016-04-10-b5721f1c6f01bd168a5781652e5e3167f7f8ceb3";
-+  name = "beancount-${version}";
-+  namePrefix = "";
-+
-+  src = fetchhg {
-+    url = "https://bitbucket.org/blais/beancount";
-+    rev = "b5721f1c6f01bd168a5781652e5e3167f7f8ceb3";
-+    sha256 = "10nv3p9cix7yp23a9hnq5163rpl8cfs3hv75h90ld57dc24nxzn2";
-+  };
-+
-+  buildInputs = with pythonPackages; [ nose ];
-+
-+  checkPhase = ''
-+    nosetests $out
-+  '';
-+
-+  propagatedBuildInputs = with pythonPackages; [
-+    beautifulsoup4
-+    bottle
-+    chardet
-+    dateutil
-+    google_api_python_client
-+    lxml
-+    ply
-+    python_magic
-+  ];
-+
-+  meta = {
-+    homepage = http://furius.ca/beancount/;
-+    description = "double-entry bookkeeping computer language";
-+    longDescription = ''
-+        A double-entry bookkeeping computer language that lets you define
-+        financial transaction records in a text file, read them in memory,
-+        generate a variety of reports from them, and provides a web interface.
-+    '';
-+    license = stdenv.lib.licenses.gpl2;
-+    maintainers = with stdenv.lib.maintainers; [ matthiasbeyer ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dfb1d258ba3a..1464a93d23ed 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14585,6 +14585,10 @@ in
- 
-   bastet = callPackage ../games/bastet {};
- 
-+  beancount = callPackage ../applications/office/beancount {
-+      pythonPackages = python3Packages;
-+  };
-+
-   beret = callPackage ../games/beret { };
- 
-   bitsnbots = callPackage ../games/bitsnbots {
+Can you explain a bit what `make prepare` does here? Might as well have it be unconditional if we need it, but it's curious that it's necessary all of a sudden.
