@@ -1,58 +1,35 @@
 From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] minidlna: use journalctl for logging, systemd for runtimedir
-Date: Fri, 08 Apr 2016 21:06:10 +0000
-Message-ID: <14543.patch.72cd570421d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] minidlna: install manpages
+Date: Fri, 08 Apr 2016 21:06:11 +0000
+Message-ID: <14543.patch.ed791dbb949a@nixpkgs.nixlore.dev>
 In-Reply-To: <14543@nixpkgs.nixlore.dev>
 References: <14543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14543/commits/72cd570421d4a0f00a006bc2e5fc256692069380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14543/commits/ed791dbb949a67d1daca2cde7ecd5d7e7fcef02d
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/minidlna.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ pkgs/tools/networking/minidlna/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/nixos/modules/services/networking/minidlna.nix b/nixos/modules/services/networking/minidlna.nix
-index bbbfe9d72e1a..61d063dbfe0e 100644
---- a/nixos/modules/services/networking/minidlna.nix
-+++ b/nixos/modules/services/networking/minidlna.nix
-@@ -60,7 +60,7 @@ in
-         port=${toString port}
-         friendly_name=${config.networking.hostName} MiniDLNA
-         db_dir=/var/cache/minidlna
--        log_dir=/var/log/minidlna
-+        log_level=warn
-         inotify=yes
-         ${concatMapStrings (dir: ''
-           media_dir=${dir}
-@@ -83,21 +83,18 @@ in
+diff --git a/pkgs/tools/networking/minidlna/default.nix b/pkgs/tools/networking/minidlna/default.nix
+index c0944bb891ec..9e8e0c180d7e 100644
+--- a/pkgs/tools/networking/minidlna/default.nix
++++ b/pkgs/tools/networking/minidlna/default.nix
+@@ -16,6 +16,12 @@ stdenv.mkDerivation {
  
-         preStart =
-           ''
--            mkdir -p /var/cache/minidlna /var/log/minidlna /run/minidlna
--            chown minidlna /var/cache/minidlna /var/log/minidlna /run/minidlna
-+            mkdir -p /var/cache/minidlna
-+            chown -R minidlna:minidlna /var/cache/minidlna
-           '';
+   buildInputs = [ ffmpeg flac libvorbis libogg libid3tag libexif libjpeg sqlite gettext ];
  
--        # FIXME: log through the journal rather than
--        # /var/log/minidlna.  The -d flag does that, but also raises
--        # the log level to debug...
-         serviceConfig =
-           { User = "minidlna";
--            Group = "nogroup";
-+            Group = "minidlna";
-             PermissionsStartOnly = true;
--            Type = "forking";
-+            RuntimeDirectory = "minidlna";
-             PIDFile = "/run/minidlna/pid";
-             ExecStart =
--              "@${pkgs.minidlna}/sbin/minidlnad minidlnad -P /run/minidlna/pid" +
-+              "${pkgs.minidlna}/sbin/minidlnad -S -P /run/minidlna/pid" +
-               " -f ${pkgs.writeText "minidlna.conf" cfg.config}";
-           };
-       };
++  postInstall = ''
++    mkdir -p $out/share/man/man{5,8}
++    cp minidlna.conf.5 $out/share/man/man5
++    cp minidlnad.8 $out/share/man/man8
++  '';
++
+   meta = with stdenv.lib; {
+     description = "Media server software";
+     longDescription = ''
