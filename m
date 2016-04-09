@@ -1,15 +1,29 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "sheenobu" <sheenobu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.0.26.125.g64dc8bc6-14 -> 1.0.27.71.g0a26e3b2-9, release-15.09
-Date: Sat, 09 Apr 2016 10:48:26 +0000
-Message-ID: <14553.c207768928@nixpkgs.nixlore.dev>
-In-Reply-To: <14553@nixpkgs.nixlore.dev>
-References: <14553@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify: 1.0.26.125.g64dc8bc6-14 -> 1.0.27.71.g0a26e3b2-9
+Date: Sat, 09 Apr 2016 10:54:25 +0000
+Message-ID: <14554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14553#issuecomment-207768928
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14554
+X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @bradediger, @vcunat and @edolstra to be potential reviewers
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+_Please note, that points are not mandatory, but rather desired._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14554
+base-commit: dddafe61ebcb3ab347a6e34c2b00449081d5be24
