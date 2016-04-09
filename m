@@ -1,31 +1,45 @@
-From: "sheenobu" <sheenobu@users.noreply.github.com>
+From: "Sheena Artrip" <sheena.artrip@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotify: 1.0.26.125.g64dc8bc6-14 -> 1.0.27.71.g0a26e3b2-9, release-15.09
-Date: Sat, 09 Apr 2016 10:48:23 +0000
-Message-ID: <14553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotify: 1.0.26.125.g64dc8bc6-14 -> 1.0.27.71.g0a26e3b2-9
+Date: Sat, 09 Apr 2016 10:48:24 +0000
+Message-ID: <14553.patch.27063d4078e7@nixpkgs.nixlore.dev>
+In-Reply-To: <14553@nixpkgs.nixlore.dev>
+References: <14553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14553/commits/27063d4078e7da167fa1267f05ccaf4203aad9bc
 X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/spotify/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Spotify is currently broken in 16.03 due to an openssl bug. Keeping 15.09 up to date in the meantime.
-
-_Please note, that points are not mandatory, but rather desired._
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14553
-base-commit: e28f821f6ab8e92a5a5c930afe4f212b12c9fa9a
+diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
+index b38ea319e0e8..d8fdd2b9415e 100644
+--- a/pkgs/applications/audio/spotify/default.nix
++++ b/pkgs/applications/audio/spotify/default.nix
+@@ -1,11 +1,11 @@
+-{ fetchurl, stdenv, dpkg, xorg, qt4, alsaLib, makeWrapper, openssl, freetype
++{ fetchurl, stdenv, dpkg, xorg, alsaLib, makeWrapper, openssl, freetype
+ , glib, pango, cairo, atk, gdk_pixbuf, gtk, cups, nspr, nss, libpng, GConf
+ , libgcrypt, udev, fontconfig, dbus, expat, ffmpeg_0_10, curl, zlib, gnome }:
+ 
+ assert stdenv.system == "x86_64-linux";
+ 
+ let
+-  version = "1.0.26.125.g64dc8bc6-14";
++  version = "1.0.27.71.g0a26e3b2-9";
+ 
+   deps = [
+     alsaLib
+@@ -50,7 +50,7 @@ stdenv.mkDerivation {
+   src =
+     fetchurl {
+       url = "http://repository-origin.spotify.com/pool/non-free/s/spotify-client/spotify-client_${version}_amd64.deb";
+-      sha256 = "09wanpml2a6k8asfc0pd56n7fia37amgsplsan1qdh6dwdzr3rv5";
++      sha256 = "1rs08cvn0y1lzazlmzj4sn2iyacadwi6j70n5c7rvfvvs4p61p42";
+     };
+ 
+   buildInputs = [ dpkg makeWrapper ];
