@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ums 5.4.0 -> 6.2.2
-Date: Sat, 09 Apr 2016 16:09:38 +0000
-Message-ID: <14555.c207813873@nixpkgs.nixlore.dev>
-In-Reply-To: <14555@nixpkgs.nixlore.dev>
-References: <14555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p7zip: 9.38 -> 15.14.1
+Date: Sat, 09 Apr 2016 16:11:25 +0000
+Message-ID: <14191.c207813974@nixpkgs.nixlore.dev>
+In-Reply-To: <14191@nixpkgs.nixlore.dev>
+References: <14191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14555#issuecomment-207813873
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14191#issuecomment-207813974
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks ! I ran nox-review and it compiled properly with sandboxing enabled.
+Cool, thank you
