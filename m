@@ -1,23 +1,26 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] input methods: use GTK3_IM_MODULE_FILE
-Date: Sat, 09 Apr 2016 07:46:01 +0000
-Message-ID: <14417.c207736653@nixpkgs.nixlore.dev>
-In-Reply-To: <14417@nixpkgs.nixlore.dev>
-References: <14417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcre: patch CVE-2016-1283
+Date: Sat, 09 Apr 2016 07:55:34 +0000
+Message-ID: <14546.c207738467@nixpkgs.nixlore.dev>
+In-Reply-To: <14546@nixpkgs.nixlore.dev>
+References: <14546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14417#issuecomment-207736653
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14546#issuecomment-207738467
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ericsagnes
-It fails on my physical x86_64 machine.
+Yes.
 
-`uim-pref-gtk`: fails
-`uim-pref-gtk3`: fails
-`uim-pref-qt4`: works
-`firefox`: works
-`emacs`: works
-`inkscape`: works
+On Sat, 9 Apr 2016, 00:53 Nikolay Amiantov, notifications@github.com
+wrote:
+
+> Oh, yes, we want to port this to stable. @domenkozar
+> https://github.com/domenkozar, should I just cherry-pick this?
+> 
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/14546#issuecomment-207650450
