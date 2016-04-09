@@ -1,15 +1,17 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add DPI option to xserver invocation.
-Date: Sat, 09 Apr 2016 12:22:34 +0000
-Message-ID: <14549.merged.1460204554@nixpkgs.nixlore.dev>
-In-Reply-To: <14549@nixpkgs.nixlore.dev>
-References: <14549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoPackage: we don't need to build vendored packages
+Date: Sat, 09 Apr 2016 12:23:01 +0000
+Message-ID: <14493.c207782612@nixpkgs.nixlore.dev>
+In-Reply-To: <14493@nixpkgs.nixlore.dev>
+References: <14493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14549
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14493#issuecomment-207782612
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab707cf8dff0a1e67ea705f62739da5917601bb3.
+I have changed it while I was trying to build Consul -> https://github.com/hashicorp/consul/tree/master/vendor
+https://github.com/hashicorp/consul/issues/1835
+We don't need to build all vendored tree because they can contain optional dependcies and if they are not it will be used by `GO15VENDOREXPERIMENT` (set as default in Go 1.6) anyway.
