@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Emm" <Emm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive: `chktex` cannot find its configuration file
-Date: Fri, 08 Apr 2016 11:20:14 +0000
-Message-ID: <10377.c207385356@nixpkgs.nixlore.dev>
-In-Reply-To: <10377@nixpkgs.nixlore.dev>
-References: <10377@nixpkgs.nixlore.dev>
+Subject: Re: Connman systemd unit is incorrect
+Date: Sat, 09 Apr 2016 12:45:19 +0000
+Message-ID: <10314.c207786695@nixpkgs.nixlore.dev>
+In-Reply-To: <10314@nixpkgs.nixlore.dev>
+References: <10314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10377#issuecomment-207385356
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10314#issuecomment-207786695
+X-GitHub-Login: Emm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Better discuss the mirroring stuff at this thread: https://github.com/NixOS/nixpkgs/issues/10026#issuecomment-207384934.
+Ok, it looks like remove iwifwifi from the list of kernel modules and using `hardware.enableAllFirmware` managed to solve my issue, closing this.
