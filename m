@@ -1,36 +1,18 @@
-From: "Niclas Thall" <niclas.thall@gmail.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ums 5.4.0 -> 6.2.2
-Date: Sat, 09 Apr 2016 12:32:32 +0000
-Message-ID: <14555.patch.8b18b3526635@nixpkgs.nixlore.dev>
-In-Reply-To: <14555@nixpkgs.nixlore.dev>
-References: <14555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoPackage: we don't need to build vendored packages
+Date: Sat, 09 Apr 2016 12:35:26 +0000
+Message-ID: <14493.c207784624@nixpkgs.nixlore.dev>
+In-Reply-To: <14493@nixpkgs.nixlore.dev>
+References: <14493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14555/commits/8b18b352663512ed3daec23bba598e5980810f2d
-X-GitHub-Login: thall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14493#issuecomment-207784624
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/ums/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/ums/default.nix b/pkgs/servers/ums/default.nix
-index c51aadf0d19c..6e1e8adb8f74 100644
---- a/pkgs/servers/ums/default.nix
-+++ b/pkgs/servers/ums/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "ums-${version}";
--  version = "5.4.0";
-+  version = "6.2.2";
-   
-   src = fetchurl {
-     url = "mirror://sourceforge/project/unimediaserver/Official%20Releases/Linux/" + stdenv.lib.toUpper "${name}" + "-Java8.tgz";
--    sha256 = "0ryp26h7pyqing8pyg0xjrp1wm77wwgya4a7d00wczh885pk16kq";
-+    sha256 = "1qa999la9hixy0pdj9phjvr6lwqycgdvm94nc1606vz0ivf95b15";
-     name = "${name}.tgz";
-   };
- 
+So a little more background :)
+I want to make possible to generate `goPackages` automatically and make it easier to introduce new one. I'm trying to do this with https://github.com/kamilchm/go2nix prototype.
+I can generate full derivation with it for any go package. I started to check if I can generate all `goPackages` from `all-packages.nix` one by one. I found one problem trying to do it for Consul generated as https://gist.github.com/kamilchm/2d239a8c2f14af99e5d412fedb62ecd4
+But it builds successful after this PR.
