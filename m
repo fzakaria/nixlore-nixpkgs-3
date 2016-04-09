@@ -1,27 +1,61 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [WIP] PINE64: Kernel init
-Date: Sat, 09 Apr 2016 00:14:57 +0000
-Message-ID: <14548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] PINE64: Kernel init
+Date: Sat, 09 Apr 2016 00:14:58 +0000
+Message-ID: <14548.patch.9ad8040c806d@nixpkgs.nixlore.dev>
+In-Reply-To: <14548@nixpkgs.nixlore.dev>
+References: <14548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14548/commits/9ad8040c806df01a0b45caff0d8e9fe4c353abf9
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am giving this a shot.
-The PINE is a relatively new SoC.
-
-I am thinking this should work similarly to the Raspberry Pi support.
-
-A 3.10 kernel that works on the PINE can be found here:
-http://forum.pine64.org/showthread.php?tid=343
-
-The kernel needs to be built on an ARM system from what I can tell. Will use my existing Raspberry Pi to do so and then see if the kernel works on the PINE.
-
-If anybody would like to contribute, you are more than welcome.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14548
-base-commit: bd4720a7d6248ca01996fe801e5edfe5ce1804b7
+ .../os-specific/linux/kernel/linux-pine64.nix | 20 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/kernel/linux-pine64.nix
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-pine64.nix b/pkgs/os-specific/linux/kernel/linux-pine64.nix
+new file mode 100644
+index 000000000000..cf07737f9fdf
+--- /dev/null
++++ b/pkgs/os-specific/linux/kernel/linux-pine64.nix
+@@ -0,0 +1,20 @@
++{ stdenv, fetchFromGitHub, perl, buildLinux, ... } @ args:
++
++let
++  rev = "4";
++in import ./generic.nix (args // rec {
++  version = "3.10.65-${rev}-pine64";
++
++  modDirVersion = "3.10.65-v7";
++
++  src = fetchFromGitHub {
++      owner = "longsleep";
++      repo = "linux-pine64";
++      rev = "${version}";
++      sha256 = "1mxxpvfwvs51ank94kbhrqa20fh66qlrpv3mg9vf4jif0cj9ns7c";
++  };
++
++  features.iwlwifi = true;
++
++  extraMeta.hydraPlatforms = [];
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a5c5f812880e..cf141aa7ecf6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10383,6 +10383,10 @@ in
+     kernelPatches = [ kernelPatches.bridge_stp_helper ];
+   };
+ 
++  linux_pine64 = callPackage ../os-specific/linux/kernel/linux-pine64.nix {
++    kernelPatches = [ kernelPatches.bridge_stp_helper ];
++  };
++
+   linux_3_10 = callPackage ../os-specific/linux/kernel/linux-3.10.nix {
+     kernelPatches = with kernelPatches; [ bridge_stp_helper link_lguest link_apm ]
+       ++ lib.optionals ((platform.kernelArch or null) == "mips")
