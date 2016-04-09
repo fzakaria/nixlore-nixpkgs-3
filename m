@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thttpd: update from 2.26 to 2.27
-Date: Sat, 09 Apr 2016 17:31:28 +0000
-Message-ID: <13802.closed.1460223088@nixpkgs.nixlore.dev>
-In-Reply-To: <13802@nixpkgs.nixlore.dev>
-References: <13802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vim-plugins: init vimpreviewpandoc with python plugins and bugfixes
+Date: Sat, 09 Apr 2016 21:13:29 +0000
+Message-ID: <13575.c207854937@nixpkgs.nixlore.dev>
+In-Reply-To: <13575@nixpkgs.nixlore.dev>
+References: <13575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13802
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13575#issuecomment-207854937
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@garbas ping
