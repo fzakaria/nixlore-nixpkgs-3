@@ -1,15 +1,25 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "thall" <thall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoPackage: we don't need to build vendored packages
-Date: Sat, 09 Apr 2016 12:26:48 +0000
-Message-ID: <14493.c207782784@nixpkgs.nixlore.dev>
-In-Reply-To: <14493@nixpkgs.nixlore.dev>
-References: <14493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ums 5.4.0 -> 6.2.2
+Date: Sat, 09 Apr 2016 12:32:31 +0000
+Message-ID: <14555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14493#issuecomment-207782784
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14555
+X-GitHub-Login: thall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the `nix-build` command that fails? I'm able to `nix-build -A consul`  or `nix-build -A consul-ui` just fine.
+###### Things done:
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14555
+base-commit: ab707cf8dff0a1e67ea705f62739da5917601bb3
