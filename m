@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "valeriangalliat" <valeriangalliat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsndfile: 1.0.25 -> 1.0.26 (security)
-Date: Sat, 09 Apr 2016 20:28:12 +0000
-Message-ID: <14563.c207848728@nixpkgs.nixlore.dev>
-In-Reply-To: <14563@nixpkgs.nixlore.dev>
-References: <14563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Shout: configure with attrs
+Date: Sat, 09 Apr 2016 21:23:07 +0000
+Message-ID: <14564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14563#issuecomment-207848728
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14564
+X-GitHub-Login: valeriangalliat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @lovek323, @edolstra and @sjourdois to be potential reviewers
+This PR allows to configure the Shout service by specifying a Nix attribute set in `config` as an alternative to the configuration file content in `configFile`.
+
+Also, when `config` is used, the generated configuration file will merge the attribute set with the default Shout configuration, allowing to set in `config` only the attributes to change from the default configuration (unlike `configFile` that, when present, replaces the default configuration and must contain all the attributes).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14564
+base-commit: 9a55b76db1a00dd735ab82b1c7c030ee6705ca89
