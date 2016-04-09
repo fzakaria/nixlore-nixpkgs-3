@@ -1,42 +1,103 @@
-From: "pmahoney" <pmahoney@users.noreply.github.com>
+From: "Patrick Mahoney" <pat@polycrystal.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] awscli: 1.10.1 -> 1.10.18
-Date: Sat, 09 Apr 2016 03:37:28 +0000
-Message-ID: <14551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awscli: 1.10.1 -> 1.10.18
+Date: Sat, 09 Apr 2016 03:37:29 +0000
+Message-ID: <14551.patch.f14bf70db4b9@nixpkgs.nixlore.dev>
+In-Reply-To: <14551@nixpkgs.nixlore.dev>
+References: <14551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14551/commits/f14bf70db4b90e3a1d854d8d23690260fd03292f
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-###### More
-
-I don't know too much about Python packages. In particular the build of `s3transfer` doesn't appear to have a `tests/` dir, though the [s3transfer repo @ 0.0.1](https://github.com/boto/s3transfer/tree/0.0.1) does...
-
-@copumpkin @grahamc would appreciate a look.
-###### Tangent
-
-`python-packages.nix` seems to be getting out of hand...  My meager computer can't run `git blame` on it after several minutes, and GitHub's "blame" button times out as well.
-
----
-
-_Please note, that points are not mandatory, but rather desired._
-
 And awscli dependencies:
 
 botocore: 1.3.23 -> 1.4.9
 s3transfer: init at 0.0.1
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14551
-base-commit: bd4720a7d6248ca01996fe801e5edfe5ce1804b7
+ pkgs/top-level/python-packages.nix | 42 +++++++++++++++++++++++++++---
+ 1 file changed, 38 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5a02c0246e6c..0a17a54156ee 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1224,11 +1224,11 @@ in modules // {
+ 
+   awscli = buildPythonPackage rec {
+     name = "awscli-${version}";
+-    version = "1.10.1";
++    version = "1.10.18";
+ 
+     src = pkgs.fetchurl {
+       url = "https://pypi.python.org/packages/source/a/awscli/${name}.tar.gz";
+-      sha256 = "159c8nfcighlkcbdzck102cp06g7rpgbbvxpb73vjymgqrzqywvb";
++      sha256 = "0vdj7p4cwsbzhanhp5f2c0b0qr2gh76dyanji73avvj4jvdb5d4g";
+     };
+ 
+     # No tests included
+@@ -1237,6 +1237,7 @@ in modules // {
+     propagatedBuildInputs = with self; [
+       botocore
+       bcdoc
++      s3transfer
+       six
+       colorama
+       docutils
+@@ -2505,12 +2506,12 @@ in modules // {
+   };
+ 
+   botocore = buildPythonPackage rec {
+-    version = "1.3.23"; # This version is required by awscli
++    version = "1.4.9"; # This version is required by awscli
+     name = "botocore-${version}";
+ 
+     src = pkgs.fetchurl {
+       url = "https://pypi.python.org/packages/source/b/botocore/${name}.tar.gz";
+-      sha256 = "00iaapmy07zdhm2y23fk9igrskzdkix53j7g45lc5dg9nfyngq6j";
++      sha256 = "07rp24lnpjlk0c889g0d8y2ykc711gi04w715nkm9mv734ndsman";
+     };
+ 
+     propagatedBuildInputs =
+@@ -19349,6 +19350,39 @@ in modules // {
+     };
+   };
+ 
++  s3transfer = buildPythonPackage rec {
++    version = "0.0.1"; # This version is required by awscli
++    name = "s3transfer-${version}";
++
++    src = pkgs.fetchurl {
++      url = "https://pypi.python.org/packages/source/s/s3transfer/${name}.tar.gz";
++      sha256 = "0ma31zvv7gy240xgd1zw853lpzkdci6mapzpg3x4vycann6yvf9b";
++    };
++
++    foo = 1;
++
++    propagatedBuildInputs =
++      [ self.botocore
++      ] ++ stdenv.lib.optional (pythonOlder "3") self.futures;
++
++    buildInputs = with self; [ docutils mock nose coverage wheel unittest2 ];
++
++    checkPhase = ''
++      pushd s3transfer/tests
++      nosetests -v unit/ functional/
++      popd
++    '';
++
++    # version on pypi has no tests/ dir
++    doCheck = false;
++
++    meta = {
++      homepage = https://github.com/boto/s3transfer;
++      license = stdenv.lib.licenses.asl20;
++      description = "A library for managing Amazon S3 transfers";
++    };
++  };
++
+   seqdiag = buildPythonPackage rec {
+     name = "seqdiag-0.9.4";
+ 
