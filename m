@@ -1,25 +1,27 @@
-From: "AveryLychee" <AveryLychee@users.noreply.github.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mupen64plus fails to build on 16.03
-Date: Sun, 10 Apr 2016 13:20:03 +0000
-Message-ID: <14569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Paraview 5.0.1 with visitbridge and catalyst
+Date: Sun, 10 Apr 2016 13:27:15 +0000
+Message-ID: <14570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14569
-X-GitHub-Login: AveryLychee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14570
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Not a high priority, but may be an indicator of some more serious issues: mupen64plus has failed to build (on my system, and [on hydra](https://hydra.nixos.org/job/nixos/release-16.03/nixpkgs.mupen64plus.x86_64-linux)) since the 11th of March. It's still fine and working on 15.09 (according to hydra).
-### Steps to reproduce
-
-Try to install mupen64plus on 16.03
-## Technical details
-- System: (NixOS: 16.03.280.531baf8)
-- Nix version: 1.10
-- Nixpkgs version: same as system
+###### Things done
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/14569
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14570
+base-commit: c34451ad8886722711956a48428ca50765d21cd0
