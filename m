@@ -1,31 +1,31 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] perlPackages.AuthenDecHpwd: Depend on ModuleBuild
-Date: Sun, 10 Apr 2016 18:46:04 +0000
-Message-ID: <14575.patch.153fdba2c487@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] perlPackages.AuthenPassphrase: Depend on ModuleBuild
+Date: Sun, 10 Apr 2016 18:46:05 +0000
+Message-ID: <14575.patch.1ff2835e5ae7@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/153fdba2c48787c22607e0a60fc621bf58171de8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/1ff2835e5ae75e1161001ed4724873f2277cd2dc
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2d182a29922a9ee95f5bdd03d0d3de4b6efb966b)
+(cherry picked from commit fb7ebfb8a6e7779e5f58f1fa4f9dd9a282dcb71b)
 ---
  pkgs/top-level/perl-packages.nix | 1 +
  1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 88450973b0c0..02215e40a5c5 100644
+index 02215e40a5c5..1b252c4eeeeb 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -396,6 +396,7 @@ let self = _self // overrides; _self = with self; {
+@@ -415,6 +415,7 @@ let self = _self // overrides; _self = with self; {
        url = "mirror://cpan/authors/id/Z/ZE/ZEFRAM/${name}.tar.gz";
-       sha256 = "67f45fef6a23b7548f387b675cbf7881bf9da62d7d007cbf90d3a4b851b99eb7";
+       sha256 = "55db4520617d859d88c0ee54965da815b7226d792b8cdc8debf92073559e0463";
      };
 +    buildInputs = [ ModuleBuild ];
-     propagatedBuildInputs = [ ScalarString DataInteger DigestCRC ];
+     propagatedBuildInputs = [ModuleRuntime ParamsClassify CryptPasswdMD5 CryptDES
+       DataEntropy CryptUnixCryptXS CryptEksblowfish CryptMySQL DigestMD4 AuthenDecHpwd];
    };
- 
