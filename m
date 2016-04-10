@@ -1,35 +1,40 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] bigloo: pin gcc version to 4.9
-Date: Sun, 10 Apr 2016 18:45:02 +0000
-Message-ID: <14575.patch.49e5d4c5077b@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] libgda: 5.2.2 -> 5.2.4 (fix build)
+Date: Sun, 10 Apr 2016 18:45:03 +0000
+Message-ID: <14575.patch.efc7b847e3c6@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/49e5d4c5077b9d9a6f71cf07297c2f1c3d5e9cf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/efc7b847e3c6727ad8f441e7c900d49f9cce0304
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/33120353/nixlog/1/raw
-(cherry picked from commit 803b21959e62bed3ebad6fc428311acf6f32ea8d)
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/desktops/gnome-3/3.18/misc/libgda/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0291c8d7c20a..5a24d94dcadb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3981,7 +3981,9 @@ let
+diff --git a/pkgs/desktops/gnome-3/3.18/misc/libgda/default.nix b/pkgs/desktops/gnome-3/3.18/misc/libgda/default.nix
+index 1fcb411d120d..12065b536004 100644
+--- a/pkgs/desktops/gnome-3/3.18/misc/libgda/default.nix
++++ b/pkgs/desktops/gnome-3/3.18/misc/libgda/default.nix
+@@ -2,7 +2,7 @@
  
-   avra = callPackage ../development/compilers/avra { };
+ let
+   major = "5.2";
+-  minor = "2";
++  minor = "4";
  
--  bigloo = callPackage ../development/compilers/bigloo { };
-+  bigloo = callPackage ../development/compilers/bigloo {
-+    stdenv = overrideCC stdenv gcc49;
-+  };
+ in stdenv.mkDerivation rec {
+   version = "${major}.${minor}";
+@@ -10,7 +10,7 @@ in stdenv.mkDerivation rec {
  
-   colm = callPackage ../development/compilers/colm { };
+   src = fetchurl {
+     url = "mirror://gnome/sources/libgda/${major}/${name}.tar.xz";
+-    sha256 = "c9b8b1c32f1011e47b73c5dcf36649aaef2f1edaa5f5d75be20d9caadc2bc3e4";
++    sha256 = "0pkn9dlb53j73ajkhj8lkf5pa26ci1gwl0bcvxdsmjrwb3fkivic";
+   };
  
+   configureFlags = [
