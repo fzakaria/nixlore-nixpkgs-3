@@ -1,8 +1,8 @@
 From: "savorocks" <savorocks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Oxygen theme doesn't appear in lxappearance
-Date: Sun, 10 Apr 2016 12:07:30 +0000
-Message-ID: <14497.reopened.1460290050@nixpkgs.nixlore.dev>
+Date: Sun, 10 Apr 2016 12:08:30 +0000
+Message-ID: <14497.closed.1460290110@nixpkgs.nixlore.dev>
 In-Reply-To: <14497@nixpkgs.nixlore.dev>
 References: <14497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.
