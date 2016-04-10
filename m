@@ -1,33 +1,35 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] spl: mark as broken on grsec kernels
-Date: Sun, 10 Apr 2016 18:45:35 +0000
-Message-ID: <14575.patch.ea8311a36681@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] rtl8812au: mark as broken on grsec kernels
+Date: Sun, 10 Apr 2016 18:45:36 +0000
+Message-ID: <14575.patch.207131488ee4@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/ea8311a36681b7055efc39cd97d67915de9bd205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/207131488ee4e77ea7c801d3d67f39c9c1182ecd
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All hydra builds against grsec kernels fail; non-grsec kernels
-succeed.
+All hydra builds against grsec kernels fail; builds against vanilla
+kernels work.
 
-(cherry picked from commit 2a097803d4a740c60fd557829c1d3479fbb6c357)
+(cherry picked from commit 2182fd52addfdd83dc999fdcb36651aedf5f1877)
 ---
- pkgs/os-specific/linux/spl/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/os-specific/linux/rtl8812au/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/spl/default.nix b/pkgs/os-specific/linux/spl/default.nix
-index 959523ec5971..b3dfd720f14c 100644
---- a/pkgs/os-specific/linux/spl/default.nix
-+++ b/pkgs/os-specific/linux/spl/default.nix
-@@ -62,5 +62,6 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux;
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ jcumming wizeman wkennington ];
+diff --git a/pkgs/os-specific/linux/rtl8812au/default.nix b/pkgs/os-specific/linux/rtl8812au/default.nix
+index 6279deac60ab..bc6a97029c7e 100644
+--- a/pkgs/os-specific/linux/rtl8812au/default.nix
++++ b/pkgs/os-specific/linux/rtl8812au/default.nix
+@@ -27,5 +27,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/csssuf/rtl8812au";
+     license = stdenv.lib.licenses.gpl2;
+     platforms = [ "x86_64-linux" "i686-linux" ];
 +    broken = (kernel.features.grsecurity or false);
    };
- }
+-}
+\ No newline at end of file
++}
