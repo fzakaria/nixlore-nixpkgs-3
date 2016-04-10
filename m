@@ -1,31 +1,46 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] perlPackages.DateTimeFormatDateParse: Depend on ModuleBuild
-Date: Sun, 10 Apr 2016 18:46:15 +0000
-Message-ID: <14575.patch.e3def23b8f99@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] I18NLangTags: Removed, as this version is 12 years old and is now bundled with core.
+Date: Sun, 10 Apr 2016 18:46:16 +0000
+Message-ID: <14575.patch.1d0590357726@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/e3def23b8f99a9299e2b49b95dd3498af8e7cd5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/1d0590357726dfa894e6774a8513d7a13a595b97
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 36b88f8df7f845f0473e50f30f6fafc5169dac14)
+(cherry picked from commit c3d6b5e8f25706157172e338bfd585a537d3b92e)
 ---
- pkgs/top-level/perl-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/top-level/perl-packages.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 515eeb3e287b..623386e28081 100644
+index 623386e28081..e51744836cba 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2986,6 +2986,7 @@ let self = _self // overrides; _self = with self; {
-       url = mirror://cpan/authors/id/J/JH/JHOBLITT/DateTime-Format-DateParse-0.05.tar.gz;
-       sha256 = "f6eca4c8be66ce9992ee150932f8fcf07809fd3d1664caf200b8a5fd3a7e5ebc";
+@@ -5935,14 +5935,6 @@ let self = _self // overrides; _self = with self; {
      };
-+    buildInputs = [ ModuleBuild ];
-     propagatedBuildInputs = [ DateTime DateTimeTimeZone TimeDate ];
-     meta = {
-       description = "Parses Date::Parse compatible formats";
+   };
+ 
+-  I18NLangTags = buildPerlPackage {
+-    name = "I18N-LangTags-0.35";
+-    src = fetchurl {
+-      url = mirror://cpan/authors/id/S/SB/SBURKE/I18N-LangTags-0.35.tar.gz;
+-      sha256 = "0idwfi7k8l44d9akpdj6ygdz3q8zxr690m18s7w23ms9d55bh3jy";
+-    };
+-  };
+-
+   "if" = null;
+ 
+   # For backwards compatibility.
+@@ -6719,7 +6711,6 @@ let self = _self // overrides; _self = with self; {
+       url = mirror://cpan/authors/id/T/TO/TODDR/Locale-Maketext-1.23.tar.gz;
+       sha256 = "1r1sq7djafvk5abzc4l068p39dz44hlpgdldj3igvn2bjz78cli1";
+     };
+-    propagatedBuildInputs = [I18NLangTags];
+   };
+ 
+   LocaleMaketextFuzzy = buildPerlPackage {
