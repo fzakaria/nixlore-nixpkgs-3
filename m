@@ -1,43 +1,36 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] thunderbird: 38.6.0 -> 38.7.0
-Date: Sun, 10 Apr 2016 18:45:12 +0000
-Message-ID: <14575.patch.ab2ac03378cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] blender: Disable i686-linux build
+Date: Sun, 10 Apr 2016 18:45:13 +0000
+Message-ID: <14575.patch.18fd4c143074@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/ab2ac03378cf32fce733fca9b722d0df91e1a651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/18fd4c1430748af457bb5c9271d08005a0bfb283
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lots of security fixes: https://www.mozilla.org/en-US/security/known-vulnerabilities/thunderbird/#thunderbird38.7
+The openimageio dependency doesn't build on i686. But probably nobody
+cares about running Blender on 32-bit anymore.
 
-(cherry picked from commit aa6ab92d93827391a6e30e03fafcb504a0ad94fa)
+http://hydra.nixos.org/build/33602734
+(cherry picked from commit 7f61c7289f62066c055411c2dfa466bfa2472e12)
 ---
- .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/blender/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index 11fad8a0d8bd..ef9ec03ecd9f 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -13,7 +13,7 @@
-   enableOfficialBranding ? false
- }:
- 
--let version = "38.6.0"; in
-+let version = "38.7.0"; in
- let verName = "${version}"; in
- 
- stdenv.mkDerivation rec {
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://archive.mozilla.org/pub/thunderbird/releases/${verName}/source/thunderbird-${verName}.source.tar.bz2";
--    sha256 = "0sssw45sf4vfy63y0x1lj05zl9g3gjdcvgw232k6zfm44l9p25q4";
-+    sha256 = "1wbkj8a0p62mcbxlq8yyzrx51xi65qm8f2ccqiv5pb6qd51b5d0v";
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index 7eb30bf76dc7..0085da5b468f 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
+     # They comment two licenses: GPLv2 and Blender License, but they
+     # say: "We've decided to cancel the BL offering for an indefinite period."
+     license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
++    platforms = [ "x86_64-linux" ];
+     maintainers = [ maintainers.goibhniu ];
    };
- 
-   buildInputs = # from firefox30Pkgs.xulrunner, but without gstreamer and libvpx
+ }
