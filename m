@@ -1,15 +1,25 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "AveryLychee" <AveryLychee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gtk: search immodules.cache in $NIX_PROFILE
-Date: Sun, 10 Apr 2016 12:57:35 +0000
-Message-ID: <14568.c207981694@nixpkgs.nixlore.dev>
-In-Reply-To: <14568@nixpkgs.nixlore.dev>
-References: <14568@nixpkgs.nixlore.dev>
+Subject: mupen64plus fails to build on 16.03
+Date: Sun, 10 Apr 2016 13:20:03 +0000
+Message-ID: <14569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14568#issuecomment-207981694
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14569
+X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me and this solution also sounds better. I'll wait for others to test it just in case but if I understand correctly this shouldn't break any setups anymore.
+## Issue description
+
+Not a high priority, but may be an indicator of some more serious issues: mupen64plus has failed to build (on my system, and [on hydra](https://hydra.nixos.org/job/nixos/release-16.03/nixpkgs.mupen64plus.x86_64-linux)) since the 11th of March. It's still fine and working on 15.09 (according to hydra).
+### Steps to reproduce
+
+Try to install mupen64plus on 16.03
+## Technical details
+- System: (NixOS: 16.03.280.531baf8)
+- Nix version: 1.10
+- Nixpkgs version: same as system
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14569
