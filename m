@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Clarify usage of -git suffix
-Date: Sun, 10 Apr 2016 17:48:56 +0000
-Message-ID: <14572.c208029847@nixpkgs.nixlore.dev>
+Date: Sun, 10 Apr 2016 18:14:33 +0000
+Message-ID: <14572.c208034674@nixpkgs.nixlore.dev>
 In-Reply-To: <14572@nixpkgs.nixlore.dev>
 References: <14572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14572#issuecomment-208029847
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14572#issuecomment-208034674
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing that makes this potentially useful is `nix-env` picking the latest available version by default. However, picking derivations by their names gives us enough problems and possibly [would be a thing of the past](https://gist.github.com/edolstra/efcadfd240c2d8906348). If we want to account for this case however, maybe we want to have this suffix only when both "snapshot" packages and regular ones are available, _and_ regular version is preferred (which is mostly the case)? Then it would prevent `nix-env` from picking nightly version.
-
-Also, of course when we have both versions we want to name their _attributes_ differently (`hello` vs `hello-git`).
+I dislike the git prefix, I agree that it should be reserved only for cases where a snapshot/nightly version is supplied alongside a preferred/released version, if it is to be used at all. In cases where a vcs snapshot is used out of necessity, that should not leak into the name/attr. As a user, why would I ever care about that? I may care about dates or even revisions but never the type of vcs backing it (or indeed that the code comes from a checkout & not, say, a tarball off someone's floppy disk).
