@@ -1,51 +1,90 @@
-From: "Evgeny Egorochkin" <phreedom@yandex.ru>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] azure-image: provide configuration.nix which allows nixos-rebuild to build a working generation and add helpful comments
-Date: Sun, 10 Apr 2016 18:44:52 +0000
-Message-ID: <14575.patch.32f0c51ab773@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] virtualization/azure: fixes
+Date: Sun, 10 Apr 2016 18:44:53 +0000
+Message-ID: <14575.patch.c938ab4dc8a1@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/32f0c51ab773e28e502d587ac04d3c028e8a3fff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/c938ab4dc8a13d6007e27baa396d8ade6c649e6f
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+azure-agent: add option for verbose logging
+azure-agent: disable ssh host key regeneration
+azure-common: set verbose logging on
+azure-image: increase size to 30GB
 ---
- nixos/modules/virtualisation/azure-config-user.nix | 12 ++++++++++++
- nixos/modules/virtualisation/azure-image.nix       |  2 +-
- 2 files changed, 13 insertions(+), 1 deletion(-)
- create mode 100644 nixos/modules/virtualisation/azure-config-user.nix
+ nixos/modules/virtualisation/azure-agent.nix  | 16 +++++++++++-----
+ nixos/modules/virtualisation/azure-common.nix |  1 +
+ nixos/modules/virtualisation/azure-image.nix  |  2 +-
+ 3 files changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/azure-config-user.nix b/nixos/modules/virtualisation/azure-config-user.nix
-new file mode 100644
-index 000000000000..de1b3857923f
---- /dev/null
-+++ b/nixos/modules/virtualisation/azure-config-user.nix
-@@ -0,0 +1,12 @@
-+{ config, pkgs, modulesPath, ... }:
-+
-+{
-+  # To build the configuration or use nix-env, you need to run
-+  # either nixos-rebuild --upgrade or nix-channel --update
-+  # to fetch the nixos channel.
-+
-+  # This configures everything but bootstrap services,
-+  # which only need to be run once and have already finished
-+  # if you are able to see this comment.
-+  imports = [ "${modulesPath}/virtualisation/azure-common.nix" ];
-+}
+diff --git a/nixos/modules/virtualisation/azure-agent.nix b/nixos/modules/virtualisation/azure-agent.nix
+index 640519758c74..6b60419c290c 100644
+--- a/nixos/modules/virtualisation/azure-agent.nix
++++ b/nixos/modules/virtualisation/azure-agent.nix
+@@ -54,9 +54,15 @@ in
+ 
+   ###### interface
+ 
+-  options.virtualisation.azure.agent.enable = mkOption {
+-    default = false;
+-    description = "Whether to enable the Windows Azure Linux Agent.";
++  options.virtualisation.azure.agent = {
++    enable = mkOption {
++      default = false;
++      description = "Whether to enable the Windows Azure Linux Agent.";
++    };
++    verboseLogging = mkOption {
++      default = false;
++      description = "Whether to enable verbose logging.";
++    };
+   };
+ 
+   ###### implementation
+@@ -88,7 +94,7 @@ in
+         Provisioning.DeleteRootPassword=n
+ 
+         # Generate fresh host key pair.
+-        Provisioning.RegenerateSshHostKeyPair=y
++        Provisioning.RegenerateSshHostKeyPair=n
+ 
+         # Supported values are "rsa", "dsa" and "ecdsa".
+         Provisioning.SshHostKeyPairType=ed25519
+@@ -121,7 +127,7 @@ in
+         Logs.Console=y
+ 
+         # Enable verbose logging (y|n)
+-        Logs.Verbose=n
++        Logs.Verbose=${if cfg.verboseLogging then "y" else "n"}
+ 
+         # Root device timeout in seconds.
+         OS.RootDeviceScsiTimeout=300
+diff --git a/nixos/modules/virtualisation/azure-common.nix b/nixos/modules/virtualisation/azure-common.nix
+index eedf115ee150..9ee4d9cf8d56 100644
+--- a/nixos/modules/virtualisation/azure-common.nix
++++ b/nixos/modules/virtualisation/azure-common.nix
+@@ -6,6 +6,7 @@ with lib;
+ 
+   require = [ ./azure-agent.nix ];
+   virtualisation.azure.agent.enable = true;
++  virtualisation.azure.agent.verboseLogging = true;
+ 
+   boot.kernelParams = [ "console=ttyS0" "earlyprintk=ttyS0" "rootdelay=300" "panic=1" "boot.panic_on_fail" ];
+   boot.initrd.kernelModules = [ "hv_vmbus" "hv_netvsc" "hv_utils" "hv_storvsc" ];
 diff --git a/nixos/modules/virtualisation/azure-image.nix b/nixos/modules/virtualisation/azure-image.nix
-index f0a739bc95d1..79d1f7d7cc43 100644
+index 79d1f7d7cc43..f7949b501375 100644
 --- a/nixos/modules/virtualisation/azure-image.nix
 +++ b/nixos/modules/virtualisation/azure-image.nix
-@@ -78,7 +78,7 @@ in
+@@ -2,7 +2,7 @@
  
-           echo Install a configuration.nix.
-           mkdir -p /mnt/etc/nixos /mnt/boot/grub
--          cp ${./azure-config.nix} /mnt/etc/nixos/configuration.nix
-+          cp ${./azure-config-user.nix} /mnt/etc/nixos/configuration.nix
- 
-           echo Generate the GRUB menu.
-           ln -s vda /dev/sda
+ with lib;
+ let
+-  diskSize = "4096";
++  diskSize = "30720";
+ in
+ {
+   system.build.azureImage =
