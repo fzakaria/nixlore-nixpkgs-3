@@ -1,33 +1,33 @@
 From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] lilypond: set some HOME during the build for Metafont
-Date: Sun, 10 Apr 2016 18:45:54 +0000
-Message-ID: <14575.patch.6dd99f177c85@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] Fix Midori build
+Date: Sun, 10 Apr 2016 18:45:55 +0000
+Message-ID: <14575.patch.ee6a568a1428@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/6dd99f177c852bb28834245144915076ae926ebd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/ee6a568a14283570f082373955ce372e9addeedc
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1a97cfb91f9f76f463bc0b9bc1a08850e737201a)
+(cherry picked from commit 891fa19e29e689793d897664baf4fa139b6a914b)
 Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/misc/lilypond/default.nix | 2 ++
+ pkgs/applications/networking/browsers/midori/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/misc/lilypond/default.nix b/pkgs/misc/lilypond/default.nix
-index 8b2be0914e3e..731dc263a022 100644
---- a/pkgs/misc/lilypond/default.nix
-+++ b/pkgs/misc/lilypond/default.nix
-@@ -30,6 +30,8 @@ stdenv.mkDerivation rec{
-     # confused the version detection…
-     sed -re 's%("[$]exe" --version .*)([|\\] *$)%\1 | sed -re "s@/nix/store/[a-z0-9]{32}-@@" \2%' \
-       -i configure
-+
-+    export HOME=$TMPDIR/home
+diff --git a/pkgs/applications/networking/browsers/midori/default.nix b/pkgs/applications/networking/browsers/midori/default.nix
+index a2a8c5ded7e1..9eaf254b23b5 100644
+--- a/pkgs/applications/networking/browsers/midori/default.nix
++++ b/pkgs/applications/networking/browsers/midori/default.nix
+@@ -39,6 +39,8 @@ stdenv.mkDerivation rec {
+     -DUSE_ZEITGEIST=OFF
    '';
  
-   postInstall = ''
++  NIX_LDFLAGS="-lX11";
++
+   preFixup = ''
+     wrapProgram $out/bin/midori \
+       --prefix GIO_EXTRA_MODULES : "${glib_networking}/lib/gio/modules" \
