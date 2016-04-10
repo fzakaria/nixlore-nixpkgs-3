@@ -1,48 +1,41 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "Brad Ediger" <brad.ediger@madriska.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] v8: fix build(s)
-Date: Sun, 10 Apr 2016 18:46:20 +0000
-Message-ID: <14575.patch.713af5258ff2@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] spotify: 1.0.25.127 -> 1.0.26.125
+Date: Sun, 10 Apr 2016 18:46:21 +0000
+Message-ID: <14575.patch.3a13d4707bb5@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/713af5258ff26e21bcc5e29fe219fa561dc66666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/3a13d4707bb555536c57d9b2e178c9b737930c2e
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ignore errors due to strict-overflow warnings; strip clang-only flag on
-non-clang builds. Concerning the latter "fix", it's not entirely clear to me why
-the -Wno-format-pedantic flag ends up being passed to gcc, the .gyp file appears
-to already condition the inclusion of this flag on whether cc=clang.
-
-(cherry picked from commit 72b5bfda97dadf2ac2f01d8dd20bc19c6d9617bd)
+(cherry picked from commit 066042e3fa87b337a0fc1d9e77648c45f201b3a0)
 ---
- pkgs/development/libraries/v8/generic.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/audio/spotify/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/v8/generic.nix b/pkgs/development/libraries/v8/generic.nix
-index 51637fe6dbd0..349b35549b60 100644
---- a/pkgs/development/libraries/v8/generic.nix
-+++ b/pkgs/development/libraries/v8/generic.nix
-@@ -41,6 +41,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ which ];
-   buildInputs = [ readline python icu ];
+diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
+index 498a4be7ff4d..243d1e49c7b7 100644
+--- a/pkgs/applications/audio/spotify/default.nix
++++ b/pkgs/applications/audio/spotify/default.nix
+@@ -5,7 +5,7 @@
+ assert stdenv.system == "x86_64-linux";
  
-+  NIX_CFLAGS_COMPILE = "-Wno-error=strict-overflow";
-+
-   buildFlags = [
-     "LINK=g++"
-     "-C out"
-@@ -48,6 +50,10 @@ stdenv.mkDerivation rec {
-     "BUILDTYPE=Release"
-   ];
+ let
+-  version = "1.0.25.127.g58007b4c-22";
++  version = "1.0.26.125.g64dc8bc6-14";
  
-+  postPatch = stdenv.lib.optionalString (!stdenv.cc.isClang) ''
-+    sed -i build/standalone.gyp -e 's,-Wno-format-pedantic,,g'
-+  '';
-+
-   enableParallelBuilding = true;
+   deps = [
+     alsaLib
+@@ -50,7 +50,7 @@ stdenv.mkDerivation {
+   src =
+     fetchurl {
+       url = "http://repository-origin.spotify.com/pool/non-free/s/spotify-client/spotify-client_${version}_amd64.deb";
+-      sha256 = "1fxps0ls0g4idw10la3qrpmp2jn85lkm3xj4nam4ycx0jj8g1v2p";
++      sha256 = "09wanpml2a6k8asfc0pd56n7fia37amgsplsan1qdh6dwdzr3rv5";
+     };
  
-   installPhase = ''
+   buildInputs = [ dpkg makeWrapper ];
