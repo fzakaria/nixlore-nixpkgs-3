@@ -1,90 +1,82 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "Evgeny Egorochkin" <phreedom@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] virtualization/azure: fixes
-Date: Sun, 10 Apr 2016 18:44:53 +0000
-Message-ID: <14575.patch.c938ab4dc8a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] virtualization/azure: take entropy handling code out of WALA and execute it before SSHD generates the host keys
+Date: Sun, 10 Apr 2016 18:44:54 +0000
+Message-ID: <14575.patch.45f34ab4102c@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/c938ab4dc8a13d6007e27baa396d8ade6c649e6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/45f34ab4102c762b92a89bced6af384fdf687c0e
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-azure-agent: add option for verbose logging
-azure-agent: disable ssh host key regeneration
-azure-common: set verbose logging on
-azure-image: increase size to 30GB
 ---
- nixos/modules/virtualisation/azure-agent.nix  | 16 +++++++++++-----
- nixos/modules/virtualisation/azure-common.nix |  1 +
- nixos/modules/virtualisation/azure-image.nix  |  2 +-
- 3 files changed, 13 insertions(+), 6 deletions(-)
+ .../virtualisation/azure-agent-entropy.patch  | 17 +++++++++++++++
+ nixos/modules/virtualisation/azure-agent.nix  | 21 +++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 nixos/modules/virtualisation/azure-agent-entropy.patch
 
+diff --git a/nixos/modules/virtualisation/azure-agent-entropy.patch b/nixos/modules/virtualisation/azure-agent-entropy.patch
+new file mode 100644
+index 000000000000..2a7ad08a4afc
+--- /dev/null
++++ b/nixos/modules/virtualisation/azure-agent-entropy.patch
+@@ -0,0 +1,17 @@
++--- a/waagent	2016-03-12 09:58:15.728088851 +0200
+++++ a/waagent	2016-03-12 09:58:43.572680025 +0200
++@@ -6173,10 +6173,10 @@
++             Log("MAC  address: " + ":".join(["%02X" % Ord(a) for a in mac]))
++         
++         # Consume Entropy in ACPI table provided by Hyper-V
++-        try:
++-            SetFileContents("/dev/random", GetFileContents("/sys/firmware/acpi/tables/OEM0"))
++-        except:
++-            pass
+++        #try:
+++        #    SetFileContents("/dev/random", GetFileContents("/sys/firmware/acpi/tables/OEM0"))
+++        #except:
+++        #    pass
++ 
++         Log("Probing for Azure environment.")
++         self.Endpoint = self.DoDhcpWork()
 diff --git a/nixos/modules/virtualisation/azure-agent.nix b/nixos/modules/virtualisation/azure-agent.nix
-index 640519758c74..6b60419c290c 100644
+index 6b60419c290c..34ca8df9d91b 100644
 --- a/nixos/modules/virtualisation/azure-agent.nix
 +++ b/nixos/modules/virtualisation/azure-agent.nix
-@@ -54,9 +54,15 @@ in
+@@ -14,6 +14,9 @@ let
+       rev = "1b3a8407a95344d9d12a2a377f64140975f1e8e4";
+       sha256 = "10byzvmpgrmr4d5mdn2kq04aapqb3sgr1admk13wjmy5cd6bwd2x";
+     };
++
++    patches = [ ./azure-agent-entropy.patch ];
++
+     buildInputs = [ makeWrapper python pythonPackages.wrapPython ];
+     runtimeDeps = [ findutils gnugrep gawk coreutils openssl openssh
+                     nettools # for hostname
+@@ -156,6 +159,24 @@ in
+       before = [ "sshd.service" ];
+     };
  
-   ###### interface
++  systemd.services.consume-hypervisor-entropy =
++    { description = "Consume entropy in ACPI table provided by Hyper-V";
++
++      wantedBy = [ "sshd.service" "waagent.service" ];
++      before = [ "sshd.service" "waagent.service" ];
++      after = [ "local-fs.target" ];
++
++      path  = [ pkgs.coreutils ];
++      script =
++        ''
++          echo "Fetching entropy..."
++          cat /sys/firmware/acpi/tables/OEM0 > /dev/random
++        '';
++      serviceConfig.Type = "oneshot";
++      serviceConfig.RemainAfterExit = true;
++      serviceConfig.StandardError = "journal+console";
++      serviceConfig.StandardOutput = "journal+console";
++     };
  
--  options.virtualisation.azure.agent.enable = mkOption {
--    default = false;
--    description = "Whether to enable the Windows Azure Linux Agent.";
-+  options.virtualisation.azure.agent = {
-+    enable = mkOption {
-+      default = false;
-+      description = "Whether to enable the Windows Azure Linux Agent.";
-+    };
-+    verboseLogging = mkOption {
-+      default = false;
-+      description = "Whether to enable verbose logging.";
-+    };
-   };
- 
-   ###### implementation
-@@ -88,7 +94,7 @@ in
-         Provisioning.DeleteRootPassword=n
- 
-         # Generate fresh host key pair.
--        Provisioning.RegenerateSshHostKeyPair=y
-+        Provisioning.RegenerateSshHostKeyPair=n
- 
-         # Supported values are "rsa", "dsa" and "ecdsa".
-         Provisioning.SshHostKeyPairType=ed25519
-@@ -121,7 +127,7 @@ in
-         Logs.Console=y
- 
-         # Enable verbose logging (y|n)
--        Logs.Verbose=n
-+        Logs.Verbose=${if cfg.verboseLogging then "y" else "n"}
- 
-         # Root device timeout in seconds.
-         OS.RootDeviceScsiTimeout=300
-diff --git a/nixos/modules/virtualisation/azure-common.nix b/nixos/modules/virtualisation/azure-common.nix
-index eedf115ee150..9ee4d9cf8d56 100644
---- a/nixos/modules/virtualisation/azure-common.nix
-+++ b/nixos/modules/virtualisation/azure-common.nix
-@@ -6,6 +6,7 @@ with lib;
- 
-   require = [ ./azure-agent.nix ];
-   virtualisation.azure.agent.enable = true;
-+  virtualisation.azure.agent.verboseLogging = true;
- 
-   boot.kernelParams = [ "console=ttyS0" "earlyprintk=ttyS0" "rootdelay=300" "panic=1" "boot.panic_on_fail" ];
-   boot.initrd.kernelModules = [ "hv_vmbus" "hv_netvsc" "hv_utils" "hv_storvsc" ];
-diff --git a/nixos/modules/virtualisation/azure-image.nix b/nixos/modules/virtualisation/azure-image.nix
-index 79d1f7d7cc43..f7949b501375 100644
---- a/nixos/modules/virtualisation/azure-image.nix
-+++ b/nixos/modules/virtualisation/azure-image.nix
-@@ -2,7 +2,7 @@
- 
- with lib;
- let
--  diskSize = "4096";
-+  diskSize = "30720";
- in
- {
-   system.build.azureImage =
+     systemd.services.waagent = {
+       wantedBy = [ "sshd.service" ];
