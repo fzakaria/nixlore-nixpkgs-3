@@ -1,35 +1,37 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "bsmt" <bsmt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unexpected binary substitution of a leaf package with binary caches disabled
-Date: Sun, 10 Apr 2016 22:38:43 +0000
-Message-ID: <14201.c208086356@nixpkgs.nixlore.dev>
-In-Reply-To: <14201@nixpkgs.nixlore.dev>
-References: <14201@nixpkgs.nixlore.dev>
+Subject: Re: LLVM 3.8 fails to build on OS X 10.11
+Date: Sun, 10 Apr 2016 23:34:49 +0000
+Message-ID: <14542.c208092429@nixpkgs.nixlore.dev>
+In-Reply-To: <14542@nixpkgs.nixlore.dev>
+References: <14542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14201#issuecomment-208086356
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14542#issuecomment-208092429
+X-GitHub-Login: bsmt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It got worse on current `staging` (`a310fd4662fde6aa907d78af9e3e57b2b1510f76`):
+Alright, after fixing the hash issue, both libcxx and libc++abi needed to be changed, I ran into another issue. When building sanitizer_mac.cc in compiler-rt, the compiler spits something like this out:
 
 ```
-[deepfire@andromedae:~]$  nix-env --upgrade --leq firefox; nix-env --upgrade --leq chromium; nix-env --upgrade --leq libreoffice
-upgrading ‘firefox-43.0.4’ to ‘firefox-45.0’
-these paths will be fetched (167.59 MiB download, 684.38 MiB unpacked):
-  [cut by vcunat]
-fetching path ‘/nix/store/ysw10yhy3akzvxdywa0a9ngh95njwgv3-damageproto-1.2.1’...
-  [cut by vcunat]
-building path(s) ‘/nix/store/9jrifli21qacwl4nns12zwnd4hpq8hrb-user-environment’
-upgrading ‘chromium-47.0.2526.106’ to ‘chromium-49.0.2623.87’
-these derivations will be built:
-  /nix/store/f6apgpcw951bryf8jq1v0w09a5dimn5i-chromium-source-49.0.2623.87.drv
-  /nix/store/c7am7g9606ym9x2w5mm5zclh5frng9ng-chromium-49.0.2623.87.drv
-  /nix/store/75jf2i6i0w5jrwgjd1f8j78wcc0mijb2-chromium-49.0.2623.87.drv
-these paths will be fetched (439.20 MiB download, 473.50 MiB unpacked):
-  /nix/store/075cdcdzal6vswpl1lys8c40nwaqs245-dotconf-1.3
-  [cut by vcunat] 
-building path(s) ‘/nix/store/2bk3sx95pamf9wr1y1m1imaczm3aj3cj-chromium-source-49.0.2623.87-bundled’, ‘/nix/store/44rfdzjp5n6ysccpb290lpfqkrrxa90l-chromium-source-49.0.2623.87’, ‘/nix/store/4pbsjj5da9vp7y47gv1xizaxswhq4can-chromium-source-49.0.2623.87-main’
-building path(s) ‘/nix/store/0w54h2pa2ap2ahb02bj2vfm4ny3h59vq-chromium-49.0.2623.87’
+/private/var/folders/gn/bmrb7z1x36x57qvfl77myt140000gn/T/nix-build-llvm-3.8.0.drv-0/llvm/projects/co
+mpiler-rt/lib/sanitizer_common/sanitizer_mac.cc:446:55: error: too few arguments provided to functio
+n-like macro invocation
+        os_trace("Address Sanitizer reported a failure.");
+
+/nix/store/5rcaaig3p888kagqx66l0mran7f2j88r-Libsystem-osx-10.9.5/include/os/trace.h:46:9: note: macro 'os_trace' defined here
+#define os_trace(tag, fmt, ...) __extension__({\
+
+/private/var/folders/gn/bmrb7z1x36x57qvfl77myt140000gn/T/nix-build-llvm-3.8.0.drv-0/llvm/projects/co
+mpiler-rt/lib/sanitizer_common/sanitizer_mac.cc:446:7: error: use of undeclared identifier 'os_trace
+'; did you mean '_os_trace'?
+      os_trace("Address Sanitizer reported a failure.");
+      ^~~~~~~~
+      _os_trace
+/nix/store/5rcaaig3p888kagqx66l0mran7f2j88r-Libsystem-osx-10.9.5/include/os/trace.h:35:1: note: '_os
+_trace' declared here                                                                              
+_os_trace(const char *msg, ...);
 ```
+
+Since the 3.8 nix expressions were basically copy-pasted from 3.7, as shown by the hash error, and llvm 3.7 evidently built fine for OS X, this is strange. I'll try building everything outside of nix and see what happens.
