@@ -1,44 +1,45 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] udftools: fix gcc5 build
-Date: Sun, 10 Apr 2016 18:45:23 +0000
-Message-ID: <14575.patch.06efe48e334a@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] grsecurity: fix gcc plugin
+Date: Sun, 10 Apr 2016 18:45:24 +0000
+Message-ID: <14575.patch.be5b364581a2@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/06efe48e334ac730005d9b110c19919af75efcaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/be5b364581a2fe13d1f0e372d43497c5c64314a8
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--fgnu89-inline was insufficient, revert to -std=gnu90
-See https://hydra.nixos.org/build/33103604/nixlog/1/raw
+Also needs mpfr and libmpc
 
-Also fix various undefined reference errors by ad-hoc patching
-
-(cherry picked from commit c13ddd14bda4905bb9eebff5ab30c10516869baf)
+(cherry picked from commit 304c4a514e187fdd05d9d70707f5fd58176c6561)
+Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/tools/filesystems/udftools/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/build-support/grsecurity/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/udftools/default.nix b/pkgs/tools/filesystems/udftools/default.nix
-index 329950f8969b..7cb924c6cf13 100644
---- a/pkgs/tools/filesystems/udftools/default.nix
-+++ b/pkgs/tools/filesystems/udftools/default.nix
-@@ -10,9 +10,15 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ ncurses readline ];
- 
-+  NIX_CFLAGS_COMPILE = "-std=gnu90";
-+
-   preConfigure = ''
-     sed -e '1i#include <limits.h>' -i cdrwtool/cdrwtool.c -i pktsetup/pktsetup.c
-     sed -e 's@[(]char[*][)]spm [+]=@spm = ((char*) spm) + @' -i wrudf/wrudf.c
-+    sed -e '27i#include <string.h>' -i include/udf_endian.h
-+    sed -e '38i#include <string.h>' -i wrudf/wrudf-cdrw.c
-+    sed -e '12i#include <string.h>' -i wrudf/wrudf-cdr.c
-+    sed -e '37i#include <stdlib.h>' -i wrudf/ide-pc.c
-   '';
- 
-   meta = with stdenv.lib; {
+diff --git a/pkgs/build-support/grsecurity/default.nix b/pkgs/build-support/grsecurity/default.nix
+index 64cce3dbad52..18719e6e22ba 100644
+--- a/pkgs/build-support/grsecurity/default.nix
++++ b/pkgs/build-support/grsecurity/default.nix
+@@ -116,12 +116,14 @@ let
+     grsecurityOverrider = args: grkern: {
+       # Apparently as of gcc 4.6, gcc-plugin headers (which are needed by PaX plugins)
+       # include libgmp headers, so we need these extra tweaks
+-      buildInputs = args.buildInputs ++ [ pkgs.gmp ];
++      # As of gcc5 we also need libmpc
++      buildInputs = args.buildInputs ++ [ pkgs.gmp pkgs.libmpc pkgs.mpfr ];
+       preConfigure = ''
++        extraIncludes="-I${pkgs.gmp}/include -I${pkgs.libmpc}/include -I${pkgs.mpfr}/include"
+         ${args.preConfigure or ""}
+-        sed -i 's|-I|-I${pkgs.gmp}/include -I|' scripts/gcc-plugin.sh
+-        sed -i 's|HOST_EXTRACFLAGS +=|HOST_EXTRACFLAGS += -I${pkgs.gmp}/include|' tools/gcc/Makefile
+-        sed -i 's|HOST_EXTRACXXFLAGS +=|HOST_EXTRACXXFLAGS += -I${pkgs.gmp}/include|' tools/gcc/Makefile
++        sed -i "s|-I|$extraIncludes -I|" scripts/gcc-plugin.sh
++        sed -i "s|HOST_EXTRACFLAGS +=|HOST_EXTRACFLAGS += $extraIncludes|" tools/gcc/Makefile
++        sed -i "s|HOST_EXTRACXXFLAGS +=|HOST_EXTRACXXFLAGS += $extraIncludes|" tools/gcc/Makefile
+         rm localversion-grsec
+         echo ${localver grkern} > localversion-grsec
+       '';
