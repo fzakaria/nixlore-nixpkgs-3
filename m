@@ -1,37 +1,37 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Adam Bell" <agbell@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] linux: 4.4.5 -> 4.4.6
-Date: Sun, 10 Apr 2016 18:44:46 +0000
-Message-ID: <14575.patch.648613875061@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] pgadmin 1.20.0 -> 1.22.1 (cherry picked from commit 854b13dc001223b31d426255c2e6a5c4b0452087)
+Date: Sun, 10 Apr 2016 18:44:47 +0000
+Message-ID: <14575.patch.0bac5850a297@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/648613875061c2d8aa6dedcf9afb0f462e90f4b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/0bac5850a2974243c6c31e6d09e1f6b9ae5d2b59
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/os-specific/linux/kernel/linux-4.4.nix | 4 ++--
+ pkgs/applications/misc/pgadmin/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.4.nix b/pkgs/os-specific/linux/kernel/linux-4.4.nix
-index 36181308a8be..fecb3b05f97e 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.4.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, perl, buildLinux, ... } @ args:
+diff --git a/pkgs/applications/misc/pgadmin/default.nix b/pkgs/applications/misc/pgadmin/default.nix
+index bace31b1b1a6..55db70c1d249 100644
+--- a/pkgs/applications/misc/pgadmin/default.nix
++++ b/pkgs/applications/misc/pgadmin/default.nix
+@@ -2,11 +2,11 @@
  
- import ./generic.nix (args // rec {
--  version = "4.4.5";
-+  version = "4.4.6";
-   extraMeta.branch = "4.4";
+ stdenv.mkDerivation rec {
+   name = "pgadmin3-${version}";
+-  version = "1.20.0";
++  version = "1.22.1";
  
    src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "1daavrj2msl85aijh1izfm1cwf14c7mi75hldzidr1h2v629l89h";
-+    sha256 = "0zapxjnawdn0km6b9pc7399zbjiyb0a28rqmsif3afc9qb2cxg53";
+     url = "http://ftp.postgresql.org/pub/pgadmin3/release/v${version}/src/pgadmin3-${version}.tar.gz";
+-    sha256 = "133bcbx9a322adldd1498h8bn2wfk45v1sbj9269jylwda1dfwq7";
++    sha256 = "0gkqpj8cg6jd6yhssrij1cbh960rg9fkjbdzcpryi6axwv0ag7ki";
    };
  
-   kernelPatches = args.kernelPatches;
+   buildInputs = [ postgresql wxGTK libxml2 libxslt openssl ];
