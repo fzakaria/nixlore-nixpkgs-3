@@ -1,69 +1,69 @@
-From: "Pascal Wittmann" <mail@pascal-wittmann.de>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] tpm-tools: fix build by applying debians patch
-Date: Sun, 10 Apr 2016 18:45:00 +0000
-Message-ID: <14575.patch.bf92ff9657c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] hugs: fix build & meta fixups
+Date: Sun, 10 Apr 2016 18:45:01 +0000
+Message-ID: <14575.patch.67fee4b26ec2@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/bf92ff9657c83dff80193b3fa94f66df5873fd34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/67fee4b26ec2e172ffd3ece2da649b870665a31e
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ...fix-bool-error-parseStringWithValues.patch | 30 +++++++++++++++++++
- pkgs/tools/security/tpm-tools/default.nix     |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/tools/security/tpm-tools/03-fix-bool-error-parseStringWithValues.patch
+Fix build by applying a patch from Arch Linux.
+See https://hydra.nixos.org/build/33247205/log/raw
 
-diff --git a/pkgs/tools/security/tpm-tools/03-fix-bool-error-parseStringWithValues.patch b/pkgs/tools/security/tpm-tools/03-fix-bool-error-parseStringWithValues.patch
-new file mode 100644
-index 000000000000..87f7b8e815b3
---- /dev/null
-+++ b/pkgs/tools/security/tpm-tools/03-fix-bool-error-parseStringWithValues.patch
-@@ -0,0 +1,30 @@
-+Title: Fix boolean comparison error (and FTBFS with gcc-5)
-+Date: 2015-06-28
-+Author: Pierre Chifflier <pollux@debian.org>
-+Bug-Debian: http://bugs.debian.org/778147
-+Index: tpm-tools/src/tpm_mgmt/tpm_nvcommon.c
-+===================================================================
-+--- tpm-tools.orig/src/tpm_mgmt/tpm_nvcommon.c
-++++ tpm-tools/src/tpm_mgmt/tpm_nvcommon.c
-+@@ -140,8 +140,8 @@ int parseStringWithValues(const char *aA
-+						 aArg);
-+					return -1;
-+				}
-+-				if (!aArg[offset+numbytes] == '|' &&
-+-				    !aArg[offset+numbytes] == 0) {
-++				if (!(aArg[offset+numbytes] == '|' ||
-++				      aArg[offset+numbytes] == 0)) {
-+					logError(_("Illegal character following "
-+                                                    "hexadecimal number in %s\n"),
-+						 aArg + offset);
-+@@ -164,8 +164,8 @@ int parseStringWithValues(const char *aA
-+				return -1;
-+			}
-+
-+-			if (!aArg[offset+numbytes] == '|' &&
-+-			    !aArg[offset+numbytes] == 0) {
-++			if (!(aArg[offset+numbytes] == '|' ||
-++			      aArg[offset+numbytes] == 0)) {
-+				logError(_("Illegal character following decimal "
-+				           "number in %s\n"),
-+					 aArg + offset);
-diff --git a/pkgs/tools/security/tpm-tools/default.nix b/pkgs/tools/security/tpm-tools/default.nix
-index a17bff9e32c8..264beae9dc4b 100644
---- a/pkgs/tools/security/tpm-tools/default.nix
-+++ b/pkgs/tools/security/tpm-tools/default.nix
-@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
+Meta fixups
+- The license is actually 3-clause BSD license.
+- Use HTTPS homepage
+- Adopt the package
+- Convert src.sha256 to base32
+
+(cherry picked from commit 04bcb883323b6d5d9368fadab64d9e77d3295108)
+---
+ .../development/interpreters/hugs/default.nix | 21 +++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/interpreters/hugs/default.nix b/pkgs/development/interpreters/hugs/default.nix
+index b1c3df28d1f2..14afe0279c38 100644
+--- a/pkgs/development/interpreters/hugs/default.nix
++++ b/pkgs/development/interpreters/hugs/default.nix
+@@ -6,10 +6,18 @@ stdenv.mkDerivation {
  
-   buildInputs = [ trousers openssl opencryptoki ];
+   src = fetchurl {
+     url = http://cvs.haskell.org/Hugs/downloads/2006-09/hugs98-Sep2006.tar.gz;
+-    sha256 = "3cf4d27673564cffe691bd14032369f646233f14daf2bc37c6c6df9f062b46b6";
++    sha256 = "1dj65c39zpy6qqvvrwns2hzj6ipnd4ih655xj7kgyk2nfdvd5x1w";
+   };
  
-+  patches = [ ./03-fix-bool-error-parseStringWithValues.patch ];
+-  buildInputs = [ bison ];
++  patches =
++    [ (fetchurl {
++        url = https://aur.archlinux.org/cgit/aur.git/plain/hsbase_inline.patch?h=hugs;
++        name = "hsbase_inline.patch";
++        sha256 = "1h0sp16d17hlm6gj7zdbgwrjwi2l4q02m8p0wd60dp4gn9i9js0v";
++      })
++    ];
 +
-   meta = with stdenv.lib; {
-     description = "Management tools for TPM hardware";
-     longDescription = ''
++  nativeBuildInputs = [ bison ];
+ 
+   postUnpack = "find -type f -exec sed -i 's@/bin/cp@cp@' {} +";
+ 
+@@ -29,10 +37,11 @@ stdenv.mkDerivation {
+     "--enable-pthreads"                 # build Hugs using POSIX threads C library
+   ];
+ 
+-  meta = {
+-    homepage = http://www.haskell.org/hugs;
++  meta = with stdenv.lib; {
++    homepage = https://www.haskell.org/hugs;
+     description = "Haskell interpreter";
+-    license = "as-is";                          # gentoo labels it this way
+-    platforms = stdenv.lib.platforms.unix;      # arbitrary choice
++    maintainers = with maintainers; [ joachifm ];
++    license = licenses.bsd3;
++    platforms = platforms.all;
+   };
+ }
