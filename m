@@ -1,35 +1,44 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] yad: ad-hoc patching to fix undefined reference errors
-Date: Sun, 10 Apr 2016 18:45:22 +0000
-Message-ID: <14575.patch.04c2762461a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] udftools: fix gcc5 build
+Date: Sun, 10 Apr 2016 18:45:23 +0000
+Message-ID: <14575.patch.06efe48e334a@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/04c2762461a0140633bd750100b07b480d3dd1f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/06efe48e334ac730005d9b110c19919af75efcaf
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cb896a1e7f64697639a9cbfa05f9d05232573454)
----
- pkgs/tools/misc/yad/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+-fgnu89-inline was insufficient, revert to -std=gnu90
+See https://hydra.nixos.org/build/33103604/nixlog/1/raw
 
-diff --git a/pkgs/tools/misc/yad/default.nix b/pkgs/tools/misc/yad/default.nix
-index d874d9b4b146..2c8660a49139 100644
---- a/pkgs/tools/misc/yad/default.nix
-+++ b/pkgs/tools/misc/yad/default.nix
-@@ -20,6 +20,11 @@ stdenv.mkDerivation rec {
+Also fix various undefined reference errors by ad-hoc patching
+
+(cherry picked from commit c13ddd14bda4905bb9eebff5ab30c10516869baf)
+---
+ pkgs/tools/filesystems/udftools/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/tools/filesystems/udftools/default.nix b/pkgs/tools/filesystems/udftools/default.nix
+index 329950f8969b..7cb924c6cf13 100644
+--- a/pkgs/tools/filesystems/udftools/default.nix
++++ b/pkgs/tools/filesystems/udftools/default.nix
+@@ -10,9 +10,15 @@ stdenv.mkDerivation rec {
  
-   nativeBuildInputs = [ pkgconfig intltool ];
+   buildInputs = [ ncurses readline ];
  
-+  postPatch = ''
-+    sed -i src/file.c -e '21i#include <glib/gprintf.h>'
-+    sed -i src/form.c -e '21i#include <stdlib.h>'
-+  '';
++  NIX_CFLAGS_COMPILE = "-std=gnu90";
 +
-   preFixup = "rm $out/share/icons/hicolor/icon-theme.cache";
+   preConfigure = ''
+     sed -e '1i#include <limits.h>' -i cdrwtool/cdrwtool.c -i pktsetup/pktsetup.c
+     sed -e 's@[(]char[*][)]spm [+]=@spm = ((char*) spm) + @' -i wrudf/wrudf.c
++    sed -e '27i#include <string.h>' -i include/udf_endian.h
++    sed -e '38i#include <string.h>' -i wrudf/wrudf-cdrw.c
++    sed -e '12i#include <string.h>' -i wrudf/wrudf-cdr.c
++    sed -e '37i#include <stdlib.h>' -i wrudf/ide-pc.c
+   '';
  
-   meta = {
+   meta = with stdenv.lib; {
