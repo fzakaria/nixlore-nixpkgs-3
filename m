@@ -1,15 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "SubJunk" <SubJunk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Ubuntu Fan patches
-Date: Sat, 09 Apr 2016 23:44:13 +0000
-Message-ID: <14328.c207885583@nixpkgs.nixlore.dev>
-In-Reply-To: <14328@nixpkgs.nixlore.dev>
-References: <14328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ums 5.4.0 -> 6.2.2
+Date: Sun, 10 Apr 2016 01:20:19 +0000
+Message-ID: <14555.c207893271@nixpkgs.nixlore.dev>
+In-Reply-To: <14555@nixpkgs.nixlore.dev>
+References: <14555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14328#issuecomment-207885583
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14555#issuecomment-207893271
+X-GitHub-Login: SubJunk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be fixed by #14566.
+I've talked with physic on doom9 while he was developing it, he knows about UMS and has helped us fix bugs revealed by UMS users.
