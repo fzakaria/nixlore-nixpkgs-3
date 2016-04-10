@@ -1,64 +1,43 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] blender: 2.76b -> 2.77
-Date: Sun, 10 Apr 2016 18:45:11 +0000
-Message-ID: <14575.patch.970b8ee8e757@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] thunderbird: 38.6.0 -> 38.7.0
+Date: Sun, 10 Apr 2016 18:45:12 +0000
+Message-ID: <14575.patch.ab2ac03378cf@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/970b8ee8e75794a9d2a9cfe4a9c9e3e8622c031c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/ab2ac03378cf32fce733fca9b722d0df91e1a651
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4f47fe2f9c861ad8edb9fa290f876312b49226ac)
----
- pkgs/applications/misc/blender/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix            | 8 +++++---
- 2 files changed, 7 insertions(+), 5 deletions(-)
+Lots of security fixes: https://www.mozilla.org/en-US/security/known-vulnerabilities/thunderbird/#thunderbird38.7
 
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index 0b9cbe029998..7eb30bf76dc7 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -10,11 +10,11 @@
- with lib;
+(cherry picked from commit aa6ab92d93827391a6e30e03fafcb504a0ad94fa)
+---
+ .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+index 11fad8a0d8bd..ef9ec03ecd9f 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+@@ -13,7 +13,7 @@
+   enableOfficialBranding ? false
+ }:
+ 
+-let version = "38.6.0"; in
++let version = "38.7.0"; in
+ let verName = "${version}"; in
  
  stdenv.mkDerivation rec {
--  name = "blender-2.76b";
-+  name = "blender-2.77";
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "http://download.blender.org/source/${name}.tar.gz";
--    sha256 = "0pb0mlj4vj0iir528ifqq67nsh3ca1942933d9cwlbpcja2jm1dx";
-+    sha256 = "0aynm249xgrnm6h5hlp9x40ww0hn391d9ka2mg9mmqrdzhih286n";
+     url = "http://archive.mozilla.org/pub/thunderbird/releases/${verName}/source/thunderbird-${verName}.source.tar.bz2";
+-    sha256 = "0sssw45sf4vfy63y0x1lj05zl9g3gjdcvgw232k6zfm44l9p25q4";
++    sha256 = "1wbkj8a0p62mcbxlq8yyzrx51xi65qm8f2ccqiv5pb6qd51b5d0v";
    };
  
-   buildInputs =
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d60f7f9c7fed..8f4991542410 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8293,7 +8293,9 @@ let
-     };
-   };
- 
--  opensubdiv = callPackage ../development/libraries/opensubdiv { };
-+  opensubdiv = callPackage ../development/libraries/opensubdiv {
-+    cudatoolkit = cudatoolkit75;
-+  };
- 
-   openwsman = callPackage ../development/libraries/openwsman {};
- 
-@@ -11546,8 +11548,8 @@ let
-   bleachbit = callPackage ../applications/misc/bleachbit { };
- 
-   blender = callPackage  ../applications/misc/blender {
--    cudatoolkit = cudatoolkit7;
--    python = python34;
-+    cudatoolkit = cudatoolkit75;
-+    python = python35;
-   };
- 
-   bluefish = callPackage ../applications/editors/bluefish {
+   buildInputs = # from firefox30Pkgs.xulrunner, but without gstreamer and libvpx
