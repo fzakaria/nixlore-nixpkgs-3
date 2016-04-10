@@ -1,34 +1,34 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] perf: fix build
-Date: Sun, 10 Apr 2016 18:45:25 +0000
-Message-ID: <14575.patch.e96ce2c60e3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] gsb: mark as broken
+Date: Sun, 10 Apr 2016 18:45:26 +0000
+Message-ID: <14575.patch.bc393f79ebbf@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/e96ce2c60e3d38a57a323059321738174635886b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/bc393f79ebbf41011eab32a448fba6c5f567a615
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/33553564/nixlog/1/raw
-(cherry picked from commit 89c6b3c11ad68c226d2a388a154cb616b42a9bc3)
+No active maintenance for several years; dependencies cannot be met.
+
+(cherry picked from commit 1379baca94f3a14231811705ee7fb309571bad2b)
 Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/os-specific/linux/kernel/perf.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/games/gsb/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/perf.nix b/pkgs/os-specific/linux/kernel/perf.nix
-index 1e5c64ccb8a8..ad80d2ed93c2 100644
---- a/pkgs/os-specific/linux/kernel/perf.nix
-+++ b/pkgs/os-specific/linux/kernel/perf.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation {
+diff --git a/pkgs/games/gsb/default.nix b/pkgs/games/gsb/default.nix
+index 4c1a385baaf9..1c8f0334bf19 100644
+--- a/pkgs/games/gsb/default.nix
++++ b/pkgs/games/gsb/default.nix
+@@ -69,6 +69,7 @@ stdenv.mkDerivation rec {
+     license = licenses.unfree;
+     maintainers = with maintainers; [ jcumming ];
+     platforms = [ "x86_64-linux" "i686-linux" ] ;
++    broken = true;
+   };
  
-   # Note: we don't add elfutils to buildInputs, since it provides a
-   # bad `ld' and other stuff.
--  NIX_CFLAGS_COMPILE = "-I${elfutils}/include -Wno-error=cpp";
-+  NIX_CFLAGS_COMPILE = "-I${elfutils}/include -Wno-error=cpp -Wno-error=bool-compare";
-   NIX_CFLAGS_LINK = "-L${elfutils}/lib";
- 
-   installFlags = "install install-man ASCIIDOC8=1";
+ }
