@@ -1,73 +1,57 @@
-From: "Pascal Wittmann" <mail@pascal-wittmann.de>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] ispc: fix build
-Date: Sun, 10 Apr 2016 18:44:49 +0000
-Message-ID: <14575.patch.273cc85e69eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] cadaver: fix build against newer versions of openssl
+Date: Sun, 10 Apr 2016 18:44:50 +0000
+Message-ID: <14575.patch.d64126b0fe0f@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/273cc85e69eb8d4066ecd202689c8e5e9d5b59c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/d64126b0fe0fed39e518a172b194464cfcee5336
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ispc/default.nix |  7 +++++--
- pkgs/development/compilers/ispc/gcc5.patch  | 22 +++++++++++++++++++++
- 2 files changed, 27 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/compilers/ispc/gcc5.patch
+Apply patch from Arch Linux.
 
-diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
-index 1995923842f1..08f0d7e06b13 100644
---- a/pkgs/development/compilers/ispc/default.nix
-+++ b/pkgs/development/compilers/ispc/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-     sha256 = "15qi22qvmlx3jrhrf3rwl0y77v66prpan6qb66a55dw3pw2d4jvn";
+See https://hydra.nixos.org/build/33258957/nixlog/1/raw
+
+(cherry picked from commit db6ae35bd9617d062c56beba5114b28e21ebff36)
+---
+ pkgs/tools/networking/cadaver/default.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/cadaver/default.nix b/pkgs/tools/networking/cadaver/default.nix
+index a6752606da69..6bc96a5b8c72 100644
+--- a/pkgs/tools/networking/cadaver/default.nix
++++ b/pkgs/tools/networking/cadaver/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, openssl }:
++{ stdenv, fetchurl, fetchpatch, openssl }:
+ 
+ stdenv.mkDerivation rec {
+   name = "cadaver-0.23.3";
+@@ -8,11 +8,20 @@ stdenv.mkDerivation rec {
+     sha256 = "1jizq69ifrjbjvz5y79wh1ny94gsdby4gdxwjad4bfih6a5fck7x";
    };
  
--  enableParallelBuilding = true;
-+  enableParallelBuilding = false;
- 
-   doCheck = true;
- 
-@@ -29,7 +29,10 @@ stdenv.mkDerivation rec {
-     clang
-   ];
- 
--  patchPhase = "sed -i -e 's/\\/bin\\///g' -e 's/-lcurses/-lncurses/g' Makefile";
-+  # https://github.com/ispc/ispc/pull/1190
-+  patches = [ ./gcc5.patch ];
+-  buildInputs = [openssl];
+-  configureFlags = ["--with-ssl"];
++  patches = [
++    (fetchpatch {
++      url = https://projects.archlinux.org/svntogit/community.git/plain/trunk/disable-sslv2.patch?h=packages/cadaver;
++      name = "disable-sslv2.patch";
++      sha256 = "1qx65hv584wdarks51yhd3y38g54affkphm5wz27xiz4nhmbssrr";
++    })
++  ];
 +
-+  postPatch = "sed -i -e 's/\\/bin\\///g' -e 's/-lcurses/-lncurses/g' Makefile";
++  configureFlags = "--with-ssl";
++
++  buildInputs = [ openssl ];
  
-   installPhase = ''
-     mkdir -p $out/bin
-diff --git a/pkgs/development/compilers/ispc/gcc5.patch b/pkgs/development/compilers/ispc/gcc5.patch
-new file mode 100644
-index 000000000000..f437855fd0b4
---- /dev/null
-+++ b/pkgs/development/compilers/ispc/gcc5.patch
-@@ -0,0 +1,22 @@
-+diff --git a/cbackend.cpp b/cbackend.cpp
-+index 3552205..9c05824 100644
-+--- a/cbackend.cpp
-++++ b/cbackend.cpp
-+@@ -1641,7 +1641,7 @@ void CWriter::printConstant(llvm::Constant *CPV, bool Static) {
-+         V = Tmp.convertToDouble();
-+       }
-+ 
-+-      if (isnan(V)) {
-++      if (std::isnan(V)) {
-+         // The value is NaN
-+ 
-+         // FIXME the actual NaN bits should be emitted.
-+@@ -1665,7 +1665,7 @@ void CWriter::printConstant(llvm::Constant *CPV, bool Static) {
-+         else
-+           Out << "LLVM_NAN" << (Val == QuietNaN ? "" : "S") << "(\""
-+               << Buffer << "\") /*nan*/ ";
-+-      } else if (isinf(V)) {
-++      } else if (std::isinf(V)) {
-+         // The value is Inf
-+         if (V < 0) Out << '-';
-+         Out << "LLVM_INF" <<
+   meta = with stdenv.lib; {
+-    description = "A command-line WebDAV client for Unix";
++    description = "A command-line WebDAV client";
+     homepage    = http://www.webdav.org/cadaver;
+     maintainers = with maintainers; [ ianwookim ];
+     license     = licenses.gpl2;
