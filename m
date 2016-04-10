@@ -1,31 +1,33 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "Christoph Hrdinka" <c.github@hrdinka.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pcsx2: disable advance SIMD instructions
-Date: Sun, 10 Apr 2016 19:26:28 +0000
-Message-ID: <14577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcsx2: disable advance SIMD instructions
+Date: Sun, 10 Apr 2016 19:26:29 +0000
+Message-ID: <14577.patch.cc1cef3abc8d@nixpkgs.nixlore.dev>
+In-Reply-To: <14577@nixpkgs.nixlore.dev>
+References: <14577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14577/commits/cc1cef3abc8d893c4ce0a69e5928fbb535ccf324
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
 By setting `-DDISABLE_ADVANCE_SIMD=TRUE` pcsx2 will be compiled with predefined
 SIMD flags instead of `-march=native`. This makes the resulting binary more
 portable. Further this seems to be needed to make pcsx2 compile with gcc5.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14577
-base-commit: 2b6eff6729f19418ed27c7ea471923cc734bc0e3
+ pkgs/misc/emulators/pcsx2/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/misc/emulators/pcsx2/default.nix b/pkgs/misc/emulators/pcsx2/default.nix
+index 63b221c9a3dc..604eb389f39d 100644
+--- a/pkgs/misc/emulators/pcsx2/default.nix
++++ b/pkgs/misc/emulators/pcsx2/default.nix
+@@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
+       -DCMAKE_BUILD_PO=TRUE \
+       -DCMAKE_BUILD_TYPE=Release \
+       -DCMAKE_INSTALL_PREFIX="$out" \
++      -DDISABLE_ADVANCE_SIMD=TRUE \
+       -DDISABLE_PCSX2_WRAPPER=TRUE \
+       -DDOC_DIR="$out/share/doc/pcsx2" \
+       -DGAMEINDEX_DIR="$out/share/pcsx2" \
