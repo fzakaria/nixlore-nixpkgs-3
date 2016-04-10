@@ -1,55 +1,42 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] osrm-backend: add patch fixing build by un-hard-coding gcc-ar and gcc-ranlib paths
-Date: Sun, 10 Apr 2016 18:45:31 +0000
-Message-ID: <14575.patch.076dd9681271@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] hugin: add missing dependencies
+Date: Sun, 10 Apr 2016 18:45:32 +0000
+Message-ID: <14575.patch.3af4a1035090@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/076dd96812718844704e3f2aa680eba2acfca352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/3af4a1035090e52d228c6818f6eabdd53bcc503b
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7a3e154c27b5df288ddd3f428adc1e1030fcf88c)
+https://hydra.nixos.org/build/33609995/nixlog/2/raw
+(cherry picked from commit 29c3314fe4d547f5f21e228a26d41e6aa1db45a4)
 Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- .../servers/osrm-backend/4.5.0-gcc-binutils.patch | 15 +++++++++++++++
- pkgs/servers/osrm-backend/default.nix             |  1 +
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/servers/osrm-backend/4.5.0-gcc-binutils.patch
+ pkgs/applications/graphics/hugin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/osrm-backend/4.5.0-gcc-binutils.patch b/pkgs/servers/osrm-backend/4.5.0-gcc-binutils.patch
-new file mode 100644
-index 000000000000..87b9b9501c4c
---- /dev/null
-+++ b/pkgs/servers/osrm-backend/4.5.0-gcc-binutils.patch
-@@ -0,0 +1,15 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -127,8 +127,9 @@ if(CMAKE_BUILD_TYPE MATCHES Release)
-+     if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU" AND
-+         NOT "${CMAKE_CXX_COMPILER_VERSION}" VERSION_LESS "4.9.0" AND NOT MINGW)
-+       message(STATUS "Using gcc specific binutils for LTO.")
-+-      set(CMAKE_AR     "/usr/bin/gcc-ar")
-+-      set(CMAKE_RANLIB "/usr/bin/gcc-ranlib")
-++      # Just let PATH do its job
-++      set(CMAKE_AR     "gcc-ar")
-++      set(CMAKE_RANLIB "gcc-ranlib")
-+     endif()
-+   endif (HAS_LTO_FLAG)
-+ endif()
-diff --git a/pkgs/servers/osrm-backend/default.nix b/pkgs/servers/osrm-backend/default.nix
-index 51dc0acad3a7..9c1dd23b39f0 100644
---- a/pkgs/servers/osrm-backend/default.nix
-+++ b/pkgs/servers/osrm-backend/default.nix
-@@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/graphics/hugin/default.nix b/pkgs/applications/graphics/hugin/default.nix
+index 97181cb0d1bf..338b3cf0f97e 100644
+--- a/pkgs/applications/graphics/hugin/default.nix
++++ b/pkgs/applications/graphics/hugin/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, cmake, fetchurl, gnumake, pkgconfig, makeWrapper
+ , boost, gettext, tclap, wxGTK
+-, freeglut, glew, libXi, libXmu, mesa
++, freeglut, glew, libX11, libXi, libXmu, mesa, cairo
+ , autopanosiftc, enblend-enfuse, exiv2, fftw, ilmbase, lensfun, libpng, libtiff
+ , openexr, panotools, perlPackages, sqlite, vigra
+ }:
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+   NIX_CFLAGS_COMPILE = "-I${ilmbase}/include/OpenEXR";
  
-   patches = [
-     ./4.5.0-openmp.patch
-+    ./4.5.0-gcc-binutils.patch
-     (substituteAll {
-       src = ./4.5.0-default-profile-path.template.patch;
-     })
+   buildInputs = [ boost gettext tclap wxGTK
+-                  freeglut glew libXi libXmu mesa
++                  freeglut glew libX11 libXi libXmu mesa cairo
+                   exiv2 fftw ilmbase lensfun libtiff libpng openexr panotools
+                   sqlite vigra
+                   perlPackages.ImageExifTool makeWrapper
