@@ -1,57 +1,161 @@
 From: "Eric Litak" <elitak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] factorio: bump to 0.12.29 and headless version
-Date: Sun, 10 Apr 2016 20:25:55 +0000
-Message-ID: <14579.patch.7ce216139cd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] factorio: headless server module
+Date: Sun, 10 Apr 2016 20:25:56 +0000
+Message-ID: <14579.patch.13577e878514@nixpkgs.nixlore.dev>
 In-Reply-To: <14579@nixpkgs.nixlore.dev>
 References: <14579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14579/commits/7ce216139cd6fa777d3e8fc137ee3b2f9e561e21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14579/commits/13577e8785140521106f0060a6af8a1129a9f6de
 X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/factorio/default.nix | 4 +++-
- pkgs/top-level/all-packages.nix | 2 ++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ nixos/modules/misc/ids.nix                |   2 +
+ nixos/modules/module-list.nix             |   1 +
+ nixos/modules/services/games/factorio.nix | 102 ++++++++++++++++++++++
+ 3 files changed, 105 insertions(+)
+ create mode 100644 nixos/modules/services/games/factorio.nix
 
-diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
-index f9ea485dca7e..28f562c1b794 100644
---- a/pkgs/games/factorio/default.nix
-+++ b/pkgs/games/factorio/default.nix
-@@ -11,7 +11,7 @@ assert releaseType == "alpha" || releaseType == "headless";
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index 86332d719495..9e6bbc744381 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -262,6 +262,7 @@
+       mfi = 238;
+       caddy = 239;
+       taskd = 240;
++      factorio = 241;
  
- with stdenv.lib;
- let
--  version = "0.12.28";
-+  version = "0.12.29";
-   isHeadless = releaseType == "headless";
+       # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
  
-   arch = if stdenv.system == "x86_64-linux" then {
-@@ -28,9 +28,11 @@ let
-     url = "https://www.factorio.com/get-download/${version}/${releaseType}/${arch.inUrl}";
-     name = "factorio_${releaseType}_${arch.inTar}-${version}.tar.gz"; # TODO take this from 302 redirection somehow? fetchurl doesn't help.
-     x64 = {
-+      headless = fetchurl        { inherit name url; sha256 = "1hr5dhpfagknjjd47qw3fa3ap8ikjc9hvxavrg4mpslbr0iqww8v"; };
-       alpha = authenticatedFetch { inherit      url; sha256 = "0vngfrjjib99k6czhg32rikfi36i3p3adx4mxc1z8bi5n70dbwqb"; };
-     };
-     i386 = {
-+      headless = abort "Factorio 32-bit headless binaries are not available for download.";
-       alpha = authenticatedFetch { inherit      url; sha256 = "10135rd9103x79i89p6fh5ssmw612012yyx3yyhb3nzl554zqzbm"; };
-     };
-   };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3da47ff4d929..6e03d55762ac 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14731,6 +14731,8 @@ in
+@@ -495,6 +496,7 @@
+       #mfi = 238; # unused
+       caddy = 239;
+       taskd = 240;
++      factorio = 241;
  
-   factorio = callPackage ../games/factorio { releaseType = "alpha"; };
- 
-+  factorio-headless = callPackage ../games/factorio { releaseType = "headless"; };
+       # When adding a gid, make sure it doesn't match an existing
+       # uid. Users and groups with the same name should have equal
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 6384f8a3d9aa..41b60773a70b 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -158,6 +158,7 @@
+   ./services/desktops/gnome3/tracker.nix
+   ./services/desktops/profile-sync-daemon.nix
+   ./services/desktops/telepathy.nix
++  ./services/games/factorio.nix
+   ./services/games/ghost-one.nix
+   ./services/games/minecraft-server.nix
+   ./services/games/minetest-server.nix
+diff --git a/nixos/modules/services/games/factorio.nix b/nixos/modules/services/games/factorio.nix
+new file mode 100644
+index 000000000000..fff0d091c7a8
+--- /dev/null
++++ b/nixos/modules/services/games/factorio.nix
+@@ -0,0 +1,102 @@
++{ config, lib, pkgs, ... }:
 +
-   fairymax = callPackage ../games/fairymax {};
- 
-   fish-fillets-ng = callPackage ../games/fish-fillets-ng {};
++with lib;
++
++let
++  cfg = config.services.factorio;
++  name = "Factorio";
++  stateDir = "/var/lib/factorio";
++  configFile = pkgs.writeText "factorio.conf" ''
++    use-system-read-write-data-directories=true
++    [path]
++    read-data=${pkgs.factorio-headless}/share/factorio/data
++    write-data=${stateDir}
++  '';
++in
++{
++  options = {
++    services.factorio = {
++      enable = mkEnableOption name;
++      port = mkOption {
++        type = types.int;
++        default = 34197;
++        description = ''
++          The port to which the service should bind.
++
++          This option will also open up the UDP port in the firewall configuration.
++        '';
++      };
++      saveName = mkOption {
++        type = types.string;
++        default = "default";
++        description = ''
++          The name of the savegame that will be used by the server.
++
++          When not present in ${stateDir}/saves, it will be generated before starting the service.
++        '';
++      };
++      # TODO Add more individual settings as nixos-options?
++      # TODO XXX The server tries to copy a newly created config file over the old one
++      #   on shutdown, but fails, because it's in the nix store. When is this needed?
++      #   Can an admin set options in-game and expect to have them persisted?
++      configFile = mkOption {
++        type = types.path;
++        default = configFile;
++        defaultText = "configFile";
++        description = ''
++          The server's configuration file.
++
++          The default file generated by this module contains lines essential to
++          the server's operation. Use its contents as a basis for any
++          customizations.
++        '';
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++    users = {
++      users.factorio = {
++        uid             = config.ids.uids.factorio;
++        description     = "Factorio server user";
++        group           = "factorio";
++        home            = stateDir;
++        createHome      = true;
++      };
++
++      groups.factorio = {
++        gid = config.ids.gids.factorio;
++      };
++    };
++
++    systemd.services.factorio = {
++      description   = "Factorio headless server";
++      wantedBy      = [ "multi-user.target" ];
++      after         = [ "network.target" ];
++
++      preStart = ''
++          test -e ${stateDir}/saves/${cfg.saveName}.zip || ${pkgs.factorio-headless}/bin/factorio \
++            --config=${cfg.configFile} \
++            --create=${cfg.saveName}
++      '';
++
++      serviceConfig = {
++        User = "factorio";
++        Group = "factorio";
++        Restart = "always";
++        KillSignal = "SIGINT";
++        WorkingDirectory = stateDir;
++        PrivateTmp = true;
++        UMask = "0007";
++        ExecStart = toString [
++          "${pkgs.factorio-headless}/bin/factorio"
++          "--config=${cfg.configFile}"
++          "--port=${toString cfg.port}"
++          "--start-server=${cfg.saveName}"
++        ];
++      };
++    };
++
++    networking.firewall.allowedUDPPorts = [ cfg.port ];
++  };
++}
