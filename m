@@ -1,12 +1,12 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] php55: 5.5.33 -> 5.5.34
-Date: Sun, 10 Apr 2016 18:44:05 +0000
-Message-ID: <14574.patch.1773c53fcf13@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] php: 5.6.19 -> 5.6.20
+Date: Sun, 10 Apr 2016 18:44:06 +0000
+Message-ID: <14574.patch.d61b739f07e4@nixpkgs.nixlore.dev>
 In-Reply-To: <14574@nixpkgs.nixlore.dev>
 References: <14574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14574/commits/1773c53fcf1376f8d75f4e1bd38c1098cbaf5d7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14574/commits/d61b739f07e418fd7b8e3eb5eeac225dc1d35ab9
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index fc8041b597b4..e4dd79ead0fe 100644
+index e4dd79ead0fe..ca984335fdca 100644
 --- a/pkgs/development/interpreters/php/default.nix
 +++ b/pkgs/development/interpreters/php/default.nix
-@@ -288,8 +288,8 @@ let
- in {
- 
-   php55 = generic {
--    version = "5.5.33";
--    sha256 = "1a8ac1zcq68irvdffh08cpi4aaaira4hsqwgns7b95pm9pnv3464";
-+    version = "5.5.34";
-+    sha256 = "0745wn0qg9rqibwr948bzc719s7pywizvl1ahkg1j9m92r28i25g";
+@@ -293,8 +293,8 @@ in {
    };
  
    php56 = generic {
+-    version = "5.6.19";
+-    sha256 = "0s61fncsdgr1mqgh8jma6pi6xxz4gl350467lk00ls3i97wa691a";
++    version = "5.6.20";
++    sha256 = "07xz48dz1ijwq45vh90jfzdd56k0s5ppi3j5rwc9p9y7mrybziss";
+   };
+ 
+   php70 = generic {
