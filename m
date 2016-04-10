@@ -1,15 +1,98 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_error:_build_of_=E2=80=98/nix/store/...-VirtualBox-GuestAdd?= =?utf-8?q?itions-5.0.12-4.5-rc5.drv=E2=80=99_failed?=
-Date: Sun, 10 Apr 2016 11:12:36 +0000
-Message-ID: <14562.c207961882@nixpkgs.nixlore.dev>
-In-Reply-To: <14562@nixpkgs.nixlore.dev>
-References: <14562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gtk: search immodules.cache in $NIX_PROFILE
+Date: Sun, 10 Apr 2016 12:20:09 +0000
+Message-ID: <14568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14562#issuecomment-207961882
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14568
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, `nix-env -u` does that (it picks the largest version number available).
+This a fix for #14019 with a different approach than #14417.
+See #14417 comments for details.
+
+**This PR triggers the rebuild of gtk+3 and gtk+2 and all the packages that depends on them.**
+# Description
+## GTK im module cache
+
+GTK application need to know the input method on the system to be able to use them.
+For that purpose, gtk uses a cache file (`immodule.cache`) that list all the paths to the input method library of the **matching gtk version** (this will be important later).
+
+The cache has to be updated everytime a new input method is installed or removed on the system by running the command `gtk-query-immodules-*`.
+
+The default cache path of gtk is in the gtk package `lib/` folder, making it incompatible with nix immutable packages.
+
+There are a few ways to override the default `immodules.cache` file,
+the default logic is (before the patch):
+
+For gtk2
+1. Look at `GTK_IM_MODULE_FILE`, if present use it
+2. Look at `gtkrc` file `im_module_file` setting, if present use it
+3. Use the default cache file that is inside gtk2 package `lib/gtk-2.0/2.10.0/immodules.cache`
+
+For gtk3 (all the logic is deprecated and just for backward compatibility)
+1. Look at `GTK_IM_MODULE_FILE`, if present use it
+2. Look at `gtkrc` file `im_module_file` setting, if present use it
+3. Use the default cache file that is inside gtk3 package `lib/gtk-3.0/3.0.0/immodules.cache`
+## Problems with Nix
+
+So the problems that we are facing with Nix are:
+- default cache file location is in an immutable package -> we cannot update it, so we cannot use it
+- using `GTK_IM_MODULE_FILE` to specify a ad-hoc cache file is fine, but the problem is gtk2 and gtk3 will use the same file, and every entry must point the input method library matching the gtk version
+  -> we cannot make gtk2 and gtk3 work at the same time
+## Solutions
+
+The first approach (#14417) was to patch gtk3 to make it look for `GTK3_IM_MODULE_FILE` and use it if present, that allowed to have 2 different cache files, `GTK3_IM_MODULE_FILE` for gtk3 and `GTK_IM_MODULE_FILE` for gtk2.
+
+There was a problem though, that is if a package installed via `nix-env` and not updated after a `nixos-rebuild` will still read `GTK_IM_MODULE_FILE` that point to an input method gtk2 library, that would result in the application crashing.
+
+From there, @ttuegel suggested that we could use `NIX_PROFILES` as it was done for Qt.
+
+That lead us to the current implementation based on `NIX_PROFILES`.
+
+So the new logic is (after the patch):
+
+For gtk2
+1. Look at `GTK_IM_MODULE_FILE`, if present use it
+2. **New**: Look at `NIX_PROFILES`, and for each entry, check if `etc/gtk-2.0/immodules.cache` exists, use if present (the last entry having the file will have priority) [1]
+3. Look at the `im_module_file` setting in the `gtkrc` file, if present use it 
+4. Use the default cache file that is inside gtk2 package `lib/gtk-2.0/2.10.0/immodules.cache`
+
+For gtk3 (all the logic is deprecated and just for backward compatibility)
+1. Look at `GTK_IM_MODULE_FILE`, if present use it
+2. **New**: Look at `NIX_PROFILES`, and for each entry, check if `etc/gtk-3.0/immodules.cache` exists, use if present (the last entry having the file will have priority) [1]
+3. Look at the `im_module_file` setting in the `gtkrc` file, if present use it (the code is here, but I am not even sure that gtk3 is looking for a gtkrc file in the first place)
+4. Use the default cache file that is inside gtk3 package `lib/gtk-3.0/3.0.0/immodules.cache`
+
+[1] Regarding `NIX_PROFILES`
+
+The NIX_PROFILES variable is defined by reversing the list of entries in the `environment.profiles`.
+If not changed, the order is `/run/current-system/sw` `/nix/var/nix/profiles/default` `$HOME/.nix-profile`, from generic to specific.
+
+The order seems arbitrary (in the meaning that there is no mention about it in the option description) and can be changed. 
+But we can consider that few users are changing it, and if they do we can just hope that they respect the specific -> generic order (`NIX_PROFILES` use the reversed list of `environment.profiles`).
+
+Anyway, in a normal use case there shouldn't be a cache file anywhere else than `/run/current-system/sw` as it is generated by the module system.
+If there is a cache in more that one location of the $NIX_PROFILE, the user did it on purpose and in my opinion, we can consider that he knows what he is doing. 
+###### Things done
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @ttuegel @taku0 @astsmtl  @abbradar 
+
+---
+- 2014-04-16: rebased on master to fix trivial conflicts in  `pkgs/development/libraries/gtk+/3.x.nix`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14568
+base-commit: b4d3a7f62b43907fc7aecd7fa31fe5edbf29e02e
