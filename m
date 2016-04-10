@@ -1,50 +1,52 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] linux_chromiumos: require 64bit build host
-Date: Sun, 10 Apr 2016 18:45:39 +0000
-Message-ID: <14575.patch.424d1aff43ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] codeblocks: fix build
+Date: Sun, 10 Apr 2016 18:45:40 +0000
+Message-ID: <14575.patch.843d11b29297@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/424d1aff43ae0bee88d4210e5f4de48ad71c079c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/843d11b29297cb7a4470721b0a5e3a3ffe8a3b26
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that almost all the Hydra build failures were on i686. Sure
-enough, upstream says that you need an x86_64 machine to build the
-kernel.
-
-(cherry picked from commit bd9737cc3efd6bd7bc6b75e42f6b8355cbe0139e)
+https://hydra.nixos.org/build/33633573/nixlog/1/raw
+(cherry picked from commit fd9416fb4b517ceb8a6af6184204d585f6e02c9f)
 ---
- pkgs/os-specific/linux/kernel/linux-chromiumos-3.14.nix | 3 +++
- pkgs/os-specific/linux/kernel/linux-chromiumos-3.18.nix | 3 +++
- 2 files changed, 6 insertions(+)
+ pkgs/applications/editors/codeblocks/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-chromiumos-3.14.nix b/pkgs/os-specific/linux/kernel/linux-chromiumos-3.14.nix
-index fb52b14c9ae3..d781a5b96855 100644
---- a/pkgs/os-specific/linux/kernel/linux-chromiumos-3.14.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-chromiumos-3.14.nix
-@@ -1,5 +1,8 @@
- { stdenv, fetchgit, perl, buildLinux, ncurses, openssh, ... } @ args:
+diff --git a/pkgs/applications/editors/codeblocks/default.nix b/pkgs/applications/editors/codeblocks/default.nix
+index 3243dbf9f504..f11a8b5cc3a3 100644
+--- a/pkgs/applications/editors/codeblocks/default.nix
++++ b/pkgs/applications/editors/codeblocks/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, autoconf, automake, libtool, pkgconfig, file, zip, wxGTK, gtk
+-, contribPlugins ? false, hunspell, gamin, boost, libX11
++, contribPlugins ? false, hunspell, gamin, boost, libX11, cairo
+ }:
  
-+# ChromiumOS requires a 64bit build host
-+assert stdenv.is64bit;
-+
- import ./generic.nix (args // rec {
-   version = "3.14.0";
-   extraMeta.branch = "3.14";
-diff --git a/pkgs/os-specific/linux/kernel/linux-chromiumos-3.18.nix b/pkgs/os-specific/linux/kernel/linux-chromiumos-3.18.nix
-index 9ab3f70c97fc..fc0997eabdd7 100644
---- a/pkgs/os-specific/linux/kernel/linux-chromiumos-3.18.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-chromiumos-3.18.nix
-@@ -1,5 +1,8 @@
- { stdenv, fetchgit, perl, buildLinux, ncurses, ... } @ args:
+ with { inherit (stdenv.lib) optionalString optional optionals; };
+@@ -14,7 +14,9 @@ stdenv.mkDerivation rec {
+     sha256 = "044njhps4cm1ijfdyr5f9wjyd0vblhrz9b4603ma52wcdq25093p";
+   };
  
-+# ChromiumOS requires a 64bit build host
-+assert stdenv.is64bit;
+-  buildInputs = [ automake autoconf libtool pkgconfig file zip wxGTK gtk libX11 ]
++  nativeBuildInputs = [ automake autoconf libtool pkgconfig ];
 +
- import ./generic.nix (args // rec {
-   version = "3.18.0";
-   extraMeta.branch = "3.18";
++  buildInputs = [ file zip wxGTK gtk libX11 cairo ]
+     ++ optionals contribPlugins [ hunspell gamin boost ];
+   enableParallelBuilding = true;
+   patches = [ ./writable-projects.patch ];
+@@ -23,6 +25,9 @@ stdenv.mkDerivation rec {
+   configureFlags = [ "--enable-pch=no" ]
+     ++ optional contribPlugins "--with-contrib-plugins";
+ 
++  # for whatever reason, the build config does not set these flag ...
++  NIX_CFLAGS_COMPILE = "-lX11 -lcairo";
++
+   # Fix boost 1.59 compat
+   # Try removing in the next version
+   CPPFLAGS = "-DBOOST_ERROR_CODE_HEADER_ONLY -DBOOST_SYSTEM_NO_DEPRECATED";
