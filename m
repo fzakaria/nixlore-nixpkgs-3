@@ -1,58 +1,73 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] bootstrapped-pip: support Python 2.6
-Date: Sun, 10 Apr 2016 18:44:48 +0000
-Message-ID: <14575.patch.5ea3dfcc6e97@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] ispc: fix build
+Date: Sun, 10 Apr 2016 18:44:49 +0000
+Message-ID: <14575.patch.273cc85e69eb@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/5ea3dfcc6e97812d775b9b6dac2426d6760e44e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/273cc85e69eb8d4066ecd202689c8e5e9d5b59c3
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9c274b4bef10f7e535ce5bf72f0259e7c0d76c93)
-Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- .../python-modules/bootstrapped-pip/default.nix       | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/ispc/default.nix |  7 +++++--
+ pkgs/development/compilers/ispc/gcc5.patch  | 22 +++++++++++++++++++++
+ 2 files changed, 27 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/compilers/ispc/gcc5.patch
 
-diff --git a/pkgs/development/python-modules/bootstrapped-pip/default.nix b/pkgs/development/python-modules/bootstrapped-pip/default.nix
-index c0e5ae0ec774..c53a2fd24778 100644
---- a/pkgs/development/python-modules/bootstrapped-pip/default.nix
-+++ b/pkgs/development/python-modules/bootstrapped-pip/default.nix
-@@ -9,6 +9,10 @@ let
-     url = "https://pypi.python.org/packages/3.5/s/setuptools/setuptools-19.4-py2.py3-none-any.whl";
-     sha256 = "0801e6d862ca4ce24d918420d62f07ee2fe736dc016e3afa99d2103e7a02e9a6";
+diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
+index 1995923842f1..08f0d7e06b13 100644
+--- a/pkgs/development/compilers/ispc/default.nix
++++ b/pkgs/development/compilers/ispc/default.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+     sha256 = "15qi22qvmlx3jrhrf3rwl0y77v66prpan6qb66a55dw3pw2d4jvn";
    };
-+  argparse_source = fetchurl {
-+    url = "https://pypi.python.org/packages/2.7/a/argparse/argparse-1.4.0-py2.py3-none-any.whl";
-+    sha256 = "0533cr5w14da8wdb2q4py6aizvbvsdbk3sj7m1jx9lwznvnlf5n3";
-+  };
- in stdenv.mkDerivation rec {
-   name = "python-${python.version}-bootstrapped-pip-${version}";
-   version = "8.0.2";
-@@ -23,8 +27,11 @@ in stdenv.mkDerivation rec {
-     unzip -d $out/${python.sitePackages} $src
-     unzip -d $out/${python.sitePackages} ${setuptools_source}
-     unzip -d $out/${python.sitePackages} ${wheel_source}
-+  '' + stdenv.lib.optionalString (python.isPy26 or false) ''
-+    unzip -d $out/${python.sitePackages} ${argparse_source}
-   '';
  
+-  enableParallelBuilding = true;
++  enableParallelBuilding = false;
+ 
+   doCheck = true;
+ 
+@@ -29,7 +29,10 @@ stdenv.mkDerivation rec {
+     clang
+   ];
+ 
+-  patchPhase = "sed -i -e 's/\\/bin\\///g' -e 's/-lcurses/-lncurses/g' Makefile";
++  # https://github.com/ispc/ispc/pull/1190
++  patches = [ ./gcc5.patch ];
 +
-   patchPhase = ''
-     mkdir -p $out/bin
-   '';
-@@ -34,7 +41,9 @@ in stdenv.mkDerivation rec {
++  postPatch = "sed -i -e 's/\\/bin\\///g' -e 's/-lcurses/-lncurses/g' Makefile";
+ 
    installPhase = ''
- 
-     # install pip binary
--    echo '${python.interpreter} -m pip "$@"' > $out/bin/pip
-+    echo '#!${python.interpreter}' > $out/bin/pip
-+    echo 'import sys;from pip import main' >> $out/bin/pip
-+    echo 'sys.exit(main())' >> $out/bin/pip
-     chmod +x $out/bin/pip
- 
-     # wrap binaries with PYTHONPATH
+     mkdir -p $out/bin
+diff --git a/pkgs/development/compilers/ispc/gcc5.patch b/pkgs/development/compilers/ispc/gcc5.patch
+new file mode 100644
+index 000000000000..f437855fd0b4
+--- /dev/null
++++ b/pkgs/development/compilers/ispc/gcc5.patch
+@@ -0,0 +1,22 @@
++diff --git a/cbackend.cpp b/cbackend.cpp
++index 3552205..9c05824 100644
++--- a/cbackend.cpp
+++++ b/cbackend.cpp
++@@ -1641,7 +1641,7 @@ void CWriter::printConstant(llvm::Constant *CPV, bool Static) {
++         V = Tmp.convertToDouble();
++       }
++ 
++-      if (isnan(V)) {
+++      if (std::isnan(V)) {
++         // The value is NaN
++ 
++         // FIXME the actual NaN bits should be emitted.
++@@ -1665,7 +1665,7 @@ void CWriter::printConstant(llvm::Constant *CPV, bool Static) {
++         else
++           Out << "LLVM_NAN" << (Val == QuietNaN ? "" : "S") << "(\""
++               << Buffer << "\") /*nan*/ ";
++-      } else if (isinf(V)) {
+++      } else if (std::isinf(V)) {
++         // The value is Inf
++         if (V < 0) Out << '-';
++         Out << "LLVM_INF" <<
