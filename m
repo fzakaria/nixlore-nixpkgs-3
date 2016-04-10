@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xpra failing to start on 16.03
-Date: Sun, 10 Apr 2016 14:55:00 +0000
-Message-ID: <14540.c207996171@nixpkgs.nixlore.dev>
-In-Reply-To: <14540@nixpkgs.nixlore.dev>
-References: <14540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcsh: 6.18.01 -> 6.19.00
+Date: Sun, 10 Apr 2016 15:32:24 +0000
+Message-ID: <14462.c208000906@nixpkgs.nixlore.dev>
+In-Reply-To: <14462@nixpkgs.nixlore.dev>
+References: <14462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14540#issuecomment-207996171
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14462#issuecomment-208000906
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've managed to at least fix installation of xpra's `xorg.conf` and fix several paths to point where actually needed. At this point it needs to be pointed at several Xorg modules (`dummy`, `mouse` and `kbd`), so probably its `xorg.conf` needs to be patched. I don't have more time to look at this further now -- someone who actually uses xpra should look at it. My WIP branch is https://github.com/abbradar/nixpkgs/tree/xpra
+I don't know about the travis error, but it compiled nicely here.
+
+P.S.: I am deleting my branches because they are really messy! Also, I will re-start the Mate-on-NixOS project, and I need a more clean environment :)
