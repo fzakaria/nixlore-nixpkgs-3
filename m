@@ -1,43 +1,69 @@
 From: "David Guibert" <david.guibert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] paraview: 4.0.1 -> 5.0.1
-Date: Sun, 10 Apr 2016 13:27:16 +0000
-Message-ID: <14570.patch.ae459c038c5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] silo: init at 4.10.2
+Date: Sun, 10 Apr 2016 13:27:17 +0000
+Message-ID: <14570.patch.1d698b558104@nixpkgs.nixlore.dev>
 In-Reply-To: <14570@nixpkgs.nixlore.dev>
 References: <14570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14570/commits/ae459c038c5e1f308d9c2510bbadac26403d5e41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14570/commits/1d698b558104fcf71819090b05bd1fcdbd06a926
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/paraview/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/silo/default.nix | 30 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/libraries/silo/default.nix
 
-diff --git a/pkgs/applications/graphics/paraview/default.nix b/pkgs/applications/graphics/paraview/default.nix
-index 0973893bbec8..74d5f30b87ec 100644
---- a/pkgs/applications/graphics/paraview/default.nix
-+++ b/pkgs/applications/graphics/paraview/default.nix
-@@ -7,16 +7,16 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "paraview-4.0.1";
-+  name = "paraview-5.0.1";
-   src = fetchurl {
--    url = "http://paraview.org/files/v4.0/ParaView-v4.0.1-source.tgz";
--    sha256 = "1qj8dq8gqpsw75sv4sdc7xm1xcpv0ilsddnrcfhha0zfhp0gq10y";
-+    url = "http://paraview.org/files/v5.0/ParaView-v5.0.1-source.tar.gz";
-+    sha256 = "1fsh554x4j09bfihxaxlkyjwrlm9wnq7fs64rfi64h98xj1yrpfa";
+diff --git a/pkgs/development/libraries/silo/default.nix b/pkgs/development/libraries/silo/default.nix
+new file mode 100644
+index 000000000000..420d704792d2
+--- /dev/null
++++ b/pkgs/development/libraries/silo/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchurl
++, mpich2, hdf5
++, gfortran
++, readline
++, python, zlib
++}:
++
++stdenv.mkDerivation rec {
++  name = "silo-${version}";
++
++  version = "4.10.2";
++
++  src = fetchurl {
++    url = "https://wci.llnl.gov/content/assets/docs/simulation/computer-codes/silo/silo-4.10.2/silo-4.10.2-bsd.tar.gz";
++    sha256 = "03hl40dy15n23mzsvpsfz0fs7ipnl8axwvws861nwrdl3vy1v42b";
++  };
++
++  configureFlags = [
++    "--with-hdf=${hdf5}/include,${hdf5}/lib"
++    "--enable-pythonmodule"
++  ];
++
++  buildInputs = [ mpich2 hdf5 gfortran readline python zlib ];
++
++  meta = {
++    homePage = "https://wci.llnl.gov/simulation/computer-codes/silo";
++    description = "A Mesh and Field I/O Library and Scientific Database";
++    license = "Copyright (c) 1994-2010, Lawrence Livermore National Security, LLC. All rights reserved. (https://wci.llnl.gov/simulation/computer-codes/silo/legacy_license)";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a5c5f812880e..c705c771718c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13664,6 +13664,8 @@ in
+     gtk = gtk3;
    };
  
-   # [  5%] Generating vtkGLSLShaderLibrary.h
-   # ../../../bin/ProcessShader: error while loading shared libraries: libvtksys.so.pv3.10: cannot open shared object file: No such file or directory
-   preConfigure = ''
--    export NIX_LDFLAGS="$NIX_LDFLAGS -rpath $out/lib/paraview-3.98 -rpath ../../../../../../lib -rpath ../../../../../lib -rpath ../../../../lib -rpath ../../../lib -rpath ../../lib -rpath ../lib"
-+    export NIX_LDFLAGS="$NIX_LDFLAGS -rpath $out/lib/paraview-5.01 -rpath ../../../../../../lib -rpath ../../../../../lib -rpath ../../../../lib -rpath ../../../lib -rpath ../../lib -rpath ../lib -ldl -lz"
-   '';
-   cmakeFlags = [
-     "-DPARAVIEW_USE_SYSTEM_HDF5:BOOL=ON"
++  silo = callPackage ../development/libraries/silo { };
++
+   simple-scan = callPackage ../applications/graphics/simple-scan { };
+ 
+   siproxd = callPackage ../applications/networking/siproxd { };
