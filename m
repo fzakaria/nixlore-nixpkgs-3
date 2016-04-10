@@ -1,32 +1,32 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] perlPackages.NetOpenIDConsumer: Depend on CGI
-Date: Sun, 10 Apr 2016 18:46:11 +0000
-Message-ID: <14575.patch.ec561c607526@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] perlPackages.ParamsClassify: Depend on ModuleBuild
+Date: Sun, 10 Apr 2016 18:46:12 +0000
+Message-ID: <14575.patch.ad2acc8fcdd4@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/ec561c607526ad3b81fccd18afaeac4447c61342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/ad2acc8fcdd42f553f01bd0b1b757bf91c5a6e37
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 849e743040d3723e5731781e5094d3020ae008b5)
+(cherry picked from commit aa73eadc1c4d018aad3520094f2318229f47b59e)
 ---
  pkgs/top-level/perl-packages.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7092f91445e6..7ad947358351 100644
+index 7ad947358351..2e624e0bee91 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9011,7 +9011,7 @@ let self = _self // overrides; _self = with self; {
-       url = "mirror://cpan/authors/id/W/WR/WROG/${name}.tar.gz";
-       sha256 = "1nh9988436rmmmd6x2zz1fyrqy2005a1gvqzgvnc1pg2ylg61fqf";
+@@ -9106,7 +9106,7 @@ let self = _self // overrides; _self = with self; {
+       url = "mirror://cpan/modules/by-module/Params/${name}.tar.gz";
+       sha256 = "1d4ysd95flszrxrnjgy6s7b80jkagjsb939h42i2hix4q20sy0a1";
      };
--    propagatedBuildInputs = [ NetOpenIDCommon JSON LWP ];
-+    propagatedBuildInputs = [ CGI NetOpenIDCommon JSON LWP ];
+-    buildInputs = [ ExtUtilsParseXS ];
++    buildInputs = [ ModuleBuild ExtUtilsParseXS ];
    };
  
-   PackageConstants = buildPerlPackage {
+   ParamsUtil = buildPerlPackage {
