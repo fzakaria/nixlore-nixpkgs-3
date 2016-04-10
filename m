@@ -1,45 +1,37 @@
 From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] springlobby: 0.195 -> 0.243 (fix build)
-Date: Sun, 10 Apr 2016 18:44:45 +0000
-Message-ID: <14575.patch.6df636feef99@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] linux: 4.4.5 -> 4.4.6
+Date: Sun, 10 Apr 2016 18:44:46 +0000
+Message-ID: <14575.patch.648613875061@nixpkgs.nixlore.dev>
 In-Reply-To: <14575@nixpkgs.nixlore.dev>
 References: <14575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/6df636feef99b0aec9389ccd5ea21d360ed456f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14575/commits/648613875061c2d8aa6dedcf9afb0f462e90f4b8
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/spring/springlobby.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-4.4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/spring/springlobby.nix b/pkgs/games/spring/springlobby.nix
-index bbcbd1920e9d..03a6130eeb63 100644
---- a/pkgs/games/spring/springlobby.nix
-+++ b/pkgs/games/spring/springlobby.nix
-@@ -1,17 +1,17 @@
--{ stdenv, fetchurl, cmake, wxGTK, openal, pkgconfig, curl, libtorrentRasterbar, libpng, libX11
-+{ stdenv, fetchurl, cmake, wxGTK30, openal, pkgconfig, curl, libtorrentRasterbar, libpng, libX11
- , gettext, bash, gawk, boost, libnotify, gtk, doxygen, spring, makeWrapper }:
--stdenv.mkDerivation rec {
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.4.nix b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+index 36181308a8be..fecb3b05f97e 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.4.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, perl, buildLinux, ... } @ args:
  
-+stdenv.mkDerivation rec {
-   name = "springlobby-${version}";
--  version = "0.195";
-+  version = "0.243";
+ import ./generic.nix (args // rec {
+-  version = "4.4.5";
++  version = "4.4.6";
+   extraMeta.branch = "4.4";
  
    src = fetchurl {
-     url = "http://www.springlobby.info/tarballs/springlobby-${version}.tar.bz2";
--    sha256 = "0hxxm97c74rvm78vlfn2byn0zjlrhankxdrs2hz73rdq6451h10b";
-+    sha256 = "0ln3fz6c01rh5lhq9xhhvp4lhxjhmxl46i2jv4ivacbgjc46g4aq";
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "1daavrj2msl85aijh1izfm1cwf14c7mi75hldzidr1h2v629l89h";
++    sha256 = "0zapxjnawdn0km6b9pc7399zbjiyb0a28rqmsif3afc9qb2cxg53";
    };
  
-   buildInputs = [
--    cmake wxGTK openal pkgconfig curl gettext libtorrentRasterbar
-+    cmake wxGTK30 openal pkgconfig curl gettext libtorrentRasterbar
-     boost libpng libX11 libnotify gtk doxygen makeWrapper
-   ];
- 
+   kernelPatches = args.kernelPatches;
