@@ -1,32 +1,34 @@
 From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] treewide: Mass replace 'hunspell}/bin' to refer to the correct outputs
-Date: Mon, 11 Apr 2016 00:14:26 +0000
-Message-ID: <14584.patch.0ab9096f0097@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] treewide: Mass replace 'libxslt}/bin' to refer to the correct outputs
+Date: Mon, 11 Apr 2016 00:14:27 +0000
+Message-ID: <14584.patch.c62f08f08d98@nixpkgs.nixlore.dev>
 In-Reply-To: <14584@nixpkgs.nixlore.dev>
 References: <14584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14584/commits/0ab9096f0097c6e79fd0e7ac7c2f573df5e97b50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14584/commits/c62f08f08d980330df374d7eadabd114b99512be
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/hunspell/wrapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/misc/venus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/hunspell/wrapper.nix b/pkgs/development/libraries/hunspell/wrapper.nix
-index 88f18e6283de..3793a14b4dcc 100644
---- a/pkgs/development/libraries/hunspell/wrapper.nix
-+++ b/pkgs/development/libraries/hunspell/wrapper.nix
-@@ -7,7 +7,7 @@ stdenv.mkDerivation {
-   name = (appendToName "with-dicts" hunspell).name;
-   buildInputs = [ makeWrapper ];
-   buildCommand = ''
--    makeWrapper ${hunspell}/bin/hunspell $out/bin/hunspell --prefix DICPATH : ${searchPath}
-+    makeWrapper ${hunspell.bin}/bin/hunspell $out/bin/hunspell --prefix DICPATH : ${searchPath}
+diff --git a/pkgs/tools/misc/venus/default.nix b/pkgs/tools/misc/venus/default.nix
+index 4206f468ec76..6fc4e436153f 100644
+--- a/pkgs/tools/misc/venus/default.nix
++++ b/pkgs/tools/misc/venus/default.nix
+@@ -20,9 +20,9 @@ stdenv.mkDerivation rec {
+     substituteInPlace planet.py \
+         --replace "#!/usr/bin/env python" "#!${python}/bin/python"
+     substituteInPlace tests/test_apply.py \
+-        --replace "'xsltproc" "'${libxslt}/bin/xsltproc"
++        --replace "'xsltproc" "'${libxslt.bin}/bin/xsltproc"
+     substituteInPlace planet/shell/xslt.py \
+-        --replace "'xsltproc" "'${libxslt}/bin/xsltproc"
++        --replace "'xsltproc" "'${libxslt.bin}/bin/xsltproc"
    '';
-   inherit (hunspell) meta;
- }
-\ No newline at end of file
+ 
+   doCheck = true;
