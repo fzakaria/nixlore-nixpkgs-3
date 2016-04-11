@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nshalman" <nshalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beancount: init at 2016-04-08
-Date: Mon, 11 Apr 2016 11:16:00 +0000
-Message-ID: <14533.c208291805@nixpkgs.nixlore.dev>
-In-Reply-To: <14533@nixpkgs.nixlore.dev>
-References: <14533@nixpkgs.nixlore.dev>
+Subject: Re: RFC: Live environment with nix store included in initrd
+Date: Mon, 11 Apr 2016 12:51:01 +0000
+Message-ID: <14538.c208324119@nixpkgs.nixlore.dev>
+In-Reply-To: <14538@nixpkgs.nixlore.dev>
+References: <14538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14533#issuecomment-208291805
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14538#issuecomment-208324119
+X-GitHub-Login: nshalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds for me with your suggested changes in a debian machine with nix installed. :-)
+The next phase I was going to work on was actually removing use of the squashfs and just putting the /nix contents directly into the initrd. @bobvanderlinden, do you think that would be possible?
