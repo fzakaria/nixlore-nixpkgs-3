@@ -1,28 +1,33 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] PHP security updates (r15.09 backport)
-Date: Mon, 11 Apr 2016 13:51:54 +0000
-Message-ID: <14599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] php55: 5.5.33 -> 5.5.34
+Date: Mon, 11 Apr 2016 13:51:55 +0000
+Message-ID: <14599.patch.5ca0898228dc@nixpkgs.nixlore.dev>
+In-Reply-To: <14599@nixpkgs.nixlore.dev>
+References: <14599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14599/commits/5ca0898228dc827af516a812697701dc6f1201c6
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't cause anything _new_ to break on this branch in a local build (currently `xapianbindings` and `zendopcache` are FTBFS for me on this branch)
-###### Things done
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14599
-base-commit: ee55f5b7ce32761e3ce1bd8c95b1c679f02f2903
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 5070a12765c3..e484e238f9a1 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -290,8 +290,8 @@ in {
+   };
+ 
+   php55 = generic {
+-    version = "5.5.33";
+-    sha256 = "1a8ac1zcq68irvdffh08cpi4aaaira4hsqwgns7b95pm9pnv3464";
++    version = "5.5.34";
++    sha256 = "0745wn0qg9rqibwr948bzc719s7pywizvl1ahkg1j9m92r28i25g";
+   };
+ 
+   php56 = generic {
