@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Directories get opened by Baobab instead of Nautilus from GNOME Shell
-Date: Mon, 11 Apr 2016 21:25:05 +0000
-Message-ID: <14604.c208569230@nixpkgs.nixlore.dev>
-In-Reply-To: <14604@nixpkgs.nixlore.dev>
-References: <14604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] input-methods: add documentation
+Date: Mon, 11 Apr 2016 21:31:28 +0000
+Message-ID: <14602.c208571783@nixpkgs.nixlore.dev>
+In-Reply-To: <14602@nixpkgs.nixlore.dev>
+References: <14602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14604#issuecomment-208569230
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14602#issuecomment-208571783
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I fixed that while opening directories from nautilus itself. It would have opened them with baobab. I guess something has changed, or gnome-shell isn't picking the mime override. Does it work within nautilus or other applications? Is it only happening in activities?
+I like this. It's to the point and practical, makes sense even to a non-user. If I were to pick a nit (obligatory, right?), it'd be that `nix-env -f '<nixpkgs>'` is strictly unnecessary (or ought to be).
+
+EDIT: also, if you decide to update the PR, could you use a more descriptive commit subject? Like `manual: add chapter on input methods` or something to that effect, that way it's immediately clear to someone reading the history that this change does not pertain to the package per se.
