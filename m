@@ -1,27 +1,40 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imagemagick: 8.9.2-0 -> 8.9.3-8
-Date: Mon, 11 Apr 2016 19:50:09 +0000
-Message-ID: <14607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick: 8.9.2-0 -> 8.9.3-8
+Date: Mon, 11 Apr 2016 19:50:10 +0000
+Message-ID: <14607.patch.43bf20def925@nixpkgs.nixlore.dev>
+In-Reply-To: <14607@nixpkgs.nixlore.dev>
+References: <14607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14607/commits/43bf20def9255efb99ebcbd91ac2b5b483255dab
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14607
-base-commit: a2aec04abcd0887f073355b7cb63641fa4b42a51
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index e75e86a4d533..ef3b7b05b187 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -13,7 +13,7 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "imagemagick-${version}";
+-  version = "6.9.2-0";
++  version = "6.9.3-8";
+ 
+   src = fetchurl {
+     urls = [
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+       # the original source above removes tarballs quickly
+       "http://distfiles.macports.org/ImageMagick/ImageMagick-${version}.tar.xz"
+     ];
+-    sha256 = "17ir8bw1j7g7srqmsz3rx780sgnc21zfn0kwyj78iazrywldx8h7";
++    sha256 = "129s4cwp6cbhgsr3xr8186q5j02zpbk6kqfk4j7ayb563zsrdb4h";
+   };
+ 
+   outputs = [ "out" "doc" ];
