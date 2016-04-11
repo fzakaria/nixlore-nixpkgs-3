@@ -1,31 +1,20 @@
-From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] treewide: Mass replace 'sqlite}/bin' to refer to the correct outputs
-Date: Mon, 11 Apr 2016 00:14:29 +0000
-Message-ID: <14584.patch.783ec6fdcb0e@nixpkgs.nixlore.dev>
-In-Reply-To: <14584@nixpkgs.nixlore.dev>
-References: <14584@nixpkgs.nixlore.dev>
+Subject: cmake docs
+Date: Mon, 11 Apr 2016 00:24:15 +0000
+Message-ID: <14585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14584/commits/783ec6fdcb0e4cc6838a143043e3d73ac6641914
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14585
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/gammu-smsd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+There seems to be a few hundreds of packages using cmake, so at least some documentation would be useful, and I couldn't find any. I assume it belongs in the nixpkgs manual with the rest of the configure phase or on the "7. Support for specific programming languages and frameworks" section.
 
-diff --git a/nixos/modules/services/misc/gammu-smsd.nix b/nixos/modules/services/misc/gammu-smsd.nix
-index 91047ead4364..2d406b634437 100644
---- a/nixos/modules/services/misc/gammu-smsd.nix
-+++ b/nixos/modules/services/misc/gammu-smsd.nix
-@@ -228,7 +228,7 @@ in {
-         '')
-       + optionalString (service == "sql" && sql.driver == "sqlite") ''
-          cat "${gammuPackage}/${initDBDir}/sqlite.sql" \
--         | ${pkgs.sqlite}/bin/sqlite3 ${sql.database}
-+         | ${pkgs.sqlite.bin}/bin/sqlite3 ${sql.database}
-         ''
-       + (let execPsql = extraArgs: concatStringsSep " " [
-           (optionalString (sql.password != null) "PGPASSWORD=${sql.password}")
+I suppose cmakeFlags, cmakeFlagsArray could be described simply as similar to their normal configure equivalents?
+
+It seems it already is on the wiki wishlist https://nixos.org/wiki/Contributing_to_the_Nix_wiki#WISH_LIST/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14585
