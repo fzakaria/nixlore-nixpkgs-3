@@ -1,20 +1,23 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cmake docs
-Date: Mon, 11 Apr 2016 00:24:15 +0000
-Message-ID: <14585@nixpkgs.nixlore.dev>
+Subject: A sensible config.cache in our stdenv to speed up autoconf builds?
+Date: Mon, 11 Apr 2016 01:14:01 +0000
+Message-ID: <14586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14585
-X-GitHub-Login: rardiol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14586
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There seems to be a few hundreds of packages using cmake, so at least some documentation would be useful, and I couldn't find any. I assume it belongs in the nixpkgs manual with the rest of the configure phase or on the "7. Support for specific programming languages and frameworks" section.
+## Issue description
 
-I suppose cmakeFlags, cmakeFlagsArray could be described simply as similar to their normal configure equivalents?
+All `autoconf` builds have a slow, non-parallelizable step at the beginning where every single build tries to rederive from scratch whether our word size is 4 bytes or 8, and so on. That step can take anywhere from a few seconds to over a minute, and is repeated once for most traditional unix tool builds.
 
-It seems it already is on the wiki wishlist https://nixos.org/wiki/Contributing_to_the_Nix_wiki#WISH_LIST/
+[Sabotage Linux](http://sabotage.tech/) has a [config.cache](https://raw.githubusercontent.com/sabotage-linux/sabotage/master/KEEP/config.cache) which was added in https://github.com/sabotage-linux/sabotage/commit/2910ab64868b3787c2444ca77034125e66988611, they use in their build system to skip many of those checks, and I was wondering if we could use something similar in nixpkgs. Perhaps there's a way we could generate it once when we build a `stdenv`, and then have all builds reuse it?
+### Steps to reproduce
+
+Run any build.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/14585
+GitHub: https://github.com/NixOS/nixpkgs/issues/14586
