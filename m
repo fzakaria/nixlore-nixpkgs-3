@@ -1,23 +1,39 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: A sensible config.cache in our stdenv to speed up autoconf builds?
-Date: Mon, 11 Apr 2016 01:14:01 +0000
-Message-ID: <14586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openmw: 0.36.1 -> 0.38.0
+Date: Mon, 11 Apr 2016 01:36:11 +0000
+Message-ID: <14587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14586
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14587
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-All `autoconf` builds have a slow, non-parallelizable step at the beginning where every single build tries to rederive from scratch whether our word size is 4 bytes or 8, and so on. That step can take anywhere from a few seconds to over a minute, and is repeated once for most traditional unix tool builds.
-
-[Sabotage Linux](http://sabotage.tech/) has a [config.cache](https://raw.githubusercontent.com/sabotage-linux/sabotage/master/KEEP/config.cache) which was added in https://github.com/sabotage-linux/sabotage/commit/2910ab64868b3787c2444ca77034125e66988611, they use in their build system to skip many of those checks, and I was wondering if we could use something similar in nixpkgs. Perhaps there's a way we could generate it once when we build a `stdenv`, and then have all builds reuse it?
-### Steps to reproduce
-
-Run any build.
+###### Things done
+- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+  - [x] openmw
+  - [x] openmw-launcher
+  - [x] openmw-wizard
+  - [x] openmw-cs
+  - [ ] openmw-essimporter (only help message tested)
+  - [ ] openmw-iniimporter (only help message tested)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/14586
+- I don't know why the package had a overrideDerivation for MyGUI.
+- Upstream suggests using their fork of OpenSceneGraph https://github.com/OpenMW/osg. This wasn't done (yet?).
+- The overrideDerivation for MyGUI is now used to remove MyGUI's dependency on Ogre, as suggested by upstream. This so the game can depend on only OSG instead of both Ogre and OSG, as there was a move from Ogre to OSG in the previous versions.
+- The game requires hardware.opengl.s3tcSupport to be true. I don't know how to do that.
+
+Upstream source for the above: https://wiki.openmw.org/index.php?title=Development_Environment_Setup#General_notes_on_dependencies
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14587
+base-commit: 36a8c35461f3ff71d094e8d1185be9eb859f637d
