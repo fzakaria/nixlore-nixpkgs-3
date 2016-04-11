@@ -1,15 +1,27 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 8.9.2-0 -> 8.9.3-8
-Date: Mon, 11 Apr 2016 19:50:11 +0000
-Message-ID: <14607.c208526887@nixpkgs.nixlore.dev>
-In-Reply-To: <14607@nixpkgs.nixlore.dev>
-References: <14607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sysdig: 0.8.0 -> 0.9.0
+Date: Mon, 11 Apr 2016 20:01:10 +0000
+Message-ID: <14608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14607#issuecomment-208526887
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14608
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @k0ral, @edolstra and @7c6f434c to be potential reviewers
+###### Things done
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14608
+base-commit: a2aec04abcd0887f073355b7cb63641fa4b42a51
