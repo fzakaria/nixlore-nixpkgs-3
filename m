@@ -1,17 +1,15 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unexpected binary substitution of a leaf package with binary caches disabled
-Date: Mon, 11 Apr 2016 14:51:42 +0000
-Message-ID: <14201.c208383506@nixpkgs.nixlore.dev>
-In-Reply-To: <14201@nixpkgs.nixlore.dev>
-References: <14201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus nixos module: add units for systemd user session
+Date: Mon, 11 Apr 2016 15:01:25 +0000
+Message-ID: <14396.c208388192@nixpkgs.nixlore.dev>
+In-Reply-To: <14396@nixpkgs.nixlore.dev>
+References: <14396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14201#issuecomment-208383506
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14396#issuecomment-208388192
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm doing more upgrades in my nix-env, and almost everything is substituted from the binary cache.
-
-Something is terribly wrong.
+Surprisingly, xfce is now launching correctly with the dbus patch applied (it didn't when I wrote the earlier message) when selecting it from sddm and logging. Is there are way to easily rerun the test?
