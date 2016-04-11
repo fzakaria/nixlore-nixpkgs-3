@@ -1,15 +1,25 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mygui: add withOgre argument
-Date: Mon, 11 Apr 2016 12:55:18 +0000
-Message-ID: <14593.c208326822@nixpkgs.nixlore.dev>
-In-Reply-To: <14593@nixpkgs.nixlore.dev>
-References: <14593@nixpkgs.nixlore.dev>
+Subject: New shout configuration produces infinite loop
+Date: Mon, 11 Apr 2016 13:03:50 +0000
+Message-ID: <14594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14593#issuecomment-208326822
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14594
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @fazo96 and @Fuuzetsu to be potential reviewers
+## Issue description
+
+```
+building the system configuration...
+error: infinite recursion encountered, at /home/mdorman/src/nixpkgs/nixos/modules/services/networking/shout.nix:51:7
+(use ‘--show-trace’ to show detailed location information)
+```
+### Steps to reproduce
+
+Check out a tree that includes #14564, attempt to nixos-rebuild
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14594
