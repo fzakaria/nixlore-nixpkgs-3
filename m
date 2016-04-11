@@ -1,15 +1,28 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmw: 0.36.1 -> 0.38.0
-Date: Mon, 11 Apr 2016 10:48:54 +0000
-Message-ID: <14587.c208280765@nixpkgs.nixlore.dev>
-In-Reply-To: <14587@nixpkgs.nixlore.dev>
-References: <14587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] PHP security updates (r16.03 backport)
+Date: Mon, 11 Apr 2016 10:54:09 +0000
+Message-ID: <14590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14587#issuecomment-208280765
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14590
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, depending on `nvidia-cg` is not nice indeed. Let's add `withOgre` option -- you can find inspiration for example [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/audio/rosegarden/default.nix) (but IMHO it's better to add `lib` to package arguments and use `lib.optional` instead of `stdenv.lib.optional` -- seems cleaner).
+This doesn't introduce any _new_ failures when built locally (`xapianbindings` was previously failing for me for php 5.6 on this branch anyway)
+###### Things done
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14590
+base-commit: 2e594a50cf6a955039ffa1f70eb42b711f41190e
