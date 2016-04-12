@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] gnome3.20: init at 3.20.0
-Date: Tue, 12 Apr 2016 11:15:42 +0000
-Message-ID: <14366.c208851073@nixpkgs.nixlore.dev>
-In-Reply-To: <14366@nixpkgs.nixlore.dev>
-References: <14366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/60] Add service module and test for Taskserver
+Date: Tue, 12 Apr 2016 14:50:31 +0000
+Message-ID: <14476.c208944649@nixpkgs.nixlore.dev>
+In-Reply-To: <14476@nixpkgs.nixlore.dev>
+References: <14476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14366#issuecomment-208851073
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14476#issuecomment-208944649
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DamienCassou yes quite possible. Every gdm version is a different beast. But I'm more worried about gnome 3.20 not working at all :)
+And how much _including_ the olink derivation? Because I assume that will need to be regenerated every time Nixpkgs changes.
