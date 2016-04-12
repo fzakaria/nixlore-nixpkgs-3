@@ -1,15 +1,27 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "cransom" <cransom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pngcrush: 1.7.92 -> 1.8.1
-Date: Tue, 12 Apr 2016 03:26:23 +0000
-Message-ID: <14612.c208686662@nixpkgs.nixlore.dev>
-In-Reply-To: <14612@nixpkgs.nixlore.dev>
-References: <14612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Jp
+Date: Tue, 12 Apr 2016 03:58:22 +0000
+Message-ID: <14613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14612#issuecomment-208686662
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14613
+X-GitHub-Login: cransom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @zimbatm, @edolstra and @the-kenny to be potential reviewers
+###### Things done
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14613
+base-commit: ef37c57e4e46595347629ae410b84e7a1d4ebf30
