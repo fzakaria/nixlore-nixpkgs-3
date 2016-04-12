@@ -1,38 +1,58 @@
 From: "David Guibert" <david.guibert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] h5py: 2.5.0 -> 2.6.0
-Date: Tue, 12 Apr 2016 11:32:22 +0000
-Message-ID: <14622.patch.0ac6bd9971c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] hdf5: 1.10.0 -> 1.10.0-patch1
+Date: Tue, 12 Apr 2016 11:32:23 +0000
+Message-ID: <14622.patch.db3e20b8a33b@nixpkgs.nixlore.dev>
 In-Reply-To: <14622@nixpkgs.nixlore.dev>
 References: <14622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14622/commits/0ac6bd9971c640fcd37f03fa85b1278c26706289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14622/commits/db3e20b8a33b311c799d3d0d6344032b1fd9c369
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests are broken in 2.5.0 (errors when executing "cythonize()"), not in
-version 2.6.0.
 ---
- pkgs/development/python-modules/h5py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/hdf5/default.nix         |  6 ++----
+ pkgs/tools/misc/hdf5/hl-H5LDpublic.patch | 10 ----------
+ 2 files changed, 2 insertions(+), 14 deletions(-)
+ delete mode 100644 pkgs/tools/misc/hdf5/hl-H5LDpublic.patch
 
-diff --git a/pkgs/development/python-modules/h5py/default.nix b/pkgs/development/python-modules/h5py/default.nix
-index 37265a88e2c1..e2cb11cedb41 100644
---- a/pkgs/development/python-modules/h5py/default.nix
-+++ b/pkgs/development/python-modules/h5py/default.nix
-@@ -12,11 +12,11 @@ let
+diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
+index 687b413950b5..d4f72d7a36fb 100644
+--- a/pkgs/tools/misc/hdf5/default.nix
++++ b/pkgs/tools/misc/hdf5/default.nix
+@@ -17,15 +17,13 @@ assert !cpp || mpi == null;
+ with { inherit (stdenv.lib) optional optionals; };
  
- in buildPythonPackage rec {
-   name = "h5py-${version}";
--  version = "2.5.0";
-+  version = "2.6.0";
- 
+ stdenv.mkDerivation rec {
+-  version = "1.10.0";
++  version = "1.10.0-patch1";
+   name = "hdf5-${version}";
    src = fetchurl {
-     url = "mirror://pypi/h/h5py/${name}.tar.gz";
--    sha256 = "9833df8a679e108b561670b245bcf9f3a827b10ccb3a5fa1341523852cfac2f6";
-+    sha256 = "0df46dg7i7xfking9lp221bfm8dbl974yvlrbi1w7r6m61ac7bxj";
+     url = "http://www.hdfgroup.org/ftp/HDF5/releases/hdf5-1.10/${name}/src/${name}.tar.bz2";
+-    sha256 = "0a1xfj73ipykiq01n9y1d6f0k2wa972fx8xxndm0c5vkgkf71zri";
++    sha256 = "1fnzdw0ay5mm9v2vjxfhpjkwrkf9ccfah62lhlcfpp2kv16jcwpp";
    };
  
-   configure_flags = "--hdf5=${hdf5}" + optionalString mpiSupport " --mpi";
+-  patches = [ ./hl-H5LDpublic.patch ];
+-
+   passthru = {
+     mpiSupport = (mpi != null);
+     inherit mpi;
+diff --git a/pkgs/tools/misc/hdf5/hl-H5LDpublic.patch b/pkgs/tools/misc/hdf5/hl-H5LDpublic.patch
+deleted file mode 100644
+index 7e091d04a579..000000000000
+--- a/pkgs/tools/misc/hdf5/hl-H5LDpublic.patch
++++ /dev/null
+@@ -1,10 +0,0 @@
+---- a/hl/src/CMakeLists.txt 2016-04-11 22:26:02.932898133 +0200
+-+++ b/hl/src/CMakeLists.txt	2016-04-11 22:26:21.928234233 +0200
+-@@ -24,6 +24,7 @@
+-     ${HDF5_HL_SRC_SOURCE_DIR}/H5LTpublic.h
+-     ${HDF5_HL_SRC_SOURCE_DIR}/H5PTpublic.h
+-     ${HDF5_HL_SRC_SOURCE_DIR}/H5TBpublic.h
+-+    ${HDF5_HL_SRC_SOURCE_DIR}/H5LDpublic.h
+-     ${HDF5_HL_SRC_SOURCE_DIR}/hdf5_hl.h
+- )
+- 
