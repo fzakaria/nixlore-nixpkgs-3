@@ -1,44 +1,27 @@
-From: "Alexander V. Nikolaev" <avn@avnik.info>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wineUnstable: 1.9.4 -> 1.9.7
-Date: Tue, 12 Apr 2016 11:18:24 +0000
-Message-ID: <14621.patch.0058b63f3428@nixpkgs.nixlore.dev>
-In-Reply-To: <14621@nixpkgs.nixlore.dev>
-References: <14621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Hdf5
+Date: Tue, 12 Apr 2016 11:32:19 +0000
+Message-ID: <14622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14621/commits/0058b63f3428faf785b5f8a0235fbb9ef9fac9b3
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14622
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also update wineStaging as well
----
- pkgs/misc/emulators/wine/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Things done
+- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
-index cd877403d3a0..9ad09ed5dfe1 100644
---- a/pkgs/misc/emulators/wine/sources.nix
-+++ b/pkgs/misc/emulators/wine/sources.nix
-@@ -30,9 +30,9 @@ in rec {
-   };
- 
-   unstable = fetchurl rec {
--    version = "1.9.4";
-+    version = "1.9.7";
-     url = "mirror://sourceforge/wine/wine-${version}.tar.bz2";
--    sha256 = "1f5v1gns0xs512a6ym785cn29j8dxdbnxnvkg8v0p1w0p6vfmhbm";
-+    sha256 = "1v47i0pxqcixnh06x23kzp2dbz1cf3d2sric0bw6xqh54ph5yw29";
-     inherit (stable) mono;
-     gecko32 = fetchurl rec {
-       version = "2.44";
-@@ -48,7 +48,7 @@ in rec {
- 
-   staging = fetchFromGitHub rec {
-     inherit (unstable) version;
--    sha256 = "0xjxbip0ab1lqgxrww08082ndsb8b5wjfwlf51zlr3f59c9bx9y5";
-+    sha256 = "1h5hwd07qyx0qw5whf6lcp7v57kqd6mrrcvwwg1bydir68b0zp16";
-     owner = "wine-compholio";
-     repo = "wine-staging";
-     rev = "v${version}";
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14622
+base-commit: 65ef5d8f5b7d38aeae541df2933948cbb9ea6a5e
