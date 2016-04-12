@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "nshalman" <nshalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/60] Add service module and test for Taskserver
-Date: Tue, 12 Apr 2016 14:50:31 +0000
-Message-ID: <14476.c208944649@nixpkgs.nixlore.dev>
-In-Reply-To: <14476@nixpkgs.nixlore.dev>
-References: <14476@nixpkgs.nixlore.dev>
+Subject: Re: RFC: Live environment with nix store included in initrd
+Date: Tue, 12 Apr 2016 15:09:39 +0000
+Message-ID: <14538.c208954531@nixpkgs.nixlore.dev>
+In-Reply-To: <14538@nixpkgs.nixlore.dev>
+References: <14538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14476#issuecomment-208944649
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14538#issuecomment-208954531
+X-GitHub-Login: nshalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And how much _including_ the olink derivation? Because I assume that will need to be regenerated every time Nixpkgs changes.
+I've done some simple testing using the iPXE that is built into QEMU (see https://github.com/nshalman/nixpkgs/commit/e850edb7f88fbfa150e174026e1165b7ac8e439a) and it appears to work just fine.
+
+@bobvanderlinden please confirm that it works for you as my example demonstrates.
