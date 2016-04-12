@@ -1,17 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Okular now extremely slow at rendering EPUB documents
-Date: Mon, 11 Apr 2016 19:54:38 +0000
-Message-ID: <9644.c208529445@nixpkgs.nixlore.dev>
-In-Reply-To: <9644@nixpkgs.nixlore.dev>
-References: <9644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psoc-programmer: init at 2014-11-26
+Date: Tue, 12 Apr 2016 18:13:46 +0000
+Message-ID: <9566.c209038287@nixpkgs.nixlore.dev>
+In-Reply-To: <9566@nixpkgs.nixlore.dev>
+References: <9566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9644#issuecomment-208529445
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9566#issuecomment-209038287
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is also my feeling after many build attempts. The okular as an epub reader has room for improvement :-). I would recommend to use calibre viewer instead.
-Okular's implementaion relies on the bloated QTextDocument, a class that can manage _enriched_ html-like documents, undo-redo and more...
-Most probably that class received extra features (or even bugfixes) at the cost of efficiency.
+I'd suggest moving to close this PR until renewed interest comes along.
