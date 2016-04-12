@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "woehr" <woehr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Handle Hydra evaluation errors gracefully
-Date: Sat, 09 Apr 2016 18:01:33 +0000
-Message-ID: <6561.c207822994@nixpkgs.nixlore.dev>
-In-Reply-To: <6561@nixpkgs.nixlore.dev>
-References: <6561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add crosstool-ng package
+Date: Tue, 12 Apr 2016 14:36:26 +0000
+Message-ID: <6952.c208937374@nixpkgs.nixlore.dev>
+In-Reply-To: <6952@nixpkgs.nixlore.dev>
+References: <6952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6561#issuecomment-207822994
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6952#issuecomment-208937374
+X-GitHub-Login: woehr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not the same but similar to https://github.com/madjar/nox/issues/40. It would be nice to have a function that filters out all the invalid builds recursively from a set.
+This pull request needs to be updated to work again. I'd like to do so one day, but am unable to at the moment, so I will close it for the time being.
