@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unstable channel hasn't updated for 2+ weeks
-Date: Tue, 12 Apr 2016 18:34:13 +0000
-Message-ID: <14595.c209044802@nixpkgs.nixlore.dev>
-In-Reply-To: <14595@nixpkgs.nixlore.dev>
-References: <14595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.geeknote: 2015-03-02 -> 2015-05-11
+Date: Tue, 12 Apr 2016 18:57:37 +0000
+Message-ID: <14635.merged.1460487457@nixpkgs.nixlore.dev>
+In-Reply-To: <14635@nixpkgs.nixlore.dev>
+References: <14635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14595#issuecomment-209044802
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14635
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was not able to reproduce the error locally but that commit should hopefully fix it. Should I merge it?
+Merged into master as c2a787e61ad520668a22f5470a5e69fa522dc8fe.
