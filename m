@@ -1,16 +1,18 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vim-plugins: init vimpreviewpandoc with python plugins and bugfixes
-Date: Tue, 12 Apr 2016 20:34:31 +0000
-Message-ID: <13575.c209091317@nixpkgs.nixlore.dev>
-In-Reply-To: <13575@nixpkgs.nixlore.dev>
-References: <13575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Darwin ffmpeg
+Date: Tue, 12 Apr 2016 22:12:34 +0000
+Message-ID: <14036.c209125188@nixpkgs.nixlore.dev>
+In-Reply-To: <14036@nixpkgs.nixlore.dev>
+References: <14036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13575#issuecomment-209091317
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14036#issuecomment-209125188
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@steveeJ i'm just returning from my vacation. i should be able to attend this PR next week monday. 
-@jagajaga this PR looks ok, if you have time to tests if everything works then i'm +1 to merge it (just dont have possibility to check this until monday)
+Hm, reading over this patch, it looks like it will only affect darwin builds; am I reading that right?
+Looks like there's an evaluation error, though. Fix that and I'll merge this.
+
+Btw., I think the reason darwin PRs tend to stall is lack of darwin people with commit access; perhaps you ought to ask for it?
