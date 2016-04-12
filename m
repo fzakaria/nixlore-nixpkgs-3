@@ -1,16 +1,25 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "micxjo" <micxjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] input-methods: add documentation
-Date: Tue, 12 Apr 2016 02:44:24 +0000
-Message-ID: <14602.c208679394@nixpkgs.nixlore.dev>
-In-Reply-To: <14602@nixpkgs.nixlore.dev>
-References: <14602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pngcrush: 1.7.92 -> 1.8.1
+Date: Tue, 12 Apr 2016 03:26:21 +0000
+Message-ID: <14612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14602#issuecomment-208679394
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14612
+X-GitHub-Login: micxjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm Thanks for the review, I changed the `nix-env` part for a more descriptive text introducing each engine and updated the commit subject.
-It might be worth to add something about manual related commits in the [manual](https://nixos.org/nixpkgs/manual/#chap-submitting-changes) to have subject consistency for future commits.
+###### Things done
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14612
+base-commit: ef37c57e4e46595347629ae410b84e7a1d4ebf30
