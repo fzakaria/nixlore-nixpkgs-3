@@ -1,15 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Merge pull request #4 from NixOS/master
-Date: Tue, 12 Apr 2016 07:49:28 +0000
-Message-ID: <14614.closed.1460447368@nixpkgs.nixlore.dev>
-In-Reply-To: <14614@nixpkgs.nixlore.dev>
-References: <14614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.haste-compiler: fix build issue in #14581
+Date: Tue, 12 Apr 2016 08:01:27 +0000
+Message-ID: <14603.merged.1460448087@nixpkgs.nixlore.dev>
+In-Reply-To: <14603@nixpkgs.nixlore.dev>
+References: <14603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14614
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14603
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 4fe298f24829ade53f8523d5588bf1a6308bbc5d.
