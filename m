@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: Fix 2.0.3
-Date: Tue, 12 Apr 2016 15:01:51 +0000
-Message-ID: <14630.c208950026@nixpkgs.nixlore.dev>
-In-Reply-To: <14630@nixpkgs.nixlore.dev>
-References: <14630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jwm: 1406 -> 1495
+Date: Tue, 12 Apr 2016 15:18:30 +0000
+Message-ID: <14629.c208958022@nixpkgs.nixlore.dev>
+In-Reply-To: <14629@nixpkgs.nixlore.dev>
+References: <14629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14630#issuecomment-208950026
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14629#issuecomment-208958022
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running locally, it doesn't seem to work for me. It builds, but just exits 0 promptly.
+As you're the maintainer and Travis is green: :+1:
