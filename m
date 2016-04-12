@@ -1,46 +1,37 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Revert "dropbox-cli: minor refactoring to play nice with dropbox"
-Date: Tue, 12 Apr 2016 21:55:12 +0000
-Message-ID: <14639.patch.971b6729a280@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dropbox: 3.14.7 -> 3.18.1
+Date: Tue, 12 Apr 2016 21:55:13 +0000
+Message-ID: <14639.patch.9aad4c884e7d@nixpkgs.nixlore.dev>
 In-Reply-To: <14639@nixpkgs.nixlore.dev>
 References: <14639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14639/commits/971b6729a280f1a747c863ed21ab999b37638ca8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14639/commits/9aad4c884e7d9fd74852002e91a6ad0ba9054985
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Undo changes from PR #14077
-
-It's not acceptable to just willy-nilly rename a CLI script. Also, that
-PR broke the tray icon for dropbox.
-
-This reverts commit afa4a27a2500519304f482460d5e879018d3ba56.
 ---
- pkgs/applications/networking/dropbox-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/dropbox/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/dropbox-cli/default.nix b/pkgs/applications/networking/dropbox-cli/default.nix
-index ab79159ea6e1..892d8fa33009 100644
---- a/pkgs/applications/networking/dropbox-cli/default.nix
-+++ b/pkgs/applications/networking/dropbox-cli/default.nix
-@@ -16,7 +16,8 @@ stdenv.mkDerivation {
-   phases = "unpackPhase installPhase";
+diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
+index a180e2a01edb..e20db1892bb1 100644
+--- a/pkgs/applications/networking/dropbox/default.nix
++++ b/pkgs/applications/networking/dropbox/default.nix
+@@ -20,11 +20,11 @@
  
-   installPhase = ''
--    mkdir -p "$out/bin/"
-+    mkdir -p "$out/bin/" "$out/share/applications"
-+    cp data/dropbox.desktop "$out/share/applications"
-     substitute "dropbox.in" "$out/bin/dropbox" \
-       --replace '@PACKAGE_VERSION@' ${version} \
-       --replace '@DESKTOP_FILE_DIR@' "$out/share/applications" \
-@@ -24,7 +25,6 @@ stdenv.mkDerivation {
-       --replace '@IMAGEDATA64@' '"too-lazy-to-fix"'
-     sed -i 's:db_path = .*:db_path = "${dropboxd}":' $out/bin/dropbox
-     chmod +x "$out/bin/"*
--    mv $out/bin/dropbox $out/bin/dropbox-cli
-     patchShebangs "$out/bin"
-   '';
+ let
+   # NOTE: When updating, please also update in current stable, as older versions stop working
+-  version = "3.14.7";
++  version = "3.18.1";
+   sha256 =
+     {
+-      "x86_64-linux" = "1pwmghpr0kyca2biysyk90kk9k6ffv4i95vs5rq96vc0zbckws6n";
+-      "i686-linux" = "08yqrxh09cfd80kbiq1f2sirx9s85acij4khpklvvwrnf2x1i1zm";
++      "x86_64-linux" = "1qdahr8xzk3zrrv89335l3aa2gfgjn1ymfixj9zgipv34grkjghm";
++      "i686-linux" = "015bjkr2dwyac410i398qm1v60rqln539wcj5f25q776haycbcji";
+     }."${stdenv.system}" or (throw "system ${stdenv.system} not supported");
  
+   arch =
