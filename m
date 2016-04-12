@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Systemd: Allow specifying external generators
-Date: Tue, 12 Apr 2016 09:26:23 +0000
-Message-ID: <14178.merged.1460453183@nixpkgs.nixlore.dev>
-In-Reply-To: <14178@nixpkgs.nixlore.dev>
-References: <14178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] gnome3.20: init at 3.20.0
+Date: Tue, 12 Apr 2016 09:38:15 +0000
+Message-ID: <14366.c208817237@nixpkgs.nixlore.dev>
+In-Reply-To: <14366@nixpkgs.nixlore.dev>
+References: <14366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14178
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14366#issuecomment-208817237
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dddb62d3e31bed1d6127f396f5f89c6ed2799c9e.
+@lethalman what about updating gdm to 3.20 as well?
