@@ -1,15 +1,15 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] factorio: 0.12.29 headless + server module
-Date: Tue, 12 Apr 2016 04:15:21 +0000
-Message-ID: <14579.c208695879@nixpkgs.nixlore.dev>
-In-Reply-To: <14579@nixpkgs.nixlore.dev>
-References: <14579@nixpkgs.nixlore.dev>
+Subject: Re: VLC opens two separate windows.
+Date: Tue, 12 Apr 2016 05:24:46 +0000
+Message-ID: <14610.c208712536@nixpkgs.nixlore.dev>
+In-Reply-To: <14610@nixpkgs.nixlore.dev>
+References: <14610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14579#issuecomment-208695879
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14610#issuecomment-208712536
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got the hashes. Installation works. I'll test next and split into 3 commits.
+I assumed it was only because I used the qt5 version, but apparently you do not, right? (I use XMonad.)
