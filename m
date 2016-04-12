@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Systemd: Allow specifying external generators
-Date: Mon, 11 Apr 2016 23:41:32 +0000
-Message-ID: <14178.c208620639@nixpkgs.nixlore.dev>
-In-Reply-To: <14178@nixpkgs.nixlore.dev>
-References: <14178@nixpkgs.nixlore.dev>
+Subject: Re: imgurbash no longer works (and seems unlikely to get fixed?)
+Date: Tue, 12 Apr 2016 01:10:03 +0000
+Message-ID: <14444.c208652442@nixpkgs.nixlore.dev>
+In-Reply-To: <14444@nixpkgs.nixlore.dev>
+References: <14444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14178#issuecomment-208620639
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14444#issuecomment-208652442
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any reason to not merge this? Looks like a really useful feature to me.
+Closed by 59bed14119a2842947e948efbd696c51616cb687
