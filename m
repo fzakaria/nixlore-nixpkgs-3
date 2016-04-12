@@ -1,20 +1,19 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tinyxml: darwin compatibility
-Date: Tue, 12 Apr 2016 22:18:24 +0000
-Message-ID: <14375.c209126425@nixpkgs.nixlore.dev>
+Date: Tue, 12 Apr 2016 22:26:19 +0000
+Message-ID: <14375.c209128173@nixpkgs.nixlore.dev>
 In-Reply-To: <14375@nixpkgs.nixlore.dev>
 References: <14375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14375#issuecomment-209126425
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14375#issuecomment-209128173
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks to me like this patch should only affect darwin, so I'm inclined to take it.
+The error you spotted earlier was serious since my patch had inadvertently switched linux builds to using `ld` to link rather than `g++`, leading to a missing C++ stdlib. I have picked up the bad habit of mostly ignoring travis builds since they almost always fail due to timeouts if nothing else.
 
-The travis error is an existing build error in dfhack and so is surely unrelated:
-https://hydra.nixos.org/build/34098153/nixlog/2/raw
+I just have a tiny laptop I do my builds on, and it's pretty much always building nix things already since I've been submitting these patches :)
 
-@acowley are you able to rebuild affected packages yourself (preferably in a sandbox, if that's possible on darwin these days)? That would really lower the bar for merging these patches for a non-darwin user.
+I don't know what to do to offload the build burden if hydra isn't enough. Would it make sense to have a separate `darwin-patches` branch that gets treated differently by hydra?
