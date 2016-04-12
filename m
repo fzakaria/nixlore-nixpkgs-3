@@ -1,15 +1,29 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [WIP] Add: dunst service
-Date: Sat, 09 Apr 2016 22:48:53 +0000
-Message-ID: <11167.c207867302@nixpkgs.nixlore.dev>
-In-Reply-To: <11167@nixpkgs.nixlore.dev>
-References: <11167@nixpkgs.nixlore.dev>
+Subject: Re: The state of Emacs
+Date: Tue, 12 Apr 2016 13:21:03 +0000
+Message-ID: <11503.c208901565@nixpkgs.nixlore.dev>
+In-Reply-To: <11503@nixpkgs.nixlore.dev>
+References: <11503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11167#issuecomment-207867302
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11503#issuecomment-208901565
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm I will have a closer look on what's missing tomorrow. I will then either close this PR unmerged or push it to be ready, though I cannot promise anything here!
+Hi, this looks good, but how do I use package versions from melpa in preference to the elpa version? I have the following setup:
+
+```
+bigEmacs = with pkgs.emacs24PackagesNg; emacsWithPackages [
+  company
+  company-ghc
+  # ... and a whole lot more
+]
+
+environment.systemPackages = [
+  bigEmacs
+];
+```
+
+Also do you need any help writing documentation?
