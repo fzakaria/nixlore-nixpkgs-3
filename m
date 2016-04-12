@@ -1,15 +1,21 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.haste-compiler: fix build issue in #14581
-Date: Tue, 12 Apr 2016 08:01:27 +0000
-Message-ID: <14603.merged.1460448087@nixpkgs.nixlore.dev>
-In-Reply-To: <14603@nixpkgs.nixlore.dev>
-References: <14603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vlc: fix the two windows issue with qt5
+Date: Tue, 12 Apr 2016 08:13:11 +0000
+Message-ID: <14615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14603
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14615
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fe298f24829ade53f8523d5588bf1a6308bbc5d.
+My thanks to the folks @ https://forums.opensuse.org/showthread.php/510603-VLC-Opens-2-windows.
+
+Fixes #14610.
+@bjornfor, @vcunat: Could you test this?
+It works for me over ssh, but this is far from a perfect test environment :-).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14615
+base-commit: 2af7b09e06ecda52ab49c99801383611010b0447
