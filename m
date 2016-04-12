@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python35Packages.tornado fails to build
-Date: Tue, 12 Apr 2016 20:39:33 +0000
-Message-ID: <14634.c209092979@nixpkgs.nixlore.dev>
-In-Reply-To: <14634@nixpkgs.nixlore.dev>
-References: <14634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromedriver: 2.14 -> 2.21
+Date: Tue, 12 Apr 2016 20:49:45 +0000
+Message-ID: <14631.merged.1460494185@nixpkgs.nixlore.dev>
+In-Reply-To: <14631@nixpkgs.nixlore.dev>
+References: <14631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14634#issuecomment-209092979
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14631
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works for me on master, but have run in to this very same problem. Very weird.
+Merged into master as 7c2deb94bfbfa81c5c7b0983240ecfa4951b3275.
