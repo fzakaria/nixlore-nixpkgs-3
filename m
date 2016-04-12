@@ -1,15 +1,15 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hoogle: add nixos service
-Date: Tue, 12 Apr 2016 23:43:25 +0000
-Message-ID: <14640.c209151373@nixpkgs.nixlore.dev>
-In-Reply-To: <14640@nixpkgs.nixlore.dev>
-References: <14640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi: 4.8.14 -> 4.8.15
+Date: Tue, 12 Apr 2016 23:50:43 +0000
+Message-ID: <14642.c209154415@nixpkgs.nixlore.dev>
+In-Reply-To: <14642@nixpkgs.nixlore.dev>
+References: <14642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14640#issuecomment-209151373
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14642#issuecomment-209154415
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @joachifm!
+Looks good to me. Thanks
