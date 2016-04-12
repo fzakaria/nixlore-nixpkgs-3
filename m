@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unstable channel hasn't updated for 2+ weeks
-Date: Tue, 12 Apr 2016 21:46:46 +0000
-Message-ID: <14595.closed.1460497606@nixpkgs.nixlore.dev>
-In-Reply-To: <14595@nixpkgs.nixlore.dev>
-References: <14595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] input-methods: add documentation
+Date: Tue, 12 Apr 2016 21:48:14 +0000
+Message-ID: <14602.merged.1460497694@nixpkgs.nixlore.dev>
+In-Reply-To: <14602@nixpkgs.nixlore.dev>
+References: <14602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14595
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14602
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 852c85f547239d3e965b0cbebbf211a6cb1cb630.
