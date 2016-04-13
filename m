@@ -1,32 +1,34 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Revert "csound: fix build (pthread not found) by adding stdenv.cc.libc.out/lib to -L. No idea why this is not default enough specifically when cmake is used"
-Date: Wed, 13 Apr 2016 21:37:12 +0000
-Message-ID: <14668.patch.3a6dfaca633e@nixpkgs.nixlore.dev>
-In-Reply-To: <14668@nixpkgs.nixlore.dev>
-References: <14668@nixpkgs.nixlore.dev>
+Subject: xorg-sys-opengl broken (upstream-master)
+Date: Wed, 13 Apr 2016 21:38:59 +0000
+Message-ID: <14669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14668/commits/3a6dfaca633eeb331805f98799a8d2644878ed77
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14669
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0103d710cce3b8b6c1f3c7e5c2e2d6f5201b5532.
----
- pkgs/applications/audio/csound/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/audio/csound/default.nix b/pkgs/applications/audio/csound/default.nix
-index 6e2ba7cfd165..afca63a2a8a2 100644
---- a/pkgs/applications/audio/csound/default.nix
-+++ b/pkgs/applications/audio/csound/default.nix
-@@ -23,8 +23,6 @@ stdenv.mkDerivation {
- 
-   buildInputs = [ cmake libsndfile flex bison alsaLib libpulseaudio tcltk ];
- 
--  NIX_LDFLAGS="-L${stdenv.cc.libc.out}/lib";
--
-   meta = {
-     description = "sound design, audio synthesis, and signal processing system, providing facilities for music composition and performance on all major operating systems and platforms";
-     homepage = http://www.csounds.com/;
+xorg-sys-opengl on latest master (76281d5) is broken. 
+### Steps to reproduce
+
+`nix-env -f . -i xorg-sys-opengl`
+
+`replacing old ‘xorg-sys-opengl-3’
+installing ‘xorg-sys-opengl-3’
+these derivations will be built:
+  /nix/store/6wdah4y9b5pwdk9gdrj7rzghrpa1szyi-xorg-sys-opengl-3.drv
+building path(s) ‘/nix/store/x5771m047ilbv0i60zxpl3xbggks754r-xorg-sys-opengl-3’
+ln: failed to create symbolic link './lib': File exists
+builder for ‘/nix/store/6wdah4y9b5pwdk9gdrj7rzghrpa1szyi-xorg-sys-opengl-3.drv’ failed with exit code 1
+error: build of ‘/nix/store/6wdah4y9b5pwdk9gdrj7rzghrpa1szyi-xorg-sys-opengl-3.drv’ failed`
+## Technical details
+- System: 16.09pre79453.32b7b00 (Flounder)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: 16.09pre79453.32b7b00
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14669
