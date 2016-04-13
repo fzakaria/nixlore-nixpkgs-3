@@ -1,15 +1,18 @@
 From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-fhs-chrootenv: set PKG_CONFIG_PATH
-Date: Wed, 13 Apr 2016 11:12:08 +0000
-Message-ID: <14650.c209370929@nixpkgs.nixlore.dev>
-In-Reply-To: <14650@nixpkgs.nixlore.dev>
-References: <14650@nixpkgs.nixlore.dev>
+Subject: Post-closure-size glibc question
+Date: Wed, 13 Apr 2016 11:23:13 +0000
+Message-ID: <14655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14650#issuecomment-209370929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14655
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like how what I've initially written to run Steam without all the `buildFHSChrootEnv` hustle is now used for development and other "serious" tasks ~_^.
+I'm fixing several things here and there after our Big Merge. When I've tried to run `nix-build -A glibc` it reported only one output, `-dev`. After some head-scratching I've tried `nix-build -A glibc.out` and guessed correctly -- it got me what I wanted. Why doesn't `nix-build` make symlinks for all outputs in this case?
+
+cc @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14655
