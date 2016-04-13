@@ -1,17 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "berdario" <berdario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-modules: darwin configuration-common
-Date: Wed, 13 Apr 2016 07:30:42 +0000
-Message-ID: <14609.c209275545@nixpkgs.nixlore.dev>
-In-Reply-To: <14609@nixpkgs.nixlore.dev>
-References: <14609@nixpkgs.nixlore.dev>
+Subject: Re: python35Packages.tornado fails to build
+Date: Wed, 13 Apr 2016 07:31:00 +0000
+Message-ID: <14634.c209275825@nixpkgs.nixlore.dev>
+In-Reply-To: <14634@nixpkgs.nixlore.dev>
+References: <14634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14609#issuecomment-209275545
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14634#issuecomment-209275825
+X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Disable tests on all versions of c2hs.
+## I'll try it when I'll get back at my computer... But where should I add the py. Test dependency? To my project shell.nix? Or to tornado's definition in my nixpkgs clone? 
 
-Have you reported that issue upstream?
+Sent from mobile. Please excuse my brevity.
