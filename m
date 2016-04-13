@@ -1,15 +1,18 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools: remove "tarballs" attribute
-Date: Wed, 13 Apr 2016 19:01:10 +0000
-Message-ID: <14588.c209596148@nixpkgs.nixlore.dev>
-In-Reply-To: <14588@nixpkgs.nixlore.dev>
-References: <14588@nixpkgs.nixlore.dev>
+Subject: Re: glibc: can't cross compile
+Date: Wed, 13 Apr 2016 19:04:39 +0000
+Message-ID: <14664.c209597188@nixpkgs.nixlore.dev>
+In-Reply-To: <14664@nixpkgs.nixlore.dev>
+References: <14664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14588#issuecomment-209596148
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14664#issuecomment-209597188
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, looks fine at a first glance. Thanks.
+There is http://hydra.nixos.org/jobset/nixpkgs/cross-trunk but I don't think anyone has looked there in years.
+
+I did build all the ARM tarballs (including armv5tel) quite recently, probably there are some useful commits left there as well:
+cdef1cdd384601ee92c021dad6450733badc9e1f
