@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypi-firmware: 20150506 -> 1.20160315
-Date: Wed, 13 Apr 2016 19:02:57 +0000
-Message-ID: <14300.merged.1460574177@nixpkgs.nixlore.dev>
-In-Reply-To: <14300@nixpkgs.nixlore.dev>
-References: <14300@nixpkgs.nixlore.dev>
+Subject: Re: Failure in stage-2-init
+Date: Wed, 13 Apr 2016 20:24:52 +0000
+Message-ID: <14199.c209631519@nixpkgs.nixlore.dev>
+In-Reply-To: <14199@nixpkgs.nixlore.dev>
+References: <14199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14300
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14199#issuecomment-209631519
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e37217b8086ff3e4b926a69d6813455e8c6e5c5.
+Just had two boot failures back-to-back. This one is a bit more interesting, as the stage-two listed a bunch of yellow "[DEPEND]" warnings on most of the lines, where it usually shoes a couple red "[ERROR]" (or some such, I forget exactly): http://sprunge.us/adhi
