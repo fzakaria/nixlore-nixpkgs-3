@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Nekroze" <Nekroze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dropbox: 3.14.7 -> 3.18.1
-Date: Wed, 13 Apr 2016 00:39:00 +0000
-Message-ID: <14639.merged.1460507940@nixpkgs.nixlore.dev>
-In-Reply-To: <14639@nixpkgs.nixlore.dev>
-References: <14639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi: 4.8.14 -> 4.8.15
+Date: Wed, 13 Apr 2016 00:48:20 +0000
+Message-ID: <14642.c209168797@nixpkgs.nixlore.dev>
+In-Reply-To: <14642@nixpkgs.nixlore.dev>
+References: <14642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14639
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14642#issuecomment-209168797
+X-GitHub-Login: Nekroze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 275e2c2d55eb7f789129ca809d32871963b43c77.
+Can this be backported to 16.03 if possible, not sure what the turn around time is for it to reach the channel but I require this for one of my servers and a manual override will not work for me there.
