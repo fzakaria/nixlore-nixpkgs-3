@@ -1,31 +1,32 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Revert "glfw3: apparently fix the build"
-Date: Wed, 13 Apr 2016 21:37:11 +0000
-Message-ID: <14668.patch.92f2c5f71ef5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Revert "csound: fix build (pthread not found) by adding stdenv.cc.libc.out/lib to -L. No idea why this is not default enough specifically when cmake is used"
+Date: Wed, 13 Apr 2016 21:37:12 +0000
+Message-ID: <14668.patch.3a6dfaca633e@nixpkgs.nixlore.dev>
 In-Reply-To: <14668@nixpkgs.nixlore.dev>
 References: <14668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14668/commits/92f2c5f71ef50a0c9d342aaa757a7fdb57aac7b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14668/commits/3a6dfaca633eeb331805f98799a8d2644878ed77
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit be90eb047c03c74ccd6ca03703fb69696fc288f8.
+This reverts commit 0103d710cce3b8b6c1f3c7e5c2e2d6f5201b5532.
 ---
- pkgs/development/libraries/glfw/3.x.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/applications/audio/csound/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/glfw/3.x.nix b/pkgs/development/libraries/glfw/3.x.nix
-index 094856b66ab7..681137cd590b 100644
---- a/pkgs/development/libraries/glfw/3.x.nix
-+++ b/pkgs/development/libraries/glfw/3.x.nix
-@@ -21,7 +21,6 @@ stdenv.mkDerivation rec {
-   ];
+diff --git a/pkgs/applications/audio/csound/default.nix b/pkgs/applications/audio/csound/default.nix
+index 6e2ba7cfd165..afca63a2a8a2 100644
+--- a/pkgs/applications/audio/csound/default.nix
++++ b/pkgs/applications/audio/csound/default.nix
+@@ -23,8 +23,6 @@ stdenv.mkDerivation {
  
-   cmakeFlags = "-DBUILD_SHARED_LIBS=ON";
--  NIX_LDFLAGS= "-lpthread -L${stdenv.cc.libc.out}/lib";
+   buildInputs = [ cmake libsndfile flex bison alsaLib libpulseaudio tcltk ];
  
-   meta = with stdenv.lib; { 
-     description = "Multi-platform library for creating OpenGL contexts and managing input, including keyboard, mouse, joystick and time";
+-  NIX_LDFLAGS="-L${stdenv.cc.libc.out}/lib";
+-
+   meta = {
+     description = "sound design, audio synthesis, and signal processing system, providing facilities for music composition and performance on all major operating systems and platforms";
+     homepage = http://www.csounds.com/;
