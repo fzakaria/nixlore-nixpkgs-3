@@ -1,30 +1,52 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slack: fixes
-Date: Wed, 13 Apr 2016 10:31:32 +0000
-Message-ID: <14654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slack: fixes
+Date: Wed, 13 Apr 2016 10:31:33 +0000
+Message-ID: <14654.patch.7081325518c2@nixpkgs.nixlore.dev>
+In-Reply-To: <14654@nixpkgs.nixlore.dev>
+References: <14654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14654/commits/7081325518c275b3d40f19c3be54fddfb7355c71
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+* Fixes missing stdlib rpath
+* Removes unused share/lintian
+* Fixes slack.desktop paths
 ---
-- Fixes rpath to use the right derivation after closure-size changes
-- Removes unused share/lintian
-- Fixes slack.desktop paths
+ .../networking/instant-messengers/slack/default.nix         | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14654
-base-commit: cb0b0190cb918bfc9701d9e9d4c80aff7996432b
+diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+index 581d9d171b95..d0f0dd3149c9 100644
+--- a/pkgs/applications/networking/instant-messengers/slack/default.nix
++++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
+@@ -23,6 +23,7 @@ let
+     libnotify
+     nspr
+     nss
++    stdenv.cc.cc
+     systemd
+ 
+     xorg.libX11
+@@ -57,7 +58,7 @@ in stdenv.mkDerivation {
+     mkdir -p $out
+     dpkg -x $src $out
+     cp -av $out/usr/* $out
+-    rm -rf $out/usr
++    rm -rf $out/usr $out/share/lintian
+ 
+     # Otherwise it looks "suspicious"
+     chmod -R g-w $out
+@@ -73,7 +74,8 @@ in stdenv.mkDerivation {
+ 
+     # Fix the desktop link
+     substituteInPlace $out/share/applications/slack.desktop \
+-      --replace /usr/lib/slack/slack $out/lib/slack/slack
++      --replace /usr/bin/ $out/bin/ \
++      --replace /usr/share/ $out/share/
+   '';
+ 
+   meta = with stdenv.lib; {
