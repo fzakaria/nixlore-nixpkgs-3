@@ -1,45 +1,32 @@
-From: "Micxjo Funkcio" <micxjo@fastmail.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvpy: 0.9.2 -> 0.9.7
-Date: Wed, 13 Apr 2016 01:58:58 +0000
-Message-ID: <14644.patch.dd2f24bc0daf@nixpkgs.nixlore.dev>
-In-Reply-To: <14644@nixpkgs.nixlore.dev>
-References: <14644@nixpkgs.nixlore.dev>
+Subject: The service interface should abide by the principle of least privilege
+Date: Wed, 13 Apr 2016 02:14:06 +0000
+Message-ID: <14645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14644/commits/dd2f24bc0daf43d6a3991f528565890ab16987b6
-X-GitHub-Login: micxjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14645
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/nvpy/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## The problem
 
-diff --git a/pkgs/applications/editors/nvpy/default.nix b/pkgs/applications/editors/nvpy/default.nix
-index a6dd7bcb4033..c42940440ae5 100644
---- a/pkgs/applications/editors/nvpy/default.nix
-+++ b/pkgs/applications/editors/nvpy/default.nix
-@@ -1,12 +1,12 @@
- { pkgs, fetchurl, tk, buildPythonApplication, pythonPackages }:
- 
- buildPythonApplication rec {
--  version = "0.9.2";
-+  version = "0.9.7";
-   name = "nvpy-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/cpbotha/nvpy/archive/v${version}.tar.gz";
--    sha256 = "78e41b80fc5549cba8cfd92b52d6530e8dfc8e8f37e96e4b219f30c266af811d";
-+    sha256 = "1rd3vlaqkg16iz6qcw6rkbq0jmyvc0843wa3brnvn1nz0kla243f";
-   };
- 
-   buildInputs = [tk];
-@@ -14,6 +14,7 @@ buildPythonApplication rec {
-   propagatedBuildInputs = [
-     pythonPackages.markdown
-     pythonPackages.tkinter
-+    pythonPackages.docutils
-   ];
- 
-   postInstall = ''
+Currently, services default to running as root with unlimited network & file system access. Service authors must actively take away capabilities, which is error prone and requires extensive knowledge of systemd directives. Writing least privilege services requires the most effort, it should be the other way around.
+## The solution
+
+The solution is two-fold:
+1. Default to least privilege. `User=nobody`, enable `ProtectHome`, `PrivateTmp`, and ideally also `PrivateNetwork` and `PrivateDevices`. We WANT stuff to break if the author hasn't taken the time to enumerate what the service actually needs.
+2. Expose common options for defining privileges/capabilities.
+    Examples: `capabilities = [ "mknod" "net_admin" ]`, `privateTmp = true`
+## How to get there
+1. Documentation: add a section in the manual about writing services, with helpful tips, things to consider & systemd directives
+2. Slowly introduce new options and migrate existing services to least privilege
+
+Eventually, all existing services should be least privilege and all new services default to least privilege.
+## See also
+
+https://wiki.archlinux.org/index.php/DeveloperWiki:Security#Service_Isolation contains useful information and links to further reading about service isolation.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14645
