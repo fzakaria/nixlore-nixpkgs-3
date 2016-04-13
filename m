@@ -1,17 +1,15 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] factorio: 0.12.29 headless + server module
-Date: Wed, 13 Apr 2016 16:27:21 +0000
-Message-ID: <14579.c209531932@nixpkgs.nixlore.dev>
-In-Reply-To: <14579@nixpkgs.nixlore.dev>
-References: <14579@nixpkgs.nixlore.dev>
+Subject: Re: Split outputs of gcj are cyclically dependent
+Date: Wed, 13 Apr 2016 16:46:45 +0000
+Message-ID: <14657.c209538763@nixpkgs.nixlore.dev>
+In-Reply-To: <14657@nixpkgs.nixlore.dev>
+References: <14657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14579#issuecomment-209531932
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14657#issuecomment-209538763
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Three commits. Having them all in this PR is fine. Let me see, now...
-
-Not _quite_. :P
+Well, it also had some linking tricks…
