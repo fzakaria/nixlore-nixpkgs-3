@@ -1,18 +1,16 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Post-closure-size glibc question
-Date: Wed, 13 Apr 2016 11:23:13 +0000
-Message-ID: <14655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb: fix build (use pcre-cpp instead of pcre)
+Date: Wed, 13 Apr 2016 11:30:24 +0000
+Message-ID: <14652.c209377985@nixpkgs.nixlore.dev>
+In-Reply-To: <14652@nixpkgs.nixlore.dev>
+References: <14652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14655
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14652#issuecomment-209377985
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm fixing several things here and there after our Big Merge. When I've tried to run `nix-build -A glibc` it reported only one output, `-dev`. After some head-scratching I've tried `nix-build -A glibc.out` and guessed correctly -- it got me what I wanted. Why doesn't `nix-build` make symlinks for all outputs in this case?
-
-cc @vcunat
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/14655
+As expected, building mongodb timeouts.
+Anyway, the travis buid proves that the fix goes beyond the configure phase.
