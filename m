@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unstable channel hasn't updated for 2+ weeks
-Date: Wed, 13 Apr 2016 07:30:00 +0000
-Message-ID: <14595.c209274951@nixpkgs.nixlore.dev>
-In-Reply-To: <14595@nixpkgs.nixlore.dev>
-References: <14595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-modules: darwin configuration-common
+Date: Wed, 13 Apr 2016 07:30:42 +0000
+Message-ID: <14609.c209275545@nixpkgs.nixlore.dev>
+In-Reply-To: <14609@nixpkgs.nixlore.dev>
+References: <14609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14595#issuecomment-209274951
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14609#issuecomment-209275545
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I merged staging now, so the situation might change a bit. I didn't want to delay that, as there were a few security fixes contained. (And incidentally there was the closure-size monster as well.)
+> Disable tests on all versions of c2hs.
+
+Have you reported that issue upstream?
