@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Nekroze" <Nekroze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unifi: 4.8.14 -> 4.8.15
-Date: Wed, 13 Apr 2016 01:01:57 +0000
-Message-ID: <14642.c209170957@nixpkgs.nixlore.dev>
+Date: Wed, 13 Apr 2016 01:14:51 +0000
+Message-ID: <14642.c209173863@nixpkgs.nixlore.dev>
 In-Reply-To: <14642@nixpkgs.nixlore.dev>
 References: <14642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14642#issuecomment-209170957
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14642#issuecomment-209173863
+X-GitHub-Login: Nekroze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ach, I also didn't notice that you hadn't changed the commit subject .. updating the PR title does not affect the commit. Anyway not a huge deal ...
+@joachifm My apologies, I should have read the  [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) before rather than after making the PR. Will do better next time.
