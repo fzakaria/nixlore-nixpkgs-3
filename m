@@ -1,22 +1,24 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Qt 5's new build hook breaks popular qmake pattern
-Date: Wed, 13 Apr 2016 22:59:46 +0000
-Message-ID: <14670@nixpkgs.nixlore.dev>
+Subject: caddy: add all addons
+Date: Wed, 13 Apr 2016 23:03:40 +0000
+Message-ID: <14671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14670
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14671
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+compile caddy with all addons listed on the [download page](https://caddyserver.com/download).
 
-With new Qt 5 hook user must run `preConfigure` to ensure that specially-crafted `qmake` gets in path or use `$QMAKE` -- otherwise it won't work. This breaks a rather popular pattern of doing `configurePhase = "qmake PREFIX=$out";`. I think this is a good use case and we shouldn't break it.
+> Only middleware handlers which are invoked from the Caddyfile will be chained in, so small Caddyfiles are very fast and efficient.
 
-From what I see in the hook it sets several things in `envHook` and then adds `qmake` to `PATH` only in `preConfigureHook`. Why can't we add it earlier? Maybe do it in some other hook? I would have proposed a patch myself but I can't understand at which point `envHooks` are called -- there is no mention of them in `setup.sh`.
+source: Directive section on https://caddyserver.com/docs/caddyfile
 
-cc @ttuegel
+a later improvement could be to select just the addons you want like vim_configurable.
+
+@angus-g
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/14670
+GitHub: https://github.com/NixOS/nixpkgs/issues/14671
