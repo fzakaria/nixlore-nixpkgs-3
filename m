@@ -1,40 +1,40 @@
 From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] impatience gnome-shell extension: init
-Date: Thu, 14 Apr 2016 03:24:09 +0000
-Message-ID: <14679.patch.08125c4a5f19@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] volume-mixer gnome-shell extension: init
+Date: Thu, 14 Apr 2016 03:24:10 +0000
+Message-ID: <14679.patch.74d7513a2ab3@nixpkgs.nixlore.dev>
 In-Reply-To: <14679@nixpkgs.nixlore.dev>
 References: <14679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14679/commits/08125c4a5f1918696ca41c6b0c6f4568fc18da30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14679/commits/74d7513a2ab38ae9fb5d1f8083b0ca5027497179
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/extensions/impatience.nix         | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  6 +++-
- 2 files changed, 39 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/desktops/gnome-3/extensions/impatience.nix
+ .../gnome-3/extensions/volume-mixer.nix       | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/desktops/gnome-3/extensions/volume-mixer.nix
 
-diff --git a/pkgs/desktops/gnome-3/extensions/impatience.nix b/pkgs/desktops/gnome-3/extensions/impatience.nix
+diff --git a/pkgs/desktops/gnome-3/extensions/volume-mixer.nix b/pkgs/desktops/gnome-3/extensions/volume-mixer.nix
 new file mode 100644
-index 000000000000..d82ff652bd0f
+index 000000000000..845d21f5219d
 --- /dev/null
-+++ b/pkgs/desktops/gnome-3/extensions/impatience.nix
++++ b/pkgs/desktops/gnome-3/extensions/volume-mixer.nix
 @@ -0,0 +1,34 @@
 +{ stdenv, fetchFromGitHub, glib }:
 +
 +stdenv.mkDerivation rec {
-+  name = "gnome-shell-impatience-${version}";
-+  version = "6564c21e4caf4a6bc5fe2bf21116d7c15408d494";
++  name = "gnome-shell-volume-mixer-${version}";
++  version = "844ed80ad448855d8f6218847183a80474b523c7";
 +
 +  src = fetchFromGitHub {
-+    owner = "timbertson";
-+    repo = "gnome-shell-impatience";
++    owner = "aleho";
++    repo = "gnome-shell-volume-mixer";
 +    rev = version;
-+    sha256 = "10zyj42i07dcvaciv47qgkcs5g5n2bpc8a0m6fsimfi0442iwlcn";
++    sha256 = "1vcj2spbymhdi1nazvhldvcfgad23r3h7f0ihh4nianbxn7hjs9w";
 +  };
 +
 +  buildInputs = [
@@ -42,36 +42,31 @@ index 000000000000..d82ff652bd0f
 +  ];
 +
 +  buildPhase = ''
-+    make schemas
++    ${glib}/bin/glib-compile-schemas --targetdir=${uuid}/schemas ${uuid}/schemas
 +  '';
 +
 +  installPhase = ''
-+    cp -r impatience $out
++    cp -r ${uuid} $out
 +  '';
 +
-+  uuid = "impatience@gfxmonk.net";
++  uuid = "shell-volume-mixer@derhofbauer.at";
 +
 +  meta = with stdenv.lib; {
-+    description = "Speed up builtin gnome-shell animations";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ aneeshusa timbertson ];
-+    homepage = http://gfxmonk.net/dist/0install/gnome-shell-impatience.xml;
++    description = "GNOME Shell Extension allowing separate configuration of PulseAudio devices";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ aneeshusa ];
++    homepage = https://github.com/aleho/gnome-shell-volume-mixer;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9e44ac3e0bb4..1c10f0a0e235 100644
+index 1c10f0a0e235..5a769ce4e414 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15172,7 +15172,11 @@ in
- 
-   gnome3_18 = recurseIntoAttrs (callPackage ../desktops/gnome-3/3.18 { });
- 
--  gnome3 = self.gnome3_18;
-+  gnome3 = self.gnome3_18 // {
-+    shellExtensions = {
-+      impatience = callPackage ../desktops/gnome-3/extensions/impatience.nix {};
-+    };
-+  };
- 
-   gnome = recurseIntoAttrs self.gnome2;
+@@ -15175,6 +15175,7 @@ in
+   gnome3 = self.gnome3_18 // {
+     shellExtensions = {
+       impatience = callPackage ../desktops/gnome-3/extensions/impatience.nix {};
++      volume-mixer = callPackage ../desktops/gnome-3/extensions/volume-mixer.nix {};
+     };
+   };
  
