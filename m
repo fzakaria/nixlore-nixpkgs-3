@@ -1,15 +1,43 @@
-From: "jefdaj" <jefdaj@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] r-modules: update CRAN, add Bioconductor data packages
-Date: Thu, 14 Apr 2016 04:51:49 +0000
-Message-ID: <14144.c209760264@nixpkgs.nixlore.dev>
-In-Reply-To: <14144@nixpkgs.nixlore.dev>
-References: <14144@nixpkgs.nixlore.dev>
+Subject: Re: texlive's context program hangs on scanning of `/nix/store` dir
+Date: Thu, 14 Apr 2016 05:44:12 +0000
+Message-ID: <14463.c209772810@nixpkgs.nixlore.dev>
+In-Reply-To: <14463@nixpkgs.nixlore.dev>
+References: <14463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14144#issuecomment-209760264
-X-GitHub-Login: jefdaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14463#issuecomment-209772810
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Never mind, it must be something else. I fixed my script to `nix-build --pure` but still can't reproduce the failures--they succeed whether or not I add `pkgs.which` to `packagesWithNativeBuildInputs`. Tried removing existing entries though, and that does break existing packages as expected. EDIT: also, there's a function named `which` in R that lists which elements of a vector are TRUE when cast to boolean, so that's probably what it means in the error messages.
+Finally found the solution as exposed by [pull/14681](https://github.com/NixOS/nixpkgs/pull/14681).
+
+Reverted to state of [simple texmfcnf.lua patching](https://github.com/NixOS/nixpkgs/issues/14463#issuecomment-209740609) but added the following stream transform expression:
+
+```
+        -e "s,\(TEXMFLOCAL[ ]*=[ ]*\)[^\,]*,\1\"$out/share/texmf\",g" \
+```
+
+replacing the seemingly innocent expression:
+
+```
+TEXMFLOCAL      = texmflocal
+```
+
+by
+
+```
+TEXMFLOCAL      = "$out/share/texmf"
+```
+
+This `texmflocal` expression was initialized in the following way:
+
+```
+local texmflocal = resolvers.prefixes.selfautoparent();
+texmflocal = string.gsub(texmflocal, "20%d%d$", "texmf-local");
+```
+
+which it would seems, performed the recursive upward search that
+ended searching the `/nix/store` directory.
