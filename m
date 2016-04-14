@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] totem: Add missing python3 dependencies for plugins
-Date: Thu, 14 Apr 2016 20:30:41 +0000
-Message-ID: <14702.c210135522@nixpkgs.nixlore.dev>
-In-Reply-To: <14702@nixpkgs.nixlore.dev>
-References: <14702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sipsak: build with gcc 4.8
+Date: Thu, 14 Apr 2016 20:43:40 +0000
+Message-ID: <14699.c210140827@nixpkgs.nixlore.dev>
+In-Reply-To: <14699@nixpkgs.nixlore.dev>
+References: <14699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14702#issuecomment-210135522
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14699#issuecomment-210140827
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh, no travis build?
+It's probably better to do this by passing `stdenv = overrideCC stdenv gcc48` to `callPackage` in `all-packages.nix`. Also it'd be good to know the reason why this is necessary (and whether you tried simpler methods, such as specifying a different `-std=` or codegen flag such as `-fgnu89-inline`, using a different cc is a heavy hammer after all).
