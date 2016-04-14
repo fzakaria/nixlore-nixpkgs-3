@@ -1,19 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: closure-size: glfw3 fails to build
-Date: Wed, 13 Apr 2016 16:56:30 +0000
-Message-ID: <12857.c209544539@nixpkgs.nixlore.dev>
+Date: Thu, 14 Apr 2016 06:15:37 +0000
+Message-ID: <12857.c209777825@nixpkgs.nixlore.dev>
 In-Reply-To: <12857@nixpkgs.nixlore.dev>
 References: <12857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12857#issuecomment-209544539
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12857#issuecomment-209777825
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-NIX_LDFLAGS="-L${stdenv.libc.cc.out}/lib";
-```
+JFYI, additional discussion in the commit: https://github.com/NixOS/nixpkgs/commit/be90eb047c03c74ccd6ca03703fb69696fc288f8, in particular:
 
-fixes this for now. Pushed.
+> #14668 fixes this.
