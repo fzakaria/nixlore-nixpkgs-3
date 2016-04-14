@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing service: support running from systemd --user instance
-Date: Thu, 14 Apr 2016 13:34:37 +0000
-Message-ID: <14683.c209943250@nixpkgs.nixlore.dev>
-In-Reply-To: <14683@nixpkgs.nixlore.dev>
-References: <14683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add gnome shell extensions
+Date: Thu, 14 Apr 2016 13:35:32 +0000
+Message-ID: <14679.c209944002@nixpkgs.nixlore.dev>
+In-Reply-To: <14679@nixpkgs.nixlore.dev>
+References: <14679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14683#issuecomment-209943250
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14679#issuecomment-209944002
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm, according to travis, it had merge conflicts, but it did apply cleanly to master. This time I just rebased and pushed and it work as you suggested. Very odd.
+They have a hardcoded list of versions they work with, but they support many versions at the same time. For example:  https://github.com/timbertson/gnome-shell-impatience/blob/master/impatience/metadata.json
+
+All three of these support at least 3.16, 3.18 and 3.20.
