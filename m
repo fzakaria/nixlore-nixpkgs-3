@@ -1,15 +1,31 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "NicolasPetton" <NicolasPetton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc: can't cross compile
-Date: Thu, 14 Apr 2016 20:18:42 +0000
-Message-ID: <14664.c210131740@nixpkgs.nixlore.dev>
-In-Reply-To: <14664@nixpkgs.nixlore.dev>
-References: <14664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] totem: Add missing python3 dependencies for plugins
+Date: Thu, 14 Apr 2016 20:22:15 +0000
+Message-ID: <14702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14664#issuecomment-210131740
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14702
+X-GitHub-Login: NicolasPetton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where can I get the .sql or whatever to import this cross-trunk jobset into my own Hydra server?
+###### Things done
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+
+---
+
+Totem could not load its plugins because of missing python3 dependencies, and because libpeas was not built with python3 support.
+
+I double-checked, and AFAICT there's no application using libpeas with python2 plugins.
+
+/cc @lethalman @DamienCassou
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14702
+base-commit: 358900674b9ecf85ef4add5fa36aa0eb94f76c36
