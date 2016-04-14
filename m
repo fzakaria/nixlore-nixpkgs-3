@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replace ad-hoc output splitting hacks with multiple outputs
-Date: Thu, 14 Apr 2016 15:35:42 +0000
-Message-ID: <14693.c210006295@nixpkgs.nixlore.dev>
-In-Reply-To: <14693@nixpkgs.nixlore.dev>
-References: <14693@nixpkgs.nixlore.dev>
+Subject: Re: Unstable channel hasn't updated for 2+ weeks
+Date: Thu, 14 Apr 2016 16:08:35 +0000
+Message-ID: <14595.c210022604@nixpkgs.nixlore.dev>
+In-Reply-To: <14595@nixpkgs.nixlore.dev>
+References: <14595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14693#issuecomment-210006295
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14595#issuecomment-210022604
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC go packages often override `outputs` attribute in the resulting attrmap. Such use cases should be solved by setting `meta.outputsToInstall` instead, at least after merging https://github.com/NixOS/nix/pull/815. (EDITs: sentence clarity)
+With workaround in bf5e339d246714b59ee6ac14d9a76eb39ff1241b, `nix-build '<nixos/release.nix>' -A ova.x86_64-linux` succeeds
+See https://github.com/NixOS/patchelf/issues/93
