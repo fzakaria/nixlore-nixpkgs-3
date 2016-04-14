@@ -1,44 +1,31 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] cmake2_8: use get(Output) functions
-Date: Thu, 14 Apr 2016 16:13:23 +0000
-Message-ID: <14694.patch.96a5c34bc573@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] atomEnv: use makeSearchPathOutput
+Date: Thu, 14 Apr 2016 16:13:24 +0000
+Message-ID: <14694.patch.daa8ba26c94f@nixpkgs.nixlore.dev>
 In-Reply-To: <14694@nixpkgs.nixlore.dev>
 References: <14694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14694/commits/96a5c34bc5736780f84a62e682c59da50e531f0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14694/commits/daa8ba26c94fff99e963a8739311ccb2033eda1c
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/cmake/2.8.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/editors/atom/env.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/build-managers/cmake/2.8.nix b/pkgs/development/tools/build-managers/cmake/2.8.nix
-index 6542c9ae3c52..885e10b465ae 100644
---- a/pkgs/development/tools/build-managers/cmake/2.8.nix
-+++ b/pkgs/development/tools/build-managers/cmake/2.8.nix
-@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/editors/atom/env.nix b/pkgs/applications/editors/atom/env.nix
+index d91d8a4ecbe4..dbfc2ebb6b38 100644
+--- a/pkgs/applications/editors/atom/env.nix
++++ b/pkgs/applications/editors/atom/env.nix
+@@ -13,7 +13,7 @@ let
+   ];
  
-   propagatedBuildInputs = optional wantPS ps;
+   libPathNative = lib.makeLibraryPath packages;
+-  libPath64 = lib.makeSearchPathOutputs "lib64" ["lib"] packages;
++  libPath64 = lib.makeSearchPathOutput "lib" "lib64" packages;
+   libPath = "${libPathNative}:${libPath64}";
  
--  CMAKE_PREFIX_PATH = stdenv.lib.concatStringsSep ":"
-+  CMAKE_PREFIX_PATH = concatStringsSep ":"
-     (concatMap (p: [ p p.out ]) buildInputs);
- 
-   configureFlags =
-@@ -63,9 +63,9 @@ stdenv.mkDerivation rec {
-       source $setupHook
-       fixCmakeFiles .
-       substituteInPlace Modules/Platform/UnixPaths.cmake \
--        --subst-var-by glibc_bin ${glibc.bin or glibc} \
--        --subst-var-by glibc_dev ${glibc.dev or glibc} \
--        --subst-var-by glibc_lib ${glibc.out or glibc}
-+        --subst-var-by glibc_bin ${getBin glibc} \
-+        --subst-var-by glibc_dev ${getDev glibc} \
-+        --subst-var-by glibc_lib ${getLib glibc}
-     '';
- 
-   meta = {
+ in { inherit packages libPath; }
