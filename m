@@ -1,29 +1,166 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc: Allow olinks from options to the manual
-Date: Thu, 14 Apr 2016 19:44:03 +0000
-Message-ID: <14700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc: Allow refs from options to the manual
+Date: Thu, 14 Apr 2016 19:44:04 +0000
+Message-ID: <14700.patch.41f170f439e9@nixpkgs.nixlore.dev>
+In-Reply-To: <14700@nixpkgs.nixlore.dev>
+References: <14700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14700/commits/41f170f439e95f432b5df86db2383c4939f722c9
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows to use [`<olink>`](http://www.docbook.org/tdg/en/html/olink.html) tags inside NixOS options to reference sections from the manual. I've originally introduced it in #14476 to reference the Taskserver specific documentation from the options reference but as suggested by @nbp, this is now done here as a separate pull request to ensure greater visibility rather than being "hidden" in the Taskserver branch.
+My first attempt to do this was to just use a conditional <refsection/>
+in order to not create exact references in the manpage but create the
+reference in the HTML manual, as suggested by @edolstra on IRC.
 
-The build time for the manual is around 30s on my machine without this change and 34s with this change, so it shouldn't have a very big impact on the build time of the manual.
+Later I went on to use <olink/> to reference sections of the manual, but
+in order to do that, we need to overhaul how we generate the manual and
+manpages.
 
-Olinks between the options reference and the manual now will look like this:
+So, that's where we are now:
 
-"More instructions about NixOS in conjuction with Taskserver can be found in the NixOS manual at **Chapter 15, Taskserver**." (the part in bold is the actual olink)
+There is a new derivation called "manual-olinkdb", which is the olinkdb
+for the HTML manual, which in turn creates the olinkdb.xml file and the
+manual.db. The former contains the targetdoc references and the latter
+the specific targetptr elements.
 
-More documentation about olinks can be found here:
+The reason why I included the olinkdb.xml verbatim is that first of all
+the DTD is dependent on the Docbook XSL sources and the references
+within the olinkdb.xml entities are relative to the current directory.
 
-http://www.sagehill.net/docbookxsl/Olinking.html
+So using a store path for that would end up searching for the manual.db
+directly in /nix/store/manual.db.
 
-Cc: @edolstra, @nbp
+Unfortunately, the <olinks/> that end up in the output file are
+relative, so for example if you're clicking on one of these within the
+PDF, the URL is searched in the current directory.
 
+However, the sections from the olink's text are still valid, so we could
+use an alternative URL for that in the future.
+
+The manual doesn't contain any links, so even referencing the relative
+URL shouldn't do any harm.
+
+Signed-off-by: aszlig <aszlig@redmoonstudios.org>
+Cc: @edolstra
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14700
-base-commit: 358900674b9ecf85ef4add5fa36aa0eb94f76c36
+ nixos/doc/manual/default.nix | 75 +++++++++++++++++++++++++++++-------
+ 1 file changed, 62 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
+index 69da1f948829..92b76bdb1f01 100644
+--- a/nixos/doc/manual/default.nix
++++ b/nixos/doc/manual/default.nix
+@@ -73,6 +73,63 @@ let
+       </toc>
+     '';
+ 
++  manualXsltprocOptions = toString [
++    "--param section.autolabel 1"
++    "--param section.label.includes.component.label 1"
++    "--stringparam html.stylesheet style.css"
++    "--param xref.with.number.and.title 1"
++    "--param toc.section.depth 3"
++    "--stringparam admon.style ''"
++    "--stringparam callout.graphics.extension .gif"
++    "--stringparam current.docid manual"
++    "--param chunk.section.depth 0"
++    "--param chunk.first.sections 1"
++    "--param use.id.as.filename 1"
++    "--stringparam generate.toc 'book toc appendix toc'"
++    "--stringparam chunk.toc ${toc}"
++  ];
++
++  olinkDB = stdenv.mkDerivation {
++    name = "manual-olinkdb";
++
++    inherit sources;
++
++    buildInputs = [ libxml2 libxslt ];
++
++    buildCommand = ''
++      ${copySources}
++
++      xsltproc \
++        ${manualXsltprocOptions} \
++        --stringparam collect.xref.targets only \
++        --stringparam targets.filename "$out/manual.db" \
++        --nonet --xinclude \
++        ${docbook5_xsl}/xml/xsl/docbook/xhtml/chunktoc.xsl \
++        ./manual.xml
++
++      # Check the validity of the man pages sources.
++      xmllint --noout --nonet --xinclude --noxincludenode \
++        --relaxng ${docbook5}/xml/rng/docbook/docbook.rng \
++        ./man-pages.xml
++
++      cat > "$out/olinkdb.xml" <<EOF
++      <?xml version="1.0" encoding="utf-8"?>
++      <!DOCTYPE targetset SYSTEM
++        "file://${docbook5_xsl}/xml/xsl/docbook/common/targetdatabase.dtd" [
++        <!ENTITY manualtargets SYSTEM "file://$out/manual.db">
++      ]>
++      <targetset>
++        <targetsetinfo>
++            Allows for cross-referencing olinks between the manpages
++            and the HTML/PDF manuals.
++        </targetsetinfo>
++
++        <document targetdoc="manual">&manualtargets;</document>
++      </targetset>
++      EOF
++    '';
++  };
++
+ in rec {
+ 
+   # The NixOS options in JSON format.
+@@ -115,18 +172,8 @@ in rec {
+       dst=$out/share/doc/nixos
+       mkdir -p $dst
+       xsltproc \
+-        --param section.autolabel 1 \
+-        --param section.label.includes.component.label 1 \
+-        --stringparam html.stylesheet style.css \
+-        --param xref.with.number.and.title 1 \
+-        --param toc.section.depth 3 \
+-        --stringparam admon.style "" \
+-        --stringparam callout.graphics.extension .gif \
+-        --param chunk.section.depth 0 \
+-        --param chunk.first.sections 1 \
+-        --param use.id.as.filename 1 \
+-        --stringparam generate.toc "book toc appendix toc" \
+-        --stringparam chunk.toc ${toc} \
++        ${manualXsltprocOptions} \
++        --stringparam target.database.document "${olinkDB}/olinkdb.xml" \
+         --nonet --xinclude --output $dst/ \
+         ${docbook5_xsl}/xml/xsl/docbook/xhtml/chunktoc.xsl ./manual.xml
+ 
+@@ -158,6 +205,7 @@ in rec {
+       dst=$out/share/doc/nixos
+       mkdir -p $dst
+       xmllint --xinclude manual.xml | dblatex -o $dst/manual.pdf - \
++        -P target.database.document="${olinkDB}/olinkdb.xml" \
+         -P doc.collab.show=0 \
+         -P latex.output.revhistory=0
+ 
+@@ -177,7 +225,7 @@ in rec {
+     buildCommand = ''
+       ${copySources}
+ 
+-      # Check the validity of the manual sources.
++      # Check the validity of the man pages sources.
+       xmllint --noout --nonet --xinclude --noxincludenode \
+         --relaxng ${docbook5}/xml/rng/docbook/docbook.rng \
+         ./man-pages.xml
+@@ -189,6 +237,7 @@ in rec {
+         --param man.output.base.dir "'$out/share/man/'" \
+         --param man.endnotes.are.numbered 0 \
+         --param man.break.after.slash 1 \
++        --stringparam target.database.document "${olinkDB}/olinkdb.xml" \
+         ${docbook5_xsl}/xml/xsl/docbook/manpages/docbook.xsl \
+         ./man-pages.xml
+     '';
