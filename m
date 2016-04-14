@@ -1,15 +1,26 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updated imgur-screenshot to current version since the old one stopped working due to some imgur mojo
-Date: Thu, 14 Apr 2016 02:16:14 +0000
-Message-ID: <14677.merged.1460600174@nixpkgs.nixlore.dev>
-In-Reply-To: <14677@nixpkgs.nixlore.dev>
-References: <14677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: 0.12.19 -> 0.12.22
+Date: Thu, 14 Apr 2016 02:39:58 +0000
+Message-ID: <14678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14677
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14678
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a11aafb916ec786884b77647a5591ff70691f40.
+This is purely the version update instead of having everything bundled into one large PR in #14489.
+###### Things done
+- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14678
+base-commit: 3f9cfba02c64a2d98b34c595f551a7eb5c847647
