@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unstable channel hasn't updated for 2+ weeks
-Date: Thu, 14 Apr 2016 11:26:19 +0000
-Message-ID: <14595.c209888578@nixpkgs.nixlore.dev>
-In-Reply-To: <14595@nixpkgs.nixlore.dev>
-References: <14595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tint2: 0.12.7 -> 0.12.9
+Date: Thu, 14 Apr 2016 11:26:54 +0000
+Message-ID: <14685.merged.1460633214@nixpkgs.nixlore.dev>
+In-Reply-To: <14685@nixpkgs.nixlore.dev>
+References: <14685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14595#issuecomment-209888578
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14685
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's revert for now. Anything that breaks and is not fixed in timely manner (~1 day) should be just reverted and the committer notified.
+Merged into master as 21d6e4beba289db1eb83cc5d7d46d6a395c8a835.
