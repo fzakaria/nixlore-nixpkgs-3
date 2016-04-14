@@ -1,80 +1,83 @@
 From: "Ben Booth" <benwbooth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] jade: init at 1.2.1
-Date: Thu, 14 Apr 2016 17:44:31 +0000
-Message-ID: <14697.patch.d57d7ba9e708@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] ding-libs: init at 0.5.0
+Date: Thu, 14 Apr 2016 17:44:32 +0000
+Message-ID: <14697.patch.6379645543d9@nixpkgs.nixlore.dev>
 In-Reply-To: <14697@nixpkgs.nixlore.dev>
 References: <14697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14697/commits/d57d7ba9e7084328be3392464efbaaf8b66c1f7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14697/commits/6379645543d9aed4eb696efc276691f17ac18f11
 X-GitHub-Login: benwbooth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/sgml/jade/default.nix | 41 +++++++++++++++++++++++++++
+ pkgs/tools/misc/ding-libs/default.nix | 44 +++++++++++++++++++++++++++
  pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/tools/text/sgml/jade/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/tools/misc/ding-libs/default.nix
 
-diff --git a/pkgs/tools/text/sgml/jade/default.nix b/pkgs/tools/text/sgml/jade/default.nix
+diff --git a/pkgs/tools/misc/ding-libs/default.nix b/pkgs/tools/misc/ding-libs/default.nix
 new file mode 100644
-index 000000000000..2324e4a70d3c
+index 000000000000..f2159e001c0d
 --- /dev/null
-+++ b/pkgs/tools/text/sgml/jade/default.nix
-@@ -0,0 +1,41 @@
-+{ stdenv, fetchurl, pkgs, gcc, gzip, gnum4 }:
++++ b/pkgs/tools/misc/ding-libs/default.nix
+@@ -0,0 +1,44 @@
++{ stdenv, fetchurl, glibc, doxygen, check }:
 +
-+stdenv.mkDerivation (rec {
-+  name = "jade";
-+  version = "1.2.1";
-+  debpatch = "47.3";
++let
++  name = "ding-libs";
++  version = "0.5.0";
++in stdenv.mkDerivation {
++  inherit name;
++  inherit version;
 +
 +  src = fetchurl {
-+    url = "ftp://ftp.jclark.com/pub/${name}/${name}-${version}.tar.gz";
-+    sha256 = "84e2f8a2a87aab44f86a46b71405d4f919b219e4c73e03a83ab6c746a674b187";
++    url = "https://fedorahosted.org/released/${name}/${name}-${version}.tar.gz";
++    sha256 = "dab937537a05d7a7cbe605fdb9b3809080d67b124ac97eb321255b35f5b172fd";
 +  };
 +
-+  patchsrc =  fetchurl {
-+    url = "http://ftp.debian.org/debian/pool/main/j/jade/jade_${version}-${debpatch}.diff.gz";
-+    sha256 = "8e94486898e3503308805f856a65ba5b499a6f21994151270aa743de48305464";
-+  };
-+
-+  enableParallelBuilding = false;
-+  buildInputs = [ gcc gzip gnum4 ];
++  enableParallelBuilding = true;
++  buildInputs = [ glibc doxygen check ];
 +
 +  preConfigure = ''
++    configureFlags="--prefix=/ --disable-static"
++  '';
++
++  buildPhase = ''
 +    cd "$NIX_BUILD_TOP/$name-$version"
-+    gzip -cd "$patchsrc" | patch -p1
-+    export CXXFLAGS="$CXXFLAGS -fpermissive"
-+    chmod 755 configure
++    make all docs
++  '';
++
++  doCheck = true;
++  checkPhase = ''
++    cd "$NIX_BUILD_TOP/$name-$version"
++    make check
 +  '';
 +
 +  installPhase = ''
 +    cd "$NIX_BUILD_TOP/$name-$version"
-+    install -d -m755 "$out"/lib
-+    make DESTDIR="$out" install
-+    mv "$out/bin/sx" "$out/bin/sgml2xml"
++    make DESTDIR="$out/" install
 +  '';
 +
 +  meta = {
-+    description = "James Clark's DSSSL Engine";
-+    license = "custom";
-+    homepage = http://www.jclark.com/jade/;
++    description = "'D is not GLib' utility libraries";
++    homepage = https://fedorahosted.org/sssd/;
 +    maintainers = with stdenv.lib.maintainers; [ benwbooth ];
++    license = [ stdenv.lib.licenses.gpl3 stdenv.lib.licenses.lgpl3 ];
 +  };
-+})
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9c56eb7ec36d..8ae94c8d7473 100644
+index 8ae94c8d7473..78869934b679 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2038,6 +2038,8 @@ in
+@@ -3569,6 +3569,8 @@ in
+     gnutls = gnutls;
+   });
  
-   jaaa = callPackage ../applications/audio/jaaa { };
- 
-+  jade = callPackage ../tools/text/sgml/jade { };
++  ding-libs = callPackage ../tools/misc/ding-libs { };
 +
-   jd-gui = callPackage_i686 ../tools/security/jd-gui { };
+   vtun = callPackage ../tools/networking/vtun { };
  
-   jdiskreport = callPackage ../tools/misc/jdiskreport { };
+   weather = callPackage ../applications/misc/weather { };
