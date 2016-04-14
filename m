@@ -1,17 +1,27 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "sheenobu" <sheenobu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sssd: init at 1.13.3
-Date: Thu, 14 Apr 2016 18:06:57 +0000
-Message-ID: <14697.c210080300@nixpkgs.nixlore.dev>
-In-Reply-To: <14697@nixpkgs.nixlore.dev>
-References: <14697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sipsak: build with gcc 4.8
+Date: Thu, 14 Apr 2016 18:53:23 +0000
+Message-ID: <14699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14697#issuecomment-210080300
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14699
+X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bogus Travis failure should be fixed now.
+###### Things done
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-That is one (IMO too) huge diff... any chance of splitting this megacommit into smaller pieces? I count roughly 10 commits worth of changes.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14699
+base-commit: 358900674b9ecf85ef4add5fa36aa0eb94f76c36
