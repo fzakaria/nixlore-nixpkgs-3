@@ -1,83 +1,50 @@
 From: "Ben Booth" <benwbooth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] ding-libs: init at 0.5.0
-Date: Thu, 14 Apr 2016 17:44:32 +0000
-Message-ID: <14697.patch.6379645543d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] autofs: add ldap support
+Date: Thu, 14 Apr 2016 17:44:33 +0000
+Message-ID: <14697.patch.3453451f3984@nixpkgs.nixlore.dev>
 In-Reply-To: <14697@nixpkgs.nixlore.dev>
 References: <14697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14697/commits/6379645543d9aed4eb696efc276691f17ac18f11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14697/commits/3453451f39849e9cfb0f210848b5119bc9f93d0a
 X-GitHub-Login: benwbooth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/ding-libs/default.nix | 44 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/tools/misc/ding-libs/default.nix
+ pkgs/os-specific/linux/autofs/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/ding-libs/default.nix b/pkgs/tools/misc/ding-libs/default.nix
-new file mode 100644
-index 000000000000..f2159e001c0d
---- /dev/null
-+++ b/pkgs/tools/misc/ding-libs/default.nix
-@@ -0,0 +1,44 @@
-+{ stdenv, fetchurl, glibc, doxygen, check }:
-+
-+let
-+  name = "ding-libs";
-+  version = "0.5.0";
-+in stdenv.mkDerivation {
-+  inherit name;
-+  inherit version;
-+
-+  src = fetchurl {
-+    url = "https://fedorahosted.org/released/${name}/${name}-${version}.tar.gz";
-+    sha256 = "dab937537a05d7a7cbe605fdb9b3809080d67b124ac97eb321255b35f5b172fd";
-+  };
-+
-+  enableParallelBuilding = true;
-+  buildInputs = [ glibc doxygen check ];
-+
-+  preConfigure = ''
-+    configureFlags="--prefix=/ --disable-static"
-+  '';
-+
-+  buildPhase = ''
-+    cd "$NIX_BUILD_TOP/$name-$version"
-+    make all docs
-+  '';
-+
-+  doCheck = true;
-+  checkPhase = ''
-+    cd "$NIX_BUILD_TOP/$name-$version"
-+    make check
-+  '';
-+
-+  installPhase = ''
-+    cd "$NIX_BUILD_TOP/$name-$version"
-+    make DESTDIR="$out/" install
-+  '';
-+
-+  meta = {
-+    description = "'D is not GLib' utility libraries";
-+    homepage = https://fedorahosted.org/sssd/;
-+    maintainers = with stdenv.lib.maintainers; [ benwbooth ];
-+    license = [ stdenv.lib.licenses.gpl3 stdenv.lib.licenses.lgpl3 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8ae94c8d7473..78869934b679 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3569,6 +3569,8 @@ in
-     gnutls = gnutls;
-   });
+diff --git a/pkgs/os-specific/linux/autofs/default.nix b/pkgs/os-specific/linux/autofs/default.nix
+index 3a8aa08d8a31..f764a5dd5b3e 100644
+--- a/pkgs/os-specific/linux/autofs/default.nix
++++ b/pkgs/os-specific/linux/autofs/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchurl, flex, bison, linuxHeaders }:
++{ stdenv, fetchurl, flex, bison, linuxHeaders, libxml2, kerberos, kmod,
++  openldap, sssd, cyrus_sasl, openssl }:
  
-+  ding-libs = callPackage ../tools/misc/ding-libs { };
-+
-   vtun = callPackage ../tools/networking/vtun { };
+ let
+   version = "5.1.1";
+@@ -12,7 +13,9 @@ in stdenv.mkDerivation {
+   };
  
-   weather = callPackage ../applications/misc/weather { };
+   preConfigure = ''
+-    configureFlags="--disable-move-mount --with-path=$PATH"
++    configureFlags="--disable-move-mount --with-path=$PATH --with-openldap=${openldap} --with-sasl=${cyrus_sasl}"
++    export sssldir="${sssd}/lib/sssd/modules"
++    export HAVE_SSS_AUTOFS=1
+     export MOUNT=/var/run/current-system/sw/bin/mount
+     export UMOUNT=/var/run/current-system/sw/bin/umount
+     export MODPROBE=/var/run/current-system/sw/bin/modprobe
+@@ -29,7 +32,8 @@ in stdenv.mkDerivation {
+     #make install SUBDIRS="samples" # impure!
+   '';
+ 
+-  buildInputs = [ flex bison linuxHeaders ];
++  buildInputs = [ flex bison linuxHeaders libxml2 kerberos kmod openldap sssd
++                  openssl cyrus_sasl ];
+ 
+   meta = {
+     inherit version;
