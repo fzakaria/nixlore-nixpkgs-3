@@ -1,48 +1,41 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] Revert "tryAttrs: init function"
-Date: Thu, 14 Apr 2016 16:13:16 +0000
-Message-ID: <14694.patch.5f3987f44f81@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] getOutput function: init
+Date: Thu, 14 Apr 2016 16:13:17 +0000
+Message-ID: <14694.patch.7d3e75827bc2@nixpkgs.nixlore.dev>
 In-Reply-To: <14694@nixpkgs.nixlore.dev>
 References: <14694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14694/commits/5f3987f44f81d2ca7bae266cdb1b26bd6d50b6c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14694/commits/7d3e75827bc20d50a3b9172ed8891e5bffb30c93
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 338340f993563551d8cb45941da987408abef65f.
 ---
- lib/attrsets.nix | 18 ------------------
- 1 file changed, 18 deletions(-)
+ lib/attrsets.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 70986195ae05..4161fa546c8f 100644
+index 4161fa546c8f..9104ff35d194 100644
 --- a/lib/attrsets.nix
 +++ b/lib/attrsets.nix
-@@ -438,24 +438,6 @@ rec {
+@@ -438,6 +438,18 @@ rec {
    overrideExisting = old: new:
      old // listToAttrs (map (attr: nameValuePair attr (attrByPath [attr] old.${attr} new)) (attrNames old));
  
--  /* Try given attributes in order. If no attributes are found, return
--     attribute list itself.
--
--     Example:
--       tryAttrs ["a" "b"] { a = 1; b = 2; }
--       => 1
--       tryAttrs ["a" "b"] { c = 3; }
--       => { c = 3; }
--  */
--  tryAttrs = allAttrs: set:
--    let tryAttrs_ = attrs:
--      if attrs == [] then set
--      else
--        (let h = head attrs; in
--         if hasAttr h set then getAttr h set
--         else tryAttrs_ (tail attrs));
--    in tryAttrs_ allAttrs;
--
++  /* Get a package output.
++     If no output is found, fallback to `.out` and then to the default.
++
++     Example:
++       getOutput "dev" pkgs.openssl
++       => "/nix/store/9rz8gxhzf8sw4kf2j2f1grr49w8zx5vj-openssl-1.0.1r-dev"
++  */
++  getOutput = output: pkg:
++    if pkg.outputUnspecified or false
++      then pkg.${output} or pkg.out or pkg
++      else pkg;
++
  
    /*** deprecated stuff ***/
  
