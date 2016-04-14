@@ -1,31 +1,25 @@
-From: "Andrew Okin" <forkk@forkk.net>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg_utils: fix replacement of which with type -P
-Date: Wed, 13 Apr 2016 23:37:02 +0000
-Message-ID: <14674.patch.09d659aaf5b5@nixpkgs.nixlore.dev>
-In-Reply-To: <14674@nixpkgs.nixlore.dev>
-References: <14674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] daemontools: init at 0.76
+Date: Thu, 14 Apr 2016 00:13:26 +0000
+Message-ID: <14675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14674/commits/09d659aaf5b530e3bc6f47cdb2846dd405f83dbd
-X-GitHub-Login: Forkk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14675
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/xdg-utils/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Things done
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
-index e7233d0f7145..e3e7bf09de02 100644
---- a/pkgs/tools/X11/xdg-utils/default.nix
-+++ b/pkgs/tools/X11/xdg-utils/default.nix
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
-     substituteInPlace $out/bin/xdg-mime \
-       --replace "/usr/bin/file" "${file}/bin/file"
- 
--    sed 's# which # type -P #g' -i "$out"/bin/*
-+    sed 's#which # type -P #g' -i "$out"/bin/*
-   '';
- 
-   meta = with stdenv.lib; {
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14675
+base-commit: 6f3e72eef6332ae988d213c76f77db65e8897e62
