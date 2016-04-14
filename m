@@ -1,24 +1,33 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-table-with-plugins: init at 1.9.11
-Date: Thu, 14 Apr 2016 23:16:41 +0000
-Message-ID: <14672.c210199978@nixpkgs.nixlore.dev>
-In-Reply-To: <14672@nixpkgs.nixlore.dev>
-References: <14672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] caddy: build only with go 1.6
+Date: Thu, 14 Apr 2016 23:21:54 +0000
+Message-ID: <14709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14672#issuecomment-210199978
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14709
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@laMudri Please correct me if I am wrong, but the [ibus wrapper](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/inputmethods/ibus/wrapper.nix) already merges `ibus` and engines `share` folders, so the `ibus-table-with-plugins-` wrapper look redundant.
+###### Things done
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X (fails because of broken stdenv https://github.com/NixOS/nixpkgs/issues/14704)
+  - [x] Linux (tested on debian 7)
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` (nox explodes (https://github.com/madjar/nox/issues/43), but should be fine. no pkgs depend on this)
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I think this should be enough:
+---
 
-```
-i18n.inputMethod = {
-  enabled = "ibus";
-  ibus.engines = with pkgs.ibus-engines; [ table-others ];
-};
-```
+caddys readme suggests:
+
+> Note: You will need Go 1.6 or newer.
+
+@angus-g @joachifm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14709
+base-commit: 5c7131213e6529bced8a6426245a3ed968a19d3c
