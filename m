@@ -1,36 +1,30 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: stdenv-darwin build problem
-Date: Thu, 14 Apr 2016 21:20:22 +0000
-Message-ID: <14704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt4.8: darwin compatibility
+Date: Thu, 14 Apr 2016 21:29:00 +0000
+Message-ID: <14705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14704
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14705
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-i want to build a package on darwin (from git master commit https://github.com/NixOS/nixpkgs/tree/358900674b9ecf85ef4add5fa36aa0eb94f76c36) but get this error:
-
-```
-building path(s) ‘/nix/store/f2cdni6pj5mj7cv59w8hyny8gjn6q8gf-stdenv-darwin’
-output ‘/nix/store/f2cdni6pj5mj7cv59w8hyny8gjn6q8gf-stdenv-darwin’ is not allowed to refer to path ‘/nix/store/96kz6yfzhx9v7i591sdp015lscwp1xa8-llvm-3.7.1’
-```
-
-same error on different machines, so not a local problem.
-### Steps to reproduce
-
-```
-nix-env -iA hello -f ~/code/nixpkgs/
-```
-## Technical details
-- System: OS X 10.10.5 / 10.9.5
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: git master
-
-@edolstra @copumpkin
+###### Things done
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/14704
+- Supplies the necessary system frameworks.
+- Specifies the mac clang platform
+- Adds `NIX_LDFLAGS` to linker flags
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14705
+base-commit: e758611191a7c1ca1a77f3fdd52e54f03c0594cf
