@@ -1,15 +1,18 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/60] Add service module and test for Taskserver
-Date: Thu, 14 Apr 2016 19:56:53 +0000
-Message-ID: <14476.c210122102@nixpkgs.nixlore.dev>
-In-Reply-To: <14476@nixpkgs.nixlore.dev>
-References: <14476@nixpkgs.nixlore.dev>
+Subject: Re: RFC: Live environment with nix store included in initrd
+Date: Thu, 14 Apr 2016 21:45:47 +0000
+Message-ID: <14538.c210166014@nixpkgs.nixlore.dev>
+In-Reply-To: <14538@nixpkgs.nixlore.dev>
+References: <14538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14476#issuecomment-210122102
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14538#issuecomment-210166014
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not good enough with Nix and the Nixpkgs infrastructure to have a real opinion whether this is okay or not... I do not have concerns, so feel free to go on without my "ACK". You have my blessings anyways! :smile:
+Yes, that might be a more efficient way. However, it isn't as easy as bind-mounting / to /mnt-root, since switch_root will delete everything from /.
+
+That said, I've added a boot-test for netboot: https://github.com/bobvanderlinden/nixpkgs/tree/netboot-v2
+See whether it works and if you'd like to integrate it into your branch.
