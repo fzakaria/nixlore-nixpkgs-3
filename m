@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing service: support running from systemd --user instance
-Date: Thu, 14 Apr 2016 14:29:07 +0000
-Message-ID: <14683.c209970242@nixpkgs.nixlore.dev>
-In-Reply-To: <14683@nixpkgs.nixlore.dev>
-References: <14683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: 4.4.6 -> 4.4.7
+Date: Thu, 14 Apr 2016 14:30:20 +0000
+Message-ID: <14690.merged.1460644220@nixpkgs.nixlore.dev>
+In-Reply-To: <14690@nixpkgs.nixlore.dev>
+References: <14690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14683#issuecomment-209970242
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14690
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and yes, I'm also only seeing a single reference to `environment.systemPackages` in the module, so this isn't making too much sense to me ...
+Merged into master as ccc30808576de49a32cc1986f4884e5986c5fda9.
