@@ -1,31 +1,21 @@
-From: "Eduardo Gomez" <eduardo.gomez@hotmail.co.uk>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pytestdjango: update src to use mirror://pypi/
-Date: Thu, 14 Apr 2016 10:05:31 +0000
-Message-ID: <14684.patch.1438df56ae05@nixpkgs.nixlore.dev>
-In-Reply-To: <14684@nixpkgs.nixlore.dev>
-References: <14684@nixpkgs.nixlore.dev>
+Subject: Re: Unstable channel hasn't updated for 2+ weeks
+Date: Thu, 14 Apr 2016 10:18:17 +0000
+Message-ID: <14595.c209866424@nixpkgs.nixlore.dev>
+In-Reply-To: <14595@nixpkgs.nixlore.dev>
+References: <14595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14684/commits/1438df56ae05bb61bba3d0978e401de708adf436
-X-GitHub-Login: edugomez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14595#issuecomment-209866424
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+64-bit OVA build is failing: http://hydra.nixos.org/build/34515901/nixlog/11/raw
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a8cdda5282d3..9fb2ae720e46 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4202,7 +4202,7 @@ in modules // {
-     version = "2.9.1";
- 
-     src = pkgs.fetchurl {
--      url = "https://pypi.python.org/packages/source/p/pytest-django/${name}.tar.gz";
-+      url = "mirror://pypi/p/pytest-django/${name}.tar.gz";
-       sha256 = "1mmc7zsz3dlhs6sx4sppkj1vgshabi362r1a8b8wpj1qfximpqcb";
-     };
-     
+I suppose our mutiple-output multilib gcc is broken, possibly due to this in GCC's builder (being unconditional):
+
+```
+ln -s lib "$lib/lib64" # for *.la
+```
