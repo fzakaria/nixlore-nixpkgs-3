@@ -1,25 +1,21 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive's context program hangs on scanning of `/nix/store` dir
-Date: Thu, 14 Apr 2016 02:45:53 +0000
-Message-ID: <14463.c209731650@nixpkgs.nixlore.dev>
-In-Reply-To: <14463@nixpkgs.nixlore.dev>
-References: <14463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dropbox-cli: minor refactoring to play nice with dropbox
+Date: Thu, 14 Apr 2016 03:04:12 +0000
+Message-ID: <14077.c209735152@nixpkgs.nixlore.dev>
+In-Reply-To: <14077@nixpkgs.nixlore.dev>
+References: <14077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14463#issuecomment-209731650
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14077#issuecomment-209735152
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @abbradar, thanks for the ref. I cherry picked your latest d0ac2b62c218feab530bba319770cc0e8b291392 and now I get a different error:
+@bendlas, thanks for your elaborate response.  
 
-```
-$ context --help
-mtxrun          | unknown script 'context.lua' or 'mtx-context.lua' 
-```
+`dropbox` is usable alone or with `dropbox-cli`, but `dropbox-cli` on its own is useless. 
 
-I assume that is a consequence of what was meant by [`TODO: perhaps do lua actions?`](https://github.com/ckauhaus/nixpkgs/commit/d0ac2b62c218feab530bba319770cc0e8b291392#diff-a83eecc89dcdbcb183fd79ea420fef55R66).
+So whoever is launching dropbox by referencing the binary would also be affected by a rename of the main dropbox binary. For people launching via the .desktop file or as a systemd user servvice, we could obviously make that transparent, but anyone using `.xprofile` or similar would be affected.
 
-Could it be that `./share/texmf/web2c/texmfcnf.lua` need to be patched in the same way
-that `./share/texmf/web2c/texmf.cnf` was?
+Having collissions is in my book very bad as it makes things non-deterministic and the question is now, who were are going to annoy by renaming something.
