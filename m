@@ -1,29 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "paspanag" <paspanag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The state of Emacs
-Date: Tue, 12 Apr 2016 13:21:03 +0000
-Message-ID: <11503.c208901565@nixpkgs.nixlore.dev>
-In-Reply-To: <11503@nixpkgs.nixlore.dev>
-References: <11503@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Swift
+Date: Thu, 14 Apr 2016 23:52:36 +0000
+Message-ID: <11463.c210207831@nixpkgs.nixlore.dev>
+In-Reply-To: <11463@nixpkgs.nixlore.dev>
+References: <11463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11503#issuecomment-208901565
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11463#issuecomment-210207831
+X-GitHub-Login: paspanag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, this looks good, but how do I use package versions from melpa in preference to the elpa version? I have the following setup:
-
-```
-bigEmacs = with pkgs.emacs24PackagesNg; emacsWithPackages [
-  company
-  company-ghc
-  # ... and a whole lot more
-]
-
-environment.systemPackages = [
-  bigEmacs
-];
-```
-
-Also do you need any help writing documentation?
+Hi @jb55, How did you get around the feature.h and sys/cdefs.h dependency? I'm having the same problem at the moment with netbsd rumpkernel.
