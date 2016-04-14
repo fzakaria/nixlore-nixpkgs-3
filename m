@@ -1,52 +1,39 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Standardize all-packages.nix arguments and stdenv attributes
-Date: Thu, 14 Apr 2016 04:20:18 +0000
-Message-ID: <10874.c209754709@nixpkgs.nixlore.dev>
+Date: Thu, 14 Apr 2016 05:57:35 +0000
+Message-ID: <10874.c209774421@nixpkgs.nixlore.dev>
 In-Reply-To: <10874@nixpkgs.nixlore.dev>
 References: <10874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10874#issuecomment-209754709
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10874#issuecomment-209774421
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (propogated)(native)buildInputs (modulo case) can all be deprecated, instead there can be just deps and propagatedDeps.
+> https://github.com/NixOS/nixpkgs/issues/4855#issuecomment-135317816
 
-This is similar to bjornfor's approach (https://github.com/NixOS/nixpkgs/issues/4855#issuecomment-135317816). It sounds fine to me; I suggest discussing it there so it can get consensus. This issue is not about nativeDrv or crossDrv or anything like that (although stdenvCross is slightly relevant).
+Yeah I was inspired by that. A slight difference is I think the intended use of each package should only be a default---any package should be able to be used as a build or host dep with enough explicitness/verbosity.
 
-> get a set of native pkgs configured to build for the current target, without setting up a cross-compiling stdenv / cross-compiled pkg set.
+> My idea is that bootstrapping and cross-compiling are very similar. There's no way to build "native" packages without a bootstrap compiler, and similarly there's no way to build cross-packages without a cross-compiler. ...
 
-My idea is that bootstrapping and cross-compiling are very similar. There's no way to build "native" packages without a bootstrap compiler, and similarly there's no way to build cross-packages without a cross-compiler. With the right design, they can be passed around using the same code, so that "native" builds are cross-builds where the host/target are the same and the host tools are the bootstrap tools.
+Definitely! Right now "stdenv" is a nebulous/overloaded concept---a set of default packages for mkDerivation and a mini-package set for bootstrapping purposes. Now that `all-packages` is no longer insanely fixed, I think its just simpler to just use entire pkgsets both when booting/cross-compiling---turn `bootStdenv` into `bootPkgs`. And it sounds like that's what you want too?
 
-> build  - host   - target
+> Target is a GCC-ism; clang always builds with all targets available.
 
-Target is a GCC-ism; clang always builds with all targets available. And GCC can be built and run twice (and actually is in the nixpkgs bootstrap); there is no need to support the "Canadian Cross", only one level of build/host or host/target distinction is needed.
+I'm definitely sympathetic---I've always been shocked and appalled not everyone does it the LLVM way, building for all targets. But that said, while software exists that can't do multi-target, we're kind of bound to support the concept. And LLVM-based tool chains in practice seem to still use binutils not lld, so nobody is completely avoiding this in practice.
 
-In my proposal it is bootSystem attribute / normal system attribute, I guess you could keep bikeshedding this.
+> Platform vs System.
 
-> chaining cross-compiles
+Thanks for explaining it---reminds me a lot of https://github.com/rust-lang/rfcs/blob/master/text/0131-target-specification.md. It seems really we ought to derive system from platform, and the system string really ought to be a LLVM's target triple if it exists from all) but meaningful changes here might depend on changing nix/hydra?
 
-This could be jury-rigged if needed by providing a "builtSystem" attribute in the package set such that it could be used for "bootSystem", so you would do
+> And GCC can be built and run twice (and actually is in the nixpkgs bootstrap);
 
-```
-let pkgsFun = system: bootSystem: import all-packages.nix { inherit system bootSystem; };
-in pkgsFun "arm" (pkgsFun "x86" initialBootSystem).builtSystem
-```
+Hmm not sure what you mean? Certainly bootstrapping involves building multiple GCCs no doubt about it.
 
-But nixpkgs would not need to support more than one level of cross-compilation at a time.
+> There is no need to support the "Canadian Cross", only one level of build/host or host/target distinction is needed. In my proposal it is bootSystem attribute / normal system attribute, I guess you could keep bikeshedding this.
+> 
+> This could be jury-rigged if needed...
 
-> I don't know what bootStdenv is
-
-It's a parameter used in most of the stdenv's to build gcc and other base tools; the final stdenv consists of tools built with bootStdenv=stage4, and similarly stage4 was built with bootStdenv=stage3, down to the bootstrap tarball which has a null bootStdenv.
-
-> what is the relationship between system and platform
-
-platform is an attribute set with a few gcc build options (fpu, cpu, etc.) and some kernel config.
-system is a string like "x86-linux", it's passed through to mkDerivation to ensure that Hydra uses the right system to compile each derivation.
-crossSystem is the interesting attribute set, it contains a "libc" attribute which actually does something and then some other mostly-unused things like a second platform attribute set.
-
-> We probably want to break backwards compatibility here (change meaning)
-
-I consider "backwards-compatibility" to mean that nixpkgs / nixos configurations don't need to change, and I think that is the case here. platform / system / crossSystem are internal to nixpkgs.
+So I guess with a `bootPkgs` setup, technically only the host and target configurations need to be specified. The build configuration can be gotten from `bootPkgs`'s "host" config, (and `bootPkgs`'s target configuration asserted to match the being-constructed pkg set's host config). Of the host and target configs, the latter is far more detailed---things like linux header version don't matter as building a compiler supporting x target should _not_ mean building libraries, downloading src, etc for that target.
