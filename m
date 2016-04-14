@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libressl: enable multiple outputs
-Date: Thu, 14 Apr 2016 21:48:56 +0000
-Message-ID: <14708.c210167378@nixpkgs.nixlore.dev>
-In-Reply-To: <14708@nixpkgs.nixlore.dev>
-References: <14708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb: fix broken pcre dep
+Date: Thu, 14 Apr 2016 22:18:03 +0000
+Message-ID: <14703.merged.1460672283@nixpkgs.nixlore.dev>
+In-Reply-To: <14703@nixpkgs.nixlore.dev>
+References: <14703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14708#issuecomment-210167378
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14703
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @thoughtpolice, @fpletz and @wkennington to be potential reviewers
+Merged into master as fed091db172d8bfa6d9388bfe6723a8e99d2ee94.
