@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minetest: Fix finding gettext by CMake
-Date: Thu, 14 Apr 2016 16:48:00 +0000
-Message-ID: <14696.c210044608@nixpkgs.nixlore.dev>
-In-Reply-To: <14696@nixpkgs.nixlore.dev>
-References: <14696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Search path fixes, v2
+Date: Thu, 14 Apr 2016 16:49:32 +0000
+Message-ID: <14694.c210045152@nixpkgs.nixlore.dev>
+In-Reply-To: <14694@nixpkgs.nixlore.dev>
+References: <14694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14696#issuecomment-210044608
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14694#issuecomment-210045152
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @doshitan, @vcunat and @jgeerds to be potential reviewers
+I had an idea right now to instead define `out`, `lib`, `dev` and `bin` everywhere, aliasing them as needed for packages that are not splitted. What do you think?
