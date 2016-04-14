@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing service: support running from systemd --user instance
-Date: Thu, 14 Apr 2016 09:08:47 +0000
-Message-ID: <14683.c209839836@nixpkgs.nixlore.dev>
-In-Reply-To: <14683@nixpkgs.nixlore.dev>
-References: <14683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundler-env: Gemfile.lock is frozen
+Date: Thu, 14 Apr 2016 09:20:04 +0000
+Message-ID: <14653.merged.1460625604@nixpkgs.nixlore.dev>
+In-Reply-To: <14653@nixpkgs.nixlore.dev>
+References: <14653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14683#issuecomment-209839836
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14653
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-indeed @rnhmjoj
+Merged into master as 12e919bb34d120872a1eb508b752bad638957b20.
