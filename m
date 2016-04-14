@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: atom: broken dependencies with nixpkgs-master
-Date: Thu, 14 Apr 2016 13:55:16 +0000
-Message-ID: <14660.c209954524@nixpkgs.nixlore.dev>
-In-Reply-To: <14660@nixpkgs.nixlore.dev>
-References: <14660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: 4.5 -> 4.5.1
+Date: Thu, 14 Apr 2016 13:57:14 +0000
+Message-ID: <14691.c209955151@nixpkgs.nixlore.dev>
+In-Reply-To: <14691@nixpkgs.nixlore.dev>
+References: <14691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14660#issuecomment-209954524
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14691#issuecomment-209955151
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I think that this use case is just invalid unless it's not used for `LD_LIBRARY_PATH` or `patchelf` but for something else which takes only one path. `makeLibraryPath` should also skip the cost of creating this environment altogether.
+Already bumped that locally. :+1:
