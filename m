@@ -1,15 +1,15 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: google-chrome fails to find libpangocairo
-Date: Thu, 14 Apr 2016 17:14:12 +0000
-Message-ID: <14695.c210055514@nixpkgs.nixlore.dev>
-In-Reply-To: <14695@nixpkgs.nixlore.dev>
-References: <14695@nixpkgs.nixlore.dev>
+Subject: Re: Unstable channel hasn't updated for 2+ weeks
+Date: Thu, 14 Apr 2016 17:41:39 +0000
+Message-ID: <14595.c210071363@nixpkgs.nixlore.dev>
+In-Reply-To: <14595@nixpkgs.nixlore.dev>
+References: <14595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14695#issuecomment-210055514
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14595#issuecomment-210071363
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar I do not think so, since as far as I know the reason for using `buildEnv` in Atom was the same as for the google-chrome package, to simplify setting the paths.
+RPATH changes might be due to binutils update instead of closure-size changes.
