@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt 5's new build hook breaks popular qmake pattern
-Date: Thu, 14 Apr 2016 12:24:28 +0000
-Message-ID: <14670.c209912691@nixpkgs.nixlore.dev>
-In-Reply-To: <14670@nixpkgs.nixlore.dev>
-References: <14670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devpi-client: add missing python libraries
+Date: Thu, 14 Apr 2016 12:25:21 +0000
+Message-ID: <14687.merged.1460636721@nixpkgs.nixlore.dev>
+In-Reply-To: <14687@nixpkgs.nixlore.dev>
+References: <14687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14670#issuecomment-209912691
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14687
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> so like you just do buildInputs = [ cmake ];, you could do the same with qmake.
-
-Oh, I like this idea even better. Also, this way we can offload all that awful symlink-farm business from the `qtbase` setup hook into the `qmake` setup hook.
+Merged into master as aedf601bbae70c8429e76d1d5f5f858a7b1715f1.
