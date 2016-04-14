@@ -1,32 +1,31 @@
-From: "Anthony Cowley" <acowley@gmail.com>
+From: "NicolasPetton" <NicolasPetton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frameworks: GL is undefined
-Date: Thu, 14 Apr 2016 21:32:56 +0000
-Message-ID: <14706.patch.52fb00535e8e@nixpkgs.nixlore.dev>
-In-Reply-To: <14706@nixpkgs.nixlore.dev>
-References: <14706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-maps: Add missing gsettings schemas
+Date: Thu, 14 Apr 2016 21:33:42 +0000
+Message-ID: <14707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14706/commits/52fb00535e8e721784cb5103915697fd3e8abed1
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14707
+X-GitHub-Login: NicolasPetton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GLUT frameworks is currently a Nix evaluation error.
----
- pkgs/os-specific/darwin/apple-sdk/frameworks.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Things done
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
-index 750adfe3cbf4..3ecb35114220 100644
---- a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
-+++ b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
-@@ -48,7 +48,7 @@ with frameworks; with libs; {
-   ForceFeedback           = [ CF IOKit ];
-   Foundation              = [ CF libobjc Security ApplicationServices SystemConfiguration ];
-   GLKit                   = [ CF ];
--  GLUT                    = [ GL OpenGL ];
-+  GLUT                    = [ OpenGL ];
-   GSS                     = [];
-   GameController          = [];
-   GameKit                 = [ Foundation ];
+---
+
+Without `gnome3.gsettings_desktop_schemas` and
+`gnome3.evolution_data_server` as buildInputs, `gnome-maps` won't start at
+all.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14707
+base-commit: 88c0ac1f024ed7f003f55b115774ccc983b8c266
