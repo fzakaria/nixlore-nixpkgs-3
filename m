@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotify fails with 'undefined symbol SSL_CTX_set_alpn_protos'
-Date: Fri, 15 Apr 2016 17:40:04 +0000
-Message-ID: <14729.c210559760@nixpkgs.nixlore.dev>
-In-Reply-To: <14729@nixpkgs.nixlore.dev>
-References: <14729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb: forget references to build inputs
+Date: Fri, 15 Apr 2016 17:43:52 +0000
+Message-ID: <14731.c210561155@nixpkgs.nixlore.dev>
+In-Reply-To: <14731@nixpkgs.nixlore.dev>
+References: <14731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14729#issuecomment-210559760
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14731#issuecomment-210561155
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @sheenobu has mentioned something about fixing ssl errors before, perhaps they know more.
+This one proves that closure-size really helps (120M won thanks to removing boost-dev from the dependencies).
+Closure size shrinked from 496M to 218M (new size is 43% of old size) !
+Thanks @vcunat :)
