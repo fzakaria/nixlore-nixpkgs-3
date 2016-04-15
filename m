@@ -1,21 +1,28 @@
-From: "NicolasPetton" <NicolasPetton@users.noreply.github.com>
+From: "kcomplexes" <kcomplexes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GNOME Clocks registered multiple times as Shell search provider
-Date: Fri, 15 Apr 2016 11:27:25 +0000
-Message-ID: <14718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bspwm: 0.9 -> 0.91
+Date: Fri, 15 Apr 2016 11:30:04 +0000
+Message-ID: <14719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14718
-X-GitHub-Login: NicolasPetton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14719
+X-GitHub-Login: kcomplexes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-![screenshot from 2016-04-15 13-25-26](https://cloud.githubusercontent.com/assets/123539/14560094/a958a088-030d-11e6-9476-9de517c15aa0.png)
-## Technical details
-- System: 16.09.git.357ca80 (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
+Updated from 0.9 to 0.91, however I remain unsure on how to test compilation using nix shell. It runs on my machine.
+###### Things done
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/14718
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14719
+base-commit: 5af369b338ae20dbd9812913c27bd374b71b64c8
