@@ -1,15 +1,15 @@
-From: "NicolasPetton" <NicolasPetton@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-shell: add missing python3 deps for gnome-shell-extension-tool
-Date: Fri, 15 Apr 2016 08:59:12 +0000
-Message-ID: <14716.c210370413@nixpkgs.nixlore.dev>
-In-Reply-To: <14716@nixpkgs.nixlore.dev>
-References: <14716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: make tars deterministic
+Date: Fri, 15 Apr 2016 09:20:49 +0000
+Message-ID: <14711.merged.1460712049@nixpkgs.nixlore.dev>
+In-Reply-To: <14711@nixpkgs.nixlore.dev>
+References: <14711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14716#issuecomment-210370413
-X-GitHub-Login: NicolasPetton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14711
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @lethalman
+Merged into master as 230bf0eab4510bd60519134d2d96e677b8a1402c.
