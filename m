@@ -1,28 +1,38 @@
-From: "kcomplexes" <kcomplexes@users.noreply.github.com>
+From: "kcomplexes" <corestore+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bspwm: 0.9 -> 0.91
-Date: Fri, 15 Apr 2016 11:30:04 +0000
-Message-ID: <14719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bspwm: 0.9 -> 0.91
+Date: Fri, 15 Apr 2016 11:30:05 +0000
+Message-ID: <14719.patch.18b8acf46ecd@nixpkgs.nixlore.dev>
+In-Reply-To: <14719@nixpkgs.nixlore.dev>
+References: <14719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14719/commits/18b8acf46ecdcd3fc967699f936d2152ddf75e6f
 X-GitHub-Login: kcomplexes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated from 0.9 to 0.91, however I remain unsure on how to test compilation using nix shell. It runs on my machine.
-###### Things done
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [ x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/window-managers/bspwm/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14719
-base-commit: 5af369b338ae20dbd9812913c27bd374b71b64c8
+diff --git a/pkgs/applications/window-managers/bspwm/default.nix b/pkgs/applications/window-managers/bspwm/default.nix
+index fbe7e33baadc..4db5327d2044 100644
+--- a/pkgs/applications/window-managers/bspwm/default.nix
++++ b/pkgs/applications/window-managers/bspwm/default.nix
+@@ -1,12 +1,10 @@
+ { stdenv, fetchurl, libxcb, libXinerama, sxhkd, xcbutil, xcbutilkeysyms, xcbutilwm }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "bspwm-0.9";
+-  
+-
++  name = "bspwm-0.91";
+   src = fetchurl {
+-    url = "https://github.com/baskerville/bspwm/archive/0.9.tar.gz";
+-    sha256 = "1efb2db7b8a251bcc006d66a050cf66e9d311761c94890bebf91a32905042fde";
++    url = "https://github.com/baskerville/bspwm/archive/0.9.1.tar.gz";
++    sha256 = "11dvfcvr8bc116yb3pvl0k1h2gfm9rv652jbxd1c5pmc0yimifq2";
+   };
+ 
+   buildInputs = [ libxcb libXinerama xcbutil xcbutilkeysyms xcbutilwm ];
