@@ -1,23 +1,27 @@
-From: "benthor" <benthor@users.noreply.github.com>
+From: "christianlask" <christianlask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python35Packages.tornado fails to build
-Date: Fri, 15 Apr 2016 15:57:07 +0000
-Message-ID: <14634.c210519836@nixpkgs.nixlore.dev>
-In-Reply-To: <14634@nixpkgs.nixlore.dev>
-References: <14634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bar-xft: 020a3e1 -> 3020df1
+Date: Fri, 15 Apr 2016 15:59:41 +0000
+Message-ID: <14726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14634#issuecomment-210519836
-X-GitHub-Login: benthor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14726
+X-GitHub-Login: christianlask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a very similar issue. I attempt a build via `nix-env -iA nixos.python35Packages.tornado` but it fails with
-```
-File "/tmp/nix-build-python3.5-tornado-4.2.1.drv-0/tornado-4.2.1/tornado/platform/kqueue.py", line 23, in <module>
-    assert hasattr(select, 'kqueue'), 'kqueue not supported'
-AssertionError: kqueue not supported
-builder for ‘/nix/store/s32ylw2jql4fbphb1fyzlgrldmn5bmig-python3.5-tornado-4.2.1.drv’ failed with exit code 1
-error: build of ‘/nix/store/s32ylw2jql4fbphb1fyzlgrldmn5bmig-python3.5-tornado-4.2.1.drv’ failed
-```
-A bit of googling reveals that `kqueue` is a BSD system call. Linux uses `epoll` instead. Maybe the build system has a messed-up OS check somewhere?
+###### Things done
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14726
+base-commit: 83aae072f8fbaedfbc8c167448888ec8d76a6c6c
