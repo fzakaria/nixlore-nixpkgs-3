@@ -1,27 +1,21 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Transient test failures
-Date: Fri, 15 Apr 2016 17:26:22 +0000
-Message-ID: <14733@nixpkgs.nixlore.dev>
+Subject: Re: caddy: add all addons
+Date: Fri, 15 Apr 2016 17:28:35 +0000
+Message-ID: <14671.c210555418@nixpkgs.nixlore.dev>
+In-Reply-To: <14671@nixpkgs.nixlore.dev>
+References: <14671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14733
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14671#issuecomment-210555418
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(If there's already an issue to discuss this issue, please reference it and close this one)
+you can override build phases like described here https://nixos.org/nixpkgs/manual/#ssec-controlling-phases
 
-http://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents often has failures (red crosses) that are fixed simply by relaunching the tests (only those with certain rights on hydra can do this).
+for example the preBuildPhases like here: https://github.com/NixOS/nixpkgs/blob/dfc6d42860b41042deeccb487c73adb138a36e48/pkgs/top-level/go-packages.nix#L642
 
-I'm opening this issue so that we can document, discuss and hopefully fix these transient failures.
+then you can use `caddyext install git` in the build phase.
 
-As an example, we can look at `nixos:trunk-combined:nixos.tests.networking.scripted.dhcpSimple.x86_64-linux` to get the discussion going:
-
-http://hydra.nixos.org/build/34509732/log ⇐ succeeded
-http://hydra.nixos.org/build/34566924/log ⇐ failed
-
-cc @edolstra @domenkozar
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/14733
+if you are experienced with go, you can do that. i could also figure it out and create a PR. how you like :)
