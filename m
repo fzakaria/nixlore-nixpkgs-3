@@ -1,21 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "sheenobu" <sheenobu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: caddy: add all addons
-Date: Fri, 15 Apr 2016 17:28:35 +0000
-Message-ID: <14671.c210555418@nixpkgs.nixlore.dev>
-In-Reply-To: <14671@nixpkgs.nixlore.dev>
-References: <14671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sipsak: fix build by using --std=gnu89
+Date: Fri, 15 Apr 2016 17:30:27 +0000
+Message-ID: <14734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14671#issuecomment-210555418
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14734
+X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you can override build phases like described here https://nixos.org/nixpkgs/manual/#ssec-controlling-phases
+###### Things done
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-for example the preBuildPhases like here: https://github.com/NixOS/nixpkgs/blob/dfc6d42860b41042deeccb487c73adb138a36e48/pkgs/top-level/go-packages.nix#L642
+---
 
-then you can use `caddyext install git` in the build phase.
-
-if you are experienced with go, you can do that. i could also figure it out and create a PR. how you like :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14734
+base-commit: a8272280d7f46bd71a8e40669c3bc4564d295757
