@@ -1,15 +1,29 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "Myrl" <Myrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt4.8: darwin compatibility
-Date: Fri, 15 Apr 2016 16:10:14 +0000
-Message-ID: <14705.c210523799@nixpkgs.nixlore.dev>
-In-Reply-To: <14705@nixpkgs.nixlore.dev>
-References: <14705@nixpkgs.nixlore.dev>
+Subject: gma500_gfx
+Date: Fri, 15 Apr 2016 16:10:18 +0000
+Message-ID: <14727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14705#issuecomment-210523799
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14727
+X-GitHub-Login: Myrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @vbgl! I added that change to `platforms` right before opening the PR after scrutinizing the `unix` list and somehow missing `darwin`. More eyes, fewer bugs.
+## Issue description
+
+gma500_gfx is not working, without any output to dmesg.
+
+I "confirmed" that gma500_gfx is the concerned module since this is the module used in both Arch Linux and Lubuntu. A thing to note is that this already runs _before_ X is started.
+### Steps to reproduce
+
+Boot up nixos according to technical details
+## Technical details
+
+Sorry for not following the format, I've accidentally overwritten my system, and neither am I concerned if this will really get fixed.
+
+Fresh install of nixos through a 16.03 LiveCD.
+Notebook is a Toshiba NB520 with an Atom processor with Intel GMA 3650.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14727
