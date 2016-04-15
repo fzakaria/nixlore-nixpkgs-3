@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: Update devNodes description
-Date: Fri, 15 Apr 2016 16:25:43 +0000
-Message-ID: <14728.c210529591@nixpkgs.nixlore.dev>
-In-Reply-To: <14728@nixpkgs.nixlore.dev>
-References: <14728@nixpkgs.nixlore.dev>
+Subject: Re: GNOME Music cannot find any album artwork
+Date: Fri, 15 Apr 2016 16:40:46 +0000
+Message-ID: <14717.closed.1460738446@nixpkgs.nixlore.dev>
+In-Reply-To: <14717@nixpkgs.nixlore.dev>
+References: <14717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14728#issuecomment-210529591
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14717
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @wizeman, @wkennington and @edolstra to be potential reviewers
+Closed.
