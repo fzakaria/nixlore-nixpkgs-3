@@ -1,17 +1,32 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb: forget references to build inputs
-Date: Fri, 15 Apr 2016 17:43:52 +0000
-Message-ID: <14731.c210561155@nixpkgs.nixlore.dev>
-In-Reply-To: <14731@nixpkgs.nixlore.dev>
-References: <14731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] higan: 096 -> 098
+Date: Fri, 15 Apr 2016 18:05:35 +0000
+Message-ID: <14736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14731#issuecomment-210561155
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14736
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This one proves that closure-size really helps (120M won thanks to removing boost-dev from the dependencies).
-Closure size shrinked from 496M to 218M (new size is 43% of old size) !
-Thanks @vcunat :)
+###### Things done
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Now without some options, reflecting upstream development.
+In special, no GTK building (as it was obsoleted on 096)
+and no profile selecion, because it will be obsoleted
+on next release.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14736
+base-commit: e5d00a28dd77b1a42b6d1d1da3adeb83f7a47638
