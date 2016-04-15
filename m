@@ -1,67 +1,47 @@
-From: "Bob van der Linden" <bobvanderlinden@gmail.com>
+From: "Nahum Shalman" <nshalman@omniti.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixos: tests: added netboot test
-Date: Fri, 15 Apr 2016 18:57:17 +0000
-Message-ID: <14740.patch.f149127bf08f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] installer: netboot: remove extraneous bits
+Date: Fri, 15 Apr 2016 18:57:18 +0000
+Message-ID: <14740.patch.82b65de7711a@nixpkgs.nixlore.dev>
 In-Reply-To: <14740@nixpkgs.nixlore.dev>
 References: <14740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14740/commits/f149127bf08f16164fcadb537f1705b5cbd3da2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14740/commits/82b65de7711acb5044fb2440faf4f8373f4ceb37
 X-GitHub-Login: nshalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+remove netbootKernelAppend and netbootTestScript
+(per feedback from @bobvanderlinden)
 ---
- nixos/tests/boot.nix | 40 ++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 38 insertions(+), 2 deletions(-)
+ nixos/modules/installer/netboot/netboot.nix | 2 --
+ nixos/release.nix                           | 2 --
+ 2 files changed, 4 deletions(-)
 
-diff --git a/nixos/tests/boot.nix b/nixos/tests/boot.nix
-index 905d16458825..a138ba4bcf08 100644
---- a/nixos/tests/boot.nix
-+++ b/nixos/tests/boot.nix
-@@ -44,5 +44,41 @@ in {
-         usb => glob("${iso}/iso/*.iso"),
-         bios => '${pkgs.OVMF}/FV/OVMF.fd'
-       '';
--  }
--
-+    netboot = let
-+      config = (import ../lib/eval-config.nix {
-+          inherit system;
-+          modules =
-+            [ ../modules/installer/netboot/netboot.nix
-+              ../modules/testing/test-instrumentation.nix
-+              { key = "serial"; }
-+            ];
-+        }).config;
-+      ipxeScriptDir = pkgs.writeTextFile {
-+        name = "ipxeScriptDir";
-+        text = ''
-+          #!ipxe
-+          dhcp
-+          kernel bzImage init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams} console=ttyS0
-+          initrd initrd
-+          boot
-+        '';
-+        destination = "/boot.ipxe";
-+      };
-+      ipxeBootDir = pkgs.symlinkJoin "ipxeBootDir" [
-+        config.system.build.netbootRamdisk
-+        config.system.build.kernel
-+        ipxeScriptDir
-+      ];
-+    in
-+      makeTest {
-+        name = "boot-netboot";
-+        nodes = { };
-+        testScript =
-+          ''
-+            my $machine = createMachine({ qemuFlags => '-boot order=n -net nic,model=e1000 -net user,tftp=${ipxeBootDir}/,bootfile=boot.ipxe -m 2000M' });
-+            $machine->start;
-+            $machine->waitForUnit("multi-user.target");
-+            $machine->shutdown;
-+          '';
-+      };
-+}
-\ No newline at end of file
+diff --git a/nixos/modules/installer/netboot/netboot.nix b/nixos/modules/installer/netboot/netboot.nix
+index 4543431e57a2..41f79eb67cdc 100644
+--- a/nixos/modules/installer/netboot/netboot.nix
++++ b/nixos/modules/installer/netboot/netboot.nix
+@@ -74,8 +74,6 @@ with lib;
+         ];
+     };
+ 
+-    system.build.netbootKernelAppend = pkgs.writeTextDir "kernelAppend" "init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams}";
+-    system.build.netbootTestScript = pkgs.writeTextDir "testScript" "qemu-system-x86_64 --enable-kvm -m 2G -curses -serial mon:stdio -boot order=n -net nic,model=e1000 -net user,tftp=result/,bootfile=netboot.ipxe";
+     system.build.netbootIpxeScript = pkgs.writeTextDir "netboot.ipxe" "#!ipxe\nkernel bzImage init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams} console=ttyS0\ninitrd initrd\nboot";
+ 
+     boot.loader.timeout = 10;
+diff --git a/nixos/release.nix b/nixos/release.nix
+index f369e434661f..ee7500419738 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -115,8 +115,6 @@ in rec {
+     pkgs.symlinkJoin "netboot" [
+       build.netbootRamdisk
+       build.kernel
+-      build.netbootKernelAppend
+-      build.netbootTestScript
+       build.netbootIpxeScript
+     ];
+ 
