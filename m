@@ -1,8 +1,8 @@
 From: "nshalman" <nshalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: RFC: Live environment with nix store included in initrd
-Date: Fri, 15 Apr 2016 13:09:22 +0000
-Message-ID: <14538.closed.1460725762@nixpkgs.nixlore.dev>
+Date: Fri, 15 Apr 2016 13:09:25 +0000
+Message-ID: <14538.reopened.1460725765@nixpkgs.nixlore.dev>
 In-Reply-To: <14538@nixpkgs.nixlore.dev>
 References: <14538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
