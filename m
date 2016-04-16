@@ -1,31 +1,33 @@
 From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/27] nix-repl: Use 'dev' output of nix
-Date: Sat, 16 Apr 2016 20:59:01 +0000
-Message-ID: <14766.patch.b2e701cb1d36@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/27] xorg.xf86videoati: Use dev output of xorgserver
+Date: Sat, 16 Apr 2016 20:59:02 +0000
+Message-ID: <14766.patch.d4eb6887b923@nixpkgs.nixlore.dev>
 In-Reply-To: <14766@nixpkgs.nixlore.dev>
 References: <14766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14766/commits/b2e701cb1d3642751533723490918c047f4fcd1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14766/commits/d4eb6887b92355beb56efecf5292ddbc6fb1c4af
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+TODO: Darwin xorgserver should have consistent outputs with the Linux
+one.
 ---
- pkgs/tools/package-management/nix-repl/default.nix | 2 +-
+ pkgs/servers/x11/xorg/overrides.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/package-management/nix-repl/default.nix b/pkgs/tools/package-management/nix-repl/default.nix
-index 43d0d60ac311..facf47ebca67 100644
---- a/pkgs/tools/package-management/nix-repl/default.nix
-+++ b/pkgs/tools/package-management/nix-repl/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation {
-     mkdir -p $out/bin
-     $CXX -O3 -Wall -std=c++0x \
-       -o $out/bin/nix-repl nix-repl.cc \
--      -I${nix}/include/nix \
-+      -I${nix.dev}/include/nix \
-       -lnixformat -lnixutil -lnixstore -lnixexpr -lnixmain -lreadline -lgc \
-       -DNIX_VERSION=\"${(builtins.parseDrvName nix.name).version}\"
-   '';
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index fab4380ced6d..83e6588c91dd 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -328,7 +328,7 @@ in
+   };
+ 
+   xf86videoati = attrs: attrs // {
+-    NIX_CFLAGS_COMPILE = "-I${xorg.xorgserver}/include/xorg";
++    NIX_CFLAGS_COMPILE = "-I${xorg.xorgserver.dev or xorg.xorgserver}/include/xorg";
+   };
+ 
+   xf86videonv = attrs: attrs // {
