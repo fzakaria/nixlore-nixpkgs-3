@@ -1,91 +1,71 @@
 From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/27] stdenv.mkDerivation: Use chooseDevOutputs
-Date: Sat, 16 Apr 2016 20:58:46 +0000
-Message-ID: <14766.patch.5326e85f3d7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/27] stdenv/multiple-outputs.sh: Change output propagation logic
+Date: Sat, 16 Apr 2016 20:58:47 +0000
+Message-ID: <14766.patch.5d55ae5d5048@nixpkgs.nixlore.dev>
 In-Reply-To: <14766@nixpkgs.nixlore.dev>
 References: <14766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14766/commits/5326e85f3d7b5b222ccd158f25f0f15a60b458ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14766/commits/5d55ae5d5048610f73e727aa98d1f9f88045b752
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Because 'dev' will most often not be the default output after my changes.
 ---
- lib/attrsets.nix                |  2 ++
- pkgs/stdenv/generic/default.nix | 22 +++++++++++++---------
- 2 files changed, 15 insertions(+), 9 deletions(-)
+ pkgs/build-support/setup-hooks/multiple-outputs.sh | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index f47e481c58a4..686e125f100c 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -454,6 +454,8 @@ rec {
-   getLib = getOutput "lib";
-   getDev = getOutput "dev";
+diff --git a/pkgs/build-support/setup-hooks/multiple-outputs.sh b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+index 06d80e12f09b..2a0ebd52355a 100644
+--- a/pkgs/build-support/setup-hooks/multiple-outputs.sh
++++ b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+@@ -160,8 +160,7 @@ _multioutDevs() {
+     done
+ }
  
-+  /* Pick the outputs of packages to place in buildInputs */
-+  chooseDevOutputs = drvs: builtins.map (drv: if drv.outputUnspecified or false then drv.dev or drv else drv) drvs;
+-# Make the first output (typically "dev") propagate other outputs needed for development.
+-# Take the first, because that's what one gets when putting the package into buildInputs.
++# Make the "dev" propagate other outputs needed for development.
+ # Note: with current cross-building setup, all packages are "native" if not cross-building;
+ # however, if cross-building, the outputs are non-native. We have to choose the right file.
+ _multioutPropagateDev() {
+@@ -171,13 +170,17 @@ _multioutPropagateDev() {
+     for outputFirst in $outputs; do
+         break
+     done
++    local propagaterOutput="$outputDev"
++    if [ -z "$propagaterOutput" ]; then
++        propagaterOutput="$outputFirst"
++    fi
  
-   /*** deprecated stuff ***/
+     # Default value: propagate binaries, includes and libraries
+     if [ -z "${propagatedBuildOutputs+1}" ]; then
+         local po_dirty="$outputBin $outputInclude $outputLib"
+         set +o pipefail
+         propagatedBuildOutputs=`echo "$po_dirty" \
+-            | tr -s ' ' '\n' | grep -v -F "$outputFirst" \
++            | tr -s ' ' '\n' | grep -v -F "$propagaterOutput" \
+             | sort -u | tr '\n' ' ' `
+         set -o pipefail
+     fi
+@@ -187,7 +190,6 @@ _multioutPropagateDev() {
+         return
+     fi
  
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index cf7894fc005b..e71c2f770b9b 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -158,9 +158,13 @@ let
-         outputs ++
-         (if separateDebugInfo then assert result.isLinux; [ "debug" ] else []);
+-    mkdir -p "${!outputFirst}"/nix-support
+     local propagatedBuildInputsFile
+     if [ -z "$crossConfig" ]; then
+         propagatedBuildInputsFile=propagated-native-build-inputs
+@@ -195,8 +197,9 @@ _multioutPropagateDev() {
+         propagatedBuildInputsFile=propagated-build-inputs
+     fi
  
--      buildInputs' = buildInputs ++
-+      buildInputs' = lib.chooseDevOutputs buildInputs ++
-         (if separateDebugInfo then [ ../../build-support/setup-hooks/separate-debug-info.sh ] else []);
++    mkdir -p "${!propagaterOutput}"/nix-support
+     for output in $propagatedBuildOutputs; do
+-        echo -n " ${!output}" >> "${!outputFirst}"/nix-support/$propagatedBuildInputsFile
++        echo -n " ${!output}" >> "${!propagaterOutput}"/nix-support/$propagatedBuildInputsFile
+     done
+ }
  
-+      nativeBuildInputs' = lib.chooseDevOutputs nativeBuildInputs;
-+      propagatedBuildInputs' = lib.chooseDevOutputs propagatedBuildInputs;
-+      propagatedNativeBuildInputs' = lib.chooseDevOutputs propagatedNativeBuildInputs;
-+
-     in
- 
-       # Throw an error if trying to evaluate an non-valid derivation
-@@ -176,13 +180,13 @@ let
-            "sandboxProfile" "propagatedSandboxProfile"])
-         // (let
-           computedSandboxProfile =
--            lib.concatMap (input: input.__propagatedSandboxProfile or []) (extraBuildInputs ++ buildInputs ++ nativeBuildInputs);
-+            lib.concatMap (input: input.__propagatedSandboxProfile or []) (extraBuildInputs ++ buildInputs' ++ nativeBuildInputs');
-           computedPropagatedSandboxProfile =
--            lib.concatMap (input: input.__propagatedSandboxProfile or []) (propagatedBuildInputs ++ propagatedNativeBuildInputs);
-+            lib.concatMap (input: input.__propagatedSandboxProfile or []) (propagatedBuildInputs' ++ propagatedNativeBuildInputs');
-           computedImpureHostDeps =
--            lib.unique (lib.concatMap (input: input.__propagatedImpureHostDeps or []) (extraBuildInputs ++ buildInputs ++ nativeBuildInputs));
-+            lib.unique (lib.concatMap (input: input.__propagatedImpureHostDeps or []) (extraBuildInputs ++ buildInputs' ++ nativeBuildInputs'));
-           computedPropagatedImpureHostDeps =
--            lib.unique (lib.concatMap (input: input.__propagatedImpureHostDeps or []) (propagatedBuildInputs ++ propagatedNativeBuildInputs));
-+            lib.unique (lib.concatMap (input: input.__propagatedImpureHostDeps or []) (propagatedBuildInputs' ++ propagatedNativeBuildInputs'));
-         in
-         {
-           builder = attrs.realBuilder or shell;
-@@ -194,17 +198,17 @@ let
- 
-           # Inputs built by the cross compiler.
-           buildInputs = if crossConfig != null then buildInputs' else [];
--          propagatedBuildInputs = if crossConfig != null then propagatedBuildInputs else [];
-+          propagatedBuildInputs = if crossConfig != null then propagatedBuildInputs' else [];
-           # Inputs built by the usual native compiler.
--          nativeBuildInputs = nativeBuildInputs
-+          nativeBuildInputs = nativeBuildInputs'
-             ++ lib.optionals (crossConfig == null) buildInputs'
-             ++ lib.optional
-                 (result.isCygwin
-                   || (crossConfig != null && lib.hasSuffix "mingw32" crossConfig))
-                 ../../build-support/setup-hooks/win-dll-link.sh
-             ;
--          propagatedNativeBuildInputs = propagatedNativeBuildInputs ++
--            (if crossConfig == null then propagatedBuildInputs else []);
-+          propagatedNativeBuildInputs = propagatedNativeBuildInputs' ++
-+            (if crossConfig == null then propagatedBuildInputs' else []);
-         } // ifDarwin {
-           # TODO: remove lib.unique once nix has a list canonicalization primitive
-           __sandboxProfile =
