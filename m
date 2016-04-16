@@ -1,33 +1,17 @@
-From: "Nathan Zadoks" <nathan@nathan7.eu>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker: allow disabling btrfs and devicemapper
-Date: Sat, 16 Apr 2016 22:43:50 +0000
-Message-ID: <14767.patch.ebdd600732d0@nixpkgs.nixlore.dev>
-In-Reply-To: <14767@nixpkgs.nixlore.dev>
-References: <14767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] [RFC/WIP] multiple-outputs: Change the order of outputs to have binaries in the primary output
+Date: Sat, 16 Apr 2016 22:55:51 +0000
+Message-ID: <14766.c210920731@nixpkgs.nixlore.dev>
+In-Reply-To: <14766@nixpkgs.nixlore.dev>
+References: <14766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14767/commits/ebdd600732d05164e33e96d0f83401f88fc8b3a2
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14766#issuecomment-210920731
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/docker/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+The general idea here looks good to me. The changes to `multiple-outputs.sh` look good (particularly with respect to the defaulting of `$propagaterOutput`), and the exception for output order for glibc seems reasonable given how pervasive the current typical use case is. Hopefully this will make things a little easier on newcomers; it could be my own bias from my familiarity with the old status quo, but I think `"${foo}/bin/foo"` and `"${foo.dev}/include"` is more intuitive than `"${foo.bin}/bin/foo"` and `"${foo}/include"`.
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 74d23efcabe2..9be979057dc0 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -27,7 +27,9 @@ stdenv.mkDerivation rec {
- 
-   dontStrip = true;
- 
--  DOCKER_BUILDTAGS = [ "journald" ];
-+  DOCKER_BUILDTAGS = [ "journald" ]
-+    ++ optional (btrfs-progs == null) "exclude_graphdriver_btrfs"
-+    ++ optional (devicemapper == null) "exclude_graphdriver_devicemapper";
- 
-   buildPhase = ''
-     patchShebangs .
+:+1:
