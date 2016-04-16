@@ -1,17 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] [RFC/WIP] multiple-outputs: Change the order of outputs to have binaries in the primary output
-Date: Sat, 16 Apr 2016 23:05:15 +0000
-Message-ID: <14766.c210921270@nixpkgs.nixlore.dev>
-In-Reply-To: <14766@nixpkgs.nixlore.dev>
-References: <14766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: Update devNodes description
+Date: Sat, 16 Apr 2016 23:07:50 +0000
+Message-ID: <14728.merged.1460848070@nixpkgs.nixlore.dev>
+In-Reply-To: <14728@nixpkgs.nixlore.dev>
+References: <14728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14766#issuecomment-210921270
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14728
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot to mention, I also approve of having `buildInputs` in the stdenv default to using the `dev` output, expecting it to follow the convention of propagating the other requisite outputs.
-
-I'd like to see this get pushed along, assuming no one comes along with a reasonable objection.
+Merged into master as f06c5d57574271e7e699f07724d7f9c911a01123.
