@@ -1,16 +1,19 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos.tests.printing.*-linux (cups) is failing
-Date: Sat, 16 Apr 2016 20:15:27 +0000
-Message-ID: <14748.c210887756@nixpkgs.nixlore.dev>
-In-Reply-To: <14748@nixpkgs.nixlore.dev>
-References: <14748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] brgenml1cupswrapper: init at 3.1.0-1 + fix regression and improvements
+Date: Sat, 16 Apr 2016 20:16:53 +0000
+Message-ID: <14765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14748#issuecomment-210887756
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14765
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test now fails because the client node gets a 404 from the server node.
-EDIT: on my machine, anyway ...
+backport of https://github.com/NixOS/nixpkgs/pull/14758.
+
+Tests performed explained there.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14765
+base-commit: 4ac4b3594802c1b2efb1c949e46b22e199b62c3e
