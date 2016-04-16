@@ -1,33 +1,27 @@
-From: "Scott R. Parish" <srparish@gmail.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-install: mkdir /run/user/0
-Date: Sat, 16 Apr 2016 04:55:42 +0000
-Message-ID: <14759.patch.b488ec6742cf@nixpkgs.nixlore.dev>
-In-Reply-To: <14759@nixpkgs.nixlore.dev>
-References: <14759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtk: search immodules.cache in $NIX_PROFILE
+Date: Sat, 16 Apr 2016 04:56:01 +0000
+Message-ID: <14568.c210735556@nixpkgs.nixlore.dev>
+In-Reply-To: <14568@nixpkgs.nixlore.dev>
+References: <14568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14759/commits/b488ec6742cfee5b9a491f4a66205eaebd015b56
-X-GitHub-Login: srp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14568#issuecomment-210735556
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this running 'nixos-install' can error out with:
+This might not be a big concern, but there is this to keep in mind:
 
-  error: getting status of ‘/run/user’: No such file or directory
----
- nixos/modules/installer/tools/nixos-install.sh | 1 +
- 1 file changed, 1 insertion(+)
+```
+~/.mutt (master) λ bash -c "echo \$NIX_PROFILES"
+/run/current-system/sw /nix/var/nix/profiles/default /home/cstrahan/.nix-profile
 
-diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-index c23d7e5b509d..257497ecabe7 100644
---- a/nixos/modules/installer/tools/nixos-install.sh
-+++ b/nixos/modules/installer/tools/nixos-install.sh
-@@ -85,6 +85,7 @@ mount --rbind /proc $mountPoint/proc
- mount --rbind /sys $mountPoint/sys
- mount --rbind / $mountPoint/tmp/root
- mount -t tmpfs -o "mode=0755" none $mountPoint/run
-+mkdir -p $mountPoint/run/user/0
- mount -t tmpfs -o "mode=0755" none $mountPoint/var/setuid-wrappers
- rm -rf $mountPoint/var/run
- ln -s /run $mountPoint/var/run
+~/.mutt (master) λ sudo bash -c "echo \$NIX_PROFILES"
+
+```
+
+I would wonder if it would make sense to first check a variable along the lines of `$GTK3_IM_MODULE_FILE`, and if that environment variables doesn't exist, default to `/etc/gtk-3.0/immodules.cache`. In NixOS, we wouldn't need to export `$GTK3_IM_MODULE_FILE`, since things would still work by default. Then, if someone wants to override the cache (or they're on another distro), they can do so explicitly.
+
+How does that sound?
