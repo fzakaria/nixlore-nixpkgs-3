@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "christianlask" <christianlask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.numpy: f2py script missing
-Date: Sat, 16 Apr 2016 07:00:37 +0000
-Message-ID: <14692.c210752314@nixpkgs.nixlore.dev>
-In-Reply-To: <14692@nixpkgs.nixlore.dev>
-References: <14692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neomutt: init at 20160404
+Date: Sat, 16 Apr 2016 07:15:44 +0000
+Message-ID: <14747.c210754606@nixpkgs.nixlore.dev>
+In-Reply-To: <14747@nixpkgs.nixlore.dev>
+References: <14747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14692#issuecomment-210752314
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14747#issuecomment-210754606
+X-GitHub-Login: christianlask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is indeed missing. Since so far nobody seemed to need it I didn't bother fixing this.
+@joachifm Nothing. Just a "copy+paste and forgot to delete"-kind of error. Sorry. @cstrahan took care of it. 
+
+@cstrahan Ah nice.. What a timing. Thanks for updating :)
