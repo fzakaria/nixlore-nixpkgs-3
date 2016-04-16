@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] WIP: splitting packages into multiple outputs
-Date: Sun, 10 Apr 2016 17:23:30 +0000
-Message-ID: <7701.c208020453@nixpkgs.nixlore.dev>
-In-Reply-To: <7701@nixpkgs.nixlore.dev>
-References: <7701@nixpkgs.nixlore.dev>
+Subject: Re: openvpn service waits a long time and fails
+Date: Sat, 16 Apr 2016 00:37:33 +0000
+Message-ID: <7703.c210698145@nixpkgs.nixlore.dev>
+In-Reply-To: <7703@nixpkgs.nixlore.dev>
+References: <7703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701#issuecomment-208020453
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7703#issuecomment-210698145
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The closure-size branch contains the same tree as staging, so it won't really matter. I had cancelled all scheduled builds when I merged (on staging and closure-size).
+~~I'm also noticing this when using openvpn as tls-client. The private key doesn't have a password either.~~
+**Edit:** Sorry. There was an error in the OpenVPN config.
