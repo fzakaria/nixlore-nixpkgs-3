@@ -1,27 +1,30 @@
-From: "woehr" <woehr@users.noreply.github.com>
+From: "Jordan Woehr" <jordanwoehr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix perl-ack build.
-Date: Sat, 16 Apr 2016 16:48:11 +0000
-Message-ID: <14762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perl-ack: Fix build failure.
+Date: Sat, 16 Apr 2016 16:48:12 +0000
+Message-ID: <14762.patch.1852af5e0998@nixpkgs.nixlore.dev>
+In-Reply-To: <14762@nixpkgs.nixlore.dev>
+References: <14762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14762/commits/1852af5e099898aa83a6892b07df104ee0570e88
 X-GitHub-Login: woehr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14762
-base-commit: a8272280d7f46bd71a8e40669c3bc4564d295757
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 10fa9373a5a5..148e9568e219 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -30,6 +30,7 @@ let self = _self // overrides; _self = with self; {
+       url = "mirror://cpan/authors/id/P/PE/PETDANCE/${name}.tar.gz";
+       sha256 = "0gqv30666vlclnwylhk9i64s7raa70x4ncy6bg48s5gcxwrshjc5";
+     };
++    outputs = ["out" "doc"];
+     # use gnused so that the preCheck command passes
+     buildInputs = stdenv.lib.optional stdenv.isDarwin [ gnused ];
+     propagatedBuildInputs = [ FileNext ];
