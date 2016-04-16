@@ -1,77 +1,30 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdgmenumaker: init at 0.9
-Date: Sat, 16 Apr 2016 03:37:20 +0000
-Message-ID: <14756.patch.aab60f1b790a@nixpkgs.nixlore.dev>
-In-Reply-To: <14756@nixpkgs.nixlore.dev>
-References: <14756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openssh: fix CVE-2015-8325
+Date: Sat, 16 Apr 2016 03:47:33 +0000
+Message-ID: <14757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14756/commits/aab60f1b790acae150c5af5aa20d1ab214435c64
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14757
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/xdgmenumaker/default.nix             | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/applications/misc/xdgmenumaker/default.nix
+###### Things done
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/applications/misc/xdgmenumaker/default.nix b/pkgs/applications/misc/xdgmenumaker/default.nix
-new file mode 100644
-index 000000000000..cf8bcb7a51b9
---- /dev/null
-+++ b/pkgs/applications/misc/xdgmenumaker/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchFromGitHub, txt2tags, python2Packages }:
-+
-+stdenv.mkDerivation rec {
-+  name = "xdgmenumaker-${version}";
-+  version = "0.9";
-+
-+  src = fetchFromGitHub {
-+    rev = version;
-+    owner = "gapan";
-+    repo = "xdgmenumaker";
-+    sha256 = "1n29syadsgj0vpnkc8nji4k1c8gminr1xdriz5ck2bcygsgxkdrd";
-+  };
-+
-+  nativeBuildInputs = [
-+    txt2tags
-+    python2Packages.wrapPython
-+  ];
-+
-+  pythonPath = [
-+    python2Packages.pyxdg
-+    python2Packages.pygtk
-+  ];
-+
-+  installPhase = ''
-+    make install PREFIX=$out DESTDIR=
-+    wrapProgram "$out/bin/xdgmenumaker" \
-+      --prefix XDG_DATA_DIRS : "$out/share"
-+    wrapPythonPrograms
-+  '';
-+  
-+  meta = with stdenv.lib; {
-+    description = "Command line tool that generates XDG menus for several window managers";
-+    homepage = https://github.com/gapan/xdgmenumaker;
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.romildo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9e44ac3e0bb4..b84bcac35af8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14418,6 +14418,8 @@ in
-     w3m = w3m-batch;
-   };
- 
-+  xdgmenumaker = callPackage ../applications/misc/xdgmenumaker { };
-+
-   xdotool = callPackage ../tools/X11/xdotool { };
- 
-   xen_4_5_0 = callPackage ../applications/virtualization/xen/4.5.0.nix { stdenv = overrideCC stdenv gcc49; };
+---
+
+Debian Security Advisory: https://www.debian.org/security/2016/dsa-3550
+Upstream commit: https://anongit.mindrot.org/openssh.git/commit/?id=85bdcd7c92fe7ff133bbc4e10a65c91810f88755
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14757
+base-commit: 001c28b63ccb4a0f7ec169645a4acf42239b8768
