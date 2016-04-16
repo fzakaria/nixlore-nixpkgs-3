@@ -1,45 +1,50 @@
 From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/27] webkitgtk: Few last missing 'dev' references
-Date: Sat, 16 Apr 2016 20:58:54 +0000
-Message-ID: <14766.patch.7c1607ae6579@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/27] php: Fix mysql reference
+Date: Sat, 16 Apr 2016 20:58:55 +0000
+Message-ID: <14766.patch.55fa3b52a36d@nixpkgs.nixlore.dev>
 In-Reply-To: <14766@nixpkgs.nixlore.dev>
 References: <14766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14766/commits/7c1607ae6579b34bd4e131f0a776c23612a04fec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14766/commits/55fa3b52a36d821799c77a1e019847e7f748759b
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+TODO: Fix the mysql expression so this isn't needed.
 ---
- pkgs/development/libraries/webkitgtk/2.10.nix | 2 +-
- pkgs/development/libraries/webkitgtk/2.12.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/php/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/webkitgtk/2.10.nix b/pkgs/development/libraries/webkitgtk/2.10.nix
-index a76a19ad41d3..e74cc6421b24 100644
---- a/pkgs/development/libraries/webkitgtk/2.10.nix
-+++ b/pkgs/development/libraries/webkitgtk/2.10.nix
-@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 7c1fe8f29674..9ae5865b0d7f 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -108,12 +108,12 @@ let
  
-   # XXX: WebKit2 missing include path for gst-plugins-base.
-   # Filled: https://bugs.webkit.org/show_bug.cgi?id=148894
--  NIX_CFLAGS_COMPILE = "-I${gst-plugins-base}/include/gstreamer-1.0";
-+  NIX_CFLAGS_COMPILE = "-I${gst-plugins-base.dev}/include/gstreamer-1.0";
+         mysql = {
+           configureFlags = ["--with-mysql"];
+-          buildInputs = [ mysql.lib ];
++          buildInputs = [ mysql.lib.dev ];
+         };
  
-   nativeBuildInputs = [
-     cmake perl python ruby bison gperf sqlite
-diff --git a/pkgs/development/libraries/webkitgtk/2.12.nix b/pkgs/development/libraries/webkitgtk/2.12.nix
-index 05bd5ccb69c2..3de8a9420824 100644
---- a/pkgs/development/libraries/webkitgtk/2.12.nix
-+++ b/pkgs/development/libraries/webkitgtk/2.12.nix
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+         mysqli = {
+-          configureFlags = ["--with-mysqli=${mysql.lib}/bin/mysql_config"];
+-          buildInputs = [ mysql.lib ];
++          configureFlags = ["--with-mysqli=${mysql.lib.dev}/bin/mysql_config"];
++          buildInputs = [ mysql.lib.dev ];
+         };
  
-   # XXX: WebKit2 missing include path for gst-plugins-base.
-   # Filled: https://bugs.webkit.org/show_bug.cgi?id=148894
--  NIX_CFLAGS_COMPILE = "-I${gst-plugins-base}/include/gstreamer-1.0";
-+  NIX_CFLAGS_COMPILE = "-I${gst-plugins-base.dev}/include/gstreamer-1.0";
+         mysqli_embedded = {
+@@ -123,8 +123,8 @@ let
+         };
  
-   nativeBuildInputs = [
-     cmake perl python ruby bison gperf sqlite
+         pdo_mysql = {
+-          configureFlags = ["--with-pdo-mysql=${mysql.lib}"];
+-          buildInputs = [ mysql.lib ];
++          configureFlags = ["--with-pdo-mysql=${mysql.lib.dev}"];
++          buildInputs = [ mysql.lib.dev ];
+         };
+ 
+         bcmath = {
