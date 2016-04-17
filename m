@@ -1,25 +1,36 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "koral" <koral@mailoo.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aria2: 1.20.0 -> 1.22.0
-Date: Sun, 17 Apr 2016 08:51:30 +0000
-Message-ID: <14774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aria2: 1.20.0 -> 1.22.0
+Date: Sun, 17 Apr 2016 08:51:31 +0000
+Message-ID: <14774.patch.e593b2536568@nixpkgs.nixlore.dev>
+In-Reply-To: <14774@nixpkgs.nixlore.dev>
+References: <14774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14774/commits/e593b2536568eb3bb6b2a87048c99b33bd3fc6c6
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14774
-base-commit: f57c6449dc1590a5277f6612384266bd8b2ef658
+ pkgs/tools/networking/aria2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/aria2/default.nix b/pkgs/tools/networking/aria2/default.nix
+index 8cb6172d87b6..01e756b80ca8 100644
+--- a/pkgs/tools/networking/aria2/default.nix
++++ b/pkgs/tools/networking/aria2/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "aria2-${version}";
+-  version = "1.20.0";
++  version = "1.22.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/tatsuhiro-t/aria2/releases/download/release-${version}/${name}.tar.xz";
+-    sha256 = "1l4gzz3yr0cl6a9xdy7843c5sb7afyq0i80wi2hasfpfdx5k95mz";
++    sha256 = "12agwdvvkr34wqhyyfp418dj0k7nbr297qmcd3wj5kkn7brv6gxc";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
