@@ -1,40 +1,39 @@
 From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] gobject-introspection: 1.46.0 -> 1.48.0
-Date: Sun, 17 Apr 2016 00:17:34 +0000
-Message-ID: <14770.patch.39af1c76e122@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] pygobject: 3.18.2 -> 3.20.0
+Date: Sun, 17 Apr 2016 00:17:35 +0000
+Message-ID: <14770.patch.4d968dd416c9@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/39af1c76e12222ddf365cd3380ff36e7fc013e51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/4d968dd416c9e5125a905a4360e317626e7ac96d
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gobject-introspection/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pygobject/3.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
-index 47ccb17e4845..55abb21845b9 100644
---- a/pkgs/development/libraries/gobject-introspection/default.nix
-+++ b/pkgs/development/libraries/gobject-introspection/default.nix
-@@ -7,7 +7,7 @@
- # In that case its about 6MB which could be separated
+diff --git a/pkgs/development/python-modules/pygobject/3.nix b/pkgs/development/python-modules/pygobject/3.nix
+index b8082890299b..6a58550e7c58 100644
+--- a/pkgs/development/python-modules/pygobject/3.nix
++++ b/pkgs/development/python-modules/pygobject/3.nix
+@@ -1,11 +1,13 @@
+ { stdenv, fetchurl, python, pkgconfig, glib, gobjectIntrospection, pycairo, cairo }:
  
- let
--  ver_maj = "1.46";
-+  ver_maj = "1.48";
-   ver_min = "0";
- in
- with stdenv.lib;
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+-  name = "pygobject-3.18.2";
++  major = "3.20";
++  minor = "0";
++  name = "pygobject-${major}.${minor}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gobject-introspection/${ver_maj}/${name}.tar.xz";
--    sha256 = "6658bd3c2b8813eb3e2511ee153238d09ace9d309e4574af27443d87423e4233";
-+    sha256 = "0xsqwxhfqzr79av89mg766kxpb2i41bd0vwspk01xjdzrnn5l9zs";
+-    url = "mirror://gnome/sources/pygobject/3.18/${name}.tar.xz";
+-    sha256 = "0prc3ky7g50ixmfxbc7zf43fw6in4hw2q07667hp8swi2wassg1a";
++    url = "mirror://gnome/sources/pygobject/${major}/${name}.tar.xz";
++    sha256 = "0ikzh3l7g1gjh8jj8vg6mdvrb25svp63gxcam4m0i404yh0lgari";
    };
  
-   outputs = [ "dev" "out" ];
+   buildInputs = [ python pkgconfig glib gobjectIntrospection ];
