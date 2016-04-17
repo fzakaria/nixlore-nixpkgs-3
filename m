@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Skype crashes when using qt4 built with gcc5.3. qt4-xml-patterns needs to be factored out. (was: Skype crash when starting in 16.03-beta)
-Date: Sun, 17 Apr 2016 00:26:44 +0000
-Message-ID: <14234.closed.1460852804@nixpkgs.nixlore.dev>
-In-Reply-To: <14234@nixpkgs.nixlore.dev>
-References: <14234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoPackage: we don't need to build vendored packages
+Date: Sun, 17 Apr 2016 09:18:30 +0000
+Message-ID: <14493.merged.1460884710@nixpkgs.nixlore.dev>
+In-Reply-To: <14493@nixpkgs.nixlore.dev>
+References: <14493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14234
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14493
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 6db84ed559499cddd907bdb85d3375948702a6eb.
