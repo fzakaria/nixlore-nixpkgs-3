@@ -1,51 +1,42 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] telegram-qml: move to qmakeHook
-Date: Sun, 17 Apr 2016 00:18:54 +0000
-Message-ID: <14770.patch.a6af80b42102@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] vacuum: move to qmake4Hook
+Date: Sun, 17 Apr 2016 00:18:55 +0000
+Message-ID: <14770.patch.837c573f2718@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/a6af80b42102a8879ef72daacbc02d4323948e2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/837c573f2718ca18a352f6699b5ff3e3ff133c8f
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit c275fc610e087a416d018cd63ff420d724f0bbc2.
 ---
- .../instant-messengers/telegram/telegram-qml/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ .../networking/instant-messengers/vacuum/default.nix      | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-qml/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-qml/default.nix
-index 5412b0db4d6b..854648d97862 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-qml/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-qml/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/vacuum/default.nix b/pkgs/applications/networking/instant-messengers/vacuum/default.nix
+index d7798273e7c6..2b5ce5f4142c 100644
+--- a/pkgs/applications/networking/instant-messengers/vacuum/default.nix
++++ b/pkgs/applications/networking/instant-messengers/vacuum/default.nix
 @@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub
--, qtbase, qtmultimedia, qtquick1
-+, qtbase, qtmultimedia, qtquick1, qmakeHook
- , libqtelegram-aseman-edition }:
- 
- stdenv.mkDerivation rec {
-@@ -13,6 +13,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   propagatedBuildInputs = [ qtbase qtmultimedia qtquick1 libqtelegram-aseman-edition ];
-+  nativeBuildInputs = [ qmakeHook ];
-   enableParallelBuilding = true;
- 
-   patchPhase = ''
-@@ -20,11 +21,7 @@ stdenv.mkDerivation rec {
-     substituteInPlace telegramqml.pro --replace "INSTALL_HEADERS_PREFIX/telegramqml" "INSTALL_HEADERS_PREFIX"
-   '';
+ { stdenv, lib, fetchurl
+-  , qt4, openssl
++  , qt4, qmake4Hook, openssl
+   , xproto, libX11, libXScrnSaver, scrnsaverproto
+   , xz, zlib
+ }:
+@@ -16,8 +16,10 @@ stdenv.mkDerivation rec {
+     qt4 openssl xproto libX11 libXScrnSaver scrnsaverproto xz zlib
+   ];
  
 -  configurePhase = ''
--    runHook preConfigure
--    qmake -r PREFIX=$out BUILD_MODE+=lib
--    runHook postConfigure
--  '';
-+  qmakeFlags = [ "BUILD_MODE+=lib" ];
+-    qmake INSTALL_PREFIX=$out -recursive vacuum.pro
++  nativeBuildInputs = [ qmake4Hook ];
++
++  preConfigure = ''
++    qmakeFlags="$qmakeFlags INSTALL_PREFIX=$out"
+   '';
  
    meta = with stdenv.lib; {
-     version = "0.9.2";
