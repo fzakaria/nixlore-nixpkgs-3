@@ -1,32 +1,33 @@
 From: "sheenobu" <sheenobu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: /tmp tmpfs is using the systemd upstream mount.
-Date: Sun, 17 Apr 2016 16:45:29 +0000
-Message-ID: <14777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stage2 - replace tmp.mount with tmpfs handling on bootup/activation
+Date: Sun, 17 Apr 2016 17:19:08 +0000
+Message-ID: <14778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14778
 X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Because of how the tmp mount is defined (it is shipped with systemd), we are unable to configure the mounting of tmpfs without disabling boot.tmpOnTmpfs and providing a custom systemd.mounts. I've been able to do this here: 
-
-https://gist.github.com/sheenobu/09947df2480e693161d3b3d83daddd49
-
-Should the tmp.mount systemd unit be generated like above within the nixos config / https://github.com/NixOS/nixpkgs/blob/32b7b0009f168cb7e020d297c2f336ef352e9ec1/nixos/modules/system/boot/tmp.nix ?
-### Steps to reproduce
-
-Enable tmpOnTmpfs.
-Check systemctl cat tmp.mount.
-tmp.mount is labelled as shipped with systemd and therefore not something configurable within nixos.
-tmp.mount has options listed but no way to change them.
-## Technical details
-- System: 16.03.581.e409886 
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version:  16.03.581.e409886
+###### Things done
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/14777
+
+Fixes #14777 and #10670
+
+~~Haven't tested yet. would love some help on how to do that =)~~
+
+Built an ova. testing now~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14778
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
