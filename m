@@ -1,42 +1,68 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] ostrinato: move to qmake4Hook
-Date: Sun, 17 Apr 2016 00:18:59 +0000
-Message-ID: <14770.patch.a1fc9606f2ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] retroshare06: move to qmake4Hook
+Date: Sun, 17 Apr 2016 00:19:00 +0000
+Message-ID: <14770.patch.2f2e9b06b509@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/a1fc9606f2ac655408605cc723cd2a3c3317a84c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/2f2e9b06b5098bb5b65bea7144f62a006b306dcf
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/ostinato/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/applications/networking/p2p/retroshare/0.6.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix                     |  4 +---
+ 2 files changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/networking/ostinato/default.nix b/pkgs/applications/networking/ostinato/default.nix
-index 1d5986dbfa64..022096450458 100644
---- a/pkgs/applications/networking/ostinato/default.nix
-+++ b/pkgs/applications/networking/ostinato/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchgit, fetchurl, writeText
--, qt4, protobuf, libpcap
-+, qt4, qmake4Hook, protobuf, libpcap
- , wireshark, gzip, diffutils, gawk
- }:
+diff --git a/pkgs/applications/networking/p2p/retroshare/0.6.nix b/pkgs/applications/networking/p2p/retroshare/0.6.nix
+index 020d00170531..67028fb5dec1 100644
+--- a/pkgs/applications/networking/p2p/retroshare/0.6.nix
++++ b/pkgs/applications/networking/p2p/retroshare/0.6.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, cmake, qt, libupnp, gpgme, gnome3, glib, libssh, pkgconfig, protobuf, bzip2
++{ stdenv, fetchFromGitHub, cmake, qt4, qmake4Hook, libupnp, gpgme, gnome3, glib, libssh, pkgconfig, protobuf, bzip2
+ , libXScrnSaver, speex, curl, libxml2, libxslt, sqlcipher, libmicrohttpd, opencv }:
  
-@@ -18,10 +18,9 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation {
+@@ -11,7 +11,7 @@ stdenv.mkDerivation {
+     sha256 = "189qndkfq9kgv3qi3wx8ivla4j8fxr4iv7c8y9rjrjaz8jwdkn5x";
+   };
  
-   buildInputs = [ qt4 protobuf libpcap ];
+-  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/glib-2.0 -I${glib.dev}/lib/glib-2.0/include -I${libxml2.dev}/include/libxml2 -I${sqlcipher}/include/sqlcipher";
++  NIX_CFLAGS_COMPILE = [ "-I${glib.dev}/include/glib-2.0" "-I${glib.dev}/lib/glib-2.0/include" "-I${libxml2.dev}/include/libxml2" "-I${sqlcipher}/include/sqlcipher" ];
  
--  patches = [ ./drone_ini.patch ];
-+  nativeBuildInputs = [ qmake4Hook ];
+   patchPhase = ''
+     # Fix build error
+@@ -29,11 +29,11 @@ stdenv.mkDerivation {
+   #    retroshare-gui/src/retroshare-gui.pro \
+   #    retroshare-nogui/src/retroshare-nogui.pro
  
--  configurePhase = "qmake PREFIX=$out"
--    + stdenv.lib.optionalString stdenv.isDarwin " -spec macx-g++";
-+  patches = [ ./drone_ini.patch ];
+-  buildInputs = [ speex qt libupnp gpgme gnome3.libgnome_keyring glib libssh pkgconfig
++  buildInputs = [ speex qt4 libupnp gpgme gnome3.libgnome_keyring glib libssh pkgconfig qmake4Hook
+                   protobuf bzip2 libXScrnSaver curl libxml2 libxslt sqlcipher libmicrohttpd opencv ];
  
-   postInstall = ''
-     cat > $out/bin/ostinato.ini <<EOF
+-  configurePhase = ''
+-    qmake PREFIX=$out DESTDIR=$out RetroShare.pro
++  preConfigure = ''
++    qmakeFlags="$qmakeFlags DESTDIR=$out"
+   '';
+ 
+   enableParallelBuilding = true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7ed4d8859c7f..78c4e3d3fdcc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13660,9 +13660,7 @@ in
+     qt = qt4;
+   };
+ 
+-  retroshare06 = lowPrio (callPackage ../applications/networking/p2p/retroshare/0.6.nix {
+-    qt = qt4;
+-  });
++  retroshare06 = lowPrio (callPackage ../applications/networking/p2p/retroshare/0.6.nix { });
+ 
+   RhythmDelay = callPackage ../applications/audio/RhythmDelay { };
+ 
