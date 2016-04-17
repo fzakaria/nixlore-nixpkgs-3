@@ -1,46 +1,37 @@
-From: "Aneesh Agrawal" <aneeshusa@gmail.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] gzip: 1.6 -> 1.7 (close #14828)
-Date: Sun, 17 Apr 2016 00:17:30 +0000
-Message-ID: <14770.patch.a01fdb3ad476@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] libjpeg(-turbo): drop unneeded autoreconf, fix cross
+Date: Sun, 17 Apr 2016 00:17:31 +0000
+Message-ID: <14770.patch.c9fe0d779c7a@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/a01fdb3ad4761676147df023880f77de52d60b94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/c9fe0d779c7ad11d327df0764bcf96326f43610a
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/gzip/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libjpeg-turbo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
-index 009246b69a08..cf09ec8bf739 100644
---- a/pkgs/tools/compression/gzip/default.nix
-+++ b/pkgs/tools/compression/gzip/default.nix
-@@ -1,11 +1,12 @@
- { stdenv, fetchurl, xz }:
+diff --git a/pkgs/development/libraries/libjpeg-turbo/default.nix b/pkgs/development/libraries/libjpeg-turbo/default.nix
+index 79cf45a8005f..da4d3a9822f2 100644
+--- a/pkgs/development/libraries/libjpeg-turbo/default.nix
++++ b/pkgs/development/libraries/libjpeg-turbo/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, nasm, autoreconfHook }:
++{ stdenv, fetchurl, nasm }:
  
  stdenv.mkDerivation rec {
--  name = "gzip-1.6";
-+  name = "gzip-${version}";
-+  version = "1.7";
+   name = "libjpeg-turbo-1.4.2";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
-     url = "mirror://gnu/gzip/${name}.tar.xz";
--    sha256 = "0ivqnbhiwd12q8hp3qw6rpsrpw2jg5y2mymk8cn22lsx90dfvprp";
-+    sha256 = "1as1ddq58spflzz5kxm0ni0xfpswrkkrncjpxyb3aw77gizcacgv";
-   };
+   outputs = [ "dev" "out" "doc" "bin" ];
  
-   outputs = [ "out" "man" "info" ];
-@@ -22,7 +23,7 @@ stdenv.mkDerivation rec {
-   makeFlags = "SHELL=/bin/sh GREP=grep";
+-  buildInputs = [ autoreconfHook nasm ];
++  nativeBuildInputs = [ nasm ];
  
-   meta = {
--    homepage = http://www.gnu.org/software/gzip/;
-+    homepage = https://www.gnu.org/software/gzip/;
-     description = "GNU zip compression program";
+   enableParallelBuilding = true;
  
-     longDescription =
