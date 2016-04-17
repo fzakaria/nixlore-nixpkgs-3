@@ -1,45 +1,42 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] qtpass: move to qmakeHook
-Date: Sun, 17 Apr 2016 00:18:44 +0000
-Message-ID: <14770.patch.f3384e5ea9fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] tpmmanager: move to qmake4Hook
+Date: Sun, 17 Apr 2016 00:18:45 +0000
+Message-ID: <14770.patch.bc428f9429d0@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/f3384e5ea9fbef6eeaad3f1046c1193d81dd2b05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/bc428f9429d0b5ac31e99cc190195749070945fd
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0cfff33f59131ec124b0e1c0de2a8a69ef4af896.
 ---
- pkgs/applications/misc/qtpass/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/applications/misc/tpmmanager/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/misc/qtpass/default.nix b/pkgs/applications/misc/qtpass/default.nix
-index 69730759d084..15f249ac9061 100644
---- a/pkgs/applications/misc/qtpass/default.nix
-+++ b/pkgs/applications/misc/qtpass/default.nix
+diff --git a/pkgs/applications/misc/tpmmanager/default.nix b/pkgs/applications/misc/tpmmanager/default.nix
+index 85a1c72b349d..09322b47506b 100644
+--- a/pkgs/applications/misc/tpmmanager/default.nix
++++ b/pkgs/applications/misc/tpmmanager/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, git, gnupg, makeQtWrapper, pass, qtbase, qtsvg, qttools }:
-+{ stdenv, fetchurl, git, gnupg, makeQtWrapper, pass, qtbase, qtsvg, qttools, qmakeHook }:
+-{ stdenv, fetchgit, qt4, trousers }:
++{ stdenv, fetchgit, qt4, qmake4Hook, trousers }:
  
  stdenv.mkDerivation rec {
-   name = "qtpass-${version}";
-@@ -9,12 +9,10 @@ stdenv.mkDerivation rec {
-     sha256 = "60b458062f54184057e55dbd9c93958a8bf845244ffd70b9cb31bf58697f0dc6";
+   version = "0.8.1";
+@@ -10,11 +10,9 @@ stdenv.mkDerivation rec {
+     sha256 = "24a606f88fed67ed0d0e61dc220295e9e1ab8db3ef3d028fa34b04ff30652d8e";
    };
  
--  buildInputs = [ git gnupg makeQtWrapper pass qtbase qtsvg qttools ];
-+  buildInputs = [ git gnupg makeQtWrapper pass qtbase qtsvg qttools qmakeHook ];
+-  buildInputs = [ qt4 trousers ];
++  nativeBuildInputs = [ qmake4Hook ];
  
--  configurePhase = ''
--    runHook preConfigure
--    qmake CONFIG+=release PREFIX=$out DESTDIR=$out
--    runHook postConfigure
-+  preConfigure = ''
-+    qmakeFlags="$qmakeFlags CONFIG+=release DESTDIR=$out"
-   '';
+-  preBuild = ''
+-    qmake -makefile PREFIX=\$out
+-    '';
++  buildInputs = [ qt4 trousers ];
  
    installPhase = ''
+     mkdir -p $out/bin
