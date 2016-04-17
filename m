@@ -1,15 +1,22 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS closure size reduction
-Date: Mon, 11 Apr 2016 10:39:27 +0000
-Message-ID: <7117.c208277905@nixpkgs.nixlore.dev>
-In-Reply-To: <7117@nixpkgs.nixlore.dev>
-References: <7117@nixpkgs.nixlore.dev>
+Subject: Re: Reduce MariaDB size
+Date: Sun, 17 Apr 2016 15:28:49 +0000
+Message-ID: <7114.c211044124@nixpkgs.nixlore.dev>
+In-Reply-To: <7114@nixpkgs.nixlore.dev>
+References: <7114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7117#issuecomment-208277905
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7114#issuecomment-211044124
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm really eager to see numbers once staging is merged. `pythonFull` went from 312M to 141M \o/
+Closing as the size is now acceptable:
+
+```
+$ cd nixpkgs
+$ nix-build . -A mariadb
+$ du -shL result
+135M    result
+```
