@@ -1,56 +1,59 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] fmit: move to qmakeHook
-Date: Sun, 17 Apr 2016 00:18:14 +0000
-Message-ID: <14770.patch.222c4a221eb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] iannix: move to qmakeHook
+Date: Sun, 17 Apr 2016 00:18:15 +0000
+Message-ID: <14770.patch.eb3a5a300213@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/222c4a221eb0ed6498d47562b51fe7b203984747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/eb3a5a300213f7bebade0ef60a7492b012f6b402
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 97d89ad7eee9dcfd17b696ebd69b30d242c2d3cb.
+This reverts commit bb543e1540e0e70180e60285b7a353f0c32dc101.
 ---
- pkgs/applications/audio/fmit/default.nix | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+ pkgs/applications/audio/iannix/default.nix | 10 +++-------
+ pkgs/top-level/all-packages.nix            |  2 +-
+ 2 files changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/audio/fmit/default.nix b/pkgs/applications/audio/fmit/default.nix
-index c27e049a4ae1..83367b83e480 100644
---- a/pkgs/applications/audio/fmit/default.nix
-+++ b/pkgs/applications/audio/fmit/default.nix
+diff --git a/pkgs/applications/audio/iannix/default.nix b/pkgs/applications/audio/iannix/default.nix
+index f17abf975218..83fd2b14ed2e 100644
+--- a/pkgs/applications/audio/iannix/default.nix
++++ b/pkgs/applications/audio/iannix/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, fftw, freeglut, qtbase, qtmultimedia
-+{ stdenv, fetchFromGitHub, fftw, freeglut, mesa_glu, qtbase, qtmultimedia, qmakeHook
- , alsaSupport ? true, alsaLib ? null
- , jackSupport ? false, libjack2 ? null
- , portaudioSupport ? false, portaudio ? null }:
-@@ -18,22 +18,17 @@ stdenv.mkDerivation rec {
-     owner = "gillesdegottex";
+-{ stdenv, fetchFromGitHub, alsaLib, pkgconfig, qt5
++{ stdenv, fetchFromGitHub, alsaLib, pkgconfig, qtbase, qtscript, qmakeHook
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -11,13 +11,9 @@ stdenv.mkDerivation rec {
+     sha256 = "184ydb9f1303v332k5k3f1ki7cb6nkxhh6ij0yn72v7dp7figrgj";
    };
  
--  buildInputs = [ fftw freeglut qtbase qtmultimedia ]
-+  buildInputs = [ fftw freeglut mesa_glu qtbase qtmultimedia qmakeHook ]
-     ++ stdenv.lib.optionals alsaSupport [ alsaLib ]
-     ++ stdenv.lib.optionals jackSupport [ libjack2 ]
-     ++ stdenv.lib.optionals portaudioSupport [ portaudio ];
+-    buildInputs = [ alsaLib pkgconfig qt5.qtbase qt5.qtscript ];
++  buildInputs = [ alsaLib pkgconfig qtbase qtscript qmakeHook ];
  
 -  configurePhase = ''
 -    runHook preConfigure
--    mkdir build
--    cd build
--    qmake \
-+  preConfigure = ''
-+    qmakeFlags="$qmakeFlags \
-       CONFIG+=${stdenv.lib.optionalString alsaSupport "acs_alsa"} \
-       CONFIG+=${stdenv.lib.optionalString jackSupport "acs_jack"} \
-       CONFIG+=${stdenv.lib.optionalString portaudioSupport "acs_portaudio"} \
--      PREFIX="$out" PREFIXSHORTCUT="$out" \
--      ../fmit.pro
+-    qmake PREFIX=/
 -    runHook postConfigure
-+      PREFIXSHORTCUT=$out"
-   '';
+-  '';
++  qmakeFlags = [ "PREFIX=/" ];
  
-   enableParallelBuilding = true;
+   installFlags = [ "INSTALL_ROOT=$(out)" ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dd2abaa4dc43..90d766c925a7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1939,7 +1939,7 @@ in
+ 
+   iasl = callPackage ../development/compilers/iasl { };
+ 
+-  iannix = callPackage ../applications/audio/iannix { };
++  iannix = qt5.callPackage ../applications/audio/iannix { };
+ 
+   icecast = callPackage ../servers/icecast { };
+ 
