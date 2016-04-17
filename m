@@ -1,79 +1,54 @@
-From: "Thomas Tuegel" <ttuegel@gmail.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] phonon: fix evaluation error
-Date: Sun, 17 Apr 2016 00:18:07 +0000
-Message-ID: <14770.patch.3ecbb214b6c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] qmake4Hook: init
+Date: Sun, 17 Apr 2016 00:18:08 +0000
+Message-ID: <14770.patch.065a7515a75e@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/3ecbb214b6c0f0571c5742357f80e2d11c2c5935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/065a7515a75e15b30840da31dc063564fa4335a4
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/phonon/default.nix | 54 +++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/development/libraries/phonon/default.nix
+ pkgs/development/libraries/qt-4.x/4.8/qmake-hook.sh | 11 +++++++++++
+ pkgs/top-level/all-packages.nix                     |  6 ++++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/libraries/qt-4.x/4.8/qmake-hook.sh
 
-diff --git a/pkgs/development/libraries/phonon/default.nix b/pkgs/development/libraries/phonon/default.nix
+diff --git a/pkgs/development/libraries/qt-4.x/4.8/qmake-hook.sh b/pkgs/development/libraries/qt-4.x/4.8/qmake-hook.sh
 new file mode 100644
-index 000000000000..3c731ca19e32
+index 000000000000..bf716a72d0fc
 --- /dev/null
-+++ b/pkgs/development/libraries/phonon/default.nix
-@@ -0,0 +1,54 @@
-+{ stdenv, fetchurl, cmake, mesa, pkgconfig, libpulseaudio
-+, qt4 ? null, automoc4 ? null
-+, qtbase ? null, qtquick1 ? null, qttools ? null
-+, debug ? false }:
++++ b/pkgs/development/libraries/qt-4.x/4.8/qmake-hook.sh
+@@ -0,0 +1,11 @@
++qmakeConfigurePhase() {
++    runHook preConfigure
 +
-+with stdenv.lib;
++    $QMAKE PREFIX=$out $qmakeFlags
 +
-+let
-+  v = "4.8.3";
-+  withQt5 = qtbase != null;
-+in
-+
-+assert withQt5 -> qtquick1 != null;
-+assert withQt5 -> qttools != null;
-+assert !withQt5 -> automoc4 != null;
-+
-+stdenv.mkDerivation rec {
-+  name = "phonon-${v}";
-+
-+  meta = {
-+    homepage = http://phonon.kde.org/;
-+    description = "Multimedia API for Qt";
-+    license = stdenv.lib.licenses.lgpl2;
-+    platforms = stdenv.lib.platforms.linux;
-+    maintainers = with stdenv.lib.maintainers; [ ttuegel ];
-+  };
-+
-+  src = fetchurl {
-+    url = "mirror://kde/stable/phonon/${v}/src/phonon-${v}.tar.xz";
-+    sha256 = "05nshngk03ln90vsjz44dx8al576f4vd5fvhs1l0jmx13jb9q551";
-+  };
-+
-+  buildInputs =
-+    [ mesa libpulseaudio ]
-+    ++ (if withQt5 then [ qtbase qtquick1 qttools ] else [ qt4 ]);
-+
-+  nativeBuildInputs =
-+    [ cmake pkgconfig ]
-+    ++ optional (!withQt5) automoc4;
-+
-+  NIX_CFLAGS_COMPILE = "-fPIC";
-+
-+  cmakeFlags =
-+    [ "-DCMAKE_BUILD_TYPE=${if debug then "Debug" else "Release"}" ]
-+    ++ optional withQt5 "-DPHONON_BUILD_PHONON4QT5=ON";
-+
-+  postPatch = ''
-+    sed -i PhononConfig.cmake.in \
-+        -e "/get_filename_component(rootDir/ s/^.*$//" \
-+        -e "s,\\(set(PHONON_INCLUDE_DIR\\).*$,\\1 \"''${!outputDev}/include\")," \
-+        -e "s,\\(set(PHONON_LIBRARY_DIR\\).*$,\\1 \"''${!outputLib}/lib\")," \
-+        -e "s,\\(set(PHONON_BUILDSYSTEM_DIR\\).*$,\\1 \"''${!outputDev}/share/phonon${if withQt5 then "4qt5" else ""}/buildsystem\"),"
-+  '';
++    runHook postConfigure
 +}
++
++export QMAKE=@qt4@/bin/qmake
++
++configurePhase=qmakeConfigurePhase
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aef36f574be1..dd2abaa4dc43 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8544,6 +8544,12 @@ in
+     inherit (pkgs.darwin.apple_sdk.frameworks) ApplicationServices OpenGL Cocoa AGL;
+   };
+ 
++  qmake48Hook = makeSetupHook
++    { substitutions = { qt4 = qt48; }; }
++    ../development/libraries/qt-4.x/4.8/qmake-hook.sh;
++
++  qmake4Hook = qmake48Hook;
++
+   qt48Full = appendToName "full" (qt48.override {
+     docs = true;
+     demos = true;
