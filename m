@@ -1,50 +1,75 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] openbrf: move to qmake4Hook
-Date: Sun, 17 Apr 2016 00:18:42 +0000
-Message-ID: <14770.patch.4e1d2d9afb34@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] qtbitcointrader: move to qmake4Hook
+Date: Sun, 17 Apr 2016 00:18:43 +0000
+Message-ID: <14770.patch.eeffa2202a66@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/4e1d2d9afb34cc2bf4cb14a4262848c1f24279a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/eeffa2202a6652e67a3fa2c6ba1234b2e963d530
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/openbrf/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ .../applications/misc/qtbitcointrader/default.nix | 15 ++++++++-------
+ pkgs/top-level/all-packages.nix                   |  4 +---
+ 2 files changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/misc/openbrf/default.nix b/pkgs/applications/misc/openbrf/default.nix
-index 478f02b970e5..70be67a4d288 100644
---- a/pkgs/applications/misc/openbrf/default.nix
-+++ b/pkgs/applications/misc/openbrf/default.nix
+diff --git a/pkgs/applications/misc/qtbitcointrader/default.nix b/pkgs/applications/misc/qtbitcointrader/default.nix
+index 8b527463b228..7de4e3e55a19 100644
+--- a/pkgs/applications/misc/qtbitcointrader/default.nix
++++ b/pkgs/applications/misc/qtbitcointrader/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, qt4, vcg, glew }:
-+{ stdenv, fetchFromGitHub, qt4, qmake4Hook, vcg, glew }:
+-{ stdenv, fetchFromGitHub, qt }:
++{ stdenv, fetchFromGitHub, qt4, qmake4Hook }:
  
- stdenv.mkDerivation {
-   name = "openbrf-2016-01-09";
-@@ -10,18 +10,16 @@ stdenv.mkDerivation {
-     sha256 = "0laikpz0ljz7l5fgapwj09ygizmvj1iywnpfgfd0i14j46s134xb";
+ let
+   version = "1.08.03";
+@@ -13,23 +13,24 @@ stdenv.mkDerivation {
+     sha256 = "0kxb0n11agqid0nyqdspfndm03b8l0nl8x4yx2hsrizs6m5z08h4";
    };
  
--  buildInputs = [ qt4 vcg glew ];
-+  buildInputs = [ qt4 qmake4Hook vcg glew ];
- 
-   enableParallelBuilding = true;
- 
-+  qmakeFlags = [ "openBrf.pro" ];
+-  buildInputs = [ qt ];
++  buildInputs = [ qt4 ];
 +
-   postPatch = ''
-     sed -i 's,^VCGLIB .*,VCGLIB = ${vcg}/include,' openBrf.pro
-   '';
++  nativeBuildHooks = [ qmake4Hook ];
+ 
+   postUnpack = "sourceRoot=\${sourceRoot}/src";
  
 -  configurePhase = ''
--    qmake PREFIX=$out openBrf.pro
--  '';
--
-   installPhase = ''
-     install -Dm755 openBrf $out/bin/openBrf
+-    qmake \
+-      PREFIX=$out \
++  preConfigure = ''
++    qmakeFlags="$qmakeFlags \
+       DESKTOPDIR=$out/share/applications \
+       ICONDIR=$out/share/pixmaps \
+-        QtBitcoinTrader_Desktop.pro
++    "
    '';
+ 
+   meta = with stdenv.lib;
+     { description = "Secure bitcoin trading client";
+       homepage = https://centrabit.com/;
+       license = licenses.lgpl3;
+-      platforms = qt.meta.platforms;
++      platforms = qt4.meta.platforms;
+       maintainers = [ maintainers.ehmry ];
+     };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 90d766c925a7..7ed4d8859c7f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14584,9 +14584,7 @@ in
+ 
+   qgroundcontrol = qt55.callPackage ../applications/science/robotics/qgroundcontrol { };
+ 
+-  qtbitcointrader = callPackage ../applications/misc/qtbitcointrader {
+-    qt = qt4;
+-  };
++  qtbitcointrader = callPackage ../applications/misc/qtbitcointrader { };
+ 
+   pahole = callPackage ../development/tools/misc/pahole {};
+ 
