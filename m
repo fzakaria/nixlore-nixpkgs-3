@@ -1,57 +1,43 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] sonic-visualiser: move to qmakeHook
-Date: Sun, 17 Apr 2016 00:18:18 +0000
-Message-ID: <14770.patch.395a4b819be6@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] focuswriter: move to qmake4Hook
+Date: Sun, 17 Apr 2016 00:18:19 +0000
+Message-ID: <14770.patch.448100fe83ac@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/395a4b819be6f59ec8fdb841071b0508e7b7c0be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/448100fe83ac36a4355f5fa9136c2c77aac1270e
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/sonic-visualiser/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/applications/editors/focuswriter/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/audio/sonic-visualiser/default.nix b/pkgs/applications/audio/sonic-visualiser/default.nix
-index ae7a39240a54..31a95c51fc50 100644
---- a/pkgs/applications/audio/sonic-visualiser/default.nix
-+++ b/pkgs/applications/audio/sonic-visualiser/default.nix
-@@ -3,7 +3,7 @@
- { stdenv, fetchurl, alsaLib, bzip2, fftw, libjack2, libX11, liblo
- , libmad, libogg, librdf, librdf_raptor, librdf_rasqal, libsamplerate
- , libsndfile, pkgconfig, libpulseaudio, makeQtWrapper, qtbase, redland
--, rubberband, serd, sord, vampSDK, fftwFloat
-+, qmakeHook, rubberband, serd, sord, vampSDK, fftwFloat
- }:
+diff --git a/pkgs/applications/editors/focuswriter/default.nix b/pkgs/applications/editors/focuswriter/default.nix
+index bc9163e63cb4..eedb674b472c 100644
+--- a/pkgs/applications/editors/focuswriter/default.nix
++++ b/pkgs/applications/editors/focuswriter/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, qt4, pkgconfig, hunspell}:
++{ stdenv, fetchurl, qt4, qmake4Hook, pkgconfig, hunspell }:
  
  stdenv.mkDerivation rec {
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+   name = "focuswriter-${version}";
+@@ -9,11 +9,11 @@ stdenv.mkDerivation rec {
+     sha256 = "1i58jxbiy95ijf81g8c3gwxhcg3irzssna3wv7vhrd57g4lcfj0w";
    };
  
-   buildInputs =
--    [ libsndfile qtbase fftw fftwFloat bzip2 librdf rubberband
-+    [ libsndfile qtbase qmakeHook fftw fftwFloat bzip2 librdf rubberband
-       libsamplerate vampSDK alsaLib librdf_raptor librdf_rasqal redland
-       serd
-       sord
-@@ -32,13 +32,12 @@ stdenv.mkDerivation rec {
-       libX11
-     ];
+-  buildInputs = [ qt4 pkgconfig hunspell ];
++  buildInputs = [ qt4 qmake4Hook pkgconfig hunspell ];
+   
+-  configurePhase = "qmake PREFIX=/";
++  qmakeFlags = [ "PREFIX=/" ];
  
--  nativeBuildInputs = [ makeQtWrapper ];
-+  nativeBuildInputs = [ makeQtWrapper qmakeHook ];
+-  installPhase = "make install INSTALL_ROOT=$out";
++  installFlags = [ "INSTALL_ROOT=$(out)" ];
  
--  buildPhase = ''
-+  configurePhase = ''
-     for i in sonic-visualiser svapp svcore svgui;
--      do cd $i && qmake -makefile PREFIX=$out && cd ..;
-+      do cd $i && qmake PREFIX=$out && cd ..;
-     done
--    make
-   '';
- 
-   installPhase = ''
+   meta = {
+     description = "Simple, distraction-free writing environment";
