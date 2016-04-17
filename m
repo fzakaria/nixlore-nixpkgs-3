@@ -1,20 +1,27 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Secure NFS configuration
-Date: Sun, 17 Apr 2016 20:19:18 +0000
-Message-ID: <14785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bundlerEnv: filter gemset groups
+Date: Sun, 17 Apr 2016 20:39:42 +0000
+Message-ID: <14786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14785
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14786
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In order to secure NFS configuration files like `/etc/hosts.{deny,allow}` would have to be filled with correct configuration data. The current NFS NixOS module does not allow one to configure these, so how is one supposed to deploy NFS on NixOS? 
-
-One could argue that it is not responsible to even give the suggestion that NFS is supported in any fashion on NixOS today. 
-
-See https://help.ubuntu.com/community/SettingUpNFSHowTo for documentation for Ubuntu NFS setup.
+###### Things done
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/14785
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14786
+base-commit: fbf36c510857aef75ba7bd80fc20fc68111ae496
