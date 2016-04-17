@@ -1,49 +1,57 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] qtscrobbler: move to qmake4Hook
-Date: Sun, 17 Apr 2016 00:18:17 +0000
-Message-ID: <14770.patch.22a09f1f71d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] sonic-visualiser: move to qmakeHook
+Date: Sun, 17 Apr 2016 00:18:18 +0000
+Message-ID: <14770.patch.395a4b819be6@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/22a09f1f71d656ada326ec7b9c958f6304d2714c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/395a4b819be6f59ec8fdb841071b0508e7b7c0be
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/qtscrobbler/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/applications/audio/sonic-visualiser/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/audio/qtscrobbler/default.nix b/pkgs/applications/audio/qtscrobbler/default.nix
-index e7108ebe4871..453da89953e0 100644
---- a/pkgs/applications/audio/qtscrobbler/default.nix
-+++ b/pkgs/applications/audio/qtscrobbler/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, withMtp ? true, libmtp, pkgconfig, which, qt4 }:
-+{ stdenv, lib, fetchurl, withMtp ? true, libmtp, pkgconfig, which, qt4, qmake4Hook }:
+diff --git a/pkgs/applications/audio/sonic-visualiser/default.nix b/pkgs/applications/audio/sonic-visualiser/default.nix
+index ae7a39240a54..31a95c51fc50 100644
+--- a/pkgs/applications/audio/sonic-visualiser/default.nix
++++ b/pkgs/applications/audio/sonic-visualiser/default.nix
+@@ -3,7 +3,7 @@
+ { stdenv, fetchurl, alsaLib, bzip2, fftw, libjack2, libX11, liblo
+ , libmad, libogg, librdf, librdf_raptor, librdf_rasqal, libsamplerate
+ , libsndfile, pkgconfig, libpulseaudio, makeQtWrapper, qtbase, redland
+-, rubberband, serd, sord, vampSDK, fftwFloat
++, qmakeHook, rubberband, serd, sord, vampSDK, fftwFloat
+ }:
  
  stdenv.mkDerivation rec {
-   name = "qtscrobbler-${version}";
-@@ -9,18 +9,16 @@ stdenv.mkDerivation rec {
-     sha256 = "01c8e48f616ed09504833d27d92fd62f455bd645ea2d1cc2a5f4c287d641daba";
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
    };
  
--  nativeBuildInputs = lib.optionals withMtp [ pkgconfig which ];
-+  nativeBuildInputs = [ qmake4Hook ] ++ lib.optionals withMtp [ pkgconfig which ];
-   buildInputs = [ qt4 ] ++ lib.optional withMtp libmtp;
+   buildInputs =
+-    [ libsndfile qtbase fftw fftwFloat bzip2 librdf rubberband
++    [ libsndfile qtbase qmakeHook fftw fftwFloat bzip2 librdf rubberband
+       libsamplerate vampSDK alsaLib librdf_raptor librdf_rasqal redland
+       serd
+       sord
+@@ -32,13 +32,12 @@ stdenv.mkDerivation rec {
+       libX11
+     ];
  
-   enableParallelBuilding = true;
+-  nativeBuildInputs = [ makeQtWrapper ];
++  nativeBuildInputs = [ makeQtWrapper qmakeHook ];
  
-   postPatch = ''
-     cd src
--    sed -i "s,/usr/local,$out," common.pri
-+    sed -i -e "s,/usr/local,$out," -e "s,/usr,," common.pri
+-  buildPhase = ''
++  configurePhase = ''
+     for i in sonic-visualiser svapp svcore svgui;
+-      do cd $i && qmake -makefile PREFIX=$out && cd ..;
++      do cd $i && qmake PREFIX=$out && cd ..;
+     done
+-    make
    '';
  
--  configurePhase = "qmake";
--
-   meta = with lib; {
-     description = "Qt based last.fm scrobbler";
-     longDescription = ''
+   installPhase = ''
