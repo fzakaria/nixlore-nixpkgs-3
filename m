@@ -1,48 +1,45 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] cool-retro-term: move to qmakeHook
-Date: Sun, 17 Apr 2016 00:18:31 +0000
-Message-ID: <14770.patch.1237d0b8208c@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] diffpdf: move to qmake4Hook
+Date: Sun, 17 Apr 2016 00:18:32 +0000
+Message-ID: <14770.patch.c6e6944b9590@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/1237d0b8208c41b11b0fd60fa7cf90b903d764b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/c6e6944b95900bb6ada78e1d25d3aebe40c9b751
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 44a2ca4a34ceb49b339ed8828d1ce6c5ecd493af.
 ---
- pkgs/applications/misc/cool-retro-term/default.nix | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+ pkgs/applications/misc/diffpdf/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/misc/cool-retro-term/default.nix b/pkgs/applications/misc/cool-retro-term/default.nix
-index 67b9b601139d..9ffa36adc123 100644
---- a/pkgs/applications/misc/cool-retro-term/default.nix
-+++ b/pkgs/applications/misc/cool-retro-term/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchgit, makeQtWrapper, qtbase, qtquick1, qmltermwidget,
--qtquickcontrols, qtgraphicaleffects }:
-+qtquickcontrols, qtgraphicaleffects, qmakeHook }:
+diff --git a/pkgs/applications/misc/diffpdf/default.nix b/pkgs/applications/misc/diffpdf/default.nix
+index aefa4f755b8e..666c3a40cdcc 100644
+--- a/pkgs/applications/misc/diffpdf/default.nix
++++ b/pkgs/applications/misc/diffpdf/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, qt4, poppler_qt4 }:
++{ stdenv, fetchurl, qt4, poppler_qt4, qmake4Hook }:
  
  stdenv.mkDerivation rec {
-   version = "1.0.0";
-@@ -17,15 +17,9 @@ stdenv.mkDerivation rec {
-   '';
+   version = "2.1.3";
+@@ -12,13 +12,12 @@ stdenv.mkDerivation rec {
+   patches = [ ./fix_path_poppler_qt4.patch ];
  
-   buildInputs = [ qtbase qtquick1 qmltermwidget qtquickcontrols qtgraphicaleffects ];
--  nativeBuildInputs = [ makeQtWrapper ];
-+  nativeBuildInputs = [ makeQtWrapper qmakeHook ];
+   buildInputs = [ qt4 poppler_qt4 ];
++  nativeBuildInputs = [ qmake4Hook ];
  
--  configurePhase = ''
--    runHook preConfigure
--    qmake PREFIX=$out
--    runHook postConfigure
--  '';
--
--  installPhase = "make -j $NIX_BUILD_CORES INSTALL_ROOT=$out install";
-+  installFlags = [ "INSTALL_ROOT=$(out)" ];
+-  preBuild = ''
++  preConfigure = ''
+     substituteInPlace diffpdf.pro --replace @@NIX_POPPLER_QT4@@ ${poppler_qt4}
+-    [ -e "*.qm" ] && make clean
+     lrelease diffpdf.pro
+-    qmake -makefile PREFIX=\$out
+-    '';
++  '';
  
-   preFixup = ''
-     mv $out/usr/share $out/share
+   installPhase = ''
+     mkdir -p $out/bin $out/share/man/man1
