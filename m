@@ -1,58 +1,51 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] communi: move to qmakeHook
-Date: Sun, 17 Apr 2016 00:18:56 +0000
-Message-ID: <14770.patch.6b6768f45566@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] linssid: move to qmakeHook
+Date: Sun, 17 Apr 2016 00:18:57 +0000
+Message-ID: <14770.patch.d52c326fd055@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/6b6768f455667f7006bcdaeec9c01293a23b86f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/d52c326fd0554442372d501488d28be8c0c57d07
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0fefa9939e5db2057d9e6418cb68946ca2a12721.
+This reverts commit cf3f891369655cd30431bd4f2975a46f8adb0167.
 ---
- .../applications/networking/irc/communi/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/applications/networking/linssid/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/networking/irc/communi/default.nix b/pkgs/applications/networking/irc/communi/default.nix
-index 4d2605acdc9e..4a8dc44dbf92 100644
---- a/pkgs/applications/networking/irc/communi/default.nix
-+++ b/pkgs/applications/networking/irc/communi/default.nix
+diff --git a/pkgs/applications/networking/linssid/default.nix b/pkgs/applications/networking/linssid/default.nix
+index 4cbc5c8c7967..d35c2e100e4c 100644
+--- a/pkgs/applications/networking/linssid/default.nix
++++ b/pkgs/applications/networking/linssid/default.nix
 @@ -1,4 +1,4 @@
--{ fetchgit, libcommuni, makeQtWrapper, qt5, stdenv }:
-+{ fetchgit, libcommuni, makeQtWrapper, qtbase, qmakeHook, stdenv }:
+-{ stdenv, fetchurl, qtbase, qtsvg, pkgconfig, boost, wirelesstools, iw, qwt6 }:
++{ stdenv, fetchurl, qtbase, qtsvg, qmakeHook, pkgconfig, boost, wirelesstools, iw, qwt6 }:
  
  stdenv.mkDerivation rec {
-   name = "communi-${version}";
-@@ -10,23 +10,22 @@ stdenv.mkDerivation rec {
-     sha256 = "0gk6gck09zb44qfsal7bs4ln2vl9s9x3vfxh7jvfc7mmf7l3sspd";
+   name = "linssid-${version}";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "13d35rlcjncd8lx3khkgn9x8is2xjd5fp6ns5xsn3w6l4xj9b4gl";
    };
  
--  nativeBuildInputs = [ makeQtWrapper ];
-+  nativeBuildInputs = [ makeQtWrapper qmakeHook ];
+-  buildInputs = [ qtbase qtsvg pkgconfig boost qwt6 ];
++  buildInputs = [ qtbase qtsvg pkgconfig boost qwt6 qmakeHook ];
  
--  buildInputs = [ libcommuni qt5.qtbase ];
-+  buildInputs = [ libcommuni qtbase ];
+   patches = [ ./0001-unbundled-qwt.patch ];
  
-   enableParallelBuild = true;
+@@ -27,12 +27,6 @@ stdenv.mkDerivation rec {
+     rm -fr qwt-lib
+   '';
  
 -  configurePhase = ''
 -    runHook preConfigure
-+  preConfigure = ''
-     export QMAKEFEATURES=${libcommuni}/features
--    qmake -r \
-+    qmakeFlags="$qmakeFlags \
-       COMMUNI_INSTALL_PREFIX=$out \
-       COMMUNI_INSTALL_BINS=$out/bin \
-       COMMUNI_INSTALL_PLUGINS=$out/lib/communi/plugins \
-       COMMUNI_INSTALL_ICONS=$out/share/icons/hicolor \
-       COMMUNI_INSTALL_DESKTOP=$out/share/applications \
-       COMMUNI_INSTALL_THEMES=$out/share/communi/themes
+-    qmake linssid.pro
 -    runHook postConfigure
-+    "
-   '';
- 
-   postInstall = ''
+-  '';
+-
+   meta = with stdenv.lib; {
+     description = "Graphical wireless scanning for Linux";
+     homepage = http://sourceforge.net/projects/linssid/;
