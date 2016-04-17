@@ -1,53 +1,46 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] qtpfsgui: move to qmake4Hook
-Date: Sun, 17 Apr 2016 00:18:29 +0000
-Message-ID: <14770.patch.0ca9ad08b4b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] rapcad: move to qmakeHook
+Date: Sun, 17 Apr 2016 00:18:30 +0000
+Message-ID: <14770.patch.6995d0193920@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/0ca9ad08b4b0c9167d405288db6acdb790b2ac19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/6995d0193920685294f97f2b79e3c39b14e985ae
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 38d5c07b1447e807ab4723a271cbfcfece22c3df.
 ---
- pkgs/applications/graphics/qtpfsgui/default.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ pkgs/applications/graphics/rapcad/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/graphics/qtpfsgui/default.nix b/pkgs/applications/graphics/qtpfsgui/default.nix
-index efa245cc7e9a..5223ae14c63e 100644
---- a/pkgs/applications/graphics/qtpfsgui/default.nix
-+++ b/pkgs/applications/graphics/qtpfsgui/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, qt4, exiv2, openexr, fftwSinglePrec, libtiff, ilmbase }:
-+{stdenv, fetchurl, qt4, qmake4Hook, exiv2, openexr, fftwSinglePrec, libtiff, ilmbase }:
+diff --git a/pkgs/applications/graphics/rapcad/default.nix b/pkgs/applications/graphics/rapcad/default.nix
+index 90cb360e7d57..d5d6e27219fa 100644
+--- a/pkgs/applications/graphics/rapcad/default.nix
++++ b/pkgs/applications/graphics/rapcad/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchgit, cgal, boost, gmp, mpfr, flex, bison, dxflib, readline
+-, qtbase
++, qtbase, qmakeHook, mesa_glu
+ }:
  
  stdenv.mkDerivation rec {
-   name = "qtpfsgui-1.9.3";
-@@ -9,15 +9,19 @@ stdenv.mkDerivation rec {
+@@ -12,14 +12,7 @@ stdenv.mkDerivation rec {
+     sha256 = "15c18jvgbwyrfhv7r35ih0gzx35vjlsbi984h1sckgh2z17hjq8l";
    };
  
-   buildInputs = [ qt4 exiv2 openexr fftwSinglePrec libtiff ];
-+  nativeBuildInputs = [ qmake4Hook ];
- 
+-  buildInputs = [ qtbase cgal boost gmp mpfr flex bison dxflib readline ];
+-
 -  configurePhase = ''
-+  preConfigure = ''
-     export CPATH="${ilmbase}/include/OpenEXR:$CPATH"
--    qmake PREFIX=$out EXIV2PATH=${exiv2}/include/exiv2  \
--      OPENEXRDIR=${openexr}/include/OpenEXR             \
--      FFTW3DIR=${fftwSinglePrec}/include                \
--      LIBTIFFDIR=${libtiff}/include
-   '';
+-    runHook preConfigure
+-    qmake
+-    sed -e "s@/usr/@$out/@g" -i $(find . -name Makefile)
+-    runHook postConfigure
+-  '';
++  buildInputs = [ qtbase qmakeHook cgal boost gmp mpfr flex bison dxflib readline mesa_glu ];
  
-+  qmakeFlags = [
-+    "EXIV2PATH=${exiv2}/include/exiv2"
-+    "OPENEXRDIR=${openexr}/include/OpenEXR"
-+    "FFTW3DIR=${fftwSinglePrec}/include"
-+    "LIBTIFFDIR=${libtiff}/include"
-+  ];
-+
    meta = {
-     homepage = http://qtpfsgui.sourceforge.net/;
-     description = "Qtpfsqui, a graphical application for high dynamic range (HDR) imaging";
+     license = stdenv.lib.licenses.gpl3;
