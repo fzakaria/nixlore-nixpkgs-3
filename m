@@ -1,17 +1,20 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Search path fixes, v2
-Date: Sun, 17 Apr 2016 19:53:41 +0000
-Message-ID: <14694.c211099279@nixpkgs.nixlore.dev>
-In-Reply-To: <14694@nixpkgs.nixlore.dev>
-References: <14694@nixpkgs.nixlore.dev>
+Subject: Secure NFS configuration
+Date: Sun, 17 Apr 2016 20:19:18 +0000
+Message-ID: <14785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14694#issuecomment-211099279
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14785
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar I don't have any strong opinions. On the surface, that sounds nice though.
+In order to secure NFS configuration files like `/etc/hosts.{deny,allow}` would have to be filled with correct configuration data. The current NFS NixOS module does not allow one to configure these, so how is one supposed to deploy NFS on NixOS? 
 
-/cc @edolstra -- I figure you might have opinions wrt https://github.com/NixOS/nixpkgs/pull/14694#issuecomment-211098084.
+One could argue that it is not responsible to even give the suggestion that NFS is supported in any fashion on NixOS today. 
+
+See https://help.ubuntu.com/community/SettingUpNFSHowTo for documentation for Ubuntu NFS setup.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14785
