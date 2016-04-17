@@ -1,48 +1,50 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] retroshare06: move to qmake4Hook
-Date: Sun, 17 Apr 2016 00:19:00 +0000
-Message-ID: <14770.patch.2f2e9b06b509@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] retroshare: move to qmake4Hook
+Date: Sun, 17 Apr 2016 00:19:01 +0000
+Message-ID: <14770.patch.04e1b8eac42c@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/2f2e9b06b5098bb5b65bea7144f62a006b306dcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/04e1b8eac42c90c213f7ffc880a29b3e78e73f5f
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/p2p/retroshare/0.6.nix | 10 +++++-----
- pkgs/top-level/all-packages.nix                     |  4 +---
+ .../applications/networking/p2p/retroshare/default.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix                        |  4 +---
  2 files changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/networking/p2p/retroshare/0.6.nix b/pkgs/applications/networking/p2p/retroshare/0.6.nix
-index 020d00170531..67028fb5dec1 100644
---- a/pkgs/applications/networking/p2p/retroshare/0.6.nix
-+++ b/pkgs/applications/networking/p2p/retroshare/0.6.nix
+diff --git a/pkgs/applications/networking/p2p/retroshare/default.nix b/pkgs/applications/networking/p2p/retroshare/default.nix
+index e7fe79d66a56..314d0557e9f9 100644
+--- a/pkgs/applications/networking/p2p/retroshare/default.nix
++++ b/pkgs/applications/networking/p2p/retroshare/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, cmake, qt, libupnp, gpgme, gnome3, glib, libssh, pkgconfig, protobuf, bzip2
-+{ stdenv, fetchFromGitHub, cmake, qt4, qmake4Hook, libupnp, gpgme, gnome3, glib, libssh, pkgconfig, protobuf, bzip2
- , libXScrnSaver, speex, curl, libxml2, libxslt, sqlcipher, libmicrohttpd, opencv }:
+-{ stdenv, fetchurl, cmake, qt, libupnp, gpgme, gnome3, glib, libssh, pkgconfig, protobuf, bzip2
++{ stdenv, fetchurl, cmake, qt4, qmake4Hook, libupnp, gpgme, gnome3, glib, libssh, pkgconfig, protobuf, bzip2
+ , libXScrnSaver, speex, curl, libxml2, libxslt }:
  
  stdenv.mkDerivation {
-@@ -11,7 +11,7 @@ stdenv.mkDerivation {
-     sha256 = "189qndkfq9kgv3qi3wx8ivla4j8fxr4iv7c8y9rjrjaz8jwdkn5x";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation {
+     sha256 = "0l2n4pr1hq66q6qa073hrdx3s3d7iw54z8ay1zy82zhk2rwhsavp";
    };
  
--  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/glib-2.0 -I${glib.dev}/lib/glib-2.0/include -I${libxml2.dev}/include/libxml2 -I${sqlcipher}/include/sqlcipher";
-+  NIX_CFLAGS_COMPILE = [ "-I${glib.dev}/include/glib-2.0" "-I${glib.dev}/lib/glib-2.0/include" "-I${libxml2.dev}/include/libxml2" "-I${sqlcipher}/include/sqlcipher" ];
+-  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/glib-2.0 -I${glib.dev}/lib/glib-2.0/include -I${libxml2.dev}/include/libxml2";
++  NIX_CFLAGS_COMPILE = [ "-I${glib.dev}/include/glib-2.0" "-I${glib.dev}/lib/glib-2.0/include" "-I${libxml2.dev}/include/libxml2" ];
  
    patchPhase = ''
-     # Fix build error
-@@ -29,11 +29,11 @@ stdenv.mkDerivation {
-   #    retroshare-gui/src/retroshare-gui.pro \
-   #    retroshare-nogui/src/retroshare-nogui.pro
+     sed -i 's/UpnpString_get_String(es_event->PublisherUrl)/es_event->PublisherUrl/' \
+@@ -22,13 +22,13 @@ stdenv.mkDerivation {
+       libretroshare/src/rsserver/rsinit.cc
+   '';
  
 -  buildInputs = [ speex qt libupnp gpgme gnome3.libgnome_keyring glib libssh pkgconfig
-+  buildInputs = [ speex qt4 libupnp gpgme gnome3.libgnome_keyring glib libssh pkgconfig qmake4Hook
-                   protobuf bzip2 libXScrnSaver curl libxml2 libxslt sqlcipher libmicrohttpd opencv ];
++  buildInputs = [ speex qt4 qmake4Hook libupnp gpgme gnome3.libgnome_keyring glib libssh pkgconfig
+                   protobuf bzip2 libXScrnSaver curl libxml2 libxslt ];
+ 
+   sourceRoot = "retroshare-0.5.5/src";
  
 -  configurePhase = ''
 -    qmake PREFIX=$out DESTDIR=$out RetroShare.pro
@@ -50,19 +52,19 @@ index 020d00170531..67028fb5dec1 100644
 +    qmakeFlags="$qmakeFlags DESTDIR=$out"
    '';
  
-   enableParallelBuilding = true;
+   postInstall = ''
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7ed4d8859c7f..78c4e3d3fdcc 100644
+index 78c4e3d3fdcc..510ccc46e8c2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13660,9 +13660,7 @@ in
-     qt = qt4;
-   };
+@@ -13656,9 +13656,7 @@ in
  
--  retroshare06 = lowPrio (callPackage ../applications/networking/p2p/retroshare/0.6.nix {
+   remotebox = callPackage ../applications/virtualization/remotebox { };
+ 
+-  retroshare = callPackage ../applications/networking/p2p/retroshare {
 -    qt = qt4;
--  });
-+  retroshare06 = lowPrio (callPackage ../applications/networking/p2p/retroshare/0.6.nix { });
+-  };
++  retroshare = callPackage ../applications/networking/p2p/retroshare { };
  
-   RhythmDelay = callPackage ../applications/audio/RhythmDelay { };
+   retroshare06 = lowPrio (callPackage ../applications/networking/p2p/retroshare/0.6.nix { });
  
