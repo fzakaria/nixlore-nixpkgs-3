@@ -1,46 +1,48 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] rapcad: move to qmakeHook
-Date: Sun, 17 Apr 2016 00:18:30 +0000
-Message-ID: <14770.patch.6995d0193920@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] cool-retro-term: move to qmakeHook
+Date: Sun, 17 Apr 2016 00:18:31 +0000
+Message-ID: <14770.patch.1237d0b8208c@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/6995d0193920685294f97f2b79e3c39b14e985ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/1237d0b8208c41b11b0fd60fa7cf90b903d764b9
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 38d5c07b1447e807ab4723a271cbfcfece22c3df.
+This reverts commit 44a2ca4a34ceb49b339ed8828d1ce6c5ecd493af.
 ---
- pkgs/applications/graphics/rapcad/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/applications/misc/cool-retro-term/default.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/graphics/rapcad/default.nix b/pkgs/applications/graphics/rapcad/default.nix
-index 90cb360e7d57..d5d6e27219fa 100644
---- a/pkgs/applications/graphics/rapcad/default.nix
-+++ b/pkgs/applications/graphics/rapcad/default.nix
+diff --git a/pkgs/applications/misc/cool-retro-term/default.nix b/pkgs/applications/misc/cool-retro-term/default.nix
+index 67b9b601139d..9ffa36adc123 100644
+--- a/pkgs/applications/misc/cool-retro-term/default.nix
++++ b/pkgs/applications/misc/cool-retro-term/default.nix
 @@ -1,5 +1,5 @@
- { stdenv, fetchgit, cgal, boost, gmp, mpfr, flex, bison, dxflib, readline
--, qtbase
-+, qtbase, qmakeHook, mesa_glu
- }:
+ { stdenv, fetchgit, makeQtWrapper, qtbase, qtquick1, qmltermwidget,
+-qtquickcontrols, qtgraphicaleffects }:
++qtquickcontrols, qtgraphicaleffects, qmakeHook }:
  
  stdenv.mkDerivation rec {
-@@ -12,14 +12,7 @@ stdenv.mkDerivation rec {
-     sha256 = "15c18jvgbwyrfhv7r35ih0gzx35vjlsbi984h1sckgh2z17hjq8l";
-   };
+   version = "1.0.0";
+@@ -17,15 +17,9 @@ stdenv.mkDerivation rec {
+   '';
  
--  buildInputs = [ qtbase cgal boost gmp mpfr flex bison dxflib readline ];
--
+   buildInputs = [ qtbase qtquick1 qmltermwidget qtquickcontrols qtgraphicaleffects ];
+-  nativeBuildInputs = [ makeQtWrapper ];
++  nativeBuildInputs = [ makeQtWrapper qmakeHook ];
+ 
 -  configurePhase = ''
 -    runHook preConfigure
--    qmake
--    sed -e "s@/usr/@$out/@g" -i $(find . -name Makefile)
+-    qmake PREFIX=$out
 -    runHook postConfigure
 -  '';
-+  buildInputs = [ qtbase qmakeHook cgal boost gmp mpfr flex bison dxflib readline mesa_glu ];
+-
+-  installPhase = "make -j $NIX_BUILD_CORES INSTALL_ROOT=$out install";
++  installFlags = [ "INSTALL_ROOT=$(out)" ];
  
-   meta = {
-     license = stdenv.lib.licenses.gpl3;
+   preFixup = ''
+     mv $out/usr/share $out/share
