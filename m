@@ -1,42 +1,39 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] texstudio: move to qmake4Hook
-Date: Sun, 17 Apr 2016 00:18:21 +0000
-Message-ID: <14770.patch.6d96f2f3b472@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] tiled: move to qmakeHook
+Date: Sun, 17 Apr 2016 00:18:22 +0000
+Message-ID: <14770.patch.de7d8e64cf18@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/6d96f2f3b4722b894d1338fc75410f02f2be4352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/de7d8e64cf1895fa3153608295400e3b70a64b5e
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/texstudio/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/applications/editors/tiled/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/texstudio/default.nix b/pkgs/applications/editors/texstudio/default.nix
-index 4b0cccae3648..4accf1cad677 100644
---- a/pkgs/applications/editors/texstudio/default.nix
-+++ b/pkgs/applications/editors/texstudio/default.nix
+diff --git a/pkgs/applications/editors/tiled/default.nix b/pkgs/applications/editors/tiled/default.nix
+index 059b85cee5f7..e4b2f0461c24 100644
+--- a/pkgs/applications/editors/tiled/default.nix
++++ b/pkgs/applications/editors/tiled/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, qt4, poppler_qt4, zlib, pkgconfig}:
-+{ stdenv, fetchurl, qt4, qmake4Hook, poppler_qt4, zlib, pkgconfig}:
+-{ stdenv, fetchurl, qtbase, qttools, pkgconfig, python }:
++{ stdenv, fetchurl, qtbase, qttools, qmakeHook, pkgconfig, python }:
  
- stdenv.mkDerivation rec {
-   pname = "texstudio";
-@@ -11,11 +11,9 @@ stdenv.mkDerivation rec {
-     sha256 = "1smmc4xqs8x8qzp6iqj2wr4xarfnxxxp6rq6chx1kb256w75jwfw";
+ let
+   version = "0.12.3";
+@@ -13,9 +13,7 @@ stdenv.mkDerivation rec {
+     inherit sha256;
    };
  
--  buildInputs = [ qt4 poppler_qt4 zlib pkgconfig];
-+  buildInputs = [ qt4 qmake4Hook poppler_qt4 zlib pkgconfig ];
+-  buildInputs = [ qtbase qttools pkgconfig python ];
+-
+-  preConfigure = "qmake -r PREFIX=$out";
++  buildInputs = [ qtbase qttools qmakeHook pkgconfig python ];
  
--  preConfigure = ''
--    qmake PREFIX=$out NO_APPDATA=True texstudio.pro
--  '';
-+  qmakeFlags = [ "NO_APPDATA=True" ];
- 
-   meta = with stdenv.lib; {
-     description = "TeX and LaTeX editor";
+   meta = {
+     description = "A free, easy to use and flexible tile map editor";
