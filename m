@@ -1,44 +1,49 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] openscad: move to qmake4Hook
-Date: Sun, 17 Apr 2016 00:18:27 +0000
-Message-ID: <14770.patch.0b6a6c903ea8@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] phototonic: move to qmakeHook
+Date: Sun, 17 Apr 2016 00:18:28 +0000
+Message-ID: <14770.patch.6dc6a549c87c@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/0b6a6c903ea89e3883faca30c2a8b9cbef225505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/6dc6a549c87c43d780b96c100a9ddf4573a44e10
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit a0dd8d5afed35629c1055661d9262c64fc472402.
 ---
- pkgs/applications/graphics/openscad/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/applications/graphics/phototonic/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/graphics/openscad/default.nix b/pkgs/applications/graphics/openscad/default.nix
-index 7557e19896ff..f3b16a304608 100644
---- a/pkgs/applications/graphics/openscad/default.nix
-+++ b/pkgs/applications/graphics/openscad/default.nix
+diff --git a/pkgs/applications/graphics/phototonic/default.nix b/pkgs/applications/graphics/phototonic/default.nix
+index 4ed3a424031d..4782376d1e0b 100644
+--- a/pkgs/applications/graphics/phototonic/default.nix
++++ b/pkgs/applications/graphics/phototonic/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, qt4, bison, flex, eigen, boost, mesa, glew, opencsg, cgal
-+{ stdenv, fetchurl, qt4, qmake4Hook, bison, flex, eigen, boost, mesa, glew, opencsg, cgal
- , mpfr, gmp, glib, pkgconfig, harfbuzz, qscintilla, gettext
- }:
+-{ stdenv, fetchFromGitHub, qtbase, exiv2 }:
++{ stdenv, fetchFromGitHub, qtbase, qmakeHook, exiv2 }:
  
-@@ -12,13 +12,11 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+   name = "phototonic-${version}";
+@@ -14,16 +14,12 @@ stdenv.mkDerivation rec {
    };
  
-   buildInputs = [
--    qt4 bison flex eigen boost mesa glew opencsg cgal mpfr gmp glib
-+    qt4 qmake4Hook bison flex eigen boost mesa glew opencsg cgal mpfr gmp glib
-     pkgconfig harfbuzz qscintilla gettext
-   ];
+   buildInputs = [ qtbase exiv2 ];
++  nativeBuildInputs = [ qmakeHook ];
  
 -  configurePhase = ''
--    qmake PREFIX="$out" VERSION=${version}
--  '';
-+  qmakeFlags = [ "VERSION=${version}" ];
+-    runHook preConfigure
+-    sed -i 's;/usr;;' phototonic.pro
+-    qmake PREFIX=""
+-    runHook postConfigure
++  preConfigure = ''
++    sed -i 's;/usr;$$PREFIX/;g' phototonic.pro
+   '';
  
-   doCheck = false;
- 
+-  installFlags = [ "INSTALL_ROOT=$(out)" ];
+-
+   meta = with stdenv.lib; {
+     description = "An image viewer and organizer";
+     homepage = http://oferkv.github.io/phototonic/;
