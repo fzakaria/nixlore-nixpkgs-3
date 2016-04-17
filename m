@@ -1,42 +1,40 @@
 From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] gtk3: 3.18.5 -> 3.20.0
-Date: Sun, 17 Apr 2016 00:17:38 +0000
-Message-ID: <14770.patch.325cfb219280@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] cantarell-fonts: 0.0.17 -> 0.0.24
+Date: Sun, 17 Apr 2016 00:17:39 +0000
+Message-ID: <14770.patch.972fd22fe4dc@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/325cfb219280bb9f6a5be39290750775572156fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/972fd22fe4dc38ee3a0bc1658b1f8dd366df3a20
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gtk+/3.x.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/data/fonts/cantarell-fonts/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
-index a2da4c7b0339..a8b0118567a0 100644
---- a/pkgs/development/libraries/gtk+/3.x.nix
-+++ b/pkgs/development/libraries/gtk+/3.x.nix
-@@ -11,8 +11,8 @@ assert cupsSupport -> cups != null;
- with stdenv.lib;
+diff --git a/pkgs/data/fonts/cantarell-fonts/default.nix b/pkgs/data/fonts/cantarell-fonts/default.nix
+index 34434f601720..65df7fc1f95a 100644
+--- a/pkgs/data/fonts/cantarell-fonts/default.nix
++++ b/pkgs/data/fonts/cantarell-fonts/default.nix
+@@ -1,11 +1,13 @@
+ { stdenv, fetchurl }:
  
- let
--  ver_maj = "3.18";
--  ver_min = "5";
-+  ver_maj = "3.20";
-+  ver_min = "0";
-   version = "${ver_maj}.${ver_min}";
- in
- stdenv.mkDerivation rec {
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+-stdenv.mkDerivation {
+-  name = "cantarell-fonts-0.0.17";
++stdenv.mkDerivation rec {
++  major = "0.0";
++  minor = "24";
++  name = "cantarell-fonts-${major}.${minor}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gtk+/${ver_maj}/gtk+-${version}.tar.xz";
--    sha256 = "107aeb9a4244ce3c044becdd6dffc32d83202595181597180d4c736302a71852";
-+    sha256 = "00yqlqxzhpizdbg71g3gqlgch9gsp36ln1ybdiiwi7lmdr53lg8w";
+-    url = mirror://gnome/sources/cantarell-fonts/0.0/cantarell-fonts-0.0.17.tar.xz;
+-    sha256 = "0kx05fw1i11zcqx5yv9y9iprpl49k51sibz86bc58a50n1w6gcwn";
++    url = "mirror://gnome/sources/cantarell-fonts/${major}/${name}.tar.xz";
++    sha256 = "0r4jnc2x9yncf40lixjb1pqgpq8rzbi2fz33pshlqzjgx2d69bcw";
    };
  
-   outputs = [ "dev" "out" ];
+   meta = {
