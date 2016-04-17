@@ -1,15 +1,15 @@
 From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] [RFC/WIP] multiple-outputs: Change the order of outputs to have binaries in the primary output
-Date: Sun, 17 Apr 2016 01:04:03 +0000
-Message-ID: <14766.c210933581@nixpkgs.nixlore.dev>
-In-Reply-To: <14766@nixpkgs.nixlore.dev>
-References: <14766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sssd: init at 1.13.3
+Date: Sun, 17 Apr 2016 03:33:54 +0000
+Message-ID: <14697.c210947636@nixpkgs.nixlore.dev>
+In-Reply-To: <14697@nixpkgs.nixlore.dev>
+References: <14697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14766#issuecomment-210933581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14697#issuecomment-210947636
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I built `closures.smallContainer.x86_64-linux` and the minimal installation CD successfully (way better than I expected...). There are some minor evaluation errors exposed by this series (e.g. GHC using a version of gmp that is not split) that I need to deal with.
+The `ld.so.conf` thing is probably not going to be well received. Instead what could work is to patch `glibc` to search for the NSS modules in say, `/run/nss-modules` and then have a NixOS module to populate that if SSSD is enabled. This is similar to how OpenGL drivers are handled on NixOS.
