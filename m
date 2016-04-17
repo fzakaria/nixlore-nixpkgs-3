@@ -1,41 +1,40 @@
-From: "Damien Cassou" <damien@cassou.me>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] gegl: 0.3.0-20140619 -> 0.3.6
-Date: Sun, 17 Apr 2016 00:17:41 +0000
-Message-ID: <14770.patch.914e193dba94@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] gtk3: maintenance update 3.20.0 -> 3.20.3
+Date: Sun, 17 Apr 2016 00:17:42 +0000
+Message-ID: <14770.patch.802f830b2af1@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/914e193dba94a8e3d65a46c53b0874398b7a205d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/802f830b2af18feb8cebe0c71323dadb5e407829
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gegl/3.0.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/gtk+/3.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gegl/3.0.nix b/pkgs/development/libraries/gegl/3.0.nix
-index 575e2d562aad..1ca0a2b59257 100644
---- a/pkgs/development/libraries/gegl/3.0.nix
-+++ b/pkgs/development/libraries/gegl/3.0.nix
-@@ -1,13 +1,12 @@
--{ stdenv, fetchgit, pkgconfig, glib, babl, libpng, cairo, libjpeg, which
-+{ stdenv, fetchurl, pkgconfig, glib, babl, libpng, cairo, libjpeg, which
- , librsvg, pango, gtk, bzip2, intltool, libtool, automake, autoconf, json_glib }:
+diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
+index a8b0118567a0..dcbf0b4a47c1 100644
+--- a/pkgs/development/libraries/gtk+/3.x.nix
++++ b/pkgs/development/libraries/gtk+/3.x.nix
+@@ -12,7 +12,7 @@ with stdenv.lib;
  
+ let
+   ver_maj = "3.20";
+-  ver_min = "0";
++  ver_min = "3";
+   version = "${ver_maj}.${ver_min}";
+ in
  stdenv.mkDerivation rec {
--  name = "gegl-0.3.0-20140619";
-+  name = "gegl-0.3.6";
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
  
--  src = fetchgit {
--    url = "https://git.gnome.org/browse/gegl";
--    sha256 = "1rjmv2y7z34zrnlqczmmh0bm724iszzdf6jpibszxnp3w0npwjrb";
--    rev = "0014eb1bad50244314ed09592fe57efa9322678c";
-+  src = fetchurl {
-+    url = "http://download.gimp.org/pub/gegl/0.3/${name}.tar.bz2";
-+    sha256 = "08m7dlf2kwmp7jw3qskwxas192swhn1g4jcd8aldg9drfjygprvh";
+   src = fetchurl {
+     url = "mirror://gnome/sources/gtk+/${ver_maj}/gtk+-${version}.tar.xz";
+-    sha256 = "00yqlqxzhpizdbg71g3gqlgch9gsp36ln1ybdiiwi7lmdr53lg8w";
++    sha256 = "3834f3bf23b260b3e5ebfea41102e2026a8af29e36c3620edf4a5cf05e82f694";
    };
  
-   configureScript = "./autogen.sh";
+   outputs = [ "dev" "out" ];
