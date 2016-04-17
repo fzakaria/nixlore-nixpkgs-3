@@ -1,59 +1,52 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] iannix: move to qmakeHook
-Date: Sun, 17 Apr 2016 00:18:15 +0000
-Message-ID: <14770.patch.eb3a5a300213@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] keyfinder: move to qmakeHook
+Date: Sun, 17 Apr 2016 00:18:16 +0000
+Message-ID: <14770.patch.c579c21b04d0@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/eb3a5a300213f7bebade0ef60a7492b012f6b402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/c579c21b04d0607c4f895db9c42232958461de70
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit bb543e1540e0e70180e60285b7a353f0c32dc101.
+This reverts commit 6d9147abab8840c61b14be13aa029ff9275cb700.
 ---
- pkgs/applications/audio/iannix/default.nix | 10 +++-------
- pkgs/top-level/all-packages.nix            |  2 +-
- 2 files changed, 4 insertions(+), 8 deletions(-)
+ pkgs/applications/audio/keyfinder/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/audio/iannix/default.nix b/pkgs/applications/audio/iannix/default.nix
-index f17abf975218..83fd2b14ed2e 100644
---- a/pkgs/applications/audio/iannix/default.nix
-+++ b/pkgs/applications/audio/iannix/default.nix
+diff --git a/pkgs/applications/audio/keyfinder/default.nix b/pkgs/applications/audio/keyfinder/default.nix
+index 049920d28079..0cacd7724939 100644
+--- a/pkgs/applications/audio/keyfinder/default.nix
++++ b/pkgs/applications/audio/keyfinder/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, alsaLib, pkgconfig, qt5
-+{ stdenv, fetchFromGitHub, alsaLib, pkgconfig, qtbase, qtscript, qmakeHook
- }:
+-{ stdenv, fetchFromGitHub, libav_0_8, libkeyfinder, qtbase, qtxmlpatterns, taglib }:
++{ stdenv, fetchFromGitHub, libav_0_8, libkeyfinder, qtbase, qtxmlpatterns, qmakeHook, taglib }:
  
  stdenv.mkDerivation rec {
-@@ -11,13 +11,9 @@ stdenv.mkDerivation rec {
-     sha256 = "184ydb9f1303v332k5k3f1ki7cb6nkxhh6ij0yn72v7dp7figrgj";
+   name = "keyfinder-${version}";
+@@ -11,21 +11,14 @@ stdenv.mkDerivation rec {
+     owner = "ibsh";
    };
  
--    buildInputs = [ alsaLib pkgconfig qt5.qtbase qt5.qtscript ];
-+  buildInputs = [ alsaLib pkgconfig qtbase qtscript qmakeHook ];
+-  buildInputs = [ libav_0_8 libkeyfinder qtbase qtxmlpatterns taglib ];
++  buildInputs = [ libav_0_8 libkeyfinder qtbase qtxmlpatterns qmakeHook taglib ];
+ 
+   postPatch = ''
+     substituteInPlace is_KeyFinder.pro \
+        --replace "keyfinder.0" "keyfinder" \
+-       --replace '$$[QT_INSTALL_PREFIX]' "$out" \
+        --replace "-stdlib=libc++" ""
+   '';
  
 -  configurePhase = ''
 -    runHook preConfigure
--    qmake PREFIX=/
+-    qmake
 -    runHook postConfigure
 -  '';
-+  qmakeFlags = [ "PREFIX=/" ];
+-
+   enableParallelBuilding = true;
  
-   installFlags = [ "INSTALL_ROOT=$(out)" ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dd2abaa4dc43..90d766c925a7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1939,7 +1939,7 @@ in
- 
-   iasl = callPackage ../development/compilers/iasl { };
- 
--  iannix = callPackage ../applications/audio/iannix { };
-+  iannix = qt5.callPackage ../applications/audio/iannix { };
- 
-   icecast = callPackage ../servers/icecast { };
- 
+   meta = with stdenv.lib; {
