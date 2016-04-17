@@ -1,22 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The state of Emacs
-Date: Fri, 15 Apr 2016 14:03:32 +0000
-Message-ID: <11503.c210475266@nixpkgs.nixlore.dev>
-In-Reply-To: <11503@nixpkgs.nixlore.dev>
-References: <11503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [WIP] Add: dunst service
+Date: Sun, 17 Apr 2016 12:37:07 +0000
+Message-ID: <11167.c211012681@nixpkgs.nixlore.dev>
+In-Reply-To: <11167@nixpkgs.nixlore.dev>
+References: <11167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11503#issuecomment-210475266
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11167#issuecomment-211012681
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rvl Thanks to your example, I wrote the following which takes everything from melpa stable.
-
-```
-bigEmacs = with pkgs.emacs24PackagesNg; emacsWithPackages (with melpaStablePackages; [
-ag # ; search using the 'ag' command (better grep)
-ace-link # ; type o in help-mode to go to a link
-... ]);
-```
+Wah, took me a bit longer than 1 days, I'm sorry. I have no longer any interest in this, feel free to reuse commits.
