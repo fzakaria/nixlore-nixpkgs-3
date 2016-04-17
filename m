@@ -1,43 +1,45 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] gqrx: move to qmake4Hook
-Date: Sun, 17 Apr 2016 00:18:36 +0000
-Message-ID: <14770.patch.f02e4a72552a@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] keepassx: move to qmake4Hook
+Date: Sun, 17 Apr 2016 00:18:37 +0000
+Message-ID: <14770.patch.7a57ce0fbb2b@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/f02e4a72552a346cc309205d20d38f3577839774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/7a57ce0fbb2bc8c23a2a1a7126d770fdf57b8b48
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/gqrx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/keepassx/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/misc/gqrx/default.nix b/pkgs/applications/misc/gqrx/default.nix
-index d30b6b8e8f96..3fda4d8881af 100644
---- a/pkgs/applications/misc/gqrx/default.nix
-+++ b/pkgs/applications/misc/gqrx/default.nix
+diff --git a/pkgs/applications/misc/keepassx/default.nix b/pkgs/applications/misc/keepassx/default.nix
+index 3d078d59be62..d0bddbc16102 100644
+--- a/pkgs/applications/misc/keepassx/default.nix
++++ b/pkgs/applications/misc/keepassx/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, qt4, gnuradio, boost, gnuradio-osmosdr
-+{ stdenv, fetchFromGitHub, qt4, qmake4Hook, gnuradio, boost, gnuradio-osmosdr
- # drivers (optional):
- , rtl-sdr, hackrf
- , pulseaudioSupport ? true, libpulseaudio
-@@ -17,12 +17,12 @@ stdenv.mkDerivation rec {
-     sha256 = "02pavd1kc0gsnrl18bfa01r2f3j4j05zly4a8zwss9yrsgf8432x";
+-{ stdenv, fetchurl, bzip2, qt4, libX11, xextproto, libXtst }:
++{ stdenv, fetchurl, bzip2, qt4, qmake4Hook, libX11, xextproto, libXtst }:
+ 
+ stdenv.mkDerivation rec {
+   name = "keepassx-${version}";
+@@ -9,14 +9,12 @@ stdenv.mkDerivation rec {
+     sha256 = "1i5dq10x28mg7m4c0yacm32xfj4j7imir4ph8x9p0s2ym260c9ry";
    };
+ 
+-  configurePhase = ''
+-    qmake PREFIX=$out 
+-  '';
+-
+   patches = [ ./random.patch ];
+ 
+   buildInputs = [ bzip2 qt4 libX11 xextproto libXtst ];
  
 +  nativeBuildInputs = [ qmake4Hook ];
 +
-   buildInputs = [
-     qt4 gnuradio boost gnuradio-osmosdr rtl-sdr hackrf
-   ] ++ stdenv.lib.optionals pulseaudioSupport [ libpulseaudio ];
- 
--  configurePhase = ''qmake PREFIX="$out"'';
--
-   enableParallelBuilding = true;
- 
-   postInstall = ''
+   meta = {
+     description = "Qt password manager compatible with its Win32 and Pocket PC versions";
+     homepage = http://www.keepassx.org/;
