@@ -1,49 +1,53 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] phototonic: move to qmakeHook
-Date: Sun, 17 Apr 2016 00:18:28 +0000
-Message-ID: <14770.patch.6dc6a549c87c@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] qtpfsgui: move to qmake4Hook
+Date: Sun, 17 Apr 2016 00:18:29 +0000
+Message-ID: <14770.patch.0ca9ad08b4b0@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/6dc6a549c87c43d780b96c100a9ddf4573a44e10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/0ca9ad08b4b0c9167d405288db6acdb790b2ac19
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit a0dd8d5afed35629c1055661d9262c64fc472402.
 ---
- pkgs/applications/graphics/phototonic/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ pkgs/applications/graphics/qtpfsgui/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/graphics/phototonic/default.nix b/pkgs/applications/graphics/phototonic/default.nix
-index 4ed3a424031d..4782376d1e0b 100644
---- a/pkgs/applications/graphics/phototonic/default.nix
-+++ b/pkgs/applications/graphics/phototonic/default.nix
+diff --git a/pkgs/applications/graphics/qtpfsgui/default.nix b/pkgs/applications/graphics/qtpfsgui/default.nix
+index efa245cc7e9a..5223ae14c63e 100644
+--- a/pkgs/applications/graphics/qtpfsgui/default.nix
++++ b/pkgs/applications/graphics/qtpfsgui/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, qtbase, exiv2 }:
-+{ stdenv, fetchFromGitHub, qtbase, qmakeHook, exiv2 }:
+-{stdenv, fetchurl, qt4, exiv2, openexr, fftwSinglePrec, libtiff, ilmbase }:
++{stdenv, fetchurl, qt4, qmake4Hook, exiv2, openexr, fftwSinglePrec, libtiff, ilmbase }:
  
  stdenv.mkDerivation rec {
-   name = "phototonic-${version}";
-@@ -14,16 +14,12 @@ stdenv.mkDerivation rec {
+   name = "qtpfsgui-1.9.3";
+@@ -9,15 +9,19 @@ stdenv.mkDerivation rec {
    };
  
-   buildInputs = [ qtbase exiv2 ];
-+  nativeBuildInputs = [ qmakeHook ];
+   buildInputs = [ qt4 exiv2 openexr fftwSinglePrec libtiff ];
++  nativeBuildInputs = [ qmake4Hook ];
  
 -  configurePhase = ''
--    runHook preConfigure
--    sed -i 's;/usr;;' phototonic.pro
--    qmake PREFIX=""
--    runHook postConfigure
 +  preConfigure = ''
-+    sed -i 's;/usr;$$PREFIX/;g' phototonic.pro
+     export CPATH="${ilmbase}/include/OpenEXR:$CPATH"
+-    qmake PREFIX=$out EXIV2PATH=${exiv2}/include/exiv2  \
+-      OPENEXRDIR=${openexr}/include/OpenEXR             \
+-      FFTW3DIR=${fftwSinglePrec}/include                \
+-      LIBTIFFDIR=${libtiff}/include
    '';
  
--  installFlags = [ "INSTALL_ROOT=$(out)" ];
--
-   meta = with stdenv.lib; {
-     description = "An image viewer and organizer";
-     homepage = http://oferkv.github.io/phototonic/;
++  qmakeFlags = [
++    "EXIV2PATH=${exiv2}/include/exiv2"
++    "OPENEXRDIR=${openexr}/include/OpenEXR"
++    "FFTW3DIR=${fftwSinglePrec}/include"
++    "LIBTIFFDIR=${libtiff}/include"
++  ];
++
+   meta = {
+     homepage = http://qtpfsgui.sourceforge.net/;
+     description = "Qtpfsqui, a graphical application for high dynamic range (HDR) imaging";
