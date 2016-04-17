@@ -1,47 +1,50 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] navipowm: move to qmake4Hook
-Date: Sun, 17 Apr 2016 00:18:41 +0000
-Message-ID: <14770.patch.e9e112817d70@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] openbrf: move to qmake4Hook
+Date: Sun, 17 Apr 2016 00:18:42 +0000
+Message-ID: <14770.patch.4e1d2d9afb34@nixpkgs.nixlore.dev>
 In-Reply-To: <14770@nixpkgs.nixlore.dev>
 References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/e9e112817d70eee0d17919b2af7cf39b9c806446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770/commits/4e1d2d9afb34cc2bf4cb14a4262848c1f24279a4
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/navipowm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/openbrf/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/misc/navipowm/default.nix b/pkgs/applications/misc/navipowm/default.nix
-index 6d990831a369..447fc4570a76 100644
---- a/pkgs/applications/misc/navipowm/default.nix
-+++ b/pkgs/applications/misc/navipowm/default.nix
+diff --git a/pkgs/applications/misc/openbrf/default.nix b/pkgs/applications/misc/openbrf/default.nix
+index 478f02b970e5..70be67a4d288 100644
+--- a/pkgs/applications/misc/openbrf/default.nix
++++ b/pkgs/applications/misc/openbrf/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, qt4 }:
-+{ stdenv, fetchurl, qt4, qmake4Hook }:
- stdenv.mkDerivation rec {
-   name = "navipowm-0.2.4";
+-{ stdenv, fetchFromGitHub, qt4, vcg, glew }:
++{ stdenv, fetchFromGitHub, qt4, qmake4Hook, vcg, glew }:
  
-@@ -7,9 +7,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1kdih8kwpgcgfh6l6njkr9gq2j5hv39xvzmzgvhip553kn6bss7b";
+ stdenv.mkDerivation {
+   name = "openbrf-2016-01-09";
+@@ -10,18 +10,16 @@ stdenv.mkDerivation {
+     sha256 = "0laikpz0ljz7l5fgapwj09ygizmvj1iywnpfgfd0i14j46s134xb";
    };
  
+-  buildInputs = [ qt4 vcg glew ];
++  buildInputs = [ qt4 qmake4Hook vcg glew ];
+ 
+   enableParallelBuilding = true;
+ 
++  qmakeFlags = [ "openBrf.pro" ];
++
+   postPatch = ''
+     sed -i 's,^VCGLIB .*,VCGLIB = ${vcg}/include,' openBrf.pro
+   '';
+ 
 -  configurePhase = ''
-+  preConfigure = ''
-     cd Qt/KDevelop
--    qmake
-   '';
- 
+-    qmake PREFIX=$out openBrf.pro
+-  '';
+-
    installPhase = ''
-@@ -20,6 +19,7 @@ stdenv.mkDerivation rec {
+     install -Dm755 openBrf $out/bin/openBrf
    '';
- 
-   buildInputs = [ qt4 ];
-+  nativeBuildInputs = [ qmake4Hook ];
- 
-   meta = {
-     homepage = http://navipowm.sourceforge.net/;
