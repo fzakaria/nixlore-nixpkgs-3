@@ -1,36 +1,15 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openxpki: fix build
-Date: Mon, 18 Apr 2016 20:23:14 +0000
-Message-ID: <14806.patch.6df0c74cbdd2@nixpkgs.nixlore.dev>
-In-Reply-To: <14806@nixpkgs.nixlore.dev>
-References: <14806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] brgenml1cupswrapper: init at 3.1.0-1 + fix regression and improvements
+Date: Mon, 18 Apr 2016 20:24:37 +0000
+Message-ID: <14765.c211562036@nixpkgs.nixlore.dev>
+In-Reply-To: <14765@nixpkgs.nixlore.dev>
+References: <14765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14806/commits/6df0c74cbdd2a3336f58bb2470e7529edfddcf2a
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14765#issuecomment-211562036
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The openxpki build is not liking the multiple outputs of openssl. This
-commit fixes the build, unfortunately not in the prettiest of ways.
----
- pkgs/servers/openxpki/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/openxpki/default.nix b/pkgs/servers/openxpki/default.nix
-index dd1ed7c473b7..12ed3f56d9f4 100644
---- a/pkgs/servers/openxpki/default.nix
-+++ b/pkgs/servers/openxpki/default.nix
-@@ -50,7 +50,10 @@ buildPerlPackage {
-       lib libapreq2 libnet podlators threads threadsshared version ];
- 
-   preConfigure = ''
--    export OPENSSL_PREFIX=${openssl}
-+    substituteInPlace core/server/Makefile.PL \
-+      --replace "my \$openssl_inc_dir = ''';" "my \$openssl_inc_dir = '${openssl}/include';" \
-+      --replace "my \$openssl_lib_dir = ''';" "my \$openssl_lib_dir = '${openssl.out}/lib';" \
-+      --replace "my \$openssl_binary  = ''';" "my \$openssl_binary  = '${openssl.bin}/bin/openssl';"
-     substituteInPlace tools/vergen --replace "#!/usr/bin/perl" "#!${perl}/bin/perl"
-     cp ${./vergen_revision_state} .vergen_revision_state
-     cd core/server
+Probably due to Nix being non-strict, errors in the meta attribute won't reveal themselves before it is actually evaluated (which I guess it won't be if you're just building the package).
