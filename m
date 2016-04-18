@@ -1,15 +1,19 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freeorion: init at 0.4.5
-Date: Mon, 18 Apr 2016 19:23:57 +0000
-Message-ID: <14775.c211539420@nixpkgs.nixlore.dev>
-In-Reply-To: <14775@nixpkgs.nixlore.dev>
-References: <14775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] installer: simple PXE bootable NixOS installer
+Date: Mon, 18 Apr 2016 19:46:52 +0000
+Message-ID: <14740.c211547767@nixpkgs.nixlore.dev>
+In-Reply-To: <14740@nixpkgs.nixlore.dev>
+References: <14740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14775#issuecomment-211539420
-X-GitHub-Login: rardiol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14740#issuecomment-211547767
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested and added abbradar's patches for the paths in the dotfile. I assume that will avoid problems with loading the old version's files after a upgrade.
+Overal this looks good. I still need to give this a try on physical hardware. Once my laptop is in proper condition again I'll do a test.
+
+Has anyone else tested this on physical machine yet?
+
+Also, it might be nice to eventually add an module for iPXE over dhcp with nixos installer too (probably not in this PR). Similar to what @ehmry mentioned [here](https://github.com/NixOS/nixpkgs/issues/2100#issuecomment-157096584).
