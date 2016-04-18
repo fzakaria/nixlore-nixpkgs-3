@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] [RFC/WIP] multiple-outputs: Change the order of outputs to have binaries in the primary output
-Date: Mon, 18 Apr 2016 10:52:02 +0000
-Message-ID: <14766.c211325493@nixpkgs.nixlore.dev>
+Date: Mon, 18 Apr 2016 10:52:25 +0000
+Message-ID: <14766.c211325575@nixpkgs.nixlore.dev>
 In-Reply-To: <14766@nixpkgs.nixlore.dev>
 References: <14766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14766#issuecomment-211325493
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14766#issuecomment-211325575
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra: No, that is handled by https://github.com/NixOS/nixpkgs/pull/14766/commits/090c967ace8b706c8b6af0d563f30c9aa0287a9d
+Okay, I see there is some special-casing for this in `mkDerivation`. But that seems confusing to me, i.e. `foo` will mean `foo.dev` in some contexts but not others.
