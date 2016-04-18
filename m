@@ -1,15 +1,27 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feh: 2.14 -> 2.15.2
-Date: Mon, 18 Apr 2016 02:39:10 +0000
-Message-ID: <14793.merged.1460947150@nixpkgs.nixlore.dev>
-In-Reply-To: <14793@nixpkgs.nixlore.dev>
-References: <14793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] root: 5.34.15 -> 6.04.16
+Date: Mon, 18 Apr 2016 02:39:52 +0000
+Message-ID: <14794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14793
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14794
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1830c480d8a8e5f7964cbc39afbf546786aa5904.
+###### Things done
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14794
+base-commit: 00f5f08e0546da2af60c56e9a6cdc4be56908197
