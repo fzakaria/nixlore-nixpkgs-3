@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] get_iplayer: fix outputs and add man page
-Date: Mon, 18 Apr 2016 11:51:43 +0000
-Message-ID: <14800.merged.1460980303@nixpkgs.nixlore.dev>
-In-Reply-To: <14800@nixpkgs.nixlore.dev>
-References: <14800@nixpkgs.nixlore.dev>
+Subject: melpa-stable-packages is 2 months old
+Date: Mon, 18 Apr 2016 11:53:59 +0000
+Message-ID: <14802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14800
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14802
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73d2a2c23a96eb170019c3aeabfa82cb520e022a.
+That's a problem because packages in Emacs move fast. I can't currently update this file because of https://github.com/ttuegel/emacs2nix/pull/13.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14802
