@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: 5.1.0.3 -> 5.1.2.2
-Date: Mon, 18 Apr 2016 16:58:48 +0000
-Message-ID: <14799.c211473519@nixpkgs.nixlore.dev>
-In-Reply-To: <14799@nixpkgs.nixlore.dev>
-References: <14799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] theano: init at 0.8.1
+Date: Mon, 18 Apr 2016 17:00:10 +0000
+Message-ID: <14605.c211474350@nixpkgs.nixlore.dev>
+In-Reply-To: <14605@nixpkgs.nixlore.dev>
+References: <14605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14799#issuecomment-211473519
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14605#issuecomment-211474350
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar Do we do such updates on stable? If yes, I guess it is better to pluck my update from master.
+@teh I was going to do something similar as well, but haven't made time yet since that depends on `libgpuarray` being packaged.
+
+@FRidh It could be merged now as-is, certainly.
