@@ -1,17 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS fails to boot after upgrade and *none* of the 15 other versions work either
-Date: Mon, 18 Apr 2016 09:51:47 +0000
-Message-ID: <14789.c211304052@nixpkgs.nixlore.dev>
-In-Reply-To: <14789@nixpkgs.nixlore.dev>
-References: <14789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] A whole bunch of python packages necessary to install ROS
+Date: Mon, 18 Apr 2016 09:53:48 +0000
+Message-ID: <14798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14789#issuecomment-211304052
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14798
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was a range of nixpkgs commits when Grub was broken. Try to edit the grub when you boot and prepend `/nix/store` to all the hash parts you see for a single entry to boot.
+Note that I had to disable the tests for `rosdep` as they depended on network access.
+Someone interested in Python may want to take a look to see if these individual tests can be disabled or fixed.
+###### Things done
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-And when you boot, please write `nixos-version` here so we can see if you're really using the old commit or something is really broken.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14798
+base-commit: 38c5319fd8a9c01ef70d27bc98970bdc230451cc
