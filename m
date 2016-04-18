@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage2 - replace tmp.mount with tmpfs handling on bootup/activation
+Subject: Re: NixOS fails to boot after upgrade and *none* of the 15 other versions work either
 Date: Mon, 18 Apr 2016 11:11:47 +0000
-Message-ID: <14778.c211333207@nixpkgs.nixlore.dev>
-In-Reply-To: <14778@nixpkgs.nixlore.dev>
-References: <14778@nixpkgs.nixlore.dev>
+Message-ID: <14789.c211333205@nixpkgs.nixlore.dev>
+In-Reply-To: <14789@nixpkgs.nixlore.dev>
+References: <14789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14778#issuecomment-211333207
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14789#issuecomment-211333205
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with @lethalman that it would be nicer to handle this via `fileSystems`. The `neededForBoot` flag could be set automatically for `/tmp` to cause it to be mounted early (just as we do for `/var`, `/nix` etc.). Preventing `/tmp` from being mounted in a running system could probably be accomplished by dropping the dependency on `tmp.mount` in `basic.target` (I think that should be enough to stop switch-to-configuration starting it).
+Hm, maybe this is related somehow to ZFS indeed, but I'm not sure. Either way -- sounds not nice at all. You mentioned that you have updated -- if so I think you can at least revert by booting from 15.09 installation CD, mounting everything as you would do to install NixOS and then running `nixos-install` -- it would build 15.09 per your current configuration and re-install GRUB, hopefully fixing the problem.
