@@ -1,15 +1,15 @@
-From: "retrry" <retrry@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustc: 1.6.0 -> 1.7.0. Enable Darwin platform.
-Date: Mon, 18 Apr 2016 19:10:39 +0000
-Message-ID: <14408.c211535074@nixpkgs.nixlore.dev>
-In-Reply-To: <14408@nixpkgs.nixlore.dev>
-References: <14408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosh service: init
+Date: Mon, 18 Apr 2016 21:31:53 +0000
+Message-ID: <14212.c211592019@nixpkgs.nixlore.dev>
+In-Reply-To: <14212@nixpkgs.nixlore.dev>
+References: <14212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14408#issuecomment-211535074
-X-GitHub-Login: retrry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14212#issuecomment-211592019
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem, thanks! :)
+Awesome, thanks :-)
