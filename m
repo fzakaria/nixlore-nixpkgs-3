@@ -1,27 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] root: 5.34.15 -> 6.04.16
-Date: Mon, 18 Apr 2016 02:39:52 +0000
-Message-ID: <14794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root: 5.34.15 -> 6.04.16
+Date: Mon, 18 Apr 2016 02:39:53 +0000
+Message-ID: <14794.c211162152@nixpkgs.nixlore.dev>
+In-Reply-To: <14794@nixpkgs.nixlore.dev>
+References: <14794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14794
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14794#issuecomment-211162152
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14794
-base-commit: 00f5f08e0546da2af60c56e9a6cdc4be56908197
+By analyzing the blame information on this pull request, we identified @vcunat, @sprock and @peti to be potential reviewers
