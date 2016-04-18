@@ -1,19 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "nshalman" <nshalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] installer: simple PXE bootable NixOS installer
-Date: Mon, 18 Apr 2016 19:46:52 +0000
-Message-ID: <14740.c211547767@nixpkgs.nixlore.dev>
+Date: Mon, 18 Apr 2016 20:09:18 +0000
+Message-ID: <14740.c211554561@nixpkgs.nixlore.dev>
 In-Reply-To: <14740@nixpkgs.nixlore.dev>
 References: <14740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14740#issuecomment-211547767
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14740#issuecomment-211554561
+X-GitHub-Login: nshalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overal this looks good. I still need to give this a try on physical hardware. Once my laptop is in proper condition again I'll do a test.
-
-Has anyone else tested this on physical machine yet?
-
-Also, it might be nice to eventually add an module for iPXE over dhcp with nixos installer too (probably not in this PR). Similar to what @ehmry mentioned [here](https://github.com/NixOS/nixpkgs/issues/2100#issuecomment-157096584).
+@bobvanderlinden If those removals look good to you I can squash them back down into the original commit and force-push the cleaned up branch.
