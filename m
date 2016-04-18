@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] installer: simple PXE bootable NixOS installer
-Date: Mon, 18 Apr 2016 22:51:58 +0000
-Message-ID: <14740.c211617912@nixpkgs.nixlore.dev>
-In-Reply-To: <14740@nixpkgs.nixlore.dev>
-References: <14740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustRegistry: expose src, 2016-04-02 -> 2016-04-13
+Date: Mon, 18 Apr 2016 23:07:04 +0000
+Message-ID: <14659.merged.1461020824@nixpkgs.nixlore.dev>
+In-Reply-To: <14659@nixpkgs.nixlore.dev>
+References: <14659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14740#issuecomment-211617912
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14659
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me. Should be merged for sure, provided it works as advertised.
+Merged into master as 998cde70e1e6a8edc7ac97381a88bc37b218469d.
