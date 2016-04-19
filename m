@@ -1,15 +1,27 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cross-compilation broken since using multiple outputs
-Date: Tue, 19 Apr 2016 13:53:13 +0000
-Message-ID: <14817.c211931200@nixpkgs.nixlore.dev>
-In-Reply-To: <14817@nixpkgs.nixlore.dev>
-References: <14817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nanoflann: init at 1.1.9
+Date: Tue, 19 Apr 2016 13:58:09 +0000
+Message-ID: <14825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14817#issuecomment-211931200
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14825
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW I've also wondered how `pkg.dev` and `foo.crossDrv` interact.. E.g. do `foo.dev.crossDrv` and `foo.crossDrv.dev` both work and give the same result.
+###### Things done
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14825
+base-commit: aaa9e85ae6b9698dba72f49f257d0180b964c2a3
