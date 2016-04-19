@@ -1,44 +1,33 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "mucaho" <mucaho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] installer: simple PXE bootable NixOS installer
-Date: Tue, 19 Apr 2016 14:59:15 +0000
-Message-ID: <14740.c211965692@nixpkgs.nixlore.dev>
-In-Reply-To: <14740@nixpkgs.nixlore.dev>
-References: <14740@nixpkgs.nixlore.dev>
+Subject: Re: google-chrome fails to find libpangocairo
+Date: Tue, 19 Apr 2016 15:57:23 +0000
+Message-ID: <14695.c211993165@nixpkgs.nixlore.dev>
+In-Reply-To: <14695@nixpkgs.nixlore.dev>
+References: <14695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14740#issuecomment-211965692
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14695#issuecomment-211993165
+X-GitHub-Login: mucaho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are 2 parts for the documentation: iPXE installer and the iPXE module. The documentation for the installer should cover all steps to build and boot the iPXE file:
+When I created the PR for #14447 , there was no error. However, now that it has been merged I get the same error message, when trying to `nix-env -iA nixpkgs.vscode`:
 
-##
-
-To build the necessary files use:
 ```
-nix-build -A netboot <nixos/release.nix>
+code: error while loading shared libraries: libpangocairo-1.0.so.0: cannot open shared object file: No such file or directory
 ```
-This will result in a directory with `bzImage`, `initrd` and `netboot.ipxe`.
 
-To make the files available over HTTP we use:
+Could this be related to the error described here? If so, what is the solution?
+
+Update:
+`electron` seems to be broken too, when trying to `nix-env -iA nixpkgs.electron`:
+
 ```
-darkhttpd result/
+building path(s) ‘/nix/store/...-user-environment’
+Wide character in die at /nix/store/...-buildenv.pl line 79.
+collision between ‘/nix/store/...-vscode-0.10.10/bin/content_shell.pak’ and ‘/nix/store/...-electron-0.36.2/bin/content_shell.pak’; use ‘nix-env --set-flag priority NUMBER PKGNAME’ to change the priority of one of the conflicting packages
 ```
-In this example we assume `darkhttpd` is listening on `http://myhost:8080/`.
 
-Now boot a system using iPXE, press `Ctrl+b` upon startup to enter the iPXE command line. Next enter the following commands:
-```
-dhcp
-chain --autofree http://myhost:8080/netboot.ipxe
-```
-For more information see [the iPXE documentation](http://ipxe.org/cmdline).
-
-##
-
-Though `darkhttpd` might not be as well-known to be simple for most people. It is also somewhat the manual way of doing things.
-
-Ideally people shouldn't need to host the installer themselves and Hydra would host the 3 files. People just need to use iPXE to boot the NixOS installer that way. Or even simpler, use netboot.xyz.
-
-As for the module, the NixOS manual doesn't document each module separately, but it does refer to https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/module-list.nix, so I guess `netboot.nix` should be added there.
+Update2:
+Aha seems like to fix this `buildEnv` has to be replaced with `makeLibraryPath`, as shown in 0c5ed43cd44893ef860e468c7fbcfaa0b0b006a6.
