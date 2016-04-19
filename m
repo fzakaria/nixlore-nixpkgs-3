@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: 5.1.0.3 -> 5.1.2.2
-Date: Tue, 19 Apr 2016 14:18:38 +0000
-Message-ID: <14799.closed.1461075518@nixpkgs.nixlore.dev>
-In-Reply-To: <14799@nixpkgs.nixlore.dev>
-References: <14799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] installer: simple PXE bootable NixOS installer
+Date: Tue, 19 Apr 2016 14:23:20 +0000
+Message-ID: <14740.c211943323@nixpkgs.nixlore.dev>
+In-Reply-To: <14740@nixpkgs.nixlore.dev>
+References: <14740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14799
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14740#issuecomment-211943323
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@nshalman thanks! I think documentation should be a requirement for such changes, but it's currently not. I still think requirement won't help much, but we should rather talk and agree that it's necessary for a healthy project to succeed (what we all strive for).
+
+The best place for this would be in a new section at https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual/installation
