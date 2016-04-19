@@ -1,15 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldb: strip non-standard binaries
-Date: Tue, 19 Apr 2016 12:17:24 +0000
-Message-ID: <14821.c211892962@nixpkgs.nixlore.dev>
-In-Reply-To: <14821@nixpkgs.nixlore.dev>
-References: <14821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache: strip extra dirs.
+Date: Tue, 19 Apr 2016 12:17:52 +0000
+Message-ID: <14823.c211893185@nixpkgs.nixlore.dev>
+In-Reply-To: <14823@nixpkgs.nixlore.dev>
+References: <14823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14821#issuecomment-211892962
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14823#issuecomment-211893185
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating ldb is kind of a mass-rebuild. Of course, this means that travis fails.
+There are a lot of seemingly unrelated changes in this PR?
