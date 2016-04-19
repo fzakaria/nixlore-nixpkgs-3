@@ -1,15 +1,17 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "binarin" <binarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ROS packaging
-Date: Mon, 18 Apr 2016 17:30:45 +0000
-Message-ID: <11713.c211488022@nixpkgs.nixlore.dev>
-In-Reply-To: <11713@nixpkgs.nixlore.dev>
-References: <11713@nixpkgs.nixlore.dev>
+Subject: Re: xorg package set does not allow proper overriding of its elements
+Date: Tue, 19 Apr 2016 11:47:03 +0000
+Message-ID: <11944.c211876675@nixpkgs.nixlore.dev>
+In-Reply-To: <11944@nixpkgs.nixlore.dev>
+References: <11944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11713#issuecomment-211488022
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11944#issuecomment-211876675
+X-GitHub-Login: binarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have ROS installed via Nix with one derivation for a distro variant, and I'm now working on atomizing it so we get derivations for each package. I'll open a PR for nixpkgs when it's working, but I'm happy to hear if anyone has thoughts on organization. My current aim is to have, eg, `ros.indigo.perception` as a package set.
+BTW, I don't think that you actually want to override `xkeyboard_config` - it'll mean no binary cache for a lot of GUI packages. So custom `xkeyboard_config` needs to be supplied only to `xorgserver`, `xkbcomp` and `setxkbmap`. In the end you'll get 2 `xkeyboard_config` versions simultaneously, but in return custom layout and binary cache will be functional simultaneously.
+
+And currently I'm doing it this way - https://gist.github.com/binarin/380eda7b08a1c230abbc186887fc5823
