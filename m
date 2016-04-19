@@ -1,15 +1,16 @@
-From: "utdemir" <utdemir@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] selenium-server-standalone: 2.45.0 -> 2.53.0
-Date: Tue, 19 Apr 2016 11:54:52 +0000
-Message-ID: <14625.c211879413@nixpkgs.nixlore.dev>
-In-Reply-To: <14625@nixpkgs.nixlore.dev>
-References: <14625@nixpkgs.nixlore.dev>
+Subject: Haskell's generic builder needs support for "hardening"-related attributes
+Date: Tue, 19 Apr 2016 12:01:45 +0000
+Message-ID: <14820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14625#issuecomment-211879413
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14820
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+The `hardened-stdenv` branch adds several attributes that we might need to set, i.e. https://github.com/NixOS/nixpkgs/commit/fd77c5c5a0daa0f1fd2cfa64085b9a27e40495f0. We'll also need support for them in `cabal2nix`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14820
