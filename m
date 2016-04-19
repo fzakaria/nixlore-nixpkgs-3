@@ -2,14 +2,14 @@ From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Kernel hacking on NixOS?
 Date: Tue, 19 Apr 2016 07:21:37 +0000
-Message-ID: <14721.c211769389@nixpkgs.nixlore.dev>
+Message-ID: <14721.closed.1461050497@nixpkgs.nixlore.dev>
 In-Reply-To: <14721@nixpkgs.nixlore.dev>
 References: <14721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14721#issuecomment-211769389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14721
 X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the tips!
+Closed.
