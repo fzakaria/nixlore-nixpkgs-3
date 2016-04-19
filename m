@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: strip binaries in /share
-Date: Tue, 19 Apr 2016 12:15:48 +0000
-Message-ID: <14824.c211891719@nixpkgs.nixlore.dev>
-In-Reply-To: <14824@nixpkgs.nixlore.dev>
-References: <14824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldb: strip non-standard binaries
+Date: Tue, 19 Apr 2016 12:17:24 +0000
+Message-ID: <14821.c211892962@nixpkgs.nixlore.dev>
+In-Reply-To: <14821@nixpkgs.nixlore.dev>
+References: <14821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14824#issuecomment-211891719
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14821#issuecomment-211892962
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @viric, @lethalman and @cstrahan to be potential reviewers
+Updating ldb is kind of a mass-rebuild. Of course, this means that travis fails.
