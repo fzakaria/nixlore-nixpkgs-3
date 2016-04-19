@@ -1,33 +1,29 @@
-From: "mucaho" <mucaho@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: google-chrome fails to find libpangocairo
-Date: Tue, 19 Apr 2016 15:57:23 +0000
-Message-ID: <14695.c211993165@nixpkgs.nixlore.dev>
-In-Reply-To: <14695@nixpkgs.nixlore.dev>
-References: <14695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cairo: build cairo-xlib even on Darwin
+Date: Tue, 19 Apr 2016 16:10:52 +0000
+Message-ID: <14826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14695#issuecomment-211993165
-X-GitHub-Login: mucaho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14826
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I created the PR for #14447 , there was no error. However, now that it has been merged I get the same error message, when trying to `nix-env -iA nixpkgs.vscode`:
+###### Things done
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-code: error while loading shared libraries: libpangocairo-1.0.so.0: cannot open shared object file: No such file or directory
-```
+---
 
-Could this be related to the error described here? If so, what is the solution?
+This enables to build gtk+ (which currently fails with “Package requirements (cairo-xlib >= 1.6) were not met”).
 
-Update:
-`electron` seems to be broken too, when trying to `nix-env -iA nixpkgs.electron`:
-
-```
-building path(s) ‘/nix/store/...-user-environment’
-Wide character in die at /nix/store/...-buildenv.pl line 79.
-collision between ‘/nix/store/...-vscode-0.10.10/bin/content_shell.pak’ and ‘/nix/store/...-electron-0.36.2/bin/content_shell.pak’; use ‘nix-env --set-flag priority NUMBER PKGNAME’ to change the priority of one of the conflicting packages
-```
-
-Update2:
-Aha seems like to fix this `buildEnv` has to be replaced with `makeLibraryPath`, as shown in 0c5ed43cd44893ef860e468c7fbcfaa0b0b006a6.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14826
+base-commit: aaa9e85ae6b9698dba72f49f257d0180b964c2a3
