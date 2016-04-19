@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avro-c++: Init at 1.7.5
-Date: Tue, 19 Apr 2016 14:14:19 +0000
-Message-ID: <14811.merged.1461075259@nixpkgs.nixlore.dev>
-In-Reply-To: <14811@nixpkgs.nixlore.dev>
-References: <14811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: 5.1.0.3 -> 5.1.2.2
+Date: Tue, 19 Apr 2016 14:18:38 +0000
+Message-ID: <14799.closed.1461075518@nixpkgs.nixlore.dev>
+In-Reply-To: <14799@nixpkgs.nixlore.dev>
+References: <14799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14799
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1451bb8a18ffc935a8a13392ff6ef07b9676e711.
+Closed without merging.
