@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldb: strip non-standard binaries
-Date: Tue, 19 Apr 2016 12:21:31 +0000
-Message-ID: <14821.c211897131@nixpkgs.nixlore.dev>
-In-Reply-To: <14821@nixpkgs.nixlore.dev>
-References: <14821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache: strip extra dirs.
+Date: Tue, 19 Apr 2016 12:23:48 +0000
+Message-ID: <14823.c211899043@nixpkgs.nixlore.dev>
+In-Reply-To: <14823@nixpkgs.nixlore.dev>
+References: <14823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14821#issuecomment-211897131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14823#issuecomment-211899043
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This isn't a mass rebuild. The travis error is due to a failing build, no idea if it's related or not though.
+Looks to me like what this PR actually does is change `php` to `php.out` and add apache modules to the list of stuff to strip (it already has a dev output). A mixup of some kind?
