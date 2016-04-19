@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pygobject: fix some warnings
-Date: Tue, 19 Apr 2016 13:48:30 +0000
-Message-ID: <14755.merged.1461073710@nixpkgs.nixlore.dev>
-In-Reply-To: <14755@nixpkgs.nixlore.dev>
-References: <14755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: add a dev ouptut & strip all the binaries
+Date: Tue, 19 Apr 2016 13:51:33 +0000
+Message-ID: <14822.c211930716@nixpkgs.nixlore.dev>
+In-Reply-To: <14822@nixpkgs.nixlore.dev>
+References: <14822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14755
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14822#issuecomment-211930716
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7660819b48c94a27a4545753c6c5c4626773b5a2.
+Other than the comment I made, looks good to me.
