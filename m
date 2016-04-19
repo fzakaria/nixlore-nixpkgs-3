@@ -1,16 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Haskell's generic builder needs support for "hardening"-related attributes
-Date: Tue, 19 Apr 2016 12:01:45 +0000
-Message-ID: <14820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ldb: strip non-standard binaries
+Date: Tue, 19 Apr 2016 12:01:57 +0000
+Message-ID: <14821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14820
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14821
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `hardened-stdenv` branch adds several attributes that we might need to set, i.e. https://github.com/NixOS/nixpkgs/commit/fd77c5c5a0daa0f1fd2cfa64085b9a27e40495f0. We'll also need support for them in `cabal2nix`.
+LDB has binaries in /modules, and this pull gcc and other build time dependencies in runtime packages.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/14820
+GitHub: https://github.com/NixOS/nixpkgs/pull/14821
+base-commit: b42bff4630b9a67a5a8edb14bcdcae2790f502f2
