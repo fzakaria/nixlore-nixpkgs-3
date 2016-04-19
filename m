@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "aycanirican" <aycanirican@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtinst: fix reference to /usr/bin/virsh
-Date: Tue, 19 Apr 2016 09:06:19 +0000
-Message-ID: <14818.c211814663@nixpkgs.nixlore.dev>
-In-Reply-To: <14818@nixpkgs.nixlore.dev>
-References: <14818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add correct libstdc++.so path to chromedriver
+Date: Tue, 19 Apr 2016 09:08:58 +0000
+Message-ID: <14816.merged.1461056938@nixpkgs.nixlore.dev>
+In-Reply-To: <14816@nixpkgs.nixlore.dev>
+References: <14816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14818#issuecomment-211814663
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14816
+X-GitHub-Login: aycanirican
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @aristidb, @qknight and @domenkozar to be potential reviewers
+Merged into master as cde425fcd4f4db336e6bc806a2d2861a38da3f77.
