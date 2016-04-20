@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Qmake build hooks
-Date: Wed, 20 Apr 2016 17:03:19 +0000
-Message-ID: <14770.c212515759@nixpkgs.nixlore.dev>
-In-Reply-To: <14770@nixpkgs.nixlore.dev>
-References: <14770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzip: 1.6 -> 1.7
+Date: Wed, 20 Apr 2016 17:05:44 +0000
+Message-ID: <14828.c212516491@nixpkgs.nixlore.dev>
+In-Reply-To: <14828@nixpkgs.nixlore.dev>
+References: <14828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770#issuecomment-212515759
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14828#issuecomment-212516491
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you know about anything else to wait for before rebuilding?
+Let's close this (we usually close PRs once they hit staging).
