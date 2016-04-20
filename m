@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: v1.2.2 -> v1.2.3
-Date: Wed, 20 Apr 2016 05:46:38 +0000
-Message-ID: <14844.c212269349@nixpkgs.nixlore.dev>
-In-Reply-To: <14844@nixpkgs.nixlore.dev>
-References: <14844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeciv: 2.5.0 -> 2.5.3
+Date: Wed, 20 Apr 2016 05:48:08 +0000
+Message-ID: <14841.merged.1461131288@nixpkgs.nixlore.dev>
+In-Reply-To: <14841@nixpkgs.nixlore.dev>
+References: <14841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14844#issuecomment-212269349
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14841
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @groxxda, @codyopel and @wkennington to be potential reviewers
+Merged into master as f27ddbb9f8cede9c0e7310780dece39b1b7aa5a9.
