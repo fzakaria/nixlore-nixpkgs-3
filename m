@@ -1,15 +1,15 @@
-From: "mbakke" <mbakke@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pybrain added to python packages
-Date: Wed, 20 Apr 2016 22:13:01 +0000
-Message-ID: <14854.c212632516@nixpkgs.nixlore.dev>
-In-Reply-To: <14854@nixpkgs.nixlore.dev>
-References: <14854@nixpkgs.nixlore.dev>
+Subject: Re: Unstable channel hasn't updated for 2+ weeks
+Date: Wed, 20 Apr 2016 23:23:28 +0000
+Message-ID: <14595.c212650309@nixpkgs.nixlore.dev>
+In-Reply-To: <14595@nixpkgs.nixlore.dev>
+References: <14595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14854#issuecomment-212632516
-X-GitHub-Login: mbakke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14595#issuecomment-212650309
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please use packages from PyPi when available: https://pypi.python.org/pypi/PyBrain
+@vcunat, ah, fair enough.
