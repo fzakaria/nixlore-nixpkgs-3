@@ -1,84 +1,79 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "Eric Merritt" <eric@merritt.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] beancount: init at 2016-04-10-b5721f1c6f01bd168a5781652e5e3167f7f8ceb3
-Date: Wed, 20 Apr 2016 21:11:15 +0000
-Message-ID: <14858.patch.3b7aee2e5a87@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] beamPackages: Add support for Mix and Erlang.mk
+Date: Wed, 20 Apr 2016 21:11:16 +0000
+Message-ID: <14858.patch.8dbcb4e35ecc@nixpkgs.nixlore.dev>
 In-Reply-To: <14858@nixpkgs.nixlore.dev>
 References: <14858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14858/commits/3b7aee2e5a87b256aaff903a33106d974a25dbef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14858/commits/8dbcb4e35ecc2513dab1ed8cb6052f68ab0a6537
 X-GitHub-Login: ericbmerritt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/office/beancount/default.nix | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/applications/office/beancount/default.nix
+ .../beam-modules/build-erlang-mk.nix          |    86 +
+ pkgs/development/beam-modules/build-hex.nix   |    19 +
+ pkgs/development/beam-modules/build-mix.nix   |    86 +
+ .../development/beam-modules/build-rebar3.nix |    89 +
+ pkgs/development/beam-modules/default.nix     |    17 +
+ pkgs/development/beam-modules/fetch-hex.nix   |    34 +
+ .../development/beam-modules/hex-packages.nix | 43524 ++++++++++++++++
+ .../beam-modules/hex-registry-snapshot.nix    |    23 +
+ pkgs/development/beam-modules/hex/default.nix |    58 +
+ pkgs/development/beam-modules/mix-bootstrap   |   112 +
+ .../beam-modules/pgsql/default.nix            |    34 +
+ .../beam-modules/webdriver/default.nix        |    40 +
+ pkgs/development/erlang-modules/build-hex.nix |    19 -
+ .../erlang-modules/build-rebar3.nix           |    88 -
+ pkgs/development/erlang-modules/default.nix   |    14 -
+ .../erlang-modules/hex-packages.nix           |  3027 --
+ .../erlang-modules/webdriver/default.nix      |    40 -
+ .../tools/build-managers/rebar3/default.nix   |     7 +-
+ .../tools/build-managers/rebar3/fetch-hex.nix |    34 -
+ pkgs/top-level/all-packages.nix               |     9 +-
+ 20 files changed, 44130 insertions(+), 3230 deletions(-)
+ create mode 100644 pkgs/development/beam-modules/build-erlang-mk.nix
+ create mode 100644 pkgs/development/beam-modules/build-hex.nix
+ create mode 100644 pkgs/development/beam-modules/build-mix.nix
+ create mode 100644 pkgs/development/beam-modules/build-rebar3.nix
+ create mode 100644 pkgs/development/beam-modules/default.nix
+ create mode 100644 pkgs/development/beam-modules/fetch-hex.nix
+ create mode 100644 pkgs/development/beam-modules/hex-packages.nix
+ create mode 100644 pkgs/development/beam-modules/hex-registry-snapshot.nix
+ create mode 100644 pkgs/development/beam-modules/hex/default.nix
+ create mode 100755 pkgs/development/beam-modules/mix-bootstrap
+ create mode 100644 pkgs/development/beam-modules/pgsql/default.nix
+ create mode 100644 pkgs/development/beam-modules/webdriver/default.nix
+ delete mode 100644 pkgs/development/erlang-modules/build-hex.nix
+ delete mode 100644 pkgs/development/erlang-modules/build-rebar3.nix
+ delete mode 100644 pkgs/development/erlang-modules/default.nix
+ delete mode 100644 pkgs/development/erlang-modules/hex-packages.nix
+ delete mode 100644 pkgs/development/erlang-modules/webdriver/default.nix
+ delete mode 100644 pkgs/development/tools/build-managers/rebar3/fetch-hex.nix
 
-diff --git a/pkgs/applications/office/beancount/default.nix b/pkgs/applications/office/beancount/default.nix
-new file mode 100644
-index 000000000000..8811183dfc8f
---- /dev/null
-+++ b/pkgs/applications/office/beancount/default.nix
-@@ -0,0 +1,43 @@
-+{ stdenv, fetchhg, pkgs, pythonPackages }:
-+
-+pythonPackages.buildPythonApplication rec {
-+  version = "2016-04-10-b5721f1c6f01bd168a5781652e5e3167f7f8ceb3";
-+  name = "beancount-${version}";
-+  namePrefix = "";
-+
-+  src = fetchhg {
-+    url = "https://bitbucket.org/blais/beancount";
-+    rev = "b5721f1c6f01bd168a5781652e5e3167f7f8ceb3";
-+    sha256 = "10nv3p9cix7yp23a9hnq5163rpl8cfs3hv75h90ld57dc24nxzn2";
-+  };
-+
-+  buildInputs = with pythonPackages; [ nose ];
-+
-+  checkPhase = ''
-+    nosetests $out
-+  '';
-+
-+  propagatedBuildInputs = with pythonPackages; [
-+    beautifulsoup4
-+    bottle
-+    chardet
-+    dateutil
-+    google_api_python_client
-+    lxml
-+    ply
-+    python_magic
-+  ];
-+
-+  meta = {
-+    homepage = http://furius.ca/beancount/;
-+    description = "double-entry bookkeeping computer language";
-+    longDescription = ''
-+        A double-entry bookkeeping computer language that lets you define
-+        financial transaction records in a text file, read them in memory,
-+        generate a variety of reports from them, and provides a web interface.
-+    '';
-+    license = stdenv.lib.licenses.gpl2;
-+    maintainers = with stdenv.lib.maintainers; [ matthiasbeyer ];
-+  };
-+}
-+
+[nixlore: this patch is 1485612 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/beam-modules/build-erlang-mk.nix b/pkgs/development/beam-modules/build-erlang-mk.nix
+diff --git a/pkgs/development/beam-modules/build-hex.nix b/pkgs/development/beam-modules/build-hex.nix
+diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
+diff --git a/pkgs/development/beam-modules/build-rebar3.nix b/pkgs/development/beam-modules/build-rebar3.nix
+diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
+diff --git a/pkgs/development/beam-modules/fetch-hex.nix b/pkgs/development/beam-modules/fetch-hex.nix
+diff --git a/pkgs/development/beam-modules/hex-packages.nix b/pkgs/development/beam-modules/hex-packages.nix
+diff --git a/pkgs/development/beam-modules/hex-registry-snapshot.nix b/pkgs/development/beam-modules/hex-registry-snapshot.nix
+diff --git a/pkgs/development/beam-modules/hex/default.nix b/pkgs/development/beam-modules/hex/default.nix
+diff --git a/pkgs/development/beam-modules/mix-bootstrap b/pkgs/development/beam-modules/mix-bootstrap
+diff --git a/pkgs/development/beam-modules/pgsql/default.nix b/pkgs/development/beam-modules/pgsql/default.nix
+diff --git a/pkgs/development/beam-modules/webdriver/default.nix b/pkgs/development/beam-modules/webdriver/default.nix
+diff --git a/pkgs/development/erlang-modules/build-hex.nix b/pkgs/development/erlang-modules/build-hex.nix
+diff --git a/pkgs/development/erlang-modules/build-rebar3.nix b/pkgs/development/erlang-modules/build-rebar3.nix
+diff --git a/pkgs/development/erlang-modules/default.nix b/pkgs/development/erlang-modules/default.nix
+diff --git a/pkgs/development/erlang-modules/hex-packages.nix b/pkgs/development/erlang-modules/hex-packages.nix
+diff --git a/pkgs/development/erlang-modules/webdriver/default.nix b/pkgs/development/erlang-modules/webdriver/default.nix
+diff --git a/pkgs/development/tools/build-managers/rebar3/default.nix b/pkgs/development/tools/build-managers/rebar3/default.nix
+diff --git a/pkgs/development/tools/build-managers/rebar3/fetch-hex.nix b/pkgs/development/tools/build-managers/rebar3/fetch-hex.nix
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 621ed6a5145d..9ebd6d6960fe 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14697,6 +14697,10 @@ in
- 
-   bastet = callPackage ../games/bastet {};
- 
-+  beancount = callPackage ../applications/office/beancount {
-+      pythonPackages = python3Packages;
-+  };
-+
-   beret = callPackage ../games/beret { };
- 
-   bitsnbots = callPackage ../games/bitsnbots {
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/8dbcb4e35ecc2513dab1ed8cb6052f68ab0a6537.patch
