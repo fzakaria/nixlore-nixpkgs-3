@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "mbakke" <mbakke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: Set --confloaddir=/etc/mpv
-Date: Wed, 20 Apr 2016 21:36:09 +0000
-Message-ID: <14859.c212617261@nixpkgs.nixlore.dev>
-In-Reply-To: <14859@nixpkgs.nixlore.dev>
-References: <14859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pybrain added to python packages
+Date: Wed, 20 Apr 2016 22:13:01 +0000
+Message-ID: <14854.c212632516@nixpkgs.nixlore.dev>
+In-Reply-To: <14854@nixpkgs.nixlore.dev>
+References: <14854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14859#issuecomment-212617261
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14854#issuecomment-212632516
+X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @codyopel, @AndersonTorres and @regnat to be potential reviewers
+Please use packages from PyPi when available: https://pypi.python.org/pypi/PyBrain
