@@ -2,14 +2,14 @@ From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gzip: 1.6 -> 1.7
 Date: Wed, 20 Apr 2016 17:05:44 +0000
-Message-ID: <14828.c212516491@nixpkgs.nixlore.dev>
+Message-ID: <14828.closed.1461171944@nixpkgs.nixlore.dev>
 In-Reply-To: <14828@nixpkgs.nixlore.dev>
 References: <14828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14828#issuecomment-212516491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14828
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's close this (we usually close PRs once they hit staging).
+Closed without merging.
