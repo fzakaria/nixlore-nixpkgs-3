@@ -1,26 +1,50 @@
-From: "thufschmitt" <thufschmitt@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9ophane_Hufschmitt?= <theophane.hufschmitt@polytechnique.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pythonPackages.zerobin : init at 7da1615 and add service
-Date: Wed, 20 Apr 2016 08:34:00 +0000
-Message-ID: <14845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pythonPackages.repeated_test : init at 0.1a3
+Date: Wed, 20 Apr 2016 08:34:01 +0000
+Message-ID: <14845.patch.130078a73abb@nixpkgs.nixlore.dev>
+In-Reply-To: <14845@nixpkgs.nixlore.dev>
+References: <14845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14845/commits/130078a73abb2bf334ba11027ac20c75d43f662e
 X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the zerobin pastebin server, its dependencies and the corresponding service.
-###### Things done
-- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14845
-base-commit: 0f479e3016e443a84b156898fd2dd612e3327c93
+ pkgs/top-level/python-packages.nix | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1232f7a58fd2..56a42db00caf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -26588,4 +26588,27 @@ in modules // {
+       maintainers = with maintainers; [];
+     };
+   };
++
++  repeated_test = buildPythonPackage rec {
++    name = "repeated_test-${version}";
++    version = "0.1a3";
++
++    src = pkgs.fetchurl {
++      url = "https://pypi.python.org/packages/source/r/repeated-test/${name}.tar.gz";
++      sha256 = "062syp7kl2g0x6qx3z8zb5sdycpi7qcpxp9iml2v8dqzqnij9bpg";
++    };
++
++    buildInputs = with self; [
++      unittest2
++    ];
++    propagatedBuildInputs = with self; [
++      six
++    ];
++
++    meta = {
++      description = "A quick unittest-compatible framework for repeating a test function over many fixtures";
++      homepage = "https://github.com/epsy/repeated_test";
++      license = licenses.mit;
++    };
++  };
+ }
