@@ -1,25 +1,15 @@
-From: "micxjo" <micxjo@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mcomix: 1.01 -> 1.2.1
-Date: Wed, 20 Apr 2016 03:57:41 +0000
-Message-ID: <14838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcomix: 1.01 -> 1.2.1
+Date: Wed, 20 Apr 2016 03:57:42 +0000
+Message-ID: <14838.c212244547@nixpkgs.nixlore.dev>
+In-Reply-To: <14838@nixpkgs.nixlore.dev>
+References: <14838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14838
-X-GitHub-Login: micxjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14838#issuecomment-212244547
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14838
-base-commit: d99eaf005c1f21fb190fb2aa3f8b2f63218829d8
+By analyzing the blame information on this pull request, we identified @Fuuzetsu, @peti and @FRidh to be potential reviewers
