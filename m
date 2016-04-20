@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get representatives for NixOS assigned to the OSS-Security "distros" mailing list
-Date: Wed, 20 Apr 2016 20:26:04 +0000
-Message-ID: <14819.c212589056@nixpkgs.nixlore.dev>
-In-Reply-To: <14819@nixpkgs.nixlore.dev>
-References: <14819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boot.loader.grub: fix variable name
+Date: Wed, 20 Apr 2016 20:27:34 +0000
+Message-ID: <14855.merged.1461184054@nixpkgs.nixlore.dev>
+In-Reply-To: <14855@nixpkgs.nixlore.dev>
+References: <14855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14819#issuecomment-212589056
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14855
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I consider that rebuild-reducing work orthogonal to this discussion.
+Merged into master as 1d6990db066f346432f9196ce2b209a52ff64768.
