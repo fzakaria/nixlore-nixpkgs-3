@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt4.8: darwin compatibility
-Date: Wed, 20 Apr 2016 09:25:55 +0000
-Message-ID: <14705.merged.1461144355@nixpkgs.nixlore.dev>
-In-Reply-To: <14705@nixpkgs.nixlore.dev>
-References: <14705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xbanish: init at 1.4
+Date: Wed, 20 Apr 2016 10:36:20 +0000
+Message-ID: <14815.merged.1461148580@nixpkgs.nixlore.dev>
+In-Reply-To: <14815@nixpkgs.nixlore.dev>
+References: <14815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14705
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14815
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df681cda9a96ed21f4ec0362d6807f489b6d9deb.
+Merged into master as 898d9d9e8323cbd9e6d1d6af99e148964d6decc1.
