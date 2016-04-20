@@ -1,15 +1,15 @@
-From: "joelmo" <joelmo@users.noreply.github.com>
+From: "adnelson" <adnelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] graph-tool: 2.12 -> 2.16
-Date: Wed, 20 Apr 2016 14:06:51 +0000
-Message-ID: <14848.c212440122@nixpkgs.nixlore.dev>
-In-Reply-To: <14848@nixpkgs.nixlore.dev>
-References: <14848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] numpy/scipy/sqlalchemy: allow defaultversions to be configured
+Date: Wed, 20 Apr 2016 14:11:39 +0000
+Message-ID: <14833.c212441542@nixpkgs.nixlore.dev>
+In-Reply-To: <14833@nixpkgs.nixlore.dev>
+References: <14833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14848#issuecomment-212440122
-X-GitHub-Login: joelmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14833#issuecomment-212441542
+X-GitHub-Login: adnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Each commit is tested individually, `graph-tool: Use correct upstream source` passes but `graph-tool: 2.12 -> 2.16` is where you need to change the sha256 attribute.
+Problem (as I see it) is that other packages in the set which use just `self.scipy` or equivalent as a build input, will still use the one defined in the python package set. So if you need a globally consistent version of one of these libraries, that's not going to do it -- unless I'm missing something.
