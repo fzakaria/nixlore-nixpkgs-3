@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: 3.4.6 -> 3.4.11
-Date: Wed, 20 Apr 2016 20:46:08 +0000
-Message-ID: <14856.c212599540@nixpkgs.nixlore.dev>
-In-Reply-To: <14856@nixpkgs.nixlore.dev>
-References: <14856@nixpkgs.nixlore.dev>
+Subject: Re: pcre library is built without UTF8 support
+Date: Wed, 20 Apr 2016 20:54:44 +0000
+Message-ID: <14830.c212602664@nixpkgs.nixlore.dev>
+In-Reply-To: <14830@nixpkgs.nixlore.dev>
+References: <14830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14856#issuecomment-212599540
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14830#issuecomment-212602664
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @wkennington to be a potential reviewer
+Just to provide a data point: ArchLinux does _not_ enable that flag: https://projects.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/pcre.
+
+openSUSE, however, does: https://build.opensuse.org/package/view_file/Base:System/pcre/pcre.spec?expand=1.
+
+Now what?
