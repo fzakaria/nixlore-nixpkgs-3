@@ -1,19 +1,25 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "micxjo" <micxjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] installer: simple PXE bootable NixOS installer
-Date: Wed, 20 Apr 2016 03:39:58 +0000
-Message-ID: <14740.c212239695@nixpkgs.nixlore.dev>
-In-Reply-To: <14740@nixpkgs.nixlore.dev>
-References: <14740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mcomix: 1.01 -> 1.2.1
+Date: Wed, 20 Apr 2016 03:57:41 +0000
+Message-ID: <14838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14740#issuecomment-212239695
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14838
+X-GitHub-Login: micxjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gist.github.com/cleverca22/6077ceaeaaa93470ff1810499c534dc7
+###### Things done
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-in the case where the end-user controls the dhcp server, you also have this config as an option
-
-this tells the firmware on the computer to boot iPXE from a tftp server, and then tells iPXE server to load a given script over http
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14838
+base-commit: d99eaf005c1f21fb190fb2aa3f8b2f63218829d8
