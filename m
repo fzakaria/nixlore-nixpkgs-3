@@ -1,15 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "NikolaMandic" <NikolaMandic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get representatives for NixOS assigned to the OSS-Security "distros" mailing list
-Date: Wed, 20 Apr 2016 19:47:56 +0000
-Message-ID: <14819.c212576801@nixpkgs.nixlore.dev>
-In-Reply-To: <14819@nixpkgs.nixlore.dev>
-References: <14819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pybrain added to python packages
+Date: Wed, 20 Apr 2016 19:56:51 +0000
+Message-ID: <14854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14819#issuecomment-212576801
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14854
+X-GitHub-Login: NikolaMandic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I believe I could handle the _distros_ list and the related agenda without any money for it, especially if paired with someone else. I currently can't claim that about the _oss-security_ list. (But note that I'm rather cheap ;-)
+###### Things done
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+tested with  `nix-shell --pure` and then trying it out
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14854
+base-commit: c726773f26373381331d32ed3521290c288438fc
