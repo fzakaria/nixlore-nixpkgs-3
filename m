@@ -1,31 +1,57 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] CD/DVD writing improvements
-Date: Thu, 21 Apr 2016 14:55:21 +0000
-Message-ID: <14871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] libburn: init at 1.4.2.pl01
+Date: Thu, 21 Apr 2016 14:55:22 +0000
+Message-ID: <14871.patch.274a699348b4@nixpkgs.nixlore.dev>
+In-Reply-To: <14871@nixpkgs.nixlore.dev>
+References: <14871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14871/commits/274a699348b4fdb610e9af48c965f611fd111b7f
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libburn/default.nix | 18 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix                |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/libraries/libburn/default.nix
 
-Right now we have several packages depend on cdrtools and others depend on cdrkit. Both have their advantages and disadvantages: cdrtools are newer and maintained but have [possible licensing problems](https://en.wikipedia.org/wiki/Cdrtools#License_compatibility_controversy), so they and all packages using them are not built on Hydra. Meanwhile cdrkit is not maintained for 5 years but free fork of cdrtools -- it can be freely built but has bugs and problems that are not fixed.
-
-Because all software using them have support for both packages and search for them in `PATH` I propose to defer choice to the user instead. This way Brasero and dvd-slideshow are built on Hydra and K3B doesn't force to use cdrkit. Notice that this is a breaking change: user is expected to add either cdrtools or cdrkit to his `environmentPackages`. I've noted that in the release notes.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14871
-base-commit: 23f3d86a3be8188a7623fe74727e8c842d01e633
+diff --git a/pkgs/development/libraries/libburn/default.nix b/pkgs/development/libraries/libburn/default.nix
+new file mode 100644
+index 000000000000..22edcc15769b
+--- /dev/null
++++ b/pkgs/development/libraries/libburn/default.nix
+@@ -0,0 +1,18 @@
++{ stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  name = "libburn-${version}";
++  version = "1.4.2.pl01";
++
++  src = fetchurl {
++    url = "http://files.libburnia-project.org/releases/${name}.tar.gz";
++    sha256 = "1nqfm24dm2csdnhsmpgw9cwcnkwvqlvfzsm9bhr6yg7bbmzwvkrk";
++  };
++
++  meta = with stdenv.lib; {
++    homepage = http://libburnia-project.org/;
++    description = "A library by which preformatted data get onto optical media: CD, DVD, BD (Blu-Ray)";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ abbradar ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a959341fe354..2c791a2c30ce 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7338,6 +7338,8 @@ in
+ 
+   libbson = callPackage ../development/libraries/libbson { };
+ 
++  libburn = callPackage ../development/libraries/libburn { };
++
+   libcaca = callPackage ../development/libraries/libcaca { };
+ 
+   libcanberra = callPackage ../development/libraries/libcanberra { };
