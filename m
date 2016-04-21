@@ -1,24 +1,22 @@
-From: "codygman" <codygman@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build gcc on OSX El Capitan
-Date: Thu, 21 Apr 2016 17:12:25 +0000
-Message-ID: <14812.c213021985@nixpkgs.nixlore.dev>
-In-Reply-To: <14812@nixpkgs.nixlore.dev>
-References: <14812@nixpkgs.nixlore.dev>
+Subject: Re: cache.nixos.org sometimes unreachable
+Date: Thu, 21 Apr 2016 17:13:07 +0000
+Message-ID: <14874.c213022194@nixpkgs.nixlore.dev>
+In-Reply-To: <14874@nixpkgs.nixlore.dev>
+References: <14874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14812#issuecomment-213021985
-X-GitHub-Login: codygman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14874#issuecomment-213022194
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't see the same error message but can't say for sure.
-On Apr 21, 2016 10:24 AM, "Tadas Barzdžius" notifications@github.com
-wrote:
+Okay, I gathered some more info:
+cache.nixos.org resolves to (among others) `server-54-240-184-235.ams50.r.cloudfront.net`
 
-> Duplicate of #6148 https://github.com/NixOS/nixpkgs/issues/6148 ?
-> 
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/14812#issuecomment-212970534
+Now, try
+`curl -H 'Host: cache.nixos.org' http://54.240.184.235/nix-cache-info`
+a whole bunch of times in rapid succession, until an invocation takes multiple minutes to complete. (querying this server this rapidly is what nix does too, and it does eventually have downloads that take multiple minutes to complete).
+
+I suspect cloudfront is doing throttling or firewalling.
