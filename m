@@ -1,36 +1,23 @@
-From: "Mathieu Boespflug" <m@tweag.io>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform: fixup provider, provisioner binaries names.
-Date: Thu, 21 Apr 2016 22:23:41 +0000
-Message-ID: <14879.patch.922383bb791a@nixpkgs.nixlore.dev>
-In-Reply-To: <14879@nixpkgs.nixlore.dev>
-References: <14879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] WIP: nixos: mkEnableOption on steroids for discoverable `man configuration.nix`
+Date: Thu, 21 Apr 2016 22:25:37 +0000
+Message-ID: <14860.c213141080@nixpkgs.nixlore.dev>
+In-Reply-To: <14860@nixpkgs.nixlore.dev>
+References: <14860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14879/commits/922383bb791a9ceb126daeed3a31726f17ef82e5
-X-GitHub-Login: mboes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14860#issuecomment-213141080
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build for some reason produces binaries with the wrong name.
-Terraform expects all its plugins to have a name of the form
-`terraform-TYPE-NAME`. So we add the `terraform-` prefix manually.
----
- pkgs/top-level/go-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Okay then, type hackery it is.
 
-diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
-index 941f77d9a61e..f9c4b2878ce0 100644
---- a/pkgs/top-level/go-packages.nix
-+++ b/pkgs/top-level/go-packages.nix
-@@ -3741,7 +3741,9 @@ let
-     disabled = isGo14 || isGo15;
-     sha256 = "1f1xm5pyz1hxqm2k74psanirpydf71pmxixplyc2x2w68hgjzi2l";
- 
--    buildInputs = [ ];
-+    postInstall = ''
-+      for i in $bin/bin/{provider,provisioner}-*; do mv $i $bin/bin/terraform-$(basename $i); done
-+    '';
-   };
- 
-   testify = buildGoPackage rec {
+"> I do not understand what `packages` is supposed to be used for."
+
+Multiple possible options and/or `types.listOf types.path`. See e.g.
+`fonts.fonts` example above, same should, imho, be done for xorg modules
+and other similar stuff.
+
+(bah, github mail reply cites broke)
