@@ -1,87 +1,84 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lib: add `packages' option to mkOption, implement `literalPackage*' functions
-Date: Thu, 21 Apr 2016 00:10:21 +0000
-Message-ID: <14860.patch.7f499ae8a8cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] lib: implement `mkWheneverTo*Option` and reimplement `mkEnableOption`
+Date: Thu, 21 Apr 2016 00:10:22 +0000
+Message-ID: <14860.patch.57fa03955a7c@nixpkgs.nixlore.dev>
 In-Reply-To: <14860@nixpkgs.nixlore.dev>
 References: <14860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14860/commits/7f499ae8a8cc24fbd9694cb53b7308bb075d78c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14860/commits/57fa03955a7c8df9c31f1499c44e7cfcbcd815c7
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows one to specify "related packages" in NixOS that get rendered into
-the configuration.nix(5) man page. The interface philosophy is pretty much
-stolen from TeX bibliography.
 ---
- lib/options.nix | 28 ++++++++++++++++++++++++----
- 1 file changed, 24 insertions(+), 4 deletions(-)
+ lib/options.nix | 53 ++++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 48 insertions(+), 5 deletions(-)
 
 diff --git a/lib/options.nix b/lib/options.nix
-index 444ec37e6eaf..a98cd66db65c 100644
+index a98cd66db65c..c32d298890c1 100644
 --- a/lib/options.nix
 +++ b/lib/options.nix
-@@ -15,6 +15,7 @@ rec {
-     , defaultText ? null # Textual representation of the default, for in the manual.
-     , example ? null # Example value used in the manual.
-     , description ? null # String describing the option.
-+    , packages ? [] # Related packages to be specified with `literalPackages*' functions
-     , type ? null # Option type, providing type-checking and value merging.
-     , apply ? null # Function that converts the option value to something else.
-     , internal ? null # Whether the option is for NixOS developers only.
-@@ -77,6 +78,16 @@ rec {
-   getValues = map (x: x.value);
-   getFiles = map (x: x.file);
+@@ -25,13 +25,56 @@ rec {
+     } @ attrs:
+     attrs // { _type = "option"; };
  
-+  # Generate DocBook documentation for a list of packages
-+  packageListToDocString = packages:
-+    let
-+      describePkg = n: p:
-+          "<listitem>"
-+        + "<para><option>${n}</option> (${p.name}): ${p.meta.description or "???"}.</para>"
-+        # Lots of `longDescription's break DocBook, so we just wrap them into <programlisting>
-+        + optionalString (p.meta ? longDescription) "\n<programlisting>${p.meta.longDescription}</programlisting>"
-+        + "</listitem>";
-+    in "<itemizedlist>${concatStringsSep "\n" (map ({name, value}: describePkg name value) packages)}</itemizedlist>";
- 
-   # Generate documentation template from the list of option declaration like
-   # the set generated with filterOptionSets.
-@@ -87,16 +98,17 @@ rec {
-       let
-         docOption = rec {
-           name = showOption opt.loc;
--          description = opt.description or (throw "Option `${name}' has no description.");
-+          description = (opt.description or (throw "Option `${name}' has no description."))
-+                      + optionalString (opt ? packages && opt.packages != []) "\n\n${packageListToDocString opt.packages}";
-           declarations = filter (x: x != unknownModule) opt.declarations;
-           internal = opt.internal or false;
-           visible = opt.visible or true;
-           readOnly = opt.readOnly or false;
-           type = opt.type.name or null;
-         }
--        // (if opt ? example then { example = scrubOptionValue opt.example; } else {})
--        // (if opt ? default then { default = scrubOptionValue opt.default; } else {})
--        // (if opt ? defaultText then { default = opt.defaultText; } else {});
-+        // (optionalAttrs (opt ? example)     { example = scrubOptionValue opt.example; })
-+        // (optionalAttrs (opt ? default)     { default = scrubOptionValue opt.default; })
-+        // (optionalAttrs (opt ? defaultText) { default = opt.defaultText; });
- 
-         subOptions =
-           let ss = opt.type.getSubOptions opt.loc;
-@@ -124,6 +136,14 @@ rec {
-      functions. */
-   literalExample = text: { _type = "literalExample"; inherit text; };
- 
-+  /* For use in the ‘packages’ option attribute. */
-+  literalPackage' = pkgs: n: p: nameValuePair "${optionalString (n != "") (n + ".")}${p}" (getAttrFromPath (splitString "." p) pkgs);
+-  mkEnableOption = name: mkOption {
+-    default = false;
+-    example = true;
+-    description = "Whether to enable ${name}.";
+-    type = lib.types.bool;
++  # A boolean which determines whenever to do (or not to do) something.
++  mkWheneverToOption =
++    { default ? false
++    , what
++    , description ? null
++    , ...
++    } @ attrs:
++    mkOption ((removeAttrs attrs [ "what" ]) // {
++      inherit default;
++      example = !default;
++      type = lib.types.bool;
++      description = ''
++        Whether to ${what}.
 +
-+  literalPackages' = pkgs: n: l: map (literalPackage' pkgs n) l;
++        ${optionalString (description != null) description}
++      '';
++    });
 +
-+  literalPackage = pkgs: n: literalPackage' { inherit pkgs; } "" n;
++  mkWheneverToPkgOption =
++    { description ? null
++    , broken ? false
++    , package ? null
++    , packages ? []
++    , ...
++    } @ attrs: let
++      pkgs = optional (package != null) package
++          ++ packages;
++    in
++    mkWheneverToOption (removeAttrs attrs [ "broken" "package" ] // {
++      description = ''
++        ${optionalString (description != null) description}
 +
-+  literalPackages = pkgs: l: literalPackages' { inherit pkgs; } "" l;
++        ${if broken then "THIS IS BROKEN."
++          else if (length pkgs > 1) then "Related packages:"
++          else if (length pkgs == 1) then "The package is:"
++          else ""}
++      '';
++      # Don't evaluate when marked as broken
++      packages = optional (!broken && package != null) package;
++    });
++
++  mkEnableOption = name: mkWheneverToPkgOption {
++    what = "enable ${name}";
+   };
  
-   /* Helper functions. */
-   showOption = concatStringsSep ".";
++  mkEnableOption' = { name ? null, ... } @ attrs:
++    mkWheneverToPkgOption (removeAttrs attrs [ "name" ] // {
++      what = "enable ${name}";
++    });
++
+   # This option accept anything, but it does not produce any result.  This
+   # is useful for sharing a module across different module sets without
+   # having to implement similar features as long as the value of the options
