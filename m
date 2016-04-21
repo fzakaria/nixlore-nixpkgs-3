@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "retrry" <retrry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs: init go-ethereum at 1.1.3
-Date: Wed, 20 Apr 2016 19:02:15 +0000
-Message-ID: <10146.c212559735@nixpkgs.nixlore.dev>
-In-Reply-To: <10146@nixpkgs.nixlore.dev>
-References: <10146@nixpkgs.nixlore.dev>
+Subject: Re: Emacs 24.5 fails to build on OS X El Capitan
+Date: Thu, 21 Apr 2016 15:34:52 +0000
+Message-ID: <10247.c212976580@nixpkgs.nixlore.dev>
+In-Reply-To: <10247@nixpkgs.nixlore.dev>
+References: <10247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10146#issuecomment-212559735
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10247#issuecomment-212976580
+X-GitHub-Login: retrry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker sorry it didn't get merged earlier. Can you put it somewhere in `pkgs/applications/networking` or electrum (bitcoin wallet) is in `pkgs/applications/misc` but I'm not sure it's the right categorization.
+Duplicate of https://github.com/NixOS/nixpkgs/issues/9329 ?
