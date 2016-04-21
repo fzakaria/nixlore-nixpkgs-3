@@ -1,18 +1,15 @@
-From: "a1russell" <a1russell@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: GitKraken
-Date: Thu, 21 Apr 2016 15:40:44 +0000
-Message-ID: <14875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] CD/DVD writing improvements
+Date: Thu, 21 Apr 2016 15:43:46 +0000
+Message-ID: <14871.c212979544@nixpkgs.nixlore.dev>
+In-Reply-To: <14871@nixpkgs.nixlore.dev>
+References: <14871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14875
-X-GitHub-Login: a1russell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14871#issuecomment-212979544
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[GitKraken](https://www.gitkraken.com/) looks like a neat Git GUI. It might be good to package it.
-
-I'll probably package it myself eventually, but I'm filing this just in case someone else has more time/motivation than me. :wink:
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/14875
+Ugh, do we really want to add more "contextual" stuff via `systemPackages`? I'd rather we build the underlying tool in an agnostic manner, then wrap it with something that provides either `cdrtools` or `cdrkit` based on the user's choice.
