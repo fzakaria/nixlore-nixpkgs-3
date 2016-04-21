@@ -1,15 +1,27 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.zerobin : init at 7da1615 and add service
-Date: Thu, 21 Apr 2016 14:11:26 +0000
-Message-ID: <14845.c212936852@nixpkgs.nixlore.dev>
-In-Reply-To: <14845@nixpkgs.nixlore.dev>
-References: <14845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factorio: add explict dependency on cacert for chroot build
+Date: Thu, 21 Apr 2016 14:16:39 +0000
+Message-ID: <14869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14845#issuecomment-212936852
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14869
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a few nits to the service definition, looks superficially okay to me otherwise.
+###### Things done
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14869
+base-commit: a74aa5bce790b4c334eee51213aba99bb9c03251
