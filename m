@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] CD/DVD writing improvements
-Date: Thu, 21 Apr 2016 14:55:32 +0000
-Message-ID: <14871.c212958338@nixpkgs.nixlore.dev>
-In-Reply-To: <14871@nixpkgs.nixlore.dev>
-References: <14871@nixpkgs.nixlore.dev>
+Subject: Re: lua and pkg-config file naming (lua.pc)
+Date: Thu, 21 Apr 2016 14:55:35 +0000
+Message-ID: <14867.c212958355@nixpkgs.nixlore.dev>
+In-Reply-To: <14867@nixpkgs.nixlore.dev>
+References: <14867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14871#issuecomment-212958338
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14867#issuecomment-212958355
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @robbinch, @bdimcheff and @edolstra to be potential reviewers
+my own unpolished expression: https://github.com/rardiol/nixpkgs/commit/b0772a6cf122f6ed4c8bc581570c929d47aca911
