@@ -1,60 +1,38 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] libisofs: init at 1.4.2
-Date: Thu, 21 Apr 2016 14:55:23 +0000
-Message-ID: <14871.patch.60ddddeb5b36@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] cdrtools: mark as free but don't distribute in binary form
+Date: Thu, 21 Apr 2016 14:55:24 +0000
+Message-ID: <14871.patch.666cba9ad96c@nixpkgs.nixlore.dev>
 In-Reply-To: <14871@nixpkgs.nixlore.dev>
 References: <14871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14871/commits/60ddddeb5b3693483e2d75ebfef52b1d60edee22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14871/commits/666cba9ad96caaf79833474034eac4a18614c23e
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libisofs/default.nix            | 21 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/libraries/libisofs/default.nix
+ pkgs/applications/misc/cdrtools/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libisofs/default.nix b/pkgs/development/libraries/libisofs/default.nix
-new file mode 100644
-index 000000000000..d7e784107400
---- /dev/null
-+++ b/pkgs/development/libraries/libisofs/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, fetchurl, acl, attr, zlib }:
-+
-+stdenv.mkDerivation rec {
-+  name = "libisofs-${version}";
-+  version = "1.4.2";
-+
-+  src = fetchurl {
-+    url = "http://files.libburnia-project.org/releases/${name}.tar.gz";
-+    sha256 = "1axk1ykv8ibrlrd2f3allidviimi4ya6k7wpvr6r4y1sc7mg7rym";
-+  };
-+
-+  buildInputs = [ attr zlib ];
-+  propagatedBuildInputs = [ acl ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://libburnia-project.org/;
-+    description = "A library to create an ISO-9660 filesystem with extensions like RockRidge or Joliet";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ abbradar ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2c791a2c30ce..c70314209b23 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7735,6 +7735,8 @@ in
-     graphviz = graphviz-nox;
+diff --git a/pkgs/applications/misc/cdrtools/default.nix b/pkgs/applications/misc/cdrtools/default.nix
+index 2168a21f7da0..55bcfd99e17d 100644
+--- a/pkgs/applications/misc/cdrtools/default.nix
++++ b/pkgs/applications/misc/cdrtools/default.nix
+@@ -26,10 +26,11 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     homepage = http://sourceforge.net/projects/cdrtools/;
+     description = "Highly portable CD/DVD/BluRay command line recording software";
+-    # Licensing issues: This package contains code licensed under CDDL, GPL2
+-    # and LGPL2. There is debate regarding the legality of this licensing.
+-    # Marked as unfree to avoid any possible legal issues.
+-    license = licenses.unfree;
++    license = with licenses; [ gpl2 lgpl2 cddl ];
+     platforms = platforms.linux;
++    # Licensing issues: This package contains code licensed under CDDL, GPL2
++    # and LGPL2. There is a debate regarding the legality of distributing this
++    # package in binary form.
++    hydraPlatforms = [];
    };
- 
-+  libisofs = callPackage ../development/libraries/libisofs { };
-+
-   libiptcdata = callPackage ../development/libraries/libiptcdata { };
- 
-   libjpeg_original = callPackage ../development/libraries/libjpeg { };
+ }
