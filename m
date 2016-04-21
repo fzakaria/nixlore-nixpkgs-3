@@ -1,17 +1,18 @@
-From: "adnelson" <adnelson@users.noreply.github.com>
+From: "sh01" <sh01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] numpy/scipy/sqlalchemy: allow defaultversions to be configured
-Date: Thu, 21 Apr 2016 21:55:05 +0000
-Message-ID: <14833.c213128309@nixpkgs.nixlore.dev>
-In-Reply-To: <14833@nixpkgs.nixlore.dev>
-References: <14833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: Set --confloaddir=/etc/mpv
+Date: Thu, 21 Apr 2016 21:58:03 +0000
+Message-ID: <14859.c213128948@nixpkgs.nixlore.dev>
+In-Reply-To: <14859@nixpkgs.nixlore.dev>
+References: <14859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14833#issuecomment-213128309
-X-GitHub-Login: adnelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14859#issuecomment-213128948
+X-GitHub-Login: sh01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK so I looked again at what you had posted and I see what newpkgs is. And although rather convoluted, the overrides did allow me to set the versions of the packages. However, they don't (oddly enough) fix the top-level binding. As in, if I inform nixpkgs that `self.numpy` should be `numpy_1_9`, and then I build `newpkgs.pythonPackages.numpy`, it still builds numpy version 1.10. On the other hand, if I build scipy, which depends on numpy, it uses numpy 1.9 as a dependency. I'm sure I could override things in an even more convoluted fashion, but I wonder if it wouldn't be so bad to take the straightforward approach of setting default versions of these packages. Another downside is that you have to override separately each python package set (e.g. `python27Packages`, `python34Packages`, etc).
+@edolstra : Good catch! On testing that - yes, it does. What's the best way to fix this? I think ideally NixOS would link the default version of that file into /etc/mpv (given mpv presence and unless overridden). All the examples I've found that do this sort of thing seem to be under nixos/modules/programs/.
+Is the right thing to do here to offer a config.programs.mpv.enable option to both select mpv and link the default for this config file (unless overridden by config.programs.mpv.encoding_profiles or so) into /etc/mpv?
 
-If that's strongly opposed, I'd still like to add the expression for version 1.9 of numpy, sqlalchemy version 9, and other changes.
+@AndersonTorres : I'm not sure I understand your question. This change should not introduce any build impurities. --confloaddir is used (only) to hardcode the global mpv config directory into the produced mpv binary; it does not affect the build aside from that. (if not set, this value defaults to that of --prefix, which does affect the build in other ways but is not modified by this change).
