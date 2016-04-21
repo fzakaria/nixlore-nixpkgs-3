@@ -1,15 +1,15 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lua and pkg-config file naming (lua.pc)
-Date: Thu, 21 Apr 2016 14:55:35 +0000
-Message-ID: <14867.c212958355@nixpkgs.nixlore.dev>
-In-Reply-To: <14867@nixpkgs.nixlore.dev>
-References: <14867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] CD/DVD writing improvements
+Date: Thu, 21 Apr 2016 15:00:54 +0000
+Message-ID: <14871.c212960817@nixpkgs.nixlore.dev>
+In-Reply-To: <14871@nixpkgs.nixlore.dev>
+References: <14871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14867#issuecomment-212958355
-X-GitHub-Login: rardiol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14871#issuecomment-212960817
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my own unpolished expression: https://github.com/rardiol/nixpkgs/commit/b0772a6cf122f6ed4c8bc581570c929d47aca911
+Notice that we can also use `libburn` but I'm not sure how much does it differ from aforementioned two.
