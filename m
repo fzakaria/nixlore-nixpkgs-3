@@ -1,38 +1,48 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] cdrtools: mark as free but don't distribute in binary form
-Date: Thu, 21 Apr 2016 14:55:24 +0000
-Message-ID: <14871.patch.666cba9ad96c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] brasero: use libburn and libisofs instead of some packages
+Date: Thu, 21 Apr 2016 14:55:25 +0000
+Message-ID: <14871.patch.2a51c3c12acc@nixpkgs.nixlore.dev>
 In-Reply-To: <14871@nixpkgs.nixlore.dev>
 References: <14871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14871/commits/666cba9ad96caaf79833474034eac4a18614c23e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14871/commits/2a51c3c12acc9b7199d2b38c880c5072f7928505
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/cdrtools/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/tools/cd-dvd/brasero/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/cdrtools/default.nix b/pkgs/applications/misc/cdrtools/default.nix
-index 2168a21f7da0..55bcfd99e17d 100644
---- a/pkgs/applications/misc/cdrtools/default.nix
-+++ b/pkgs/applications/misc/cdrtools/default.nix
-@@ -26,10 +26,11 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     homepage = http://sourceforge.net/projects/cdrtools/;
-     description = "Highly portable CD/DVD/BluRay command line recording software";
--    # Licensing issues: This package contains code licensed under CDDL, GPL2
--    # and LGPL2. There is debate regarding the legality of this licensing.
--    # Marked as unfree to avoid any possible legal issues.
--    license = licenses.unfree;
-+    license = with licenses; [ gpl2 lgpl2 cddl ];
-     platforms = platforms.linux;
-+    # Licensing issues: This package contains code licensed under CDDL, GPL2
-+    # and LGPL2. There is a debate regarding the legality of distributing this
-+    # package in binary form.
-+    hydraPlatforms = [];
-   };
- }
+diff --git a/pkgs/tools/cd-dvd/brasero/default.nix b/pkgs/tools/cd-dvd/brasero/default.nix
+index ff910ad2e494..e903601c81dd 100644
+--- a/pkgs/tools/cd-dvd/brasero/default.nix
++++ b/pkgs/tools/cd-dvd/brasero/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, lib, fetchurl, pkgconfig, gtk3, itstool, gst_all_1, libxml2, libnotify
+-, libcanberra_gtk3, intltool, makeWrapper, dvdauthor, cdrdao
+-, dvdplusrwtools, cdrtools, vcdimager, wrapGAppsHook }:
++, libcanberra_gtk3, intltool, makeWrapper, dvdauthor, libburn, libisofs
++, vcdimager, wrapGAppsHook }:
+ 
+ # libdvdcss is "too old" (in fast "too new"), see https://bugs.launchpad.net/ubuntu/+source/brasero/+bug/611590
+ 
+ let
+   major = "3.12";
+   minor = "1";
+-  binpath = lib.makeBinPath [ dvdauthor cdrdao dvdplusrwtools vcdimager cdrtools ];
++  binpath = lib.makeBinPath [ dvdauthor vcdimager ];
+ 
+ in stdenv.mkDerivation rec {
+   version = "${major}.${minor}";
+@@ -20,7 +20,7 @@ in stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkgconfig itstool intltool wrapGAppsHook ];
+ 
+-  buildInputs = [ gtk3 libxml2 libnotify libcanberra_gtk3
++  buildInputs = [ gtk3 libxml2 libnotify libcanberra_gtk3 libburn libisofs
+                   gst_all_1.gstreamer gst_all_1.gst-plugins-base
+                   gst_all_1.gst-plugins-good gst_all_1.gst-plugins-bad
+                   gst_all_1.gst-plugins-ugly gst_all_1.gst-libav ];
