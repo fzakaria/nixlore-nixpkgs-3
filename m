@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xsession: Update DBus activation environment
-Date: Thu, 21 Apr 2016 10:16:43 +0000
-Message-ID: <14741.c212844605@nixpkgs.nixlore.dev>
-In-Reply-To: <14741@nixpkgs.nixlore.dev>
-References: <14741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Qmake build hooks
+Date: Thu, 21 Apr 2016 10:23:52 +0000
+Message-ID: <14770.c212846417@nixpkgs.nixlore.dev>
+In-Reply-To: <14770@nixpkgs.nixlore.dev>
+References: <14770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14741#issuecomment-212844605
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14770#issuecomment-212846417
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I understand correctly we also need to fix this in release. We might use the current patch for release and update D-Bus and use the new command in master. I haven't tested if we actually have this bug in release though.
+Should be fixed in 9ea3e37. Part of the setup hook code for handling multiple outputs was moved to the qmake hook.
