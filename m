@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manual: use a better relaxng validation tool #4966
-Date: Thu, 21 Apr 2016 16:27:18 +0000
-Message-ID: <14320.c212995895@nixpkgs.nixlore.dev>
-In-Reply-To: <14320@nixpkgs.nixlore.dev>
-References: <14320@nixpkgs.nixlore.dev>
+Subject: Re: Go doesn't install on darwin (llvm related error about 'aranges')
+Date: Thu, 21 Apr 2016 20:01:47 +0000
+Message-ID: <14208.c213092084@nixpkgs.nixlore.dev>
+In-Reply-To: <14208@nixpkgs.nixlore.dev>
+References: <14208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14320#issuecomment-212995895
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14208#issuecomment-213092084
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that would be a possibility.
+I noticed this while packaging Go 1.6, but I haven't got a clue how I'd fix this.
