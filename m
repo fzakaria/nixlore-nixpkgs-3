@@ -1,17 +1,30 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ethanpailes" <ethanpailes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tortoisehg: 3.7.1 -> 3.7.3, refactor
-Date: Fri, 22 Apr 2016 13:11:26 +0000
-Message-ID: <14892.c213423601@nixpkgs.nixlore.dev>
-In-Reply-To: <14892@nixpkgs.nixlore.dev>
-References: <14892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] tomb: init at version 2.2
+Date: Fri, 22 Apr 2016 13:15:03 +0000
+Message-ID: <14895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14892#issuecomment-213423601
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14895
+X-GitHub-Login: ethanpailes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danbst go with options 1 and 2.
+###### Things done
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I'd say worry about using an alternative mercurial when that need arises.
+---
+
+Tomb is a wrapper script for some common encryption tools for
+GNU/Linux.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14895
+base-commit: 020195ea11c8b5a6b4e813daae2cc24612702d21
