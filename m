@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nscd service: run in foreground so we can avoid the ugly postStart hack
-Date: Fri, 22 Apr 2016 02:17:41 +0000
-Message-ID: <14881.c213211669@nixpkgs.nixlore.dev>
-In-Reply-To: <14881@nixpkgs.nixlore.dev>
-References: <14881@nixpkgs.nixlore.dev>
+Subject: Re: go-1.6 build fails on darwin
+Date: Fri, 22 Apr 2016 02:18:05 +0000
+Message-ID: <14771.c213211759@nixpkgs.nixlore.dev>
+In-Reply-To: <14771@nixpkgs.nixlore.dev>
+References: <14771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14881#issuecomment-213211669
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14771#issuecomment-213211759
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra, @vcunat and @MarcWeber to be potential reviewers
+This is a dupe of https://github.com/NixOS/nixpkgs/issues/14208
