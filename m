@@ -1,15 +1,18 @@
-From: "adnelson" <adnelson@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] numpy/scipy/sqlalchemy: allow defaultversions to be configured
-Date: Fri, 22 Apr 2016 19:34:12 +0000
-Message-ID: <14833.c213563188@nixpkgs.nixlore.dev>
-In-Reply-To: <14833@nixpkgs.nixlore.dev>
-References: <14833@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs is increasing with each Haskell LTS release for 400+ Kb
+Date: Fri, 22 Apr 2016 19:38:39 +0000
+Message-ID: <14897.c213564091@nixpkgs.nixlore.dev>
+In-Reply-To: <14897@nixpkgs.nixlore.dev>
+References: <14897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14833#issuecomment-213563188
-X-GitHub-Login: adnelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14897#issuecomment-213564091
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright cool, well I can probably get away with not using sqlalchemy 9. Dropping numpy 1.9 is a little more dicey but we'll see. I'll clean this PR up, thanks
+My concern is not about hackage, but files like https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/haskell-modules/configuration-lts-1.5.nix
+That's around of 9k lines `"library" = dontDistribute super."library"`
+1. Maybe `dontDistribute` should be default and LTS configuration should include only those to `distribute`?
+2. LTS releases should be based on on some basis LTS config using Nix merge capabilities
