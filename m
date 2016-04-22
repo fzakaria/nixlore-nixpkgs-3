@@ -1,28 +1,29 @@
 From: "sheenobu" <sheenobu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: The Virtualbox build does not respect the CPU limit set by nix.buildCores
-Date: Fri, 22 Apr 2016 06:21:08 +0000
-Message-ID: <14886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtualbox: obey NIX_BUILD_CORES for make invocation
+Date: Fri, 22 Apr 2016 06:41:44 +0000
+Message-ID: <14887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14887
 X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Virtualbox does not respect nix.buildCores.
-### Steps to reproduce
-
-Force virtualbox to build from source: 
-- Use a non-standard kernel (kernel 4.3 on nixos-6.3 for me) and enable virtualisation.virtualbox.host.enable is one way to do it.
-- Check 'ps -eH x' and see nix-daemon running multiple gcc/g++ invocations for the build.
-## Technical details
-- System: 16.03.616.4ac4b35
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: 16.03.616.4ac4b35
-- Linux 4.3.6 #1-NixOS SMP Fri Feb 19 22:35:24 UTC 2016
+###### Things done
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/14886
+
+Fixes #14886
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14887
+base-commit: 4aeb48cc22bee820f914e356828ba92060ca4a7e
