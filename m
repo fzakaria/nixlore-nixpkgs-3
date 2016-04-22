@@ -1,16 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmus: add gcc build dep for darwin
-Date: Fri, 22 Apr 2016 09:43:52 +0000
-Message-ID: <14204.c213359504@nixpkgs.nixlore.dev>
-In-Reply-To: <14204@nixpkgs.nixlore.dev>
-References: <14204@nixpkgs.nixlore.dev>
+Subject: Re: mumble-1.3.0-git-2015-11-08 doesn't show icons
+Date: Fri, 22 Apr 2016 12:29:45 +0000
+Message-ID: <14084.c213404861@nixpkgs.nixlore.dev>
+In-Reply-To: <14084@nixpkgs.nixlore.dev>
+References: <14084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14204#issuecomment-213359504
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14084#issuecomment-213404861
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not a darwin user, so I won't be able to help with that. Just
-saying, since this mentions me.
+I also had that problem with the default mumble package and it got fixed after I installed `kde5.breeze-icons`.
