@@ -1,35 +1,23 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plex: plexpass: 0.9.16.4.1911 -> 0.9.16.5.1966
-Date: Fri, 22 Apr 2016 02:12:48 +0000
-Message-ID: <14880.patch.f3fd0dcd90df@nixpkgs.nixlore.dev>
-In-Reply-To: <14880@nixpkgs.nixlore.dev>
-References: <14880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nscd service: run in foreground so we can avoid the ugly postStart hack
+Date: Fri, 22 Apr 2016 02:17:39 +0000
+Message-ID: <14881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14880/commits/f3fd0dcd90dfe9738627be31a9f1e64717545b53
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14881
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/plex/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The systemd project recommends that all services run in the foreground instead of forking. This also means we can get rid of the postStart hack.
+###### Things done
+- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [X] NixOS
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/servers/plex/default.nix b/pkgs/servers/plex/default.nix
-index 22a5c852e15d..50fc85d48b39 100644
---- a/pkgs/servers/plex/default.nix
-+++ b/pkgs/servers/plex/default.nix
-@@ -5,9 +5,9 @@
- 
- let
-   plexpkg = if enablePlexPass then {
--    version = "0.9.16.4.1911";
--    vsnHash = "ee6e505";
--    sha256 = "0lq0lcynmc09d0whynb0x2zgd39dp7z7k86ndgm2clay3zbzqpfd";
-+    version = "0.9.16.5.1966";
-+    vsnHash = "81a3bf0";
-+    sha256 = "1sgdd3r067j9ysfp90wjx6zi01s00wzgzs27l8xdlsbnvjr8zmf8";
-   } else {
-     version = "0.9.16.4.1911";
-     vsnHash = "ee6e505";
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14881
+base-commit: 672efb940f343ad0947b2d7fb125a6df38a5b079
