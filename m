@@ -1,15 +1,15 @@
-From: "NikolaMandic" <NikolaMandic@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pybrain added to python packages
-Date: Fri, 22 Apr 2016 18:48:35 +0000
-Message-ID: <14854.c213550273@nixpkgs.nixlore.dev>
-In-Reply-To: <14854@nixpkgs.nixlore.dev>
-References: <14854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] [RFC/WIP] multiple-outputs: Change the order of outputs to have binaries in the primary output
+Date: Fri, 22 Apr 2016 18:50:07 +0000
+Message-ID: <14766.c213550712@nixpkgs.nixlore.dev>
+In-Reply-To: <14766@nixpkgs.nixlore.dev>
+References: <14766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14854#issuecomment-213550273
-X-GitHub-Login: NikolaMandic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14766#issuecomment-213550712
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-well in this case it will clone the thing and then install with setup py. it wont take any tarballs
+#14902 seems another victim of silent breakage by accidentally using the `dev` output.
