@@ -1,35 +1,43 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] facetimehd: Only unload module if it is loaded
-Date: Fri, 22 Apr 2016 02:45:31 +0000
-Message-ID: <14883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] facetimehd: Only unload module if it is loaded
+Date: Fri, 22 Apr 2016 02:45:32 +0000
+Message-ID: <14883.patch.788122c3c5dc@nixpkgs.nixlore.dev>
+In-Reply-To: <14883@nixpkgs.nixlore.dev>
+References: <14883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14883/commits/788122c3c5dcd146f65fbd587972b22f5ff8481e
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like it if this was backported to 16.03, since it resolves some issues around successfully sleeping.
-###### Things done
-- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
 The pre-sleep service exits if any command fails. Unloading facetimehd
 without it being loaded blocks subsequent commands from running.
 
-Secondly, forcing the unload of kernel module isn't advisable and can
-cause crashes on its own, so I removed the `-f` flag because it seemed
-to be the correct thing to do.
+Note: `modprobe -r` works a bit better when unloading unused modules,
+and is preferrable to `rmmod`. However, the facetimehd module does not
+support suspending. In this case, it seems preferable to forcefully
+unload the module. `modprobe` does not support a `--force` flag when
+removing, so we are left with `rmmod`.
 
+See:
+ - https://github.com/NixOS/nixpkgs/pull/14883
+ - https://github.com/patjak/bcwc_pcie/wiki#known-issues
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14883
-base-commit: a1b39b9990f2c23f31875a5993441ea686885df3
+ nixos/modules/hardware/video/webcam/facetimehd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/hardware/video/webcam/facetimehd.nix b/nixos/modules/hardware/video/webcam/facetimehd.nix
+index 309cedca48ba..2a2fcf3057d4 100644
+--- a/nixos/modules/hardware/video/webcam/facetimehd.nix
++++ b/nixos/modules/hardware/video/webcam/facetimehd.nix
+@@ -31,7 +31,7 @@ in
+ 
+     # unload module during suspend/hibernate as it crashes the whole system
+     powerManagement.powerDownCommands = ''
+-      ${pkgs.kmod}/bin/rmmod -f facetimehd
++      ${pkgs.kmod}/bin/lsmod | ${pkgs.gnugrep}/bin/grep -q "^facetimehd" && ${pkgs.kmod}/bin/rmmod -f -v facetimehd
+     '';
+ 
+     # and load it back on resume
