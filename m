@@ -1,19 +1,32 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nscd service: run in foreground so we can avoid the ugly postStart hack
-Date: Fri, 22 Apr 2016 10:22:00 +0000
-Message-ID: <14881.c213369352@nixpkgs.nixlore.dev>
-In-Reply-To: <14881@nixpkgs.nixlore.dev>
-References: <14881@nixpkgs.nixlore.dev>
+Subject: vscode is broken
+Date: Fri, 22 Apr 2016 10:25:31 +0000
+Message-ID: <14890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14881#issuecomment-213369352
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14890
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a look at the upstream init script for nscd and all is does when launching is `daemon /usr/sbin/nscd`. So upstream doesn't seem to care if the daemon is actually able to answer requests. 
+## Issue description
 
-Secondly, in nixpkgs I found 19 instances of daemons defined as `Type = simple` (this excludes services that have no type definition and therefore have their type implicitly set to `simple`. Those daemons are also assumed up as soon as systemd has launched them.
+VS Code installed from master doesn't run.
 
-If it is critical that `nscd` is actually able to actually reply before systemd continues, we can keep the postStart bit, but we definitely should still change the type to simply and get rid of the PIDfile.
+```
+$ code
+code: error while loading shared libraries: libpangocairo-1.0.so.0: cannot open shared object file: No such file or directory
+```
+
+@abbradar I saw you made some changes to atom and removed buildEnv, maybe that also needs to be done here? vscode uses a copy of the atom buildEnv.
+
+Also cc @mucaho 
+### Steps to reproduce
+
+Install `vscode` from master.
+## Technical details
+- System: NixOS unstable
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14890
