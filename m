@@ -1,15 +1,18 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] [RFC/WIP] multiple-outputs: Change the order of outputs to have binaries in the primary output
-Date: Fri, 22 Apr 2016 18:50:07 +0000
-Message-ID: <14766.c213550712@nixpkgs.nixlore.dev>
-In-Reply-To: <14766@nixpkgs.nixlore.dev>
-References: <14766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] numpy/scipy/sqlalchemy: allow defaultversions to be configured
+Date: Fri, 22 Apr 2016 18:56:47 +0000
+Message-ID: <14833.c213552498@nixpkgs.nixlore.dev>
+In-Reply-To: <14833@nixpkgs.nixlore.dev>
+References: <14833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14766#issuecomment-213550712
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14833#issuecomment-213552498
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#14902 seems another victim of silent breakage by accidentally using the `dev` output.
+See https://github.com/NixOS/nixpkgs/pull/14471 about sqlalchemy cleaning.
+We had a lot of versions, and some were not needed anymore. If someone does need an older version, then they need to be explicit about it, and maintain that expression or else it will be dropped again. And, you can always maintain an older version locally, right.
+
+I absolutely agree with you that it doesn't win an award for being a pretty solution, but I don't think its too bad either. I will fix the expression in the documentation by replacing it with the one I wrote above.
