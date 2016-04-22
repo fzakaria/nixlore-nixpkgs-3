@@ -1,39 +1,25 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "micxjo" <micxjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] facetimehd: Only unload module if it is loaded
-Date: Fri, 22 Apr 2016 03:14:42 +0000
-Message-ID: <14883.c213226175@nixpkgs.nixlore.dev>
-In-Reply-To: <14883@nixpkgs.nixlore.dev>
-References: <14883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnuplot: 5.0.0 -> 5.0.3
+Date: Fri, 22 Apr 2016 03:35:39 +0000
+Message-ID: <14884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14883#issuecomment-213226175
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14884
+X-GitHub-Login: micxjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated with a new commit message.
+###### Things done
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-$ sudo modprobe -v facetimehd
-insmod /run/current-system/kernel-modules/lib/modules/4.4.6/kernel/drivers/media/v4l2-core/videodev.ko.xz 
-insmod /run/current-system/kernel-modules/lib/modules/4.4.6/kernel/drivers/media/v4l2-core/v4l2-common.ko.xz 
-insmod /run/current-system/kernel-modules/lib/modules/4.4.6/kernel/drivers/media/v4l2-core/videobuf2-core.ko.xz 
-insmod /run/current-system/kernel-modules/lib/modules/4.4.6/kernel/drivers/media/v4l2-core/videobuf2-v4l2.ko.xz 
-insmod /run/current-system/kernel-modules/lib/modules/4.4.6/kernel/drivers/media/v4l2-core/videobuf2-memops.ko.xz 
-insmod /run/current-system/kernel-modules/lib/modules/4.4.6/kernel/drivers/media/v4l2-core/videobuf2-dma-sg.ko.xz 
-insmod /run/current-system/kernel-modules/lib/modules/4.4.6/extra/facetimehd.ko.xz 
-
-$ sudo /nix/store/36f4ryhass2vih88r6jqyk7m2lnr7zqg-module-init-tools-3.16/bin/modprobe -v -r  facetimehd; echo $?
-rmmod /run/current-system/kernel-modules/lib/modules/4.4.6/extra/facetimehd.ko.xz
-rmmod /run/current-system/kernel-modules/lib/modules/4.4.6/kernel/drivers/media/v4l2-core/videobuf2-dma-sg.ko.xz
-rmmod /run/current-system/kernel-modules/lib/modules/4.4.6/kernel/drivers/media/v4l2-core/videobuf2-memops.ko.xz
-rmmod /run/current-system/kernel-modules/lib/modules/4.4.6/kernel/drivers/media/v4l2-core/videobuf2-v4l2.ko.xz
-rmmod /run/current-system/kernel-modules/lib/modules/4.4.6/kernel/drivers/media/v4l2-core/videobuf2-core.ko.xz
-rmmod /run/current-system/kernel-modules/lib/modules/4.4.6/kernel/drivers/media/v4l2-core/v4l2-common.ko.xz
-rmmod /run/current-system/kernel-modules/lib/modules/4.4.6/kernel/drivers/media/v4l2-core/videodev.ko.xz
-0
-
-$ sudo /nix/store/36f4ryhass2vih88r6jqyk7m2lnr7zqg-module-init-tools-3.16/bin/modprobe -v -r  facetimehd; echo $?
-0
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14884
+base-commit: 4aeb48cc22bee820f914e356828ba92060ca4a7e
