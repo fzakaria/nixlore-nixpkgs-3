@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs does not find my home directory on non-nixos (solution: install nscd)
-Date: Wed, 20 Apr 2016 09:29:40 +0000
-Message-ID: <12335.closed.1461144580@nixpkgs.nixlore.dev>
-In-Reply-To: <12335@nixpkgs.nixlore.dev>
-References: <12335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: Add various modules to python path
+Date: Fri, 22 Apr 2016 19:50:13 +0000
+Message-ID: <12521.c213567046@nixpkgs.nixlore.dev>
+In-Reply-To: <12521@nixpkgs.nixlore.dev>
+References: <12521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12335
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12521#issuecomment-213567046
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Seems fine to me.
