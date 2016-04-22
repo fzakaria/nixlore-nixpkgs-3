@@ -1,15 +1,16 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Go doesn't install on darwin (llvm related error about 'aranges')
-Date: Thu, 21 Apr 2016 20:01:47 +0000
-Message-ID: <14208.c213092084@nixpkgs.nixlore.dev>
-In-Reply-To: <14208@nixpkgs.nixlore.dev>
-References: <14208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmus: add gcc build dep for darwin
+Date: Fri, 22 Apr 2016 09:43:52 +0000
+Message-ID: <14204.c213359504@nixpkgs.nixlore.dev>
+In-Reply-To: <14204@nixpkgs.nixlore.dev>
+References: <14204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14208#issuecomment-213092084
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14204#issuecomment-213359504
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed this while packaging Go 1.6, but I haven't got a clue how I'd fix this.
+I'm not a darwin user, so I won't be able to help with that. Just
+saying, since this mentions me.
