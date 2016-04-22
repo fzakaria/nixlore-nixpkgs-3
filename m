@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt4: add a toplevel entry for the version skype uses
-Date: Fri, 22 Apr 2016 21:35:35 +0000
-Message-ID: <14751.c213595606@nixpkgs.nixlore.dev>
-In-Reply-To: <14751@nixpkgs.nixlore.dev>
-References: <14751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomb: init at version 2.2
+Date: Fri, 22 Apr 2016 21:35:38 +0000
+Message-ID: <14899.c213595617@nixpkgs.nixlore.dev>
+In-Reply-To: <14899@nixpkgs.nixlore.dev>
+References: <14899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14751#issuecomment-213595606
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14899#issuecomment-213595617
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra, do we have your blessing to merge this?
+Thank you
