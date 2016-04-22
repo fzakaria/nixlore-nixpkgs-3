@@ -1,19 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs/NixOS jobset bloat
-Date: Wed, 20 Apr 2016 11:42:12 +0000
-Message-ID: <12203.c212392210@nixpkgs.nixlore.dev>
-In-Reply-To: <12203@nixpkgs.nixlore.dev>
-References: <12203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-matplotlib: optionally install tests
+Date: Fri, 22 Apr 2016 19:46:56 +0000
+Message-ID: <12218.c213566030@nixpkgs.nixlore.dev>
+In-Reply-To: <12218@nixpkgs.nixlore.dev>
+References: <12218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12203#issuecomment-212392210
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12218#issuecomment-213566030
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two things were implemented by Eelco and Rob:
-- Hydra masterwas moved to Hetzner (now using SSD instead of huge HDD)
-- Hydra now pushes/pulls directly from/to binary cache to build packages (so the master just runs the queue runner and evaluator)
-
-I've had a [quick discussion](https://botbot.me/freenode/nixos/2016-03-25/?msg=62897571&page=4) with Eelco on #nixos channel about `nixpkgs-complete` where it would build all the language packages every few days. This way it's not that intensive for Hydra but the packages still don't bitrot.
+Closing in favor of a more generic solution.
