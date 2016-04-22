@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode is broken
-Date: Fri, 22 Apr 2016 12:49:30 +0000
-Message-ID: <14890.c213414439@nixpkgs.nixlore.dev>
-In-Reply-To: <14890@nixpkgs.nixlore.dev>
-References: <14890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: 5.10.1 -> 5.11.0
+Date: Fri, 22 Apr 2016 13:00:20 +0000
+Message-ID: <14893.merged.1461330020@nixpkgs.nixlore.dev>
+In-Reply-To: <14893@nixpkgs.nixlore.dev>
+References: <14893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14890#issuecomment-213414439
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14893
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh, not nice. I'll try to invent some other way... #11094 would help, too.
+Merged into master as 020195ea11c8b5a6b4e813daae2cc24612702d21.
