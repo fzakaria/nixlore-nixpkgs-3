@@ -1,15 +1,25 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode
-Date: Fri, 22 Apr 2016 15:17:15 +0000
-Message-ID: <14891.c213469425@nixpkgs.nixlore.dev>
-In-Reply-To: <14891@nixpkgs.nixlore.dev>
-References: <14891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: remove redundant services.dovecot2.package option
+Date: Fri, 22 Apr 2016 15:27:34 +0000
+Message-ID: <14898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14891#issuecomment-213469425
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14898
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*sigh\* I still have to be shown at least _one_ libcef-based package which can be sanely built... See also https://github.com/NixOS/nixpkgs/issues/10452 for more libcef insanity (though arguably that's more a Unity problem for not updating their library to namespaces-supporting version).
+Instead of using this option, please modify the dovecot package by means of an override. For example:
+
+```
+  nixpkgs.config.packageOverrides = super: {
+    dovecot = super.dovecot.override { withPgSQL = true; };
+  };
+```
+
+Closes https://github.com/NixOS/nixpkgs/issues/14097.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14898
+base-commit: 4e7e1a8fb692db34e83c0b403e3ed0316ef4f602
