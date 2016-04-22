@@ -1,15 +1,15 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "aspiwack" <aspiwack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS fails to boot after upgrade and *none* of the 15 other versions work either
-Date: Fri, 22 Apr 2016 08:26:09 +0000
-Message-ID: <14789.c213323793@nixpkgs.nixlore.dev>
-In-Reply-To: <14789@nixpkgs.nixlore.dev>
-References: <14789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: fixup provider, provisioner binaries names.
+Date: Fri, 22 Apr 2016 08:41:49 +0000
+Message-ID: <14879.c213329907@nixpkgs.nixlore.dev>
+In-Reply-To: <14879@nixpkgs.nixlore.dev>
+References: <14879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14789#issuecomment-213323793
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14879#issuecomment-213329907
+X-GitHub-Login: aspiwack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar Are you also saying that `/nix/store/*linux-4.4.6` should exist?
+For what it's worth: it indeed fixes Terraform for me.
