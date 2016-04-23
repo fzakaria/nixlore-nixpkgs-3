@@ -1,38 +1,25 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Why does Qt 5 setup hook add all Qt modules to propagated user env packages?
-Date: Sat, 23 Apr 2016 19:46:13 +0000
-Message-ID: <14937@nixpkgs.nixlore.dev>
+Subject: calibre does not build
+Date: Sat, 23 Apr 2016 19:48:21 +0000
+Message-ID: <14938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14937
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14938
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While trying to fix `dwarf-therapist` on master I ran into a strange issue. To reproduce, try building `dwarf-therapist` -- it should fail with:
+## Issue description
 
-```
-rm: cannot remove '/nix/store/vzihksav0gb0f246ssbhx1g511n2z37k-dwarf-therapist-37.0.0/bin': Is a directory
-```
+Recent changes in qmake configuration (I _think_) seem to have broken the build.
+### Steps to reproduce
 
-Observe that the only `paths` member in `pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix` is `dwarf-therapist-original`. To observe its contents, build `dwarf-fortress-packages.dwarf-therapist-original` -- its `bin` should contain only two files. Then, try to add `ls $out/bin` to `postBuild` in the wrapper and observe this:
-
-```
-DwarfTherapist
-dwarftherapist
-moc
-qdbuscpp2xml
-qdbusxml2cpp
-qdoc
-qlalr
-qmake
-rcc
-syncqt.pl
-uic
-```
-
-What happens here? Does anyone have any idea where do these files come from?
+http://hydra.nixos.org/build/34856191/nixlog/2/raw has a log of a failed attempt. to build
+## Technical details
+- System: hydra
+- Nix version: no idea
+- Nixpkgs version: Don't know.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/14937
+GitHub: https://github.com/NixOS/nixpkgs/issues/14938
