@@ -1,21 +1,17 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: monitor.nixos.org is outdated since quite some time
-Date: Fri, 22 Apr 2016 15:45:20 +0000
-Message-ID: <12703.c213481079@nixpkgs.nixlore.dev>
-In-Reply-To: <12703@nixpkgs.nixlore.dev>
-References: <12703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] [WIP] Nix Java/Maven environment
+Date: Sat, 23 Apr 2016 04:18:14 +0000
+Message-ID: <12770.c213662046@nixpkgs.nixlore.dev>
+In-Reply-To: <12770@nixpkgs.nixlore.dev>
+References: <12770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12703#issuecomment-213481079
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12770#issuecomment-213662046
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-monitor uses derivation's meta 
-attrs, nor derivation's src meta attrs. 
-either way it catches github urls already, 
-parses them and grabs tags to analyze 
-:) Personally I liked fetchgit days a bit 
-more because you could do src = 
-fetchgit {url = meta.repositories.git;}
+https://wiki.gentoo.org/wiki/Project:Java/Why_build_from_source has a list of advantages.
+
+Other languages have moved their packages to a separate file (go-packages, python-packages, etc.), partly so that they can be built with different compiler versions; should this also happen for Java? `javaPackages` and `mavenPlugins` are attribute sets so it would not be hard.
