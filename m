@@ -1,26 +1,27 @@
 From: "NicolasPetton" <NicolasPetton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nautilus does not load its extension
-Date: Sat, 23 Apr 2016 07:03:00 +0000
-Message-ID: <14917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs25pre: 25.0.92 -> 25.0.93
+Date: Sat, 23 Apr 2016 07:20:42 +0000
+Message-ID: <14918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14918
 X-GitHub-Login: NicolasPetton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Nautilus cannot find its extensions when started from GNOME-Shell.
-
-If I start it from GNOME-Terminal, it find them though.
-### Steps to reproduce
-- Start nautilus from GNOME-Shell
-- The terminal & file-roller extensions are missing (right click on a folder/archive, extensions should be in the context menu)
-## Technical details
-- NixOS: 16.09.git.d167450M (Flounder)
-- nix-env (Nix) 1.11.2
+###### Things done
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/14917
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14918
+base-commit: 0657ddca952ea24a566e581f5c80e2172c6c6e61
