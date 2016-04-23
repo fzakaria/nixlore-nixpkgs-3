@@ -1,28 +1,21 @@
-From: "joelmo" <joelmo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gradle-2.12 not functioning
-Date: Sat, 23 Apr 2016 16:13:17 +0000
-Message-ID: <14931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] setup.sh: substitute uses only valid bash names
+Date: Sat, 23 Apr 2016 16:27:37 +0000
+Message-ID: <14907.c213775397@nixpkgs.nixlore.dev>
+In-Reply-To: <14907@nixpkgs.nixlore.dev>
+References: <14907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14931
-X-GitHub-Login: joelmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14907#issuecomment-213775397
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't run gradle-2.12 on NixOS 16.09pre79453.32b7b00. Here is the error I get:
+Are you sure about the failures? It seems like stdenv won't even bootstrap.
 
 ```
-FAILURE: Build failed with an exception.
+building path(s) ‘/nix/store/r6p6ipkqaf7ivbszwf25nnwf16fvr604-bootstrap-gcc-wrapper’
 
-* What went wrong:
-Failed to load native library 'libnative-platform.so' for Linux amd64.
-
-* Try:
-Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log ou
+substitution variables must be valid bash names, "ccLDFlags+" isn't.
 ```
-
-Tried both with and wihtout nix-shell.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/14931
