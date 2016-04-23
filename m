@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get representatives for NixOS assigned to the OSS-Security "distros" mailing list
-Date: Sat, 23 Apr 2016 06:26:09 +0000
-Message-ID: <14819.c213674532@nixpkgs.nixlore.dev>
-In-Reply-To: <14819@nixpkgs.nixlore.dev>
-References: <14819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] setup.sh: substitute uses only valid bash names
+Date: Sat, 23 Apr 2016 06:39:21 +0000
+Message-ID: <14907.c213675502@nixpkgs.nixlore.dev>
+In-Reply-To: <14907@nixpkgs.nixlore.dev>
+References: <14907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14819#issuecomment-213674532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14907#issuecomment-213675502
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think now we "only" need to find _who_ would be on that list; _two_ seems the best number. As I wrote, I can be one if there's lack of interest from others.
+I'm convinced the filtering is meant to reduce the risk of accidental substitution. It's a convention that standard _global_ env vars are all-uppercase, and typically you have large amount of those in the env. On the other hand, the main intended purpose of `substituteAll` seems to act on converted nix variables which rarely start with an uppercase character.
