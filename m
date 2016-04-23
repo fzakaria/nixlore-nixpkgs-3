@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seafile-*: 4.4.2 -> 5.0.7
-Date: Sat, 23 Apr 2016 01:55:01 +0000
-Message-ID: <14913.c213647822@nixpkgs.nixlore.dev>
-In-Reply-To: <14913@nixpkgs.nixlore.dev>
-References: <14913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] facetimehd: Only unload module if it is loaded
+Date: Sat, 23 Apr 2016 02:03:24 +0000
+Message-ID: <14883.c213650367@nixpkgs.nixlore.dev>
+In-Reply-To: <14883@nixpkgs.nixlore.dev>
+References: <14883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14913#issuecomment-213647822
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14883#issuecomment-213650367
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @Calrama, @manveru and @matejc to be potential reviewers
+Alright. Updated again :) New commit message, too.
