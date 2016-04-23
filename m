@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "zgraggen" <zgraggen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: update 0.12.0 -> 0.14.0
-Date: Fri, 22 Apr 2016 23:54:32 +0000
-Message-ID: <14908.c213629272@nixpkgs.nixlore.dev>
-In-Reply-To: <14908@nixpkgs.nixlore.dev>
-References: <14908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-prefetch-git: create parent directories
+Date: Sat, 23 Apr 2016 00:07:00 +0000
+Message-ID: <14909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14908#issuecomment-213629272
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14909
+X-GitHub-Login: zgraggen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @FRidh to be a potential reviewer
+Creating nested folders doesn't work with the current `mkdir` command. Adding the `-p` option to create parent directories.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14909
+base-commit: 23f3d86a3be8188a7623fe74727e8c842d01e633
