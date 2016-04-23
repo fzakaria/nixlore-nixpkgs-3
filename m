@@ -1,19 +1,18 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-git: create parent directories
-Date: Sat, 23 Apr 2016 12:59:25 +0000
-Message-ID: <14909.c213736984@nixpkgs.nixlore.dev>
-In-Reply-To: <14909@nixpkgs.nixlore.dev>
-References: <14909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] setup.sh: substitute uses only valid bash names
+Date: Sat, 23 Apr 2016 13:07:17 +0000
+Message-ID: <14907.c213737371@nixpkgs.nixlore.dev>
+In-Reply-To: <14907@nixpkgs.nixlore.dev>
+References: <14907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14909#issuecomment-213736984
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14907#issuecomment-213737371
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zgraggen , This modification will cause all the packages which are being fetched from git to be rebuild, thus we cannot accept this patch in `master`, as this would cause a lot of hashes to change, and this is not good for users who are following the unstable channel.
+> if you forget to put $var into env or make a typo somewhere, any @var@ occurrences just won't be substituted.
+> We might make substituteAll check afterwards that no such references have remained.
 
-For mass-rebuild, we have the `staging` branch, which is where we merge all mass-rebuild changes, and this branch would later be merged in the `master` branch.
-
-Otherwise the patch sounds good.
+How about files where `@something@` is intended to be left as-is? It’s the classic “symbol-space used by multiple layers” problem.
