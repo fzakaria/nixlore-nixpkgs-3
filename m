@@ -1,39 +1,96 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/23] stdenv on mingw: fix 64-bin DLL detection in some cases
-Date: Sat, 23 Apr 2016 09:45:16 +0000
-Message-ID: <14920.patch.8b292a1b355e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/23] bzip2: fix on mingw
+Date: Sat, 23 Apr 2016 09:45:17 +0000
+Message-ID: <14920.patch.91f2b9ed663b@nixpkgs.nixlore.dev>
 In-Reply-To: <14920@nixpkgs.nixlore.dev>
 References: <14920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14920/commits/8b292a1b355e8e7f6e7a2cf439ab777bdae30422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14920/commits/91f2b9ed663bc58c2305edf2d52b4e54228394c4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In particular, this makes 64-bit libpng create DLL now,
-and thus depending packages won't fail anymore (e.g. freetype).
+The whole expression is rather a mess, mainly due to upstream
+often behaving badly with non-standard configurations.
 ---
- pkgs/stdenv/adapters.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/tools/compression/bzip2/default.nix | 51 ++++++++++++++----------
+ 1 file changed, 29 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-index 87d3938f13d3..0b6707bf8b16 100644
---- a/pkgs/stdenv/adapters.nix
-+++ b/pkgs/stdenv/adapters.nix
-@@ -96,8 +96,12 @@ rec {
-                     name = name + "-" + cross.config;
-                     nativeBuildInputs = nativeBuildInputsDrvs
-                       ++ nativeInputsFromBuildInputs
--                      ++ [ gccCross binutilsCross ] ++
--                      stdenv.lib.optional selfNativeBuildInput nativeDrv;
-+                      ++ [ gccCross binutilsCross ]
-+                      ++ stdenv.lib.optional selfNativeBuildInput nativeDrv
-+                        # without proper `file` command, libtool sometimes fails
-+                        # to recognize 64-bit DLLs
-+                      ++ stdenv.lib.optional (cross.config  == "x86_64-w64-mingw32") pkgs.file
-+                      ;
+diff --git a/pkgs/tools/compression/bzip2/default.nix b/pkgs/tools/compression/bzip2/default.nix
+index a165ab2b157b..d3ed5121ba98 100644
+--- a/pkgs/tools/compression/bzip2/default.nix
++++ b/pkgs/tools/compression/bzip2/default.nix
+@@ -35,10 +35,6 @@ in stdenv.mkDerivation {
+       sed -i -e '/<sys\\stat\.h>/s|\\|/|' bzip2.c
+     '';
+     preConfigure = "sh ./autogen.sh";
+-    # clear native hooks that are not needed with autoconf
+-    preBuild = "";
+-    preInstall = "";
+-    postInstall = "";
+   };
  
-                     # Cross-linking dynamic libraries, every buildInput should
-                     # be propagated because ld needs the -rpath-link to find
+   outputs = [ "dev" "bin" "static" ] ++ stdenv.lib.optional sharedLibrary "out";
+@@ -47,21 +43,23 @@ in stdenv.mkDerivation {
+     make -f ${if stdenv.isDarwin then "Makefile-libbz2_dylib" else "Makefile-libbz2_so"}
+   '';
+ 
+-  preInstall = stdenv.lib.optionalString sharedLibrary (if !stdenv.isDarwin then ''
+-    mkdir -p $out/lib
+-    mv libbz2.so* $out/lib
+-    ( cd $out/lib &&
+-      ln -s libbz2.so.1.0.? libbz2.so &&
+-      ln -s libbz2.so.1.0.? libbz2.so.1
+-    )
+-  '' else ''
+-    mkdir -p $out/lib
+-    mv libbz2.*.dylib $out/lib
+-    ( cd $out/lib &&
+-      ln -s libbz2.1.0.?.dylib libbz2.dylib &&
+-      ln -s libbz2.1.0.?.dylib libbz2.1.dylib
+-    )
+-  '');
++  preInstall = stdenv.lib.optionalString
++    (sharedLibrary && stdenv.cross.libc or null != "msvcrt")
++    (if !stdenv.isDarwin then ''
++      mkdir -p $out/lib
++      mv libbz2.so* $out/lib
++      ( cd $out/lib &&
++        ln -s libbz2.so.1.0.? libbz2.so &&
++        ln -s libbz2.so.1.0.? libbz2.so.1
++      )
++    '' else ''
++      mkdir -p $out/lib
++      mv libbz2.*.dylib $out/lib
++      ( cd $out/lib &&
++        ln -s libbz2.1.0.?.dylib libbz2.dylib &&
++        ln -s libbz2.1.0.?.dylib libbz2.1.dylib
++      )
++    '');
+ 
+   installFlags = [ "PREFIX=$(bin)" ];
+ 
+@@ -70,9 +68,18 @@ in stdenv.mkDerivation {
+     ln -s bzip2 $bin/bin/bunzip2
+     ln -s bzip2 $bin/bin/bzcat
+ 
+-    mkdir "$static"
+-    mv "$bin/lib" "$static/"
+-  '';
++  ''
++    + (if stdenv.cross.libc or null != "msvcrt" # mingw TODO: avoided rebuilds for now
++      then ''
++        mkdir "$static"
++        mv "$bin/lib" "$static/"
++      ''
++      else ''
++        moveToOutput "lib/*.a" "$static"
++        moveToOutput "lib/*.dll.a" "$out"
++        mkdir -p "$static" # empty for now, but we want to avoid failure
++      '')
++    ;
+ 
+   postPatch = ''
+     substituteInPlace Makefile --replace CC=gcc CC=cc
