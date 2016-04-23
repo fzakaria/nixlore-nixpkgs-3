@@ -1,35 +1,36 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/23] boost: Fix generation of crossB2Args.
-Date: Sat, 23 Apr 2016 09:45:27 +0000
-Message-ID: <14920.patch.ad033f7665c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/23] boost: Supply some configure flags for mingw.
+Date: Sat, 23 Apr 2016 09:45:28 +0000
+Message-ID: <14920.patch.2d760a28b347@nixpkgs.nixlore.dev>
 In-Reply-To: <14920@nixpkgs.nixlore.dev>
 References: <14920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14920/commits/ad033f7665c14133cd17225d97a8db79012ddcbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14920/commits/2d760a28b3479bcbb39d512cf9930b46d17d5364
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`concatMapStringsSep` actually needs a function to work on the list
-items, but it was probably a leftover from the refactor in af8654d.
+Otherwise, Boost.Build is trying to compile against pthread and
+desperately searches for icu/iconv.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/development/libraries/boost/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/boost/generic.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-index 5b0c06bd6bb2..65d188a86c54 100644
+index 65d188a86c54..758d95309bb1 100644
 --- a/pkgs/development/libraries/boost/generic.nix
 +++ b/pkgs/development/libraries/boost/generic.nix
-@@ -77,7 +77,7 @@ let
+@@ -76,6 +76,9 @@ let
+     "--user-config=user-config.jam"
      "toolset=gcc-cross"
      "--without-python"
++  ] ++ optionals stdenv.isCrossWin [
++    "target-os=windows"
++    "threadapi=win32"
    ];
--  crossB2Args = concatMapStringsSep " " (genericB2Flags ++ crossB2Flags);
-+  crossB2Args = concatStringsSep " " (genericB2Flags ++ crossB2Flags);
+   crossB2Args = concatStringsSep " " (genericB2Flags ++ crossB2Flags);
  
-   builder = b2Args: ''
-     ./b2 ${b2Args}
