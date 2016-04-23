@@ -1,15 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild will not switch to new configuration (possibly gummiboot-related)
-Date: Sat, 23 Apr 2016 12:01:59 +0000
-Message-ID: <14902.c213727834@nixpkgs.nixlore.dev>
-In-Reply-To: <14902@nixpkgs.nixlore.dev>
-References: <14902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] setup.sh: substitute uses only valid bash names
+Date: Sat, 23 Apr 2016 12:04:38 +0000
+Message-ID: <14907.c213728042@nixpkgs.nixlore.dev>
+In-Reply-To: <14907@nixpkgs.nixlore.dev>
+References: <14907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14902#issuecomment-213727834
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14907#issuecomment-213728042
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW we do seem to have UEFI boot tests which do seem to work (well pretty much every test is now broken due to dbus upgrade):  http://hydra.nixos.org/build/34909292, though they aren't marked as release-critical.
+If we do not change this filtering, we should at least document it in http://nixos.org/nixpkgs/manual/#fun-substituteAll
+
+To me there seems a more pressing "silent" problem: if you forget to put `$var` into env or make a typo somewhere, any `@var@` occurrences just won't be substituted. We might make `substituteAll` check afterwards that no such references have remained.
