@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: calibre does not build
-Date: Sat, 23 Apr 2016 21:09:07 +0000
-Message-ID: <14938.c213833576@nixpkgs.nixlore.dev>
-In-Reply-To: <14938@nixpkgs.nixlore.dev>
-References: <14938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] opendungeons: init at 0.6.0
+Date: Sat, 23 Apr 2016 21:46:04 +0000
+Message-ID: <14941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14938#issuecomment-213833576
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14941
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's been some changes in pyqt5, e.g. f1c2572479265d121d55d9e3270dc1ebfee4aa00
+###### Things done
+- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14941
+base-commit: 92e87894c660d0297f7d15e9ec35848059b83a67
