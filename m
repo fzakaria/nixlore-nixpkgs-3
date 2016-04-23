@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gradle-2.12 not functioning
-Date: Sat, 23 Apr 2016 16:37:56 +0000
-Message-ID: <14931.c213777227@nixpkgs.nixlore.dev>
-In-Reply-To: <14931@nixpkgs.nixlore.dev>
-References: <14931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] file-roller: Enable nautilus extension
+Date: Sat, 23 Apr 2016 16:42:06 +0000
+Message-ID: <14916.merged.1461429726@nixpkgs.nixlore.dev>
+In-Reply-To: <14916@nixpkgs.nixlore.dev>
+References: <14916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14931#issuecomment-213777227
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14916
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if this is related to multiple-outputs. cc @NeQuissimus @Baughn
+Merged into master as 25d18f400f400d6739b116814a792871af79b14c.
