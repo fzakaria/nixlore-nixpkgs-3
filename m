@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] setup.sh: substitute uses only valid bash names
-Date: Sat, 23 Apr 2016 12:04:38 +0000
-Message-ID: <14907.c213728042@nixpkgs.nixlore.dev>
-In-Reply-To: <14907@nixpkgs.nixlore.dev>
-References: <14907@nixpkgs.nixlore.dev>
+Subject: Re: NixOS fails to boot after upgrade and *none* of the 15 other versions work either
+Date: Sat, 23 Apr 2016 12:10:54 +0000
+Message-ID: <14789.c213728770@nixpkgs.nixlore.dev>
+In-Reply-To: <14789@nixpkgs.nixlore.dev>
+References: <14789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14907#issuecomment-213728042
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14789#issuecomment-213728770
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we do not change this filtering, we should at least document it in http://nixos.org/nixpkgs/manual/#fun-substituteAll
-
-To me there seems a more pressing "silent" problem: if you forget to put `$var` into env or make a typo somewhere, any `@var@` occurrences just won't be substituted. We might make `substituteAll` check afterwards that no such references have remained.
+@domenkozar Any more ideas?
