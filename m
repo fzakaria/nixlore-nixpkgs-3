@@ -1,22 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't reproduce a Hydra build
-Date: Sat, 23 Apr 2016 18:22:09 +0000
-Message-ID: <14866.c213799945@nixpkgs.nixlore.dev>
-In-Reply-To: <14866@nixpkgs.nixlore.dev>
-References: <14866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rkt: 1.2.0 -> 1.4.0
+Date: Sat, 23 Apr 2016 18:37:02 +0000
+Message-ID: <14935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14866#issuecomment-213799945
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14935
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do get problems when compiling it locally:
+###### Things done
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-[  1%] Building C object core/clib/CMakeFiles/Clib.dir/src/strlcpy.c.o
-/tmp/nix-build-root-6.04.16.drv-0/root-6.04.16/core/clib/src/strlcpy.c:19:54: fatal error: RConfig.h: No such file or directory
-compilation terminated.
-core/clib/CMakeFiles/Clib.dir/build.make:62: recipe for target 'core/clib/CMakeFiles/Clib.dir/src/strlcpy.c.o' failed
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14935
+base-commit: c4626ad354ea1e7568d2ec8388871153925e7012
