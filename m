@@ -1,17 +1,21 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] CD/DVD writing improvements
-Date: Sat, 23 Apr 2016 00:48:43 +0000
-Message-ID: <14871.c213637677@nixpkgs.nixlore.dev>
-In-Reply-To: <14871@nixpkgs.nixlore.dev>
-References: <14871@nixpkgs.nixlore.dev>
+Subject: users.users.<name?>.createHome clobbers permissions of /var/empty when users.users.<name?>.home is unset
+Date: Sat, 23 Apr 2016 01:17:24 +0000
+Message-ID: <14910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14871#issuecomment-213637677
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14910
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: unfortunately, `libburn` is not a full replacement because it lacks tools to make CD images. Even when paired with `cdrkit` there's still no `cdda2wav`, so one may want to choose `cdrtools` instead. I'll try the wrapper approach.
+Title sums it up pretty well. The default value of home is "/var/empty" and createHome modifies that to have the usual home directory permissions for that user, which breaks polkitd (among other things). It's easy to assume that createHome will default to creating a conventional /home/<name?> directory, so the documentation should be updated and/or the default behavior changed.
 
-EDIT: By "make CD images" I meant "save a copy of physical CD to an image".
+The polkitd breakage manifests with the following error when e.g. systemctl commands requiring authentication are ran:
+```
+Error getting authority: Error initializing authority: Error calling StartServiceByName for org.freedesktop.PolicyKit1: Timeout was reached (g-io-error-quark, 24)
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14910
