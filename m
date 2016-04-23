@@ -1,104 +1,35 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] imagemagick: fix on mingw, only static ATM
-Date: Sat, 23 Apr 2016 09:45:26 +0000
-Message-ID: <14920.patch.7aae991fa242@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] boost: Fix generation of crossB2Args.
+Date: Sat, 23 Apr 2016 09:45:27 +0000
+Message-ID: <14920.patch.ad033f7665c1@nixpkgs.nixlore.dev>
 In-Reply-To: <14920@nixpkgs.nixlore.dev>
 References: <14920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14920/commits/7aae991fa2422459c5bab6498bc671d7dcc19033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14920/commits/ad033f7665c14133cd17225d97a8db79012ddcbe
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The output gets rather large (67 MB) as *each* executable gets ~5 MB of
-magick stuff statically. It seems we would have to fix or disable
-libxml2 first to get around this blowup.
----
- .../graphics/ImageMagick/default.nix          | 45 +++++++++++++++----
- 1 file changed, 37 insertions(+), 8 deletions(-)
+`concatMapStringsSep` actually needs a function to work on the list
+items, but it was probably a leftover from the refactor in af8654d.
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index ef3b7b05b187..76752c94d45d 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, pkgconfig, libtool
-+{ lib, stdenv, fetchurl, fetchpatch, pkgconfig, libtool
- , bzip2, zlib, libX11, libXext, libXt, fontconfig, freetype, ghostscript, libjpeg
- , lcms2, openexr, libpng, librsvg, libtiff, libxml2
- }:
-@@ -9,11 +9,28 @@ let
-     else if stdenv.system == "x86_64-linux" || stdenv.system == "x86_64-darwin" then "x86-64"
-     else if stdenv.system == "armv7l-linux" then "armv7l"
-     else throw "ImageMagick is not supported on this platform.";
-+
-+  cfg = {
-+    version = "6.9.3-8";
-+    sha256 = "129s4cwp6cbhgsr3xr8186q5j02zpbk6kqfk4j7ayb563zsrdb4h";
-+    patches = [];
-+  }
-+    # Freeze version on mingw so we don't need to port the patch too often.
-+    // lib.optionalAttrs (stdenv.cross.libc or null == "msvcrt") {
-+        version = "6.9.2-0";
-+        sha256 = "17ir8bw1j7g7srqmsz3rx780sgnc21zfn0kwyj78iazrywldx8h7";
-+        patches = (fetchpatch {
-+          name = "mingw-build.patch";
-+          url = "https://raw.githubusercontent.com/Alexpux/MINGW-packages/"
-+            + "01ca03b2a4ef/mingw-w64-imagemagick/002-build-fixes.patch";
-+          sha256 = "1pypszlcx2sf7wfi4p37w1y58ck2r8cd5b2wrrwr9rh87p7fy1c0";
-+        });
-+      };
- in
+Signed-off-by: aszlig <aszlig@redmoonstudios.org>
+---
+ pkgs/development/libraries/boost/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+index 5b0c06bd6bb2..65d188a86c54 100644
+--- a/pkgs/development/libraries/boost/generic.nix
++++ b/pkgs/development/libraries/boost/generic.nix
+@@ -77,7 +77,7 @@ let
+     "toolset=gcc-cross"
+     "--without-python"
+   ];
+-  crossB2Args = concatMapStringsSep " " (genericB2Flags ++ crossB2Flags);
++  crossB2Args = concatStringsSep " " (genericB2Flags ++ crossB2Flags);
  
- stdenv.mkDerivation rec {
-   name = "imagemagick-${version}";
--  version = "6.9.3-8";
-+  inherit (cfg) version;
- 
-   src = fetchurl {
-     urls = [
-@@ -21,8 +38,9 @@ stdenv.mkDerivation rec {
-       # the original source above removes tarballs quickly
-       "http://distfiles.macports.org/ImageMagick/ImageMagick-${version}.tar.xz"
-     ];
--    sha256 = "129s4cwp6cbhgsr3xr8186q5j02zpbk6kqfk4j7ayb563zsrdb4h";
-+    inherit (cfg) sha256;
-   };
-+  inherit (cfg) patches;
- 
-   outputs = [ "out" "doc" ];
- 
-@@ -35,15 +53,26 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals (ghostscript != null)
-       [ "--with-gs-font-dir=${ghostscript}/share/ghostscript/fonts"
-         "--with-gslib"
--      ];
-+      ]
-+    ++ lib.optionals (stdenv.cross.libc or null == "msvcrt")
-+      [ "--enable-static" "--disable-shared" ] # due to libxml2 being without DLLs ATM
-+    ;
-+
-+  nativeBuildInputs = [ pkgconfig libtool ];
- 
-   buildInputs =
--    [ pkgconfig libtool zlib fontconfig freetype ghostscript libjpeg
--      openexr libpng librsvg libtiff libxml2
--    ];
-+    [ zlib fontconfig freetype ghostscript
-+      libpng libtiff libxml2
-+    ]
-+    ++ lib.optionals (stdenv.cross.libc or null != "msvcrt")
-+      [ openexr librsvg ]
-+    ;
- 
-   propagatedBuildInputs =
--    [ bzip2 freetype libjpeg libX11 libXext libXt lcms2 ];
-+    [ bzip2 freetype libjpeg lcms2 ]
-+    ++ lib.optionals (stdenv.cross.libc or null != "msvcrt")
-+      [ libX11 libXext libXt ]
-+    ;
- 
-   postInstall = ''
-     (cd "$out/include" && ln -s ImageMagick* ImageMagick)
+   builder = b2Args: ''
+     ./b2 ${b2Args}
