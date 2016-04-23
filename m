@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: update 0.12.0 -> 0.14.0
-Date: Sat, 23 Apr 2016 09:46:36 +0000
-Message-ID: <14908.c213704524@nixpkgs.nixlore.dev>
-In-Reply-To: <14908@nixpkgs.nixlore.dev>
-References: <14908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] windows improvements, mainly cross: linux -> mingw
+Date: Sat, 23 Apr 2016 10:01:46 +0000
+Message-ID: <14920.c213705304@nixpkgs.nixlore.dev>
+In-Reply-To: <14920@nixpkgs.nixlore.dev>
+References: <14920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14908#issuecomment-213704524
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14920#issuecomment-213705304
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested locally, thanks.
+By analyzing mingw-related PRs, I identified @mcmtroffaes as potentially interested.
+
+@aszlig: I used some of your unmerged commits, but I suppose you're no longer interested in mingw...
