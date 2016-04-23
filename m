@@ -1,33 +1,50 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/23] libpng: fix on mingw by disabling doCheck
-Date: Sat, 23 Apr 2016 09:45:20 +0000
-Message-ID: <14920.patch.80509ab28768@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/23] zlib: on mingw, add another DLL link
+Date: Sat, 23 Apr 2016 09:45:21 +0000
+Message-ID: <14920.patch.321ecde8a163@nixpkgs.nixlore.dev>
 In-Reply-To: <14920@nixpkgs.nixlore.dev>
 References: <14920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14920/commits/80509ab287687591ba179535bfc1cec88013a0d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14920/commits/321ecde8a163cdde9e39df277288e9ff3817f4df
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also clean up the expression a little.
+It fixes at least libpng's DLL.
 ---
- pkgs/development/libraries/libpng/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/zlib/default.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libpng/default.nix b/pkgs/development/libraries/libpng/default.nix
-index 6faed97aaee2..a5a0e1d42a38 100644
---- a/pkgs/development/libraries/libpng/default.nix
-+++ b/pkgs/development/libraries/libpng/default.nix
-@@ -26,7 +26,9 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+index 59713bb8d205..f7a72a7673a1 100644
+--- a/pkgs/development/libraries/zlib/default.nix
++++ b/pkgs/development/libraries/zlib/default.nix
+@@ -52,14 +52,21 @@ stdenv.mkDerivation rec {
  
-   preConfigure = "export bin=$dev";
- 
--  doCheck = true;
-+  # it's hard to cross-run tests and some check programs didn't compile anyway
-+  makeFlags = stdenv.lib.optional (!doCheck) "check_PROGRAMS=";
-+  doCheck = ! stdenv ? cross;
- 
-   postInstall = ''mv "$out/bin" "$dev/bin"'';
- 
+   crossAttrs = {
+     dontStrip = static;
++    dontSetConfigureCross = true;
+   } // stdenv.lib.optionalAttrs (stdenv.cross.libc == "msvcrt") {
+-    configurePhase=''
+-      installFlags="BINARY_PATH=$out/bin INCLUDE_PATH=$out/include LIBRARY_PATH=$out/lib"
+-    '';
++    installFlags = [
++      "BINARY_PATH=$(out)/bin"
++      "INCLUDE_PATH=$(dev)/include"
++      "LIBRARY_PATH=$(out)/lib"
++    ];
+     makeFlags = [
+       "-f" "win32/Makefile.gcc"
+       "PREFIX=${stdenv.cross.config}-"
+-    ] ++ (if static then [] else [ "SHARED_MODE=1" ]);
++    ] ++ stdenv.lib.optional (!static) "SHARED_MODE=1";
++
++    # Non-typical naming confuses libtool which then refuses to use zlib's DLL
++    # in some cases, e.g. when compiling libpng.
++    postInstall = postInstall + "ln -s zlib1.dll $out/bin/libz.dll";
+   } // stdenv.lib.optionalAttrs (stdenv.cross.libc == "libSystem") {
+     makeFlags = [ "RANLIB=${stdenv.cross.config}-ranlib" ];
+   };
