@@ -1,25 +1,15 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: calibre does not build
-Date: Sat, 23 Apr 2016 19:48:21 +0000
-Message-ID: <14938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] setup.sh: substitute uses only valid bash names
+Date: Sat, 23 Apr 2016 20:06:09 +0000
+Message-ID: <14907.c213821566@nixpkgs.nixlore.dev>
+In-Reply-To: <14907@nixpkgs.nixlore.dev>
+References: <14907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14938
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14907#issuecomment-213821566
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Recent changes in qmake configuration (I _think_) seem to have broken the build.
-### Steps to reproduce
-
-http://hydra.nixos.org/build/34856191/nixlog/2/raw has a log of a failed attempt. to build
-## Technical details
-- System: hydra
-- Nix version: no idea
-- Nixpkgs version: Don't know.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/14938
+@vcunat I changed it, should we make Travis build everything? :)
