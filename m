@@ -1,89 +1,33 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] Python: buildPythonPackage uses by default PyPI as source
-Date: Sat, 23 Apr 2016 14:51:23 +0000
-Message-ID: <14927.patch.893a96d54337@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] pythonPackages: use PyPI sources
+Date: Sat, 23 Apr 2016 14:51:24 +0000
+Message-ID: <14927.patch.377ebe2ce6a2@nixpkgs.nixlore.dev>
 In-Reply-To: <14927@nixpkgs.nixlore.dev>
 References: <14927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14927/commits/893a96d543378626d41797da18d0e880e0eddf69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14927/commits/377ebe2ce6a2206b5c07aa97bde7e22121e00b72
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `name` should not include the version.
-- `version` is optional. When given, the derivation is made for this
-specific version. Otherwise the latest version is used.
-- Custom `src` can still be given.
 ---
- .../python-modules/generic/default.nix        | 25 ++++++++++++++++---
- 1 file changed, 21 insertions(+), 4 deletions(-)
+ .../python-modules/matplotlib/default.nix     |    8 +-
+ pkgs/development/python-modules/numpy.nix     |    2 +-
+ .../python-modules/pypi-packages.txt          |   81 +
+ .../python-modules/pypi-sources.json          | 7476 +++++++++++++++++
+ pkgs/development/python-modules/scipy.nix     |    2 +-
+ pkgs/top-level/python-packages.nix            |  675 +-
+ 6 files changed, 7660 insertions(+), 584 deletions(-)
 
-diff --git a/pkgs/development/python-modules/generic/default.nix b/pkgs/development/python-modules/generic/default.nix
-index 1fdbd4ffc0bd..86f6e79ade33 100644
---- a/pkgs/development/python-modules/generic/default.nix
-+++ b/pkgs/development/python-modules/generic/default.nix
-@@ -4,7 +4,7 @@
-    number of Python packages nowadays.  */
- 
- { python, setuptools, unzip, wrapPython, lib, bootstrapped-pip
--, ensureNewerSourcesHook }:
-+, ensureNewerSourcesHook, fetchurl, pypi-sources }:
- 
- { name
- 
-@@ -53,25 +53,42 @@ if disabled
- then throw "${name} not supported for interpreter ${python.executable}"
- else
- 
-+
- let
-   # use setuptools shim (so that setuptools is imported before distutils)
-   # pip does the same thing: https://github.com/pypa/pip/pull/3265
-   setuppy = ./run_setup.py;
-   # For backwards compatibility, let's use an alias
-   doInstallCheck = doCheck;
-+
-+  # Whether to use PyPI
-+  pypi = !(builtins.hasAttr "src" attrs || builtins.hasAttr "srcs" attrs);
-+
-+  # Use Meta data from PyPI
-+  pypimeta = if pypi then pypi-sources.${name}.meta else {};
-+
-+  # Version. When specified, use that.
-+  # Otherwise, if src is not given and there is a PyPI source available, then use the latest version available.
-+  version = attrs.version or (if pypi && builtins.hasAttr name pypi-sources then pypi-sources.${name}.latest_version else "");
-+  # Use src if given. Otherwise, pick the right version via PyPI.
-+  src = attrs.src or attrs.srcs or (fetchurl pypi-sources.${name}.versions.${version});
-+
-+
- in
- python.stdenv.mkDerivation (builtins.removeAttrs attrs ["disabled" "doCheck"] // {
--  name = namePrefix + name;
-+  name = namePrefix + name + "-" + version;
- 
-   buildInputs = [ wrapPython bootstrapped-pip ] ++ buildInputs ++ pythonPath
-     ++ [ (ensureNewerSourcesHook { year = "1980"; }) ]
--    ++ (lib.optional (lib.hasSuffix "zip" attrs.src.name or "") unzip);
-+    ++ (lib.optional (lib.hasSuffix "zip" src.name or "") unzip);
- 
-   # propagate python/setuptools to active setup-hook in nix-shell
-   propagatedBuildInputs = propagatedBuildInputs ++ [ python setuptools ];
- 
-   pythonPath = pythonPath;
- 
-+  src = src;
-+
-   configurePhase = attrs.configurePhase or ''
-     runHook preConfigure
- 
-@@ -137,7 +154,7 @@ python.stdenv.mkDerivation (builtins.removeAttrs attrs ["disabled" "doCheck"] //
-   meta = with lib.maintainers; {
-     # default to python's platforms
-     platforms = python.meta.platforms;
--  } // meta // {
-+  } // pypimeta // meta // {
-     # add extra maintainer(s) to every package
-     maintainers = (meta.maintainers or []) ++ [ chaoflow iElectric ];
-     # a marker for release utilities to discover python packages
+[nixlore: this patch is 451491 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+diff --git a/pkgs/development/python-modules/numpy.nix b/pkgs/development/python-modules/numpy.nix
+diff --git a/pkgs/development/python-modules/pypi-packages.txt b/pkgs/development/python-modules/pypi-packages.txt
+diff --git a/pkgs/development/python-modules/pypi-sources.json b/pkgs/development/python-modules/pypi-sources.json
+diff --git a/pkgs/development/python-modules/scipy.nix b/pkgs/development/python-modules/scipy.nix
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/377ebe2ce6a2206b5c07aa97bde7e22121e00b72.patch
