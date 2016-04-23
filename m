@@ -1,27 +1,33 @@
-From: "NicolasPetton" <NicolasPetton@users.noreply.github.com>
+From: "Nicolas Petton" <nicolas@petton.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs25pre: 25.0.92 -> 25.0.93
-Date: Sat, 23 Apr 2016 07:20:42 +0000
-Message-ID: <14918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs25pre: 25.0.92 -> 25.0.93
+Date: Sat, 23 Apr 2016 07:20:43 +0000
+Message-ID: <14918.patch.30dacc62f66a@nixpkgs.nixlore.dev>
+In-Reply-To: <14918@nixpkgs.nixlore.dev>
+References: <14918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14918/commits/30dacc62f66aa862e38300b5ef2646f5e3787293
 X-GitHub-Login: NicolasPetton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/emacs-25/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14918
-base-commit: 0657ddca952ea24a566e581f5c80e2172c6c6e61
+diff --git a/pkgs/applications/editors/emacs-25/default.nix b/pkgs/applications/editors/emacs-25/default.nix
+index 93baa43abc32..c22092e665fa 100644
+--- a/pkgs/applications/editors/emacs-25/default.nix
++++ b/pkgs/applications/editors/emacs-25/default.nix
+@@ -28,8 +28,8 @@ stdenv.mkDerivation rec {
+   builder = ./builder.sh;
+ 
+   src = fetchurl {
+-    url = "ftp://alpha.gnu.org/gnu/emacs/pretest/emacs-25.0.92.tar.xz";
+-    sha256 = "13jnj1js2l90k4yk219r3z67fff90r6mniprsp0sgip2kaak75y2";
++    url = "ftp://alpha.gnu.org/gnu/emacs/pretest/emacs-25.0.93.tar.xz";
++    sha256 = "1wbr2n723ycg16rlg81v9x17w9ciy7qyckxplnwghlyfj6j9k4dk";
+   };
+ 
+   patches = lib.optionals stdenv.isDarwin [
