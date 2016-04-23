@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs25pre: 25.0.92 -> 25.0.93
-Date: Sat, 23 Apr 2016 07:20:45 +0000
-Message-ID: <14918.c213680056@nixpkgs.nixlore.dev>
-In-Reply-To: <14918@nixpkgs.nixlore.dev>
-References: <14918@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs is increasing with each Haskell LTS release for 400+ Kb
+Date: Sat, 23 Apr 2016 07:39:00 +0000
+Message-ID: <14897.c213684435@nixpkgs.nixlore.dev>
+In-Reply-To: <14897@nixpkgs.nixlore.dev>
+References: <14897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14918#issuecomment-213680056
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14897#issuecomment-213684435
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @DamienCassou and @jwiegley to be potential reviewers
+I thought importing e.g. from `fetchurl` works fine, only you have that consequence of _building_ the imported stuff during evaluation already.
