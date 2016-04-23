@@ -1,15 +1,19 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Delete all usages of module_init_tools and remove the package
-Date: Sat, 23 Apr 2016 11:29:41 +0000
-Message-ID: <14888.merged.1461410981@nixpkgs.nixlore.dev>
-In-Reply-To: <14888@nixpkgs.nixlore.dev>
-References: <14888@nixpkgs.nixlore.dev>
+Subject: Re: NixOS fails to boot after upgrade and *none* of the 15 other versions work either
+Date: Sat, 23 Apr 2016 11:44:28 +0000
+Message-ID: <14789.c213725917@nixpkgs.nixlore.dev>
+In-Reply-To: <14789@nixpkgs.nixlore.dev>
+References: <14789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14888
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14789#issuecomment-213725917
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd18cc3cdcd93687875fd048c87797b47940c919.
+For completeness this is what Grub2 tries to do: 
+
+![image](https://cloud.githubusercontent.com/assets/16732294/14761190/11706aa6-0959-11e6-8444-1fcd54e41eb8.png)
+
+The repetition of `//` and `@//` seems suspicious indeed. Can we have an assertion somewhere that any configuration which has two subsequent `/` characters is _not_ considered to be a valid configuration?
