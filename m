@@ -1,17 +1,19 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS fails to boot after upgrade and *none* of the 15 other versions work either
-Date: Sat, 23 Apr 2016 12:56:36 +0000
-Message-ID: <14789.c213736466@nixpkgs.nixlore.dev>
-In-Reply-To: <14789@nixpkgs.nixlore.dev>
-References: <14789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-git: create parent directories
+Date: Sat, 23 Apr 2016 12:59:25 +0000
+Message-ID: <14909.c213736984@nixpkgs.nixlore.dev>
+In-Reply-To: <14909@nixpkgs.nixlore.dev>
+References: <14909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14789#issuecomment-213736466
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14909#issuecomment-213736984
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For future reference: 
+@zgraggen , This modification will cause all the packages which are being fetched from git to be rebuild, thus we cannot accept this patch in `master`, as this would cause a lot of hashes to change, and this is not good for users who are following the unstable channel.
 
-`mount -t zfs -o zfsutil zpool/nixos /mymountpoint` can be used as a hack to not have to set zfs mountpoint variables.
+For mass-rebuild, we have the `staging` branch, which is where we merge all mass-rebuild changes, and this branch would later be merged in the `master` branch.
+
+Otherwise the patch sounds good.
