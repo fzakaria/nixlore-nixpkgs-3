@@ -1,31 +1,31 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] pythonPackages.mock: keep 1.3.0
-Date: Sat, 23 Apr 2016 14:51:26 +0000
-Message-ID: <14927.patch.3524c71b4bca@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] pythonPackages.pystache: disable tests instead of disabling package
+Date: Sat, 23 Apr 2016 14:51:27 +0000
+Message-ID: <14927.patch.357986c8e1a8@nixpkgs.nixlore.dev>
 In-Reply-To: <14927@nixpkgs.nixlore.dev>
 References: <14927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14927/commits/3524c71b4bca5be88420ef03c89159ca3c190e41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14927/commits/357986c8e1a81377beee2be1e423286ec909446b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 232bce3bc5a0..afab466f4f34 100644
+index afab466f4f34..39b04d281d89 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11876,6 +11876,8 @@ in modules // {
+@@ -17141,7 +17141,7 @@ in modules // {
  
-   mock = buildPythonPackage (rec {
-     name = "mock";
-+    version = "1.3.0";
-+    # Newer version requires funcsigs 1.0.
+     # SyntaxError Python 3
+     # https://github.com/defunkt/pystache/issues/181
+-    disabled = isPy3k;
++    doCheck = false;
  
-     buildInputs = with self; [ unittest2 ];
-     propagatedBuildInputs = with self; [ funcsigs six pbr ];
+     meta = {
+       description = "A framework-agnostic, logic-free templating system inspired by ctemplate and et";
