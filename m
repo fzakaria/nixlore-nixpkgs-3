@@ -1,20 +1,29 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "osmano807" <osmano807@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] CD/DVD writing improvements
-Date: Sat, 23 Apr 2016 01:19:36 +0000
-Message-ID: <14871.c213643620@nixpkgs.nixlore.dev>
-In-Reply-To: <14871@nixpkgs.nixlore.dev>
-References: <14871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fixes open-vm-tools build and runtime errors
+Date: Sat, 23 Apr 2016 01:31:24 +0000
+Message-ID: <14911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14871#issuecomment-213643620
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14911
+X-GitHub-Login: osmano807
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, this is v2:
-1. Add `libburn` and `libisofs` and use them for burning operations in `brasero`.
-2. Relax restrictions on `cdrtools` (according to Wikipedia, building from source is widely accepted as legal).
-3. Move dependency on `cdrtools` inside a wrapper for `k3b` and `brasero`.
+###### Things done
+- [X] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`dvd-slideshow` doesn't support `cdrkit`, so I left it out (it's a Bash script anyway, so no long building times).
+---
+
+Fixes issue #14436
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14911
+base-commit: 23f3d86a3be8188a7623fe74727e8c842d01e633
