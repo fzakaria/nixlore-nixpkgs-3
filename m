@@ -1,26 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsb-release: init at 1.4
-Date: Sun, 24 Apr 2016 07:19:23 +0000
-Message-ID: <14901.c213907054@nixpkgs.nixlore.dev>
-In-Reply-To: <14901@nixpkgs.nixlore.dev>
-References: <14901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go tools: 2015-08-24 -> 2016-02-04
+Date: Sun, 24 Apr 2016 09:27:13 +0000
+Message-ID: <14943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14901#issuecomment-213907054
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14943
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We do have `/etc/os-release` on NixOS, but the utility doesn't pick it up:
+###### Things done
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-$ ./result/bin/lsb_release -a
-LSB Version:    n/a
-Distributor ID: n/a
-Description:    (none)
-Release:        n/a
-Codename:       n/a
-```
+---
 
-But I agree that's a separate issue.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14943
+base-commit: 268ae334d996574614bfa5678273f30eda9fe278
