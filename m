@@ -1,21 +1,36 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Fix fallout after splitting `nix` to multiple outputs
-Date: Sun, 24 Apr 2016 16:33:13 +0000
-Message-ID: <14953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nix-daemon service: Don't have the output in the `nix.package' option
+Date: Sun, 24 Apr 2016 16:33:14 +0000
+Message-ID: <14953.patch.6537a976274c@nixpkgs.nixlore.dev>
+In-Reply-To: <14953@nixpkgs.nixlore.dev>
+References: <14953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14953/commits/6537a976274c1bc7d09f7cb0babb9c0113d8f8c2
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #14902 where the Gummiboot boot generator (and presumably lots of other things) failed if `nix.package` was specified by the user.
-
-It is worth mentioning that those `treewide` mass-replace commits would not be needed with #14766 applied.
-
-cc @edolstra
-
+1) It unnecessarily exposes implementation details.
+2) It breaks all existing configs that have e.g.
+   `nix.package = pkgs.nixUnstable;`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/14953
-base-commit: cbaca6aa7175d10b3c9820232965a797ca4bb45d
+ nixos/modules/services/misc/nix-daemon.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index 10ac6f93cfdb..911f79e5756a 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -65,8 +65,8 @@ in
+ 
+       package = mkOption {
+         type = types.package;
+-        default = pkgs.nix.out;
+-        defaultText = "pkgs.nix.out";
++        default = pkgs.nix;
++        defaultText = "pkgs.nix";
+         description = ''
+           This option specifies the Nix package instance to use throughout the system.
+         '';
