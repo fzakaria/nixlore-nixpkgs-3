@@ -1,15 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild will not switch to new configuration (possibly gummiboot-related)
-Date: Sun, 24 Apr 2016 16:34:11 +0000
-Message-ID: <14902.c213997452@nixpkgs.nixlore.dev>
-In-Reply-To: <14902@nixpkgs.nixlore.dev>
-References: <14902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.1 -> 0.0.3
+Date: Sun, 24 Apr 2016 16:48:21 +0000
+Message-ID: <14949.c213998506@nixpkgs.nixlore.dev>
+In-Reply-To: <14949@nixpkgs.nixlore.dev>
+References: <14949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14902#issuecomment-213997452
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14949#issuecomment-213998506
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok so closer look tells that this only happens with e.g. `nix.package = pkgs.nixUnstable;`. Fix is at #14953.
+Oh... sorry, I haven't noticed that you are the maintainer ^_^"
+
+EDIT: embarrassing grammar fix
