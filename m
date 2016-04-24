@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.1 -> 0.0.3
-Date: Sun, 24 Apr 2016 14:48:39 +0000
-Message-ID: <14949.c213975854@nixpkgs.nixlore.dev>
-In-Reply-To: <14949@nixpkgs.nixlore.dev>
-References: <14949@nixpkgs.nixlore.dev>
+Subject: Re: Two slashes in URL which should be one slash
+Date: Sun, 24 Apr 2016 14:53:49 +0000
+Message-ID: <14948.c213977847@nixpkgs.nixlore.dev>
+In-Reply-To: <14948@nixpkgs.nixlore.dev>
+References: <14948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14949#issuecomment-213975854
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14948#issuecomment-213977847
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-сс @ldesgoui
+What is the problem, exactly? Doing `head + '/' + tail` is a simple method of ensuring that the result is usable, checking whether `head` contains a trailing slash seems like a waste of time to me.
+
+Anyway, this is a Nix issue, not a nixpkgs issue.
