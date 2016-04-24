@@ -1,15 +1,26 @@
-From: "adnelson" <adnelson@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapPython: drop python suffixes
-Date: Sat, 23 Apr 2016 23:56:18 +0000
-Message-ID: <14900.c213854163@nixpkgs.nixlore.dev>
-In-Reply-To: <14900@nixpkgs.nixlore.dev>
-References: <14900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsb-release: init at 1.4
+Date: Sun, 24 Apr 2016 07:19:23 +0000
+Message-ID: <14901.c213907054@nixpkgs.nixlore.dev>
+In-Reply-To: <14901@nixpkgs.nixlore.dev>
+References: <14901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14900#issuecomment-213854163
-X-GitHub-Login: adnelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14901#issuecomment-213907054
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the comments, this LGTM once builds are sufficiently passing
+We do have `/etc/os-release` on NixOS, but the utility doesn't pick it up:
+
+```
+$ ./result/bin/lsb_release -a
+LSB Version:    n/a
+Distributor ID: n/a
+Description:    (none)
+Release:        n/a
+Codename:       n/a
+```
+
+But I agree that's a separate issue.
