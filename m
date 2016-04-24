@@ -1,15 +1,30 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinc-haskell: init at 20160419
-Date: Sun, 24 Apr 2016 14:30:02 +0000
-Message-ID: <14873.c213969526@nixpkgs.nixlore.dev>
-In-Reply-To: <14873@nixpkgs.nixlore.dev>
-References: <14873@nixpkgs.nixlore.dev>
+Subject: Two slashes in URL which should be one slash
+Date: Sun, 24 Apr 2016 14:42:06 +0000
+Message-ID: <14948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14873#issuecomment-213969526
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14948
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package has the same package name as tinc (the VPN software), so it breaks upgrades with `nix-env -u`.
+Notice the two slashes:
+
+```
+ nix-channel --update
+downloading Nix expressions from ‘https://nixos.org/releases/nixos/16.03/nixos-16.03.616.4ac4b35//nixexprs.tar.xz’...
+```
+
+ while I have
+
+```
+nix-channel --list
+nixos https://nixos.org/channels/nixos-16.03
+```
+
+It might "work", but it is -- again -- sloppy.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/14948
