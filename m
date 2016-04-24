@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] windows improvements, mainly cross: linux -> mingw
-Date: Sun, 24 Apr 2016 11:59:16 +0000
-Message-ID: <14920.c213947696@nixpkgs.nixlore.dev>
-In-Reply-To: <14920@nixpkgs.nixlore.dev>
-References: <14920@nixpkgs.nixlore.dev>
+Subject: Re: playonlinux can't find libgobject
+Date: Sun, 24 Apr 2016 12:01:01 +0000
+Message-ID: <14914.c213947775@nixpkgs.nixlore.dev>
+In-Reply-To: <14914@nixpkgs.nixlore.dev>
+References: <14914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14920#issuecomment-213947696
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14914#issuecomment-213947775
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And perhaps /cc @chaoflow due to https://ternaris.com/lab/nix-on-windows.html, especially the stuff around finding DLLs.
+This is an error with wxPython in general, not just with playonlinux.  All wxPython packages are (presumably) currently broken at runtime.
