@@ -1,17 +1,15 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: calibre does not build
-Date: Sun, 24 Apr 2016 17:34:07 +0000
-Message-ID: <14938.c214004437@nixpkgs.nixlore.dev>
-In-Reply-To: <14938@nixpkgs.nixlore.dev>
-References: <14938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix fallout after splitting `nix` to multiple outputs
+Date: Sun, 24 Apr 2016 17:40:07 +0000
+Message-ID: <14953.c214004790@nixpkgs.nixlore.dev>
+In-Reply-To: <14953@nixpkgs.nixlore.dev>
+References: <14953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14938#issuecomment-214004437
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14953#issuecomment-214004790
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this library moved from qtbase -> qtbase-dev...but I don't have the slightest idea how to add that as a build input.
-
-@pSub since he has done the last few releases
+Why against staging? It doesn't even look like forcing more then a hundred jobs rebuilt.
