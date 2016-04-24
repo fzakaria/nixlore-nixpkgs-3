@@ -1,53 +1,59 @@
 From: "bsmt" <bsmt@krax.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] re-add some things I deleted
-Date: Sun, 24 Apr 2016 22:52:48 +0000
-Message-ID: <14962.patch.8c587a15fcc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] add lldb.nix from 3.7
+Date: Sun, 24 Apr 2016 22:52:49 +0000
+Message-ID: <14962.patch.21f531e3851a@nixpkgs.nixlore.dev>
 In-Reply-To: <14962@nixpkgs.nixlore.dev>
 References: <14962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14962/commits/8c587a15fcc18968730b149a1627ff146d710a8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14962/commits/21f531e3851ac186d99ea619387a6fe6ef2e3b43
 X-GitHub-Login: bsmt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/3.8/clang/default.nix | 2 +-
- pkgs/development/compilers/llvm/3.8/llvm.nix          | 3 ++-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/llvm/3.8/lldb.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/3.8/clang/default.nix b/pkgs/development/compilers/llvm/3.8/clang/default.nix
-index 47196fc3eb6d..acf1328a6639 100644
---- a/pkgs/development/compilers/llvm/3.8/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/3.8/clang/default.nix
-@@ -13,7 +13,7 @@ in stdenv.mkDerivation {
-     mv clang-tools-extra-* $sourceRoot/tools/extra
-   '';
+diff --git a/pkgs/development/compilers/llvm/3.8/lldb.nix b/pkgs/development/compilers/llvm/3.8/lldb.nix
+index 5a2dd0dbdb0e..187017ef42b6 100644
+--- a/pkgs/development/compilers/llvm/3.8/lldb.nix
++++ b/pkgs/development/compilers/llvm/3.8/lldb.nix
+@@ -7,7 +7,7 @@
+ , which
+ , libedit
+ , llvm
+-, clang
++, clang-unwrapped
+ , python
+ , version
+ }:
+@@ -25,11 +25,17 @@ stdenv.mkDerivation {
  
--  buildInputs = [ cmake libedit libxml2 llvm ];
-+  buildInputs = [ cmake libedit libxml2 llvm python ];
+   buildInputs = [ cmake python which swig ncurses zlib libedit ];
  
-   cmakeFlags =
-   [
-diff --git a/pkgs/development/compilers/llvm/3.8/llvm.nix b/pkgs/development/compilers/llvm/3.8/llvm.nix
-index b5aa97ebaa97..37f6cb48c519 100644
---- a/pkgs/development/compilers/llvm/3.8/llvm.nix
-+++ b/pkgs/development/compilers/llvm/3.8/llvm.nix
-@@ -34,6 +34,7 @@ in stdenv.mkDerivation rec
++  preConfigure = ''
++    export CXXFLAGS="-pthread"
++    export LDFLAGS="-ldl"
++  '';
++
+   cmakeFlags = [
+     "-DCMAKE_BUILD_TYPE=Release"
+-    "-DCMAKE_CXX_FLAGS=-std=c++11"
+     "-DLLDB_PATH_TO_LLVM_BUILD=${llvm}"
+-    "-DLLDB_PATH_TO_CLANG_BUILD=${clang}"
++    "-DLLDB_PATH_TO_CLANG_BUILD=${clang-unwrapped}"
++    "-DPYTHON_VERSION_MAJOR=2"
++    "-DPYTHON_VERSION_MINOR=7"
+   ];
  
-   propagatedBuildInputs = [ ncurses zlib ];
- 
-+  # hacky fix: created binaries need to be run before installation
-   preBuild = ''
-     mkdir -p $out/
-     ln -sv $PWD/lib $out
-@@ -77,7 +78,7 @@ in stdenv.mkDerivation rec
-     description = "Collection of modular and reusable compiler and toolchain technologies";
+   enableParallelBuilding = true;
+@@ -39,6 +45,6 @@ stdenv.mkDerivation {
      homepage    = http://llvm.org/;
      license     = stdenv.lib.licenses.bsd3;
--    maintainers = with stdenv.lib.maintainers; [ viric ];
-+    maintainers = with stdenv.lib.maintainers; [ lovek323 raskin viric ];
      platforms   = stdenv.lib.platforms.all;
+-    broken = true;
    };
  }
++
