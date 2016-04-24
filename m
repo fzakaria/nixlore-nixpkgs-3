@@ -1,17 +1,24 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] [WIP] Nix Java/Maven environment
-Date: Sat, 23 Apr 2016 04:18:14 +0000
-Message-ID: <12770.c213662046@nixpkgs.nixlore.dev>
-In-Reply-To: <12770@nixpkgs.nixlore.dev>
-References: <12770@nixpkgs.nixlore.dev>
+Subject: Re: Python: build wheel in separate function
+Date: Sun, 24 Apr 2016 12:04:28 +0000
+Message-ID: <12887.c213947975@nixpkgs.nixlore.dev>
+In-Reply-To: <12887@nixpkgs.nixlore.dev>
+References: <12887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12770#issuecomment-213662046
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12887#issuecomment-213947975
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://wiki.gentoo.org/wiki/Project:Java/Why_build_from_source has a list of advantages.
+There is a new format that we need to take into account, Flit
+https://github.com/NixOS/nixpkgs/issues/14945
 
-Other languages have moved their packages to a separate file (go-packages, python-packages, etc.), partly so that they can be built with different compiler versions; should this also happen for Java? `javaPackages` and `mavenPlugins` are attribute sets so it would not be hard.
+The amount of packages that use Flit is still small, but if Flit becomes more popular, we definitely need a straightforward way to build such packages.
+
+I'm thinking of the following:
+- `builldSetuptoolsWheel` to build wheels like we do now.
+- `buildFlitWheel` to build wheels based on the Flit format.
+- `buildPythonPackage` that gets a `format ? "setuptools"` parameter for choosing the method for building the wheel. The wheel is the `buildInput` to the Python package.
+- Split `buildInputs`. The new `buildInputs` is for actually building the wheel, and `checkInputs` for testing the final package.
