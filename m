@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinc-haskell: Rename package name to avoid conflict
-Date: Sun, 24 Apr 2016 18:07:24 +0000
-Message-ID: <14952.c214010532@nixpkgs.nixlore.dev>
-In-Reply-To: <14952@nixpkgs.nixlore.dev>
-References: <14952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix fallout after splitting `nix` to multiple outputs
+Date: Sun, 24 Apr 2016 18:11:31 +0000
+Message-ID: <14953.c214010957@nixpkgs.nixlore.dev>
+In-Reply-To: <14953@nixpkgs.nixlore.dev>
+References: <14953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14952#issuecomment-214010532
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14953#issuecomment-214010957
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMHO, the package belongs into `configuration-common.nix` rather than `all-packages.nix`.
+Let me do it like this 9eb107dc5. We need the tests on master.
