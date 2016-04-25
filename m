@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Python: don't propagate blas
-Date: Mon, 25 Apr 2016 15:59:17 +0000
-Message-ID: <14975.c214416496@nixpkgs.nixlore.dev>
-In-Reply-To: <14975@nixpkgs.nixlore.dev>
-References: <14975@nixpkgs.nixlore.dev>
+Subject: Re: Unstable channel hasn't updated for 2+ weeks
+Date: Mon, 25 Apr 2016 16:00:36 +0000
+Message-ID: <14595.c214417193@nixpkgs.nixlore.dev>
+In-Reply-To: <14595@nixpkgs.nixlore.dev>
+References: <14595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14975#issuecomment-214416496
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14595#issuecomment-214417193
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adnelson I've included the numpy = self.numpy here for scipy_0_16
+@abbradar, yes my bad.
