@@ -1,35 +1,55 @@
 From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] libmemcached: move cyrus_sasl to propagatedBuildInputs
-Date: Mon, 25 Apr 2016 23:30:03 +0000
-Message-ID: <14992.patch.a817d5b543c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] rmilter: 1.7.3 -> 1.8.2
+Date: Mon, 25 Apr 2016 23:30:04 +0000
+Message-ID: <14992.patch.ebdfc9dac141@nixpkgs.nixlore.dev>
 In-Reply-To: <14992@nixpkgs.nixlore.dev>
 References: <14992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14992/commits/a817d5b543c11ca7fcf836636afdf70b92740f86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14992/commits/ebdfc9dac14173ff3f5c49edc636edd84eeaa57d
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reason: struct/sasl.h from libmemcached include stuff from there
-/nix/store/d3f91zvai71dyhs83ybzsnjfhxnv7mmh-libmemcached-1.0.18/include/libmemcached-1.0/struct/sasl.h:39:23:
-fatal error: sasl/sasl.h: No such file or directory
 ---
- pkgs/development/libraries/libmemcached/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/servers/mail/rmilter/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/libmemcached/default.nix b/pkgs/development/libraries/libmemcached/default.nix
-index 619aa0144976..2570c645f26e 100644
---- a/pkgs/development/libraries/libmemcached/default.nix
-+++ b/pkgs/development/libraries/libmemcached/default.nix
-@@ -19,7 +19,8 @@ stdenv.mkDerivation rec {
-       sha256 = "1nvxwdkxj2a2g39z0g8byxjwnw4pa5xlvsmdk081q63vmfywh7zb";
-     });
+diff --git a/pkgs/servers/mail/rmilter/default.nix b/pkgs/servers/mail/rmilter/default.nix
+index 455e543b2da5..d5ba98bfbb3c 100644
+--- a/pkgs/servers/mail/rmilter/default.nix
++++ b/pkgs/servers/mail/rmilter/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchFromGitHub, cmake, bison, flex, openssl, pcre, libmilter, opendkim }:
++{ stdenv, fetchFromGitHub, cmake, bison, flex, openssl, pcre, libmilter, opendkim,
++ libmemcached }:
  
--  buildInputs = [ cyrus_sasl libevent ];
-+  buildInputs = [ libevent ];
-+  propagatedBuildInputs = [ cyrus_sasl ];
+ let patchedLibmilter = stdenv.lib.overrideDerivation  libmilter (_ : {
+     patches = libmilter.patches ++ [ ./fd-passing-libmilter.patch ];
+@@ -7,21 +8,21 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "rmilter-${version}";
+-  version = "1.7.3";
++  version = "1.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "vstakhov";
+     repo = "rmilter";
+     rev = version;
+-    sha256 = "04xalaxq5xgg5ls0f4ayp8yhzdfq5gqjb8qwfyha3mrx4dqrgh7s";
++    sha256 = "0cplkc1acgysxn8id9wakd1fx0f76cazscpfqhrxyjbk5fb11ll4";
+   };
+ 
+   nativeBuildInputs = [ bison cmake flex ];
+-  buildInputs = [ patchedLibmilter openssl pcre opendkim];
++  buildInputs = [ libmemcached patchedLibmilter openssl pcre opendkim];
  
    meta = with stdenv.lib; {
-     homepage = http://libmemcached.org;
+     homepage = "https://github.com/vstakhov/rmilter";
+-    license = licenses.bsd2;
++    license = licenses.asl20;
+     description = ''
+       Daemon to integrate rspamd and milter compatible MTA, for example
+       postfix or sendmail
