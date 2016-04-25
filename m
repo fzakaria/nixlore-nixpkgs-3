@@ -1,16 +1,15 @@
-From: "ldesgoui" <ldesgoui@users.noreply.github.com>
+From: "adnelson" <adnelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.1 -> 0.0.3
-Date: Mon, 25 Apr 2016 15:34:34 +0000
-Message-ID: <14949.c214398262@nixpkgs.nixlore.dev>
-In-Reply-To: <14949@nixpkgs.nixlore.dev>
-References: <14949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] numpy/scipy/sqlalchemy: allow defaultversions to be configured
+Date: Mon, 25 Apr 2016 15:41:05 +0000
+Message-ID: <14833.c214402459@nixpkgs.nixlore.dev>
+In-Reply-To: <14833@nixpkgs.nixlore.dev>
+References: <14833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14949#issuecomment-214398262
-X-GitHub-Login: ldesgoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14833#issuecomment-214402459
+X-GitHub-Login: adnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries, hah :)
-Thanks for the merge
+Ok @FRidh I removed the sqlalchemy 9 expression. I kept numpy 1.9 but added myself as a maintainer on numpy.
