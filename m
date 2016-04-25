@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: biber is broken
-Date: Mon, 25 Apr 2016 18:11:05 +0000
-Message-ID: <14986.c214466383@nixpkgs.nixlore.dev>
-In-Reply-To: <14986@nixpkgs.nixlore.dev>
-References: <14986@nixpkgs.nixlore.dev>
+Subject: Re: calibre does not build
+Date: Mon, 25 Apr 2016 18:30:07 +0000
+Message-ID: <14938.c214471690@nixpkgs.nixlore.dev>
+In-Reply-To: <14938@nixpkgs.nixlore.dev>
+References: <14938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14986#issuecomment-214466383
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14938#issuecomment-214471690
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fast, thanks! Now just https://github.com/NixOS/nixpkgs/issues/14937 remained until I can finally switch my configuration to post-multiple-outputs ~_^.
+Nice, we back to another error :-) https://github.com/NixOS/nixpkgs/issues/7897#issue-77779716
+
+We do have that file in `${qt55.qtbase.out}`, but somehow it isn't found.
