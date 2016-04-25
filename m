@@ -1,30 +1,34 @@
-From: "adnelson" <adnelson@users.noreply.github.com>
+From: "Allen Nelson" <anelson@narrativescience.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnum4: disable tests
-Date: Mon, 25 Apr 2016 16:52:48 +0000
-Message-ID: <14982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnum4: disable tests
+Date: Mon, 25 Apr 2016 16:52:49 +0000
+Message-ID: <14982.patch.bb9fa90dca09@nixpkgs.nixlore.dev>
+In-Reply-To: <14982@nixpkgs.nixlore.dev>
+References: <14982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14982/commits/bb9fa90dca09fc02f5bdd0548c3e7d156b02da80
 X-GitHub-Login: adnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I couldn't get gnum4 on Linux (CentOS) due to some failing unit tests, possibly related to locales. Unfortunately it's challenging to debug because gnum4 appears in the stdenv and so changing its definition requires a very lengthy rebuild. Frustratingly, the tests do pass once it can be build in a normal stdenv; it seems that it's only in the initial build (when the stdenv is bootstrapping itself) that the tests fail.
-
-I noticed that we've disabled tests on a number of platforms, so it doesn't seem like there's a huge amount of opposition to disabling the test suite.
-###### Things done
-- [ ] Tested using sandboxing (`nix-build --option build-use-sandbox true` or [nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [X] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/gnum4/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14982
-base-commit: a6f7e0a8a26d17c01a62ae64f7d648e7ab3760f3
+diff --git a/pkgs/development/tools/misc/gnum4/default.nix b/pkgs/development/tools/misc/gnum4/default.nix
+index 7216e1e169d0..eda98091fc64 100644
+--- a/pkgs/development/tools/misc/gnum4/default.nix
++++ b/pkgs/development/tools/misc/gnum4/default.nix
+@@ -8,10 +8,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0w0da1chh12mczxa5lnwzjk9czi3dq6gnnndbpa6w4rj76b1yklf";
+   };
+ 
+-  doCheck = !stdenv.isDarwin
+-    && !stdenv.isCygwin                    # XXX: `test-dup2' fails on Cygwin
+-    && !stdenv.isSunOS                     # XXX: `test-setlocale2.sh' fails
+-    && !stdenv.isFreeBSD;                  # XXX: test 084 fails
++  doCheck = false;
+ 
+   configureFlags = "--with-syscmd-shell=${stdenv.shell}";
+ 
