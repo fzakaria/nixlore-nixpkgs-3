@@ -1,109 +1,35 @@
 From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] rspamd: configurable bindSocket and bindUISocket
-Date: Mon, 25 Apr 2016 23:30:02 +0000
-Message-ID: <14992.patch.36954ee405ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] libmemcached: move cyrus_sasl to propagatedBuildInputs
+Date: Mon, 25 Apr 2016 23:30:03 +0000
+Message-ID: <14992.patch.a817d5b543c1@nixpkgs.nixlore.dev>
 In-Reply-To: <14992@nixpkgs.nixlore.dev>
 References: <14992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14992/commits/36954ee405ce515895c90fd6543bac2a9bd0bddb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14992/commits/a817d5b543c11ca7fcf836636afdf70b92740f86
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Reason: struct/sasl.h from libmemcached include stuff from there
+/nix/store/d3f91zvai71dyhs83ybzsnjfhxnv7mmh-libmemcached-1.0.18/include/libmemcached-1.0/struct/sasl.h:39:23:
+fatal error: sasl/sasl.h: No such file or directory
 ---
- nixos/modules/services/mail/rspamd.nix | 59 +++++++++++++++++++++++++-
- 1 file changed, 57 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libmemcached/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/mail/rspamd.nix b/nixos/modules/services/mail/rspamd.nix
-index a083f8293243..412b99ccc570 100644
---- a/nixos/modules/services/mail/rspamd.nix
-+++ b/nixos/modules/services/mail/rspamd.nix
-@@ -6,6 +6,35 @@ let
+diff --git a/pkgs/development/libraries/libmemcached/default.nix b/pkgs/development/libraries/libmemcached/default.nix
+index 619aa0144976..2570c645f26e 100644
+--- a/pkgs/development/libraries/libmemcached/default.nix
++++ b/pkgs/development/libraries/libmemcached/default.nix
+@@ -19,7 +19,8 @@ stdenv.mkDerivation rec {
+       sha256 = "1nvxwdkxj2a2g39z0g8byxjwnw4pa5xlvsmdk081q63vmfywh7zb";
+     });
  
-   cfg = config.services.rspamd;
+-  buildInputs = [ cyrus_sasl libevent ];
++  buildInputs = [ libevent ];
++  propagatedBuildInputs = [ cyrus_sasl ];
  
-+  mkBindSockets = socks: concatStringsSep "\n" (map (each: "  bind_socket = \"${each}\"") socks);
-+
-+  rspamdConf =
-+    ''
-+      .include "$CONFDIR/common.conf"
-+
-+      options {
-+        pidfile = "$RUNDIR/rspamd.pid";
-+        .include "$CONFDIR/options.inc"
-+      }
-+
-+      logging {
-+        type = "file";
-+        filename = "$LOGDIR/rspamd.log";
-+        .include "$CONFDIR/logging.inc"
-+      }
-+
-+      worker {
-+      ${mkBindSockets cfg.bindSocket}
-+        .include "$CONFDIR/worker-normal.inc"
-+      }
-+
-+      worker {
-+      ${mkBindSockets cfg.bindUISocket}
-+        .include "$CONFDIR/worker-controller.inc"
-+      }
-+   '';
-+   rspamdConfFile = pkgs.writeText "rspamd.conf" rspamdConf;
-+
- in
- 
- {
-@@ -26,6 +55,32 @@ in
-         description = "Whether to run the rspamd daemon in debug mode.";
-       };
- 
-+      bindSocket = mkOption {
-+        type = types.listOf types.str;
-+        default = [
-+          "/run/rspamd.sock mode=0666 owner=${cfg.user}"
-+        ];
-+        description = ''
-+          List of sockets to listen, in format acceptable by rspamd
-+        '';
-+        example = ''
-+          bindSocket = [
-+            "/run/rspamd.sock mode=0666 owner=rspamd"
-+            "*:11333"
-+          ];
-+        '';
-+      };
-+
-+      bindUISocket = mkOption {
-+        type = types.listOf types.str;
-+        default = [
-+          "localhost:11334"
-+        ];
-+        description = ''
-+          List of sockets for web interface, in format acceptable by rspamd
-+        '';
-+      };
-+
-       user = mkOption {
-         type = types.string;
-         default = "rspamd";
-@@ -62,7 +117,7 @@ in
- 
-     users.extraGroups = singleton {
-       name = cfg.group;
--      gid = config.ids.gids.spamd;
-+      gid = config.ids.gids.rspamd;
-     };
- 
-     systemd.services.rspamd = {
-@@ -72,7 +127,7 @@ in
-       after = [ "network.target" ];
- 
-       serviceConfig = {
--        ExecStart = "${pkgs.rspamd}/bin/rspamd ${optionalString cfg.debug "-d"} --user=${cfg.user} --group=${cfg.group} --pid=/run/rspamd.pid -f";
-+        ExecStart = "${pkgs.rspamd}/bin/rspamd ${optionalString cfg.debug "-d"} --user=${cfg.user} --group=${cfg.group} --pid=/run/rspamd.pid -c ${rspamdConfFile} -f";
-         RuntimeDirectory = "/var/lib/rspamd";
-         PermissionsStartOnly = true;
-         Restart = "always";
+   meta = with stdenv.lib; {
+     homepage = http://libmemcached.org;
