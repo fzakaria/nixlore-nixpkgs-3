@@ -1,15 +1,15 @@
-From: "zgraggen" <zgraggen@users.noreply.github.com>
+From: "adnelson" <adnelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-git: create parent directories
+Subject: Re: [PATCH 0/5] Python: don't propagate blas
 Date: Mon, 25 Apr 2016 16:18:54 +0000
-Message-ID: <14909.c214426360@nixpkgs.nixlore.dev>
-In-Reply-To: <14909@nixpkgs.nixlore.dev>
-References: <14909@nixpkgs.nixlore.dev>
+Message-ID: <14975.c214426368@nixpkgs.nixlore.dev>
+In-Reply-To: <14975@nixpkgs.nixlore.dev>
+References: <14975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14909#issuecomment-214426360
-X-GitHub-Login: zgraggen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14975#issuecomment-214426368
+X-GitHub-Login: adnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for submitting it for me!
+OK, so that might be a problem then.....
