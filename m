@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "adnelson" <adnelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numpy: add version 1.9
-Date: Mon, 25 Apr 2016 16:06:45 +0000
-Message-ID: <14976.c214420418@nixpkgs.nixlore.dev>
-In-Reply-To: <14976@nixpkgs.nixlore.dev>
-References: <14976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Python: don't propagate blas
+Date: Mon, 25 Apr 2016 16:07:32 +0000
+Message-ID: <14975.c214420633@nixpkgs.nixlore.dev>
+In-Reply-To: <14975@nixpkgs.nixlore.dev>
+References: <14975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14976#issuecomment-214420418
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14975#issuecomment-214420633
+X-GitHub-Login: adnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @FRidh, @zimbatm and @edolstra to be potential reviewers
+So these libraries link statically against openblas? Cool, sounds like a win
