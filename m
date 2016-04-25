@@ -1,28 +1,59 @@
-From: "adnelson" <adnelson@users.noreply.github.com>
+From: "Allen Nelson" <anelson@narrativescience.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] httpretty: working build for python3
-Date: Mon, 25 Apr 2016 16:57:19 +0000
-Message-ID: <14983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] httpretty: working build for python3
+Date: Mon, 25 Apr 2016 16:57:20 +0000
+Message-ID: <14983.patch.db3ffaa8f0e3@nixpkgs.nixlore.dev>
+In-Reply-To: <14983@nixpkgs.nixlore.dev>
+References: <14983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14983/commits/db3ffaa8f0e335c305936313fb658a7482c283cc
 X-GitHub-Login: adnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch allows `httpretty` to be built with python3. Among other things, it allows boto to be built with python3.
-###### Things done
-- [ ] Tested using sandboxing (`nix-build --option build-use-sandbox true` or [nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [X] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/httpretty/setup.py.patch           | 11 +++++++++++
+ pkgs/top-level/python-packages.nix                    |  4 +++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/httpretty/setup.py.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14983
-base-commit: 2dcf536e441503903fca7b952c820e700474e34d
+diff --git a/pkgs/development/python-modules/httpretty/setup.py.patch b/pkgs/development/python-modules/httpretty/setup.py.patch
+new file mode 100644
+index 000000000000..e07ba931705b
+--- /dev/null
++++ b/pkgs/development/python-modules/httpretty/setup.py.patch
+@@ -0,0 +1,11 @@
++--- setup.py    2016-04-18 10:44:27.915536022 -0500
+++++ setup-new.py           2016-04-18 10:44:13.515537377 -0500
++@@ -75,7 +75,7 @@
++
++
++ local_file = lambda *f: \
++-    open(os.path.join(os.path.dirname(__file__), *f)).read()
+++    open(os.path.join(os.path.dirname(__file__), *f), encoding="utf-8").read()
++
++
++ install_requires, dependency_links = \
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9e3605827d3f..89b8bebf9c04 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10420,7 +10420,6 @@ in modules // {
+   httpretty = buildPythonPackage rec {
+     name = "httpretty-${version}";
+     version = "0.8.6";
+-    disabled = isPy3k;
+     doCheck = false;
+ 
+     src = pkgs.fetchurl {
+@@ -10442,6 +10441,9 @@ in modules // {
+       --- 566 ----
+       !                 'content-length': str(len(self.body))
+       DIFF
++
++      # Explicit encoding flag is required with python3, unless locale is set.
++      patch -p0 -i ${../development/python-modules/httpretty/setup.py.patch}
+     '';
+ 
+     meta = {
