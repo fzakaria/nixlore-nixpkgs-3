@@ -1,23 +1,16 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "ldesgoui" <ldesgoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: calibre does not build
-Date: Mon, 25 Apr 2016 15:30:10 +0000
-Message-ID: <14938.c214395947@nixpkgs.nixlore.dev>
-In-Reply-To: <14938@nixpkgs.nixlore.dev>
-References: <14938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.1 -> 0.0.3
+Date: Mon, 25 Apr 2016 15:34:34 +0000
+Message-ID: <14949.c214398262@nixpkgs.nixlore.dev>
+In-Reply-To: <14949@nixpkgs.nixlore.dev>
+References: <14949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14938#issuecomment-214395947
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14949#issuecomment-214398262
+X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The full error is
-
-```
-Could not find qmake configuration file linux-g++.
-Error processing project file: pictureflow.pro
-Error while executing: /nix/store/f50pcw9r6fsvmxgixfsqvh7l3m7yh8pl-qtbase-5.5.1-dev/bin/qmake pictureflow.pro
-```
-
-You must not _ever_ use `${qtbase.dev}/bin/qmake`, rather you _must_ use the one specified by `$QMAKE`. Are you using `qmakeHook`? That should guarantee that the correct `qmake` is first on `$PATH`.
+No worries, hah :)
+Thanks for the merge
