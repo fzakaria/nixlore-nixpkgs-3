@@ -1,21 +1,17 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtpass: 1.1.0 -> 1.1.1
-Date: Mon, 25 Apr 2016 12:29:46 +0000
-Message-ID: <14968.c214294528@nixpkgs.nixlore.dev>
-In-Reply-To: <14968@nixpkgs.nixlore.dev>
-References: <14968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Python: autogenerate PyPI source data
+Date: Mon, 25 Apr 2016 12:34:08 +0000
+Message-ID: <14927.c214296241@nixpkgs.nixlore.dev>
+In-Reply-To: <14927@nixpkgs.nixlore.dev>
+References: <14927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14968#issuecomment-214294528
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14927#issuecomment-214296241
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@annejan `make install` currently only copies the qtpass binary to `$PREFIX/qtpass`. It would be great if it could create a FHS structure below `$PREFIX` and include auxiliary files like `qtpass.desktop` and the icon files. Just like this nix derivation does:
+@copumpkin actually, having a `fetchPyPI` would solve the url scheme change of PyPI, but you would still need to use say `nix-prefetch-pypi` to obtain the hash and put it in your code. That's something I would like to get rid of. 
 
-```
-qtpass -> $PREFIX/bin/qtpass
-qtpass.desktop -> $PREFIX/share/applications/qtpass.desktop
-artwork/icon.svg -> $PREFIX/share/icons/hicolor/scalable/apps/qtpass-icon.svg # better call it qtpass.svg and change the name in the desktop file as well
-```
+(`fetchPyPI` could obtain the hash as I wrote in my previous post, but that would take away most of the use of the hash. A certain Nixpkgs revision wouldn't be unique anymore then either, so let's not do that.)
