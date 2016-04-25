@@ -1,21 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: calibre does not build
-Date: Mon, 25 Apr 2016 17:38:14 +0000
-Message-ID: <14938.c214453334@nixpkgs.nixlore.dev>
-In-Reply-To: <14938@nixpkgs.nixlore.dev>
-References: <14938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Crashplan: 4.6.0-r2 -> 4.6.0-r3
+Date: Mon, 25 Apr 2016 17:38:42 +0000
+Message-ID: <14977.merged.1461605922@nixpkgs.nixlore.dev>
+In-Reply-To: <14977@nixpkgs.nixlore.dev>
+References: <14977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14938#issuecomment-214453334
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14977
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's no explicit `qmake` call in the expression, and if I add `qmakeHook`, it fails earlier:
-
-```
-configuring
-Usage: qmake [mode] [options] [files]
-[...]
-```
+Merged into master as fd5ed06b0de66679cdd04a5db3183e415e4f3aad.
