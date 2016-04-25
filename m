@@ -1,31 +1,28 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "adnelson" <adnelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cache.nixos.org sometimes unreachable
-Date: Mon, 25 Apr 2016 17:44:54 +0000
-Message-ID: <14874.c214456591@nixpkgs.nixlore.dev>
-In-Reply-To: <14874@nixpkgs.nixlore.dev>
-References: <14874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] boto3: enable unit tests, correct version of botocore
+Date: Mon, 25 Apr 2016 17:50:55 +0000
+Message-ID: <14985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14874#issuecomment-214456591
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14985
+X-GitHub-Login: adnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hang that I often get doing be `nixos-rebuild build`:
+This allows boto3 to work (with unit tests) with python2.7 and python3.4.
+###### Things done
+- [ ] Tested using sandboxing (`nix-build --option build-use-sandbox true` or [nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-$ nixos-rebuild build
-building Nix...
-building the system configuration...
-download-from-binary-cache.pl: still waiting for ‘http://cache.nixos.org/ayihwm5jssbcawzwnll0p60p2xb46bzg.narinfo’ after 5 seconds...
-download-from-binary-cache.pl: still waiting for ‘http://cache.nixos.org/bkk6372sxn426b8lmjd46c8ji584j80i.narinfo’ after 5 seconds...
-download-from-binary-cache.pl: still waiting for ‘http://cache.nixos.org/8wc89sw7rb3fx5jvns4fhbpkyg4yq0a3.narinfo’ after 5 seconds...
-download-from-binary-cache.pl: still waiting for ‘http://cache.nixos.org/0zh45az50cqdlmk5npzrb25gnvq1di10.narinfo’ after 5 seconds...
-download-from-binary-cache.pl: still waiting for ‘http://cache.nixos.org/algs2c6nvrbsc4zsyd17q28sw0kvq537.narinfo’ after 5 seconds...
-download-from-binary-cache.pl: still waiting for ‘http://cache.nixos.org/bkb66y2qmvc3f9v03hi643inbh8cx6ga.narinfo’ after 5 seconds...
-download-from-binary-cache.pl: still waiting for ‘http://cache.nixos.org/adc8zvk7cxw53l2nvp99dv1x35093yw2.narinfo’ after 5 seconds...
-[… many more times…]
-```
+---
 
-Sometimes it gets unstuck on its own, sometimes it doesn't.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14985
+base-commit: 618c75de7b15d159f0414ce2b940c30ad13efa6c
