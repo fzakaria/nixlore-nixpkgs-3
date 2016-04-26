@@ -1,15 +1,30 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "plumps" <plumps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ssh-agent module: run in foreground as upstream recommends
-Date: Tue, 26 Apr 2016 08:52:53 +0000
-Message-ID: <14994.c214672489@nixpkgs.nixlore.dev>
-In-Reply-To: <14994@nixpkgs.nixlore.dev>
-References: <14994@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Adding maksims ssh key
+Date: Tue, 26 Apr 2016 09:00:29 +0000
+Message-ID: <14995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14994#issuecomment-214672489
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995
+X-GitHub-Login: plumps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Things should only run in the foreground if they provide startup notification to systemd. Otherwise the unit will reach "started" state despite not being ready. (Of course the unit may not be ready if it forks either, but that's generally the convention.) Does ssh-agent do startup notification?
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14995
+base-commit: 4c10d404e7f3d68fb818b6dddc98b162b0d00832
