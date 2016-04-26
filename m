@@ -1,32 +1,30 @@
-From: "gilligan" <gilligan@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libuv: 1.7.5 -> 1.9.0
-Date: Tue, 26 Apr 2016 07:51:13 +0000
-Message-ID: <14973.c214658718@nixpkgs.nixlore.dev>
-In-Reply-To: <14973@nixpkgs.nixlore.dev>
-References: <14973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ssh-agent module: run in foreground as upstream recommends
+Date: Tue, 26 Apr 2016 08:23:34 +0000
+Message-ID: <14994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14973#issuecomment-214658718
-X-GitHub-Login: gilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14994
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adnelson @joachifm The ci check now failed twice with the same error:
+I'm using it here and it works perfectly fine.
 
-```
-curl: (22) The requested URL returned error: 500 Internal Server Error
-/nix/store/hs8lf8v9qqfs9m3jqmm97nqg7wg9dqjw-xz-5.2.1/bin/xz: (stdin): File format not recognized
-error: unexpected end-of-file
-download of â€˜https://cache.nixos.org/nar/1r11s9a025fbv7phbzihxvp5183piflw04hzdy4xwjza903ri7ki.nar.xzâ€™ failed: No such file or directory
-could not download â€˜/nix/store/ivrsfvzcl2m5g1nxrgvfhc7d5ss01vmh-isnumber-1.0.0.tgzâ€™ from any binary cache
-fetching path â€˜/nix/store/ivrsfvzcl2m5g1nxrgvfhc7d5ss01vmh-isnumber-1.0.0.tgzâ€™ failed with exit code 1
-fetching path â€˜/nix/store/4cbax13dg2zmyg7xgjadvxsrbil0lf9q-jsonify-0.0.0.tgzâ€™...
-killing process 7446
-killing process 7431
-killing process 7432
-killing process 7441
-[31;1merror:[0m some substitutes for the outputs of derivation â€˜/nix/store/h5gyc3f6icqp2jya956smlmrkb2yawrz-isnumber-1.0.0.tgz.drvâ€™ failed (usually happens due to networking issues); try â€˜--fallbackâ€™ to build derivation from source 
-```
+Systemd's official recommendation is that everything should run in the foreground.
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Is that indeed a networking problem? At least I don't have any other ideas about this. Just odd that it would happen twice in a row.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14994
+base-commit: 4c10d404e7f3d68fb818b6dddc98b162b0d00832
