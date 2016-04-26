@@ -1,55 +1,82 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] avidemux: use symlinkJoin
-Date: Tue, 26 Apr 2016 12:37:30 +0000
-Message-ID: <15002.patch.7b4fc0f5a97a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] dwarf-therapist: add version to derivation, use symlinkJoin
+Date: Tue, 26 Apr 2016 12:37:31 +0000
+Message-ID: <15002.patch.aa1a40b63d30@nixpkgs.nixlore.dev>
 In-Reply-To: <15002@nixpkgs.nixlore.dev>
 References: <15002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15002/commits/7b4fc0f5a97aca61a08643938f5104254cc6a39b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15002/commits/aa1a40b63d30e994232bcf69fbadb8873743a1c9
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/avidemux/wrapper.nix | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ .../dwarf-therapist/default.nix               |  6 ++---
+ .../dwarf-therapist/wrapper.nix               | 22 +++++--------------
+ 2 files changed, 7 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/applications/video/avidemux/wrapper.nix b/pkgs/applications/video/avidemux/wrapper.nix
-index 1d1c66cb9fe5..7f05b81baec7 100644
---- a/pkgs/applications/video/avidemux/wrapper.nix
-+++ b/pkgs/applications/video/avidemux/wrapper.nix
+diff --git a/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix b/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix
+index 6c094ff20f81..37eab6d077a3 100644
+--- a/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix
++++ b/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix
+@@ -1,10 +1,8 @@
+ { stdenv, fetchFromGitHub, coreutils, qtbase, qtdeclarative, qmakeHook, texlive }:
+ 
+-let
+-  version = "37.0.0";
+-in
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   name = "dwarf-therapist-original-${version}";
++  version = "37.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "splintermind";
+diff --git a/pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix b/pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix
+index a16c1284a672..cbc8d31e6750 100644
+--- a/pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix
++++ b/pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix
 @@ -1,4 +1,4 @@
--{ buildEnv, avidemux_unwrapped, makeWrapper
-+{ symlinkJoin, avidemux_unwrapped, makeWrapper
- # GTK version is broken upstream, see https://bugzilla.redhat.com/show_bug.cgi?id=1244340
- , withUi ? "qt4"
- }:
-@@ -7,24 +7,14 @@ let ui = builtins.getAttr "avidemux_${withUi}" avidemux_unwrapped; in
+-{ buildEnv, lib, dwarf-therapist-original, dwarf-fortress-original, makeWrapper }:
++{ symlinkJoin, lib, dwarf-therapist-original, dwarf-fortress-original, makeWrapper }:
  
- assert ui.isUi;
+ let
+   df = dwarf-fortress-original;
+@@ -6,8 +6,8 @@ let
+   inifile = "linux/v0${df.baseVersion}.${df.patchVersion}.ini";
+   dfHashFile = "${df}/hash.md5";
  
--buildEnv {
--  name = "avidemux-${withUi}-" + ui.version;
-+symlinkJoin {
-+  name = "avidemux-${withUi}-${ui.version}";
+-in buildEnv {
+-  name = "dwarf-therapist-${lib.getVersion dt}";
++in symlinkJoin {
++  name = "dwarf-therapist-${dt.version}";
  
-   paths = [ ui avidemux_unwrapped.avidemux_common avidemux_unwrapped.avidemux_settings ];
+   paths = [ dt ];
  
--  ignoreCollisions = true;
--
-   buildInputs = [ makeWrapper ];
- 
+@@ -16,22 +16,10 @@ in buildEnv {
    postBuild = ''
--    # TODO: This could be avoided if buildEnv could be forced to create all directories
--    if [ -L $out/bin ]; then
--      rm $out/bin
--      mkdir $out/bin
--      for i in ${ui}/bin/*; do
--        ln -s $i $out/bin
+     # DwarfTherapist assumes it's run in $out/share/dwarftherapist and
+     # therefore uses many relative paths.
+-    rm $out/bin
+-    mkdir $out/bin
+-    makeWrapper ${dt}/bin/DwarfTherapist $out/bin/DwarfTherapist \
++    wrapProgram $out/bin/DwarfTherapist \
+       --run "cd $out/share/dwarftherapist"
+ 
+-    # Fix checksum of memory access directives. We really need #4621 fixed!
+-    recreate_dir() {
+-      rm "$out/$1"
+-      mkdir -p "$out/$1"
+-      for i in "${dt}/$1/"*; do
+-        ln -s "$i" "$out/$1"
 -      done
--    fi
-     for i in $out/bin/*; do
-       wrapProgram $i --set ADM_ROOT_DIR $out
-     done
+-    }
+-
+-    recreate_dir share
+-    recreate_dir share/dwarftherapist
++    rm -rf $out/share/dwarftherapist/memory_layouts/linux
+     mkdir -p $out/share/dwarftherapist/memory_layouts/linux
+     origmd5=$(cat "${dfHashFile}.orig" | cut -c1-8)
+     patchedmd5=$(cat "${dfHashFile}" | cut -c1-8)
