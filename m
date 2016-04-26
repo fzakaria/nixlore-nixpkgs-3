@@ -1,15 +1,16 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antimicro 2.18 -> 2.18.2 (repository gone)
-Date: Tue, 26 Apr 2016 13:13:11 +0000
-Message-ID: <14996.merged.1461676391@nixpkgs.nixlore.dev>
-In-Reply-To: <14996@nixpkgs.nixlore.dev>
-References: <14996@nixpkgs.nixlore.dev>
+Subject: KDE 5 does not find shared_mime_info installed as user
+Date: Tue, 26 Apr 2016 13:15:11 +0000
+Message-ID: <15006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15006
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97abaab90cfeb5f719e47992e544e1790cf318c8.
+KDE 5 needs shared_mime_info to be installed system-wide. I do not understand why, yet; it may need to be patched.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15006
