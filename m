@@ -1,183 +1,279 @@
 From: "Christian Kauhaus" <kc@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] Firewall: accept intra-RG traffic
-Date: Tue, 26 Apr 2016 09:01:19 +0000
-Message-ID: <14995.patch.62fa4b526840@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] Introduce own library of commonly used functions
+Date: Tue, 26 Apr 2016 09:01:20 +0000
+Message-ID: <14995.patch.296f638f68fd@nixpkgs.nixlore.dev>
 In-Reply-To: <14995@nixpkgs.nixlore.dev>
 References: <14995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/62fa4b526840a226401abc717cbdaacbf48cd07b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/296f638f68fd7882fca9632d34e5aaaefb5ba6ad
 X-GitHub-Login: plumps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Loads addresses from the network neighbourhood from directory and dumps
-a json file to /etc/nixos/addresses_srv. The contents of this json is
-loaded into flyingcircus.enc_addresses.srv.
-
-This information is used to generate firewall rules that accept traffic
-on ethsrv originalting from nodes in the same RG in the same location.
-
-The NixOS way to accept traffic is to jump to 'nixos-fw-accept'. This
-mechanism should be used also everywhere in our own code base to keep
-fw counters correct.
-
-Note that this code is currently not meant to cope with bridging, i.e.
-'ethsrv' is hard-coded into several places.
+Currently you have import this lib when you need it (see
+nixos/modules/flyingcircus/platform/network.nix) for example. In the
+future we might figure out a way to pass this lib automatically to all
+of our modules.
 
 Re #19852
 ---
- .../flyingcircus/manage/src/fc-manage.py      |  8 +++--
- .../modules/flyingcircus/platform/default.nix | 33 +++++++++++++++----
- .../modules/flyingcircus/platform/network.nix | 28 ++++++++++++++--
- 3 files changed, 56 insertions(+), 13 deletions(-)
+ nixos/modules/flyingcircus/lib/default.nix    | 11 +++
+ nixos/modules/flyingcircus/lib/math.nix       | 18 +++++
+ nixos/modules/flyingcircus/lib/network.nix    | 18 +++++
+ .../modules/flyingcircus/platform/network.nix | 73 +++++++------------
+ .../flyingcircus/services/sensu/server.nix    |  2 +-
+ 5 files changed, 75 insertions(+), 47 deletions(-)
+ create mode 100644 nixos/modules/flyingcircus/lib/default.nix
+ create mode 100644 nixos/modules/flyingcircus/lib/math.nix
+ create mode 100644 nixos/modules/flyingcircus/lib/network.nix
 
-diff --git a/nixos/modules/flyingcircus/manage/src/fc-manage.py b/nixos/modules/flyingcircus/manage/src/fc-manage.py
-index 66f3434a1d4e..8615fe2be8eb 100755
---- a/nixos/modules/flyingcircus/manage/src/fc-manage.py
-+++ b/nixos/modules/flyingcircus/manage/src/fc-manage.py
-@@ -98,11 +98,13 @@ def update_inventory():
-         return
-     write_json([
-         (lambda: directory.lookup_node(enc['name']), 'enc.json'),
--        (lambda: directory.list_users(), 'users.json'),
-+        (lambda: directory.list_nodes_addresses(
-+            enc['parameters']['location'], 'srv'), 'addresses_srv.json'),
-         (lambda: directory.list_permissions(), 'permissions.json'),
--        (lambda: directory.lookup_resourcegroup('admins'), 'admins.json'),
--        (lambda: directory.list_services(), 'services.json'),
-         (lambda: directory.list_service_clients(), 'service_clients.json'),
-+        (lambda: directory.list_services(), 'services.json'),
-+        (lambda: directory.list_users(), 'users.json'),
-+        (lambda: directory.lookup_resourcegroup('admins'), 'admins.json'),
-     ])
- 
- 
-diff --git a/nixos/modules/flyingcircus/platform/default.nix b/nixos/modules/flyingcircus/platform/default.nix
-index b5abd1c59a00..55d24aafeea8 100644
---- a/nixos/modules/flyingcircus/platform/default.nix
-+++ b/nixos/modules/flyingcircus/platform/default.nix
-@@ -22,17 +22,15 @@ let
-     get_json cfg.enc_path
-     (get_json /etc/nixos/enc.json {});
- 
--  enc_services =(
--    get_json cfg.enc_services_path []);
-+  enc_addresses.srv = get_json cfg.enc_addresses_path.srv [];
- 
--  enc_service_clients = (
--    get_json cfg.enc_service_clients_path []);
-+  enc_services = get_json cfg.enc_services_path [];
- 
--  system_state =
--    get_json cfg.system_state_path {};
-+  enc_service_clients = get_json cfg.enc_service_clients_path [];
- 
--in
-+  system_state = get_json cfg.system_state_path {};
- 
+diff --git a/nixos/modules/flyingcircus/lib/default.nix b/nixos/modules/flyingcircus/lib/default.nix
+new file mode 100644
+index 000000000000..5ee64ee22eb3
+--- /dev/null
++++ b/nixos/modules/flyingcircus/lib/default.nix
+@@ -0,0 +1,11 @@
++/*
++ * library of local helper functions for use within modules.flyingcircus
++ */
++
++let
++  lib = import <nixpkgs/lib>;
++  network = import ./network.nix { inherit lib; };
++  math = import ./math.nix { inherit lib; };
 +in
- {
- 
-   imports = [
-@@ -62,6 +60,27 @@ in
-       description = "Where to find the ENC json file.";
-     };
- 
-+    flyingcircus.enc_addresses.srv = mkOption {
-+      default = enc_addresses.srv;
-+      type = types.listOf types.attrs;
-+      description = "List of addresses of machines in the neighbourhood.";
-+      example = [ {
-+        ip = "2a02:238:f030:1c3::104c/64";
-+        mac = "02:00:00:03:11:b1";
-+        name = "test03";
-+        rg = "test";
-+        rg_parent = "";
-+        ring = 1;
-+        vlan = "srv";
-+      } ];
-+    };
++  { inherit network math; }
++  // network // math
+diff --git a/nixos/modules/flyingcircus/lib/math.nix b/nixos/modules/flyingcircus/lib/math.nix
+new file mode 100644
+index 000000000000..355a14595952
+--- /dev/null
++++ b/nixos/modules/flyingcircus/lib/math.nix
+@@ -0,0 +1,18 @@
++/*
++ * generic arithmetic functions not included in Nix core
++ */
 +
-+    flyingcircus.enc_addresses_path.srv = mkOption {
-+      default = /etc/nixos/addresses_srv.json;
-+      type = types.path;
-+      description = "Where to find the address list json file.";
-+    };
++{ lib }:
 +
-     flyingcircus.system_state = mkOption {
-       default = {};
-       type = types.attrs;
++rec {
++  # funny that the modulo function seems not to be defined anywhere
++  mod = x : n : x - (builtins.div x n) * n;
++
++  # convert value [0..15] into a single hex digit
++  hexDigit = x : builtins.elemAt (lib.stringToCharacters "0123456789abcdef") x;
++
++  # convert value [0..255] into two hex digits
++  byteToHex = x : lib.concatStrings [
++    (hexDigit (builtins.div x 16)) (hexDigit (mod x 16))
++  ];
++}
+diff --git a/nixos/modules/flyingcircus/lib/network.nix b/nixos/modules/flyingcircus/lib/network.nix
+new file mode 100644
+index 000000000000..124dbb5cd147
+--- /dev/null
++++ b/nixos/modules/flyingcircus/lib/network.nix
+@@ -0,0 +1,18 @@
++/*
++ * generic networking functions for use in all of the flyingcircus Nix stuff
++ */
++
++{ lib }:
++
++{
++  stripNetmask = cidr: builtins.elemAt (lib.splitString "/" cidr) 0;
++
++  prefixLength = cidr:
++    lib.toInt (builtins.elemAt (lib.splitString "/" cidr) 1);
++
++  isIp4 = address_or_network:
++    builtins.length (lib.splitString "." address_or_network) == 4;
++
++  isIp6 = address_or_network:
++    builtins.length (lib.splitString ":" address_or_network) > 1;
++}
 diff --git a/nixos/modules/flyingcircus/platform/network.nix b/nixos/modules/flyingcircus/platform/network.nix
-index a442798e6928..36676770f46e 100644
+index 36676770f46e..6e5ad1cba54a 100644
 --- a/nixos/modules/flyingcircus/platform/network.nix
 +++ b/nixos/modules/flyingcircus/platform/network.nix
-@@ -6,11 +6,16 @@ let
+@@ -3,28 +3,18 @@
+ with builtins;
  
+ let
+-
    cfg = config.flyingcircus;
  
-+  stripNetmask = addr : elemAt (lib.splitString "/" addr) 0;
-+
-+  # choose the correct iptables version for addr
-+  iptables = addr: if is_ip4 addr then "iptables" else "ip6tables";
-+
-   get_prefix_length = network:
-     lib.toInt (elemAt (lib.splitString "/" network) 1);
+-  stripNetmask = addr : elemAt (lib.splitString "/" addr) 0;
++  fclib = import ../lib;
  
-   is_ip4 = address_or_network:
--    length (lib.splitString "." address_or_network) > 1;
-+    length (lib.splitString "." address_or_network) == 4;
+   # choose the correct iptables version for addr
+-  iptables = addr: if is_ip4 addr then "iptables" else "ip6tables";
+-
+-  get_prefix_length = network:
+-    lib.toInt (elemAt (lib.splitString "/" network) 1);
+-
+-  is_ip4 = address_or_network:
+-    length (lib.splitString "." address_or_network) == 4;
+-
+-  is_ip6 = address_or_network:
+-    length (lib.splitString ":" address_or_network) > 1;
++  iptables = addr: if fclib.isIp4 addr then "iptables" else "ip6tables";
  
-   is_ip6 = address_or_network:
-     length (lib.splitString ":" address_or_network) > 1;
-@@ -158,7 +163,7 @@ in
+   _ip_interface_configuration = networks: network:
+       map (
+         ip_address: {
+           address = ip_address;
+-          prefixLength = get_prefix_length network;
++          prefixLength = fclib.prefixLength network;
+         })
+        (getAttr network networks);
  
-   };
+@@ -35,8 +25,8 @@ let
  
--  config = {
-+  config = rec {
  
+   get_interface_ips = networks:
+-    { ip4 = get_ip_configuration is_ip4 networks;
+-      ip6 = get_ip_configuration is_ip6 networks;
++    { ip4 = get_ip_configuration fclib.isIp4 networks;
++      ip6 = get_ip_configuration fclib.isIp6 networks;
+     };
+ 
+   get_interface_configuration = interfaces: interface_name:
+@@ -64,7 +54,7 @@ let
+        interface = interface_name;
+        gateway = getAttr network (getAttr interface_name interfaces).gateways;
+        addresses = getAttr network (getAttr interface_name interfaces).networks;
+-       family = if (is_ip4 network) then "4" else "6";
++       family = if (fclib.isIp4 network) then "4" else "6";
+      }) (attrNames interfaces.${interface_name}.gateways);
+ 
+ 
+@@ -84,28 +74,30 @@ let
+   # address, yet.
+   # (Network rules apply for all networks on the segment, even if we do not
+   # have an address for it.)
+-
+-  render_policy_routing_rule = ruleset:
++  policy_routing_rules = ruleset:
+     let
+-      render_address_rules =
++      address_rules =
+         lib.concatMapStrings
+-          (address: "ip -${ruleset.family} rule add priority ${toString (ruleset.priority)} from ${address} lookup ${ruleset.interface}")
++          (address: ''
++            ip -${ruleset.family} rule add priority ${toString (ruleset.priority)} from ${address} lookup ${ruleset.interface}
++          '')
+           ruleset.addresses;
+-      render_gateway_rule =
+-        if (length ruleset.addresses) > 0 then
+-          "ip -${ruleset.family} route add default via ${ruleset.gateway} table ${ruleset.interface} || true"
+-        else
+-          "";
++      gateway_rule = lib.optionalString
++        ((length ruleset.addresses) > 0)
++        ''
++          ip -${ruleset.family} route add default via ${ruleset.gateway} table ${ruleset.interface} || true
++        '';
+     in
+     ''
+-    ${render_address_rules}
+-    ip -${ruleset.family} rule add priority ${toString (ruleset.priority)} from all to ${ruleset.network} lookup ${ruleset.interface}
+-    ${render_gateway_rule}
++      # policy routing rules for ${ruleset.interface}/IPv${ruleset.family}
++      ${address_rules}
++      ip -${ruleset.family} rule add priority ${toString (ruleset.priority)} from all to ${ruleset.network} lookup ${ruleset.interface}
++      ${gateway_rule}
+     '';
+ 
+   get_policy_routing = interfaces:
+     map
+-      render_policy_routing_rule
++      policy_routing_rules
+       (lib.concatMap
+         (get_policy_routing_for_interface interfaces)
+         (attrNames interfaces));
+@@ -137,17 +129,6 @@ let
+           (get_policy_routing_for_interface interfaces)
+           (attrNames interfaces))))).gateway;
+ 
+-  # funny that the modulo function seems not to be defined anywhere
+-  mod = x : n : x - (div x n) * n;
+-
+-  # convert value [0..15] into a single hex digit
+-  hexDigit = x : elemAt (lib.stringToCharacters "0123456789abcdef") x;
+-
+-  # convert value [0..255] into two hex digits
+-  byteToHex = x : lib.concatStrings [
+-    (hexDigit (div x 16)) (hexDigit (mod x 16))
+-  ];
+-
+ in
+ {
+ 
+@@ -168,7 +149,7 @@ in
      services.udev.extraRules = (lib.concatStrings
        (lib.mapAttrsToList (n : vlan : ''
-@@ -199,6 +204,8 @@ in
-             "gocept.net"]
+         KERNEL=="eth*", ATTR{address}=="02:00:00:${
+-          byteToHex (lib.toInt n)}:??:??", NAME="eth${vlan}"
++          fclib.byteToHex (lib.toInt n)}:??:??", NAME="eth${vlan}"
+       '') cfg.static.vlans)
+     );
+ 
+@@ -178,13 +159,13 @@ in
+       if
+         cfg.network.policy_routing.enable &&
+         lib.hasAttrByPath ["parameters" "interfaces"] cfg.enc
+-      then get_default_gateway is_ip4 cfg.enc.parameters.interfaces
++      then get_default_gateway fclib.isIp4 cfg.enc.parameters.interfaces
+       else null;
+     networking.defaultGateway6 =
+       if
+         cfg.network.policy_routing.enable &&
+         lib.hasAttrByPath ["parameters" "interfaces"] cfg.enc
+-      then get_default_gateway is_ip6 cfg.enc.parameters.interfaces
++      then get_default_gateway fclib.isIp6 cfg.enc.parameters.interfaces
+       else null;
+ 
+     # Only set nameserver if there is an enc set.
+@@ -205,7 +186,7 @@ in
        else [];
  
-+    # data structure for all configured interfaces with their IP addresses:
-+    # { ethfe = { ip4 = [ "..." "..." ]; ip6 = [ "..." "..." ]; }; ... }
+     # data structure for all configured interfaces with their IP addresses:
+-    # { ethfe = { ip4 = [ "..." "..." ]; ip6 = [ "..." "..." ]; }; ... }
++    # { ethfe = { ... }; ethsrv = { }; ... }
      networking.interfaces =
        if lib.hasAttrByPath ["parameters" "interfaces"] cfg.enc
        then get_network_configuration cfg.enc.parameters.interfaces
-@@ -225,15 +232,30 @@ in
+@@ -228,7 +209,7 @@ in
+           ip -6 rule add priority 32766 lookup main
+           ip -6 rule add priority 32767 lookup default
+ 
+-          ${toString (get_policy_routing cfg.enc.parameters.interfaces)}
++          ${lib.concatStrings (get_policy_routing cfg.enc.parameters.interfaces)}
          ''
          else "";
  
-+    # firewall configuration: generic options
-+
-+    # allow srv access for machines in the same RG
-     networking.firewall.allowPing = true;
-     networking.firewall.rejectPackets = true;
-+    networking.firewall.extraCommands =
-+      let
-+        addrs = map (elem: elem.ip) cfg.enc_addresses.srv;
-+        rules = lib.optionalString
-+          (lib.hasAttr "ethsrv" networking.interfaces)
-+          lib.concatMapStrings (a: ''
-+            ${iptables a} -A nixos-fw -i ethsrv -s ${stripNetmask a
-+              } -j nixos-fw-accept
-+            '')
-+            addrs;
-+      in "# Accept traffic within the same resource group.\n${rules}";
-+
-+    # DHCP settings
-     networking.useDHCP = true;
-     networking.dhcpcd.extraConfig = ''
-       # IPv4ll gets in the way if we really do not want
-       # an IPv4 address on some interfaces.
-       noipv4ll
-     '';
--
-   };
+@@ -243,7 +224,7 @@ in
+         rules = lib.optionalString
+           (lib.hasAttr "ethsrv" networking.interfaces)
+           lib.concatMapStrings (a: ''
+-            ${iptables a} -A nixos-fw -i ethsrv -s ${stripNetmask a
++            ${iptables a} -A nixos-fw -i ethsrv -s ${fclib.stripNetmask a
+               } -j nixos-fw-accept
+             '')
+             addrs;
+diff --git a/nixos/modules/flyingcircus/services/sensu/server.nix b/nixos/modules/flyingcircus/services/sensu/server.nix
+index bcf1b383a849..9679ef6337fe 100644
+--- a/nixos/modules/flyingcircus/services/sensu/server.nix
++++ b/nixos/modules/flyingcircus/services/sensu/server.nix
+@@ -100,7 +100,7 @@ in {
+     # Sensu Server
  
- }
+     networking.firewall.extraCommands = ''
+-      iptables -A INPUT -i ethsrv -p tcp --dport 5672 -j ACCEPT
++      ip46tables -A nixos-fw -i ethsrv -p tcp --dport 5672 -j nixos-fw-accept
+     '';
+ 
+     users.extraGroups.sensuserver.gid = config.ids.gids.sensuserver;
