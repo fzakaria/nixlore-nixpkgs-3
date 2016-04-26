@@ -1,53 +1,55 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] pidgin-with-plugins: use symlinkJoin
-Date: Tue, 26 Apr 2016 12:37:29 +0000
-Message-ID: <15002.patch.1f89dbd46b9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] avidemux: use symlinkJoin
+Date: Tue, 26 Apr 2016 12:37:30 +0000
+Message-ID: <15002.patch.7b4fc0f5a97a@nixpkgs.nixlore.dev>
 In-Reply-To: <15002@nixpkgs.nixlore.dev>
 References: <15002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15002/commits/1f89dbd46b9aa6c8ca3877e2fb4463dd61cf217b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15002/commits/7b4fc0f5a97aca61a08643938f5104254cc6a39b
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/pidgin/wrapper.nix     | 19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
+ pkgs/applications/video/avidemux/wrapper.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/wrapper.nix b/pkgs/applications/networking/instant-messengers/pidgin/wrapper.nix
-index 7e637c767cfa..cff0f0818eeb 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin/wrapper.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin/wrapper.nix
-@@ -1,24 +1,17 @@
--{ stdenv, buildEnv, pidgin, makeWrapper, plugins }:
-+{ stdenv, symlinkJoin, pidgin, makeWrapper, plugins }:
+diff --git a/pkgs/applications/video/avidemux/wrapper.nix b/pkgs/applications/video/avidemux/wrapper.nix
+index 1d1c66cb9fe5..7f05b81baec7 100644
+--- a/pkgs/applications/video/avidemux/wrapper.nix
++++ b/pkgs/applications/video/avidemux/wrapper.nix
+@@ -1,4 +1,4 @@
+-{ buildEnv, avidemux_unwrapped, makeWrapper
++{ symlinkJoin, avidemux_unwrapped, makeWrapper
+ # GTK version is broken upstream, see https://bugzilla.redhat.com/show_bug.cgi?id=1244340
+ , withUi ? "qt4"
+ }:
+@@ -7,24 +7,14 @@ let ui = builtins.getAttr "avidemux_${withUi}" avidemux_unwrapped; in
  
- let
- extraArgs = map (x: x.wrapArgs or "") plugins;
--drv = buildEnv {
--  name = "pidgin-with-plugins-" + (builtins.parseDrvName pidgin.name).version;
-+in symlinkJoin {
-+  name = "pidgin-with-plugins-${pidgin.version}";
+ assert ui.isUi;
  
-   paths = [ pidgin ] ++ plugins;
+-buildEnv {
+-  name = "avidemux-${withUi}-" + ui.version;
++symlinkJoin {
++  name = "avidemux-${withUi}-${ui.version}";
  
-+  buildInputs = [ makeWrapper ];
-+
+   paths = [ ui avidemux_unwrapped.avidemux_common avidemux_unwrapped.avidemux_settings ];
+ 
+-  ignoreCollisions = true;
+-
+   buildInputs = [ makeWrapper ];
+ 
    postBuild = ''
 -    # TODO: This could be avoided if buildEnv could be forced to create all directories
 -    if [ -L $out/bin ]; then
 -      rm $out/bin
 -      mkdir $out/bin
--      for i in ${pidgin}/bin/*; do
+-      for i in ${ui}/bin/*; do
 -        ln -s $i $out/bin
 -      done
 -    fi
-     wrapProgram $out/bin/pidgin \
-       --suffix-each PURPLE_PLUGIN_PATH ':' "$out/lib/purple-${pidgin.majorVersion} $out/lib/pidgin" \
-       ${toString extraArgs}
-   '';
--  };
--in stdenv.lib.overrideDerivation drv (x : { buildInputs = x.buildInputs ++ [ makeWrapper ]; })
-+}
+     for i in $out/bin/*; do
+       wrapProgram $i --set ADM_ROOT_DIR $out
+     done
