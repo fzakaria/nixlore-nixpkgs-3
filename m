@@ -1,42 +1,47 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] eduke32: 20150420-5160 moved to the old releases directory
-Date: Tue, 26 Apr 2016 09:01:16 +0000
-Message-ID: <14995.patch.fd725a9999d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] graphite2: security update 1.2.4 -> 1.3.6 (close #13918)
+Date: Tue, 26 Apr 2016 09:01:17 +0000
+Message-ID: <14995.patch.71ba0c8d2cfb@nixpkgs.nixlore.dev>
 In-Reply-To: <14995@nixpkgs.nixlore.dev>
 References: <14995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/fd725a9999d3a5651155a3304410b2a290616277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/71ba0c8d2cfb88f2012bb495c2f9d295408a87e0
 X-GitHub-Login: plumps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Close #13922.
+CVE-2016-1977 CVE-2016-2790 CVE-2016-2791 CVE-2016-2792
+CVE-2016-2793 CVE-2016-2794 CVE-2016-2795 CVE-2016-2796
+CVE-2016-2797 CVE-2016-2798 CVE-2016-2799 CVE-2016-2800
+CVE-2016-2801 CVE-2016-2802
 
-(cherry picked from commit f16533449269bf798cd49eac41ba876b71eeddc0)
+vcunat fixed the tarball name and redirected to github.
+
+(cherry picked from commit c310cb9e469a156c8de2ca3a89c470f519f5c332)
 ---
- pkgs/games/eduke32/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/silgraphite/graphite2.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/games/eduke32/default.nix b/pkgs/games/eduke32/default.nix
-index e0c5798d48d6..73ea920e7c5f 100644
---- a/pkgs/games/eduke32/default.nix
-+++ b/pkgs/games/eduke32/default.nix
-@@ -2,6 +2,7 @@
- , pkgconfig, SDL2, SDL2_mixer }:
+diff --git a/pkgs/development/libraries/silgraphite/graphite2.nix b/pkgs/development/libraries/silgraphite/graphite2.nix
+index 83f64d1eb009..4e23a36939de 100644
+--- a/pkgs/development/libraries/silgraphite/graphite2.nix
++++ b/pkgs/development/libraries/silgraphite/graphite2.nix
+@@ -1,12 +1,13 @@
+ { stdenv, fetchurl, pkgconfig, freetype, cmake }:
  
- let
-+  year = "2015";
-   date = "20150420";
-   rev = "5160";
-   version = "${date}-${rev}";
-@@ -9,7 +10,7 @@ in stdenv.mkDerivation rec {
-   name = "eduke32-${version}";
+ stdenv.mkDerivation rec {
+-  version = "1.2.4";
++  version = "1.3.6";
+   name = "graphite2-${version}";
  
    src = fetchurl {
--    url = "http://dukeworld.duke4.net/eduke32/synthesis/${version}/eduke32_src_${version}.tar.xz";
-+    url = "http://dukeworld.duke4.net/eduke32/synthesis/old/${year}/${version}/eduke32_src_${version}.tar.xz";
-     sha256 = "1nlq5jbglg00c1z1vsyl627fh0mqfxvk5qyxav5vzla2b4svik2v";
+-    url = "mirror://sourceforge/silgraphite/graphite2/${name}.tgz";
+-    sha256 = "00xhv1mp640fr3wmdzwn4yz0g56jd4r9fb7b02mc1g19h0bdbhsb";
++    url = "https://github.com/silnrsi/graphite/releases/download/"
++      + "${version}/graphite-${version}.tgz";
++    sha256 = "0xdg6bc02bl8yz39l5i2skczfg17q4lif0qqan0dhvk0mibpcpj7";
    };
  
+   buildInputs = [ pkgconfig freetype cmake ];
