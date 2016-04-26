@@ -1,72 +1,90 @@
 From: "Christian Kauhaus" <kc@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] Unify and fix sudo rules
-Date: Tue, 26 Apr 2016 09:00:47 +0000
-Message-ID: <14995.patch.faf57098f113@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] Another (hopefully final) attempt to fix deps
+Date: Tue, 26 Apr 2016 09:00:48 +0000
+Message-ID: <14995.patch.f899e977e62b@nixpkgs.nixlore.dev>
 In-Reply-To: <14995@nixpkgs.nixlore.dev>
 References: <14995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/faf57098f11369a417dac3c92db78f31d7a8936a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/f899e977e62b7bdd0b148ebf1c8ca9f8039689b0
 X-GitHub-Login: plumps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no point in creating the same rules twice nor in enabling
-access to /etc/init.d/* which doesn't exist.
+- Moving the ENC seed is required by fc-manage, so we tell systemd
+  exactly that fact.
+- Rewrite serial console liveness timer.
 
-Re #20505
+Re #19852
 ---
- nixos/modules/flyingcircus/platform/default.nix |  6 ------
- nixos/modules/flyingcircus/platform/user.nix    | 12 ++++--------
- 2 files changed, 4 insertions(+), 14 deletions(-)
+ .../infrastructure/fcio/default.nix           | 22 ++++++++++++-------
+ nixos/modules/flyingcircus/manage/default.nix |  3 +--
+ 2 files changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/modules/flyingcircus/platform/default.nix b/nixos/modules/flyingcircus/platform/default.nix
-index 15d42686d791..eb9f693b9231 100644
---- a/nixos/modules/flyingcircus/platform/default.nix
-+++ b/nixos/modules/flyingcircus/platform/default.nix
-@@ -197,12 +197,6 @@ in
-       install -d -m 0755 /srv
-     '';
+diff --git a/nixos/modules/flyingcircus/infrastructure/fcio/default.nix b/nixos/modules/flyingcircus/infrastructure/fcio/default.nix
+index 0afe98b7bdb0..035f7dcdb029 100644
+--- a/nixos/modules/flyingcircus/infrastructure/fcio/default.nix
++++ b/nixos/modules/flyingcircus/infrastructure/fcio/default.nix
+@@ -41,6 +41,7 @@ with lib;
+     else "default";
  
--    security.sudo.extraConfig = ''
--      Defaults lecture = never
--      root   ALL=(ALL) SETENV: ALL
--      %wheel ALL=(ALL) NOPASSWD: ALL, SETENV: ALL
--    '';
--
-     environment.etc = (
-       lib.optionalAttrs (lib.hasAttrByPath ["parameters" "directory_secret"] cfg.enc)
-       { "directory.secret".text = cfg.enc.parameters.directory_secret;
-diff --git a/nixos/modules/flyingcircus/platform/user.nix b/nixos/modules/flyingcircus/platform/user.nix
-index d9ac25613bc9..591ab7b13b1d 100644
---- a/nixos/modules/flyingcircus/platform/user.nix
-+++ b/nixos/modules/flyingcircus/platform/user.nix
-@@ -171,23 +171,19 @@ in
+   services.openssh.permitRootLogin = "without-password";
++  services.journald.extraConfig = "SystemMaxUse=5%";
  
-     security.sudo.extraConfig = ''
-       Defaults set_home,!authenticate,!mail_no_user,env_keep+=SSH_AUTH_SOCK
-+      Defaults lecture = never
+   fileSystems."/".device = "/dev/disk/by-label/root";
+   fileSystems."/tmp".device = "/dev/disk/by-label/tmp";
+@@ -63,20 +64,25 @@ with lib;
+     RuntimeWatchdogSec=60
+   '';
  
-       ## Cmnd alias specification
--      Cmnd_Alias  NGINX = /etc/init.d/nginx
--      Cmnd_Alias  LOCALCONFIG = /usr/local/sbin/localconfig, \
--            /usr/local/sbin/localconfig -v
-       Cmnd_Alias  REBOOT = /sbin/reboot, \
-             /sbin/shutdown -r now, \
-             /sbin/shutdown -h now
++  systemd.timers.serial-console-liveness = {
++    description = "Timer for Serial console liveness marker";
++    requiredBy = [ "serial-getty@ttyS0.service" ];
++    timerConfig = {
++      Unit = "serial-console-liveness.service";
++      OnActiveSec = "1s";
++      OnUnitActiveSec = "10m";
++    };
++  };
++
+   systemd.services.serial-console-liveness = {
+     description = "Serial console liveness marker";
+-    wantedBy = [ "serial-getty@ttyS0.service" ];
+-    script = ''
+-      while true; do
+-          echo "$(date) -- SERIAL CONSOLE IS LIVE --" > /dev/ttyS0
+-          sleep 300;
+-      done
+-      '';
++    serviceConfig.Type = "oneshot";
++    script = "echo \"$(date) -- SERIAL CONSOLE IS LIVE --\" > /dev/ttyS0";
+   };
  
-       ## User privilege specification
--      root ALL=(ALL) ALL
-+      root   ALL=(ALL) SETENV: ALL
-+      %wheel ALL=(ALL) NOPASSWD: ALL, SETENV: ALL
- 
--      %wheel ALL=(ALL) PASSWD: ALL
-       %sudo-srv ALL=(%service:service) ALL
--      %sudo-srv ALL=(root) NGINX, LOCALCONFIG, REBOOT
--      %service ALL=(root) NGINX, LOCALCONFIG
--
-+      %sudo-srv ALL=(root) REBOOT
- 
-       # Allow unrestricted access to super admins
-       %admins ALL=(ALL) PASSWD: ALL
+   systemd.services.enc-move-seed = {
+     description = "move ENC seed into final location at /etc/nixos";
+-    wantedBy = [ "timers.target" ];
++    wantedBy = [ "fc-manage.service" ];
+     serviceConfig.Type = "oneshot";
+     script = ''
+       if [[ ! -e /etc/nixos/enc.json && -e /tmp/fc-data/enc.json ]]; then
+diff --git a/nixos/modules/flyingcircus/manage/default.nix b/nixos/modules/flyingcircus/manage/default.nix
+index 56f8395da64a..3cb277d1c868 100644
+--- a/nixos/modules/flyingcircus/manage/default.nix
++++ b/nixos/modules/flyingcircus/manage/default.nix
+@@ -60,14 +60,13 @@ with lib;
+         description = "Timer for fc-manage";
+         after = [ "network-online.target" ];
+         wantedBy = [ "timers.target" ];
+-        enable = true;
+         timerConfig = {
+           Unit = "fc-manage.service";
+           # XXX This 10s thing is annoying. There seems to be an issue that
+           # networking isn't _really_ up when the timer triggers for the
+           # first time even though the 'network-online.target' is waited
+           # for.
+-          OnBootSec = "20s";
++          OnActiveSec = "5s";
+           OnUnitActiveSec = "10m";
+           # Not yet supported by our systemd version.
+           # RandomSec = "3m";
