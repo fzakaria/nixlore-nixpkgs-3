@@ -1,53 +1,37 @@
-From: "Christian Kauhaus" <kc@flyingcircus.io>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] Increase readahead for PostgreSQL and MySQL
-Date: Tue, 26 Apr 2016 09:01:12 +0000
-Message-ID: <14995.patch.989f7d2de35f@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] samba: security update 4.2.3 -> 4.2.9
+Date: Tue, 26 Apr 2016 09:01:13 +0000
+Message-ID: <14995.patch.fcb92c445a11@nixpkgs.nixlore.dev>
 In-Reply-To: <14995@nixpkgs.nixlore.dev>
 References: <14995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/989f7d2de35f57ca0f125b7107aedad61454aa3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/fcb92c445a11e9437f7b826bc03c6e479f069bcb
 X-GitHub-Login: plumps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re #20037
+/cc #13919.
 ---
- nixos/modules/flyingcircus/roles/mysql.nix      | 5 ++++-
- nixos/modules/flyingcircus/roles/postgresql.nix | 7 ++++++-
- 2 files changed, 10 insertions(+), 2 deletions(-)
+ pkgs/servers/samba/4.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/flyingcircus/roles/mysql.nix b/nixos/modules/flyingcircus/roles/mysql.nix
-index 93f5728c5fcb..e6af7d9f21cd 100644
---- a/nixos/modules/flyingcircus/roles/mysql.nix
-+++ b/nixos/modules/flyingcircus/roles/mysql.nix
-@@ -192,6 +192,9 @@ in
-             %sudo-srv       ALL=(root) MYSQL_RESTART
-         '';
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index 6b8347177a04..80355a285365 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -19,11 +19,11 @@
+ with lib;
  
-+        services.udev.extraRules = ''
-+          # increase readahead for mysql
-+          SUBSYSTEM=="block", ATTR{queue/rotational}=="1", ACTION=="add|change", KERNEL=="vd[a-z]", ATTR{bdi/read_ahead_kb}="1024", ATTR{queue/read_ahead_kb}="1024"
-+        '';
-     };
--
- }
-diff --git a/nixos/modules/flyingcircus/roles/postgresql.nix b/nixos/modules/flyingcircus/roles/postgresql.nix
-index 925b55f5e21f..0dc075f8b753 100644
---- a/nixos/modules/flyingcircus/roles/postgresql.nix
-+++ b/nixos/modules/flyingcircus/roles/postgresql.nix
-@@ -135,7 +135,12 @@ in
-       "kernel.shmall" = toString (shared_memory_max / 4096);
-     };
+ stdenv.mkDerivation rec {
+-  name = "samba-4.2.3";
++  name = "samba-4.2.9";
  
--        # Custom postgresql configuration
-+    services.udev.extraRules = ''
-+      # increase readahead for postgresql
-+      SUBSYSTEM=="block", ATTR{queue/rotational}=="1", ACTION=="add|change", KERNEL=="vd[a-z]", ATTR{bdi/read_ahead_kb}="1024", ATTR{queue/read_ahead_kb}="1024"
-+    '';
-+
-+    # Custom postgresql configuration
-     services.postgresql.extraConfig = ''
-       #------------------------------------------------------------------------------
-       # CONNECTIONS AND AUTHENTICATION
+   src = fetchurl {
+     url = "mirror://samba/pub/samba/stable/${name}.tar.gz";
+-    sha256 = "0z2c17d2id0m59mfdxdljhizp97l29clmw6g5zp93n0q92pabpxn";
++    sha256 = "0k1mfpjm5mx60pi91k2qm7rjfw9y74g8ps9spliarswbbr42j0ms";
+   };
+ 
+   patches =
