@@ -1,37 +1,44 @@
-From: "Sander van der Burg" <svanderburg@gmail.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] dysnomia: bump to version 0.5.1
-Date: Tue, 26 Apr 2016 09:02:00 +0000
-Message-ID: <14995.patch.437c60242c4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] bind: 9.10.3 -> 9.10.3-P4 (security)
+Date: Tue, 26 Apr 2016 09:02:01 +0000
+Message-ID: <14995.patch.d10be236f191@nixpkgs.nixlore.dev>
 In-Reply-To: <14995@nixpkgs.nixlore.dev>
 References: <14995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/437c60242c4bb45b31c392152ad965fe26a6e689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/d10be236f191349773b199d30c4382e31715d60d
 X-GitHub-Login: plumps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7ed3dc6cfc9dafd2a3f632f351fc23a71a384012)
----
- pkgs/tools/package-management/disnix/dysnomia/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes:
 
-diff --git a/pkgs/tools/package-management/disnix/dysnomia/default.nix b/pkgs/tools/package-management/disnix/dysnomia/default.nix
-index 720526d72a62..e9bb704c7725 100644
---- a/pkgs/tools/package-management/disnix/dysnomia/default.nix
-+++ b/pkgs/tools/package-management/disnix/dysnomia/default.nix
-@@ -20,10 +20,10 @@ assert enableEjabberdDump -> ejabberd != null;
- assert enableMongoDatabase -> (mongodb != null && mongodb-tools != null);
+  * CVE-2016-1285: https://kb.isc.org/article/AA-01352/
+  * CVE-2016-1286: https://kb.isc.org/article/AA-01353/
+
+(cherry picked from commit 404a699a20809400360ee21f76f9ce7f4f245a5a)
+---
+ pkgs/servers/dns/bind/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
+index c44f507f2ead..4a964c153fb0 100644
+--- a/pkgs/servers/dns/bind/default.nix
++++ b/pkgs/servers/dns/bind/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, openssl, libtool, perl, libxml2 }:
  
- stdenv.mkDerivation {
--  name = "dysnomia-0.5";
-+  name = "dysnomia-0.5.1";
+-let version = "9.10.3"; in
++let version = "9.10.3-P4"; in
+ 
+ stdenv.mkDerivation rec {
+   name = "bind-${version}";
+ 
    src = fetchurl {
--    url = http://hydra.nixos.org/build/31143399/download/1/dysnomia-0.5.tar.gz;
--    sha256 = "1dxilzcqnv60l418k1ihyh0gkai5xgzj13s9hcbbb0yp71mv7n9x";
-+    url = http://hydra.nixos.org/build/33508870/download/1/dysnomia-0.5.1.tar.gz;
-+    sha256 = "0mrbg0wirixqzx0qw8lg6mklr8npr29ghbj7lq1mygjgzr1hyhzm";
+     url = "http://ftp.isc.org/isc/bind9/${version}/${name}.tar.gz";
+-    sha256 = "1w4gp4hdkb452nmz91l413d1rx89isl2l6wv8kpbdd2afpc3phws";
++    sha256 = "0giys46ifypysf799w9v58kbaz1v3fbdzw3s212znifzzfsl9h1a";
    };
-   
-   preConfigure = if enableEjabberdDump then "export PATH=$PATH:${ejabberd}/sbin" else "";
+ 
+   patchPhase = ''
