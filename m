@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] windows improvements, mainly cross: linux -> mingw
-Date: Tue, 26 Apr 2016 15:31:22 +0000
-Message-ID: <14920.c214784233@nixpkgs.nixlore.dev>
-In-Reply-To: <14920@nixpkgs.nixlore.dev>
-References: <14920@nixpkgs.nixlore.dev>
+Subject: Re: Clean up forgotten files
+Date: Tue, 26 Apr 2016 15:34:09 +0000
+Message-ID: <14864.c214785106@nixpkgs.nixlore.dev>
+In-Reply-To: <14864@nixpkgs.nixlore.dev>
+References: <14864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14920#issuecomment-214784233
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14864#issuecomment-214785106
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I see, it might allow us to delete half of all those hacks. It is possible we have the autotools dependency in there already, I don't know, but it's probably worth it anyway.
+Did some cleanup in a133a74c8905c58721a2ae129c02c264bf6b3b09.
