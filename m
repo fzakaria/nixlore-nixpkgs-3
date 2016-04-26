@@ -1,36 +1,47 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] firefox: disable optimization hack (i686-linux)
-Date: Tue, 26 Apr 2016 09:01:43 +0000
-Message-ID: <14995.patch.2baa76eebd85@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] thunderbird: 38.3.0 -> 38.7.0
+Date: Tue, 26 Apr 2016 09:01:44 +0000
+Message-ID: <14995.patch.6035d1104e82@nixpkgs.nixlore.dev>
 In-Reply-To: <14995@nixpkgs.nixlore.dev>
 References: <14995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/2baa76eebd85c58793224465e0a2210e23106bdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/6035d1104e82962948346bcbc9e9d8bca12f0713
 X-GitHub-Login: plumps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to build fine even without it, so the original reason doesn't
-hold anymore:
-https://github.com/NixOS/nixpkgs/commit/f4b5671b0d9e8904a4ad6b3fd85268
+Lots of security fixes: https://www.mozilla.org/en-US/security/known-vulnerabilities/thunderbird/#thunderbird38.7
 
-(cherry picked from commit 9be0c7d46347f387b4f6f929aea1c4254f88e9f1)
+(cherry picked from commit aa6ab92d93827391a6e30e03fafcb504a0ad94fa)
 ---
- pkgs/applications/networking/browsers/firefox/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/mailreaders/thunderbird/default.nix    | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/default.nix b/pkgs/applications/networking/browsers/firefox/default.nix
-index 3a6621d0f8dc..f211058950da 100644
---- a/pkgs/applications/networking/browsers/firefox/default.nix
-+++ b/pkgs/applications/networking/browsers/firefox/default.nix
-@@ -73,7 +73,7 @@ common = { pname, version, sha256 }: stdenv.mkDerivation rec {
-     ++ lib.optional enableGTK3 "--enable-default-toolkit=cairo-gtk3"
-     ++ (if debugBuild then [ "--enable-debug" "--enable-profiling" ]
-                       else [ "--disable-debug" "--enable-release"
--                             "--enable-optimize${lib.optionalString (stdenv.system == "i686-linux") "=-O1"}"
-+                             "--enable-optimize"
-                              "--enable-strip" ])
-     ++ lib.optional enableOfficialBranding "--enable-official-branding";
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+index 32f77cfa2c22..018b2993fef9 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+@@ -13,17 +13,14 @@
+   enableOfficialBranding ? false
+ }:
  
+-let version = "38.3.0"; in
+-let verName = "${version}"; in
++let version = "38.7.0"; in
+ 
+ stdenv.mkDerivation rec {
+-  name = "thunderbird-${verName}";
++  name = "thunderbird-${version}";
+ 
+   src = fetchurl {
+-    url = "http://archive.mozilla.org/pub/thunderbird/releases/${verName}/source/thunderbird-${verName}.source.tar.bz2";
+-
+-    # https://archive.mozilla.org/pub/thunderbird/releases/${verName}/SHA1SUMS
+-    sha1 = "7c8ef066d6b6516fddbb654b38353f894f85d469";
++    url = "http://archive.mozilla.org/pub/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.bz2";
++    sha256 = "1wbkj8a0p62mcbxlq8yyzrx51xi65qm8f2ccqiv5pb6qd51b5d0v";
+   };
+ 
+   buildInputs = # from firefox30Pkgs.xulrunner, but without gstreamer and libvpx
