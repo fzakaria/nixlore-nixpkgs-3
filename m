@@ -1,47 +1,105 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "Roman Naumann" <namor@hemio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] Revert "linux: 3.18.26 -> 3.18.27"
-Date: Tue, 26 Apr 2016 09:01:53 +0000
-Message-ID: <14995.patch.d8a1eaa142c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] rake: init at 11.1.1
+Date: Tue, 26 Apr 2016 09:01:54 +0000
+Message-ID: <14995.patch.1766e8d86680@nixpkgs.nixlore.dev>
 In-Reply-To: <14995@nixpkgs.nixlore.dev>
 References: <14995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/d8a1eaa142c2573753fc69361ec8ae267b47bff5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/1766e8d866807a01a7cc4b69df8d683adf1f45f3
 X-GitHub-Login: plumps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit e5a4d105598dd9a8fa350342e02cbbb75ee00370. Linux
-3.18.27 breaks LUKS:
-
-https://bugzilla.redhat.com/show_bug.cgi?id=1311286
-https://bugzilla.kernel.org/show_bug.cgi?id=112631
-
-http://hydra.nixos.org/build/33388465
-
-machine# Failed to setup dm-crypt key mapping for device /dev/vda3.
-machine# Check that kernel supports aes-xts-plain64 cipher (check syslog for more info).
 ---
- pkgs/os-specific/linux/kernel/linux-3.18.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../tools/build-managers/rake/Gemfile           |  2 ++
+ .../tools/build-managers/rake/Gemfile.lock      | 13 +++++++++++++
+ .../tools/build-managers/rake/default.nix       | 17 +++++++++++++++++
+ .../tools/build-managers/rake/gemset.nix        |  9 +++++++++
+ pkgs/top-level/all-packages.nix                 |  2 ++
+ 5 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/tools/build-managers/rake/Gemfile
+ create mode 100644 pkgs/development/tools/build-managers/rake/Gemfile.lock
+ create mode 100644 pkgs/development/tools/build-managers/rake/default.nix
+ create mode 100644 pkgs/development/tools/build-managers/rake/gemset.nix
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-3.18.nix b/pkgs/os-specific/linux/kernel/linux-3.18.nix
-index 61152b71e755..432755c7f9da 100644
---- a/pkgs/os-specific/linux/kernel/linux-3.18.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-3.18.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, ... } @ args:
+diff --git a/pkgs/development/tools/build-managers/rake/Gemfile b/pkgs/development/tools/build-managers/rake/Gemfile
+new file mode 100644
+index 000000000000..bd1ff6faa65c
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/rake/Gemfile
+@@ -0,0 +1,2 @@
++source 'https://rubygems.org'
++gem 'rake'
+diff --git a/pkgs/development/tools/build-managers/rake/Gemfile.lock b/pkgs/development/tools/build-managers/rake/Gemfile.lock
+new file mode 100644
+index 000000000000..cbea90ab1a9a
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/rake/Gemfile.lock
+@@ -0,0 +1,13 @@
++GEM
++  remote: https://rubygems.org/
++  specs:
++    rake (11.1.1)
++
++PLATFORMS
++  ruby
++
++DEPENDENCIES
++  rake
++
++BUNDLED WITH
++   1.10.5
+diff --git a/pkgs/development/tools/build-managers/rake/default.nix b/pkgs/development/tools/build-managers/rake/default.nix
+new file mode 100644
+index 000000000000..3cf85b5fcb51
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/rake/default.nix
+@@ -0,0 +1,17 @@
++{ lib, bundlerEnv, ruby }:
++
++bundlerEnv {
++  name = "rake-11.1.1";
++
++  inherit ruby;
++  gemfile = ./Gemfile;
++  lockfile = ./Gemfile.lock;
++  gemset = ./gemset.nix;
++  
++  meta = with lib; {
++    description = "A software task management and build automation tool";
++    homepage = https://github.com/ruby/rake;
++    license  = with licenses; mit;
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/development/tools/build-managers/rake/gemset.nix b/pkgs/development/tools/build-managers/rake/gemset.nix
+new file mode 100644
+index 000000000000..efea7a79dbb1
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/rake/gemset.nix
+@@ -0,0 +1,9 @@
++{
++  "rake" = {
++    version = "11.1.1";
++    source = {
++      type = "gem";
++      sha256 = "0h8wcic2xh3lv7yvs05pqnfqb80jyl488f7136lgxmajb0s1rqhg";
++    };
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 814d0847cd02..54b35d131c16 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9302,6 +9302,8 @@ let
  
- import ./generic.nix (args // rec {
--  version = "3.18.27";
-+  version = "3.18.26";
-   extraMeta.branch = "3.18";
+   radius = callPackage ../servers/radius { };
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v3.x/linux-${version}.tar.xz";
--    sha256 = "01lz0c3ns0yp5vnjch1pn10h43g6fr4xw7w3b6kb477083cjr7dc";
-+    sha256 = "0bhf8x1h5crc9kimprjs7q74p86gsqsdr8nz54nv33c6zmryqsic";
-   };
++  rake = callPackage ../development/tools/build-managers/rake { };
++  
+   redis = callPackage ../servers/nosql/redis { };
  
-   kernelPatches = args.kernelPatches;
+   redstore = callPackage ../servers/http/redstore { };
