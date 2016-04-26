@@ -1,40 +1,38 @@
 From: "Christian Theune" <ct@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] Fix sensu server-side references to plugins.
-Date: Tue, 26 Apr 2016 09:00:43 +0000
-Message-ID: <14995.patch.02195be8203c@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] More convenience utilities: atop and sysstat
+Date: Tue, 26 Apr 2016 09:00:44 +0000
+Message-ID: <14995.patch.6ff2461172e8@nixpkgs.nixlore.dev>
 In-Reply-To: <14995@nixpkgs.nixlore.dev>
 References: <14995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/02195be8203c78e6ee4debd86217b6ce3ddc9dd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/6ff2461172e858e9af69c9c32ceb263fb1e3cbba
 X-GitHub-Login: plumps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/flyingcircus/services/sensu/server.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/flyingcircus/platform/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/flyingcircus/services/sensu/server.nix b/nixos/modules/flyingcircus/services/sensu/server.nix
-index b4de89e3f84e..13223139a4c1 100644
---- a/nixos/modules/flyingcircus/services/sensu/server.nix
-+++ b/nixos/modules/flyingcircus/services/sensu/server.nix
-@@ -35,7 +35,7 @@ let
-       "handlers": {
-         "mailer": {
-           "type": "pipe",
--          "command": "${pkgs.sensu_plugins}/bin/handler-mailer.rb"
-+          "command": "${pkgs.sensu}/bin/handler-mailer.rb"
-         },
-         "directory": {
-           "type": "pipe",
-@@ -159,7 +159,7 @@ in {
+diff --git a/nixos/modules/flyingcircus/platform/default.nix b/nixos/modules/flyingcircus/platform/default.nix
+index 9bb95dfc8c32..e2d5f93a1fb1 100644
+--- a/nixos/modules/flyingcircus/platform/default.nix
++++ b/nixos/modules/flyingcircus/platform/default.nix
+@@ -135,6 +135,7 @@ in
+     sound.enable = false;
  
-     systemd.services.sensu-server = {
-       wantedBy = [ "multi-user.target" ];
--      path = [ pkgs.sensu pkgs.sensu_plugins pkgs.openssl pkgs.bash pkgs.mailutils ];
-+      path = [ pkgs.sensu pkgs.openssl pkgs.bash pkgs.mailutils ];
-       requires = [
-         "rabbitmq.service"
-         "redis.service"
+     environment.systemPackages = with pkgs; [
++        atop
+         bind
+         cyrus_sasl
+         db
+@@ -154,6 +155,7 @@ in
+         python27Packages.virtualenv
+         python3
+         screen
++        sysstat
+         tcpdump
+         tree
+         vim
