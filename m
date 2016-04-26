@@ -1,133 +1,67 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] Combine OVA generation steps
-Date: Tue, 26 Apr 2016 09:01:31 +0000
-Message-ID: <14995.patch.84e7f6a29b86@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] Combine ISO generation steps
+Date: Tue, 26 Apr 2016 09:01:32 +0000
+Message-ID: <14995.patch.4c26a7a8e62c@nixpkgs.nixlore.dev>
 In-Reply-To: <14995@nixpkgs.nixlore.dev>
 References: <14995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/84e7f6a29b86bfd77c958e5e834647e9c1dff9a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/4c26a7a8e62cb4e19430b36ceccff2097e4481a6
 X-GitHub-Login: plumps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously this was done in three derivations (one to build the raw
-disk image, one to convert to OVA, one to add a hydra-build-products
-file). Now it's done in one step to reduce the amount of copying
-to/from S3. In particular, not uploading the raw disk image prevents
-us from hitting hydra-queue-runner's size limit of 2 GiB.
+This folds adding hydra-build-products into the actual ISO generation,
+preventing an unnecessary download of the ISO.
 
-(cherry picked from commit 5cc7bcda3023b01bd926eccd0c5f095a050c5ab0)
+(cherry picked from commit 10293b87a9da30631b49b11b56cd8a55dd3c7896)
 ---
- nixos/lib/make-disk-image.nix                 |  3 +-
- .../virtualisation/virtualbox-image.nix       | 57 ++++++++++---------
- nixos/release.nix                             | 32 +++--------
- 3 files changed, 38 insertions(+), 54 deletions(-)
+ nixos/lib/make-iso9660-image.nix |  3 +--
+ nixos/lib/make-iso9660-image.sh  |  1 +
+ nixos/release.nix                | 30 +++++-------------------------
+ 3 files changed, 7 insertions(+), 27 deletions(-)
 
-diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
-index 62728c8ac761..7387bf147385 100644
---- a/nixos/lib/make-disk-image.nix
-+++ b/nixos/lib/make-disk-image.nix
-@@ -22,12 +22,13 @@
- , # Shell code executed after the VM has finished.
-   postVM ? ""
+diff --git a/nixos/lib/make-iso9660-image.nix b/nixos/lib/make-iso9660-image.nix
+index b2409c6006bc..700342c4dcea 100644
+--- a/nixos/lib/make-iso9660-image.nix
++++ b/nixos/lib/make-iso9660-image.nix
+@@ -39,7 +39,6 @@
  
-+, name ? "nixos-disk-image"
+ , # The volume ID.
+   volumeID ? ""
+-
  }:
  
- with lib;
+ assert bootable -> bootImage != "";
+@@ -47,7 +46,7 @@ assert efiBootable -> efiBootImage != "";
+ assert usbBootable -> isohybridMbrImage != "";
  
- pkgs.vmTools.runInLinuxVM (
--  pkgs.runCommand "nixos-disk-image"
-+  pkgs.runCommand name
-     { preVM =
-         ''
-           mkdir $out
-diff --git a/nixos/modules/virtualisation/virtualbox-image.nix b/nixos/modules/virtualisation/virtualbox-image.nix
-index f6e8304851ad..00364464e1de 100644
---- a/nixos/modules/virtualisation/virtualbox-image.nix
-+++ b/nixos/modules/virtualisation/virtualbox-image.nix
-@@ -22,7 +22,9 @@ in {
+ stdenv.mkDerivation {
+-  name = "iso9660-image";
++  name = isoName;
+   builder = ./make-iso9660-image.sh;
+   buildInputs = [perl xorriso syslinux];
  
-   config = {
+diff --git a/nixos/lib/make-iso9660-image.sh b/nixos/lib/make-iso9660-image.sh
+index c9a373794692..480085e4afdc 100644
+--- a/nixos/lib/make-iso9660-image.sh
++++ b/nixos/lib/make-iso9660-image.sh
+@@ -129,3 +129,4 @@ fi
  
--    system.build.virtualBoxImage = import ../../lib/make-disk-image.nix {
-+    system.build.virtualBoxOVA = import ../../lib/make-disk-image.nix {
-+      name = "nixos-ova-${config.system.nixosVersion}-${pkgs.stdenv.system}";
-+
-       inherit pkgs lib config;
-       partitioned = true;
-       diskSize = cfg.baseImageSize;
-@@ -37,37 +39,36 @@ in {
-       postVM =
-         ''
-           echo "creating VirtualBox disk image..."
--          ${pkgs.vmTools.qemu}/bin/qemu-img convert -f raw -O vdi $diskImage $out/disk.vdi
-+          ${pkgs.vmTools.qemu}/bin/qemu-img convert -f raw -O vdi $diskImage disk.vdi
-           rm $diskImage
-+
-+          echo "creating VirtualBox VM..."
-+          export HOME=$PWD
-+          export PATH=${pkgs.linuxPackages.virtualbox}/bin:$PATH
-+          vmName="NixOS ${config.system.nixosVersion} (${pkgs.stdenv.system})"
-+          VBoxManage createvm --name "$vmName" --register \
-+            --ostype ${if pkgs.stdenv.system == "x86_64-linux" then "Linux26_64" else "Linux26"}
-+          VBoxManage modifyvm "$vmName" \
-+            --memory 1536 --acpi on --vram 32 \
-+            ${optionalString (pkgs.stdenv.system == "i686-linux") "--pae on"} \
-+            --nictype1 virtio --nic1 nat \
-+            --audiocontroller ac97 --audio alsa \
-+            --rtcuseutc on \
-+            --usb on --mouse usbtablet
-+          VBoxManage storagectl "$vmName" --name SATA --add sata --portcount 4 --bootable on --hostiocache on
-+          VBoxManage storageattach "$vmName" --storagectl SATA --port 0 --device 0 --type hdd \
-+            --medium disk.vdi
-+
-+          echo "exporting VirtualBox VM..."
-+          mkdir -p $out
-+          fn="$out/nixos-${config.system.nixosVersion}-${pkgs.stdenv.system}.ova"
-+          VBoxManage export "$vmName" --output "$fn"
-+
-+          mkdir -p $out/nix-support
-+          echo "file ova $fn" >> $out/nix-support/hydra-build-products
-         '';
-     };
- 
--    system.build.virtualBoxOVA = pkgs.runCommand "virtualbox-ova"
--      { buildInputs = [ pkgs.linuxPackages.virtualbox ];
--        vmName = "NixOS ${config.system.nixosVersion} (${pkgs.stdenv.system})";
--        fileName = "nixos-${config.system.nixosVersion}-${pkgs.stdenv.system}.ova";
--      }
--      ''
--        echo "creating VirtualBox VM..."
--        export HOME=$PWD
--        VBoxManage createvm --name "$vmName" --register \
--          --ostype ${if pkgs.stdenv.system == "x86_64-linux" then "Linux26_64" else "Linux26"}
--        VBoxManage modifyvm "$vmName" \
--          --memory 1536 --acpi on --vram 32 \
--          ${optionalString (pkgs.stdenv.system == "i686-linux") "--pae on"} \
--          --nictype1 virtio --nic1 nat \
--          --audiocontroller ac97 --audio alsa \
--          --rtcuseutc on \
--          --usb on --mouse usbtablet
--        VBoxManage storagectl "$vmName" --name SATA --add sata --portcount 4 --bootable on --hostiocache on
--        VBoxManage storageattach "$vmName" --storagectl SATA --port 0 --device 0 --type hdd \
--          --medium ${config.system.build.virtualBoxImage}/disk.vdi
--
--        echo "exporting VirtualBox VM..."
--        mkdir -p $out
--        VBoxManage export "$vmName" --output "$out/$fileName"
--      '';
--
-     fileSystems."/".device = "/dev/disk/by-label/nixos";
- 
-     boot.loader.grub.device = "/dev/sda";
+ mkdir -p $out/nix-support
+ echo $system > $out/nix-support/system
++echo "file iso $out/iso/$isoName" >> $out/nix-support/hydra-build-products
 diff --git a/nixos/release.nix b/nixos/release.nix
-index 40a2879e3962..784b5cf2e606 100644
+index 784b5cf2e606..07f4a92af176 100644
 --- a/nixos/release.nix
 +++ b/nixos/release.nix
-@@ -132,31 +132,13 @@ in rec {
+@@ -25,34 +25,14 @@ let
+ 
+ 
+   makeIso =
+-    { module, type, description ? type, maintainers ? ["eelco"], system }:
++    { module, type, maintainers ? ["eelco"], system }:
  
      with import nixpkgs { inherit system; };
  
@@ -135,34 +69,30 @@ index 40a2879e3962..784b5cf2e606 100644
 -
 -      config = (import lib/eval-config.nix {
 -        inherit system;
--        modules =
--          [ versionModule
--            ./modules/installer/virtualbox-demo.nix
--          ];
+-        modules = [ module versionModule { isoImage.isoBaseName = "nixos-${type}"; } ];
 -      }).config;
 -
+-      iso = config.system.build.isoImage;
+-
 -    in
--      # Declare the OVA as a build product so that it shows up in Hydra.
--      hydraJob (runCommand "nixos-ova-${config.system.nixosVersion}-${system}"
+-      # Declare the ISO as a build product so that it shows up in Hydra.
+-      hydraJob (runCommand "nixos-iso-${config.system.nixosVersion}"
 -        { meta = {
--            description = "NixOS VirtualBox appliance (${system})";
--            maintainers = maintainers.eelco;
+-            description = "NixOS installation CD (${description}) - ISO image for ${system}";
+-            maintainers = map (x: lib.maintainers.${x}) maintainers;
 -          };
--          ova = config.system.build.virtualBoxOVA;
+-          inherit iso;
+-          passthru = { inherit config; };
 -          preferLocalBuild = true;
 -        }
 -        ''
 -          mkdir -p $out/nix-support
--          fn=$(echo $ova/*.ova)
--          echo "file ova $fn" >> $out/nix-support/hydra-build-products
--        '') # */
+-          echo "file iso" $iso/iso/*.iso* >> $out/nix-support/hydra-build-products
+-        ''); # */
 +    hydraJob ((import lib/eval-config.nix {
 +      inherit system;
-+      modules =
-+        [ versionModule
-+          ./modules/installer/virtualbox-demo.nix
-+        ];
-+    }).config.system.build.virtualBoxOVA)
++      modules = [ module versionModule { isoImage.isoBaseName = "nixos-${type}"; } ];
++    }).config.system.build.isoImage);
  
-   );
  
+   makeSystemTarball =
