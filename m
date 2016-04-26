@@ -1,67 +1,73 @@
 From: "Arseniy Seroka" <ars.seroka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] libdigidoc: init at 3.10.1.1212
-Date: Tue, 26 Apr 2016 21:56:24 +0000
-Message-ID: <15016.patch.6f90f447347a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] xml-security-c: init at 1.7.3
+Date: Tue, 26 Apr 2016 21:56:25 +0000
+Message-ID: <15016.patch.12944261c23c@nixpkgs.nixlore.dev>
 In-Reply-To: <15016@nixpkgs.nixlore.dev>
 References: <15016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15016/commits/6f90f447347a1a7f01461534c8407677e8bae5ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15016/commits/12944261c23c468b13ed4f60b1ec71b011680f6f
 X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libdigidoc/default.nix          | 28 +++++++++++++++++++
+ .../libraries/xml-security-c/default.nix      | 34 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/libraries/libdigidoc/default.nix
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/libraries/xml-security-c/default.nix
 
-diff --git a/pkgs/development/libraries/libdigidoc/default.nix b/pkgs/development/libraries/libdigidoc/default.nix
+diff --git a/pkgs/development/libraries/xml-security-c/default.nix b/pkgs/development/libraries/xml-security-c/default.nix
 new file mode 100644
-index 000000000000..e060f8c1d767
+index 000000000000..1932acbd7ede
 --- /dev/null
-+++ b/pkgs/development/libraries/libdigidoc/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, fetchurl, cmake, openssl, pcsclite, opensc, libxml2 }:
++++ b/pkgs/development/libraries/xml-security-c/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv, fetchurl, xalanc, xercesc, openssl, pkgconfig }:
 +
 +stdenv.mkDerivation rec {
++  name = "xml-security-c-${version}";
++  version = "1.7.3";
 +
-+  version = "3.10.1.1212";
-+  name = "libdigidoc-${version}";
-+  
 +  src = fetchurl {
-+    url = "https://installer.id.ee/media/ubuntu/pool/main/libd/libdigidoc/libdigidoc_3.10.1.1212.orig.tar.xz";
-+    sha256 = "ad5e0603aea2e02977f17318cc93a53c3a19a815e57b2347d97136d11c110807";
++    url = "http://www.apache.org/dist/santuario/c-library/${name}.tar.gz";
++    sha256 = "e5226e7319d44f6fd9147a13fb853f5c711b9e75bf60ec273a0ef8a190592583";
 +  };
 +
-+  unpackPhase = ''
-+    mkdir src
-+    tar xf $src -C src
-+    cd src
++  patchPhase = ''
++    mkdir -p xsec/yes/lib
++    sed -i -e 's/-O2 -DNDEBUG/-DNDEBUG/g' configure
 +  '';
 +
-+  buildInputs = [ cmake openssl pcsclite opensc libxml2 ];
-+  
-+  meta = with stdenv.lib; {
-+    description = "Library for creating DigiDoc signature files";
-+    homepage = "http://www.id.ee/";
-+    license = licenses.lgpl2;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.jagajaga ];
++  configurePhase = ''
++    ./configure --prefix=$out \
++                --with-openssl \
++                --with-xerces \
++                --with-xalan \
++                --disable-static
++  '';
++
++  buildInputs = [ xalanc xercesc openssl pkgconfig ];
++
++  meta = {
++    homepage = http://santuario.apache.org/;
++    description = "C++ Implementation of W3C security standards for XML";
++    license = stdenv.lib.licenses.gpl2;
++    platforms = stdenv.lib.platforms.linux;
++    maintainers = [ stdenv.lib.maintainers.jagajaga ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 415c7c360a87..793028a00bcc 100644
+index 793028a00bcc..3ce04832bca6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7448,6 +7448,8 @@ in
-     mesa = null;
-   };
+@@ -9159,6 +9159,8 @@ in
  
-+  libdigidoc = callPackage ../development/libraries/libdigidoc { };
+   xmlsec = callPackage ../development/libraries/xmlsec { };
+ 
++  xml-security-c = callPackage ../development/libraries/xml-security-c { };
 +
-   libdiscid = callPackage ../development/libraries/libdiscid { };
+   xlslib = callPackage ../development/libraries/xlslib { };
  
-   libdivsufsort = callPackage ../development/libraries/libdivsufsort { };
+   xvidcore = callPackage ../development/libraries/xvidcore { };
