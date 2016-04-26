@@ -1,15 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "phile314" <phile314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnum4: disable tests
-Date: Tue, 26 Apr 2016 07:22:53 +0000
-Message-ID: <14982.c214650923@nixpkgs.nixlore.dev>
-In-Reply-To: <14982@nixpkgs.nixlore.dev>
-References: <14982@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elasticsearch: 2.2.0 -> 2.3.1
+Date: Tue, 26 Apr 2016 07:24:34 +0000
+Message-ID: <14993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14982#issuecomment-214650923
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14993
+X-GitHub-Login: phile314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC this failure is prevented by sandboxing, but we don't have that on by default, so we probably should merge this (to staging).
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux (Fedora)
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+- [x] Tested execution of elastic-search service
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/14993
+base-commit: 4c10d404e7f3d68fb818b6dddc98b162b0d00832
