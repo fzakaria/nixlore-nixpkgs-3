@@ -1,31 +1,15 @@
-From: "phile314" <phile314@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elasticsearch: 2.2.0 -> 2.3.1
-Date: Tue, 26 Apr 2016 07:24:34 +0000
-Message-ID: <14993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elasticsearch: 2.2.0 -> 2.3.1
+Date: Tue, 26 Apr 2016 07:24:35 +0000
+Message-ID: <14993.c214651680@nixpkgs.nixlore.dev>
+In-Reply-To: <14993@nixpkgs.nixlore.dev>
+References: <14993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14993
-X-GitHub-Login: phile314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14993#issuecomment-214651680
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux (Fedora)
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-- [x] Tested execution of elastic-search service
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/14993
-base-commit: 4c10d404e7f3d68fb818b6dddc98b162b0d00832
+By analyzing the blame information on this pull request, we identified @markWot to be a potential reviewer
