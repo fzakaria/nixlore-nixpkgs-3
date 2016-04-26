@@ -1,38 +1,34 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] linux: 3.18.26 -> 3.18.27
-Date: Tue, 26 Apr 2016 09:01:40 +0000
-Message-ID: <14995.patch.e5a4d105598d@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] firefox: 44.0.2 -> 45.0
+Date: Tue, 26 Apr 2016 09:01:41 +0000
+Message-ID: <14995.patch.f9a5a48ec246@nixpkgs.nixlore.dev>
 In-Reply-To: <14995@nixpkgs.nixlore.dev>
 References: <14995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/e5a4d105598dd9a8fa350342e02cbbb75ee00370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/f9a5a48ec246d327c7040f2c90caaecd1dcd616b
 X-GitHub-Login: plumps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d756ff93544b2221c3b52199092421cba4bd396d)
+(cherry picked from commit 0d6d91739f1257285bd31904775f6adc73c83ed4)
 ---
- pkgs/os-specific/linux/kernel/linux-3.18.nix | 4 ++--
+ pkgs/applications/networking/browsers/firefox/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-3.18.nix b/pkgs/os-specific/linux/kernel/linux-3.18.nix
-index 432755c7f9da..61152b71e755 100644
---- a/pkgs/os-specific/linux/kernel/linux-3.18.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-3.18.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, ... } @ args:
+diff --git a/pkgs/applications/networking/browsers/firefox/default.nix b/pkgs/applications/networking/browsers/firefox/default.nix
+index 02c9ce48122c..ad92d16c161a 100644
+--- a/pkgs/applications/networking/browsers/firefox/default.nix
++++ b/pkgs/applications/networking/browsers/firefox/default.nix
+@@ -133,8 +133,8 @@ in {
  
- import ./generic.nix (args // rec {
--  version = "3.18.26";
-+  version = "3.18.27";
-   extraMeta.branch = "3.18";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v3.x/linux-${version}.tar.xz";
--    sha256 = "0bhf8x1h5crc9kimprjs7q74p86gsqsdr8nz54nv33c6zmryqsic";
-+    sha256 = "01lz0c3ns0yp5vnjch1pn10h43g6fr4xw7w3b6kb477083cjr7dc";
+   firefox = common {
+     pname = "firefox";
+-    version = "44.0.2";
+-    sha256 = "17id7ala1slb2mjqkikryqjadcsmdzqmkxrrnb5m1316m50qichb";
++    version = "45.0";
++    sha256 = "1wbrygxj285vs5qbpv3cq26w36bd533779mgi8d0gpxin44hzarn";
    };
  
-   kernelPatches = args.kernelPatches;
+   firefox-esr = common {
