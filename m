@@ -1,64 +1,53 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] rxvt_unicode-with-plugins: use symlinkJoin
-Date: Tue, 26 Apr 2016 12:37:28 +0000
-Message-ID: <15002.patch.c1e9ea6c8634@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] pidgin-with-plugins: use symlinkJoin
+Date: Tue, 26 Apr 2016 12:37:29 +0000
+Message-ID: <15002.patch.1f89dbd46b9a@nixpkgs.nixlore.dev>
 In-Reply-To: <15002@nixpkgs.nixlore.dev>
 References: <15002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15002/commits/c1e9ea6c86343541978593fe1af068d9d62d4e2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15002/commits/1f89dbd46b9aa6c8ca3877e2fb4463dd61cf217b
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/rxvt_unicode/wrapper.nix             | 33 ++++++++-----------
- 1 file changed, 13 insertions(+), 20 deletions(-)
+ .../instant-messengers/pidgin/wrapper.nix     | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/misc/rxvt_unicode/wrapper.nix b/pkgs/applications/misc/rxvt_unicode/wrapper.nix
-index 2f68e4ec5f11..c9b0823fb51f 100644
---- a/pkgs/applications/misc/rxvt_unicode/wrapper.nix
-+++ b/pkgs/applications/misc/rxvt_unicode/wrapper.nix
-@@ -1,28 +1,21 @@
--{ stdenv, buildEnv, rxvt_unicode, makeWrapper, plugins }:
-+{ stdenv, symlinkJoin, rxvt_unicode, makeWrapper, plugins }:
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin/wrapper.nix b/pkgs/applications/networking/instant-messengers/pidgin/wrapper.nix
+index 7e637c767cfa..cff0f0818eeb 100644
+--- a/pkgs/applications/networking/instant-messengers/pidgin/wrapper.nix
++++ b/pkgs/applications/networking/instant-messengers/pidgin/wrapper.nix
+@@ -1,24 +1,17 @@
+-{ stdenv, buildEnv, pidgin, makeWrapper, plugins }:
++{ stdenv, symlinkJoin, pidgin, makeWrapper, plugins }:
  
  let
-   rxvt = rxvt_unicode.override {
-     perlSupport = true;
-   };
- 
--  drv = buildEnv {
--    name = "${rxvt.name}-with-plugins";
+ extraArgs = map (x: x.wrapArgs or "") plugins;
+-drv = buildEnv {
+-  name = "pidgin-with-plugins-" + (builtins.parseDrvName pidgin.name).version;
 +in symlinkJoin {
-+  name = "${rxvt.name}-with-plugins";
++  name = "pidgin-with-plugins-${pidgin.version}";
  
--    paths = [ rxvt ] ++ plugins;
-+  paths = [ rxvt ] ++ plugins;
+   paths = [ pidgin ] ++ plugins;
  
--    postBuild = ''
--      # TODO: This could be avoided if buildEnv could be forced to create all directories
--      if [ -L $out/bin ]; then
--        rm $out/bin
--        mkdir $out/bin
--        for i in ${rxvt}/bin/*; do
--          ln -s $i $out/bin
--        done
--      fi
--      wrapProgram $out/bin/urxvt \
--        --suffix-each URXVT_PERL_LIB ':' "$out/lib/urxvt/perl"
--      wrapProgram $out/bin/urxvtd \
--        --suffix-each URXVT_PERL_LIB ':' "$out/lib/urxvt/perl"
--    '';
--  };
--in stdenv.lib.overrideDerivation drv (x : { buildInputs = x.buildInputs ++ [ makeWrapper ]; })
 +  buildInputs = [ makeWrapper ];
 +
-+  postBuild = ''
-+    wrapProgram $out/bin/urxvt \
-+      --suffix-each URXVT_PERL_LIB ':' "$out/lib/urxvt/perl"
-+    wrapProgram $out/bin/urxvtd \
-+      --suffix-each URXVT_PERL_LIB ':' "$out/lib/urxvt/perl"
-+  '';
+   postBuild = ''
+-    # TODO: This could be avoided if buildEnv could be forced to create all directories
+-    if [ -L $out/bin ]; then
+-      rm $out/bin
+-      mkdir $out/bin
+-      for i in ${pidgin}/bin/*; do
+-        ln -s $i $out/bin
+-      done
+-    fi
+     wrapProgram $out/bin/pidgin \
+       --suffix-each PURPLE_PLUGIN_PATH ':' "$out/lib/purple-${pidgin.majorVersion} $out/lib/pidgin" \
+       ${toString extraArgs}
+   '';
+-  };
+-in stdenv.lib.overrideDerivation drv (x : { buildInputs = x.buildInputs ++ [ makeWrapper ]; })
 +}
