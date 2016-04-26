@@ -1,33 +1,37 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "kcomplexes" <kcomplexes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mounting /nix/store and updating grub results into unbootable system
-Date: Tue, 26 Apr 2016 11:17:43 +0000
-Message-ID: <14999.c214706912@nixpkgs.nixlore.dev>
-In-Reply-To: <14999@nixpkgs.nixlore.dev>
-References: <14999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add new displaymanager: wtftw
+Date: Tue, 26 Apr 2016 11:39:09 +0000
+Message-ID: <15000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14999#issuecomment-214706912
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15000
+X-GitHub-Login: kcomplexes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note, this shouldn't affect users of the read-only store option as this
-doesn't cause the nix store to be directly mounted rw. This really only
-happens for cases where you have a ro store and remount it rw.
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-On Tue, Apr 26, 2016, 4:13 AM William Kennington william@wkennington.com
-wrote:
+---
 
-> The problem is that the grub path is relative to the mount point it exists
-> on. Not root.
-> 
-> On Tue, Apr 26, 2016, 4:03 AM Tuomas Tynkkynen notifications@github.com
-> wrote:
-> 
-> > We do have the nix.readOnlyStore option.
-> > 
-> > —
-> > You are receiving this because you are subscribed to this thread.
-> > Reply to this email directly or view it on GitHub
-> > https://github.com/NixOS/nixpkgs/issues/14999#issuecomment-214703320
+Built from latest commit: b84fdc0  ( https://github.com/Kintaro/wtftw)
+While it buils without error, using --check results in the following error 
+
+> error: derivation ‘/nix/store/pkn17n2n3bn8wxqik46h3kz5akk24rdw-wtftw.drv’ may not be deterministic: output ‘/nix/store/x8qscv3snig2c5ma5zf26g4s0mminmv1-wtftw’ differs
+
+I am not sure how to go about fixing this issue
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15000
+base-commit: ae8a3a14f03cda32340dd55905b4d8c1b18b0446
