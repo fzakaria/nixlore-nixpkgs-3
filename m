@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-bin: 45.0.2 -> 46.0
-Date: Tue, 26 Apr 2016 16:20:08 +0000
-Message-ID: <15008.c214799778@nixpkgs.nixlore.dev>
-In-Reply-To: <15008@nixpkgs.nixlore.dev>
-References: <15008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] windows improvements, mainly cross: linux -> mingw
+Date: Tue, 26 Apr 2016 16:27:34 +0000
+Message-ID: <14920.c214801993@nixpkgs.nixlore.dev>
+In-Reply-To: <14920@nixpkgs.nixlore.dev>
+References: <14920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15008#issuecomment-214799778
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14920#issuecomment-214801993
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed crash on file dialog. See https://github.com/NixOS/nixpkgs/commit/ddeb2f5cceef9d5cc146972850e6990cec1e7981.
+It's just an improvement atop, no hold-up really.
