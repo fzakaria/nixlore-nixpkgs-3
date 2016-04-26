@@ -1,32 +1,42 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] d4x: Update download URL to fedora, d4k.krasu.ru no longer exists
-Date: Tue, 26 Apr 2016 09:01:15 +0000
-Message-ID: <14995.patch.3b51bc36f928@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] eduke32: 20150420-5160 moved to the old releases directory
+Date: Tue, 26 Apr 2016 09:01:16 +0000
+Message-ID: <14995.patch.fd725a9999d3@nixpkgs.nixlore.dev>
 In-Reply-To: <14995@nixpkgs.nixlore.dev>
 References: <14995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/3b51bc36f9286ef3a649215041b1c588aa3ac847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/fd725a9999d3a5651155a3304410b2a290616277
 X-GitHub-Login: plumps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2c8cb42c7148f861a7d8d60ca766f47ed7c1d90d)
----
- pkgs/applications/misc/d4x/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Close #13922.
 
-diff --git a/pkgs/applications/misc/d4x/default.nix b/pkgs/applications/misc/d4x/default.nix
-index 3c146249dd0b..cdcada196b98 100644
---- a/pkgs/applications/misc/d4x/default.nix
-+++ b/pkgs/applications/misc/d4x/default.nix
-@@ -6,7 +6,7 @@ stdenv.mkDerivation {
-   inherit boost;
+(cherry picked from commit f16533449269bf798cd49eac41ba876b71eeddc0)
+---
+ pkgs/games/eduke32/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/eduke32/default.nix b/pkgs/games/eduke32/default.nix
+index e0c5798d48d6..73ea920e7c5f 100644
+--- a/pkgs/games/eduke32/default.nix
++++ b/pkgs/games/eduke32/default.nix
+@@ -2,6 +2,7 @@
+ , pkgconfig, SDL2, SDL2_mixer }:
+ 
+ let
++  year = "2015";
+   date = "20150420";
+   rev = "5160";
+   version = "${date}-${rev}";
+@@ -9,7 +10,7 @@ in stdenv.mkDerivation rec {
+   name = "eduke32-${version}";
  
    src = fetchurl {
--    url =  http://d4x.krasu.ru/files/d4x-2.5.7.1.tar.bz2;
-+    url = http://pkgs.fedoraproject.org/repo/pkgs/d4x/d4x-2.5.7.1.tar.bz2/68d6336c3749a7caabb0f5a5f84f4102/d4x-2.5.7.1.tar.bz2;
-     sha256 = "1i1jj02bxynisqapv31481sz9jpfp3f023ky47spz1v1wlwbs13m";
+-    url = "http://dukeworld.duke4.net/eduke32/synthesis/${version}/eduke32_src_${version}.tar.xz";
++    url = "http://dukeworld.duke4.net/eduke32/synthesis/old/${year}/${version}/eduke32_src_${version}.tar.xz";
+     sha256 = "1nlq5jbglg00c1z1vsyl627fh0mqfxvk5qyxav5vzla2b4svik2v";
    };
  
