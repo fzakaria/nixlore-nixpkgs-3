@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Watchman on OS X doesn't build with FSEvents
-Date: Mon, 25 Apr 2016 05:04:31 +0000
-Message-ID: <14309.c214132207@nixpkgs.nixlore.dev>
-In-Reply-To: <14309@nixpkgs.nixlore.dev>
-References: <14309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.closure-linter: init at 2.3.19
+Date: Tue, 26 Apr 2016 04:20:38 +0000
+Message-ID: <14550.c214608542@nixpkgs.nixlore.dev>
+In-Reply-To: <14550@nixpkgs.nixlore.dev>
+References: <14550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14309#issuecomment-214132207
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14550#issuecomment-214608542
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wmertens You should look at the logs... It's very possible it just never go added. It's going to end up looking like the original with probably some updated patches. I think @copumpkin mainly responsible for most of the SDK stuff in Darwin.
+https://github.com/google/closure-linter/issues/81 confirms that Python 3 is not supported.
