@@ -1,78 +1,38 @@
 From: "Christian Theune" <ct@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] Implement automatic reboot if /reboot is created.
-Date: Tue, 26 Apr 2016 09:01:26 +0000
-Message-ID: <14995.patch.66f9a84c58f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] Implement detection whether a reboot is needed for the nix store mount
+Date: Tue, 26 Apr 2016 09:01:27 +0000
+Message-ID: <14995.patch.9b81e1721a93@nixpkgs.nixlore.dev>
 In-Reply-To: <14995@nixpkgs.nixlore.dev>
 References: <14995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/66f9a84c58f3142030e83c139ce098829280e34c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14995/commits/9b81e1721a9317dad028402e4fef9f9439106edf
 X-GitHub-Login: plumps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/flyingcircus/manage/default.nix      |  5 ++++-
- nixos/modules/flyingcircus/manage/src/fc-manage.py | 11 +++++++++++
- 2 files changed, 15 insertions(+), 1 deletion(-)
+ .../modules/flyingcircus/infrastructure/fcio/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/nixos/modules/flyingcircus/manage/default.nix b/nixos/modules/flyingcircus/manage/default.nix
-index 99d64bf96ec7..979e23d6c045 100644
---- a/nixos/modules/flyingcircus/manage/default.nix
-+++ b/nixos/modules/flyingcircus/manage/default.nix
-@@ -21,7 +21,7 @@ in {
+diff --git a/nixos/modules/flyingcircus/infrastructure/fcio/default.nix b/nixos/modules/flyingcircus/infrastructure/fcio/default.nix
+index 95948467f772..7d06449a7ba3 100644
+--- a/nixos/modules/flyingcircus/infrastructure/fcio/default.nix
++++ b/nixos/modules/flyingcircus/infrastructure/fcio/default.nix
+@@ -29,6 +29,15 @@ in
+   # the root.
+   nix.readOnlyStore = false;
  
-       steps = mkOption {
-         type = types.str;
--        default = "--directory --system-state --channel";
-+        default = "--directory --system-state --reboot --channel";
-         description = "Steps to run by the agent.";
-       };
- 
-@@ -71,6 +71,9 @@ in {
-         '';
-       };
- 
-+      # Remove the reboot marker during a reboot.
-+      systemd.tmpfiles.rules = [ "r! /reboot" ];
++  system.activationScripts.readOnlyStore =
++    if config.nix.readOnlyStore then ''
++      ${pkgs.utillinux}/bin/mount | grep "/nix/store" > /dev/null ||
++        echo "Want to activate nix.readOnlyStore=true" > /reboot
++    '' else ''
++      ${pkgs.utillinux}/bin/mount | grep "/nix/store" > /dev/null &&
++        echo "Want to activate nix.readOnlyStore=false" > /reboot || true
++    '';
 +
-     }
- 
-     (mkIf config.flyingcircus.agent.enable {
-diff --git a/nixos/modules/flyingcircus/manage/src/fc-manage.py b/nixos/modules/flyingcircus/manage/src/fc-manage.py
-index 8615fe2be8eb..4d87a70291f8 100755
---- a/nixos/modules/flyingcircus/manage/src/fc-manage.py
-+++ b/nixos/modules/flyingcircus/manage/src/fc-manage.py
-@@ -133,6 +133,11 @@ def build_dev(build_options):
-               ' '.join(build_options)))
- 
- 
-+def ensure_reboot():
-+    if os.path.exists('/reboot'):
-+        os.system('systemctl reboot')
-+
-+
- def main():
-     logging.basicConfig()
-     build_options = []
-@@ -146,6 +151,9 @@ def main():
-     a.add_argument('-s', '--system-state', default=False, action='store_true',
-                    help='dump local system information (like memory size) '
-                    'to system_state.json')
-+    a.add_argument('-r', '--reboot', default=False, action='store_true',
-+                   help='reboot if necessary (if /reboot exists)')
-+
-     build = a.add_mutually_exclusive_group()
-     build.add_argument('-c', '--channel', default=False, dest='build',
-                        action='store_const', const='build_channel',
-@@ -175,6 +183,9 @@ def main():
-     if not args.build and not args.directory and not args.system_state:
-         a.error('no action specified')
- 
-+    if args.reboot:
-+        ensure_reboot()
-+
- 
- if __name__ == '__main__':
-     main()
+   boot.blacklistedKernelModules = [ "bochs_drm" ];
+   boot.initrd.supportedFilesystems = [ "xfs" ];
+   boot.kernelParams = [
