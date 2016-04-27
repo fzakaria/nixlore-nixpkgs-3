@@ -1,15 +1,32 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Multiple outputs for openssl
-Date: Wed, 27 Apr 2016 16:54:40 +0000
-Message-ID: <15011.c215146787@nixpkgs.nixlore.dev>
-In-Reply-To: <15011@nixpkgs.nixlore.dev>
-References: <15011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xdot: 0.6 -> 0.7
+Date: Wed, 27 Apr 2016 16:56:36 +0000
+Message-ID: <15035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15011#issuecomment-215146787
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15035
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, thanks. What should I do in case when I do need several outputs in one derivaiton? Create custom derivation with `lndir`? `siege` package requires .so files and includes, but they are in different outputs of `openssl`
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Works for python3 with #15034 .
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15035
+base-commit: a2b07130302d747aa70d8ffd1bd9bd367292ec9b
