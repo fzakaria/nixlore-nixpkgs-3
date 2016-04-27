@@ -1,28 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.betamax does not build on lastest unstable channel release
-Date: Wed, 27 Apr 2016 15:38:02 +0000
-Message-ID: <15030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] open-eid
+Date: Wed, 27 Apr 2016 15:38:45 +0000
+Message-ID: <15016.c215124077@nixpkgs.nixlore.dev>
+In-Reply-To: <15016@nixpkgs.nixlore.dev>
+References: <15016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15030
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15016#issuecomment-215124077
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-`python3Packages.betamax` does not build on latest unstable channel release, so an update is not possible.
-### Steps to reproduce
-
-``` bash
-git checkout 7465bcd67a2177c63adeec66398b1b581260b31e
-nix-build -A python3Packages.betamax
-```
-## Technical details
-- System: 16.09pre79453.32b7b00 (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: "16.09pre82105.7465bcd"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/15030
+@joachifm no, we can't fetch it from anywhere in easyway. Because it's located on private servers and downloaded at build time. We can't download during build time so that's why I've created a patch.
