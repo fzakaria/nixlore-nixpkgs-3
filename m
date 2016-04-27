@@ -1,17 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to specify interface for defaultGateway6
-Date: Mon, 25 Apr 2016 11:24:16 +0000
-Message-ID: <12500.c214272376@nixpkgs.nixlore.dev>
-In-Reply-To: <12500@nixpkgs.nixlore.dev>
-References: <12500@nixpkgs.nixlore.dev>
+Subject: Re: ffmpeg-2.x vulnerabilities
+Date: Wed, 27 Apr 2016 17:39:21 +0000
+Message-ID: <12437.c215165582@nixpkgs.nixlore.dev>
+In-Reply-To: <12437@nixpkgs.nixlore.dev>
+References: <12437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12500#issuecomment-214272376
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12437#issuecomment-215165582
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think a general `network.routes` option providing most of `ip route` options would be appropriate. I needed this a few times already and settled with `networking.localCommands` hacks.
-
-And while we're at it, `networking.rules` for policy routing and support for multiple routing tables would be cool, too. ;)
+Closing as 15.09 has now been superseded by 16.03 and kodi is using ffmpeg 2.8.6 since ad4bfe4dda80815c2d02016623cc48df7a5ed8ca
