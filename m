@@ -1,32 +1,15 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "simonvandel" <simonvandel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KSycoca database breaks when XDG_DATA_DIRS is too large
-Date: Wed, 27 Apr 2016 20:11:50 +0000
-Message-ID: <15044@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_attribute_=E2=80=98bin=E2=80=99_missing_when_upgrading_to_l?= =?utf-8?q?atest_unstable?=
+Date: Wed, 27 Apr 2016 20:14:45 +0000
+Message-ID: <15036.c215214197@nixpkgs.nixlore.dev>
+In-Reply-To: <15036@nixpkgs.nixlore.dev>
+References: <15036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15044
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15036#issuecomment-215214197
+X-GitHub-Login: simonvandel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Nixpkgs blows up the size of XDG_DATA_DIRS. In KDE, there is an upper limit on this variable of ~4096 bytes. Above this value, KSococa can write the cache file, but not read it.
-### Steps to reproduce
-- Make XDG_DATA_DIRS very long, either manucally or by installing many packages that add to it.
-- Run a KDE application
-- Observe 'ERROR: KSycoca database corruption!' on the console.
-## Technical details
-
-The attached patch to kde5.kservice fixes the issue.
-
-https://git.reviewboard.kde.org/r/127770/
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-- Nix version: (run `nix-env --version`)
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-
-[patch.txt](https://github.com/NixOS/nixpkgs/files/239312/patch.txt)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/15044
+Okay, so i nailed it down to this line in my config `(hunspellWithDicts (with hunspellDicts; [en-us en-gb-ise]))`, so the error is probably in pkgs/development/libraries/hunspell/wrapper.nix. I will look into it, when I find the time.
