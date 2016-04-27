@@ -1,21 +1,32 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ssh-agent module: run in foreground as upstream recommends
-Date: Wed, 27 Apr 2016 05:40:25 +0000
-Message-ID: <14994.c214976789@nixpkgs.nixlore.dev>
+Date: Wed, 27 Apr 2016 06:19:27 +0000
+Message-ID: <14994.c214981668@nixpkgs.nixlore.dev>
 In-Reply-To: <14994@nixpkgs.nixlore.dev>
 References: <14994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14994#issuecomment-214976789
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14994#issuecomment-214981668
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just because something is forking, doesn't mean it's ready.
+We basically have the following options when it comes to services and readiness:
+1. Socket activation
+2. Readiness signalling via `sd_notify`
+3. Readiness signalling by taking a dbus `BusName`
+4. Double forking, where the `forking` only happens when init is done
+5. `simple` services where we don't care about state
 
-Sure, I still hold that you need to know quite a lot about what a daemon is doing to sanely infer anything from the existence of files, whereas `fork()` is a long-standing convention.
+Of those 5 options only the first is guaranteed to work as the kernel will buffer connections to the socket.
 
-> Do you have an example of units where we absolutely can only continue if the service is actually ready?
+Options 2 and 3 will indicate the service is up, but will not make a difference if the service goes down.
 
-No. The issues I typically encounter have to do with ordering, not readiness. Most of the services I use don't appear to expect anything more than "this process is running and will eventually respond".
+Option 4 _may_ only continue if the service is up, but there are no guarantees.
+
+Option 5 - whatever basically.
+
+But the only time this actually makes a difference in the way things are currently implemented is during startup. If a dependent service goes down, anything depending on that STILL needs to handle that situation.
+
+So us adding `ExecStartPost` only deals with with startup scenario anyway, which is why I find the whole ordeal a little pointless.
