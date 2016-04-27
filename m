@@ -1,115 +1,34 @@
-From: "bsx" <bsx@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gcc-5.3.0-lib contains 32 bit libs in lib64 and breaks buildFHSUserEnv/buildFHSChrootEnv
-Date: Wed, 27 Apr 2016 16:41:14 +0000
-Message-ID: <15033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pycairo: enable for python35
+Date: Wed, 27 Apr 2016 16:47:42 +0000
+Message-ID: <15034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15033
-X-GitHub-Login: bsx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15034
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-The 32bit version of the `gcc-5.3.0-lib` package has its libs (in particular `libstdc++.so`) in `lib64` instead of `lib32` which seems to confuse `buildFHSUserEnv` as the 32bit `libstdc++.so` is now in `/usr/lib64` instead of the 64bit version.
-This also breaks the Steam environment.
-### Steps to reproduce
-1. create a simple FHS environment e.g. with the following snippet:
-```
-{ pkgs ? import <nixpkgs> {} }:
-
-let fhs = pkgs.buildFHSUserEnv {
-  name = "my-env";
-  targetPkgs = pkgs: with pkgs;
-    [ 
-    file
-    ];
-  runScript = "bash";
-  profile = ''
-  '';
-};
-in pkgs.stdenv.mkDerivation {
-  name = "my-env-shell";
-  nativeBuildInputs = [ fhs ];
-  shellHook = "exec my-env";
-}
-```
-1. run `nix-shell` to assemble environment
-2. check `ldd /usr/lib64/libstdc++.so`:
-```
-    linux-gate.so.1 (0xf7756000)
-    libm.so.6 => /usr/lib32/libm.so.6 (0xf758e000)
-    libc.so.6 => /usr/lib32/libc.so.6 (0xf73db000)
-    /nix/store/yhzg6hrvaxd2wvvfadfdzd7vgwgwzikz-glibc-multi-2.23/lib/32/ld-linux.so.2 (0x565c8000)
-    libgcc_s.so.1 => /usr/lib/libgcc_s.so.1 (0xf73c1000)
-```
-1. check `file -L /usr/lib64/libstdc++.so`:
-```
-/usr/lib64/libstdc++.so: ELF 32-bit LSB shared object, Intel 80386, version 1 (GNU/Linux), dynamically linked, stripped
-```
-1. Futher examination of the packages in `/nix/store` reveals:
-```
-% file *gcc*lib*/lib64/*.so.* | grep ELF
-f69rq0mmyp5mycgr6h8x0l252vgmq5vd-gcc-5.3.0-lib/lib64/libasan.so.2.0.0:                    ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, stripped
-f69rq0mmyp5mycgr6h8x0l252vgmq5vd-gcc-5.3.0-lib/lib64/libatomic.so.1.1.0:                  ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-f69rq0mmyp5mycgr6h8x0l252vgmq5vd-gcc-5.3.0-lib/lib64/libcc1.so.0.0.0:                     ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-f69rq0mmyp5mycgr6h8x0l252vgmq5vd-gcc-5.3.0-lib/lib64/libcilkrts.so.5.0.0:                 ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-f69rq0mmyp5mycgr6h8x0l252vgmq5vd-gcc-5.3.0-lib/lib64/libgcc_s.so.1:                       ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, not stripped
-f69rq0mmyp5mycgr6h8x0l252vgmq5vd-gcc-5.3.0-lib/lib64/libgomp-plugin-host_nonshm.so.1.0.0: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-f69rq0mmyp5mycgr6h8x0l252vgmq5vd-gcc-5.3.0-lib/lib64/libgomp.so.1.0.0:                    ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-f69rq0mmyp5mycgr6h8x0l252vgmq5vd-gcc-5.3.0-lib/lib64/libitm.so.1.0.0:                     ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-f69rq0mmyp5mycgr6h8x0l252vgmq5vd-gcc-5.3.0-lib/lib64/liblsan.so.0.0.0:                    ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-f69rq0mmyp5mycgr6h8x0l252vgmq5vd-gcc-5.3.0-lib/lib64/libquadmath.so.0.0.0:                ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-f69rq0mmyp5mycgr6h8x0l252vgmq5vd-gcc-5.3.0-lib/lib64/libssp.so.0.0.0:                     ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-f69rq0mmyp5mycgr6h8x0l252vgmq5vd-gcc-5.3.0-lib/lib64/libstdc++.so.6.0.21:                 ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, stripped
-f69rq0mmyp5mycgr6h8x0l252vgmq5vd-gcc-5.3.0-lib/lib64/libtsan.so.0.0.0:                    ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-f69rq0mmyp5mycgr6h8x0l252vgmq5vd-gcc-5.3.0-lib/lib64/libubsan.so.0.0.0:                   ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-f69rq0mmyp5mycgr6h8x0l252vgmq5vd-gcc-5.3.0-lib/lib64/libvtv.so.0.0.0:                     ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-glmn449wcpbfb1d7bp95fhlnav13w4q9-gcc-5.3.0-lib/lib64/libasan.so.2.0.0:                    ELF 32-bit LSB shared object, Intel 80386, version 1 (GNU/Linux), dynamically linked, stripped
-glmn449wcpbfb1d7bp95fhlnav13w4q9-gcc-5.3.0-lib/lib64/libatomic.so.1.1.0:                  ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, stripped
-glmn449wcpbfb1d7bp95fhlnav13w4q9-gcc-5.3.0-lib/lib64/libcc1.so.0.0.0:                     ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, stripped
-glmn449wcpbfb1d7bp95fhlnav13w4q9-gcc-5.3.0-lib/lib64/libcilkrts.so.5.0.0:                 ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, stripped
-glmn449wcpbfb1d7bp95fhlnav13w4q9-gcc-5.3.0-lib/lib64/libgcc_s.so.1:                       ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, not stripped
-glmn449wcpbfb1d7bp95fhlnav13w4q9-gcc-5.3.0-lib/lib64/libgomp-plugin-host_nonshm.so.1.0.0: ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, stripped
-glmn449wcpbfb1d7bp95fhlnav13w4q9-gcc-5.3.0-lib/lib64/libgomp.so.1.0.0:                    ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, stripped
-glmn449wcpbfb1d7bp95fhlnav13w4q9-gcc-5.3.0-lib/lib64/libitm.so.1.0.0:                     ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, stripped
-glmn449wcpbfb1d7bp95fhlnav13w4q9-gcc-5.3.0-lib/lib64/libquadmath.so.0.0.0:                ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, stripped
-glmn449wcpbfb1d7bp95fhlnav13w4q9-gcc-5.3.0-lib/lib64/libssp.so.0.0.0:                     ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, stripped
-glmn449wcpbfb1d7bp95fhlnav13w4q9-gcc-5.3.0-lib/lib64/libstdc++.so.6.0.21:                 ELF 32-bit LSB shared object, Intel 80386, version 1 (GNU/Linux), dynamically linked, stripped
-glmn449wcpbfb1d7bp95fhlnav13w4q9-gcc-5.3.0-lib/lib64/libubsan.so.0.0.0:                   ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, stripped
-glmn449wcpbfb1d7bp95fhlnav13w4q9-gcc-5.3.0-lib/lib64/libvtv.so.0.0.0:                     ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, stripped
-kxac9yv62zff2pj6k1j4d6hiz8jdi2f3-gcc-5.3.0-lib/lib64/libasan.so.2.0.0:                    ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, stripped
-kxac9yv62zff2pj6k1j4d6hiz8jdi2f3-gcc-5.3.0-lib/lib64/libatomic.so.1.1.0:                  ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-kxac9yv62zff2pj6k1j4d6hiz8jdi2f3-gcc-5.3.0-lib/lib64/libcc1.so.0.0.0:                     ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-kxac9yv62zff2pj6k1j4d6hiz8jdi2f3-gcc-5.3.0-lib/lib64/libcilkrts.so.5.0.0:                 ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-kxac9yv62zff2pj6k1j4d6hiz8jdi2f3-gcc-5.3.0-lib/lib64/libgcc_s.so.1:                       ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, not stripped
-kxac9yv62zff2pj6k1j4d6hiz8jdi2f3-gcc-5.3.0-lib/lib64/libgomp-plugin-host_nonshm.so.1.0.0: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-kxac9yv62zff2pj6k1j4d6hiz8jdi2f3-gcc-5.3.0-lib/lib64/libgomp.so.1.0.0:                    ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-kxac9yv62zff2pj6k1j4d6hiz8jdi2f3-gcc-5.3.0-lib/lib64/libitm.so.1.0.0:                     ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-kxac9yv62zff2pj6k1j4d6hiz8jdi2f3-gcc-5.3.0-lib/lib64/liblsan.so.0.0.0:                    ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-kxac9yv62zff2pj6k1j4d6hiz8jdi2f3-gcc-5.3.0-lib/lib64/libquadmath.so.0.0.0:                ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-kxac9yv62zff2pj6k1j4d6hiz8jdi2f3-gcc-5.3.0-lib/lib64/libssp.so.0.0.0:                     ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-kxac9yv62zff2pj6k1j4d6hiz8jdi2f3-gcc-5.3.0-lib/lib64/libstdc++.so.6.0.21:                 ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, stripped
-kxac9yv62zff2pj6k1j4d6hiz8jdi2f3-gcc-5.3.0-lib/lib64/libtsan.so.0.0.0:                    ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-kxac9yv62zff2pj6k1j4d6hiz8jdi2f3-gcc-5.3.0-lib/lib64/libubsan.so.0.0.0:                   ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-kxac9yv62zff2pj6k1j4d6hiz8jdi2f3-gcc-5.3.0-lib/lib64/libvtv.so.0.0.0:                     ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, stripped
-vf2ss51csfh9k8zv9vrkf4hbxb5w0k41-gcc-5.3.0-lib/lib64/libasan.so.2.0.0:                    ELF 32-bit LSB shared object, Intel 80386, version 1 (GNU/Linux), dynamically linked, stripped
-vf2ss51csfh9k8zv9vrkf4hbxb5w0k41-gcc-5.3.0-lib/lib64/libatomic.so.1.1.0:                  ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, stripped
-vf2ss51csfh9k8zv9vrkf4hbxb5w0k41-gcc-5.3.0-lib/lib64/libcilkrts.so.5.0.0:                 ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, stripped
-vf2ss51csfh9k8zv9vrkf4hbxb5w0k41-gcc-5.3.0-lib/lib64/libgcc_s.so.1:                       ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, not stripped
-vf2ss51csfh9k8zv9vrkf4hbxb5w0k41-gcc-5.3.0-lib/lib64/libgomp-plugin-host_nonshm.so.1.0.0: ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, stripped
-vf2ss51csfh9k8zv9vrkf4hbxb5w0k41-gcc-5.3.0-lib/lib64/libgomp.so.1.0.0:                    ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, stripped
-vf2ss51csfh9k8zv9vrkf4hbxb5w0k41-gcc-5.3.0-lib/lib64/libitm.so.1.0.0:                     ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, stripped
-vf2ss51csfh9k8zv9vrkf4hbxb5w0k41-gcc-5.3.0-lib/lib64/libssp.so.0.0.0:                     ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, stripped
-vf2ss51csfh9k8zv9vrkf4hbxb5w0k41-gcc-5.3.0-lib/lib64/libstdc++.so.6.0.21:                 ELF 32-bit LSB shared object, Intel 80386, version 1 (GNU/Linux), dynamically linked, stripped
-vf2ss51csfh9k8zv9vrkf4hbxb5w0k41-gcc-5.3.0-lib/lib64/libubsan.so.0.0.0:                   ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, stripped
-vf2ss51csfh9k8zv9vrkf4hbxb5w0k41-gcc-5.3.0-lib/lib64/libvtv.so.0.0.0:                     ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, stripped
-```
-## Technical details
-- System: NixOS 16.09pre82105.7465bcd (Flounder)
-- Nix version: 1.11.2
-- Nixpkgs version: "16.09pre82105.7465bcd"
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15033
+
+The patch was taken from FreeBSD, it is also used on debian.
+see:
+https://svnweb.freebsd.org/ports/head/graphics/py3-cairo/files/pycairo-1.10.0-waf-py3_5.patch?revision=401900&view=markup
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15034
+base-commit: a2b07130302d747aa70d8ffd1bd9bd367292ec9b
