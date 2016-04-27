@@ -1,16 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libuv: 1.7.5 -> 1.9.0
-Date: Wed, 27 Apr 2016 14:08:21 +0000
-Message-ID: <14973.c215095324@nixpkgs.nixlore.dev>
-In-Reply-To: <14973@nixpkgs.nixlore.dev>
-References: <14973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce service: add noDesktop option
+Date: Wed, 27 Apr 2016 14:15:14 +0000
+Message-ID: <15024.c215097417@nixpkgs.nixlore.dev>
+In-Reply-To: <15024@nixpkgs.nixlore.dev>
+References: <15024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14973#issuecomment-215095324
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15024#issuecomment-215097417
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gilligan try running `nox-review` with the `-k` flag and check what else is failing. If this is the only one, or one of the few, then likely this could be merged. Even so, cc the maintainer of `node-gyp`.
-Maybe its @cillianderoiste or @Havvy ?
+Not very nice, but I can't see a better way.
+
+My own config mainly replaces xfwm by xmonad, so I don't suffer from such problems.
