@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs.gnugrep: 2.22 -> 2.25
-Date: Wed, 27 Apr 2016 12:21:26 +0000
-Message-ID: <15023.c215065342@nixpkgs.nixlore.dev>
-In-Reply-To: <15023@nixpkgs.nixlore.dev>
-References: <15023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Use symlinkJoin for wrappers
+Date: Wed, 27 Apr 2016 12:24:16 +0000
+Message-ID: <15002.c215065914@nixpkgs.nixlore.dev>
+In-Reply-To: <15002@nixpkgs.nixlore.dev>
+References: <15002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15023#issuecomment-215065342
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15002#issuecomment-215065914
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @wkennington, @edolstra and @vcunat to be potential reviewers
+Ah, I see. You can always hack around it, e.g. only create empty dirs in that `runCommand`, but `symlinkJoin` is probably a nicer way for such cases.
+
+A couple months ago I also needed to convert symlinks to directories for a service that was locating configuration relative to detected executable location.
