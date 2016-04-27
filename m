@@ -1,15 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] npm2nix: 6.0.0
-Date: Wed, 27 Apr 2016 20:33:26 +0000
-Message-ID: <15045.c215219213@nixpkgs.nixlore.dev>
+Date: Wed, 27 Apr 2016 20:36:03 +0000
+Message-ID: <15045.c215219941@nixpkgs.nixlore.dev>
 In-Reply-To: <15045@nixpkgs.nixlore.dev>
 References: <15045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15045#issuecomment-215219213
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15045#issuecomment-215219941
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise :+1:
+@puffnfresh eeek. I screwed up somehow.. fix incoming shortly haha :)
