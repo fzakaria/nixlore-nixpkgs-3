@@ -1,261 +1,298 @@
 From: "John Ericson" <Ericson2314@Yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] top-level: Split some of `pkgs/top-level/default.nix` to `pkgs/top-level/stage.nix`
-Date: Wed, 27 Apr 2016 20:07:21 +0000
-Message-ID: <15043.patch.07a2b17cbf54@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] top-level: Remove cycles: stdenv calls in top-level but not vice versa
+Date: Wed, 27 Apr 2016 20:07:22 +0000
+Message-ID: <15043.patch.d240a0da1ab0@nixpkgs.nixlore.dev>
 In-Reply-To: <15043@nixpkgs.nixlore.dev>
 References: <15043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15043/commits/07a2b17cbf541c485e04f1a8ec98ffe8c24ac713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15043/commits/d240a0da1ab03ef8838553229b72b9b37a0ef3e7
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is preparation for the latter just building a single stage, and the
-former building a package set with the bootstrapped stdenv.
----
- pkgs/top-level/default.nix |  98 +++------------------------------
- pkgs/top-level/stage.nix   | 107 +++++++++++++++++++++++++++++++++++++
- 2 files changed, 115 insertions(+), 90 deletions(-)
- create mode 100644 pkgs/top-level/stage.nix
+This commit changes the dependencies of stdenv, and clean-up the stdenv
+story by removing the `defaultStdenv` attribute as well as the `bootStdenv`
+parameter.
 
+Before, the final bootstrapping stage's stdenv was provided by
+all-packages, which was iterating multiple times over the
+top-level/default.nix expression, and non-final bootstrapping stages'
+stdenvs were explicitly specified with the `bootStdenv` parameter.
+
+Now, all stages' stdenvs are specified with the `stdenv` parameter.
+For non-final bootstrapping stages, this is a small change---basically just
+rename the parameter.
+For the final stage, top-level/default.nix takes the chosen stdenv and
+makes the final stage with it.
+
+`allPackages` is used to make all bootstrapping stages, final and
+non-final alike. It's basically the expression of `stage.nix` (along with a
+few partially-applied default arguments)
+
+Note, the make-bootstrap-tools scripts are temporarily broken
+---
+ pkgs/stdenv/cross/default.nix   |  2 +-
+ pkgs/stdenv/custom/default.nix  |  2 +-
+ pkgs/stdenv/darwin/default.nix  |  5 +++--
+ pkgs/stdenv/default.nix         |  5 +++--
+ pkgs/stdenv/freebsd/default.nix |  2 +-
+ pkgs/stdenv/linux/default.nix   |  3 ++-
+ pkgs/stdenv/native/default.nix  |  3 ++-
+ pkgs/top-level/default.nix      | 37 +++++++++++++++++++++++++--------
+ pkgs/top-level/stage.nix        | 27 ++++++++++++------------
+ pkgs/top-level/stdenv.nix       | 13 ------------
+ 10 files changed, 55 insertions(+), 44 deletions(-)
+ delete mode 100644 pkgs/top-level/stdenv.nix
+
+diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
+index e48124f1c4db..fcf06bcf1daf 100644
+--- a/pkgs/stdenv/cross/default.nix
++++ b/pkgs/stdenv/cross/default.nix
+@@ -20,7 +20,7 @@ rec {
+     inherit system platform crossSystem config;
+     # It's OK to change the built-time dependencies
+     allowCustomOverrides = true;
+-    bootStdenv = vanillaStdenv;
++    stdenv = vanillaStdenv;
+   };
+ 
+   stdenvCross = buildPackages.makeStdenvCross
+diff --git a/pkgs/stdenv/custom/default.nix b/pkgs/stdenv/custom/default.nix
+index 4c14d6411f10..e8f203d69cf8 100644
+--- a/pkgs/stdenv/custom/default.nix
++++ b/pkgs/stdenv/custom/default.nix
+@@ -10,7 +10,7 @@ rec {
+     inherit system platform crossSystem config;
+     # It's OK to change the built-time dependencies
+     allowCustomOverrides = true;
+-    bootStdenv = vanillaStdenv;
++    stdenv = vanillaStdenv;
+   };
+ 
+   stdenvCustom = config.replaceStdenv { pkgs = buildPackages; };
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index 1bc983d63129..49c4d9b8b2bc 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -22,7 +22,7 @@ let
+     (import "${./standard-sandbox.sb}")
+   '';
+ in rec {
+-  allPackages = import ../../..;
++  inherit allPackages;
+ 
+   commonPreHook = ''
+     export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
+@@ -101,7 +101,8 @@ in rec {
+ 
+       thisPkgs = allPackages {
+         inherit system platform;
+-        bootStdenv = thisStdenv;
++        allowCustomOverrides = false;
++        stdenv = thisStdenv;
+       };
+     in { stdenv = thisStdenv; pkgs = thisPkgs; };
+ 
+diff --git a/pkgs/stdenv/default.nix b/pkgs/stdenv/default.nix
+index ac84ea0f9a0b..bd515181fc6e 100644
+--- a/pkgs/stdenv/default.nix
++++ b/pkgs/stdenv/default.nix
+@@ -5,7 +5,7 @@
+ # Posix utilities, the GNU C compiler, and so on.  On other systems,
+ # we use the native C library.
+ 
+-{ system, allPackages ? import ../.., platform, config, crossSystem, lib }:
++{ system, allPackages ? import ../top-level, platform, config, crossSystem, lib }:
+ 
+ 
+ let
+@@ -19,7 +19,8 @@ let
+   inherit (import ./native { inherit system allPackages config; }) stdenvNative;
+ 
+   stdenvNativePkgs = allPackages {
+-    bootStdenv = stdenvNative;
++    allowCustomOverrides = false;
++    stdenv = stdenvNative;
+     noSysDirs = false;
+   };
+ 
+diff --git a/pkgs/stdenv/freebsd/default.nix b/pkgs/stdenv/freebsd/default.nix
+index 4c7ebc16239b..13cb21fe1d88 100644
+--- a/pkgs/stdenv/freebsd/default.nix
++++ b/pkgs/stdenv/freebsd/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ 
+ rec {
+-  allPackages = import ../../..;
++  inherit allPackages;
+ 
+   bootstrapTools = derivation {
+     inherit system;
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index e3aeafe178d3..e0a68bdca2f3 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -107,7 +107,8 @@ rec {
+ 
+       thisPkgs = allPackages {
+         inherit system platform;
+-        bootStdenv = thisStdenv;
++        allowCustomOverrides = false;
++        stdenv = thisStdenv;
+       };
+ 
+     in { stdenv = thisStdenv; pkgs = thisPkgs; };
+diff --git a/pkgs/stdenv/native/default.nix b/pkgs/stdenv/native/default.nix
+index fcd0805275be..22b4dc1400fe 100644
+--- a/pkgs/stdenv/native/default.nix
++++ b/pkgs/stdenv/native/default.nix
+@@ -127,7 +127,8 @@ rec {
+ 
+   stdenvBoot1Pkgs = allPackages {
+     inherit system;
+-    bootStdenv = stdenvBoot1;
++    allowCustomOverrides = false;
++    stdenv = stdenvBoot1;
+   };
+ 
+ 
 diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
-index 831b1db0cea3..c5b8bbac31c0 100644
+index c5b8bbac31c0..d1e824a8070b 100644
 --- a/pkgs/top-level/default.nix
 +++ b/pkgs/top-level/default.nix
-@@ -4,37 +4,22 @@
-    packages in the Nix Packages collection for some particular
-    platform. */
+@@ -1,8 +1,21 @@
+-/* This file composes the Nix Packages collection.  That is, it
+-   imports the functions that build the various packages, and calls
+-   them with appropriate arguments.  The result is a set of all the
+-   packages in the Nix Packages collection for some particular
+-   platform. */
++/* This function composes the Nix Packages collection. It:
++
++     1. Applies the final stage to the given `config` if it is a function
++
++     2. Infers an appropriate `platform` based on the `system` if none is
++        provided
++
++     3. Defaults to no non-standard config and no cross-compilation target
++
++     4. Uses the above to infer the default standard environment (stdenv) if
++        none is provided
++
++     5. Builds the final stage --- a fully booted package set with the chosen
++        stdenv
++
++   Use `impure.nix` to also infer the `system` based on the one on which
++   evaluation is taking place, and the configuration from environment variables
++   or dot-files. */
  
--
+ { # The system (e.g., `i686-linux') for which to build the packages.
+   system
+@@ -12,7 +25,6 @@
+ 
+ , crossSystem ? null
+ , platform ? null
+-, ...
+ } @ args:
+ 
+ let # Rename the function arguments
+@@ -57,8 +69,15 @@ in let
+   # deterministically inferred the same way.
+   nixpkgsFun = newArgs: import ./. (args // newArgs);
+ 
+-  pkgs = import ./stage.nix ({
+-    inherit lib nixpkgsFun config platform;
+-  } // args);
++  # Partially apply some args for building bootstraping stage pkgs sets
++  allPackages = newArgs: import ./stage.nix ({
++    inherit lib nixpkgsFun config;
++  } // newArgs);
++
++  stdenv = import ../stdenv {
++    inherit lib allPackages system platform crossSystem config;
++  };
++
++  pkgs = allPackages { inherit system stdenv config crossSystem platform; };
+ 
+ in pkgs
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index 9ab9d22e54fe..0c621b81c7ed 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -1,21 +1,24 @@
+-/* This file composes the Nix Packages collection.  That is, it
+-   imports the functions that build the various packages, and calls
+-   them with appropriate arguments.  The result is a set of all the
+-   packages in the Nix Packages collection for some particular
+-   platform. */
++/* This file composes a single bootstrapping stage of the Nix Packages
++   collection. That is, it imports the functions that build the various
++   packages, and calls them with appropriate arguments. The result is a set of
++   all the packages in the Nix Packages collection for some particular platform
++   for some particular stage.
++
++   Default arguments are only provided for bootstrapping
++   arguments. Normal users should not import this directly but instead
++   import `pkgs/default.nix` or `default.nix`. */
+ 
+ 
  { # The system (e.g., `i686-linux') for which to build the packages.
    system
  
 -, # The standard environment to use.  Only used for bootstrapping.  If
 -  # null, the default standard environment is used.
 -  bootStdenv ? null
--
--, # This is used because stdenv replacement and the stdenvCross do benefit from
--  # the overridden configuration provided by the user, as opposed to the normal
--  # bootstrapping stdenvs.
++, # The standard environment to use for building packages.
++  stdenv
+ 
+ , # This is used because stdenv replacement and the stdenvCross do benefit from
+   # the overridden configuration provided by the user, as opposed to the normal
+   # bootstrapping stdenvs.
 -  allowCustomOverrides ? (bootStdenv == null)
--
--, # Non-GNU/Linux OSes are currently "impure" platforms, with their libc
--  # outside of the store.  Thus, GCC, GFortran, & co. must always look for
--  # files in standard system directories (/usr/include, etc.)
--  noSysDirs ? (system != "x86_64-freebsd" && system != "i686-freebsd"
--               && system != "x86_64-solaris"
--               && system != "x86_64-kfreebsd-gnu")
--
- , # Allow a configuration attribute set to be passed in as an argument.
-   config ? {}
++  allowCustomOverrides ? true
  
- , crossSystem ? null
- , platform ? null
-+, ...
- } @ args:
+ , # Non-GNU/Linux OSes are currently "impure" platforms, with their libc
+   # outside of the store.  Thus, GCC, GFortran, & co. must always look for
+@@ -45,9 +48,7 @@ let
+     };
  
-+let # Rename the function arguments
-+  configExpr = config;
-+  platform_ = platform;
- 
--let configExpr = config; platform_ = platform; in # rename the function arguments
--
--let
-+in let
-   lib = import ../../lib;
- 
-   # Allow both:
-@@ -72,75 +57,8 @@ let
-   # deterministically inferred the same way.
-   nixpkgsFun = newArgs: import ./. (args // newArgs);
- 
--  stdenvAdapters = self: super:
--    let res = import ../stdenv/adapters.nix self; in res // {
--      stdenvAdapters = res;
--    };
--
--  trivialBuilders = self: super:
--    import ../build-support/trivial-builders.nix {
--      inherit lib; inherit (self) stdenv stdenvNoCC; inherit (self.xorg) lndir;
--    };
--
--  stdenvDefault = self: super:
+   stdenvDefault = self: super:
 -    import ./stdenv.nix {
 -      inherit system bootStdenv crossSystem config platform lib nixpkgsFun;
 -    };
--
--  allPackages = self: super:
--    let res = import ./all-packages.nix
--      { inherit system noSysDirs config crossSystem platform lib nixpkgsFun; }
--      res self;
--    in res;
--
--  aliases = self: super: import ./aliases.nix super;
--
--  # stdenvOverrides is used to avoid circular dependencies for building
--  # the standard build environment. This mechanism uses the override
--  # mechanism to implement some staged compilation of the stdenv.
--  #
--  # We don't want stdenv overrides in the case of cross-building, or
--  # otherwise the basic overridden packages will not be built with the
--  # crossStdenv adapter.
--  stdenvOverrides = self: super:
--    lib.optionalAttrs (crossSystem == null && super.stdenv ? overrides)
--      (super.stdenv.overrides super);
--
--  # Allow packages to be overridden globally via the `packageOverrides'
--  # configuration option, which must be a function that takes `pkgs'
--  # as an argument and returns a set of new or overridden packages.
--  # The `packageOverrides' function is called with the *original*
--  # (un-overridden) set of packages, allowing packageOverrides
--  # attributes to refer to the original attributes (e.g. "foo =
--  # ... pkgs.foo ...").
--  configOverrides = self: super:
--    lib.optionalAttrs allowCustomOverrides
--      ((config.packageOverrides or (super: {})) super);
--
--  # The complete chain of package set builders, applied from top to bottom
--  toFix = lib.foldl' (lib.flip lib.extends) (self: {}) [
--    stdenvAdapters
--    trivialBuilders
--    stdenvDefault
--    allPackages
--    aliases
--    stdenvOverrides
--    configOverrides
--  ];
--
--  # Use `overridePackages` to easily override this package set.
--  # Warning: this function is very expensive and must not be used
--  # from within the nixpkgs repository.
--  #
--  # Example:
--  #  pkgs.overridePackages (self: super: {
--  #    foo = super.foo.override { ... };
--  #  }
--  #
--  # The result is `pkgs' where all the derivations depending on `foo'
--  # will use the new version.
-+  pkgs = import ./stage.nix ({
-+    inherit lib nixpkgsFun config platform;
-+  } // args);
++    { stdenv = stdenv // { inherit platform; }; };
  
--  # Return the complete set of packages. Warning: this function is very
--  # expensive!
--  pkgs = lib.makeExtensibleWithCustomName "overridePackages" toFix;
- in pkgs
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-new file mode 100644
-index 000000000000..9ab9d22e54fe
---- /dev/null
-+++ b/pkgs/top-level/stage.nix
-@@ -0,0 +1,107 @@
-+/* This file composes the Nix Packages collection.  That is, it
-+   imports the functions that build the various packages, and calls
-+   them with appropriate arguments.  The result is a set of all the
-+   packages in the Nix Packages collection for some particular
-+   platform. */
-+
-+
-+{ # The system (e.g., `i686-linux') for which to build the packages.
-+  system
-+
-+, # The standard environment to use.  Only used for bootstrapping.  If
-+  # null, the default standard environment is used.
-+  bootStdenv ? null
-+
-+, # This is used because stdenv replacement and the stdenvCross do benefit from
-+  # the overridden configuration provided by the user, as opposed to the normal
-+  # bootstrapping stdenvs.
-+  allowCustomOverrides ? (bootStdenv == null)
-+
-+, # Non-GNU/Linux OSes are currently "impure" platforms, with their libc
-+  # outside of the store.  Thus, GCC, GFortran, & co. must always look for
-+  # files in standard system directories (/usr/include, etc.)
-+  noSysDirs ? (system != "x86_64-freebsd" && system != "i686-freebsd"
-+               && system != "x86_64-solaris"
-+               && system != "x86_64-kfreebsd-gnu")
-+
-+, # The configuration attribute set
-+  config
-+
-+, crossSystem ? null
-+, platform
-+, lib
-+, nixpkgsFun
-+}:
-+
-+let
-+  stdenvAdapters = self: super:
-+    let res = import ../stdenv/adapters.nix self; in res // {
-+      stdenvAdapters = res;
-+    };
-+
-+  trivialBuilders = self: super:
-+    import ../build-support/trivial-builders.nix {
-+      inherit lib; inherit (self) stdenv stdenvNoCC; inherit (self.xorg) lndir;
-+    };
-+
-+  stdenvDefault = self: super:
-+    import ./stdenv.nix {
-+      inherit system bootStdenv crossSystem config platform lib nixpkgsFun;
-+    };
-+
-+  allPackages = self: super:
-+    let res = import ./all-packages.nix
-+      { inherit system noSysDirs config crossSystem platform lib nixpkgsFun; }
-+      res self;
-+    in res;
-+
-+  aliases = self: super: import ./aliases.nix super;
-+
-+  # stdenvOverrides is used to avoid circular dependencies for building
-+  # the standard build environment. This mechanism uses the override
-+  # mechanism to implement some staged compilation of the stdenv.
-+  #
-+  # We don't want stdenv overrides in the case of cross-building, or
-+  # otherwise the basic overridden packages will not be built with the
-+  # crossStdenv adapter.
-+  stdenvOverrides = self: super:
-+    lib.optionalAttrs (crossSystem == null && super.stdenv ? overrides)
-+      (super.stdenv.overrides super);
-+
-+  # Allow packages to be overridden globally via the `packageOverrides'
-+  # configuration option, which must be a function that takes `pkgs'
-+  # as an argument and returns a set of new or overridden packages.
-+  # The `packageOverrides' function is called with the *original*
-+  # (un-overridden) set of packages, allowing packageOverrides
-+  # attributes to refer to the original attributes (e.g. "foo =
-+  # ... pkgs.foo ...").
-+  configOverrides = self: super:
-+    lib.optionalAttrs allowCustomOverrides
-+      ((config.packageOverrides or (super: {})) super);
-+
-+  # The complete chain of package set builders, applied from top to bottom
-+  toFix = lib.foldl' (lib.flip lib.extends) (self: {}) [
-+    stdenvAdapters
-+    trivialBuilders
+   allPackages = self: super:
+     let res = import ./all-packages.nix
+@@ -81,9 +82,9 @@ let
+ 
+   # The complete chain of package set builders, applied from top to bottom
+   toFix = lib.foldl' (lib.flip lib.extends) (self: {}) [
 +    stdenvDefault
-+    allPackages
-+    aliases
-+    stdenvOverrides
-+    configOverrides
-+  ];
-+
-+  # Use `overridePackages` to easily override this package set.
-+  # Warning: this function is very expensive and must not be used
-+  # from within the nixpkgs repository.
-+  #
-+  # Example:
-+  #  pkgs.overridePackages (self: super: {
-+  #    foo = super.foo.override { ... };
-+  #  }
-+  #
-+  # The result is `pkgs' where all the derivations depending on `foo'
-+  # will use the new version.
-+
-+  # Return the complete set of packages. Warning: this function is very
-+  # expensive!
-+in lib.makeExtensibleWithCustomName "overridePackages" toFix
+     stdenvAdapters
+     trivialBuilders
+-    stdenvDefault
+     allPackages
+     aliases
+     stdenvOverrides
+diff --git a/pkgs/top-level/stdenv.nix b/pkgs/top-level/stdenv.nix
+deleted file mode 100644
+index adb8bdde6ad0..000000000000
+--- a/pkgs/top-level/stdenv.nix
++++ /dev/null
+@@ -1,13 +0,0 @@
+-{ system, bootStdenv, crossSystem, config, platform, lib, nixpkgsFun }:
+-
+-rec {
+-  defaultStdenv = import ../stdenv {
+-    inherit system platform config crossSystem lib;
+-    allPackages = nixpkgsFun;
+-  } // { inherit platform; };
+-
+-  stdenv =
+-    if bootStdenv != null
+-    then (bootStdenv // { inherit platform; })
+-    else defaultStdenv;
+-}
