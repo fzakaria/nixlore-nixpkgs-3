@@ -1,15 +1,28 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aria2: enable building for darwin
-Date: Wed, 27 Apr 2016 15:36:20 +0000
-Message-ID: <15029.c215123355@nixpkgs.nixlore.dev>
-In-Reply-To: <15029@nixpkgs.nixlore.dev>
-References: <15029@nixpkgs.nixlore.dev>
+Subject: python3Packages.betamax does not build on lastest unstable channel release
+Date: Wed, 27 Apr 2016 15:38:02 +0000
+Message-ID: <15030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15029#issuecomment-215123355
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15030
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @pikajude, @wkennington and @edolstra to be potential reviewers
+## Issue description
+
+`python3Packages.betamax` does not build on latest unstable channel release, so an update is not possible.
+### Steps to reproduce
+
+``` bash
+git checkout 7465bcd67a2177c63adeec66398b1b581260b31e
+nix-build -A python3Packages.betamax
+```
+## Technical details
+- System: 16.09pre79453.32b7b00 (Flounder)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: "16.09pre82105.7465bcd"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15030
