@@ -1,83 +1,40 @@
 From: "John Ericson" <Ericson2314@Yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] top-level: Move default-choosing logic to top-level/platforms.nix
-Date: Wed, 27 Apr 2016 20:07:24 +0000
-Message-ID: <15043.patch.05c12f147e93@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] top-level: Document why `nixpkgsFun` doesn't close over inferred default arguments
+Date: Wed, 27 Apr 2016 20:07:25 +0000
+Message-ID: <15043.patch.a55d1ecc9050@nixpkgs.nixlore.dev>
 In-Reply-To: <15043@nixpkgs.nixlore.dev>
 References: <15043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15043/commits/05c12f147e932c990f4b026b9efe0b7a1985461e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15043/commits/a55d1ecc9050a50904a13e3a34535990b9e61ae3
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This mirrors stdenv/default.nix
 ---
- pkgs/top-level/default.nix   | 24 +++++++-----------------
- pkgs/top-level/platforms.nix |  8 ++++++++
- 2 files changed, 15 insertions(+), 17 deletions(-)
+ pkgs/top-level/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
-index 9464a8012b31..6b61110f1e73 100644
+index 6b61110f1e73..a1f3a1c38c5c 100644
 --- a/pkgs/top-level/default.nix
 +++ b/pkgs/top-level/default.nix
-@@ -24,12 +24,11 @@
-   config ? {}
+@@ -55,8 +55,15 @@ in let
+   # whatever arguments it doesn't explicitly provide. This way,
+   # `all-packages.nix` doesn't know more than it needs too.
+   #
+-  # It's OK that `args` doesn't include the defaults: they'll be
+-  # deterministically inferred the same way.
++  # It's OK that `args` doesn't include default arguemtns from this file:
++  # they'll be deterministically inferred. In fact we must *not* include them,
++  # because it's important that if some parameter which affects the default is
++  # substituted with a different argument, the default is re-inferred.
++  #
++  # To put this in concrete terms, this function is basically just used today to
++  # use package for a different platform for the current platform (namely cross
++  # compiling toolchains and 32-bit packages on x86_64). In both those cases we
++  # want the provided non-native `system` argument to affect the stdenv chosen.
+   nixpkgsFun = newArgs: import ./. (args // newArgs);
  
- , crossSystem ? null
--, platform ? null
-+, platform ? assert false; null
- } @ args:
- 
- let # Rename the function arguments
-   configExpr = config;
--  platform_ = platform;
- 
- in let
-   lib = import ../../lib;
-@@ -42,21 +41,12 @@ in let
-     then configExpr { inherit pkgs; }
-     else configExpr;
- 
--  # Allow setting the platform in the config file. Otherwise, let's use a reasonable default (pc)
--
--  platformAuto = let
--      platforms = (import ./platforms.nix);
--    in
--      if system == "armv6l-linux" then platforms.raspberrypi
--      else if system == "armv7l-linux" then platforms.armv7l-hf-multiplatform
--      else if system == "armv5tel-linux" then platforms.sheevaplug
--      else if system == "mips64el-linux" then platforms.fuloong2f_n32
--      else if system == "x86_64-linux" then platforms.pc64
--      else if system == "i686-linux" then platforms.pc32
--      else platforms.pcBase;
--
--  platform = if platform_ != null then platform_
--    else config.platform or platformAuto;
-+  # Allow setting the platform in the config file. Otherwise, let's use a
-+  # reasonable default.
-+  platform =
-+    args.platform
-+    or (config.platform
-+    or (import ./platforms.nix).selectPlatformBySystem system);
- 
-   # A few packages make a new package set to draw their dependencies from.
-   # (Currently to get a cross tool chain, or forced-i686 package.) Rather than
-diff --git a/pkgs/top-level/platforms.nix b/pkgs/top-level/platforms.nix
-index efeae9a9d202..671aaea4491a 100644
---- a/pkgs/top-level/platforms.nix
-+++ b/pkgs/top-level/platforms.nix
-@@ -443,4 +443,12 @@ rec {
-     };
-   };
- 
-+  selectPlatformBySystem = system:
-+    if system == "armv6l-linux" then raspberrypi
-+    else if system == "armv7l-linux" then armv7l-hf-multiplatform
-+    else if system == "armv5tel-linux" then sheevaplug
-+    else if system == "mips64el-linux" then fuloong2f_n32
-+    else if system == "x86_64-linux" then pc64
-+    else if system == "i686-linux" then pc32
-+    else pcBase;
- }
+   # Partially apply some arguments for building bootstraping stage pkgs
