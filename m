@@ -1,19 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ssh-agent module: run in foreground as upstream recommends
-Date: Wed, 27 Apr 2016 02:04:55 +0000
-Message-ID: <14994.c214944570@nixpkgs.nixlore.dev>
+Date: Wed, 27 Apr 2016 03:17:12 +0000
+Message-ID: <14994.c214959165@nixpkgs.nixlore.dev>
 In-Reply-To: <14994@nixpkgs.nixlore.dev>
 References: <14994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14994#issuecomment-214944570
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14994#issuecomment-214959165
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the quick feedback @edolstra. `ssh-agent` does not use `sd_notify` to signal readiness (which would change the type from "simple" to "notify").
+@peterhoeg such a review makes sense. If there are `simple` services that are not actually ready upon `exec()`, that's a bug waiting to happen. Using `simple` wherever possible makes sense, but breaking unit ordering is a concern. 
 
-This issue is similar to the thread on #14881 - the same arguments on that PR would apply here.
-
-If we keep it `forking` shouldn't we review all the other services that are set to `simple` or blank to verify that the `forking` approach actually finishes initializing before forking and then changing them to `forking` instead?
+Waiting for the ssh-agent socket to appear means the unit will at least be closer to a true "ready" state, but I'm not familiar enough with ssh-agent to say whether that's acceptable. It's more code to accomplish what the previous definition did out of the box, though.
