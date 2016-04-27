@@ -1,32 +1,49 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ssh-agent module: run in foreground as upstream recommends
-Date: Wed, 27 Apr 2016 06:19:27 +0000
-Message-ID: <14994.c214981668@nixpkgs.nixlore.dev>
-In-Reply-To: <14994@nixpkgs.nixlore.dev>
-References: <14994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php: add default php.ini
+Date: Wed, 27 Apr 2016 06:22:12 +0000
+Message-ID: <15018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14994#issuecomment-214981668
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15018
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We basically have the following options when it comes to services and readiness:
-1. Socket activation
-2. Readiness signalling via `sd_notify`
-3. Readiness signalling by taking a dbus `BusName`
-4. Double forking, where the `forking` only happens when init is done
-5. `simple` services where we don't care about state
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Of those 5 options only the first is guaranteed to work as the kernel will buffer connections to the socket.
+---
 
-Options 2 and 3 will indicate the service is up, but will not make a difference if the service goes down.
+PHP had no `php.ini` file set by default.
+It is useful to have one so cli mode php can run with sane settings. (see #9625)
 
-Option 4 _may_ only continue if the service is up, but there are no guarantees.
+The following PR does:
+- set the `php.ini` in the php package to the provided `php.ini-production` (for reference Archlinux does the [same](https://projects.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/php#n183))
+- remove the `php-recommended.ini` as it become meaningless
+- update the services that were using `php-recommended.ini` (namely httpd and phpfpm)
+- remove the `services.phpfpm.phpIni` option as it redundant and there is no need for another way to override `php.ini`
 
-Option 5 - whatever basically.
+~~One could consider to have the default `php.ini` immutable in the store could be an issue, but php provides many (too much?) ways to change this functionality so this shouldn't be a problem.
+The normal way would be to use `/etc/php.ini` to add or change settings, else it is possible to use no setting file with the `-n` flag, use a different file with the `-c` flag or override it with the `PHPRC` environment variable.~~
 
-But the only time this actually makes a difference in the way things are currently implemented is during startup. If a dependent service goes down, anything depending on that STILL needs to handle that situation.
+**update**
+- added a `phpOptions` to the fpm service
 
-So us adding `ExecStartPost` only deals with with startup scenario anyway, which is why I find the whole ordeal a little pointless.
+cc 
+- php maintainer @globin 
+- phpfpm module creator @rickynils
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15018
+base-commit: b539f8e4680e3a0ab72fe48e1105c22a939ff4cd
