@@ -1,15 +1,18 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emby: 3.0.5930 -> 3.0.5932
-Date: Wed, 27 Apr 2016 22:40:18 +0000
-Message-ID: <15040.merged.1461796818@nixpkgs.nixlore.dev>
-In-Reply-To: <15040@nixpkgs.nixlore.dev>
-References: <15040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce service: add noDesktop option
+Date: Wed, 27 Apr 2016 22:42:55 +0000
+Message-ID: <15024.c215253585@nixpkgs.nixlore.dev>
+In-Reply-To: <15024@nixpkgs.nixlore.dev>
+References: <15024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15040
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15024#issuecomment-215253585
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d418d82f5385063d8a4dafe2bd014b973c3d4545.
+This creates/edit the `~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-session.xml` config file.
+
+Maybe we could use a similar script to generate the system wide version of this configuration file,
+allowing the specification of component enable flag and potential replacement (e.g. alternate wm, desktop, etc).
