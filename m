@@ -1,19 +1,19 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ssh-agent module: run in foreground as upstream recommends
-Date: Wed, 27 Apr 2016 03:28:00 +0000
-Message-ID: <14994.c214960395@nixpkgs.nixlore.dev>
+Date: Wed, 27 Apr 2016 04:41:15 +0000
+Message-ID: <14994.c214968317@nixpkgs.nixlore.dev>
 In-Reply-To: <14994@nixpkgs.nixlore.dev>
 References: <14994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14994#issuecomment-214960395
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14994#issuecomment-214968317
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was thinking about this earlier, and in general (regardless of `simple` or `forking`), wouldn't it make sense to ship an extremely small helper binary that can either probe a port, socket or check for the presence of a file and simply `exit(0);` when it appears and just sleep in-between in increments. 
+Inferring a daemon's internal state from the existence of files or sockets seems brittle, in general. It seems impossible to get around knowing a fair bit about the daemon the service unit is executing, and this proposal seems to _increase_ the need to know what the daemon is doing under the hood. Being ready upon `fork()` is at least idiomatic, not sure the same can be said about "this file exists". 
 
-This could be executed as a Post action for pretty much all the services as without a code review for every service, there is really no way to know if a particular service is ready.
+For existing `simple` services that are found to not be ready in terms of what dependent units expect, adding `ExecStartPost` to ensure readiness using your proposed helper to avoid boilerplate sounds like a good plan. It's not quite clear to me what is gained by doing so for `forking` services, except in cases where the daemon forks "just because" and can be made not to.
 
-The other way to approach this is to simply say - I don't care. Services can come and go, so if you are depending on a service, you also need to gracefully be able to deal with it not being there and simply try again a bit later. Systemd should be restarting any failed services, but there will be a window where that service is not ready. I must admit, I'm leaning towards this...
+EDIT: I guess, a broader question is how serious we need to be about unit semantics ... for me, it's not _THAT_ important in practice, except in those few cases where it really matters.
