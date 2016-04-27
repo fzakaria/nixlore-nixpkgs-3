@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unstable channel hasn't updated for 2+ weeks
-Date: Wed, 27 Apr 2016 17:32:59 +0000
-Message-ID: <14595.closed.1461778379@nixpkgs.nixlore.dev>
-In-Reply-To: <14595@nixpkgs.nixlore.dev>
-References: <14595@nixpkgs.nixlore.dev>
+Subject: Re: cross-compilation: native derivations and `stdenv.cross`
+Date: Wed, 27 Apr 2016 17:37:00 +0000
+Message-ID: <14965.c215164426@nixpkgs.nixlore.dev>
+In-Reply-To: <14965@nixpkgs.nixlore.dev>
+References: <14965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14595
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14965#issuecomment-215164426
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/Ericson2314/nixpkgs/tree/vcunat-cross-stdenv My rebase.
