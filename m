@@ -1,15 +1,20 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-6_x : init at 6.0.0
-Date: Thu, 28 Apr 2016 20:04:44 +0000
-Message-ID: <15062.c215545851@nixpkgs.nixlore.dev>
-In-Reply-To: <15062@nixpkgs.nixlore.dev>
-References: <15062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add graylog package and service
+Date: Thu, 28 Apr 2016 20:15:11 +0000
+Message-ID: <15063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15062#issuecomment-215545851
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15063
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @svanderburg, @shlevy and @cillianderoiste to be potential reviewers
+###### Things done
+- [x] Tested using sandboxing
+- Built on platform(s)
+  - [x] NixOS
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15063
+base-commit: a4de898066000c66544d13afc4306b4e78e43800
