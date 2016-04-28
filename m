@@ -1,17 +1,30 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix qbittorent qmake build error
-Date: Thu, 28 Apr 2016 18:19:18 +0000
-Message-ID: <15056.c215517216@nixpkgs.nixlore.dev>
-In-Reply-To: <15056@nixpkgs.nixlore.dev>
-References: <15056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-cola: 2.2.1 -> 2.3
+Date: Thu, 28 Apr 2016 18:39:37 +0000
+Message-ID: <15059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15056#issuecomment-215517216
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15059
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was explained to me here: https://github.com/NixOS/nixpkgs/pull/13739#discussion_r55220603
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> `buildInputs` are dependencies needed by the actual program during runtime while `nativeBuildInputs` are needed to build the derivation. For example a x86 linux machine needs native gcc to build for arm.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15059
+base-commit: 89ce5d4b96264176ec542e090fc33d90d445d0e3
