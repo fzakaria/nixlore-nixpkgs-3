@@ -1,15 +1,21 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gtk2 applications not themed in StumpWM
-Date: Thu, 28 Apr 2016 19:30:05 +0000
-Message-ID: <15051.c215536917@nixpkgs.nixlore.dev>
-In-Reply-To: <15051@nixpkgs.nixlore.dev>
-References: <15051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] setup.sh: substitute uses only valid bash names
+Date: Thu, 28 Apr 2016 19:31:48 +0000
+Message-ID: <14907.c215537332@nixpkgs.nixlore.dev>
+In-Reply-To: <14907@nixpkgs.nixlore.dev>
+References: <14907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15051#issuecomment-215536917
-X-GitHub-Login: laMudri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14907#issuecomment-215537332
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I had this problem (and it's a fairly common problem), and the workaround involved setting the theme via `lxappearance`. If that doesn't fix it, either I've forgotten a few steps or it's a different problem.
+I don't have time right now to implement this by myself, but the args for the substitution function can be gathered like this:
+``` bash
+args=()
+while IFS= read -r -d '' varname; do
+  args+=("--subst-var" "$varname")
+done < <(env -0 | cut -d= -f1 -z)
+```
