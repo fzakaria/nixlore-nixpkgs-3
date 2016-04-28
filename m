@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc: can't cross compile
-Date: Thu, 28 Apr 2016 20:31:45 +0000
-Message-ID: <14664.c215553492@nixpkgs.nixlore.dev>
-In-Reply-To: <14664@nixpkgs.nixlore.dev>
-References: <14664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: propagate dependency on pcre
+Date: Thu, 28 Apr 2016 20:45:30 +0000
+Message-ID: <15046.c215556954@nixpkgs.nixlore.dev>
+In-Reply-To: <15046@nixpkgs.nixlore.dev>
+References: <15046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14664#issuecomment-215553492
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15046#issuecomment-215556954
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On normal compilation that feature works well. For now it should be easiest for you to e.g. remove that `separateDebugInfo` flag or some work-around like suggested above, until someone fixes it with cross-building.
-
-When a build fails, typically there's little sense in "forcing it to succeed", so I don't think there's any command for that.
+@lethalman The change was introduced in 6b8a8ca59f4b48669a6954c8ec2aca73ec17942f and merged with closure-size into master
