@@ -1,15 +1,15 @@
-From: "therealpxc" <therealpxc@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gazeboSim 6 failing on master
-Date: Thu, 28 Apr 2016 01:30:10 +0000
-Message-ID: <14921.c215281175@nixpkgs.nixlore.dev>
-In-Reply-To: <14921@nixpkgs.nixlore.dev>
-References: <14921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] manual: automatically generate modules documentation
+Date: Thu, 28 Apr 2016 01:57:51 +0000
+Message-ID: <15025.c215285034@nixpkgs.nixlore.dev>
+In-Reply-To: <15025@nixpkgs.nixlore.dev>
+References: <15025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14921#issuecomment-215281175
-X-GitHub-Login: therealpxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15025#issuecomment-215285034
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So sorry about not spotting & responding to this earlier. I've been dealing with some distracting personal upheaval lately. I'll try to get this fixed tomorrow.
+@nbp +1 for a top `meta` attribute, it would make things cleaner and there doesn't seem to be a real need to have `meta` in `config` anyway.
