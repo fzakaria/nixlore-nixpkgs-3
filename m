@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: propagate dependency on pcre
-Date: Thu, 28 Apr 2016 13:16:45 +0000
-Message-ID: <15046.c215419605@nixpkgs.nixlore.dev>
-In-Reply-To: <15046@nixpkgs.nixlore.dev>
-References: <15046@nixpkgs.nixlore.dev>
+Subject: Re: Get representatives for NixOS assigned to the OSS-Security "distros" mailing list
+Date: Thu, 28 Apr 2016 13:26:06 +0000
+Message-ID: <14819.c215421974@nixpkgs.nixlore.dev>
+In-Reply-To: <14819@nixpkgs.nixlore.dev>
+References: <14819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15046#issuecomment-215419605
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14819#issuecomment-215421974
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fact is that for other distros it may be useful, but probably for nix it's not because of rpath. Maybe we should patch pkgconfig to ignore private libs for dynamic linking? @vcunat @edolstra
+@edolstra, I didn't mean to nominate myself. I just felt like pointing out work that I'd like other people to do. :-)
