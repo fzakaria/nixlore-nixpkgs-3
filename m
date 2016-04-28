@@ -1,17 +1,23 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "NicolasPetton" <NicolasPetton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get representatives for NixOS assigned to the OSS-Security "distros" mailing list
-Date: Thu, 28 Apr 2016 12:48:32 +0000
-Message-ID: <14819.c215412801@nixpkgs.nixlore.dev>
-In-Reply-To: <14819@nixpkgs.nixlore.dev>
-References: <14819@nixpkgs.nixlore.dev>
+Subject: gtk2 applications not themed in StumpWM
+Date: Thu, 28 Apr 2016 12:59:36 +0000
+Message-ID: <15051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14819#issuecomment-215412801
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15051
+X-GitHub-Login: NicolasPetton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp We can push out `-small` updates requiring a full rebuild in < 3 hours. And in any case Hydra would have to rebuild _something_ (e.g. for a Glibc patch it will need to rebuild Glibc). So regardless of #10851, we need either a private Hydra instance, or some access control in Hydra. There was some interest at work in having private jobsets, so I may be able to spend some time implementing that.
+## Issue description
 
-Regarding our representatives, how about @copumpkin and @domenkozar? (It wasn't clear to me if @peti was volunteering himself.)
+GTK2 applications (like Firefox, Gimp and Inkscape) are not themed in StumpWM (the Raleigh theme is used).
+
+Trying to set a theme in ~/.gtkrc-2.0 does not work either.
+## Technical details
+- System: 16.09.git.d167450M (Flounder)
+- Nix version:  nix-env (Nix) 1.11.2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15051
