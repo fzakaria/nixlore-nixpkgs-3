@@ -1,17 +1,17 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-neovim: 0.0.38 -> 0.1.7
-Date: Thu, 28 Apr 2016 11:42:34 +0000
-Message-ID: <14958.c215398658@nixpkgs.nixlore.dev>
-In-Reply-To: <14958@nixpkgs.nixlore.dev>
-References: <14958@nixpkgs.nixlore.dev>
+Subject: Re: KSycoca database breaks when XDG_DATA_DIRS is too large
+Date: Thu, 28 Apr 2016 12:17:58 +0000
+Message-ID: <15044.c215406282@nixpkgs.nixlore.dev>
+In-Reply-To: <15044@nixpkgs.nixlore.dev>
+References: <15044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14958#issuecomment-215398658
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15044#issuecomment-215406282
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gilligan if things break when you update something that is related :) to proceed please fix the build of neovim-gui and use the source from https://github.com/neovim/python-gui ... it should be hard to get it up and running.
+> There is a different cache created for each different XDG_DATA_DIRS value.
 
-as for the python3.5 i'm not sure if python 3.5 is supported, if it is then we need to report the problem upstream and disable building for python 3.5 meanwhile. or if python 3.5 is unsupported then we disabled it for this version.
+That actually makes our cache-invalidation problem much worse because we cannot simply regenerate the cache at login with `kbuildsycoca5`. We will probably have to go back to generating a read-only cache for each package at build-time.
