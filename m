@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gtk: search immodules.cache in $NIX_PROFILE
-Date: Thu, 28 Apr 2016 16:24:39 +0000
-Message-ID: <14568.c215484378@nixpkgs.nixlore.dev>
-In-Reply-To: <14568@nixpkgs.nixlore.dev>
-References: <14568@nixpkgs.nixlore.dev>
+Subject: Re: gcc-5.3.0-lib contains 32 bit libs in lib64 and breaks buildFHSUserEnv/buildFHSChrootEnv
+Date: Thu, 28 Apr 2016 16:29:39 +0000
+Message-ID: <15033.c215486199@nixpkgs.nixlore.dev>
+In-Reply-To: <15033@nixpkgs.nixlore.dev>
+References: <15033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14568#issuecomment-215484378
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15033#issuecomment-215486199
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks fine to me and I'm willing to merge it to staging manually if others agree it's ready. @cstrahan @ttuegel @taku0?
+I might have a closer look tomorrow, if noone's faster.
