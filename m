@@ -1,27 +1,28 @@
-From: "sh01" <sh01@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-container.pl has overly strict sanity checks
-Date: Fri, 29 Apr 2016 22:29:19 +0000
-Message-ID: <15089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pnmixer: 2014-07-24 -> 2016-04-23
+Date: Fri, 29 Apr 2016 23:13:14 +0000
+Message-ID: <15090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15089
-X-GitHub-Login: sh01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15090
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-nixos-container.pl checks container names against "^[a-zA-Z0-9-]+$" before operating on them. This is overly strict, and in particular more strict than what NixOS will create via configuration.nix container specs, which support e.g. container names with underscores just fine.
-This means such containers can be created without issue, and nixos-container will then refuse to operate on them.
-The relevant check should be relaxed to match the limits of configuration.nix, or removed entirely.
-### Steps to reproduce
-
-Declaratively produce a container containing an underscore in its name. Attempt to manipulate it with nixos-container.
-## Technical details
-- System: NixOS 16.03.581.e409886 (Emu)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: 16.03.616.4ac4b35
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15089
+GitHub: https://github.com/NixOS/nixpkgs/pull/15090
+base-commit: d2b176ace598042edd3789e8d8d942b080aaf6f7
