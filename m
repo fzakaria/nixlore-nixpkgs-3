@@ -1,17 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: add default php.ini
-Date: Fri, 29 Apr 2016 02:47:58 +0000
-Message-ID: <15018.c215614930@nixpkgs.nixlore.dev>
-In-Reply-To: <15018@nixpkgs.nixlore.dev>
-References: <15018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consoletools: copy utils to bin
+Date: Fri, 29 Apr 2016 02:49:42 +0000
+Message-ID: <15050.c215615083@nixpkgs.nixlore.dev>
+In-Reply-To: <15050@nixpkgs.nixlore.dev>
+References: <15050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15018#issuecomment-215614930
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15050#issuecomment-215615083
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are right, I agree this a downgrade in current state.
-I will work a little more on improving this PR.
-Thank you for always taking the time to check submitted code!
+@ebzzry what I mean is that now _only_ the binaries are installed.
