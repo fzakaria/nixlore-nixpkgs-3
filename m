@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: init at 2.12
-Date: Thu, 14 Apr 2016 16:37:56 +0000
-Message-ID: <13545.merged.1460651876@nixpkgs.nixlore.dev>
-In-Reply-To: <13545@nixpkgs.nixlore.dev>
-References: <13545@nixpkgs.nixlore.dev>
+Subject: Re: Cide fails execute
+Date: Fri, 29 Apr 2016 17:08:35 +0000
+Message-ID: <13553.c215816091@nixpkgs.nixlore.dev>
+In-Reply-To: <13553@nixpkgs.nixlore.dev>
+References: <13553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13545
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13553#issuecomment-215816091
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73fba62fb147e3a1f5d4cd88cf507a3e77869b76.
+I ran in to a very similar problem with `sup`, and if I run `nix-shell p bundler` and then inside that, run my package, it works. But without it, I get the same bundler error.
