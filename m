@@ -1,15 +1,32 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grepmail: set outputs to "out" only
-Date: Fri, 29 Apr 2016 00:46:35 +0000
-Message-ID: <15070.merged.1461890795@nixpkgs.nixlore.dev>
-In-Reply-To: <15070@nixpkgs.nixlore.dev>
-References: <15070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vivaldi: Clean up
+Date: Fri, 29 Apr 2016 01:06:44 +0000
+Message-ID: <15071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15070
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15071
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f285c229aceedf007e089f710a67306af216f4a5.
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+@joachifm I believe this is what you have been talking about, right?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15071
+base-commit: f285c229aceedf007e089f710a67306af216f4a5
