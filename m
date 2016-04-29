@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: propagate dependency on pcre
-Date: Fri, 29 Apr 2016 08:13:21 +0000
-Message-ID: <15046.c215655178@nixpkgs.nixlore.dev>
-In-Reply-To: <15046@nixpkgs.nixlore.dev>
-References: <15046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] installer: simple PXE bootable NixOS installer
+Date: Fri, 29 Apr 2016 09:18:42 +0000
+Message-ID: <14740.c215666438@nixpkgs.nixlore.dev>
+In-Reply-To: <14740@nixpkgs.nixlore.dev>
+References: <14740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15046#issuecomment-215655178
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14740#issuecomment-215666438
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree the changes are likely from closure-size merge &ndash; there were also later commits adding the pcre dependency back after "splitting" pcre.
+@nshalman sure: https://github.com/NixOS/nixos-channel-scripts/issues/6
