@@ -1,15 +1,15 @@
-From: "kragniz" <kragniz@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_testing: 4.6-rc4 -> 4.6-rc5
-Date: Fri, 29 Apr 2016 00:01:51 +0000
-Message-ID: <15069.c215597482@nixpkgs.nixlore.dev>
-In-Reply-To: <15069@nixpkgs.nixlore.dev>
-References: <15069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 1.0 -> 1.1
+Date: Fri, 29 Apr 2016 00:25:17 +0000
+Message-ID: <15068.merged.1461889517@nixpkgs.nixlore.dev>
+In-Reply-To: <15068@nixpkgs.nixlore.dev>
+References: <15068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15069#issuecomment-215597482
-X-GitHub-Login: kragniz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15068
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
+Merged into master as d01fd52b8fbcebb83afe4e9fab78d4c4cad84c08.
