@@ -1,19 +1,18 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mysql: mysql postStart fails if initialScript and/or initialDatabases take too long
-Date: Fri, 29 Apr 2016 02:19:36 +0000
-Message-ID: <14730.c215612534@nixpkgs.nixlore.dev>
-In-Reply-To: <14730@nixpkgs.nixlore.dev>
-References: <14730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-bin: 45.0.2 -> 46.0
+Date: Fri, 29 Apr 2016 02:20:45 +0000
+Message-ID: <15008.c215612630@nixpkgs.nixlore.dev>
+In-Reply-To: <15008@nixpkgs.nixlore.dev>
+References: <15008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14730#issuecomment-215612534
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15008#issuecomment-215612630
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to me this is a helpful feature to have, and the documentation itself hints this should be for very minimal scripts:
+The source package version 46.0 with GTK+3 enabled also suffers from the problem.
 
-> A file containing SQL statements to be executed on the first startup. Can be used for granting certain permissions on the database
-
-Perhaps the solution here is to document the limitation, and call it a day?
+Here is the `configuration.nix` I used to build a VM (nixos-rebuild build-vm).
+https://gist.github.com/taku0/c7083962db2972017a243eb67c5d7928
