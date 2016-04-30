@@ -1,32 +1,39 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't find "libX11" in Mono
-Date: Sat, 30 Apr 2016 06:46:40 +0000
-Message-ID: <15097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresql service: remove redundant services.postgresql.package option
+Date: Sat, 30 Apr 2016 06:47:04 +0000
+Message-ID: <15098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15097
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15098
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-See line at https://github.com/NixOS/nixpkgs/blob/7a37ac15b3fdca4dfa5c16fcc2a4de1294f5dc87/pkgs/development/compilers/mono/default.nix#L57
-### Steps to reproduce
-
-Install mono.
-Run program that uses libX11.
-```
-System.TypeInitializationException: An exception was thrown by the type initializer for System.Windows.Forms.XplatUI ---> System.DllNotFoundException: 
-```
-## Technical details
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-  16.09pre
-- Nix version: (run `nix-env --version`)
-  1.11.2
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-  16.09pre
+###### Things done
+- Built on platform(s)
+  - [x] NixOS
+- [x] Tested execution of service
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15097
+
+This is no longer needed now that `system.stateVersion` is available.
+
+If a customized version of postgresql is needed, then it can be
+specified with the usual packageOverrides mechanism:
+
+```
+  nixpkgs.config.packageOverrides = super: {
+    postgresqlXX = super.postgresqlXX.override { ... };
+  };
+```
+
+where XX is the postgresql version corresponding to the value of
+`system.stateVersion` in use.
+
+Similarly, old versions of postgresql can be specified with `postgresqlXX = super.postgresqlYY`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15098
+base-commit: 7a37ac15b3fdca4dfa5c16fcc2a4de1294f5dc87
