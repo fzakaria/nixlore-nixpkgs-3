@@ -1,15 +1,34 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torbutton: remove expression
-Date: Sat, 30 Apr 2016 16:20:50 +0000
-Message-ID: <15066.merged.1462033250@nixpkgs.nixlore.dev>
-In-Reply-To: <15066@nixpkgs.nixlore.dev>
-References: <15066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: fix subversion bindings for multiple outputs
+Date: Sat, 30 Apr 2016 16:33:43 +0000
+Message-ID: <15113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15066
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15113
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30ddf58197cf9e659ed95b1c32aebad9d4029627.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+together with #15111 this seems to  get git svn working 
+
+maintainers @peti @the-kenny @wmertens
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15113
+base-commit: 6af34124a449fd1c9fb894466636a2c73c7b7940
