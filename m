@@ -1,17 +1,30 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql service: remove redundant services.postgresql.package option
-Date: Sat, 30 Apr 2016 11:36:07 +0000
-Message-ID: <15098.c215958301@nixpkgs.nixlore.dev>
-In-Reply-To: <15098@nixpkgs.nixlore.dev>
-References: <15098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] squid: 3.5.15 -> 3.5.17 (resolving CVE-2016-3947, CVE-2016-3948, CVE-2016-4051, CVE-2016-4052, CVE-2016-4053, CVE-2016-4054)
+Date: Sat, 30 Apr 2016 12:40:27 +0000
+Message-ID: <15100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15098#issuecomment-215958301
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15100
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given that PostgreSQL does not really support automatic upgrading, I don't think this is a good idea at all.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-IMHO it is best practice to always pin your PostgreSQL version explicitly to one particular version, and that choice should not be changed based on stateVersion or whatever.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15100
+base-commit: f72d3b2bbff2a8843adb1a777edc87058cc33000
