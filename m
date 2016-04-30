@@ -1,15 +1,29 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "redbaron" <redbaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtags: 9fed420 -> 233543d
-Date: Sat, 30 Apr 2016 21:14:00 +0000
-Message-ID: <15122.c215995875@nixpkgs.nixlore.dev>
-In-Reply-To: <15122@nixpkgs.nixlore.dev>
-References: <15122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove obsolete scatter output hook
+Date: Sat, 30 Apr 2016 21:39:43 +0000
+Message-ID: <15123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15122#issuecomment-215995875
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15123
+X-GitHub-Login: redbaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the version number. I believe fetchgit is used because the build relies on submodules, which github tarballs don't include.
+Remove obsolete scatter output hook
+
+There are no users of it in main tree and recent merge
+of multiple outputs branch makes it obsolete for private trees
+too.
+
+At the time hook was created, recently merged multiple output
+branch was relying on passing flags to autotools to split
+outputs, which obviously wasn't working for other build systems
+
+Scatter output was taking different approach where files were
+moved out from a build tree based on known  paths, which is more
+or less what current multiple-outputs.sh hook is able to do too.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15123
+base-commit: 87ebab128a466b6b3ac60711621ba6264cb7075a
