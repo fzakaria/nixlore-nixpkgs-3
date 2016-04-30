@@ -1,19 +1,21 @@
-From: "sebaeg" <sebaeg@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Proposal: Change the default display manager
-Date: Fri, 29 Apr 2016 23:06:30 +0000
-Message-ID: <12516.c215903961@nixpkgs.nixlore.dev>
+Date: Sat, 30 Apr 2016 02:49:41 +0000
+Message-ID: <12516.c215927355@nixpkgs.nixlore.dev>
 In-Reply-To: <12516@nixpkgs.nixlore.dev>
 References: <12516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12516#issuecomment-215903961
-X-GitHub-Login: sebaeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12516#issuecomment-215927355
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I may have the final word on this issue:
-1. Every desktop environment already have **defined** its own Display Managers. (Gnome = GDM, KDE4 = KDM, KDE5 = SDDM, etc) so it is obvious that if somebody chooses to use KDE4, he should enable KDM, for example.
-2. Thus, the Desktop Managers **already have** choosen Display Manager defaults by upstream. 
-3. What is left to be choosen? Well, there are people who do not use desktop environments, only window managers.
-4. Thus, we should provide the most barebones Display Manager of all, to be used when people do not use Desktop Environments. Examples: XDM, CDM, nodm, Console TDM
+Like many said having a default display manager make little sense, we should automatically enable the display manager that fits the chosed desktop manager when no explicit choice is made.
+
+Also after more experience with Nix, I tend to to think the `.enable = true` approach for options where multiple exclusive choices are available like `displayManager.something` is wrong.
+It is treating related settings as totally unrelated and, in my opinion, a better approach would be to have a `displayManager.enabled` that type would be a sum type of all available display managers.
+For reference, I use something similar for [input methods](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/i18n/input-method/default.nix).
+
+For now I will just close this issue, thanks for all the comments!
