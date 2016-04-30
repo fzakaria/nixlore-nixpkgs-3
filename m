@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "scolobb" <scolobb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Casperjs: refactor and update
-Date: Sat, 30 Apr 2016 10:27:06 +0000
-Message-ID: <15099.c215952585@nixpkgs.nixlore.dev>
-In-Reply-To: <15099@nixpkgs.nixlore.dev>
-References: <15099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: 2016-04-06 -> 2016-04-20
+Date: Sat, 30 Apr 2016 10:35:50 +0000
+Message-ID: <15093.c215953489@nixpkgs.nixlore.dev>
+In-Reply-To: <15093@nixpkgs.nixlore.dev>
+References: <15093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15099#issuecomment-215952585
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15093#issuecomment-215953489
+X-GitHub-Login: scolobb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @bluescreen303, @bjornfor and @edolstra to be potential reviewers
+Looks fine to me, thank you!
