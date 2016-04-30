@@ -1,36 +1,59 @@
-From: "Ricardo Ardissone" <ricardo.ardissone@gmail.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] dotnetPackages.RestSharp: init at 105.2.3
-Date: Fri, 29 Apr 2016 23:53:47 +0000
-Message-ID: <15091.patch.50970f4ccfd6@nixpkgs.nixlore.dev>
-In-Reply-To: <15091@nixpkgs.nixlore.dev>
-References: <15091@nixpkgs.nixlore.dev>
+Subject: ccacheStdenv needs multiple outputs
+Date: Sat, 30 Apr 2016 01:23:01 +0000
+Message-ID: <15092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15091/commits/50970f4ccfd62c2086b026eb493d97edf6e957e0
-X-GitHub-Login: rardiol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15092
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/dotnet-packages.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## Issue description
 
-diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
-index 8d30fc19024f..38dc513ff83c 100644
---- a/pkgs/top-level/dotnet-packages.nix
-+++ b/pkgs/top-level/dotnet-packages.nix
-@@ -137,6 +137,13 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
-     outputFiles = [ "tools/*" ];
-   };
- 
-+  RestSharp = fetchNuGet {
-+    baseName = "RestSharp";
-+    version = "105.2.3";
-+    sha256 = "1br48124ppz80x92m84sfyil1gn23hxg2ml9i9hsd0lp86vlaa1m";
-+    outputFiles = [ "lib/*" ];
-+  };
-+
-   SharpFont = fetchNuGet {
-     baseName = "SharpFont";
-     version = "3.0.1";
+ccacheStdenv needs multiple outputs (I think) in order to compile packages like rustUnstable.
+### Steps to reproduce
+- Enable ccacheStdenv with `replaceStdenv = { pkgs }: pkgs.ccacheStdenv;`
+- Attempt to install rustUnstable with `nix-env -iA rustUnstable`
+#### Actual result
+
+The build fails with this error message:
+
+```
+[aneesh@cheetah nixpkgs]$ nix-env -iA rustUnstable
+installing ‘cargo-2016-03-20’
+installing ‘rustRegistry-2016-04-23-ae2c405’
+installing ‘rustc-2016-03-22-g6cc502c’
+error: attribute ‘lib’ missing, at /home/aneesh/workspace/nixpkgs/pkgs/development/compilers/rustc/generic.nix:116:31
+(use ‘--show-trace’ to show detailed location information)
+```
+
+The line in question is
+
+```
+               --set-rpath "${stdenv.cc.cc.lib}/lib/:${stdenv.cc.cc.lib}/lib64/" \
+```
+
+which is expecting a lib output for the stdenv.
+#### Expected result
+
+The `rustUnstable` derivation is built and installed.
+## Technical details
+- System: 
+
+```
+[aneesh@cheetah ~]$ lsb_release -a
+LSB Version:    1.4
+Distributor ID: Arch
+Description:    Arch Linux
+Release:        rolling
+Codename:       n/a
+```
+- Nix version: `nix-env (Nix) 1.11.2`
+- Nixpkgs version: `"16.09pre-git"`
+
+I'm able to build and install `rustUnstable` if I comment out the line enabling `ccacheStdenv` in my config.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15092
