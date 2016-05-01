@@ -1,17 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 16.03 has broken spotify, lacks sheenobu in maintainers.nix
-Date: Sun, 01 May 2016 11:37:27 +0000
-Message-ID: <15131.c216036249@nixpkgs.nixlore.dev>
-In-Reply-To: <15131@nixpkgs.nixlore.dev>
-References: <15131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Added sheenobu as maintainer
+Date: Sun, 01 May 2016 11:45:28 +0000
+Message-ID: <15132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15131#issuecomment-216036249
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15132
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think pull requests go against `release-16.03`
+###### Things done
 
-`channel-…` are for things already built on Hydra
+Now doesn't error:
+    nix-env -f $my_nixpkgs -iA spotify
+## Fixes #15131
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15132
+base-commit: 2597f52e51373529d06071dd11b9c8c8c0ece546
