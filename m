@@ -1,12 +1,12 @@
 From: "Ricardo Ardissone" <ricardo.ardissone@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] dotnetPackages.MonoNat: init at 1.2.21
-Date: Sun, 01 May 2016 01:53:47 +0000
-Message-ID: <15129.patch.5c58471ff46d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] dotnetPackages.SharpFont: init at 3.0.1
+Date: Sun, 01 May 2016 01:53:48 +0000
+Message-ID: <15129.patch.07ecef52b71b@nixpkgs.nixlore.dev>
 In-Reply-To: <15129@nixpkgs.nixlore.dev>
 References: <15129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15129/commits/5c58471ff46d0784651b1e47c3f9e0e935df139c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15129/commits/07ecef52b71be937fe70fd6b63bba699c40808f5
 X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
-index e1b3bc74f232..1003065699a7 100644
+index 1003065699a7..d882721f10d2 100644
 --- a/pkgs/top-level/dotnet-packages.nix
 +++ b/pkgs/top-level/dotnet-packages.nix
-@@ -137,6 +137,13 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
-     outputFiles = [ "bin/*" ];
+@@ -123,6 +123,13 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+     outputFiles = [ "lib/*" ];
    };
  
-+  MonoNat = fetchNuGet {
-+    baseName = "Mono.Nat";
-+    version = "1.2.21";
-+    sha256 = "011xhmjrx6w5h110fcp40l95k3qj1gkzz3axgbfy0s8haf5hsf7s";
-+    outputFiles = [ "lib/*" ];
++  SharpFont = fetchNuGet {
++    baseName = "SharpFont";
++    version = "3.0.1";
++    sha256 = "1g639i8mbxc6qm0xqsf4mc0shv8nwdaidllka2xxwyksbq54skhs";
++    outputFiles = [ "lib/*" "config/*" ];
 +  };
 +
-   NUnitRunners = fetchNuGet {
-     baseName = "NUnit.Runners";
-     version = "2.6.4";
+   SmartIrc4net = fetchNuGet {
+     baseName = "SmartIrc4net";
+     version = "0.4.5.1";
