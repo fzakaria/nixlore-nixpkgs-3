@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] PHP security updates (r16.03 backport)
-Date: Sun, 01 May 2016 23:55:20 +0000
-Message-ID: <15143.merged.1462146920@nixpkgs.nixlore.dev>
-In-Reply-To: <15143@nixpkgs.nixlore.dev>
-References: <15143@nixpkgs.nixlore.dev>
+Subject: Re: dwarf-fortress: cannot open libz
+Date: Sun, 01 May 2016 23:58:50 +0000
+Message-ID: <15146.c216082750@nixpkgs.nixlore.dev>
+In-Reply-To: <15146@nixpkgs.nixlore.dev>
+References: <15146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15143
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15146#issuecomment-216082750
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-16.03 as 15d002591923d0314c33cf592405b762b0115906.
+This was fixed in bdf714c3039411bcaa942822cfc7c039a391a552. You can cherry-pick the patch (if you need, I can help with this).
