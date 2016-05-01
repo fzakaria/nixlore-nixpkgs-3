@@ -1,15 +1,15 @@
-From: "trishume" <trishume@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] [RFC/WIP] multiple-outputs: Change the order of outputs to have binaries in the primary output
-Date: Sun, 01 May 2016 03:05:19 +0000
-Message-ID: <14766.c216011681@nixpkgs.nixlore.dev>
-In-Reply-To: <14766@nixpkgs.nixlore.dev>
-References: <14766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Rspamd/Rmilter update
+Date: Sun, 01 May 2016 10:49:42 +0000
+Message-ID: <14992.c216034111@nixpkgs.nixlore.dev>
+In-Reply-To: <14992@nixpkgs.nixlore.dev>
+References: <14992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14766#issuecomment-216011681
-X-GitHub-Login: trishume
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14992#issuecomment-216034111
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into some issues with this except with libraries defaulting to `dev` instead of `out`, which perhaps makes more sense than binaries. Example issue caused by this problem: https://github.com/NixOS/nixpkgs/pull/15124
+Thanks a lot! Works for me and looking good. :beers:
