@@ -1,15 +1,19 @@
-From: "simonvandel" <simonvandel@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix qbittorent qmake build error
-Date: Sun, 01 May 2016 13:06:46 +0000
-Message-ID: <15056.c216040901@nixpkgs.nixlore.dev>
-In-Reply-To: <15056@nixpkgs.nixlore.dev>
-References: <15056@nixpkgs.nixlore.dev>
+Subject: Re: Popcorn Time is missing runtime dependencies
+Date: Sun, 01 May 2016 13:09:11 +0000
+Message-ID: <15120.c216041002@nixpkgs.nixlore.dev>
+In-Reply-To: <15120@nixpkgs.nixlore.dev>
+References: <15120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15056#issuecomment-216040901
-X-GitHub-Login: simonvandel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15120#issuecomment-216041002
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel: Thanks, updated.
+I've got the old version to run with the changes from #15133.
+
+The PR doesn't exactly fix a problem related to udev, but it does allow building/running popcorntime on nixpkgs/master. I'm not entirely sure that'll solve the problem for you, but it is running now here with the udev fix that was applied earlier.
+
+0.4.0-2 also works (https://github.com/bobvanderlinden/nixpkgs/tree/popcorntime-0.4.0-2), but I'll wait with a PR until the nwjs changes are merged.
