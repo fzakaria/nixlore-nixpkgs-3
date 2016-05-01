@@ -1,33 +1,30 @@
-From: "yacinehmito" <yacinehmito@users.noreply.github.com>
+From: "Yacine Hmito" <yacine.hmito@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] asciidoctor: Init at 1.5.4
-Date: Sun, 01 May 2016 14:18:08 +0000
-Message-ID: <15135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Added gpyh to the list of maintainers
+Date: Sun, 01 May 2016 14:18:09 +0000
+Message-ID: <15135.patch.a5a98ce5a31f@nixpkgs.nixlore.dev>
+In-Reply-To: <15135@nixpkgs.nixlore.dev>
+References: <15135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15135/commits/a5a98ce5a31f97e7831de10955b31c86b6ded851
 X-GitHub-Login: yacinehmito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was sitting in my personal repo until @aneeshusa suggested that I share it.
-
-Asciidoctor is packaged with some of its optional dependencies, this is why there are both `asciidoctor` and `asciidoctor-full` as pkgs attributes names. I would very much like the help of someone versed in packaging gems to make this configurable.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15135
-base-commit: 6179aaece6c79fecaad1a4e308d9a36751049b63
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 2bf60c585fc4..8550c4fdbb3d 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -146,6 +146,7 @@
+   giogadi = "Luis G. Torres <lgtorres42@gmail.com>";
+   gleber = "Gleb Peregud <gleber.p@gmail.com>";
+   globin = "Robin Gloster <mail@glob.in>";
++  gpyh = "Yacine Hmito <yacine.hmito@gmail.com>";
+   goibhniu = "Cillian de Róiste <cillian.deroiste@gmail.com>";
+   Gonzih = "Max Gonzih <gonzih@gmail.com>";
+   gridaphobe = "Eric Seidel <eric@seidel.io>";
