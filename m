@@ -1,17 +1,30 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Java segfaults when running JOSM
-Date: Sun, 01 May 2016 15:49:58 +0000
-Message-ID: <15117.c216051340@nixpkgs.nixlore.dev>
-In-Reply-To: <15117@nixpkgs.nixlore.dev>
-References: <15117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i-score: init at v1.0.0-a67
+Date: Sun, 01 May 2016 15:58:52 +0000
+Message-ID: <15137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15117#issuecomment-216051340
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15137
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gebner, thanks!
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-@edwtjo, @nckx, @vcunat, any of you happen to have an idea of what Java does to freetype that makes it so unhappy?
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15137
+base-commit: 942db2e9acab06d3199463aa36be1a9c7e615d93
