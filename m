@@ -1,15 +1,15 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce service: add noDesktop option
-Date: Sun, 01 May 2016 17:25:07 +0000
-Message-ID: <15024.c216057191@nixpkgs.nixlore.dev>
-In-Reply-To: <15024@nixpkgs.nixlore.dev>
-References: <15024@nixpkgs.nixlore.dev>
+Subject: Re: How to install cargo subcommands with nix?
+Date: Sun, 01 May 2016 18:37:04 +0000
+Message-ID: <15003.c216063002@nixpkgs.nixlore.dev>
+In-Reply-To: <15003@nixpkgs.nixlore.dev>
+References: <15003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15024#issuecomment-216057191
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15003#issuecomment-216063002
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar I'm happy if it could help :)
+Works.
