@@ -1,36 +1,31 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] man-db: fix sysconfdir prefix
-Date: Sun, 01 May 2016 14:00:06 +0000
-Message-ID: <15134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] man-db: fix sysconfdir prefix
+Date: Sun, 01 May 2016 14:00:07 +0000
+Message-ID: <15134.patch.c2236fbd7df2@nixpkgs.nixlore.dev>
+In-Reply-To: <15134@nixpkgs.nixlore.dev>
+References: <15134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15134/commits/c2236fbd7df22f6304d9f38fea9f14e27441c133
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the sysconfdir prefix  which resolves this problem:
-
-```
-man man
-man: can't open the manpath configuration file /etc/man_db.conf`
-```
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/man-db/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15134
-base-commit: 5508687ec21ad43baac96443728ccce527954ee7
+diff --git a/pkgs/tools/misc/man-db/default.nix b/pkgs/tools/misc/man-db/default.nix
+index d77b7ff48128..2446e2641a0e 100644
+--- a/pkgs/tools/misc/man-db/default.nix
++++ b/pkgs/tools/misc/man-db/default.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [
+     "--disable-setuid"
+-    "--sysconfdir=/etc"
++    "--sysconfdir=\${out}/etc"
+     "--localstatedir=/var"
+     "--with-systemdtmpfilesdir=\${out}/lib/tmpfiles.d"
+     "--with-eqn=${groff}/bin/eqn"
