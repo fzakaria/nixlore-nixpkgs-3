@@ -1,17 +1,40 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Mayeu" <Mayeu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Popcorn Time is missing runtime dependencies
-Date: Sun, 01 May 2016 08:09:49 +0000
-Message-ID: <15120.c216024719@nixpkgs.nixlore.dev>
-In-Reply-To: <15120@nixpkgs.nixlore.dev>
-References: <15120@nixpkgs.nixlore.dev>
+Subject: libocsync.so.0 not found after Owncloud client upgrade.
+Date: Sun, 01 May 2016 08:22:20 +0000
+Message-ID: <15130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15120#issuecomment-216024719
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15130
+X-GitHub-Login: Mayeu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The FATAL error has occurred before: https://github.com/NixOS/nixpkgs/issues/8800#issuecomment-121357792. This commit is related: https://github.com/bobvanderlinden/nixpkgs/commit/2df53225b0b2aa7aafe28d2682d502b7c4644c45
+## Issue description
 
-I can't reproduce that error here anymore and cannot rebuild popcorntime because the sources have moved. The package needs to upgrade to the community edition. I'll try to upgrade the package to 0.4.0-2 and nwjs 0.14.
+After  upgrading the Owncloud client to 2.1.1, I'm can't launch it anymore. I updated the channel using `sudo nix-channel --update`, then reinstalled Owncloud. I did not upgrade my full NixOS (see system later on).
+
+I get the following error:
+
+```
+owncloud: error while loading shared libraries: libocsync.so.0: cannot open shared object file: No such file or directory
+```
+
+I can see the file can be found in the `lib/owncloud` dir:
+
+```
+$ ls /nix/store/fpcmhd1incaj4bv6kih9d911z2vnlw8r-owncloud-client-2.1.1/lib/owncloud 
+libocsync.so  libocsync.so.0  libocsync.so.2.1.1
+```
+
+(Poking the people that are in the history of the owncloud-client: @micxjo, @qknight, @arno01)
+### Steps to reproduce
+- Update channel
+- Install the Owncloud-client 2.1.1
+## Technical details
+- System: NixOS 16.09pre79453.32b7b00 (Flounder)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: 16.09pre82105.7465bcd
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15130
