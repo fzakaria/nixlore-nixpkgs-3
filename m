@@ -1,12 +1,12 @@
 From: "Ricardo Ardissone" <ricardo.ardissone@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] dotnetPackages.FuzzyLogicLibrary: init at 1.2.0
-Date: Sun, 01 May 2016 01:53:46 +0000
-Message-ID: <15129.patch.87993420caeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] dotnetPackages.MonoNat: init at 1.2.21
+Date: Sun, 01 May 2016 01:53:47 +0000
+Message-ID: <15129.patch.5c58471ff46d@nixpkgs.nixlore.dev>
 In-Reply-To: <15129@nixpkgs.nixlore.dev>
 References: <15129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15129/commits/87993420caeb24a35c012e227663650eb1a33d9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15129/commits/5c58471ff46d0784651b1e47c3f9e0e935df139c
 X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,18 +17,18 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
-index 828073c81207..e1b3bc74f232 100644
+index e1b3bc74f232..1003065699a7 100644
 --- a/pkgs/top-level/dotnet-packages.nix
 +++ b/pkgs/top-level/dotnet-packages.nix
-@@ -130,6 +130,13 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
-     outputFiles = [ "lib/*" ];
+@@ -137,6 +137,13 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+     outputFiles = [ "bin/*" ];
    };
  
-+  FuzzyLogicLibrary = fetchNuGet {
-+    baseName = "FuzzyLogicLibrary";
-+    version = "1.2.0";
-+    sha256 = "0x518i8d3rw9n51xwawa4sywvqd722adj7kpcgcm63r66s950r5l";
-+    outputFiles = [ "bin/*" ];
++  MonoNat = fetchNuGet {
++    baseName = "Mono.Nat";
++    version = "1.2.21";
++    sha256 = "011xhmjrx6w5h110fcp40l95k3qj1gkzz3axgbfy0s8haf5hsf7s";
++    outputFiles = [ "lib/*" ];
 +  };
 +
    NUnitRunners = fetchNuGet {
