@@ -1,32 +1,32 @@
-From: "yawnt" <yawnt@users.noreply.github.com>
+From: "yawnt" <me@yawnt.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jdk: keep source files for IDE support
-Date: Mon, 02 May 2016 08:19:02 +0000
-Message-ID: <15155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jdk: refactor install phase, avoid deleting source files needed for IDE support
+Date: Mon, 02 May 2016 08:19:03 +0000
+Message-ID: <15155.patch.84df0ba64c75@nixpkgs.nixlore.dev>
+In-Reply-To: <15155@nixpkgs.nixlore.dev>
+References: <15155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15155/commits/84df0ba64c7571b98b7ef7a9624f684c11569065
 X-GitHub-Login: yawnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/oraclejdk/jdk-linux-base.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-some IDEs need access to src.zip in order to provide better autocompletion
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15155
-base-commit: cf224573d6c10d8b0dd854c06ee34e3f494898af
+diff --git a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
+index a18ffcbf3d4b..f7bc2afcc4cf 100644
+--- a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
++++ b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
+@@ -103,7 +103,8 @@ let result = stdenv.mkDerivation rec {
+       mv $sourceRoot $out
+     fi
+ 
+-    for file in $out/*
++    shopt -s extglob
++    for file in $out/!(*src.zip)
+     do
+       if test -f $file ; then
+         rm $file
