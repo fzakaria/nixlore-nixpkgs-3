@@ -1,15 +1,17 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wsmancli: build failure
-Date: Mon, 02 May 2016 16:08:36 +0000
-Message-ID: <14872.c216278788@nixpkgs.nixlore.dev>
-In-Reply-To: <14872@nixpkgs.nixlore.dev>
-References: <14872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] WIP: nixos: mkEnableOption on steroids for discoverable `man configuration.nix`
+Date: Mon, 02 May 2016 17:06:43 +0000
+Message-ID: <14860.c216294298@nixpkgs.nixlore.dev>
+In-Reply-To: <14860@nixpkgs.nixlore.dev>
+References: <14860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14872#issuecomment-216278788
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14860#issuecomment-216294298
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still reproduced in current master `43e617b487a3b24fb8ba6d77af10bd304837f13a`, committed `2016-05-02 13:26:32`.
+I really like the idea of listing the supported alternatives for module options :+1: personally I'd prefer nixos-option to list them and not having to look them up in a man page but that would probably be easy to add.
+
+I'm just not sure if the options should be hard-coded into the module. Maybe the package should be able to link itself to a module (-option) (something like `meta.provides = [ services.xyz.package ]`)?
