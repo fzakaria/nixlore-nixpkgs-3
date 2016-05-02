@@ -1,29 +1,28 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: truecrypt "invalid characters encountered"
-Date: Mon, 02 May 2016 20:08:12 +0000
-Message-ID: <15172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emby: 3.0.5932 -> 3.0.5934
+Date: Mon, 02 May 2016 20:22:36 +0000
+Message-ID: <15173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15172
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15173
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Truecrypt fails to mount devices with the error message "invalid character encountered". The issue is [known](https://bugs.archlinux.org/task/47325) and a fix is [downgrading](https://wiki.archlinux.org/index.php/TrueCrypt).
-
-From the latter link:
-
-> Note: truecrypt 1:7.1a-3 and veracryptAUR 1.16-5 cannot mount volumes since the C++ ABI change on 2015-12-10, see FS#47325 and the forum thread. Downgrading to truecrypt 1:7.1a-2 works around the problem.
-### Steps to reproduce
-
-Try to mount an encrypted device with truecrypt from latest unstable.
-## Technical details
-- System: 16.09.git.9510670 (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: "16.09pre82105.7465bcd"
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15172
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15173
+base-commit: 014d853f8cfe34a51ec5641691fcb97bf7c6d9a9
