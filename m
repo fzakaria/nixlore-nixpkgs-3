@@ -1,15 +1,20 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dropbox has no icon in KDE 5 since multiple-outputs merge
-Date: Mon, 02 May 2016 23:10:26 +0000
-Message-ID: <15171.c216391671@nixpkgs.nixlore.dev>
-In-Reply-To: <15171@nixpkgs.nixlore.dev>
-References: <15171@nixpkgs.nixlore.dev>
+Subject: fpm package does not depend on rpm
+Date: Mon, 02 May 2016 23:27:08 +0000
+Message-ID: <15177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15171#issuecomment-216391671
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15177
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're quite right; it's only the _icon_ that is gone since the staging merge. If I reboot into a NixOS 16.03 generation, the icon returns. :confused:
+I tried to use `fpm` as packaged in nixpkgs to build myself an RPM and it complained that it was missing the `rpmbuild` binary. For now I can add it to my environment, but I think a better way to handle this sort of thing is to patch the source so that it explicitly depends on the tools it needs, rather than looking for them at runtime in the `PATH`.
+
+I tried to amend the `bundlerEnv` invocation to patch the sources, but `bundlerEnv` doesn't appear to support patching 😕 
+
+cc @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15177
