@@ -1,34 +1,38 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: make it easy to apply kernel patches
-Date: Mon, 02 May 2016 04:31:42 +0000
-Message-ID: <15095.c216103569@nixpkgs.nixlore.dev>
+Date: Mon, 02 May 2016 04:40:28 +0000
+Message-ID: <15095.c216104142@nixpkgs.nixlore.dev>
 In-Reply-To: <15095@nixpkgs.nixlore.dev>
 References: <15095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15095#issuecomment-216103569
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15095#issuecomment-216104142
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cstrahan Nice write up! To recap what I said on IRC, I think the second option is better on the merits that `.override` and `.extend` represent mock-imperative mock-mutating idioms, so "state" should be preserved.
+@Ericson2314 
 
-I think the second option could also be rewritten to look like this. I believe the single occurence of `auto //` will make it more efficient, and I removed `composeExtensions` because I still find it a bit extraneous.
+Ah, I don't know why my brain keeps going down the `lib.composeExtensions` route -- I somehow find that easier to reason about, until I work through the alternative -- and then former looks complicated and the latter looks simple :).
+
+Anyway, I had to tweak your code just a bit, but yes, I think that's better:
 
 ``` nix
-let # for colors
-callRecPackagesWith = autoArgs: fn: origArgs:
-  let
-    f = if builtins.isFunction fn then fn else import fn;
-    auto = builtins.intersectAttrs (builtins.functionArgs f) autoArgs;
-    go = rattrs: args:
-      lib.fix (self:
-        rattrs ((f args) self)
-          // { override = newArgs: go extensions (args // newArgs); }
-          // { extend = newRattrs: go (lib.extend newRattrs rattrs) args; }
-    );
-  in go (self: {}) (auto // origArgs);
+  let # for colors
+  callRecPackagesWith = autoArgs: fn: origArgs:
+    let
+      f = if builtins.isFunction fn then fn else import fn;
+      auto = builtins.intersectAttrs (builtins.functionArgs f) autoArgs;
+      go = rattrs: args:
+        lib.fix (self:
+          rattrs ((f args) self)
+            // { override = newArgs: go rattrs (args // newArgs); }
+            // { extend = newRattrs: go (lib.extends newRattrs rattrs) args; }
+      );
+    in go (self: self) (auto // origArgs);
 ```
 
-One remaining question is, should each `self: super: {}` overrrider also take additional arguments like the inital call package, so we have some sort of callpackaging reader monad at each override? That probably makes no sense so I'll try to write it :).
+> One remaining question is, should each self: super: {} overrrider also take additional arguments like the inital call package, so we have some sort of callpackaging reader monad at each override? That probably makes no sense so I'll try to write it :).
+
+Hehe, yeah, I might need to see an example :).
