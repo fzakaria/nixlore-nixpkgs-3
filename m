@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "Pleune" <Pleune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Subversion perl bindings have no RPATH to find libapr-1.so.0
-Date: Mon, 02 May 2016 08:56:28 +0000
-Message-ID: <14495.closed.1462179388@nixpkgs.nixlore.dev>
-In-Reply-To: <14495@nixpkgs.nixlore.dev>
-References: <14495@nixpkgs.nixlore.dev>
+Subject: Re: torbrowser: support pluggable transports
+Date: Mon, 02 May 2016 11:17:54 +0000
+Message-ID: <14165.c216208141@nixpkgs.nixlore.dev>
+In-Reply-To: <14165@nixpkgs.nixlore.dev>
+References: <14165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14495
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14165#issuecomment-216208141
+X-GitHub-Login: Pleune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@joachifm I will test this out later today
