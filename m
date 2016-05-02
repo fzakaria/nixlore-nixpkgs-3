@@ -1,17 +1,29 @@
-From: "yawnt" <yawnt@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdk: keep source files for IDE support
-Date: Mon, 02 May 2016 19:48:03 +0000
-Message-ID: <15155.c216341951@nixpkgs.nixlore.dev>
-In-Reply-To: <15155@nixpkgs.nixlore.dev>
-References: <15155@nixpkgs.nixlore.dev>
+Subject: truecrypt "invalid characters encountered"
+Date: Mon, 02 May 2016 20:08:12 +0000
+Message-ID: <15172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15155#issuecomment-216341951
-X-GitHub-Login: yawnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15172
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin they're 25MB combined, so pretty insignificant I'd say
+## Issue description
 
-@danbst where would the advantage be in that solution?
+Truecrypt fails to mount devices with the error message "invalid character encountered". The issue is [known](https://bugs.archlinux.org/task/47325) and a fix is [downgrading](https://wiki.archlinux.org/index.php/TrueCrypt).
+
+From the latter link:
+
+> Note: truecrypt 1:7.1a-3 and veracryptAUR 1.16-5 cannot mount volumes since the C++ ABI change on 2015-12-10, see FS#47325 and the forum thread. Downgrading to truecrypt 1:7.1a-2 works around the problem.
+### Steps to reproduce
+
+Try to mount an encrypted device with truecrypt from latest unstable.
+## Technical details
+- System: 16.09.git.9510670 (Flounder)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: "16.09pre82105.7465bcd"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15172
