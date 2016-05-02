@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Just strip everything by default
-Date: Mon, 02 May 2016 08:24:57 +0000
-Message-ID: <15087.c216137031@nixpkgs.nixlore.dev>
-In-Reply-To: <15087@nixpkgs.nixlore.dev>
-References: <15087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdk: keep source files for IDE support
+Date: Mon, 02 May 2016 08:33:47 +0000
+Message-ID: <15155.c216142191@nixpkgs.nixlore.dev>
+In-Reply-To: <15155@nixpkgs.nixlore.dev>
+References: <15155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15087#issuecomment-216137031
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15155#issuecomment-216142191
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me.
+How about `javafx-src.zip`?
