@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Popcorn Time is missing runtime dependencies
-Date: Mon, 02 May 2016 17:06:01 +0000
-Message-ID: <15120.c216294132@nixpkgs.nixlore.dev>
-In-Reply-To: <15120@nixpkgs.nixlore.dev>
-References: <15120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow any hash function for some git-based fetch* derivations
+Date: Mon, 02 May 2016 17:12:27 +0000
+Message-ID: <15139.c216296739@nixpkgs.nixlore.dev>
+In-Reply-To: <15139@nixpkgs.nixlore.dev>
+References: <15139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15120#issuecomment-216294132
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15139#issuecomment-216296739
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works just fine. It's a different fork though: I'm not sure what's the legit one anymore: they accuse each other of being a scam.
+@groxxda That's a good suggestion! I didn't need to use `overrideDerivation`, but just merged in the input args to the fetchzip args.
+
+I also gave all 5 of these derivations the `rev` attribute, to standardize it a bit.
