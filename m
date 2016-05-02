@@ -1,15 +1,16 @@
-From: "kragniz" <kragniz@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-testing: 4.6-rc5 -> 4.6-rc6
-Date: Mon, 02 May 2016 05:55:59 +0000
-Message-ID: <15149.c216111355@nixpkgs.nixlore.dev>
-In-Reply-To: <15149@nixpkgs.nixlore.dev>
-References: <15149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] you-get: init at 0.4.390
+Date: Mon, 02 May 2016 05:58:01 +0000
+Message-ID: <15150.c216111528@nixpkgs.nixlore.dev>
+In-Reply-To: <15150@nixpkgs.nixlore.dev>
+References: <15150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15149#issuecomment-216111355
-X-GitHub-Login: kragniz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15150#issuecomment-216111528
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`kernelPackages = pkgs.linuxPackages_testing;` is what you're looking for
+`propagatedBuildInputs` means that if `X` depends on `Y`, then any dependency on `X` also pulls in `Y`. It's not a good mechanism for optional run-time dependencies.
+EDIT: to clarify, putting `X` in `buildInputs` would then bring `Y` into the build environment as well. All the various `buildInputs` primarily affect the environment of the _builder_.
