@@ -1,17 +1,31 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: make it easy to apply kernel patches
-Date: Mon, 02 May 2016 15:47:50 +0000
-Message-ID: <15095.c216273439@nixpkgs.nixlore.dev>
-In-Reply-To: <15095@nixpkgs.nixlore.dev>
-References: <15095@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] Haskell GHC 8.0.1-rc4 configuration updates
+Date: Mon, 02 May 2016 16:01:25 +0000
+Message-ID: <15167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15095#issuecomment-216273439
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15167
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314  I don't follow you. 
+Paging @peti 
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [*] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`makeObject` stores a value in the `override` attribute in the resulting attrset that is very similar to `__unfix__`.  The main difference is that `makeObject`'s `override` attribute is available at class definition time via `self.override`, but this seems more confusing than helpful.  The other difference is that `__unfix__` is slightly more powerful as `override` is definable from `__unfix__` but I don't think think `__unfix__` is definable from `override`.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15167
+base-commit: 007ea84222f31ee96202ad96d68446ce2795e387
