@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.neovim: 0.0.38 -> 0.1.7
-Date: Mon, 02 May 2016 22:12:59 +0000
-Message-ID: <15163.c216381162@nixpkgs.nixlore.dev>
-In-Reply-To: <15163@nixpkgs.nixlore.dev>
-References: <15163@nixpkgs.nixlore.dev>
+Subject: Re: Can't find "libX11" in Mono
+Date: Mon, 02 May 2016 22:23:13 +0000
+Message-ID: <15097.closed.1462227793@nixpkgs.nixlore.dev>
+In-Reply-To: <15097@nixpkgs.nixlore.dev>
+References: <15097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15163#issuecomment-216381162
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15097
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#14958 is exactly the same diff
+Closed.
