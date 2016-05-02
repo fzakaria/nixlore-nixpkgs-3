@@ -1,21 +1,34 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: make it easy to apply kernel patches
-Date: Mon, 02 May 2016 04:25:59 +0000
-Message-ID: <15095.c216103165@nixpkgs.nixlore.dev>
+Date: Mon, 02 May 2016 04:31:42 +0000
+Message-ID: <15095.c216103569@nixpkgs.nixlore.dev>
 In-Reply-To: <15095@nixpkgs.nixlore.dev>
 References: <15095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15095#issuecomment-216103165
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15095#issuecomment-216103569
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another observation while I'm at it, though this is slightly off topic and not holding this PR back:
+@cstrahan Nice write up! To recap what I said on IRC, I think the second option is better on the merits that `.override` and `.extend` represent mock-imperative mock-mutating idioms, so "state" should be preserved.
 
-At a later time, we could transition `mkDerivation` to take a function that receives its fixpoint. This would allow us to define a similar `extend` on derivations, where `extend` would give us something like `overrideDerivation`, only it could behave a lot better, while still allowing for chaining `override`.
+I think the second option could also be rewritten to look like this. I believe the single occurence of `auto //` will make it more efficient, and I removed `composeExtensions` because I still find it a bit extraneous.
 
-We could slowly transition by having `mkDerivation` use `builtins.isFunction` to discern wether it's just an attrset or a function expecting its fixpoint.
+``` nix
+let # for colors
+callRecPackagesWith = autoArgs: fn: origArgs:
+  let
+    f = if builtins.isFunction fn then fn else import fn;
+    auto = builtins.intersectAttrs (builtins.functionArgs f) autoArgs;
+    go = rattrs: args:
+      lib.fix (self:
+        rattrs ((f args) self)
+          // { override = newArgs: go extensions (args // newArgs); }
+          // { extend = newRattrs: go (lib.extend newRattrs rattrs) args; }
+    );
+  in go (self: {}) (auto // origArgs);
+```
 
-I think this reaffirms my decision on the naming, `override` vs `extend`.
+One remaining question is, should each `self: super: {}` overrrider also take additional arguments like the inital call package, so we have some sort of callpackaging reader monad at each override? That probably makes no sense so I'll try to write it :).
