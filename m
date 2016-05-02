@@ -1,17 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] installer: simple PXE bootable NixOS installer
-Date: Mon, 02 May 2016 15:11:16 +0000
-Message-ID: <14740.c216262980@nixpkgs.nixlore.dev>
-In-Reply-To: <14740@nixpkgs.nixlore.dev>
-References: <14740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npm2nix: 6.0.0
+Date: Mon, 02 May 2016 16:04:22 +0000
+Message-ID: <15045.c216277716@nixpkgs.nixlore.dev>
+In-Reply-To: <15045@nixpkgs.nixlore.dev>
+References: <15045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14740#issuecomment-216262980
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15045#issuecomment-216277716
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome work! Is the output now also available through hydra? It didn't seem like it when I tried here: http://hydra.nixos.org/build/34862738#tabs-summary
-
-Whatever the case, the next step for netbooting over internet is https://github.com/NixOS/nixos-channel-scripts/issues/6: making the files available on http://nixos.org/releases/.
+There's this alternative deterministic package manager for nodejs called ied https://github.com/alexanderGugel/ied that took ideas explicitly from nix, that would be really simple to generate nix expressions from. I would suggest to rather make a simple solution based on ied, as continue to have complex solution as is now. And as far as i looked, it's doable, but of course somebody has to do it.
