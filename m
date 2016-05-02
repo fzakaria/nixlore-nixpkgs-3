@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Amazon_AMIs_seem_to_expect_=E2=89=A5_20GB_of_EBS_storage?=
-Date: Mon, 02 May 2016 14:07:07 +0000
-Message-ID: <15148.c216244936@nixpkgs.nixlore.dev>
-In-Reply-To: <15148@nixpkgs.nixlore.dev>
-References: <15148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plover: 2.5.8 -> 3.0.0
+Date: Mon, 02 May 2016 14:09:06 +0000
+Message-ID: <15140.merged.1462198146@nixpkgs.nixlore.dev>
+In-Reply-To: <15140@nixpkgs.nixlore.dev>
+References: <15140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15148#issuecomment-216244936
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15140
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, the EC2 error is wrong, since the snapshot snap-7ef6f293 has a volume size of 3 GB (probably the `diskSize` of 2048 in `nixos/maintainers/scripts/ec2/amazon-image.nix` plus some padding). But apparently the size in the block device mapping is used as a minimum rather than as a default.
+Merged into master as 8a1ccb5f7093702afd6ed135539222683bc4d09d.
