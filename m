@@ -1,29 +1,32 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: make it easy to apply kernel patches
-Date: Tue, 03 May 2016 22:21:16 +0000
-Message-ID: <15095.c216682279@nixpkgs.nixlore.dev>
-In-Reply-To: <15095@nixpkgs.nixlore.dev>
-References: <15095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Init CKAN: The Comprehensive Kerbal Archive Network
+Date: Tue, 03 May 2016 22:37:08 +0000
+Message-ID: <15202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15095#issuecomment-216682279
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15202
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wonder if it is safe to use the attribute name `override`?
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I considered using `extend` instead (as I'll refer to it below), per my rationale above.
+---
 
-> Lastly, I'm not sure what `makeObject` brings to the table versus the existing `fix'` function. Can't we simply define a library function:
-> 
-> ```
-> lib.overrideObject = ext: obj: fix' (lib.extends ext obj.__unfix__)
-> ```
+At this version, it automatically discovers the Steam version of KSP. Works great!
 
-I'll have to give that some thought, and see if that addresses the other things I'd like:
-- An intuitive interface (preferably similar to the `override` given by `callPackage`)
-- A way to compose `override` and `extend` while preserving the "effects" of both.
-
-Gotta run now, I'll give me thoughts in a little bit.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15202
+base-commit: d9f57d5256417f2bfa05970192d79d7a91d5a55d
