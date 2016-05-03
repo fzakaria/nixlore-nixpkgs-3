@@ -1,42 +1,32 @@
-From: "Alexander Ried" <ried@mytum.de>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] connman: make dependency on awk explicit
-Date: Tue, 03 May 2016 18:17:52 +0000
-Message-ID: <15196.patch.d74335da85c3@nixpkgs.nixlore.dev>
-In-Reply-To: <15196@nixpkgs.nixlore.dev>
-References: <15196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gtk-xfce-engine: 2.10.1 -> 3.2.0
+Date: Tue, 03 May 2016 18:21:16 +0000
+Message-ID: <15197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15196/commits/d74335da85c33ef9d0539a94cd9e0f209cb7ff98
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15197
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/connman/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/tools/networking/connman/default.nix b/pkgs/tools/networking/connman/default.nix
-index f8abdb33d9d6..c9380761f9fa 100644
---- a/pkgs/tools/networking/connman/default.nix
-+++ b/pkgs/tools/networking/connman/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, openconnect, file,
-+{ stdenv, fetchurl, pkgconfig, openconnect, file, gawk,
-   openvpn, vpnc, glib, dbus, iptables, gnutls, polkit,
-   wpa_supplicant, readline6, pptp, ppp }:
- 
-@@ -14,11 +14,12 @@ stdenv.mkDerivation rec {
-                   openvpn vpnc glib dbus iptables gnutls
-                   wpa_supplicant readline6 pptp ppp ];
- 
--  nativeBuildInputs = [ pkgconfig file ];
-+  nativeBuildInputs = [ pkgconfig file gawk ];
- 
-   preConfigure = ''
-     export WPASUPPLICANT=${wpa_supplicant}/sbin/wpa_supplicant
-     export PPPD=${ppp}/sbin/pppd
-+    export AWK=${gawk}/bin/gawk
-     sed -i "s/\/usr\/bin\/file/file/g" ./configure
-   '';
- 
+---
+
+Update to the latest version of the package and add support for Gtk+.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15197
+base-commit: 3fe746cfc2f26c9161c659305810f14f32f4b8e5
