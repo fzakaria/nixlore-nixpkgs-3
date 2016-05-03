@@ -1,15 +1,28 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsd: 4.1.7 -> 4.1.9
-Date: Tue, 03 May 2016 09:44:54 +0000
-Message-ID: <15185.merged.1462268694@nixpkgs.nixlore.dev>
-In-Reply-To: <15185@nixpkgs.nixlore.dev>
-References: <15185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Greybird: init at 2016-03-11
+Date: Tue, 03 May 2016 09:47:15 +0000
+Message-ID: <15186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15185
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15186
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ef7fbe4a0025a25005ada1b6435a6ec2659df16.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15186
+base-commit: 2ef7fbe4a0025a25005ada1b6435a6ec2659df16
