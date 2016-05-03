@@ -1,18 +1,17 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Just strip everything by default
-Date: Tue, 03 May 2016 09:30:16 +0000
-Message-ID: <15087.c216478162@nixpkgs.nixlore.dev>
-In-Reply-To: <15087@nixpkgs.nixlore.dev>
-References: <15087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Additional travis checks
+Date: Tue, 03 May 2016 09:44:52 +0000
+Message-ID: <15118.c216481909@nixpkgs.nixlore.dev>
+In-Reply-To: <15118@nixpkgs.nixlore.dev>
+References: <15118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15087#issuecomment-216478162
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15118#issuecomment-216481909
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That was fast :-). No, as I explain above, I have done little testing on this (because I do not know how, except rebuilding my whole system). I actually started a `nix-build -A stdenv` and stopped it after some time because everything was going well. Not much of a test.
+Not sure about this. I'm +1 in general, but then it takes 9min just to "setup" the build and do the checks now. Also it's using 2k out of 10k log lines. This will catch some errors with manual builds, but it will also make more builds fail due to resource limits (build time run, log file limit).
 
-Now, I have no idea how a line like `mkdir: cannot create directory '/nix-support': Permission denied` can be related to this. I can however reproduce the bug locally with a simple `nix-build -A zlib` on branch staging.
-Trying to investigate the issue...
+Just another reason why travis-ci is not our best bet on the long run.
