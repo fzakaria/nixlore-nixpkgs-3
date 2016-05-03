@@ -1,19 +1,20 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Popcorn Time is missing runtime dependencies
-Date: Tue, 03 May 2016 21:00:14 +0000
-Message-ID: <15120.c216663066@nixpkgs.nixlore.dev>
-In-Reply-To: <15120@nixpkgs.nixlore.dev>
-References: <15120@nixpkgs.nixlore.dev>
+Subject: Rust no longer builds from snapshots
+Date: Tue, 03 May 2016 21:48:19 +0000
+Message-ID: <15199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15120#issuecomment-216663066
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15199
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It isn't really broken though. It builds, it runs, etc. It's just a matter of choosing the right fork of PopcornTime. There are 3 of them, I recently switched to PopcornTime CE, as it seemed more up to date at the time. Both PopcornTime CE and PopcornTime Official now both seem questionable forks.
+Details: https://github.com/rust-lang/rust/commit/02538d463a350f5c3658f7aabefca16eb599d31c
 
-Butter indeed seems like the right way to go, but it doesn't have any stable releases yet.
+Do we want to build beta and master from rustc in nixpkgs now?
 
-Until Butter doesn't have a stable release, removing the PopcornTime package is probably the right thing to do, even though it'll be inconvenient and will probably confuse existing users.
+cc @abbradar @wizeman
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15199
