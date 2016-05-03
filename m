@@ -1,15 +1,30 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Haskell GHC 8.0.1-rc4 configuration updates
-Date: Tue, 03 May 2016 12:35:00 +0000
-Message-ID: <15167.c216514066@nixpkgs.nixlore.dev>
-In-Reply-To: <15167@nixpkgs.nixlore.dev>
-References: <15167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Rspamd+rmilter update
+Date: Tue, 03 May 2016 12:36:39 +0000
+Message-ID: <15188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15167#issuecomment-216514066
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15188
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The page says that the PR is not rebased: "This branch has conflicts that must be resolved". You probably need to update your copy of the master branch first.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15188
+base-commit: e681d9f51e878f21fa305e12ec3fd67a52651d7c
