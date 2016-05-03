@@ -1,28 +1,31 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xfce4-whiskermenu-plugin: 1.5.2 -> 1.5.3
-Date: Tue, 03 May 2016 22:17:16 +0000
-Message-ID: <15201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xfce4-whiskermenu-plugin: the xfce4-panel binary is in ${xfce4panel.out}
+Date: Tue, 03 May 2016 22:17:17 +0000
+Message-ID: <15201.patch.518b9abfd5db@nixpkgs.nixlore.dev>
+In-Reply-To: <15201@nixpkgs.nixlore.dev>
+References: <15201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15201/commits/518b9abfd5db370d9e446a5741e4c14122aed4fd
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/15201
-base-commit: b1bf11881a9e2f17c410f5ba8d03756daf71c975
+ pkgs/desktops/xfce/panel-plugins/xfce4-whiskermenu-plugin.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-whiskermenu-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-whiskermenu-plugin.nix
+index ff4e89a23cf3..8ba542b398e2 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-whiskermenu-plugin.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-whiskermenu-plugin.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+ 
+   preFixup = ''
+     substituteInPlace $out/bin/xfce4-popup-whiskermenu \
+-      --replace $out/bin/xfce4-panel ${xfce4panel}/bin/xfce4-panel
++      --replace $out/bin/xfce4-panel ${xfce4panel.out}/bin/xfce4-panel
+   '';
+ 
+   meta = {
