@@ -1,32 +1,38 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bind: 9.10.3-P4 -> 9.10.4
-Date: Tue, 03 May 2016 03:02:38 +0000
-Message-ID: <15180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bind: 9.10.3-P4 -> 9.10.4
+Date: Tue, 03 May 2016 03:02:39 +0000
+Message-ID: <15180.patch.19ce448380af@nixpkgs.nixlore.dev>
+In-Reply-To: <15180@nixpkgs.nixlore.dev>
+References: <15180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15180/commits/19ce448380af5dfc5f8254ca0470807c543fdca7
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/dns/bind/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Everything builds, at least $out/bin/host seems to work :8ball: :wink:
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15180
-base-commit: be3d012da424d4efb2e3d23a0f7a4559377397a6
+diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
+index 61ca93184dd6..ac96b3c353aa 100644
+--- a/pkgs/servers/dns/bind/default.nix
++++ b/pkgs/servers/dns/bind/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, openssl, libtool, perl, libxml2 }:
+ 
+-let version = "9.10.3-P4"; in
++let version = "9.10.4"; in
+ 
+ stdenv.mkDerivation rec {
+   name = "bind-${version}";
+ 
+   src = fetchurl {
+     url = "http://ftp.isc.org/isc/bind9/${version}/${name}.tar.gz";
+-    sha256 = "0giys46ifypysf799w9v58kbaz1v3fbdzw3s212znifzzfsl9h1a";
++    sha256 = "0mmhzi4483mkak47wj255a36g3v0yilxwfwlbckr1hssinri5m7q";
+   };
+ 
+   patches = [ ./libressl.patch ./remove-mkdir-var.patch ];
