@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler: 0.36.0 -> 0.43.0
-Date: Tue, 03 May 2016 22:44:49 +0000
-Message-ID: <15203.c216687365@nixpkgs.nixlore.dev>
-In-Reply-To: <15203@nixpkgs.nixlore.dev>
-References: <15203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update nginx to 1.10.0
+Date: Tue, 03 May 2016 22:47:41 +0000
+Message-ID: <15195.c216687953@nixpkgs.nixlore.dev>
+In-Reply-To: <15195@nixpkgs.nixlore.dev>
+References: <15195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15203#issuecomment-216687365
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15195#issuecomment-216687953
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @wkennington, @ttuegel and @vcunat to be potential reviewers
+This of course has the weird side-effect of `nginxUnstable` being older than `nginx`.
