@@ -1,15 +1,16 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A number of texlive-new packages have hash mismatches
-Date: Tue, 03 May 2016 13:57:13 +0000
-Message-ID: <15183.closed.1462283833@nixpkgs.nixlore.dev>
-In-Reply-To: <15183@nixpkgs.nixlore.dev>
-References: <15183@nixpkgs.nixlore.dev>
+Subject: Re: Popcorn Time is missing runtime dependencies
+Date: Tue, 03 May 2016 14:10:35 +0000
+Message-ID: <15120.c216540593@nixpkgs.nixlore.dev>
+In-Reply-To: <15120@nixpkgs.nixlore.dev>
+References: <15120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15183
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15120#issuecomment-216540593
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I've marked it as broken for now, next step is removal.
+EDIT: unless this gets resolved somehow.
