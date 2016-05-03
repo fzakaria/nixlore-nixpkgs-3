@@ -1,53 +1,36 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gtk-xfce-engine: add support to Gtk3
-Date: Tue, 03 May 2016 18:21:18 +0000
-Message-ID: <15197.patch.f0da9ff4128c@nixpkgs.nixlore.dev>
-In-Reply-To: <15197@nixpkgs.nixlore.dev>
-References: <15197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] iptables: 1.4.21 -> 1.6.0
+Date: Tue, 03 May 2016 18:32:34 +0000
+Message-ID: <15198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15197/commits/f0da9ff4128c1c4d3fbee2c4691adcac4bc24e6f
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15198
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/xfce/core/gtk-xfce-engine.nix | 6 ++++--
- pkgs/desktops/xfce/default.nix              | 2 +-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/desktops/xfce/core/gtk-xfce-engine.nix b/pkgs/desktops/xfce/core/gtk-xfce-engine.nix
-index 25ba1e252d46..6e5ac7c55ea1 100644
---- a/pkgs/desktops/xfce/core/gtk-xfce-engine.nix
-+++ b/pkgs/desktops/xfce/core/gtk-xfce-engine.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, intltool, gtk }:
-+{ stdenv, fetchurl, pkgconfig, intltool, gtk, withGtk3 ? false, gtk3 }:
- 
- stdenv.mkDerivation rec {
-   p_name  = "gtk-xfce-engine";
-@@ -11,7 +11,9 @@ stdenv.mkDerivation rec {
-   };
-   name = "${p_name}-${ver_maj}.${ver_min}";
- 
--  buildInputs = [ pkgconfig intltool gtk ];
-+  buildInputs = [ pkgconfig intltool gtk ] ++ stdenv.lib.optional withGtk3 gtk3;
-+  
-+  configureFlags = stdenv.lib.optional withGtk3 "--enable-gtk3";
- 
-   meta = {
-     homepage = http://www.xfce.org/;
-diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-index 96e6c55162a5..3ea3721362bc 100644
---- a/pkgs/desktops/xfce/default.nix
-+++ b/pkgs/desktops/xfce/default.nix
-@@ -21,7 +21,7 @@ xfce_self = rec { # the lines are very long but it seems better than the even-od
- 
-   exo             = callPackage ./core/exo.nix { };
-   garcon          = callPackage ./core/garcon.nix { };
--  gtk_xfce_engine = callPackage ./core/gtk-xfce-engine.nix { }; # ToDo: when should be used?
-+  gtk_xfce_engine = callPackage ./core/gtk-xfce-engine.nix { withGtk3 = true; }; # ToDo: when should be used?
-   libxfce4ui      = callPackage ./core/libxfce4ui.nix { };
-   libxfce4ui_gtk3 = libxfce4ui.override { withGtk3 = true; };
-   libxfce4util    = callPackage ./core/libxfce4util.nix { };
+---
+
+**! Do not merge without #15196 !**
+This was already here but reverted because of a bug in connman.
+The bug is now fixed (See #15196), so we can reintroduce the chance.
+
+I'm not sure if I've done it correctly (cherry-picking the original commit or if i should have reverted the "reverts update") :grey_question:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15198
+base-commit: 980bca286e4bc509fb4321b75481d9e683e5a1b4
