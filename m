@@ -1,40 +1,81 @@
 From: "Svein Ove Aas" <sveina@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mono: Update libX11 location
-Date: Tue, 03 May 2016 22:37:09 +0000
-Message-ID: <15202.patch.1fb5c216cf87@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ckan: Init at 1.16.1
+Date: Tue, 03 May 2016 22:37:10 +0000
+Message-ID: <15202.patch.5aede0ada39e@nixpkgs.nixlore.dev>
 In-Reply-To: <15202@nixpkgs.nixlore.dev>
 References: <15202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15202/commits/1fb5c216cf87799d91cb16323ee4706c7e24f4b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15202/commits/5aede0ada39ed477b9dd2f48e9e2944dcdff44c0
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/mono/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/games/ckan/default.nix     | 42 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/games/ckan/default.nix
 
-diff --git a/pkgs/development/compilers/mono/default.nix b/pkgs/development/compilers/mono/default.nix
-index 709f0f557889..54e76c731a14 100644
---- a/pkgs/development/compilers/mono/default.nix
-+++ b/pkgs/development/compilers/mono/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/games/ckan/default.nix b/pkgs/games/ckan/default.nix
+new file mode 100644
+index 000000000000..1465a65a2bd9
+--- /dev/null
++++ b/pkgs/games/ckan/default.nix
+@@ -0,0 +1,42 @@
++{ stdenv, fetchFromGitHub, makeWrapper, perl, mono, gtk }:
++
++stdenv.mkDerivation rec {
++  name = "ckan-${version}";
++  version = "1.16.1";
++
++  src = fetchFromGitHub {
++    owner = "KSP-CKAN";
++    repo = "CKAN";
++    rev = "v${version}";
++    sha256 = "0lfvl8w09lakz35szp5grfvhq8xx486f5igvj1m6azsql4n929lg";
++  };
++
++  buildInputs = [ makeWrapper perl mono gtk ];
++
++  postPatch = ''
++    substituteInPlace bin/build \
++      --replace /usr/bin/perl ${perl}/bin/perl
++  '';
++
++  # Tests don't currently work, as they try to write into /var/empty.
++  doCheck = false;
++  checkTarget = "test";
++
++  installPhase = ''
++    mkdir -p $out/bin
++    for exe in *.exe; do
++      install -m 0644 $exe $out/bin
++      makeWrapper ${mono}/bin/mono $out/bin/$(basename $exe .exe) \
++        --add-flags $out/bin/$exe \
++        --set LD_LIBRARY_PATH ${gtk.out}/lib
++    done
++  '';
++
++  meta = {
++    description = "Mod manager for Kerbal Space Program";
++    homepage = https://github.com/KSP-CKAN/CKAN;
++    license = stdenv.lib.licenses.mit;
++    maintainers = [ stdenv.lib.maintainers.Baughn ];
++    platforms = stdenv.lib.platforms.all;
++  };    
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d278b5d24194..a6dfa2bcfcba 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14762,6 +14762,8 @@ in
  
-   # In fact I think this line does not help at all to what I
-   # wanted to achieve: have mono to find libgdiplus automatically
--  configureFlags = "--x-includes=${libX11}/include --x-libraries=${libX11}/lib --with-libgdiplus=${libgdiplus}/lib/libgdiplus.so ${llvmOpts}";
-+  configureFlags = "--x-includes=${libX11.dev}/include --x-libraries=${libX11.out}/lib --with-libgdiplus=${libgdiplus}/lib/libgdiplus.so ${llvmOpts}";
+   chocolateDoom = callPackage ../games/chocolate-doom { };
  
-   # Attempt to fix this error when running "mcs --version":
-   # The file /nix/store/xxx-mono-2.4.2.1/lib/mscorlib.dll is an invalid CIL image
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-   # http://www.mono-project.com/Config_DllMap
-   postBuild = ''
-     find . -name 'config' -type f | while read i; do
--        sed -i "s@libX11.so.6@${libX11}/lib/libX11.so.6@g" $i
-+        sed -i "s@libX11.so.6@${libX11.out}/lib/libX11.so.6@g" $i
-         sed -i "s@/.*libgdiplus.so@${libgdiplus}/lib/libgdiplus.so@g" $i
-     done
-   '';
++  ckan = callPackage ../games/ckan { };
++
+   cockatrice = qt5.callPackage ../games/cockatrice {  };
+ 
+   confd = goPackages.confd.bin // { outputs = [ "bin" ]; };
