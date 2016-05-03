@@ -1,15 +1,22 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.neovim: 0.0.38 -> 0.1.7
-Date: Tue, 03 May 2016 09:57:55 +0000
-Message-ID: <15163.c216484438@nixpkgs.nixlore.dev>
-In-Reply-To: <15163@nixpkgs.nixlore.dev>
-References: <15163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Just strip everything by default
+Date: Tue, 03 May 2016 09:59:28 +0000
+Message-ID: <15087.c216484719@nixpkgs.nixlore.dev>
+In-Reply-To: <15087@nixpkgs.nixlore.dev>
+References: <15087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15163#issuecomment-216484438
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15087#issuecomment-216484719
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The travis failure looks related nonetheless :)
+@peti, Look no further, the issue is obviously in the patch as it overrides $out
+
+``` diff
++            if out=$(strip $commonStripFlags $stripFlags "$f" 2>&1); then
+```
+
+I need to make my variables local!
+I will submit a better version soon, but feel free to do it before me if you feel so.
