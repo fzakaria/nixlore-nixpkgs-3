@@ -1,22 +1,15 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asciidoctor: Init at 1.5.4
-Date: Wed, 04 May 2016 20:02:45 +0000
-Message-ID: <15135.c216984749@nixpkgs.nixlore.dev>
-In-Reply-To: <15135@nixpkgs.nixlore.dev>
-References: <15135@nixpkgs.nixlore.dev>
+Subject: Re: fetchFromGithub packages should imply github url in metadata
+Date: Wed, 04 May 2016 20:02:51 +0000
+Message-ID: <15227.c216984779@nixpkgs.nixlore.dev>
+In-Reply-To: <15227@nixpkgs.nixlore.dev>
+References: <15227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15135#issuecomment-216984749
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15227#issuecomment-216984779
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This isn't working for me, it can't find a mirror for `asciidoctor-latex`:
-
-```
-error: cannot download asciidoctor-latex-1.5.0.6.dev.gem from any mirror
-builder for ‘/nix/store/0jfnhv9s40knjy07mab90sb2cl0z9dvn-asciidoctor-latex-1.5.0.6.dev.gem.drv’ failed with exit code 1
-```
-
-[The URL](https://rubygems.global.ssl.fastly.net/gems/asciidoctor-latex-1.5.0.6.dev.gem) returns a 404 as well.
+perhaps instead there is need for a linter then? at least i'd think that manually fixing the definitions is error prone and easy to forget
