@@ -1,35 +1,40 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amarok: add pcre as a dependency to fix failing build
-Date: Wed, 04 May 2016 07:38:05 +0000
-Message-ID: <15210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amarok: add pcre as a dependency to fix failing build
+Date: Wed, 04 May 2016 07:38:06 +0000
+Message-ID: <15210.patch.8c02de135fc8@nixpkgs.nixlore.dev>
+In-Reply-To: <15210@nixpkgs.nixlore.dev>
+References: <15210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15210/commits/8c02de135fc8cdef456723ea0e5a8f5cdb4f031c
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-## 
-
-```
-[ 61%] Linking CXX shared module ../../../../../../lib/amarok_collection-mysqlecollection.so
-/nix/store/s0kpgl8a101lkymj599f5a04s4wflf5s-binutils-2.26-dev/bin/ld: cannot find -lpcre
-collect2: error: ld returned 1 exit status
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/15210
-base-commit: eecd06409f2c6cb93d54e63d26ee352b93719a7a
+ pkgs/applications/audio/amarok/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/amarok/default.nix b/pkgs/applications/audio/amarok/default.nix
+index aec2768e4505..f70974427444 100644
+--- a/pkgs/applications/audio/amarok/default.nix
++++ b/pkgs/applications/audio/amarok/default.nix
+@@ -2,7 +2,7 @@
+ , qtscriptgenerator, gettext, curl , libxml2, mysql, taglib
+ , taglib_extras, loudmouth , kdelibs , qca2, libmtp, liblastfm, libgpod
+ , phonon , strigi, soprano, qjson, ffmpeg, libofa, nepomuk_core ? null
+-, lz4, lzo, snappy, libaio
++, lz4, lzo, snappy, libaio, pcre
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     qtscriptgenerator stdenv.cc.libc gettext curl libxml2 mysql.lib
+     taglib taglib_extras loudmouth kdelibs phonon strigi soprano qca2
+     libmtp liblastfm libgpod qjson ffmpeg libofa nepomuk_core
+-    lz4 lzo snappy libaio
++    lz4 lzo snappy libaio pcre
+   ];
+ 
+   # This is already fixed upstream, will be release in 2.9
