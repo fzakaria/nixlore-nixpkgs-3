@@ -1,15 +1,15 @@
-From: "yacinehmito" <yacinehmito@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asciidoctor: Init at 1.5.4
-Date: Wed, 04 May 2016 11:25:35 +0000
-Message-ID: <15135.c216832968@nixpkgs.nixlore.dev>
-In-Reply-To: <15135@nixpkgs.nixlore.dev>
-References: <15135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Just strip everything by default
+Date: Wed, 04 May 2016 11:42:20 +0000
+Message-ID: <15087.c216835975@nixpkgs.nixlore.dev>
+In-Reply-To: <15087@nixpkgs.nixlore.dev>
+References: <15087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15135#issuecomment-216832968
-X-GitHub-Login: yacinehmito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15087#issuecomment-216835975
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to add a whitelist attribute to bundlerEnv but finally decided to go the ugly route and delete manually the unneeded executables. It's much simpler and doesn't require to list the extensions.
+I reverted the patch in 397c75aeb41dbf1b885782c9a31670c87372f561.
