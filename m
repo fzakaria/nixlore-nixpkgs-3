@@ -1,19 +1,19 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust no longer builds from snapshots
-Date: Wed, 04 May 2016 12:07:31 +0000
-Message-ID: <15199.c216840872@nixpkgs.nixlore.dev>
-In-Reply-To: <15199@nixpkgs.nixlore.dev>
-References: <15199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Just strip everything by default
+Date: Wed, 04 May 2016 12:10:05 +0000
+Message-ID: <15087.c216841323@nixpkgs.nixlore.dev>
+In-Reply-To: <15087@nixpkgs.nixlore.dev>
+References: <15087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15199#issuecomment-216840872
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15087#issuecomment-216841323
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I envision something like this:
-1. Use [binary stable release](https://www.rust-lang.org/downloads.html) to bootstrap our stable version.
-2. Use stable version to build beta and master.
+Yes, seems better as the fix has complications.
+Now that I am testing it properly, it appears that stripping an empty file for example is not safe.
+if the file contains only a line break, then strip fails with a "File truncated" error.
 
-I don't have much time now to look at it, but I suppose it won't be very hard -- rename "snapshot" to "bootstrap" or something like this for clarity, change URL and the first point is done. The second point is the actual improvement (less usage of binary blobs) and may require a bit more work (but I think should be simple, too).
+So this patch also requires small adjustments in other derivations.
