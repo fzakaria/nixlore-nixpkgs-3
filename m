@@ -1,15 +1,28 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust no longer builds from snapshots
-Date: Wed, 04 May 2016 12:12:27 +0000
-Message-ID: <15199.c216841711@nixpkgs.nixlore.dev>
-In-Reply-To: <15199@nixpkgs.nixlore.dev>
-References: <15199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce4-cpufreq-plugin: 1.1.1 -> 1.1.3
+Date: Wed, 04 May 2016 12:13:09 +0000
+Message-ID: <15215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15199#issuecomment-216841711
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15215
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yea, that's what I meant. The only downside is that a from-source build of rustcMaster would take forever, but that shouldn't really matter to anyone.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15215
+base-commit: 6179aaece6c79fecaad1a4e308d9a36751049b63
