@@ -1,15 +1,22 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium somehow tries to read `~/.nixpkgs/config.nix` during `nixos-rebuild build`
-Date: Wed, 04 May 2016 20:02:19 +0000
-Message-ID: <15225.c216984626@nixpkgs.nixlore.dev>
-In-Reply-To: <15225@nixpkgs.nixlore.dev>
-References: <15225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] asciidoctor: Init at 1.5.4
+Date: Wed, 04 May 2016 20:02:45 +0000
+Message-ID: <15135.c216984749@nixpkgs.nixlore.dev>
+In-Reply-To: <15135@nixpkgs.nixlore.dev>
+References: <15135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15225#issuecomment-216984626
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15135#issuecomment-216984749
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aszlig: I'm testing the above referenced commit. If it works we can either merge this or something more permanent?
+This isn't working for me, it can't find a mirror for `asciidoctor-latex`:
+
+```
+error: cannot download asciidoctor-latex-1.5.0.6.dev.gem from any mirror
+builder for ‘/nix/store/0jfnhv9s40knjy07mab90sb2cl0z9dvn-asciidoctor-latex-1.5.0.6.dev.gem.drv’ failed with exit code 1
+```
+
+[The URL](https://rubygems.global.ssl.fastly.net/gems/asciidoctor-latex-1.5.0.6.dev.gem) returns a 404 as well.
