@@ -1,15 +1,30 @@
-From: "purefn" <purefn@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: notify-osd no longer builds
-Date: Wed, 04 May 2016 21:17:17 +0000
-Message-ID: <15074.c217005528@nixpkgs.nixlore.dev>
-In-Reply-To: <15074@nixpkgs.nixlore.dev>
-References: <15074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qjackctl: 4.0 -> 4.2, qt4 -> qt5
+Date: Wed, 04 May 2016 21:51:15 +0000
+Message-ID: <15233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15074#issuecomment-217005528
-X-GitHub-Login: purefn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15233
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezgeg, @groxxda, I understand there is possibly a bigger issue at play here and it should be solved in a proper way, but I'm wondering if you could tell me the one off changes required to notify-osd specifically working here. I'm not up to speed on all the changes from the closure-size merge and can't seem to wrap my head around what is necessary.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15233
+base-commit: df310048e5f4a516663bf8c5a74029b54813a7f3
