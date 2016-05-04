@@ -1,19 +1,19 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird: 38.7.1 -> 45.0
-Date: Wed, 04 May 2016 14:14:32 +0000
-Message-ID: <15218.c216878196@nixpkgs.nixlore.dev>
-In-Reply-To: <15218@nixpkgs.nixlore.dev>
-References: <15218@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.stack seems to have incorrect runtime dependencies
+Date: Wed, 04 May 2016 14:28:18 +0000
+Message-ID: <15216.c216882333@nixpkgs.nixlore.dev>
+In-Reply-To: <15216@nixpkgs.nixlore.dev>
+References: <15216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15218#issuecomment-216878196
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15216#issuecomment-216882333
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think we've had a preference for ESR releases for Thunderbird, so this is fine for master at least.
-
-Then I misread dac1791fb5661eaf06355982135c4674d0e6e4e3. Good!
-
-I'm rebuilding and will test with `--disable-gconf`. OK to merge if that works?
+Stack is not just an executable -- it's also a library and that library is what is pulling in 1GB worth of dependencies. Just run
+```
+tree $(nix-build --no-out-link "<nixpkgs>" -A haskellPackages.stack)
+```
+and you'll see that the store path for stack contains lots and lots of other stuff in addition to the executable itself.
