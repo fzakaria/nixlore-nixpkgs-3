@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Multi architecture ISO
-Date: Wed, 04 May 2016 09:12:35 +0000
-Message-ID: <15206.c216805107@nixpkgs.nixlore.dev>
-In-Reply-To: <15206@nixpkgs.nixlore.dev>
-References: <15206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] ruby: update 2.3 series to 2.3.1
+Date: Wed, 04 May 2016 09:31:08 +0000
+Message-ID: <15181.merged.1462354268@nixpkgs.nixlore.dev>
+In-Reply-To: <15181@nixpkgs.nixlore.dev>
+References: <15181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15206#issuecomment-216805107
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15181
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But how is doubling the size of the ISO an improvement for the average user?
+Merged into master as 007ea84222f31ee96202ad96d68446ce2795e387.
