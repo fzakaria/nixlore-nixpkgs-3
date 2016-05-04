@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Just strip everything by default
-Date: Wed, 04 May 2016 11:42:20 +0000
-Message-ID: <15087.c216835975@nixpkgs.nixlore.dev>
-In-Reply-To: <15087@nixpkgs.nixlore.dev>
-References: <15087@nixpkgs.nixlore.dev>
+Subject: Re: Multi architecture ISO
+Date: Wed, 04 May 2016 11:55:32 +0000
+Message-ID: <15206.c216838698@nixpkgs.nixlore.dev>
+In-Reply-To: <15206@nixpkgs.nixlore.dev>
+References: <15206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15087#issuecomment-216835975
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15206#issuecomment-216838698
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I reverted the patch in 397c75aeb41dbf1b885782c9a31670c87372f561.
+Perhaps it's not.
+
+The main benefit is that the user doesn't have to know if they need 32 or 64. Although it seems more and more safe to just assume 64bit.
