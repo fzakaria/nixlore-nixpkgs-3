@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpm: fix build error with chroot
-Date: Wed, 04 May 2016 09:49:45 +0000
-Message-ID: <15212.c216815062@nixpkgs.nixlore.dev>
-In-Reply-To: <15212@nixpkgs.nixlore.dev>
-References: <15212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ati-drivers: package update
+Date: Wed, 04 May 2016 09:55:12 +0000
+Message-ID: <15207.c216816676@nixpkgs.nixlore.dev>
+In-Reply-To: <15207@nixpkgs.nixlore.dev>
+References: <15207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15212#issuecomment-216815062
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15207#issuecomment-216816676
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra, @copumpkin and @dezgeg to be potential reviewers
+Well the patch itself is fine, I'm running it now. I can cherry pick the better version after I've tried it out if you like.
