@@ -1,15 +1,16 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autojump: include a way to find the share dir
-Date: Wed, 04 May 2016 19:32:11 +0000
-Message-ID: <15213.c216975524@nixpkgs.nixlore.dev>
-In-Reply-To: <15213@nixpkgs.nixlore.dev>
-References: <15213@nixpkgs.nixlore.dev>
+Subject: fetchFromGithub packages should imply github url in metadata
+Date: Wed, 04 May 2016 19:40:55 +0000
+Message-ID: <15227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15213#issuecomment-216975524
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15227
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does it make sense to add the doc as a package note like that ? ^
+i just stumbled upon a few packages lacking the url in the metadata, - fetch-from-github could provide something to automate taking that over as a nice default
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15227
