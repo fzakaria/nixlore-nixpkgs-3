@@ -1,19 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Just strip everything by default
-Date: Wed, 04 May 2016 12:10:05 +0000
-Message-ID: <15087.c216841323@nixpkgs.nixlore.dev>
-In-Reply-To: <15087@nixpkgs.nixlore.dev>
-References: <15087@nixpkgs.nixlore.dev>
+Subject: Re: Rust no longer builds from snapshots
+Date: Wed, 04 May 2016 12:12:27 +0000
+Message-ID: <15199.c216841711@nixpkgs.nixlore.dev>
+In-Reply-To: <15199@nixpkgs.nixlore.dev>
+References: <15199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15087#issuecomment-216841323
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15199#issuecomment-216841711
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, seems better as the fix has complications.
-Now that I am testing it properly, it appears that stripping an empty file for example is not safe.
-if the file contains only a line break, then strip fails with a "File truncated" error.
-
-So this patch also requires small adjustments in other derivations.
+Yea, that's what I meant. The only downside is that a from-source build of rustcMaster would take forever, but that shouldn't really matter to anyone.
