@@ -1,17 +1,15 @@
-From: "m-a-t" <m-a-t@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lsof-4.87 fails on Mac OS X 10.9
-Date: Sun, 24 Apr 2016 20:16:00 +0000
-Message-ID: <4778.c214030571@nixpkgs.nixlore.dev>
-In-Reply-To: <4778@nixpkgs.nixlore.dev>
-References: <4778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grsecurity: enable GRKERNSEC_NO_SIMULT_CONNECT by default
+Date: Wed, 04 May 2016 01:57:36 +0000
+Message-ID: <4937.c216719618@nixpkgs.nixlore.dev>
+In-Reply-To: <4937@nixpkgs.nixlore.dev>
+References: <4937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4778#issuecomment-214030571
-X-GitHub-Login: m-a-t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4937#issuecomment-216719618
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my fresh nix installation on Mac OS 10.11, "nix-env -i lsof" still fails (see [output.txt](https://github.com/NixOS/nixpkgs/files/233637/output.txt)). By now, I assume the pure stdenv is used, so XCode shouldn't make a difference anymore.
-
-git-annex seems to be no more available, but this is another issue.
+Pushed an alternative implementation at da767356f275785950c9847428b60be2d6753943
