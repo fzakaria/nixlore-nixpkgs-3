@@ -1,20 +1,32 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Multi architecture ISO
-Date: Wed, 04 May 2016 05:38:05 +0000
-Message-ID: <15206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ati-drivers: package update
+Date: Wed, 04 May 2016 05:49:42 +0000
+Message-ID: <15207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15206
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15207
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-I'm just leaving this here as a reminder for me. Basically, Arch Linux is able to publish ISOs that run on both 64 and 32 bit modes. It should be possible with NixOS using Syslinux's ifcpu64.c32. Getting it to work with EFI should be fairly straightforward as well using the EFI standard directory structure.
-
-It will probably increase ISO sizes by as much as double but it be able to remain under 1GB for nixos-minimal. In addition, we won't have to serve two architectures.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15206
+
+cc @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15207
+base-commit: 1ac8374e95fa63d05b5cedd234484bed4f757fb5
