@@ -1,19 +1,30 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ali-abrar" <ali-abrar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.stack seems to have incorrect runtime dependencies
-Date: Wed, 04 May 2016 14:28:18 +0000
-Message-ID: <15216.c216882333@nixpkgs.nixlore.dev>
-In-Reply-To: <15216@nixpkgs.nixlore.dev>
-References: <15216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rxvt_unicode: 9.21 -> 9.22
+Date: Wed, 04 May 2016 14:49:42 +0000
+Message-ID: <15219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15216#issuecomment-216882333
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15219
+X-GitHub-Login: ali-abrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stack is not just an executable -- it's also a library and that library is what is pulling in 1GB worth of dependencies. Just run
-```
-tree $(nix-build --no-out-link "<nixpkgs>" -A haskellPackages.stack)
-```
-and you'll see that the store path for stack contains lots and lots of other stuff in addition to the executable itself.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ X ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ X ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ X ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ X ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15219
+base-commit: 0f1293a4883d967b39410e131753f40dc38496ca
