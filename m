@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Haskell GHC 8.0.1-rc4 configuration updates
-Date: Wed, 04 May 2016 11:06:36 +0000
-Message-ID: <15167.merged.1462359996@nixpkgs.nixlore.dev>
-In-Reply-To: <15167@nixpkgs.nixlore.dev>
-References: <15167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lp_solve: fixed build error due to defining isnan
+Date: Wed, 04 May 2016 11:16:15 +0000
+Message-ID: <15214.c216831442@nixpkgs.nixlore.dev>
+In-Reply-To: <15214@nixpkgs.nixlore.dev>
+References: <15214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15167
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15214#issuecomment-216831442
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6179aaece6c79fecaad1a4e308d9a36751049b63.
+Thanks. Is the source containing another tarball ? I don't really understand what' going on with the double unpacking.
