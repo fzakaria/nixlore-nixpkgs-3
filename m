@@ -1,15 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: GitKraken
-Date: Wed, 04 May 2016 08:18:56 +0000
-Message-ID: <14875.c216779690@nixpkgs.nixlore.dev>
-In-Reply-To: <14875@nixpkgs.nixlore.dev>
-References: <14875@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.Yi is broken
+Date: Wed, 04 May 2016 09:12:20 +0000
+Message-ID: <14967.c216804952@nixpkgs.nixlore.dev>
+In-Reply-To: <14967@nixpkgs.nixlore.dev>
+References: <14967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14875#issuecomment-216779690
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14967#issuecomment-216804952
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I, too, consider open issues such as this one as wasteful. I cannot remember a single case where such a package request was solved by anyone.
+> [nix-shell:~/src/haskell/yi]$ gcc --print-file-name=libstdc++.so
+> libstdc++.so
+
+This really seems the root cause of all this, probably a regression since splitting `gcc`.
