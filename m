@@ -1,12 +1,12 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] pythonPackages.notebook: 4.1.0 -> 4.2.0
-Date: Thu, 05 May 2016 22:04:24 +0000
-Message-ID: <15249.patch.6f9645e4267e@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] pythonPackages.ipyparallel: 5.0.0 -> 5.0.1
+Date: Thu, 05 May 2016 22:04:25 +0000
+Message-ID: <15249.patch.bfe001e210b2@nixpkgs.nixlore.dev>
 In-Reply-To: <15249@nixpkgs.nixlore.dev>
 References: <15249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15249/commits/6f9645e4267e8fb80865d68a57fd6dfda8423642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15249/commits/bfe001e210b239a6d50e8ac52edceff797b636df
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7d5de855e176..646366e56559 100644
+index 646366e56559..b17c088d0910 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13203,12 +13203,12 @@ in modules // {
+@@ -10759,12 +10759,12 @@ in modules // {
    };
  
-   notebook = buildPythonPackage rec {
--    version = "4.1.0";
-+    version = "4.2.0";
-     name = "notebook-${version}";
+   ipyparallel = buildPythonPackage rec {
+-    version = "5.0.0";
++    version = "5.0.1";
+     name = "ipyparallel-${version}";
  
      src = pkgs.fetchurl {
-       url = "mirror://pypi/n/notebook/${name}.tar.gz";
--      sha256 = "b597437ba33538221008e21fea71cd01eda9da1515ca3963d7c74e44f4b03d90";
-+      sha256 = "113d0548ky0fwa7h950ijkwi1cnpc46l9cdmjr3kjj3vqwb4j371";
+       url = "mirror://pypi/i/ipyparallel/${name}.tar.gz";
+-      sha256 = "ffa7e2e29fdc4844b3c1721f46b42eee5a1abe5cbb851ccf79d0f4f89b9fe21a";
++      sha256 = "1cpydbm1k02y5m4grp0c1z5lbgkpp5f4xp3j5v49g9lmd70ikqs8";
      };
  
-     LC_ALL = "en_US.UTF-8";
+     buildInputs = with self; [ nose ];
