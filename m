@@ -1,15 +1,15 @@
-From: "ragnard" <ragnard@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rkt: 1.4.0 -> 1.5.1
-Date: Thu, 05 May 2016 12:40:01 +0000
-Message-ID: <15237.c217142613@nixpkgs.nixlore.dev>
-In-Reply-To: <15237@nixpkgs.nixlore.dev>
-References: <15237@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Amazon_AMIs_seem_to_expect_=E2=89=A5_20GB_of_EBS_storage?=
+Date: Thu, 05 May 2016 12:57:10 +0000
+Message-ID: <15148.c217145388@nixpkgs.nixlore.dev>
+In-Reply-To: <15148@nixpkgs.nixlore.dev>
+References: <15148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15237#issuecomment-217142613
-X-GitHub-Login: ragnard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15148#issuecomment-217145388
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+@obadz Looks good to me.
