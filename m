@@ -1,19 +1,15 @@
-From: "laktak" <laktak@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cargo from nix "Failed to resolve address for https"
-Date: Thu, 05 May 2016 21:16:08 +0000
-Message-ID: <15232.c217282416@nixpkgs.nixlore.dev>
-In-Reply-To: <15232@nixpkgs.nixlore.dev>
-References: <15232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] factorio: 0.12.29 -> 0.12.33
+Date: Thu, 05 May 2016 21:17:21 +0000
+Message-ID: <15204.c217282735@nixpkgs.nixlore.dev>
+In-Reply-To: <15204@nixpkgs.nixlore.dev>
+References: <15204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15232#issuecomment-217282416
-X-GitHub-Login: laktak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15204#issuecomment-217282735
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you running this on OS X? Like I said, if I run it on Ubuntu it works but fails on OS X (with or without nix-shell).
-
-> I'm running on 007ea84
-
-Is that the channel or the package? How do I find out what I am using?
+Okay, that should be no problem really. I don't think this has too many users and those users are probably experienced enough to override the version to their needs.
