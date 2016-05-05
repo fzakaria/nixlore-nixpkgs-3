@@ -1,15 +1,24 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bittorrentsync: broken url on 16.03
-Date: Thu, 05 May 2016 22:22:34 +0000
-Message-ID: <15250.c217297049@nixpkgs.nixlore.dev>
-In-Reply-To: <15250@nixpkgs.nixlore.dev>
-References: <15250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsndfile: pass AudioToolbox framework on darwin
+Date: Thu, 05 May 2016 22:48:05 +0000
+Message-ID: <15251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15250#issuecomment-217297049
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15251
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it makes sense to backport the updates on master anyway, which would make this unnecessary.
+###### Things done
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  ## \- [ ] Linux
+
+The libsndfile build system wants this framework when building on
+darwin.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15251
+base-commit: 249dcabb33bfa2db2f7a8568c1662069d29f1f44
