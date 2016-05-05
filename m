@@ -1,32 +1,41 @@
-From: "Kosyrev Serge" <_deepfire@feelingofgreen.ru>
+From: "yacinehmito" <yacinehmito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ghc8 | config: freer: jailbreak
-Date: Thu, 05 May 2016 10:17:50 +0000
-Message-ID: <15239.patch.a6a23d3a5528@nixpkgs.nixlore.dev>
-In-Reply-To: <15239@nixpkgs.nixlore.dev>
-References: <15239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asciidoctor: Bumped yanked dependency
+Date: Thu, 05 May 2016 10:27:49 +0000
+Message-ID: <15240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15239/commits/a6a23d3a55282256544df3a574522df3d8202b59
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15240
+X-GitHub-Login: yacinehmito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-8.0.x.nix | 3 +++
- 1 file changed, 3 insertions(+)
+The previously used asciidoctor-latex version was removed upstream, causing a 404 error.
+See https://github.com/NixOS/nixpkgs/pull/15135#issuecomment-216984749
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.0.x.nix
-index 43600fed7766..c12b3a375c61 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.0.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.0.x.nix
-@@ -86,6 +86,9 @@ self: super: {
- 
-   force-layout   = doJailbreak super.force-layout;
- 
-+  # packaged 0.2.2.6 is missing: base >=4.7 && <4.9
-+  freer          = doJailbreak super.freer;
-+
-   # Partial fixes released in 1.20.5 upstream, full fixes only in git
-   linear         = pkgs.haskell.lib.overrideCabal super.linear (oldAttrs: {
-     editedCabalFile = null;
+As it is a development version, things can get unstable. If this happens again, it might be
+worth to downgrade or remove the dependency.
+
+concurrent-ruby also updated.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+asciidoctor-latex: 1.5.0.6.dev -> 1.5.0.8.dev
+See NixOS/nixpkgs/pull/15135#issuecomment-216984749
+This optional dependency may be removed if this happens too often
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15240
+base-commit: 323825f96778903895cfcc69a57459efe26a3c61
