@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: GitKraken
-Date: Thu, 05 May 2016 12:52:18 +0000
-Message-ID: <14875.c217144524@nixpkgs.nixlore.dev>
-In-Reply-To: <14875@nixpkgs.nixlore.dev>
-References: <14875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: add default php.ini
+Date: Thu, 05 May 2016 17:16:04 +0000
+Message-ID: <15018.merged.1462468564@nixpkgs.nixlore.dev>
+In-Reply-To: <15018@nixpkgs.nixlore.dev>
+References: <15018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14875#issuecomment-217144524
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15018
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my experience, opening similar tickets almost never helps to fulfill them. (If I discount motivating the author, and that seem to have failed in this case ;-)
+Merged into master as 23fd70b71951b7b1446d7803e714bf55a291d694.
