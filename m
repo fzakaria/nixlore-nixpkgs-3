@@ -1,43 +1,84 @@
-From: "Sven Keidel" <svenkeidel@googlemail.com>
+From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Move fonts directory to brogues share directory
+Subject: [PATCH 1/1] popcorntime: removed package as discussed in #15120
 Date: Thu, 05 May 2016 19:12:43 +0000
-Message-ID: <15244.patch.024289001211@nixpkgs.nixlore.dev>
-In-Reply-To: <15244@nixpkgs.nixlore.dev>
-References: <15244@nixpkgs.nixlore.dev>
+Message-ID: <15245.patch.1b2fb84d758a@nixpkgs.nixlore.dev>
+In-Reply-To: <15245@nixpkgs.nixlore.dev>
+References: <15245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15244/commits/024289001211b0cd5b06ad9ce7fcf9b94b071b9e
-X-GitHub-Login: svenkeidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15245/commits/1b2fb84d758a82295c6f7dd385313624d0ae228b
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/brogue/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../video/popcorntime/default.nix             | 45 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 2 files changed, 47 deletions(-)
+ delete mode 100644 pkgs/applications/video/popcorntime/default.nix
 
-diff --git a/pkgs/games/brogue/default.nix b/pkgs/games/brogue/default.nix
-index 0c89c84b1d32..c401809b5a69 100644
---- a/pkgs/games/brogue/default.nix
-+++ b/pkgs/games/brogue/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   prePatch = ''
-     sed -i Makefile -e 's,LIBTCODDIR=.*,LIBTCODDIR=${libtcod},g' \
-                     -e 's,sdl-config,${SDL}/bin/sdl-config,g'
--    sed -i src/platform/tcod-platform.c -e "s,fonts/font,$out/bin/fonts/font,g"
-+    sed -i src/platform/tcod-platform.c -e "s,fonts/font,$out/share/brogue/fonts/font,g"
-     make clean
-     rm -rf src/libtcod*
-   '';
-@@ -20,8 +20,9 @@ stdenv.mkDerivation rec {
-   buildInputs = [ SDL ncurses binutils libtcod ];
- 
-   installPhase = ''
+diff --git a/pkgs/applications/video/popcorntime/default.nix b/pkgs/applications/video/popcorntime/default.nix
+deleted file mode 100644
+index 5b71f9901e15..000000000000
+--- a/pkgs/applications/video/popcorntime/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ lib, stdenv, fetchurl, makeWrapper, nwjs, zip }:
+-
+-let
+-  arch = if stdenv.system == "x86_64-linux" then "l64"
+-    else if stdenv.system == "i686-linux"   then "l32" 
+-    else throw "Unsupported system ${stdenv.system}";
+-
+-in stdenv.mkDerivation rec {
+-  name = "popcorntime-${version}";
+-  version = "0.4.0";
+-  build = "2";
+-
+-  src = fetchurl {
+-    url = "http://popcorntime.ag/download.php?file=popcorn-time-community-v${version}-${build}-${arch}.tar.xz";
+-    sha256 =
+-      if arch == "l64"
+-      then "0a68d0a81d8e97c94afa0c75209056ee4b8486f400854c952bd3ad7251bd80c9"
+-      else "b311c312a29d408a7c661a271d1f3a8fc83865d8a204cf026ee87e9ac173874d";
+-  };
+-
+-  dontPatchELF = true;
+-  sourceRoot = ".";
+-  buildInputs  = [ zip makeWrapper ];
+-
+-  buildPhase = ''
+-    rm Popcorn-Time
+-    cat ${nwjs}/bin/nw nw.pak > Popcorn-Time
+-    chmod 555 Popcorn-Time
+-  '';
+-
+-  installPhase = ''
 -    mkdir -p $out/bin
--    cp -r bin/* $out/bin/
-+    install -m 555 -D bin/brogue $out/bin/brogue
-+    mkdir -p $out/share/brogue
-+    cp -r bin/fonts $out/share/brogue/
-   '';
+-    cp -r * $out/
+-    makeWrapper $out/Popcorn-Time $out/bin/popcorntime
+-  '';
+-
+-  meta = with stdenv.lib; {
+-    homepage = https://popcorntime.sh/;
+-    description = "An application that streams movies and TV shows from torrents";
+-    license = stdenv.lib.licenses.gpl3;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ bobvanderlinden rnhmjoj ];
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 47743e7b20a3..646a886f90b8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2937,8 +2937,6 @@ in
  
-   meta = with stdenv.lib; {
+   polkit_gnome = callPackage ../tools/security/polkit-gnome { };
+ 
+-  popcorntime = callPackage ../applications/video/popcorntime { nwjs = nwjs_0_12; };
+-
+   ponysay = callPackage ../tools/misc/ponysay { };
+ 
+   popfile = callPackage ../tools/text/popfile { };
