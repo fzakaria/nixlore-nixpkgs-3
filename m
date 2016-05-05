@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepass: fix warning about missing GTK
-Date: Thu, 05 May 2016 18:14:17 +0000
-Message-ID: <15238.c217230798@nixpkgs.nixlore.dev>
-In-Reply-To: <15238@nixpkgs.nixlore.dev>
-References: <15238@nixpkgs.nixlore.dev>
+Subject: Re: Cargo from nix "Failed to resolve address for https"
+Date: Thu, 05 May 2016 18:36:29 +0000
+Message-ID: <15232.c217236664@nixpkgs.nixlore.dev>
+In-Reply-To: <15232@nixpkgs.nixlore.dev>
+References: <15232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15238#issuecomment-217230798
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15232#issuecomment-217236664
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks !
+is your `$SSL_CERT_FILE` set to something sane?
