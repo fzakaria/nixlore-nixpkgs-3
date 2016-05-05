@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: add default php.ini
-Date: Thu, 05 May 2016 17:16:04 +0000
-Message-ID: <15018.merged.1462468564@nixpkgs.nixlore.dev>
-In-Reply-To: <15018@nixpkgs.nixlore.dev>
-References: <15018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] httpretty: working build for python3
+Date: Thu, 05 May 2016 17:59:56 +0000
+Message-ID: <14983.c217227164@nixpkgs.nixlore.dev>
+In-Reply-To: <14983@nixpkgs.nixlore.dev>
+References: <14983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14983#issuecomment-217227164
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23fd70b71951b7b1446d7803e714bf55a291d694.
+@adnelson one way to move things along is to always build things in a sandbox & build affected packages. That lowers the bar for merging things.
