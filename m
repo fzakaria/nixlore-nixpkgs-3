@@ -1,30 +1,15 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rkt: 1.4.0 -> 1.5.1
-Date: Thu, 05 May 2016 10:03:17 +0000
-Message-ID: <15237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkt: 1.4.0 -> 1.5.1
+Date: Thu, 05 May 2016 10:03:18 +0000
+Message-ID: <15237.c217116794@nixpkgs.nixlore.dev>
+In-Reply-To: <15237@nixpkgs.nixlore.dev>
+References: <15237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15237
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15237#issuecomment-217116794
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15237
-base-commit: df310048e5f4a516663bf8c5a74029b54813a7f3
+By analyzing the blame information on this pull request, we identified @ragnard, @kragniz and @colemickens to be potential reviewers
