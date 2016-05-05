@@ -1,36 +1,43 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Sven Keidel" <svenkeidel@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] popcorntime: removed package as discussed in #15120
-Date: Thu, 05 May 2016 19:12:42 +0000
-Message-ID: <15245@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Move fonts directory to brogues share directory
+Date: Thu, 05 May 2016 19:12:43 +0000
+Message-ID: <15244.patch.024289001211@nixpkgs.nixlore.dev>
+In-Reply-To: <15244@nixpkgs.nixlore.dev>
+References: <15244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15245
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15244/commits/024289001211b0cd5b06ad9ce7fcf9b94b071b9e
+X-GitHub-Login: svenkeidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/brogue/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-The Popcorntime project has been split into 3 forks. Two of those forks are questionable and it is unsure which one to use reliably. The last fork (project Butter) doesn't have a stable release yet.
-
-That is why this package can be removed.
-
-cc @joachifm
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15245
-base-commit: 50b7a542fe6bef2ef0340b6e4710022cf526c8aa
+diff --git a/pkgs/games/brogue/default.nix b/pkgs/games/brogue/default.nix
+index 0c89c84b1d32..c401809b5a69 100644
+--- a/pkgs/games/brogue/default.nix
++++ b/pkgs/games/brogue/default.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   prePatch = ''
+     sed -i Makefile -e 's,LIBTCODDIR=.*,LIBTCODDIR=${libtcod},g' \
+                     -e 's,sdl-config,${SDL}/bin/sdl-config,g'
+-    sed -i src/platform/tcod-platform.c -e "s,fonts/font,$out/bin/fonts/font,g"
++    sed -i src/platform/tcod-platform.c -e "s,fonts/font,$out/share/brogue/fonts/font,g"
+     make clean
+     rm -rf src/libtcod*
+   '';
+@@ -20,8 +20,9 @@ stdenv.mkDerivation rec {
+   buildInputs = [ SDL ncurses binutils libtcod ];
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp -r bin/* $out/bin/
++    install -m 555 -D bin/brogue $out/bin/brogue
++    mkdir -p $out/share/brogue
++    cp -r bin/fonts $out/share/brogue/
+   '';
+ 
+   meta = with stdenv.lib; {
