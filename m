@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Additional travis checks
-Date: Thu, 05 May 2016 20:20:19 +0000
-Message-ID: <15118.c217266598@nixpkgs.nixlore.dev>
-In-Reply-To: <15118@nixpkgs.nixlore.dev>
-References: <15118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flamerobin: init at 0.9.3.1
+Date: Thu, 05 May 2016 20:33:54 +0000
+Message-ID: <15247.c217270035@nixpkgs.nixlore.dev>
+In-Reply-To: <15247@nixpkgs.nixlore.dev>
+References: <15247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15118#issuecomment-217266598
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15247#issuecomment-217270035
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm not too far, I hope: https://github.com/NixOS/hydra/pull/280
+Thanks for your contribution. I just left to tiny fixes, just ping me when they are done.
