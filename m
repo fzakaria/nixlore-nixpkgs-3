@@ -1,12 +1,12 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] pythonPackages.traitlets: 4.1.0 -> 4.2.1
-Date: Thu, 05 May 2016 22:04:20 +0000
-Message-ID: <15249.patch.d9231ee06af8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] pythonPackages.jupyer_core: 4.0.6 -> 4.1.0
+Date: Thu, 05 May 2016 22:04:21 +0000
+Message-ID: <15249.patch.c2530db6a6ba@nixpkgs.nixlore.dev>
 In-Reply-To: <15249@nixpkgs.nixlore.dev>
 References: <15249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15249/commits/d9231ee06af89f275d1dd970623af8f11293aab6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15249/commits/c2530db6a6bad952acf5ec3d0a08c6dfacf83265
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4796f33c82cb..9b0fa9dc416e 100644
+index 9b0fa9dc416e..6c04a89e93fd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21682,12 +21682,12 @@ in modules // {
+@@ -11149,12 +11149,12 @@ in modules // {
    };
  
-   traitlets = buildPythonPackage rec {
--    version = "4.1.0";
-+    version = "4.2.1";
-     name = "traitlets-${version}";
+   jupyter_core = buildPythonPackage rec {
+-    version = "4.0.6";
++    version = "4.1.0";
+     name = "jupyter_core-${version}";
  
      src = pkgs.fetchurl {
-       url = "mirror://pypi/t/traitlets/${name}.tar.gz";
--      sha256 = "440e38dfa5d2a26c086d4b427cfb7aed17d0a2dca78bce90c33354da2592af5b";
-+      sha256 = "1h0aryjiqz2f3ykcjb34k5wz6bmzyp5cll7r4k08yfvji4ya7svn";
+       url = "mirror://pypi/j/jupyter_core/${name}.tar.gz";
+-      sha256 = "96a68a3b1d018ff7776270b26b7cb0cfd7a18a53ef2061421daff435707d198c";
++      sha256 = "04xxqa2m8yjpzxb2szbym6ngycyrmhymyy2vp2s6vi9kkikz0shl";
      };
  
-     buildInputs = with self; [ nose mock ];
+     buildInputs = with self; [ pytest mock ];
