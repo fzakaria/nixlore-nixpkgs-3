@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-neovim: 0.0.38 -> 0.1.7
-Date: Wed, 04 May 2016 22:51:21 +0000
-Message-ID: <14958.closed.1462402281@nixpkgs.nixlore.dev>
-In-Reply-To: <14958@nixpkgs.nixlore.dev>
-References: <14958@nixpkgs.nixlore.dev>
+Subject: Re: playonlinux can't find libgobject
+Date: Thu, 05 May 2016 00:49:48 +0000
+Message-ID: <14914.c217049281@nixpkgs.nixlore.dev>
+In-Reply-To: <14914@nixpkgs.nixlore.dev>
+References: <14914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14958
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14914#issuecomment-217049281
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+That bug was closed a month ago, but I was still having the issue with HEAD a week and a half ago, so I don't think it's the same bug.
