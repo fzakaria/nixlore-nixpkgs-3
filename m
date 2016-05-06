@@ -1,18 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python: support installing wheels
-Date: Fri, 06 May 2016 16:41:00 +0000
-Message-ID: <15010.c217493741@nixpkgs.nixlore.dev>
-In-Reply-To: <15010@nixpkgs.nixlore.dev>
-References: <15010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install: mkdir /run/user/0
+Date: Fri, 06 May 2016 16:43:51 +0000
+Message-ID: <14759.c217494377@nixpkgs.nixlore.dev>
+In-Reply-To: <14759@nixpkgs.nixlore.dev>
+References: <14759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15010#issuecomment-217493741
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14759#issuecomment-217494377
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm 's branch is https://github.com/zimbatm/nixpkgs/commits/python-wheels
-I'm glad you've improved it even further. 
-
-What do you think about detecting the format and choosing wheel/setuptools based on that? I like that approach although, thinking a bit further about when we would like to have e.g. generated lists of sources/hashes, it would be nice to be able to choose what to pick - wheel or setuptools source.
+I have the feeling that this fix is hiding another issue that I don't understand right now. How hard is it for you to reproduce the bug ? `/run/user/1000` is a tmpfs on my system, probably mounted by systemd.
