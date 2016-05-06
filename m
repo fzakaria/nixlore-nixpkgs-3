@@ -1,15 +1,18 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: only add "/nix" if it exists
-Date: Fri, 06 May 2016 16:40:46 +0000
-Message-ID: <14722.c217493684@nixpkgs.nixlore.dev>
-In-Reply-To: <14722@nixpkgs.nixlore.dev>
-References: <14722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Python: support installing wheels
+Date: Fri, 06 May 2016 16:41:00 +0000
+Message-ID: <15010.c217493741@nixpkgs.nixlore.dev>
+In-Reply-To: <15010@nixpkgs.nixlore.dev>
+References: <15010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14722#issuecomment-217493684
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15010#issuecomment-217493741
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks ! Could be better but it's already an improvement.
+@zimbatm 's branch is https://github.com/zimbatm/nixpkgs/commits/python-wheels
+I'm glad you've improved it even further. 
+
+What do you think about detecting the format and choosing wheel/setuptools based on that? I like that approach although, thinking a bit further about when we would like to have e.g. generated lists of sources/hashes, it would be nice to be able to choose what to pick - wheel or setuptools source.
