@@ -1,15 +1,25 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "lo1tuma" <lo1tuma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] display/desktop managers: change enable to enums
-Date: Fri, 06 May 2016 10:12:36 +0000
-Message-ID: <15096.c217403819@nixpkgs.nixlore.dev>
-In-Reply-To: <15096@nixpkgs.nixlore.dev>
-References: <15096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs: 6.0.0 -> 6.1.0
+Date: Fri, 06 May 2016 11:13:40 +0000
+Message-ID: <15265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15096#issuecomment-217403819
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15265
+X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd drop the `nullOr` if there is no difference between `null` and `[ ]`.
+###### Things done
+- Built on platform(s)
+  - [x] OS X
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+[Release Notes](https://nodejs.org/en/blog/release/v6.1.0/)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15265
+base-commit: 8729bd8bb99ee47abb788590eb6a9260fbdc64ca
