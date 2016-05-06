@@ -1,31 +1,17 @@
-From: "Wei Tang" <hi@that.world>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] input-method module: use xim for GTK Fcitx
-Date: Fri, 06 May 2016 00:15:18 +0000
-Message-ID: <15254.patch.54a1ae305f93@nixpkgs.nixlore.dev>
-In-Reply-To: <15254@nixpkgs.nixlore.dev>
-References: <15254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iproute2: 4.3.0 -> 4.5.0
+Date: Fri, 06 May 2016 01:09:39 +0000
+Message-ID: <15193.c217322812@nixpkgs.nixlore.dev>
+In-Reply-To: <15193@nixpkgs.nixlore.dev>
+References: <15193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15254/commits/54a1ae305f93556c573ab3fe737cfcbcee939582
-X-GitHub-Login: sorpaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15193#issuecomment-217322812
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/i18n/input-method/fcitx.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The commt log is quite readable and it's only a few pages for the two 4.5.0 and 4.4.0: https://git.kernel.org/cgit/linux/kernel/git/shemminger/iproute2.git/log/?h=v4.5.0
 
-diff --git a/nixos/modules/i18n/input-method/fcitx.nix b/nixos/modules/i18n/input-method/fcitx.nix
-index 8e31743504f1..6e91a9a3e0a9 100644
---- a/nixos/modules/i18n/input-method/fcitx.nix
-+++ b/nixos/modules/i18n/input-method/fcitx.nix
-@@ -35,7 +35,7 @@ in
-     environment.systemPackages = [ fcitxPackage ];
- 
-     environment.variables = {
--      GTK_IM_MODULE = "fcitx";
-+      GTK_IM_MODULE = "xim";
-       QT_IM_MODULE  = "fcitx";
-       XMODIFIERS    = "@im=fcitx";
-     };
+I've tested 4.5. Seems to work properly and the commits do not indicate any breaking changes to me.
