@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: heroku fails to run due to invalid interpreter
-Date: Fri, 06 May 2016 09:26:51 +0000
-Message-ID: <15262.c217395851@nixpkgs.nixlore.dev>
-In-Reply-To: <15262@nixpkgs.nixlore.dev>
-References: <15262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir: 1.2.4 -> 1.2.5
+Date: Fri, 06 May 2016 09:27:08 +0000
+Message-ID: <15263.c217395945@nixpkgs.nixlore.dev>
+In-Reply-To: <15263@nixpkgs.nixlore.dev>
+References: <15263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15262#issuecomment-217395851
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15263#issuecomment-217395945
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, it looks more like the `heroku` package is a ruby script that then downloads a go binary, which then depending on which subcomming is being called, either handles it itself or calls back out to another program (the binary with the invalid interpreter). Yikes. Which kind of makes me wonder if this actually ever worked?
+merged as e880316
