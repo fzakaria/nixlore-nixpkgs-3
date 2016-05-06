@@ -1,15 +1,30 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bviplus: Does not build
-Date: Fri, 06 May 2016 14:36:25 +0000
-Message-ID: <15270.c217457347@nixpkgs.nixlore.dev>
-In-Reply-To: <15270@nixpkgs.nixlore.dev>
-References: <15270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gradle: 2.12 -> 2.13
+Date: Fri, 06 May 2016 14:53:02 +0000
+Message-ID: <15273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15270#issuecomment-217457347
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15273
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could be due to new inline semantics. Similar issues have been fixed by either `-fgnu89-inline` or specifying a pre C11 std.
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15273
+base-commit: 50d915c758efca9237144d64312289e012c049ef
