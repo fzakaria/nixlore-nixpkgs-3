@@ -1,17 +1,17 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "srp" <srp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk: darwin compatibility
-Date: Fri, 06 May 2016 20:11:33 +0000
-Message-ID: <14749.c217546430@nixpkgs.nixlore.dev>
-In-Reply-To: <14749@nixpkgs.nixlore.dev>
-References: <14749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install: mkdir /run/user/0
+Date: Fri, 06 May 2016 21:04:02 +0000
+Message-ID: <14759.c217558016@nixpkgs.nixlore.dev>
+In-Reply-To: <14759@nixpkgs.nixlore.dev>
+References: <14759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14749#issuecomment-217546430
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14759#issuecomment-217558016
+X-GitHub-Login: srp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @viric, I know the patch looks gnarly, but almost all of it (the `postConfigure` step) is adding a system library to the link command for various tests. Specifically, the tests don't compile if they don't link with a proper CoreFoundation.framework, rather than the very limited CF contained in nixpkgs.
+Yeah, I can still reproduce it. I install using `nixos-minimal-16.03.581.e409886-x86_64` (for whatever reason it seems to happen a lot more under minimal then under graphical). I basically follow the steps outlined in "Chapter 2. Installing NixOS". At the `configuration.nix` step, I do the minimal required thing suggested by the documentation, which is uncommenting the `boot.loader.grub.device`.
 
-The key part functionality-wise is the branch in `buildInputs` to properly support darwin. If you'd prefer, it might be possible to skip building the tests altogether to avoid all that `sed` stuff, or they could be moved into a patch file.
+It does smell like some kind of a race to me where for some reason a package is needing the directory before systemd has been setup or started, but I don't know what's actually going on, so that could be way off.
