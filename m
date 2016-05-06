@@ -1,15 +1,15 @@
-From: "sorpaas" <sorpaas@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx input method do not work on unstable and 16.03
-Date: Fri, 06 May 2016 00:24:51 +0000
-Message-ID: <14019.c217317055@nixpkgs.nixlore.dev>
-In-Reply-To: <14019@nixpkgs.nixlore.dev>
-References: <14019@nixpkgs.nixlore.dev>
+Subject: Re: Add MAINTAINERS file + associated policy / tools
+Date: Fri, 06 May 2016 09:10:43 +0000
+Message-ID: <13602.c217392923@nixpkgs.nixlore.dev>
+In-Reply-To: <13602@nixpkgs.nixlore.dev>
+References: <13602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14019#issuecomment-217317055
-X-GitHub-Login: sorpaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13602#issuecomment-217392923
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does #15254 fix the issue?
+Links to closely related stuff: https://github.com/kragniz/nixbot and [its announcement](http://permalink.gmane.org/gmane.linux.distributions.nixos/20301).
