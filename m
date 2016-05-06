@@ -1,30 +1,37 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pharo-vm5: 2016.04.04 -> 2016.05.04
-Date: Fri, 06 May 2016 08:04:29 +0000
-Message-ID: <15261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pharo-vm5: 2016.04.04 -> 2016.05.04
+Date: Fri, 06 May 2016 08:04:30 +0000
+Message-ID: <15261.patch.7e3f222e7d65@nixpkgs.nixlore.dev>
+In-Reply-To: <15261@nixpkgs.nixlore.dev>
+References: <15261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15261/commits/7e3f222e7d65719b890ff3fc7cc1de1c46502c09
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/pharo/vm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15261
-base-commit: a06e3b96f82ea38a97477447c2c432ee8240807c
+diff --git a/pkgs/development/pharo/vm/default.nix b/pkgs/development/pharo/vm/default.nix
+index 2dc3cbc3ff99..0ebbb34f8ae7 100644
+--- a/pkgs/development/pharo/vm/default.nix
++++ b/pkgs/development/pharo/vm/default.nix
+@@ -16,12 +16,12 @@ rec {
+   };
+ 
+   pharo-spur = pharo-vm-build rec {
+-    version = "2016.04.04";
++    version = "2016.05.04";
+     name = "pharo-vm-spur-i386-${version}";
+     binary-basename = "pharo-spur-vm";
+     src = fetchurl {
+       url = "${base-url}/pharo-vm-spur-${version}.tar.bz2";
+-      sha256 = "1kmf782vdk9xbzi2yn1vpzksv8m04ry8n2ih16jhcihibxzcmz23";
++      sha256 = "01xvpcp9mslxmfjpi43jhgf8jnx20dqngwrfyi838il61128hwq2";
+     };
+   };
+ }
