@@ -1,37 +1,17 @@
-From: "Damien Cassou" <damien@cassou.me>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pharo-vm5: 2016.04.04 -> 2016.05.04
-Date: Fri, 06 May 2016 08:04:30 +0000
-Message-ID: <15261.patch.7e3f222e7d65@nixpkgs.nixlore.dev>
-In-Reply-To: <15261@nixpkgs.nixlore.dev>
-References: <15261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Ipython updates
+Date: Fri, 06 May 2016 08:04:31 +0000
+Message-ID: <15249.c217375271@nixpkgs.nixlore.dev>
+In-Reply-To: <15249@nixpkgs.nixlore.dev>
+References: <15249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15261/commits/7e3f222e7d65719b890ff3fc7cc1de1c46502c09
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15249#issuecomment-217375271
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/pharo/vm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I don't think this will work because notebook 4.2 depends on `entrypoint`, which is the reason I went after flit/wheel installing :-)
 
-diff --git a/pkgs/development/pharo/vm/default.nix b/pkgs/development/pharo/vm/default.nix
-index 2dc3cbc3ff99..0ebbb34f8ae7 100644
---- a/pkgs/development/pharo/vm/default.nix
-+++ b/pkgs/development/pharo/vm/default.nix
-@@ -16,12 +16,12 @@ rec {
-   };
- 
-   pharo-spur = pharo-vm-build rec {
--    version = "2016.04.04";
-+    version = "2016.05.04";
-     name = "pharo-vm-spur-i386-${version}";
-     binary-basename = "pharo-spur-vm";
-     src = fetchurl {
-       url = "${base-url}/pharo-vm-spur-${version}.tar.bz2";
--      sha256 = "1kmf782vdk9xbzi2yn1vpzksv8m04ry8n2ih16jhcihibxzcmz23";
-+      sha256 = "01xvpcp9mslxmfjpi43jhgf8jnx20dqngwrfyi838il61128hwq2";
-     };
-   };
- }
+Installing flit/wheel: https://github.com/NixOS/nixpkgs/pull/15010
