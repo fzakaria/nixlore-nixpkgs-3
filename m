@@ -1,30 +1,32 @@
-From: "nshalman" <nshalman@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: policycoreutils: need to fix path to pkexec in system-config-selinux
-Date: Fri, 06 May 2016 14:16:54 +0000
-Message-ID: <15271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] radare2: 0.9.7 -> 0.10.2
+Date: Fri, 06 May 2016 14:31:57 +0000
+Message-ID: <15272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15271
-X-GitHub-Login: nshalman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15272
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-system-config-selinux has corrected paths for bash and the final python script to be invoked but has an uncorrected "/usr/bin/pkexec" in it.
-
-I think this is a red herring in terms of what I'm actually working on, but I figured I should report it anyway.
-If anyone ever wants to be able to build an selinux enabled NixOS system with a graphical desktop it would probably nice to have this be fixed.
-
-Priority: low
-### Steps to reproduce
-- Install policycoreutils
-- attempt to invoke system-config-selinux
-## Technical details
-- System: NixOS netboot media built on from nixpkgs master 
-- Nix version: 1.11.2 
-- Nixpkgs version: master branch
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15271
+
+Still WIP. Might solve #15269
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15272
+base-commit: 61dba074c7eac1f41b84089f9e05c75caa10ff8e
