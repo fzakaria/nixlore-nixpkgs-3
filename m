@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 2.12 -> 2.13
-Date: Fri, 06 May 2016 14:53:04 +0000
-Message-ID: <15273.c217463494@nixpkgs.nixlore.dev>
-In-Reply-To: <15273@nixpkgs.nixlore.dev>
-References: <15273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radare2: 0.9.7 -> 0.10.2
+Date: Fri, 06 May 2016 14:56:02 +0000
+Message-ID: <15272.c217464890@nixpkgs.nixlore.dev>
+In-Reply-To: <15272@nixpkgs.nixlore.dev>
+References: <15272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15273#issuecomment-217463494
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15272#issuecomment-217464890
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @volhovM, @reltuk and @MarcWeber to be potential reviewers
+I added a new package: `libuna` which is (or seems to be) required by `radare2`. I don't know why it does not build yet, help is appreciated!
