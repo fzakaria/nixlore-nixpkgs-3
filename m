@@ -1,30 +1,37 @@
-From: "couchemar" <couchemar@users.noreply.github.com>
+From: "Andrey Pavlov" <couchemar@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hub: 2.2.2 -> 2.2.3
-Date: Fri, 06 May 2016 07:55:47 +0000
-Message-ID: <15260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hub: 2.2.2 -> 2.2.3
+Date: Fri, 06 May 2016 07:55:48 +0000
+Message-ID: <15260.patch.f5668437ab50@nixpkgs.nixlore.dev>
+In-Reply-To: <15260@nixpkgs.nixlore.dev>
+References: <15260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15260/commits/f5668437ab50a24d51f14dafebda243d7098cdc7
 X-GitHub-Login: couchemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/git-and-tools/hub/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15260
-base-commit: a06e3b96f82ea38a97477447c2c432ee8240807c
+diff --git a/pkgs/applications/version-management/git-and-tools/hub/default.nix b/pkgs/applications/version-management/git-and-tools/hub/default.nix
+index af08aac066dd..551843d68e58 100644
+--- a/pkgs/applications/version-management/git-and-tools/hub/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/hub/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "hub-${version}";
+-  version = "2.2.2";
++  version = "2.2.3";
+ 
+   src = fetchgit {
+     url = https://github.com/github/hub.git;
+     rev = "refs/tags/v${version}";
+-    sha256 = "147rsh8zkqv6iqx3q7wzszfqlv65qj3hm3264ma042g7naf8hkwr";
++    sha256 = "0iwpy50jvb8w3nn6q857j9c3k7bp17azj8yc5brh04dpkyfysm02";
+   };
+ 
+ 
