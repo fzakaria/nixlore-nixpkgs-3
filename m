@@ -1,15 +1,15 @@
-From: "svenkeidel" <svenkeidel@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add expressions for the rogue-like brogue and libtcod
-Date: Fri, 06 May 2016 08:20:34 +0000
-Message-ID: <15244.c217378948@nixpkgs.nixlore.dev>
-In-Reply-To: <15244@nixpkgs.nixlore.dev>
-References: <15244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update nginx to 1.10.0
+Date: Fri, 06 May 2016 08:26:15 +0000
+Message-ID: <15195.c217381424@nixpkgs.nixlore.dev>
+In-Reply-To: <15195@nixpkgs.nixlore.dev>
+References: <15195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15244#issuecomment-217378948
-X-GitHub-Login: svenkeidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15195#issuecomment-217381424
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I moved the `fonts` directory to `$out/share/brogue` and it works. Brogue does not need the other files to run.
+I'll alias nginxUnstable to 1.10.0, so someone else (or me) can point it to the next development branch when it appears.
