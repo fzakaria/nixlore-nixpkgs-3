@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "danielpcox" <danielpcox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atom_beta: init at 1.7.0-beta0
-Date: Fri, 06 May 2016 15:47:03 +0000
-Message-ID: <14062.c217480801@nixpkgs.nixlore.dev>
-In-Reply-To: <14062@nixpkgs.nixlore.dev>
-References: <14062@nixpkgs.nixlore.dev>
+Subject: Re: Go doesn't install on darwin (llvm related error about 'aranges')
+Date: Fri, 06 May 2016 15:58:52 +0000
+Message-ID: <14208.c217483663@nixpkgs.nixlore.dev>
+In-Reply-To: <14208@nixpkgs.nixlore.dev>
+References: <14208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14062#issuecomment-217480801
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14208#issuecomment-217483663
+X-GitHub-Login: danielpcox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't recall any issues besidea having to change references of "atom" to "atom-beta".
+It's TestDwarfAranges that's failing,
+https://github.com/golang/go/blob/go1.6.2/src/runtime/runtime-lldb_test.go#L215-L220
+and it seems that the binary output by `go build` doesn't contain this "__debug_aranges" section of the Mach-O binary.
