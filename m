@@ -1,17 +1,30 @@
-From: "dourvaris" <dourvaris@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update libmemcached osx sha256 hash
-Date: Fri, 06 May 2016 07:29:47 +0000
-Message-ID: <15231.c217370216@nixpkgs.nixlore.dev>
-In-Reply-To: <15231@nixpkgs.nixlore.dev>
-References: <15231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pharo-vm: add PharoV50.sources
+Date: Fri, 06 May 2016 07:30:38 +0000
+Message-ID: <15258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15231#issuecomment-217370216
-X-GitHub-Login: dourvaris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15258
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't see what caused it to change, the current libmemcached homebrew is: https://raw.githubusercontent.com/Homebrew/homebrew-core/master/Formula/libmemcached.rb
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The only difference the current one and the one nix has defined is sha1 commits have been changed to sha256.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15258
+base-commit: cb7f378e9c8bc04638fc4815c654f066fa014794
