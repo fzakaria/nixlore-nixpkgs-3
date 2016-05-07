@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "svenkeidel" <svenkeidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bspwm: backport of socket unlink fix to 0.9
-Date: Sat, 07 May 2016 08:34:43 +0000
-Message-ID: <15284.c217620200@nixpkgs.nixlore.dev>
-In-Reply-To: <15284@nixpkgs.nixlore.dev>
-References: <15284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add expressions for the rogue-like brogue and libtcod
+Date: Sat, 07 May 2016 08:35:27 +0000
+Message-ID: <15244.c217620222@nixpkgs.nixlore.dev>
+In-Reply-To: <15244@nixpkgs.nixlore.dev>
+References: <15244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15284#issuecomment-217620200
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15244#issuecomment-217620222
+X-GitHub-Login: svenkeidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @meisternu, @Epitrochoid and @pSub to be potential reviewers
+@joachifm, how about that?
