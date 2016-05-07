@@ -1,105 +1,134 @@
 From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] Use generated org and org-plus-contrib packages.
-Date: Sat, 07 May 2016 20:11:54 +0000
-Message-ID: <15295.patch.a8b3cf466955@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] elpa-packages 2016-05-07
+Date: Sat, 07 May 2016 20:11:55 +0000
+Message-ID: <15295.patch.66e337531d0c@nixpkgs.nixlore.dev>
 In-Reply-To: <15295@nixpkgs.nixlore.dev>
 References: <15295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15295/commits/a8b3cf46695537daec2f258e9e8aafaef75e7807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15295/commits/66e337531d0ce64cd324eb5d740a6715f5938d19
 X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs-modes/org-packages.nix      | 37 +++++++++++++++++++
- pkgs/top-level/emacs-packages.nix             | 18 +++------
- 2 files changed, 42 insertions(+), 13 deletions(-)
- create mode 100644 pkgs/applications/editors/emacs-modes/org-packages.nix
+ .../editors/emacs-modes/elpa-generated.nix    | 54 ++++++++++++-------
+ 1 file changed, 34 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs-modes/org-packages.nix b/pkgs/applications/editors/emacs-modes/org-packages.nix
-new file mode 100644
-index 000000000000..b8543841a7ff
---- /dev/null
-+++ b/pkgs/applications/editors/emacs-modes/org-packages.nix
-@@ -0,0 +1,37 @@
-+/*
-+
-+# Updating
-+
-+To update the list of packages from ELPA,
-+
-+1. Clone https://github.com/ttuegel/emacs2nix
-+2. Run `./org-packages.sh` from emacs2nix
-+3. Copy the new org-packages.json file into Nixpkgs
-+4. `git commit -m "org-packages $(date -Idate)"`
-+
-+*/
-+
-+{ fetchurl, lib, stdenv, texinfo }:
-+
-+self:
-+
-+  let
-+
-+    imported = import ./org-generated.nix {
-+      inherit (self) callPackage;
-+    };
-+
-+    super = imported;
-+
-+    markBroken = pkg: pkg.override {
-+      elpaBuild = args: self.elpaBuild (args // {
-+        meta = (args.meta or {}) // { broken = true; };
-+      });
-+    };
-+
-+    overrides = {
-+    };
-+
-+    orgPackages = super // overrides;
-+
-+  in orgPackages // { inherit orgPackages; }
-diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index 3407a92e6a02..f70f6c37b9bc 100644
---- a/pkgs/top-level/emacs-packages.nix
-+++ b/pkgs/top-level/emacs-packages.nix
-@@ -59,6 +59,10 @@ let
-     inherit lib;
-   };
- 
-+  orgPackages = import ../applications/editors/emacs-modes/org-packages.nix {
-+    inherit fetchurl lib stdenv texinfo;
-+  };
-+
-   emacsWithPackages = import ../build-support/emacs/wrapper.nix {
-     inherit lib lndir makeWrapper stdenv;
-   };
-@@ -1299,19 +1303,6 @@ let
-     };
-   };
- 
--  org-plus-contrib = elpaBuild rec {
--    pname   = "org-plus-contrib";
--    version = "20150406";
--    src = fetchurl {
--      url    = "http://orgmode.org/elpa/${pname}-${version}.tar";
--      sha256 = "1ny2myg4rm75ab2gl5rqrwy7h53q0vv18df8gk3zv13kljj76c6i";
--    };
--    meta = {
--      description = "Notes, TODO lists, projects, and authoring in plain-text with Emacs";
--      license = gpl3Plus;
--    };
--  };
--
-   org-trello = melpaBuild rec {
-     pname = "org-trello";
-     version = "0.7.5";
-@@ -1843,5 +1834,6 @@ in
-     // melpaPackages self
-     // elpaPackages self
-     // melpaStablePackages self
-+    // orgPackages self
-     // packagesFun self
-   )
+diff --git a/pkgs/applications/editors/emacs-modes/elpa-generated.nix b/pkgs/applications/editors/emacs-modes/elpa-generated.nix
+index a54f364b8d43..a5bc86f0ad61 100644
+--- a/pkgs/applications/editors/emacs-modes/elpa-generated.nix
++++ b/pkgs/applications/editors/emacs-modes/elpa-generated.nix
+@@ -81,10 +81,10 @@
+     aggressive-indent = callPackage ({ cl-lib ? null, elpaBuild, emacs, fetchurl, lib }:
+     elpaBuild {
+         pname = "aggressive-indent";
+-        version = "1.6";
++        version = "1.7";
+         src = fetchurl {
+-          url = "https://elpa.gnu.org/packages/aggressive-indent-1.6.el";
+-          sha256 = "1xnxc2x1hbhkbqhp9p3c9azrdm6mr6czqc9pl63phjp9dbslny7i";
++          url = "https://elpa.gnu.org/packages/aggressive-indent-1.7.el";
++          sha256 = "0z2zsw0qnzcabsz2frfsjhfg7qa4nbmprrd41yjfxq62d12wg70m";
+         };
+         packageRequires = [ cl-lib emacs ];
+         meta = {
+@@ -135,10 +135,10 @@
+     arbitools = callPackage ({ cl-lib ? null, elpaBuild, fetchurl, lib }:
+     elpaBuild {
+         pname = "arbitools";
+-        version = "0.70";
++        version = "0.71";
+         src = fetchurl {
+-          url = "https://elpa.gnu.org/packages/arbitools-0.70.el";
+-          sha256 = "129ykqhx26adw0x26wzb4biyr5pnjgqmycsabsag2hzxjd7c92gl";
++          url = "https://elpa.gnu.org/packages/arbitools-0.71.el";
++          sha256 = "1ghf5yla126n7xpn2sc2vg7q8arp7iv2z5f9r9l38vxm6dvnxp50";
+         };
+         packageRequires = [ cl-lib ];
+         meta = {
+@@ -228,10 +228,10 @@
+       }) {};
+     beacon = callPackage ({ elpaBuild, fetchurl, lib, seq }: elpaBuild {
+         pname = "beacon";
+-        version = "1.2.1";
++        version = "1.3.0";
+         src = fetchurl {
+-          url = "https://elpa.gnu.org/packages/beacon-1.2.1.el";
+-          sha256 = "00i0p7azkkk4jpz6dnbkc4rhcvm1q7dg953874ph50fjihwqi1m6";
++          url = "https://elpa.gnu.org/packages/beacon-1.3.0.el";
++          sha256 = "00hab8w01p43iscpr0hh1s2w80ara2y8d5ccz37i2nl54gj8lpw3";
+         };
+         packageRequires = [ seq ];
+         meta = {
+@@ -242,10 +242,10 @@
+     bug-hunter = callPackage ({ cl-lib ? null, elpaBuild, fetchurl, lib, seq }:
+     elpaBuild {
+         pname = "bug-hunter";
+-        version = "1.3";
++        version = "1.3.1";
+         src = fetchurl {
+-          url = "https://elpa.gnu.org/packages/bug-hunter-1.3.el";
+-          sha256 = "1j1d9nml2wl3yj7llykq5k1a81kzb3r4rbn695c0853fk036gk5x";
++          url = "https://elpa.gnu.org/packages/bug-hunter-1.3.1.el";
++          sha256 = "0xplsnmj144r90vxxkmpdxlaq6gyx4ca6iklq60wd0w05fw9q02x";
+         };
+         packageRequires = [ cl-lib seq ];
+         meta = {
+@@ -442,15 +442,15 @@
+           license = lib.licenses.free;
+         };
+       }) {};
+-    debbugs = callPackage ({ elpaBuild, fetchurl, lib, soap-client }:
++    debbugs = callPackage ({ cl-lib ? null, elpaBuild, fetchurl, lib, soap-client }:
+     elpaBuild {
+         pname = "debbugs";
+-        version = "0.9.3";
++        version = "0.9.5";
+         src = fetchurl {
+-          url = "https://elpa.gnu.org/packages/debbugs-0.9.3.tar";
+-          sha256 = "0qj1b5ax80bi5kz6jfi4f5kpirkkc2li8zf18fj86q5ayh3rsgnz";
++          url = "https://elpa.gnu.org/packages/debbugs-0.9.5.tar";
++          sha256 = "1m23rghdykx1fvji6in0xp0bxhjcf7ynm14nl4fhiki2nhhwczxh";
+         };
+-        packageRequires = [ soap-client ];
++        packageRequires = [ cl-lib soap-client ];
+         meta = {
+           homepage = "https://elpa.gnu.org/packages/debbugs.html";
+           license = lib.licenses.free;
+@@ -1257,10 +1257,10 @@
+       }) {};
+     org = callPackage ({ elpaBuild, fetchurl, lib }: elpaBuild {
+         pname = "org";
+-        version = "20160425";
++        version = "20160502";
+         src = fetchurl {
+-          url = "https://elpa.gnu.org/packages/org-20160425.tar";
+-          sha256 = "1slrmy8kpapp36lwk9md7rakl1fw8gi377rfff0ma8n7k5xy7b2a";
++          url = "https://elpa.gnu.org/packages/org-20160502.tar";
++          sha256 = "0li067na4p0k9r4nr6a2vfqygvlmzsdgm5kgg2p60lsvydh43fvw";
+         };
+         packageRequires = [];
+         meta = {
+@@ -1757,6 +1757,20 @@
+           license = lib.licenses.free;
+         };
+       }) {};
++    validate = callPackage ({ cl-lib ? null, elpaBuild, emacs, fetchurl, lib }:
++    elpaBuild {
++        pname = "validate";
++        version = "0.3";
++        src = fetchurl {
++          url = "https://elpa.gnu.org/packages/validate-0.3.el";
++          sha256 = "0nq917217ax5zykzaybv7diz1vgl3y6r8vi7hmz3lzm5dl90jy3m";
++        };
++        packageRequires = [ cl-lib emacs ];
++        meta = {
++          homepage = "https://elpa.gnu.org/packages/validate.html";
++          license = lib.licenses.free;
++        };
++      }) {};
+     vlf = callPackage ({ elpaBuild, fetchurl, lib }: elpaBuild {
+         pname = "vlf";
+         version = "1.7";
