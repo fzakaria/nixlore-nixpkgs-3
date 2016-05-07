@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] setup.sh: substitute uses only valid bash names
-Date: Sat, 07 May 2016 11:09:08 +0000
-Message-ID: <14907.c217629341@nixpkgs.nixlore.dev>
-In-Reply-To: <14907@nixpkgs.nixlore.dev>
-References: <14907@nixpkgs.nixlore.dev>
+Subject: Re: google-chrome-stable has an invalid sha256 hash
+Date: Sat, 07 May 2016 11:23:56 +0000
+Message-ID: <14961.c217629893@nixpkgs.nixlore.dev>
+In-Reply-To: <14961@nixpkgs.nixlore.dev>
+References: <14961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14907#issuecomment-217629341
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14961#issuecomment-217629893
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m preparing a patch for the manual.
+/cc maintainer @msteen.
