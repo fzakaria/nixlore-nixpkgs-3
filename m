@@ -1,29 +1,37 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libewf: build failure
-Date: Sat, 07 May 2016 15:05:08 +0000
-Message-ID: <15289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freerdpUnstable: 1.2.0-beta1+andoid7 -> git master
+Date: Sat, 07 May 2016 15:16:23 +0000
+Message-ID: <15290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15289
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15290
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-libewf fails to build due to errors from undefined libuna symbols
-
-It might be best to update to the latest version of libewf + dependencies: https://github.com/libyal
-
-cc @7c6f434c
-### Steps to reproduce
-
-`nix-build "<nixpkgs>" -A libewf`
-## Technical details
-- System: 16.09-pre-2afb53c6e9384acf (Flounder)
-- Nix version: 1.11.2
-- Nixpkgs version: 16.09-pre-b3a6cd525986d434
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15289
+
+FreeRDP's git master branch has seen many improvements, specifically in
+respects to terminal server gateway support which has been very limited
+in previous versions. Also, the release cycle seems to be very slow
+which makes it difficult to get the newest features and fixes.
+
+Built and tested locally (tested gateway support too which finally works)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15290
+base-commit: 24b046ce0534f3878ef2647dfbdcc0aa2ae5f80c
