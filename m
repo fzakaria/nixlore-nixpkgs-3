@@ -1,15 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add a cleaner way to make package wrappers
-Date: Tue, 26 Apr 2016 12:52:40 +0000
-Message-ID: <13156.closed.1461675160@nixpkgs.nixlore.dev>
-In-Reply-To: <13156@nixpkgs.nixlore.dev>
-References: <13156@nixpkgs.nixlore.dev>
+Subject: Re: `haskellPackages.OpenGLRaw` fails to compile on darwin
+Date: Sat, 07 May 2016 20:06:21 +0000
+Message-ID: <13151.c217665786@nixpkgs.nixlore.dev>
+In-Reply-To: <13151@nixpkgs.nixlore.dev>
+References: <13151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13156
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13151#issuecomment-217665786
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm now seeing this error even with xcode installed :-/
