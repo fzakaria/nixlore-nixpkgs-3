@@ -1,43 +1,97 @@
 From: "Ricardo Ardissone" <ricardo.ardissone@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.sympy: 0.7.6.1 -> 1.0
-Date: Sat, 07 May 2016 18:38:16 +0000
-Message-ID: <15294.patch.f3843aed479a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.mathics: 0.8 -> 0.9
+Date: Sat, 07 May 2016 18:38:17 +0000
+Message-ID: <15294.patch.c4cd453c071a@nixpkgs.nixlore.dev>
 In-Reply-To: <15294@nixpkgs.nixlore.dev>
 References: <15294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15294/commits/f3843aed479aa94279e65ac7b2bcc4714eeaaa5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15294/commits/c4cd453c071a0cd8968ea40a309d95e217fdee75
 X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../mathics/disable_console_tests.patch       | 21 ------------------
+ pkgs/top-level/python-packages.nix            | 22 +++++++++----------
+ 2 files changed, 10 insertions(+), 33 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/mathics/disable_console_tests.patch
 
+diff --git a/pkgs/development/python-modules/mathics/disable_console_tests.patch b/pkgs/development/python-modules/mathics/disable_console_tests.patch
+deleted file mode 100644
+index 6e20686fc41a..000000000000
+--- a/pkgs/development/python-modules/mathics/disable_console_tests.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-These tests require that Mathics already be installed to work,
+-which is not true when nix runs them.
+-
+---- a/test/test_console.py	2015-09-07 21:41:08.530501979 -0700
+-+++ b/test/test_console.py	2015-09-07 21:42:44.082176084 -0700
+-@@ -13,6 +13,7 @@
+-         os.environ["TERM"] = "dumb"
+-         self.console = pexpect.spawn('python2 mathics/main.py --color NOCOLOR')
+- 
+-+    @unittest.expectedFailure
+-     def testLaunch(self):
+-         cons = self.console
+- 
+-@@ -41,6 +42,7 @@
+-             'Quit by pressing CONTROL-D\r\n'
+-             '\r\n')
+- 
+-+    @unittest.expectedFailure
+-     def testPrompt(self):
+-         cons = self.console
+-         cons.expect('Quit by pressing CONTROL-D\r\n\r\n')
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e664ab56703c..7c4adbcfaaf5 100644
+index 7c4adbcfaaf5..577be2168658 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20427,16 +20427,17 @@ in modules // {
-   };
+@@ -11800,17 +11800,15 @@ in modules // {
  
-   sympy = buildPythonPackage rec {
--    name = "sympy-0.7.6.1";
--    disabled = isPy34 || isPy35 || isPyPy;  # some tests fail
-+    name = "sympy-1.0";
- 
-     src = pkgs.fetchurl {
-       url    = "mirror://pypi/s/sympy/${name}.tar.gz";
--      sha256 = "1fc272b51091aabe7d07f1bf9f0a47f3e28657fb2bec52bf3ef0e8f159f5f564";
-+      sha256 = "1bpzjwr9hrr7w88v4vgnj9lr6vxcldc94si13n8xpr1rv08d5b1y";
+   mathics = buildPythonPackage rec {
+     name = "mathics-${version}";
+-    version = "0.8";
++    version = "0.9";
+     src = pkgs.fetchFromGitHub {
+       owner = "mathics";
+       repo = "Mathics";
+       rev = "v${version}";
+-      sha256 = "1hyrxnhxw35vn00k55hp9bkg8vg4dsphrpfg1yg4cn53y78rk1im";
++      sha256 = "0xzz7j8xskj5y6as178mjmm0i2xbhd4q4mwmdnvghpd2aqq3qx1c";
      };
  
-     buildInputs = [ pkgs.glibcLocales ];
+-    disabled = isPy3k;
+-
+-    patches = [ ../development/python-modules/mathics/disable_console_tests.patch ];
++    disabled = isPy26;
  
-+    propagatedBuildInputs = with self; [ mpmath ];
-+
-     preCheck = ''
-       export LANG="en_US.UTF-8"
+     buildInputs = with self; [ pexpect ];
+ 
+@@ -11819,17 +11817,17 @@ in modules // {
      '';
+ 
+     propagatedBuildInputs = with self; [
+-      argparse
+       cython
+-      colorama
+-      dateutil
+-      django_1_6
++      sympy
++      django_1_8
++      ply
+       mpmath
++      dateutil
++      colorama
++      six
++
+       readline
+-      interruptingcow
+-      ply
+       sqlite3
+-      sympy
+     ];
+ 
+     meta = {
