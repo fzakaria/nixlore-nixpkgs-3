@@ -1,56 +1,60 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: grsecurity: Out-of-box experience
-Date: Sat, 07 May 2016 18:38:14 +0000
-Message-ID: <15293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sympy and mathics update
+Date: Sat, 07 May 2016 18:38:15 +0000
+Message-ID: <15294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15293
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15294
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-After switching to the grsecurity kernel with desktop profile, not very many of my daily applications seem to work anymore.
-
-Most importantly, I have to reboot and choose a prior generation to get off the kernel. `nixos-rebuild switch` will fail every time.
-
-Chromium refuses because it cannot properly sandbox.
-
-All of these issues may be user errors, I don't know. But @joachifm had asked me to open this as a bug as the OOB experience is quite poor.
-### Steps to reproduce
-- Switch `kernelPackages = pkgs.linuxPackages_latest;` to `kernelPackages = pkgs.linuxPackages_grsec_desktop_4_5;` in `configuration.nix`, `nixos-rebuild switch`, reboot.
-- `nix-env -i <ANYTHING>` or change the configuration (i.e. switch back to the normal "latest" kernel) and `nixos-rebuild switch`
-
-Both will have similar output to this:
-```
-[Sat 16/05/07 14:53 UTC][pts/0][x86_64/linux-gnu/4.5.3-grsec][5.2]
-<root@nixus:~>
-zsh 1241 # nixos-rebuild switch
-building Nix...
-building the system configuration...
-these derivations will be built:
-  /nix/store/d28r2ck82j4f8wm999wwqfli41mzdpdv-etc-nixos.conf.drv
-  /nix/store/z571d4zz6k7zl1ybz6mg37z3qznbgk6c-unit-systemd-sysctl.service.drv
-  /nix/store/48y2vgy5c8jynq5v5cwxm7w47mkjwhbn-system-units.drv
-  /nix/store/0hgxcb1vkylh6hxv6fbqyb8h2hhrpihr-etc.drv
-  /nix/store/25yw44zlik8libs2azhiww18qhpqkq8q-nixos-system-nixus-16.09pre82794.e936f7d.drv
-building path(s) ‘/nix/store/8zjwnq7j0w892g5djsn7asd55yixw95z-etc-nixos.conf’
-error: while setting up the build environment: cannot unmount real root filesystem: Operation not permitted
-```
-The journal has more details:
-```
-May 07 14:54:09 nixus kernel: grsec: use of CAP_SYS_ADMIN in chroot denied for /nix/store/bg1h0brg33pzs8r72iv6cwiml8kv66s5-nix-1.11.2/bin/nix-daemon[nix-daemon:1292] uid/euid:0/0 gid/egid:0/0, parent /nix/store/bg1h0brg33pzs8r72iv6cwiml8k
-```
-Chromium prints this into the journal, just like Dropbox.
-```
-May 07 14:50:46 nixus kernel: grsec: denied resource overstep by requesting 26 for RLIMIT_NICE against limit 0 for /nix/store/788kcc4ygxs5qnggrapmprbjr59lpcza-chromium-49.0.2623.110/libexec/chromium/chromium[chromium:1105]
-```
-## Technical details
-- System: 16.09pre81686.f1675d9 (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: "16.09pre82794.e936f7d"
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15293
+
+https://pypi.python.org/pypi/Mathics and https://pypi.python.org/pypi/sympy claim support for all python versions on nixpkgs except 2.6 for mathics. Also mathics claims support for pypy.
+
+https://github.com/mathics/Mathics/commit/0b0716bb72bf8be2afa3ead4c76c6a16dcaab29e was added bumping mathics' sympy to 1.0, so it should be safe to do that ourselves?
+
+galgebra is now not a part of sympy https://github.com/sympy/sympy/wiki/release-notes-for-1.0
+
+Sympy's isympy script suggests ipython. possible improvement.
+
+The mathics tests ran fine without the console patch, so I removed it.
+
+Sympy has 11 Xpassed https://github.com/sympy/sympy/wiki/Running-tests
+
+pypy: builds and tests fine, but **wrapper is setting the PYTHONPATH for the scripts wrong** (it's just including's pypy's own site-packages), but setting up a nix-shell with them imported works. Not sure if something wrong pypy in general or this specific build. 
+
+edit: seems to be a pypy problem.
+
+py26: python marked broken, mathics say don't support 
+
+py27: tests fine
+
+py32: setuptools build fails
+
+py33: tests fine
+
+py34: tests fine
+
+py35: tests fine
+
+maintainers @benley @lovek323
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15294
+base-commit: 1d2fcde841a602332a61cb39c4db5ca7aa6616ab
