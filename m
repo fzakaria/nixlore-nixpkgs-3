@@ -1,60 +1,43 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "Ricardo Ardissone" <ricardo.ardissone@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sympy and mathics update
-Date: Sat, 07 May 2016 18:38:15 +0000
-Message-ID: <15294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.sympy: 0.7.6.1 -> 1.0
+Date: Sat, 07 May 2016 18:38:16 +0000
+Message-ID: <15294.patch.f3843aed479a@nixpkgs.nixlore.dev>
+In-Reply-To: <15294@nixpkgs.nixlore.dev>
+References: <15294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15294/commits/f3843aed479aa94279e65ac7b2bcc4714eeaaa5a
 X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-https://pypi.python.org/pypi/Mathics and https://pypi.python.org/pypi/sympy claim support for all python versions on nixpkgs except 2.6 for mathics. Also mathics claims support for pypy.
-
-https://github.com/mathics/Mathics/commit/0b0716bb72bf8be2afa3ead4c76c6a16dcaab29e was added bumping mathics' sympy to 1.0, so it should be safe to do that ourselves?
-
-galgebra is now not a part of sympy https://github.com/sympy/sympy/wiki/release-notes-for-1.0
-
-Sympy's isympy script suggests ipython. possible improvement.
-
-The mathics tests ran fine without the console patch, so I removed it.
-
-Sympy has 11 Xpassed https://github.com/sympy/sympy/wiki/Running-tests
-
-pypy: builds and tests fine, but **wrapper is setting the PYTHONPATH for the scripts wrong** (it's just including's pypy's own site-packages), but setting up a nix-shell with them imported works. Not sure if something wrong pypy in general or this specific build. 
-
-edit: seems to be a pypy problem.
-
-py26: python marked broken, mathics say don't support 
-
-py27: tests fine
-
-py32: setuptools build fails
-
-py33: tests fine
-
-py34: tests fine
-
-py35: tests fine
-
-maintainers @benley @lovek323
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15294
-base-commit: 1d2fcde841a602332a61cb39c4db5ca7aa6616ab
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e664ab56703c..7c4adbcfaaf5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -20427,16 +20427,17 @@ in modules // {
+   };
+ 
+   sympy = buildPythonPackage rec {
+-    name = "sympy-0.7.6.1";
+-    disabled = isPy34 || isPy35 || isPyPy;  # some tests fail
++    name = "sympy-1.0";
+ 
+     src = pkgs.fetchurl {
+       url    = "mirror://pypi/s/sympy/${name}.tar.gz";
+-      sha256 = "1fc272b51091aabe7d07f1bf9f0a47f3e28657fb2bec52bf3ef0e8f159f5f564";
++      sha256 = "1bpzjwr9hrr7w88v4vgnj9lr6vxcldc94si13n8xpr1rv08d5b1y";
+     };
+ 
+     buildInputs = [ pkgs.glibcLocales ];
+ 
++    propagatedBuildInputs = with self; [ mpmath ];
++
+     preCheck = ''
+       export LANG="en_US.UTF-8"
+     '';
