@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install: mkdir /run/user/0
-Date: Sat, 07 May 2016 00:07:17 +0000
-Message-ID: <14759.c217590823@nixpkgs.nixlore.dev>
-In-Reply-To: <14759@nixpkgs.nixlore.dev>
-References: <14759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtk: search immodules.cache in $NIX_PROFILE
+Date: Sat, 07 May 2016 00:44:42 +0000
+Message-ID: <14568.c217593840@nixpkgs.nixlore.dev>
+In-Reply-To: <14568@nixpkgs.nixlore.dev>
+References: <14568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14759#issuecomment-217590823
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14568#issuecomment-217593840
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I presume that path is coming from `XDG_RUNTIME_DIR`. It's not the first time that `nixos-install` gets confused inside the chroot due to some environment variables being inherited from the outside, maybe it'd be best to completely reset the environment.
+Closed by https://github.com/NixOS/nixpkgs/commit/c99b050af093d56d257771293f29f4557472889b
