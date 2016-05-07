@@ -1,31 +1,15 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pypyPackages scripts are missing PYTHONPATH entries
-Date: Sat, 07 May 2016 21:33:21 +0000
-Message-ID: <15297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sympy and mathics update
+Date: Sat, 07 May 2016 21:41:40 +0000
+Message-ID: <15294.c217670464@nixpkgs.nixlore.dev>
+In-Reply-To: <15294@nixpkgs.nixlore.dev>
+References: <15294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15297
-X-GitHub-Login: rardiol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15294#issuecomment-217670464
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-python modules built for pypy are wrapped including only pypy's own site-packages, and not dependencies' site-packages or the module's own.
-### Steps to reproduce
-
-```
-
-$ nix-build -A pypyPackages.pbr
-$ ./result/bin/pbr
-$ grep PYTHONPATH ./result/bin/pbr
-
-```
-## Technical details
-- System: 16.09pre82504.a42f845 (Flounder)
-- Nix version: nix-env (Nix) 1.11.24
-- Nixpkgs version: I tried @a42f845 and @551296a
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/15297
+the travis build is failing just because the log size exceeds 4mb, annoyingly.  Assuming this actually builds cleanly for you, I'm ok with merging.
