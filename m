@@ -1,15 +1,30 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: add nodePackages_6_x to all-packages.nix
-Date: Sat, 07 May 2016 20:53:28 +0000
-Message-ID: <15281.merged.1462654408@nixpkgs.nixlore.dev>
-In-Reply-To: <15281@nixpkgs.nixlore.dev>
-References: <15281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] p11-kit: 0.23.1 -> 0.23.2
+Date: Sat, 07 May 2016 21:11:34 +0000
+Message-ID: <15296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15281
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15296
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5045f31b1b6338f2dfb866e51344c6125217b82a.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15296
+base-commit: 5045f31b1b6338f2dfb866e51344c6125217b82a
