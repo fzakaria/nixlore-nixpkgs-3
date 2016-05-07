@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "sheenobu" <sheenobu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamspeak_client: 3.0.18.2 -> 3.0.19.1
-Date: Fri, 06 May 2016 23:55:23 +0000
-Message-ID: <15282.c217589661@nixpkgs.nixlore.dev>
-In-Reply-To: <15282@nixpkgs.nixlore.dev>
-References: <15282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bspwm: 0.9 -> 0.9.1 (16.03 channel)
+Date: Sat, 07 May 2016 07:59:34 +0000
+Message-ID: <15145.c217616868@nixpkgs.nixlore.dev>
+In-Reply-To: <15145@nixpkgs.nixlore.dev>
+References: <15145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15282#issuecomment-217589661
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15145#issuecomment-217616868
+X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra, @MarcWeber and @domenkozar to be potential reviewers
+@ryneeverett Thanks. I was having this issue but i really just had to remove the socket (laptop battery died and the socket didn't get cleaned up).
+
+Any reason to not backport https://github.com/baskerville/bspwm/commit/645ad38885bb19a33daa7bd2ec69adc1e51963d4 to 0.9.0 via patch?
