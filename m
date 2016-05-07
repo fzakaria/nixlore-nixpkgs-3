@@ -1,15 +1,17 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XFCE is slow and missing icons in current unstable channel
-Date: Sat, 07 May 2016 10:26:48 +0000
-Message-ID: <15174.c217627525@nixpkgs.nixlore.dev>
-In-Reply-To: <15174@nixpkgs.nixlore.dev>
-References: <15174@nixpkgs.nixlore.dev>
+Subject: Re: Missing WiFi driver while installing NixOS 16.03 on my Mac Mini 7,1
+Date: Sat, 07 May 2016 10:42:16 +0000
+Message-ID: <15162.c217628057@nixpkgs.nixlore.dev>
+In-Reply-To: <15162@nixpkgs.nixlore.dev>
+References: <15162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15174#issuecomment-217627525
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15162#issuecomment-217628057
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, besides the missing icons I'm also experiencing a noticeably slower startup, just like @andrewrk.
+IIRC it is redistributable (and there are very few drivers that aren't). 
+
+We have a policy that Hydra doesn't build anything depending on unfree stuff, including the ISOs. Maybe we might make an exception for redistributable drivers?
