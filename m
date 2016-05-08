@@ -1,15 +1,15 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burp: Add services for client and server
-Date: Sun, 08 May 2016 12:33:23 +0000
-Message-ID: <15268.c217715175@nixpkgs.nixlore.dev>
-In-Reply-To: <15268@nixpkgs.nixlore.dev>
-References: <15268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numix-gtk-theme: 2.2.3 -> 2.5.1
+Date: Sun, 08 May 2016 12:38:42 +0000
+Message-ID: <15303.merged.1462711122@nixpkgs.nixlore.dev>
+In-Reply-To: <15303@nixpkgs.nixlore.dev>
+References: <15303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15268#issuecomment-217715175
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15303
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh and I believe that the pull request can be merged if you do not find other issues.
+Merged into master as 9c3c8f55b6d9222c723e81b2b51e1920a3e1f0aa.
