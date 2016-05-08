@@ -1,17 +1,15 @@
-From: "dimti" <dimti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: seahorse: couldn't add keyring - no such secret collection at path: /
-Date: Sun, 08 May 2016 08:50:36 +0000
-Message-ID: <14966.c217704221@nixpkgs.nixlore.dev>
-In-Reply-To: <14966@nixpkgs.nixlore.dev>
-References: <14966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] setup.sh: substitute uses only valid bash names
+Date: Sun, 08 May 2016 11:55:39 +0000
+Message-ID: <14907.c217711636@nixpkgs.nixlore.dev>
+In-Reply-To: <14907@nixpkgs.nixlore.dev>
+References: <14907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14966#issuecomment-217704221
-X-GitHub-Login: dimti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14907#issuecomment-217711636
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@proteansec Hi. From your description - exists solve this problem or no?
-
-I confirm similar problem. Unable to add new keyring...
+No, darwin again. The bootstrapping shell apparently doesn't support process substitution. http://hydra.nixos.org/build/35382446/nixlog/1/raw @copumpkin: any ideas? It would be nice if we used recent bash even during bootstrapping...
