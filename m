@@ -1,15 +1,15 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] display/desktop managers: change enable to enums
-Date: Sun, 08 May 2016 21:05:48 +0000
-Message-ID: <15096.c217746062@nixpkgs.nixlore.dev>
-In-Reply-To: <15096@nixpkgs.nixlore.dev>
-References: <15096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] emacs-packages: various updates
+Date: Sun, 08 May 2016 22:35:12 +0000
+Message-ID: <15295.c217750381@nixpkgs.nixlore.dev>
+In-Reply-To: <15295@nixpkgs.nixlore.dev>
+References: <15295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15096#issuecomment-217746062
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15295#issuecomment-217750381
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm ok with either attribute name and don't think this discussion should block the pr getting merged. Maybe `select` is appropriate.
+@ttuegel Hopefull this is all correct.
