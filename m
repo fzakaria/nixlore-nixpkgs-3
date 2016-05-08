@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] setup.sh: substitute uses only valid bash names
-Date: Sun, 08 May 2016 11:55:39 +0000
-Message-ID: <14907.c217711636@nixpkgs.nixlore.dev>
-In-Reply-To: <14907@nixpkgs.nixlore.dev>
-References: <14907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] A whole bunch of python packages necessary to install ROS
+Date: Sun, 08 May 2016 11:58:45 +0000
+Message-ID: <14798.c217711757@nixpkgs.nixlore.dev>
+In-Reply-To: <14798@nixpkgs.nixlore.dev>
+References: <14798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14907#issuecomment-217711636
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14798#issuecomment-217711757
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, darwin again. The bootstrapping shell apparently doesn't support process substitution. http://hydra.nixos.org/build/35382446/nixlog/1/raw @copumpkin: any ideas? It would be nice if we used recent bash even during bootstrapping...
+Ouch. Thanks for describing the issue on great length, hopefully it will serve as a warning for future packagers :)
