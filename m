@@ -1,32 +1,41 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Yubikey udev
-Date: Sun, 08 May 2016 20:38:56 +0000
-Message-ID: <15307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yubikey-personalization: fixes udev rules
+Date: Sun, 08 May 2016 20:38:57 +0000
+Message-ID: <15307.patch.8d32e88997de@nixpkgs.nixlore.dev>
+In-Reply-To: <15307@nixpkgs.nixlore.dev>
+References: <15307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15307/commits/8d32e88997de64d19a435e5c8f25a7331d7be4dd
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+70-yubikey.rules depends on ConsoleKit which is not used by NixOS
+anymore and has been superseeded by systemd
 
+The ./configure flag also supports a --with-udevrulesdir flag but it
+fails the detection and selects the wrong .rules file.
 ---
+ pkgs/tools/misc/yubikey-personalization/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Fixing some udev rules
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15307
-base-commit: 6054c9f217a8db8219d5a63bcb2c275bc13962f0
+diff --git a/pkgs/tools/misc/yubikey-personalization/default.nix b/pkgs/tools/misc/yubikey-personalization/default.nix
+index 1562b9e69b8e..217eb231e41c 100644
+--- a/pkgs/tools/misc/yubikey-personalization/default.nix
++++ b/pkgs/tools/misc/yubikey-personalization/default.nix
+@@ -16,9 +16,11 @@ stdenv.mkDerivation rec {
+     "--with-backend=libusb-1.0"
+   ];
+ 
++  doCheck = true;
++
+   postInstall = ''
+-    mkdir -p $out/lib/udev/rules.d/
+-    cp -v *.rules $out/lib/udev/rules.d/
++    # Don't use 70-yubikey.rules because it depends on ConsoleKit
++    install -D -t $out/lib/udev/rules.d 69-yukikey.rules
+   '';
+ 
+   meta = with stdenv.lib; {
