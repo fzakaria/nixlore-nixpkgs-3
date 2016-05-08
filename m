@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvdpau-va-gl: fix build missing libva-x11
-Date: Sun, 08 May 2016 15:42:38 +0000
-Message-ID: <15305.c217727653@nixpkgs.nixlore.dev>
-In-Reply-To: <15305@nixpkgs.nixlore.dev>
-References: <15305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] mathpartir: init at 1.3.2
+Date: Sun, 08 May 2016 19:45:36 +0000
+Message-ID: <15292.c217741940@nixpkgs.nixlore.dev>
+In-Reply-To: <15292@nixpkgs.nixlore.dev>
+References: <15292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15305#issuecomment-217727653
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15292#issuecomment-217741940
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Interesting how have I overlooked this...
+cc @vcunat
