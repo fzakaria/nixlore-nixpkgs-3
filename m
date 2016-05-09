@@ -1,40 +1,41 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Christian Zagrodnick" <cz@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] osrm-backend: switch src to use fetchFromGitHub
-Date: Mon, 09 May 2016 09:37:01 +0000
-Message-ID: <15317.patch.65df18a7d83d@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] Don't fail to resize root, if there is no partition with the label "root". Like in Vagrant VMs
+Date: Mon, 09 May 2016 09:37:02 +0000
+Message-ID: <15317.patch.cf1f3d2b3ec5@nixpkgs.nixlore.dev>
 In-Reply-To: <15317@nixpkgs.nixlore.dev>
 References: <15317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15317/commits/65df18a7d83d2b7d1dbd1533d6f9e04a693507ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15317/commits/cf1f3d2b3ec586ad685bd8078cc4d3040ed9dc31
 X-GitHub-Login: zagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/osrm-backend/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../flyingcircus/manage/src/fc-resize-root.py        | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/osrm-backend/default.nix b/pkgs/servers/osrm-backend/default.nix
-index 43db076b2a9b..9c1dd23b39f0 100644
---- a/pkgs/servers/osrm-backend/default.nix
-+++ b/pkgs/servers/osrm-backend/default.nix
-@@ -1,11 +1,13 @@
--{stdenv, fetchurl, cmake, luabind, libosmpbf, stxxl, tbb, boost, expat, protobuf, bzip2, zlib, substituteAll}:
-+{stdenv, fetchFromGitHub, cmake, luabind, libosmpbf, stxxl, tbb, boost, expat, protobuf, bzip2, zlib, substituteAll}:
+diff --git a/nixos/modules/flyingcircus/manage/src/fc-resize-root.py b/nixos/modules/flyingcircus/manage/src/fc-resize-root.py
+index f59df28f3032..2db6d9eaf88c 100755
+--- a/nixos/modules/flyingcircus/manage/src/fc-resize-root.py
++++ b/nixos/modules/flyingcircus/manage/src/fc-resize-root.py
+@@ -69,8 +69,16 @@ class Disk(object):
  
- stdenv.mkDerivation rec {
-   name = "osrm-backend-4.5.0";
  
--  src = fetchurl {
--    url = "https://github.com/Project-OSRM/osrm-backend/archive/v4.5.0.tar.gz";
--    sha256 = "af61e883051f2ecb73520ace6f17cc6da30edc413208ff7cf3d87992eca0756c";
-+  src = fetchFromGitHub {
-+    rev = "v4.5.0";
-+    owner  = "Project-OSRM";
-+    repo   = "osrm-backend";
-+    sha256 = "19a8d1llvsrysyk1q48dpmh75qcbibfjlszndrysk11yh62hdvsz";
-   };
- 
-   patches = [
+ if __name__ == '__main__':
+-    partition = subprocess.check_output([
+-        'blkid', '-L', 'root'])
++    try:
++        partition = subprocess.check_output([
++            'blkid', '-L', 'root'])
++    except subprocess.CalledProcessError as e:
++        if e.returncode == 2:
++            # Label was not found.
++            # This happends for instance on Vagrant, where it is no problem and
++            # should not be an error.
++            raise SystemExit(0)
++
+     # The partition output is '/dev/vda1'. We assume we have a single-digit
+     # partition number here.
+     disk = partition.strip()[:-1]
