@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitFull package lacks dependencies for less/ssh
-Date: Mon, 09 May 2016 15:53:38 +0000
-Message-ID: <15324.closed.1462809218@nixpkgs.nixlore.dev>
-In-Reply-To: <15324@nixpkgs.nixlore.dev>
-References: <15324@nixpkgs.nixlore.dev>
+Subject: Re: grsecurity: Out-of-box experience
+Date: Mon, 09 May 2016 16:49:01 +0000
+Message-ID: <15293.c217920873@nixpkgs.nixlore.dev>
+In-Reply-To: <15293@nixpkgs.nixlore.dev>
+References: <15293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15324
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15293#issuecomment-217920873
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Awesome, let me know if you need me to provide more info or test anything
