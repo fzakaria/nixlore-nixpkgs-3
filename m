@@ -1,18 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "yacinehmito" <yacinehmito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Just strip everything by default
-Date: Mon, 09 May 2016 23:01:58 +0000
-Message-ID: <15087.c218014988@nixpkgs.nixlore.dev>
-In-Reply-To: <15087@nixpkgs.nixlore.dev>
-References: <15087@nixpkgs.nixlore.dev>
+Subject: Re: Idris doesn't build because tests fail
+Date: Mon, 09 May 2016 23:05:04 +0000
+Message-ID: <15314.c218015520@nixpkgs.nixlore.dev>
+In-Reply-To: <15314@nixpkgs.nixlore.dev>
+References: <15314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15087#issuecomment-218014988
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15314#issuecomment-218015520
+X-GitHub-Login: yacinehmito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somehow, I lost track of this branch and GitHub won't let me push commits to it.
-The new version is in #15339.
-
-@peti, the new version has been fully tested. It does not break stdenv and updates the manual \o/.
+I thought so, but surprisingly a small number of tests do output something.
