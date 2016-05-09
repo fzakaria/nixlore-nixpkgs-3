@@ -1,60 +1,55 @@
 From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] pythonpackages.dateutil: init dateutil at 2.2
-Date: Mon, 09 May 2016 18:32:23 +0000
-Message-ID: <15332.patch.d6881e53c9eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] pythonpackages.openpyxl: init openpyxl at 2.2.0-b1
+Date: Mon, 09 May 2016 18:32:24 +0000
+Message-ID: <15332.patch.2833788f9449@nixpkgs.nixlore.dev>
 In-Reply-To: <15332@nixpkgs.nixlore.dev>
 References: <15332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15332/commits/d6881e53c9ebc5228a7bd3fffda98aea185a4a0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15332/commits/2833788f94490c4064097c57d698efbabf27a00f
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dateutil_2.2 is required by the csvkit 0.9.1
+openpyxl-2.2.0-b1 is needed by csvkit-0.9.1
 ---
- pkgs/top-level/python-packages.nix | 23 ++++++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6f75f43fb5df..74acd93b827c 100644
+index 74acd93b827c..2cbc7da28cac 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4909,6 +4909,27 @@ in modules // {
-     };
-   });
+@@ -13885,6 +13885,31 @@ in modules // {
+     doCheck = false;
+   };
  
-+  # csvkit 0.9.1 needs dateutil==2.2
-+  dateutil_2_2 = buildPythonPackage (rec {
-+    name = "dateutil-2.2";
-+    disabled = isPy3k;
-+
-+    propagatedBuildInputs = with self; [ self.six ];
-+
-+    buildInputs = [ pkgs.glibcLocales ];
++  openpyxl_2_2_0_b1 = buildPythonPackage rec {
++    version = "2.2.0-b1";
++    name = "openpyxl-${version}";
 +
 +    src = pkgs.fetchurl {
-+      url = "mirror://pypi/p/python-dateutil/python-${name}.tar.gz";
-+      sha256 = "0s74ad6r789810s10dxgvaf48ni6adac2icrdad34zxygqq6bj7f";
++      url = "mirror://pypi/o/openpyxl/${name}.tar.gz";
++      sha256 = "0n10pawp2558jrrmppyhkrv7889k3g4mifqj3fp68qbr20ldk51k";
 +    };
++
++    buildInputs = with self; [ pytest ];
++    propagatedBuildInputs = with self; [ jdcal et_xmlfile lxml ];
++
++    # Tests are not included in archive.
++    # https://bitbucket.org/openpyxl/openpyxl/issues/610
++    doCheck = false;
 +
 +    meta = {
-+      description = "Powerful extensions to the standard datetime module";
-+      homepage = http://pypi.python.org/pypi/python-dateutil;
-+      license = "BSD-style";
++      description = "A Python library to read/write Excel 2007 xlsx/xlsm files";
++      homepage = https://openpyxl.readthedocs.org;
++      license = licenses.mit;
++      maintainers = with maintainers; [ lihop sjourdois ];
++      platforms = platforms.all;
 +    };
-+  });
++  };
 +
-   # Buildbot 0.8.7p1 needs dateutil==1.5
-   dateutil_1_5 = buildPythonPackage (rec {
-     name = "dateutil-1.5";
-@@ -7034,7 +7055,7 @@ in modules // {
-       license = licenses.lgpl3;
-     };
-   };
--		  
-+
- 
-   pathtools = buildPythonPackage rec {
-     name = "pathtools-${version}";
+   openpyxl = buildPythonPackage rec {
+     version = "2.3.3";
+     name = "openpyxl-${version}";
