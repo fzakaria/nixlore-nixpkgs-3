@@ -1,17 +1,15 @@
-From: "vrthra" <vrthra@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildPythonPackage does not seem to be verifying the sha256 checksum
-Date: Mon, 09 May 2016 16:49:06 +0000
-Message-ID: <15311.c217920895@nixpkgs.nixlore.dev>
-In-Reply-To: <15311@nixpkgs.nixlore.dev>
-References: <15311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Pweave: init at 0.25
+Date: Mon, 09 May 2016 16:51:07 +0000
+Message-ID: <15220.c217921439@nixpkgs.nixlore.dev>
+In-Reply-To: <15220@nixpkgs.nixlore.dev>
+References: <15220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15311#issuecomment-217920895
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15220#issuecomment-217921439
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I worked around in the manner you described, by corrupting the hash a little. I see what you mean. The hash is just used in a lookup, and fetched only if it is not already present.
-
-Since this still seems a faulty behavior, I am wondering if one could check if there are multiple rules for fetching the same hash in the same config, and trigger an error if there is.
+see #14634 for that issue
