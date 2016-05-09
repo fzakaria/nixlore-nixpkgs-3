@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "laMudri" <laMudri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive-new: fix build
-Date: Mon, 09 May 2016 21:53:50 +0000
-Message-ID: <15322.c218001639@nixpkgs.nixlore.dev>
-In-Reply-To: <15322@nixpkgs.nixlore.dev>
-References: <15322@nixpkgs.nixlore.dev>
+Subject: Re: Idris doesn't build because tests fail
+Date: Mon, 09 May 2016 22:25:03 +0000
+Message-ID: <15314.c218008236@nixpkgs.nixlore.dev>
+In-Reply-To: <15314@nixpkgs.nixlore.dev>
+References: <15314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15322#issuecomment-218001639
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15314#issuecomment-218008236
+X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @vcunat
+I believe the problem with this is that the checker never outputs anything, so the tests that expect something (an error message) are the ones that fail.
