@@ -1,33 +1,25 @@
-From: "sorpaas" <sorpaas@users.noreply.github.com>
+From: "Wei Tang" <hi@that.world>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive-new: fix build
-Date: Mon, 09 May 2016 13:34:59 +0000
-Message-ID: <15322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive-new: fix build
+Date: Mon, 09 May 2016 13:35:00 +0000
+Message-ID: <15322.patch.9f1d23dd3d56@nixpkgs.nixlore.dev>
+In-Reply-To: <15322@nixpkgs.nixlore.dev>
+References: <15322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15322/commits/9f1d23dd3d56c5caccb089c64f391eb40e6f7bd7
 X-GitHub-Login: sorpaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request fixes texlive-new builds due to hashes mismatch. It temporarily fixes #10026, #15183, #14589, and #15039. A new pkgs.nix was generated. `fixedHashes` are temporarily disabled because it is hard to generate for now.
-
-This allows those who just needs to install texLive on `master` to be able to do it.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../typesetting/tex/texlive-new/default.nix   |     2 +-
+ .../typesetting/tex/texlive-new/pkgs.nix      | 15780 +++++++++-------
+ 2 files changed, 8540 insertions(+), 7242 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15322
-base-commit: de22402f85993e42e5e007c2ce378f474297d786
+[nixlore: this patch is 994322 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/tools/typesetting/tex/texlive-new/default.nix b/pkgs/tools/typesetting/tex/texlive-new/default.nix
+diff --git a/pkgs/tools/typesetting/tex/texlive-new/pkgs.nix b/pkgs/tools/typesetting/tex/texlive-new/pkgs.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/9f1d23dd3d56c5caccb089c64f391eb40e6f7bd7.patch
