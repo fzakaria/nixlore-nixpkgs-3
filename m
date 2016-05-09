@@ -1,113 +1,73 @@
 From: "Christian Zagrodnick" <cz@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] reindet with 2 spaces
-Date: Mon, 09 May 2016 09:04:04 +0000
-Message-ID: <15315.patch.c7fb2dbd09af@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] change group of local config to services and fix permissions so users can actually write there.
+Date: Mon, 09 May 2016 09:04:05 +0000
+Message-ID: <15315.patch.36256b29d5cd@nixpkgs.nixlore.dev>
 In-Reply-To: <15315@nixpkgs.nixlore.dev>
 References: <15315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15315/commits/c7fb2dbd09afcdd7661fc76a4627f8a163b90ccd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15315/commits/36256b29d5cde928e71013a9c5bcd89ec17dbcb3
 X-GitHub-Login: zagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/flyingcircus/roles/haproxy.nix | 69 ++++++++++----------
- 1 file changed, 33 insertions(+), 36 deletions(-)
+ nixos/modules/flyingcircus/roles/mongodb.nix    | 2 +-
+ nixos/modules/flyingcircus/roles/mysql.nix      | 2 +-
+ nixos/modules/flyingcircus/roles/nginx.nix      | 2 +-
+ nixos/modules/flyingcircus/roles/postgresql.nix | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/flyingcircus/roles/haproxy.nix b/nixos/modules/flyingcircus/roles/haproxy.nix
-index 6d86f46c518f..7742327ee413 100644
---- a/nixos/modules/flyingcircus/roles/haproxy.nix
-+++ b/nixos/modules/flyingcircus/roles/haproxy.nix
-@@ -1,57 +1,54 @@
- { config, lib, pkgs, ... }: with lib;
- 
--
- let
--    nonEmptyString = string: if lib.stringLength string > 0 then true else false;
--    configFromFile = file: default: lib.findFirst (nonEmptyString) default [
--        (if (builtins.pathExists file)
--            then builtins.readFile file
--            else "")
--        ];
--
--    haproxyCfg = configFromFile /etc/haproxy/haproxy.cfg
--            ''
--                frontend http
--                    bind 127.0.0.1:8002
--            '';
-+  nonEmptyString = string: if lib.stringLength string > 0 then true else false;
-+  configFromFile = file: default: lib.findFirst (nonEmptyString) default [
-+    (if (builtins.pathExists file)
-+     then builtins.readFile file
-+     else "")
-+  ];
-+
-+  haproxyCfg = configFromFile /etc/haproxy/haproxy.cfg ''
-+    frontend http
-+    bind 127.0.0.1:8002
-+  '';
- 
- in
- 
- {
- 
--    options = {
--
--        flyingcircus.roles.haproxy = {
-+  options = {
- 
--            enable = mkOption {
--                type = types.bool;
--                default = false;
--                description = "Enable the Flying Circus haproxy server role.";
--            };
-+    flyingcircus.roles.haproxy = {
- 
--        };
-+      enable = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = "Enable the Flying Circus haproxy server role.";
-+      };
- 
+diff --git a/nixos/modules/flyingcircus/roles/mongodb.nix b/nixos/modules/flyingcircus/roles/mongodb.nix
+index 8bb39d5ce5a7..3fbfd3f9f1a9 100644
+--- a/nixos/modules/flyingcircus/roles/mongodb.nix
++++ b/nixos/modules/flyingcircus/roles/mongodb.nix
+@@ -46,7 +46,7 @@ in
      };
+     system.activationScripts.flyingcircus_mongodb = ''
+       install -d -o ${toString config.ids.uids.mongodb} /srv/mongodb
+-      install -d -o ${toString config.ids.uids.mongodb} -g service /etc/local/mongodb
++      install -d -o ${toString config.ids.uids.mongodb} -g service -m 02775 /etc/local/mongodb
+     '';
+     security.sudo.extraConfig = ''
+       # Service users may switch to the mongodb system user
+diff --git a/nixos/modules/flyingcircus/roles/mysql.nix b/nixos/modules/flyingcircus/roles/mysql.nix
+index bba34e5f171e..72124a43087e 100644
+--- a/nixos/modules/flyingcircus/roles/mysql.nix
++++ b/nixos/modules/flyingcircus/roles/mysql.nix
+@@ -139,7 +139,7 @@ in
+             # * set password
+             # * write password to /etc/mysql/mysql.passwd
+             # * create initial /root/.my.cnf if none exists
+-            install -d -o mysql -g service /etc/local/mysql/
++            install -d -o mysql -g service  -m 02775 /etc/local/mysql/
  
--    config = mkIf config.flyingcircus.roles.haproxy.enable {
-+  };
+             umask 0066
+             if [[ ! -f ${root_password_file} ]]; then
+diff --git a/nixos/modules/flyingcircus/roles/nginx.nix b/nixos/modules/flyingcircus/roles/nginx.nix
+index 547ee4519621..77925fb5f4de 100644
+--- a/nixos/modules/flyingcircus/roles/nginx.nix
++++ b/nixos/modules/flyingcircus/roles/nginx.nix
+@@ -128,7 +128,7 @@ in
  
--        services.haproxy.enable = true;
--        services.haproxy.config = haproxyCfg;
-+  config = mkIf config.flyingcircus.roles.haproxy.enable {
+     system.activationScripts.nginx = ''
+       install -d -o ${toString config.ids.uids.nginx} /var/log/nginx
+-      install -d -o ${toString config.ids.uids.nginx} /etc/local/nginx
++      install -d -o ${toString config.ids.uids.nginx} -g service -m 02775 /etc/local/nginx
+     '';
  
--        jobs.fcio-stubs-haproxy = {
--            description = "Create FC IO stubs haproxy";
--            task = true;
-+    services.haproxy.enable = true;
-+    services.haproxy.config = haproxyCfg;
- 
--            startOn = "started networking";
-+    jobs.fcio-stubs-haproxy = {
-+      description = "Create FC IO stubs haproxy";
-+      task = true;
- 
--            script =
--                ''
--                    mkdir -p /etc/haproxy
--                    test -L  /etc/haproxy.cfg || ln -s /etc/haproxy/haproxy.cfg /etc/haproxy.cfg
--                    chown -R vagrant: /etc/haproxy.cfg /etc/haproxy
--                '';
--        };
-+      startOn = "started networking";
- 
-+      script = ''
-+        mkdir -p /etc/haproxy
-+        test -L  /etc/haproxy.cfg || ln -s /etc/haproxy/haproxy.cfg /etc/haproxy.cfg
-+        chown -R vagrant: /etc/haproxy.cfg /etc/haproxy
-+      '';
+     environment.etc = {
+diff --git a/nixos/modules/flyingcircus/roles/postgresql.nix b/nixos/modules/flyingcircus/roles/postgresql.nix
+index 00129a0c7869..473b63b80774 100644
+--- a/nixos/modules/flyingcircus/roles/postgresql.nix
++++ b/nixos/modules/flyingcircus/roles/postgresql.nix
+@@ -114,7 +114,7 @@ in
      };
- 
-+  };
-+
- }
+     system.activationScripts.flyingcircus_postgresql = ''
+       install -d -o ${toString config.ids.uids.postgres} /srv/postgresql
+-      install -d -o ${toString config.ids.uids.postgres} -g service /etc/local/postgresql/${version}
++      install -d -o ${toString config.ids.uids.postgres} -g service  -m 02775 /etc/local/postgresql/${version}
+     '';
+     security.sudo.extraConfig = ''
+       # Service users may switch to the postgres system user
