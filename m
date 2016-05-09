@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install: mkdir /run/user/0
-Date: Mon, 09 May 2016 09:47:55 +0000
-Message-ID: <14759.c217821603@nixpkgs.nixlore.dev>
-In-Reply-To: <14759@nixpkgs.nixlore.dev>
-References: <14759@nixpkgs.nixlore.dev>
+Subject: Re: Why does Qt 5 setup hook add all Qt modules to propagated user env packages?
+Date: Mon, 09 May 2016 11:08:49 +0000
+Message-ID: <14937.closed.1462792129@nixpkgs.nixlore.dev>
+In-Reply-To: <14937@nixpkgs.nixlore.dev>
+References: <14937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14759#issuecomment-217821603
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14937
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that would be the simplest fix, but after "blacklisting" like 6-7 environment variables (like we do now)  it doesn't sound a very robust approach. And if we ever want to (officially) support running `nixos-install` from a non-NixOS standalone Nix installation, the problem likely becomes even worse.
+Closed.
