@@ -1,39 +1,44 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] Revert "kernel: 3.18.26 -> 3.18.29 (close #14057)"
-Date: Mon, 09 May 2016 09:36:54 +0000
-Message-ID: <15317.patch.8f56c381f309@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] perl-Catalyst-Action-REST: 1.17 -> 1.19
+Date: Mon, 09 May 2016 09:36:55 +0000
+Message-ID: <15317.patch.38ccd010aad9@nixpkgs.nixlore.dev>
 In-Reply-To: <15317@nixpkgs.nixlore.dev>
 References: <15317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15317/commits/8f56c381f309d0f88b9cef524fb42b485d46882e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15317/commits/38ccd010aad92ec17af3cf9e59ea541078be90ab
 X-GitHub-Login: zagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit e63847f67267bc88d1129c6bd1784a53d6c92039. See
-d8a1eaa142c2573753fc69361ec8ae267b47bff5.
+(cherry picked from commit 635ac2e589396afc2dbd1717b83fa92f03de481b)
 ---
- pkgs/os-specific/linux/kernel/linux-3.18.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-3.18.nix b/pkgs/os-specific/linux/kernel/linux-3.18.nix
-index 62d4c0ede4a8..432755c7f9da 100644
---- a/pkgs/os-specific/linux/kernel/linux-3.18.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-3.18.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, ... } @ args:
- 
- import ./generic.nix (args // rec {
--  version = "3.18.29";
-+  version = "3.18.26";
-   extraMeta.branch = "3.18";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v3.x/linux-${version}.tar.xz";
--    sha256 = "0g8vlhifl31dyghiamykrpgj6n8h5w6gh6n88ir57z6lj188vaj8";
-+    sha256 = "0bhf8x1h5crc9kimprjs7q74p86gsqsdr8nz54nv33c6zmryqsic";
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 79fc4b69fbd3..d58f3af3a1eb 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -815,14 +815,15 @@ let self = _self // overrides; _self = with self; {
+       [ CatalystRuntime HTTPRequestAsCGI DataVisitor MROCompat ];
    };
  
-   kernelPatches = args.kernelPatches;
+-  CatalystActionREST = buildPerlPackage {
+-    name = "Catalyst-Action-REST-1.17";
++  CatalystActionREST = buildPerlPackage rec {
++    name = "Catalyst-Action-REST-1.19";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/F/FR/FREW/Catalyst-Action-REST-1.17.tar.gz;
+-      sha256 = "c833c6ba2150b035b0486ff568c1e5928c14bb53d6a70758271feb969aaedde6";
++      url = "mirror://cpan/authors/id/F/FR/FREW/${name}.tar.gz";
++      sha256 = "0qiw6b932a73prrg8vw9brpdvjqm37c6wmbliyxvmz0kij6pi2qd";
+     };
+     buildInputs = [ TestRequires ];
+-    propagatedBuildInputs = [ CatalystRuntime ClassInspector LWP MROCompat ModulePluggable Moose ParamsValidate URIFind namespaceautoclean ];
++    propagatedBuildInputs = [ CatalystRuntime ClassInspector LWP MROCompat
++      ModulePluggable Moose ParamsValidate URIFind namespaceautoclean ];
+     meta = {
+       description = "Automated REST Method Dispatching";
+       license = "perl";
