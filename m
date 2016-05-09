@@ -1,41 +1,19 @@
-From: "Adam Russell" <adamlr6+pub@gmail.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] idea.idea14-ultimate: init at 14.1.7
-Date: Mon, 09 May 2016 12:29:47 +0000
-Message-ID: <15321.patch.a4f13a8baeab@nixpkgs.nixlore.dev>
-In-Reply-To: <15321@nixpkgs.nixlore.dev>
-References: <15321@nixpkgs.nixlore.dev>
+Subject: Re: buildPythonPackage does not seem to be verifying the sha256 checksum
+Date: Mon, 09 May 2016 12:31:15 +0000
+Message-ID: <15311.c217851377@nixpkgs.nixlore.dev>
+In-Reply-To: <15311@nixpkgs.nixlore.dev>
+References: <15311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15321/commits/a4f13a8baeab85376d6eb0a49382a927ef3049ed
-X-GitHub-Login: a1russell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15311#issuecomment-217851377
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/idea/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+This is standard (if unintuitive) nix behavior, if I'm understanding you correctly. `fetchurl` is a fixed-output derivation and really only cares about the output hash. It doesn't care where you got the content, as long as you have the correct hash (which makes intuitive sense, in a world with mirrors and spotty connectivity). When you copied the hash from another package, it looked to see if it already had that hash and just used it. For all it knows, you changing the URL was because that particular mirror was down.
 
-diff --git a/pkgs/applications/editors/idea/default.nix b/pkgs/applications/editors/idea/default.nix
-index f8463ac7cdd1..4789aaa3bfb1 100644
---- a/pkgs/applications/editors/idea/default.nix
-+++ b/pkgs/applications/editors/idea/default.nix
-@@ -195,6 +195,18 @@ in
-     };
-   };
- 
-+  idea14-ultimate = buildIdea rec {
-+    name = "idea-ultimate-${version}";
-+    version = "14.1.7";
-+    build = "IU-141.3058.30";
-+    description = "Integrated Development Environment (IDE) by Jetbrains, requires paid license";
-+    license = stdenv.lib.licenses.unfree;
-+    src = fetchurl {
-+      url = "https://download.jetbrains.com/idea/ideaIU-${version}.tar.gz";
-+      sha256 = "a2259249f6e7bf14ba17b0af90a18d24d9b4670af60d24f0bb51af2f62500fc2";
-+    };
-+  };
-+
-   idea15-ultimate = buildIdea rec {
-     name = "idea-ultimate-${version}";
-     version = "15.0.5";
+One approach I've seen `fetchFromGitHub` take is to make the `basename` of the URL play a part in the final output hash, which makes confusing things like this go away, but costs us some flexibility.
+
+Anyway, when copying around fixed-output derivation hashes, corrupt them a little (flip a non-zero digit to zero) before running a build.
