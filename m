@@ -1,59 +1,47 @@
-From: "Guillaume Maudoux" <layus.on@gmail.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] go: do not strip upstream elf test data
-Date: Mon, 09 May 2016 22:59:51 +0000
-Message-ID: <15339.patch.1f93a82dc365@nixpkgs.nixlore.dev>
-In-Reply-To: <15339@nixpkgs.nixlore.dev>
-References: <15339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texlive.combine: fix build
+Date: Mon, 09 May 2016 23:24:27 +0000
+Message-ID: <15340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15339/commits/1f93a82dc365839a89e3a0817b5b313088bc415a
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15340
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.4.nix | 2 ++
- pkgs/development/compilers/go/1.6.nix | 2 ++
- pkgs/development/compilers/go/1.7.nix | 2 ++
- 3 files changed, 6 insertions(+)
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/development/compilers/go/1.4.nix b/pkgs/development/compilers/go/1.4.nix
-index eb4c64ed3340..5c6dd0d2562b 100644
---- a/pkgs/development/compilers/go/1.4.nix
-+++ b/pkgs/development/compilers/go/1.4.nix
-@@ -118,6 +118,8 @@ stdenv.mkDerivation rec {
- 
-   setupHook = ./setup-hook.sh;
- 
-+  dontStripList = [ "share/go/src/debug/elf/testdata" ];
-+
-   meta = with stdenv.lib; {
-     branch = "1.4";
-     homepage = http://golang.org/;
-diff --git a/pkgs/development/compilers/go/1.6.nix b/pkgs/development/compilers/go/1.6.nix
-index 982446f4fdb1..16ee3a028cb4 100644
---- a/pkgs/development/compilers/go/1.6.nix
-+++ b/pkgs/development/compilers/go/1.6.nix
-@@ -146,6 +146,8 @@ stdenv.mkDerivation rec {
- 
-   setupHook = ./setup-hook.sh;
- 
-+  dontStripList = [ "share/go/src/debug/elf/testdata" ];
-+
-   disallowedReferences = [ go_bootstrap ];
- 
-   meta = with stdenv.lib; {
-diff --git a/pkgs/development/compilers/go/1.7.nix b/pkgs/development/compilers/go/1.7.nix
-index 0df2e8d6f7e9..be39cd69fa6e 100644
---- a/pkgs/development/compilers/go/1.7.nix
-+++ b/pkgs/development/compilers/go/1.7.nix
-@@ -149,6 +149,8 @@ stdenv.mkDerivation rec {
- 
-   setupHook = ./setup-hook.sh;
- 
-+  dontStripList = [ "share/go/src/debug/elf/testdata" ];
-+
-   disallowedReferences = [ go_bootstrap ];
- 
-   meta = with stdenv.lib; {
+---
+
+Recent merge of pull request #14681 broke
+the build of some texlive components (e.g.: `xetex`)
+that do not include the `./share/texmf/web2c/texmf.cnf`.
+This fix should allow these component to build
+as before by operating on this file only when
+it exits.
+
+Tested with:
+```
+nix-shell --pure -E 'with import <nixpkgs> { }; stdenv.mkDerivation {name = "otf"; buildInputs = [pandoc (texlive.combine { inherit (texlive) scheme-context; })];}'
+```
+context still able to build my resume.
+```
+nix-shell --pure -E 'with import <nixpkgs> { }; stdenv.mkDerivation {name = "testXeLatex"; buildInputs = [(texlive.combine { inherit (texlive) scheme-small; })];}'
+```
+`xetex --help` -> prints help.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15340
+base-commit: a40c1c21f14d4fc246aeea0d9e4e9f6aeb124bb7
