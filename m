@@ -1,31 +1,30 @@
-From: "igsha" <igsha@users.noreply.github.com>
+From: "Igor Sharonov" <igor.sharonov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyqt5: fix
-Date: Mon, 09 May 2016 20:16:19 +0000
-Message-ID: <15334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyqt5: fix
+Date: Mon, 09 May 2016 20:16:20 +0000
+Message-ID: <15334.patch.d9a704418d46@nixpkgs.nixlore.dev>
+In-Reply-To: <15334@nixpkgs.nixlore.dev>
+References: <15334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15334/commits/d9a704418d46e9c29d5dd1877c3d25e6a3b93232
 X-GitHub-Login: igsha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes pyqt5 for python3.4 and other versions of python. The previous version of pyqt5 builds always for python2.7. Tested locally with the help of qutebrowser package which is based on pyqt5.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15334
-base-commit: b10659196b14358858c786749824956fac3a889d
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fe97b927b8d7..e689df557780 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -173,6 +173,7 @@ in modules // {
+   pyqt5 = pkgs.qt55.callPackage ../development/python-modules/pyqt/5.x.nix {
+     sip = self.sip_4_16;
+     pythonDBus = self.dbus;
++    python = self.python;
+   };
+ 
+   pyside = callPackage ../development/python-modules/pyside { };
