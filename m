@@ -1,15 +1,36 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "yacinehmito" <yacinehmito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tivodecode: init at 0.2pre4
-Date: Mon, 09 May 2016 07:28:08 +0000
-Message-ID: <15255.merged.1462778888@nixpkgs.nixlore.dev>
-In-Reply-To: <15255@nixpkgs.nixlore.dev>
-References: <15255@nixpkgs.nixlore.dev>
+Subject: Idris doesn't build because tests fail
+Date: Mon, 09 May 2016 07:49:26 +0000
+Message-ID: <15314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15255
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15314
+X-GitHub-Login: yacinehmito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88b684101fc6733b1bcbe8867072f4fe9b128049.
+## Issue description
+
+Idris doesn't compile using nix.
+See https://github.com/idris-lang/Idris-dev/issues/3155
+### Steps to reproduce
+```
+nix-env -iA nixos.haskellPackages.idris
+```
+## Technical details
+- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+```
+16.09pre82105.7465bcd (Flounder)
+```
+- Nix version: (run `nix-env --version`)
+```
+nix-env (Nix) 1.11.2
+```
+- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+```
+"16.09pre82105.7465bcd"
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15314
