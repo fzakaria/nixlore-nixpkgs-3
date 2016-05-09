@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Yubikey udev
-Date: Mon, 09 May 2016 13:35:48 +0000
-Message-ID: <15307.c217865602@nixpkgs.nixlore.dev>
-In-Reply-To: <15307@nixpkgs.nixlore.dev>
-References: <15307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Ipython updates
+Date: Mon, 09 May 2016 14:23:14 +0000
+Message-ID: <15249.merged.1462803794@nixpkgs.nixlore.dev>
+In-Reply-To: <15249@nixpkgs.nixlore.dev>
+References: <15249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15307#issuecomment-217865602
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15249
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks kenny
+Merged into master as c8345f06f8eccffe0ce23d4ea48cabc80d5705c9.
