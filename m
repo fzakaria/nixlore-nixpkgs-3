@@ -1,15 +1,19 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qjackctl: 4.0 -> 4.2, qt4 -> qt5
-Date: Mon, 09 May 2016 14:55:44 +0000
-Message-ID: <15233.merged.1462805744@nixpkgs.nixlore.dev>
-In-Reply-To: <15233@nixpkgs.nixlore.dev>
-References: <15233@nixpkgs.nixlore.dev>
+Subject: Re: Dropbox has no icon in KDE 5 since multiple-outputs merge
+Date: Mon, 09 May 2016 15:09:28 +0000
+Message-ID: <15171.c217892490@nixpkgs.nixlore.dev>
+In-Reply-To: <15171@nixpkgs.nixlore.dev>
+References: <15171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15233
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15171#issuecomment-217892490
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9a0e9c649a9c62d17886a655f870450fbc6ac59.
+> Maybe using makeQtWrapper would fix something? I'm completely making a guess here, though.
+
+That's a good idea, but it doesn't seem to help. Still, I updated the dropbox expression in master because it _should_ be using `makeQtWrapper`.
+
+Now I'm wondering if the problem is actually with KDE 5's system tray.
