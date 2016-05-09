@@ -1,43 +1,53 @@
-From: "Brad Ediger" <brad.ediger@madriska.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] spotify: 1.0.25.127 -> 1.0.26.125
-Date: Mon, 09 May 2016 09:37:04 +0000
-Message-ID: <15317.patch.68fc694eb6a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] dhcpcd: 6.9.4 -> 6.10.1 (security)
+Date: Mon, 09 May 2016 09:37:05 +0000
+Message-ID: <15317.patch.3614f64d5887@nixpkgs.nixlore.dev>
 In-Reply-To: <15317@nixpkgs.nixlore.dev>
 References: <15317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15317/commits/68fc694eb6a837cbf36eaa677397c36cc86eac18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15317/commits/3614f64d588761e572b693e0fa1d5d9de50eedd2
 X-GitHub-Login: zagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 066042e3fa87b337a0fc1d9e77648c45f201b3a0)
-(cherry picked from commit 3a13d4707bb555536c57d9b2e178c9b737930c2e)
-Signed-off-by: Domen Kožar <domen@dev.si>
----
- pkgs/applications/audio/spotify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes CVE-2016-1503 & CVE-2016-1504.
 
-diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
-index a2d74a2cf8f5..b38ea319e0e8 100644
---- a/pkgs/applications/audio/spotify/default.nix
-+++ b/pkgs/applications/audio/spotify/default.nix
-@@ -5,7 +5,7 @@
- assert stdenv.system == "x86_64-linux";
+Changelog:
+  - http://roy.marples.name/archives/dhcpcd-discuss/2016/1143.html
+  - http://roy.marples.name/archives/dhcpcd-discuss/2016/1146.html
+
+(cherry picked from commit 5aa986fba2d9da27e0ddadcee3c17f81371b6817)
+
+See #14313.
+---
+ pkgs/tools/networking/dhcpcd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
+index dfe2de9b96d3..578fe6ea4f7a 100644
+--- a/pkgs/tools/networking/dhcpcd/default.nix
++++ b/pkgs/tools/networking/dhcpcd/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, udev }:
  
- let
--  version = "1.0.25.127.g58007b4c-22";
-+  version = "1.0.26.125.g64dc8bc6-14";
+ stdenv.mkDerivation rec {
+-  name = "dhcpcd-6.9.3";
++  name = "dhcpcd-6.10.1";
  
-   deps = [
-     alsaLib
-@@ -50,7 +50,7 @@ stdenv.mkDerivation {
-   src =
-     fetchurl {
-       url = "http://repository-origin.spotify.com/pool/non-free/s/spotify-client/spotify-client_${version}_amd64.deb";
--      sha256 = "1fxps0ls0g4idw10la3qrpmp2jn85lkm3xj4nam4ycx0jj8g1v2p";
-+      sha256 = "09wanpml2a6k8asfc0pd56n7fia37amgsplsan1qdh6dwdzr3rv5";
-     };
+   src = fetchurl {
+     url = "mirror://roy/dhcpcd/${name}.tar.xz";
+-    sha256 = "0lxfis066ijjlqha2mf49v8mydmnnjb6nijihfn65ylmsqg4g2b0";
++    sha256 = "0yxfx3r6ik47rsv1f8q7siw0vas6jcsrbjpaqnx0nn707f6byji8";
+   };
  
-   buildInputs = [ dpkg makeWrapper ];
+   buildInputs = [ pkgconfig udev ];
+@@ -28,6 +28,6 @@ stdenv.mkDerivation rec {
+     description = "A client for the Dynamic Host Configuration Protocol (DHCP)";
+     homepage = http://roy.marples.name/projects/dhcpcd;
+     platforms = stdenv.lib.platforms.linux;
+-    maintainers = [ stdenv.lib.maintainers.eelco ];
++    maintainers = with stdenv.lib.maintainers; [ eelco fpletz ];
+   };
+ }
