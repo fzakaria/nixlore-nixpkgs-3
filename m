@@ -1,15 +1,30 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Python: re-enable default testing
-Date: Mon, 09 May 2016 16:46:51 +0000
-Message-ID: <15326.merged.1462812411@nixpkgs.nixlore.dev>
-In-Reply-To: <15326@nixpkgs.nixlore.dev>
-References: <15326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mitmproxy: change source url
+Date: Mon, 09 May 2016 17:05:12 +0000
+Message-ID: <15327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15326
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15327
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da8c41814adef990daf8aeacaa78fee0221f3071.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15327
+base-commit: 4a04f2d51151f6e9039c3929afe452034c170182
