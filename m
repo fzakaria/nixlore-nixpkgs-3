@@ -1,31 +1,29 @@
-From: "Christian Zagrodnick" <cz@flyingcircus.io>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] dump service check configuration human readable
-Date: Mon, 09 May 2016 09:37:31 +0000
-Message-ID: <15317.patch.509545e38cdc@nixpkgs.nixlore.dev>
-In-Reply-To: <15317@nixpkgs.nixlore.dev>
-References: <15317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] gd: 2.0.35 -> 2.1.1
+Date: Mon, 09 May 2016 13:44:07 +0000
+Message-ID: <15323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15317/commits/509545e38cdc72f1589bcf712ace259815777383
-X-GitHub-Login: zagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15323
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/flyingcircus/manage/src/fc-monitor.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+##
 
-diff --git a/nixos/modules/flyingcircus/manage/src/fc-monitor.py b/nixos/modules/flyingcircus/manage/src/fc-monitor.py
-index 3a4879d6ebe8..d0f43d462e2c 100755
---- a/nixos/modules/flyingcircus/manage/src/fc-monitor.py
-+++ b/nixos/modules/flyingcircus/manage/src/fc-monitor.py
-@@ -64,7 +64,7 @@ def write_checks(directory=None, config_file=None, **kw):
-         old_check_configuration = None
-     if old_check_configuration != sensu_checks:
-         with open(config_file, 'w') as f:
--            json.dump(sensu_checks, f)
-+            json.dump(sensu_checks, f, indent=2, sort_keys=True)
- 
- 
- def handle_result(directory=None, enc=None, **kw):
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15323
+base-commit: 3f0518ac4da155faaeb9b9fc3e81d11778f73448
