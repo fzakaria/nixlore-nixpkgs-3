@@ -1,88 +1,32 @@
-From: "Martijn Vermaat" <martijn@vermaat.name>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lesspipe: init at 1.82
-Date: Mon, 09 May 2016 21:54:54 +0000
-Message-ID: <15338.patch.3ada292a67d9@nixpkgs.nixlore.dev>
-In-Reply-To: <15338@nixpkgs.nixlore.dev>
-References: <15338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Just strip everything by default, fully tested version :-)
+Date: Mon, 09 May 2016 22:59:47 +0000
+Message-ID: <15339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15338/commits/3ada292a67d9e6f8ac948ce186bee12099ece3f0
-X-GitHub-Login: martijnvermaat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15339
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lesspipe.sh is a preprocessor for less.
----
- lib/maintainers.nix                  |  1 +
- pkgs/tools/misc/lesspipe/default.nix | 35 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 3 files changed, 38 insertions(+)
- create mode 100644 pkgs/tools/misc/lesspipe/default.nix
+This is the same PR as #15087, but fully tested and modified to take into account the discovered bugs.
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 19f9300fe5d7..b4cdd7683207 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -221,6 +221,7 @@
-   marcweber = "Marc Weber <marco-oweber@gmx.de>";
-   markus1189 = "Markus Hauck <markus1189@gmail.com>";
-   markWot = "Markus Wotringer <markus@wotringer.de>";
-+  martijnvermaat = "Martijn Vermaat <martijn@vermaat.name>";
-   matejc = "Matej Cotman <cotman.matej@gmail.com>";
-   mathnerd314 = "Mathnerd314 <mathnerd314.gph+hs@gmail.com>";
-   matthiasbeyer = "Matthias Beyer <mail@beyermatthias.de>";
-diff --git a/pkgs/tools/misc/lesspipe/default.nix b/pkgs/tools/misc/lesspipe/default.nix
-new file mode 100644
-index 000000000000..46324f912c52
---- /dev/null
-+++ b/pkgs/tools/misc/lesspipe/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchFromGitHub, perl }:
-+
-+stdenv.mkDerivation rec {
-+  name = "lesspipe-${version}";
-+  version = "1.82";
-+
-+  buildInputs = [ perl ];
-+  preConfigure = "patchShebangs .";
-+
-+  src = fetchFromGitHub {
-+    owner = "wofr06";
-+    repo = "lesspipe";
-+    rev = version;
-+    sha256 = "0vb7bpap8vy003ha10hc7hxl17y47sgdnrjpihgqxkn8k0bfqbbq";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    description = "A preprocessor for less";
-+    longDescription = ''
-+      Usually lesspipe.sh is called as an input filter to less. With the help
-+      of that filter less will display the uncompressed contents of compressed
-+      (gzip, bzip2, compress, rar, 7-zip, lzip, xz or lzma) files. For files
-+      containing archives and directories, a table of contents will be
-+      displayed (e.g tar, ar, rar, jar, rpm and deb formats). Other supported
-+      formats include nroff, pdf, ps, dvi, shared library, MS word, OASIS
-+      (e.g. Openoffice), NetCDF, html, mp3, jpg, png, iso images, MacOSX bom,
-+      plist and archive formats, perl storable data and gpg encrypted files.
-+      This does require additional helper programs being installed.
-+    '';
-+    homepage = https://github.com/wofr06/lesspipe;
-+    platforms = platforms.all;
-+    license = licenses.gpl2;
-+    maintainers = [ maintainers.martijnvermaat ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index edb0e489a773..fabfecfdd598 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2141,6 +2141,8 @@ in
- 
-   less = callPackage ../tools/misc/less { };
- 
-+  lesspipe = callPackage ../tools/misc/lesspipe { };
-+
-   liquidsoap = callPackage ../tools/audio/liquidsoap/full.nix { };
- 
-   lnav = callPackage ../tools/misc/lnav { };
+Stdenv now supports the `dontStripPath` attribute which is the black-list version of the former `stripDebugList` and `stripAllList` (maintained for compatibility).
+
+These three variables now support bash globbing, as explained in the updated manual.
+`stripDebugList = [ "bin" "lib/libpretty.so" "modules/*.so" ]` are three valid expressions, expanded under `$prefix/`.
+
+It appears that this PR _can_ break stuff. Sometimes strip will fail with slightly different error messages than the expected ones. It seems to come from its structure, where the file type is recognised and handled by a custom handler, which in turn may fail with custom errors that we cannot (and dont want to) catch. For these cases, we will need to update the derivation wit a `dontStripList` argument. The only example of this I have encountered is swig. Some template text file presumably looks like one of the supported binary formats, but truncated. The error message is quite different from the basic truncation error.
+
+A similar issue occurred with go which ships sample binaries for testing purposes. These are allegedly ELF's, but not to `strip`'s liking.
+
+Finally, I could not resist the pleasure of removing some superfluous stripDebugList's :-).
+
+The build is successful for `nix-build -A samba -A go -A flashplayer -A mesa_noglu -A apacheHttpd -A syslinux -A avrgcclibc`, which is already a good panel of derivations. (Well, at least it takes a few hours on my quad-core, and at least one hour for gcc alone.) (BTW, the build is not successful for nss, but it's not my fault, it comes from https://github.com/NixOS/nixpkgs/commit/d71a4851e8a2ef52f6d806d65822290cdbae8804#commitcomment-17408979, which in turn calls for a refactoring of my `stripDirs` function into a generic wrapper for find, but let's leave this for later.)
+
+Closes #14821, #14822, #14823, #14824.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15339
+base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
