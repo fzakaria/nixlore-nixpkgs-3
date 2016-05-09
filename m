@@ -1,30 +1,73 @@
 From: "Christian Zagrodnick" <cz@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] -whitespace
-Date: Mon, 09 May 2016 09:03:57 +0000
-Message-ID: <15315.patch.a389ac5726ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] clean up nginx role to put custom config into /etc/local and provide gentoo bw compat with symlinks
+Date: Mon, 09 May 2016 09:03:58 +0000
+Message-ID: <15315.patch.ef7d2bc5d776@nixpkgs.nixlore.dev>
 In-Reply-To: <15315@nixpkgs.nixlore.dev>
 References: <15315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15315/commits/a389ac5726ed2a6f5ac52a3eda6b53e6776b5209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15315/commits/ef7d2bc5d77661a2cc1f0f8916bd983d7d77b62e
 X-GitHub-Login: zagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/flyingcircus/roles/mongodb.nix | 1 -
- 1 file changed, 1 deletion(-)
+ nixos/modules/flyingcircus/roles/nginx.nix | 28 +++++++++-------------
+ 1 file changed, 11 insertions(+), 17 deletions(-)
 
-diff --git a/nixos/modules/flyingcircus/roles/mongodb.nix b/nixos/modules/flyingcircus/roles/mongodb.nix
-index 66f3ceeccda2..1420b41689a3 100644
---- a/nixos/modules/flyingcircus/roles/mongodb.nix
-+++ b/nixos/modules/flyingcircus/roles/mongodb.nix
-@@ -53,7 +53,6 @@ in
-       %sensuclient ALL=(mongodb) ALL
-     '';
+diff --git a/nixos/modules/flyingcircus/roles/nginx.nix b/nixos/modules/flyingcircus/roles/nginx.nix
+index 0a8d1331f04e..c0344ea3e2f7 100644
+--- a/nixos/modules/flyingcircus/roles/nginx.nix
++++ b/nixos/modules/flyingcircus/roles/nginx.nix
+@@ -3,8 +3,8 @@
+ let
+     cfg = config.flyingcircus;
  
+-    localConfig = if pathExists /etc/nginx/local
+-                  then "include ${/etc/nginx/local}/*.conf;"
++    localConfig = if pathExists /etc/local/nginx
++                  then "include ${/etc/local/nginx}/*.conf;"
+                   else "";
+ 
+     baseConfig =
+@@ -127,22 +127,11 @@ in
+ 
+         system.activationScripts.nginx = ''
+             install -d -o ${toString config.ids.uids.nginx} /var/log/nginx
++            install -d -o ${toString config.ids.uids.nginx} /etc/local/nginx
+         '';
+ 
+-        jobs.fcio-stubs-nginx = mkIf config.flyingcircus.compat.gentoo.enable {
+-            description = "Create FC IO stubs for nginx";
+-            task = true;
+-            startOn = "started networking";
+-            script = ''
+-              install -d -o vagrant /etc/nginx/local
+-            '';
+-        };
 -
-     environment.etc."local/mongodb/README.txt".text = ''
-         Put your local mongodb configuration into `mongodb.conf` here.
-         It will be joined with the basic config.
+-
+-      environment.etc =
+-        if cfg.compat.gentoo.enable
+-        then {
+-            "nginx/fastcgi_params".text = ''
++        environment.etc = {
++            "local/nginx/fastcgi_params".text = ''
+                 fastcgi_param  QUERY_STRING       $query_string;
+                 fastcgi_param  REQUEST_METHOD     $request_method;
+                 fastcgi_param  CONTENT_TYPE       $content_type;
+@@ -167,7 +156,12 @@ in
+                 # PHP only, required if PHP was built with --enable-force-cgi-redirect
+                 fastcgi_param  REDIRECT_STATUS    200;
+               '';
++        } //
++        (if cfg.compat.gentoo.enable
++        then {
++            "nginx/local".source = /etc/local/nginx;
++            "nginx/fastcgi_params".source = /etc/local/nginx/fastcgi_params;
+           }
+-        else {};
++        else {});
+     };
+ }
