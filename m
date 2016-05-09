@@ -1,34 +1,31 @@
 From: "Christian Zagrodnick" <cz@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] support ports in service checks
-Date: Mon, 09 May 2016 09:37:30 +0000
-Message-ID: <15317.patch.e23739f27cbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] dump service check configuration human readable
+Date: Mon, 09 May 2016 09:37:31 +0000
+Message-ID: <15317.patch.509545e38cdc@nixpkgs.nixlore.dev>
 In-Reply-To: <15317@nixpkgs.nixlore.dev>
 References: <15317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15317/commits/e23739f27cbe44d3e837a7e824c2a2f3fd428126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15317/commits/509545e38cdc72f1589bcf712ace259815777383
 X-GitHub-Login: zagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-re #21020
 ---
- nixos/modules/flyingcircus/manage/src/fc-monitor.py | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ nixos/modules/flyingcircus/manage/src/fc-monitor.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/flyingcircus/manage/src/fc-monitor.py b/nixos/modules/flyingcircus/manage/src/fc-monitor.py
-index 8103b8bec690..3a4879d6ebe8 100755
+index 3a4879d6ebe8..d0f43d462e2c 100755
 --- a/nixos/modules/flyingcircus/manage/src/fc-monitor.py
 +++ b/nixos/modules/flyingcircus/manage/src/fc-monitor.py
-@@ -34,7 +34,9 @@ def get_sensucheck_configuration(servicechecks):
+@@ -64,7 +64,7 @@ def write_checks(directory=None, config_file=None, **kw):
+         old_check_configuration = None
+     if old_check_configuration != sensu_checks:
+         with open(config_file, 'w') as f:
+-            json.dump(sensu_checks, f)
++            json.dump(sensu_checks, f, indent=2, sort_keys=True)
  
-         command = [
-             'check_http',
--            '-H', shlex.quote(url.netloc)]
-+            '-H', shlex.quote(url.hostname)]
-+        if url.port:
-+            command.extend(['-p', str(url.port)])
-         if path:
-             command.extend(['-u', shlex.quote(path)])
-         if url.scheme == 'https':
+ 
+ def handle_result(directory=None, enc=None, **kw):
