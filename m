@@ -1,31 +1,53 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] nixpkgs-metrics: Suppress build products
-Date: Mon, 09 May 2016 09:03:40 +0000
-Message-ID: <15315.patch.f8a795e882b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] osrm-backend: add patch fixing build by un-hard-coding gcc-ar and gcc-ranlib paths
+Date: Mon, 09 May 2016 09:03:41 +0000
+Message-ID: <15315.patch.0679444696d6@nixpkgs.nixlore.dev>
 In-Reply-To: <15315@nixpkgs.nixlore.dev>
 References: <15315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15315/commits/f8a795e882b0bed896898d37e2393c2c10752113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15315/commits/0679444696d6506156eb38931a7a141c27a4e348
 X-GitHub-Login: zagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 03df731fb5cb318592382e33928504a52e894746)
 ---
- pkgs/top-level/metrics.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../servers/osrm-backend/4.5.0-gcc-binutils.patch | 15 +++++++++++++++
+ pkgs/servers/osrm-backend/default.nix             |  1 +
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/servers/osrm-backend/4.5.0-gcc-binutils.patch
 
-diff --git a/pkgs/top-level/metrics.nix b/pkgs/top-level/metrics.nix
-index 44cf87f1094e..2a54566ef4a7 100644
---- a/pkgs/top-level/metrics.nix
-+++ b/pkgs/top-level/metrics.nix
-@@ -12,6 +12,7 @@ runCommand "nixpkgs-metrics"
-     nix-store --init
+diff --git a/pkgs/servers/osrm-backend/4.5.0-gcc-binutils.patch b/pkgs/servers/osrm-backend/4.5.0-gcc-binutils.patch
+new file mode 100644
+index 000000000000..87b9b9501c4c
+--- /dev/null
++++ b/pkgs/servers/osrm-backend/4.5.0-gcc-binutils.patch
+@@ -0,0 +1,15 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -127,8 +127,9 @@ if(CMAKE_BUILD_TYPE MATCHES Release)
++     if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU" AND
++         NOT "${CMAKE_CXX_COMPILER_VERSION}" VERSION_LESS "4.9.0" AND NOT MINGW)
++       message(STATUS "Using gcc specific binutils for LTO.")
++-      set(CMAKE_AR     "/usr/bin/gcc-ar")
++-      set(CMAKE_RANLIB "/usr/bin/gcc-ranlib")
+++      # Just let PATH do its job
+++      set(CMAKE_AR     "gcc-ar")
+++      set(CMAKE_RANLIB "gcc-ranlib")
++     endif()
++   endif (HAS_LTO_FLAG)
++ endif()
+diff --git a/pkgs/servers/osrm-backend/default.nix b/pkgs/servers/osrm-backend/default.nix
+index 3e9e2158524c..43db076b2a9b 100644
+--- a/pkgs/servers/osrm-backend/default.nix
++++ b/pkgs/servers/osrm-backend/default.nix
+@@ -10,6 +10,7 @@ stdenv.mkDerivation rec {
  
-     mkdir -p $out/nix-support
-+    touch $out/nix-support/hydra-build-products
- 
-     run() {
-       local name="$1"
+   patches = [
+     ./4.5.0-openmp.patch
++    ./4.5.0-gcc-binutils.patch
+     (substituteAll {
+       src = ./4.5.0-default-profile-path.template.patch;
+     })
