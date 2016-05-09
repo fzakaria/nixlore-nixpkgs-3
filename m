@@ -1,69 +1,109 @@
 From: "Christian Zagrodnick" <cz@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] extract listenAddress to fclib
-Date: Mon, 09 May 2016 09:37:13 +0000
-Message-ID: <15317.patch.e76bc609f3de@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] add mongodb role stub
+Date: Mon, 09 May 2016 09:37:14 +0000
+Message-ID: <15317.patch.4b8b9d926f33@nixpkgs.nixlore.dev>
 In-Reply-To: <15317@nixpkgs.nixlore.dev>
 References: <15317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15317/commits/e76bc609f3de71551a37449142a2d3142999441a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15317/commits/4b8b9d926f33e677f358e508216a45b86df9290f
 X-GitHub-Login: zagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/flyingcircus/lib/network.nix      | 12 ++++++++++++
- nixos/modules/flyingcircus/roles/postgresql.nix | 11 ++---------
- 2 files changed, 14 insertions(+), 9 deletions(-)
+ nixos/modules/flyingcircus/roles/default.nix |  1 +
+ nixos/modules/flyingcircus/roles/mongodb.nix | 71 ++++++++++++++++++++
+ 2 files changed, 72 insertions(+)
+ create mode 100644 nixos/modules/flyingcircus/roles/mongodb.nix
 
-diff --git a/nixos/modules/flyingcircus/lib/network.nix b/nixos/modules/flyingcircus/lib/network.nix
-index 124dbb5cd147..29be070e54b8 100644
---- a/nixos/modules/flyingcircus/lib/network.nix
-+++ b/nixos/modules/flyingcircus/lib/network.nix
-@@ -15,4 +15,16 @@
- 
-   isIp6 = address_or_network:
-     builtins.length (lib.splitString ":" address_or_network) > 1;
+diff --git a/nixos/modules/flyingcircus/roles/default.nix b/nixos/modules/flyingcircus/roles/default.nix
+index e0e9ddb51c60..686178f51243 100644
+--- a/nixos/modules/flyingcircus/roles/default.nix
++++ b/nixos/modules/flyingcircus/roles/default.nix
+@@ -19,6 +19,7 @@ in
+      ./dovecot.nix
+      ./generic.nix
+      ./haproxy.nix
++     ./mongodb.nix
+      ./mysql.nix
+      ./nginx.nix
+      ./postgresql.nix
+diff --git a/nixos/modules/flyingcircus/roles/mongodb.nix b/nixos/modules/flyingcircus/roles/mongodb.nix
+new file mode 100644
+index 000000000000..4523d68c478f
+--- /dev/null
++++ b/nixos/modules/flyingcircus/roles/mongodb.nix
+@@ -0,0 +1,71 @@
++{ config, lib, pkgs, ... }: with lib;
 +
-+  listenAddresses = config: interface:
-+  [ "127.0.0.1" "::1" ] ++ (
-+    if builtins.hasAttr interface config.networking.interfaces
-+    then
-+      let
-+        interface_config = builtins.getAttr interface config.networking.interfaces;
-+      in
-+        (map (addr: addr.address) interface_config.ip4) ++
-+        (map (addr: addr.address) interface_config.ip6)
-+    else []);
-+
- }
-diff --git a/nixos/modules/flyingcircus/roles/postgresql.nix b/nixos/modules/flyingcircus/roles/postgresql.nix
-index b090f40842b9..a85cfe41d4c2 100644
---- a/nixos/modules/flyingcircus/roles/postgresql.nix
-+++ b/nixos/modules/flyingcircus/roles/postgresql.nix
-@@ -2,6 +2,7 @@
- 
- let
-   cfg = config.flyingcircus;
++let
++  cfg = config.flyingcircus;
 +  fclib = import ../lib;
- 
-   # This looks clunky.
-   version =
-@@ -59,15 +60,7 @@ let
-       (min [64 (shared_buffers / 32)])
-       1];
- 
--  listen_addresses = [ "127.0.0.1" "::1" ] ++ (
--    if builtins.hasAttr "ethsrv" config.networking.interfaces
--    then
--      let
--        ethsrv = config.networking.interfaces.ethsrv;
--      in
--        (map (addr: addr.address) ethsrv.ip4) ++
--        (map (addr: addr.address) ethsrv.ip6)
--    else []);
++
 +  listen_addresses = fclib.listenAddresses config "ethsrv";
- 
-   # I hate you nix. /a/path in nix is obviously different from the string
-   # "/a/path". Like the former puts the path into the store. But how do I get
++
++  local_config_path = /etc/local/mongodb/mongodb.conf;
++
++  local_config =
++    if pathExists local_config_path
++    then builtins.readFile  local_config_path
++    else "";
++
++in
++{
++  options = {
++
++    flyingcircus.roles.mongodb = {
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Enable the Flying Circus MongoDB role.";
++      };
++    };
++
++  };
++
++  config = mkIf cfg.roles.mongodb.enable {
++
++  services.mongodb.enable = true;
++  services.mongodb.dbpath = "/srv/mongodb";
++  services.mongodb.bind_ip = concatStringsSep "," listen_addresses;
++  services.mongodb.extraConfig =
++    ''
++    ipv6 = true
++    '';
++
++    users.users.mongodb = {
++      shell = "/run/current-system/sw/bin/bash";
++      home = "/srv/mongodb";
++    };
++    system.activationScripts.flyingcircus_mongodb = ''
++      install -d -o ${toString config.ids.uids.mongodb} /srv/mongodb
++      install -d -o ${toString config.ids.uids.mongodb} -g service /etc/local/mongodb
++    '';
++    security.sudo.extraConfig = ''
++      # Service users may switch to the mongodb system user
++      %sudo-srv ALL=(mongodb) ALL
++      %service ALL=(mongodb) ALL
++      %sensuclient ALL=(mongodb) ALL
++    '';
++
++
++    environment.etc."local/mongodb/README.txt".text = ''
++        Put your local mongodb configuration into `mongodb.conf` here.
++        It will be joined with the basic config.
++        '';
++
++
++    # flyingcircus.services.sensu-client.checks = {
++    #   postgresql = {
++    #     notification = "PostgreSQL alive";
++    #     command =  "/var/setuid-wrappers/sudo -u postgres check-postgres-alive.rb -d postgres";
++    #   };
++    # };
++
++  };
++
++}
