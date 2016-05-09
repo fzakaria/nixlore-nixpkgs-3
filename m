@@ -1,15 +1,26 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "psprint" <psprint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gd: 2.0.35 -> 2.1.1
-Date: Mon, 09 May 2016 13:44:19 +0000
-Message-ID: <15323.c217867808@nixpkgs.nixlore.dev>
-In-Reply-To: <15323@nixpkgs.nixlore.dev>
-References: <15323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh-navigation-tools: 2.0.7 -> 2.1.6
+Date: Mon, 09 May 2016 16:12:06 +0000
+Message-ID: <15325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15323#issuecomment-217867808
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15325
+X-GitHub-Login: psprint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra to be a potential reviewer
+###### Things done
+- Built on platform(s)
+  - [x] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15325
+base-commit: cf63f2dde924dd4cdf95e92841296af539a5fcce
