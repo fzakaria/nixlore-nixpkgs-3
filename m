@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Ipython updates
-Date: Mon, 09 May 2016 14:29:08 +0000
-Message-ID: <15249.c217880312@nixpkgs.nixlore.dev>
-In-Reply-To: <15249@nixpkgs.nixlore.dev>
-References: <15249@nixpkgs.nixlore.dev>
+Subject: Re: grsecurity: Out-of-box experience
+Date: Mon, 09 May 2016 14:43:42 +0000
+Message-ID: <15293.c217884648@nixpkgs.nixlore.dev>
+In-Reply-To: <15293@nixpkgs.nixlore.dev>
+References: <15293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15249#issuecomment-217880312
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15293#issuecomment-217884648
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pushed nbconvert in 3853d1e97fa1dde244d73cb5d6c48d110660412d
+I have a fix for this queued up, but it significantly weakens chroot protections, so I need to think about this a bit more. I'm leaning towards introducing a grsecurity-nixos variant that includes nixos-rebuild support + the grsecurity path patch (which also weakens hardening compared to vanilla grsecurity).
