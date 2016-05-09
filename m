@@ -1,34 +1,38 @@
 From: "Christian Zagrodnick" <cz@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] fix mac addresses to match udev rules
-Date: Mon, 09 May 2016 09:03:52 +0000
-Message-ID: <15315.patch.f1d9728312ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] Don't fail to build if users are not there
+Date: Mon, 09 May 2016 09:03:53 +0000
+Message-ID: <15315.patch.17ad29ed9d53@nixpkgs.nixlore.dev>
 In-Reply-To: <15315@nixpkgs.nixlore.dev>
 References: <15315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15315/commits/f1d9728312ed8161e5573973e99a44aceb5db1a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15315/commits/17ad29ed9d532900889a00cdcdcb65a034992d9c
 X-GitHub-Login: zagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This way we get the interfaces named again. Yey.
+This does not matter since non existing user/group does not need access.
 ---
- nixos/modules/flyingcircus/Vagrantfile | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/flyingcircus/platform/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/flyingcircus/Vagrantfile b/nixos/modules/flyingcircus/Vagrantfile
-index d8075b9292d3..e0ef102d5675 100644
---- a/nixos/modules/flyingcircus/Vagrantfile
-+++ b/nixos/modules/flyingcircus/Vagrantfile
-@@ -9,8 +9,8 @@ Vagrant.configure("2") do |config|
+diff --git a/nixos/modules/flyingcircus/platform/default.nix b/nixos/modules/flyingcircus/platform/default.nix
+index 2bbece1b4431..bcd8a7ce1921 100644
+--- a/nixos/modules/flyingcircus/platform/default.nix
++++ b/nixos/modules/flyingcircus/platform/default.nix
+@@ -257,9 +257,11 @@ in
  
-   config.vm.synced_folder "../../../", "/root/nixpkgs"
+     system.activationScripts.journal = ''
+       # Ensure journal access for privileged users.
+-      ${pkgs.acl}/bin/setfacl -n -m g:service:r /var/log/journal/*/system.journal
+-      ${pkgs.acl}/bin/setfacl -n -m g:admins:r /var/log/journal/*/system.journal
+-      ${pkgs.acl}/bin/setfacl -n -m g:sudo-srv:r /var/log/journal/*/system.journal
++      # This fails if the users are not there (hence || true). This does not
++      # matter though: a non existing user/group does not need access.
++      ${pkgs.acl}/bin/setfacl -n -m g:service:r /var/log/journal/*/system.journal || true
++      ${pkgs.acl}/bin/setfacl -n -m g:admins:r /var/log/journal/*/system.journal || true
++      ${pkgs.acl}/bin/setfacl -n -m g:sudo-srv:r /var/log/journal/*/system.journal || true
+     '';
  
--  config.vm.network "private_network", mac: "100000021225", ip: "192.168.12.146"
--  config.vm.network "private_network", mac: "100000031225", ip: "192.168.13.146"
-+  config.vm.network "private_network", mac: "020000021225", ip: "192.168.12.146"
-+  config.vm.network "private_network", mac: "020000031225", ip: "192.168.13.146"
- 
-   config.vm.provision :shell, :inline => <<SCRIPT
-     cp /root/nixpkgs/nixos/modules/flyingcircus/vagrant-provision.nix /etc/nixos/local.nix
+     environment.etc = (
