@@ -1,31 +1,22 @@
-From: "Christian Zagrodnick" <cz@flyingcircus.io>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] dump service check configuration human readable
-Date: Mon, 09 May 2016 09:04:12 +0000
-Message-ID: <15315.patch.509545e38cdc@nixpkgs.nixlore.dev>
-In-Reply-To: <15315@nixpkgs.nixlore.dev>
-References: <15315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qjackctl: 4.0 -> 4.2, qt4 -> qt5
+Date: Mon, 09 May 2016 09:20:12 +0000
+Message-ID: <15233.c217816015@nixpkgs.nixlore.dev>
+In-Reply-To: <15233@nixpkgs.nixlore.dev>
+References: <15233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15315/commits/509545e38cdc72f1589bcf712ace259815777383
-X-GitHub-Login: zagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15233#issuecomment-217816015
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/flyingcircus/manage/src/fc-monitor.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Hi @joelmo, the error in Travis is now: 
 
-diff --git a/nixos/modules/flyingcircus/manage/src/fc-monitor.py b/nixos/modules/flyingcircus/manage/src/fc-monitor.py
-index 3a4879d6ebe8..d0f43d462e2c 100755
---- a/nixos/modules/flyingcircus/manage/src/fc-monitor.py
-+++ b/nixos/modules/flyingcircus/manage/src/fc-monitor.py
-@@ -64,7 +64,7 @@ def write_checks(directory=None, config_file=None, **kw):
-         old_check_configuration = None
-     if old_check_configuration != sensu_checks:
-         with open(config_file, 'w') as f:
--            json.dump(sensu_checks, f)
-+            json.dump(sensu_checks, f, indent=2, sort_keys=True)
- 
- 
- def handle_result(directory=None, enc=None, **kw):
+```
+checking for qmake... /usr/bin/qmake
+configure: error: qmake-qt5 not found in current PATH. Maybe QT development environment isn't available. (qt5-devel)
+```
+
+Perhaps it works locally if you don't have chroot-builds enabled for nix?
