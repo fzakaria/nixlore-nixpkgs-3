@@ -1,76 +1,59 @@
 From: "Guillaume Maudoux" <layus.on@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Remove superfluous stripDebugList
-Date: Mon, 09 May 2016 22:59:50 +0000
-Message-ID: <15339.patch.0c718edadc30@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] go: do not strip upstream elf test data
+Date: Mon, 09 May 2016 22:59:51 +0000
+Message-ID: <15339.patch.1f93a82dc365@nixpkgs.nixlore.dev>
 In-Reply-To: <15339@nixpkgs.nixlore.dev>
 References: <15339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15339/commits/0c718edadc306d4e34a77c89bc3489287d683928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15339/commits/1f93a82dc365839a89e3a0817b5b313088bc415a
 X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/avr-gcc-with-avr-libc/default.nix           | 12 ++++++++++--
- pkgs/os-specific/linux/syslinux/default.nix          |  2 --
- pkgs/servers/http/apache-httpd/2.2.nix               |  2 --
- 3 files changed, 10 insertions(+), 6 deletions(-)
+ pkgs/development/compilers/go/1.4.nix | 2 ++
+ pkgs/development/compilers/go/1.6.nix | 2 ++
+ pkgs/development/compilers/go/1.7.nix | 2 ++
+ 3 files changed, 6 insertions(+)
 
-diff --git a/pkgs/development/misc/avr-gcc-with-avr-libc/default.nix b/pkgs/development/misc/avr-gcc-with-avr-libc/default.nix
-index 237c4e4027f1..b2b0f131b01e 100644
---- a/pkgs/development/misc/avr-gcc-with-avr-libc/default.nix
-+++ b/pkgs/development/misc/avr-gcc-with-avr-libc/default.nix
-@@ -28,8 +28,10 @@ stdenv.mkDerivation {
+diff --git a/pkgs/development/compilers/go/1.4.nix b/pkgs/development/compilers/go/1.4.nix
+index eb4c64ed3340..5c6dd0d2562b 100644
+--- a/pkgs/development/compilers/go/1.4.nix
++++ b/pkgs/development/compilers/go/1.4.nix
+@@ -118,6 +118,8 @@ stdenv.mkDerivation rec {
  
-   hardeningDisable = [ "format" ];
+   setupHook = ./setup-hook.sh;
  
--  # Make sure we don't strip the libraries in lib/gcc/avr.
--  stripDebugList= [ "bin" "avr/bin" "libexec" ];
-+  dontStripList = [
-+    "lib/gcc/avr"   # Stripping here makes the whole toolchain unstable
-+    "avr/lib"       # Avr binaries need to be stripped with avr-strip; see below.
-+  ];
- 
-   installPhase = ''
-     # important, without this gcc won't find the binutils executables
-@@ -67,6 +69,12 @@ stdenv.mkDerivation {
-     popd
-   '';
- 
-+  postFixup = ''
-+    # Strip avr/lib with avr-strip
-+    alias strip=$out/bin/avr-strip
-+    dontStripList= stripDirs "avr/strip" "''${stripDebugFlags:--S}"
-+  '';
++  dontStripList = [ "share/go/src/debug/elf/testdata" ];
 +
    meta = with stdenv.lib; {
-     description = "AVR development environment including binutils, avr-gcc and avr-libc";
-     # I've tried compiling the packages separately.. too much hassle. This just works. Fine.
-diff --git a/pkgs/os-specific/linux/syslinux/default.nix b/pkgs/os-specific/linux/syslinux/default.nix
-index f4ad94b5085c..3a16613669ab 100644
---- a/pkgs/os-specific/linux/syslinux/default.nix
-+++ b/pkgs/os-specific/linux/syslinux/default.nix
-@@ -24,8 +24,6 @@ stdenv.mkDerivation rec {
-     substituteInPlace utils/ppmtolss16 gpxe/src/Makefile --replace /usr/bin/perl $(type -P perl)
-   '';
+     branch = "1.4";
+     homepage = http://golang.org/;
+diff --git a/pkgs/development/compilers/go/1.6.nix b/pkgs/development/compilers/go/1.6.nix
+index 982446f4fdb1..16ee3a028cb4 100644
+--- a/pkgs/development/compilers/go/1.6.nix
++++ b/pkgs/development/compilers/go/1.6.nix
+@@ -146,6 +146,8 @@ stdenv.mkDerivation rec {
  
--  stripDebugList = "bin sbin share/syslinux/com32";
--
-   makeFlags = [
-     "BINDIR=$(out)/bin"
-     "SBINDIR=$(out)/sbin"
-diff --git a/pkgs/servers/http/apache-httpd/2.2.nix b/pkgs/servers/http/apache-httpd/2.2.nix
-index 8cab241f85c0..f2115017f8a9 100644
---- a/pkgs/servers/http/apache-httpd/2.2.nix
-+++ b/pkgs/servers/http/apache-httpd/2.2.nix
-@@ -56,8 +56,6 @@ stdenv.mkDerivation rec {
+   setupHook = ./setup-hook.sh;
  
-   enableParallelBuilding = true;
++  dontStripList = [ "share/go/src/debug/elf/testdata" ];
++
+   disallowedReferences = [ go_bootstrap ];
  
--  stripDebugList = "lib modules bin";
--
-   postInstall = ''
-     mkdir -p $doc/share/doc/httpd
-     mv $out/manual $doc/share/doc/httpd
+   meta = with stdenv.lib; {
+diff --git a/pkgs/development/compilers/go/1.7.nix b/pkgs/development/compilers/go/1.7.nix
+index 0df2e8d6f7e9..be39cd69fa6e 100644
+--- a/pkgs/development/compilers/go/1.7.nix
++++ b/pkgs/development/compilers/go/1.7.nix
+@@ -149,6 +149,8 @@ stdenv.mkDerivation rec {
+ 
+   setupHook = ./setup-hook.sh;
+ 
++  dontStripList = [ "share/go/src/debug/elf/testdata" ];
++
+   disallowedReferences = [ go_bootstrap ];
+ 
+   meta = with stdenv.lib; {
