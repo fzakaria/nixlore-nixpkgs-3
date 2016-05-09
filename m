@@ -1,38 +1,35 @@
-From: "Sebastian Gniazdowski" <sgniazdowski@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-navigation-tools: 2.0.7 -> 2.1.6
-Date: Mon, 09 May 2016 16:12:07 +0000
-Message-ID: <15325.patch.b7e99395f4a7@nixpkgs.nixlore.dev>
-In-Reply-To: <15325@nixpkgs.nixlore.dev>
-References: <15325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Python: re-enable default testing
+Date: Mon, 09 May 2016 16:39:22 +0000
+Message-ID: <15326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15325/commits/b7e99395f4a751e8d7716d81a1817e4027d55599
-X-GitHub-Login: psprint
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15326
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/zsh-navigation-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
+- [ x ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/tools/misc/zsh-navigation-tools/default.nix b/pkgs/tools/misc/zsh-navigation-tools/default.nix
-index afa29b616e7d..797b6c74f380 100644
---- a/pkgs/tools/misc/zsh-navigation-tools/default.nix
-+++ b/pkgs/tools/misc/zsh-navigation-tools/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "zsh-navigation-tools-${version}";
--  version = "2.0.7";
-+  version = "2.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "psprint";
-     repo = "zsh-navigation-tools";
-     rev = "v${version}";
--    sha256 = "0rfab3maha366dgvcmiqj6049wk5fynns1ygbgy4gnvavx2acvg2";
-+    sha256 = "1q0232hg64walnxcfdb5d1qjfg0pdr1781k7q5rwwm8ka0xalzcd";
-   };
- 
-   dontBuild = true;
+---
+
+In 303e976 default testing of setuptools packages was accidentally
+disabled.
+
+cc @zimbatm @domenkozar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15326
+base-commit: cf63f2dde924dd4cdf95e92841296af539a5fcce
