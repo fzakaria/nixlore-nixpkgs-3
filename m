@@ -1,53 +1,36 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Svein Ove Aas" <sveina@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] dhcpcd: 6.9.4 -> 6.10.1 (security)
-Date: Mon, 09 May 2016 09:03:46 +0000
-Message-ID: <15315.patch.3614f64d5887@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] nixos/fail2ban: Enable jails by default
+Date: Mon, 09 May 2016 09:03:47 +0000
+Message-ID: <15315.patch.e0da216fbdde@nixpkgs.nixlore.dev>
 In-Reply-To: <15315@nixpkgs.nixlore.dev>
 References: <15315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15315/commits/3614f64d588761e572b693e0fa1d5d9de50eedd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15315/commits/e0da216fbddef6af63efa507284f11d2d42cbb7c
 X-GitHub-Login: zagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2016-1503 & CVE-2016-1504.
+With jails defaulting to 'enabled = true', the sshd jail that NixOS
+defines will now be enabled.
 
-Changelog:
-  - http://roy.marples.name/archives/dhcpcd-discuss/2016/1143.html
-  - http://roy.marples.name/archives/dhcpcd-discuss/2016/1146.html
+[Bjørn: tweak commit message]
 
-(cherry picked from commit 5aa986fba2d9da27e0ddadcee3c17f81371b6817)
-
-See #14313.
+(cherry picked from commit f16594e18bc6b7a67f1d8072701a980fddf97b8c)
 ---
- pkgs/tools/networking/dhcpcd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/security/fail2ban.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
-index dfe2de9b96d3..578fe6ea4f7a 100644
---- a/pkgs/tools/networking/dhcpcd/default.nix
-+++ b/pkgs/tools/networking/dhcpcd/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, pkgconfig, udev }:
+diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
+index 6288b1b3ba86..1d3e18dcab25 100644
+--- a/nixos/modules/services/security/fail2ban.nix
++++ b/nixos/modules/services/security/fail2ban.nix
+@@ -138,6 +138,7 @@ in
+         findtime = 600
+         maxretry = 3
+         backend  = systemd
++        enabled  = true
+        '';
  
- stdenv.mkDerivation rec {
--  name = "dhcpcd-6.9.3";
-+  name = "dhcpcd-6.10.1";
- 
-   src = fetchurl {
-     url = "mirror://roy/dhcpcd/${name}.tar.xz";
--    sha256 = "0lxfis066ijjlqha2mf49v8mydmnnjb6nijihfn65ylmsqg4g2b0";
-+    sha256 = "0yxfx3r6ik47rsv1f8q7siw0vas6jcsrbjpaqnx0nn707f6byji8";
-   };
- 
-   buildInputs = [ pkgconfig udev ];
-@@ -28,6 +28,6 @@ stdenv.mkDerivation rec {
-     description = "A client for the Dynamic Host Configuration Protocol (DHCP)";
-     homepage = http://roy.marples.name/projects/dhcpcd;
-     platforms = stdenv.lib.platforms.linux;
--    maintainers = [ stdenv.lib.maintainers.eelco ];
-+    maintainers = with stdenv.lib.maintainers; [ eelco fpletz ];
-   };
- }
+     # Block SSH if there are too many failing connection attempts.
