@@ -1,36 +1,30 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "zagy" <zagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-26.11] python3Packages.devpi-*: updates & broken test
-Date: Mon, 14 Dec 2026 18:22:40 +0000
-Message-ID: <602380.c7709434192@nixpkgs.nixlore.dev>
-In-Reply-To: <602380@nixpkgs.nixlore.dev>
-References: <602380@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] 20913 java role
+Date: Mon, 09 May 2016 09:35:51 +0000
+Message-ID: <15317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602380#issuecomment-7709434192
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15317
+X-GitHub-Login: zagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 602380`
-Commit: `91ba8c8c417ee444e6c2ed65812ddff728472e3a`
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  ✅ 10 packages built:
-
-- python314Packages.devpi-common
-- python313Packages.devpi-common
-- devpi-server
-- python314Packages.devpi-ldap
-- python314Packages.devpi-server
-- python314Packages.devpi-web
-- python313Packages.devpi-web
-- python313Packages.devpi-ldap
-- devpi-client
-- python313Packages.devpi-server
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15317
+base-commit: 02904055ecfba7fe9428b9acce893aeae800b13c
