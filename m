@@ -1,36 +1,58 @@
-From: "Svein Ove Aas" <sveina@gmail.com>
+From: "Leroy Hopson" <git@leroy.geek.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] nixos/fail2ban: Enable jails by default
-Date: Mon, 09 May 2016 09:03:47 +0000
-Message-ID: <15315.patch.e0da216fbdde@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] fail2ban service: fix formatting of example
+Date: Mon, 09 May 2016 09:03:48 +0000
+Message-ID: <15315.patch.83ed8f6bf669@nixpkgs.nixlore.dev>
 In-Reply-To: <15315@nixpkgs.nixlore.dev>
 References: <15315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15315/commits/e0da216fbddef6af63efa507284f11d2d42cbb7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15315/commits/83ed8f6bf669935829355b5f09f24337dadfe40a
 X-GitHub-Login: zagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With jails defaulting to 'enabled = true', the sshd jail that NixOS
-defines will now be enabled.
-
-[Bjørn: tweak commit message]
-
-(cherry picked from commit f16594e18bc6b7a67f1d8072701a980fddf97b8c)
+(cherry picked from commit eb90705d456d1bdd64f8e35f07e4acc34d153f5d)
 ---
- nixos/modules/services/security/fail2ban.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/services/security/fail2ban.nix | 28 ++++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
 diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-index 6288b1b3ba86..1d3e18dcab25 100644
+index 1d3e18dcab25..afbd81be91f2 100644
 --- a/nixos/modules/services/security/fail2ban.nix
 +++ b/nixos/modules/services/security/fail2ban.nix
-@@ -138,6 +138,7 @@ in
-         findtime = 600
-         maxretry = 3
-         backend  = systemd
-+        enabled  = true
-        '';
+@@ -50,20 +50,20 @@ in
  
-     # Block SSH if there are too many failing connection attempts.
+       jails = mkOption {
+         default = { };
+-        example =
+-          { "apache-nohome-iptables" =
+-              ''
+-                # Block an IP address if it accesses a non-existent
+-                # home directory more than 5 times in 10 minutes,
+-                # since that indicates that it's scanning.
+-                filter   = apache-nohome
+-                action   = iptables-multiport[name=HTTP, port="http,https"]
+-                logpath  = /var/log/httpd/error_log*
+-                findtime = 600
+-                bantime  = 600
+-                maxretry = 5
+-              '';
+-          };
++        example = literalExample ''
++          { apache-nohome-iptables = '''
++              # Block an IP address if it accesses a non-existent
++              # home directory more than 5 times in 10 minutes,
++              # since that indicates that it's scanning.
++              filter   = apache-nohome
++              action   = iptables-multiport[name=HTTP, port="http,https"]
++              logpath  = /var/log/httpd/error_log*
++              findtime = 600
++              bantime  = 600
++              maxretry = 5
++            ''';
++          }
++        '';
+         type = types.attrsOf types.lines;
+         description =
+           ''
