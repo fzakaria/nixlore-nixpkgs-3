@@ -1,36 +1,49 @@
-From: "vrthra" <vrthra@users.noreply.github.com>
+From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Python Agate library -- includes dependencies
-Date: Mon, 09 May 2016 17:15:48 +0000
-Message-ID: <15328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] pythonpackages.dbf: init dbf at 0.94.003
+Date: Mon, 09 May 2016 17:15:49 +0000
+Message-ID: <15328.patch.e7e22333f680@nixpkgs.nixlore.dev>
+In-Reply-To: <15328@nixpkgs.nixlore.dev>
+References: <15328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15328/commits/e7e22333f680db058c13d8fce5efe11d57582240
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Pure python package for reading/writing dBase, FoxPro, and Visual FoxPro .dbf
+files
 ---
+ pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-Agate is a Python data analysis library that is optimized for humans instead of
-machines. It is an alternative to numpy and pandas that solves real-world
-problems with readable code.
-
-This is in preparation to `csvkit`. Hence including the Agate libraries `dbf` and `excel`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15328
-base-commit: b10659196b14358858c786749824956fac3a889d
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index bdfb79138d76..459096f449d2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -91,6 +91,24 @@ in modules // {
+ 
+   bugseverywhere = callPackage ../applications/version-management/bugseverywhere {};
+ 
++  dbf = buildPythonPackage rec {
++    name = "dbf-0.94.003";
++    disabled = isPy3k;
++
++    meta = {
++      description = "Pure python package for reading/writing dBase, FoxPro, and Visual FoxPro .dbf files";
++      homepage    = "https://pypi.python.org/pypi/dbf";
++      license     = licenses.bsd2;
++      maintainers = with maintainers; [ vrthra ];
++    };
++
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/d/dbf/${name}.tar.gz";
++      sha256 = "0i2454hwg67079jb56x663wqmmwr55pcr6c76q2415185y6nhny9";
++    };
++  };
++
++
+   dbus = callPackage ../development/python-modules/dbus {
+     dbus = pkgs.dbus;
+   };
