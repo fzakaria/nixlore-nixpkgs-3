@@ -1,16 +1,34 @@
-From: "comonoid" <comonoid@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_unknown_hash_algorithm_=E2=80=98sha512=E2=80=99_when_--upgr?= =?utf-8?q?ade_to_16.03?=
-Date: Tue, 10 May 2016 16:29:58 +0000
-Message-ID: <15349.c218214015@nixpkgs.nixlore.dev>
-In-Reply-To: <15349@nixpkgs.nixlore.dev>
-References: <15349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] milu: Fix hydra failure on darwin
+Date: Tue, 10 May 2016 16:45:08 +0000
+Message-ID: <15363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15349#issuecomment-218214015
-X-GitHub-Login: comonoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15363
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are no older configs because i was an idiot ;-(
-I rebooted from "CD", nix-install did some (little) work and told the same (table ValidPaths has no column named ultimate) before the "Installation finished. No error reported."
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+The hydra build failed on darwin on compiling, complaining about gcc.
+This commit disables the darwin build. (Because I don't have a darwin machine, I have no way to
+debug).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15363
+base-commit: 31dc954bc1c45de4f8d711615552023aa70aeba9
