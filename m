@@ -1,15 +1,30 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "cyrbon" <cyrbon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_unknown_hash_algorithm_=E2=80=98sha512=E2=80=99_when_--upgr?= =?utf-8?q?ade_to_16.03?=
-Date: Tue, 10 May 2016 14:51:19 +0000
-Message-ID: <15349.c218182067@nixpkgs.nixlore.dev>
-In-Reply-To: <15349@nixpkgs.nixlore.dev>
-References: <15349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages: add pylongecity
+Date: Tue, 10 May 2016 14:55:15 +0000
+Message-ID: <15358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15349#issuecomment-218182067
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15358
+X-GitHub-Login: cyrbon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What does `cat /nix/var/nix/db/schema` say?
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15358
+base-commit: d4d7bfe07bf97efb228ea949a1f09644e924b82d
