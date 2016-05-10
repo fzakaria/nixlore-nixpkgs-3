@@ -1,17 +1,27 @@
-From: "Shados" <Shados@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS fails to boot after upgrade and *none* of the 15 other versions work either
-Date: Tue, 10 May 2016 03:27:20 +0000
-Message-ID: <14789.c218050155@nixpkgs.nixlore.dev>
-In-Reply-To: <14789@nixpkgs.nixlore.dev>
-References: <14789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive.combine: also patch `texmfcnf.lua`
+Date: Tue, 10 May 2016 03:35:03 +0000
+Message-ID: <14681.c218050985@nixpkgs.nixlore.dev>
+In-Reply-To: <14681@nixpkgs.nixlore.dev>
+References: <14681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14789#issuecomment-218050155
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14681#issuecomment-218050985
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@0xABAB To help with determining what caused the issue: did you make changes to your `/etc/nixos/` config to get it running again, or did you re-install from a 15.09 livecd as abbradar suggested? If the former, what did you change? If the latter, can you pastebin the contents of your `/etc/nixos/` files? 
+@abbradar I succeed in building lilypond by restoring the following set of env vars:
 
-Also, did you did the `nixos-rebuild switch --upgrade` the same day you posted about this issue?
+```
+    export TEXMFCNF="$out/share/texmf/web2c"
+    export TEXMFDIST="$out/share/texmf"
+    export TEXMFSYSCONFIG="$out/share/texmf-config"
+    export TEXMFSYSVAR="$out/share/texmf-var"
+```
+
+which are required during the combing step as some tex tools are used as part of this
+step which are not yet patched (as this is part of the step)!
+
+Should include this as part of the #15340 pull request.
