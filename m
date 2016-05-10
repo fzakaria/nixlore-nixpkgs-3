@@ -1,50 +1,53 @@
 From: "Alexey Lebedeff" <alebedev@mirantis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] appres: init at 1.0.4
-Date: Tue, 10 May 2016 15:35:41 +0000
-Message-ID: <15360.patch.02ce05d1cc88@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xscreensaver: Fix xscreensaver-text helper
+Date: Tue, 10 May 2016 15:35:42 +0000
+Message-ID: <15360.patch.288c355f0117@nixpkgs.nixlore.dev>
 In-Reply-To: <15360@nixpkgs.nixlore.dev>
 References: <15360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15360/commits/02ce05d1cc88db79e082527d59653cd95691a136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15360/commits/288c355f0117dc931eb536e5298507f6a813fc7f
 X-GitHub-Login: binarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+xscreensaver-text invokes `appres` binary at runtime. When it's missing,
+some screensavers will display Perl stacktraces.
 ---
- pkgs/servers/x11/xorg/default.nix | 11 +++++++++++
- pkgs/servers/x11/xorg/extra.list  |  1 +
- 2 files changed, 12 insertions(+)
+ pkgs/misc/screensavers/xscreensaver/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 7ba97cf35b04..45c01d74cdb3 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -28,6 +28,17 @@ let
-     meta.platforms = stdenv.lib.platforms.unix;
-   }) // {inherit ;};
+diff --git a/pkgs/misc/screensavers/xscreensaver/default.nix b/pkgs/misc/screensavers/xscreensaver/default.nix
+index 34e6f0d45d69..ed218abd4207 100644
+--- a/pkgs/misc/screensavers/xscreensaver/default.nix
++++ b/pkgs/misc/screensavers/xscreensaver/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, pkgconfig, bc, perl, pam, libXext, libXScrnSaver, libX11
+ , libXrandr, libXmu, libXxf86vm, libXrender, libXxf86misc, libjpeg, mesa, gtk
+-, libxml2, libglade, intltool
++, libxml2, libglade, intltool, xorg, makeWrapper
+ }:
  
-+  appres = (mkDerivation "appres" {
-+    name = "appres-1.0.4";
-+    builder = ./builder.sh;
-+    src = fetchurl {
-+      url = mirror://xorg/individual/app/appres-1.0.4.tar.bz2;
-+      sha256 = "139yp08qy1w6dccamdy0fh343yhaf1am1v81m2j435nd4ya4wqcz";
-+    };
-+    buildInputs = [pkgconfig libX11 xproto libXt ];
-+    meta.platforms = stdenv.lib.platforms.unix;
-+  }) // {inherit libX11 xproto libXt ;};
+ stdenv.mkDerivation rec {
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   buildInputs =
+     [ pkgconfig bc perl libjpeg mesa gtk libxml2 libglade pam
+       libXext libXScrnSaver libX11 libXrandr libXmu libXxf86vm libXrender
+-      libXxf86misc intltool
++      libXxf86misc intltool xorg.appres makeWrapper
+     ];
+ 
+   preConfigure =
+@@ -37,6 +37,11 @@ stdenv.mkDerivation rec {
+       "--with-x-app-defaults=\${out}/share/xscreensaver/app-defaults"
+     ];
+ 
++  postInstall = ''
++      wrapProgram $out/bin/xscreensaver-text \
++        --prefix PATH : ${stdenv.lib.makeBinPath [xorg.appres]}
++  '';
 +
-   bdftopcf = (mkDerivation "bdftopcf" {
-     name = "bdftopcf-1.0.5";
-     builder = ./builder.sh;
-diff --git a/pkgs/servers/x11/xorg/extra.list b/pkgs/servers/x11/xorg/extra.list
-index 80b5e14d8c3b..fc3068b8f357 100644
---- a/pkgs/servers/x11/xorg/extra.list
-+++ b/pkgs/servers/x11/xorg/extra.list
-@@ -8,3 +8,4 @@ http://xcb.freedesktop.org/dist/xcb-util-keysyms-0.4.0.tar.bz2
- http://xcb.freedesktop.org/dist/xcb-util-renderutil-0.3.9.tar.bz2
- http://xcb.freedesktop.org/dist/xcb-util-wm-0.4.1.tar.bz2
- http://xcb.freedesktop.org/dist/xcb-util-errors-1.0.tar.bz2
-+mirror://xorg/individual/app/appres-1.0.4.tar.bz2
+   meta = {
+     homepage = "http://www.jwz.org/xscreensaver/";
+     description = "A set of screensavers";
