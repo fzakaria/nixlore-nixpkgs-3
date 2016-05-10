@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Just strip everything by default, fully tested version :-)
-Date: Tue, 10 May 2016 11:08:29 +0000
-Message-ID: <15339.c218127052@nixpkgs.nixlore.dev>
-In-Reply-To: <15339@nixpkgs.nixlore.dev>
-References: <15339@nixpkgs.nixlore.dev>
+Subject: Re: The URL mentioned in default.nix when Nix is too old is broken
+Date: Tue, 10 May 2016 11:10:51 +0000
+Message-ID: <15344.c218127484@nixpkgs.nixlore.dev>
+In-Reply-To: <15344@nixpkgs.nixlore.dev>
+References: <15344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15339#issuecomment-218127052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15344#issuecomment-218127484
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @edolstra
+I think we should just move it to the manuals.
