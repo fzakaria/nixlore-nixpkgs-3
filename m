@@ -1,17 +1,30 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "ktosiek" <ktosiek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive.combine: fix build
-Date: Tue, 10 May 2016 03:55:52 +0000
-Message-ID: <15340.c218053171@nixpkgs.nixlore.dev>
-In-Reply-To: <15340@nixpkgs.nixlore.dev>
-References: <15340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] d-feet: 0.3.10 -> 0.3.11
+Date: Tue, 10 May 2016 04:09:27 +0000
+Message-ID: <15346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15340#issuecomment-218053171
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15346
+X-GitHub-Login: ktosiek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disclosure: I work on master and was typesetting an article, and right when I tried to rebuild my environment with some additional packages I remembered that `texlive` was broken on master, and just then got an e-mail about your proposed fix. So -- thanks for keeping me from rolling back my nixpkgs tree ~_^.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-EDIT: I think I used the wrong term, sorry.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15346
+base-commit: 49de0c32bdeabf46f53e446811966ee9bd09aaf1
