@@ -1,15 +1,30 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: transmission service broke after 15.09 -> 16.03 upgrade
-Date: Tue, 10 May 2016 17:37:54 +0000
-Message-ID: <15361.c218233159@nixpkgs.nixlore.dev>
-In-Reply-To: <15361@nixpkgs.nixlore.dev>
-References: <15361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pixie: 1333 -> 1352
+Date: Tue, 10 May 2016 18:07:50 +0000
+Message-ID: <15364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15361#issuecomment-218233159
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15364
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't fully switched to NixOS 16.03 yet (only my laptop run 16.03, but it doesn't have transmission service). Maybe I'll have time to look at it later.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15364
+base-commit: 53643f532a5eeaa19ea9800683c3853b7255d862
