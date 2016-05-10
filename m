@@ -1,40 +1,28 @@
-From: "Sebastian Hagen" <sh_c_git@memespace.net>
+From: "thedebugger" <thedebugger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Ghostscript: Update URL and hash for ghostscript-9.18.tar.bz2 after upstream change.
-Date: Tue, 10 May 2016 00:11:22 +0000
-Message-ID: <15342.patch.b8dd09d537f5@nixpkgs.nixlore.dev>
-In-Reply-To: <15342@nixpkgs.nixlore.dev>
-References: <15342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add gohai and gopsutil package
+Date: Tue, 10 May 2016 01:07:30 +0000
+Message-ID: <15343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15342/commits/b8dd09d537f52384c0c463f5684863b1f02dd2dc
-X-GitHub-Login: sh01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15343
+X-GitHub-Login: thedebugger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/ghostscript/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
+- [y?] Tested using sandboxing
+  (I tried `nix-build --option build-use-sandbox true -A goPackages.gopsutil` but passing `true1` or `0` also work fine)
+- Built on platform(s)
+  - [y] NixOS
+  - [n] OS X
+  - [n] Linux
+- [y] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [y] Tested execution of all binary files (usually in `./result/bin/`)
+- [y] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-index 93e83a375a48..7363bf7e3392 100644
---- a/pkgs/misc/ghostscript/default.nix
-+++ b/pkgs/misc/ghostscript/default.nix
-@@ -9,7 +9,7 @@ assert x11Support -> xlibsWrapper != null;
- assert cupsSupport -> cups != null;
- let
-   version = "9.18";
--  sha256 = "18ad90za28dxybajqwf3y3dld87cgkx1ljllmcnc7ysspfxzbnl3";
-+  sha256 = "83daf5bbbb5afbc32cab944a1afa7ceca046dbf0c3712cd5f2bd21a13e484da1";
- 
-   fonts = stdenv.mkDerivation {
-     name = "ghostscript-fonts";
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-   name = "ghostscript-${version}";
- 
-   src = fetchurl {
--    url = "http://downloads.ghostscript.com/public/${name}.tar.bz2";
-+    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs918/${name}.tar.bz2";
-     inherit sha256;
-   };
- 
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15343
+base-commit: ad0a9f5f52178a4b8b69e231c839b3fabfee3b2d
