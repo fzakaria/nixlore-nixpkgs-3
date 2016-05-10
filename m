@@ -1,46 +1,20 @@
-From: "Rahul Gopinath" <rahul@gopinath.org>
+From: "cyrbon" <cyrbon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] milu: Fix hydra failure on darwin
-Date: Tue, 10 May 2016 16:45:09 +0000
-Message-ID: <15363.patch.c99944b2bf08@nixpkgs.nixlore.dev>
-In-Reply-To: <15363@nixpkgs.nixlore.dev>
-References: <15363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: add pylongecity
+Date: Tue, 10 May 2016 17:30:49 +0000
+Message-ID: <15358.c218231196@nixpkgs.nixlore.dev>
+In-Reply-To: <15358@nixpkgs.nixlore.dev>
+References: <15358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15363/commits/c99944b2bf084ca345e0c38907dfca6fd61a5771
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15358#issuecomment-218231196
+X-GitHub-Login: cyrbon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hydra build failed on darwin on compiling, complaining about gcc.
-This commit disables the darwin build.
----
- pkgs/applications/misc/milu/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Hi,
+It refused to work with `doCheck=true`, because the joblib's cache idirectory is at home. During testing I think it tries to to create /homeless-shelter and, at least on nix standalone, it fails because it has no permission to do so (access to `/`).
 
-diff --git a/pkgs/applications/misc/milu/default.nix b/pkgs/applications/misc/milu/default.nix
-index 721a101fbcec..8b7fb6787d76 100644
---- a/pkgs/applications/misc/milu/default.nix
-+++ b/pkgs/applications/misc/milu/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, unzip, pkgconfig, glib, clang }:
-+{ stdenv, fetchFromGitHub, unzip, pkgconfig, glib, clang, gcc }:
- 
- stdenv.mkDerivation rec {
-   name = "milu-nightly-${version}";
-@@ -27,13 +27,14 @@ stdenv.mkDerivation rec {
-      glib
-      unzip
-      clang
-+     gcc
-   ];
- 
-   meta = {
-     description = "Higher Order Mutation Testing Tool for C and C++ programs";
-     homepage = http://github.com/yuejia/Milu;
-     license = stdenv.lib.licenses.bsd2;
--    platforms = stdenv.lib.platforms.unix;
-+    platforms = stdenv.lib.platforms.linux;
-     maintainers = [ stdenv.lib.maintainers.vrthra ];
-   };
- }
+It should be pretty stable for things it's supposed to do and I don't plan to add features to it, at least, for a while. I'm mostly putting it on pypi and nixpkgs if anybody else might want to install it and use it, so being able to pull it from nixpkgs will make life simpler for them. I should update readme not to make it sound more unstable than it really is.
+
+Perhaps, you're right and I should make it available as a nix expression. I hope it will be simple for other people to use, if somebody will ever want to use the package. I'll experiment a little with this to see how easy commands will look in the end. Thanks for suggestions!
