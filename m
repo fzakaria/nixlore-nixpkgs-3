@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "olejorgenb" <olejorgenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Standardize all-packages.nix arguments and stdenv attributes
-Date: Wed, 27 Apr 2016 06:33:25 +0000
-Message-ID: <10874.c214983816@nixpkgs.nixlore.dev>
-In-Reply-To: <10874@nixpkgs.nixlore.dev>
-References: <10874@nixpkgs.nixlore.dev>
+Subject: Re: missing zsh completions
+Date: Tue, 10 May 2016 23:19:26 +0000
+Message-ID: <10572.c218319873@nixpkgs.nixlore.dev>
+In-Reply-To: <10572@nixpkgs.nixlore.dev>
+References: <10572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10874#issuecomment-214983816
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10572#issuecomment-218319873
+X-GitHub-Login: olejorgenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, actually have some meaningful work there now. Calling it a night after getting seemingly-undebuggable stack overflow when evaluating :/.
+I guess it's useless pleading for completion enabled by default?
