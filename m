@@ -1,31 +1,32 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Something happened since 32b7b0009 that made my graphics awefully slow
-Date: Tue, 10 May 2016 18:33:10 +0000
-Message-ID: <15352.c218248905@nixpkgs.nixlore.dev>
-In-Reply-To: <15352@nixpkgs.nixlore.dev>
-References: <15352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacsPackages.keyfreq: init at 1.8
+Date: Tue, 10 May 2016 18:35:11 +0000
+Message-ID: <15368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15352#issuecomment-218248905
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15368
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`git diff 32b7b0009f168cb7e020d297c2f336ef352e9ec1..7465bcd67a2177c63adeec66398b1b581260b31e -- pkgs/os-specific/linux/ati-drivers/default.nix`
-
-tells me that there is a diff in `nixpkgs/os-specific/linux/ati-drivers/default.nix`, but it doesn't look that suspicious.
-
-Here are the commits which changed things in this file:
-- 5d52f5542604fad210a1b16484f31d2f8bb5ed39
-- 40ef23e7ed521abb7161dde01806ca62c9ed25ba
-- 5a6a8213ebefade42f08bfba9ec94652631e0eb1
-- 474f921bacefadaa7f123f7531adfa86062f4b0d
-- 1894615f64502d66c2f5c4ad85e8ee50ee75cbf7
-- ae74c356d94b795eb07dfe9978788b49b70f5959
-
-(via `git log 32b7b0009f168cb7e020d297c2f336ef352e9ec1..7465bcd67a2177c63adeec66398b1b581260b31e -- pkgs/os-specific/linux/ati-drivers/default.nix`)
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
 
-pinging the contributors from the commits listed above. @vcunat @dezgeg
+https://github.com/dacap/keyfreq
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15368
+base-commit: 53643f532a5eeaa19ea9800683c3853b7255d862
