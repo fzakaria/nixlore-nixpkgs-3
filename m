@@ -1,18 +1,20 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "comonoid" <comonoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Have official policy for deprecating packages
-Date: Tue, 10 May 2016 12:41:04 +0000
-Message-ID: <15357@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_unknown_hash_algorithm_=E2=80=98sha512=E2=80=99_when_--upgr?= =?utf-8?q?ade_to_16.03?=
+Date: Tue, 10 May 2016 13:00:43 +0000
+Message-ID: <15349.c218149882@nixpkgs.nixlore.dev>
+In-Reply-To: <15349@nixpkgs.nixlore.dev>
+References: <15349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15357
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15349#issuecomment-218149882
+X-GitHub-Login: comonoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jophish on IRC just got bitten by using old texlive.
+> Do you have Firefox in your configuration?
 
-We should have a policy and a way to inform users of deprecated packages (including when they'll be removed).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/15357
+Yes i do (did). VERY THANKS!
+"nixos-rebuild build" is fine without firefox (i install it later) —
+Installation finished. No error reported.
+Now rebooting... ;-)
