@@ -1,17 +1,17 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "yochai" <yochai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS fails to boot after upgrade and *none* of the 15 other versions work either
-Date: Tue, 10 May 2016 15:52:11 +0000
-Message-ID: <14789.c218202607@nixpkgs.nixlore.dev>
-In-Reply-To: <14789@nixpkgs.nixlore.dev>
-References: <14789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Kdevelop5 beta 2
+Date: Tue, 10 May 2016 16:59:27 +0000
+Message-ID: <14638.c218222366@nixpkgs.nixlore.dev>
+In-Reply-To: <14638@nixpkgs.nixlore.dev>
+References: <14638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14789#issuecomment-218202607
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14638#issuecomment-218222366
+X-GitHub-Login: yochai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Shados I followed @abbradar's instructions with some command to make the zpool available, etc. 
-
-To answer your last question: yes.
+Without okteta it seems to build fine, opened, compiled and ran in debug a small C99 Makefile project.
+It seems that the issue with qtscript, at-lest for this commit, affects okteta only. qtscript is used by other packages in the commit, kdevplatform for example.  
+Not sure how to fix the problem with okteta and qtscript.
