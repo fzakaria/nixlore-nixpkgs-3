@@ -1,27 +1,17 @@
-From: "d4g" <d4g@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ddclient does not build/install
-Date: Tue, 10 May 2016 21:43:39 +0000
-Message-ID: <15374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] wine-unstable: 1.9.7 -> 1.9.11; add optional dependencies; opencl-icd: init; refactor flags
+Date: Tue, 10 May 2016 21:52:48 +0000
+Message-ID: <15367.c218303183@nixpkgs.nixlore.dev>
+In-Reply-To: <15367@nixpkgs.nixlore.dev>
+References: <15367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15374
-X-GitHub-Login: d4g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15367#issuecomment-218303183
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+I'm somewhat reluctant on adding all those dependencies to Wine. How much people would really use its, say, ODBC or GSM bindings? IMHO most of them won't matter to the vast majority of users if any, while blowing up the closure size.
 
-ddclient fails to build/install.
-### Steps to reproduce
-
-/etc/nixos/configuration.nix:
-`services.ddclient.enable = true;
-`
-## Technical details
-- System: 16.09pre82105.7465bcd (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: "16.09pre82105.7465bcd"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/15374
+Having said that, some people might actually find this useful. I propose to go with one addition at a time, backed by a use case. When the mass reaches critical levels we can refactor things to add `with*` flags so that people would get what they want with recompilation. What do you think?
