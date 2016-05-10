@@ -1,53 +1,21 @@
-From: "Alexey Lebedeff" <alebedev@mirantis.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xscreensaver: Fix xscreensaver-text helper
-Date: Tue, 10 May 2016 15:35:42 +0000
-Message-ID: <15360.patch.288c355f0117@nixpkgs.nixlore.dev>
-In-Reply-To: <15360@nixpkgs.nixlore.dev>
-References: <15360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: add pylongecity
+Date: Tue, 10 May 2016 15:36:28 +0000
+Message-ID: <15358.c218196641@nixpkgs.nixlore.dev>
+In-Reply-To: <15358@nixpkgs.nixlore.dev>
+References: <15358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15360/commits/288c355f0117dc931eb536e5298507f6a813fc7f
-X-GitHub-Login: binarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15358#issuecomment-218196641
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xscreensaver-text invokes `appres` binary at runtime. When it's missing,
-some screensavers will display Perl stacktraces.
----
- pkgs/misc/screensavers/xscreensaver/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+hi @cyrbon thanks for the PR.
+Some comments:
+- if `doCheck = false;` please add the reason why it is disabled
+- typically PyPI is preferred over any other host, but this package is not available via PyPI so it is fine using the GitHub repo
+- it's appreciated if you add yourself as maintainer
 
-diff --git a/pkgs/misc/screensavers/xscreensaver/default.nix b/pkgs/misc/screensavers/xscreensaver/default.nix
-index 34e6f0d45d69..ed218abd4207 100644
---- a/pkgs/misc/screensavers/xscreensaver/default.nix
-+++ b/pkgs/misc/screensavers/xscreensaver/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, pkgconfig, bc, perl, pam, libXext, libXScrnSaver, libX11
- , libXrandr, libXmu, libXxf86vm, libXrender, libXxf86misc, libjpeg, mesa, gtk
--, libxml2, libglade, intltool
-+, libxml2, libglade, intltool, xorg, makeWrapper
- }:
- 
- stdenv.mkDerivation rec {
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   buildInputs =
-     [ pkgconfig bc perl libjpeg mesa gtk libxml2 libglade pam
-       libXext libXScrnSaver libX11 libXrandr libXmu libXxf86vm libXrender
--      libXxf86misc intltool
-+      libXxf86misc intltool xorg.appres makeWrapper
-     ];
- 
-   preConfigure =
-@@ -37,6 +37,11 @@ stdenv.mkDerivation rec {
-       "--with-x-app-defaults=\${out}/share/xscreensaver/app-defaults"
-     ];
- 
-+  postInstall = ''
-+      wrapProgram $out/bin/xscreensaver-text \
-+        --prefix PATH : ${stdenv.lib.makeBinPath [xorg.appres]}
-+  '';
-+
-   meta = {
-     homepage = "http://www.jwz.org/xscreensaver/";
-     description = "A set of screensavers";
+I see this is a package you are developing yourself and you pushed the first version only yesterday. Perhaps it is a bit early to include the package in Nixpkgs. What do you think? If you need this package yourself, you can put this Nix expression elsewhere and refer to it.
