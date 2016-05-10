@@ -1,33 +1,35 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-keyring: add gcr dependency to service
-Date: Tue, 10 May 2016 18:08:48 +0000
-Message-ID: <15365.patch.2d280840f844@nixpkgs.nixlore.dev>
-In-Reply-To: <15365@nixpkgs.nixlore.dev>
-References: <15365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pypy: 4.0.1 -> 5.1.1
+Date: Tue, 10 May 2016 18:14:40 +0000
+Message-ID: <15366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15365/commits/2d280840f844cad6c9478bc9107b02cff82b1c34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15366
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gcr is used to provide the popup dialog, this fixes gnome-keyring for
-non-gnome sessions
----
- nixos/modules/services/desktops/gnome3/gnome-keyring.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/nixos/modules/services/desktops/gnome3/gnome-keyring.nix b/nixos/modules/services/desktops/gnome3/gnome-keyring.nix
-index a8f1bcc28fbe..a36643a1cfb3 100644
---- a/nixos/modules/services/desktops/gnome3/gnome-keyring.nix
-+++ b/nixos/modules/services/desktops/gnome3/gnome-keyring.nix
-@@ -36,7 +36,7 @@ in
- 
-     environment.systemPackages = [ gnome3.gnome_keyring ];
- 
--    services.dbus.packages = [ gnome3.gnome_keyring ];
-+    services.dbus.packages = [ gnome3.gnome_keyring gnome3.gcr ];
- 
-   };
- 
+---
+
+The update commit also disables a test, for which the fix is already in upstream, after I pinged #pypy on IRC.
+The revised - test commit enables a couple of non-network related tests, that I have observed passing, but that has to be verified on hydra ...
+
+cc @domenkozar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15366
+base-commit: 53643f532a5eeaa19ea9800683c3853b7255d862
