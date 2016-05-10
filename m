@@ -1,38 +1,36 @@
-From: "blueberry" <blueberry@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: transmission service broke after 15.09 -> 16.03 upgrade
-Date: Tue, 10 May 2016 15:55:14 +0000
-Message-ID: <15361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.wxPython: use buildPythonPackage
+Date: Tue, 10 May 2016 16:08:57 +0000
+Message-ID: <15362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15361
-X-GitHub-Login: blueberry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15362
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-I had a working transmission service configured in 15.09. I upgraded to 16.03. The service is there, but does not work properly. The settings are practically the defaults:
-
-``` nix
-services.transmission = {
-    enable = true;
-    settings = { rpc-whitelist = "127.0.0.1,192.168.*.*"; };
-  };
-```
-
-The service is active, but I cannot connect to it neither with web interface, nor with transmission-qt (both worked previously).
-
-systemctl status shows line such as this for all torrents that I already had in the download queue:
-`May 10 17:41:25 g190 transmission-daemon[885]: [2016-05-10 17:41:25.466] Kolor biblioteka (6 - 11) Scrape error: Could not connect to tracker (announcer.c:1279)`
-
-@bjornfor @unaizalakain @hrdinka  @wizeman So, obviously something changed in the way transmission should be configured in the meantime, but I couldn't find any documentation. Can anyone help, or at least share theirs configuration that works?
-### Steps to reproduce
-
-Upgrade from NixOS 15.09 -> 16.03
-## Technical details
-- System: NixOS: `16.03`
-- Nix version: `1.11.2`
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15361
+
+This is an attempt at using `buildPythonPackage` for building `wxPython`.
+
+Building a wheel seems to work. The problem seems to be that `setup.py` is in a different folder, so we change to that folder. However, the wheel is now somewhere else and the `installPhase` looks in the wrong place. Therefore, we need to either override one of the phases, or we modify `buildPythonPackage` to output the wheel in a fixed location. Currently, it outputs it in a folder relative to where `python setup.py bdist_wheel` is run, which is non-standard in this case.
+
+Related issue: #14914
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15362
+base-commit: 53643f532a5eeaa19ea9800683c3853b7255d862
