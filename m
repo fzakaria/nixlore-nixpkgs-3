@@ -1,15 +1,15 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive.combine: patch paths into texmf.cnf instead of environment variables
-Date: Tue, 10 May 2016 03:41:57 +0000
-Message-ID: <12768.c218051714@nixpkgs.nixlore.dev>
-In-Reply-To: <12768@nixpkgs.nixlore.dev>
-References: <12768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] moesocks service: init at 1.0.0.40
+Date: Wed, 11 May 2016 12:46:01 +0000
+Message-ID: <12571.closed.1462970761@nixpkgs.nixlore.dev>
+In-Reply-To: <12571@nixpkgs.nixlore.dev>
+References: <12571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12768#issuecomment-218051714
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12571
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My pleasure. Happy to see you already brought this to the master branch.
+Closed without merging.
