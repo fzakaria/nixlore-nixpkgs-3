@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grsecurity: Out-of-box experience
-Date: Wed, 11 May 2016 00:01:24 +0000
-Message-ID: <15293.c218326879@nixpkgs.nixlore.dev>
-In-Reply-To: <15293@nixpkgs.nixlore.dev>
-References: <15293@nixpkgs.nixlore.dev>
+Subject: Re: fpm package does not depend on rpm
+Date: Wed, 11 May 2016 03:41:21 +0000
+Message-ID: <15177.c218353975@nixpkgs.nixlore.dev>
+In-Reply-To: <15177@nixpkgs.nixlore.dev>
+References: <15177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15293#issuecomment-218326879
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15177#issuecomment-218353975
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Chromium did not even start when these messages were reported. When I have a chance, I will try again and see if there were other messages in the journal.
+Surprised I wasn't cc'd :). I'll assign to myself so I can double check `bundlerEnv` and either tackle this myself, or provide direction.
