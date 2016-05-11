@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Python: autogenerate PyPI source data (2)
-Date: Wed, 11 May 2016 07:50:33 +0000
-Message-ID: <15007.c218387204@nixpkgs.nixlore.dev>
+Date: Wed, 11 May 2016 11:09:22 +0000
+Message-ID: <15007.c218428984@nixpkgs.nixlore.dev>
 In-Reply-To: <15007@nixpkgs.nixlore.dev>
 References: <15007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15007#issuecomment-218387204
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15007#issuecomment-218428984
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that I plan to merge this sometime this weekend. At that point I will also convert all the packages I maintain to use this.
+Try to convert the `entrypoints` package. I think we need some sort of auto-detection of the format.
