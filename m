@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs: init go-ethereum at 1.1.3
-Date: Wed, 11 May 2016 16:59:55 +0000
-Message-ID: <10146.closed.1462985995@nixpkgs.nixlore.dev>
-In-Reply-To: <10146@nixpkgs.nixlore.dev>
-References: <10146@nixpkgs.nixlore.dev>
+Subject: Re: Duosec no longer installable on 15.09/16.04
+Date: Wed, 11 May 2016 18:40:35 +0000
+Message-ID: <10088.c218551157@nixpkgs.nixlore.dev>
+In-Reply-To: <10088@nixpkgs.nixlore.dev>
+References: <10088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10146
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10088#issuecomment-218551157
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Prepared PR #15391  to reverse the uid deletion
