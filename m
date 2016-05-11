@@ -1,26 +1,15 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: audit prevents gnome control center and online accounts from working
-Date: Wed, 11 May 2016 07:19:43 +0000
-Message-ID: <15380@nixpkgs.nixlore.dev>
+Subject: Re: Have official policy for deprecating packages
+Date: Wed, 11 May 2016 07:22:47 +0000
+Message-ID: <15357.c218381874@nixpkgs.nixlore.dev>
+In-Reply-To: <15357@nixpkgs.nixlore.dev>
+References: <15357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15380
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15357#issuecomment-218381874
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-log: [audit-dmesg.log.txt](https://github.com/NixOS/nixpkgs/files/258739/audit-dmesg.log.txt)
-## Issue description
-
-gnome online accounts no longer adds existing accounts (token is stored tho)
-gnome control center lo longer starts
-## Technical details
-
-```
-$ nixos-version
-16.03.759.b10f61b (Emu)
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/15380
+I think the `throw` method was tried at some point, but that didn't work as that message would pop up every time `nix-env -qa` were run.
