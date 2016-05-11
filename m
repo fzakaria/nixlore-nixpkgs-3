@@ -1,15 +1,15 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elm: 0.16.0 -> 0.17.0
-Date: Wed, 11 May 2016 11:31:29 +0000
-Message-ID: <15383.c218433261@nixpkgs.nixlore.dev>
-In-Reply-To: <15383@nixpkgs.nixlore.dev>
-References: <15383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hashcat: 0.49 -> 2.00
+Date: Wed, 11 May 2016 12:02:36 +0000
+Message-ID: <15372.merged.1462968156@nixpkgs.nixlore.dev>
+In-Reply-To: <15372@nixpkgs.nixlore.dev>
+References: <15372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15383#issuecomment-218433261
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15372
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-btw that was the fastest merge I've ever had in nixpkgs, really awesome stuff, thanks a lot for that.
+Merged into master as f9b4dc6194e077a7c03cffc0bd52b2727d88a521.
