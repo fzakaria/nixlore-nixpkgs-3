@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive-new tikz packages fail to build
-Date: Wed, 11 May 2016 08:54:42 +0000
-Message-ID: <15381.closed.1462956882@nixpkgs.nixlore.dev>
-In-Reply-To: <15381@nixpkgs.nixlore.dev>
-References: <15381@nixpkgs.nixlore.dev>
+Subject: Re: The URL mentioned in default.nix when Nix is too old is broken
+Date: Wed, 11 May 2016 09:39:47 +0000
+Message-ID: <15344.c218410704@nixpkgs.nixlore.dev>
+In-Reply-To: <15344@nixpkgs.nixlore.dev>
+References: <15344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15381
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15344#issuecomment-218410704
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is really important, I'll put it on my high-pri todo.
