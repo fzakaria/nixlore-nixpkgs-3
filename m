@@ -1,15 +1,18 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "dsferruzza" <dsferruzza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Usb modeswitch [WIP]
-Date: Wed, 11 May 2016 01:19:05 +0000
-Message-ID: <14133.c218337642@nixpkgs.nixlore.dev>
-In-Reply-To: <14133@nixpkgs.nixlore.dev>
-References: <14133@nixpkgs.nixlore.dev>
+Subject: Re: Can't build wkhtmltopdf since upgraded to 16.03 channel
+Date: Wed, 11 May 2016 15:42:43 +0000
+Message-ID: <14422.c218499860@nixpkgs.nixlore.dev>
+In-Reply-To: <14422@nixpkgs.nixlore.dev>
+References: <14422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14133#issuecomment-218337642
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14422#issuecomment-218499860
+X-GitHub-Login: dsferruzza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+Hi @jb55 !
+
+Any news on this?
+I still have the error on `16.03.759.b10f61b` :(
