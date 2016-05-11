@@ -1,48 +1,33 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] grafana module: Fix anonymous auth & add analytics config
-Date: Wed, 11 May 2016 23:34:21 +0000
-Message-ID: <15395.patch.846d0c99a741@nixpkgs.nixlore.dev>
-In-Reply-To: <15395@nixpkgs.nixlore.dev>
-References: <15395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rrdtool: darwin compatibility
+Date: Wed, 11 May 2016 23:36:36 +0000
+Message-ID: <15396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15395/commits/846d0c99a7411173c8983b01e0ec343e1b2a75aa
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15396
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/grafana.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-index bbac2548f56c..defbd9289dcd 100644
---- a/nixos/modules/services/monitoring/grafana.nix
-+++ b/nixos/modules/services/monitoring/grafana.nix
-@@ -36,7 +36,9 @@ let
-     USERS_AUTO_ASSIGN_ORG = b2s cfg.users.autoAssignOrg;
-     USERS_AUTO_ASSIGN_ORG_ROLE = cfg.users.autoAssignOrgRole;
- 
--    AUTH_ANONYMOUS_ENABLE = b2s cfg.auth.anonymous.enable;
-+    AUTH_ANONYMOUS_ENABLED = b2s cfg.auth.anonymous.enable;
-+
-+    ANALYTICS_REPORTING_ENABLED = b2s cfg.analytics.reporting.enable;
-   } // cfg.extraOptions;
- 
- in {
-@@ -196,6 +198,14 @@ in {
-       };
-     };
- 
-+    analytics.reporting = {
-+      enable = mkOption {
-+        description = "Whether to allow anonymous usage reporting to stats.grafana.net";
-+        default = true;
-+        type = types.bool;
-+      };
-+    };
-+
-     extraOptions = mkOption {
-       description = ''
-         Extra configuration options passed as env variables as specified in
+---
+
+I needed Tcl-8.5 to build on darwin. Not sure where it comes from on
+Linux.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15396
+base-commit: 857a5229fb4876e60fca26e1ceb4263ce1a0f8f5
