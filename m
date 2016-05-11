@@ -1,16 +1,30 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stumpwm-contrib: e13988 -> 9bebe3
-Date: Wed, 11 May 2016 03:14:21 +0000
-Message-ID: <15369.c218351146@nixpkgs.nixlore.dev>
-In-Reply-To: <15369@nixpkgs.nixlore.dev>
-References: <15369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] sniproxy: init at 0.4.0 with dependency udns: init at 0.4
+Date: Wed, 11 May 2016 04:25:59 +0000
+Message-ID: <15377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15369#issuecomment-218351146
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15377
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a detail, but there doesn't seem to be any versioned release of this package. 
-Shall it be renamed to `stumpwm-contrib-git-YYYY-MM-DD` like stated in the [manual](https://nixos.org/nixpkgs/manual/#sec-package-naming) or to something like `stumpwm-contrib-YYYY-MM-DD` like proposed in #14572?
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15377
+base-commit: 95c7dd7af9334a77c84c22326b25a0ff1a036084
