@@ -1,17 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The URL mentioned in default.nix when Nix is too old is broken
-Date: Wed, 11 May 2016 09:42:49 +0000
-Message-ID: <15344.c218411376@nixpkgs.nixlore.dev>
-In-Reply-To: <15344@nixpkgs.nixlore.dev>
-References: <15344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pypy: 4.0.1 -> 5.1.1
+Date: Wed, 11 May 2016 09:52:41 +0000
+Message-ID: <15366.c218413665@nixpkgs.nixlore.dev>
+In-Reply-To: <15366@nixpkgs.nixlore.dev>
+References: <15366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15344#issuecomment-218411376
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15366#issuecomment-218413665
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest release [.nixpkgs are 404-ing](https://hydra.nixos.org/build/31814409/nix/pkg/nix-1.11.2-x86_64-darwin.nixpkg) at https://hydra.nixos.org/release/nix/nix-1.11.2
-
-cc @edolstra
+did you run out of space on `/tmp`?
