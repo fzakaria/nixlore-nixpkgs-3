@@ -1,27 +1,32 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] wine-unstable: 1.9.7 -> 1.9.11; add optional dependencies; opencl-icd: init; refactor flags
-Date: Tue, 10 May 2016 23:16:17 +0000
-Message-ID: <15367.c218319400@nixpkgs.nixlore.dev>
-In-Reply-To: <15367@nixpkgs.nixlore.dev>
-References: <15367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghc8 | config: ghcjs-prim: init at 0.1.0.0
+Date: Wed, 11 May 2016 00:07:16 +0000
+Message-ID: <15375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15367#issuecomment-218319400
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15375
+X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Tue, May 10, 2016 at 02:52:53PM -0700, Nikolay Amiantov wrote:
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+  - I don't think this is relevant here
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+  - Result: "Nothing changed"
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> Having said that, some people might actually find this useful.
-> I propose to go with one addition at a time, backed by a use
-> case. When the mass reaches critical levels we can refactor
-> things to add `with*` flags so that people would get what they
-> want with recompilation. What do you think?
+---
 
-I am agreed with it. May be with couple presets, like "wineFull".
-Also wineStaging can get some customization.
-
-(anyway most games usually stick with "wine version, that work
- stable with that game", so rebuilds is unavoidable ;))
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15375
+base-commit: 33449c54dd68b36f73d6ace90f68ca8f6eaf4d89
