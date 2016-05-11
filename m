@@ -1,15 +1,37 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird: fix out-of-date hash
-Date: Wed, 11 May 2016 19:34:23 +0000
-Message-ID: <15390.merged.1462995263@nixpkgs.nixlore.dev>
-In-Reply-To: <15390@nixpkgs.nixlore.dev>
-References: <15390@nixpkgs.nixlore.dev>
+Subject: man pages no longer available
+Date: Wed, 11 May 2016 19:47:42 +0000
+Message-ID: <15392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15390
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15392
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13c2bd4d7cc79ef5732847d7905760c1d0773c64.
+## Issue description
+
+As of latest unstable, man pages for c functions no longer works.
+### Steps to reproduce
+
+In `/etc/nixos/configuration.nix`:
+
+```
+  environment.systemPackages = with pkgs; [
+    ...
+    manpages
+    ...
+  ];
+```
+
+```
+andy@xps:~$ man memcpy
+No manual entry for memcpy
+```
+## Technical details
+- System: 16.09pre82105.7465bcd (Flounder)
+- Nix version: nix-env (Nix) 1.11.2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15392
