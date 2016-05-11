@@ -1,85 +1,63 @@
 From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] udns: init at 0.4
-Date: Wed, 11 May 2016 04:26:00 +0000
-Message-ID: <15377.patch.f7e3f177d181@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] sniproxy: init at 0.4.0
+Date: Wed, 11 May 2016 04:26:01 +0000
+Message-ID: <15377.patch.59f71829a331@nixpkgs.nixlore.dev>
 In-Reply-To: <15377@nixpkgs.nixlore.dev>
 References: <15377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15377/commits/f7e3f177d18148358732ca0cb8926e075bdd6c61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15377/commits/59f71829a33150f34e7fbdcc4812203bcbe903ae
 X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/udns/default.nix | 46 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/libraries/udns/default.nix
+ .../networking/sniproxy/default.nix           | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/networking/sniproxy/default.nix
 
-diff --git a/pkgs/development/libraries/udns/default.nix b/pkgs/development/libraries/udns/default.nix
+diff --git a/pkgs/applications/networking/sniproxy/default.nix b/pkgs/applications/networking/sniproxy/default.nix
 new file mode 100644
-index 000000000000..9d781b301a0a
+index 000000000000..6c3c33007c8c
 --- /dev/null
-+++ b/pkgs/development/libraries/udns/default.nix
-@@ -0,0 +1,46 @@
-+{ stdenv, fetchurl }:
-+
-+# this expression is mostly based on debian's packaging
-+# https://tracker.debian.org/media/packages/u/udns/rules-0.4-1
++++ b/pkgs/applications/networking/sniproxy/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchFromGitHub, autoconf, automake, autoreconfHook, gettext, libev, pcre, pkgconfig, udns }:
 +
 +stdenv.mkDerivation rec {
-+  name = "udns-${version}";
-+  version = "0.4";
++  name = "sniproxy-${version}";
++  version = "0.4.0";
 +
-+  configurePhase = "./configure --enable-ipv6";
-+
-+  buildPhase = "make staticlib sharedlib rblcheck_s dnsget_s";
-+
-+  src = fetchurl {
-+    url = "http://www.corpit.ru/mjt/udns/${name}.tar.gz";
-+    sha256 = "0447fv1hmb44nnchdn6p5pd9b44x8p5jn0ahw6crwbqsg7f0hl8i";
++  src = fetchFromGitHub {
++    owner = "dlundquist";
++    repo = "sniproxy";
++    rev = version;
++    sha256 = "1r6hv55k2z8l5q57l2q2x3nsspc2yjvi56l760yrz2c1hgh6r0a2";
 +  };
 +
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    mkdir -p $out/include
-+    mkdir -p $out/lib
-+    mkdir -p $out/share/man/man1
-+    mkdir -p $out/share/man/man3
-+    cp dnsget_s $out/bin/dnsget
-+    cp rblcheck_s $out/bin/rblcheck
-+    cp udns.h $out/include/
-+    cp libudns.a $out/lib/
-+    cp libudns.so.0 $out/lib/
-+    ln -rs $out/lib/libudns.so.0 $out/lib/libudns.so
-+    cp dnsget.1 rblcheck.1 $out/share/man/man1
-+    cp udns.3 $out/share/man/man3
-+  '';
-+
-+  # keep man3
-+  outputDocdev = "out";
++  buildInputs = [ autoconf automake autoreconfHook gettext libev pcre pkgconfig udns ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://www.corpit.ru/mjt/udns.html;
-+    description = "Async-capable DNS stub resolver library";
-+    license = licenses.lgpl21Plus;
++    inherit (src.meta) homepage;
++    description = "Transparent TLS and HTTP layer 4 proxy with SNI support";
++    license = licenses.bsd2;
 +    maintainers = [ maintainers.womfoo ];
 +    platforms = platforms.linux;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 586248d04ee7..01ba48906c53 100644
+index 01ba48906c53..c8bb568a84ec 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8998,6 +8998,8 @@ in
+@@ -13843,6 +13843,8 @@ in
  
-   tremor = callPackage ../development/libraries/tremor { };
+   slrn = callPackage ../applications/networking/newsreaders/slrn { };
  
-+  udns = callPackage ../development/libraries/udns { };
++  sniproxy = callPackage ../applications/networking/sniproxy { };
 +
-   uid_wrapper = callPackage ../development/libraries/uid_wrapper { };
+   sooperlooper = callPackage ../applications/audio/sooperlooper { };
  
-   unibilium = callPackage ../development/libraries/unibilium { };
+   sorcer = callPackage ../applications/audio/sorcer { };
