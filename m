@@ -1,31 +1,36 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] distributed: init at 1.10.0 (+init and update dependencies)
-Date: Thu, 12 May 2016 15:49:18 +0000
-Message-ID: <15414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] cloudpickle: 0.1.1 -> 0.2.1
+Date: Thu, 12 May 2016 15:49:19 +0000
+Message-ID: <15414.patch.6b6bba486e4e@nixpkgs.nixlore.dev>
+In-Reply-To: <15414@nixpkgs.nixlore.dev>
+References: <15414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15414/commits/6b6bba486e4e3c5f9ac90a79e27b029699b4f784
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I couldn't get nox-review to build only the pythonPackages, it's trying to build hundreds of changes. I manually built and ran on pythonPackages, python3Packages and python35Packages.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15414
-base-commit: f7a06e5e604eb72aa332d6740daec2e17bcb024e
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3b5f1a10d365..ef654966f46e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3319,11 +3319,11 @@ in modules // {
+ 
+   cloudpickle = buildPythonPackage rec {
+     name = "cloudpickle-${version}";
+-    version = "0.1.1";
++    version = "0.2.1";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/c/cloudpickle/${name}.tar.gz";
+-      sha256 = "3418303f44c6c4daa184f1dc36c8c0b7ff8261c56d1f922ffd8d09e79caa4b74";
++      sha256 = "0fsw28nmzrpk0g02y84d7pigkqr64a3x2jhhkfixplxfwravd97f";
+     };
+ 
+     buildInputs = with self; [ pytest mock ];
