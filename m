@@ -1,31 +1,17 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Go static compilation is broken
-Date: Thu, 12 May 2016 01:14:42 +0000
-Message-ID: <15399@nixpkgs.nixlore.dev>
+Subject: Re: man pages no longer available
+Date: Thu, 12 May 2016 01:21:51 +0000
+Message-ID: <15392.c218635434@nixpkgs.nixlore.dev>
+In-Reply-To: <15392@nixpkgs.nixlore.dev>
+References: <15392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15399
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15392#issuecomment-218635434
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just recently updated to the latest nixos-unstable commit.
+Ah, well, sections 2 and 3 are in a separate output. In any case, you should get them if you add `manpages.docdev`.
 
-`go build --ldflags '-extldflags "-static"' .` was working before.
-
-Now it results in:
-
-```
-time go build --ldflags '-extldflags "-static"' .                                                                                                                     18:10:02
-# k8s.io/kubernetes/cmd/hyperkube
-/nix/store/wz2nx10xv5m6hn5j91w15abxnlz7sjsp-go-1.6.2/share/go/pkg/tool/linux_amd64/link: running gcc failed: exit status 1
-/nix/store/s0kpgl8a101lkymj599f5a04s4wflf5s-binutils-2.26-dev/bin/ld: cannot find -lpthread
-/nix/store/s0kpgl8a101lkymj599f5a04s4wflf5s-binutils-2.26-dev/bin/ld: cannot find -lc
-collect2: error: ld returned 1 exit status
-
-go build --ldflags '-extldflags "-static"' .  289.63s user 19.02s system 525% cpu 58.706 total
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/15399
+Perhaps we could have a top-level alias for these, e.g. `man-pages-c`. I split them, as those sections seem not needed by most man-page users, and they took the vast majority of space &ndash; `du` reports 8.5 MiB docdev and 1.4 MiB out.
