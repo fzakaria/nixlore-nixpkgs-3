@@ -1,33 +1,41 @@
 From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] tornado: disable tests, see #14634
-Date: Thu, 12 May 2016 15:49:20 +0000
-Message-ID: <15414.patch.5b782924c1dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] dask: 0.7.6 -> 0.9.0
+Date: Thu, 12 May 2016 15:49:21 +0000
+Message-ID: <15414.patch.d2c6b93892af@nixpkgs.nixlore.dev>
 In-Reply-To: <15414@nixpkgs.nixlore.dev>
 References: <15414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15414/commits/5b782924c1dc9d66d7aefaf99650ff52119b6358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15414/commits/d2c6b93892af58ffa0018090747ccb2a7fff91e7
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/top-level/python-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ef654966f46e..342ad3a1a44f 100644
+index 342ad3a1a44f..fd6863688ba8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -23893,6 +23893,10 @@ in modules // {
+@@ -4584,15 +4584,15 @@ in modules // {
  
-     propagatedBuildInputs = with self; [ backports_ssl_match_hostname_3_4_0_2 certifi ];
+   dask = buildPythonPackage rec {
+     name = "dask-${version}";
+-    version = "0.7.6";
++    version = "0.9.0";
  
-+    # Tests fail:
-+    # ValueError: _type_ 'v' not supported
-+    # See https://github.com/NixOS/nixpkgs/issues/14634
-+    doCheck = false;
      src = pkgs.fetchurl {
-       url = "mirror://pypi/t/tornado/${name}.tar.gz";
-       sha256 = "a16fcdc4f76b184cb82f4f9eaeeacef6113b524b26a2cb331222e4a7fa6f2969";
+       url = "mirror://pypi/d/dask/${name}.tar.gz";
+-      sha256 = "ff27419e059715907afefe6cbcc1f8c748855c7a93be25be211dabcb689cee3b";
++      sha256 = "1jm6riz6fbbd554i0dg0w1xfcmx3f9ryp4jrlavsy4zambilm6b3";
+     };
+ 
+     buildInputs = with self; [ pytest ];
+-    propagatedBuildInputs = with self; [numpy toolz dill pandas ];
++    propagatedBuildInputs = with self; [ numpy toolz dill pandas ];
+ 
+     checkPhase = ''
+       py.test dask
