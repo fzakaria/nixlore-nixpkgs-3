@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "thedebugger" <thedebugger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc801: 8.0.0.20160421 -> 8.0.1
-Date: Thu, 12 May 2016 17:21:01 +0000
-Message-ID: <15415.merged.1463073661@nixpkgs.nixlore.dev>
-In-Reply-To: <15415@nixpkgs.nixlore.dev>
-References: <15415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update datadog to 5.7.4
+Date: Thu, 12 May 2016 17:41:03 +0000
+Message-ID: <15400.c218831365@nixpkgs.nixlore.dev>
+In-Reply-To: <15400@nixpkgs.nixlore.dev>
+References: <15400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15415
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15400#issuecomment-218831365
+X-GitHub-Login: thedebugger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b189a1ab6fc31b4680ad19d98c63bda4a7c7e9e0.
+@FRidh thanks for the feedback. i'll change the github repo to pyvi. Re: dd-agent mkDerivation, it was like that before; not sure why chose it over pythonPackage. I can try to refactor it and see if that works.
