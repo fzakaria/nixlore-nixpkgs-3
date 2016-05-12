@@ -1,19 +1,21 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "svend" <svend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] emacs-packages: various updates
-Date: Thu, 12 May 2016 17:53:18 +0000
-Message-ID: <15295.c218834734@nixpkgs.nixlore.dev>
-In-Reply-To: <15295@nixpkgs.nixlore.dev>
-References: <15295@nixpkgs.nixlore.dev>
+Subject: Re: bind fails to install on OS X (darwin)
+Date: Thu, 12 May 2016 22:07:36 +0000
+Message-ID: <15279.c218900189@nixpkgs.nixlore.dev>
+In-Reply-To: <15279@nixpkgs.nixlore.dev>
+References: <15279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15295#issuecomment-218834734
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15279#issuecomment-218900189
+X-GitHub-Login: svend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @ttuegel, this set of changes has completely broken Emacs support on the unstable channel for me.
+configure is failing to find libcrypto, because it is looking in openssl-dev/lib instead of openssl/lib:
 
-`ensime` won't even evaluate due to `s` missing; `gh` won't evaluate due to `pcache` missing, etc.  I have to uncomment a huge number of packages just to evaluate my environment at all.
+```
+clang-3.7: error: no such file or directory: '/nix/store/41x4qgc8kjnkn47vl3wfdgp64x01r84l-openssl-1.0.2h-dev/lib/libcrypto.a'
+```
 
-What set of Emacs packages should I switch to?  Are we abandoning the old set?
+@dezgeg could this be related to f34655e28cedb36acbf608bbeff96e5a91290b26?
