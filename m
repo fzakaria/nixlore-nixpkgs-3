@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] setup.sh: substitute uses only valid bash names
-Date: Thu, 12 May 2016 10:23:27 +0000
-Message-ID: <14907.c218718088@nixpkgs.nixlore.dev>
-In-Reply-To: <14907@nixpkgs.nixlore.dev>
-References: <14907@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.Yi is broken
+Date: Thu, 12 May 2016 12:10:17 +0000
+Message-ID: <14967.c218738411@nixpkgs.nixlore.dev>
+In-Reply-To: <14967@nixpkgs.nixlore.dev>
+References: <14967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14907#issuecomment-218718088
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14967#issuecomment-218738411
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First there was an out-of-disk failure, but after restart we have all Hydra-built stdenvs succeeding again :-)
+Just compiled `yi` with https://github.com/NixOS/nixpkgs/commit/2cbb7bf9d1ce519a480880f257cc569fbe4e6269. It worked
+
+```
+yi --version
+yi 0.12.4
+```
+
+So let's merge this commit into master asap, @vcunat.
