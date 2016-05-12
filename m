@@ -1,64 +1,54 @@
 From: "Sumit Vij" <sumit.vij@lookout.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] pythongPackages.vcrvp: init at 1.7.4
-Date: Thu, 12 May 2016 05:55:11 +0000
-Message-ID: <15400.patch.2e3557fd804d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] pythonPackages.pyvmomi: init at 6.0.0
+Date: Thu, 12 May 2016 05:55:12 +0000
+Message-ID: <15400.patch.6d34430f23e4@nixpkgs.nixlore.dev>
 In-Reply-To: <15400@nixpkgs.nixlore.dev>
 References: <15400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15400/commits/2e3557fd804de46bde31ab0a0e4904cdf6d0dd4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15400/commits/6d34430f23e48bf5a88d7f2308a66f4bdc400ccc
 X-GitHub-Login: thedebugger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 37 ++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
+ pkgs/top-level/python-packages.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9369018002f1..876c7cc152ca 100644
+index 876c7cc152ca..ad95962219b2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -27706,4 +27706,41 @@ in modules // {
-       homepage = "https://github.com/kevin1024/pytest-httpbin";
+@@ -27743,4 +27743,31 @@ in modules // {
+       homepage = "https://github.com/kevin1024/vcrpy";
      };
    };
 +
-+  vcrpy = buildPythonPackage rec {
-+    name = "vcrpy-${version}";
-+    version = "1.7.4";
++  pyvmomi = buildPythonPackage rec {
++    name = "pyvmomi-${version}";
++    version = "6.0.0";
 +
 +    src = pkgs.fetchFromGitHub {
-+      owner = "kevin1024";
-+      repo = "vcrpy";
-+      rev = "v${version}";
-+      sha256 = "1inm22xlnlb4xxcrrmrm3j73kffksb2838ypgykjbsjid8xvqdsd";
++      owner = "vmware";
++      repo = "pyvmomi";
++      rev = "51a54c0ca3c07aa7c3d4314d962efbce2d5b81f4";
++      sha256 = "1qxrbrrfy82dl6yqg6mffwvyzv0xwxfqpp61p1mf7ngy0cxsac50";
 +    };
 +
-+    # https://github.com/kevin1024/vcrpy/commit/4e36997e1af248a96b1424b6975f5022baa9352f
-+    # test_urllib2 fails with SSL_VERIFICATION_ERROR. Above commit (unreleased)
-+    # sets the correct cacert path
-+    doCheck = false;
-+
 +    buildInputs = with self; [
-+      pytest
-+      mock
-+      pytestHttpbin
-+      pytest-localserver
++      testtools
++      vcrpy
 +    ];
 +
 +    propagatedBuildInputs = with self; [
-+      pyyaml
 +      six
-+      wrapt
-+      contextlib2
-+      mock
++      requests2
 +    ];
 +
 +    meta = {
-+      description = "Automatically mock your HTTP interactions to simplify and speed up testing";
-+      homepage = "https://github.com/kevin1024/vcrpy";
++      description = "VMware vSphere API Python Bindings";
++      homepage = "https://github.com/vmware/pyvmomi";
 +    };
 +  };
  }
