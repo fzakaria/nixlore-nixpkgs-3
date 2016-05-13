@@ -1,21 +1,32 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "sheenobu" <sheenobu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nzbget: 16.4 -> 17.0-r1686 and nzbget service
-Date: Fri, 13 May 2016 18:57:36 +0000
-Message-ID: <15435.c219130764@nixpkgs.nixlore.dev>
-In-Reply-To: <15435@nixpkgs.nixlore.dev>
-References: <15435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elm: 0.16.0 -> 0.17.0 (#15383), backport 16.03
+Date: Fri, 13 May 2016 20:18:02 +0000
+Message-ID: <15436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15435#issuecomment-219130764
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15436
+X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra can you expand a bit on your comments above (especially the first 2)?
-I am not sure what changed and/or is different compared to all the other services that makes them bad.
-Thanks!
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Static uid: As I understood the discussion in #6843 there might be issues when a service is writing data to disk and dynamic ids are used. This is done extensively by nzbget (config, temp files, downloads).
+---
 
-Options: Running nzbget under a different user and/or group is a common case. It is often the easiest (and thus common) solution to run indexers, downloaders (like nzbget) and media servers under the same user/group to avoid permission problems.
+Any reason not to backport to 16.03? Just getting started on elm so I have no opinion either way.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15436
+base-commit: db49414fe3cfe8a2187714d7c7658f9508abdaf8
