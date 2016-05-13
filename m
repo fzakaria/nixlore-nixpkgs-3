@@ -1,12 +1,12 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KSycoca database breaks when XDG_DATA_DIRS is too large
-Date: Fri, 13 May 2016 08:33:34 +0000
-Message-ID: <15044.closed.1463128414@nixpkgs.nixlore.dev>
-In-Reply-To: <15044@nixpkgs.nixlore.dev>
-References: <15044@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.Yi is broken
+Date: Fri, 13 May 2016 08:33:35 +0000
+Message-ID: <14967.closed.1463128415@nixpkgs.nixlore.dev>
+In-Reply-To: <14967@nixpkgs.nixlore.dev>
+References: <14967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14967
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
