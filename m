@@ -1,56 +1,42 @@
-From: "Chris Martin" <ch.martin@gmail.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] goPackages.gore: init at 0.2.5
-Date: Fri, 13 May 2016 22:55:03 +0000
-Message-ID: <15440.patch.e37cc827aaf5@nixpkgs.nixlore.dev>
-In-Reply-To: <15440@nixpkgs.nixlore.dev>
-References: <15440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fetchurl: better support multiple hash types
+Date: Fri, 13 May 2016 23:54:24 +0000
+Message-ID: <15441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15440/commits/e37cc827aaf50c0f6dc0b330e49e43ed5dc95f24
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15441
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/go-packages.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
-index 8e1680c2a0f6..48215593423e 100644
---- a/pkgs/top-level/go-packages.nix
-+++ b/pkgs/top-level/go-packages.nix
-@@ -1310,6 +1310,33 @@ let
-     buildInputs = [ net ];
-   };
- 
-+  gore = buildFromGitHub {
-+    rev = "v0.2.5";
-+    owner = "motemen";
-+    repo = "gore";
-+    sha256 = "1kg14ps6yw0715rlbcfk1bmrszzgsqgb0r2p3ra1qwxbhj1jd44y";
-+    buildInputs = [ go-homedir go-quickfix liner tools pkgs.makeWrapper ];
-+
-+    # Gore is a Go REPL, so it needs to be able to use the Go compiler.
-+    allowGoReference = true;
-+
-+    # Gore seems to only work with Go 1.5. Not sure if it doesn't support
-+    # other versions or if I just haven't figured out how to get them working.
-+    disabled = !isGo15;
-+
-+    postInstall = ''
-+      mkdir -p $out/bin
-+      cp $NIX_BUILD_TOP/go/bin/gore $out/bin
-+      wrapProgram $out/bin/gore --set GOROOT ${self.go}/share/go
-+    '';
-+
-+    meta = with stdenv.lib; {
-+      homepage = "https://github.com/motemen/gore";
-+      description = "Yet another Go REPL that works nicely. Featured with line editing, code completion, and more.";
-+      license = licenses.mit;
-+    };
-+  };
-+
-   goreturns = buildFromGitHub {
-     rev = "b368f1f77f2950c753e05a6a29acfc487fa7a959";
-     owner = "sqs";
+---
+
+Instead of requiring that Nix be new enough to handle the sha512 hash
+type if it is passed to fetchurl with an assert, instead fallback to
+other hash types if Nix is not new enough. This enables passing
+multiple hash types (e.g. sha256 and sha512) to fetchurl in a way that
+can be evaluated on both new and old Nixes that do/do not support the
+newer hash (sha512).
+
+See conversation at https://github.com/NixOS/nixpkgs/pull/15048.
+
+This did not cause any rebuilds for me (with Nix version 1.11.2); I did not test with an older Nix but I will try to do that soon. If this change is accepted, I would like to have future changes require both sha256 and sha512 hashes so they can evaluate on both old and new Nix versions.
+
+cc @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15441
+base-commit: 4cb218b76ae70d237395677d318f52933062d5f8
