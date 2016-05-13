@@ -1,44 +1,56 @@
 From: "Chris Martin" <ch.martin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] goPackages.go-quickfix: init at a5d4c82
-Date: Fri, 13 May 2016 22:55:02 +0000
-Message-ID: <15440.patch.51686b76afcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] goPackages.gore: init at 0.2.5
+Date: Fri, 13 May 2016 22:55:03 +0000
+Message-ID: <15440.patch.e37cc827aaf5@nixpkgs.nixlore.dev>
 In-Reply-To: <15440@nixpkgs.nixlore.dev>
 References: <15440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15440/commits/51686b76afcd962f98c536e3b278658b1ec4afcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15440/commits/e37cc827aaf50c0f6dc0b330e49e43ed5dc95f24
 X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/go-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/top-level/go-packages.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
 diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
-index fca74bcdcc41..8e1680c2a0f6 100644
+index 8e1680c2a0f6..48215593423e 100644
 --- a/pkgs/top-level/go-packages.nix
 +++ b/pkgs/top-level/go-packages.nix
-@@ -1792,6 +1792,21 @@ let
-     sha256 = "00ani7fhydcmlsm3n93nmj1hcqp2wmzvihnb1gdzynif1hw0530y";
+@@ -1310,6 +1310,33 @@ let
+     buildInputs = [ net ];
    };
  
-+  go-quickfix = buildFromGitHub {
-+    rev = "a5d4c82f7428280897ef403a87aa78b9c5924a47";
-+    sha256 = "0m1vclhqygnylfyhzpw5myi3f4qz30a3h9mbssxdsgn67s7l666y";
++  gore = buildFromGitHub {
++    rev = "v0.2.5";
 +    owner = "motemen";
-+    repo = "go-quickfix";
-+    buildInputs = [ tools ];
-+    excludedPackages = "testdata";
++    repo = "gore";
++    sha256 = "1kg14ps6yw0715rlbcfk1bmrszzgsqgb0r2p3ra1qwxbhj1jd44y";
++    buildInputs = [ go-homedir go-quickfix liner tools pkgs.makeWrapper ];
++
++    # Gore is a Go REPL, so it needs to be able to use the Go compiler.
++    allowGoReference = true;
++
++    # Gore seems to only work with Go 1.5. Not sure if it doesn't support
++    # other versions or if I just haven't figured out how to get them working.
++    disabled = !isGo15;
++
++    postInstall = ''
++      mkdir -p $out/bin
++      cp $NIX_BUILD_TOP/go/bin/gore $out/bin
++      wrapProgram $out/bin/gore --set GOROOT ${self.go}/share/go
++    '';
 +
 +    meta = with stdenv.lib; {
-+      homepage = "https://github.com/motemen/go-quickfix";
-+      description = ''Quick fix non-compiling well-typed Go source code e.g. "x declared and not used."'';
++      homepage = "https://github.com/motemen/gore";
++      description = "Yet another Go REPL that works nicely. Featured with line editing, code completion, and more.";
 +      license = licenses.mit;
 +    };
 +  };
 +
-   go-radix = buildFromGitHub {
-     rev    = "fbd82e84e2b13651f3abc5ffd26b65ba71bc8f93";
-     owner  = "armon";
+   goreturns = buildFromGitHub {
+     rev = "b368f1f77f2950c753e05a6a29acfc487fa7a959";
+     owner = "sqs";
