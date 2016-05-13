@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "eikek" <eikek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] setup.sh: substitute uses only valid bash names
-Date: Fri, 13 May 2016 10:34:56 +0000
-Message-ID: <14907.c219008839@nixpkgs.nixlore.dev>
+Date: Fri, 13 May 2016 12:41:17 +0000
+Message-ID: <14907.c219031858@nixpkgs.nixlore.dev>
 In-Reply-To: <14907@nixpkgs.nixlore.dev>
 References: <14907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14907#issuecomment-219008839
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14907#issuecomment-219031858
+X-GitHub-Login: eikek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you know a good typed shell-suitable language, please, tell me. (Getting further from the topic, I'm afraid.)
+Scala with https://github.com/lihaoyi/Ammonite  ;-)
