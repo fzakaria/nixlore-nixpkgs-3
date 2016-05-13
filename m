@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: usb_modeswitch-data and udev rules missing
-Date: Wed, 11 May 2016 11:04:53 +0000
-Message-ID: <11647.c218428161@nixpkgs.nixlore.dev>
-In-Reply-To: <11647@nixpkgs.nixlore.dev>
-References: <11647@nixpkgs.nixlore.dev>
+Subject: Re: darwin: python: pandas 0.17.1 broken on darwin (sandbox)
+Date: Fri, 13 May 2016 13:10:48 +0000
+Message-ID: <11623.c219038304@nixpkgs.nixlore.dev>
+In-Reply-To: <11623@nixpkgs.nixlore.dev>
+References: <11623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11647#issuecomment-218428161
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11623#issuecomment-219038304
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay great. Feel free to ping me on irc if you hit any snag. I might be there but not guaranteed :)
+@datakurre is this still the problem in current master?
