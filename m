@@ -1,15 +1,29 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm-general: Adds Darwin compatibilty
-Date: Fri, 13 May 2016 03:14:22 +0000
-Message-ID: <15423.c218942200@nixpkgs.nixlore.dev>
-In-Reply-To: <15423@nixpkgs.nixlore.dev>
-References: <15423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml-batteries: 2.4.0 -> 2.5.2
+Date: Fri, 13 May 2016 07:24:02 +0000
+Message-ID: <15424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15423#issuecomment-218942200
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15424
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good to me superficially. I can give it a try tomorrow. Thanks for this, @dalaing!
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15424
+base-commit: 74883be684140fb691992a415bda87595a1b6a7b
