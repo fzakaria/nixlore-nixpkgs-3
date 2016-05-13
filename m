@@ -1,15 +1,15 @@
-From: "dalaing" <dalaing@users.noreply.github.com>
+From: "aflatter" <aflatter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell package 'llvm-general' does not compile on OS X
-Date: Thu, 12 May 2016 23:07:25 +0000
-Message-ID: <14035.c218910867@nixpkgs.nixlore.dev>
-In-Reply-To: <14035@nixpkgs.nixlore.dev>
-References: <14035@nixpkgs.nixlore.dev>
+Subject: Re: fatal error: 'CoreFoundation/CFAttributedString.h' file not found
+Date: Fri, 13 May 2016 07:35:58 +0000
+Message-ID: <13778.c218972294@nixpkgs.nixlore.dev>
+In-Reply-To: <13778@nixpkgs.nixlore.dev>
+References: <13778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14035#issuecomment-218910867
-X-GitHub-Login: dalaing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13778#issuecomment-218972294
+X-GitHub-Login: aflatter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm really not set up to fulfill the PR checklist for nixpkgs, so I have no idea if the change will be accepted, but it's now linked from here for reference (at least).
+I'm not familiar with the OS X frameworks, but is there anything I can do to help?
