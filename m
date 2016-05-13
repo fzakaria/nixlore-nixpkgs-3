@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build gcc on OSX El Capitan
-Date: Fri, 13 May 2016 20:20:22 +0000
-Message-ID: <14812.c219149194@nixpkgs.nixlore.dev>
-In-Reply-To: <14812@nixpkgs.nixlore.dev>
-References: <14812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: 2.27.1 -> 2.28
+Date: Fri, 13 May 2016 20:21:45 +0000
+Message-ID: <15048.c219149502@nixpkgs.nixlore.dev>
+In-Reply-To: <15048@nixpkgs.nixlore.dev>
+References: <15048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14812#issuecomment-219149194
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15048#issuecomment-219149502
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure that colm actually needs gcc? Does it integrate into the compiler somehow?
+We could change it, but backwards compatibility seems of less use when you can't share any depending binaries.
