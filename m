@@ -1,48 +1,30 @@
-From: "Sebastian Schwarz" <seschwar@gmail.com>
+From: "seschwar" <seschwar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.livestreamer-curses: init at 1.5.2
-Date: Sat, 14 May 2016 20:40:24 +0000
-Message-ID: <15464.patch.6a224c6f8fb1@nixpkgs.nixlore.dev>
-In-Reply-To: <15464@nixpkgs.nixlore.dev>
-References: <15464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] transmission_remote_cli: init at 1.7.1
+Date: Sat, 14 May 2016 20:41:59 +0000
+Message-ID: <15465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15464/commits/6a224c6f8fb1de5d5834b47d5b1f2b790e46e75f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15465
 X-GitHub-Login: seschwar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 96041398002c..d86542e46a3c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13831,6 +13831,25 @@ in modules // {
-     };
-   };
- 
-+  livestreamer-curses = buildPythonPackage rec {
-+    version = "1.5.2";
-+    name = "livestreamer-curses-${version}";
-+    disabled = isPyPy;
-+
-+    src = pkgs.fetchurl {
-+      url = "https://github.com/gapato/livestreamer-curses/archive/v${version}.tar.gz";
-+      sha256 = "1v49sym6mrci9dxy0a7cpbp4bv6fg2ijj6rwk4wzg18c2x4qzkhn";
-+    };
-+
-+    propagatedBuildInputs = with self; [ curses livestreamer ];
-+
-+    meta = {
-+      homepage = https://github.com/gapato/livestreamer-curses;
-+      description = "Curses frontend for livestreamer";
-+      license = licenses.mit;
-+    };
-+  };
-+
-   oauth = buildPythonPackage (rec {
-     name = "oauth-1.0.1";
- 
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15465
+base-commit: e81c6c77684e88887cc56af66bc77c68c9391561
