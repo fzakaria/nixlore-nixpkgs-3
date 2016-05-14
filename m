@@ -1,15 +1,28 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update Linux API headers to those of the default NixOS kernel
-Date: Sat, 14 May 2016 11:59:53 +0000
-Message-ID: <15449.c219216512@nixpkgs.nixlore.dev>
-In-Reply-To: <15449@nixpkgs.nixlore.dev>
-References: <15449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] synfigstudio: fixed build error
+Date: Sat, 14 May 2016 12:13:05 +0000
+Message-ID: <15452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15449#issuecomment-219216512
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15452
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://sourceware.org/glibc/wiki/FAQ#What_version_of_the_Linux_kernel_headers_should_be_used.3F recommends using the latest version, but with the same caveat as the kernel docs.
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15452
+base-commit: da061d06f9aafadb9264915ffb4448465a88089c
