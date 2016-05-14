@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium stable: 49.0.2623.110 -> 50.0.2661.102
-Date: Sat, 14 May 2016 20:05:49 +0000
-Message-ID: <15446.closed.1463256349@nixpkgs.nixlore.dev>
-In-Reply-To: <15446@nixpkgs.nixlore.dev>
-References: <15446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] moltengamepad-git: init at 2016-05-04
+Date: Sat, 14 May 2016 20:24:32 +0000
+Message-ID: <15462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15446
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15462
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15462
+base-commit: 499195dfcffd9ab9063bd369bee0b85b7ef1f8ce
