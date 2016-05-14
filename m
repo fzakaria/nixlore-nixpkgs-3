@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arc: 2015-10-21 -> 2016-05-14
-Date: Sat, 14 May 2016 16:06:32 +0000
-Message-ID: <15458.c219228352@nixpkgs.nixlore.dev>
-In-Reply-To: <15458@nixpkgs.nixlore.dev>
-References: <15458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium stable: 49.0.2623.110 -> 50.0.2661.102
+Date: Sat, 14 May 2016 16:22:57 +0000
+Message-ID: <15446.c219229225@nixpkgs.nixlore.dev>
+In-Reply-To: <15446@nixpkgs.nixlore.dev>
+References: <15446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15458#issuecomment-219228352
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15446#issuecomment-219229225
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @simonvandel to be a potential reviewer
+Building/testing and merging, thanks!
