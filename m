@@ -1,15 +1,17 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchurl: better support multiple hash types
-Date: Sat, 14 May 2016 17:20:20 +0000
-Message-ID: <15441.c219232299@nixpkgs.nixlore.dev>
-In-Reply-To: <15441@nixpkgs.nixlore.dev>
-References: <15441@nixpkgs.nixlore.dev>
+Subject: Re: openRA: Crash on start
+Date: Sat, 14 May 2016 18:04:50 +0000
+Message-ID: <15456.c219234544@nixpkgs.nixlore.dev>
+In-Reply-To: <15456@nixpkgs.nixlore.dev>
+References: <15456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15441#issuecomment-219232299
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15456#issuecomment-219234544
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, I don't see why this is a mass-rebuild; this just causes fetchurl to skip looking at sha512 if Nix is too old, and the only package that this would affect is util-linux with the second commit, which can now be evaluate on old Nix instead of simply throwing an assert.
+Can't reproduce. are you using pulseaudio or just alsa?
+
+By the way, zenity needs fixing.
