@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "srp" <srp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openRA: Crash on start
-Date: Sat, 14 May 2016 21:00:11 +0000
-Message-ID: <15456.c219251313@nixpkgs.nixlore.dev>
-In-Reply-To: <15456@nixpkgs.nixlore.dev>
-References: <15456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium stable: 49.0.2623.110 -> 50.0.2661.102
+Date: Sat, 14 May 2016 21:13:03 +0000
+Message-ID: <15446.c219251859@nixpkgs.nixlore.dev>
+In-Reply-To: <15446@nixpkgs.nixlore.dev>
+References: <15446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15456#issuecomment-219251313
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15446#issuecomment-219251859
+X-GitHub-Login: srp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just alsa.
+@aszlig could you please cherry-pick this into the release-16.03 branch? Thanks!
