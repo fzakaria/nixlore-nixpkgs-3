@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atom: 1.6.2 -> 1.7.3
-Date: Sat, 14 May 2016 17:06:15 +0000
-Message-ID: <15459.c219231565@nixpkgs.nixlore.dev>
-In-Reply-To: <15459@nixpkgs.nixlore.dev>
-References: <15459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] KDE: update Plasma and Applications
+Date: Sat, 14 May 2016 17:06:46 +0000
+Message-ID: <15453.c219231590@nixpkgs.nixlore.dev>
+In-Reply-To: <15453@nixpkgs.nixlore.dev>
+References: <15453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15459#issuecomment-219231565
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15453#issuecomment-219231590
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus It works for me.
+Ah, nice. No, didn't build everything.
