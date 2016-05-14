@@ -1,15 +1,15 @@
-From: "pwetzel" <pwetzel@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: wrap mysqld with --basedir
-Date: Sat, 14 May 2016 19:47:55 +0000
-Message-ID: <15421.c219242713@nixpkgs.nixlore.dev>
-In-Reply-To: <15421@nixpkgs.nixlore.dev>
-References: <15421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium stable: 49.0.2623.110 -> 50.0.2661.102
+Date: Sat, 14 May 2016 20:05:49 +0000
+Message-ID: <15446.closed.1463256349@nixpkgs.nixlore.dev>
+In-Reply-To: <15446@nixpkgs.nixlore.dev>
+References: <15446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15421#issuecomment-219242713
-X-GitHub-Login: pwetzel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15446
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should have mentioned @thoughtpolice as a maintainer.
+Closed without merging.
