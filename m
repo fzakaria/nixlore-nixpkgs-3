@@ -1,36 +1,39 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] guile_ncurses: 1.4 -> 1.7
-Date: Sun, 15 May 2016 11:23:08 +0000
-Message-ID: <15476.patch.81a3a5b3d44c@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] sourceHighlight: 3.1.7 -> 3.1.8
+Date: Sun, 15 May 2016 11:23:09 +0000
+Message-ID: <15476.patch.4d2914ff9e20@nixpkgs.nixlore.dev>
 In-Reply-To: <15476@nixpkgs.nixlore.dev>
 References: <15476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15476/commits/81a3a5b3d44c277d19af416ed7491e0c64e6894d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15476/commits/4d2914ff9e2095b60ce550adb5834d59c1b1d3a1
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/guile-modules/guile-ncurses/default.nix | 4 ++--
+ pkgs/tools/text/source-highlight/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/guile-modules/guile-ncurses/default.nix b/pkgs/development/guile-modules/guile-ncurses/default.nix
-index f6b946dfd4cc..a5f12e2cfe31 100644
---- a/pkgs/development/guile-modules/guile-ncurses/default.nix
-+++ b/pkgs/development/guile-modules/guile-ncurses/default.nix
-@@ -1,11 +1,11 @@
- { fetchurl, stdenv, guile, ncurses, libffi }:
+diff --git a/pkgs/tools/text/source-highlight/default.nix b/pkgs/tools/text/source-highlight/default.nix
+index 5015a220afb5..808574e27355 100644
+--- a/pkgs/tools/text/source-highlight/default.nix
++++ b/pkgs/tools/text/source-highlight/default.nix
+@@ -2,14 +2,14 @@
  
- stdenv.mkDerivation rec {
--  name = "guile-ncurses-1.4";
-+  name = "guile-ncurses-1.7";
+ let
+   name = "source-highlight";
+-  version = "3.1.7";
++  version = "3.1.8";
+ in
+ stdenv.mkDerivation {
+   name = "${name}-${version}";
  
    src = fetchurl {
-     url = "mirror://gnu/guile-ncurses/${name}.tar.gz";
--    sha256 = "070wl664lsm14hb6y9ch97x9q6cns4k6nxgdzbdzi5byixn74899";
-+    sha256 = "153vv75gb7l62sp3666rc97i63rnaqbx2rjar7d9b5w81fhwv4r5";
+     url = "mirror://gnu/src-highlite/${name}-${version}.tar.gz";
+-    sha256 = "1s49ld8cnpzhhwq0r7s0sfm3cg3nhhm0wla27lwraifrrl3y1cp1";
++    sha256 = "18xdalxg7yzrxc1njzgw7aryq2jdm7zq2yqz41sc7k6il5z6lcq1";
    };
  
-   buildInputs = [ guile ncurses libffi ];
+   buildInputs = [ boost ];
