@@ -1,39 +1,35 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] sourceHighlight: 3.1.7 -> 3.1.8
-Date: Sun, 15 May 2016 11:23:09 +0000
-Message-ID: <15476.patch.4d2914ff9e20@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] soundtouch: 1.8.0 -> 1.9.2
+Date: Sun, 15 May 2016 11:23:10 +0000
+Message-ID: <15476.patch.3c8681646d26@nixpkgs.nixlore.dev>
 In-Reply-To: <15476@nixpkgs.nixlore.dev>
 References: <15476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15476/commits/4d2914ff9e2095b60ce550adb5834d59c1b1d3a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15476/commits/3c8681646d26ff961ff72949e33ad81f372f7333
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/source-highlight/default.nix | 4 ++--
+ pkgs/development/libraries/soundtouch/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/source-highlight/default.nix b/pkgs/tools/text/source-highlight/default.nix
-index 5015a220afb5..808574e27355 100644
---- a/pkgs/tools/text/source-highlight/default.nix
-+++ b/pkgs/tools/text/source-highlight/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/development/libraries/soundtouch/default.nix b/pkgs/development/libraries/soundtouch/default.nix
+index dcb09af84f95..14eb5a24056f 100644
+--- a/pkgs/development/libraries/soundtouch/default.nix
++++ b/pkgs/development/libraries/soundtouch/default.nix
+@@ -2,10 +2,10 @@
  
- let
-   name = "source-highlight";
--  version = "3.1.7";
-+  version = "3.1.8";
- in
- stdenv.mkDerivation {
-   name = "${name}-${version}";
- 
+ stdenv.mkDerivation rec {
+   pName = "soundtouch";
+-  name = "${pName}-1.8.0";
++  name = "${pName}-1.9.2";
    src = fetchurl {
-     url = "mirror://gnu/src-highlite/${name}-${version}.tar.gz";
--    sha256 = "1s49ld8cnpzhhwq0r7s0sfm3cg3nhhm0wla27lwraifrrl3y1cp1";
-+    sha256 = "18xdalxg7yzrxc1njzgw7aryq2jdm7zq2yqz41sc7k6il5z6lcq1";
+     url = "http://www.surina.net/soundtouch/${name}.tar.gz";
+-    sha256 = "3d4161d74ca25c5a98c69dbb8ea10fd2be409ba1a3a0bf81db407c4c261f166b";
++    sha256 = "04y5l56yn4jvwpv9mn1p3m2vi5kdym9xpdac8pmhwhl13r8qdsya";
    };
  
-   buildInputs = [ boost ];
+   buildInputs = [ autoconf automake libtool ];
