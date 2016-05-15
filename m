@@ -1,36 +1,36 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] daemonize: 1.7.6 -> 1.7.7
-Date: Sun, 15 May 2016 11:23:00 +0000
-Message-ID: <15476.patch.5f76761dc244@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] complexity: 1.3 -> 1.10
+Date: Sun, 15 May 2016 11:23:01 +0000
+Message-ID: <15476.patch.3583e2a24de4@nixpkgs.nixlore.dev>
 In-Reply-To: <15476@nixpkgs.nixlore.dev>
 References: <15476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15476/commits/5f76761dc244dd078d33d6769e3e8ba01a3691b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15476/commits/3583e2a24de4c417bdeace1d2a86b4c981b0cfd6
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/daemonize/default.nix | 4 ++--
+ pkgs/development/tools/misc/complexity/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/system/daemonize/default.nix b/pkgs/tools/system/daemonize/default.nix
-index c013c97cdbbd..f6b9863d1bec 100644
---- a/pkgs/tools/system/daemonize/default.nix
-+++ b/pkgs/tools/system/daemonize/default.nix
+diff --git a/pkgs/development/tools/misc/complexity/default.nix b/pkgs/development/tools/misc/complexity/default.nix
+index 35c332f28773..60a0370e86e2 100644
+--- a/pkgs/development/tools/misc/complexity/default.nix
++++ b/pkgs/development/tools/misc/complexity/default.nix
 @@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   name    = "daemonize-${version}";
--  version = "1.7.6";
-+  version = "1.7.7";
+   name = "complexity-${version}";
+-  version = "1.3";
++  version = "1.10";
  
    src = fetchurl {
-     url    = "https://github.com/bmc/daemonize/archive/release-${version}.tar.gz";
--    sha256 = "07yv82mkhc57vnawwldqcy64c5yqyh817gksd3b4rgavbsp1fmwd";
-+    sha256 = "01gabcc8m4jkymd31p6v5883ii3g7126cici6rd03maf4jizxjmk";
+     url = "mirror://gnu/complexity/${name}.tar.gz";
+-    sha256 = "19bc64sxpqd5rqylqaa7dijz2x7qp2b0dg3ah3fb3qbcvd8b4wgy";
++    sha256 = "1vfns9xm7w0wrz12a3w15slrqnrfh6qxk15nv7qkj3irll3ff522";
    };
  
-   meta = with stdenv.lib; {
+   buildInputs = [ autogen ];
