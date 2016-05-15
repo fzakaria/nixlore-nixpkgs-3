@@ -1,15 +1,38 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goPackages.gore: init at 0.2.5
-Date: Sun, 15 May 2016 18:58:15 +0000
-Message-ID: <15440.merged.1463338695@nixpkgs.nixlore.dev>
-In-Reply-To: <15440@nixpkgs.nixlore.dev>
-References: <15440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Minetest 0.4.13 -> 0.4.14
+Date: Sun, 15 May 2016 19:05:02 +0000
+Message-ID: <15481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15440
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15481
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fee22f28a61a80887121d7384d68c415e1f18b4f.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+http://dev.minetest.net/Changelog#0.4.13_.E2.86.92_0.4.14
+
+Added ncurses because there's now support for a ncurses interface for server admin.
+
+Added leveldb (but not redis) support because #minetest said I should. Apparently it's faster than the default sqlite3.
+
+maintainers @jgeerds @c0dehero
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15481
+base-commit: f40accdb401d3362de9d596113df2fde93644f83
