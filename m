@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add guile-sdl2 package to nixpkgs
-Date: Sun, 15 May 2016 17:21:52 +0000
-Message-ID: <15478.c219298525@nixpkgs.nixlore.dev>
-In-Reply-To: <15478@nixpkgs.nixlore.dev>
-References: <15478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: Init vim-closetag
+Date: Sun, 15 May 2016 17:27:39 +0000
+Message-ID: <15479.merged.1463333259@nixpkgs.nixlore.dev>
+In-Reply-To: <15479@nixpkgs.nixlore.dev>
+References: <15479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15478#issuecomment-219298525
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15479
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perfect, thanks !
+Merged into master as 82feebd53de90bd433a0dd89f089b02813bdd0ee.
