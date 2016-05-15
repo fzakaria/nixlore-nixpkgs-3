@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox headless mode
-Date: Sun, 15 May 2016 00:16:46 +0000
-Message-ID: <8834.c219258787@nixpkgs.nixlore.dev>
-In-Reply-To: <8834@nixpkgs.nixlore.dev>
-References: <8834@nixpkgs.nixlore.dev>
+Subject: Re: bundler_HEAD: hash problems due to #8567
+Date: Sun, 15 May 2016 16:26:43 +0000
+Message-ID: <9005.c219295552@nixpkgs.nixlore.dev>
+In-Reply-To: <9005@nixpkgs.nixlore.dev>
+References: <9005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8834#issuecomment-219258787
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9005#issuecomment-219295552
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas, either I'm not fluent with GH ui or I have no rights to assign.
+Closing as bundlerHead is not part of nixpkgs anymore.
