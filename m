@@ -1,35 +1,36 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] soundtouch: 1.8.0 -> 1.9.2
-Date: Sun, 15 May 2016 11:23:10 +0000
-Message-ID: <15476.patch.3c8681646d26@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] rsnapshot: 1.4.1 -> 1.4.2
+Date: Sun, 15 May 2016 11:23:11 +0000
+Message-ID: <15476.patch.d7914d8f0afa@nixpkgs.nixlore.dev>
 In-Reply-To: <15476@nixpkgs.nixlore.dev>
 References: <15476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15476/commits/3c8681646d26ff961ff72949e33ad81f372f7333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15476/commits/d7914d8f0afae8d27248e2576143c5a377e18f61
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/soundtouch/default.nix | 4 ++--
+ pkgs/tools/backup/rsnapshot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/soundtouch/default.nix b/pkgs/development/libraries/soundtouch/default.nix
-index dcb09af84f95..14eb5a24056f 100644
---- a/pkgs/development/libraries/soundtouch/default.nix
-+++ b/pkgs/development/libraries/soundtouch/default.nix
-@@ -2,10 +2,10 @@
+diff --git a/pkgs/tools/backup/rsnapshot/default.nix b/pkgs/tools/backup/rsnapshot/default.nix
+index e4ecb4becdef..77f5951d39e2 100644
+--- a/pkgs/tools/backup/rsnapshot/default.nix
++++ b/pkgs/tools/backup/rsnapshot/default.nix
+@@ -1,11 +1,11 @@
+ { fetchurl, stdenv, writeText, perl, openssh, rsync, logger }:
  
  stdenv.mkDerivation rec {
-   pName = "soundtouch";
--  name = "${pName}-1.8.0";
-+  name = "${pName}-1.9.2";
+-  name = "rsnapshot-1.4.1";
++  name = "rsnapshot-1.4.2";
+ 
    src = fetchurl {
-     url = "http://www.surina.net/soundtouch/${name}.tar.gz";
--    sha256 = "3d4161d74ca25c5a98c69dbb8ea10fd2be409ba1a3a0bf81db407c4c261f166b";
-+    sha256 = "04y5l56yn4jvwpv9mn1p3m2vi5kdym9xpdac8pmhwhl13r8qdsya";
+     url = "http://rsnapshot.org/downloads/${name}.tar.gz";
+-    sha256 = "1s28wkpqajgmwi88n3xs3qsa4b7yxd6lkl4zfi0mr06klwli2jpv";
++    sha256 = "05jfy99a0xs6lvsjfp3wz21z0myqhmwl2grn3jr9clijbg282ah4";
    };
  
-   buildInputs = [ autoconf automake libtool ];
+   propagatedBuildInputs = [perl openssh rsync logger];
