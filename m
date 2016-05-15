@@ -1,40 +1,28 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Xfce4 logout not working
-Date: Sun, 15 May 2016 10:42:00 +0000
-Message-ID: <15474@nixpkgs.nixlore.dev>
+Subject: Re: Questions / issues about cross-compiling
+Date: Sun, 15 May 2016 11:04:19 +0000
+Message-ID: <15461.c219278792@nixpkgs.nixlore.dev>
+In-Reply-To: <15461@nixpkgs.nixlore.dev>
+References: <15461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15474
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15461#issuecomment-219278792
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+For your last issue, just set `selfNativeBuildInput = true;`
 
-On NixOS unstable, when trying to logout (or reboot, or shutdown) of Xfce using its logout window, the action is not completed and Xfce continues to run and manage my windows.
+On Sun, May 15, 2016, 3:34 AM Ambroz Bizjak notifications@github.com
+wrote:
 
-In a second try to logout a dialog appears the error message:
-```
-Failed to run action "Log Out..."
-
-Session manager must be in idle state when requesting a shutdown
-```
-![screenshot - 05152016 - 07 35 48 am](https://cloud.githubusercontent.com/assets/1217934/15273422/ac0b0450-1a6f-11e6-9afe-39cc42fd8361.png)
-### Steps to reproduce
-1. Launch the `Log Out` dialog window in the Xfce menu.
-2. Click the `Log out` button. The action is not completed.
-3. Relaunch the `Log Out` dialog window in the Xfce menu. An error dialog window appears.
-## Technical details
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-
-  NixOS 16.09pre83100.25e3c09 (Flounder)
-- Nix version: (run `nix-env --version`)
-
-  nix-env (Nix) 1.11.2
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-
-  "16.09pre83100.25e3c09"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/15474
+> An example would be packages that need to have their own native build in
+> nativeBuildInputs when cross-compiling, because it uses some of its own
+> binaries during the build, which it doesn't know how to build when
+> cross-compiling.
+> 
+> —
+> You are receiving this because you are subscribed to this thread.
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/15461#issuecomment-219277655
