@@ -1,15 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pypy: 4.0.1 -> 5.1.1
-Date: Sun, 15 May 2016 11:12:11 +0000
-Message-ID: <15366.merged.1463310731@nixpkgs.nixlore.dev>
-In-Reply-To: <15366@nixpkgs.nixlore.dev>
-References: <15366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update my pkgs
+Date: Sun, 15 May 2016 11:21:41 +0000
+Message-ID: <15475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15366
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15475
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c51676476fb62094ce951898a51089a55bd6ba6.
+**NOTE**: Some of these packages do not yet build. If someone could help me investigate, I'd appreciate that. AFAICS, `dulwich` does not build and this also causes `klaus` to fail building.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15475
+base-commit: 36cc45782be55b7d9221f0c4e95f3cba1a5998df
