@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce4: rename application xfce4screenshooter to xfce4-screenshooter
-Date: Sun, 15 May 2016 10:17:32 +0000
-Message-ID: <15473.merged.1463307452@nixpkgs.nixlore.dev>
-In-Reply-To: <15473@nixpkgs.nixlore.dev>
-References: <15473@nixpkgs.nixlore.dev>
+Subject: Re: Questions / issues about cross-compiling
+Date: Sun, 15 May 2016 10:34:24 +0000
+Message-ID: <15461.c219277655@nixpkgs.nixlore.dev>
+In-Reply-To: <15461@nixpkgs.nixlore.dev>
+References: <15461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15473
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15461#issuecomment-219277655
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbdb82cc1738d62a7207233ce455a9e7f4ea7cfd.
+An example would be packages that need to have their own native build in `nativeBuildInputs` when cross-compiling, because it uses some of its own binaries during the build, which it doesn't know how to build when cross-compiling.
