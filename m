@@ -1,12 +1,12 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python35Packages.requests_toolbelt: 0.6.0 -> 0.6.2
-Date: Sun, 15 May 2016 11:21:42 +0000
-Message-ID: <15475.patch.24afbd4c0659@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python35Packages.httpauth: 0.2 -> 0.3
+Date: Sun, 15 May 2016 11:21:43 +0000
+Message-ID: <15475.patch.3520895295e2@nixpkgs.nixlore.dev>
 In-Reply-To: <15475@nixpkgs.nixlore.dev>
 References: <15475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15475/commits/24afbd4c06594fca4ac965fa2d1021984e63a1f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15475/commits/3520895295e2f0e67e78a654f17cfc04886276da
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c17f74e01f3f..b96bb7e29289 100644
+index b96bb7e29289..91472da2b0af 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19234,12 +19234,12 @@ in modules // {
+@@ -6549,12 +6549,12 @@ in modules // {
    };
  
-   requests_toolbelt = buildPythonPackage rec {
--    version = "0.6.0";
-+    version = "0.6.2";
-     name = "requests-toolbelt-${version}";
+   httpauth = buildPythonPackage rec {
+-    version = "0.2";
++    version = "0.3";
+     name = "httpauth-${version}";
  
      src = pkgs.fetchurl {
-       url = "https://github.com/sigmavirus24/requests-toolbelt/archive/${version}.tar.gz";
--      sha256 = "192pz6i1fp8vc1qasg6ccxpdsmpbqi3fqf5bgx3vpadp5x0rrz4f";
-+      sha256 = "0ds1b2qx0nx9bqj1sqgr4lmanb4hpchmylp1hml1l0p71qi5ha0r";
+       url = "mirror://pypi/h/httpauth/${name}.tar.gz";
+-      sha256 = "294029b5dfed27bca5746a31e3ffb5ed99268761536705e8bbd44231b7ca15ec";
++      sha256 = "0qas7876igyz978pgldp5r7n7pis8n4vf0v87gxr9l7p7if5lr3l";
      };
  
-     propagatedBuildInputs = with self; [ requests2 ];
+     doCheck = false;
