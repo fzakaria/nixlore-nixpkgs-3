@@ -1,37 +1,37 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/16] joe: 4.1 -> 4.2
-Date: Sun, 15 May 2016 11:23:05 +0000
-Message-ID: <15476.patch.5e6bb86f5d95@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/16] incrtcl: 3.4.1 -> 4.0.4
+Date: Sun, 15 May 2016 11:23:06 +0000
+Message-ID: <15476.patch.263614536899@nixpkgs.nixlore.dev>
 In-Reply-To: <15476@nixpkgs.nixlore.dev>
 References: <15476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15476/commits/5e6bb86f5d951205368cc8d0f9fc4d55c24fe40c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15476/commits/26361453689952838856c7a5cb6e60a243e0769b
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/joe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/incrtcl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/joe/default.nix b/pkgs/applications/editors/joe/default.nix
-index b08f98a054c2..4ca4819787b4 100644
---- a/pkgs/applications/editors/joe/default.nix
-+++ b/pkgs/applications/editors/joe/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl } :
+diff --git a/pkgs/development/libraries/incrtcl/default.nix b/pkgs/development/libraries/incrtcl/default.nix
+index e6474abf11c1..a8f29b60c2b0 100644
+--- a/pkgs/development/libraries/incrtcl/default.nix
++++ b/pkgs/development/libraries/incrtcl/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
--  version = "4.1";
-+  version = "4.2";
-   name = "joe-${version}";
- 
+   name = "incrtcl-${version}";
+-  version = "3.4.1";
++  version = "4.0.4";
+   
    src = fetchurl {
-     url = "mirror://sourceforge/joe-editor/${name}.tar.gz";
--    sha256 = "1nznzr9h0rh8g15c56yxzwpn2labx9sgsak0wcnpj7wmpnr12ql1";
-+    sha256 = "0x39x0qrwdbhl45wd8r8cpzigsip6m5j2crajsrbffk8qm5scpdw";
+-    url = mirror://sourceforge/incrtcl/%5BIncr%20Tcl_Tk%5D-source/3.4/itcl3.4.1.tar.gz;
+-    sha256 = "0s457j9mn3c1wjj43iwy3zwhyz980jlyqn3s9487da9dwwn86c2k";
++    url = mirror://sourceforge/incrtcl/%5BIncr%20Tcl_Tk%5D-source/3.4/itcl4.0.4.tar.gz;
++    sha256 = "1ppc9b13cvmc6rp77k7dl2zb26xk0z30vxygmr4h1xr2r8w091k3";
    };
  
-   meta = with stdenv.lib; {
+   buildInputs = [ tcl ];
