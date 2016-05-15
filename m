@@ -1,37 +1,37 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python35Packages.httpauth: 0.2 -> 0.3
-Date: Sun, 15 May 2016 11:21:43 +0000
-Message-ID: <15475.patch.3520895295e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mdp: 1.0.5 -> 1.0.6
+Date: Sun, 15 May 2016 11:21:44 +0000
+Message-ID: <15475.patch.9711754da9d0@nixpkgs.nixlore.dev>
 In-Reply-To: <15475@nixpkgs.nixlore.dev>
 References: <15475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15475/commits/3520895295e2f0e67e78a654f17cfc04886276da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15475/commits/9711754da9d09034e132100e33d59db7706de46b
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
+ pkgs/applications/misc/mdp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b96bb7e29289..91472da2b0af 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6549,12 +6549,12 @@ in modules // {
+diff --git a/pkgs/applications/misc/mdp/default.nix b/pkgs/applications/misc/mdp/default.nix
+index 45b0271f693e..ad3fbad8622b 100644
+--- a/pkgs/applications/misc/mdp/default.nix
++++ b/pkgs/applications/misc/mdp/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, ncurses }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.0.5";
++  version = "1.0.6";
+   name = "mdp-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/visit1985/mdp/archive/${version}.tar.gz";
+-    sha256 = "0ckd9k5571zc7pzxdx84gv8k103d5qp49f2i477a395fy2pnq4m8";
++    sha256 = "1m6qbqr9kfj27qf27gkgqr1jpf7z0xym71w61pnjwsmcryp0db19";
    };
  
-   httpauth = buildPythonPackage rec {
--    version = "0.2";
-+    version = "0.3";
-     name = "httpauth-${version}";
- 
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/h/httpauth/${name}.tar.gz";
--      sha256 = "294029b5dfed27bca5746a31e3ffb5ed99268761536705e8bbd44231b7ca15ec";
-+      sha256 = "0qas7876igyz978pgldp5r7n7pis8n4vf0v87gxr9l7p7if5lr3l";
-     };
- 
-     doCheck = false;
+   makeFlags = "PREFIX=$(out)";
