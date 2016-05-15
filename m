@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: No sound in many games
-Date: Sat, 14 May 2016 23:35:51 +0000
-Message-ID: <15418.closed.1463268951@nixpkgs.nixlore.dev>
-In-Reply-To: <15418@nixpkgs.nixlore.dev>
-References: <15418@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager - lost connection after upgrade
+Date: Sun, 15 May 2016 00:42:06 +0000
+Message-ID: <15412.c219259518@nixpkgs.nixlore.dev>
+In-Reply-To: <15412@nixpkgs.nixlore.dev>
+References: <15412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15418
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15412#issuecomment-219259518
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Yes, completly, I'm using it for the other card wifi card which is working (internal intel one) and ethernet.
