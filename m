@@ -1,62 +1,77 @@
 From: "Robert Irelan" <rirelan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] subsonic: change NixOS home directory config
-Date: Sun, 15 May 2016 01:38:45 +0000
-Message-ID: <15471.patch.a712d8ff0b3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Move from ExecStart{,Pre} to systemd.nix attributes
+Date: Sun, 15 May 2016 01:38:46 +0000
+Message-ID: <15471.patch.40d4f6df814e@nixpkgs.nixlore.dev>
 In-Reply-To: <15471@nixpkgs.nixlore.dev>
 References: <15471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15471/commits/a712d8ff0b3a341d6e9ac30ecb2d88fbd2e0ddb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15471/commits/40d4f6df814e8070b3639c1687ade9af8e8e2c86
 X-GitHub-Login: telotortium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move Subsonic state directory from `/var/subsonic` to
-`/var/lib/subsonic`, since the general convention is for each
-application to put its state directory there.
-
-Also, automatically set the home directory of the `subsonic` user to the
-value of `config.services.subsonic.home`, rather than setting it to a
-value hardcoded in the module. This keeps the home directory of the
-`subsonic` user and the state directory for the Subsonic application in
-sync.
 ---
- nixos/modules/services/misc/subsonic.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ nixos/modules/services/misc/subsonic.nix | 47 ++++++++++++------------
+ 1 file changed, 24 insertions(+), 23 deletions(-)
 
 diff --git a/nixos/modules/services/misc/subsonic.nix b/nixos/modules/services/misc/subsonic.nix
-index c1ebe418f727..0013912be77d 100644
+index 0013912be77d..a3c2d6c681d7 100644
 --- a/nixos/modules/services/misc/subsonic.nix
 +++ b/nixos/modules/services/misc/subsonic.nix
-@@ -2,19 +2,14 @@
- 
- with lib;
- 
--let
--  cfg = config.services.subsonic;
--  homeDir = "/var/subsonic";
--
--in
--{
-+let cfg = config.services.subsonic; in {
-   options = {
-     services.subsonic = {
-       enable = mkEnableOption "Subsonic daemon";
- 
-       home = mkOption {
-         type = types.path;
--        default = "${homeDir}";
-+        default = "/var/lib/subsonic";
-         description = ''
-           The directory where Subsonic will create files.
-           Make sure it is writable.
-@@ -146,7 +141,7 @@ in
- 
-     users.extraUsers.subsonic = {
-       description = "Subsonic daemon user";
--      home = homeDir;
-+      home = cfg.home;
-       createHome = true;
-       group = "subsonic";
-       uid = config.ids.uids.subsonic;
+@@ -107,30 +107,31 @@ let cfg = config.services.subsonic; in {
+       description = "Personal media streamer";
+       after = [ "local-fs.target" "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+-      serviceConfig = {
+-        ExecStart = ''
+-          ${pkgs.jre}/bin/java -Xmx${toString cfg.maxMemory}m \
+-            -Dsubsonic.home=${cfg.home} \
+-            -Dsubsonic.host=${cfg.listenAddress} \
+-            -Dsubsonic.port=${toString cfg.port} \
+-            -Dsubsonic.httpsPort=${toString cfg.httpsPort} \
+-            -Dsubsonic.contextPath=${cfg.contextPath} \
+-            -Dsubsonic.defaultMusicFolder=${cfg.defaultMusicFolder} \
+-            -Dsubsonic.defaultPodcastFolder=${cfg.defaultPodcastFolder} \
+-            -Dsubsonic.defaultPlaylistFolder=${cfg.defaultPlaylistFolder} \
+-            -Djava.awt.headless=true \
+-            -verbose:gc \
+-            -jar ${pkgs.subsonic}/subsonic-booter-jar-with-dependencies.jar
+-        '';
++      script = ''
++        ${pkgs.jre}/bin/java -Xmx${toString cfg.maxMemory}m \
++          -Dsubsonic.home=${cfg.home} \
++          -Dsubsonic.host=${cfg.listenAddress} \
++          -Dsubsonic.port=${toString cfg.port} \
++          -Dsubsonic.httpsPort=${toString cfg.httpsPort} \
++          -Dsubsonic.contextPath=${cfg.contextPath} \
++          -Dsubsonic.defaultMusicFolder=${cfg.defaultMusicFolder} \
++          -Dsubsonic.defaultPodcastFolder=${cfg.defaultPodcastFolder} \
++          -Dsubsonic.defaultPlaylistFolder=${cfg.defaultPlaylistFolder} \
++          -Djava.awt.headless=true \
++          -verbose:gc \
++          -jar ${pkgs.subsonic}/subsonic-booter-jar-with-dependencies.jar
++      '';
++
++      preStart = ''
+         # Install transcoders.
+-        ExecStartPre = ''
+-          ${pkgs.coreutils}/bin/rm -rf ${cfg.home}/transcode ; \
+-          ${pkgs.coreutils}/bin/mkdir -p ${cfg.home}/transcode ; \
+-          ${pkgs.bash}/bin/bash -c ' \
+-            for exe in "$@"; do \
+-              ${pkgs.coreutils}/bin/ln -sf "$exe" ${cfg.home}/transcode; \
+-            done' IGNORED_FIRST_ARG ${toString cfg.transcoders}
+-        '';
++        ${pkgs.coreutils}/bin/rm -rf ${cfg.home}/transcode ; \
++        ${pkgs.coreutils}/bin/mkdir -p ${cfg.home}/transcode ; \
++        ${pkgs.bash}/bin/bash -c ' \
++          for exe in "$@"; do \
++            ${pkgs.coreutils}/bin/ln -sf "$exe" ${cfg.home}/transcode; \
++          done' IGNORED_FIRST_ARG ${toString cfg.transcoders}
++      '';
++      serviceConfig = {
+         # Needed for Subsonic to find subsonic.war.
+         WorkingDirectory = "${pkgs.subsonic}";
+         Restart = "always";
