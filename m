@@ -1,25 +1,25 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Python 3.4: be explicit about buildInputs
-Date: Sun, 15 May 2016 11:44:44 +0000
-Message-ID: <15477.patch.56e96b8b10ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Python 3.5: be explicit about buildInputs
+Date: Sun, 15 May 2016 11:44:45 +0000
+Message-ID: <15477.patch.91834cfe3e33@nixpkgs.nixlore.dev>
 In-Reply-To: <15477@nixpkgs.nixlore.dev>
 References: <15477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15477/commits/56e96b8b10ec2552eacb8c76a7df0960517f213b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15477/commits/91834cfe3e332903ae05723b638726811b09b233
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/python/3.4/default.nix        | 18 +++++++++++++++---
+ .../interpreters/python/3.5/default.nix        | 18 +++++++++++++++---
  1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/3.4/default.nix b/pkgs/development/interpreters/python/3.4/default.nix
-index 517dfc3d8b27..1f6a929f9cdc 100644
---- a/pkgs/development/interpreters/python/3.4/default.nix
-+++ b/pkgs/development/interpreters/python/3.4/default.nix
+diff --git a/pkgs/development/interpreters/python/3.5/default.nix b/pkgs/development/interpreters/python/3.5/default.nix
+index 15e02d1ab3ed..91ad8fda8068 100644
+--- a/pkgs/development/interpreters/python/3.5/default.nix
++++ b/pkgs/development/interpreters/python/3.5/default.nix
 @@ -27,15 +27,27 @@ let
    fullVersion = "${version}";
  
