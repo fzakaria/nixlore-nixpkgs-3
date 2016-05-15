@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atom: 1.6.2 -> 1.7.3
-Date: Sun, 15 May 2016 01:42:20 +0000
-Message-ID: <15459.c219261168@nixpkgs.nixlore.dev>
-In-Reply-To: <15459@nixpkgs.nixlore.dev>
-References: <15459@nixpkgs.nixlore.dev>
+Subject: Re: openRA: Crash on start
+Date: Sun, 15 May 2016 02:17:53 +0000
+Message-ID: <15456.c219262224@nixpkgs.nixlore.dev>
+In-Reply-To: <15456@nixpkgs.nixlore.dev>
+References: <15456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15459#issuecomment-219261168
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15456#issuecomment-219262224
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Must be my environment then, I shall look into this...
+https://github.com/OpenRA/OpenRA/issues/2544 and https://github.com/OpenRA/OpenRA/issues/3473 seem relevant. Are you using headphones or speakers? if so try disconnecting or connecting them and see what works.
