@@ -1,15 +1,15 @@
-From: "aflatter" <aflatter@users.noreply.github.com>
+From: "sorpaas" <sorpaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fatal error: 'CoreFoundation/CFAttributedString.h' file not found
-Date: Fri, 13 May 2016 07:35:58 +0000
-Message-ID: <13778.c218972294@nixpkgs.nixlore.dev>
-In-Reply-To: <13778@nixpkgs.nixlore.dev>
-References: <13778@nixpkgs.nixlore.dev>
+Subject: Re: curl doesn't work in nix-shell because of $SSL_CERT_FILE=/no-cert-file.crt default
+Date: Mon, 16 May 2016 13:26:52 +0000
+Message-ID: <13744.c219424206@nixpkgs.nixlore.dev>
+In-Reply-To: <13744@nixpkgs.nixlore.dev>
+References: <13744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13778#issuecomment-218972294
-X-GitHub-Login: aflatter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13744#issuecomment-219424206
+X-GitHub-Login: sorpaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not familiar with the OS X frameworks, but is there anything I can do to help?
++1
