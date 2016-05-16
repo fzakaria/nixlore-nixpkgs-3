@@ -1,15 +1,17 @@
-From: "Shados" <Shados@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rssh: init at 2.3.4
-Date: Mon, 16 May 2016 02:03:42 +0000
-Message-ID: <15427.c219334009@nixpkgs.nixlore.dev>
-In-Reply-To: <15427@nixpkgs.nixlore.dev>
-References: <15427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Make Go packages work with nix-shell
+Date: Mon, 16 May 2016 03:40:48 +0000
+Message-ID: <15490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15427#issuecomment-219334009
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15490
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm Done that, and changed to use `fetchurl` to grab the AUR patches.
+Go projects currently don't work with `nix-shell` because the source for the project never gets added to `$GOPATH`. This adds a shell hook to do that.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15490
+base-commit: f7ec37f3e8d25ecb0d1d83f559db404aa0faf3e1
