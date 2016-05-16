@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nox: update to 0.0.3
-Date: Mon, 16 May 2016 19:34:14 +0000
-Message-ID: <15503.merged.1463427254@nixpkgs.nixlore.dev>
-In-Reply-To: <15503@nixpkgs.nixlore.dev>
-References: <15503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] certbot: 0.5.0 -> 0.6.0; rename from letsencrypt
+Date: Mon, 16 May 2016 21:31:29 +0000
+Message-ID: <15506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15503
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15506
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47d220818c5de906aea9e02cb2f307cb8b27b22b.
+It's not just the binary; this package has in fact changed its name. We should follow suit. I've added an alias to ease the transition.
+
+CC maintainer @domenkozar.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15506
+base-commit: c7db50e24f2a3522abd98da7e605a06002e5cdba
