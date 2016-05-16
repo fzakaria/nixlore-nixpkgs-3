@@ -1,15 +1,25 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "Mailaender" <Mailaender@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: pass --enable-readline when interactive mode is enabled
-Date: Mon, 16 May 2016 18:24:07 +0000
-Message-ID: <15502.c219504193@nixpkgs.nixlore.dev>
-In-Reply-To: <15502@nixpkgs.nixlore.dev>
-References: <15502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openra: Fixed a typo and the website URL changed.
+Date: Mon, 16 May 2016 18:46:02 +0000
+Message-ID: <15504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15502#issuecomment-219504193
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15504
+X-GitHub-Login: Mailaender
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is strange because sqlite-interactive works fine on release-16.03 _without_ `--enable-readline` (see e.g. http://hydra.nixos.org/build/35647716/log/raw). I'm guessing this is some `closure-size` fallout.
+Just some small formal changes. I don't know anything about your package format, but you may want to use the install rules from the Makefile:
+
+```
+make prefix=$out install-all
+make prefix=$out install-linux-shortcuts
+make prefix=$out install-linux-mime
+make prefix=$out install-linux-appdata
+make prefix=$out install-man-page
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15504
+base-commit: a13b69bb610651c5f0f2afed05058e50d8bb9bc1
