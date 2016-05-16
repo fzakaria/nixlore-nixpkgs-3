@@ -1,29 +1,15 @@
-From: "yawnt" <yawnt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: oraclejdk is broken
-Date: Mon, 16 May 2016 07:42:54 +0000
-Message-ID: <15493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: patch 2.23 for CVE-2016-3075, CVE-2016-1234, CVE-2016-3706
+Date: Mon, 16 May 2016 08:16:52 +0000
+Message-ID: <15447.merged.1463386612@nixpkgs.nixlore.dev>
+In-Reply-To: <15447@nixpkgs.nixlore.dev>
+References: <15447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15493
-X-GitHub-Login: yawnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15447
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-I'm getting a No such file or directory when trying to build OracleJDK8
-```
-mv: cannot stat '/nix/store/9gawkw84h4j0jk0bp37l4fm13mnvnbn7-oraclejre-8u91/bin/jmc': No such file or directory
-```
-I checked in `$JDK_ARCHIVE/jre/bin` and jmc is not present, so I'm not sure why it should be trying to copy it
-### Steps to reproduce
-
-Add `oraclejdk8` to `environment.systemPackages` and build
-## Technical details
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-- Nix version: (run `nix-env --version`)
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/15493
+Merged into master as 64f5845418a618c510e64c5daac7b194b4d9658e.
