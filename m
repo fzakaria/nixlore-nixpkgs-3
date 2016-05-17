@@ -1,22 +1,26 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: keepass: no way to install plugins
-Date: Tue, 17 May 2016 09:13:26 +0000
-Message-ID: <15514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgcrypt download 404 due to changed path
+Date: Tue, 17 May 2016 09:26:22 +0000
+Message-ID: <15511.c219665396@nixpkgs.nixlore.dev>
+In-Reply-To: <15511@nixpkgs.nixlore.dev>
+References: <15511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15514
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15511#issuecomment-219665396
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+I'm not getting 404. Any idea why?
 
-I'm trying to install a plugin to keepass. [The keepass plugin-documentation](http://keepass.info/help/v2/plugins.html) says to place it in a folder named _plugins_ next to the executable, which is in the nix store and therefore not writable.
-## Technical details
-- System: 6.09pre83100.25e3c09 (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: 16.09pre83100.25e3c09
+```
+$ sudo nix-build -A libgcrypt.src --check
+checking path(s) ‘/nix/store/i7ibifd2wsqfygwvi7f4l3lnyy61xv8m-libgcrypt-1.7.0.tar.bz2’
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/15514
+trying https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.7.0.tar.bz2
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 2773k  100 2773k    0     0  4354k      0 --:--:-- --:--:-- --:--:-- 4424k
+/nix/store/i7ibifd2wsqfygwvi7f4l3lnyy61xv8m-libgcrypt-1.7.0.tar.bz2
+```
