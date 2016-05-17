@@ -1,15 +1,21 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Pitometsu" <Pitometsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: support autojump in zsh
-Date: Thu, 05 May 2016 18:49:17 +0000
-Message-ID: <3239.closed.1462474157@nixpkgs.nixlore.dev>
-In-Reply-To: <3239@nixpkgs.nixlore.dev>
-References: <3239@nixpkgs.nixlore.dev>
+Subject: Re: Provide more assistance for users to find SSL certificates (the "unable to get local issuer certificate" problem)
+Date: Tue, 17 May 2016 23:58:18 +0000
+Message-ID: <3382.c219888898@nixpkgs.nixlore.dev>
+In-Reply-To: <3382@nixpkgs.nixlore.dev>
+References: <3382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3239
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3382#issuecomment-219888898
+X-GitHub-Login: Pitometsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+When I try to just clone something via https:
+
+```
+fatal: unable to access 'https://github.com/robbyrussell/oh-my-zsh.git/': SSL certificate problem: unable to get local issuer certificate
+```
+
+But via ssh it work.
