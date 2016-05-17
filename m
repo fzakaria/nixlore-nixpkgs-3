@@ -1,15 +1,17 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "dsferruzza" <dsferruzza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-vm-tools fails to compile on nixos-unstable
-Date: Sun, 15 May 2016 01:45:04 +0000
-Message-ID: <14436.c219261252@nixpkgs.nixlore.dev>
-In-Reply-To: <14436@nixpkgs.nixlore.dev>
-References: <14436@nixpkgs.nixlore.dev>
+Subject: Re: Can't build wkhtmltopdf since upgraded to 16.03 channel
+Date: Tue, 17 May 2016 08:20:46 +0000
+Message-ID: <14422.c219650905@nixpkgs.nixlore.dev>
+In-Reply-To: <14422@nixpkgs.nixlore.dev>
+References: <14422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14436#issuecomment-219261252
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14422#issuecomment-219650905
+X-GitHub-Login: dsferruzza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this was fixed in #14911
+Cool :)
+
+I saw it was merged into `master`. Does this mean it won't be available in the next `16.03` release? (#14521 was merged into `release-16.03`)
