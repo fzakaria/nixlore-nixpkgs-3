@@ -1,15 +1,20 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-cmd: init at 2016-01-10
-Date: Tue, 17 May 2016 19:38:46 +0000
-Message-ID: <15525.c219829995@nixpkgs.nixlore.dev>
-In-Reply-To: <15525@nixpkgs.nixlore.dev>
-References: <15525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: remove only .git folder
+Date: Tue, 17 May 2016 19:39:36 +0000
+Message-ID: <15469.c219830220@nixpkgs.nixlore.dev>
+In-Reply-To: <15469@nixpkgs.nixlore.dev>
+References: <15469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15525#issuecomment-219829995
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15469#issuecomment-219830220
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh that gist was more meant as an example. i'd rather go promote/fix nix cli from 1.12
+gnulib should fail right?
+
+```
+$ nix-build -A gnulib.src --hash 
+/nix/store/7m5gabs2qqzal8f08klrqqbrcp00qm19-gnulib-92b60e6
+```
