@@ -1,21 +1,15 @@
-From: "boobiesinc" <boobiesinc@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libsodium: download url cannot be resolved (DNS)
-Date: Tue, 17 May 2016 10:43:40 +0000
-Message-ID: <15515.c219682328@nixpkgs.nixlore.dev>
-In-Reply-To: <15515@nixpkgs.nixlore.dev>
-References: <15515@nixpkgs.nixlore.dev>
+Subject: Re: keepass: no way to install plugins
+Date: Tue, 17 May 2016 10:47:59 +0000
+Message-ID: <15514.c219683184@nixpkgs.nixlore.dev>
+In-Reply-To: <15514@nixpkgs.nixlore.dev>
+References: <15514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15515#issuecomment-219682328
-X-GitHub-Login: boobiesinc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15514#issuecomment-219683184
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofc, i misspelled his username!
-<s>Hmm, for some reason a fix to use that github url doesn't work, and I can't tell why(?!):</s>
-![shitvirtualbox_nixos2_17_05_2016_13_42_13](https://cloud.githubusercontent.com/assets/19384416/15319779/541c67a8-1c35-11e6-8c71-529a97c47463.png)
-
-Because `wget`-ing it works!
-
-<s>EDIT: they fixed it now</s> wrong post
+Keepass, at least in [master](https://github.com/NixOS/nixpkgs/blob/7475728593a49f09c4b7b959b15513aee38ab4b4/pkgs/applications/misc/keepass/default.nix), already has support for plugins. You'll just need to package them in Nix ([keefox](https://github.com/NixOS/nixpkgs/blob/7475728593a49f09c4b7b959b15513aee38ab4b4/pkgs/applications/misc/keepass-plugins/keefox/default.nix) already has been, as an example) and pass them to the keepass derivation's `plugins` argument.
