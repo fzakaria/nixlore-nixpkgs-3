@@ -1,19 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: transmission service broke after 15.09 -> 16.03 upgrade
-Date: Tue, 17 May 2016 12:29:59 +0000
-Message-ID: <15361.c219702957@nixpkgs.nixlore.dev>
-In-Reply-To: <15361@nixpkgs.nixlore.dev>
-References: <15361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tortoisehg: 3.7.3 -> 3.8.1
+Date: Tue, 17 May 2016 12:43:34 +0000
+Message-ID: <15518.merged.1463489014@nixpkgs.nixlore.dev>
+In-Reply-To: <15518@nixpkgs.nixlore.dev>
+References: <15518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15361#issuecomment-219702957
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15518
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could it be some old state left in `/var/lib/transmission`? The service should auto-create the needed directories, so a test could be to complete remove /var/lib/transmission and see if the service works OK then. (Or instead of removing: `[sudo] mv /var/lib/transmission{,.bak}`.)
-
-Hm... two days ago I updated a 15.09 machine to 16.03 that have had transmission running for a while... probably since somewhere in the 14.12 release cycle. And it still works; the webUI is up and I can download new torrents.
-
-What is going on here?
+Merged into master as 197ff2c5aa95731b1bbe48b235e92df36537448e.
