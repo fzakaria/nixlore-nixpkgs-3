@@ -1,28 +1,17 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS: Handle lvm cached volumes properly
-Date: Tue, 17 May 2016 10:53:49 +0000
-Message-ID: <15516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: remove only .git folder
+Date: Tue, 17 May 2016 11:09:02 +0000
+Message-ID: <15469.c219687285@nixpkgs.nixlore.dev>
+In-Reply-To: <15469@nixpkgs.nixlore.dev>
+References: <15469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15516
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15469#issuecomment-219687285
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is some work to do to get proper activation of lvm cached volumes in initrd. I currently have a rootfs cached lv, so I care.
+Here's something hacky to try to detect them (I get only ~800 hits, though): https://gist.github.com/dezgeg/94b7895fb79bbe3c32cc9903956690cc
 
-When activating the lv (vgchange -a y in our stage1) it wants to call /usr/sbin/cache_check (from thin_provisioning_tools) or it refuses to activate it. I tested this on stage1, but may affect stage2 as well.
-
-Currently I implemented a quick hack in this commit: https://github.com/viric/nixpkgs/commit/497d5e0b1fd5be2af39b91a3f2fe1df7b5d9c85d
-
-But there may be other options:
-- Make lvm2 find thin_provisioning_tools. That may help only for stage 2, and it makes lvm2 depend on them.
-- Set a lvm.conf file in initrd that sets the absolute path to cache_check
-
-A new nixos module would help, too, that included the modules "dm-cache", "dm-cache-smq", "dm-cache-mq", "dm-cache-cleaner" to stage 1.
-
-What do you think? How to proceed? @aszlig @domenkozar @edolstra
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/15516
+Run like: `nix-instantiate --eval --strict --json ./find-fetchgits.nix --show-trace`
