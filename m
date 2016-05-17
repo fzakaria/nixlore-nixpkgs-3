@@ -1,26 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: paxmarks aren't applied
-Date: Tue, 17 May 2016 05:34:43 +0000
-Message-ID: <15492.c219623632@nixpkgs.nixlore.dev>
-In-Reply-To: <15492@nixpkgs.nixlore.dev>
-References: <15492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moltengamepad-git: init at 2016-05-04
+Date: Tue, 17 May 2016 06:09:24 +0000
+Message-ID: <15462.c219627941@nixpkgs.nixlore.dev>
+In-Reply-To: <15462@nixpkgs.nixlore.dev>
+References: <15462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15492#issuecomment-219623632
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15462#issuecomment-219627941
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unsure how to debug this ... I'm fairly sure the problem is that the `paxmark` stub isn't being replaced by the one defined by `paxctl`'s setup hook.
+Thanks!
 
-I'm tempted to replace uses of paxmark with
-
-``` nix
-let # syntax highlighting
-postFixup = ''
-  # ...
-'' + optionalString stdenv.isLinux "paxctl -czexm $out/bin/foo";
-```
-
-which does work, per my testing.
+Travis fail is unrelated and fixed f0f31a256f833f124d3af2433e46431e547a3fb2.
