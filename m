@@ -1,17 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mounting /nix/store and updating grub results into unbootable system
-Date: Wed, 18 May 2016 10:53:52 +0000
-Message-ID: <14999.c219992141@nixpkgs.nixlore.dev>
-In-Reply-To: <14999@nixpkgs.nixlore.dev>
-References: <14999@nixpkgs.nixlore.dev>
+Subject: Re: gcc-5.3.0-lib contains 32 bit libs in lib64 and breaks buildFHSUserEnv/buildFHSChrootEnv
+Date: Wed, 18 May 2016 15:45:07 +0000
+Message-ID: <15033.c220068991@nixpkgs.nixlore.dev>
+In-Reply-To: <15033@nixpkgs.nixlore.dev>
+References: <15033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14999#issuecomment-219992141
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15033#issuecomment-220068991
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wkennington you're the author of https://github.com/NixOS/nixpkgs/commit/f73f7ccc6e0b17d08d2ef689b76755769d3663b4, could you explain what's going on here? It's quite some edge cases and no comments why they could happen.
+@abbradar thx! for finding duplicate
 
-Could we just check for `/nix/store` and skip the ro check?
+i experienced the same issue at #15533. is it possible that this is caused by "recent" multiple outputs merge?
