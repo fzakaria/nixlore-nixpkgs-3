@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] factoryboy: init at 2.6.1
-Date: Wed, 18 May 2016 15:39:50 +0000
-Message-ID: <15497.c220067206@nixpkgs.nixlore.dev>
-In-Reply-To: <15497@nixpkgs.nixlore.dev>
-References: <15497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dust: fix hash, use fetchFromGitHub, add meta
+Date: Wed, 18 May 2016 15:43:41 +0000
+Message-ID: <15540.c220068520@nixpkgs.nixlore.dev>
+In-Reply-To: <15540@nixpkgs.nixlore.dev>
+References: <15540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15497#issuecomment-220067206
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15540#issuecomment-220068520
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, indeed.
+The hash mismatch is probably https://github.com/NixOS/nixpkgs/pull/15469 so nothing to worry about.
