@@ -1,15 +1,32 @@
 From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libuv: 1.9.0 -> 1.9.1, nodejs-4.3.1 -> 4.4.4, nodejs-5.11.0 -> 5.11.1
-Date: Wed, 18 May 2016 18:07:54 +0000
-Message-ID: <15543.c220110812@nixpkgs.nixlore.dev>
-In-Reply-To: <15543@nixpkgs.nixlore.dev>
-References: <15543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] groovebasin: pin nodejs version
+Date: Wed, 18 May 2016 18:11:43 +0000
+Message-ID: <15544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15543#issuecomment-220110812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15544
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC nodejs maintainers: @cillianderoiste @gilligan
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Build was broken - the packages readme suggests it's only compatible with nodejs 0.10 and 0.12, so I made the nodejs version explicit for this package. I hope I've done it the right way :wink:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15544
+base-commit: bf9afccdfefeb4d7eddb43640cb6786492bf32bd
