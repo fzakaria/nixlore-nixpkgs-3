@@ -1,15 +1,19 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive package list: 2015-09-17 -> 2016-05-15
-Date: Wed, 18 May 2016 08:45:12 +0000
-Message-ID: <15488.c219963548@nixpkgs.nixlore.dev>
-In-Reply-To: <15488@nixpkgs.nixlore.dev>
-References: <15488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-cmd: init at 2016-01-10
+Date: Wed, 18 May 2016 08:54:49 +0000
+Message-ID: <15525.c219965746@nixpkgs.nixlore.dev>
+In-Reply-To: <15525@nixpkgs.nixlore.dev>
+References: <15525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15488#issuecomment-219963548
-X-GitHub-Login: laMudri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15525#issuecomment-219965746
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand `fixedHashes.nix`, or more specifically, why we would want it. With it, building `texlive.scheme-full` complained about lots of incorrect hashes, presumably from packages that have been updated since their entry in `fixedHashes.nix` was last edited. It seems easier to just update `pkgs.nix` whenever someone finds a wrong hash. 7abe192 doesn't appear to add any new packages, so has no `mathpartir`, for example. This PR should supersede it.
+@edolstra :+1: 
+
+looking at the current state of nix command would it be right time to comment or is it too early. i would like to advocate for "simple" user and from what i'm seeing new `nix` command is evolving into what `rkt` or `docker` commands are. too bloated for "simple" user.
+
+basically i'm asking what would be the prefered way to contribute to UX discussion that would be meaninful? unfortunately, while i would like to contribute code, i dont feel comfortable writing C++ just yet. would analyze (in form of a blogpost) of a cli ux tools out there be a good starting point?
