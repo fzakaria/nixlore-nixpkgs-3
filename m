@@ -1,17 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: make it easy to apply kernel patches
-Date: Wed, 18 May 2016 09:43:23 +0000
-Message-ID: <15095.c219976786@nixpkgs.nixlore.dev>
-In-Reply-To: <15095@nixpkgs.nixlore.dev>
-References: <15095@nixpkgs.nixlore.dev>
+Subject: Re: XFCE is slow and missing icons in current unstable channel
+Date: Wed, 18 May 2016 18:26:13 +0000
+Message-ID: <15174.c220115827@nixpkgs.nixlore.dev>
+In-Reply-To: <15174@nixpkgs.nixlore.dev>
+References: <15174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15095#issuecomment-219976786
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15174#issuecomment-220115827
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we also expose `kernelExtraConfig` as we do for grsecurity? Current method documented on wiki is very hard to type out without copy/paste :) 
-
-https://nixos.org/wiki/How_to_tweak_Linux_kernel_config_options#Adding_options_to_the_mainstream_kernel
+I just updated to 16.09pre83796.d541e0d (Flounder) which includes cd5dd9f and it has the same problem.
