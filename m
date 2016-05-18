@@ -1,16 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: VirtualBox headless mode
-Date: Wed, 18 May 2016 13:01:43 +0000
-Message-ID: <8834.c220018727@nixpkgs.nixlore.dev>
+Date: Wed, 18 May 2016 13:45:51 +0000
+Message-ID: <8834.c220030357@nixpkgs.nixlore.dev>
 In-Reply-To: <8834@nixpkgs.nixlore.dev>
 References: <8834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8834#issuecomment-220018727
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8834#issuecomment-220030357
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas, I'm currently struck with running test https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/virtualbox.nix
-I shall try to fix it first and then think about headless support. Though I'm limited in time and knowledge, so it won't be very fast
+@danbst i'm also just getting familiar with permission system in gh.... weird that you can not assign somebody to the ticket. anyway i'll try to help as much as i can... i can not increase your time, but i can help you with knowledge (or find the right ppl). if you fail let me know how you failed and maybe i can help you.
