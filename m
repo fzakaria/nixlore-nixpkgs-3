@@ -1,39 +1,35 @@
 From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libuv: 1.9.0 -> 1.9.1
-Date: Wed, 18 May 2016 18:04:10 +0000
-Message-ID: <15543.patch.88ffa3ae899a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nodejs-4_x: 4.3.1 -> 4.4.4
+Date: Wed, 18 May 2016 18:04:11 +0000
+Message-ID: <15543.patch.c086ab7096c2@nixpkgs.nixlore.dev>
 In-Reply-To: <15543@nixpkgs.nixlore.dev>
 References: <15543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15543/commits/88ffa3ae899a39a93963f0b514c2b9dae97e5538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15543/commits/c086ab7096c2a263e90546fc30ce5746670ba033
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libuv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/web/nodejs/v4.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index e039711e457b..3c47a0453dea 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -3,14 +3,14 @@
- , ApplicationServices, CoreServices }:
+diff --git a/pkgs/development/web/nodejs/v4.nix b/pkgs/development/web/nodejs/v4.nix
+index 4332dca2dae9..f8b8830a6fc0 100644
+--- a/pkgs/development/web/nodejs/v4.nix
++++ b/pkgs/development/web/nodejs/v4.nix
+@@ -4,9 +4,9 @@
+ }@args:
  
- stdenv.mkDerivation rec {
--  version = "1.9.0";
-+  version = "1.9.1";
-   name = "libuv-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "libuv";
-     repo = "libuv";
-     rev = "v${version}";
--    sha256 = "0sq8c8n7xixn2xxp35crprvh35ry18i5mcxgwh12lydwv9ks0d4k";
-+    sha256 = "1kc386gkkkymgz9diz1z4r8impcsmki5k88dsiasd6v9bfvq04cc";
+ import ./nodejs.nix (args // rec {
+-  version = "4.3.1";
++  version = "4.4.4";
+   src = fetchurl {
+-    url = "http://nodejs.org/dist/v${version}/node-v${version}.tar.gz";
+-    sha256 = "0wzf5sirbph5kaik3pm9i2dxbjwqh5qlnqn71azrsv0vhs7dbqk1";
++    url = "http://nodejs.org/dist/v${version}/node-v${version}.tar.xz";
++    sha256 = "055i4wcc5sfqv7ksdxwbxpy4v1qc16lkzgbyhx46cnhl072fv71c";
    };
- 
-   buildInputs = [ automake autoconf libtool pkgconfig ]
+ })
