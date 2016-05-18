@@ -1,15 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-cmd: init at 2016-01-10
-Date: Wed, 18 May 2016 09:22:32 +0000
-Message-ID: <15525.c219972030@nixpkgs.nixlore.dev>
-In-Reply-To: <15525@nixpkgs.nixlore.dev>
-References: <15525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tint2: 0.12.10 -> 0.12.11
+Date: Wed, 18 May 2016 09:38:01 +0000
+Message-ID: <15530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15525#issuecomment-219972030
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15530
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMHO it would be nice to have some text describing the planned CLI (approximately), and discussing first around that, filing PRs against that, etc.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15530
+base-commit: d541e0dc1c05f5514bf30f8039e687adddb45616
