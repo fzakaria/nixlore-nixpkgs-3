@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "paraseba" <paraseba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] subsonic: change NixOS home directory config
-Date: Wed, 18 May 2016 02:01:32 +0000
-Message-ID: <15471.merged.1463536892@nixpkgs.nixlore.dev>
-In-Reply-To: <15471@nixpkgs.nixlore.dev>
-References: <15471@nixpkgs.nixlore.dev>
+Subject: Re: Postgis extension doesn't work
+Date: Wed, 18 May 2016 02:22:43 +0000
+Message-ID: <15512.c219908237@nixpkgs.nixlore.dev>
+In-Reply-To: <15512@nixpkgs.nixlore.dev>
+References: <15512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15471
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15512#issuecomment-219908237
+X-GitHub-Login: paraseba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf5e07ca5b1c6ea5288610dc212c002c9e358615.
+I was able to reproduce it. Let me see if I can fix it
