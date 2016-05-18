@@ -1,15 +1,28 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] platinum-searcher: init at 2.1.1
-Date: Wed, 18 May 2016 20:46:41 +0000
-Message-ID: <15542.merged.1463604401@nixpkgs.nixlore.dev>
-In-Reply-To: <15542@nixpkgs.nixlore.dev>
-References: <15542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pmenu: init at 2016-05-13
+Date: Wed, 18 May 2016 21:00:40 +0000
+Message-ID: <15546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15542
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15546
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f10859fe89de4559134e26b5fcdf32a1a936345d.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15546
+base-commit: f10859fe89de4559134e26b5fcdf32a1a936345d
