@@ -1,15 +1,32 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make fetchFromGitHub support submodules
-Date: Thu, 19 May 2016 19:12:52 +0000
-Message-ID: <15559.c220423819@nixpkgs.nixlore.dev>
-In-Reply-To: <15559@nixpkgs.nixlore.dev>
-References: <15559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] expat: patch CVE-2015-1283 and CVE-2016-0718
+Date: Thu, 19 May 2016 19:46:06 +0000
+Message-ID: <15561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15559#issuecomment-220423819
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15561
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are a few packages using fetchgit for this reason, we should port them when this is done as a proof of concept
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+This is a continuation of #15526 as I was unaware of CVE-2016-0718 at that time. This PR brings in the two patches used, e.g., by Debian and Arch Linux for expat 2.1.1.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15561
+base-commit: 2a3c0ca3d5ab0fe9aaa312199b3cad5bc9a01934
