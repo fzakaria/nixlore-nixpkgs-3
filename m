@@ -1,15 +1,36 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] mailpit: only build mailpit and sendmail
-Date: Mon, 14 Dec 2026 18:01:44 +0000
-Message-ID: <602409.c7708827477@nixpkgs.nixlore.dev>
-In-Reply-To: <602409@nixpkgs.nixlore.dev>
-References: <602409@nixpkgs.nixlore.dev>
+Subject: qbittorrent cannot open library libQt5Widgets.so.5
+Date: Thu, 19 May 2016 10:36:43 +0000
+Message-ID: <15556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602409#issuecomment-7708827477
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15556
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## Issue description
+
+Trying to run `qbittorrent` fails with the following error message:
+```
+$ qbittorrent
+qbittorrent: error while loading shared libraries: libQt5Widgets.so.5: cannot open shared object file: No such file or directory
+```
+## Technical details
+- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+```
+16.09pre83796.d541e0d (Flounder)
+```
+- Nix version: (run `nix-env --version`)
+```
+nix-env (Nix) 1.11.2
+```
+- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+```
+"16.09pre83796.d541e0d"
+```
+cc @viric
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15556
