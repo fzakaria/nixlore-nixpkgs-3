@@ -1,28 +1,30 @@
-From: "olejorgenb" <olejorgenb@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Current version of dropbox in 16.03 is soon outdated
-Date: Thu, 19 May 2016 21:37:15 +0000
-Message-ID: <15564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dropbox: 3.18.1 -> 3.20.1
+Date: Thu, 19 May 2016 22:41:26 +0000
+Message-ID: <15565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15564
-X-GitHub-Login: olejorgenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15565
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps to reproduce
-
-```
-$ dropbox status
-You're using an old version of Dropbox. Please update within the next 5 days to continue using Dropbox.
-```
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/dropbox/default.nix#L22
-https://github.com/NixOS/nixpkgs/blob/release-16.03/pkgs/applications/networking/dropbox/default.nix#L22
-## Technical details
-- System: NixOS: 16.03.802.01f5711 (Emu)
-- Nix version: 1.11.2
-- Nixpkgs version: 16.03.802.01f5711
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15564
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15565
+base-commit: 337441a00dc38981d079acfb33ccee304b6e0057
