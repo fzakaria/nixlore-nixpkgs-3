@@ -1,15 +1,16 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot start Dropbox due to missing libXert
-Date: Thu, 19 May 2016 09:49:06 +0000
-Message-ID: <15356.c220278037@nixpkgs.nixlore.dev>
-In-Reply-To: <15356@nixpkgs.nixlore.dev>
-References: <15356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python 3 points to 3.5 instead of 3.4
+Date: Thu, 19 May 2016 09:53:30 +0000
+Message-ID: <15555.c220279032@nixpkgs.nixlore.dev>
+In-Reply-To: <15555@nixpkgs.nixlore.dev>
+References: <15555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15356#issuecomment-220278037
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15555#issuecomment-220279032
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was wondering if we might be better using a Steam-like chroot for it.
+No I haven't. `python-wip` doesn't build packages outside of `python-packages.nix`, or does it? 
+It would be quite odd actually if something doesn't build with 3.5 since there haven't been any breaking changes that I am aware of.
