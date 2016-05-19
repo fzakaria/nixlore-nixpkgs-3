@@ -1,21 +1,15 @@
-From: "boobiesinc" <boobiesinc@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "update-locatedb.service: Failed at step NAMESPACE spawning"
-Date: Wed, 18 May 2016 22:48:42 +0000
-Message-ID: <15083.c220180972@nixpkgs.nixlore.dev>
-In-Reply-To: <15083@nixpkgs.nixlore.dev>
-References: <15083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: make it easy to apply kernel patches
+Date: Thu, 19 May 2016 18:20:29 +0000
+Message-ID: <15095.c220409604@nixpkgs.nixlore.dev>
+In-Reply-To: <15095@nixpkgs.nixlore.dev>
+References: <15095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15083#issuecomment-220180972
-X-GitHub-Login: boobiesinc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15095#issuecomment-220409604
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got this even without any such custom tmpfs for /tmp !
-
-Steps:
-1. sudo systemctl start update-locatedb.service
-2. journalctl -xe
-
-you see "Failed at step NAMESPACE spawning"
+Sorry for letting this slip, had a big deadline at work, and I haven't been feeling well until recently. I can probably poke at this again in the next day or two.
