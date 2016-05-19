@@ -1,15 +1,15 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Better error reporting for androidenv when changing abiVersion
-Date: Thu, 19 May 2016 18:00:01 +0000
-Message-ID: <6783.closed.1463680801@nixpkgs.nixlore.dev>
-In-Reply-To: <6783@nixpkgs.nixlore.dev>
-References: <6783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bbdb-vcard-export: new package
+Date: Thu, 19 May 2016 18:45:20 +0000
+Message-ID: <6870.c220416706@nixpkgs.nixlore.dev>
+In-Reply-To: <6870@nixpkgs.nixlore.dev>
+References: <6870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6783
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6870#issuecomment-220416706
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+We have `bbdb-vcard` from MELPA. If `bbdb-vcard-export` is also needed, it should be added to `emacsPackagesNg` instead.
