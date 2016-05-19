@@ -1,28 +1,16 @@
-From: "philandstuff" <philandstuff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Missing network-manager.service systemd unit
-Date: Thu, 19 May 2016 07:15:11 +0000
-Message-ID: <15552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] garcosim: Added tracefilegen and tracefilesim
+Date: Thu, 19 May 2016 07:22:00 +0000
+Message-ID: <15354.c220246806@nixpkgs.nixlore.dev>
+In-Reply-To: <15354@nixpkgs.nixlore.dev>
+References: <15354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15552
-X-GitHub-Login: philandstuff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15354#issuecomment-220246806
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-I upgraded NixOS recently, and NetworkManager no longer starts. It seems the network-manager.service unit has gone missing somehow, so nothing triggers to start NetworkManager.
-
-16.09pre82105.7465bcd was a version which worked correctly.
-16.09pre83796.d541e0d fails with the same configuration.nix file.
-
-I've traced it down to the `/run/current-version/etc/systemd/system/network-manager.service` symlink disappearing between the versions, even though the NetworkManager package is still installed.
-## Technical details
-
-(run `nix-env --version`)
-- Nix version: 1.11.2
-- Nixpkgs version: from NixOS
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/15552
+- If they don't make releases, best take commit date of the source for version (`name = "foobar-YYYY-MM-DD";`).
+- It tends to be better not to write a full builder but just modify (pre/post-)phases instead. That way one doesn't override all that automatic "magic", typically leading to less surprises. But if it causes no problems here, I think it can stay...
