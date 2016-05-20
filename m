@@ -1,15 +1,32 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx-qt5 is not working with qt55 applications
-Date: Fri, 20 May 2016 12:09:56 +0000
-Message-ID: <15569.c220589183@nixpkgs.nixlore.dev>
-In-Reply-To: <15569@nixpkgs.nixlore.dev>
-References: <15569@nixpkgs.nixlore.dev>
+Subject: Re: borgbackup broken under python35
+Date: Fri, 20 May 2016 12:31:14 +0000
+Message-ID: <15576.c220593175@nixpkgs.nixlore.dev>
+In-Reply-To: <15576@nixpkgs.nixlore.dev>
+References: <15576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15569#issuecomment-220589183
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15576#issuecomment-220593175
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`fcitx-qt5` should be added to [`qt5LibsFun`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L8755) so there will be a version for each Qt 5 version: `qt55.fcitx-qt5`, `qt56.fcitx-qt5`, etc. Unfortunately, it will not be possible at this time to use both versions at once in different applications due to #15498.
+@mdorman, just to be clear, packages in `python-packages.nix` are not affected by this change, only applications that depend on `python3Packages` since that now means `python35Packages` instead of `python34Packages`.
+
+> if you upgrade the eventlet package, you then end up with a different failure to test for detox that seems to be a tox issue
+
+Please open a PR with the updated `eventlet` package.
+
+> nix_run_setup.py: error: argument <command>: invalid choice: 'test' (choose from 'serve', 'init', 'check', ...)
+
+Clearly it cannot run tests, which `buildPythonPackage` does by default.
+In `setup.py` they give as argument to `setup` `cmd_class`, but they do not include `test`.
+
+Since a certain `setuptools` update (I think it was 19.4) they changed test behaviour, but this behaviour doesn't seem to be exactly the same for the different Python versions. Anyway, checking older build logs where `borgbackup` still built, you can see that no tests were actually run.
+
+So, you have two options:
+- explicitly disable testing for borgbackup
+- set the checkPhase to something like `${python.interpreter} -m unittest discover`
+
+cc maintainer @nckx
