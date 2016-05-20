@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: wrap mysqld with --basedir
-Date: Fri, 20 May 2016 09:06:38 +0000
-Message-ID: <15421.c220554546@nixpkgs.nixlore.dev>
-In-Reply-To: <15421@nixpkgs.nixlore.dev>
-References: <15421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: remove only .git folder
+Date: Fri, 20 May 2016 09:12:10 +0000
+Message-ID: <15469.c220555721@nixpkgs.nixlore.dev>
+In-Reply-To: <15469@nixpkgs.nixlore.dev>
+References: <15469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15421#issuecomment-220554546
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15469#issuecomment-220555721
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, do I understand it right that `DEFAULT_MYSQL_HOME` is set to `/not/a/real/dir` so that libraries don't depend on the other output? And now it should be overridden in `mysqld` back.
+vimplugins hashes [fixed](https://github.com/NixOS/nixpkgs/compare/d06f9d834cd6...810a4dd656f9)
