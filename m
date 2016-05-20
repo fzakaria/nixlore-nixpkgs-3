@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [nixos-stable] dropbox: 3.12.6 -> 3.20.1
-Date: Fri, 20 May 2016 04:22:07 +0000
-Message-ID: <15566.merged.1463718127@nixpkgs.nixlore.dev>
-In-Reply-To: <15566@nixpkgs.nixlore.dev>
-References: <15566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: tiny cleanups
+Date: Fri, 20 May 2016 04:36:46 +0000
+Message-ID: <15560.c220515367@nixpkgs.nixlore.dev>
+In-Reply-To: <15560@nixpkgs.nixlore.dev>
+References: <15560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15560#issuecomment-220515367
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-16.03 as 6e0dddf9c55d4fef0602a5e8f610c0a402a46001.
+I don't use NetworkManager, so perhaps this is obvious, but what happens if I set `dns = "unbound"` without doing anything else? What does NetworkManager assume about the environment in that case?
