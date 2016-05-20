@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "NikolaMandic" <NikolaMandic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get representatives for NixOS assigned to the OSS-Security "distros" mailing list
-Date: Fri, 20 May 2016 17:43:56 +0000
-Message-ID: <14819.c220672162@nixpkgs.nixlore.dev>
-In-Reply-To: <14819@nixpkgs.nixlore.dev>
-References: <14819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simpleai: init at 0.7.11
+Date: Fri, 20 May 2016 21:12:28 +0000
+Message-ID: <14912.c220719756@nixpkgs.nixlore.dev>
+In-Reply-To: <14912@nixpkgs.nixlore.dev>
+References: <14912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14819#issuecomment-220672162
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14912#issuecomment-220719756
+X-GitHub-Login: NikolaMandic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also relevant: https://github.com/NixOS/nixpkgs/issues/13515
+this should be ok now
