@@ -1,16 +1,23 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-manpages fail to build
-Date: Fri, 20 May 2016 15:18:43 +0000
-Message-ID: <15580.c220634983@nixpkgs.nixlore.dev>
-In-Reply-To: <15580@nixpkgs.nixlore.dev>
-References: <15580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fglrx compatible Xorg
+Date: Fri, 20 May 2016 15:28:57 +0000
+Message-ID: <15583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15580#issuecomment-220634983
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15583
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you mixing 16.03 and 16.09? I can not reproduce with current master. 
-You may get around by setting `services.nixosManual.enable = false`
+Ugly as hell proposition in the spirit of moving things forward
+- Adds an attribute xorgFglrxCompat which should be kept in line with what
+  the fglrx kernel module supports.
+- Overrides the attribute xorg with this one if "ati_unfree" is being
+  used.
+
+Would make #12420 mergable without distressing end users.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15583
+base-commit: f6f5c185ca533e52b6f0e4042971e039775dd970
