@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ldWrapper tries to call non-existent binary when cross compiling
-Date: Wed, 18 May 2016 08:57:13 +0000
-Message-ID: <11834.c219966270@nixpkgs.nixlore.dev>
-In-Reply-To: <11834@nixpkgs.nixlore.dev>
-References: <11834@nixpkgs.nixlore.dev>
+Subject: Re: Package Vulnerability Scanner
+Date: Fri, 20 May 2016 17:43:14 +0000
+Message-ID: <12035.c220671999@nixpkgs.nixlore.dev>
+In-Reply-To: <12035@nixpkgs.nixlore.dev>
+References: <12035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11834#issuecomment-219966270
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12035#issuecomment-220671999
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I have no useful input. (I don't use Nix for cross-compilation, but I want to.)
+https://blog.flyingcircus.io/2016/05/20/introducing-vulnix-a-vulnerability-scanner-for-nixos/
