@@ -1,34 +1,52 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-install: fix SSL certificate error
-Date: Fri, 20 May 2016 13:10:15 +0000
-Message-ID: <15579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-install: fix SSL certificate error
+Date: Fri, 20 May 2016 13:10:16 +0000
+Message-ID: <15579.patch.1193790b9534@nixpkgs.nixlore.dev>
+In-Reply-To: <15579@nixpkgs.nixlore.dev>
+References: <15579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15579/commits/1193790b9534a9c8d063941841c3b20e7acf5b12
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/installer/tools/nixos-install.sh | 10 ++++------
+ nixos/modules/installer/tools/tools.nix        |  1 +
+ 2 files changed, 5 insertions(+), 6 deletions(-)
 
-When trying to run `nixos-install` from the latest unstable ISO I got `could not download https://cache.nixos.org/nix-cache-info` with an SSL error. `curl`ing this URL worked fine. The problem, IIUC, is because we don't have `SSL_CERT_FILE` set in the ISO environment, so this (patched now) code hasn't copied the CA bundle. I don't see any reason why not just use CA bundle from nixpkgs, so this patch does just that. My theory appears to be correct because exporting this variable and running `nixos-install` from an unpatched ISO also fixes this problem.
-
-cc @aszlig as the author of https://github.com/NixOS/nixpkgs/commit/cf7f15c92ca07d2d6d249fd2965b9e1950fb11a5
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15579
-base-commit: f9890a0781186a09d8a4a5273a7562292a8e15f1
+diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+index c23d7e5b509d..7962be137875 100644
+--- a/nixos/modules/installer/tools/nixos-install.sh
++++ b/nixos/modules/installer/tools/nixos-install.sh
+@@ -91,12 +91,10 @@ ln -s /run $mountPoint/var/run
+ rm -f $mountPoint/etc/{resolv.conf,hosts}
+ cp -Lf /etc/resolv.conf /etc/hosts $mountPoint/etc/
+ 
+-if [ -e "$SSL_CERT_FILE" ]; then
+-    cp -Lf "$SSL_CERT_FILE" "$mountPoint/tmp/ca-cert.crt"
+-    export SSL_CERT_FILE=/tmp/ca-cert.crt
+-    # For Nix 1.7
+-    export CURL_CA_BUNDLE=/tmp/ca-cert.crt
+-fi
++cp -Lf "@cacert@" "$mountPoint/tmp/ca-cert.crt"
++export SSL_CERT_FILE=/tmp/ca-cert.crt
++# For Nix 1.7
++export CURL_CA_BUNDLE=/tmp/ca-cert.crt
+ 
+ if [ -n "$runChroot" ]; then
+     if ! [ -L $mountPoint/nix/var/nix/profiles/system ]; then
+diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+index b8fd9deaf1e4..d8622b510522 100644
+--- a/nixos/modules/installer/tools/tools.nix
++++ b/nixos/modules/installer/tools/tools.nix
+@@ -23,6 +23,7 @@ let
+ 
+     inherit (pkgs) perl pathsFromGraph;
+     nix = config.nix.package.out;
++    cacert = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
+ 
+     nixClosure = pkgs.runCommand "closure"
+       { exportReferencesGraph = ["refs" config.nix.package.out]; }
