@@ -1,17 +1,34 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx-qt5 is not working with qt55 applications
-Date: Fri, 20 May 2016 14:42:09 +0000
-Message-ID: <15569.c220624749@nixpkgs.nixlore.dev>
-In-Reply-To: <15569@nixpkgs.nixlore.dev>
-References: <15569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] numix-gtk-theme: 2.5.1 -> 2016-05-19
+Date: Fri, 20 May 2016 15:04:31 +0000
+Message-ID: <15582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15569#issuecomment-220624749
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15582
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried to put fcitx-qt5 in qt5LibsFun and build the package with nix-build -A qt55.fcitx-qt5 but it failed with called without required argument ‘extra-cmake-modules’, is something missing?
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I didn't realize `fcitx-qt5` depended on KDE 5 as well as Qt 5. In that case, there is no way to have multiple versions of `fcitx-qt5`.
+---
+###### Comments
+- Moved `numix-gtk-theme` from the subdirectory `gtk3` to its parent directory, because Numix is a theme that supports not only Gtk+-3, but also Gtk+-2, GNOME, Unity, Xfce and Openbox.
+- Numix packaging now depends on some tools, including `sass` which was not packaged yet.
+- The current version of the package (`2.5.1`) is too old (Jan 20, 2015), considering that Gtk+-3 themes evolve too quickly. So an upgrade is important.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15582
+base-commit: a6b6f6e049a48160258ffd4e949754153dd071e0
