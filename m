@@ -1,32 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: borgbackup broken under python35
-Date: Fri, 20 May 2016 12:31:14 +0000
-Message-ID: <15576.c220593175@nixpkgs.nixlore.dev>
-In-Reply-To: <15576@nixpkgs.nixlore.dev>
-References: <15576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] subversionClient: fix build with gcc5
+Date: Fri, 20 May 2016 12:40:17 +0000
+Message-ID: <15577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15576#issuecomment-220593175
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15577
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdorman, just to be clear, packages in `python-packages.nix` are not affected by this change, only applications that depend on `python3Packages` since that now means `python35Packages` instead of `python34Packages`.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> if you upgrade the eventlet package, you then end up with a different failure to test for detox that seems to be a tox issue
+---
 
-Please open a PR with the updated `eventlet` package.
+See https://gcc.gnu.org/gcc-5/porting_to.html
+fixes #15483
 
-> nix_run_setup.py: error: argument <command>: invalid choice: 'test' (choose from 'serve', 'init', 'check', ...)
-
-Clearly it cannot run tests, which `buildPythonPackage` does by default.
-In `setup.py` they give as argument to `setup` `cmd_class`, but they do not include `test`.
-
-Since a certain `setuptools` update (I think it was 19.4) they changed test behaviour, but this behaviour doesn't seem to be exactly the same for the different Python versions. Anyway, checking older build logs where `borgbackup` still built, you can see that no tests were actually run.
-
-So, you have two options:
-- explicitly disable testing for borgbackup
-- set the checkPhase to something like `${python.interpreter} -m unittest discover`
-
-cc maintainer @nckx
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15577
+base-commit: a021b6a61734f43e14e4c3d76099c36333d3287e
