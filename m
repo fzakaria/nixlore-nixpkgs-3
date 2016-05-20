@@ -1,15 +1,18 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "NikolaMandic" <NikolaMandic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add http-prompt
-Date: Fri, 20 May 2016 19:12:53 +0000
-Message-ID: <15563.c220693934@nixpkgs.nixlore.dev>
-In-Reply-To: <15563@nixpkgs.nixlore.dev>
-References: <15563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adding me to maintainers
+Date: Fri, 20 May 2016 19:49:44 +0000
+Message-ID: <15587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15563#issuecomment-220693934
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15587
+X-GitHub-Login: NikolaMandic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you bump this to 0.2 ?
+can you add me to maintainers pls.
+so I can submit pulls independently of my pybrain pull
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15587
+base-commit: 5dfe6fd0344143a2e9b38c393c8ce03c3a36af25
