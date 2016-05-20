@@ -1,15 +1,30 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expat: patch CVE-2015-1283 and CVE-2016-0718
-Date: Fri, 20 May 2016 07:41:41 +0000
-Message-ID: <15561.c220539135@nixpkgs.nixlore.dev>
-In-Reply-To: <15561@nixpkgs.nixlore.dev>
-References: <15561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flannel: 0.5.3 -> 0.5.5
+Date: Fri, 20 May 2016 08:22:29 +0000
+Message-ID: <15570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15561#issuecomment-220539135
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15570
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, the patch says that the upstream fix wasn't enough... let's trust Debian then &ndash; the patches in PR are identical to theirs in 2.1.1-2.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15570
+base-commit: 7c080c92b2a32b34651c6433de6f1bf3c48723ac
