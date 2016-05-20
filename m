@@ -1,15 +1,15 @@
-From: "aloiscochard" <aloiscochard@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis: Fix build (openssl wrapping)
-Date: Fri, 20 May 2016 06:46:52 +0000
-Message-ID: <15519.c220530260@nixpkgs.nixlore.dev>
-In-Reply-To: <15519@nixpkgs.nixlore.dev>
-References: <15519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Just strip everything by default, fully tested version :-)
+Date: Fri, 20 May 2016 08:37:47 +0000
+Message-ID: <15339.c220548308@nixpkgs.nixlore.dev>
+In-Reply-To: <15339@nixpkgs.nixlore.dev>
+References: <15339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15519#issuecomment-220530260
-X-GitHub-Login: aloiscochard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15339#issuecomment-220548308
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I now use `makeLibraryPath` as suggested by @joachifm and it works fine (NixOS).
+I've got a problem in `linux-config-4.4.10`; I'll continue rebuilding my system to see if there are more. (I'm testing with #15405 included.)
