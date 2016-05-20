@@ -1,15 +1,15 @@
 From: "NikolaMandic" <NikolaMandic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simpleai: init at 0.7.11
-Date: Fri, 20 May 2016 21:12:28 +0000
-Message-ID: <14912.c220719756@nixpkgs.nixlore.dev>
-In-Reply-To: <14912@nixpkgs.nixlore.dev>
-References: <14912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pybrain added to python packages
+Date: Fri, 20 May 2016 23:27:43 +0000
+Message-ID: <14854.c220741425@nixpkgs.nixlore.dev>
+In-Reply-To: <14854@nixpkgs.nixlore.dev>
+References: <14854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14912#issuecomment-220719756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14854#issuecomment-220741425
 X-GitHub-Login: NikolaMandic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this should be ok now
+@joachifm @FRidh ping just in case
