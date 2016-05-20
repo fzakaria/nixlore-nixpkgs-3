@@ -1,15 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Impurity causing initrd failing to build (due to filesystem/ext4)
-Date: Fri, 20 May 2016 15:16:16 +0000
-Message-ID: <15581.closed.1463757376@nixpkgs.nixlore.dev>
-In-Reply-To: <15581@nixpkgs.nixlore.dev>
-References: <15581@nixpkgs.nixlore.dev>
+Subject: Re: nixos-manpages fail to build
+Date: Fri, 20 May 2016 15:18:43 +0000
+Message-ID: <15580.c220634983@nixpkgs.nixlore.dev>
+In-Reply-To: <15580@nixpkgs.nixlore.dev>
+References: <15580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15581
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15580#issuecomment-220634983
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Are you mixing 16.03 and 16.09? I can not reproduce with current master. 
+You may get around by setting `services.nixosManual.enable = false`
