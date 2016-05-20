@@ -1,17 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Impurity causing initrd failing to build (due to filesystem/ext4)
-Date: Fri, 20 May 2016 15:16:14 +0000
-Message-ID: <15581.c220634289@nixpkgs.nixlore.dev>
+Date: Fri, 20 May 2016 15:16:16 +0000
+Message-ID: <15581.closed.1463757376@nixpkgs.nixlore.dev>
 In-Reply-To: <15581@nixpkgs.nixlore.dev>
 References: <15581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15581#issuecomment-220634289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15581
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's ext4 and it's corrupted files (usually happens on sudden power loss).
-
-`nix-store --repair-path /nix/store/igp3zlizdgjr5zg041c5a5rnp24pimmb-paths-from-graph.pl` fixes the issue
+Closed.
