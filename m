@@ -1,57 +1,45 @@
 From: "David Craven" <david@craven.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] yosys: 2015.12.29 -> 2016.05.21
-Date: Sat, 21 May 2016 20:27:02 +0000
-Message-ID: <15606.patch.b467283352fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] icestorm: 2015.12.29 -> 2016.05.21
+Date: Sat, 21 May 2016 20:27:03 +0000
+Message-ID: <15606.patch.9b0fe47e3636@nixpkgs.nixlore.dev>
 In-Reply-To: <15606@nixpkgs.nixlore.dev>
 References: <15606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15606/commits/b467283352fefe0b3d66348237271e91aba7b49c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15606/commits/9b0fe47e3636ab2c1ff09dc82ed6992551301b05
 X-GitHub-Login: dvc94ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/yosys/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/development/tools/icestorm/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
-index cfaabb0a71a9..7c44e03d7010 100644
---- a/pkgs/development/compilers/yosys/default.nix
-+++ b/pkgs/development/compilers/yosys/default.nix
-@@ -2,21 +2,21 @@
+diff --git a/pkgs/development/tools/icestorm/default.nix b/pkgs/development/tools/icestorm/default.nix
+index 726b805fe91a..8435c3f4b9ab 100644
+--- a/pkgs/development/tools/icestorm/default.nix
++++ b/pkgs/development/tools/icestorm/default.nix
+@@ -2,18 +2,18 @@
  
  stdenv.mkDerivation rec {
-   name = "yosys-${version}";
+   name = "icestorm-${version}";
 -  version = "2015.12.29";
 +  version = "2016.05.21";
  
-   srcs = [
-     (fetchFromGitHub {
-       owner = "cliffordwolf";
-       repo = "yosys";
--      rev = "1d62f8710f04fec405ef79b9e9a4a031afcf7d42";
--      sha256 = "0q1dk9in3gmrihb58pjckncx56lj7y4b6y34jgb68f0fh91fdvfx";
-+      rev = "8e9e793126a2772eed4b041bc60415943c71d5ee";
-+      sha256 = "1s0x7n7qh2qbfc0d7p4q10fvkr61jdqgyqzijr422rabh9zl4val";
-       name = "yosys";
-     })
-     (fetchFromBitbucket {
-       owner = "alanmi";
-       repo = "abc";
--      rev = "c3698e053a7a";
--      sha256 = "05p0fvbr7xvb6w3d7j2r6gynr3ljb6r5q6jvn2zs3ysn2b003qwd";
-+      rev = "d9559ab";
-+      sha256 = "08far669khb65kfpqvjqmqln473j949ak07xibfdjdmiikcy533i";
-       name = "abc";
-     })
-   ];
-@@ -37,7 +37,6 @@ stdenv.mkDerivation rec {
-       Yosys is a framework for RTL synthesis tools. It currently has
-       extensive Verilog-2005 support and provides a basic set of
-       synthesis algorithms for various application domains.
--
-       Yosys can be adapted to perform any synthesis job by combining
-       the existing passes (algorithms) using synthesis scripts and
-       adding additional passes as needed by extending the yosys C++
+   src = fetchFromGitHub {
+     owner = "cliffordwolf";
+     repo = "icestorm";
+-    rev = "7852514c2cde208da87b62777b2c5e482092f50d";
+-    sha256 = "1ya1nk5h28hjdmd8jdrlfiayr2434rnvi133gs1p0ay21qb3iwfz";
++    rev = "fb67695a883b29ca670b43ed2733eca9ca161e4d";
++    sha256 = "0zsjpz49qr09g33nz4nfi1inshg37y5zdxnv6f8gkwq7x948rh3z";
+   };
+ 
+   buildInputs = [ python3 libftdi ];
+   preBuild = ''
+-    makeFlags="DESTDIR=$out $makeFlags"
++    makeFlags="PREFIX=$out $makeFlags"
+   '';
+ 
+   meta = {
