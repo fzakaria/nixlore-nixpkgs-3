@@ -1,15 +1,30 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "dochang" <dochang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] facetimehd: git-20160127 -> git-20160503
-Date: Sat, 21 May 2016 20:09:10 +0000
-Message-ID: <15601.c220797852@nixpkgs.nixlore.dev>
-In-Reply-To: <15601@nixpkgs.nixlore.dev>
-References: <15601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] editorconfig-core-c: 0.12.0 -> 0.12.1
+Date: Sat, 21 May 2016 20:16:38 +0000
+Message-ID: <15603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15601#issuecomment-220797852
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15603
+X-GitHub-Login: dochang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15603
+base-commit: b5f322c3d1fb6d39d9021de96b44b6a1146cc795
