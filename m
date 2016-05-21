@@ -1,19 +1,32 @@
-From: "Nekroze" <Nekroze@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ldc: 0.17.1
-Date: Sat, 21 May 2016 03:52:28 +0000
-Message-ID: <15572.c220756752@nixpkgs.nixlore.dev>
-In-Reply-To: <15572@nixpkgs.nixlore.dev>
-References: <15572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim: fix Man command
+Date: Sat, 21 May 2016 04:23:55 +0000
+Message-ID: <15590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15572#issuecomment-220756752
-X-GitHub-Login: Nekroze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15590
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While testing this by using it to build dub I have not been able to run the resulting application in my test environment, when running `dub fetch dcd` compiled with this ldc it just throws a segmentation fault.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I am trying to resolve the issue and if I can soon I will add the commits to fix it but if not I will close this PR and #15574 until I fix this.
+---
 
-Can anyone test to confirm my results? My test environment is not the best, nix single user setup and sometimes things don't go as expected.
+`/usr/bin/man` is used in two places in [the targeted file](https://github.com/neovim/neovim/blob/9d3449852bd35c9283948186d0259c1bf73b8579/runtime/autoload/man.vim).  All the files in the `runtime` directory seem to be copied to `~/.config/nvim` on installation, so I thought changing them in preInstall was the right move, but if I'm mistaken on that or anything else, I'd be happy to fix it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15590
+base-commit: a37e639cecbe9c8b915a1b509ab4901079351296
