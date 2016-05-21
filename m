@@ -1,34 +1,47 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "laMudri" <lamudri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Agda: 2.4.2.3 -> 2.5.1
-Date: Sat, 21 May 2016 16:42:10 +0000
-Message-ID: <15595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Agda: prebuild all of the new builtin modules
+Date: Sat, 21 May 2016 16:42:11 +0000
+Message-ID: <15595.patch.68e1419cb8ec@nixpkgs.nixlore.dev>
+In-Reply-To: <15595@nixpkgs.nixlore.dev>
+References: <15595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15595/commits/68e1419cb8eca6e306ec0a75f37621ae7aefabed
 X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/hackage-packages.nix            | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-This PR contains a few things associated with updating from `Agda-2.4.2.3` to `Agda-2.5.1`. It fixes #15306 by compiling all of the built-in modules in the `postInstall` section. Then, `agda-stdlib` and `agda-prelude` have been updated to versions which work with the new version.
-
-I've tested `agda-mode` and tested checking modules using `agda-stdlib`. I don't know what `agda-ghc-names` is about, but I vaguely assume that it works. `agda-ghc-names --help` works, anyway.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15595
-base-commit: 3a1beb6347799a8d8f3290a6158b2d5249c7ecb8
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 2fb8e65450f9..91649b562479 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -847,13 +847,22 @@ self: {
+        ];
+        executableToolDepends = [ emacs ];
+        postInstall = ''
+-         $out/bin/agda -c --no-main $(find $out/share -name Primitive.agda)
++         # Separate loops to avoid internal error
++         files=($out/share/*-ghc-*/Agda-*/lib/prim/Agda/{Primitive.agda,Builtin/*.agda})
++         for f in "''${files[@]}"
++         do
++           $out/bin/agda $f
++         done
++         for f in "''${files[@]}"
++         do
++           $out/bin/agda -c --no-main $f
++         done
+          $out/bin/agda-mode compile
+        '';
+        homepage = "http://wiki.portal.chalmers.se/agda/";
+        description = "A dependently typed functional programming language and proof assistant";
+        license = "unknown";
+-       maintainers = with stdenv.lib.maintainers; [ abbradar ];
++       maintainers = with stdenv.lib.maintainers; [ abbradar mudri ];
+      }) {inherit (pkgs) emacs;};
+ 
+   "Agda-executable" = callPackage
