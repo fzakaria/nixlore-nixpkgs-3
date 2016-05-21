@@ -1,15 +1,17 @@
-From: "madjestic" <madjestic@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: update-locatedb.service cannot create /var/cache
-Date: Sat, 21 May 2016 19:53:17 +0000
-Message-ID: <14132.c220797120@nixpkgs.nixlore.dev>
-In-Reply-To: <14132@nixpkgs.nixlore.dev>
-References: <14132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Transmission: add support for ports < 1024 (needs systemd >= 229)
+Date: Sat, 21 May 2016 23:46:59 +0000
+Message-ID: <14227.c220806431@nixpkgs.nixlore.dev>
+In-Reply-To: <14227@nixpkgs.nixlore.dev>
+References: <14227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14132#issuecomment-220797120
-X-GitHub-Login: madjestic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14227#issuecomment-220806431
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, is this supposed to be working?  I am still getting the same error.
+@bjornfor i totally agree that NixOS services should run with as little permissions as possible.
+
+i changed my config: https://github.com/davidak/nixos-config/commit/44e8f0ed40abbf38faababd6eb4a4c5a2045af1d
