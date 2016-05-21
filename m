@@ -1,20 +1,26 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Found workaround] Steam broken with radeon foss drivers on unstable (16.03pre71289.7ae05ed)
-Date: Wed, 18 May 2016 15:00:12 +0000
-Message-ID: <10950.c220054133@nixpkgs.nixlore.dev>
-In-Reply-To: <10950@nixpkgs.nixlore.dev>
-References: <10950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpkg: fix the build on Darwin
+Date: Sat, 21 May 2016 20:47:40 +0000
+Message-ID: <10934.c220799478@nixpkgs.nixlore.dev>
+In-Reply-To: <10934@nixpkgs.nixlore.dev>
+References: <10934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10950#issuecomment-220054133
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10934#issuecomment-220799478
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow up for new instance of this error:
-glxgears is only 32Bit with 
-     `nix-build -E 'with import ./. {}; pkgsi686Linux.steamPackages.steam-runtime-wrapped.override {newStdcpp = true; }'`
-and 64Bit with
-`nix-build -E 'with import ./. {}; steamPackages.steam-runtime-wrapped.override { newStdcpp =  true; }'`
-Both run fine.
+@benley: I tried to merge it, but it appears the packages have been updated to newer versions in the meantime.
+
+I think the only useful bit remaining in this PR is this part from dpkg:
+
+```
++     (stdenv.lib.optionalString stdenv.isDarwin "--disable-linker-optimisations")
++     (stdenv.lib.optionalString stdenv.isDarwin "--disable-start-stop-daemon")
+```
+
+(Although I don't know how important that part is.)
+
+Please have a look and either rebase/close/open new PR.
