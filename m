@@ -1,15 +1,15 @@
-From: "Nekroze" <Nekroze@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ldc: 0.17.1
-Date: Sat, 21 May 2016 05:15:39 +0000
-Message-ID: <15572.closed.1463807739@nixpkgs.nixlore.dev>
-In-Reply-To: <15572@nixpkgs.nixlore.dev>
-References: <15572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fglrx compatible Xorg
+Date: Sat, 21 May 2016 07:32:02 +0000
+Message-ID: <15583.c220763862@nixpkgs.nixlore.dev>
+In-Reply-To: <15583@nixpkgs.nixlore.dev>
+References: <15583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15572
-X-GitHub-Login: Nekroze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15583#issuecomment-220763862
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I do agree we need to offer both versions, but I'm confident there are better ways in terms of our source-code changes.
