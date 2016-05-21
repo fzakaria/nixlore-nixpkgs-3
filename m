@@ -1,16 +1,30 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "k0001" <k0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] docker: 1.10.3 -> 1.11.1
-Date: Sat, 21 May 2016 22:15:29 +0000
-Message-ID: <15593.c220803221@nixpkgs.nixlore.dev>
-In-Reply-To: <15593@nixpkgs.nixlore.dev>
-References: <15593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add zoom-us package: nonfree zoom.us client
+Date: Sat, 21 May 2016 22:36:33 +0000
+Message-ID: <15607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15593#issuecomment-220803221
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15607
+X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minor nit: fix the commit message typo on bd090c9236ec1f71e42d8707cdddb90b83391904?
-I'll have a go at testing this on NixOS later today — I succesfully packaged 1.11.0 when it was released, but I ran into some serious breakage.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15607
+base-commit: e4aace70289d36688c279562ead7a710d68437a4
