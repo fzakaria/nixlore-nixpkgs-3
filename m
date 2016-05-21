@@ -1,15 +1,32 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "crossing" <crossing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove systemd shell aliases
-Date: Sat, 21 May 2016 17:33:59 +0000
-Message-ID: <15598.c220790643@nixpkgs.nixlore.dev>
-In-Reply-To: <15598@nixpkgs.nixlore.dev>
-References: <15598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fcitx-libpinyin: init at 0.3.3
+Date: Sat, 21 May 2016 17:44:14 +0000
+Message-ID: <15599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15598#issuecomment-220790643
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15599
+X-GitHub-Login: crossing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra, @rickynils and @bluescreen303 to be potential reviewers
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Add libpinyin fcitx engine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15599
+base-commit: 3a1beb6347799a8d8f3290a6158b2d5249c7ecb8
