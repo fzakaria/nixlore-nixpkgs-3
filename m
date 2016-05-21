@@ -1,15 +1,17 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keepass: no way to install plugins
-Date: Sat, 21 May 2016 16:24:32 +0000
-Message-ID: <15514.c220786840@nixpkgs.nixlore.dev>
-In-Reply-To: <15514@nixpkgs.nixlore.dev>
-References: <15514@nixpkgs.nixlore.dev>
+Subject: Re: autorandr: upsteam broken and unmaintained
+Date: Sat, 21 May 2016 16:36:39 +0000
+Message-ID: <15466.c220787497@nixpkgs.nixlore.dev>
+In-Reply-To: <15466@nixpkgs.nixlore.dev>
+References: <15466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15514#issuecomment-220786840
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15466#issuecomment-220787497
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Shados thanks for the information. I've installed keepass and keepass-keefox from the unstable channel, but keepass doesn't detect the plugin.
+Thanks for bringing this up.
+
+I'd support updating autorandr to the fork (I'm already using the fork on my system) and either delete the old package or put it as `autorandr-old` or something for a while.
