@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: On `environment.systemVariables`
-Date: Sun, 08 May 2016 14:15:31 +0000
-Message-ID: <2953.closed.1462716931@nixpkgs.nixlore.dev>
-In-Reply-To: <2953@nixpkgs.nixlore.dev>
-References: <2953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Improvements for declarative nixos containers
+Date: Sat, 21 May 2016 14:59:45 +0000
+Message-ID: <3021.c220782286@nixpkgs.nixlore.dev>
+In-Reply-To: <3021@nixpkgs.nixlore.dev>
+References: <3021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2953
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3021#issuecomment-220782286
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Ping all.
