@@ -1,15 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "wlhlm" <wlhlm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx-qt5 is not working with qt55 applications
-Date: Sat, 21 May 2016 08:07:41 +0000
-Message-ID: <15569.c220765142@nixpkgs.nixlore.dev>
-In-Reply-To: <15569@nixpkgs.nixlore.dev>
-References: <15569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Manual: Explicitly mark commands that require to be run as root
+Date: Sat, 21 May 2016 09:33:54 +0000
+Message-ID: <15589.c220768389@nixpkgs.nixlore.dev>
+In-Reply-To: <15589@nixpkgs.nixlore.dev>
+References: <15589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15569#issuecomment-220765142
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15589#issuecomment-220768389
+X-GitHub-Login: wlhlm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patched `fcitx-qt5` in #15584 so it get part of `qt5LibsFun` and removed the KDE 5 dependency.
+Updated according to feedback.
