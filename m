@@ -1,35 +1,17 @@
-From: "Arnold Krille" <arnold@arnoldarts.de>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unbound service: do not initialize root cert
-Date: Sat, 21 May 2016 20:18:00 +0000
-Message-ID: <15605.patch.5a14e7e4c729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound service: do not initialize root cert when enableRootTrustAnchor is false
+Date: Sat, 21 May 2016 20:26:11 +0000
+Message-ID: <15605.c220798573@nixpkgs.nixlore.dev>
 In-Reply-To: <15605@nixpkgs.nixlore.dev>
 References: <15605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15605/commits/5a14e7e4c72992b568ee49d9d17e46b10d5510c9
-X-GitHub-Login: kampfschlaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15605#issuecomment-220798573
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When enableRootTrustAnchor is set to false, there is really no point in
-initializing the root key before starting unbound.
----
- nixos/modules/services/networking/unbound.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Oops, thanks a lot! You're also right about the internet connection, maybe we should fetch the root anchors ourselves with `fetchurl`.
 
-diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
-index e154aed0843a..25ddeafb72ec 100644
---- a/nixos/modules/services/networking/unbound.nix
-+++ b/nixos/modules/services/networking/unbound.nix
-@@ -106,8 +106,10 @@ in
-       preStart = ''
-         mkdir -m 0755 -p ${stateDir}/dev/
-         cp ${confFile} ${stateDir}/unbound.conf
-+        ${optionalString cfg.enableRootTrustAnchor ''
-         ${pkgs.unbound}/bin/unbound-anchor -a ${rootTrustAnchorFile}
-         chown unbound ${stateDir} ${rootTrustAnchorFile}
-+        ''}
-         touch ${stateDir}/dev/random
-         ${pkgs.utillinux}/bin/mount --bind -n /dev/random ${stateDir}/dev/random
-       '';
+We generally have the policy to push commits to master first and then cherry-pick into the relevant release branches. As you would have to open a new pull request for this, I'll just push it manually.
