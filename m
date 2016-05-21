@@ -1,17 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: autorandr: upsteam broken and unmaintained
-Date: Sat, 21 May 2016 16:36:39 +0000
-Message-ID: <15466.c220787497@nixpkgs.nixlore.dev>
-In-Reply-To: <15466@nixpkgs.nixlore.dev>
-References: <15466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: reintroduce sshd uid (fixes #10088)
+Date: Sat, 21 May 2016 19:06:19 +0000
+Message-ID: <15391.c220795045@nixpkgs.nixlore.dev>
+In-Reply-To: <15391@nixpkgs.nixlore.dev>
+References: <15391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15466#issuecomment-220787497
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15391#issuecomment-220795045
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for bringing this up.
-
-I'd support updating autorandr to the fork (I'm already using the fork on my system) and either delete the old package or put it as `autorandr-old` or something for a while.
+Thanks @edolstra. I'd like to work on this but I'm not sure where to start. My grep-fu isn't returning the "ordering" part of `system.activationScripts.users` and `system.activationScripts.etc`.
