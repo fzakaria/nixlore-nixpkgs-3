@@ -1,15 +1,15 @@
 From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx-qt5: kde5PackagesFun -> qt5LibsFun
-Date: Sat, 21 May 2016 08:01:21 +0000
-Message-ID: <15584.c220764944@nixpkgs.nixlore.dev>
-In-Reply-To: <15584@nixpkgs.nixlore.dev>
-References: <15584@nixpkgs.nixlore.dev>
+Subject: Re: fcitx-qt5 is not working with qt55 applications
+Date: Sat, 21 May 2016 08:07:41 +0000
+Message-ID: <15569.c220765142@nixpkgs.nixlore.dev>
+In-Reply-To: <15569@nixpkgs.nixlore.dev>
+References: <15569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15584#issuecomment-220764944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15569#issuecomment-220765142
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the commit and the issue description.
+Patched `fcitx-qt5` in #15584 so it get part of `qt5LibsFun` and removed the KDE 5 dependency.
