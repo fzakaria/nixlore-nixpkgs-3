@@ -1,45 +1,39 @@
 From: "David Craven" <david@craven.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] icestorm: 2015.12.29 -> 2016.05.21
-Date: Sat, 21 May 2016 20:27:03 +0000
-Message-ID: <15606.patch.9b0fe47e3636@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] arachnepnr: 2015.12.29 -> 2016.05.21
+Date: Sat, 21 May 2016 20:27:04 +0000
+Message-ID: <15606.patch.7ae681920cb9@nixpkgs.nixlore.dev>
 In-Reply-To: <15606@nixpkgs.nixlore.dev>
 References: <15606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15606/commits/9b0fe47e3636ab2c1ff09dc82ed6992551301b05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15606/commits/7ae681920cb92f15a0fc2152452ec22622741a7a
 X-GitHub-Login: dvc94ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/icestorm/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/arachne-pnr/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/icestorm/default.nix b/pkgs/development/tools/icestorm/default.nix
-index 726b805fe91a..8435c3f4b9ab 100644
---- a/pkgs/development/tools/icestorm/default.nix
-+++ b/pkgs/development/tools/icestorm/default.nix
-@@ -2,18 +2,18 @@
+diff --git a/pkgs/development/compilers/arachne-pnr/default.nix b/pkgs/development/compilers/arachne-pnr/default.nix
+index 7926bf273acb..76df7c2828f7 100644
+--- a/pkgs/development/compilers/arachne-pnr/default.nix
++++ b/pkgs/development/compilers/arachne-pnr/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   name = "icestorm-${version}";
+   name = "arachne-pnr-${version}";
 -  version = "2015.12.29";
 +  version = "2016.05.21";
  
    src = fetchFromGitHub {
-     owner = "cliffordwolf";
-     repo = "icestorm";
--    rev = "7852514c2cde208da87b62777b2c5e482092f50d";
--    sha256 = "1ya1nk5h28hjdmd8jdrlfiayr2434rnvi133gs1p0ay21qb3iwfz";
-+    rev = "fb67695a883b29ca670b43ed2733eca9ca161e4d";
-+    sha256 = "0zsjpz49qr09g33nz4nfi1inshg37y5zdxnv6f8gkwq7x948rh3z";
+     owner = "cseed";
+     repo = "arachne-pnr";
+-    rev = "1a4fdf96a7fd08806c032d41a2443c8e17c72c80";
+-    sha256 = "1dj7ycffwkmlsh12117fbybkdfnlhxbbxkbfgwfyvcgmg3cacgl1";
++    rev = "6b8336497800782f2f69572d40702b60423ec67f";
++    sha256 = "11hg17f4lp8azc0ir0i473fz9c0dra82r4fn45cr3amd57v00qbf";
    };
  
-   buildInputs = [ python3 libftdi ];
    preBuild = ''
--    makeFlags="DESTDIR=$out $makeFlags"
-+    makeFlags="PREFIX=$out $makeFlags"
-   '';
- 
-   meta = {
