@@ -1,46 +1,67 @@
 From: "laMudri" <lamudri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] agda-prelude: 2014-09-27 -> 2016-04-18
-Date: Sat, 21 May 2016 16:42:13 +0000
-Message-ID: <15595.patch.92b843f9a5ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Agda: marked some old packages as broken
+Date: Sat, 21 May 2016 16:42:14 +0000
+Message-ID: <15595.patch.6343cf8ae7e5@nixpkgs.nixlore.dev>
 In-Reply-To: <15595@nixpkgs.nixlore.dev>
 References: <15595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15595/commits/92b843f9a5eaa889b4453db078e0935752ef7ff0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15595/commits/6343cf8ae7e593db58d476e36396ecb9670bd501
 X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/agda/agda-prelude/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/agda/Agda-Sheaves/default.nix       | 3 ++-
+ .../libraries/agda/TotalParserCombinators/default.nix          | 1 +
+ pkgs/development/libraries/agda/agda-base/default.nix          | 1 +
+ pkgs/development/libraries/agda/bitvector/default.nix          | 1 +
+ 4 files changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/agda/agda-prelude/default.nix b/pkgs/development/libraries/agda/agda-prelude/default.nix
-index 9b67c5dbb5bb..a2d29ff08dc8 100644
---- a/pkgs/development/libraries/agda/agda-prelude/default.nix
-+++ b/pkgs/development/libraries/agda/agda-prelude/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, agda, fetchgit }:
- 
- agda.mkDerivation (self: rec {
--  version = "d598f35d88596c5a63766a7188a0c0144e467c8c";
-+  version = "0dca24a81d417db2ae8fc871eccb7776f7eae952";
-   name = "agda-prelude-${version}";
- 
-   src = fetchgit {
-     url = "https://github.com/UlfNorell/agda-prelude.git";
-     rev = version;
--    sha256 = "bdcffb675d0ad1bafa2b47f581b6a9b90347ae739b6218f89f365fda2cc4f8c8";
-+    sha256 = "0gwfgvj96i1mx5v01bi46h567d1q1fbgvzv6z8zv91l2jhybwff5";
+diff --git a/pkgs/development/libraries/agda/Agda-Sheaves/default.nix b/pkgs/development/libraries/agda/Agda-Sheaves/default.nix
+index 83066f5da632..b7634c36913e 100644
+--- a/pkgs/development/libraries/agda/Agda-Sheaves/default.nix
++++ b/pkgs/development/libraries/agda/Agda-Sheaves/default.nix
+@@ -19,5 +19,6 @@ agda.mkDerivation (self: rec {
+     license = stdenv.lib.licenses.cc-by-40;
+     platforms = stdenv.lib.platforms.unix;
+     maintainers = with stdenv.lib.maintainers; [ fuuzetsu ];
++    broken = true;  # replaced by constructive-sheaf-semantics
    };
- 
-   topSourceDirectories = [ "src" ];
-@@ -18,6 +18,6 @@ agda.mkDerivation (self: rec {
-     description = "Programming library for Agda";
+-})
+\ No newline at end of file
++})
+diff --git a/pkgs/development/libraries/agda/TotalParserCombinators/default.nix b/pkgs/development/libraries/agda/TotalParserCombinators/default.nix
+index 8c2990000659..226a39890c2d 100644
+--- a/pkgs/development/libraries/agda/TotalParserCombinators/default.nix
++++ b/pkgs/development/libraries/agda/TotalParserCombinators/default.nix
+@@ -21,5 +21,6 @@ agda.mkDerivation (self: rec {
      license = stdenv.lib.licenses.mit;
      platforms = stdenv.lib.platforms.unix;
--    maintainers = with maintainers; [ fuuzetsu ];
-+    maintainers = with maintainers; [ fuuzetsu mudri ];
+     maintainers = with maintainers; [ fuuzetsu ];
++    broken = true;
+   };
+ })
+diff --git a/pkgs/development/libraries/agda/agda-base/default.nix b/pkgs/development/libraries/agda/agda-base/default.nix
+index cf73d7dea060..40eef9328224 100644
+--- a/pkgs/development/libraries/agda/agda-base/default.nix
++++ b/pkgs/development/libraries/agda/agda-base/default.nix
+@@ -18,5 +18,6 @@ agda.mkDerivation (self: rec {
+     license = stdenv.lib.licenses.bsd3;
+     platforms = stdenv.lib.platforms.unix;
+     maintainers = with stdenv.lib.maintainers; [ fuuzetsu ];
++    broken = true;  # largely replaced by HoTT-Agda
+   };
+ })
+diff --git a/pkgs/development/libraries/agda/bitvector/default.nix b/pkgs/development/libraries/agda/bitvector/default.nix
+index 290a2f1206d1..faa9fa5203cd 100644
+--- a/pkgs/development/libraries/agda/bitvector/default.nix
++++ b/pkgs/development/libraries/agda/bitvector/default.nix
+@@ -19,5 +19,6 @@ agda.mkDerivation (self: rec {
+     license = stdenv.lib.licenses.bsd3;
+     platforms = stdenv.lib.platforms.unix;
+     maintainers = with stdenv.lib.maintainers; [ fuuzetsu ];
++    broken = true;
    };
  })
