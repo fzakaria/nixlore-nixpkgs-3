@@ -1,17 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: add script infrastructure & convert script
-Date: Fri, 20 May 2016 22:58:29 +0000
-Message-ID: <14040.c220737718@nixpkgs.nixlore.dev>
-In-Reply-To: <14040@nixpkgs.nixlore.dev>
-References: <14040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: 2.8.5 -> 3.0
+Date: Sat, 21 May 2016 20:02:46 +0000
+Message-ID: <13977.c220797567@nixpkgs.nixlore.dev>
+In-Reply-To: <13977@nixpkgs.nixlore.dev>
+References: <13977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14040#issuecomment-220737718
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13977#issuecomment-220797567
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I propose we merge this.
-
-If the need for more complex scripts arises, we can add a `complexScripts` attribute.
+Yes, please keep master buildable at all times. I know it is tempting to update first and fix the breakage later... but please don't :-)
