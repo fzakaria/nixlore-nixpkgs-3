@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "Cannot compare values of different types" for environment.etc.subgid
-Date: Sun, 03 Apr 2016 03:40:08 +0000
-Message-ID: <3844.c204861393@nixpkgs.nixlore.dev>
-In-Reply-To: <3844@nixpkgs.nixlore.dev>
-References: <3844@nixpkgs.nixlore.dev>
+Subject: Re: criu package requires CONFIG_CHECKPOINT_RESTORE kernel option to work
+Date: Sat, 21 May 2016 20:32:02 +0000
+Message-ID: <3982.c220798857@nixpkgs.nixlore.dev>
+In-Reply-To: <3982@nixpkgs.nixlore.dev>
+References: <3982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3844#issuecomment-204861393
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3982#issuecomment-220798857
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still a problem?
+I wouldn't mark it as broken, as not everyone is running it on nixos, and even on nixos you can enable CONFIG_EXPERT and CONFIG_CHECKPOINT_RESTORE. We should reevalute what CONFIG_EXPERT does in newer kernels, it might not be so wrong to enable it.
