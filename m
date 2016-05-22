@@ -1,22 +1,16 @@
-From: "olejorgenb" <olejorgenb@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `bluetooth` command in tlp package fails due to wrapper?
-Date: Sun, 22 May 2016 21:39:54 +0000
-Message-ID: <15631.c220858131@nixpkgs.nixlore.dev>
-In-Reply-To: <15631@nixpkgs.nixlore.dev>
-References: <15631@nixpkgs.nixlore.dev>
+Subject: Syncthing is no longer working with latest Syncthing on Android
+Date: Sun, 22 May 2016 21:43:24 +0000
+Message-ID: <15634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15631#issuecomment-220858131
-X-GitHub-Login: olejorgenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15634
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In this case, wouldn't something like this work?
+Seems Syncthing on Android now uses version 0.13 of Syncthing, which is incompatible with the version 0.12 that is the default in Nixpkgs. It would be nice to have 0.13 in Nixpkgs and perhaps even backport it to 16.03 (as syncthing013) for users of the stable repo; like me :-)
 
-<storepath>/bin/bluetooth :
-```
-# snip
-exec <store-path>/real-bin/bluetooth
-```
-Ie. name the wrapped script/binary the same as the wrapper script, but in a different folder? This would get rid of the ugly `.prog-wrapped` in tools like top, etc. too? I guess there's some drawbacks I don't see though?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15634
