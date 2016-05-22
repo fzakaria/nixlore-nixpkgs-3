@@ -1,15 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchgit sha256 not matching nix-prefetch-git sha256 due to missing .gitignore
-Date: Sun, 22 May 2016 17:48:23 +0000
-Message-ID: <15627.c220845837@nixpkgs.nixlore.dev>
-In-Reply-To: <15627@nixpkgs.nixlore.dev>
-References: <15627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gd: multiple outputs
+Date: Sun, 22 May 2016 18:04:32 +0000
+Message-ID: <15628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15627#issuecomment-220845837
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15628
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes. Best use both from the same revision to avoid the problem. I haven't tested it, as I know `fetchgit` calls `nix-prefetch-git` to do the job.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Built most direct dependencies ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15628
+base-commit: d9796f44f65cb558fe11108d40ddfd4c54151e55
