@@ -1,16 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Syncthing is no longer working with latest Syncthing on Android
-Date: Sun, 22 May 2016 21:43:24 +0000
-Message-ID: <15634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs manual: cleanup
+Date: Sun, 22 May 2016 21:54:35 +0000
+Message-ID: <15611.c220858858@nixpkgs.nixlore.dev>
+In-Reply-To: <15611@nixpkgs.nixlore.dev>
+References: <15611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15634
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15611#issuecomment-220858858
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems Syncthing on Android now uses version 0.13 of Syncthing, which is incompatible with the version 0.12 that is the default in Nixpkgs. It would be nice to have 0.13 in Nixpkgs and perhaps even backport it to 16.03 (as syncthing013) for users of the stable repo; like me :-)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/15634
+Thank you for merging and fixing!
