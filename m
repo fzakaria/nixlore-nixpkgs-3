@@ -1,30 +1,55 @@
-From: "NikolaMandic" <NikolaMandic@users.noreply.github.com>
+From: "NikolaMandic" <mn080202@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Lasagne: init at 0.1
-Date: Sun, 22 May 2016 13:41:23 +0000
-Message-ID: <15618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Lasagne: init at 0.1
+Date: Sun, 22 May 2016 13:41:24 +0000
+Message-ID: <15618.patch.4d1accf694d3@nixpkgs.nixlore.dev>
+In-Reply-To: <15618@nixpkgs.nixlore.dev>
+References: <15618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15618/commits/4d1accf694d39c42b7aaf5c5967843593b778594
 X-GitHub-Login: NikolaMandic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x ] Fits [CONTRIBUTING.md]  
-- [x] tested with nix shell and importing the package
-## (https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/15618
-base-commit: 5c68d2d1e673de72fb97aef4e5b642faa47238c8
+ pkgs/top-level/python-packages.nix | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 07f20189253d..ce10d7a837ce 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -27251,6 +27251,32 @@ in modules // {
+     };
+   };
+ 
++  Lasagne = buildPythonPackage rec {
++    name = "Lasagne-${version}";
++    version = "0.1";
++    disabled = isPy3k;
++
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/l/lasagne/${name}.tar.gz";
++      sha256 = "0cqj86rdm6c7y5vq3i13qy76fg5xi3yjp4r0hpqy8hvynv54wqrw";
++    };
++
++    propagatedBuildInputs = with self; [
++      numpy 
++      Theano
++    ];
++
++    # there are no tests
++    doCheck = false;
++
++    meta = {
++      description = "Lightweight library to build and train neural networks in Theano";
++      homepage = "https://github.com/Lasagne/Lasagne";
++      maintainers = with maintainers; [ NikolaMandic ];
++      license = licenses.mit;
++    };
++  };
++
+   sigtools = buildPythonPackage rec {
+     name = "sigtools-${version}";
+     version = "1.1a3";
