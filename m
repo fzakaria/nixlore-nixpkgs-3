@@ -1,15 +1,16 @@
-From: "olejorgenb" <olejorgenb@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `bluetooth` command in tlp package fails due to wrapper?
-Date: Sun, 22 May 2016 21:34:06 +0000
-Message-ID: <15631.c220857826@nixpkgs.nixlore.dev>
-In-Reply-To: <15631@nixpkgs.nixlore.dev>
-References: <15631@nixpkgs.nixlore.dev>
+Subject: syncthing needs version bump to fix security issue
+Date: Sun, 22 May 2016 21:39:10 +0000
+Message-ID: <15633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15631#issuecomment-220857826
-X-GitHub-Login: olejorgenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15633
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, I just came back after some further investigation to note that it's probably expected behavior of `exec -a arg0 file` when `file` is a shell script
+See https://github.com/syncthing/syncthing/releases/tag/v0.12.25
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15633
