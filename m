@@ -1,15 +1,32 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "h2horn" <h2horn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update paper-gtk-theme and add paper-icon-theme
-Date: Sun, 22 May 2016 13:50:14 +0000
-Message-ID: <15619.c220833526@nixpkgs.nixlore.dev>
-In-Reply-To: <15619@nixpkgs.nixlore.dev>
-References: <15619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mosquitto service: init
+Date: Sun, 22 May 2016 14:16:49 +0000
+Message-ID: <15620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15619#issuecomment-220833526
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15620
+X-GitHub-Login: h2horn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @simonvandel to be a potential reviewer
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Initial Mosquitto MQTT Broker service file.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15620
+base-commit: a21df566e4ccd5b9a1c243ba387055b5d50c4014
