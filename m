@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel security: set nx bit on module ro segments.
-Date: Mon, 16 May 2016 23:32:59 +0000
-Message-ID: <4757.c219579074@nixpkgs.nixlore.dev>
-In-Reply-To: <4757@nixpkgs.nixlore.dev>
-References: <4757@nixpkgs.nixlore.dev>
+Subject: Re: Qt Quick Designer is disabled in qtquick 3.2.x
+Date: Sun, 22 May 2016 17:24:15 +0000
+Message-ID: <4893.c220844576@nixpkgs.nixlore.dev>
+In-Reply-To: <4893@nixpkgs.nixlore.dev>
+References: <4893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4757#issuecomment-219579074
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4893#issuecomment-220844576
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've done some research and it seems that both systemtap and dtrace are not affected by this option. As all major Linux distributions seem to enable this I'm doing some testing and am going to merge this.
+QtCreator 3.6.x works on current stable release (NixOS 16.03). In particular, the UI Designer for QML is operational.
