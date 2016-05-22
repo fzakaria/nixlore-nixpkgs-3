@@ -1,15 +1,26 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hunspell-dict-de-any-igerman98: init at 20160407
-Date: Sun, 22 May 2016 16:29:43 +0000
-Message-ID: <15507.c220841720@nixpkgs.nixlore.dev>
-In-Reply-To: <15507@nixpkgs.nixlore.dev>
-References: <15507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setup-hooks: do not pass missing dirs to find
+Date: Sun, 22 May 2016 20:33:52 +0000
+Message-ID: <15405.c220854605@nixpkgs.nixlore.dev>
+In-Reply-To: <15405@nixpkgs.nixlore.dev>
+References: <15405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15507#issuecomment-220841720
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15405#issuecomment-220854605
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@seschwar: So you plan to work more on this PR? (I'm OK with merging as is, if you want.)
+Thanks for following and improving this PR :-)
+
+Le 22 mai 2016 12:18:26 UTC+02:00, "Vladimír Čunát" notifications@github.com a écrit :
+
+> Thanks. Staged with clarifying one more `return`. (That one seemed
+> correct, but still.)
+> 
+> ---
+> 
+> You are receiving this because you authored the thread.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/15405#issuecomment-220824731
