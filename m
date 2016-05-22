@@ -1,15 +1,25 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yank: 0.6.0 -> 0.7.0
-Date: Sun, 22 May 2016 15:46:44 +0000
-Message-ID: <15604.closed.1463932004@nixpkgs.nixlore.dev>
-In-Reply-To: <15604@nixpkgs.nixlore.dev>
-References: <15604@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_modules/misc/version.nix:_populate_nixosRevision_ba?= =?utf-8?q?sed_on_<nixpkgs/.g=E2=80=A6?=
+Date: Sun, 22 May 2016 16:27:26 +0000
+Message-ID: <15624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15604
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15624
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`modules/misc/version.nix:` populate `nixosRevision` based on `<nixpkgs/.git>` when possible
+
+Example:
+```
+$ nixos-option system.nixosLabel
+Value:
+"16.09.git.4643ca1"
+```
+cc @domenkozar @oxij @edolstra @nbp
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15624
+base-commit: 54f5872f064339d8a5a33a2bedb084a299979a5f
