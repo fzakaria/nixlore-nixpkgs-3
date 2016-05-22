@@ -1,22 +1,15 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acme: added option `security.acme.preliminarySelfsigned`
-Date: Sun, 22 May 2016 13:07:27 +0000
-Message-ID: <15562.c220831482@nixpkgs.nixlore.dev>
-In-Reply-To: <15562@nixpkgs.nixlore.dev>
-References: <15562@nixpkgs.nixlore.dev>
+Subject: Re: Impurity causing initrd failing to build (due to filesystem/ext4)
+Date: Sun, 22 May 2016 13:14:46 +0000
+Message-ID: <15581.c220831808@nixpkgs.nixlore.dev>
+In-Reply-To: <15581@nixpkgs.nixlore.dev>
+References: <15581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15562#issuecomment-220831482
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15581#issuecomment-220831808
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for making it independent so quickly :+1: 
-I added a few more comments. Maybe it's also a good idea to create the output directory in preStart and then set `systemd.service.PermissionsStartOnly` and `systemd.exec.{User,Group}` just like the acme service does. This way openssl client will not be run as root.
-
-I'm not sure if it's worth it though.
-
-Can you please add documentation?
-
-cc @fpletz
+Yes I know it's tricky business in the general case, but AFAICT for Nix the only thing needed is a depth-first fsync of the output path before registering the paths in the SQLite database. Seems like there's even currently an undocumented option `sync-before-registering` to use the big hammer and call `sync()`, but that's likely not very performant. What dpkg seems to do in addition to `fsync` is to use `sync_file_range` to improve performance: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=605009
