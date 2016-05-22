@@ -1,15 +1,30 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pbrt: init at 2016-05-19
-Date: Sun, 22 May 2016 17:26:10 +0000
-Message-ID: <15609.merged.1463937970@nixpkgs.nixlore.dev>
-In-Reply-To: <15609@nixpkgs.nixlore.dev>
-References: <15609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fzy: init at 0.4
+Date: Sun, 22 May 2016 17:26:28 +0000
+Message-ID: <15626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15609
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15626
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f553ecdaa6d3cbf80fd6bf0a8beaf7f3ab7d07a1.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] ~Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`~
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15626
+base-commit: f553ecdaa6d3cbf80fd6bf0a8beaf7f3ab7d07a1
