@@ -1,17 +1,17 @@
-From: "seschwar" <seschwar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hunspell-dict-de-any-igerman98: init at 20160407
-Date: Sun, 22 May 2016 16:20:16 +0000
-Message-ID: <15507.c220841239@nixpkgs.nixlore.dev>
-In-Reply-To: <15507@nixpkgs.nixlore.dev>
-References: <15507@nixpkgs.nixlore.dev>
+Subject: Re: ddclient does not build/install
+Date: Sun, 22 May 2016 16:20:21 +0000
+Message-ID: <15374.c220841245@nixpkgs.nixlore.dev>
+In-Reply-To: <15374@nixpkgs.nixlore.dev>
+References: <15374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15507#issuecomment-220841239
-X-GitHub-Login: seschwar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15374#issuecomment-220841245
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, ispell is deprecated. However this hunspell dictionary requires the `buildhash` executable which is included with ispell to build. That is the only reason for adding ispell to nixpkgs.
+ddclient builds OK, and `services.ddclient.enable = true` enables the service (and the services doesn't enter "failed" state) on both master (b11186a6369106d712149522c8a2f18ca5811cf6) and release-16.03 (0f9e365e0f7d3c12626d3e733d87a28a12567b71).
 
-I had trouble to get a more minimal ispell to build. Therefore I just reused @bennofs' earlier pull request. Maybe we can slim down the ispell derivation.
+Please re-open of the issue appears again.
