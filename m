@@ -1,16 +1,17 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs manual: more extensible example for allowUnfreePredicate
-Date: Mon, 23 May 2016 09:46:17 +0000
-Message-ID: <15557.c220935147@nixpkgs.nixlore.dev>
-In-Reply-To: <15557@nixpkgs.nixlore.dev>
-References: <15557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Don't force-break SSL applications in shells
+Date: Mon, 23 May 2016 10:00:32 +0000
+Message-ID: <15571.c220938197@nixpkgs.nixlore.dev>
+In-Reply-To: <15571@nixpkgs.nixlore.dev>
+References: <15571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15557#issuecomment-220935147
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15571#issuecomment-220938197
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So is this pull request mergeable as-is?
-@domenkozar If you want me to replace builtins.parseDrvName with lib.hasPrefix, I can do that.
+Nitpick: the syntax seems bad.
+
+> setup: line 392: [: missing `]'
