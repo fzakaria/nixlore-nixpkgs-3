@@ -1,27 +1,46 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openldap binaries fail due to missing .so file on nixos-unstable
-Date: Mon, 23 May 2016 14:11:45 +0000
-Message-ID: <15643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wayland-protocols: 1.3 -> 1.4
+Date: Mon, 23 May 2016 14:38:46 +0000
+Message-ID: <15644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15643
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15644
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps to reproduce
-```
-$ ldapsearch -V
-ldapsearch: error while loading shared libraries: libldap-2.4.so.2: cannot open shared object file: No such file or directory
-```
-## Technical details
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-  16.09.git.25fbac5 (Flounder)
-- Nix version: (run `nix-env --version`)
-  nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-  "16.09pre83955.cc41cb3"
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15643
+
+> This release include one new stable protocol extension:
+> 
+>  . viewporter
+> 
+> The viewporter porter has previously been known as "wl_scaler" and enables a
+> client to crop and scale a surface server side. Clients and compositors
+> previously implementing support for wl_scaler should adapt accordingly. See the
+> corresponding XML file for details.
+> 
+> Other changes included in this release are various grammatical corrections to the
+> presentation-time, tablet, relative-pointer, pointer-constraints, linux-dmabuf,
+> input-method and fullscreen-shell protocols.
+> 
+> It's now also possible to use autotools build files to install on platforms
+> where the host CPU is not recognized.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15644
+base-commit: 77028b1e8db27602f61d8c32547849ea42ee97c9
