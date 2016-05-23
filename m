@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE5 starting slow on unstable
-Date: Mon, 23 May 2016 07:04:38 +0000
-Message-ID: <15632.c220902161@nixpkgs.nixlore.dev>
-In-Reply-To: <15632@nixpkgs.nixlore.dev>
-References: <15632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Agda: 2.4.2.3 -> 2.5.1
+Date: Mon, 23 May 2016 07:25:13 +0000
+Message-ID: <15595.c220905545@nixpkgs.nixlore.dev>
+In-Reply-To: <15595@nixpkgs.nixlore.dev>
+References: <15595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15632#issuecomment-220902161
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15595#issuecomment-220905545
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But it seems your issue is somewhat different, since you don't even get krunner. 
-
-Anyway, I think in my case it was related to the Plasma 5.5 -> 5.6 upgrade.
+@joachifm, you diagnose "lack of feedback" in a PR that's barely 24 hours old?
