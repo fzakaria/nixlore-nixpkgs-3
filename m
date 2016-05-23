@@ -1,15 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx-qt5: kde5PackagesFun -> qt5LibsFun
-Date: Mon, 23 May 2016 10:52:36 +0000
-Message-ID: <15584.c220948517@nixpkgs.nixlore.dev>
-In-Reply-To: <15584@nixpkgs.nixlore.dev>
-References: <15584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] khal: 0.7.0 -> 0.8.2
+Date: Mon, 23 May 2016 10:59:49 +0000
+Message-ID: <15625.c220949845@nixpkgs.nixlore.dev>
+In-Reply-To: <15625@nixpkgs.nixlore.dev>
+References: <15625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15584#issuecomment-220948517
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15625#issuecomment-220949845
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging!
+The build is failing
