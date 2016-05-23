@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Linux kernel: enable CONFIG_CHECKPOINT_RESTORE
-Date: Sat, 21 May 2016 20:34:17 +0000
-Message-ID: <3545.c220798944@nixpkgs.nixlore.dev>
-In-Reply-To: <3545@nixpkgs.nixlore.dev>
-References: <3545@nixpkgs.nixlore.dev>
+Subject: Re: Read only nix store coupled with NPM global installations
+Date: Mon, 23 May 2016 10:07:57 +0000
+Message-ID: <3393.c220939801@nixpkgs.nixlore.dev>
+In-Reply-To: <3393@nixpkgs.nixlore.dev>
+References: <3393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3545#issuecomment-220798944
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3393#issuecomment-220939801
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does anyone have any info what is the status with CONFIG_EXPERT in newer kernels, as it seems that most of the distros have this option enabled.
+would solution to this be to wrap npm with `NPM_CONFIG_PREFIX=$HOME/.node_modules`?
