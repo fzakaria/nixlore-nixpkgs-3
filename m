@@ -1,15 +1,17 @@
-From: "h2horn" <h2horn@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosquitto service: init
-Date: Mon, 23 May 2016 11:39:25 +0000
-Message-ID: <15620.c220957044@nixpkgs.nixlore.dev>
-In-Reply-To: <15620@nixpkgs.nixlore.dev>
-References: <15620@nixpkgs.nixlore.dev>
+Subject: Re: Impurity causing initrd failing to build (due to filesystem/ext4)
+Date: Mon, 23 May 2016 12:16:32 +0000
+Message-ID: <15581.c220964000@nixpkgs.nixlore.dev>
+In-Reply-To: <15581@nixpkgs.nixlore.dev>
+References: <15581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15620#issuecomment-220957044
-X-GitHub-Login: h2horn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15581#issuecomment-220964000
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added a `hashedPassword` option, overriding the clear text `password` option if set.
+It turns out the issue was completely different impurity: https://github.com/snabblab/snabblab-nixos/issues/42#issuecomment-220933393
+
+I'll open a trivial PR soon to address this (testing now if it works)
