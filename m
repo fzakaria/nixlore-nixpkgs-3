@@ -1,34 +1,31 @@
-From: "anders-memsql" <anders-memsql@users.noreply.github.com>
+From: "wavewave" <wavewave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemctl --user is broken
-Date: Mon, 23 May 2016 21:14:15 +0000
-Message-ID: <15653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] magma: init at 2.0.2
+Date: Mon, 23 May 2016 21:17:47 +0000
+Message-ID: <15654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15653
-X-GitHub-Login: anders-memsql
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15654
+X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-I've just upgraded to the latest nixos-unstable, and now all systemctl commands fail when passed the --user option.
-### Steps to reproduce
-# reboot to get as clean a state as possible
-```
-$ systemctl --user
-Failed to list units: Process org.freedesktop.systemd1 exited with status 1
-$ echo $?
-1
-```
-## Technical details
-
-$ nixos-version
-16.09.git.cc41cb3M (Flounder)
-$ nix-env --version
-nix-env (Nix) 1.11.2
-$ nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
-"16.09.git.cc41cb3M"
+MAGMA: Matrix Algebra on GPU and Multicore Architectures
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15653
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15654
+base-commit: 41fa133548517e0351c924ff55dc818e38f4a0f4
