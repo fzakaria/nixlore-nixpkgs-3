@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "NicolasPetton" <NicolasPetton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Java segfaults when running JOSM
-Date: Mon, 23 May 2016 14:39:59 +0000
-Message-ID: <15117.c220999564@nixpkgs.nixlore.dev>
-In-Reply-To: <15117@nixpkgs.nixlore.dev>
-References: <15117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stumpwm: load gtk themes
+Date: Mon, 23 May 2016 14:49:03 +0000
+Message-ID: <15156.c221002160@nixpkgs.nixlore.dev>
+In-Reply-To: <15156@nixpkgs.nixlore.dev>
+References: <15156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15117#issuecomment-220999564
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15156#issuecomment-221002160
+X-GitHub-Login: NicolasPetton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's possible to bring back the old binutils and use it for some specific java-related packages. It would be more of a hack than a real solution, but as long as we don't have anything better...
+ I guess this should be done by the user in his configuration file, I'm closing this PR.
