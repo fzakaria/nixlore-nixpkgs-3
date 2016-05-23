@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcef: init at 51.0.2704.47-1414
-Date: Mon, 23 May 2016 19:35:20 +0000
-Message-ID: <15648.c221072260@nixpkgs.nixlore.dev>
-In-Reply-To: <15648@nixpkgs.nixlore.dev>
-References: <15648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnumake: add version 4.2
+Date: Mon, 23 May 2016 20:17:41 +0000
+Message-ID: <15637.c221083434@nixpkgs.nixlore.dev>
+In-Reply-To: <15637@nixpkgs.nixlore.dev>
+References: <15637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15648#issuecomment-221072260
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15637#issuecomment-221083434
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @aszlig, @edolstra and @Eternity-Yarr to be potential reviewers
+Ah, yes, there it is.  This change no longer triggers a mass-rebuild.  Again, sorry, I had no idea changes of that sort are supposed to go to `staging` over `master`.
