@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove systemd shell aliases
-Date: Mon, 23 May 2016 08:28:34 +0000
-Message-ID: <15598.merged.1463992114@nixpkgs.nixlore.dev>
-In-Reply-To: <15598@nixpkgs.nixlore.dev>
-References: <15598@nixpkgs.nixlore.dev>
+Subject: Re: KDE5 starting slow on unstable
+Date: Mon, 23 May 2016 08:32:15 +0000
+Message-ID: <15632.c220918535@nixpkgs.nixlore.dev>
+In-Reply-To: <15632@nixpkgs.nixlore.dev>
+References: <15632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15598
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15632#issuecomment-220918535
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c5ebbd74477a8715f42c6f246d1e091fc359379.
+I am using intel, and linuxPackages_4_4.
