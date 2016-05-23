@@ -1,15 +1,15 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "Taeradan" <Taeradan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosquitto service: init
-Date: Mon, 23 May 2016 15:23:19 +0000
-Message-ID: <15620.c221009434@nixpkgs.nixlore.dev>
-In-Reply-To: <15620@nixpkgs.nixlore.dev>
-References: <15620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fail2ban service: add iproute in PATH
+Date: Mon, 23 May 2016 15:31:15 +0000
+Message-ID: <15638.c221011281@nixpkgs.nixlore.dev>
+In-Reply-To: <15638@nixpkgs.nixlore.dev>
+References: <15638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15620#issuecomment-221009434
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15638#issuecomment-221011281
+X-GitHub-Login: Taeradan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any chance we could get acme integration like the nginx work that is being done?
+Yes, this will be needed as well on release-16.03. Do I have to submit a separate PR or do the commit are merged regularly on the release branch ? Newbie here.
