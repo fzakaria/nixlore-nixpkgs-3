@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE5 starting slow on unstable
-Date: Mon, 23 May 2016 05:53:52 +0000
-Message-ID: <15632.c220892887@nixpkgs.nixlore.dev>
-In-Reply-To: <15632@nixpkgs.nixlore.dev>
-References: <15632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xflux-gui: init at 1.1.1
+Date: Mon, 23 May 2016 06:05:29 +0000
+Message-ID: <15610.c220894213@nixpkgs.nixlore.dev>
+In-Reply-To: <15610@nixpkgs.nixlore.dev>
+References: <15610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15632#issuecomment-220892887
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15610#issuecomment-220894213
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But it did work for you before, I suppose?
+That's unfortunate, and a little odd. Perhaps the binaries _can_ be redistributed? The only thing I could find is the EULA, which clearly states that redistribution of f.lux is prohibited, but I'm not sure how that meshes with embedding binaries in a so-called open source repo on github ... Maybe ask the `xflux-gui` devs what they think?
 
-I encountered a similar issue recently. There were no panels, and when I used alt+F2 to open krunner it was responding very slow #15450.
+I'd mark all of it unfree for now, just to be safe.
