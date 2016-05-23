@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Firewall and VM Overcommit Options
-Date: Sat, 21 May 2016 16:20:08 +0000
-Message-ID: <10193.closed.1463847608@nixpkgs.nixlore.dev>
-In-Reply-To: <10193@nixpkgs.nixlore.dev>
-References: <10193@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Unity3D
+Date: Mon, 23 May 2016 19:35:44 +0000
+Message-ID: <10452.c221072347@nixpkgs.nixlore.dev>
+In-Reply-To: <10452@nixpkgs.nixlore.dev>
+References: <10452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10193
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10452#issuecomment-221072347
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've packaged `libcef` some time ago -- see https://github.com/NixOS/nixpkgs/pull/15648. Someone may want to try using it for Unity3D.
