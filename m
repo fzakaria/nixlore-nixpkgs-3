@@ -1,15 +1,16 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dckc" <dckc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] kde5.kdepim
-Date: Fri, 13 May 2016 11:01:26 +0000
-Message-ID: <13462.c219013472@nixpkgs.nixlore.dev>
-In-Reply-To: <13462@nixpkgs.nixlore.dev>
-References: <13462@nixpkgs.nixlore.dev>
+Subject: Re: how to subscribe to security advisory notices for nixpkgs / nixos?
+Date: Mon, 23 May 2016 02:33:42 +0000
+Message-ID: <13515.c220875678@nixpkgs.nixlore.dev>
+In-Reply-To: <13515@nixpkgs.nixlore.dev>
+References: <13515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13462#issuecomment-219013472
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13515#issuecomment-220875678
+X-GitHub-Login: dckc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not going to work. While all the components are released, they require different versions of frameworks. 5.16, 5.19, ...
+I found a relevant nifty blog item; it even cites this issue. I suppose it's worth closing the loop:
+- [Introducing vulnix – a vulnerability scanner for NixOS](https://blog.flyingcircus.io/2016/05/20/introducing-vulnix-a-vulnerability-scanner-for-nixos/) May 20, 2016 by Maksim Bronsky
