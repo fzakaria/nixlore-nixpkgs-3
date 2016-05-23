@@ -1,36 +1,17 @@
-From: =?utf-8?q?Lengyel_Bal=C3=A1zs?= <ikervagyok@gmail.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minecraft-server: 1.9 -> 1.9.4
-Date: Mon, 23 May 2016 20:36:45 +0000
-Message-ID: <15651.patch.cf16abe9a94d@nixpkgs.nixlore.dev>
-In-Reply-To: <15651@nixpkgs.nixlore.dev>
-References: <15651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fail2ban service: add iproute in PATH
+Date: Mon, 23 May 2016 20:40:58 +0000
+Message-ID: <15638.c221089665@nixpkgs.nixlore.dev>
+In-Reply-To: <15638@nixpkgs.nixlore.dev>
+References: <15638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15651/commits/cf16abe9a94d4d64ee5c820baa7dd2d6797ad49d
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15638#issuecomment-221089665
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/minecraft-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Cherry-picked to release at 34a7a5ce98b423689bd521cc73e008e78e4c0842
 
-diff --git a/pkgs/games/minecraft-server/default.nix b/pkgs/games/minecraft-server/default.nix
-index 31e5683abc93..bcd3fcf9df20 100644
---- a/pkgs/games/minecraft-server/default.nix
-+++ b/pkgs/games/minecraft-server/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name    = "minecraft-server-${version}";
--  version = "1.9";
-+  version = "1.9.4";
- 
-   src  = fetchurl {
-     url    = "http://s3.amazonaws.com/Minecraft.Download/versions/${version}/minecraft_server.${version}.jar";
--    sha256 = "0z9sgnal55ari1dj4vac975wi9gk5hq30nhkw8155xbi1ksrg9rq";
-+    sha256 = "1ba0xb0a8vkzpl4r6dkkh4y7sk667m4y5gbyxlads16q22magzhk";
-   };
- 
-   installPhase = ''
+@Taeradan you can submit PRs against the release branch for anything you want backported (almost always stuff go into master first, though). You can also just ask for it to be cherry-picked, if that's literally all that's required.
