@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove systemd shell aliases
-Date: Mon, 23 May 2016 13:17:56 +0000
-Message-ID: <15598.c220977343@nixpkgs.nixlore.dev>
-In-Reply-To: <15598@nixpkgs.nixlore.dev>
-References: <15598@nixpkgs.nixlore.dev>
+Subject: Re: emscripten
+Date: Mon, 23 May 2016 13:43:50 +0000
+Message-ID: <15636.c220984002@nixpkgs.nixlore.dev>
+In-Reply-To: <15636@nixpkgs.nixlore.dev>
+References: <15636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15598#issuecomment-220977343
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15636#issuecomment-220984002
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me do it: 5eb0e1360a.
+joelmo and me are having a rather big discussion on IRC right now about this problem with a possible solution of adding:
+emcc as ld and also adding try linking ld to ld in clang-wrapper
+
+and things like that
