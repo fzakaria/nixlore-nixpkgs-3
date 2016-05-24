@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcre2: 10.20 -> 10.21
-Date: Tue, 24 May 2016 15:16:58 +0000
-Message-ID: <15672.c221304617@nixpkgs.nixlore.dev>
-In-Reply-To: <15672@nixpkgs.nixlore.dev>
-References: <15672@nixpkgs.nixlore.dev>
+Subject: Re: Semantically tag CVE patches
+Date: Tue, 24 May 2016 15:25:16 +0000
+Message-ID: <15660.c221307411@nixpkgs.nixlore.dev>
+In-Reply-To: <15660@nixpkgs.nixlore.dev>
+References: <15660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15672#issuecomment-221304617
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15660#issuecomment-221307411
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @ttuegel to be a potential reviewer
+Having the set of applied CVE patches available as a first-order value in the package set seems like overkill to me. Most CVEs are fixed by virtue of a version update, so there's no patch to begin with. And in those cases where a patch does exist, I'd just call the file "cve-2016-xxx.patch" or write the number in a comment behind the patch's file name.
