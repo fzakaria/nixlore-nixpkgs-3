@@ -1,23 +1,16 @@
-From: "HappyEnt" <HappyEnt@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owncloud-client: Fix "libocsync.so.0 not found" error
-Date: Tue, 24 May 2016 20:50:50 +0000
-Message-ID: <15406.c221397197@nixpkgs.nixlore.dev>
-In-Reply-To: <15406@nixpkgs.nixlore.dev>
-References: <15406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: ensure TERMINFO is set before user shells are run
+Date: Tue, 24 May 2016 22:38:28 +0000
+Message-ID: <15384.c221423091@nixpkgs.nixlore.dev>
+In-Reply-To: <15384@nixpkgs.nixlore.dev>
+References: <15384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15406#issuecomment-221397197
-X-GitHub-Login: HappyEnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15384#issuecomment-221423091
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem seems to be that the cmake hook defines `MAKE_INSTALL_LIBDIR` as `$out/lib` while the owncloud-client binary expects the library to be in lib64. Possible fixes are overwriting the hook like above or adding a additional cmakeflag, so cmake figures out the library path itself
-
-```
-cmakeFlags = [
-"-UCMAKE_INSTALL_LIBDIR"
-]; 
-```
-
-This worked for me can somebody confirm this?
+@vcunat No, I didn't... but most of our work was orthogonal, so not too much time lost here.
+@Shados I made progress about this in https://github.com/fish-shell/fish-shell/issues/3060#issuecomment-221422436. I have tested the proposed patch on nixos and it works very well. I think it is the way to go, instead of growing pam environments.
