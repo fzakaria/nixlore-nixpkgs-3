@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreswan CVE
-Date: Tue, 24 May 2016 08:39:00 +0000
-Message-ID: <15645.c221203062@nixpkgs.nixlore.dev>
-In-Reply-To: <15645@nixpkgs.nixlore.dev>
-References: <15645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xflux-gui: init at 1.1.1
+Date: Tue, 24 May 2016 08:41:10 +0000
+Message-ID: <15610.merged.1464079270@nixpkgs.nixlore.dev>
+In-Reply-To: <15610@nixpkgs.nixlore.dev>
+References: <15610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15645#issuecomment-221203062
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15610
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see we don't have the package on 16.03...
+Merged into master as a21df566e4ccd5b9a1c243ba387055b5d50c4014.
