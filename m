@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "NikolaMandic" <NikolaMandic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustc fail to build on Darwin
-Date: Tue, 24 May 2016 20:09:02 +0000
-Message-ID: <15031.c221386941@nixpkgs.nixlore.dev>
-In-Reply-To: <15031@nixpkgs.nixlore.dev>
-References: <15031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pybrain added to python packages
+Date: Tue, 24 May 2016 20:18:22 +0000
+Message-ID: <14854.c221389119@nixpkgs.nixlore.dev>
+In-Reply-To: <14854@nixpkgs.nixlore.dev>
+References: <14854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15031#issuecomment-221386941
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14854#issuecomment-221389119
+X-GitHub-Login: NikolaMandic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sirn I think this is fixed and can be closed, correct?
+closed by github for some reason while I rebased and force pushed
