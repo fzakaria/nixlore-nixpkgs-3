@@ -1,15 +1,30 @@
-From: "sheenobu" <sheenobu@users.noreply.github.com>
+From: "srp" <srp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xflux-gui: init at 1.1.1
-Date: Tue, 24 May 2016 02:49:53 +0000
-Message-ID: <15610.c221152953@nixpkgs.nixlore.dev>
-In-Reply-To: <15610@nixpkgs.nixlore.dev>
-References: <15610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/lib/build-vms.nix: respect path to access pkgs
+Date: Tue, 24 May 2016 02:52:01 +0000
+Message-ID: <15659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15610#issuecomment-221152953
-X-GitHub-Login: sheenobu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15659
+X-GitHub-Login: srp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked it all as unfree for now, so it should be ready to merge. I'll ask the xflux-gui devs and may go into IRC to ask about the philosophical issues of a free program calling out to a non-free one.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15659
+base-commit: 5c68d2d1e673de72fb97aef4e5b642faa47238c8
