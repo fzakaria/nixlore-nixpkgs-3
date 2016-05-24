@@ -1,17 +1,25 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 2.2.0 -> 2.3.0
-Date: Tue, 24 May 2016 19:40:04 +0000
-Message-ID: <15596.c221379845@nixpkgs.nixlore.dev>
-In-Reply-To: <15596@nixpkgs.nixlore.dev>
-References: <15596@nixpkgs.nixlore.dev>
+Subject: Re: systemctl --user is broken
+Date: Tue, 24 May 2016 19:49:39 +0000
+Message-ID: <15653.c221382131@nixpkgs.nixlore.dev>
+In-Reply-To: <15653@nixpkgs.nixlore.dev>
+References: <15653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15596#issuecomment-221379845
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15653#issuecomment-221382131
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Yes, that was it. I've been using it for a couple days and found no issues so far. The warnings also do not appear on my system.
-EDIT: It seem the path is verified the first time it's sourced, when the existing environment it's passed to the shell it's not; so the warning only appear in a login shell.
-@layus Thanks, I've added your changes.
+Works here too:
+
+```
+[joelmo@jmdesk:~]$ nixos-version 
+16.09pre83955.cc41cb3 (Flounder)
+
+[joelmo@jmdesk:~]$ systemctl --user
+UNIT                                LOAD   ACTIVE SUB       DES
+sys-devices-pci0000:00-0000:00:17.0-ata1-host0-target0:0:0-0:0:
+sys-devices-pci0000:00-0000:00:17.0-ata1-host0-target0:0:0-0:0:
+```
