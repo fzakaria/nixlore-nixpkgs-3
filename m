@@ -1,18 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Coq package questions
-Date: Tue, 24 May 2016 13:11:36 +0000
-Message-ID: <14829.c221263614@nixpkgs.nixlore.dev>
-In-Reply-To: <14829@nixpkgs.nixlore.dev>
-References: <14829@nixpkgs.nixlore.dev>
+Subject: Re: Transient test failures
+Date: Tue, 24 May 2016 15:12:48 +0000
+Message-ID: <14733.c221303293@nixpkgs.nixlore.dev>
+In-Reply-To: <14733@nixpkgs.nixlore.dev>
+References: <14733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14829#issuecomment-221263614
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14733#issuecomment-221303293
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No it hasn't.
-I closed it because this is not a real problem and it only resulted in a higher number of unsolved issues on the issue tracker.
-I still think that the default coq derivation should be the latest stable version.
-However, for the way coq_HEAD is managed, this seems to be quite standard and a more pervasive issue of the general Nix package management model.
+This is supposed to be fixed now: https://github.com/NixOS/nixpkgs/commit/ad29b726866b5abeed9ad05cad52995295cf4813
