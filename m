@@ -1,15 +1,15 @@
-From: "NikolaMandic" <NikolaMandic@users.noreply.github.com>
+From: "sirn" <sirn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pybrain added to python packages
-Date: Tue, 24 May 2016 20:20:31 +0000
-Message-ID: <14854.c221389665@nixpkgs.nixlore.dev>
-In-Reply-To: <14854@nixpkgs.nixlore.dev>
-References: <14854@nixpkgs.nixlore.dev>
+Subject: Re: rustc fail to build on Darwin
+Date: Tue, 24 May 2016 21:35:48 +0000
+Message-ID: <15031.c221408784@nixpkgs.nixlore.dev>
+In-Reply-To: <15031@nixpkgs.nixlore.dev>
+References: <15031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14854#issuecomment-221389665
-X-GitHub-Login: NikolaMandic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15031#issuecomment-221408784
+X-GitHub-Login: sirn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm @FRidh  I've changed this to get archive instead to clone
+Hi, I haven't tried lately. I'll test later today (since Rust take a really long time to build on my machine.)
