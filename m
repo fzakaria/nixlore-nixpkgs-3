@@ -1,44 +1,44 @@
 From: "Andrey Trachenko" <goodrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] simavr: add maintainer
-Date: Tue, 24 May 2016 21:37:56 +0000
-Message-ID: <15681.patch.d7ae272835ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] simavr: fix RPATH to include own libraries
+Date: Tue, 24 May 2016 21:37:57 +0000
+Message-ID: <15681.patch.ff64c9db060d@nixpkgs.nixlore.dev>
 In-Reply-To: <15681@nixpkgs.nixlore.dev>
 References: <15681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15681/commits/d7ae272835ba733686d0ba1230dcc2cece994ebb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15681/commits/ff64c9db060dcab3bac43f17c1f65377107488b3
 X-GitHub-Login: goodrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix                       | 1 +
- pkgs/development/tools/simavr/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/tools/simavr/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 544caabf8e44..ca417f199952 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -149,6 +149,7 @@
-   gleber = "Gleb Peregud <gleber.p@gmail.com>";
-   globin = "Robin Gloster <mail@glob.in>";
-   goibhniu = "Cillian de Róiste <cillian.deroiste@gmail.com>";
-+  goodrone = "Andrew Trachenko <goodrone@gmail.com>";
-   Gonzih = "Max Gonzih <gonzih@gmail.com>";
-   gpyh = "Yacine Hmito <yacine.hmito@gmail.com>";
-   gridaphobe = "Eric Seidel <eric@seidel.io>";
 diff --git a/pkgs/development/tools/simavr/default.nix b/pkgs/development/tools/simavr/default.nix
-index fb0c668801db..8eaeb8036258 100644
+index 8eaeb8036258..7a9484930484 100644
 --- a/pkgs/development/tools/simavr/default.nix
 +++ b/pkgs/development/tools/simavr/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-     description = "A lean and mean Atmel AVR simulator for Linux";
-     homepage    = https://github.com/buserror/simavr;
-     license     = licenses.gpl3;
--    maintainers = with maintainers; [ offline ];
-+    maintainers = with maintainers; [ goodrone ];
-   };
+@@ -5,6 +5,10 @@ stdenv.mkDerivation rec {
+   version = "1.3";
+   enableParallelBuilding = true;
  
- }
++  libPath = stdenv.lib.makeLibraryPath [
++    libelf
++  ];
++
+   src = fetchurl {
+     url = "https://github.com/buserror/simavr/archive/v${version}.tar.gz";
+     sha1 = "b1a875fb23ad819545bcb1889e5fb5470deb09c5";
+@@ -18,6 +22,10 @@ stdenv.mkDerivation rec {
+   buildFlags = "AVR_ROOT=${avrgcclibc}/avr SIMAVR_VERSION=${version}";
+   installFlags = buildFlags + " DESTDIR=$(out)";
+ 
++  postFixup = ''
++    patchelf --set-rpath "$libPath:$out/lib" "$out/bin/simavr"
++  '';
++
+   buildInputs = [ makeWrapper which git avrgcclibc libelf pkgconfig freeglut mesa ];
+ 
+   sourceRoot = ".";
