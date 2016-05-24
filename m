@@ -1,15 +1,32 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "wavewave" <wavewave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Semantically tag CVE patches
-Date: Tue, 24 May 2016 10:04:45 +0000
-Message-ID: <15660.c221223821@nixpkgs.nixlore.dev>
-In-Reply-To: <15660@nixpkgs.nixlore.dev>
-References: <15660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudnn: init at 4.0
+Date: Tue, 24 May 2016 10:18:06 +0000
+Message-ID: <15664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15660#issuecomment-221223821
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15664
+X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-one interesting note is that we look at the derivation files. those are accidentally parsable as Python (yes, haha) and we're able to introspect that. we could also look into the store paths into nix-support, too. that would actually be much more structured and less hacky than "eval" ing .drv files in Python :)
+cuDNN: NVIDIA CUDA Deep Neural Network library. 
+Nix expression for a non-free library. 
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15664
+base-commit: 41fa133548517e0351c924ff55dc818e38f4a0f4
