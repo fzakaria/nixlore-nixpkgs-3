@@ -1,15 +1,21 @@
-From: "douineauromain" <douineauromain@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mp3 contains video data, so trying to install ffmpeg
-Date: Tue, 24 May 2016 12:06:16 +0000
-Message-ID: <15666.c221248455@nixpkgs.nixlore.dev>
-In-Reply-To: <15666@nixpkgs.nixlore.dev>
-References: <15666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] box2d_2_0_1: delete expression
+Date: Tue, 24 May 2016 12:09:42 +0000
+Message-ID: <15667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15666#issuecomment-221248455
-X-GitHub-Login: douineauromain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15667
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm Sorry I don't understand why my issue was close
+###### Motivation for this change
+
+Not used anywhere, appears to be no reason to keep it around.
+
+See also #4210
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15667
+base-commit: 69b0ba26342deb11f84b2ed00947d38e1d3aa11e
