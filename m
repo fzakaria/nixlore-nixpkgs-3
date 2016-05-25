@@ -1,18 +1,15 @@
-From: "yacinehmito" <yacinehmito@users.noreply.github.com>
+From: "goodrone" <goodrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Additions to the Idris platform
-Date: Wed, 25 May 2016 21:45:16 +0000
-Message-ID: <15706.c221717534@nixpkgs.nixlore.dev>
-In-Reply-To: <15706@nixpkgs.nixlore.dev>
-References: <15706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] simavr: init at 1.3
+Date: Wed, 25 May 2016 21:52:21 +0000
+Message-ID: <15681.c221719201@nixpkgs.nixlore.dev>
+In-Reply-To: <15681@nixpkgs.nixlore.dev>
+References: <15681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15706#issuecomment-221717534
-X-GitHub-Login: yacinehmito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15681#issuecomment-221719201
+X-GitHub-Login: goodrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't seem to work that well for the `nix-shell` use case. I'll investigate and reopen when it is solved.
-
-EDIT: Apparently transitive dependencies are not handled very well.
-You need to add the full list of dependencies in the `pkgs` field of the `ipkg` file for it to work perfectly, or Idris fails to import.
+@bjornfor thank you!  I hope I've addressed these issues.
