@@ -1,23 +1,27 @@
-From: "polendri" <polendri@users.noreply.github.com>
+From: "mbakke" <mbakke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: Update to 0.13.2. Update legacy version to 0.12.25
-Date: Wed, 25 May 2016 13:14:22 +0000
-Message-ID: <15674.c221571901@nixpkgs.nixlore.dev>
-In-Reply-To: <15674@nixpkgs.nixlore.dev>
-References: <15674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] oh: 2016-03-28 -> 2016-05-23
+Date: Wed, 25 May 2016 13:21:46 +0000
+Message-ID: <15695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15674#issuecomment-221571901
-X-GitHub-Login: polendri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15695
+X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm grasping at straws as much as you are here, but every error there relates to finding the go-metrics source and this one is what seems suspect to me:
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-/nix/store/b7373bfmsvkjkd7z953ygq6gq9x53kkl-go-1.5.3/share/go/src/github.com/rcrowley/go-metrics (from $GOROOT)
-```
-
-That appears to be the path to the rcrowley/go-metrics package, so why would it not find the source in there? What do you see in that directory?
-
-Also thanks for the labels @joachifm :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15695
+base-commit: e9c86755ddf9ccf95e4e270b4ea74dfb9674c953
