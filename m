@@ -1,19 +1,37 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Additions to the Idris platform
-Date: Wed, 25 May 2016 20:09:47 +0000
-Message-ID: <15706.c221691999@nixpkgs.nixlore.dev>
-In-Reply-To: <15706@nixpkgs.nixlore.dev>
-References: <15706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Backport facetimehd updates to 16.03
+Date: Wed, 25 May 2016 20:15:38 +0000
+Message-ID: <15708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15706#issuecomment-221691999
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15708
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, sorry, I missed that this was two commits!
+###### Motivation for this change
 
-Yeah, eventually having colon separated IDRIS_LIBRARY_PATH is the obvious solution here.
+The facetimehd camera is broken on stable currently with kernel 4.5, and this patch fixes it.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Re directory scan: I think idris is the first language specific platform added since nix directory walking was available. I'm not sure why it reduces discoverability or customization, can you expand on those? You could always add overrides in default.nix, for example.
+---
+
+Fixes issues with kernels newer than 4.4.
+
+(cherry picked from commit bc93957bb5466692ddd37843f58898fde0a47831)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15708
+base-commit: ebf0815d9df5be0954d268068813f775231e903f
