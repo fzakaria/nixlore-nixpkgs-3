@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: paxmarks aren't applied
-Date: Wed, 25 May 2016 13:51:38 +0000
-Message-ID: <15492.c221582449@nixpkgs.nixlore.dev>
-In-Reply-To: <15492@nixpkgs.nixlore.dev>
-References: <15492@nixpkgs.nixlore.dev>
+Subject: Re: Cannot start Dropbox due to missing libXert
+Date: Wed, 25 May 2016 15:00:43 +0000
+Message-ID: <15356.c221604297@nixpkgs.nixlore.dev>
+In-Reply-To: <15356@nixpkgs.nixlore.dev>
+References: <15356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15492#issuecomment-221582449
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15356#issuecomment-221604297
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My experiments indicate that bash normally overwrites existing function definitions, I don't understand why that doesn't happen here. It looks like it _should_ work but doesn't ...
+Unfortunately my laptop is now also unable to run dropbox. I wonder if a GC is enough to cause it to break?
