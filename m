@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_AgdaStdlib_=E2=80=93_permission_denied_in_build?=
-Date: Wed, 25 May 2016 18:52:54 +0000
-Message-ID: <15306.c221671330@nixpkgs.nixlore.dev>
-In-Reply-To: <15306@nixpkgs.nixlore.dev>
-References: <15306@nixpkgs.nixlore.dev>
+Subject: Re: grsecurity: Out-of-box experience
+Date: Wed, 25 May 2016 19:04:10 +0000
+Message-ID: <15293.c221674567@nixpkgs.nixlore.dev>
+In-Reply-To: <15293@nixpkgs.nixlore.dev>
+References: <15293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15306#issuecomment-221671330
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15293#issuecomment-221674567
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's keep this open until the fix lands in master.
+awesome :) I will give this a test-spin as soon as I can
