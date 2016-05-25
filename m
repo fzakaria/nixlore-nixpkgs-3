@@ -1,51 +1,36 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Random test failures in nixos.tests.boot.biosUsb
-Date: Wed, 25 May 2016 09:31:20 +0000
-Message-ID: <15690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bup: add ${git} to the $PATH of the wrapper
+Date: Wed, 25 May 2016 09:47:20 +0000
+Message-ID: <15691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15690
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15691
+X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://hydra.nixos.org/build/36146783:
+###### Motivation for this change
 
-```
-machine# ISOLINUX 6.04   Copyright (C) 1994-2015 H. Peter Anvin et al
-machine# CHS: Error 0c00 reading sector 4220 (4/2/63)
-machine# EDD: Error 0c00 reading sector 4220
-error: timed out waiting for the VM to connect
-```
-
-Note: error 0c00 = unsupported track or invalid media (http://www.ctyme.com/intr/rb-0606.htm#Table234)
-
-http://hydra.nixos.org/build/36146731 reaches the syslinux menu, then hangs loading the initrd:
-
-```
-Loading /boot/bzImage... ok
-error: timed out waiting for the VM to connect
-```
-
-http://hydra.nixos.org/build/35988622:
-
-```
-machine# ISOLINUX 6.04   Copyright (C) 1994-2015 H. Peter Anvin et al
-error: timed out waiting for the VM to connect
-```
-
-http://hydra.nixos.org/build/36146446:
-
-```
-Loading /boot/bzImage... CHS: Error 0c00 reading sector 11339 (11/3/63)
-machine# EDD: Error 0c00 reading sector 11339
-error: timed out waiting for the VM to connect
-```
-
-Haven't been able to reproduce these locally, so it might be triggered by high load on the host.
-
-This may be a QEMU USB emulation issue. It doesn't appear to affect the USB UEFI boot test though.
+Current bup does not work without git also installed in the profile. This fixes that issue.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15690
+
+Otherwise, bup tries to run git from the user's PATH, which may or may not
+exist.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15691
+base-commit: 1908c90412b25fb40e52f4ac0a3b5ee778f4b70a
