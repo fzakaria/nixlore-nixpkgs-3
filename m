@@ -1,15 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: 2.9.3 -> 2.9.4 for three CVEs
-Date: Wed, 25 May 2016 19:48:04 +0000
-Message-ID: <15697.c221686151@nixpkgs.nixlore.dev>
-In-Reply-To: <15697@nixpkgs.nixlore.dev>
-References: <15697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add zoom-us package: nonfree zoom.us client
+Date: Wed, 25 May 2016 19:53:42 +0000
+Message-ID: <15607.c221687605@nixpkgs.nixlore.dev>
+In-Reply-To: <15607@nixpkgs.nixlore.dev>
+References: <15607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15697#issuecomment-221686151
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15607#issuecomment-221687605
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does seem like a regression in libxml2: https://bugzilla.gnome.org/show_bug.cgi?id=766834. That's a bit unfortunate.
+Running locally, I get:
+
+```
+➜  nixpkgs git:(6eb7a49) ✗ ./result/bin/zoom-us                                                               ~/projects/nixpkgs
+pmap: argument missing
+[CZPClientLogMgr::LogClientEnvironment] [MacAddr: 78:31:C1:BC:8A:DC][client: Linux][OS: NixOS 16.03.759.b10f61b (Emu)][Hardware: CPU Core:8 Frenquency:3.60638 G Memory size:15961MB CPU Brand:Intel(R) Core(TM) i7-4960HQ CPU @ 2.60GHz][Req ID: ]
+Linux Client Version is 2.0.49177.0430
+Graphics Card Info:: 01:00.0 VGA compatible controller: NVIDIA Corporation GK107M [GeForce GT 750M Mac Edition] (rev a1)
+pmap: argument missing
+pmap: argument missing
+pmap: argument missing
+```
+
+and then those last lines repeat forever.
