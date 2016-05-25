@@ -1,15 +1,31 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_emscripten:_revision_bump_from_1.35.4_to_1.36.4?= =?utf-8?q?,_was_tested_with_comp=E2=80=A6?=
-Date: Wed, 25 May 2016 10:24:33 +0000
-Message-ID: <15684.merged.1464171873@nixpkgs.nixlore.dev>
-In-Reply-To: <15684@nixpkgs.nixlore.dev>
-References: <15684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocaml-lwt: 2.5.0 -> 2.5.2
+Date: Wed, 25 May 2016 10:27:04 +0000
+Message-ID: <15692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15684
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15692
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f42ed51254b9ed7944114f481bebdb9d9954189.
+###### Motivation for this change
+
+Updates ocaml-lwt to the latest version. This in turn requires to update a dependency of lwt, namely ppx_tools.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15692
+base-commit: 5f42ed51254b9ed7944114f481bebdb9d9954189
