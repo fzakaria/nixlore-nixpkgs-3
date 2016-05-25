@@ -1,37 +1,28 @@
-From: "Damien Cassou" <damien@cassou.me>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpaste: 3.18.3 -> 3.18.4
-Date: Wed, 25 May 2016 16:11:46 +0000
-Message-ID: <15700.patch.6ef9dec981a7@nixpkgs.nixlore.dev>
-In-Reply-To: <15700@nixpkgs.nixlore.dev>
-References: <15700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vdirsyncer: 0.10.0 -> 0.11.0
+Date: Wed, 25 May 2016 16:23:37 +0000
+Message-ID: <15701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15700/commits/6ef9dec981a7124b301d5f47d077d9cce8545731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15701
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/3.18/misc/gpaste/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/gnome-3/3.18/misc/gpaste/default.nix b/pkgs/desktops/gnome-3/3.18/misc/gpaste/default.nix
-index fd7ecbea01ff..02d7912b3a6d 100644
---- a/pkgs/desktops/gnome-3/3.18/misc/gpaste/default.nix
-+++ b/pkgs/desktops/gnome-3/3.18/misc/gpaste/default.nix
-@@ -2,12 +2,12 @@
- , pango, gtk3, gnome3, dbus, clutter, appstream-glib, makeWrapper }:
- 
- stdenv.mkDerivation rec {
--  version = "${gnome3.version}.3";
-+  version = "${gnome3.version}.4";
-   name = "gpaste-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/Keruspe/GPaste/archive/v${version}.tar.gz";
--    sha256 = "1fyrdgsn4m3fh8450qcic243sl7llfs44cdbspwpn5zb4h2hk8rj";
-+    sha256 = "0x4yj3cdbgjys9g7d5j8ascr9y27skl5ys8csln7vsk525l12a7p";
-   };
- 
-   buildInputs = [ intltool autoreconfHook pkgconfig vala glib
+package update
+###### Things done
+- [x] Tested using sandboxing
+- Built on platform(s)
+  - [x] NixOS
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15701
+base-commit: c815844df9f96050105dd949f68653be9caafee8
