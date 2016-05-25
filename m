@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Unity3D
-Date: Mon, 23 May 2016 19:35:44 +0000
-Message-ID: <10452.c221072347@nixpkgs.nixlore.dev>
-In-Reply-To: <10452@nixpkgs.nixlore.dev>
-References: <10452@nixpkgs.nixlore.dev>
+Subject: Re: Setting networking.firewall.checkReversePath prevents DHCP server to work
+Date: Wed, 25 May 2016 10:18:31 +0000
+Message-ID: <10101.c221532260@nixpkgs.nixlore.dev>
+In-Reply-To: <10101@nixpkgs.nixlore.dev>
+References: <10101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10452#issuecomment-221072347
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10101#issuecomment-221532260
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've packaged `libcef` some time ago -- see https://github.com/NixOS/nixpkgs/pull/15648. Someone may want to try using it for Unity3D.
+@fpletz please let's fix this :) It's super annoying, I lost another 20min before I remembered the switch has to be flipped.
