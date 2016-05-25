@@ -1,16 +1,16 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "AmatCoder" <AmatCoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: ensure TERMINFO is set before user shells are run
-Date: Tue, 24 May 2016 22:38:28 +0000
-Message-ID: <15384.c221423091@nixpkgs.nixlore.dev>
-In-Reply-To: <15384@nixpkgs.nixlore.dev>
-References: <15384@nixpkgs.nixlore.dev>
+Subject: Re: paxmarks aren't applied
+Date: Wed, 25 May 2016 07:08:12 +0000
+Message-ID: <15492.c221490984@nixpkgs.nixlore.dev>
+In-Reply-To: <15492@nixpkgs.nixlore.dev>
+References: <15492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15384#issuecomment-221423091
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15492#issuecomment-221490984
+X-GitHub-Login: AmatCoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat No, I didn't... but most of our work was orthogonal, so not too much time lost here.
-@Shados I made progress about this in https://github.com/fish-shell/fish-shell/issues/3060#issuecomment-221422436. I have tested the proposed patch on nixos and it works very well. I think it is the way to go, instead of growing pam environments.
+I can confirm that deleting the dummy implementation of the paxmark function on
+`pkgs/stdenv/generic/setup.sh` ([here](https://github.com/NixOS/nixpkgs/blob/3e387c3e005c87566b5403d24c86f71f4945a79b/pkgs/stdenv/generic/setup.sh#L374)) flags are applied, so it isn't being overwritten by setup hook from `paxctl` package.
