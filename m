@@ -1,36 +1,40 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocaml-ppx_tools: 0.99.2 -> 4.02.3
-Date: Wed, 25 May 2016 10:27:05 +0000
-Message-ID: <15692.patch.31247bc5931b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocaml-lwt: 2.5.0 -> 2.5.2
+Date: Wed, 25 May 2016 10:27:06 +0000
+Message-ID: <15692.patch.f3610087453b@nixpkgs.nixlore.dev>
 In-Reply-To: <15692@nixpkgs.nixlore.dev>
 References: <15692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15692/commits/31247bc5931b10054c7b5249cec490d26c75427d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15692/commits/f3610087453bf7432756e4eb3c28ea61c5010930
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ppx_tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/lwt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ppx_tools/default.nix b/pkgs/development/ocaml-modules/ppx_tools/default.nix
-index 1fea9bbd1911..c64e84869d62 100644
---- a/pkgs/development/ocaml-modules/ppx_tools/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_tools/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, fetchzip, ocaml, findlib }:
+diff --git a/pkgs/development/ocaml-modules/lwt/default.nix b/pkgs/development/ocaml-modules/lwt/default.nix
+index e8cdc180b729..6c0d772650cf 100644
+--- a/pkgs/development/ocaml-modules/lwt/default.nix
++++ b/pkgs/development/ocaml-modules/lwt/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchzip, which, cryptopp, ocaml, findlib, ocaml_react, ocaml_ssl, libev, pkgconfig, ncurses, ocaml_oasis, ocaml_text, glib, camlp4, ppx_tools }:
  
- stdenv.mkDerivation {
--  name = "ocaml-ppx_tools-0.99.2";
-+  name = "ocaml-ppx_tools-4.02.3";
+ let
+-  version = "2.5.0";
++  version = "2.5.2";
+   inherit (stdenv.lib) optional getVersion versionAtLeast;
+   ocaml_version = getVersion ocaml;
+ in
+@@ -13,7 +13,7 @@ stdenv.mkDerivation {
+ 
    src = fetchzip {
--    url = https://github.com/alainfrisch/ppx_tools/archive/ppx_tools_0.99.2.tar.gz;
--    sha256 = "1m09r2sjcb37i4dyhpbk9n2wxkcvpib6bvairsird91fm9w0vqw7";
-+    url = https://github.com/alainfrisch/ppx_tools/archive/v4.02.3.tar.gz;
-+    sha256 = "0varkd93hgrarwwkrjp2yy735q7jqzba75sskyanmvkb576wpcxv";
+     url = "https://github.com/ocsigen/lwt/archive/${version}.tar.gz";
+-    sha256 = "0jgg51aqbnia33l7bhgirnfpqybjwzpd85qzzd9znnc1a27gv8vr";
++    sha256 = "0gmhm282r8yi0gwcv0g2s7qchkfjmhqbqf4j9frlyv665ink9kxl";
    };
  
-   buildInputs = [ ocaml findlib ];
+   buildInputs = [ ocaml_oasis pkgconfig which cryptopp ocaml findlib glib ncurses camlp4 ppx_tools ];
