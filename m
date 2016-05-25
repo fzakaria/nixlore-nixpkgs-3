@@ -1,51 +1,46 @@
 From: "laMudri" <lamudri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] agda-stdlib: 2.4.2.3 -> 0.12 (for Agda-2.5.1)
-Date: Wed, 25 May 2016 13:57:19 +0000
-Message-ID: <15696.patch.ec6e27ab1e3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] agda-prelude: 2014-09-27 -> 2016-04-18
+Date: Wed, 25 May 2016 13:57:20 +0000
+Message-ID: <15696.patch.734b5a315f3e@nixpkgs.nixlore.dev>
 In-Reply-To: <15696@nixpkgs.nixlore.dev>
 References: <15696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15696/commits/ec6e27ab1e3b7ed4a8c54013c43d9ba45d2a5620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15696/commits/734b5a315f3e3e8b1d9708e4108dc3fad8d361ce
 X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/agda/agda-stdlib/default.nix        | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/agda/agda-prelude/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/agda/agda-stdlib/default.nix b/pkgs/development/libraries/agda/agda-stdlib/default.nix
-index 2a75b1fb7000..24ba50387a4d 100644
---- a/pkgs/development/libraries/agda/agda-stdlib/default.nix
-+++ b/pkgs/development/libraries/agda/agda-stdlib/default.nix
-@@ -1,13 +1,14 @@
--{ stdenv, agda, fetchgit, ghcWithPackages }:
-+{ stdenv, agda, fetchFromGitHub, ghcWithPackages }:
+diff --git a/pkgs/development/libraries/agda/agda-prelude/default.nix b/pkgs/development/libraries/agda/agda-prelude/default.nix
+index 9b67c5dbb5bb..a2d29ff08dc8 100644
+--- a/pkgs/development/libraries/agda/agda-prelude/default.nix
++++ b/pkgs/development/libraries/agda/agda-prelude/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, agda, fetchgit }:
  
  agda.mkDerivation (self: rec {
--  version = "2.4.2.3";
-+  version = "0.12";
-   name = "agda-stdlib-${version}";
+-  version = "d598f35d88596c5a63766a7188a0c0144e467c8c";
++  version = "0dca24a81d417db2ae8fc871eccb7776f7eae952";
+   name = "agda-prelude-${version}";
  
--  src = fetchgit {
--    url = "git://github.com/agda/agda-stdlib";
--    rev = "9c9b3cb28f9a7d39a256890a1469c1a3f7fc4faf";
--    sha256 = "521899b820e70abbae7cb30008b87a2f8676bc6265b78865e42982fc2e5c972f";
-+  src = fetchFromGitHub {
-+    repo = "agda-stdlib";
-+    owner = "agda";
-+    rev = "v${version}";
-+    sha256 = "1n5hn3xa0bqyq8rjvfsfmh6z3l8rr4z3s7gyfmf3kiv9f235bnd2";
+   src = fetchgit {
+     url = "https://github.com/UlfNorell/agda-prelude.git";
+     rev = version;
+-    sha256 = "bdcffb675d0ad1bafa2b47f581b6a9b90347ae739b6218f89f365fda2cc4f8c8";
++    sha256 = "0gwfgvj96i1mx5v01bi46h567d1q1fbgvzv6z8zv91l2jhybwff5";
    };
  
-   nativeBuildInputs = [ (ghcWithPackages (self : [ self.filemanip ])) ];
-@@ -22,6 +23,6 @@ agda.mkDerivation (self: rec {
-     description = "A standard library for use with the Agda compiler";
+   topSourceDirectories = [ "src" ];
+@@ -18,6 +18,6 @@ agda.mkDerivation (self: rec {
+     description = "Programming library for Agda";
      license = stdenv.lib.licenses.mit;
      platforms = stdenv.lib.platforms.unix;
--    maintainers = with maintainers; [ jwiegley fuuzetsu ];
-+    maintainers = with maintainers; [ jwiegley fuuzetsu mudri ];
+-    maintainers = with maintainers; [ fuuzetsu ];
++    maintainers = with maintainers; [ fuuzetsu mudri ];
    };
  })
