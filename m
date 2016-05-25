@@ -1,28 +1,37 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "yacinehmito" <yacinehmito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add zoom-us package: nonfree zoom.us client
-Date: Wed, 25 May 2016 19:53:42 +0000
-Message-ID: <15607.c221687605@nixpkgs.nixlore.dev>
-In-Reply-To: <15607@nixpkgs.nixlore.dev>
-References: <15607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Additions to the Idris platform
+Date: Wed, 25 May 2016 19:53:45 +0000
+Message-ID: <15706.c221687620@nixpkgs.nixlore.dev>
+In-Reply-To: <15706@nixpkgs.nixlore.dev>
+References: <15706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15607#issuecomment-221687605
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15706#issuecomment-221687620
+X-GitHub-Login: yacinehmito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running locally, I get:
+I kept the commit messages short ; I'll detail the reasons of the second commit here.
 
+To install packages in the global scope, the platform worked fine. The problem was with nix-shell.
+Say I am developing an Idris package using NixOS. I'll create this `default.nix` file:
+``` nix
+with import <nixpkgs>;
+with pkgs.idrisPackages;
+build-idris-package {
+  name = "mypkg";
+  propagatedBuildInputs = [ prelude base ];
+}
 ```
-➜  nixpkgs git:(6eb7a49) ✗ ./result/bin/zoom-us                                                               ~/projects/nixpkgs
-pmap: argument missing
-[CZPClientLogMgr::LogClientEnvironment] [MacAddr: 78:31:C1:BC:8A:DC][client: Linux][OS: NixOS 16.03.759.b10f61b (Emu)][Hardware: CPU Core:8 Frenquency:3.60638 G Memory size:15961MB CPU Brand:Intel(R) Core(TM) i7-4960HQ CPU @ 2.60GHz][Req ID: ]
-Linux Client Version is 2.0.49177.0430
-Graphics Card Info:: 01:00.0 VGA compatible controller: NVIDIA Corporation GK107M [GeForce GT 750M Mac Edition] (rev a1)
-pmap: argument missing
-pmap: argument missing
-pmap: argument missing
-```
+Doing `nix-shell` will work only once because the hook creates an `idris-libs` folder in the root directory. If I leave the shell and do `nix-shell` again, it refuses to spawn a new shell because creating `idris-libs` fail. Adding the `-p` option silences this ; if the directory already exists, it keeps it instead of failing.
 
-and then those last lines repeat forever.
+Now, it's the symbolic links that cause problems. The hook tries to create them although some of the same name already exist. The `-f` option forces the creation of the links.
+
+With those two small changes, you can use the Idris platform locally for development without running into issues. The obvious drawback is that you should never have an `idris-libs` top-level folder. It seems reasonable (the `npm` community has the similar `node_modules` for example).
+
+I guess we could add a parameter to allow a derivation to specify the folder name. Ideally, Idris would allow multiple directories in the `IDRIS_LIBRARY_PATH` environment variable so we wouldn't need symlinks.
+
+As for the added points in the TODO list, I noticed two things:
+- The derivations don't allow a `version` attribute. It would be a nice addition.
+- Currently the script scans the directory and creates derivations automatically. This is in stark contrast with other language specific platforms in Nix where every derivation is imported explicitly in a top-level file. Your solution reduces boilerplate code but also reduces discoverability and customization.
