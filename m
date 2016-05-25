@@ -1,18 +1,25 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "yuchangyuan" <yuchangyuan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_output_path_=E2=80=98/nix/store/xyz...=E2=80=99_has_r:sha25?= =?utf-8?q?6_hash_X_when_Y_was_expected?=
-Date: Tue, 24 May 2016 22:44:39 +0000
-Message-ID: <15675.c221424310@nixpkgs.nixlore.dev>
-In-Reply-To: <15675@nixpkgs.nixlore.dev>
-References: <15675@nixpkgs.nixlore.dev>
+Subject: When enable private network, NixOS container fail to start if hostname too long
+Date: Wed, 25 May 2016 00:31:45 +0000
+Message-ID: <15682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15675#issuecomment-221424310
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15682
+X-GitHub-Login: yuchangyuan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, strange. Notice that this happens only with `linear`.....
-Oh, I noticed now that `linear` is pulled from git. I'm not sure however how would this hash change, too. Do you succe~~ss~~ed building this package?
+## Issue description
 
-EDIT: my title was invalid -- this happens with `ghc801`, not with current default GHC.
+The container will fail to start if hostname too long and privateNetwork = true.  Due the length limitation of network interface name, final created veth device name will not match "ve-$hostname", so cause container fail to start. I think we should check hostname length and warn user when this happen. 
+### Steps to reproduce
+
+Create any container on a machine which networking.hostName no less than 13 character, and enable private network.
+## Technical details
+- System: 16.03.836.aff03ae (Emu)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: 16.03.836.aff03ae
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15682
