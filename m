@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: 2.9.3 -> 2.9.4 for three CVEs
-Date: Thu, 26 May 2016 07:34:11 +0000
-Message-ID: <15697.c221798552@nixpkgs.nixlore.dev>
-In-Reply-To: <15697@nixpkgs.nixlore.dev>
-References: <15697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: fix TMUX_TMPDIR on OSX
+Date: Thu, 26 May 2016 07:35:26 +0000
+Message-ID: <15693.c221798808@nixpkgs.nixlore.dev>
+In-Reply-To: <15693@nixpkgs.nixlore.dev>
+References: <15693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15697#issuecomment-221798552
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15693#issuecomment-221798808
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat, occupational hazard. :-)
+I agree it makes more sense to tie this to directories, not OS
