@@ -1,15 +1,15 @@
-From: "lfam" <lfam@users.noreply.github.com>
+From: "wlhlm" <wlhlm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: Update to 0.13.2. Update legacy version to 0.12.25
-Date: Thu, 26 May 2016 20:12:26 +0000
-Message-ID: <15674.closed.1464293546@nixpkgs.nixlore.dev>
-In-Reply-To: <15674@nixpkgs.nixlore.dev>
-References: <15674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Manual: Explicitly mark commands that require to be run as root
+Date: Thu, 26 May 2016 20:33:54 +0000
+Message-ID: <15589.c221986380@nixpkgs.nixlore.dev>
+In-Reply-To: <15589@nixpkgs.nixlore.dev>
+References: <15589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15674
-X-GitHub-Login: lfam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15589#issuecomment-221986380
+X-GitHub-Login: wlhlm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased.
