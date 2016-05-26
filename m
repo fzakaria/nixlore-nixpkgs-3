@@ -1,38 +1,77 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] services.*ntp*: Add time-sync.target to ntp clients
-Date: Thu, 26 May 2016 03:16:52 +0000
-Message-ID: <15714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] services.*ntp*: Add time-sync.target to ntp clients
+Date: Thu, 26 May 2016 03:16:53 +0000
+Message-ID: <15714.patch.55005a633b50@nixpkgs.nixlore.dev>
+In-Reply-To: <15714@nixpkgs.nixlore.dev>
+References: <15714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15714/commits/55005a633b50ed6f8aa511c3b5d0df9835ec8fe7
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Systemd upstream recommends usage of this target for ntp clients:
-
-> **time-sync.target**
-> Services responsible for synchronizing the system clock from a remote source (such as NTP client implementations) should pull in this target and order themselves before it. All services where correct time is essential should be ordered after this unit, but not pull it in. systemd automatically adds dependencies of type After= for this target unit to all SysV init script service units with an LSB header referring to the "$time" facility.
-
-[Source](https://www.freedesktop.org/software/systemd/man/systemd.special.html#time-sync.target)
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See: https://www.freedesktop.org/software/systemd/man/systemd.special.html#time-sync.target
 ---
+ nixos/modules/services/networking/chrony.nix   | 6 ++++--
+ nixos/modules/services/networking/ntpd.nix     | 2 ++
+ nixos/modules/services/networking/openntpd.nix | 3 ++-
+ 3 files changed, 8 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15714
-base-commit: e78a99c35b046aeebbae8213321d3181cd908d4f
+diff --git a/nixos/modules/services/networking/chrony.nix b/nixos/modules/services/networking/chrony.nix
+index 1cd678e7c621..a38142b4a08f 100644
+--- a/nixos/modules/services/networking/chrony.nix
++++ b/nixos/modules/services/networking/chrony.nix
+@@ -64,7 +64,7 @@ in
+ 
+   ###### implementation
+ 
+-  config = mkIf config.services.chrony.enable {
++  config = mkIf cfg.enable {
+ 
+     # Make chronyc available in the system path
+     environment.systemPackages = [ pkgs.chrony ];
+@@ -101,12 +101,14 @@ in
+         home = stateDir;
+       };
+ 
+-    systemd.services.ntpd.enable = false;
++    systemd.services.ntpd.enable = mkForce false;
+ 
+     systemd.services.chronyd =
+       { description = "chrony NTP daemon";
+ 
+         wantedBy = [ "multi-user.target" ];
++        wants = [ "time-sync.target" ];
++        before = [ "time-sync.target" ];
+         after = [ "network.target" ];
+         conflicts = [ "ntpd.service" "systemd-timesyncd.service" ];
+ 
+diff --git a/nixos/modules/services/networking/ntpd.nix b/nixos/modules/services/networking/ntpd.nix
+index 5256fc9bc071..c8a085679280 100644
+--- a/nixos/modules/services/networking/ntpd.nix
++++ b/nixos/modules/services/networking/ntpd.nix
+@@ -82,6 +82,8 @@ in
+       { description = "NTP Daemon";
+ 
+         wantedBy = [ "multi-user.target" ];
++        wants = [ "time-sync.target" ];
++        before = [ "time-sync.target" ];
+ 
+         preStart =
+           ''
+diff --git a/nixos/modules/services/networking/openntpd.nix b/nixos/modules/services/networking/openntpd.nix
+index e53fc574fbea..a8625fa2fa91 100644
+--- a/nixos/modules/services/networking/openntpd.nix
++++ b/nixos/modules/services/networking/openntpd.nix
+@@ -64,7 +64,8 @@ in
+     systemd.services.openntpd = {
+       description = "OpenNTP Server";
+       wantedBy = [ "multi-user.target" ];
+-      wants = [ "network-online.target" ];
++      wants = [ "network-online.target" "time-sync.target" ];
++      before = [ "time-sync.target" ];
+       after = [ "dnsmasq.service" "bind.service" "network-online.target" ];
+       serviceConfig.ExecStart = "${package}/sbin/ntpd -d -f ${cfgFile} ${cfg.extraOptions}";
+     };
