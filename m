@@ -1,15 +1,15 @@
-From: "martijnvermaat" <martijnvermaat@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-utils: fix dependency on gnused in $PATH
-Date: Thu, 26 May 2016 23:36:37 +0000
-Message-ID: <15737.c222024420@nixpkgs.nixlore.dev>
-In-Reply-To: <15737@nixpkgs.nixlore.dev>
-References: <15737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcef: init at 51.0.2704.47-1414
+Date: Thu, 26 May 2016 23:39:13 +0000
+Message-ID: <15648.c222024769@nixpkgs.nixlore.dev>
+In-Reply-To: <15648@nixpkgs.nixlore.dev>
+References: <15648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15737#issuecomment-222024420
-X-GitHub-Login: martijnvermaat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15648#issuecomment-222024769
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that this assumes nothing in [amazon-grow-partition](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/amazon-grow-partition.nix) depends on `gnused`. I haven't been able to check or test this.
+Overall it may prove fairly useless to us -- for example, it's too new for Unity3D (which I've packaged per friend's request -- PR is coming) and causes segfaults, and a version which would be good for it doesn't support userns yet. If there're another use cases for it, good.
