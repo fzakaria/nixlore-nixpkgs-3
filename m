@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "martijnvermaat" <martijnvermaat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbox: [nixos-stable] use qt55, fixes #15703
-Date: Thu, 26 May 2016 23:06:56 +0000
-Message-ID: <15727.c222019892@nixpkgs.nixlore.dev>
-In-Reply-To: <15727@nixpkgs.nixlore.dev>
-References: <15727@nixpkgs.nixlore.dev>
+Subject: Re: cloud-utils: depends on sed being available as gnused
+Date: Thu, 26 May 2016 23:07:44 +0000
+Message-ID: <15736.c222020049@nixpkgs.nixlore.dev>
+In-Reply-To: <15736@nixpkgs.nixlore.dev>
+References: <15736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15727#issuecomment-222019892
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15736#issuecomment-222020049
+X-GitHub-Login: martijnvermaat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yep https://github.com/NixOS/nixpkgs/blob/e746e1ffbc8ff2283cb696ec6f0c23ce726ede87/pkgs/top-level/all-packages.nix#L14081
+cc @domenkozar as you [separated](https://github.com/NixOS/nixpkgs/commit/96be420e44338776c083224ba892795c57d730a6) cloud-utils from amazon-grow-partition.
