@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acbuild: 0.2.2 -> 0.3.0
-Date: Thu, 26 May 2016 18:34:41 +0000
-Message-ID: <15711.merged.1464287681@nixpkgs.nixlore.dev>
-In-Reply-To: <15711@nixpkgs.nixlore.dev>
-References: <15711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: fix TMUX_TMPDIR on OSX
+Date: Thu, 26 May 2016 18:51:20 +0000
+Message-ID: <15693.c221960863@nixpkgs.nixlore.dev>
+In-Reply-To: <15693@nixpkgs.nixlore.dev>
+References: <15693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15711
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15693#issuecomment-221960863
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1115efe77776c2f6b9b147d6b0ff17a2cf977b5a.
+another thing i didn't think of earlier, the linux tmux is likely broken on any non-systemd setup (nix on debian/gentoo for ex)
