@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "ChrisJefferson" <ChrisJefferson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [meta] The perfect ruby development platforms
-Date: Thu, 26 May 2016 01:22:51 +0000
-Message-ID: <13945.c221753696@nixpkgs.nixlore.dev>
-In-Reply-To: <13945@nixpkgs.nixlore.dev>
-References: <13945@nixpkgs.nixlore.dev>
+Subject: Re: error: expected function body after function declarator AVAILABLE_MAC_OS_X_VERSION_10_10_AND_LATER in IOHIDDevice.h
+Date: Thu, 26 May 2016 19:50:05 +0000
+Message-ID: <13779.c221975371@nixpkgs.nixlore.dev>
+In-Reply-To: <13779@nixpkgs.nixlore.dev>
+References: <13779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13945#issuecomment-221753696
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13779#issuecomment-221975371
+X-GitHub-Login: ChrisJefferson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will gladly take it upon myself to update the Ruby article on the wiki as I too wasted a few hours trying to be able to work on my ruby projects. I'll whip something up over the weekend and let you guys know.
+Could we, as a temporary fix, just build everything with a 10.9 set of SDKs, rather than updating some to 10.11 and leaving others at 10.9?
