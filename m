@@ -1,15 +1,20 @@
-From: "Shados" <Shados@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: ensure TERMINFO is set before user shells are run
-Date: Thu, 26 May 2016 01:00:28 +0000
-Message-ID: <15384.c221750801@nixpkgs.nixlore.dev>
-In-Reply-To: <15384@nixpkgs.nixlore.dev>
-References: <15384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Just strip everything by default, fully tested version :-)
+Date: Thu, 26 May 2016 07:34:02 +0000
+Message-ID: <15339.c221798526@nixpkgs.nixlore.dev>
+In-Reply-To: <15339@nixpkgs.nixlore.dev>
+References: <15339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15384#issuecomment-221750801
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15339#issuecomment-221798526
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the other shells already handle late terminfo/dirs changes and fish is patched to do the same, then that definitely be preferred.
+I fixed the remaining issues:
+- does not fail when the prefix is a single file (i.e. use `return 0` instead of bare `return`)
+- documented avr-gcc dontStripList.
+- really print a null-terminated string in bash (ouch!).
+
+Could it be the last iteration? I hope so :-).
