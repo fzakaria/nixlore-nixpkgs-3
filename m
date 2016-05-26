@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "dtulig" <dtulig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.*ntp*: Add time-sync.target to ntp clients
-Date: Thu, 26 May 2016 14:25:36 +0000
-Message-ID: <15714.merged.1464272736@nixpkgs.nixlore.dev>
-In-Reply-To: <15714@nixpkgs.nixlore.dev>
-References: <15714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: 0.12.23 -> 0.12.25
+Date: Thu, 26 May 2016 14:32:06 +0000
+Message-ID: <15723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15714
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15723
+X-GitHub-Login: dtulig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fbdb40ef0ce39e6605db3dfd223402636de8907.
+fixes #15633
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15723
+base-commit: ee1a10ee6b4b0a1a22e3e0dbbcf96a2d667d0685
