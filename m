@@ -1,15 +1,32 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "mbakke" <mbakke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Facetimehd-Firmware: Update, add update documentation, add myself as maintainer
-Date: Thu, 26 May 2016 21:24:09 +0000
-Message-ID: <15728.c221999104@nixpkgs.nixlore.dev>
-In-Reply-To: <15728@nixpkgs.nixlore.dev>
-References: <15728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bluez5: 5.37 -> 5.39
+Date: Thu, 26 May 2016 21:33:13 +0000
+Message-ID: <15733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15728#issuecomment-221999104
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15733
+X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc do you know of any reason it wouldn't work on unstable? If not, I say we go ahead.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I haven't tested _all_ functionality, but basic stuff works fine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15733
+base-commit: 8479e0ad84dbb79450afea9087bda0169891c35c
