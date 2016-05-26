@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oh: 2016-03-28 -> 2016-05-23
-Date: Thu, 26 May 2016 08:15:27 +0000
-Message-ID: <15695.c221806530@nixpkgs.nixlore.dev>
-In-Reply-To: <15695@nixpkgs.nixlore.dev>
-References: <15695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: fix TMUX_TMPDIR on OSX
+Date: Thu, 26 May 2016 08:16:42 +0000
+Message-ID: <15693.c221806765@nixpkgs.nixlore.dev>
+In-Reply-To: <15693@nixpkgs.nixlore.dev>
+References: <15693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15695#issuecomment-221806530
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15693#issuecomment-221806765
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you
+@peterhoeg ah ok. In either case it would be nice to not have this re-implemented over and over again. Thus my suggestion to have a function that yields the appropriate value.
+
+Does that make any sense to you?
