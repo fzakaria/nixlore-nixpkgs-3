@@ -1,18 +1,25 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "vanzef" <vanzef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Git commands fail on OS X due to Apple's custom SSH config options
-Date: Thu, 26 May 2016 21:15:43 +0000
-Message-ID: <15686.c221997029@nixpkgs.nixlore.dev>
-In-Reply-To: <15686@nixpkgs.nixlore.dev>
-References: <15686@nixpkgs.nixlore.dev>
+Subject: Sage package needs old texlive
+Date: Thu, 26 May 2016 21:22:03 +0000
+Message-ID: <15732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15686#issuecomment-221997029
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15732
+X-GitHub-Login: vanzef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It probably wouldn't be too bad to compile the OSX version of OpenSSH:
-http://opensource.apple.com/source/OpenSSH/OpenSSH-195.10.2/
+## Issue description
 
-I think we'd prefer to not have to use the builtin system library for purity reasons.
+Sage needs texlive-core-2014, which is deprecated.
+### Steps to reproduce
+
+Run `nix-build -A sage` with modern nixpkgs (i.e. from git) 
+## Technical details
+- System: NixOS: 16.09.git.1ab408e (Flounder)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: 16.09.git.8479e0a
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15732
