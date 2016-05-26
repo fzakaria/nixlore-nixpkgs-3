@@ -1,15 +1,28 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: 2.9.3 -> 2.9.4 for three CVEs
-Date: Thu, 26 May 2016 10:01:18 +0000
-Message-ID: <15697.c221829761@nixpkgs.nixlore.dev>
-In-Reply-To: <15697@nixpkgs.nixlore.dev>
-References: <15697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unbreak tmux on Mac - fixes #15693
+Date: Thu, 26 May 2016 10:06:29 +0000
+Message-ID: <15717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15697#issuecomment-221829761
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15717
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should 809aa9ca22e53fbdf52b622b45117f95001ac4f9 be reverted in the meantime? It broke the 16.03 channels.
+This should hopefully fix the breakage introduced by  https://github.com/NixOS/nixpkgs/commit/60025e35248193b37dc5f6b5f18f8eb33bea2c3c and partially addressed by #15693.
+
+cc @joachifm, @gilligan, 
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15717
+base-commit: 467cd6f3a45cc2255baf59a33e0a59cf03f06383
