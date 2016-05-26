@@ -1,20 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Just strip everything by default, fully tested version :-)
-Date: Thu, 26 May 2016 07:34:02 +0000
-Message-ID: <15339.c221798526@nixpkgs.nixlore.dev>
-In-Reply-To: <15339@nixpkgs.nixlore.dev>
-References: <15339@nixpkgs.nixlore.dev>
+Subject: Re: libmcrypt fails to build on darwin
+Date: Thu, 26 May 2016 15:33:20 +0000
+Message-ID: <15482.c221906971@nixpkgs.nixlore.dev>
+In-Reply-To: <15482@nixpkgs.nixlore.dev>
+References: <15482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15339#issuecomment-221798526
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15482#issuecomment-221906971
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed the remaining issues:
-- does not fail when the prefix is a single file (i.e. use `return 0` instead of bare `return`)
-- documented avr-gcc dontStripList.
-- really print a null-terminated string in bash (ouch!).
-
-Could it be the last iteration? I hope so :-).
+cc @copumpkin
