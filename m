@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add http-prompt
-Date: Thu, 26 May 2016 16:09:49 +0000
-Message-ID: <15563.c221917885@nixpkgs.nixlore.dev>
-In-Reply-To: <15563@nixpkgs.nixlore.dev>
-References: <15563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: fix TMUX_TMPDIR on OSX
+Date: Thu, 26 May 2016 16:15:33 +0000
+Message-ID: <15693.c221919485@nixpkgs.nixlore.dev>
+In-Reply-To: <15693@nixpkgs.nixlore.dev>
+References: <15693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15563#issuecomment-221917885
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15693#issuecomment-221919485
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed, I guess. @joachifm is it okay now?
+Alright- so to wrap things up: what do you guys suggest I should change this PR to?
