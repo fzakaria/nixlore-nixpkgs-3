@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "elasticdog" <elasticdog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez5: 5.37 -> 5.39
-Date: Thu, 26 May 2016 21:33:15 +0000
-Message-ID: <15733.c222001278@nixpkgs.nixlore.dev>
-In-Reply-To: <15733@nixpkgs.nixlore.dev>
-References: <15733@nixpkgs.nixlore.dev>
+Subject: Re: Git commands fail on OS X due to Apple's custom SSH config options
+Date: Thu, 26 May 2016 21:35:01 +0000
+Message-ID: <15686.c222001712@nixpkgs.nixlore.dev>
+In-Reply-To: <15686@nixpkgs.nixlore.dev>
+References: <15686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15733#issuecomment-222001278
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15686#issuecomment-222001712
+X-GitHub-Login: elasticdog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @ierton, @ttuegel and @aristidb to be potential reviewers
+Good point...I updated the title to reflect that it's actually SSH that is the problem. Nice find on the old patch. So essentially, the openssh derivation would need some darwin-specific changes?
