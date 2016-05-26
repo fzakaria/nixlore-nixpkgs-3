@@ -1,25 +1,15 @@
-From: "vanzef" <vanzef@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Sage package needs old texlive
-Date: Thu, 26 May 2016 21:22:03 +0000
-Message-ID: <15732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Facetimehd-Firmware: Update, add update documentation, add myself as maintainer
+Date: Thu, 26 May 2016 21:24:09 +0000
+Message-ID: <15728.c221999104@nixpkgs.nixlore.dev>
+In-Reply-To: <15728@nixpkgs.nixlore.dev>
+References: <15728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15732
-X-GitHub-Login: vanzef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15728#issuecomment-221999104
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Sage needs texlive-core-2014, which is deprecated.
-### Steps to reproduce
-
-Run `nix-build -A sage` with modern nixpkgs (i.e. from git) 
-## Technical details
-- System: NixOS: 16.09.git.1ab408e (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: 16.09.git.8479e0a
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/15732
+@grahamc do you know of any reason it wouldn't work on unstable? If not, I say we go ahead.
