@@ -1,15 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ktikz: init at 0.10
-Date: Thu, 26 May 2016 11:54:57 +0000
-Message-ID: <15647.c221850748@nixpkgs.nixlore.dev>
-In-Reply-To: <15647@nixpkgs.nixlore.dev>
-References: <15647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: 2.9.3 -> 2.9.4 for three CVEs
+Date: Thu, 26 May 2016 11:59:05 +0000
+Message-ID: <15697.c221851502@nixpkgs.nixlore.dev>
+In-Reply-To: <15697@nixpkgs.nixlore.dev>
+References: <15697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15647#issuecomment-221850748
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15697#issuecomment-221851502
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat, would you mind looking into https://github.com/NixOS/nixpkgs/pull/15647/commits/b5e08a907a9b94c1ac478636bb2ed7e74d9c2909, just to see if this is the right way to provide a texlive package ?
+Tracked down, and rebuilding 16.03-small again is scheduled.
