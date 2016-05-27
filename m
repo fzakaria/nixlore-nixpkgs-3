@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diod service: Capabilities -> CapabilityBoundingSet
-Date: Fri, 27 May 2016 22:44:04 +0000
-Message-ID: <15756.merged.1464389044@nixpkgs.nixlore.dev>
-In-Reply-To: <15756@nixpkgs.nixlore.dev>
-References: <15756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: v1.8.0 -> v1.9.0
+Date: Fri, 27 May 2016 22:45:17 +0000
+Message-ID: <15763.c222269265@nixpkgs.nixlore.dev>
+In-Reply-To: <15763@nixpkgs.nixlore.dev>
+References: <15763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15756
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15763#issuecomment-222269265
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a870979a7ff11a92b074265766888bdf4e78eb6.
+Travis times out but it builds fine locally.
