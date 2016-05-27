@@ -1,32 +1,16 @@
-From: "srp" <srp@users.noreply.github.com>
+From: "Scott R. Parish" <srparish@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: Update to latest stable and beta channel
-Date: Fri, 27 May 2016 16:43:29 +0000
-Message-ID: <15762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: Update to latest stable and beta channel
+Date: Fri, 27 May 2016 16:43:30 +0000
+Message-ID: <15762.patch.92f7fe4cdd72@nixpkgs.nixlore.dev>
+In-Reply-To: <15762@nixpkgs.nixlore.dev>
+References: <15762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15762/commits/92f7fe4cdd725da3ed4cbc2952676d0cf17e941b
 X-GitHub-Login: srp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-Stable update for security fixes
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
 
 Overview of updated versions:
 
@@ -40,54 +24,80 @@ As far as I can tell, at the moment the beta and stable channels are
 on the same version.
 
 The stable update addresses the following security issues:
-- High   CVE-2016-1672: Cross-origin bypass in extension bindings. Credit
-                        to Mariusz Mlynski.
-- High   CVE-2016-1673: Cross-origin bypass in Blink. Credit to Mariusz
-                        Mlynski.
-- High   CVE-2016-1674: Cross-origin bypass in extensions. Credit to Mariusz
-                        Mlynski.
-- High   CVE-2016-1675: Cross-origin bypass in Blink. Credit to Mariusz
-                        Mlynski.
-- High   CVE-2016-1676: Cross-origin bypass in extension bindings. Credit
-                        to Rob Wu.
-- Medium CVE-2016-1677: Type confusion in V8. Credit to Guang Gong of
-                      Qihoo 360.
-- High   CVE-2016-1678: Heap overflow in V8. Credit to Christian Holler.
-- High   CVE-2016-1679: Heap use-after-free in V8 bindings. Credit to Rob Wu.
-- High   CVE-2016-1680: Heap use-after-free in Skia. Credit to Atte Kettunen
-                        of OUSPG.
-- High   CVE-2016-1681: Heap overflow in PDFium. Credit to Aleksandar Nikolic
-                        of Cisco Talos.
-- Medium CVE-2016-1682: CSP bypass for ServiceWorker. Credit to
-                        KingstonTime.
-- Medium CVE-2016-1683: Out-of-bounds access in libxslt. Credit to Nicolas
-                        Gregoire.
-- Medium CVE-2016-1684: Integer overflow in libxslt. Credit to Nicolas
-                        Gregoire.
-- Medium CVE-2016-1685: Out-of-bounds read in PDFium. Credit to Ke Liu
-                        of Tencent's Xuanwu LAB.
-- Medium CVE-2016-1686: Out-of-bounds read in PDFium. Credit to Ke Liu
-                        of Tencent's Xuanwu LAB.
-- Medium CVE-2016-1687: Information leak in extensions. Credit to Rob Wu.
-- Medium CVE-2016-1688: Out-of-bounds read in V8. Credit to Max Korenko.
-- Medium CVE-2016-1689: Heap buffer overflow in media. Credit to Atte
-                        Kettunen of OUSPG.
-- Medium CVE-2016-1690: Heap use-after-free in Autofill. Credit to Rob Wu.
-- Low    CVE-2016-1691: Heap buffer-overflow in Skia. Credit to Atte Kettunen
-                        of OUSPG.
-- Low    CVE-2016-1692: Limited cross-origin bypass in ServiceWorker. Credit
-                        to Til Jasper Ullrich.
-- Low    CVE-2016-1693: HTTP Download of Software Removal Tool. Credit to
-                        Khalil Zhani.
-- Low    CVE-2016-1694: HPKP pins removed on cache clearance. Credit to Ryan
-                        Lester and Bryant Zadegan.
+
+  * High   CVE-2016-1672: Cross-origin bypass in extension bindings. Credit
+                          to Mariusz Mlynski.
+  * High   CVE-2016-1673: Cross-origin bypass in Blink. Credit to Mariusz
+                          Mlynski.
+  * High   CVE-2016-1674: Cross-origin bypass in extensions. Credit to Mariusz
+                          Mlynski.
+  * High   CVE-2016-1675: Cross-origin bypass in Blink. Credit to Mariusz
+                          Mlynski.
+  * High   CVE-2016-1676: Cross-origin bypass in extension bindings. Credit
+                          to Rob Wu.
+  * Medium CVE-2016-1677: Type confusion in V8. Credit to Guang Gong of
+                        Qihoo 360.
+  * High   CVE-2016-1678: Heap overflow in V8. Credit to Christian Holler.
+  * High   CVE-2016-1679: Heap use-after-free in V8 bindings. Credit to Rob Wu.
+  * High   CVE-2016-1680: Heap use-after-free in Skia. Credit to Atte Kettunen
+                          of OUSPG.
+  * High   CVE-2016-1681: Heap overflow in PDFium. Credit to Aleksandar Nikolic
+                          of Cisco Talos.
+  * Medium CVE-2016-1682: CSP bypass for ServiceWorker. Credit to
+                          KingstonTime.
+  * Medium CVE-2016-1683: Out-of-bounds access in libxslt. Credit to Nicolas
+                          Gregoire.
+  * Medium CVE-2016-1684: Integer overflow in libxslt. Credit to Nicolas
+                          Gregoire.
+  * Medium CVE-2016-1685: Out-of-bounds read in PDFium. Credit to Ke Liu
+                          of Tencent's Xuanwu LAB.
+  * Medium CVE-2016-1686: Out-of-bounds read in PDFium. Credit to Ke Liu
+                          of Tencent's Xuanwu LAB.
+  * Medium CVE-2016-1687: Information leak in extensions. Credit to Rob Wu.
+  * Medium CVE-2016-1688: Out-of-bounds read in V8. Credit to Max Korenko.
+  * Medium CVE-2016-1689: Heap buffer overflow in media. Credit to Atte
+                          Kettunen of OUSPG.
+  * Medium CVE-2016-1690: Heap use-after-free in Autofill. Credit to Rob Wu.
+  * Low    CVE-2016-1691: Heap buffer-overflow in Skia. Credit to Atte Kettunen
+                          of OUSPG.
+  * Low    CVE-2016-1692: Limited cross-origin bypass in ServiceWorker. Credit
+                          to Til Jasper Ullrich.
+  * Low    CVE-2016-1693: HTTP Download of Software Removal Tool. Credit to
+                          Khalil Zhani.
+  * Low    CVE-2016-1694: HPKP pins removed on cache clearance. Credit to Ryan
+                          Lester and Bryant Zadegan.
 
 See: http://googlechromereleases.blogspot.com/2016/05/stable-channel-update_25.html
-
 ---
+ .../networking/browsers/chromium/upstream-info.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/15762)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15762
-base-commit: 84f31ded3fb04998ff356de4244b782287cca955
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 4cc459397d3e..e633f25558b2 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -1,9 +1,9 @@
+ # This file is autogenerated from update.sh in the same directory.
+ {
+   beta = {
+-    sha256 = "0l1434wqhi6c24qyb5ysg1wnd0s9l9i1k6kh6wr3s4acrsbb7p12";
+-    sha256bin64 = "1ssw92l8zwj8x0zs5h6vxl7d7gj0lqb0x71vsazgd4d0p23nglb1";
+-    version = "51.0.2704.47";
++    sha256 = "1sgfwh2b0aw6l5v4ggk7frcy306x3ygxk81p3h6zdy5s1rpf8hxj";
++    sha256bin64 = "1kjnxxf2ak8v1akzxz46r7a7r6bhxjb2y9fhr1fqvks3m4jc5zqw";
++    version = "51.0.2704.63";
+   };
+   dev = {
+     sha256 = "0czp4p434yqr5rv3w2vypkyis13x8lc4xph8yh84r9big1ga6fqs";
+@@ -11,8 +11,8 @@
+     version = "52.0.2729.3";
+   };
+   stable = {
+-    sha256 = "1ijpbmn38znjjb3h8579x5gsclgjx122lvm0afv17gf2j3w5w4qj";
+-    sha256bin64 = "17vqvxmy6llg7dpc3pxi0qhwpm9qc9rsq8lgknhwwygvkl8g14sb";
+-    version = "50.0.2661.102";
++    sha256 = "1sgfwh2b0aw6l5v4ggk7frcy306x3ygxk81p3h6zdy5s1rpf8hxj";
++    sha256bin64 = "1kjnxxf2ak8v1akzxz46r7a7r6bhxjb2y9fhr1fqvks3m4jc5zqw";
++    version = "51.0.2704.63";
+   };
+ }
