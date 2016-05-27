@@ -1,36 +1,65 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Python: wxPython cleanup
-Date: Fri, 27 May 2016 19:31:41 +0000
-Message-ID: <15764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] Remove bittornado
+Date: Fri, 27 May 2016 19:31:42 +0000
+Message-ID: <15764.patch.63b73234029d@nixpkgs.nixlore.dev>
+In-Reply-To: <15764@nixpkgs.nixlore.dev>
+References: <15764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15764/commits/63b73234029df4e31d9a4c0788ce59847422e0eb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Several packages depend on wxPython which currently points to 2.8 which is broken. 
-This PR updates the expressions of wxPython to use buildPythonPackage, and changes the wxPython default version to 3.0. Because 2.8 is broken, it is removed.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Package is broken. Won't work with wxPython30, and wheel produced with
+buildPythonPackage cannot be installed either.
 ---
+ .../networking/p2p/bit-tornado/default.nix    | 24 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 26 deletions(-)
+ delete mode 100644 pkgs/tools/networking/p2p/bit-tornado/default.nix
 
-Fixes #14914.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15764
-base-commit: 0f8842c648c8b2604fab5d00d53dc19b89579f4f
+diff --git a/pkgs/tools/networking/p2p/bit-tornado/default.nix b/pkgs/tools/networking/p2p/bit-tornado/default.nix
+deleted file mode 100644
+index 92458b3d1459..000000000000
+--- a/pkgs/tools/networking/p2p/bit-tornado/default.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{ stdenv,fetchurl,python, wxPython, makeWrapper }:
+-stdenv.mkDerivation {
+-  name = "bit-tornado-0.3.18";
+-
+-  src = fetchurl {
+-    url = http://download2.bittornado.com/download/BitTornado-0.3.18.tar.gz;
+-    sha256 = "1q6rapidnizy8wawasirgyjl9s4lrm7mm740mc5q5sdjyl5svrnr";
+-  };
+-
+-  buildInputs = [ python wxPython makeWrapper ];
+-
+-  buildPhase = '' '';
+-  installPhase = ''
+-    python setup.py install --prefix=$out ;
+-    for i in $(cd $out/bin && ls); do
+-        wrapProgram $out/bin/$i \
+-            --prefix PYTHONPATH : "$(toPythonPath $out):$PYTHONPATH" 
+-    done
+-  '';
+-
+-  meta = {
+-    description = "Bittorrent client with IPv6 support";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5143e4a319d0..52e4f97e4c19 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -933,8 +933,6 @@ in
+     inherit (strategoPackages016) strategoxt sdf;
+   };
+ 
+-  bittornado = callPackage ../tools/networking/p2p/bit-tornado { };
+-
+   blueman = callPackage ../tools/bluetooth/blueman {
+     inherit (gnome3) dconf gsettings_desktop_schemas;
+     withPulseAudio = config.pulseaudio or true;
