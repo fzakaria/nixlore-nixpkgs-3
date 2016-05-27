@@ -1,15 +1,19 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild always downloads nix expressions when doing --upgrade
-Date: Fri, 27 May 2016 14:46:50 +0000
-Message-ID: <15755.c222165777@nixpkgs.nixlore.dev>
-In-Reply-To: <15755@nixpkgs.nixlore.dev>
-References: <15755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diod service: Capabilities -> CapabilityBoundingSet
+Date: Fri, 27 May 2016 14:47:39 +0000
+Message-ID: <15756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15755#issuecomment-222165777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15756
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If there is a problem, please clarify, otherwise the issue may be closed.
+`Capabilities` is obsolete in recent systemd and will be simply ignored.
+
+Note: this is the only service using `Capabilites`, per `git grep`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15756
+base-commit: f0de1c75b5241544eb80e05a0ed60acc6a1e27f8
