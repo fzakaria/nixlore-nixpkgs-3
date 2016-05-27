@@ -1,44 +1,40 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] google_api_python_client: 1.2 -> 1.5.1
-Date: Fri, 27 May 2016 13:08:11 +0000
-Message-ID: <15753.patch.802d2babf5e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] beancount: 2016-04-10 -> 2016-05-27
+Date: Fri, 27 May 2016 13:08:12 +0000
+Message-ID: <15753.patch.76803b1ad82f@nixpkgs.nixlore.dev>
 In-Reply-To: <15753@nixpkgs.nixlore.dev>
 References: <15753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15753/commits/802d2babf5e8d4692451e790931c344a64131f9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15753/commits/76803b1ad82fdb92cebc2e74a46007074c96d91a
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/applications/office/beancount/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 35a9f3a26230..b5af8340ac65 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10471,14 +10471,17 @@ in modules // {
+diff --git a/pkgs/applications/office/beancount/default.nix b/pkgs/applications/office/beancount/default.nix
+index 8811183dfc8f..02169b932921 100644
+--- a/pkgs/applications/office/beancount/default.nix
++++ b/pkgs/applications/office/beancount/default.nix
+@@ -1,14 +1,13 @@
+ { stdenv, fetchhg, pkgs, pythonPackages }:
  
+ pythonPackages.buildPythonApplication rec {
+-  version = "2016-04-10-b5721f1c6f01bd168a5781652e5e3167f7f8ceb3";
++  version = "2016-05-27-0d9321ab5322ced861bd7254af3fa81df5652ca0";
+   name = "beancount-${version}";
+-  namePrefix = "";
  
-   google_api_python_client = buildPythonPackage rec {
--    name = "google-api-python-client-1.2";
-+    version = "1.5.1";
-+    name = "google-api-python-client-${version}";
+   src = fetchhg {
+     url = "https://bitbucket.org/blais/beancount";
+-    rev = "b5721f1c6f01bd168a5781652e5e3167f7f8ceb3";
+-    sha256 = "10nv3p9cix7yp23a9hnq5163rpl8cfs3hv75h90ld57dc24nxzn2";
++    rev = "0d9321ab5322ced861bd7254af3fa81df5652ca0";
++    sha256 = "0kav53dlmqicb1vsf9c0ail8fxjqkyq8jqna98ckd1g7mylfzvxy";
+   };
  
-     src = pkgs.fetchurl {
--      url = "https://google-api-python-client.googlecode.com/files/google-api-python-client-1.2.tar.gz";
--      sha256 = "0xd619w71xk4ldmikxqhaaqn985rc2hy4ljgwfp50jb39afg7crw";
-+      url = "https://github.com/google/google-api-python-client/archive/v${version}.tar.gz";
-+      sha256 = "132v1rqlpzp396jr0xkaym0vw1i8kjnjy6yv9v0220jhvmwm1xaj";
-     };
- 
--    propagatedBuildInputs = with self; [ httplib2 ];
-+    propagatedBuildInputs = with self; [ httplib2 uritemplate oauth2client simplejson ];
-+
-+    buildInputs = with self; [ unittest2 mock google ];
- 
-     meta = {
-       description = "The core Python library for accessing Google APIs";
+   buildInputs = with pythonPackages; [ nose ];
