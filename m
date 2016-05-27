@@ -1,15 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incorrect rendering of `---` in Nixpkgs manual
-Date: Fri, 27 May 2016 11:15:27 +0000
-Message-ID: <15735.c222121730@nixpkgs.nixlore.dev>
-In-Reply-To: <15735@nixpkgs.nixlore.dev>
-References: <15735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] efl: 1.17.0 -> 1.17.1, elementary: 1.17.0 -> 1.17.1
+Date: Fri, 27 May 2016 11:21:34 +0000
+Message-ID: <15748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15735#issuecomment-222121730
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15748
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, we don't have that. There's not even full consensus about what formats can be used &ndash; originally it was just DocBook but a few parts are in a Markdown flavor now.
+###### Motivation for this change
+
+Update Enlightenment libraries.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15748
+base-commit: 70286f13483aac4f3d25cca2692c16e13eecb464
