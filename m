@@ -1,55 +1,33 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Add myself as maintainer for emscripten, emscripten-fastcomp.
-Date: Fri, 27 May 2016 00:13:20 +0000
-Message-ID: <15738.patch.f646b9295ea7@nixpkgs.nixlore.dev>
-In-Reply-To: <15738@nixpkgs.nixlore.dev>
-References: <15738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove nvidia-cg-toolkit as input for retroarch.
+Date: Fri, 27 May 2016 00:25:17 +0000
+Message-ID: <15739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15738/commits/f646b9295ea7a2332667f5ffeb5bd871e76982e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15739
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/emscripten-fastcomp/default.nix | 3 ++-
- pkgs/development/compilers/emscripten/default.nix          | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/development/compilers/emscripten-fastcomp/default.nix b/pkgs/development/compilers/emscripten-fastcomp/default.nix
-index 2b8761ac62d5..6256438ce5f3 100644
---- a/pkgs/development/compilers/emscripten-fastcomp/default.nix
-+++ b/pkgs/development/compilers/emscripten-fastcomp/default.nix
-@@ -35,11 +35,12 @@ stdenv.mkDerivation {
-     make
-     cp -a Release/bin $out
-   '';
-+
-   meta = with stdenv.lib; {
-     homepage = https://github.com/kripken/emscripten-fastcomp;
-     description = "emscripten llvm";
-     platforms = platforms.all;
--    maintainers = with maintainers; [ qknight ];
-+    maintainers = with maintainers; [ qknight matthewbauer ];
-     license = stdenv.lib.licenses.ncsa;
-   };
- }
-diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
-index 568e25808894..c78808b81bce 100644
---- a/pkgs/development/compilers/emscripten/default.nix
-+++ b/pkgs/development/compilers/emscripten/default.nix
-@@ -35,11 +35,12 @@ stdenv.mkDerivation {
-     echo "CLOSURE_COMPILER = '${closurecompiler}/share/java/compiler.jar'" >> $out/${appdir}/config
-     echo "JAVA = '${jre}/bin/java'" >> $out/${appdir}/config
-   '';
-+
-   meta = with stdenv.lib; {
-     homepage = https://github.com/kripken/emscripten;
-     description = "An LLVM-to-JavaScript Compiler";
-     platforms = platforms.all;
--    maintainers = with maintainers; [ qknight ];
-+    maintainers = with maintainers; [ qknight matthewbauer ];
-     license = licenses.ncsa;
-   };
- }
+---
+
+see #15707
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15739
+base-commit: 8a49ef16f19144544a76d8eee179afef88253cac
