@@ -1,34 +1,39 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Get Nix to be a supported language on travis-ci
-Date: Fri, 27 May 2016 11:52:13 +0000
-Message-ID: <15749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] casperjs: do not move the current working directory
+Date: Fri, 27 May 2016 11:56:24 +0000
+Message-ID: <15750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15749
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15750
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need 3 people to be official supported for community-supported Nix at travis-ci. This way we could use their docker container infrastructure, which is way superior of the old VM based. I'm volunteering to be one of the 3.
+###### Motivation for this change
 
-After we have 2 more Nix developers, we have to go through https://docs.travis-ci.com/user/languages/community-supported-languages/ to get it upstream.
-#### Current situation
-
-If one wants to be able to use `nix` in a project, you have to use sudo to install Nix first. For example:
-https://github.com/domenkozar/hydra-frontend/blob/master/.travis.yml
-#### After Nix being first-class citizen in travis-ci
-
-The `.travis.yml` file would be:
-
-```
-language: nix
-script: ./bin/runtests
-```
-
-That's it. Nix integration would provide an image with installed package manager and run `nix-build` in install phase.
-
-cc @copumpkin for updated before/after section
+I got build failures on my build server.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15749
+
+If `/tmp` and `/nix` are in different filesystems, this causes the `find`s in the fixup phase to fail because of a stale file handle:
+
+```
+find: cannot get current directory: No such file or directory
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15750
+base-commit: a487cacef448e3cb2b3de7eed0c1e927e301700b
