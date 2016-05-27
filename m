@@ -1,15 +1,28 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove nvidia-cg-toolkit as input for retroarch.
-Date: Fri, 27 May 2016 00:25:19 +0000
-Message-ID: <15739.c222030807@nixpkgs.nixlore.dev>
-In-Reply-To: <15739@nixpkgs.nixlore.dev>
-References: <15739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.searx: 0.8.1 -> 0.9.0
+Date: Fri, 27 May 2016 01:38:27 +0000
+Message-ID: <15740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15739#issuecomment-222030807
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15740
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edwtjo, @MP2E and @jraygauthier to be potential reviewers
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15740
+base-commit: d140dee39a7f3b4909319bb4447b6ddb7892364d
