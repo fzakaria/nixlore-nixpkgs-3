@@ -1,39 +1,49 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] Update and fix beancount
-Date: Fri, 27 May 2016 13:08:08 +0000
-Message-ID: <15753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] pythonPackages.google: init at 1.9.1
+Date: Fri, 27 May 2016 13:08:09 +0000
+Message-ID: <15753.patch.63da4ce93844@nixpkgs.nixlore.dev>
+In-Reply-To: <15753@nixpkgs.nixlore.dev>
+References: <15753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15753/commits/63da4ce938442660b7230ebc52c1c6db732c594c
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update: `beancount`. Beancount doesn't have releases, so I updated to a newer hash.
-
-This changeset introduces more packages as they are new dependencies of beancount or not-yet updated dependencies of it.
-
-I run into issues as `pythonPackages.google` does not provide `google.appengine`. Can someone help me investigate?
-
-I also added `uritemplate` which seems to be `uritemplate_py` renamed and in a new version. Maybe @pSub could help investigate what to do here. Update `uritemplate_py` or add a new package for the renamed project?
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15753
-base-commit: aa4e1093c5c0ceb2a69b8b565d9fd51c2b791136
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2406df879b8f..32054140c9ea 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10450,6 +10450,26 @@ in modules // {
+     propagatedBuildInputs = with self; [ oauth2client gdata simplejson httplib2 keyring six rsa ];
+   };
+ 
++  google = buildPythonPackage rec {
++    version = "1.9.1";
++    name = "google-${version}";
++
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/g/google/${name}.tar.gz";
++      sha256 = "0vyz8n8jpgq9hk9nrini0vsikqmi6h3xlvhfi7h6x2hjsf0kkp5d";
++    };
++
++    buildInputs = with self; [ beautifulsoup4 ];
++
++    meta = {
++      description = "Python bindings to the Google search engine";
++      homepage = "http://breakingcode.wordpress.com/";
++      license = licenses.bsd;
++      platforms = platforms.unix;
++    };
++  };
++
++
+   google_api_python_client = buildPythonPackage rec {
+     name = "google-api-python-client-1.2";
+ 
