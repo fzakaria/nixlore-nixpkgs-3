@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] config.fonts.fontdir: use runCommand instead of builderDefs
-Date: Fri, 27 May 2016 14:17:58 +0000
-Message-ID: <15668.merged.1464358678@nixpkgs.nixlore.dev>
-In-Reply-To: <15668@nixpkgs.nixlore.dev>
-References: <15668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 0.12.25 -> 0.13.4
+Date: Fri, 27 May 2016 14:31:06 +0000
+Message-ID: <15730.c222161549@nixpkgs.nixlore.dev>
+In-Reply-To: <15730@nixpkgs.nixlore.dev>
+References: <15730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15730#issuecomment-222161549
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7e7b814a95641e93543647c8777edaf16b17541.
+@pshendry it may be due to a cold package cache; I've restarted the build.
