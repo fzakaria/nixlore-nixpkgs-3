@@ -1,17 +1,15 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-app-engine-python-sdk: init at 1.9.35
-Date: Thu, 26 May 2016 04:10:55 +0000
-Message-ID: <14237.c221772879@nixpkgs.nixlore.dev>
-In-Reply-To: <14237@nixpkgs.nixlore.dev>
-References: <14237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [WIP] Force no undefined symbols in shared libraries by default
+Date: Fri, 27 May 2016 12:06:47 +0000
+Message-ID: <14379.c222129973@nixpkgs.nixlore.dev>
+In-Reply-To: <14379@nixpkgs.nixlore.dev>
+References: <14379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14237#issuecomment-221772879
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14379#issuecomment-222129973
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made a little progress by explicitly adding the sqlite3 module to `PYTHONPATH`, but that led another import failure (`time`). Appengine does some weird stuff with the python path, and I'm afraid it's a bit of a hornets' nest. I've given up.
-
-This PR is working as is. The only remaining issue was that it depends on `python27Full`. Personally I'm in favor of merging it, as it seems better than nothing to me. @FRidh, please let me know which way you'd like to go.
+Related: https://github.com/NixOS/nixpkgs/issues/15004
