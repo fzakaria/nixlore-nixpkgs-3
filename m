@@ -1,79 +1,15 @@
-From: "Redvers Davies" <red@infect.me>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mtx: init at 1.3.12
-Date: Sat, 28 May 2016 04:40:06 +0000
-Message-ID: <15769.patch.2745b5a65202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtx: init at 1.3.12
+Date: Sat, 28 May 2016 04:40:15 +0000
+Message-ID: <15769.c222289815@nixpkgs.nixlore.dev>
 In-Reply-To: <15769@nixpkgs.nixlore.dev>
 References: <15769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15769/commits/2745b5a652023ce300708d83dcc39b3e52ddd2fe
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15769#issuecomment-222289815
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix               |  1 +
- pkgs/tools/backup/mtx/default.nix | 27 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 3 files changed, 30 insertions(+)
- create mode 100644 pkgs/tools/backup/mtx/default.nix
-
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 5b517a76cd86..e0b4d77c15ea 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -306,6 +306,7 @@
-   rasendubi = "Alexey Shmalko <rasen.dubi@gmail.com>";
-   raskin = "Michael Raskin <7c6f434c@mail.ru>";
-   redbaron = "Maxim Ivanov <ivanov.maxim@gmail.com>";
-+  redvers = "Redvers Davies <red@infect.me>";
-   refnil = "Martin Lavoie <broemartino@gmail.com>";
-   relrod = "Ricky Elrod <ricky@elrod.me>";
-   renzo = "Renzo Carbonara <renzocarbonara@gmail.com>";
-diff --git a/pkgs/tools/backup/mtx/default.nix b/pkgs/tools/backup/mtx/default.nix
-new file mode 100644
-index 000000000000..bc1f584f1c02
---- /dev/null
-+++ b/pkgs/tools/backup/mtx/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  name = "mtx-1.3.12";
-+
-+  src = fetchurl {
-+    url = "mirror://gentoo/distfiles/${name}.tar.gz";
-+    sha256 = "0261c5e90b98b6138cd23dadecbc7bc6e2830235145ed2740290e1f35672d843";
-+  };
-+
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Media Changer Tools";
-+    longDescription = ''
-+      The mtx command controls single or multi-drive SCSI media changers such as
-+      tape changers, autoloaders, tape libraries, or optical media jukeboxes. It
-+      can also be used with media changers that use the 'ATTACHED' API, presuming
-+      that they properly report the MChanger bit as required by the SCSI T-10 SMC
-+      specification.
-+    '';
-+    homepage = https://sourceforge.net/projects/mtx/;
-+    license = stdenv.lib.licenses.gpl2;
-+    maintainers = [ stdenv.lib.maintainers.redvers ];
-+    platforms = stdenv.lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b4c4d163390e..adb414da13ce 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2501,6 +2501,8 @@ in
- 
-   mtr = callPackage ../tools/networking/mtr {};
- 
-+  mtx = callPackage ../tools/backup/mtx {};
-+
-   multitran = recurseIntoAttrs (let callPackage = newScope pkgs.multitran; in rec {
-     multitrandata = callPackage ../tools/text/multitran/data { };
- 
+By analyzing the blame information on this pull request, we identified @zimbatm, @edolstra and @vcunat to be potential reviewers
