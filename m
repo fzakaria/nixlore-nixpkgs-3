@@ -1,35 +1,31 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beancount: Fix and use python 3.4 instead of 3.5
-Date: Sat, 28 May 2016 11:43:51 +0000
-Message-ID: <15773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beancount: Fix and use python 3.4 instead of 3.5
+Date: Sat, 28 May 2016 11:43:52 +0000
+Message-ID: <15773.patch.3d66f1b6115e@nixpkgs.nixlore.dev>
+In-Reply-To: <15773@nixpkgs.nixlore.dev>
+References: <15773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15773/commits/3d66f1b6115ebf0b4ab1acd74dffdd1a33fd4480
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Supercedes #15753 
-
-Fixes build for `beancount` as a dependency does not build with 3.5 and beancount itself needs 3.3 or higher, 3.4 seems to work (build).
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15773
-base-commit: 113895108c2550a3cfc5e9e53cd7704927bf4b34
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 40bbe2843113..956000852edb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14940,7 +14940,7 @@ in
+   bastet = callPackage ../games/bastet {};
+ 
+   beancount = callPackage ../applications/office/beancount {
+-      pythonPackages = python3Packages;
++      pythonPackages = python34Packages;
+   };
+ 
+   beret = callPackage ../games/beret { };
