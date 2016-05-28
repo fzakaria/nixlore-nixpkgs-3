@@ -1,21 +1,18 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spaceFM's su, sudo and sudo
-Date: Sat, 28 May 2016 12:17:42 +0000
-Message-ID: <15758.c222305667@nixpkgs.nixlore.dev>
-In-Reply-To: <15758@nixpkgs.nixlore.dev>
-References: <15758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beancount: Fix and use python 3.4 instead of 3.5
+Date: Sat, 28 May 2016 12:20:03 +0000
+Message-ID: <15773.c222305770@nixpkgs.nixlore.dev>
+In-Reply-To: <15773@nixpkgs.nixlore.dev>
+References: <15773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15758#issuecomment-222305667
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15773#issuecomment-222305770
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overall agree with OP.
-
-`gksu` would become a runtime dependency of spacefm even with `echo 'graphical_su=${pkgs.gksu}/bin/gksu >> $out/etc/spacefm/spacefm.conf'` though, but that would still be fine.
-
-`--with-preferable-sudo=${pkgs.sudo}/bin/sudo` is utterly useless either way since sudo is only `setuid root` in `/var/setuid-wrappers/sudo`
-
-Would also be fine to set `--sysconfdir=/etc` and configure the file from a nixos module.
+fixed beancount on master with 
+4320b57d2e2215cc9fa338cda9e01ed4629bc650
+570b575d661c880b744df466c51d889cdb90aa36
+fbb7378ad79faeed6dc0781a5b8909c8e2fa6f55
