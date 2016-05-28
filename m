@@ -1,47 +1,33 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] beancount-pygments-lexer: init at 0.1.1
-Date: Sat, 28 May 2016 16:36:31 +0000
-Message-ID: <15785.patch.f1eddfee8698@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] Add pytest setup for fava
+Date: Sat, 28 May 2016 16:36:32 +0000
+Message-ID: <15785.patch.3f3d10622730@nixpkgs.nixlore.dev>
 In-Reply-To: <15785@nixpkgs.nixlore.dev>
 References: <15785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15785/commits/f1eddfee8698fd9093a2be79de3c050bdfef0087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15785/commits/3f3d106227309dd820919bd5427a9c839685244b
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/applications/office/fava/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8281e0a5b799..c4b1fd2f7b41 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1891,6 +1891,24 @@ in modules // {
-     };
+diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
+index 067c48de282c..5159da0406c1 100644
+--- a/pkgs/applications/office/fava/default.nix
++++ b/pkgs/applications/office/fava/default.nix
+@@ -57,6 +57,10 @@ python3Packages.buildPythonApplication rec {
+     sha256 = "1a5ws0amy2wf9vh4rxk9vn8822zfyizfprhrlnndwfps6mxd63np";
    };
  
-+  beancount-pygments-lexer = buildPythonPackage (rec {
-+    version = "0.1.2";
-+    name = "beancount-pygments-lexer-${version}";
++  buildInputs = with python3Packages; [ pytest ];
 +
-+    src = pkgs.fetchurl {
-+      url = "mirror://pypi/b/beancount-pygments-lexer/${name}.tar.gz";
-+      sha256 = "0qil39ckf6jhlgjwlxjrfphmx5zs9zhp0b92mrw99kbi06f1qcdq";
-+    };
++  checkPhase = "py.test";
 +
-+    buildInputs = with self; [ pygments ];
-+
-+    meta = {
-+      homepage = https://github.com/aumayr/beancount-pygments-lexer/;
-+      license = licenses.mit;
-+      description = "pygments-Lexer for beancount-files";
-+    };
-+  });
-+
-   beautifulsoup = buildPythonPackage (rec {
-     name = "beautifulsoup-3.2.1";
-     disabled = isPy3k;
+   propagatedBuildInputs = with python3Packages;
+     [ flask dateutil pygments livereload wheel markdown2 flaskbabel tornado
+       click
