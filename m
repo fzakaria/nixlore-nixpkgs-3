@@ -1,39 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.django: 1.7 -> 1.9
-Date: Sat, 28 May 2016 11:41:42 +0000
-Message-ID: <15772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.django: 1.7 -> 1.9
+Date: Sat, 28 May 2016 11:41:43 +0000
+Message-ID: <15772.patch.516b00270a6b@nixpkgs.nixlore.dev>
+In-Reply-To: <15772@nixpkgs.nixlore.dev>
+References: <15772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15772/commits/516b00270a6b69b3724254516b2d65487aa8e0b3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Always point to the latest version unless there is a really good reason not to.
-
-Version 1.7 was released on September 2nd, 2014. and 1.9 on December 1st, 2015, so it's about time we upgrade.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Building now at https://headcounter.org/hydra/eval/321967
-
-cc @lancelotsix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15772
-base-commit: 70286f13483aac4f3d25cca2692c16e13eecb464
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e9b63eaff721..d9f6e185cf23 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8516,7 +8516,7 @@ in modules // {
+     };
+   };
+ 
+-  django = self.django_1_7;
++  django = self.django_1_9;
+ 
+   django_gis = self.django.override rec {
+     patches = [
