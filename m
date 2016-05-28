@@ -2,14 +2,14 @@ From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo: 0.9.0 -> 0.10.0 (homu-tmp)
 Date: Sat, 28 May 2016 13:35:10 +0000
-Message-ID: <15774.c222308906@nixpkgs.nixlore.dev>
+Message-ID: <15774.closed.1464442510@nixpkgs.nixlore.dev>
 In-Reply-To: <15774@nixpkgs.nixlore.dev>
 References: <15774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15774#issuecomment-222308906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15774
 X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@the-kenny `cargo-0.10.0` builds fine for me. Thanks!
+Closed without merging.
