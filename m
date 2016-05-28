@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcef: init at 51.0.2704.47-1414
-Date: Sat, 28 May 2016 20:02:49 +0000
-Message-ID: <15648.c222327134@nixpkgs.nixlore.dev>
-In-Reply-To: <15648@nixpkgs.nixlore.dev>
-References: <15648@nixpkgs.nixlore.dev>
+Subject: Re: qbittorrent cannot open library libQt5Widgets.so.5
+Date: Sat, 28 May 2016 20:14:17 +0000
+Message-ID: <15556.c222327644@nixpkgs.nixlore.dev>
+In-Reply-To: <15556@nixpkgs.nixlore.dev>
+References: <15556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15648#issuecomment-222327134
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15556#issuecomment-222327644
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-About Unity: Yes we can, but there's a problem -- I cannot understand how can we actually find "commit number" which serves as libcef's version. From the code they calculate this with `git rev-list --count HEAD`, but the numbers that I get are a lot smaller than returned by Unity 3D's libcef, even while we can check the bundled Chromium version and definitely conclude that it's older. I suppose that it should be calculated with some different way.
-
-But this won't help us because Unity requires such an old libcef that it doesn't support user namespaces at all (they were included in chromium 43 [IIUC](https://bugs.chromium.org/p/chromium/issues/detail?id=312380) (see MovedFrom), and Unity bundles 37).
+What I have right now is that the tmp.hash/lib qt build folder has only .la and .prl files when it worked, and after that commit that folder (which ends up in the beggining of qbittorrent's rpath) actually includes the .so files, meaning qbittorrent gets linked to it.
