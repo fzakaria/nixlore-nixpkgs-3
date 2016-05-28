@@ -1,68 +1,62 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "zarelit" <zarelit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] fava: Add checkphase override, assets
-Date: Sat, 28 May 2016 16:36:37 +0000
-Message-ID: <15785.patch.fb1114d55150@nixpkgs.nixlore.dev>
-In-Reply-To: <15785@nixpkgs.nixlore.dev>
-References: <15785@nixpkgs.nixlore.dev>
+Subject: Cannot install NixOS on btrfs encrypted root
+Date: Sat, 28 May 2016 16:46:09 +0000
+Message-ID: <15786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15785/commits/fb1114d5515081fb140785f90584caae1ab38298
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15786
+X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As suggested by @Mic92 in
-https://github.com/NixOS/nixpkgs/pull/15785#issuecomment-255036164
----
- pkgs/applications/office/fava/default.nix | 29 ++++++++++++++++++-----
- 1 file changed, 23 insertions(+), 6 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
-index 2d20b17990fc..c3c28998c02d 100644
---- a/pkgs/applications/office/fava/default.nix
-+++ b/pkgs/applications/office/fava/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, pkgs, fetchurl, python3Packages }:
-+{ stdenv, pkgs, fetchurl, python3Packages, fetchFromGitHub, fetchzip, python3 }:
- 
- let
- 
-@@ -52,15 +52,32 @@ python3Packages.buildPythonApplication rec {
-   version = "1.0";
-   name = "fava-${version}";
- 
--  src = fetchurl {
-+  src = fetchFromGitHub {
-+    owner = "aumayr";
-+    repo = "fava";
-+    rev = "v${version}";
-+    sha256 = "0dm4x6z80m04r9qa55psvz7f41qnh13hnj2qhvxkrk22yqmkqrka";
-+  };
-+
-+  assets = fetchzip {
-     url = "https://github.com/aumayr/fava/releases/download/v${version}/beancount-fava-${version}.tar.gz";
--    sha256 = "1yks1vy4cskv1h4dib0zx2cl8xz4kz4qx9n8v76w3di21w2gmak3";
-+    sha256 = "1vvidwfn5882dslz6qqkkd84m7w52kd34x10qph8yhipyjv1dimc";
-   };
- 
--  buildInputs = with python3Packages; [ pytest ];
-+  buildInputs = with python3Packages; [ pytest_30 ];
-+
-+  checkPhase = ''
-+    # pyexcel is optional
-+    # the other 2 tests fail due non-unicode locales
-+    PATH=$out/bin:$PATH pytest tests \
-+      --ignore tests/test_util_excel.py \
-+      --ignore tests/test_cli.py \
-+      --ignore tests/test_translations.py \
-+  '';
- 
--  doCheck = false;
--  checkPhase = "py.test";
-+  postInstall = ''
-+    cp -r $assets/fava/static/gen $out/${python3.sitePackages}/fava/static
-+  '';
- 
-   propagatedBuildInputs = with python3Packages;
-     [ flask dateutil pygments wheel markdown2 flaskbabel tornado
+Installer is doing something wrong when installing on an encrypted btrfs root. At install time everything's okay. At boot time the following things happen:
+- User is asked for the passphrase (which is correct)
+- If the passphrase is correct it then fails complaining about not being able to mount root on /mnt-root
+- If "continue" is chosen at this point, kernel panics and no emergency shell is spawn
+### Steps to reproduce
+1. Boot the nixos-emu graphical installer
+2. Setup disk partitions like this: a small sda1 for boot, the rest goes to sda2 for use as luks container
+3. cryptsetup luksFormat /dev/sda2
+4. cryptsetup open /dev/sda2 cryptoroot
+5. format cryptoroot with mkfs.btrfs
+6. mount /dev/mapper/cryptoroot in /mnt
+7. mount /dev/sda1 in /mnt/boot (after creating the mountpoint)
+8. proceed with installation (config below)
+9. reboot
+
+Relevant parts of `configuration.nix`
+
+```
+ # Use the GRUB 2 boot loader.
+  boot.loader.grub.enable = true;
+  boot.loader.grub.version = 2;
+  # Define on which hard drive you want to install Grub.
+  boot.loader.grub.device = "/dev/sda";
+
+  # LUKS configuration
+  boot.initrd.luks.devices = [ { name = "luksroot"; device = "/dev/sda2"; } ];
+
+  fileSystems."/" =
+    { device = "/dev/mapper/luksroot";
+      fsType = "btrfs";
+    };
+
+  fileSystems."/boot" =
+    { device = "/dev/disk/by-uuid/537d95d8-0f65-41ac-9d36-79d2dd3c312f";
+      fsType = "ext2";
+    };
+```
+
+the hardware-configuration file of course has no parts about the filtesystems.
+
+following the very same procedure by changing `mkfs.btrfs` to `mkfs.ext4` makes everything work so I assume it's just a btrfs related problem
+## Technical details
+
+NixOS version: 16.03.714.69420c5 (Emu)
+16.03.714.69420c5 (Emu)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15786
