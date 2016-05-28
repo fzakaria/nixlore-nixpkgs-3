@@ -1,54 +1,17 @@
-From: "rnhmjoj" <micheleguerinirocco@me.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btfs: 2.8 -> 2.9
-Date: Sat, 28 May 2016 13:22:48 +0000
-Message-ID: <15777.patch.862ccab89cf1@nixpkgs.nixlore.dev>
-In-Reply-To: <15777@nixpkgs.nixlore.dev>
-References: <15777@nixpkgs.nixlore.dev>
+Subject: Re: qbittorrent cannot open library libQt5Widgets.so.5
+Date: Sat, 28 May 2016 13:25:28 +0000
+Message-ID: <15556.c222308484@nixpkgs.nixlore.dev>
+In-Reply-To: <15556@nixpkgs.nixlore.dev>
+References: <15556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15777/commits/862ccab89cf1adb8cbca668c8f670669b64968aa
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15556#issuecomment-222308484
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/btfs/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+I'm not really familiar with dynamic loading, but I couldn't find any evidence of it being done for qbitorrent. And grepping for Qt5Widgets gives me the following line, which I think indicates it's dynamic linking to qt as normal
 
-diff --git a/pkgs/os-specific/linux/btfs/default.nix b/pkgs/os-specific/linux/btfs/default.nix
-index 0470110fc4bf..a0197c58095b 100644
---- a/pkgs/os-specific/linux/btfs/default.nix
-+++ b/pkgs/os-specific/linux/btfs/default.nix
-@@ -1,24 +1,23 @@
--{ stdenv, fetchFromGitHub, pkgconfig, autoconf, automake,
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig,
-   python, boost, fuse, libtorrentRasterbar, curl }:
- 
- stdenv.mkDerivation rec {
-   name = "btfs-${version}";
--  version = "2.8";
-+  version = "2.9";
- 
-   src = fetchFromGitHub {
-     owner = "johang";
-     repo = "btfs";
--    rev = "0567010e553b290eaa50b1afaa717dd7656c82de";
--    sha256 = "1x3x1v7fhcfcpffprf63sb720nxci2ap2cq92jy1xd68kmshdmwd";
-+    rev = "3ee6671eca2c0e326ac38d07cab4989ebad3495c";
-+    sha256 = "0f7yc7hkfwdj9hixsyswf17yrpcpwxxb0svj5lfqcir8a45kf100";
-   };
--  
-+
-   buildInputs = [
--    pkgconfig autoconf automake boost
-+    boost autoreconfHook pkgconfig
-     fuse libtorrentRasterbar curl
-   ];
- 
--  preConfigure = ''
--    autoreconf -i
-+  preInstall = ''
-     substituteInPlace scripts/btplay \
-       --replace "/usr/bin/env python" "${python}/bin/python"
-   '';
+`../qbittorrent-3.3.4/src/Makefile:LIBS          = $(SUBLIBS) -L/nix/store/1nsz8wspax9363pmvvb4xjbcp5m7qg9g-mesa-noglu-11.1.3/lib -L/nix/store/d0j2nwz8sy89sh79i8wfvfcfnnfshvzi-boost-1.60.0/lib -L/nix/store/ks485pqry62dwddlqlbafhvjzpwzv1gv-zlib-1.2.8/lib -lz -L/nix/store/aw1mj6hvhna2nvxxgm1b23a4wq429z2k-libtorrent-rasterbar-1.0.9/lib -ltorrent-rasterbar -lboost_system -lpthread -L/run/user/1000/tmp.H5vmLWA7lN/lib -lQt5Widgets -lQt5Gui -lQt5DBus -lQt5Xml -lQt5Concurrent -lQt5Network -lQt5Core -lGL`
