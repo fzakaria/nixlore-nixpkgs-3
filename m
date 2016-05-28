@@ -1,78 +1,61 @@
 From: "Redvers Davies" <red@infect.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mtx: init at 1.3.12
-Date: Sat, 28 May 2016 16:57:50 +0000
-Message-ID: <15787.patch.057ea1dccced@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mt-st: init at 1.3
+Date: Sat, 28 May 2016 16:57:51 +0000
+Message-ID: <15787.patch.ca410642cde6@nixpkgs.nixlore.dev>
 In-Reply-To: <15787@nixpkgs.nixlore.dev>
 References: <15787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15787/commits/057ea1dccced38a05d74631b81edb1dcf2a6d119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15787/commits/ca410642cde67db23e3f74db413b3bc8520f1e4a
 X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix               |  1 +
- pkgs/tools/backup/mtx/default.nix | 27 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 3 files changed, 30 insertions(+)
- create mode 100644 pkgs/tools/backup/mtx/default.nix
+ pkgs/tools/backup/mt-st/default.nix | 23 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/tools/backup/mt-st/default.nix
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 5b517a76cd86..e0b4d77c15ea 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -306,6 +306,7 @@
-   rasendubi = "Alexey Shmalko <rasen.dubi@gmail.com>";
-   raskin = "Michael Raskin <7c6f434c@mail.ru>";
-   redbaron = "Maxim Ivanov <ivanov.maxim@gmail.com>";
-+  redvers = "Redvers Davies <red@infect.me>";
-   refnil = "Martin Lavoie <broemartino@gmail.com>";
-   relrod = "Ricky Elrod <ricky@elrod.me>";
-   renzo = "Renzo Carbonara <renzocarbonara@gmail.com>";
-diff --git a/pkgs/tools/backup/mtx/default.nix b/pkgs/tools/backup/mtx/default.nix
+diff --git a/pkgs/tools/backup/mt-st/default.nix b/pkgs/tools/backup/mt-st/default.nix
 new file mode 100644
-index 000000000000..bc1f584f1c02
+index 000000000000..0b7b7469af1b
 --- /dev/null
-+++ b/pkgs/tools/backup/mtx/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/tools/backup/mt-st/default.nix
+@@ -0,0 +1,23 @@
 +{ stdenv, fetchurl }:
 +
 +stdenv.mkDerivation rec {
-+  name = "mtx-1.3.12";
++  name = "mt-st-1.3";
 +
 +  src = fetchurl {
-+    url = "mirror://gentoo/distfiles/${name}.tar.gz";
-+    sha256 = "0261c5e90b98b6138cd23dadecbc7bc6e2830235145ed2740290e1f35672d843";
++    url = "https://github.com/iustin/mt-st/releases/download/${name}/${name}.tar.gz";
++    sha256 = "b552775326a327cdcc076c431c5cbc4f4e235ac7c41aa931ad83f94cccb9f6de";
 +  };
 +
-+  doCheck = false;
++  installFlags = [ "PREFIX=$(out)" "EXEC_PREFIX=$(out)" ];
 +
 +  meta = {
-+    description = "Media Changer Tools";
++    description = "Magnetic Tape control tools for Linux";
 +    longDescription = ''
-+      The mtx command controls single or multi-drive SCSI media changers such as
-+      tape changers, autoloaders, tape libraries, or optical media jukeboxes. It
-+      can also be used with media changers that use the 'ATTACHED' API, presuming
-+      that they properly report the MChanger bit as required by the SCSI T-10 SMC
-+      specification.
++      Fork of the standard "mt" tool with additional Linux-specific IOCTLs.
 +    '';
-+    homepage = https://sourceforge.net/projects/mtx/;
++    homepage = https://github.com/iustin/mt-st;
 +    license = stdenv.lib.licenses.gpl2;
 +    maintainers = [ stdenv.lib.maintainers.redvers ];
-+    platforms = stdenv.lib.platforms.all;
++    platforms = stdenv.lib.platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2511df503872..568e3434144d 100644
+index 568e3434144d..9a63fe7fe490 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2505,6 +2505,8 @@ in
+@@ -2507,6 +2507,8 @@ in
  
-   mtr = callPackage ../tools/networking/mtr {};
+   mtx = callPackage ../tools/backup/mtx {};
  
-+  mtx = callPackage ../tools/backup/mtx {};
++  mt-st = callPackage ../tools/backup/mt-st {};
 +
    multitran = recurseIntoAttrs (let callPackage = newScope pkgs.multitran; in rec {
      multitrandata = callPackage ../tools/text/multitran/data { };
