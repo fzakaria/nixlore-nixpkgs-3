@@ -1,56 +1,31 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mate-icon-theme: 1.6.3 -> 1.14.1
-Date: Sat, 28 May 2016 17:46:30 +0000
-Message-ID: <15788.patch.2e0c97de6ee1@nixpkgs.nixlore.dev>
-In-Reply-To: <15788@nixpkgs.nixlore.dev>
-References: <15788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] apache-kafka: 0.8.2.1 -> 0.9.0.1 (keep both around temporarily)
+Date: Sat, 28 May 2016 17:51:45 +0000
+Message-ID: <15789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15788/commits/2e0c97de6ee1370f3a02a7f0a6efcc71e6769a13
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15789
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/themes/mate-icon-theme/default.nix | 22 +++++++++++++-------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/misc/themes/mate-icon-theme/default.nix b/pkgs/misc/themes/mate-icon-theme/default.nix
-index 6749b5e4c392..f68c8b403eec 100644
---- a/pkgs/misc/themes/mate-icon-theme/default.nix
-+++ b/pkgs/misc/themes/mate-icon-theme/default.nix
-@@ -1,19 +1,25 @@
--{ stdenv, fetchurl, pkgconfig, intltool, gtk2, iconnamingutils }:
-+{ stdenv, fetchurl, pkgconfig, intltool, iconnamingutils, hicolor_icon_theme }:
- 
--stdenv.mkDerivation {
--  name = "mate-icon-theme-1.6.3";
-+stdenv.mkDerivation rec {
-+  name = "mate-icon-theme-${version}";
-+  version = "${major-ver}.${minor-ver}";
-+  major-ver = "1.14";
-+  minor-ver = "0";
- 
-   src = fetchurl {
--    url = "http://pub.mate-desktop.org/releases/1.6/mate-icon-theme-1.6.3.tar.xz";
--    sha256 = "1r3qkx4k9svmxdg453r9d3hs47cgagxsngzi8rp6yry0c9bw5r5w";
-+    url = "http://pub.mate-desktop.org/releases/${major-ver}/${name}.tar.xz";
-+    sha256 = "1d8y4vlna8higz05mc01srrgspxmzw04vh3hyzcd9ms603njpfqm";
-   };
- 
--  buildInputs = [ pkgconfig intltool gtk2 iconnamingutils ];
-+  nativeBuildInputs = [ pkgconfig intltool iconnamingutils ];
-+
-+  buildInputs = [ hicolor_icon_theme ];
- 
-   meta = {
-     description = "Icon themes from MATE";
-     homepage = "http://mate-desktop.org";
--    license = stdenv.lib.licenses.gpl2;
--    platforms = stdenv.lib.platforms.linux;
-+    license = stdenv.lib.licenses.lgpl3;
-+    platforms = stdenv.lib.platforms.unix;
-+    maintainers = [ stdenv.lib.maintainers.romildo ];
-   };
- }
+---
+
+Closes: #15642
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15789
+base-commit: 0af8c1f8b8cdeadf97a4ccd8e20f04bc66a635e7
