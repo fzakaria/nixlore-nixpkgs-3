@@ -1,16 +1,15 @@
-From: "dckc" <dckc@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: how to subscribe to security advisory notices for nixpkgs / nixos?
-Date: Mon, 23 May 2016 02:33:42 +0000
-Message-ID: <13515.c220875678@nixpkgs.nixlore.dev>
-In-Reply-To: <13515@nixpkgs.nixlore.dev>
-References: <13515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] you-get: init at 0.4.293
+Date: Sat, 28 May 2016 21:37:32 +0000
+Message-ID: <13487.c222330817@nixpkgs.nixlore.dev>
+In-Reply-To: <13487@nixpkgs.nixlore.dev>
+References: <13487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13515#issuecomment-220875678
-X-GitHub-Login: dckc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13487#issuecomment-222330817
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found a relevant nifty blog item; it even cites this issue. I suppose it's worth closing the loop:
-- [Introducing vulnix – a vulnerability scanner for NixOS](https://blog.flyingcircus.io/2016/05/20/introducing-vulnix-a-vulnerability-scanner-for-nixos/) May 20, 2016 by Maksim Bronsky
+Made obsolete by 1e84b0c070eabcacc5ab5a25c4606af0837a9f6a
