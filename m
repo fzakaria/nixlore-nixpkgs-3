@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSUserEnv: fix for when libc doesn't have lib64 folder
-Date: Sat, 28 May 2016 10:59:13 +0000
-Message-ID: <15757.c222302748@nixpkgs.nixlore.dev>
-In-Reply-To: <15757@nixpkgs.nixlore.dev>
-References: <15757@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage fails with cargo 0.10.0
+Date: Sat, 28 May 2016 11:02:18 +0000
+Message-ID: <15767.c222302863@nixpkgs.nixlore.dev>
+In-Reply-To: <15767@nixpkgs.nixlore.dev>
+References: <15767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15757#issuecomment-222302748
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15767#issuecomment-222302863
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/15033 has been closed; is this still relevant?
+@dvc94ch I'll give it a try, thanks.
