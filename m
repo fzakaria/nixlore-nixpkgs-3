@@ -1,33 +1,44 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "Marc Scholten" <marc@pedigital.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libmcrypt: Fixed missing nmedit on darwin
-Date: Sat, 28 May 2016 12:43:02 +0000
-Message-ID: <15775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libmcrypt: Fixed missing nmedit on darwin
+Date: Sat, 28 May 2016 12:43:03 +0000
+Message-ID: <15775.patch.944cec76b0d3@nixpkgs.nixlore.dev>
+In-Reply-To: <15775@nixpkgs.nixlore.dev>
+References: <15775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15775/commits/944cec76b0d38a3b85e246bd57677e4ebe809adb
 X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This change fixes `libmcrypt` not building on OS X (see #15482). It does by adding the missing `nmedit` dependency which is distributed via the OS X `cctools`.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS (not affected by this change)
-  - [x] OS X
-  - [ ] Linux (not affected by this change)
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libmcrypt/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15775
-base-commit: 5086a9c41eb96858cbd9df7d0ea4f5565d49f5b6
+diff --git a/pkgs/development/libraries/libmcrypt/default.nix b/pkgs/development/libraries/libmcrypt/default.nix
+index afa661617318..2ce11b998a1a 100644
+--- a/pkgs/development/libraries/libmcrypt/default.nix
++++ b/pkgs/development/libraries/libmcrypt/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, disablePosixThreads ? false }:
++{ stdenv, fetchurl, darwin, disablePosixThreads ? false }:
+ 
+ with stdenv.lib;
+ 
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0gipgb939vy9m66d3k8il98rvvwczyaw2ixr8yn6icds9c3nrsz4";
+   };
+ 
+-  buildInputs = [];
++  buildInputs = optional stdenv.isDarwin darwin.cctools;
+ 
+   configureFlags = optional disablePosixThreads
+     [ "--disable-posix-threads" ];
+@@ -19,5 +19,6 @@ stdenv.mkDerivation rec {
+     description = "Replacement for the old crypt() package and crypt(1) command, with extensions";
+     homepage = http://mcrypt.sourceforge.net;
+     license = "GPL";
++    platforms = platforms.all;
+   };
+ }
