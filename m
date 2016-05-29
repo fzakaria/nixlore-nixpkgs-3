@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt libraries shouldn't end up in system-path
-Date: Sat, 28 May 2016 20:11:05 +0000
-Message-ID: <15498.c222327517@nixpkgs.nixlore.dev>
-In-Reply-To: <15498@nixpkgs.nixlore.dev>
-References: <15498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] wine-unstable: 1.9.7 -> 1.9.11; add optional dependencies; opencl-icd: init; refactor flags
+Date: Sun, 29 May 2016 08:48:52 +0000
+Message-ID: <15367.c222349736@nixpkgs.nixlore.dev>
+In-Reply-To: <15367@nixpkgs.nixlore.dev>
+References: <15367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15498#issuecomment-222327517
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15367#issuecomment-222349736
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yay! Sounds nice, what do you think of patching Qt to search plugins in /run/current-system/sw/lib/qt${major}.${minor} (or alike)?
-
-We could do that. The only thing that should be loaded from `$NIX_PROFILES/lib/qt-5.x` is input methods, though; Qt upstream claims that building input methods with the latest available Qt is good enough, in which case all Qt 5 versions could simply load input methods from `$NIX_PROFILES/lib/qt5`. I think I will try the simpler approach first, but keeping such a patch in mind if we encounter trouble.
+I refactored wine's build expression to have a flag for everything, that's optional. Default flags are slightly less than in the original expression. I hope that this won't break any dependent, but it seems pretty reasonable, in that it includes widely used features like tls, curses, alsa, opengl and image formats.
