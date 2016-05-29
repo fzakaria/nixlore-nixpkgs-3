@@ -1,31 +1,17 @@
-From: "sephalon" <sephalon@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: neovim fails to enable syntax highlighting as non-root user
-Date: Sun, 29 May 2016 14:54:56 +0000
-Message-ID: <15805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Unity3D package
+Date: Sun, 29 May 2016 15:12:18 +0000
+Message-ID: <15793.c222365672@nixpkgs.nixlore.dev>
+In-Reply-To: <15793@nixpkgs.nixlore.dev>
+References: <15793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15805
-X-GitHub-Login: sephalon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15793#issuecomment-222365672
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+After some testing (thanks @lolwat97) and fixing emerging issues it appears to be ready (at least basic scene, compilation and Asset Store are reported to work). Notice that MonoDevelop is split into a separate `unity3d.monodevelop` output which can be installed ordinarily (via `environmentPackages`, for example). Given that there were several persons interested in #10452 I suggest we move on and merge this. I'll do it in several days unless someone objects.
 
-If you try to enable syntax highlighting (`syntax on`) in neovim as a _non-root_ user, it fails with the following error message:
-
-```
-Error detected while processing "/nix/store/xq1gr3ja50cy5mss95515vxv5srb50fg-neovim-0.1.3/share/nvim/runtime/syntax/syntax.vim":
-line   42:
-E216: No such group or event: filetypedetect BufRead
-```
-### Steps to reproduce
-
-Execute `:syntax on` as non-root user in neovim.
-## Technical details
-- System: 16.09.git.0b7e6deM (Flounder)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: "16.09.git.0b7e6deM"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/15805
+Current problems with building our own libcef: https://github.com/NixOS/nixpkgs/pull/15648#issuecomment-222320370. When it's resolved we can drop the NixOS service.
