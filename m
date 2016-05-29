@@ -1,20 +1,40 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add python.withPackages function
-Date: Sun, 29 May 2016 12:52:25 +0000
-Message-ID: <15801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] casperjs: do not move the current working directory
+Date: Sun, 29 May 2016 12:55:20 +0000
+Message-ID: <15802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15801
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15802
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In Haskell there is a `ghc.withPackages` function, that builds a ghc derivation that knows about specific packages. I suggest that we add a similar function to python, which could be used like this:
-```
-with (import <nixpkgs> {}); python3.withPackages (ps: [ps.dbus ps.pygobject3 ...])
-```
-This has multiple benefits: first, it is easier than the `buildEnv` version (in my personal opinion. For example, in the buildEnv version, I have to remember that the attribute to override is called `extraLibs` and it also is not as obvious as a simple function IMO). The second advantage is that it's similar to the Haskell packaging, so users that use both Haskell and Python don't have to remember two ways to do the same thing.
+###### Motivation for this change
+
+same as https://github.com/NixOS/nixpkgs/pull/15750, but use cp instead of mv
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15801
+
+If /tmp and /nix are in different filesystems, this causes the `find`s
+in the fixup phase to fail because of a stale file handle:
+
+```
+find: cannot get current directory: No such file or directory
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15802
+base-commit: 586dd54199bab702dfee73af2ac6a020f14dfcd6
