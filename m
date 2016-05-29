@@ -1,15 +1,17 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc: can't cross compile
-Date: Sun, 29 May 2016 15:23:21 +0000
-Message-ID: <14664.c222366188@nixpkgs.nixlore.dev>
-In-Reply-To: <14664@nixpkgs.nixlore.dev>
-References: <14664@nixpkgs.nixlore.dev>
+Subject: Re: gcc-5.3.0-lib contains 32 bit libs in lib64 and breaks buildFHSUserEnv/buildFHSChrootEnv
+Date: Sun, 29 May 2016 18:25:46 +0000
+Message-ID: <15033.c222375111@nixpkgs.nixlore.dev>
+In-Reply-To: <15033@nixpkgs.nixlore.dev>
+References: <15033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14664#issuecomment-222366188
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15033#issuecomment-222375111
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it was just the native `strip` being used explicitly in postInstall when the automatic crossStrip was going to run anyway. I'm still confused about how/why strip does this, but whatever. I'll collect everything into commits for a PR.
+@vcunat Do I understand correctly that `gcc_multi.cc.lib` doesn't contain 64-bit libraries now at all?
+
+EDIT: Also, what is the difference between it and `pkgsi686Linux.gcc.cc.lib`?
