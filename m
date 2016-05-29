@@ -1,17 +1,25 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Unity3D package
-Date: Sun, 29 May 2016 15:12:18 +0000
-Message-ID: <15793.c222365672@nixpkgs.nixlore.dev>
-In-Reply-To: <15793@nixpkgs.nixlore.dev>
-References: <15793@nixpkgs.nixlore.dev>
+Subject: Re: neovim fails to enable syntax highlighting as non-root user
+Date: Sun, 29 May 2016 15:13:37 +0000
+Message-ID: <15805.c222365727@nixpkgs.nixlore.dev>
+In-Reply-To: <15805@nixpkgs.nixlore.dev>
+References: <15805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15793#issuecomment-222365672
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15805#issuecomment-222365727
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After some testing (thanks @lolwat97) and fixing emerging issues it appears to be ready (at least basic scene, compilation and Asset Store are reported to work). Notice that MonoDevelop is split into a separate `unity3d.monodevelop` output which can be installed ordinarily (via `environmentPackages`, for example). Given that there were several persons interested in #10452 I suggest we move on and merge this. I'll do it in several days unless someone objects.
+I don't know which version that is. I tried removing the "M", but still git doesn't recognize that commit.
 
-Current problems with building our own libcef: https://github.com/NixOS/nixpkgs/pull/15648#issuecomment-222320370. When it's resolved we can drop the NixOS service.
+I tried it on latest master branch (8d1fec55f68ffb20a4f1cf96cf444160236542db):
+
+```
+$ nix-build -A neovim && ./result/bin/nvim README.md   # open nixpkgs README file
+```
+
+Then I type `:syntax on`. I see syntax highlight appear, but no error message.
+
+(Btw, my neovim is unconfigured, I have nothing in ~/.config/nvim.)
