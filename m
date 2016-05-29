@@ -1,23 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pitivi runtime error on master
-Date: Sun, 29 May 2016 20:20:00 +0000
-Message-ID: <15812.c222380545@nixpkgs.nixlore.dev>
-In-Reply-To: <15812@nixpkgs.nixlore.dev>
-References: <15812@nixpkgs.nixlore.dev>
+Subject: Re: steam-run build failure on master
+Date: Sun, 29 May 2016 20:23:44 +0000
+Message-ID: <15811.c222380724@nixpkgs.nixlore.dev>
+In-Reply-To: <15811@nixpkgs.nixlore.dev>
+References: <15811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15812#issuecomment-222380545
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15811#issuecomment-222380724
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried updating to latest dev version (0.95-430), but it has grown a new (hard) dependency:
-
-```
-$ PYTHONPATH= ./result/bin/pitivi 
-ERROR - The following hard dependencies are unmet:
-==================================================
-- GstTranscoder not found on the system
-...
-```
+Fixed by https://github.com/NixOS/nixpkgs/commit/1b2139b3e2cda13c6816bafd22871ac60ddf83ac
