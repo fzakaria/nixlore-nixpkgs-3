@@ -1,19 +1,29 @@
-From: "mbucc" <mbucc@users.noreply.github.com>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cannot build inkscape on osx
-Date: Sun, 29 May 2016 03:03:14 +0000
-Message-ID: <15768.c222340075@nixpkgs.nixlore.dev>
-In-Reply-To: <15768@nixpkgs.nixlore.dev>
-References: <15768@nixpkgs.nixlore.dev>
+Subject: docker does not build with systemd 230 (unstable branch)
+Date: Sun, 29 May 2016 04:21:17 +0000
+Message-ID: <15796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15768#issuecomment-222340075
-X-GitHub-Login: mbucc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15796
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do I test this patch?
+### Steps to reproduce
 
-Patch /nix/store/phqb57liyaqm9jxlawk47y3d97whq2bv-nixpkgs-16.09pre83147.df89584/nixpkgs/pkgs/development/libraries/cairo/default.nix and then retry install?
+nix-shell -p docker
+## Technical details
 
-Or Fork and modify NixPkgs per https://nixos.org/wiki/Nix_Modifying_Packages?
+[anders@gurney:~]
+$ nixos-version
+16.09.git.ef7e753 (Flounder)
+[anders@gurney:~]
+$ nix-env --version
+nix-env (Nix) 1.11.2
+[anders@gurney:~]
+$ nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
+"16.09.git.ef7e753"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15796
