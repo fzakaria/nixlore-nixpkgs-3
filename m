@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xxkb: Split into multiple outputs
-Date: Sun, 29 May 2016 16:53:39 +0000
-Message-ID: <15809.c222370670@nixpkgs.nixlore.dev>
-In-Reply-To: <15809@nixpkgs.nixlore.dev>
-References: <15809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containers: Create an empty machine-id file
+Date: Sun, 29 May 2016 17:41:16 +0000
+Message-ID: <15808.c222372874@nixpkgs.nixlore.dev>
+In-Reply-To: <15808@nixpkgs.nixlore.dev>
+References: <15808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15809#issuecomment-222370670
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15808#issuecomment-222372874
+X-GitHub-Login: kampfschlaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I personally doubt if it's really worth splitting away a single 11 KiB file.
+:+1:
