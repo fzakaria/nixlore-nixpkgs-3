@@ -1,15 +1,16 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perlPackages.X11XCB no longer builds. Holds back nixos-unstable.
-Date: Sun, 29 May 2016 11:04:05 +0000
-Message-ID: <15771.c222354846@nixpkgs.nixlore.dev>
-In-Reply-To: <15771@nixpkgs.nixlore.dev>
-References: <15771@nixpkgs.nixlore.dev>
+Subject: Reduce Elm closure
+Date: Sun, 29 May 2016 11:23:43 +0000
+Message-ID: <15800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15771#issuecomment-222354846
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15800
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tnx!
+It's around 1400MB atm: http://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.elmPackages.elm-compiler.x86_64-linux#tabs-charts
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15800
