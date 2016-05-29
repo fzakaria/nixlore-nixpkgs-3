@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSUserEnv: fix for when libc doesn't have lib64 folder
-Date: Sun, 29 May 2016 20:24:55 +0000
-Message-ID: <15757.closed.1464553495@nixpkgs.nixlore.dev>
-In-Reply-To: <15757@nixpkgs.nixlore.dev>
-References: <15757@nixpkgs.nixlore.dev>
+Subject: Re: steam-run build failure on master
+Date: Sun, 29 May 2016 20:26:32 +0000
+Message-ID: <15811.c222380853@nixpkgs.nixlore.dev>
+In-Reply-To: <15811@nixpkgs.nixlore.dev>
+References: <15811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15757
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15811#issuecomment-222380853
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks!
