@@ -1,36 +1,38 @@
-From: "dwenaus" <dwenaus@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: error when installing php
-Date: Sun, 29 May 2016 23:24:32 +0000
-Message-ID: <15818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fish: patch to honor late terminfo
+Date: Sun, 29 May 2016 23:33:43 +0000
+Message-ID: <15819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15818
-X-GitHub-Login: dwenaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15819
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-php does not install. no version in fact. 
-### Steps to reproduce
-
-$ nix-env -i php
-## Technical details
-
-result:
-installing ‘php-7.0.5’
-error: Package ‘uw-imap-2007f’ in ‘/nix/store/phqb57liyaqm9jxlawk47y3d97whq2bv-nixpkgs-16.09pre83147.df89584/nixpkgs/pkgs/tools/networking/uwimap/default.nix:39’ is not supported on ‘x86_64-darwin’, refusing to evaluate.
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.nixpkgs/config.nix.
-- System: OS X 10.11.4
-- Nix version: 1.11.2
-- Nixpkgs version: "16.09pre83147.df89584"
+Fix #15384 at the root instead of setting env vars higher in the hierarchy.
+It allos to use fish as a login shell with custom terminals (and TERMINFO).
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15818
+
+@Shados, would you mind reviewing this PR ? It works for me on my remote server. 
+
+This is a port of https://github.com/fish-shell/fish-shell/pull/3071 to the packaged fish version.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15819
+base-commit: d18ba0f50d63c987b874acd086ecf848cecc5542
