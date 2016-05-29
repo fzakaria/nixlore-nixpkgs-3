@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cannot build inkscape on osx
-Date: Sun, 29 May 2016 07:06:59 +0000
-Message-ID: <15768.c222346294@nixpkgs.nixlore.dev>
-In-Reply-To: <15768@nixpkgs.nixlore.dev>
-References: <15768@nixpkgs.nixlore.dev>
+Subject: Re: supercollider does not build on unstable
+Date: Sun, 29 May 2016 07:12:58 +0000
+Message-ID: <15797.c222346484@nixpkgs.nixlore.dev>
+In-Reply-To: <15797@nixpkgs.nixlore.dev>
+References: <15797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15768#issuecomment-222346294
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15797#issuecomment-222346484
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can't/shouldn't modify `/nix/store/**`. You can copy that or use git to get a nixpkgs tree, and then apply the patch. Some steps from http://nixos.org/nixpkgs/manual/#chap-quick-start might be useful if you don't know about them. (It's better to use the manuals than the wiki.)
+you use supercollider @magnetophon ?
