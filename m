@@ -1,15 +1,28 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "artuuge" <artuuge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NAT module: allow hot rules replace after `nixos-rebuild switch`
-Date: Mon, 30 May 2016 15:38:53 +0000
-Message-ID: <15815.c222516869@nixpkgs.nixlore.dev>
-In-Reply-To: <15815@nixpkgs.nixlore.dev>
-References: <15815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudnn: init at 4.0
+Date: Mon, 30 May 2016 15:55:14 +0000
+Message-ID: <15664.c222519531@nixpkgs.nixlore.dev>
+In-Reply-To: <15664@nixpkgs.nixlore.dev>
+References: <15664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15815#issuecomment-222516869
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15664#issuecomment-222519531
+X-GitHub-Login: artuuge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately I am not able to write test that involves `nixos-rebuild`. I've looked at `installer.nix` test, but couldn't extract the essentials (SSL CA cert errors, nixpkgs not found errors, curl errors), so I can't currently prove my point.
+There is an additional dependency on the `cudatoolkit` package.
+ Once everything is unpacked and installed, the file `$out/include/cudnn.h:63` contains:
+
+``` c
+ #include "driver_types.h"
+```
+
+ It makes sense to add `${cudatoolkit}/include` to the propagated inputs:
+
+``` nix
+{
+   propagatedBuildInputs = [ cudatoolkit ];
+}
+```
