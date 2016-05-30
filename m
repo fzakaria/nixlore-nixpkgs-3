@@ -1,33 +1,45 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive: package "mfirstuc"
-Date: Mon, 30 May 2016 12:13:59 +0000
-Message-ID: <15829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive: mfirstuc: init at 2.02
+Date: Mon, 30 May 2016 12:14:00 +0000
+Message-ID: <15829.patch.ac25d92ac34c@nixpkgs.nixlore.dev>
+In-Reply-To: <15829@nixpkgs.nixlore.dev>
+References: <15829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15829/commits/ac25d92ac34c03b24fcce150716c189782d99a5a
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes #15828 
-###### Things done
-
-Add the `mfirstuc` package in the texlive distribution.
-
-**This is not well-tested, it fixes my issue but the `doc` and `src` hashes might be wrong as I don't know how to build the appropriate outputs to test them**
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@vcunat
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/15829
-base-commit: 4fbafb23957c04dded895a17f052428fa21e51e9
+ pkgs/tools/typesetting/tex/texlive-new/pkgs.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive-new/pkgs.nix b/pkgs/tools/typesetting/tex/texlive-new/pkgs.nix
+index aa0e4690248c..2ac6cfce99b4 100644
+--- a/pkgs/tools/typesetting/tex/texlive-new/pkgs.nix
++++ b/pkgs/tools/typesetting/tex/texlive-new/pkgs.nix
+@@ -5438,6 +5438,7 @@ tl: { # no indentation
+   deps."menukeys" = tl."menukeys";
+   deps."method" = tl."method";
+   deps."metre" = tl."metre";
++  deps."mfirstuc" = tl."mfirstuc";
+   deps."mftinc" = tl."mftinc";
+   deps."midpage" = tl."midpage";
+   deps."minibox" = tl."minibox";
+@@ -14866,6 +14867,14 @@ tl: { # no indentation
+   hasRunfiles = true;
+   version = "2.5a";
+ };
++"mfirstuc" = {
++  stripPrefix = 0;
++  md5.run = "73871f101c1139846cd2993910333dd1";
++  md5.doc = "aaa0350edb2a6d1ab18246284ecd6ebe";
++  md5.source = "2780f59815ed74b79006057724eb8d9e";
++  hasRunfiles = true;
++  version = "2.02";
++};
+ "mflogo" = {
+   stripPrefix = 0;
+   md5.run = "7df49089883ed85bbef565ea548848b2";
