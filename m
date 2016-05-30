@@ -1,45 +1,39 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "k2nr" <k2nr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlive: mfirstuc: init at 2.02
-Date: Mon, 30 May 2016 12:14:00 +0000
-Message-ID: <15829.patch.ac25d92ac34c@nixpkgs.nixlore.dev>
-In-Reply-To: <15829@nixpkgs.nixlore.dev>
-References: <15829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hub: fix incorrect hash
+Date: Mon, 30 May 2016 12:16:10 +0000
+Message-ID: <15830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15829/commits/ac25d92ac34c03b24fcce150716c189782d99a5a
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15830
+X-GitHub-Login: k2nr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/texlive-new/pkgs.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/typesetting/tex/texlive-new/pkgs.nix b/pkgs/tools/typesetting/tex/texlive-new/pkgs.nix
-index aa0e4690248c..2ac6cfce99b4 100644
---- a/pkgs/tools/typesetting/tex/texlive-new/pkgs.nix
-+++ b/pkgs/tools/typesetting/tex/texlive-new/pkgs.nix
-@@ -5438,6 +5438,7 @@ tl: { # no indentation
-   deps."menukeys" = tl."menukeys";
-   deps."method" = tl."method";
-   deps."metre" = tl."metre";
-+  deps."mfirstuc" = tl."mfirstuc";
-   deps."mftinc" = tl."mftinc";
-   deps."midpage" = tl."midpage";
-   deps."minibox" = tl."minibox";
-@@ -14866,6 +14867,14 @@ tl: { # no indentation
-   hasRunfiles = true;
-   version = "2.5a";
- };
-+"mfirstuc" = {
-+  stripPrefix = 0;
-+  md5.run = "73871f101c1139846cd2993910333dd1";
-+  md5.doc = "aaa0350edb2a6d1ab18246284ecd6ebe";
-+  md5.source = "2780f59815ed74b79006057724eb8d9e";
-+  hasRunfiles = true;
-+  version = "2.02";
-+};
- "mflogo" = {
-   stripPrefix = 0;
-   md5.run = "7df49089883ed85bbef565ea548848b2";
+I'm new to Nix so correct me if I misunderstand something. When I tried to install hub I got the below error:
+
+```
+output path ‘/nix/store/r5v6p7zh6av5y7m50vgb0ksqwh2psmiq-hub’ has r:sha256 hash ‘1vswkx4lm6x4s04453qkmv970gjn79ma39fmdg8mnzy7lh2swws6’ when ‘0iwpy50jvb8w3nn6q857j9c3k7bp17azj8yc5brh04dpkyfysm02’ was expected
+cannot build derivation ‘/nix/store/wgnqdzxv2lp2rr94s7n2d6jxbmhnr69a-hub-2.2.3.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/wgnqdzxv2lp2rr94s7n2d6jxbmhnr69a-hub-2.2.3.drv’ failed
+```
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15830
+base-commit: dee13c7fd4fadacc9c95a4d984e0ca97da9e3d1b
