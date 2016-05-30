@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't enable user service: Too many levels of symbolic links
-Date: Mon, 30 May 2016 07:15:08 +0000
-Message-ID: <15806.c222427194@nixpkgs.nixlore.dev>
-In-Reply-To: <15806@nixpkgs.nixlore.dev>
-References: <15806@nixpkgs.nixlore.dev>
+Subject: Re: Please update pyasn1
+Date: Mon, 30 May 2016 08:01:18 +0000
+Message-ID: <15823.c222435461@nixpkgs.nixlore.dev>
+In-Reply-To: <15823@nixpkgs.nixlore.dev>
+References: <15823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15806#issuecomment-222427194
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15823#issuecomment-222435461
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the answer. `daemon-reload` doesn't change anything, my unit is not updated. I will investigate.
+Is this for 16.03? In master, we have the current versions of pyasn1 and pyasn1-modules.
