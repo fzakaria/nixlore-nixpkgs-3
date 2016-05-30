@@ -1,28 +1,15 @@
-From: "artuuge" <artuuge@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudnn: init at 4.0
-Date: Mon, 30 May 2016 15:55:14 +0000
-Message-ID: <15664.c222519531@nixpkgs.nixlore.dev>
-In-Reply-To: <15664@nixpkgs.nixlore.dev>
-References: <15664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stow: 2.2.0 -> 2.2.2
+Date: Mon, 30 May 2016 16:04:29 +0000
+Message-ID: <15832.c222520959@nixpkgs.nixlore.dev>
+In-Reply-To: <15832@nixpkgs.nixlore.dev>
+References: <15832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15664#issuecomment-222519531
-X-GitHub-Login: artuuge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15832#issuecomment-222520959
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is an additional dependency on the `cudatoolkit` package.
- Once everything is unpacked and installed, the file `$out/include/cudnn.h:63` contains:
-
-``` c
- #include "driver_types.h"
-```
-
- It makes sense to add `${cudatoolkit}/include` to the propagated inputs:
-
-``` nix
-{
-   propagatedBuildInputs = [ cudatoolkit ];
-}
-```
+Merged as 8f7b525
