@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "sephalon" <sephalon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: 1.3.0 -> 1.3.1
-Date: Mon, 30 May 2016 19:08:56 +0000
-Message-ID: <15838.c222542382@nixpkgs.nixlore.dev>
-In-Reply-To: <15838@nixpkgs.nixlore.dev>
-References: <15838@nixpkgs.nixlore.dev>
+Subject: Re: x2goclient build fails at install phase
+Date: Mon, 30 May 2016 19:14:35 +0000
+Message-ID: <15761.c222542973@nixpkgs.nixlore.dev>
+In-Reply-To: <15761@nixpkgs.nixlore.dev>
+References: <15761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15838#issuecomment-222542382
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15761#issuecomment-222542973
+X-GitHub-Login: sephalon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @codyopel, @wkennington and @edolstra to be potential reviewers
+Fixed by 747517da480c986e5f7146ede0ccfbc2b15b6924.
