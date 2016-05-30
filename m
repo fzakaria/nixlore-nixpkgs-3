@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: propagate dependency on pcre
-Date: Mon, 30 May 2016 08:38:17 +0000
-Message-ID: <15046.c222442417@nixpkgs.nixlore.dev>
-In-Reply-To: <15046@nixpkgs.nixlore.dev>
-References: <15046@nixpkgs.nixlore.dev>
+Subject: Re: closure-size: investigate code containing buildEnv
+Date: Mon, 30 May 2016 10:41:27 +0000
+Message-ID: <14850.c222465131@nixpkgs.nixlore.dev>
+In-Reply-To: <14850@nixpkgs.nixlore.dev>
+References: <14850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15046#issuecomment-222442417
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14850#issuecomment-222465131
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra it's not a problem. We need a policy about support for static builds. If you want to do a static build you need that pcre being propagated.
+@vcunat is this still relevant?
