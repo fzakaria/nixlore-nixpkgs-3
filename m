@@ -1,15 +1,15 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmcrypt: Fixed missing nmedit on darwin
-Date: Mon, 30 May 2016 21:01:07 +0000
-Message-ID: <15775.c222554044@nixpkgs.nixlore.dev>
-In-Reply-To: <15775@nixpkgs.nixlore.dev>
-References: <15775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mate-icon-theme-faenza: init at 1.14.1
+Date: Mon, 30 May 2016 21:11:43 +0000
+Message-ID: <15837.c222555055@nixpkgs.nixlore.dev>
+In-Reply-To: <15837@nixpkgs.nixlore.dev>
+References: <15837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15775#issuecomment-222554044
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15837#issuecomment-222555055
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like there is no platform defined yet, do you know what's the default platform? And can we just set `platforms = stdenv.lib.platforms.all`?
+But it is not related to this PR, is it?
