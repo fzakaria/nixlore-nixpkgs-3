@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "martijnvermaat" <martijnvermaat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cloud-utils: fix dependency on gnused in $PATH
-Date: Mon, 30 May 2016 16:14:04 +0000
-Message-ID: <15737.c222522356@nixpkgs.nixlore.dev>
+Date: Mon, 30 May 2016 16:17:43 +0000
+Message-ID: <15737.c222522847@nixpkgs.nixlore.dev>
 In-Reply-To: <15737@nixpkgs.nixlore.dev>
 References: <15737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15737#issuecomment-222522356
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15737#issuecomment-222522847
+X-GitHub-Login: martijnvermaat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@martijnvermaat looks good. If you can test this still works deploying to EC2, I'm happy to merge.
+@domenkozar Thanks. I haven't used this on EC2 myself actually, but would be happy to explore that. Might be a while, but I'll ping you when I got the chance.
