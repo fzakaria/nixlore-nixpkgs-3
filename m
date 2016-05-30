@@ -1,15 +1,28 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qtox cannot find libQt5OpenGL
-Date: Mon, 30 May 2016 03:01:55 +0000
-Message-ID: <15744.c222402827@nixpkgs.nixlore.dev>
-In-Reply-To: <15744@nixpkgs.nixlore.dev>
-References: <15744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] timetrap: init at 1.10.0
+Date: Mon, 30 May 2016 03:12:12 +0000
+Message-ID: <15821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15744#issuecomment-222402827
-X-GitHub-Login: rardiol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15821
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, apparently it's not the same fix, even if it's the same problem (qt tmp folder at the beggining of rpath). @ttuegel, any ideas?
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15821
+base-commit: 4ea4cd99058d07538935bd55e08802395c295794
