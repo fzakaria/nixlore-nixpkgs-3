@@ -1,70 +1,36 @@
 From: "Florent Becker" <Florent.Becker@ens-lyon.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] ocaml-markup: init at 0.7.2
-Date: Mon, 30 May 2016 16:09:40 +0000
-Message-ID: <15833.patch.0120d2b89838@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] ocaml-re: 1.4.2 -> 1.5.0
+Date: Mon, 30 May 2016 16:09:41 +0000
+Message-ID: <15833.patch.8724b716c613@nixpkgs.nixlore.dev>
 In-Reply-To: <15833@nixpkgs.nixlore.dev>
 References: <15833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15833/commits/0120d2b898386c95065c7aa590478fedcccc98ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15833/commits/8724b716c613373ed4dd06884a6f8813489324ce
 X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/markup/default.nix          | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/markup/default.nix
+ pkgs/development/ocaml-modules/re/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/markup/default.nix b/pkgs/development/ocaml-modules/markup/default.nix
-new file mode 100644
-index 000000000000..ed285dc58523
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/markup/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, fetchurl, ocaml, findlib, uutf, lwt }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "markup";
-+  version = "0.7.2";
-+  name = "${pname}-${version}";
-+
-+  src = fetchurl {
-+    url = "http://github.com/aantron/markup.ml/archive/${version}.tar.gz";
-+    sha256 = "0d3wi22v7h0iqzq8dgl0g4fj2wb67gvmbzdckacifghinrx762k3";
-+    };
-+
-+  buildInputs = [ocaml findlib];
-+
-+  installPhase = "make ocamlfind-install";
-+  
-+  propagatedBuildInputs = [uutf lwt];
-+
-+  createFindlibDestdir = true;
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/aantron/markup.ml/;
-+    description = "A pair of best-effort parsers implementing the HTML5 and XML specifications";
-+    license = licenses.bsd3;
-+    platforms = ocaml.meta.platforms or [];
-+    maintainers = with maintainers; [
-+      gal_bolle
-+      ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dfa5560a1850..ea416f730e33 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5007,6 +5007,8 @@ in
+diff --git a/pkgs/development/ocaml-modules/re/default.nix b/pkgs/development/ocaml-modules/re/default.nix
+index 6b7ba1a13b23..072754fc60fd 100644
+--- a/pkgs/development/ocaml-modules/re/default.nix
++++ b/pkgs/development/ocaml-modules/re/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchzip, ocaml, findlib, ounit }:
  
-     magick = callPackage ../development/ocaml-modules/magick { };
+ stdenv.mkDerivation rec {
+-  name = "ocaml-re-1.4.1";
++  name = "ocaml-re-1.5.0";
  
-+    markup = callPackage ../development/ocaml-modules/markup { lwt = ocaml_lwt; };
-+
-     menhir = callPackage ../development/ocaml-modules/menhir { };
+   src = fetchzip {
+     url = "https://github.com/ocaml/ocaml-re/archive/${name}.tar.gz";
+-    sha256 = "1wmfgazydd20hc796zisqpmsw0sb5lv9g3x77ckmf50v3z8hyhvk";
++    sha256 = "17avk7kwmgdjkri1sj5q4a59ykc9rj0bxj6ixxpl6i0n49br3f92";
+   };
  
-     merlin = callPackage ../development/tools/ocaml/merlin { };
+   buildInputs = [ ocaml findlib ounit ];
