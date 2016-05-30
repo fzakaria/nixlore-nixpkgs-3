@@ -1,15 +1,30 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpipeline: fix build for osx
-Date: Mon, 30 May 2016 23:30:45 +0000
-Message-ID: <15754.c222565622@nixpkgs.nixlore.dev>
-In-Reply-To: <15754@nixpkgs.nixlore.dev>
-References: <15754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix jsoncpp darwin
+Date: Mon, 30 May 2016 23:41:35 +0000
+Message-ID: <15845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15754#issuecomment-222565622
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15845
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems closer to the right behavior: https://lists.gnu.org/archive/html/bug-gnulib/2015-02/msg00078.html
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15845
+base-commit: 0d11f9beb5c04257af5224b5ffb8ce4d729b9a02
