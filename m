@@ -1,17 +1,25 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cannot build inkscape on osx
-Date: Mon, 30 May 2016 17:18:13 +0000
-Message-ID: <15768.c222530230@nixpkgs.nixlore.dev>
-In-Reply-To: <15768@nixpkgs.nixlore.dev>
-References: <15768@nixpkgs.nixlore.dev>
+Subject: remmina: error while loading shared libraries: libX11.so.6: cannot open shared object file: No such file or directory
+Date: Mon, 30 May 2016 17:23:25 +0000
+Message-ID: <15835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15768#issuecomment-222530230
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15835
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at Hydra man-db never compiled on darwin: http://hydra.nixos.org/job/nixpkgs/trunk/man-db.x86_64-darwin/all
+## Issue description
 
-cc @copumpkin (this is blocking channel update)
+```
+$ remmina 
+/run/current-system/sw/bin/remmina: error while loading shared libraries: libX11.so.6: cannot open shared object file: No such file or directory
+```
+## Technical details
+- System: 16.09pre84456.b7c38c7 (Flounder)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: 16.09pre84456.b7c38c7
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15835
