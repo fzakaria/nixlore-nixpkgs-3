@@ -1,30 +1,31 @@
 From: "Anders Papitto" <anderspapitto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pulseaudio: set DISPLAY
-Date: Mon, 30 May 2016 20:16:51 +0000
-Message-ID: <15840.patch.eba3f92ef912@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] cgminer: respect xserver.display variable
+Date: Mon, 30 May 2016 20:16:52 +0000
+Message-ID: <15840.patch.874df3fe7006@nixpkgs.nixlore.dev>
 In-Reply-To: <15840@nixpkgs.nixlore.dev>
 References: <15840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15840/commits/eba3f92ef912b5b50ad40e20474fafa04c6e5ca7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15840/commits/874df3fe7006c64d494ca7c3860d6a2ce3ecf73c
 X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/pulseaudio.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/services/misc/cgminer.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/config/pulseaudio.nix b/nixos/modules/config/pulseaudio.nix
-index a964e04531c1..6984e85603f6 100644
---- a/nixos/modules/config/pulseaudio.nix
-+++ b/nixos/modules/config/pulseaudio.nix
-@@ -161,6 +161,7 @@ in {
-             ExecStart = "${getBin cfg.package}/bin/pulseaudio --daemonize=no";
-             Restart = "on-failure";
-           };
-+          environment = { DISPLAY = ":${toString config.services.xserver.display}"; };
-         };
+diff --git a/nixos/modules/services/misc/cgminer.nix b/nixos/modules/services/misc/cgminer.nix
+index 868dc87f7238..5f97cc034148 100644
+--- a/nixos/modules/services/misc/cgminer.nix
++++ b/nixos/modules/services/misc/cgminer.nix
+@@ -126,7 +126,7 @@ in
  
-         sockets.pulseaudio = {
+       environment = {
+         LD_LIBRARY_PATH = ''/run/opengl-driver/lib:/run/opengl-driver-32/lib'';
+-        DISPLAY = ":0";
++        DISPLAY = ":${toString config.services.xserver.display}";
+         GPU_MAX_ALLOC_PERCENT = "100";
+         GPU_USE_SYNC_OBJECTS = "1";
+       };
