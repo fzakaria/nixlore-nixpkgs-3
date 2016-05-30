@@ -1,37 +1,15 @@
-From: "Tristan Helmich" <tristan.helmich@gmail.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graylog: 2.0.1 -> 2.0.2
-Date: Mon, 30 May 2016 18:20:58 +0000
-Message-ID: <15836.patch.0adb9a24ac09@nixpkgs.nixlore.dev>
-In-Reply-To: <15836@nixpkgs.nixlore.dev>
-References: <15836@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice tests segfault on x86_64
+Date: Mon, 30 May 2016 18:25:16 +0000
+Message-ID: <15825.c222537857@nixpkgs.nixlore.dev>
+In-Reply-To: <15825@nixpkgs.nixlore.dev>
+References: <15825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15836/commits/0adb9a24ac09a6488b4166b807af2440eaa941da
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15825#issuecomment-222537857
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/graylog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
-index 3613625b3a2f..fc56c58f138c 100644
---- a/pkgs/tools/misc/graylog/default.nix
-+++ b/pkgs/tools/misc/graylog/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  version = "2.0.1";
-+  version = "2.0.2";
-   name = "graylog-${version}";
- 
-   src = fetchurl {
-     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
--    sha256 = "0i9nng361qnnws7jnk5m91nj5ifg4h78yayahsfjn37665rsrdga";
-+    sha256 = "08w8s33cfk7bi6g8wshqchhl0ayld647wvg4xngclc22d7l94rrm";
-   };
- 
-   dontBuild = true;
+The [tests](http://hydra.nixos.org/build/36329621/nixlog/1/raw) are segfaulting on `x86_64`. You could install the `i686` binary as a temporary workaround.
