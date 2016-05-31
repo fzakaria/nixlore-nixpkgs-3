@@ -1,15 +1,21 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxinator: 0.6.9 -> 0.8.1
-Date: Tue, 31 May 2016 17:52:57 +0000
-Message-ID: <15870.c222767254@nixpkgs.nixlore.dev>
-In-Reply-To: <15870@nixpkgs.nixlore.dev>
-References: <15870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reattach-to-user-namespace: fix sha
+Date: Tue, 31 May 2016 17:59:34 +0000
+Message-ID: <15871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15870#issuecomment-222767254
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15871
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @auntieNeo and @nckx to be potential reviewers
+###### Motivation for this change
+
+The build failed because the sha was incorrect. Actually I don't quite understand how this can happen since a specific revision was specified. This PR fixes the sha.
+- Built on platform(s)
+  - [X] OS X
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15871
+base-commit: 926c9293cb4bc0c932f7492e410441f75dc1f25d
