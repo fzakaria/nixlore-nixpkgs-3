@@ -1,15 +1,15 @@
-From: "qrilka" <qrilka@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't run docker with aufs storage driver
-Date: Tue, 31 May 2016 21:41:45 +0000
-Message-ID: <15879.c222830162@nixpkgs.nixlore.dev>
-In-Reply-To: <15879@nixpkgs.nixlore.dev>
-References: <15879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torbrowser: 5.5.5 -> 6.0
+Date: Tue, 31 May 2016 21:46:16 +0000
+Message-ID: <15854.c222831259@nixpkgs.nixlore.dev>
+In-Reply-To: <15854@nixpkgs.nixlore.dev>
+References: <15854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15879#issuecomment-222830162
-X-GitHub-Login: qrilka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15854#issuecomment-222831259
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The same seems to be applicable for OverlayFS - I see patch for OverlayFS but no option to enable it in the kernel :-\
+Pushed a patch that fixes the problem for me, hopefully for you as well, please let me know if it does not.
