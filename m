@@ -1,49 +1,102 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] nginx module: Enable http2
-Date: Tue, 31 May 2016 13:51:46 +0000
-Message-ID: <15862.patch.de8008a1b182@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] nginx module: improve documentation
+Date: Tue, 31 May 2016 13:51:47 +0000
+Message-ID: <15862.patch.5dd7cf964ac4@nixpkgs.nixlore.dev>
 In-Reply-To: <15862@nixpkgs.nixlore.dev>
 References: <15862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15862/commits/de8008a1b182ea2eb1740f8ca2aa2f7e3f37b5e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15862/commits/5dd7cf964ac4f65b4d4ae35fcd7f553b7cbae1c0
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-servers/nginx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../services/web-servers/nginx/default.nix    | 15 +++++++++---
+ .../web-servers/nginx/vhost-options.nix       | 23 +++++++++++++++----
+ 2 files changed, 31 insertions(+), 7 deletions(-)
 
 diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 1338f6aec227..1978de6da6ee 100644
+index 1978de6da6ee..b3889cb02946 100644
 --- a/nixos/modules/services/web-servers/nginx/default.nix
 +++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -35,7 +35,7 @@ let
-       ssl_session_timeout 23m;
- 
-       ssl_ciphers ${cfg.sslCiphers};
--      ssl_ecdh_curve secp521r1;
-+      ssl_ecdh_curve secp384r1;
-       ssl_prefer_server_ciphers on;
-       ${optionalString (cfg.sslDhparam != null) "ssl_dhparam ${cfg.sslDhparam};"}
- 
-@@ -79,7 +79,7 @@ let
-       let
-         ssl = vhost.enableSSL || vhost.forceSSL;
-         port = if vhost.port != null then vhost.port else (if ssl then 443 else 80);
--        listenString = toString port + optionalString ssl " ssl spdy"
-+        listenString = toString port + optionalString ssl " ssl http2"
-           + optionalString vhost.default " default";
-         acmeLocation = optionalString vhost.enableACME ''
-           location /.well-known/acme-challenge {
-@@ -221,7 +221,7 @@ in
- 
-       sslCiphers = mkOption {
-         type = types.str;
--        default = "EDH+CHACHA20:EDH+AES:EECDHE+CHACHA20:ECDHE+AES:+AES128:-DSS";
-+        default = "EECDH+aRSA+AESGCM:EDH+aRSA:EECDH+aRSA:+AES256:+AES128:+SHA1:!CAMELLIA:!SEED:!3DES:!DES:!RC4:!eNULL";
-         description = "Ciphers to choose from when negotiating tls handshakes.";
+@@ -235,7 +235,7 @@ in
+       sslDhparam = mkOption {
+         type = types.nullOr types.path;
+         default = null;
+-        example = literalExample "/path/to/dhparams.pem";
++        example = "/path/to/dhparams.pem";
+         description = "Path to DH parameters file.";
        };
  
+@@ -246,9 +246,18 @@ in
+         default = {
+           localhost = {};
+         };
+-        example = [];
+-        description = ''
++        example = literalExample ''
++          {
++            "hydra.example.com" = {
++              forceSSL = true;
++              enableACME = true;
++              locations."/" = {
++                proxyPass = "http://localhost:3000";
++              };
++            };
++          };
+         '';
++        description = "Declarative vhost config";
+       };
+     };
+   };
+diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+index d684d7c1ff62..ee3f68bf8059 100644
+--- a/nixos/modules/services/web-servers/nginx/vhost-options.nix
++++ b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+@@ -21,7 +21,7 @@ with lib;
+       type = types.nullOr types.int;
+       default = null;
+       description = ''
+-        Port for the server. 80 for http
++        Port for the server. Defaults to 80 for http
+         and 443 for https (i.e. when enableSSL is set).
+       '';
+     };
+@@ -109,7 +109,17 @@ with lib;
+     basicAuth = mkOption {
+       type = types.attrsOf types.str;
+       default = {};
+-      description = "user = password";
++      example = literalExample ''
++        {
++          user = "password";
++        };
++      '';
++      description = ''
++        Basic Auth protection for a vhost.
++
++        WARNING: This is implemented to store the password in plain text in the
++        nix store.
++      '';
+     };
+ 
+     locations = mkOption {
+@@ -117,9 +127,14 @@ with lib;
+         inherit lib;
+       }));
+       default = {};
+-      example = {};
+-      description = ''
++      example = literalExample ''
++        {
++          "/" = {
++            proxyPass = "http://localhost:3000";
++          };
++        };
+       '';
++      description = "Declarative location config";
+     };
+   };
+ }
