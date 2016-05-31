@@ -1,42 +1,25 @@
 From: "Eric Litak" <elitak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] fixing libcCross related flags
-Date: Tue, 31 May 2016 16:46:29 +0000
-Message-ID: <15867.patch.7399d0949c4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] same changes to gcc6
+Date: Tue, 31 May 2016 16:46:30 +0000
+Message-ID: <15867.patch.527f619aae26@nixpkgs.nixlore.dev>
 In-Reply-To: <15867@nixpkgs.nixlore.dev>
 References: <15867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15867/commits/7399d0949c4dc2d05e2c487288914e95be8ec831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15867/commits/527f619aae26a50884b0246b1aa0a746de3f6322
 X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(excluding darwin and mingw for now)
 ---
- .../gcc-cross-wrapper/default.nix             |  3 +-
- pkgs/development/compilers/gcc/5/default.nix  | 31 +++++++++++++------
- pkgs/development/compilers/gcc/builder.sh     |  4 ---
- 3 files changed, 24 insertions(+), 14 deletions(-)
+ pkgs/development/compilers/gcc/6/default.nix | 31 ++++++++++++++------
+ 1 file changed, 22 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/build-support/gcc-cross-wrapper/default.nix b/pkgs/build-support/gcc-cross-wrapper/default.nix
-index d3494b83a87b..fe2a530e1e8e 100644
---- a/pkgs/build-support/gcc-cross-wrapper/default.nix
-+++ b/pkgs/build-support/gcc-cross-wrapper/default.nix
-@@ -44,7 +44,8 @@ stdenv.mkDerivation {
-   ldWrapper = ./ld-wrapper.sh;
-   utils = ./utils.sh;
-   addFlags = ./add-flags;
--  inherit nativeTools nativeLibc nativePrefix gcc libc binutils;
-+  inherit nativeTools nativeLibc nativePrefix gcc binutils;
-+  libc = if libc ? out then libc.out else libc;
-   crossConfig = if cross != null then cross.config else null;
-   osxMinVersion = cross.osxMinVersion or null;
-   gccLibs = if gcc != null then gccLibs else null;
-diff --git a/pkgs/development/compilers/gcc/5/default.nix b/pkgs/development/compilers/gcc/5/default.nix
-index 9e0220ffc728..2512e90ff03f 100644
---- a/pkgs/development/compilers/gcc/5/default.nix
-+++ b/pkgs/development/compilers/gcc/5/default.nix
+diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
+index 6ca0f2f59f44..be99237bfdbc 100644
+--- a/pkgs/development/compilers/gcc/6/default.nix
++++ b/pkgs/development/compilers/gcc/6/default.nix
 @@ -256,9 +256,9 @@ stdenv.mkDerivation ({
             sed -i "${gnu_h}" \
                 -es'|LIB_SPEC *"\(.*\)$|LIB_SPEC "${extraLibSpec} \1|g'
@@ -93,18 +76,3 @@ index 9e0220ffc728..2512e90ff03f 100644
      else null;
  
    passthru =
-diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
-index 22107e72ef70..bff96d274ac1 100644
---- a/pkgs/development/compilers/gcc/builder.sh
-+++ b/pkgs/development/compilers/gcc/builder.sh
-@@ -70,10 +70,6 @@ if test "$noSysDirs" = "1"; then
-         # gcj in.
-         unset LIBRARY_PATH
-         unset CPATH
--        if test -z "$crossStageStatic"; then
--            EXTRA_TARGET_CFLAGS="-B${libcCross}/lib -idirafter ${libcCross}/include"
--            EXTRA_TARGET_LDFLAGS="-Wl,-L${libcCross}/lib -Wl,-rpath,${libcCross}/lib -Wl,-rpath-link,${libcCross}/lib"
--        fi
-     else
-         if test -z "$NIX_CC_CROSS"; then
-             EXTRA_TARGET_CFLAGS="$EXTRA_FLAGS"
