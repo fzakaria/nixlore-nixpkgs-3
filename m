@@ -1,74 +1,296 @@
 From: "Eric Litak" <elitak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] fix brace warnings in glibc
-Date: Tue, 31 May 2016 16:46:31 +0000
-Message-ID: <15867.patch.251c97adee13@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] same changes to the rest. 4.5 has inf recursion still, 4.6 too old for glibc2.23
+Date: Tue, 31 May 2016 16:46:32 +0000
+Message-ID: <15867.patch.89c9a8896b8b@nixpkgs.nixlore.dev>
 In-Reply-To: <15867@nixpkgs.nixlore.dev>
 References: <15867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15867/commits/251c97adee1381b9d04872e22dc15c83959b7f88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15867/commits/89c9a8896b8b0793cdad1728c39e300bf10c5df7
 X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/glibc/common.nix   |  1 +
- .../libraries/glibc/fix_warnings.patch        | 36 +++++++++++++++++++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/libraries/glibc/fix_warnings.patch
+ .../development/compilers/gcc/4.5/default.nix | 37 +++++++++++++------
+ pkgs/development/compilers/gcc/4.6/builder.sh |  4 +-
+ .../development/compilers/gcc/4.6/default.nix | 33 ++++++++++++-----
+ .../development/compilers/gcc/4.8/default.nix | 31 +++++++++++-----
+ .../development/compilers/gcc/4.9/default.nix | 31 +++++++++++-----
+ 5 files changed, 95 insertions(+), 41 deletions(-)
 
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index a189edb9832d..e90fdc4ad7bd 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -54,6 +54,7 @@ stdenv.mkDerivation ({
-       ./glob-simplify-interface.patch
-       ./cve-2016-1234.patch
-       ./cve-2016-3706.patch
-+      ./fix_warnings.patch
-     ];
+diff --git a/pkgs/development/compilers/gcc/4.5/default.nix b/pkgs/development/compilers/gcc/4.5/default.nix
+index b1eedf7707df..d8848a979f4c 100644
+--- a/pkgs/development/compilers/gcc/4.5/default.nix
++++ b/pkgs/development/compilers/gcc/4.5/default.nix
+@@ -179,11 +179,11 @@ stdenv.mkDerivation ({
+            sed -i "${gnu_h}" \
+                -es'|LIB_SPEC *"\(.*\)$|LIB_SPEC "${extraLibSpec} \1|g'
  
-   postPatch =
-diff --git a/pkgs/development/libraries/glibc/fix_warnings.patch b/pkgs/development/libraries/glibc/fix_warnings.patch
-new file mode 100644
-index 000000000000..fd75c18c84ec
---- /dev/null
-+++ b/pkgs/development/libraries/glibc/fix_warnings.patch
-@@ -0,0 +1,36 @@
-+--- a/stdlib/setenv.c	2016-05-30 11:09:14.487180254 +0000
-++++ b/stdlib/setenv.c	2016-05-30 11:08:25.560390748 +0000
-+@@ -277,6 +277,7 @@
-+ 
-+   ep = __environ;
-+   if (ep != NULL)
-++    {
-+     while (*ep != NULL)
-+       if (!strncmp (*ep, name, len) && (*ep)[len] == '=')
-+ 	{
-+@@ -290,6 +291,7 @@
-+ 	}
-+       else
-+ 	++ep;
-++    }
-+ 
-+   UNLOCK;
-+ 
-+--- a/nis/nis_call.c	2016-05-30 08:05:59.359855696 -0700
-++++ b/nis/nis_call.c	2016-05-30 08:05:55.679873221 -0700
-+@@ -680,6 +680,7 @@
-+   /* Choose which entry should be evicted from the cache.  */
-+   loc = &nis_server_cache[0];
-+   if (*loc != NULL)
-++    {
-+     for (i = 1; i < 16; ++i)
-+       if (nis_server_cache[i] == NULL)
-+ 	{
-+@@ -690,6 +691,7 @@
-+ 	       || ((*loc)->uses == nis_server_cache[i]->uses
-+ 		   && (*loc)->expires > nis_server_cache[i]->expires))
-+ 	loc = &nis_server_cache[i];
-++    }
-+   old = *loc;
-+   *loc = new;
-+ 
+-           echo "setting \`NATIVE_SYSTEM_HEADER_DIR' and \`STANDARD_INCLUDE_DIR' to \`${libc}/include'..."
++           echo "setting \`NATIVE_SYSTEM_HEADER_DIR' and \`STANDARD_INCLUDE_DIR' to \`${libc.dev}/include'..."
+            sed -i "${gnu_h}" \
+-               -es'|#define STANDARD_INCLUDE_DIR.*$|#define STANDARD_INCLUDE_DIR "${libc}/include"|g'
++               -es'|#define STANDARD_INCLUDE_DIR.*$|#define STANDARD_INCLUDE_DIR "${libc.dev}/include"|g'
+            sed -i gcc/config/t-gnu \
+-               -es'|NATIVE_SYSTEM_HEADER_DIR.*$|NATIVE_SYSTEM_HEADER_DIR = ${libc}/include|g'
++               -es'|NATIVE_SYSTEM_HEADER_DIR.*$|NATIVE_SYSTEM_HEADER_DIR = ${libc.dev}/include|g'
+         ''
+     else if cross != null || stdenv.cc.libc != null then
+       # On NixOS, use the right path to the dynamic linker instead of
+@@ -197,7 +197,7 @@ stdenv.mkDerivation ({
+              grep -q LIBC_DYNAMIC_LINKER "$header" || continue
+              echo "  fixing \`$header'..."
+              sed -i "$header" \
+-                 -e 's|define[[:blank:]]*\([UCG]\+\)LIBC_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define \1LIBC_DYNAMIC_LINKER\2 "${libc}\3"|g'
++                 -e 's|define[[:blank:]]*\([UCG]\+\)LIBC_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define \1LIBC_DYNAMIC_LINKER\2 "${libc.out}\3"|g'
+            done
+         ''
+     else null;
+@@ -205,10 +205,10 @@ stdenv.mkDerivation ({
+   inherit noSysDirs profiledCompiler staticCompiler langJava crossStageStatic
+     libcCross crossMingw;
+ 
+-  nativeBuildInputs = [ texinfo which ]
++  nativeBuildInputs = [ texinfo which gettext ]
+     ++ optional (perl != null) perl;
+     
+-  buildInputs = [ gmp mpfr libmpc libelf gettext ]
++  buildInputs = [ gmp mpfr libmpc libelf ]
+     ++ (optional (ppl != null) ppl)
+     ++ (optional (cloogppl != null) cloogppl)
+     ++ (optional (zlib != null) zlib)
+@@ -346,15 +346,28 @@ stdenv.mkDerivation ({
+                                           ++ optional (libpthread != null) libpthread)));
+ 
+   EXTRA_TARGET_CFLAGS =
+-    if cross != null && libcCross != null
+-    then "-idirafter ${libcCross}/include"
++    if cross != null && libcCross != null then [
++        "-idirafter ${libcCross.dev}/include"
++      ]
++      ++ optionals (! crossStageStatic) [
++        "-B${libcCross.out}/lib"
++      ]
+     else null;
+ 
+   EXTRA_TARGET_LDFLAGS =
+-    if cross != null && libcCross != null
+-    then "-B${libcCross}/lib -Wl,-L${libcCross}/lib" +
+-         (optionalString (libpthreadCross != null)
+-           " -L${libpthreadCross}/lib -Wl,${libpthreadCross.TARGET_LDFLAGS}")
++    if cross != null && libcCross != null then [
++        "-Wl,-L${libcCross.out}/lib"
++      ]
++      ++ (if crossStageStatic then [
++        "-B${libcCross.out}/lib"
++      ] else [
++        "-Wl,-rpath,${libcCross.out}/lib"
++        "-Wl,-rpath-link,${libcCross.out}/lib"
++      ])
++      ++ optionals (libpthreadCross != null) [
++        "-L${libpthreadCross}/lib"
++        "-Wl,${libpthreadCross.TARGET_LDFLAGS}"
++      ]
+     else null;
+ 
+   passthru = { inherit langC langCC langAda langFortran langVhdl
+diff --git a/pkgs/development/compilers/gcc/4.6/builder.sh b/pkgs/development/compilers/gcc/4.6/builder.sh
+index af36ec33b70a..6087bb30cfb2 100644
+--- a/pkgs/development/compilers/gcc/4.6/builder.sh
++++ b/pkgs/development/compilers/gcc/4.6/builder.sh
+@@ -209,7 +209,9 @@ postInstall() {
+     # Move runtime libraries to $lib.
+     mkdir -p $lib/lib
+     ln -s lib $lib/lib64
+-    mv -v $out/lib/lib*.so $out/lib/lib*.so.*[0-9] $out/lib/*.la $lib/lib/
++    moveToOutput "lib/lib*.so"        "$lib"
++    moveToOutput "lib/lib*.so.*[0-9]" "$lib"
++    moveToOutput "lib/*.la"           "$lib"
+     for i in $lib/lib/*.la; do
+         substituteInPlace $i --replace $out $lib
+     done
+diff --git a/pkgs/development/compilers/gcc/4.6/default.nix b/pkgs/development/compilers/gcc/4.6/default.nix
+index 7003f4335c8a..9f6e29541816 100644
+--- a/pkgs/development/compilers/gcc/4.6/default.nix
++++ b/pkgs/development/compilers/gcc/4.6/default.nix
+@@ -229,11 +229,11 @@ stdenv.mkDerivation ({
+            sed -i "${gnu_h}" \
+                -es'|LIB_SPEC *"\(.*\)$|LIB_SPEC "${extraLibSpec} \1|g'
+ 
+-           echo "setting \`NATIVE_SYSTEM_HEADER_DIR' and \`STANDARD_INCLUDE_DIR' to \`${libc}/include'..."
++           echo "setting \`NATIVE_SYSTEM_HEADER_DIR' and \`STANDARD_INCLUDE_DIR' to \`${libc.dev}/include'..."
+            sed -i "${gnu_h}" \
+-               -es'|#define STANDARD_INCLUDE_DIR.*$|#define STANDARD_INCLUDE_DIR "${libc}/include"|g'
++               -es'|#define STANDARD_INCLUDE_DIR.*$|#define STANDARD_INCLUDE_DIR "${libc.dev}/include"|g'
+            sed -i gcc/config/t-gnu \
+-               -es'|NATIVE_SYSTEM_HEADER_DIR.*$|NATIVE_SYSTEM_HEADER_DIR = ${libc}/include|g'
++               -es'|NATIVE_SYSTEM_HEADER_DIR.*$|NATIVE_SYSTEM_HEADER_DIR = ${libc.dev}/include|g'
+         ''
+     else if cross != null || stdenv.cc.libc != null then
+       # On NixOS, use the right path to the dynamic linker instead of
+@@ -247,7 +247,7 @@ stdenv.mkDerivation ({
+              grep -q LIBC_DYNAMIC_LINKER "$header" || continue
+              echo "  fixing \`$header'..."
+              sed -i "$header" \
+-                 -e 's|define[[:blank:]]*\([UCG]\+\)LIBC_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define \1LIBC_DYNAMIC_LINKER\2 "${libc}\3"|g'
++                 -e 's|define[[:blank:]]*\([UCG]\+\)LIBC_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define \1LIBC_DYNAMIC_LINKER\2 "${libc.out}\3"|g'
+            done
+         ''
+     else null;
+@@ -421,15 +421,28 @@ stdenv.mkDerivation ({
+                                           ++ optional (libpthread != null) libpthread)));
+ 
+   EXTRA_TARGET_CFLAGS =
+-    if cross != null && libcCross != null
+-    then "-idirafter ${libcCross}/include"
++    if cross != null && libcCross != null then [
++        "-idirafter ${libcCross.dev}/include"
++      ]
++      ++ optionals (! crossStageStatic) [
++        "-B${libcCross.out}/lib"
++      ]
+     else null;
+ 
+   EXTRA_TARGET_LDFLAGS =
+-    if cross != null && libcCross != null
+-    then "-B${libcCross}/lib -Wl,-L${libcCross}/lib" +
+-         (optionalString (libpthreadCross != null)
+-           " -L${libpthreadCross}/lib -Wl,${libpthreadCross.TARGET_LDFLAGS}")
++    if cross != null && libcCross != null then [
++        "-Wl,-L${libcCross.out}/lib"
++      ]
++      ++ (if crossStageStatic then [
++        "-B${libcCross.out}/lib"
++      ] else [
++        "-Wl,-rpath,${libcCross.out}/lib"
++        "-Wl,-rpath-link,${libcCross.out}/lib"
++      ])
++      ++ optionals (libpthreadCross != null) [
++        "-L${libpthreadCross}/lib"
++        "-Wl,${libpthreadCross.TARGET_LDFLAGS}"
++      ]
+     else null;
+ 
+   passthru = { inherit langC langCC langAda langFortran langVhdl
+diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
+index 6810b52574c6..db8f6282b829 100644
+--- a/pkgs/development/compilers/gcc/4.8/default.nix
++++ b/pkgs/development/compilers/gcc/4.8/default.nix
+@@ -255,9 +255,9 @@ stdenv.mkDerivation ({
+            sed -i "${gnu_h}" \
+                -es'|LIB_SPEC *"\(.*\)$|LIB_SPEC "${extraLibSpec} \1|g'
+ 
+-           echo "setting \`NATIVE_SYSTEM_HEADER_DIR' and \`STANDARD_INCLUDE_DIR' to \`${libc}/include'..."
++           echo "setting \`NATIVE_SYSTEM_HEADER_DIR' and \`STANDARD_INCLUDE_DIR' to \`${libc.dev}/include'..."
+            sed -i "${gnu_h}" \
+-               -es'|#define STANDARD_INCLUDE_DIR.*$|#define STANDARD_INCLUDE_DIR "${libc}/include"|g'
++               -es'|#define STANDARD_INCLUDE_DIR.*$|#define STANDARD_INCLUDE_DIR "${libc.dev}/include"|g'
+         ''
+     else if cross != null || stdenv.cc.libc != null then
+       # On NixOS, use the right path to the dynamic linker instead of
+@@ -271,7 +271,7 @@ stdenv.mkDerivation ({
+              grep -q LIBC_DYNAMIC_LINKER "$header" || continue
+              echo "  fixing \`$header'..."
+              sed -i "$header" \
+-                 -e 's|define[[:blank:]]*\([UCG]\+\)LIBC_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define \1LIBC_DYNAMIC_LINKER\2 "${libc}\3"|g'
++                 -e 's|define[[:blank:]]*\([UCG]\+\)LIBC_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define \1LIBC_DYNAMIC_LINKER\2 "${libc.out}\3"|g'
+            done
+         ''
+     else null;
+@@ -482,15 +482,28 @@ stdenv.mkDerivation ({
+                                           ++ optional (libpthread != null) libpthread)));
+ 
+   EXTRA_TARGET_CFLAGS =
+-    if cross != null && libcCross != null
+-    then "-idirafter ${libcCross}/include"
++    if cross != null && libcCross != null then [
++        "-idirafter ${libcCross.dev}/include"
++      ]
++      ++ optionals (! crossStageStatic) [
++        "-B${libcCross.out}/lib"
++      ]
+     else null;
+ 
+   EXTRA_TARGET_LDFLAGS =
+-    if cross != null && libcCross != null
+-    then "-B${libcCross}/lib -Wl,-L${libcCross}/lib" +
+-         (optionalString (libpthreadCross != null)
+-           " -L${libpthreadCross}/lib -Wl,${libpthreadCross.TARGET_LDFLAGS}")
++    if cross != null && libcCross != null then [
++        "-Wl,-L${libcCross.out}/lib"
++      ]
++      ++ (if crossStageStatic then [
++        "-B${libcCross.out}/lib"
++      ] else [
++        "-Wl,-rpath,${libcCross.out}/lib"
++        "-Wl,-rpath-link,${libcCross.out}/lib"
++      ])
++      ++ optionals (libpthreadCross != null) [
++        "-L${libpthreadCross}/lib"
++        "-Wl,${libpthreadCross.TARGET_LDFLAGS}"
++      ]
+     else null;
+ 
+   passthru =
+diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
+index 195a7b03eed4..97bdeecb5a2d 100644
+--- a/pkgs/development/compilers/gcc/4.9/default.nix
++++ b/pkgs/development/compilers/gcc/4.9/default.nix
+@@ -258,9 +258,9 @@ stdenv.mkDerivation ({
+            sed -i "${gnu_h}" \
+                -es'|LIB_SPEC *"\(.*\)$|LIB_SPEC "${extraLibSpec} \1|g'
+ 
+-           echo "setting \`NATIVE_SYSTEM_HEADER_DIR' and \`STANDARD_INCLUDE_DIR' to \`${libc}/include'..."
++           echo "setting \`NATIVE_SYSTEM_HEADER_DIR' and \`STANDARD_INCLUDE_DIR' to \`${libc.dev}/include'..."
+            sed -i "${gnu_h}" \
+-               -es'|#define STANDARD_INCLUDE_DIR.*$|#define STANDARD_INCLUDE_DIR "${libc}/include"|g'
++               -es'|#define STANDARD_INCLUDE_DIR.*$|#define STANDARD_INCLUDE_DIR "${libc.dev}/include"|g'
+         ''
+     else if cross != null || stdenv.cc.libc != null then
+       # On NixOS, use the right path to the dynamic linker instead of
+@@ -274,7 +274,7 @@ stdenv.mkDerivation ({
+              grep -q LIBC_DYNAMIC_LINKER "$header" || continue
+              echo "  fixing \`$header'..."
+              sed -i "$header" \
+-                 -e 's|define[[:blank:]]*\([UCG]\+\)LIBC_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define \1LIBC_DYNAMIC_LINKER\2 "${libc}\3"|g'
++                 -e 's|define[[:blank:]]*\([UCG]\+\)LIBC_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define \1LIBC_DYNAMIC_LINKER\2 "${libc.out}\3"|g'
+            done
+         ''
+     else null;
+@@ -489,15 +489,28 @@ stdenv.mkDerivation ({
+                                           ++ optional (libpthread != null) libpthread)));
+ 
+   EXTRA_TARGET_CFLAGS =
+-    if cross != null && libcCross != null
+-    then "-idirafter ${libcCross}/include"
++    if cross != null && libcCross != null then [
++        "-idirafter ${libcCross.dev}/include"
++      ]
++      ++ optionals (! crossStageStatic) [
++        "-B${libcCross.out}/lib"
++      ]
+     else null;
+ 
+   EXTRA_TARGET_LDFLAGS =
+-    if cross != null && libcCross != null
+-    then "-B${libcCross}/lib -Wl,-L${libcCross}/lib" +
+-         (optionalString (libpthreadCross != null)
+-           " -L${libpthreadCross}/lib -Wl,${libpthreadCross.TARGET_LDFLAGS}")
++    if cross != null && libcCross != null then [
++        "-Wl,-L${libcCross.out}/lib"
++      ]
++      ++ (if crossStageStatic then [
++        "-B${libcCross.out}/lib"
++      ] else [
++        "-Wl,-rpath,${libcCross.out}/lib"
++        "-Wl,-rpath-link,${libcCross.out}/lib"
++      ])
++      ++ optionals (libpthreadCross != null) [
++        "-L${libpthreadCross}/lib"
++        "-Wl,${libpthreadCross.TARGET_LDFLAGS}"
++      ]
+     else null;
+ 
+   passthru =
