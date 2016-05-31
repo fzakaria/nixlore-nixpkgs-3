@@ -1,37 +1,37 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/20] lmodern: 2.004.4 -> 2.004.5
-Date: Tue, 31 May 2016 10:52:52 +0000
-Message-ID: <15856.patch.e317199893e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/20] libpfm: 4.5.0 -> 4.7.0
+Date: Tue, 31 May 2016 10:52:53 +0000
+Message-ID: <15856.patch.29a2690ad051@nixpkgs.nixlore.dev>
 In-Reply-To: <15856@nixpkgs.nixlore.dev>
 References: <15856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856/commits/e317199893e856f5673ca3f169a4b07ba92c6efc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856/commits/29a2690ad051a078310ea4c58dc0819073335079
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/lmodern/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libpfm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/fonts/lmodern/default.nix b/pkgs/data/fonts/lmodern/default.nix
-index 543a4894f30b..5fd67b64e42d 100644
---- a/pkgs/data/fonts/lmodern/default.nix
-+++ b/pkgs/data/fonts/lmodern/default.nix
-@@ -1,11 +1,11 @@
+diff --git a/pkgs/development/libraries/libpfm/default.nix b/pkgs/development/libraries/libpfm/default.nix
+index c08ff2651944..286c0349e214 100644
+--- a/pkgs/development/libraries/libpfm/default.nix
++++ b/pkgs/development/libraries/libpfm/default.nix
+@@ -1,12 +1,12 @@
  { stdenv, fetchurl }:
  
- stdenv.mkDerivation {
--  name = "lmodern-2.004.4";
-+  name = "lmodern-2.004.5";
-   
+ stdenv.mkDerivation rec {
+-  version = "4.5.0";
++  version = "4.7.0";
+   name = "libpfm-${version}";
+ 
    src = fetchurl {
--    url = mirror://debian/pool/main/l/lmodern/lmodern_2.004.4.orig.tar.gz;
--    sha256 = "1g1fmi9asw6x9arm5sy3r4jwz7zrrbcw6q4waj3iqs0iq525i1rw";
-+    url = mirror://debian/pool/main/l/lmodern/lmodern_2.004.5.orig.tar.gz;
-+    sha256 = "1xd8bhlpqin0javx4210vh9vpzz2kmckvzsllhq824mfdl30s8mf";
+     url = "mirror://sourceforge/perfmon2/libpfm4/${name}.tar.gz";
+-    sha1 = "857eb066724e2a5b723d6802d217c8eddff79082";
++    sha256 = "17m5xshl0xhq5zy9ahcr55f13zx8avgwspfznyax3h76hsml0k3m";
    };
  
-   installPhase = ''
+   installFlags = "DESTDIR=\${out} PREFIX= LDCONFIG=true";
