@@ -1,45 +1,33 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "sirn" <sirn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtualbox: give full url for downloading the ext
-Date: Tue, 31 May 2016 17:27:50 +0000
-Message-ID: <15869.patch.68e12187de67@nixpkgs.nixlore.dev>
-In-Reply-To: <15869@nixpkgs.nixlore.dev>
-References: <15869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmuxinator: 0.6.9 -> 0.8.1
+Date: Tue, 31 May 2016 17:52:55 +0000
+Message-ID: <15870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15869/commits/68e12187de67aeebb01396a49413cff9daa17812
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15870
+X-GitHub-Login: sirn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The user only has to agree on the terms and conditions before
-downloading the file. We might as well give him access to the full URL
-by default.
----
- .../applications/virtualization/virtualbox/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-index cdd406c42c9a..df7b555e0487 100644
---- a/pkgs/applications/virtualization/virtualbox/default.nix
-+++ b/pkgs/applications/virtualization/virtualbox/default.nix
-@@ -47,14 +47,14 @@ let
-     sha256 = "11f40842a56ebb17da1bbc82a21543e66108a5330ebd54ded68038a990aa071b";
-     message = ''
-       In order to use the extension pack, you need to comply with the VirtualBox Personal Use
--      and Evaluation License (PUEL) by downloading the related binaries from:
-+      and Evaluation License (PUEL) available at:
- 
--      https://www.virtualbox.org/wiki/Downloads
-+      https://www.virtualbox.org/wiki/VirtualBox_PUEL
- 
--      Once you have downloaded the file, please use the following command and re-run the
--      installation:
-+      Once you have read and if you agree with the license, please use the
-+      following command and re-run the installation:
- 
--      nix-prefetch-url file://${name}
-+      nix-prefetch-url http://download.virtualbox.org/virtualbox/${version}/${name}
-     '';
-   };
- 
+Upgrade tmuxinator package to version 0.8.1 and change the build from `bundlerEnv` to `buildRubyGem`.
+
+This is because the stub created by `bundleEnv` has [BUNDLE_FROZEN](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/ruby-modules/bundler-env/gen-bin-stubs.rb#L35) environment variable set which unfortunately get inherit to processes running under Tmuxinator. This environment variable breaks Bundler for local projects (e.g. calling `bundle update` inside Tmuxinator), and/or Vagrant installed by official packages in Mac OS X which bundle its own libraries and perform some path rewriting.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [X] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15870
+base-commit: f44e70a68bd33721384b1027f30d3d8f3a085c15
