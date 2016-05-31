@@ -1,23 +1,15 @@
-From: "gilligan" <gilligan@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnulib is broken on darwin
-Date: Tue, 31 May 2016 09:41:14 +0000
-Message-ID: <15849.c222640753@nixpkgs.nixlore.dev>
-In-Reply-To: <15849@nixpkgs.nixlore.dev>
-References: <15849@nixpkgs.nixlore.dev>
+Subject: Re: pitivi runtime error on master
+Date: Tue, 31 May 2016 10:00:45 +0000
+Message-ID: <15812.c222645070@nixpkgs.nixlore.dev>
+In-Reply-To: <15812@nixpkgs.nixlore.dev>
+References: <15812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15849#issuecomment-222640753
-X-GitHub-Login: gilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15812#issuecomment-222645070
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin thanks for bringing this up. 
-
-I just wrote to the gnulib-bug mailing list. I will link the email here as soon as it shows up on the archives page. 
-
-> Once we fix this, I think we should also revert #15754, as I don't think it's the correct fix for this issue (program_name should in principle not be libpipeline, even though that will fix the linkage).
-
-Yes, it isn't pretty. I would also like to see that go. At the time it was the best I could do to get rid of this rather big blocking issue (considering how man-db needs libpipleine)
-
-I would be willing to help out but it is unlikely that I will manage to find time before next week.
+FYI, I asked if upstream could make a new release: https://sourceforge.net/p/pitivi/mailman/pitivi-pitivi/thread/CAEYzJUF2_4Fp1%3DqUAAQFST0N-%3DjX%3DCfEW%2B8CHVsx5gMb0Cx8eg%40mail.gmail.com/#msg35123823
