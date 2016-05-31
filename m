@@ -1,36 +1,36 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/20] owncloudclient: 2.1.1 -> 2.2.0
-Date: Tue, 31 May 2016 10:52:47 +0000
-Message-ID: <15856.patch.b854df3a2094@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/20] openvpn: 2.3.10 -> 2.3.11
+Date: Tue, 31 May 2016 10:52:48 +0000
+Message-ID: <15856.patch.c6cae32ac8cf@nixpkgs.nixlore.dev>
 In-Reply-To: <15856@nixpkgs.nixlore.dev>
 References: <15856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856/commits/b854df3a209425e39ac0ef53b55125913b8562fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856/commits/c6cae32ac8cf3c9802cb11c5eb1285e8e2729077
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/owncloud-client/default.nix | 4 ++--
+ pkgs/tools/networking/openvpn/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/owncloud-client/default.nix b/pkgs/applications/networking/owncloud-client/default.nix
-index 8963f8dc01d0..4b54e4639eae 100644
---- a/pkgs/applications/networking/owncloud-client/default.nix
-+++ b/pkgs/applications/networking/owncloud-client/default.nix
+diff --git a/pkgs/tools/networking/openvpn/default.nix b/pkgs/tools/networking/openvpn/default.nix
+index 6f7b72c1f1c1..e666cf7f605d 100644
+--- a/pkgs/tools/networking/openvpn/default.nix
++++ b/pkgs/tools/networking/openvpn/default.nix
 @@ -3,11 +3,11 @@
- stdenv.mkDerivation rec {
-   name = "owncloud-client" + "-" + version;
+ with stdenv.lib;
  
--  version = "2.1.1";
-+  version = "2.2.0";
+ stdenv.mkDerivation rec {
+-  name = "openvpn-2.3.10";
++  name = "openvpn-2.3.11";
  
    src = fetchurl {
-     url = "https://download.owncloud.com/desktop/stable/owncloudclient-${version}.tar.xz";
--    sha256 = "4e7cfeb72ec565392e7968f352c4a7f0ef2988cc577ebdfd668a3887d320b1cb";
-+    sha256 = "1ak7hq13hl7qndm3zz7hdfvw6930kmhjh27s1427g784vxcqb23q";
+     url = "http://swupdate.openvpn.net/community/releases/${name}.tar.gz";
+-    sha256 = "1xn8kv4v4h4v8mhd9k4s9rilb7k30jgb9rm7n4fwmfrm5swvbc7q";
++    sha256 = "0qv1flcz4q4mb7zpkxsnlmpvrv3s9gw7xvprjk7n2pnk9x1s85wi";
    };
  
-   buildInputs =
+   patches = optional stdenv.isLinux ./systemd-notify.patch;
