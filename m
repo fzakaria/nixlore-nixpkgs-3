@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "mostlyobvious" <mostlyobvious@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pinta (unstable channel): System.DllNotFoundException: libgtk-x11-2.0.so.0
-Date: Tue, 31 May 2016 12:29:01 +0000
-Message-ID: <15052.closed.1464697741@nixpkgs.nixlore.dev>
-In-Reply-To: <15052@nixpkgs.nixlore.dev>
-References: <15052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-agent: init at 2.1.8
+Date: Tue, 31 May 2016 14:00:28 +0000
+Message-ID: <14980.c222697258@nixpkgs.nixlore.dev>
+In-Reply-To: <14980@nixpkgs.nixlore.dev>
+References: <14980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15052
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14980#issuecomment-222697258
+X-GitHub-Login: mostlyobvious
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I've addressed all comments and squashed subsequent commits into one. Please check @zimbatm
