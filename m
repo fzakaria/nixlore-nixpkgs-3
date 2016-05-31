@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] you-get: init at 0.4.293
-Date: Sat, 28 May 2016 21:37:32 +0000
-Message-ID: <13487.closed.1464471452@nixpkgs.nixlore.dev>
-In-Reply-To: <13487@nixpkgs.nixlore.dev>
-References: <13487@nixpkgs.nixlore.dev>
+Subject: Re: The bluedevil shows no adapters when using KDE5 on 15.09 branch
+Date: Tue, 31 May 2016 16:23:21 +0000
+Message-ID: <13417.closed.1464711801@nixpkgs.nixlore.dev>
+In-Reply-To: <13417@nixpkgs.nixlore.dev>
+References: <13417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13487
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13417
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
