@@ -1,22 +1,21 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Declarative nginx module with ACME support
-Date: Tue, 31 May 2016 16:36:51 +0000
-Message-ID: <15862.c222745866@nixpkgs.nixlore.dev>
-In-Reply-To: <15862@nixpkgs.nixlore.dev>
-References: <15862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] glibc, gcc: closure-size fixes for ARM targets
+Date: Tue, 31 May 2016 16:46:24 +0000
+Message-ID: <15867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15862#issuecomment-222745866
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15867
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm happy to finally see these updates to the nginx module.
-But I agree with @shlevy that this is likely to be a breaking change for existing users. Instead of replacing the `httpConfig` setting and giving it new semantics, we could keep it and only use the new defaults if it's empty. We'd probably need something like `httpConfigAppend`.
-I think I've seen such an approach in other modules.
+Cross compiling to arm and most of every other target was broken by the closure-size merge.
 
-Also: Does this work when the user wants no SSL and does not set `sslCertificate{,Key}` ? Not sure about whether `types.path` allows `null`.
+Here're fixes for ARMv5 and 7, tested on a some packages from the small set that are actually cross-compilable to begin with.
 
-And last thing for now: I dislike the mixup of `enableSsl` and `forceSsl`.
-Either add an assertion that `forceSsl -> enableSsl` or remove most checks `if ssl` with `if enableSsl` where apropriate.
+I also disposed of builder.sh for glibc, as its only contents were a couple of hooks that I just moved into nix. I did this so that the cross/native differentiation  was a bit cleaner.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15867
+base-commit: 961164a8a7986041e5c1022888c9a6f4925135ff
