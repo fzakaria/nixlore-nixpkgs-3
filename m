@@ -1,39 +1,39 @@
-From: "Mayeu" <Mayeu@users.noreply.github.com>
+From: "Mayeu - Cast" <Mayeu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] torbrowser: 5.5.5 -> 6.0
-Date: Tue, 31 May 2016 10:05:01 +0000
-Message-ID: <15854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] torbrowser: 5.5.5 -> 6.0
+Date: Tue, 31 May 2016 10:05:02 +0000
+Message-ID: <15854.patch.4ccc40c3404e@nixpkgs.nixlore.dev>
+In-Reply-To: <15854@nixpkgs.nixlore.dev>
+References: <15854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15854/commits/4ccc40c3404e3790ddfb359763d8640d0ada79f4
 X-GitHub-Login: Mayeu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-
-Used: `nix-env --option build-use-sandbox true -f . -iA torbrowser` for installing.
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-
-This command return:
-
-```
-nix-shell -p torbrowser --run "torbrowser-review wip"
-/run/user/1000/nix-shell.osUdZA/rc: line 1: torbrowser-review: command not found
-```
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/tor/torbrowser.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15854
-base-commit: d47dca41cedfba4b700f872b0a01a03ba6d31c7c
+diff --git a/pkgs/tools/security/tor/torbrowser.nix b/pkgs/tools/security/tor/torbrowser.nix
+index c8f9c3dae970..2103f9ccad91 100644
+--- a/pkgs/tools/security/tor/torbrowser.nix
++++ b/pkgs/tools/security/tor/torbrowser.nix
+@@ -12,13 +12,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "tor-browser-${version}";
+-  version = "5.5.5";
++  version = "6.0";
+ 
+   src = fetchurl {
+     url = "https://archive.torproject.org/tor-package-archive/torbrowser/${version}/tor-browser-linux${if stdenv.is64bit then "64" else "32"}-${version}_en-US.tar.xz";
+     sha256 = if stdenv.is64bit then
+-      "0k6v41j880fb4zdxk1v13kmizdaz5rwvi5lskdbdi68iml4p53gj" else
+-      "04mqjmnxwa75yi8gmdwadkzrzikgxn08bkvr50zdm7id9fj4nkza";
++      "09ad2x079kaw8q7xdklgkiw3j779ann1dnvbjpf7mlr5f54ijf7n" else
++      "04pagchs4biw02b3wd86q1rxwsygsfagkippfsnhyykwhgy1r95m";
+   };
+ 
+   desktopItem = makeDesktopItem {
