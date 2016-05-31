@@ -1,38 +1,37 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/20] clojure: 1.7.0 -> 1.8.0
-Date: Tue, 31 May 2016 10:52:59 +0000
-Message-ID: <15856.patch.e61318b92b45@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/20] calcurse: 4.0.0 -> 4.1.0
+Date: Tue, 31 May 2016 10:53:00 +0000
+Message-ID: <15856.patch.66ae1579c905@nixpkgs.nixlore.dev>
 In-Reply-To: <15856@nixpkgs.nixlore.dev>
 References: <15856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856/commits/e61318b92b45ad9dd7a939865d58df295ca6ead7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856/commits/66ae1579c905a0df46bb535144ac8f5e600bbf81
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/clojure/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/calcurse/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
-index 27870e753a69..05d896db3831 100644
---- a/pkgs/development/interpreters/clojure/default.nix
-+++ b/pkgs/development/interpreters/clojure/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, unzip, ant, jdk, makeWrapper }:
- 
--let version = "1.7.0"; in
-+let version = "1.8.0"; in
+diff --git a/pkgs/applications/misc/calcurse/default.nix b/pkgs/applications/misc/calcurse/default.nix
+index 9211ef0ab83e..cebb7c8117f1 100644
+--- a/pkgs/applications/misc/calcurse/default.nix
++++ b/pkgs/applications/misc/calcurse/default.nix
+@@ -1,11 +1,11 @@
+ {stdenv, fetchurl, ncurses, gettext}:
  
  stdenv.mkDerivation {
-   name = "clojure-${version}";
+-  name = "calcurse-4.0.0";
++  name = "calcurse-4.1.0";
  
    src = fetchurl {
-     url = "http://repo1.maven.org/maven2/org/clojure/clojure/${version}/clojure-${version}.zip";
--    sha256 = "14yg0g6vpzxjwlvs5anq9jfz9zdbd3rsl6qsgxa6qxm19mwh7qsd";
-+    sha256 = "1nip095fz5c492sw15skril60i1vd21ibg6szin4jcvyy3xr6cym";
+-    url = http://calcurse.org/files/calcurse-4.0.0.tar.gz;
+-    sha256 = "0d33cpkbhyidvm3xx6iw9ljqdvl6477c2kcwix3bs63nj0ch06v2";
++    url = http://calcurse.org/files/calcurse-4.1.0.tar.gz;
++    sha256 = "1i22kdhzgzw4flqqd7pfzjpac2997ji5yc416bb2rfgvin63yhna";
    };
  
-   buildInputs = [ unzip ant jdk makeWrapper ];
+   buildInputs = [ncurses gettext];
