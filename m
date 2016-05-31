@@ -1,17 +1,16 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Declarative nginx module with ACME support
-Date: Tue, 31 May 2016 16:12:16 +0000
-Message-ID: <15862.c222738774@nixpkgs.nixlore.dev>
-In-Reply-To: <15862@nixpkgs.nixlore.dev>
-References: <15862@nixpkgs.nixlore.dev>
+Subject: Deprecate KDE 4
+Date: Tue, 31 May 2016 16:30:26 +0000
+Message-ID: <15866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15862#issuecomment-222738774
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15866
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eh, so I'm a bit skeptical that we need all these defaults hard-coded in. This is less flexible than before and could be easily replicated by saving the common snippet in some "recommended config" string.
+After #15357 is resolved, we should deprecate KDE 4. KDE 4 is not being updated upstream except for critical security vulnerabilities in `kdelibs`; other applications are probably vulnerable. NixOS has had a reliable KDE 5 desktop in the last two releases.
 
-This is not policy everywhere, but IMO unless a setting needs to affect multiple components (e.g. set something in the config file _and_ change the port that systemd socket activates on) we should just let users set config file contents themselves.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15866
