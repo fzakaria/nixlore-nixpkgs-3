@@ -1,33 +1,34 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/23] nginx module: improve statusPage generated code
+Subject: [PATCH 1/5] postgresql91: 9.1.20 -> 9.1.21
 Date: Tue, 31 May 2016 13:51:54 +0000
-Message-ID: <15862.patch.a193fecf0ef3@nixpkgs.nixlore.dev>
-In-Reply-To: <15862@nixpkgs.nixlore.dev>
-References: <15862@nixpkgs.nixlore.dev>
+Message-ID: <15863.patch.8b5c71264883@nixpkgs.nixlore.dev>
+In-Reply-To: <15863@nixpkgs.nixlore.dev>
+References: <15863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15862/commits/a193fecf0ef3fb2d048981217d6de7a051212e44
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15863/commits/8b5c71264883fa076d1ebfb9924f296b4c6dcf4f
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds ::1 as allowed host and turns of access_log for the status page.
 ---
- nixos/modules/services/web-servers/nginx/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/servers/sql/postgresql/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index ba3618cc1013..8385d8e60266 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -84,7 +84,9 @@ let
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index bd7b8fd3dea0..541d716234fa 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -74,9 +74,9 @@ let
+ in {
  
-           location /nginx_status {
-             stub_status on;
-+            access_log off;
-             allow 127.0.0.1;
-+            allow ::1;
-             deny all;
-           }
-         }
+   postgresql91 = common {
+-    version = "9.1.20";
++    version = "9.1.21";
+     psqlSchema = "9.1";
+-    sha256 = "0dr9hz1a0ax30f6jvnv2rck0zzxgk9x7nh4n1xgshrf26i1nq7kd";
++    sha256 = "14xkvv7ph7yh399wppqpil9lgh1vw53nyg5ynk5a8j9idw3yjvnn";
+   };
+ 
+   postgresql92 = common {
