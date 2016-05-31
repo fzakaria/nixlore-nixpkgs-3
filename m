@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: playonlinux can't find libgobject
-Date: Tue, 31 May 2016 08:47:22 +0000
-Message-ID: <14914.closed.1464684442@nixpkgs.nixlore.dev>
-In-Reply-To: <14914@nixpkgs.nixlore.dev>
-References: <14914@nixpkgs.nixlore.dev>
+Subject: Re: Pinta (unstable channel): System.DllNotFoundException: libgtk-x11-2.0.so.0
+Date: Tue, 31 May 2016 11:37:21 +0000
+Message-ID: <15052.c222663595@nixpkgs.nixlore.dev>
+In-Reply-To: <15052@nixpkgs.nixlore.dev>
+References: <15052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14914
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15052#issuecomment-222663595
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Related to https://github.com/NixOS/nixpkgs/pull/10688?
