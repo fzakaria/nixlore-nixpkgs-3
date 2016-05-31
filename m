@@ -1,37 +1,37 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/20] libpfm: 4.5.0 -> 4.7.0
-Date: Tue, 31 May 2016 10:52:53 +0000
-Message-ID: <15856.patch.29a2690ad051@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/20] libbsd: 0.8.2 -> 0.8.3
+Date: Tue, 31 May 2016 10:52:54 +0000
+Message-ID: <15856.patch.fb0ad62aadc2@nixpkgs.nixlore.dev>
 In-Reply-To: <15856@nixpkgs.nixlore.dev>
 References: <15856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856/commits/29a2690ad051a078310ea4c58dc0819073335079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856/commits/fb0ad62aadc25ff1d7a8a2da9fd3c03138bc7343
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libpfm/default.nix | 4 ++--
+ pkgs/development/libraries/libbsd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libpfm/default.nix b/pkgs/development/libraries/libpfm/default.nix
-index c08ff2651944..286c0349e214 100644
---- a/pkgs/development/libraries/libpfm/default.nix
-+++ b/pkgs/development/libraries/libpfm/default.nix
+diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
+index 541f70cabb84..b7c8116fd900 100644
+--- a/pkgs/development/libraries/libbsd/default.nix
++++ b/pkgs/development/libraries/libbsd/default.nix
 @@ -1,12 +1,12 @@
  { stdenv, fetchurl }:
  
- stdenv.mkDerivation rec {
--  version = "4.5.0";
-+  version = "4.7.0";
-   name = "libpfm-${version}";
+-let name = "libbsd-0.8.2";
++let name = "libbsd-0.8.3";
+ in stdenv.mkDerivation {
+   inherit name;
  
    src = fetchurl {
-     url = "mirror://sourceforge/perfmon2/libpfm4/${name}.tar.gz";
--    sha1 = "857eb066724e2a5b723d6802d217c8eddff79082";
-+    sha256 = "17m5xshl0xhq5zy9ahcr55f13zx8avgwspfznyax3h76hsml0k3m";
+     url = "http://libbsd.freedesktop.org/releases/${name}.tar.xz";
+-    sha256 = "02i5brb2007sxq3mn862mr7yxxm0g6nj172417hjyvjax7549xmj";
++    sha256 = "1a1l7afchlvvj2zfi7ajcg26bbkh5i98y2v5h9j5p1px9m7n6jwk";
    };
  
-   installFlags = "DESTDIR=\${out} PREFIX= LDCONFIG=true";
+   patchPhase = ''
