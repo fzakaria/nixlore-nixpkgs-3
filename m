@@ -1,109 +1,109 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mate-themes: move to pkgs/desktops/mate/
-Date: Tue, 31 May 2016 18:17:58 +0000
-Message-ID: <15872.patch.e428c0346f33@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mate-icon-theme: move to pkgs/desktops/mate/
+Date: Tue, 31 May 2016 18:17:59 +0000
+Message-ID: <15872.patch.f67c8782417f@nixpkgs.nixlore.dev>
 In-Reply-To: <15872@nixpkgs.nixlore.dev>
 References: <15872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15872/commits/e428c0346f334be1371436d67c9bd525c5d2fe50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15872/commits/f67c8782417f0004b99da6baf942d17559f6ece2
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/default.nix             |  1 +
- pkgs/desktops/mate/mate-themes/default.nix | 26 ++++++++++++++++++++++
- pkgs/misc/themes/mate-themes/default.nix   | 26 ----------------------
- pkgs/top-level/all-packages.nix            |  2 --
- 4 files changed, 27 insertions(+), 28 deletions(-)
- create mode 100644 pkgs/desktops/mate/mate-themes/default.nix
- delete mode 100644 pkgs/misc/themes/mate-themes/default.nix
+ pkgs/desktops/mate/default.nix                |  1 +
+ .../desktops/mate/mate-icon-theme/default.nix | 25 +++++++++++++++++++
+ pkgs/misc/themes/mate-icon-theme/default.nix  | 25 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 4 files changed, 26 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/desktops/mate/mate-icon-theme/default.nix
+ delete mode 100644 pkgs/misc/themes/mate-icon-theme/default.nix
 
 diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index 8758e5a286dd..e3095b5474d5 100644
+index e3095b5474d5..c3a49011c1d9 100644
 --- a/pkgs/desktops/mate/default.nix
 +++ b/pkgs/desktops/mate/default.nix
-@@ -2,4 +2,5 @@
+@@ -1,6 +1,7 @@
+ { callPackage, pkgs }:
  rec {
    mate-common = callPackage ./mate-common { };
++  mate-icon-theme = callPackage ./mate-icon-theme { };
    mate-icon-theme-faenza = callPackage ./mate-icon-theme-faenza { };
-+  mate-themes = callPackage ./mate-themes { };
+   mate-themes = callPackage ./mate-themes { };
  }
-diff --git a/pkgs/desktops/mate/mate-themes/default.nix b/pkgs/desktops/mate/mate-themes/default.nix
+diff --git a/pkgs/desktops/mate/mate-icon-theme/default.nix b/pkgs/desktops/mate/mate-icon-theme/default.nix
 new file mode 100644
-index 000000000000..bc622ef3729f
+index 000000000000..f68c8b403eec
 --- /dev/null
-+++ b/pkgs/desktops/mate/mate-themes/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchurl, pkgconfig, intltool, gtk2, gtk_engines,
-+gtk-engine-murrine, gdk_pixbuf, librsvg }:
++++ b/pkgs/desktops/mate/mate-icon-theme/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchurl, pkgconfig, intltool, iconnamingutils, hicolor_icon_theme }:
 +
 +stdenv.mkDerivation rec {
-+  name = "mate-themes-${version}";
++  name = "mate-icon-theme-${version}";
 +  version = "${major-ver}.${minor-ver}";
-+  major-ver = "3.18";
-+  minor-ver = "1";
++  major-ver = "1.14";
++  minor-ver = "0";
 +
 +  src = fetchurl {
-+    url = "http://pub.mate-desktop.org/releases/themes/${major-ver}/${name}.tar.xz";
-+    sha256 = "0lkp6jqvnxp6jly35iw89paqs279nvhqg01ig92n1xcfp8yrqq9c";
++    url = "http://pub.mate-desktop.org/releases/${major-ver}/${name}.tar.xz";
++    sha256 = "1d8y4vlna8higz05mc01srrgspxmzw04vh3hyzcd9ms603njpfqm";
 +  };
 +
-+  nativeBuildInputs = [ pkgconfig intltool ];
++  nativeBuildInputs = [ pkgconfig intltool iconnamingutils ];
 +
-+  buildInputs = [ gtk2 gtk_engines gtk-engine-murrine gdk_pixbuf librsvg ];
++  buildInputs = [ hicolor_icon_theme ];
 +
 +  meta = {
-+    description = "A set of themes from MATE";
++    description = "Icon themes from MATE";
 +    homepage = "http://mate-desktop.org";
-+    license = stdenv.lib.licenses.lgpl21;
++    license = stdenv.lib.licenses.lgpl3;
 +    platforms = stdenv.lib.platforms.unix;
 +    maintainers = [ stdenv.lib.maintainers.romildo ];
 +  };
 +}
-diff --git a/pkgs/misc/themes/mate-themes/default.nix b/pkgs/misc/themes/mate-themes/default.nix
+diff --git a/pkgs/misc/themes/mate-icon-theme/default.nix b/pkgs/misc/themes/mate-icon-theme/default.nix
 deleted file mode 100644
-index bc622ef3729f..000000000000
---- a/pkgs/misc/themes/mate-themes/default.nix
+index f68c8b403eec..000000000000
+--- a/pkgs/misc/themes/mate-icon-theme/default.nix
 +++ /dev/null
-@@ -1,26 +0,0 @@
--{ stdenv, fetchurl, pkgconfig, intltool, gtk2, gtk_engines,
--gtk-engine-murrine, gdk_pixbuf, librsvg }:
+@@ -1,25 +0,0 @@
+-{ stdenv, fetchurl, pkgconfig, intltool, iconnamingutils, hicolor_icon_theme }:
 -
 -stdenv.mkDerivation rec {
--  name = "mate-themes-${version}";
+-  name = "mate-icon-theme-${version}";
 -  version = "${major-ver}.${minor-ver}";
--  major-ver = "3.18";
--  minor-ver = "1";
+-  major-ver = "1.14";
+-  minor-ver = "0";
 -
 -  src = fetchurl {
--    url = "http://pub.mate-desktop.org/releases/themes/${major-ver}/${name}.tar.xz";
--    sha256 = "0lkp6jqvnxp6jly35iw89paqs279nvhqg01ig92n1xcfp8yrqq9c";
+-    url = "http://pub.mate-desktop.org/releases/${major-ver}/${name}.tar.xz";
+-    sha256 = "1d8y4vlna8higz05mc01srrgspxmzw04vh3hyzcd9ms603njpfqm";
 -  };
 -
--  nativeBuildInputs = [ pkgconfig intltool ];
+-  nativeBuildInputs = [ pkgconfig intltool iconnamingutils ];
 -
--  buildInputs = [ gtk2 gtk_engines gtk-engine-murrine gdk_pixbuf librsvg ];
+-  buildInputs = [ hicolor_icon_theme ];
 -
 -  meta = {
--    description = "A set of themes from MATE";
+-    description = "Icon themes from MATE";
 -    homepage = "http://mate-desktop.org";
--    license = stdenv.lib.licenses.lgpl21;
+-    license = stdenv.lib.licenses.lgpl3;
 -    platforms = stdenv.lib.platforms.unix;
 -    maintainers = [ stdenv.lib.maintainers.romildo ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dfa5560a1850..1dceceaac33b 100644
+index 1dceceaac33b..577487864ccf 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15770,8 +15770,6 @@ in
+@@ -15768,8 +15768,6 @@ in
  
-   mate-icon-theme = callPackage ../misc/themes/mate-icon-theme { };
+   gnome_themes_standard = gnome3.gnome_themes_standard;
  
--  mate-themes = callPackage ../misc/themes/mate-themes { };
+-  mate-icon-theme = callPackage ../misc/themes/mate-icon-theme { };
 -
    numix-gtk-theme = callPackage ../misc/themes/numix-gtk-theme { };
  
