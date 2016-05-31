@@ -1,15 +1,15 @@
-From: "mostlyobvious" <mostlyobvious@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkite-agent: init at 2.1.8
-Date: Tue, 31 May 2016 14:00:28 +0000
-Message-ID: <14980.c222697258@nixpkgs.nixlore.dev>
-In-Reply-To: <14980@nixpkgs.nixlore.dev>
-References: <14980@nixpkgs.nixlore.dev>
+Subject: Re: Qt 5's new build hook breaks popular qmake pattern
+Date: Tue, 31 May 2016 16:16:56 +0000
+Message-ID: <14670.closed.1464711416@nixpkgs.nixlore.dev>
+In-Reply-To: <14670@nixpkgs.nixlore.dev>
+References: <14670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14980#issuecomment-222697258
-X-GitHub-Login: mostlyobvious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14670
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've addressed all comments and squashed subsequent commits into one. Please check @zimbatm
+Closed.
