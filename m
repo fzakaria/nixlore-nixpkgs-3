@@ -1,15 +1,22 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torbrowser: 5.5.5 -> 6.0
-Date: Tue, 31 May 2016 13:43:36 +0000
-Message-ID: <15854.c222692126@nixpkgs.nixlore.dev>
-In-Reply-To: <15854@nixpkgs.nixlore.dev>
-References: <15854@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/23] Declarative nginx module with ACME support
+Date: Tue, 31 May 2016 13:51:31 +0000
+Message-ID: <15862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15854#issuecomment-222692126
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15862
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz it fails to start the bundled tor, for some reason I have yet had the opportunity to look into.
+###### Motivation for this change
+
+Make the nginx config declaritive and therefore to easily generate locations/vhosts e.g. for many domains on a reverse proxy.
+###### Things done
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+- [x] Tested excessively on multiple production machines since around february.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15862
+base-commit: 356c2fe00dcadfb61f01d3962bb61f0210dfb957
