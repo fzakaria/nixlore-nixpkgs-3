@@ -1,15 +1,15 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update postgresql
-Date: Tue, 31 May 2016 15:08:59 +0000
-Message-ID: <15863.c222718823@nixpkgs.nixlore.dev>
-In-Reply-To: <15863@nixpkgs.nixlore.dev>
-References: <15863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aspell-dict-uk: Init at 1.4.0-0
+Date: Tue, 31 May 2016 15:09:01 +0000
+Message-ID: <15846.merged.1464707341@nixpkgs.nixlore.dev>
+In-Reply-To: <15846@nixpkgs.nixlore.dev>
+References: <15846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15863#issuecomment-222718823
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15846
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would be happy with all these changes.
+Merged into master as c68e823029179a86531082dcdcfb2e820da5ddb9.
