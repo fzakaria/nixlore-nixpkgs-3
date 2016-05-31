@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Update unmaintained packages
-Date: Tue, 31 May 2016 13:24:19 +0000
-Message-ID: <15856.c222686818@nixpkgs.nixlore.dev>
-In-Reply-To: <15856@nixpkgs.nixlore.dev>
-References: <15856@nixpkgs.nixlore.dev>
+Subject: Re: Can't update nixos to latest nixos-unstable (at least gdm doesn't start)
+Date: Tue, 31 May 2016 13:27:31 +0000
+Message-ID: <15824.c222687712@nixpkgs.nixlore.dev>
+In-Reply-To: <15824@nixpkgs.nixlore.dev>
+References: <15824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856#issuecomment-222686818
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15824#issuecomment-222687712
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@groxxda What is about my `git.name` setting?
-
-@mbakke Should I remove my `feh` patch?
+I've built the gnome3-gdm test successfully on master though. I wonder if it's not your own issue?
