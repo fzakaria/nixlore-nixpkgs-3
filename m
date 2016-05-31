@@ -1,15 +1,23 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feh: 2.15.2 -> 2.15.4
-Date: Tue, 31 May 2016 12:46:58 +0000
-Message-ID: <15859.merged.1464698818@nixpkgs.nixlore.dev>
-In-Reply-To: <15859@nixpkgs.nixlore.dev>
-References: <15859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NAT module: allow hot rules replace after `nixos-rebuild switch`
+Date: Tue, 31 May 2016 12:55:49 +0000
+Message-ID: <15815.c222679754@nixpkgs.nixlore.dev>
+In-Reply-To: <15815@nixpkgs.nixlore.dev>
+References: <15815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15859
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15815#issuecomment-222679754
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15c9a0054c896b0377bc46fe1ad47136a1a0c22b.
+Seems like `default.target` is not the correct one, but `multi-user.target`. Here is how I've fixed firewall:
+
+```
+         systemd.services.firewall = lib.mkIf config.networking.firewall.enable {
+           wantedBy = [ "multi-user.target" ];
+         };
+```
+
+I think, I should review my PR once more and better understand the difference between `default` and `multi-user`.
