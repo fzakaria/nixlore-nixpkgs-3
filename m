@@ -1,37 +1,36 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/20] libbsd: 0.8.2 -> 0.8.3
-Date: Tue, 31 May 2016 10:52:54 +0000
-Message-ID: <15856.patch.fb0ad62aadc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/20] gitolite: 3.6.3 -> 3.6.5
+Date: Tue, 31 May 2016 10:52:55 +0000
+Message-ID: <15856.patch.b92e145098ca@nixpkgs.nixlore.dev>
 In-Reply-To: <15856@nixpkgs.nixlore.dev>
 References: <15856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856/commits/fb0ad62aadc25ff1d7a8a2da9fd3c03138bc7343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856/commits/b92e145098ca286b4af3be8197aec2d5aa676c11
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libbsd/default.nix | 4 ++--
+ pkgs/applications/version-management/gitolite/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
-index 541f70cabb84..b7c8116fd900 100644
---- a/pkgs/development/libraries/libbsd/default.nix
-+++ b/pkgs/development/libraries/libbsd/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl }:
+diff --git a/pkgs/applications/version-management/gitolite/default.nix b/pkgs/applications/version-management/gitolite/default.nix
+index 5e1feacd83d4..77c299a6204c 100644
+--- a/pkgs/applications/version-management/gitolite/default.nix
++++ b/pkgs/applications/version-management/gitolite/default.nix
+@@ -2,11 +2,11 @@
  
--let name = "libbsd-0.8.2";
-+let name = "libbsd-0.8.3";
- in stdenv.mkDerivation {
-   inherit name;
+ stdenv.mkDerivation rec {
+   name = "gitolite-${version}";
+-  version = "3.6.3";
++  version = "3.6.5";
  
    src = fetchurl {
-     url = "http://libbsd.freedesktop.org/releases/${name}.tar.xz";
--    sha256 = "02i5brb2007sxq3mn862mr7yxxm0g6nj172417hjyvjax7549xmj";
-+    sha256 = "1a1l7afchlvvj2zfi7ajcg26bbkh5i98y2v5h9j5p1px9m7n6jwk";
+     url = "https://github.com/sitaramc/gitolite/archive/v${version}.tar.gz";
+-    sha256 = "16cxifjxnri719qb6zzwkdf61x5y957acbdhcgqcan23x1mfn84v";
++    sha256 = "0xpqg04gyr4dhdhxx5lbk61lwwd5ml32530bigg2qy663icngwqm";
    };
  
-   patchPhase = ''
+   buildInputs = [ git nettools perl ];
