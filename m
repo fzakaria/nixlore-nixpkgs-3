@@ -1,35 +1,35 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive-bin: remove detecting of local directory from mktex*
-Date: Tue, 31 May 2016 18:42:43 +0000
-Message-ID: <15874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive-bin: remove detecting of local directory from mktex*
+Date: Tue, 31 May 2016 18:42:44 +0000
+Message-ID: <15874.patch.4adc660fc555@nixpkgs.nixlore.dev>
+In-Reply-To: <15874@nixpkgs.nixlore.dev>
+References: <15874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15874/commits/4adc660fc5551e8c98b9ce78b1ead8f589ca029b
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`mktexpk` uses argv0 to prepend its path to`PATH`, using un-wrapped binaries from texlive. This patch should stop it (and possible other such violations).
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/typesetting/tex/texlive-new/bin.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-cc @vcunat. Tested it with several my documents -- works and generally seems safe. I'll merge in few days if you won't outrun me.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15874
-base-commit: 7285c2e107608d82024444184b302a5f74ae4db2
+diff --git a/pkgs/tools/typesetting/tex/texlive-new/bin.nix b/pkgs/tools/typesetting/tex/texlive-new/bin.nix
+index f833cc2f82b1..f7f8958d3275 100644
+--- a/pkgs/tools/typesetting/tex/texlive-new/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive-new/bin.nix
+@@ -64,6 +64,12 @@ core = stdenv.mkDerivation rec {
+     perl
+   ];
+ 
++  postPatch = ''
++    for i in texk/kpathsea/mktex*; do
++      sed -i '/^mydir=/d' "$i"
++    done
++  '';
++
+   preConfigure = ''
+     rm -r libs/{cairo,freetype2,gd,gmp,graphite2,harfbuzz,icu,libpaper,libpng} \
+       libs/{mpfr,pixman,poppler,potrace,xpdf,zlib,zziplib}
