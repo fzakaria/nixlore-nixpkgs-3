@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The URL mentioned in default.nix when Nix is too old is broken
-Date: Tue, 31 May 2016 10:59:46 +0000
-Message-ID: <15344.c222656683@nixpkgs.nixlore.dev>
-In-Reply-To: <15344@nixpkgs.nixlore.dev>
-References: <15344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update my pkgs
+Date: Tue, 31 May 2016 11:41:38 +0000
+Message-ID: <15475.merged.1464694898@nixpkgs.nixlore.dev>
+In-Reply-To: <15475@nixpkgs.nixlore.dev>
+References: <15475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15344#issuecomment-222656683
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15475
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar This is NixOS. It is installed into the system profile and `nix-env --version` reports version 1.12.
+Merged into master as c64a3de27c3ee5ef9052ad85390d99cac02995b5.
