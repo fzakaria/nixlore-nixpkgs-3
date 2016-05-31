@@ -1,15 +1,28 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Python: wxPython cleanup
-Date: Tue, 31 May 2016 08:47:22 +0000
-Message-ID: <15764.merged.1464684442@nixpkgs.nixlore.dev>
-In-Reply-To: <15764@nixpkgs.nixlore.dev>
-References: <15764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add fdroidserver (and the mwclient dependency)
+Date: Tue, 31 May 2016 09:24:18 +0000
+Message-ID: <15853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15764
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15853
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf32f82b8d8e8cc0e519e03b62fe77ad96c0232c.
+###### Motivation for this change
+
+new package
+###### Things done
+- [x] Tested using sandboxing
+- Built on platform(s)
+  - [x] NixOS
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of binary files (**I just tried a tool, not the whole server**)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15853
+base-commit: cf32f82b8d8e8cc0e519e03b62fe77ad96c0232c
