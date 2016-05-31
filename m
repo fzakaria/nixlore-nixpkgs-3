@@ -1,15 +1,16 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feh: 2.15.2 -> 2.15.4
-Date: Tue, 31 May 2016 11:53:45 +0000
-Message-ID: <15859.c222666736@nixpkgs.nixlore.dev>
-In-Reply-To: <15859@nixpkgs.nixlore.dev>
-References: <15859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Update unmaintained packages
+Date: Tue, 31 May 2016 11:54:13 +0000
+Message-ID: <15856.c222666814@nixpkgs.nixlore.dev>
+In-Reply-To: <15856@nixpkgs.nixlore.dev>
+References: <15856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15859#issuecomment-222666736
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856#issuecomment-222666814
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @micxjo, @vbgl and @wkennington to be potential reviewers
+I my opinion the postfix update should be fine - but I'd rather update to the newest patchset (3.1.1) :wink: 
+By the way: You might want to check your `git.name` setting.
