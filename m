@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] Update unmaintained packages
-Date: Tue, 31 May 2016 13:36:58 +0000
-Message-ID: <15856.c222690258@nixpkgs.nixlore.dev>
+Date: Tue, 31 May 2016 13:39:53 +0000
+Message-ID: <15856.c222691021@nixpkgs.nixlore.dev>
 In-Reply-To: <15856@nixpkgs.nixlore.dev>
 References: <15856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856#issuecomment-222690258
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856#issuecomment-222691021
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@groxxda Oh, yes. I will rewrite the history once the discussions in here came to a conclusion anyways, I will fix that then.
-
-@joachifm If you feel uncomfortible with that I will take the patches out if you want to.
+@matthiasbeyer if you do not intend to test the packages, I suggest at least factoring them out in separate PRs, to allow their maintainers to provide some feedback, instead of making this an all-or-nothing kind of deal.
