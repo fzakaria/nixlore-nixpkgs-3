@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mate-icon-theme-faenza: init at 1.14.1
-Date: Tue, 31 May 2016 13:41:32 +0000
-Message-ID: <15837.merged.1464702092@nixpkgs.nixlore.dev>
-In-Reply-To: <15837@nixpkgs.nixlore.dev>
-References: <15837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torbrowser: 5.5.5 -> 6.0
+Date: Tue, 31 May 2016 13:42:09 +0000
+Message-ID: <15854.c222691675@nixpkgs.nixlore.dev>
+In-Reply-To: <15854@nixpkgs.nixlore.dev>
+References: <15854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15837
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15854#issuecomment-222691675
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 228331cc7d04219a340d7825985bd7b9dcae9cd9.
+@joachifm I don't understand why it works for me then… what problem do you experience?
