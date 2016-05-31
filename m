@@ -1,37 +1,36 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/20] calcurse: 4.0.0 -> 4.1.0
-Date: Tue, 31 May 2016 10:53:00 +0000
-Message-ID: <15856.patch.66ae1579c905@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/20] asterisk: 13.6.0 -> 13.9.1, potentially fixes CVE-2016-2232, CVE-2016-2316
+Date: Tue, 31 May 2016 10:53:01 +0000
+Message-ID: <15856.patch.6e6013e2572f@nixpkgs.nixlore.dev>
 In-Reply-To: <15856@nixpkgs.nixlore.dev>
 References: <15856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856/commits/66ae1579c905a0df46bb535144ac8f5e600bbf81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856/commits/6e6013e2572f788dcb3a12a5b8b4021149368a00
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/calcurse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/asterisk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/calcurse/default.nix b/pkgs/applications/misc/calcurse/default.nix
-index 9211ef0ab83e..cebb7c8117f1 100644
---- a/pkgs/applications/misc/calcurse/default.nix
-+++ b/pkgs/applications/misc/calcurse/default.nix
-@@ -1,11 +1,11 @@
- {stdenv, fetchurl, ncurses, gettext}:
+diff --git a/pkgs/servers/asterisk/default.nix b/pkgs/servers/asterisk/default.nix
+index d9bb0fd70eb3..85ec2e879c15 100644
+--- a/pkgs/servers/asterisk/default.nix
++++ b/pkgs/servers/asterisk/default.nix
+@@ -2,11 +2,11 @@
  
- stdenv.mkDerivation {
--  name = "calcurse-4.0.0";
-+  name = "calcurse-4.1.0";
+ stdenv.mkDerivation rec {
+   name = "asterisk-${version}";
+-  version = "13.6.0";
++  version = "13.9.1";
  
    src = fetchurl {
--    url = http://calcurse.org/files/calcurse-4.0.0.tar.gz;
--    sha256 = "0d33cpkbhyidvm3xx6iw9ljqdvl6477c2kcwix3bs63nj0ch06v2";
-+    url = http://calcurse.org/files/calcurse-4.1.0.tar.gz;
-+    sha256 = "1i22kdhzgzw4flqqd7pfzjpac2997ji5yc416bb2rfgvin63yhna";
+     url = "http://downloads.asterisk.org/pub/telephony/asterisk/asterisk-${version}.tar.gz";
+-    sha256 = "0nh0fnqx84as92kk9d73s0386cndd17l06y1c72jl2bdjhyba0ca";
++    sha256 = "0dm2jvg79p86afrcmbn25kd68gbz15jbwpmv1rhlxdbpy3m1mr80";
    };
  
-   buildInputs = [ncurses gettext];
+   # Note that these sounds are included with the release tarball. They are
