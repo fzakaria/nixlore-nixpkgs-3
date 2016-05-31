@@ -1,15 +1,39 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Mayeu" <Mayeu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pitivi runtime error on master
-Date: Tue, 31 May 2016 10:00:45 +0000
-Message-ID: <15812.c222645070@nixpkgs.nixlore.dev>
-In-Reply-To: <15812@nixpkgs.nixlore.dev>
-References: <15812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] torbrowser: 5.5.5 -> 6.0
+Date: Tue, 31 May 2016 10:05:01 +0000
+Message-ID: <15854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15812#issuecomment-222645070
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15854
+X-GitHub-Login: Mayeu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, I asked if upstream could make a new release: https://sourceforge.net/p/pitivi/mailman/pitivi-pitivi/thread/CAEYzJUF2_4Fp1%3DqUAAQFST0N-%3DjX%3DCfEW%2B8CHVsx5gMb0Cx8eg%40mail.gmail.com/#msg35123823
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+
+Used: `nix-env --option build-use-sandbox true -f . -iA torbrowser` for installing.
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+
+This command return:
+
+```
+nix-shell -p torbrowser --run "torbrowser-review wip"
+/run/user/1000/nix-shell.osUdZA/rc: line 1: torbrowser-review: command not found
+```
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15854
+base-commit: d47dca41cedfba4b700f872b0a01a03ba6d31c7c
