@@ -1,34 +1,49 @@
-From: "wavewave" <wavewave@users.noreply.github.com>
+From: "Ian-Woo Kim" <ianwookim@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cudnn: add cudatoolkit to propagatedBuildInputs
-Date: Tue, 31 May 2016 20:15:10 +0000
-Message-ID: <15878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cudnn: add cudatoolkit to propagatedBuildInputs
+Date: Tue, 31 May 2016 20:15:11 +0000
+Message-ID: <15878.patch.d84543f3807d@nixpkgs.nixlore.dev>
+In-Reply-To: <15878@nixpkgs.nixlore.dev>
+References: <15878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15878/commits/d84543f3807dddbe3fc5af439af53b852cce2725
 X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-cudatoolkit is necessary for cuDNN at runtime as @artuuge pointed out in Pull Request #15664 
-This cudnn package was tested with theano in my test machine.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/science/math/cudnn/default.nix           | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15878
-base-commit: 5ca5a4f773ec6447ed400f8be19345342ef502c4
+diff --git a/pkgs/development/libraries/science/math/cudnn/default.nix b/pkgs/development/libraries/science/math/cudnn/default.nix
+index 80975c8dc7b3..87e9d929ed58 100644
+--- a/pkgs/development/libraries/science/math/cudnn/default.nix
++++ b/pkgs/development/libraries/science/math/cudnn/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, requireFile }:
++{ stdenv, requireFile, cudatoolkit }:
+ 
+ stdenv.mkDerivation rec {
+   version = "4.0";
+@@ -18,18 +18,14 @@ stdenv.mkDerivation rec {
+ 
+   phases = "unpackPhase installPhase fixupPhase";
+ 
++  propagatedBuildInputs = [ cudatoolkit ];
++
+   installPhase = ''
+     mkdir -p $out
+     cp -a include $out/include
+     cp -a lib64 $out/lib64
+   '';
+ 
+-  # all binaries are already stripped
+-  #dontStrip = true;
+-
+-  # we did this in prefixup already
+-  #dontPatchELF = true;
+-
+   meta = {
+     description = "NVIDIA CUDA Deep Neural Network library (cuDNN)";
+     homepage = "https://developer.nvidia.com/cudnn";
