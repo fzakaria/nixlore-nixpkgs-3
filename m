@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emscripten SSL: CERTIFICATE_VERIFY_FAILED
-Date: Tue, 31 May 2016 20:45:10 +0000
-Message-ID: <15873.c222814675@nixpkgs.nixlore.dev>
-In-Reply-To: <15873@nixpkgs.nixlore.dev>
-References: <15873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torbrowser: 5.5.5 -> 6.0
+Date: Tue, 31 May 2016 20:46:22 +0000
+Message-ID: <15854.c222815048@nixpkgs.nixlore.dev>
+In-Reply-To: <15854@nixpkgs.nixlore.dev>
+References: <15854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15873#issuecomment-222814675
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15854#issuecomment-222815048
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This indeed stopped working some time ago. Relevant issue https://github.com/NixOS/nixpkgs/issues/13744
+Ah, sorry, that's what you meant with profile. Here we go, after moving `~/.torbrowser4`, torbrowser indeed fails to launch tor.
