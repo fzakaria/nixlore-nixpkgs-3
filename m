@@ -1,59 +1,19 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jwm: 1495 -> 1532
-Date: Tue, 31 May 2016 21:19:58 +0000
-Message-ID: <15882.patch.8bb29f45e8a8@nixpkgs.nixlore.dev>
-In-Reply-To: <15882@nixpkgs.nixlore.dev>
-References: <15882@nixpkgs.nixlore.dev>
+Subject: Re: stdenv fails to build on darwin
+Date: Tue, 31 May 2016 21:29:28 +0000
+Message-ID: <15881.c222827017@nixpkgs.nixlore.dev>
+In-Reply-To: <15881@nixpkgs.nixlore.dev>
+References: <15881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15882/commits/8bb29f45e8a8760827a8217a35f38d1b7ce7a3f6
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15881#issuecomment-222827017
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/window-managers/jwm/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+I'll go ahead and revert it, but I'll need a Darwin user to fix it for me (since I can't test).
 
-diff --git a/pkgs/applications/window-managers/jwm/default.nix b/pkgs/applications/window-managers/jwm/default.nix
-index 540e5d1c1e6f..2da76eabe937 100644
---- a/pkgs/applications/window-managers/jwm/default.nix
-+++ b/pkgs/applications/window-managers/jwm/default.nix
-@@ -1,18 +1,18 @@
--{ stdenv, fetchurl, pkgconfig, automake, autoconf, libtool, which, xorg,
--  libX11, libXext, libXinerama, libXpm, libXft, libXau, libXdmcp, libXmu,
--  libpng, libjpeg, expat, xproto, xextproto, xineramaproto, librsvg, gettext,
-+{ stdenv, fetchurl, pkgconfig, automake, autoconf, libtool, gettext, which,
-+  xorg, libX11, libXext, libXinerama, libXpm, libXft, libXau, libXdmcp,
-+  libXmu, libpng, libjpeg, expat, xproto, xextproto, xineramaproto, librsvg,
-   freetype, fontconfig }:
- 
- stdenv.mkDerivation rec {
-   name = "jwm-${version}";
--  version = "1495";
-+  version = "1532";
-   
-   src = fetchurl {
-      url = "https://github.com/joewing/jwm/archive/s${version}.tar.gz";
--     sha256 = "0sn9la3k36k1d9qyxab1sbv2mqicq2w7q4wgy4bj8d48zc8xjy6v";
-+     sha256 = "02g3n72rmyy5l9hn6jdb7kzhsn1c0padazxfn0sv6s95w6r8hcvr";
-   };
- 
--  nativeBuildInputs = [ pkgconfig automake autoconf libtool which gettext ];
-+  nativeBuildInputs = [ pkgconfig automake autoconf libtool gettext which ];
- 
-   buildInputs = [ libX11 libXext libXinerama libXpm libXft xorg.libXrender
-     libXau libXdmcp libXmu libpng libjpeg expat xproto xextproto xineramaproto
-@@ -24,9 +24,9 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     homepage = "http://joewing.net/projects/jwm/";
--    description = "A window manager for X11 that requires only Xlib";
-+    description = "Joe's Window Manager is a light-weight X11 window manager";
-     license = stdenv.lib.licenses.gpl2;
--    maintainers = [ stdenv.lib.maintainers.romildo ];
-     platforms   = stdenv.lib.platforms.unix;
-+    maintainers = [ stdenv.lib.maintainers.romildo ];
-   };
- }
+Probably you just need to filter `CMAKE_INSTALL_RPATH`. I realize this is inconvenient, but by default CMake uses some strange heuristics to guess the RPATH and that is Not Good.
+
+I'm also a little startled that this causes _more_ paths to be retained. `CMAKE_INSTALL_RPATH` is built by looking at `-L` flags in `NIX_CFLAGS`, so every path it picks up should already be picked up by the compiler. I actually introduced this change so that _fewer_ paths would be retained (necessary for Qt/KDE).
