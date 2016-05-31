@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "mbakke" <mbakke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] Update unmaintained packages
-Date: Tue, 31 May 2016 13:39:53 +0000
-Message-ID: <15856.c222691021@nixpkgs.nixlore.dev>
+Date: Tue, 31 May 2016 13:40:24 +0000
+Message-ID: <15856.c222691165@nixpkgs.nixlore.dev>
 In-Reply-To: <15856@nixpkgs.nixlore.dev>
 References: <15856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856#issuecomment-222691021
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856#issuecomment-222691165
+X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer if you do not intend to test the packages, I suggest at least factoring them out in separate PRs, to allow their maintainers to provide some feedback, instead of making this an all-or-nothing kind of deal.
+> @mbakke Should I remove my feh patch?
+
+Yes, a newer version is already merged.
