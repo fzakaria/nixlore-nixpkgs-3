@@ -1,15 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acme: added option `security.acme.preliminarySelfsigned`
-Date: Wed, 01 Jun 2016 20:05:50 +0000
-Message-ID: <15562.c223108632@nixpkgs.nixlore.dev>
-In-Reply-To: <15562@nixpkgs.nixlore.dev>
-References: <15562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Unity3D package
+Date: Wed, 01 Jun 2016 20:08:30 +0000
+Message-ID: <15793.c223109292@nixpkgs.nixlore.dev>
+In-Reply-To: <15793@nixpkgs.nixlore.dev>
+References: <15793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15562#issuecomment-223108632
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15793#issuecomment-223109292
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+awesome! going to test this soon.
