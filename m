@@ -1,15 +1,30 @@
-From: "k0001" <k0001@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add zoom-us package: nonfree zoom.us client
-Date: Wed, 01 Jun 2016 15:32:33 +0000
-Message-ID: <15607.c223031206@nixpkgs.nixlore.dev>
-In-Reply-To: <15607@nixpkgs.nixlore.dev>
-References: <15607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cpputest: 3.7.2 -> 3.8
+Date: Wed, 01 Jun 2016 15:59:47 +0000
+Message-ID: <15902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15607#issuecomment-223031206
-X-GitHub-Login: k0001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15902
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, nevermind, I just solved the problem I was having. I'll update this shortly.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15902
+base-commit: 5f8d14546b6a5a5df8a4768833497a674083dd8e
