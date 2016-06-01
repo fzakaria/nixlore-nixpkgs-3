@@ -1,15 +1,33 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acme: added option `security.acme.preliminarySelfsigned`
-Date: Wed, 01 Jun 2016 10:36:34 +0000
-Message-ID: <15562.c222955567@nixpkgs.nixlore.dev>
-In-Reply-To: <15562@nixpkgs.nixlore.dev>
-References: <15562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] godep: ddd7fbf -> v73
+Date: Wed, 01 Jun 2016 10:38:25 +0000
+Message-ID: <15890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15562#issuecomment-222955567
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15890
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see now this part is already documented at http://nixos.org/nixos/manual/index.html#module-security-acme - maybe we should just change behavior to chown to the acme user. But I agree it's out of scope.
+###### Motivation for this change
+
+Package update
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15890
+base-commit: 4e6697dcb6baba9a96de5d60451bcd025833a1e8
