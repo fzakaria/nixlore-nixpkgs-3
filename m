@@ -1,88 +1,40 @@
-From: "Joel Moberg" <joel.moberg@gmail.com>
+From: "h2horn" <h2horn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos kde5: improve test
-Date: Wed, 01 Jun 2016 15:02:53 +0000
-Message-ID: <15899.patch.20826c2a5df8@nixpkgs.nixlore.dev>
-In-Reply-To: <15899@nixpkgs.nixlore.dev>
-References: <15899@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] Seafile: service and refactor
+Date: Wed, 01 Jun 2016 15:06:52 +0000
+Message-ID: <15900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15899/commits/20826c2a5df80c3f90c8a6adc9b813fb4c32376e
-X-GitHub-Login: joelmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15900
+X-GitHub-Login: h2horn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IceWM is not part of KDE 5 and is now no longer part of the test. KDE 5
-applications: Dolphin, System Monitor, and System Settings are started
-in this test.
----
- nixos/tests/sddm-kde5.nix | 41 ++++++++++++++++++++++++++++++---------
- 1 file changed, 32 insertions(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/tests/sddm-kde5.nix b/nixos/tests/sddm-kde5.nix
-index f97a6d12b63c..0247d267aaa4 100644
---- a/nixos/tests/sddm-kde5.nix
-+++ b/nixos/tests/sddm-kde5.nix
-@@ -1,4 +1,6 @@
--import ./make-test.nix ({ pkgs, ...} : {
-+import ./make-test.nix ({ pkgs, ...} :
-+
-+{
-   name = "sddm";
-   meta = with pkgs.stdenv.lib.maintainers; {
-     maintainers = [ ttuegel ];
-@@ -6,6 +8,7 @@ import ./make-test.nix ({ pkgs, ...} : {
- 
-   machine = { lib, ... }: {
-     imports = [ ./common/user-account.nix ];
-+    virtualisation.memorySize = 1024;
-     services.xserver.enable = true;
-     services.xserver.displayManager.sddm = {
-       enable = true;
-@@ -14,18 +17,38 @@ import ./make-test.nix ({ pkgs, ...} : {
-         user = "alice";
-       };
-     };
--    services.xserver.windowManager.default = "icewm";
--    services.xserver.windowManager.icewm.enable = true;
--    services.xserver.desktopManager.default = "none";
-     services.xserver.desktopManager.kde5.enable = true;
-   };
- 
-   enableOCR = true;
- 
--  testScript = { nodes, ... }: ''
--    startAll;
--    $machine->waitForFile("/home/alice/.Xauthority");
--    $machine->succeed("xauth merge ~alice/.Xauthority");
--    $machine->waitForWindow("^IceWM ");
-+  testScript = { nodes, ... }:
-+  let xdo = "${pkgs.xdotool}/bin/xdotool"; in
-+   ''     
-+    sub krunner {
-+      my ($win,) = @_;
-+      $machine->execute("${xdo} key Alt+F2 sleep 1 type $win");
-+      $machine->execute("${xdo} search --sync --onlyvisible --class krunner sleep 5 key Return");
-+    }
-+
-+    $machine->waitUntilSucceeds("pgrep plasmashell");
-+    $machine->succeed("xauth merge ~alice/.Xauthority");    
-+    $machine->waitForWindow(qr/Desktop.*/);
-+
-+    # Check that logging in has given the user ownership of devices.
-+    $machine->succeed("getfacl /dev/snd/timer | grep -q alice");
-+    
-+    krunner("dolphin");
-+    $machine->waitForWindow(qr/.*Dolphin/);
-+    
-+    krunner("konsole");
-+    $machine->waitForWindow(qr/.*Konsole/);
-+    
-+    krunner("systemsettings5");
-+    $machine->waitForWindow(qr/.*Settings/);
-+    $machine->sleep(20);
-+
-+    $machine->execute("${xdo} key Alt+F1 sleep 10");
-+    $machine->screenshot("screen");
-   '';
- })
+Seafile service, running a full seafile server.
+- To build the seafile server, i had to change the existing seafile-shared package and renamed it to one seafile package.
+- I updated all versions to 5.1.2-server tag, seafile-client (version 5.0.7) builds fine
+- added a bunch of django python packages for seahub
+
+Service file could use some more options:
+- all databases are sqlite (seafile defaults)
+- configured to run in fastcgi mode behind Nginx/Apache (see http://manual.seafile.com/deploy/deploy_with_nginx.html)
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15900
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
