@@ -1,17 +1,19 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: init at 3.0
-Date: Wed, 01 Jun 2016 12:52:56 +0000
-Message-ID: <15891.c222982918@nixpkgs.nixlore.dev>
-In-Reply-To: <15891@nixpkgs.nixlore.dev>
-References: <15891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: 2.12.0 -> 2.12.3
+Date: Wed, 01 Jun 2016 13:05:55 +0000
+Message-ID: <15847.c222986021@nixpkgs.nixlore.dev>
+In-Reply-To: <15847@nixpkgs.nixlore.dev>
+References: <15847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15891#issuecomment-222982918
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15847#issuecomment-222986021
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> because IIUC we still need at least one more Qt mass rebuild to address #15498 anyway, would you mind bumping Qt 5.6 patchlevel too? (asking because it would likely be you who would push the rebuildy patches, so it's easier from your side to avoid two rebuilds).
+Unrelated, but:
 
-I think we'll just have to live with multiple rebuilds, because I need an immediate rebuild to deal with #15892.
+> You’re receiving notifications because you were mentioned.
+
+I can't figure out where. Is Mention Bot on the blink?
