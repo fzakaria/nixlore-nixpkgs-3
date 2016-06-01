@@ -1,37 +1,43 @@
 From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] accountsservice: 0.6.40 -> 0.6.42
-Date: Wed, 01 Jun 2016 11:46:01 +0000
-Message-ID: <15893.patch.1d8e7d1104d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] accountsservice: use exact store paths instead of /run/current-system
+Date: Wed, 01 Jun 2016 11:46:02 +0000
+Message-ID: <15893.patch.755be7ef793c@nixpkgs.nixlore.dev>
 In-Reply-To: <15893@nixpkgs.nixlore.dev>
 References: <15893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15893/commits/1d8e7d1104d5e992e3d487d3eb0f02cad5292f1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15893/commits/755be7ef793cd29394d821e72656ac0276ea1c9b
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/accountsservice/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/accountsservice/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/libraries/accountsservice/default.nix b/pkgs/development/libraries/accountsservice/default.nix
-index 9b8f1048b138..ff6c8d472e6d 100644
+index ff6c8d472e6d..2dc6b57c339f 100644
 --- a/pkgs/development/libraries/accountsservice/default.nix
 +++ b/pkgs/development/libraries/accountsservice/default.nix
-@@ -3,11 +3,11 @@
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, glib, intltool, makeWrapper
++{ stdenv, fetchurl, pkgconfig, glib, intltool, makeWrapper, shadow
+ , libtool, gobjectIntrospection, polkit, systemd, coreutils }:
  
  stdenv.mkDerivation rec {
-   name = "accountsservice-${version}";
--  version = "0.6.40";
--  
-+  version = "0.6.42";
-+
-   src = fetchurl {
-     url = "http://www.freedesktop.org/software/accountsservice/accountsservice-${version}.tar.xz";
--    sha256 = "0ayb3y3l25dmwxlh9g071h02mphjfbkvi2k5f635bayb01k7akzh";
-+    sha256 = "0zh0kjpdc631qh36plcgpwvnmh9wj8l5cki3aw5r09w6y7198r75";
-   };
+@@ -16,8 +16,12 @@ stdenv.mkDerivation rec {
+   configureFlags = [ "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
+                      "--localstatedir=/var" ];
+   prePatch = ''
+-    substituteInPlace src/daemon.c --replace '"/usr/sbin/' '"/run/current-system/sw/sbin/'
+-    substituteInPlace src/user.c --replace '"/usr/sbin/' '"/run/current-system/sw/sbin/' --replace '"/usr/bin/' '"/run/current-system/sw/bin' --replace '"/bin/cat"' '"/run/current-system/sw/bin/cat"'
++    substituteInPlace src/daemon.c --replace '"/usr/sbin/useradd"' '"${shadow}/bin/useradd"' \
++                                   --replace '"/usr/sbin/userdel"' '"${shadow}/bin/userdel"'
++    substituteInPlace src/user.c   --replace '"/usr/sbin/usermod"' '"${shadow}/bin/usermod"' \
++                                   --replace '"/usr/bin/chage"' '"${shadow}/bin/chage"' \
++                                   --replace '"/usr/bin/passwd"' '"${shadow}/bin/passwd"' \
++                                   --replace '"/bin/cat"' '"${coreutils}/bin/cat"'
+   '';
  
-   buildInputs = [ pkgconfig glib intltool libtool makeWrapper
+   patches = [
