@@ -1,15 +1,15 @@
-From: "sirn" <sirn@users.noreply.github.com>
+From: "benwbooth" <benwbooth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aria2: enable building for darwin
-Date: Wed, 01 Jun 2016 20:40:27 +0000
-Message-ID: <15029.c223117810@nixpkgs.nixlore.dev>
-In-Reply-To: <15029@nixpkgs.nixlore.dev>
-References: <15029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sssd: init at 1.13.3
+Date: Wed, 01 Jun 2016 20:46:08 +0000
+Message-ID: <14697.c223119248@nixpkgs.nixlore.dev>
+In-Reply-To: <14697@nixpkgs.nixlore.dev>
+References: <14697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15029#issuecomment-223117810
-X-GitHub-Login: sirn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14697#issuecomment-223119248
+X-GitHub-Login: benwbooth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm I think let's move the discussion to #15889 since I guess this would affect few more packages than just getting aria2c built on Darwin. :-)
+@vrthra Looks like a bug in glibc package. You should submit an issue for that package. I haven't tried a prefixed nix install so I'm not sure if I can help with this.
