@@ -1,90 +1,15 @@
-From: "Ruslan Babayev" <ruslan@babayev.com>
+From: "wlhlm" <wlhlm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] add DPDK pktgen
-Date: Wed, 01 Jun 2016 21:11:40 +0000
-Message-ID: <15907.patch.179a09970457@nixpkgs.nixlore.dev>
-In-Reply-To: <15907@nixpkgs.nixlore.dev>
-References: <15907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Manual: Explicitly mark commands that require to be run as root
+Date: Wed, 01 Jun 2016 21:18:47 +0000
+Message-ID: <15589.c223127910@nixpkgs.nixlore.dev>
+In-Reply-To: <15589@nixpkgs.nixlore.dev>
+References: <15589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15907/commits/179a09970457f6b4044fd0b6802ffe4e9fc47a1e
-X-GitHub-Login: abuibrahim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15589#issuecomment-223127910
+X-GitHub-Login: wlhlm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix                       |  1 +
- pkgs/os-specific/linux/pktgen/default.nix | 38 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 3 files changed, 41 insertions(+)
- create mode 100644 pkgs/os-specific/linux/pktgen/default.nix
-
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index e90a02753dd4..964a012b06fe 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -10,6 +10,7 @@
-   aaronschif = "Aaron Schif <aaronschif@gmail.com>";
-   abaldeau = "Andreas Baldeau <andreas@baldeau.net>";
-   abbradar = "Nikolay Amiantov <ab@fmap.me>";
-+  abuibrahim = "Ruslan Babayev <ruslan@babayev.com>";
-   adev = "Adrien Devresse <adev@adev.name>";
-   aespinosa = "Allan Espinosa <allan.espinosa@outlook.com>";
-   aflatter = "Alexander Flatter <flatter@fastmail.fm>";
-diff --git a/pkgs/os-specific/linux/pktgen/default.nix b/pkgs/os-specific/linux/pktgen/default.nix
-new file mode 100644
-index 000000000000..56ef935920b8
---- /dev/null
-+++ b/pkgs/os-specific/linux/pktgen/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchurl, dpdk, libpcap, utillinux }:
-+
-+stdenv.mkDerivation rec {
-+  name = "pktgen-${version}";
-+  version = "3.0.00";
-+
-+  src = fetchurl {
-+    url = "http://dpdk.org/browse/apps/pktgen-dpdk/snapshot/pktgen-${version}.tar.gz";
-+    sha256 = "703f8bd615aa4ae3a3085055483f9889dda09d082abb58afd33c1ba7c766ea65";
-+  };
-+
-+  buildInputs = [ dpdk libpcap ];
-+
-+  RTE_SDK = "${dpdk}";
-+  RTE_TARGET = "x86_64-native-linuxapp-gcc";
-+
-+  enableParallelBuilding = true;
-+
-+  patchPhase = ''
-+    sed -i -e s:/usr/local:$out:g lib/lua/src/luaconf.h
-+    sed -i -e s:/usr/bin/lscpu:${utillinux}/bin/lscpu:g lib/common/wr_lscpu.h
-+  '';
-+
-+  installPhase = ''
-+    install -d $out/bin
-+    install -m 0755 app/app/${RTE_TARGET}/app/pktgen $out/bin
-+    install -d $out/lib/lua/5.3
-+    install -m 0644 Pktgen.lua $out/lib/lua/5.3
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Traffic generator powered by DPDK";
-+    homepage = http://dpdk.org/;
-+    license = licenses.bsdOriginal;
-+    platforms =  [ "x86_64-linux" ];
-+    maintainers = [ maintainers.abuibrahim ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cd39e0898fdc..b26ed3246a5d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10595,6 +10595,8 @@ let
- 
-     dpdk = callPackage ../os-specific/linux/dpdk { };
- 
-+    pktgen = callPackage ../os-specific/linux/pktgen { };
-+
-     e1000e = callPackage ../os-specific/linux/e1000e {};
- 
-     v4l2loopback = callPackage ../os-specific/linux/v4l2loopback { };
+@domenkozar Thanks again. Sorry for the inconvenience.
