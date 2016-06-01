@@ -1,20 +1,18 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "k0001" <k0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Support for vmTools with custom NIX_STORE_DIR
-Date: Wed, 01 Jun 2016 21:24:55 +0000
-Message-ID: <15908@nixpkgs.nixlore.dev>
+Subject: release-15.09: nvidia_x11_legacy340: cherry-pick 89a153dd094ff75b6d0e0fc52cc48ac185c97a10
+Date: Wed, 01 Jun 2016 21:39:19 +0000
+Message-ID: <15909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15908
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15909
+X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When running nix on a custom `NIX_STORE_DIR` (not `/nix`) without root access, it was found that using vmTools (qemu) was a decent alternative to workaround lack of isolation that caused some packages to fail. At the time of writing, this is true for `gnum4` on CentOS 6.5 systems where compilation succeeds but the build fails due to 4 failing tests. This has already been [fixed upstream  by disabling tests entirely for this particular package](https://github.com/NixOS/nixpkgs/commit/bb9fa90dca09fc02f5bdd0548c3e7d156b02da80).
+The `linuxPackages_4_3.nvidia_x11_legacy340` present in the `15.09` channel doesn't build  as of today (91371c2bb6e20fc0df7a812332d99c38b21a2bda). Cherry picking 54d342add8ab512c5650e1b2da25708622dd327d solves the problem. 
 
-In any case, running: `nix-build -E 'with import <nixpkgs> {}; vmTools.runInLinuxVM gnum4'` failed at several points due to hardcoded `/nix/store` entries in vmTools ([1,](https://github.com/NixOS/nixpkgs/blob/81eceb14befc1ba2cb096410e1287ada41246635/pkgs/build-support/vm/default.nix#L221) [2,](https://github.com/NixOS/nixpkgs/blob/81eceb14befc1ba2cb096410e1287ada41246635/pkgs/build-support/vm/default.nix#L174) [3](https://github.com/NixOS/nixpkgs/blob/81eceb14befc1ba2cb096410e1287ada41246635/pkgs/build-support/vm/default.nix#L130)) and possibly other locations in [vm/default.nix](https://github.com/NixOS/nixpkgs/blob/81eceb14befc1ba2cb096410e1287ada41246635/pkgs/build-support/vm/default.nix).
-
-With that said, would it be possible to avoid these hardcoded paths and instead use the overrides provided by the user? Be it via `NIX_STORE_DIR` and `NIX_STATE_DIR` or `~/.nixpkgs/config.nix`.
+I don't submit a pull-request against the `release-15.09` branch because it seems to be out-of-sync with 91371c2bb6e20fc0df7a812332d99c38b21a2bda (which is what I get as the 15.09 release with `nix-channel --update`).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15908
+GitHub: https://github.com/NixOS/nixpkgs/issues/15909
