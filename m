@@ -1,40 +1,36 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "Alexander Ried" <ried@mytum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wayland & weston: 1.10.0 -> 1.11.0
-Date: Wed, 01 Jun 2016 08:34:39 +0000
-Message-ID: <15887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] weston: 1.10.0 -> 1.11.0
+Date: Wed, 01 Jun 2016 08:34:40 +0000
+Message-ID: <15887.patch.eda20005ae0c@nixpkgs.nixlore.dev>
+In-Reply-To: <15887@nixpkgs.nixlore.dev>
+References: <15887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15887/commits/eda20005ae0c69e2f6c439e181f2dac2df437e1d
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[wayland announcement / changelog](https://lists.freedesktop.org/archives/wayland-devel/2016-June/029163.html)
-[weston announcement / changelog](https://lists.freedesktop.org/archives/wayland-devel/2016-June/029163.html)
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/window-managers/weston/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Travis: 
-
-```
-The log length has exceeded the limit of 4 MB (this usually means that the test suite is raising the same exception over and over).
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15887
-base-commit: 2577f4af0e695fdf2e3b8c0f01a96ca10fb26c25
+diff --git a/pkgs/applications/window-managers/weston/default.nix b/pkgs/applications/window-managers/weston/default.nix
+index 8c7227847476..d08907b59aa4 100644
+--- a/pkgs/applications/window-managers/weston/default.nix
++++ b/pkgs/applications/window-managers/weston/default.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "weston-${version}";
+-  version = "1.10.0";
++  version = "1.11.0";
+ 
+   src = fetchurl {
+     url = "http://wayland.freedesktop.org/releases/${name}.tar.xz";
+-    sha256 = "1hd5593zz5s3s07vb6linp6akbs62wy2ijh3g7gksafq016h1cp0";
++    sha256 = "09biddxw3ar797kxf9mywjkb2iwky6my39gpp51ni846y7lqdq05";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
