@@ -1,26 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS: pam_systemd: Failed to connect to system bus
-Date: Wed, 01 Jun 2016 22:18:36 +0000
-Message-ID: <15911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pstoedit: depend on libwebp to fix linker failure
+Date: Wed, 01 Jun 2016 22:23:12 +0000
+Message-ID: <15888.closed.1464819792@nixpkgs.nixlore.dev>
+In-Reply-To: <15888@nixpkgs.nixlore.dev>
+References: <15888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15911
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15888
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-On a freshly installed system I'm constantly thrown out of my session and presented with emergency mode.
-
-```
-pam_systemd(login:session): Failed to connect to system bus: Connection refused
-```
-
-A `nixos-rebuild switch` is not possible. 
-
-I have the issue with both 16.03 and unstable. Possibly relevant is that I'm using gummiboot.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/15911
+Closed without merging.
