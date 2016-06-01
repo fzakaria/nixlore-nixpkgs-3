@@ -1,69 +1,133 @@
-From: "Hans-Harro Horn" <h.h.horn@gmail.com>
+From: "Arnold Krille" <arnold@arnoldarts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] seafile: wrap binaries, fix sandbox build
-Date: Wed, 01 Jun 2016 15:06:58 +0000
-Message-ID: <15900.patch.e0fa63a1ff8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] seafile: Start a test
+Date: Wed, 01 Jun 2016 15:06:59 +0000
+Message-ID: <15900.patch.30bb7c570df7@nixpkgs.nixlore.dev>
 In-Reply-To: <15900@nixpkgs.nixlore.dev>
 References: <15900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15900/commits/e0fa63a1ff8f46600e018902eb4eb592639fecb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15900/commits/30bb7c570df7d64535c10aed518feb02add438ab
 X-GitHub-Login: h2horn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/seafile/default.nix   | 14 ++++++++++++--
- pkgs/top-level/python-packages.nix |  3 +++
- 2 files changed, 15 insertions(+), 2 deletions(-)
+Start with a test to proof the seafile-server module works.
 
-diff --git a/pkgs/servers/seafile/default.nix b/pkgs/servers/seafile/default.nix
-index 60bbb6d8be03..bf5608aa67bf 100644
---- a/pkgs/servers/seafile/default.nix
-+++ b/pkgs/servers/seafile/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, which, automake, autoconf, pkgconfig, curl, libtool, libarchive, libevhtp-seafile, vala, python, intltool, fuse, ccnet, acl, attr, lzma, bzip2}:
-+{stdenv, fetchurl, which, automake, autoconf, pkgconfig, curl, libtool, libarchive, libevhtp-seafile, vala, python, intltool, fuse, ccnet, acl, attr, lzma, bzip2, makeWrapper}:
- 
- stdenv.mkDerivation rec
- {
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec
-     sha256 = "0kj6af695b9mrdfnvgw5zkkslncrqs035q3pna08anpa203vw4xq";
-   };
- 
--  buildInputs = [ which automake autoconf pkgconfig libtool libarchive libevhtp-seafile vala python intltool fuse ccnet curl acl attr lzma bzip2 ];
-+  buildInputs = [ which automake autoconf pkgconfig libtool libarchive libevhtp-seafile vala python intltool fuse ccnet curl acl attr lzma bzip2 makeWrapper];
-   propagatedBuildInputs = [ ccnet ];
- 
-   preConfigure = ''
-@@ -20,6 +20,16 @@ stdenv.mkDerivation rec
- 
-   configureFlags = "--enable-client --enable-server";
- 
-+  postInstall = ''
-+    wrapProgram $out/bin/seaf-cli \
-+      --set PYTHONPATH "$PYTHONPATH:$(toPythonPath $out)" \
-+      --set PATH "${ccnet}/bin:$out/bin"
-+    wrapProgram $out/bin/seafile-admin \
-+      --set PATH "${ccnet}/bin:$out/bin"
-+    wrapProgram $out/bin/seafile-controller \
-+      --set PATH "${ccnet}/bin:$out/bin"
+Also fix the first errors shown by the test.
+---
+ nixos/modules/services/networking/seafile.nix |  6 +-
+ nixos/tests/seafile.nix                       | 76 +++++++++++++++++++
+ 2 files changed, 79 insertions(+), 3 deletions(-)
+ create mode 100644 nixos/tests/seafile.nix
+
+diff --git a/nixos/modules/services/networking/seafile.nix b/nixos/modules/services/networking/seafile.nix
+index 7720b9224ffe..128dc09b6cff 100644
+--- a/nixos/modules/services/networking/seafile.nix
++++ b/nixos/modules/services/networking/seafile.nix
+@@ -161,12 +161,12 @@ in {
+         User = "seafile";
+         Group = "seafile";
+         RuntimeDirectory = "seafile";
+-        ExecStart = "${pkgs.seafile-server}/bin/seaf-server -F ${centralConfigDir} -c ${ccnetDir} -d ${seafileDataDir} -l ${logDir}/seafile.log -P ${runDir}/seafile.pid";
++        ExecStart = "${pkgs.seafile}/bin/seaf-server -F ${centralConfigDir} -c ${ccnetDir} -d ${seafileDataDir} -l ${logDir}/seafile.log -P ${runDir}/seafile.pid";
+         PIDFile = "${runDir}/seafile.pid";
+       };
+       preStart = ''
+         if [ ! -d "${seafileDataDir}" ]; then
+-          ${pkgs.seafile-server}/bin/seaf-server-init -F ${centralConfigDir} \
++          ${pkgs.seafile}/bin/seaf-server-init -F ${centralConfigDir} \
+             --seafile-dir ${seafileDataDir} --port ${toString cfg.seafilePort} --fileserver-port ${toString cfg.fileserverPort}
+         fi
+       '';
+@@ -188,7 +188,7 @@ in {
+         Group = "seafile";
+         RuntimeDirectory = "seafile";
+         WorkingDirectory = pkgs.seafile-seahub;
+-        ExecStart = "${pkgs.seafile-seahub}/manage.py runfcgi host=127.0.0.1 port=8000 pidfile=${runDir}/seahub.pid outlog=${logDir}/seahub_access.log errlog=${logDir}/seahub_error.log";
++        ExecStart = "${pkgs.seafile-seahub}/manage.py runfcgi host=0.0.0.0 port=8000 pidfile=${runDir}/seahub.pid outlog=${logDir}/seahub_access.log errlog=${logDir}/seahub_error.log";
+         PIDFile = "${runDir}/seahub.pid";
+       };
+       preStart = ''
+diff --git a/nixos/tests/seafile.nix b/nixos/tests/seafile.nix
+new file mode 100644
+index 000000000000..cbed886fd929
+--- /dev/null
++++ b/nixos/tests/seafile.nix
+@@ -0,0 +1,76 @@
++# This test runs seafile (and checks if it works)
++
++import ./make-test.nix ({ pkgs, ...} : {
++  name = "seafile";
++  meta = with pkgs.stdenv.lib.maintainers; {
++    maintainers = [ ];
++  };
++
++  nodes = {
++    seafile = { config, pkgs, ... }: {
++      virtualisation.memorySize = 512;
++      services.seafile = {
++        enable = true;
++        serviceUrl = "http://seafile";
++      };
++      networking.firewall = {
++        allowedTCPPorts = [ 8000 ];
++      };
++      /*services.gitlab.databasePassword = "gitlab";*/
++      /*systemd.services.gitlab.serviceConfig.TimeoutStartSec = "10min";*/
++    };
++    client = { config, pkgs, ...}: {
++      virtualisation.memorySize = 256;
++
++      environment.systemPackages = [ pkgs.seafile ];
++    };
++  };
++
++  testScript = ''
++    $seafile->start();
++    $client->start();
++
++    subtest "startup", sub {
++      $seafile->waitForUnit("ccnet.service");
++      $seafile->waitForUnit("seafile.service");
++      $seafile->waitForUnit("seahub.service");
++
++      #$seafile->execute("systemctl status -n 300 -l ccnet >&2");
++      #$seafile->execute("cat /var/lib/seafile/log/ccnet.log >&2");
++
++      #$seafile->execute("systemctl status -n 300 -l seafile >&2");
++      #$seafile->execute("cat /var/lib/seafile/log/seafile.log >&2");
++
++      $seafile->execute("systemctl status -n 300 -l seahub >&2");
++      $seafile->execute("ls -la /var/lib/seafile/log/ >&2");
++      $seafile->execute("cat /var/lib/seafile/log/seahub_error.log >&2");
++      $seafile->execute("cat /var/lib/seafile/log/seahub_access.log >&2");
++    };
++
++    subtest "server side accessible", sub {
++      $seafile->execute("netstat -l -n >&2");
++
++      $seafile->execute("curl -f -m 1 http://seafile >&2");
++      $seafile->execute("curl -f -m 1 http://seafile:8082 >&2");
++      $seafile->execute("curl -f -m 1 http://seafile:8000/ >&2");
++      $seafile->execute("curl -f -m 1 http://localhost:8000/ >&2");
++
++      $seafile->execute("ls -la /var/lib/seafile/log/ >&2");
++      $seafile->execute("cat /var/lib/seafile/log/seahub_error.log >&2");
++      $seafile->execute("cat /var/lib/seafile/log/seahub_access.log >&2");
++    };
++
++    $client->waitForUnit("default.target");
++
++    $client->succeed("seaf-cli --help >&2");
++    $client->succeed("seaf-cli init --help >&2");
++    $client->succeed("seaf-cli init -d . >&2");
++    $client->succeed("seaf-cli start >&2");
++
++    #$client->succeed("seaf-cli config --help >&2");
++    $client->succeed("seaf-cli list-remote --help >&2");
++    #$client->execute("seaf-cli list-remote -s http://seafile:8000 -u admin -p seafile_password >&2");
++
++    #$client->succeed("seaf-cli create -s http://seafile:8000 -n test01 -u admin -p seafile_password -t \"first test library\" >&2");
 +  '';
-+
-   meta = {
-     description = "File syncing and sharing software with file encryption and group sharing, emphasis on reliability and high performance";
-     homepage = "https://github.com/haiwen/seafile";
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8ecbba92fb40..32e5ef5da262 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9055,6 +9055,9 @@ in modules // {
- 
-     propagatedBuildInputs = with self; [ django sqlite3 ];
- 
-+    # missing util package
-+    doCheck = false;
-+
-     meta = {
-       description = "A reusable Django field that allows you to store validated JSON in your model";
-       homepage = "https://github.com/bradjasper/django-jsonfield";
++})
