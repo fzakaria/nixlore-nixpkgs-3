@@ -1,17 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Security.framework fails to access keychain on Darwin
-Date: Wed, 01 Jun 2016 19:41:38 +0000
-Message-ID: <15889.c223102406@nixpkgs.nixlore.dev>
-In-Reply-To: <15889@nixpkgs.nixlore.dev>
-References: <15889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Declarative nginx module with ACME support
+Date: Wed, 01 Jun 2016 19:43:16 +0000
+Message-ID: <15862.c223102834@nixpkgs.nixlore.dev>
+In-Reply-To: <15862@nixpkgs.nixlore.dev>
+References: <15862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15889#issuecomment-223102406
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15862#issuecomment-223102834
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apple has some of their own patches that they apply to OpenSSL and OpenSSH. I'm wondering if one of those being missing is causing the issue. Right now OpenSSL and OpenSSH are built from source but Apple provides some magic patches when they build them. [iOpenSSL](http://opensource.apple.com/source/OpenSSL098/OpenSSL098-59/) and [iOpenSSH](http://opensource.apple.com/source/OpenSSH/OpenSSH-195.10.2/) have some differences from their sources. Specifically this "Trust Evaluation Agent" that Apple has basically bypasses OpenSSL's builtin root certificates. And Apple uses [this patch](http://opensource.apple.com/source/OpenSSL098/OpenSSL098-59/patches/3028241+6497663-OSXROOTCERT.patch) to get it to work.
+@trishume I agree, the old configuration was very minimal. However, with such defaults it becomes a bit trickier to maintain backwards compatibility in the future. Like, we might want to add `server_names_hash_bucket_size 64;`, as that's something I've ran into quite early, but what if people already added this themselves using `httpConfig`? It can result in problems when upgrading NixOS systems.
 
-Could you try running the first two commands that worked before again but this time set "OPENSSL_X509_TEA_DISABLE" to 1? If they don't work now, then we at least know that we need to build in "TEA" support with Libsecurity. It's possible this has nothing to do with that but it's just my hunch that Apple's got some special stuff baked into its version of OpenSSL.
+Other distros do not have this problem, since you just take their initial configuration and keep using it. It'll never change.
+
+We could play things safe and never change the configuration, but that won't help people using better defaults and prevents moving forward. The only way I can think of to make this reliable is adding tests. Maybe even include templated tests (functions that result in tests) or example tests so that server admins can implement their own tests to check whether all critical URLs actually work. Outside the scope of this PR though.
