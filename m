@@ -1,162 +1,289 @@
 From: "Hans-Harro Horn" <h.h.horn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] seahub: init 5.1.2
-Date: Wed, 01 Jun 2016 15:06:56 +0000
-Message-ID: <15900.patch.63a941e0fc61@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] seafile service: init at 5.1.2
+Date: Wed, 01 Jun 2016 15:06:57 +0000
+Message-ID: <15900.patch.5494432b9fa5@nixpkgs.nixlore.dev>
 In-Reply-To: <15900@nixpkgs.nixlore.dev>
 References: <15900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15900/commits/63a941e0fc616c6a4ab5edb4040ee6a36cc9379b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15900/commits/5494432b9fa51a1ffb7a64c49073a9cb50b5a284
 X-GitHub-Login: h2horn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- seafile web frontend and python packages
+- seafile server with seahub
 ---
- pkgs/servers/seafile/seahub.nix    | 32 ++++++++++++
- pkgs/top-level/all-packages.nix    |  1 +
- pkgs/top-level/python-packages.nix | 79 ++++++++++++++++++++++++++++++
- 3 files changed, 112 insertions(+)
- create mode 100644 pkgs/servers/seafile/seahub.nix
+ nixos/modules/misc/ids.nix                    |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/networking/seafile.nix | 229 ++++++++++++++++++
+ 3 files changed, 232 insertions(+)
+ create mode 100644 nixos/modules/services/networking/seafile.nix
 
-diff --git a/pkgs/servers/seafile/seahub.nix b/pkgs/servers/seafile/seahub.nix
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index d421167c859c..ca43aecede5e 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -269,6 +269,7 @@
+       nzbget = 245;
+       mosquitto = 246;
+       toxvpn = 247;
++      seafile = 248;
+ 
+       # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
+ 
+@@ -508,6 +509,7 @@
+       nzbget = 245;
+       mosquitto = 246;
+       #toxvpn = 247; # unused
++      seafile = 248;
+ 
+       # When adding a gid, make sure it doesn't match an existing
+       # uid. Users and groups with the same name should have equal
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index f3e9cd75a950..b6e9af8efffb 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -378,6 +378,7 @@
+   ./services/networking/rdnssd.nix
+   ./services/networking/rpcbind.nix
+   ./services/networking/sabnzbd.nix
++  ./services/networking/seafile.nix
+   ./services/networking/searx.nix
+   ./services/networking/seeks.nix
+   ./services/networking/skydns.nix
+diff --git a/nixos/modules/services/networking/seafile.nix b/nixos/modules/services/networking/seafile.nix
 new file mode 100644
-index 000000000000..437dfdc7eaec
+index 000000000000..7720b9224ffe
 --- /dev/null
-+++ b/pkgs/servers/seafile/seahub.nix
-@@ -0,0 +1,32 @@
-+{stdenv, fetchurl, python, pythonPackages, makeWrapper, seafile}:
++++ b/nixos/modules/services/networking/seafile.nix
+@@ -0,0 +1,229 @@
++{ config, lib, pkgs, ...}:
 +
-+stdenv.mkDerivation rec {
-+  version = "5.1.2";
-+  name = "seafile-seahub-${version}";
++with lib;
 +
-+  src = fetchurl {
-+    url = "https://github.com/haiwen/seahub/archive/v${version}-server.tar.gz";
-+    sha256 = "1k3y803p8fpnxqv6a90akcfb3b1brgli85p4pkvl87299k8gid83";
-+  };
++let
++  cfg = config.services.seafile;
 +
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  buildInputs = with pythonPackages; [ dateutil memcached chardet six pillow django_1_8 django_compressor djangorestframework openpyxl pytz sqlite3 djblets django_statici18n django_jsonfield django_constance django_post_office django_picklefield flup gunicorn ] ++ [ seafile ];
-+
-+  installPhase = ''
-+    cp -dr --no-preserve='ownership' . $out/
-+    wrapProgram $out/manage.py \
-+      --prefix PYTHONPATH : "$PYTHONPATH:$out/thirdpart:" \
-+      --prefix PATH : "${python}/bin"
++  seafileIni = pkgs.writeText "seafile.ini" ''
++    ${seafileDataDir}
 +  '';
 +
-+  meta = {
-+    homepage = "https://github.com/haiwen/seahub";
-+    description = "The web end of seafile server";
-+    license = stdenv.lib.licenses.asl20;
-+    platforms = stdenv.lib.platforms.linux;
-+    maintainers = [ stdenv.lib.maintainers.hhhorn ];
++  seahubSettings = pkgs.writeText "seahub_settings.py" ''
++    FILE_SERVER_ROOT = '${cfg.serviceUrl}/seafhttp'
++    DATABASES = {
++        'default': {
++            'ENGINE': 'django.db.backends.sqlite3',
++            'NAME': '${seahubDir}/seahub.db',
++        }
++    }
++    MEDIA_ROOT = '${seahubDir}/media/'
++    THUMBNAIL_ROOT = '${seahubDir}/thumbnail/'
++    ${cfg.seahubExtraConf}
++  '';
++
++  centralConfigDir = "${cfg.dataDir}/conf";
++  ccnetDir = "${cfg.dataDir}/ccnet";
++  seafileDataDir = "${cfg.dataDir}/seafile-data";
++  seahubDir = "${cfg.dataDir}/seahub";
++  runDir = "/run/seafile";
++  logDir = "${cfg.dataDir}/log";
++
++in {
++
++  ###### Interface
++
++  options.services.seafile = {
++    enable = mkEnableOption ''
++      Enable Seafile Server.
++
++      For further information see [Seafile Manual](http://manual.seafile.com/).
++      Current Configuration uses Sqlite Databases and should be run behind
++      Nginx or Apache (fastcgi).
++    '';
++
++    serviceUrl = mkOption {
++      type = types.string;
++      example = "https://www.example.com";
++      description = ''
++        Outside URL for SeaHub.
++      '';
++    };
++
++    serverName = mkOption {
++      default = "Server";
++      example = "My Seafile Server";
++      type = types.string;
++      description = ''
++        The name of the server that would be shown on the client.
++      '';
++    };
++
++    ccnetHost = mkOption {
++      type = types.string;
++      default = "127.0.0.1";
++      description = ''
++        The tcp port used by ccnet.
++      '';
++    };
++
++    ccnetPort = mkOption {
++      type = types.int;
++      default = 10001;
++      description = ''
++        The tcp port used by ccnet.
++      '';
++    };
++
++    seafilePort = mkOption {
++      type = types.int;
++      default = 12001;
++      description = ''
++        The tcp port used by seafile.
++      '';
++    };
++
++    fileserverPort = mkOption {
++      type = types.int;
++      default = 8082;
++      description = ''
++        The tcp port used by seafile fileserver.
++      '';
++    };
++
++    dataDir = mkOption {
++      default = "/var/lib/seafile";
++      type = types.path;
++      description = ''
++        The data directory used to store configuration, database and data.
++      '';
++    };
++
++    adminEmail = mkOption {
++      default = "admin@example.com";
++      example = "john@example.com";
++      type = types.string;
++      description = ''
++        Seafile Seahub Admin Account Email.
++      '';
++    };
++
++    initialAdminPassword = mkOption {
++      default = "seafile_password";
++      example = "123456";
++      type = types.string;
++      description = ''
++        Seafile Seahub Admin Account initial password.
++        Should be change via Seahub web front-end.
++      '';
++    };
++
++    seahubExtraConf = mkOption {
++      default = "";
++      type = types.lines;
++      description = ''
++        Extra config to append to `seahub_settings.py` file.
++      '';
++    };
++  };
++
++  ###### Implementation
++
++  config = mkIf cfg.enable {
++
++    systemd.services.ccnet = {
++      description = "Seafile ccnet Server";
++      after = [ "network.target" ];
++      serviceConfig = {
++        Type = "forking";
++        User = "seafile";
++        Group = "seafile";
++        RuntimeDirectory = "seafile";
++        ExecStart = "${pkgs.ccnet}/bin/ccnet-server -F ${centralConfigDir} -c ${ccnetDir} -f ${logDir}/ccnet.log -d -P ${runDir}/ccnet.pid";
++        PIDFile = "${runDir}/ccnet.pid";
++      };
++      preStart = ''
++        mkdir -p ${logDir}
++        if [ ! -d "${ccnetDir}" ]; then
++          ${pkgs.ccnet}/bin/ccnet-init -F ${centralConfigDir} -c ${ccnetDir} -n ${cfg.serverName} -H ${cfg.ccnetHost} -P ${toString cfg.ccnetPort}
++          sed -i "s|^SERVICE_URL.*|SERVICE_URL = ${cfg.serviceUrl}|" ${centralConfigDir}/ccnet.conf
++          ln -s ${seafileIni} ${ccnetDir}/seafile.ini
++        fi
++      '';
++    };
++
++    systemd.services.seafile = {
++      description = "Seafile Server";
++      after = [ "network.target" "ccnet.service" ];
++      requires = [ "ccnet.service" ];
++      serviceConfig = {
++        Type = "forking";
++        User = "seafile";
++        Group = "seafile";
++        RuntimeDirectory = "seafile";
++        ExecStart = "${pkgs.seafile-server}/bin/seaf-server -F ${centralConfigDir} -c ${ccnetDir} -d ${seafileDataDir} -l ${logDir}/seafile.log -P ${runDir}/seafile.pid";
++        PIDFile = "${runDir}/seafile.pid";
++      };
++      preStart = ''
++        if [ ! -d "${seafileDataDir}" ]; then
++          ${pkgs.seafile-server}/bin/seaf-server-init -F ${centralConfigDir} \
++            --seafile-dir ${seafileDataDir} --port ${toString cfg.seafilePort} --fileserver-port ${toString cfg.fileserverPort}
++        fi
++      '';
++    };
++
++    systemd.services.seahub = {
++      description = "Seafile Server Web Frontend";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" "seafile.service" ];
++      requires = [ "seafile.service" ];
++      environment = {
++        CCNET_CONF_DIR = ccnetDir;
++        SEAFILE_CONF_DIR = seafileDataDir;
++        SEAFILE_CENTRAL_CONF_DIR = centralConfigDir;
++      };
++      serviceConfig = {
++        Type = "forking";
++        User = "seafile";
++        Group = "seafile";
++        RuntimeDirectory = "seafile";
++        WorkingDirectory = pkgs.seafile-seahub;
++        ExecStart = "${pkgs.seafile-seahub}/manage.py runfcgi host=127.0.0.1 port=8000 pidfile=${runDir}/seahub.pid outlog=${logDir}/seahub_access.log errlog=${logDir}/seahub_error.log";
++        PIDFile = "${runDir}/seahub.pid";
++      };
++      preStart = ''
++        if [ ! -d "${seahubDir}" ]; then
++            mkdir ${seahubDir}
++            # copy seahub_settings and add SECRET_KEY
++            cp ${seahubSettings} ${centralConfigDir}/seahub_settings.py
++            chmod +w ${centralConfigDir}/seahub_settings.py
++            echo -n "SECRET_KEY = '" >> ${centralConfigDir}/seahub_settings.py
++            < /dev/urandom tr -dc _A-Z-a-z-0-9 | head -c40 >> ${centralConfigDir}/seahub_settings.py
++            echo "'" >> ${centralConfigDir}/seahub_settings.py
++            # link media into local seahubDir, for avatars
++            mkdir -p ${seahubDir}/media
++            for m in ${pkgs.seafile-seahub}/media/*/ ; do
++              ln -s $m ${seahubDir}/media/
++            done
++            rm ${seahubDir}/media/avatars
++            cp -rf ${pkgs.seafile-seahub}/media/avatars ${seahubDir}/media/
++            # create admin account
++            ${pkgs.expect}/bin/expect -c 'spawn ${pkgs.seafile-seahub}/manage.py createsuperuser --email=${cfg.adminEmail}; expect "Password: "; send "${cfg.initialAdminPassword}\r"; expect "Password (again): "; send "${cfg.initialAdminPassword}\r"; expect "Superuser created successfully."'
++            # init database
++            ${pkgs.seafile-seahub}/manage.py syncdb
++        fi
++      '';
++    };
++
++    users.extraUsers.seafile = {
++      description = "Seafile server daemon owner";
++      group = "seafile";
++      uid = config.ids.uids.seafile;
++      home = cfg.dataDir;
++      createHome = true;
++    };
++
++    users.extraGroups.seafile.gid = config.ids.gids.seafile;
++
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6af2b84375b5..2adc4b01ccc6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3267,6 +3267,7 @@ in
- 
-   seafile = callPackage ../servers/seafile { };
-   libevhtp-seafile = callPackage ../servers/seafile/libevhtp.nix { };
-+  seafile-seahub = callPackage ../servers/seafile/seahub.nix { };
- 
-   sec = callPackage ../tools/admin/sec { };
- 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 47657b379f2c..8ecbba92fb40 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9029,6 +9029,85 @@ in modules // {
-     };
-   });
- 
-+  django_statici18n = buildPythonPackage rec {
-+    name = "django-statici18n-1.1.5";
-+
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/d/django-statici18n/${name}.tar.gz";
-+      sha256 = "12w06cjzsps5hrbr2b893a72w7l2x6ynv7rmikg3b9lgv8ivbmzq";
-+    };
-+
-+    propagatedBuildInputs = with self; [ django django_appconf ];
-+
-+    meta = {
-+      description = "Helper for generating Javascript catalog to static files";
-+      homepage = "https://github.com/zyegfryed/django-statici18n";
-+    };
-+  };
-+
-+  django_jsonfield = buildPythonPackage rec {
-+    name = "jsonfield-1.0.3";
-+
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/j/jsonfield/${name}.tar.gz";
-+      sha256 = "19x4lak0hg9c20r7mvf27w7i8r6i4sg2g0ypmlmp2665fnk76zvy";
-+    };
-+
-+    propagatedBuildInputs = with self; [ django sqlite3 ];
-+
-+    meta = {
-+      description = "A reusable Django field that allows you to store validated JSON in your model";
-+      homepage = "https://github.com/bradjasper/django-jsonfield";
-+    };
-+  };
-+
-+  django_constance = buildPythonPackage rec {
-+    name = "django-constance-1.1.2";
-+
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/d/django-constance/${name}.tar.gz";
-+      sha256 = "0wh8dfp7jw3diw1bcc83h1n94dhi12s7y0gdj6774ck1fykzqzkv";
-+    };
-+
-+    propagatedBuildInputs = with self; [ django ];
-+
-+    meta = {
-+      description = "Django live settings with pluggable backends, including Redis";
-+      homepage = "https://github.com/jazzband/django-constance";
-+    };
-+  };
-+
-+  django_post_office = buildPythonPackage rec {
-+    name = "django-post_office-2.0.7";
-+
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/d/django-post_office/${name}.tar.gz";
-+      sha256 = "00s824wvlv8j5gw2p9mqhzhjdpd7ailnblm6a2syhi5azsbaacjz";
-+    };
-+
-+    propagatedBuildInputs = with self; [ django django_jsonfield ];
-+
-+    meta = {
-+      description = "A Django app to monitor and send mail asynchronously";
-+      homepage = "https://github.com/ui/django-post_office";
-+    };
-+  };
-+
-+  django_picklefield = buildPythonPackage rec {
-+    name = "django-picklefield-0.3.2";
-+
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/d/django-picklefield/${name}.tar.gz";
-+      sha256 = "1qlsbp3798ii68ny9zlz2ppkna00jf7i4hmjal3p8433gi18md7s";
-+    };
-+
-+    propagatedBuildInputs = with self; [ django ];
-+
-+    meta = {
-+      description = "Provides an implementation of a pickled object field";
-+      homepage = "https://github.com/shrubberysoft/django-picklefield";
-+    };
-+  };
- 
-   djblets = buildPythonPackage rec {
-     name = "Djblets-0.9";
