@@ -1,17 +1,35 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv fails to build on darwin
-Date: Wed, 01 Jun 2016 01:14:14 +0000
-Message-ID: <15881.c222866758@nixpkgs.nixlore.dev>
-In-Reply-To: <15881@nixpkgs.nixlore.dev>
-References: <15881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia-x11: 361.42 -> 361.45.11
+Date: Wed, 01 Jun 2016 03:31:20 +0000
+Message-ID: <15884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15881#issuecomment-222866758
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15884
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least CMake is documented. :smiley: Like CMake, autoconf and friends will let developers do any crazy-silly thing they want and we as packagers are doomed to never find the right setting to override it. Although, I think nobody who uses autoconf even knows how it works, so most developers are unlikely to do crazy stuff.
+###### Motivation for this change
 
-I think in this case I can just make the change I need to `cmakeFlags` locally in Qt builds. I got ahead of myself thinking that most builds would benefit from this. (They probably would.) It did not occur to me that somebody might actually know what they're doing!
+361.42 doesn't build on kernel 4.6
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I haven't built my system using this or rebooted on master, but did on the backport. Trying the build now (but won't switch to it.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15884
+base-commit: 6b6f067397db8b9a3a051ad6616206871acf098c
