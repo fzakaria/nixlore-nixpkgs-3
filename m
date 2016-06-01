@@ -1,43 +1,50 @@
 From: "Ruslan Babayev" <ruslan@babayev.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] dpdk: separate kernel modules
-Date: Wed, 01 Jun 2016 23:52:13 +0000
-Message-ID: <15912.patch.ca34b10bcf1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] dpdk: make primary output usable as RTE_SDK
+Date: Wed, 01 Jun 2016 23:52:14 +0000
+Message-ID: <15912.patch.bdb61af1c4be@nixpkgs.nixlore.dev>
 In-Reply-To: <15912@nixpkgs.nixlore.dev>
 References: <15912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15912/commits/ca34b10bcf1f93cc11d93cde8923f787057b4600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15912/commits/bdb61af1c4be5fdb5ec24c491d4a330b31bc9fb8
 X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/dpdk/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/dpdk/default.nix | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
-index a2657682f5d0..e90e8585776f 100644
+index e90e8585776f..b346554c9c65 100644
 --- a/pkgs/os-specific/linux/dpdk/default.nix
 +++ b/pkgs/os-specific/linux/dpdk/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-   NIX_CFLAGS_COMPILE = [ "-march=core2" ];
- 
-   enableParallelBuilding = true;
--  outputs = [ "out" "examples" ];
-+  outputs = [ "out" "kmod" "examples" ];
- 
-   buildPhase = ''
-     make T=x86_64-native-linuxapp-gcc config
-@@ -30,7 +30,10 @@ stdenv.mkDerivation rec {
+@@ -29,8 +29,25 @@ stdenv.mkDerivation rec {
+   '';
  
    installPhase = ''
-     mkdir $out
--    cp -pr x86_64-native-linuxapp-gcc/{lib,include,kmod} $out/
-+    cp -pr x86_64-native-linuxapp-gcc/{lib,include} $out/
+-    mkdir $out
+-    cp -pr x86_64-native-linuxapp-gcc/{lib,include} $out/
++    install -m 0755 -d $out/lib
++    install -m 0644 ${RTE_TARGET}/lib/*.a $out/lib
 +
-+    mkdir -p $kmod/lib/modules/${kernel.modDirVersion}/kernel/drivers/net
-+    cp ${RTE_TARGET}/kmod/*.ko $kmod/lib/modules/${kernel.modDirVersion}/kernel/drivers/net
++    install -m 0755 -d $out/include
++    install -m 0644 ${RTE_TARGET}/include/*.h $out/include
++
++    install -m 0755 -d $out/include/generic
++    install -m 0644 ${RTE_TARGET}/include/generic/*.h $out/include/generic
++
++    install -m 0755 -d $out/include/exec-env
++    install -m 0644 ${RTE_TARGET}/include/exec-env/*.h $out/include/exec-env
++
++    install -m 0755 -d $out/${RTE_TARGET}
++    install -m 0644 ${RTE_TARGET}/.config $out/${RTE_TARGET}
++
++    install -m 0755 -d $out/${RTE_TARGET}/include
++    install -m 0644 ${RTE_TARGET}/include/rte_config.h $out/${RTE_TARGET}/include
++
++    cp -pr mk scripts $out/
  
-     mkdir -p $examples/bin
-     find examples ${RTE_TARGET}/app -type f -executable -exec cp {} $examples/bin \;
+     mkdir -p $kmod/lib/modules/${kernel.modDirVersion}/kernel/drivers/net
+     cp ${RTE_TARGET}/kmod/*.ko $kmod/lib/modules/${kernel.modDirVersion}/kernel/drivers/net
