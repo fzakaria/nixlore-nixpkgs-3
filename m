@@ -1,27 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't update nixos to latest nixos-unstable (at least gdm doesn't start)
-Date: Wed, 01 Jun 2016 15:20:19 +0000
-Message-ID: <15824.c223027136@nixpkgs.nixlore.dev>
-In-Reply-To: <15824@nixpkgs.nixlore.dev>
-References: <15824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modules.resolved: Enhance by upstream options
+Date: Wed, 01 Jun 2016 15:29:20 +0000
+Message-ID: <15897.c223030181@nixpkgs.nixlore.dev>
+In-Reply-To: <15897@nixpkgs.nixlore.dev>
+References: <15897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15824#issuecomment-223027136
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15897#issuecomment-223030181
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman This code that I added to my `configuration.nix` and never tried:
-
-``` nix
-{
-  fileSystems."/media/cassou/sanyen-damien" =
-    { device = "/dev/mapper/sanyen-damien";
-      fsType = "ext4";
-      options = ["uid=1000"];
-    };
-}
-```
-
-I guess it broke my system because `/dev/mapper/sanyen-damien` belongs to an USB HDD which was not plugged in.
+The option  `services.resolved.dns` seems superfluous given that we have `networking.nameservers`.
