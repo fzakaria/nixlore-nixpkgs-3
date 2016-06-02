@@ -1,23 +1,33 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build NixOS from a Git submodule
-Date: Thu, 02 Jun 2016 14:33:45 +0000
-Message-ID: <15928.c223310537@nixpkgs.nixlore.dev>
-In-Reply-To: <15928@nixpkgs.nixlore.dev>
-References: <15928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avian: init at 1.2.0
+Date: Thu, 02 Jun 2016 14:36:54 +0000
+Message-ID: <15929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15928#issuecomment-223310537
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15929
+X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ ls -la ./nixpkgs/.git
--rw-r--r-- 1 ttuegel users 32 Jan 30  2015 ./nixpkgs/.git
+###### Motivation for this change
 
-$ cat ./nixpkgs/.git
-gitdir: ../.git/modules/nixpkgs
-```
+Allow nix users to easily install Avian.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The directory that `gitdir:` references _appears_ to be a genuine Git directory.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15929
+base-commit: 7dca3873d03612f24a2650d4623fde6f35a80cfc
