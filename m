@@ -1,16 +1,15 @@
-From: "AshSlave" <AshSlave@users.noreply.github.com>
+From: "dvc94ch" <dvc94ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Unity3D package
-Date: Thu, 02 Jun 2016 14:27:13 +0000
-Message-ID: <15793.c223308510@nixpkgs.nixlore.dev>
-In-Reply-To: <15793@nixpkgs.nixlore.dev>
-References: <15793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update rustc to master
+Date: Thu, 02 Jun 2016 14:29:11 +0000
+Message-ID: <15875.c223309126@nixpkgs.nixlore.dev>
+In-Reply-To: <15875@nixpkgs.nixlore.dev>
+References: <15875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15793#issuecomment-223308510
-X-GitHub-Login: AshSlave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15875#issuecomment-223309126
+X-GitHub-Login: dvc94ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me it works fine until I try to open a project. No matter what project I try, it loads for about half a minute, shows the editor window for a moment, then aborts.
-[Editor.log.txt](https://github.com/NixOS/nixpkgs/files/295783/Editor.log.txt)
+That's why I updated them, they're newer now... :) Some packages don't build without a nightly compiler. I added beta only because I thought that nightly was supposed to be built with beta, I'm not too bothered about it... The other nice thing about having a nightly is that we should be able to fix the package in advance if any changes have to be made.
