@@ -1,15 +1,15 @@
-From: "dvc94ch" <dvc94ch@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update rustc to master
-Date: Thu, 02 Jun 2016 15:24:38 +0000
-Message-ID: <15875.c223326610@nixpkgs.nixlore.dev>
-In-Reply-To: <15875@nixpkgs.nixlore.dev>
-References: <15875@nixpkgs.nixlore.dev>
+Subject: Re: ffmpeg has two different implementations
+Date: Thu, 02 Jun 2016 15:33:02 +0000
+Message-ID: <15930.c223329302@nixpkgs.nixlore.dev>
+In-Reply-To: <15930@nixpkgs.nixlore.dev>
+References: <15930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15875#issuecomment-223326610
-X-GitHub-Login: dvc94ch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15930#issuecomment-223329302
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@the-kenny I think I took your suggestions into account and tried to improve the naming. Let me know if you have further suggestions
+Strong :+1: on merging them. This is even a security issue: ffmpeg in 16.03 is at 2.8.6, but ffmpeg-full is at 2.8.5, lacking the fix for CVE-2016-2329.
