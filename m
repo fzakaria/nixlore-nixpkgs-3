@@ -1,17 +1,15 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: monitor.nixos.org is outdated since quite some time
-Date: Tue, 31 May 2016 23:47:13 +0000
-Message-ID: <12703.c222854357@nixpkgs.nixlore.dev>
-In-Reply-To: <12703@nixpkgs.nixlore.dev>
-References: <12703@nixpkgs.nixlore.dev>
+Subject: Re: Can't change config to reflect new boot device
+Date: Thu, 02 Jun 2016 09:41:39 +0000
+Message-ID: <12789.c223244221@nixpkgs.nixlore.dev>
+In-Reply-To: <12789@nixpkgs.nixlore.dev>
+References: <12789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12703#issuecomment-222854357
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12789#issuecomment-223244221
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builds phase seems to either 
-fail or hang
-@rbvermaa
+Doesn't this mean we can just reorder activationScripts?
