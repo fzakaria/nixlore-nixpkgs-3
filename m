@@ -1,17 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibcLocales: cleaner environment handling
-Date: Tue, 24 May 2016 11:09:26 +0000
-Message-ID: <4320.c221237470@nixpkgs.nixlore.dev>
-In-Reply-To: <4320@nixpkgs.nixlore.dev>
-References: <4320@nixpkgs.nixlore.dev>
+Subject: Re: Remote unlocking encrypted root partition
+Date: Thu, 02 Jun 2016 13:06:59 +0000
+Message-ID: <4196.c223285497@nixpkgs.nixlore.dev>
+In-Reply-To: <4196@nixpkgs.nixlore.dev>
+References: <4196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4320#issuecomment-221237470
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4196#issuecomment-223285497
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is now partially upstream: we have locales package only for Linux.
-
-What is missing is the setupHook, I think it's a good addition save some typing on each package. I propose we make a separate commit to add that and remove redundant exports in packages.
+@dezgeg i think so. i'm closing this ticket.
+@jgeerds could you confirm this solves the issue for you? if it doesn't, please re-open this ticket.
