@@ -1,51 +1,35 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "fmthoma" <fmthoma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Declarative nginx module with ACME support
-Date: Thu, 02 Jun 2016 05:22:50 +0000
-Message-ID: <15862.c223198183@nixpkgs.nixlore.dev>
-In-Reply-To: <15862@nixpkgs.nixlore.dev>
-References: <15862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] i3-gaps: init at 4.12
+Date: Thu, 02 Jun 2016 05:38:02 +0000
+Message-ID: <15917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15862#issuecomment-223198183
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15917
+X-GitHub-Login: fmthoma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-              locations."/" = {
-                proxyPass = "http://localhost:3000";
-              };
-```
+###### Motivation for this change
 
-I think this buys little versus nginx language:
+Add the popular i3-gaps fork of the i3 window manager as package and as services.xserver.windowManager option.
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-              locations."/" = ''
-                proxy_pass http://localhost:3000;
-              '';
-```
+---
 
-and restricts many location specific options and overrides (I have some rewrites, if's, content_by_lua and so on in locations).
+`pkgs/applications/window-managers/i3-gaps/default.nix` tries to re-use as much as possible from vanilla i3 build.
 
-_EDIT_: didn't notice `extraConfig`. So my use case is still simple:
-
-```
-              locations."/".extraConfig = ''
-                proxy_pass http://localhost:3000;
-              '';
-```
-
-`locations-options.nix`
-
-> `# This file defines the options that can be used both for the Apache`
-> `# main server configuration, and for the virtual hosts.`
-
-Can we support two styles for location configs (via `types.lines` and `types.submodule`)?
-
-Also big +1 for allowing custom location matching strategies, you can now do nice hacks like
-
-```
-locations."= /test2".proxyPass = ...
-locations."~ /test.*a".proxyPass = ...
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15917
+base-commit: bf71761b693032e3f700777060f0378ff97187b4
