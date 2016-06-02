@@ -1,47 +1,36 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "Ricardo Ardissone" <ricardo.ardissone@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/29] wip: goPackages.gx and gx-go
-Date: Thu, 02 Jun 2016 00:11:49 +0000
-Message-ID: <15914@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/29] goPackages.go-base58: init at 6237cf65f3a6f7111cd8a42be3590df99a66bc7d
+Date: Thu, 02 Jun 2016 00:11:50 +0000
+Message-ID: <15914.patch.d1d68479e3ea@nixpkgs.nixlore.dev>
+In-Reply-To: <15914@nixpkgs.nixlore.dev>
+References: <15914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15914/commits/d1d68479e3ea764a4a344804a930eb10556a0c4f
 X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-IPFS now builds using this.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/go-packages.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-I didn't test with an actual ipfs daemon running yet because it wants v0.4+, which is not in nixpkgs yet. Also, ipfs now uses this to build.
-
-gx-go is still missing.
-
-What are the odds we can get fetchipfs into nixpkgs?
-
-edit: 
-
-updated cli-go to the last version before a name change (it will some extra fixing to update to latest).
-
-gx now has a argument that adds helpers (like gx-go) to its PATH, but I couldn't get it work yet. Help appreciated. It seems override does not work for go packages or something.
-
-gx-go depends on gx, so there needs to be both a helper-less gx and a gx with gx-go as a dependency.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15914
-base-commit: e05dd52f3dc7c6a1c7d629ae5d68d24bfabaafa5
+diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
+index 98d4debbf11c..77658df9f076 100644
+--- a/pkgs/top-level/go-packages.nix
++++ b/pkgs/top-level/go-packages.nix
+@@ -2265,6 +2265,13 @@ let
+     sha256 = "1fcwdhfci41ibpng2j4c1bqfng578cwzb3c00yw1lnbwwhaq9r6b";
+   };
+ 
++  go-base58 = buildFromGitHub rec {
++    rev    = "6237cf65f3a6f7111cd8a42be3590df99a66bc7d";
++    owner  = "jbenet";
++    repo   = "go-base58";
++    sha256 = "11yp7yg62bhw6jqdrlf2144bffk12jmb1nvqkm172pdhxfwrp3bf";
++  };
++
+   ipfs = buildFromGitHub{
+     rev = "7070b4d878baad57dcc8da80080dd293aa46cabd";
+     version = "2016-01-12";
