@@ -1,57 +1,33 @@
-From: "Svein Ove Aas" <sveina@gmail.com>
+From: "ChrisJefferson" <ChrisJefferson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iozone: Include graphing scripts
-Date: Thu, 02 Jun 2016 21:52:06 +0000
-Message-ID: <15938.patch.63cc9d00a189@nixpkgs.nixlore.dev>
-In-Reply-To: <15938@nixpkgs.nixlore.dev>
-References: <15938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gap : 4.4.12 -> 4.8.3
+Date: Thu, 02 Jun 2016 22:00:31 +0000
+Message-ID: <15939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15938/commits/63cc9d00a189a6d1bead8648484a5ba113e7deb5
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15939
+X-GitHub-Login: ChrisJefferson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/iozone/default.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/misc/iozone/default.nix b/pkgs/development/tools/misc/iozone/default.nix
-index ad3a64d22ba5..7e2416808879 100644
---- a/pkgs/development/tools/misc/iozone/default.nix
-+++ b/pkgs/development/tools/misc/iozone/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, gnuplot }:
- 
- let
-   target = if stdenv.system == "i686-linux" then
-@@ -28,15 +28,27 @@ stdenv.mkDerivation rec {
- 
-   buildFlags = target;
- 
-+  enableParallelBuilding = true;
-+
-   installPhase = ''
--    mkdir -p $out/{bin,share/doc,share/man/man1}
-+    mkdir -p $out/{bin,share/doc,libexec,share/man/man1}
-     install docs/iozone.1 $out/share/man/man1/
-     install docs/Iozone_ps.gz $out/share/doc/
-     install -s src/current/{iozone,fileop,pit_server} $out/bin/
-+    install src/current/{gnu3d.dem,Generate_Graphs,gengnuplot.sh} $out/libexec/
-+    ln -s $out/libexec/Generate_Graphs $out/bin/iozone_generate_graphs
-     # License copy is mandated by the license, but it's not in the tarball.
-     install ${license} $out/share/doc/Iozone_License.txt
-   '';
- 
-+  preFixup = ''
-+    sed -i "1i#! $shell" $out/libexec/Generate_Graphs
-+    substituteInPlace $out/libexec/Generate_Graphs \
-+      --replace ./gengnuplot.sh $out/libexec/gengnuplot.sh \
-+      --replace 'gnuplot ' "${gnuplot}/bin/gnuplot " \
-+      --replace gnu3d.dem $out/libexec/gnu3d.dem
-+  '';
-+
-   meta = {
-     description = "IOzone Filesystem Benchmark";
-     homepage    = http://www.iozone.org/;
+GAP version was very out of date and did not build any packages. This adds a newer versions, and correctly builds many of GAP's packages (not all of them, some of the require other pieces of software not yet packaged by nix, but almost no users build all packages. I will work towards this).
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+
+sandboxing currently broken on darwin
+- Built on platform(s)
+  - [X ] OS X
+- [X ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15939
+base-commit: ab9acc27f9bd3a2def9d66be5c90290e3facaab9
