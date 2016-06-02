@@ -1,18 +1,40 @@
-From: "dvc94ch" <dvc94ch@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Laptop overheating caused by gnome tracker
-Date: Thu, 02 Jun 2016 13:32:24 +0000
-Message-ID: <15921.c223292225@nixpkgs.nixlore.dev>
-In-Reply-To: <15921@nixpkgs.nixlore.dev>
-References: <15921@nixpkgs.nixlore.dev>
+Subject: Re: ghc-mod-5.5.0.0 does not build with unstable
+Date: Thu, 02 Jun 2016 14:23:27 +0000
+Message-ID: <15922.c223307368@nixpkgs.nixlore.dev>
+In-Reply-To: <15922@nixpkgs.nixlore.dev>
+References: <15922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15921#issuecomment-223292225
-X-GitHub-Login: dvc94ch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15922#issuecomment-223307368
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So tracker-control doesn't exist anymore:
-https://git.gnome.org/browse/tracker/commit/?id=25bb56cf04491573dc2320a959054ac4e374eeb7
+It seems to be failing because it has not been ported to `ghc-8.0.1` yet.
 
-I tried setting the gsettings and then `tracker reset -r`, but it doesn't prevent my cpu from revving.
+In `configuration.nix` I have:
+
+``` nix
+  nixpkgs.config.packageOverrides = pkgs: rec {
+    # ...
+    myHaskellEnv = pkgs.haskellPackages.ghcWithHoogle (
+      haskellPackages: with pkgs.haskellPackages; [
+        cabal-install
+        ghc-mod
+        hlint
+        #pandoc
+        #pandoc-citeproc
+        stylish-haskell
+      ]
+    );
+  };
+
+  environment.systemPackages = with pkgs; [
+    # ...
+    myHaskellEnv
+  ];
+```
+
+How should this be modified so that `ghc-7.10.3` is used instead of `ghc-8.0.1`?
