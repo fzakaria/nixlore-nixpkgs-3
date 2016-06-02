@@ -1,31 +1,36 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich" <tristan.helmich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emby: 3.0.5971 -> 3.0.5972
-Date: Thu, 02 Jun 2016 12:17:10 +0000
-Message-ID: <15925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emby: 3.0.5971 -> 3.0.5972
+Date: Thu, 02 Jun 2016 12:17:11 +0000
+Message-ID: <15925.patch.440e23d92135@nixpkgs.nixlore.dev>
+In-Reply-To: <15925@nixpkgs.nixlore.dev>
+References: <15925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15925/commits/440e23d92135a4ec8e7463139abaab2b3b662c19
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bugfix release: http://emby.media/community/index.php?/blog/1/entry-304-emby-server-305972-released/
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/emby/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15925
-base-commit: fbde3a745259edf20dc8e275eee954875a2d50ab
+diff --git a/pkgs/servers/emby/default.nix b/pkgs/servers/emby/default.nix
+index 851310b4ea3a..e1325ec38c11 100644
+--- a/pkgs/servers/emby/default.nix
++++ b/pkgs/servers/emby/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "emby-${version}";
+-  version = "3.0.5971";
++  version = "3.0.5972";
+ 
+   src = fetchurl {
+     url = "https://github.com/MediaBrowser/Emby/archive/${version}.tar.gz";
+-    sha256 = "1ahx8y8l7hybkq6wy83cpgnc741q7583lp6h7qnin6x73l2wq2i8";
++    sha256 = "0dxm7m8q9w9cknp24gp30v7v8a9q8qph6gy2s1vfli38rwcnakix";
+   };
+ 
+   propagatedBuildInputs = with pkgs; [
