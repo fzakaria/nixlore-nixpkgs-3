@@ -1,15 +1,18 @@
-From: "kommen" <kommen@users.noreply.github.com>
+From: "martijnvermaat" <martijnvermaat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Is the Dockerfile still necessary?
-Date: Thu, 02 Jun 2016 14:47:00 +0000
-Message-ID: <14863.c223314783@nixpkgs.nixlore.dev>
-In-Reply-To: <14863@nixpkgs.nixlore.dev>
-References: <14863@nixpkgs.nixlore.dev>
+Subject: Re: Losing audio on the host when VirtualBox is installed
+Date: Thu, 02 Jun 2016 18:48:14 +0000
+Message-ID: <15005.c223385754@nixpkgs.nixlore.dev>
+In-Reply-To: <15005@nixpkgs.nixlore.dev>
+References: <15005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14863#issuecomment-223314783
-X-GitHub-Login: kommen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15005#issuecomment-223385754
+X-GitHub-Login: martijnvermaat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is docker even supported any more? As discussed in https://github.com/NixOS/nix/issues/697, trying to install the current nix version as in https://github.com/NixOS/nixpkgs/blob/master/maintainers/docker/Dockerfile fails.
+- Model: Lenovo ThinkPad Carbon X1 (4th gen, Skylake)
+- lsmod without VirtualBox: http://sprunge.us/SAfi
+- lsmod with VirtualBox: http://sprunge.us/DchP
+- lspci: http://sprunge.us/abRI
