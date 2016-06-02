@@ -1,15 +1,28 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: enable OverlayFS
-Date: Thu, 02 Jun 2016 10:06:05 +0000
-Message-ID: <15886.c223249551@nixpkgs.nixlore.dev>
-In-Reply-To: <15886@nixpkgs.nixlore.dev>
-References: <15886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unifi: 4.8.15 -> 5.0.6
+Date: Thu, 02 Jun 2016 10:14:22 +0000
+Message-ID: <15920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15886#issuecomment-223249551
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15920
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Note to self:** we might also want to enable this patch by default: https://github.com/NixOS/nixpkgs/commit/84c0098117e329ef370153a1ecaa19ee72f336b5
+###### Motivation for this change
+
+New major version released yesterday: https://community.ubnt.com/t5/UniFi-Updates-Blog/UniFi-5-0-6-is-released/ba-p/1579716
+###### Things done
+
+Did some quick testing with a small wireless setup and upgrading worked seamlessly. 
+- Built on platform(s)
+  - [x] NixOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15920
+base-commit: 05cdb0f621240d7e5815ffdb3af814872eb4d6fd
