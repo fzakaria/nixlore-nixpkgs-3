@@ -1,50 +1,90 @@
 From: "Ruslan Babayev" <ruslan@babayev.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] dpdk: make primary output usable as RTE_SDK
-Date: Thu, 02 Jun 2016 09:15:45 +0000
-Message-ID: <15919.patch.49b985b24135@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] pktgen: init at 3.0.00
+Date: Thu, 02 Jun 2016 09:15:46 +0000
+Message-ID: <15919.patch.6d3fcd33d79b@nixpkgs.nixlore.dev>
 In-Reply-To: <15919@nixpkgs.nixlore.dev>
 References: <15919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15919/commits/49b985b241353663717c36e0f62a11a0d545a59f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15919/commits/6d3fcd33d79b0a66b84912d1b7d36fcfc8656946
 X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/dpdk/default.nix | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+ lib/maintainers.nix                       |  1 +
+ pkgs/os-specific/linux/pktgen/default.nix | 38 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 3 files changed, 41 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/pktgen/default.nix
 
-diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
-index e90e8585776f..b346554c9c65 100644
---- a/pkgs/os-specific/linux/dpdk/default.nix
-+++ b/pkgs/os-specific/linux/dpdk/default.nix
-@@ -29,8 +29,25 @@ stdenv.mkDerivation rec {
-   '';
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 198bb93c6be3..55b09925b5f6 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -11,6 +11,7 @@
+   abaldeau = "Andreas Baldeau <andreas@baldeau.net>";
+   abbradar = "Nikolay Amiantov <ab@fmap.me>";
+   aboseley = "Adam Boseley <adam.boseley@gmail.com>";
++  abuibrahim = "Ruslan Babayev <ruslan@babayev.com>";
+   adev = "Adrien Devresse <adev@adev.name>";
+   Adjective-Object = "Maxwell Huang-Hobbs <mhuan13@gmail.com>";
+   adnelson = "Allen Nelson <ithinkican@gmail.com>";
+diff --git a/pkgs/os-specific/linux/pktgen/default.nix b/pkgs/os-specific/linux/pktgen/default.nix
+new file mode 100644
+index 000000000000..56ef935920b8
+--- /dev/null
++++ b/pkgs/os-specific/linux/pktgen/default.nix
+@@ -0,0 +1,38 @@
++{ stdenv, fetchurl, dpdk, libpcap, utillinux }:
++
++stdenv.mkDerivation rec {
++  name = "pktgen-${version}";
++  version = "3.0.00";
++
++  src = fetchurl {
++    url = "http://dpdk.org/browse/apps/pktgen-dpdk/snapshot/pktgen-${version}.tar.gz";
++    sha256 = "703f8bd615aa4ae3a3085055483f9889dda09d082abb58afd33c1ba7c766ea65";
++  };
++
++  buildInputs = [ dpdk libpcap ];
++
++  RTE_SDK = "${dpdk}";
++  RTE_TARGET = "x86_64-native-linuxapp-gcc";
++
++  enableParallelBuilding = true;
++
++  patchPhase = ''
++    sed -i -e s:/usr/local:$out:g lib/lua/src/luaconf.h
++    sed -i -e s:/usr/bin/lscpu:${utillinux}/bin/lscpu:g lib/common/wr_lscpu.h
++  '';
++
++  installPhase = ''
++    install -d $out/bin
++    install -m 0755 app/app/${RTE_TARGET}/app/pktgen $out/bin
++    install -d $out/lib/lua/5.3
++    install -m 0644 Pktgen.lua $out/lib/lua/5.3
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Traffic generator powered by DPDK";
++    homepage = http://dpdk.org/;
++    license = licenses.bsdOriginal;
++    platforms =  [ "x86_64-linux" ];
++    maintainers = [ maintainers.abuibrahim ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1091807486be..1fd798503f3f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10844,6 +10844,8 @@ in
  
-   installPhase = ''
--    mkdir $out
--    cp -pr x86_64-native-linuxapp-gcc/{lib,include} $out/
-+    install -m 0755 -d $out/lib
-+    install -m 0644 ${RTE_TARGET}/lib/*.a $out/lib
-+
-+    install -m 0755 -d $out/include
-+    install -m 0644 ${RTE_TARGET}/include/*.h $out/include
-+
-+    install -m 0755 -d $out/include/generic
-+    install -m 0644 ${RTE_TARGET}/include/generic/*.h $out/include/generic
-+
-+    install -m 0755 -d $out/include/exec-env
-+    install -m 0644 ${RTE_TARGET}/include/exec-env/*.h $out/include/exec-env
-+
-+    install -m 0755 -d $out/${RTE_TARGET}
-+    install -m 0644 ${RTE_TARGET}/.config $out/${RTE_TARGET}
-+
-+    install -m 0755 -d $out/${RTE_TARGET}/include
-+    install -m 0644 ${RTE_TARGET}/include/rte_config.h $out/${RTE_TARGET}/include
-+
-+    cp -pr mk scripts $out/
+     dpdk = callPackage ../os-specific/linux/dpdk { };
  
-     mkdir -p $kmod/lib/modules/${kernel.modDirVersion}/kernel/drivers/net
-     cp ${RTE_TARGET}/kmod/*.ko $kmod/lib/modules/${kernel.modDirVersion}/kernel/drivers/net
++    pktgen = callPackage ../os-specific/linux/pktgen { };
++
+     e1000e = callPackage ../os-specific/linux/e1000e {};
+ 
+     v4l2loopback = callPackage ../os-specific/linux/v4l2loopback { };
