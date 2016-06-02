@@ -1,37 +1,15 @@
-From: "Ruslan Babayev" <ruslan@babayev.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] dpdk: add dependencies for vm_power_mgr example
-Date: Thu, 02 Jun 2016 09:15:41 +0000
-Message-ID: <15919.patch.e54ef8bb1679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dpdk: refactor to allow building extapps
+Date: Thu, 02 Jun 2016 09:15:42 +0000
+Message-ID: <15919.c223238499@nixpkgs.nixlore.dev>
 In-Reply-To: <15919@nixpkgs.nixlore.dev>
 References: <15919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15919/commits/e54ef8bb1679fe9fcd7acc92781f3697d54a6eca
-X-GitHub-Login: abuibrahim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15919#issuecomment-223238499
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/dpdk/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
-index 479188b365f2..e414f4a1aa3e 100644
---- a/pkgs/os-specific/linux/dpdk/default.nix
-+++ b/pkgs/os-specific/linux/dpdk/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, kernel, fetchurl }:
-+{ stdenv, lib, kernel, fetchurl, pkgconfig, libvirt }:
- 
- assert lib.versionAtLeast kernel.version "3.18";
- 
-@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0yrz3nnhv65v2jzz726bjswkn8ffqc1sr699qypc9m78qrdljcfn";
-   };
- 
-+  buildInputs = [ pkgconfig libvirt ];
-+
-   RTE_KERNELDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
-   RTE_TARGET = "x86_64-native-linuxapp-gcc";
- 
+By analyzing the blame information on this pull request, we identified @domenkozar, @zimbatm and @edolstra to be potential reviewers
