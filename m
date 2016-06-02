@@ -1,15 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc-mod-5.5.0.0 does not build with unstable
-Date: Thu, 02 Jun 2016 16:17:29 +0000
-Message-ID: <15922.c223343083@nixpkgs.nixlore.dev>
-In-Reply-To: <15922@nixpkgs.nixlore.dev>
-References: <15922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update rustc to master
+Date: Thu, 02 Jun 2016 16:24:21 +0000
+Message-ID: <15875.c223344979@nixpkgs.nixlore.dev>
+In-Reply-To: <15875@nixpkgs.nixlore.dev>
+References: <15875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15922#issuecomment-223343083
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15875#issuecomment-223344979
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@romildo Replace `pkgs.haskellPackages` with `pkgs.haskell.packages.ghc7103`. If you're curious, you can find each package-set-per-compiler in `pkgs/top-level/haskell-packages.nix`.
+Looks good to me. I'll run the builds on my system in a few minutes to see if everything works, then merge it.
