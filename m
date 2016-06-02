@@ -1,18 +1,19 @@
-From: "yawnt" <yawnt@users.noreply.github.com>
+From: "dvc94ch" <dvc94ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Losing audio on the host when VirtualBox is installed
-Date: Thu, 02 Jun 2016 09:43:49 +0000
-Message-ID: <15005.c223244713@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jun 2016 10:37:34 +0000
+Message-ID: <15005.c223255936@nixpkgs.nixlore.dev>
 In-Reply-To: <15005@nixpkgs.nixlore.dev>
 References: <15005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15005#issuecomment-223244713
-X-GitHub-Login: yawnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15005#issuecomment-223255936
+X-GitHub-Login: dvc94ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://sprunge.us/DEWK
+http://sprunge.us/HIFT
 
-here is my lsmod, although this is with virtualbox disabled (i needed my sound :( ), will you be needing one with virtualbox on?
-ThinkPad T460s
+sprunge.us is pretty cool, didn't know it...
+
+I've got virtualbox disabled too
