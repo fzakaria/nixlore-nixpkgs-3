@@ -1,16 +1,33 @@
-From: "fmthoma" <fmthoma@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i3-gaps: init at 4.12
-Date: Thu, 02 Jun 2016 21:48:07 +0000
-Message-ID: <15917.c223433056@nixpkgs.nixlore.dev>
-In-Reply-To: <15917@nixpkgs.nixlore.dev>
-References: <15917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iozone: Include graphing scripts
+Date: Thu, 02 Jun 2016 21:52:05 +0000
+Message-ID: <15938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15917#issuecomment-223433056
-X-GitHub-Login: fmthoma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15938
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed. Seems like some file permissions are wrong, maybe missing an executable flag. Interesting enough that it used to compile perfectly on my machine as well as a VM. Also it seems odd since this part of the build is not changed between vanilla i3wm and the fork.
-Is there some way to inspect the travis build artifacts in order to locate the problem?
+###### Motivation for this change
+
+Being able to graph the disk performance is nice.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15938
+base-commit: d27881c014802d367dfb40e76a37c738e3ef187b
