@@ -1,37 +1,37 @@
-From: "abuibrahim" <abuibrahim@users.noreply.github.com>
+From: "Ruslan Babayev" <ruslan@babayev.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] dpdk: refactor to allow building extapps
-Date: Thu, 02 Jun 2016 09:15:40 +0000
-Message-ID: <15919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] dpdk: add dependencies for vm_power_mgr example
+Date: Thu, 02 Jun 2016 09:15:41 +0000
+Message-ID: <15919.patch.e54ef8bb1679@nixpkgs.nixlore.dev>
+In-Reply-To: <15919@nixpkgs.nixlore.dev>
+References: <15919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15919/commits/e54ef8bb1679fe9fcd7acc92781f3697d54a6eca
 X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-These patches enable building external DPDK apps like pktgen.
-- The primary output can now be used as RTE_SDK root.
-- Kernel modules are split into "kmod".
-- All apps and examples are bundled together and copied to bin thus ending up on PATH.
-- After adding the missing dependencies vm_power_mgr is now built into "examples".
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/dpdk/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15919
-base-commit: 05cdb0f621240d7e5815ffdb3af814872eb4d6fd
+diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
+index 479188b365f2..e414f4a1aa3e 100644
+--- a/pkgs/os-specific/linux/dpdk/default.nix
++++ b/pkgs/os-specific/linux/dpdk/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, kernel, fetchurl }:
++{ stdenv, lib, kernel, fetchurl, pkgconfig, libvirt }:
+ 
+ assert lib.versionAtLeast kernel.version "3.18";
+ 
+@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
+     sha256 = "0yrz3nnhv65v2jzz726bjswkn8ffqc1sr699qypc9m78qrdljcfn";
+   };
+ 
++  buildInputs = [ pkgconfig libvirt ];
++
+   RTE_KERNELDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
+   RTE_TARGET = "x86_64-native-linuxapp-gcc";
+ 
