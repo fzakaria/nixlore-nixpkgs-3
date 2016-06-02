@@ -1,48 +1,17 @@
-From: "Kevin Marsh" <kevinmarsh3@gmail.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdfkit: init at 0.5.0
-Date: Thu, 02 Jun 2016 12:49:55 +0000
-Message-ID: <15927.patch.03b2fecc46f6@nixpkgs.nixlore.dev>
-In-Reply-To: <15927@nixpkgs.nixlore.dev>
-References: <15927@nixpkgs.nixlore.dev>
+Subject: Re: QGtkStyle and unstyled Qt 5 applications
+Date: Thu, 02 Jun 2016 12:51:07 +0000
+Message-ID: <15926.c223281665@nixpkgs.nixlore.dev>
+In-Reply-To: <15926@nixpkgs.nixlore.dev>
+References: <15926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15927/commits/03b2fecc46f66faa9ac895374a8ae151c7826709
-X-GitHub-Login: kevinmarsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15926#issuecomment-223281665
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c17b808f1676..dfb146ffe0e1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16192,6 +16192,25 @@ in modules // {
-     };
-   };
- 
-+  pdfkit = buildPythonPackage rec {
-+    name = "pdfkit-${version}";
-+    version = "0.5.0";
-+
-+    src = pkgs.fetchurl {
-+      url = "mirror://pypi/p/pdfkit/${name}.zip";
-+      sha256 = "1p1m6gp51ql3wzjs2iwds8sc3hg1i48yysii9inrky6qc3s6q5vf";
-+    };
-+
-+    buildInputs = with self; [ ];
-+    # tests are not distributed
-+    doCheck = false;
-+
-+    meta = {
-+      homepage = https://pypi.python.org/pypi/pdfkit;
-+      description = "Wkhtmltopdf python wrapper to convert html to pdf using the webkit rendering engine and qt";
-+      license = licenses.mit;
-+    };
-+  };
- 
-   pg8000 = buildPythonPackage rec {
-     name = "pg8000-1.10.1";
+When I add RPATH from `${qtbase.gtk}/lib/qt5/plugins/platformthemes/libqgtk2.so` to `LD_LIBRARY_PATH`, it works. This leaves two questions:
+1. Why would `libQtWidgets`, not `libqgtk2.so` plugin, try to load GTK theme?
+2. How does one use this plugin, so that it works for both 5.5 and 5.6?
