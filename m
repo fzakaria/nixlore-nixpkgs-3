@@ -1,15 +1,15 @@
-From: "joelmo" <joelmo@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE5 starting slow on unstable
-Date: Fri, 03 Jun 2016 14:46:34 +0000
-Message-ID: <15632.c223599081@nixpkgs.nixlore.dev>
-In-Reply-To: <15632@nixpkgs.nixlore.dev>
-References: <15632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfortivpn: 1.0.1 -> 1.1.4
+Date: Fri, 03 Jun 2016 14:57:52 +0000
+Message-ID: <15944.c223602319@nixpkgs.nixlore.dev>
+In-Reply-To: <15944@nixpkgs.nixlore.dev>
+References: <15944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15632#issuecomment-223599081
-X-GitHub-Login: joelmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15944#issuecomment-223602319
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can post them but I don't know how to get them out of the vm easily. I don't have net access from the vm I built with nixos-rebuild build-vm. Ideas of how I can get files?
+It is strange, I cannot reproduce the travis failure locally. I'll merge this right now, and investigate this later (maybe).
