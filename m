@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE5 starting slow on unstable
-Date: Fri, 03 Jun 2016 14:02:42 +0000
-Message-ID: <15632.c223587005@nixpkgs.nixlore.dev>
-In-Reply-To: <15632@nixpkgs.nixlore.dev>
-References: <15632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stage2: if no /proc, also mount /sys
+Date: Fri, 03 Jun 2016 14:03:14 +0000
+Message-ID: <15895.c223587126@nixpkgs.nixlore.dev>
+In-Reply-To: <15895@nixpkgs.nixlore.dev>
+References: <15895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15632#issuecomment-223587005
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15895#issuecomment-223587126
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joelmo Could you post the contents of `$HOME/.xsession-errors` with and without the option that causes slow start-up?
+cc @edolstra
