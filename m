@@ -1,26 +1,15 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] runit: fix closure size
-Date: Fri, 03 Jun 2016 09:49:10 +0000
-Message-ID: <15950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runit: fix closure size
+Date: Fri, 03 Jun 2016 09:49:11 +0000
+Message-ID: <15950.c223537923@nixpkgs.nixlore.dev>
+In-Reply-To: <15950@nixpkgs.nixlore.dev>
+References: <15950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15950
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15950#issuecomment-223537923
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- Built on platform(s)
-  - [x] NixOS
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
-the fixup phase was missing, so it depended on gcc and a few others, this drops the closure from 146mb to 20mb
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15950
-base-commit: cedfeda2a12d55655c341c6d3b986b7ae8a6fe2f
+By analyzing the blame information on this pull request, we identified @rickynils, @abbradar and @edolstra to be potential reviewers
