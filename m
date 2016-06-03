@@ -1,15 +1,15 @@
 From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Python-gnutls fixed + various new python libraries
-Date: Fri, 03 Jun 2016 09:36:10 +0000
-Message-ID: <15949.c223535081@nixpkgs.nixlore.dev>
-In-Reply-To: <15949@nixpkgs.nixlore.dev>
-References: <15949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart: 0.4 -> 1.16.1
+Date: Fri, 03 Jun 2016 09:43:00 +0000
+Message-ID: <15947.c223536527@nixpkgs.nixlore.dev>
+In-Reply-To: <15947@nixpkgs.nixlore.dev>
+References: <15947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15949#issuecomment-223535081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15947#issuecomment-223536527
 X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please review the indentation (at least lines 1223 1224 11731 11745 11746 17463 20722 look misindented to me), nitpick: missing whitespace in 21242 in front of `]`
+Sorry - you have to add `unzip` to `buildInputs` or better `nativeBuildInputs`. Unpacking should then happen without explicitly setting `unpackPhase`. Thanks to [unzip/setup-hook.sh](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/archivers/unzip/setup-hook.sh)
