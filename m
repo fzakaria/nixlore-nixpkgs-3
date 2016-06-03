@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fkz" <fkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package naming guidelines contradiction
-Date: Sat, 28 May 2016 13:10:05 +0000
-Message-ID: <12539.c222307811@nixpkgs.nixlore.dev>
-In-Reply-To: <12539@nixpkgs.nixlore.dev>
-References: <12539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: Declarative networkmanager
+Date: Fri, 03 Jun 2016 20:15:46 +0000
+Message-ID: <12307.c223683038@nixpkgs.nixlore.dev>
+In-Reply-To: <12307@nixpkgs.nixlore.dev>
+References: <12307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12539#issuecomment-222307811
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12307#issuecomment-223683038
+X-GitHub-Login: fkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I personally believe that it's best to name it 3.0-pre-2016-01-17, 
-
-It's not always clear what the next version is going to be. If it is indeed clear what the next version is going to be (e.g. because we use the branch corresponding to that version), then it makes sense to include the version I think.
+@grahamc hey, sorry for the delay, I plan to work on it at http://www.meetup.com/de-DE/Berlin-NixOS-Meetup/events/231497025/
