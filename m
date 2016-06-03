@@ -1,15 +1,36 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "abuibrahim" <abuibrahim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Simavr 1.3
-Date: Fri, 03 Jun 2016 18:01:53 +0000
-Message-ID: <15961.c223649861@nixpkgs.nixlore.dev>
-In-Reply-To: <15961@nixpkgs.nixlore.dev>
-References: <15961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pktgen: build with the same CFLAGS as dpdk
+Date: Fri, 03 Jun 2016 18:02:26 +0000
+Message-ID: <15962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15961#issuecomment-223649861
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15962
+X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But you already have https://github.com/NixOS/nixpkgs/pull/15681
+###### Motivation for this change
+
+Unbreak the master build failure https://hydra.nixos.org/build/36613719
+pktgen requires SSE3 instructions - same as DPDK.
+
+Interestingly build wasn't failing on release-16.03 with gcc-4.9.3 but fails with gcc-5.3.0.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15962
+base-commit: 30f2dd5f551bb745e7040017613db27cfdf19d3b
