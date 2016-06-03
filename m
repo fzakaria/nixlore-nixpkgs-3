@@ -1,54 +1,46 @@
 From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] pythonPackages.pympler: init at 0.4.3
-Date: Fri, 03 Jun 2016 09:11:09 +0000
-Message-ID: <15949.patch.f6d8566cec10@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] pythonPackages.sqlobject: init at 3.0.0
+Date: Fri, 03 Jun 2016 09:11:10 +0000
+Message-ID: <15949.patch.b49ba8a3e369@nixpkgs.nixlore.dev>
 In-Reply-To: <15949@nixpkgs.nixlore.dev>
 References: <15949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15949/commits/f6d8566cec1051e01a1fc570d3cae1fcef60c149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15949/commits/b49ba8a3e3691495ebd7048576721ebec79f8dc3
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 429dbe1606ef..5900ea7ee520 100644
+index 5900ea7ee520..9c6605131114 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13176,6 +13176,31 @@ in modules // {
+@@ -20754,6 +20754,23 @@ in modules // {
      };
    };
  
-+  pympler = buildPythonPackage rec {
-+    pname = "Pympler";
-+    version = "0.4.3";
-+    name = "${pname}-${version}";
-+
++  sqlobject = buildPythonPackage rec {
++    version = "3.0.0";
++    name = "sqlobject-${version}";
 +    src = pkgs.fetchurl {
-+      url = "mirror://pypi/P/${pname}/${name}.tar.gz";
-+      sha256 = "0mhyxqlkha98y8mi5zqcjg23r30mgdjdzs05lghbmqfdyvzjh1a3";
++      url = "mirror://pypi/S/SQLObject/SQLObject-${version}.tar.gz";
++      sha256 = "15g3g7f4yiyplqf54px1dsnmrw3jb7xwx97z8qzgp9ijmm5vpr8r";
 +    };
 +
-+  # Remove test asizeof.flatsize(), broken and can be missed as
-+  # test is only useful on python 2.5, see https://github.com/pympler/pympler/issues/22
-+   patchPhase = ''
-+     substituteInPlace ./test/asizeof/test_asizeof.py --replace "n, e = test_flatsize" "#n, e = test_flatsize"
-+     substituteInPlace ./test/asizeof/test_asizeof.py --replace "self.assert_(n," "#self.assert_(n,"
-+     substituteInPlace ./test/asizeof/test_asizeof.py --replace "self.assert_(not e" "#self.assert_(not e"
-+    '';
++    propagatedBuildInputs = with self; [ pydispatcher FormEncode ];
 +
 +    meta = {
-+      description = "Tool to measure, monitor and analyze memory behavior";
-+      homepage = http://pythonhosted.org/Pympler/;
-+      license = licenses.asl20;
++      description = "Object Relational Manager for providing an object interface to your database";
++      homepage = "http://www.sqlobject.org/";
++      license = licenses.lgpl21;
 +    };
 +  };
 +
-   pymysql = buildPythonPackage rec {
-     name = "pymysql-${version}";
-     version = "0.6.6";
+   pgpdump = self.buildPythonPackage rec {
+     name = "pgpdump-1.5";
+ 
