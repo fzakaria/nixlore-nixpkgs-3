@@ -1,45 +1,44 @@
 From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] pythonPackages.klein: init -> 15.3.1
-Date: Fri, 03 Jun 2016 09:11:06 +0000
-Message-ID: <15949.patch.19eac13f3dcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pythonPackages.pydispatcher: init -> 2.0.5
+Date: Fri, 03 Jun 2016 09:11:07 +0000
+Message-ID: <15949.patch.93a9643aeddc@nixpkgs.nixlore.dev>
 In-Reply-To: <15949@nixpkgs.nixlore.dev>
 References: <15949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15949/commits/19eac13f3dccb42ec23c4dcdcc9c0f9028411de7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15949/commits/93a9643aeddcb28f7535d05826088553d9b7a49d
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/top-level/python-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 36bf69d046c3..8a871cb8e5f8 100644
+index 8a871cb8e5f8..ff6ee1e401dd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11716,6 +11716,22 @@ in modules // {
+@@ -17435,6 +17435,21 @@ in modules // {
      };
-   };
+   });
  
-+  klein = buildPythonPackage rec {
-+    name = "klein-15.3.1";
++  pydispatcher = buildPythonPackage (rec {
++    version = "2.0.5";
++    disabled = isPy35;
++    name = "pydispatcher-${version}";
 +    src = pkgs.fetchurl {
-+      url = "mirror://pypi/k/klein/${name}.tar.gz";
-+      sha256 = "1hl2psnn1chm698rimyn9dgcpl1mxgc8dj11b3ipp8z37yfjs3z9";
++      url = "mirror://pypi/P/PyDispatcher/PyDispatcher-${version}.tar.gz";
++      sha256 = "1bswbmhlbqdxlgbxlb6xrlm4k253sg8nvpl1whgsys8p3fg0cw2m";
 +    };
-+
-+    propagatedBuildInputs = with self; [ werkzeug twisted ];
 +
 +    meta = {
-+      description = "Klein Web Micro-Framework";
-+      homepage    = "https://github.com/twisted/klein";
-+      license     = licenses.mit;
++      homepage = http://pydispatcher.sourceforge.net/;
++      description = "Signal-registration and routing infrastructure for use in multiple contexts";
++      license = licenses.bsd3;
 +    };
-+   };
-+
-   kombu = buildPythonPackage rec {
-     name = "kombu-${version}";
-     version = "3.0.35";
++   });
+ 
+   pydot = buildPythonPackage rec {
+     name = "pydot-1.0.2";
