@@ -1,15 +1,15 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Programs run via systemd [user] services see substantially different environment
-Date: Sun, 29 May 2016 06:23:37 +0000
-Message-ID: <7329.c222345092@nixpkgs.nixlore.dev>
-In-Reply-To: <7329@nixpkgs.nixlore.dev>
-References: <7329@nixpkgs.nixlore.dev>
+Subject: Re: NixOS closure size reduction
+Date: Fri, 03 Jun 2016 12:12:51 +0000
+Message-ID: <7117.c223562986@nixpkgs.nixlore.dev>
+In-Reply-To: <7117@nixpkgs.nixlore.dev>
+References: <7117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7329#issuecomment-222345092
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7117#issuecomment-223562986
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DamienCassou no purpose, and in fact I removed that line quite a long time ago. Everything else is still  the same though.
+lapp graph isn't much better than 2 years ago. closure-size got no effect here. Anybody knows why?
