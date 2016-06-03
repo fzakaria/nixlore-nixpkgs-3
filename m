@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackage.word2vec: init at 0.9.1
-Date: Fri, 03 Jun 2016 14:01:39 +0000
-Message-ID: <15937.c223586692@nixpkgs.nixlore.dev>
-In-Reply-To: <15937@nixpkgs.nixlore.dev>
-References: <15937@nixpkgs.nixlore.dev>
+Subject: Re: KDE5 starting slow on unstable
+Date: Fri, 03 Jun 2016 14:02:42 +0000
+Message-ID: <15632.c223587005@nixpkgs.nixlore.dev>
+In-Reply-To: <15632@nixpkgs.nixlore.dev>
+References: <15632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15937#issuecomment-223586692
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15632#issuecomment-223587005
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise it looks good to me.
+@joelmo Could you post the contents of `$HOME/.xsession-errors` with and without the option that causes slow start-up?
