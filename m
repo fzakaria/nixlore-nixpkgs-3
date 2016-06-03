@@ -1,27 +1,19 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] gnome3.20: init at 3.20.0
-Date: Fri, 03 Jun 2016 09:05:38 +0000
-Message-ID: <14366.c223528625@nixpkgs.nixlore.dev>
-In-Reply-To: <14366@nixpkgs.nixlore.dev>
-References: <14366@nixpkgs.nixlore.dev>
+Subject: Re: RFC: remove node packages
+Date: Fri, 03 Jun 2016 18:19:23 +0000
+Message-ID: <14532.c223654260@nixpkgs.nixlore.dev>
+In-Reply-To: <14532@nixpkgs.nixlore.dev>
+References: <14532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14366#issuecomment-223528625
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14532#issuecomment-223654260
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On June 2, 2016 1:43:30 PM GMT+02:00, Luca Bruno notifications@github.com wrote:
+Just to give another alternative, what I've done for my applications is generate `npm-shrinkwrap.json`, create a builder that runs `npm install` with the `npm-shrinkwrap.json`, remove varying files/options that `npm install` creates and `sha256` the entirety of the resulting `node_modules`.
 
-> Today I finally had some time to track down the issue. It was this bug
-> that has been fixed with gnome-session 3.20.1:
-> https://github.com/GNOME/gnome-session/commit/890a797a2b6c26e752fa74a09d9521bea913c621
+An implementation of the builder I'm using can be found here: https://gist.github.com/bobvanderlinden/4d02b7fdc6f3c52eda188f95667e3915
 
-## Thank you Luca. I'm far away from any computer but will try when I come back.
-
-Damien Cassou
-http://damiencassou.seasidehosting.st
-
-"Success is the ability to go from one failure to another without
-losing enthusiasm." --Winston Churchill
+The downside is that this only works for dependencies without compiled binaries, as the resulting `node_modules` must always be exactly the same. Won't work for all purposes, but did for my projects.
