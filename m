@@ -1,72 +1,82 @@
 From: "Tristan Helmich" <tristan.helmich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sonarr: init at 2.0.0.4230
-Date: Fri, 03 Jun 2016 13:22:57 +0000
-Message-ID: <15957.patch.a66400631474@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sonarr service: initial service
+Date: Fri, 03 Jun 2016 13:22:58 +0000
+Message-ID: <15957.patch.ed466b7fef35@nixpkgs.nixlore.dev>
 In-Reply-To: <15957@nixpkgs.nixlore.dev>
 References: <15957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15957/commits/a66400631474d87a57478e91808ef156f82d0813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15957/commits/ed466b7fef35e7e6ce4eeb80075e9b76151ff029
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sonarr/default.nix | 33 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/servers/sonarr/default.nix
+ nixos/modules/module-list.nix          |  1 +
+ nixos/modules/services/misc/sonarr.nix | 44 ++++++++++++++++++++++++++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 nixos/modules/services/misc/sonarr.nix
 
-diff --git a/pkgs/servers/sonarr/default.nix b/pkgs/servers/sonarr/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 04ea1c14e297..ab9e50c20fca 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -258,6 +258,7 @@
+   ./services/misc/ripple-data-api.nix
+   ./services/misc/rogue.nix
+   ./services/misc/siproxd.nix
++  ./services/misc/sonarr.nix
+   ./services/misc/spice-vdagentd.nix
+   ./services/misc/subsonic.nix
+   ./services/misc/sundtek.nix
+diff --git a/nixos/modules/services/misc/sonarr.nix b/nixos/modules/services/misc/sonarr.nix
 new file mode 100644
-index 000000000000..91e292944a67
+index 000000000000..6d96daa6c3d4
 --- /dev/null
-+++ b/pkgs/servers/sonarr/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchurl, mono, libmediainfo, sqlite, makeWrapper, ... }:
++++ b/nixos/modules/services/misc/sonarr.nix
+@@ -0,0 +1,44 @@
++{ config, pkgs, lib, mono, ... }:
 +
-+stdenv.mkDerivation rec {
-+  name = "sonarr-${version}";
-+  version = "2.0.0.4230";
++with lib;
 +
-+  src = fetchurl {
-+    url = "http://download.sonarr.tv/v2/master/mono/NzbDrone.master.${version}.mono.tar.gz";
-+    sha256 = "16nx0v5hpqlwna2hzpcpzvm7qc361yjxbqnwz5bfnnkb0h7ik5m6";
++let
++  cfg = config.services.sonarr;
++in
++{
++  options = {
++    services.sonarr = {
++      enable = mkEnableOption "Sonarr";
++    };
 +  };
 +
-+  buildInputs = [
-+    makeWrapper
-+  ];
++  config = mkIf cfg.enable {
++    systemd.services.sonarr = {
++      description = "Sonarr";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      preStart = ''
++        test -d /var/lib/sonarr/ || {
++          echo "Creating sonarr data directory in /var/lib/sonarr/"
++          mkdir -p /var/lib/sonarr/
++        }
++        chown -R sonarr /var/lib/sonarr/
++        chmod 0700 /var/lib/sonarr/
++      '';
 +
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp -r * $out/bin/
++      serviceConfig = {
++        Type = "simple";
++        User = "sonarr";
++        Group = "nogroup";
++        PermissionsStartOnly = "true";
++        ExecStart = "${pkgs.sonarr}/bin/NzbDrone --no-browser";
++        Restart = "on-failure";
++      };
++    };
 +
-+    makeWrapper "${mono}/bin/mono" $out/bin/NzbDrone \
-+      --add-flags "$out/bin/NzbDrone.exe" \
-+      --prefix LD_LIBRARY_PATH ':' "${sqlite.out}/lib" \
-+      --prefix LD_LIBRARY_PATH ':' "${libmediainfo}/lib"
-+  '';
++    users.extraUsers.sonarr = {
++      home = "/var/lib/sonarr";
++    };
 +
-+  meta = {
-+    description = "Smart PVR for newsgroup and bittorrent users";
-+    homepage = https://sonarr.tv/;
-+    license = stdenv.lib.licenses.gpl3;
-+    maintainers = [ stdenv.lib.maintainers.fadenb ];
-+    platforms = stdenv.lib.platforms.all;
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3d848de8a6d8..e1b18829c95c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3474,6 +3474,8 @@ in
- 
-   solvespace = callPackage ../applications/graphics/solvespace { };
- 
-+  sonarr = callPackage ../servers/sonarr { };
-+
-   sonata = callPackage ../applications/audio/sonata {
-     inherit (python3Packages) buildPythonApplication python isPy3k dbus pygobject3 mpd2;
-   };
