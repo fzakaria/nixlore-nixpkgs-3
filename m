@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gap : 4.4.12 -> 4.8.3
-Date: Fri, 03 Jun 2016 14:21:19 +0000
-Message-ID: <15939.c223591960@nixpkgs.nixlore.dev>
-In-Reply-To: <15939@nixpkgs.nixlore.dev>
-References: <15939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalafmt: 0.2.3 -> 0.2.5
+Date: Fri, 03 Jun 2016 14:30:13 +0000
+Message-ID: <15953.c223594493@nixpkgs.nixlore.dev>
+In-Reply-To: <15953@nixpkgs.nixlore.dev>
+References: <15953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15939#issuecomment-223591960
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15953#issuecomment-223594493
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ChrisJefferson generally, the `patchShebangs` helper will be able to rewrite shebangs to use in-store paths. An easy solution is to add `patchShebangs .` in one of the `pre*` hooks. Otherwise, you could specifically patch the file in question with `substituteInPlace myfile --replace '#! /usr/bin/env bash' "#! $shell"` or something like that.
+ooooops ;)
+I did a build but due to the fact that the downloaded file does not contain the version, it just built the old version without caring...
+Fixed
