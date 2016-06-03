@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "ChrisJefferson" <ChrisJefferson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nethack: include xlogfile as copied file in nethackuserdir
-Date: Fri, 03 Jun 2016 16:39:51 +0000
-Message-ID: <15943.merged.1464971991@nixpkgs.nixlore.dev>
-In-Reply-To: <15943@nixpkgs.nixlore.dev>
-References: <15943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gap : 4.4.12 -> 4.8.3
+Date: Fri, 03 Jun 2016 16:44:07 +0000
+Message-ID: <15939.c223630663@nixpkgs.nixlore.dev>
+In-Reply-To: <15939@nixpkgs.nixlore.dev>
+References: <15939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15943
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15939#issuecomment-223630663
+X-GitHub-Login: ChrisJefferson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5191294e3db05d016399c350909f025b0796d855.
+Lots of cleanups and improvements. Now also built on nixos.
+
+The basic build is still doing something useful (building the main gap system), the extra parts are building the packages (which is held together with string somewhat as you can see, but that is a general GAP problem).
