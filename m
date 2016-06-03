@@ -1,31 +1,15 @@
-From: "Ruslan Babayev" <ruslan@babayev.com>
+From: "goodrone" <goodrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pktgen: build with the same CFLAGS as dpdk
-Date: Fri, 03 Jun 2016 18:06:44 +0000
-Message-ID: <15963.patch.82fe7aca1e8a@nixpkgs.nixlore.dev>
-In-Reply-To: <15963@nixpkgs.nixlore.dev>
-References: <15963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Simavr 1.3
+Date: Fri, 03 Jun 2016 18:09:24 +0000
+Message-ID: <15961.c223651714@nixpkgs.nixlore.dev>
+In-Reply-To: <15961@nixpkgs.nixlore.dev>
+References: <15961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15963/commits/82fe7aca1e8aee954790947d7d0a9d3ecfc4c029
-X-GitHub-Login: abuibrahim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15961#issuecomment-223651714
+X-GitHub-Login: goodrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/pktgen/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/pktgen/default.nix b/pkgs/os-specific/linux/pktgen/default.nix
-index 56ef935920b8..456e9a4679ce 100644
---- a/pkgs/os-specific/linux/pktgen/default.nix
-+++ b/pkgs/os-specific/linux/pktgen/default.nix
-@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  NIX_CFLAGS_COMPILE = [ "-march=core2" ];
-+
-   patchPhase = ''
-     sed -i -e s:/usr/local:$out:g lib/lua/src/luaconf.h
-     sed -i -e s:/usr/bin/lscpu:${utillinux}/bin/lscpu:g lib/common/wr_lscpu.h
+@joachifm yes, I was planning to drop #15681.  Is this a bad idea?
