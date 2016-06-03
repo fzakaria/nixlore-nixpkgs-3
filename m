@@ -1,25 +1,22 @@
-From: "D01B0EB" <D01B0EB@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firejail [Error: the sandbox is not setuid root]
-Date: Fri, 03 Jun 2016 22:52:39 +0000
-Message-ID: <15970@nixpkgs.nixlore.dev>
+Subject: Re: firejail [Error: the sandbox is not setuid root]
+Date: Fri, 03 Jun 2016 22:57:21 +0000
+Message-ID: <15970.c223714080@nixpkgs.nixlore.dev>
+In-Reply-To: <15970@nixpkgs.nixlore.dev>
+References: <15970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15970
-X-GitHub-Login: D01B0EB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15970#issuecomment-223714080
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+The Nix store cannot contain setuid binaries, so you need to set
 
-Can't run firejail. It throws "Error: the sandbox is not setuid root" all the time with any arguments. May be something misconfigured?
-### Steps to reproduce
+``` nix
+let # syntax highlighting
+security.setuidPrograms = [ "firejail" ];
+```
 
-Install and run `firejail`
-## Technical details
-- System: 16.03.802.01f5711 (Emu)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: "16.03.802.01f5711"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/15970
+in your `configuration.nix`, to generate a setuid wrapper for it.
