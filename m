@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage2: if no /proc, also mount /sys
-Date: Fri, 03 Jun 2016 14:03:14 +0000
-Message-ID: <15895.c223587126@nixpkgs.nixlore.dev>
-In-Reply-To: <15895@nixpkgs.nixlore.dev>
-References: <15895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Update unmaintained packages
+Date: Fri, 03 Jun 2016 14:05:08 +0000
+Message-ID: <15856.c223587635@nixpkgs.nixlore.dev>
+In-Reply-To: <15856@nixpkgs.nixlore.dev>
+References: <15856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15895#issuecomment-223587126
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15856#issuecomment-223587635
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @edolstra
+Removed R and less.
