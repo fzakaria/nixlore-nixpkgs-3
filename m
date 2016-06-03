@@ -1,38 +1,28 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scalafmt: 0.2.3 -> 0.2.5
-Date: Fri, 03 Jun 2016 11:12:54 +0000
-Message-ID: <15953.patch.c9da8df99056@nixpkgs.nixlore.dev>
-In-Reply-To: <15953@nixpkgs.nixlore.dev>
-References: <15953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arc-gtk-theme: 2016-05-14 -> 2016-06-02
+Date: Fri, 03 Jun 2016 11:31:44 +0000
+Message-ID: <15954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15953/commits/c9da8df990566288aa1e5f58fd9af0aa695d8f14
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15954
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/scalafmt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/development/tools/scalafmt/default.nix b/pkgs/development/tools/scalafmt/default.nix
-index b909c646555f..0a4855bdcb8d 100644
---- a/pkgs/development/tools/scalafmt/default.nix
-+++ b/pkgs/development/tools/scalafmt/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, unzip, jre }:
- 
- stdenv.mkDerivation rec {
--  version = "0.2.3";
-+  version = "0.2.5";
-   baseName = "scalafmt";
-   name = "${baseName}-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/olafurpg/scalafmt/releases/download/v${version}/${baseName}.tar.gz";
--    sha256 = "0klzm86771wl6d8cq5cf4a4mfz8idcis6wrg0x2ix5rcc5zi0d4d";
-+    sha256 = "07l95xdwgdbdfa91pg1sds82aw3c60gxzdcvdhhhk6a7zwrl73cp";
-   };
- 
-   unpackPhase = "tar xvzf $src";
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15954
+base-commit: 30c94e10c3ab41d48db5fc45d6bc95491610d2d9
