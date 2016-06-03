@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "iketiunn" <iketiunn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nethack: include xlogfile as copied file in nethackuserdir
-Date: Fri, 03 Jun 2016 06:47:53 +0000
-Message-ID: <15943.c223503835@nixpkgs.nixlore.dev>
-In-Reply-To: <15943@nixpkgs.nixlore.dev>
-References: <15943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openfortivpn: 1.0.1 -> 1.1.4
+Date: Fri, 03 Jun 2016 07:10:40 +0000
+Message-ID: <15944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15943#issuecomment-223503835
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15944
+X-GitHub-Login: iketiunn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @abbradar, @matthewbauer and @7c6f434c to be potential reviewers
+###### Motivation for this change
+
+Update openfortivpn 1.0.1 to 1.1.4, since it has an issue on 1.0.1[https://github.com/adrienverge/openfortivpn/issues/5], and I can confirm this work with 1.1.4 on my machine.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15944
+base-commit: 7c19b395ebb8e41d814c64970c3b70ef6377a55b
