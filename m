@@ -1,35 +1,28 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs-packages: update stable and unstable
-Date: Fri, 03 Jun 2016 06:30:19 +0000
-Message-ID: <15941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] melpa-packages 2016-06-04
+Date: Fri, 03 Jun 2016 06:30:20 +0000
+Message-ID: <15941.patch.893a50b95785@nixpkgs.nixlore.dev>
+In-Reply-To: <15941@nixpkgs.nixlore.dev>
+References: <15941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15941/commits/893a50b95785af759f265914155d57fa9f8a826b
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package updates
-
-cc @ttuegel #15670
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+remove company override from ac-php
 ---
+ .../editors/emacs-modes/melpa-generated.nix   | 14102 ++++++++--------
+ .../editors/emacs-modes/melpa-packages.nix    |     2 +-
+ .../emacs-modes/melpa-stable-generated.nix    |  3422 ++--
+ 3 files changed, 9113 insertions(+), 8413 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15941
-base-commit: 8cb37c156c2546454d03296d853b819dadb6c899
+[nixlore: this patch is 3552351 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-generated.nix b/pkgs/applications/editors/emacs-modes/melpa-generated.nix
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-generated.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-generated.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/893a50b95785af759f265914155d57fa9f8a826b.patch
