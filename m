@@ -1,29 +1,37 @@
-From: "D01B0EB" <D01B0EB@users.noreply.github.com>
+From: "polendri" <polendri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: teamviewer. icons are absent [Failed reading PNG because unable to find libpng12.so.0]
-Date: Fri, 03 Jun 2016 20:14:27 +0000
-Message-ID: <15965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraria-server: 1.3.0.8 -> 1.3.1.1
+Date: Fri, 03 Jun 2016 20:44:58 +0000
+Message-ID: <15966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15965
-X-GitHub-Login: D01B0EB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15966
+X-GitHub-Login: polendri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-On the teamviewer GUI the images are absent. Does't show a big blue connect button and other icons. So, I can't click to connect to the shared session.
-Log show a several messages like below. I guess one message per one png icon on the UI.
-err:wincodecs:PngDecoder_CreateInstance Failed reading PNG because unable to find libpng12.so.0
+Update to latest version
+###### Things done
 
-The libpng is installed. By `find` I found many installations in the /nix/store. In all places symlink libpng.so.0 is exists.
-### Steps to reproduce
-
-Install and run teamviewer.
-## Technical details
-- System: 16.03.802.01f5711 (Emu)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: "16.03.802.01f5711"
+Did a nix-build of the package and tested the resulting binary; was able to create a new world and connect to it via my client running 1.3.1.1 via Steam.
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15965
+
+Note that they changed their releases to package Mac+Windows+Linux in a single binary now for some reason, which is why I had to change as much as I did.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15966
+base-commit: 4f95f128922828219ff7a073b5a24d6815cc5297
