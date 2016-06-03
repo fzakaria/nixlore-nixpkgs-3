@@ -1,57 +1,20 @@
-From: "Stefan Junker" <mail@stefanjunker.de>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rkt: 1.5.1 -> 1.7.0
-Date: Fri, 03 Jun 2016 13:30:31 +0000
-Message-ID: <15958.patch.c9097a79f73c@nixpkgs.nixlore.dev>
-In-Reply-To: <15958@nixpkgs.nixlore.dev>
-References: <15958@nixpkgs.nixlore.dev>
+Subject: Packaging firefox extensions
+Date: Fri, 03 Jun 2016 14:08:25 +0000
+Message-ID: <15959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15958/commits/c9097a79f73cde83b22e44c1e6543d4e008573dd
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15959
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/rkt/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+I want to package the [Arc Firefox Theme](https://github.com/horst3180/arc-firefox-theme), which complements the [Arc Theme](https://github.com/horst3180/arc-theme) for desktop environments based on GTK. It is a set of three extensions for Firefox (`*.xpi` files) that should be installed into the Firefox extensions directory (`${firefox-unwrapped}/lib/firefox-xx.x.x/browser/extensions/` I think).
 
-diff --git a/pkgs/applications/virtualization/rkt/default.nix b/pkgs/applications/virtualization/rkt/default.nix
-index 1f6e5637fa0f..2440d54f6920 100644
---- a/pkgs/applications/virtualization/rkt/default.nix
-+++ b/pkgs/applications/virtualization/rkt/default.nix
-@@ -2,14 +2,16 @@
-   cpio, fetchurl, fetchFromGitHub, iptables, systemd, makeWrapper, glibc }:
- 
- let
--  coreosImageRelease = "991.0.0";
--  coreosImageSystemdVersion = "225";
-+  # Always get the information from 
-+  # https://github.com/coreos/rkt/blob/v${VERSION}/stage1/usr_from_coreos/coreos-common.mk
-+  coreosImageRelease = "1032.0.0";
-+  coreosImageSystemdVersion = "229";
- 
-   # TODO: track https://github.com/coreos/rkt/issues/1758 to allow "host" flavor.
-   stage1Flavours = [ "coreos" "fly" "host" ];
- 
- in stdenv.mkDerivation rec {
--  version = "1.5.1";
-+  version = "1.7.0";
-   name = "rkt-${version}";
-   BUILDDIR="build-${name}";
- 
-@@ -17,12 +19,12 @@ in stdenv.mkDerivation rec {
-       rev = "v${version}";
-       owner = "coreos";
-       repo = "rkt";
--      sha256 = "1y99m0ay9qj5a0rb657abdjmwjvqi9dh3k6xr0npmx6vnvwpxs58";
-+      sha256 = "1ds063q205p5fbahl2qqawhav1fkcvs9ynh80j8g0h9ls0bbv8j7";
-   };
- 
-   stage1BaseImage = fetchurl {
-     url = "http://alpha.release.core-os.net/amd64-usr/${coreosImageRelease}/coreos_production_pxe_image.cpio.gz";
--    sha256 = "1vaimrbynhjh4f30rq92bv1h3c1lxnf8isx5c2qvnn3lghypss9k";
-+    sha256 = "1lmyhncvw5cby4nbpw6ryiki05wra90fsr6xnsdgi9yqqs6v2d1f";
-   };
- 
-   buildInputs = [
+Since the store is read-only, that can not be done directly. Therefore a means of installing Firefox extensions should be created in NixOS.
+
+Would it be feasible to have a directory `/run/current-system/sw/share/firefox/extensions` containing symbolic links to installed extensions (`*.xpi` files), and make `${firefox-unwrapped}/lib/firefox-xx.x.x/browser/extensions` be a symbolic link to it?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15959
