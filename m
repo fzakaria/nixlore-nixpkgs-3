@@ -1,15 +1,15 @@
-From: "j-hao" <j-hao@users.noreply.github.com>
+From: "ChrisJefferson" <ChrisJefferson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs|emacs25pre: Check AT_FDCWD is not defined before define it
-Date: Fri, 03 Jun 2016 14:16:01 +0000
-Message-ID: <15940.c223590490@nixpkgs.nixlore.dev>
-In-Reply-To: <15940@nixpkgs.nixlore.dev>
-References: <15940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gap : 4.4.12 -> 4.8.3
+Date: Fri, 03 Jun 2016 14:16:22 +0000
+Message-ID: <15939.c223590607@nixpkgs.nixlore.dev>
+In-Reply-To: <15939@nixpkgs.nixlore.dev>
+References: <15939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15940#issuecomment-223590490
-X-GitHub-Login: j-hao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15939#issuecomment-223590607
+X-GitHub-Login: ChrisJefferson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are used here: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/emacs-24/default.nix#L36 and here: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/emacs-25/default.nix#L36
+This is because of a shell script which has `#!/usr/bin/env bash` hard-wired at the top, which isn't set as executable (so I have to chmod it). What's the best way of fixing that? (sorry, not very knowledgeable)
