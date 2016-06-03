@@ -1,15 +1,17 @@
-From: "D01B0EB" <D01B0EB@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: teamviewer. icons are absent [Failed reading PNG because unable to find libpng12.so.0]
-Date: Fri, 03 Jun 2016 22:17:22 +0000
-Message-ID: <15965.c223708005@nixpkgs.nixlore.dev>
-In-Reply-To: <15965@nixpkgs.nixlore.dev>
-References: <15965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stan: fix build by not running tests with nonexistent /usr/bin/python
+Date: Fri, 03 Jun 2016 22:21:57 +0000
+Message-ID: <15968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15965#issuecomment-223708005
-X-GitHub-Login: D01B0EB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15968
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made a typo. "In all places symlink libpng.so.0 is exists." - > "In all places symlink libpng**12**.so.0 is exists."
+Now `stan` can build on NixOS ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15968
+base-commit: 9dc2ab3d169670988463c0f22b9a515b4ade255f
