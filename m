@@ -1,38 +1,31 @@
-From: "abuibrahim" <abuibrahim@users.noreply.github.com>
+From: "Ruslan Babayev" <ruslan@babayev.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pktgen: build with the same CFLAGS as dpdk
-Date: Fri, 03 Jun 2016 18:06:43 +0000
-Message-ID: <15963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pktgen: build with the same CFLAGS as dpdk
+Date: Fri, 03 Jun 2016 18:06:44 +0000
+Message-ID: <15963.patch.82fe7aca1e8a@nixpkgs.nixlore.dev>
+In-Reply-To: <15963@nixpkgs.nixlore.dev>
+References: <15963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15963/commits/82fe7aca1e8aee954790947d7d0a9d3ecfc4c029
 X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is related to PR https://github.com/NixOS/nixpkgs/pull/15962, cherry-picked from master branch.
-
-Unbreak the master build failure https://hydra.nixos.org/build/36613719
-pktgen requires SSE3 instructions - same as DPDK.
-
-Interestingly build wasn't failing on release-16.03 with gcc-4.9.3 but fails with gcc-5.3.0.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/pktgen/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15963
-base-commit: 3111985677b03d82148911c91da920940ff74faa
+diff --git a/pkgs/os-specific/linux/pktgen/default.nix b/pkgs/os-specific/linux/pktgen/default.nix
+index 56ef935920b8..456e9a4679ce 100644
+--- a/pkgs/os-specific/linux/pktgen/default.nix
++++ b/pkgs/os-specific/linux/pktgen/default.nix
+@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  NIX_CFLAGS_COMPILE = [ "-march=core2" ];
++
+   patchPhase = ''
+     sed -i -e s:/usr/local:$out:g lib/lua/src/luaconf.h
+     sed -i -e s:/usr/bin/lscpu:${utillinux}/bin/lscpu:g lib/common/wr_lscpu.h
