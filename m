@@ -1,76 +1,58 @@
-From: "Chris Martin" <ch.martin@gmail.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] serpent: init at 2016-03-05
-Date: Sat, 04 Jun 2016 17:39:16 +0000
-Message-ID: <15977.patch.e93262f077fd@nixpkgs.nixlore.dev>
-In-Reply-To: <15977@nixpkgs.nixlore.dev>
-References: <15977@nixpkgs.nixlore.dev>
+Subject: Guake broken
+Date: Sat, 04 Jun 2016 18:55:51 +0000
+Message-ID: <15978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15977/commits/e93262f077fdf47d16a812899bcca81481775509
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15978
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/compilers/serpent/default.nix | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/compilers/serpent/default.nix
+## Issue description
 
-diff --git a/pkgs/development/compilers/serpent/default.nix b/pkgs/development/compilers/serpent/default.nix
-new file mode 100644
-index 000000000000..5d0b9052dbae
---- /dev/null
-+++ b/pkgs/development/compilers/serpent/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, fetchFromGitHub, ... }:
-+
-+stdenv.mkDerivation rec {
-+  name = "serpent-${version}";
-+
-+  # I can't find any version numbers, so we're just using the date
-+  # of the last commit.
-+  version = "2016-03-05";
-+
-+  src = fetchFromGitHub {
-+    owner = "ethereum";
-+    repo = "serpent";
-+    rev = "51ee60857fe53c871fa916ef66fc1b4255bb9433";
-+    sha256 = "1bns9wgn5i1ahj19qx7v1wwdy8ca3q3pigxwznm5nywsw7s7lqxs";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    mv serpent $out/bin
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Compiler for the Serpent language for Ethereum";
-+    longDescription = ''
-+      Serpent is one of the high-level programming languages used to
-+      write Ethereum contracts. The language, as suggested by its name,
-+      is designed to be very similar to Python; it is intended to be
-+      maximally clean and simple, combining many of the efficiency
-+      benefits of a low-level language with ease-of-use in programming
-+      style, and at the same time adding special domain-specific
-+      features for contract programming.
-+    '';
-+    homepage = https://github.com/ethereum/wiki/wiki/Serpent;
-+    license = with licenses; [ wtfpl ];
-+    maintainers = with maintainers; [ chris-martin ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1e95fa181cd6..195dc363dbcc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5319,6 +5319,8 @@ in
- 
-   sdcc = callPackage ../development/compilers/sdcc { boost = boost159; };
- 
-+  serpent = callPackage ../development/compilers/serpent { };
-+
-   smlnjBootstrap = callPackage ../development/compilers/smlnj/bootstrap.nix { };
-   smlnj = if stdenv.isDarwin
-             then callPackage ../development/compilers/smlnj { }
+Guake doesn't work:
+```
+$ guake
+
+** (process:22080): WARNING **: Trying to register gtype 'GMountMountFlags' as enum when in fact it is of type 'GFlags'
+
+** (process:22080): WARNING **: Trying to register gtype 'GDriveStartFlags' as enum when in fact it is of type 'GFlags'
+
+** (process:22080): WARNING **: Trying to register gtype 'GSocketMsgFlags' as enum when in fact it is of type 'GFlags'
+Traceback (most recent call last):
+  File "/nix/store/34sscviv2lpz6vr308gg99rdc2hbhlis-python-2.7.11/lib/python2.7/runpy.py", line 162, in _run_module_as_main
+    "__main__", fname, loader, pkg_name)
+  File "/nix/store/34sscviv2lpz6vr308gg99rdc2hbhlis-python-2.7.11/lib/python2.7/runpy.py", line 72, in _run_code
+    exec code in run_globals
+  File "/nix/store/xph3irbygcsgja7ra0ar5bsyqm0n8k5z-guake-0.8.3/lib/python2.7/site-packages/guake/main.py", line 239, in <module>
+    exec_main()
+  File "/nix/store/xph3irbygcsgja7ra0ar5bsyqm0n8k5z-guake-0.8.3/lib/python2.7/site-packages/guake/main.py", line 230, in exec_main
+    if not test_gconf():
+  File "/nix/store/xph3irbygcsgja7ra0ar5bsyqm0n8k5z-guake-0.8.3/lib/python2.7/site-packages/guake/common.py", line 52, in test_gconf
+    return c.dir_exists('/apps/guake')
+glib.GError: Failed to contact configuration server; the most common cause is a missing or misconfigured D-Bus session bus daemon. See http://projects.gnome.org/gconf/ for information. (Details -  1: GetIOR failed: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.GConf was not provided by any .service files)
+```
+### Steps to reproduce
+
+Install and run `guake`.
+## Technical details
+- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+```
+$ nixos-version
+16.03.898.3111985 (Emu)
+```
+- Nix version: (run `nix-env --version`)
+```
+$ nix-env --version
+nix-env (Nix) 1.11.2
+```
+- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+```
+$ nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
+"16.03.898.3111985"
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15978
