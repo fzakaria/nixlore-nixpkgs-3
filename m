@@ -1,16 +1,15 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to install virtualenvwrapper for Python 3.5
-Date: Sat, 04 Jun 2016 17:27:03 +0000
-Message-ID: <15973.c223767718@nixpkgs.nixlore.dev>
-In-Reply-To: <15973@nixpkgs.nixlore.dev>
-References: <15973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Adding myself to lib/maintainers.nix
+Date: Sat, 04 Jun 2016 17:36:40 +0000
+Message-ID: <15976.merged.1465061800@nixpkgs.nixlore.dev>
+In-Reply-To: <15976@nixpkgs.nixlore.dev>
+References: <15976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15973#issuecomment-223767718
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15976
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Pypi](https://pypi.python.org/pypi/virtualenvwrapper/) suggests virtualenvwrapper itself is not tested on python 3.5.
-Maybe you can use `pythonPackages34.virtualenvwrapper`?
+Merged into master as 01da474aa1307c9e4c068d7eb96023beaf3431c3.
