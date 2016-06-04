@@ -1,56 +1,33 @@
-From: "Chris Martin" <ch.martin@gmail.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.secp256k1: init at 0.12.1
-Date: Sat, 04 Jun 2016 19:09:50 +0000
-Message-ID: <15979.patch.4290483531cf@nixpkgs.nixlore.dev>
-In-Reply-To: <15979@nixpkgs.nixlore.dev>
-References: <15979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsrtp: 1.5.4 + 2.0 as libsrtp2
+Date: Sat, 04 Jun 2016 19:33:15 +0000
+Message-ID: <15980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15979/commits/4290483531cfec8b38543ceca4957b58d038264d
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15980
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7d7c4bc58aaa..e19174e3cab2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -21214,6 +21214,33 @@ in modules // {
-     };
-   };
- 
-+  secp256k1 = buildPythonPackage rec {
-+    name = "secp256k1-${version}";
-+    version = "0.12.1";
-+
-+    src = pkgs.fetchurl {
-+      url = "mirror://pypi/s/secp256k1/${name}.tar.gz";
-+      sha256 = "0zrjxvzxqm4bz2jcy8sras8jircgbs6dkrw8j3nc6jhvzlikwwxl";
-+    };
-+
-+    buildInputs = [ pkgs.pkgconfig ];
-+    propagatedBuildInputs = [ self.cffi pkgs.secp256k1 ];
-+
-+    preConfigure = ''
-+      cp -r ${pkgs.secp256k1.src} libsecp256k1
-+      touch libsecp256k1/autogen.sh
-+      export INCLUDE_DIR=${pkgs.secp256k1}/include
-+      export LIB_DIR=${pkgs.secp256k1}/lib
-+    '';
-+
-+    meta = {
-+      homepage = https://github.com/ludbb/secp256k1-py;
-+      description = "Python FFI bindings for secp256k1";
-+      license = with licenses; [ mit ];
-+      maintainers = with maintainers; [ chris-martin ];
-+    };
-+  };
-+
-   semantic-version = buildPythonPackage rec {
-     name = "semantic_version-2.4.2";
-     src = pkgs.fetchurl {
+A new release of this library which is a requirement for another package I'm adding. Because it is a full release (from 1.x to 2.x series) I thought it would be logical to add it as libsrtp2 to not break all the previous stuff... Is that correct?
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15980
+base-commit: 01da474aa1307c9e4c068d7eb96023beaf3431c3
