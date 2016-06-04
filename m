@@ -1,58 +1,31 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Guake broken
-Date: Sat, 04 Jun 2016 18:55:51 +0000
-Message-ID: <15978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] secp256k1: init (native lib, and python ffi bindings at 0.12.1)
+Date: Sat, 04 Jun 2016 19:09:48 +0000
+Message-ID: <15979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15978
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15979
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+This adds the [secp256k1](https://github.com/bitcoin-core/secp256k1) C lib from bitcoin-core, and [the corresponding python wrapper](https://github.com/ludbb/secp256k1-py).
 
-Guake doesn't work:
-```
-$ guake
-
-** (process:22080): WARNING **: Trying to register gtype 'GMountMountFlags' as enum when in fact it is of type 'GFlags'
-
-** (process:22080): WARNING **: Trying to register gtype 'GDriveStartFlags' as enum when in fact it is of type 'GFlags'
-
-** (process:22080): WARNING **: Trying to register gtype 'GSocketMsgFlags' as enum when in fact it is of type 'GFlags'
-Traceback (most recent call last):
-  File "/nix/store/34sscviv2lpz6vr308gg99rdc2hbhlis-python-2.7.11/lib/python2.7/runpy.py", line 162, in _run_module_as_main
-    "__main__", fname, loader, pkg_name)
-  File "/nix/store/34sscviv2lpz6vr308gg99rdc2hbhlis-python-2.7.11/lib/python2.7/runpy.py", line 72, in _run_code
-    exec code in run_globals
-  File "/nix/store/xph3irbygcsgja7ra0ar5bsyqm0n8k5z-guake-0.8.3/lib/python2.7/site-packages/guake/main.py", line 239, in <module>
-    exec_main()
-  File "/nix/store/xph3irbygcsgja7ra0ar5bsyqm0n8k5z-guake-0.8.3/lib/python2.7/site-packages/guake/main.py", line 230, in exec_main
-    if not test_gconf():
-  File "/nix/store/xph3irbygcsgja7ra0ar5bsyqm0n8k5z-guake-0.8.3/lib/python2.7/site-packages/guake/common.py", line 52, in test_gconf
-    return c.dir_exists('/apps/guake')
-glib.GError: Failed to contact configuration server; the most common cause is a missing or misconfigured D-Bus session bus daemon. See http://projects.gnome.org/gconf/ for information. (Details -  1: GetIOR failed: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.GConf was not provided by any .service files)
-```
-### Steps to reproduce
-
-Install and run `guake`.
-## Technical details
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-```
-$ nixos-version
-16.03.898.3111985 (Emu)
-```
-- Nix version: (run `nix-env --version`)
-```
-$ nix-env --version
-nix-env (Nix) 1.11.2
-```
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-```
-$ nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
-"16.03.898.3111985"
-```
+There are no executables provided by either of these packages. I'm adding them because they're dependencies of [pyethereum](https://github.com/ethereum/pyethereum) (which will be coming in another PR).
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` (new package, there are none)
+- [x] Tested execution of all binary files (usually in `./result/bin/`) (there are none)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15978
+GitHub: https://github.com/NixOS/nixpkgs/pull/15979
+base-commit: 495fb3214ae26b3e7c9ee09adc294ce2a6578d1f
