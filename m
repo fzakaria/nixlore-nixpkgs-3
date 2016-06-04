@@ -1,29 +1,20 @@
-From: "Azulinho" <Azulinho@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Master builds failing No space left on device
-Date: Sat, 04 Jun 2016 22:18:02 +0000
-Message-ID: <15987@nixpkgs.nixlore.dev>
+Subject: ati_unfree: doesn't work with some display managers
+Date: Sat, 04 Jun 2016 22:27:18 +0000
+Message-ID: <15988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15987
-X-GitHub-Login: Azulinho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15988
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/jobset/nixos/trunk-combined
+Data so far:
+- OK: lightdm;
+- KO: kdm, gdm.
 
-```
-Last checked:   2016-06-04 19:16:12, with errors!
-Last evaluation:    2016-06-04 11:15:21
-```
-
-https://hydra.nixos.org/jobset/nixos/trunk-combined#tabs-errors
-
-```
-error fetching latest change from git repo at `https://github.com/NixOS/nixpkgs.git':
-fatal: write error: No space left on device
-fatal: index-pack failed
-```
+For details see https://github.com/NixOS/nixpkgs/issues/9903#issuecomment-223483656
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15987
+GitHub: https://github.com/NixOS/nixpkgs/issues/15988
