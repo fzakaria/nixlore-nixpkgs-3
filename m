@@ -1,23 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: clang_35 doesn't build with nixpkgs head
-Date: Sat, 04 Jun 2016 11:51:34 +0000
-Message-ID: <15974@nixpkgs.nixlore.dev>
+Subject: Re: firejail [Error: the sandbox is not setuid root]
+Date: Sat, 04 Jun 2016 12:55:36 +0000
+Message-ID: <15970.c223754216@nixpkgs.nixlore.dev>
+In-Reply-To: <15970@nixpkgs.nixlore.dev>
+References: <15970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15974
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15970#issuecomment-223754216
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Trying to build clang_35 with nixpkgs HEAD (8cb37c1) fails.
-
-The build log: https://gist.github.com/dfc251b8e897f4810f0d35e4f1c3b816
-### Steps to reproduce
-
-`nix-shell -p clang_35`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/15974
+To me, that trace suggests that the upstream profile for chromium fails to mesh with NixOS somehow, I don't know off hand what it could be exactly. Two things: 1) you could try bumping firejail (0.9.38 is old) and see if that helps; and/or 2) write your own profiles. Perhaps something like `programs.firejail` for better NixOS integration out of the box is warranted.
