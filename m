@@ -1,15 +1,44 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ShellCheck: add to all-packages.nix
-Date: Sat, 04 Jun 2016 09:57:42 +0000
-Message-ID: <15972.merged.1465034262@nixpkgs.nixlore.dev>
-In-Reply-To: <15972@nixpkgs.nixlore.dev>
-References: <15972@nixpkgs.nixlore.dev>
+Subject: Unable to install virtualenvwrapper for Python 3.5
+Date: Sat, 04 Jun 2016 11:26:48 +0000
+Message-ID: <15973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15972
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15973
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cb37c156c2546454d03296d853b819dadb6c899.
+## Issue description
+
+Trying to install `python35Packages.virtualenvwrapper` gives the following build error:
+```
+error: sphinx-1.2.3 not supported for interpreter python3.5m
+```
+I don't understand why `virtualenvwrapper` is concerned about `sphinx` package??
+### Steps to reproduce
+
+Add the following to `environment.systemPackages = with pkgs;` list:
+```
+   python35Packages.virtualenvwrapper
+```
+## Technical details
+- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+```
+# nixos-version
+16.03.898.3111985 (Emu)
+```
+- Nix version: (run `nix-env --version`)
+```
+# nix-env --version
+nix-env (Nix) 1.11.2
+```
+- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+```
+# nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
+"16.03.898.3111985"
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15973
