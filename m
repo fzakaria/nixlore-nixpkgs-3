@@ -1,17 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to install virtualenvwrapper for Python 3.5
-Date: Sat, 04 Jun 2016 13:55:12 +0000
-Message-ID: <15973.c223756925@nixpkgs.nixlore.dev>
-In-Reply-To: <15973@nixpkgs.nixlore.dev>
-References: <15973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtypist: darwin compatibility
+Date: Sat, 04 Jun 2016 15:04:57 +0000
+Message-ID: <15975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15973#issuecomment-223756925
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15975
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't understand why virtualenvwrapper is concerned about sphinx package??
+###### Motivation for this change
 
-Nix builds up a graph of dependencies. Sphinx 1.2.3 is somewhere an (indirect) dependency of `virtualenvwrapper`. Likely one or more packages need to be updated to get this working for you.
+I use typist on OSX, and would like to be able to install it with nix rather than homebrew.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [x] ~~Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`~~
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15975
+base-commit: 53bf7e1907830a3d6c6043a272cd4553b2ce3466
