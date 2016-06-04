@@ -1,26 +1,39 @@
-From: "D01B0EB" <D01B0EB@users.noreply.github.com>
+From: "martijnvermaat" <martijnvermaat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firejail [Error: the sandbox is not setuid root]
-Date: Sat, 04 Jun 2016 09:32:31 +0000
-Message-ID: <15970.c223746400@nixpkgs.nixlore.dev>
-In-Reply-To: <15970@nixpkgs.nixlore.dev>
-References: <15970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.ShellCheck: add to all-packages.nix
+Date: Sat, 04 Jun 2016 09:51:46 +0000
+Message-ID: <15972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15970#issuecomment-223746400
-X-GitHub-Login: D01B0EB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15972
+X-GitHub-Login: martijnvermaat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot!
-I had add the string and run `nixos-rebuild switch`.
-So, it's runs but throw error messages, for example:
-`firejail chromium`
-Reading profile /nix/store/w2nwl1w05pnjc1k3p3kxw2558kxyv71m-firejail-0.9.38/etc/firejail/chromium.profile
-Reading profile /nix/store/w2nwl1w05pnjc1k3p3kxw2558kxyv71m-firejail-0.9.38/etc/firejail/disable-mgmt.inc
-Reading profile /nix/store/w2nwl1w05pnjc1k3p3kxw2558kxyv71m-firejail-0.9.38/etc/firejail/disable-secret.inc
-Reading profile /nix/store/w2nwl1w05pnjc1k3p3kxw2558kxyv71m-firejail-0.9.38/etc/firejail/disable-common.inc
-Reading profile /nix/store/w2nwl1w05pnjc1k3p3kxw2558kxyv71m-firejail-0.9.38/etc/firejail/whitelist-common.inc
-Parent pid 559, child pid 560
-Error: invalid /etc/pulse/client.conf file
-Error: cannot establish communication with the parent, exiting...
+###### Motivation for this change
+
+Package is suitable to being used as a tool in the global namespace.
+
+https://www.reddit.com/r/NixOS/comments/4gqcra/how_to_find_packages_quickly_shellcheck_as_an/
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+There's some history to the packaging of shellcheck in Nix, e.g.:
+- https://github.com/NixOS/nixpkgs/commit/5d294db3b2bc205f536eb2c9ac62332050297fa9
+- https://github.com/NixOS/nixpkgs/commit/324719a5a611501d7b54e14f205465f5da1242b1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15972
+base-commit: 7dca3873d03612f24a2650d4623fde6f35a80cfc
