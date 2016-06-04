@@ -1,46 +1,42 @@
 From: "Mathieu Boespflug" <m@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] doc: Document how to set custom GHC version in haskell.lib.buildStackProject.
-Date: Sat, 04 Jun 2016 22:33:41 +0000
-Message-ID: <15989.patch.e6aa4e0ccb6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] haskell.lib.buildStackProject: fix treatment of LD_LIBRARY_PATH.
+Date: Sat, 04 Jun 2016 22:33:42 +0000
+Message-ID: <15989.patch.70bc97b731c7@nixpkgs.nixlore.dev>
 In-Reply-To: <15989@nixpkgs.nixlore.dev>
 References: <15989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15989/commits/e6aa4e0ccb6b169eaa4ff5ff28f332e078c018b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15989/commits/70bc97b731c74beb95b3cb95939ed6b9ea02b9b8
 X-GitHub-Login: mboes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Don't make LD_LIBRARY_PATH pick up cwd when original string is empty,
+due to colon terminated search path.
 ---
- doc/languages-frameworks/haskell.md | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/development/haskell-modules/generic-stack-builder.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/doc/languages-frameworks/haskell.md b/doc/languages-frameworks/haskell.md
-index e066ad110bec..cdabcbe0379d 100644
---- a/doc/languages-frameworks/haskell.md
-+++ b/doc/languages-frameworks/haskell.md
-@@ -378,6 +378,23 @@ special options turned on:
- 	  buildInputs = [ R zeromq zlib ];
-     }
+diff --git a/pkgs/development/haskell-modules/generic-stack-builder.nix b/pkgs/development/haskell-modules/generic-stack-builder.nix
+index caada71632d5..07421b1d14f8 100644
+--- a/pkgs/development/haskell-modules/generic-stack-builder.nix
++++ b/pkgs/development/haskell-modules/generic-stack-builder.nix
+@@ -4,7 +4,7 @@ with stdenv.lib;
  
-+You can select a particular GHC version to compile with by setting the
-+`ghc` attribute as an argument to `buildStackProject`. Better yet, let
-+Stack choose what GHC version it wants based on the snapshot specified
-+in `stack.yaml` (only works with Stack >= 1.1.3):
-+
-+    {nixpkgs ? import <nixpkgs> { }, ghc ? nixpkgs.ghc}
-+
-+    with nixpkgs;
-+
-+    let R = pkgs.R.override { enableStrictBarrier = true; };
-+    in
-+	haskell.lib.buildStackProject {
-+      name = "HaskellR";
-+	  buildInputs = [ R zeromq zlib ];
-+	  inherit ghc;
-+    }
-+
- [stack-nix-doc]: http://docs.haskellstack.org/en/stable/nix_integration.html
+ { buildInputs ? []
+ , extraArgs ? []
+-, LD_LIBRARY_PATH ? ""
++, LD_LIBRARY_PATH ? []
+ , ghc ? ghc
+ , ...
+ }@args:
+@@ -23,7 +23,7 @@ stdenv.mkDerivation (args // {
+     extraArgs;
  
- ### How to create ad hoc environments for `nix-shell`
+   # XXX: workaround for https://ghc.haskell.org/trac/ghc/ticket/11042.
+-  LD_LIBRARY_PATH = "${makeLibraryPath buildInputs}:${LD_LIBRARY_PATH}";
++  LD_LIBRARY_PATH = makeLibraryPath (LD_LIBRARY_PATH ++ buildInputs);
+ 
+   preferLocalBuild = true;
+ 
