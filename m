@@ -1,44 +1,23 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unable to install virtualenvwrapper for Python 3.5
-Date: Sat, 04 Jun 2016 11:26:48 +0000
-Message-ID: <15973@nixpkgs.nixlore.dev>
+Subject: clang_35 doesn't build with nixpkgs head
+Date: Sat, 04 Jun 2016 11:51:34 +0000
+Message-ID: <15974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15973
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15974
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-Trying to install `python35Packages.virtualenvwrapper` gives the following build error:
-```
-error: sphinx-1.2.3 not supported for interpreter python3.5m
-```
-I don't understand why `virtualenvwrapper` is concerned about `sphinx` package??
+Trying to build clang_35 with nixpkgs HEAD (8cb37c1) fails.
+
+The build log: https://gist.github.com/dfc251b8e897f4810f0d35e4f1c3b816
 ### Steps to reproduce
 
-Add the following to `environment.systemPackages = with pkgs;` list:
-```
-   python35Packages.virtualenvwrapper
-```
-## Technical details
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-```
-# nixos-version
-16.03.898.3111985 (Emu)
-```
-- Nix version: (run `nix-env --version`)
-```
-# nix-env --version
-nix-env (Nix) 1.11.2
-```
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-```
-# nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
-"16.03.898.3111985"
-```
+`nix-shell -p clang_35`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15973
+GitHub: https://github.com/NixOS/nixpkgs/issues/15974
