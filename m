@@ -1,33 +1,45 @@
-From: "mstarzyk" <mstarzyk@users.noreply.github.com>
+From: "Maciek Starzyk" <mstarzyk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghc801: fix xmobar - build without datezone
-Date: Sun, 05 Jun 2016 16:48:55 +0000
-Message-ID: <16010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghc801: fix xmobar - build without datezone
+Date: Sun, 05 Jun 2016 16:48:56 +0000
+Message-ID: <16010.patch.1a770e2b892b@nixpkgs.nixlore.dev>
+In-Reply-To: <16010@nixpkgs.nixlore.dev>
+References: <16010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16010/commits/1a770e2b892bc1e95206913482e618bb25cec5ce
 X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #15964
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../configuration-ghc-8.0.x.nix                | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16010
-base-commit: 21c897174a07a7b68d337b73da864535477f9224
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.0.x.nix
+index 292d8d746806..801b6f7f467a 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.0.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.0.x.nix
+@@ -53,4 +53,22 @@ self: super: {
+     license = pkgs.stdenv.lib.licenses.bsd3;
+   }) {};
+ 
++  # Remove upper limit of dependency on time < 1.6
++  # Fix overlapping instance in tests.
++  libmpd = overrideCabal super.libmpd (drv: {
++     preConfigure = ''
++        sed -i -e 's,time .* < *1.6,time >= 1.5,' libmpd.cabal
++        sed -i -e '54s/instance /instance {-# OVERLAPS #-}/' tests/Arbitrary.hs
++     '';
++  });
++
++  xmobar = (overrideCabal super.xmobar (drv: {
++    # Skip -fwith_datezone
++    configureFlags = [ "-fwith_xft" "-fwith_utf8" "-fwith_inotify"
++                       "-fwith_iwlib" "-fwith_mpd" "-fwith_alsa"
++                       "-fwith_mpris" "-fwith_dbus" "-fwith_xpm" ];
++  })).override {
++     timezone-series = null;
++     timezone-olson = null;
++  };
+ }
