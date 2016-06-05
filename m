@@ -1,15 +1,30 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmlint: 2.4.2 -> 2.4.4
-Date: Sun, 05 Jun 2016 15:40:37 +0000
-Message-ID: <16001.closed.1465141237@nixpkgs.nixlore.dev>
-In-Reply-To: <16001@nixpkgs.nixlore.dev>
-References: <16001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bottle: 0.12.8 -> 0.12.9
+Date: Sun, 05 Jun 2016 15:42:23 +0000
+Message-ID: <16004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16001
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16004
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16004
+base-commit: 92471cbc8fd98d2c79dbf9b1130ffddcb1e21422
