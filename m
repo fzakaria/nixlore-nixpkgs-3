@@ -1,15 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] manual: automatically generate modules documentation
-Date: Sat, 04 Jun 2016 11:01:28 +0000
-Message-ID: <15025.c223749733@nixpkgs.nixlore.dev>
-In-Reply-To: <15025@nixpkgs.nixlore.dev>
-References: <15025@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs is increasing with each Haskell LTS release for 400+ Kb
+Date: Sun, 05 Jun 2016 17:52:25 +0000
+Message-ID: <14897.c223827009@nixpkgs.nixlore.dev>
+In-Reply-To: <14897@nixpkgs.nixlore.dev>
+References: <14897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15025#issuecomment-223749733
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14897#issuecomment-223827009
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update: rebased on master to fix conflicts
+I'll remove almost all Stackage-related package sets from Nixpkgs soon. Give me a few more days, then I'll have a posting for ready `nix-dev` that explains my plans.
