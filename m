@@ -1,52 +1,41 @@
 From: "koral" <koral@mailoo.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Add package pythonPackages.pysnmi
-Date: Sun, 05 Jun 2016 16:27:22 +0000
-Message-ID: <16006.patch.fa853994afb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.pysnmp: 4.2.5 -> 4.3.2
+Date: Sun, 05 Jun 2016 16:27:23 +0000
+Message-ID: <16006.patch.2cd1dd718115@nixpkgs.nixlore.dev>
 In-Reply-To: <16006@nixpkgs.nixlore.dev>
 References: <16006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16006/commits/fa853994afb3ea41956ca50ed751599050f58985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16006/commits/2cd1dd7181159140cb4f53eaf690cefe382a6240
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ pkgs/top-level/python-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c17b808f1676..a1fd2cc61ca3 100644
+index a1fd2cc61ca3..c56c940f9f5e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18254,6 +18254,29 @@ in modules // {
-     };
-   });
+@@ -18278,15 +18278,15 @@ in modules // {
+   };
  
-+  pysmi = buildPythonPackage rec {
-+    version = "0.0.7";
-+    name = "pysmi-${version}";
-+
-+    src = pkgs.fetchurl {
-+      url = "mirror://pypi/p/pysmi/${name}.tar.gz";
-+      sha256 = "05h1lv2a687b9qjc399w6728ildx7majbn338a0c4k3gw6wnv7wr";
-+    };
-+
-+    propagatedBuildInputs = with self; [ ply ];
-+
-+    # ImportError: No module named pysnmp.smi.builder
-+    doCheck = false;
-+
-+    meta = {
-+      homepage = https://sourceforge.net/projects/pysmi/;
-+      description = "A pure-Python implementation of SNMP/SMI MIB parsing and conversion library";
-+      license = licenses.bsd2;
-+      platforms = platforms.all;
-+      maintainers = with maintainers; [ koral ];
-+    };
-+  };
-+
    pysnmp = buildPythonPackage rec {
-     version = "4.2.5";
+-    version = "4.2.5";
++    version = "4.3.2";
      name = "pysnmp-${version}";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/p/pysnmp/${name}.tar.gz";
+-      sha256 = "0zq7yx8732ad9dxpxqgpqyixj7kfwbvf402q7l5njkv0kbcnavn4";
++      sha256 = "0xw925f3p02vdpb3f0ls60qj59w44aiyfs3s0nhdr9vsy4fxhavw";
+     };
+ 
+-    propagatedBuildInputs = with self; [ pyasn1 pycrypto ];
++    propagatedBuildInputs = with self; [ pyasn1 pycrypto pysmi ];
+ 
+     meta = {
+       homepage = http://pysnmp.sf.net;
