@@ -1,27 +1,20 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Unable to install virtualenvwrapper for Python 3.5
-Date: Sun, 05 Jun 2016 09:23:30 +0000
-Message-ID: <15973.c223801958@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jun 2016 09:35:50 +0000
+Message-ID: <15973.c223802433@nixpkgs.nixlore.dev>
 In-Reply-To: <15973@nixpkgs.nixlore.dev>
 References: <15973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15973#issuecomment-223801958
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15973#issuecomment-223802433
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for pointing out `nix-shell`. I read about it but I couldn't quite figure out how I can use it to replace `virtualenv`. For instance, is it possible to install packages via `pip` into that development environment without `virtualenv`.
+@jluttine with Nix we don't have a global/user site-packages. Therefore, if you use `nix-shell`, and try a `pip install` a package it will complain because it cannot install anything in the store. Of course, you could install those packages elsewhere.
 
-I found this, but seems quite experimental and not very well working yet:
-https://github.com/garbas/nix-virtualenv
+Now, you can create a virtualenv, and then use pip. However, packages that were included in your `nix-shell` will leak into your virtualenv. This can be considered both a bug and a feature :)
+Some more details about this can be found in the https://github.com/NixOS/nixpkgs/issues/15224
 
-Also, I found these interesting posts:
-http://datakurre.pandala.org/2015/10/nix-for-python-developers.html
-http://datakurre.pandala.org/2014/09/nix-expressions-as-executable-commands.html
-http://hydra.nixos.org/build/36620138/download/1/nixpkgs/manual.html#python
-
-So, perhaps I'll study a bit and see what would be a good approach. Anyway, I like the `virtualenv` integrations, for instance, in Emacs (e.g., possibility to activate different virtualenvs within Emacs and run unit tests etc) and `workon myproject` in `virtualenvwrapper`
-
-Thanks!
+Anyway, I will close this issue because it is simply not possible at this point to install virtualenvwrapper on Python 3.5 because of the currently defined dependencies. And as  @groxxda pointed out, 'officially' it is not supported either.
