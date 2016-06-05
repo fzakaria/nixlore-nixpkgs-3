@@ -1,30 +1,37 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "koral" <koral@mailoo.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.jellyfish: 0.5.0 -> 0.5.2
-Date: Sun, 05 Jun 2016 16:28:05 +0000
-Message-ID: <16007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.jellyfish: 0.5.0 -> 0.5.2
+Date: Sun, 05 Jun 2016 16:28:06 +0000
+Message-ID: <16007.patch.ba792bf234e3@nixpkgs.nixlore.dev>
+In-Reply-To: <16007@nixpkgs.nixlore.dev>
+References: <16007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16007/commits/ba792bf234e31dc01a92b29dde24b59b1f3f7305
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16007
-base-commit: 21c897174a07a7b68d337b73da864535477f9224
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c17b808f1676..1050ca673433 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11469,12 +11469,12 @@ in modules // {
+   });
+ 
+   jellyfish = buildPythonPackage rec {
+-    version = "0.5.0";
++    version = "0.5.2";
+     name = "jellyfish-${version}";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/j/jellyfish/${name}.tar.gz";
+-      sha256 = "04p80gwwlhxjp8zpjf70a62x69l9rlvnz1pwi5ar52gyajn8z6z1";
++      sha256 = "15xk0kbr1gig9r1mp22lk9mk3jyi886h8ywn9diixhnyl4q6dacn";
+     };
+ 
+     buildInputs = with self; [ pytest unicodecsv ];
