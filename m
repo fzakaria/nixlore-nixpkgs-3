@@ -1,33 +1,15 @@
-From: "nightkr" <nightkr@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginxModules.lua: 0.10.0 -> 0.10.5
-Date: Sun, 05 Jun 2016 11:18:20 +0000
-Message-ID: <15992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxModules.lua: 0.10.0 -> 0.10.5
+Date: Sun, 05 Jun 2016 11:18:21 +0000
+Message-ID: <15992.c223807523@nixpkgs.nixlore.dev>
+In-Reply-To: <15992@nixpkgs.nixlore.dev>
+References: <15992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15992
-X-GitHub-Login: nightkr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15992#issuecomment-223807523
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-nginxUnstable was updated to 1.9.11 a while ago, which isn't compatible with nginx-lua-module before 0.10.1.
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/15992
-base-commit: 4c722ad380dc9885721f8722158e8d7cd1eeab37
+By analyzing the blame information on this pull request, we identified @hrdinka, @abbradar and @knupfer to be potential reviewers
