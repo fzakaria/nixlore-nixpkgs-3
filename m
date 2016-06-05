@@ -1,33 +1,59 @@
-From: =?utf-8?q?Teo_Klestrup_R=C3=B6ijezon?= <teo@nullable.se>
+From: "aherrmann" <aherrmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginxModules.lua: 0.10.0 -> 0.10.5
-Date: Sun, 05 Jun 2016 11:18:21 +0000
-Message-ID: <15992.patch.3f5186fd54c1@nixpkgs.nixlore.dev>
-In-Reply-To: <15992@nixpkgs.nixlore.dev>
-References: <15992@nixpkgs.nixlore.dev>
+Subject: Matplotlib - TkAgg backend not available
+Date: Sun, 05 Jun 2016 11:25:26 +0000
+Message-ID: <15993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15992/commits/3f5186fd54c1b126570b1d61ab02e6df0ea8d098
-X-GitHub-Login: nightkr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15993
+X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/modules.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index 888efc006d0f..2785bd27d77e 100644
---- a/pkgs/servers/http/nginx/modules.nix
-+++ b/pkgs/servers/http/nginx/modules.nix
-@@ -81,8 +81,8 @@
-     src = fetchFromGitHub {
-       owner = "openresty";
-       repo = "lua-nginx-module";
--      rev = "v0.10.0";
--      sha256 = "0isdqrnjhfy4zlydj4csf91i9184ykazyah3i63jfrmmarxr5li1";
-+      rev = "v0.10.5";
-+      sha256 = "0wz5j4kqa6hk7ar42bkxp0hd74psjy6sfsldh1a6p93z349iz4v5";
-     };
-     inputs = [ pkgs.luajit ];
-     preConfigure = ''
+While going through the [scikit-learn](http://scikit-learn.org/) documentation I came about a [Python script](http://scikit-learn.org/stable/auto_examples/applications/svm_gui.html#example-applications-svm-gui-py) that explicitly requires matplotlib with the TkAgg backend. I tried to generate a nix-shell with matplotlib and tcl/tk and tkinter. However, the script does not execute and instead I get the following error message:
+```
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/nix/store/qg48n5n2bc3v83zn2252izwxc1kx2ac4-python-2.7.11-env/lib/python2.7/site-packages/matplotlib/backends/backend_tkagg.py", line 13, in <module>
+    import matplotlib.backends.tkagg as tkagg
+  File "/nix/store/qg48n5n2bc3v83zn2252izwxc1kx2ac4-python-2.7.11-env/lib/python2.7/site-packages/matplotlib/backends/tkagg.py", line 9, in <module>
+    from matplotlib.backends import _tkagg
+ImportError: cannot import name _tkagg
+```
+### Steps to reproduce
+
+In a simplified form:
+- Start nix-shell:
+```
+$ nix-shell -p 'with import <nixpkgs> {}; pythonFull.buildEnv.override { extraLibs = with pythonPackages; [ matplotlib tcl tk tkinter ]; }'
+```
+- Start Python:
+```
+$ python
+```
+- Try to import matplotlib, configure the backend, and import parts of Tk:
+```
+>>> import matplotlib as mpl
+>>> mpl.use("TkAgg")
+>>> from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+```
+- Observe the following error message:
+```
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/nix/store/qg48n5n2bc3v83zn2252izwxc1kx2ac4-python-2.7.11-env/lib/python2.7/site-packages/matplotlib/backends/backend_tkagg.py", line 13, in <module>
+    import matplotlib.backends.tkagg as tkagg
+  File "/nix/store/qg48n5n2bc3v83zn2252izwxc1kx2ac4-python-2.7.11-env/lib/python2.7/site-packages/matplotlib/backends/tkagg.py", line 9, in <module>
+    from matplotlib.backends import _tkagg
+ImportError: cannot import name _tkagg
+```
+## Technical details
+- System: NixPkgs on openSuse 13.2 (Harlequin) (x86_64)
+- Nix version: nix-env (Nix) 1.10
+- Nixpkgs version: "16.09pre83147.df89584"
+- Matplotlib Maintainer: @lovek323
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/15993
