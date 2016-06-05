@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "mstarzyk" <mstarzyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc801: fix xmobar - build without datezone
+Subject: [PATCH 0/1] ghc801: fix xmobar - build without datezone
 Date: Sun, 05 Jun 2016 16:48:55 +0000
-Message-ID: <16010.c223823597@nixpkgs.nixlore.dev>
-In-Reply-To: <16010@nixpkgs.nixlore.dev>
-References: <16010@nixpkgs.nixlore.dev>
+Message-ID: <16010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16010#issuecomment-223823597
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16010
+X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @pikajude, @peti and @ryantrinkle to be potential reviewers
+###### Motivation for this change
+
+Fixes #15964
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16010
+base-commit: 21c897174a07a7b68d337b73da864535477f9224
