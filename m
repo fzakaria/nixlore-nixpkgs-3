@@ -1,15 +1,15 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't change config to reflect new boot device
-Date: Thu, 02 Jun 2016 10:24:54 +0000
-Message-ID: <12789.c223253502@nixpkgs.nixlore.dev>
-In-Reply-To: <12789@nixpkgs.nixlore.dev>
-References: <12789@nixpkgs.nixlore.dev>
+Subject: Re: emacs-24.5 macport build fails on OS X
+Date: Sun, 05 Jun 2016 05:20:42 +0000
+Message-ID: <12863.c223793862@nixpkgs.nixlore.dev>
+In-Reply-To: <12863@nixpkgs.nixlore.dev>
+References: <12863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12789#issuecomment-223253502
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12863#issuecomment-223793862
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think (not sure right now) that grub is a special case and can't be reordered.
+This is another inactive issue I think can be closed?
