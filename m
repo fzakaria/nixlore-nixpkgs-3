@@ -1,36 +1,51 @@
-From: "koral" <koral@mailoo.org>
+From: "artuuge" <artuuge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moreutils: 0.58 -> 0.59
-Date: Sun, 05 Jun 2016 13:34:42 +0000
-Message-ID: <15996.patch.820d21eba3c5@nixpkgs.nixlore.dev>
-In-Reply-To: <15996@nixpkgs.nixlore.dev>
-References: <15996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] libgpuarray-cuda: init at -9998.0
+Date: Sun, 05 Jun 2016 13:57:27 +0000
+Message-ID: <15997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15996/commits/820d21eba3c51a905e99a52ad562162c51cb6156
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15997
+X-GitHub-Login: artuuge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/moreutils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/moreutils/default.nix b/pkgs/tools/misc/moreutils/default.nix
-index d7e529dea9e3..a232028976dc 100644
---- a/pkgs/tools/misc/moreutils/default.nix
-+++ b/pkgs/tools/misc/moreutils/default.nix
-@@ -3,11 +3,11 @@
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "moreutils-${version}";
--  version = "0.58";
-+  version = "0.59";
- 
-   src = fetchurl {
-     url = "http://ftp.de.debian.org/debian/pool/main/m/moreutils/moreutils_${version}.orig.tar.gz";
--    sha256 = "02n00vqp6jxbxr5v3rdjxmzp6kxxjdkjgcclam6wrw8qamsbljww";
-+    sha256 = "1d6ik3j4lwp90vb93p7yv60k6vk2chz448d1z9xrmxvv371i33m4";
-   };
- 
-   preBuild = ''
+The `libgpuarray` package is required to run `Theano` on GPU. It has a dependency on the `clblas` library. The present pull request defines `libgpuarray` for the NVIDIA CUDA platform. It is built on top of `clblas-cuda`, the corresponding realization of `clblas` linked to the OpenCL implementation from `cudatoolkit`.
+
+To run the tests after the installation of the package, drop yourself into a nix shell:
+
+``` bash
+nix-shell -p pkgs.libgpuarray-cuda
+```
+
+and run the script `libgpuarray_run_tests`. This should yield a list of available groups of tests. To select a group, provide the corresponding filename, for example:
+
+``` bash
+libgpuarray_run_tests test_blas.py
+```
+
+I have been able to run successfully all the tests on `Quadro 2000M`, up to those tests which are skipped. 
+
+The git commit for the source code is chosen in such a way that it is compatible with Theano-0.8.2. I have been able to pass the `Theano` tests successfully on my machine after a natural upgrade from version 0.8.1. 
+
+The tests for `clblas-cuda` are a little more problematic since the current `cudatoolkit` implements OpenCL only up to the version 1.2, but the package seems to work.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [X] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/15997
+base-commit: 690b27f9e980a3a7883f4eb28bfa4a243854f817
