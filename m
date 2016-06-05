@@ -1,16 +1,15 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openvpn-<node>.service: Failed with result 'timeout'.
-Date: Sun, 05 Jun 2016 15:20:35 +0000
-Message-ID: <16002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moreutils: 0.58 -> 0.59
+Date: Sun, 05 Jun 2016 15:22:36 +0000
+Message-ID: <15996.c223819110@nixpkgs.nixlore.dev>
+In-Reply-To: <15996@nixpkgs.nixlore.dev>
+References: <15996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16002
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15996#issuecomment-223819110
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With latest stable NixOS, I rebuilt the system configuration which includes openvpn and it just timed out. Running it again did work without a timeout without it doing anything else. Can I override this value somewhere globally for all services?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16002
+Applied to master (179f5e9500ac1bfaff11dbf5f7aa2b02b3793f5f).
