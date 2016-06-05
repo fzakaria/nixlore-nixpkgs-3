@@ -1,15 +1,21 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualbox guest additions grsecurity desktop
-Date: Sun, 05 Jun 2016 22:18:24 +0000
-Message-ID: <16016.c223841282@nixpkgs.nixlore.dev>
-In-Reply-To: <16016@nixpkgs.nixlore.dev>
-References: <16016@nixpkgs.nixlore.dev>
+Subject: Re: Question: System configuration
+Date: Sun, 05 Jun 2016 23:06:09 +0000
+Message-ID: <16000.c223843457@nixpkgs.nixlore.dev>
+In-Reply-To: <16000@nixpkgs.nixlore.dev>
+References: <16000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16016#issuecomment-223841282
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16000#issuecomment-223843457
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm unclear on what you've done here: are you running virtualbox on a grsec kernel or grsec within virtualbox? Anyway, I'm still waiting on darwin builds to complete so staging can be merged into master. Until then, I'm inclined to say grsec on anything but a headless server is unlikely to be a good experience.
+@dvc94ch I don't mind writing shell scripts, but where can I put such homedir shell script management logic then?
+
+Fetchhg is also again in a build output; I just want to put it in an arbitrary location on the filesystem.
+
+This is also exactly what I asked. I didn't specifically ask for the Nix language; I asked whether there was any way to express this. Otherwise one still needs to resort to Puppet/Chef/<insert terrible tool> to do these kinds of things.
+
+I _think_ NixOS modules can do this, myself, because otherwise https://www.infoq.com/articles/configuration-management-with-nix would not make sense; it wouldn't be a complete configuration management system.
