@@ -1,59 +1,57 @@
-From: "aherrmann" <aherrmann@users.noreply.github.com>
+From: "awjamison" <awjamison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Matplotlib - TkAgg backend not available
-Date: Sun, 05 Jun 2016 11:25:26 +0000
-Message-ID: <15993@nixpkgs.nixlore.dev>
+Subject: zandronum fails to build on NixOS 16.03
+Date: Sun, 05 Jun 2016 11:27:57 +0000
+Message-ID: <15994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15993
-X-GitHub-Login: aherrmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15994
+X-GitHub-Login: awjamison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-While going through the [scikit-learn](http://scikit-learn.org/) documentation I came about a [Python script](http://scikit-learn.org/stable/auto_examples/applications/svm_gui.html#example-applications-svm-gui-py) that explicitly requires matplotlib with the TkAgg backend. I tried to generate a nix-shell with matplotlib and tcl/tk and tkinter. However, the script does not execute and instead I get the following error message:
-```
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "/nix/store/qg48n5n2bc3v83zn2252izwxc1kx2ac4-python-2.7.11-env/lib/python2.7/site-packages/matplotlib/backends/backend_tkagg.py", line 13, in <module>
-    import matplotlib.backends.tkagg as tkagg
-  File "/nix/store/qg48n5n2bc3v83zn2252izwxc1kx2ac4-python-2.7.11-env/lib/python2.7/site-packages/matplotlib/backends/tkagg.py", line 9, in <module>
-    from matplotlib.backends import _tkagg
-ImportError: cannot import name _tkagg
-```
-### Steps to reproduce
+zandronum fails to build on NixOS 16.03
+Pinging maintainer @Lassulus 
+## Steps to reproduce
 
-In a simplified form:
-- Start nix-shell:
+`$ nix-shell -p zandronum`
+## Error message
+
 ```
-$ nix-shell -p 'with import <nixpkgs> {}; pythonFull.buildEnv.override { extraLibs = with pythonPackages; [ matplotlib tcl tk tkinter ]; }'
-```
-- Start Python:
-```
-$ python
-```
-- Try to import matplotlib, configure the backend, and import parts of Tk:
-```
->>> import matplotlib as mpl
->>> mpl.use("TkAgg")
->>> from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
-```
-- Observe the following error message:
-```
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "/nix/store/qg48n5n2bc3v83zn2252izwxc1kx2ac4-python-2.7.11-env/lib/python2.7/site-packages/matplotlib/backends/backend_tkagg.py", line 13, in <module>
-    import matplotlib.backends.tkagg as tkagg
-  File "/nix/store/qg48n5n2bc3v83zn2252izwxc1kx2ac4-python-2.7.11-env/lib/python2.7/site-packages/matplotlib/backends/tkagg.py", line 9, in <module>
-    from matplotlib.backends import _tkagg
-ImportError: cannot import name _tkagg
+[ 15%] Building C object dumb/CMakeFiles/dumb.dir/src/core/atexit.o
+In file included from /tmp/nix-build-zandronum-2.1.2.drv-0/hg-archive/dumb/src/core/atexit.c:22:0:
+/tmp/nix-build-zandronum-2.1.2.drv-0/hg-archive/dumb/include/dumb.h:403:1: error: invalid use of 'restrict'
+ DUH *DUMBEXPORT dumb_load_mod(const char *filename, int restrict);
+ ^
+/tmp/nix-build-zandronum-2.1.2.drv-0/hg-archive/dumb/include/dumb.h:403:1: error: invalid use of 'restrict'
+/tmp/nix-build-zandronum-2.1.2.drv-0/hg-archive/dumb/include/dumb.h:416:1: error: invalid use of 'restrict'
+ DUH *DUMBEXPORT dumb_read_mod(DUMBFILE *f, int restrict);
+ ^
+/tmp/nix-build-zandronum-2.1.2.drv-0/hg-archive/dumb/include/dumb.h:416:1: error: invalid use of 'restrict'
+/tmp/nix-build-zandronum-2.1.2.drv-0/hg-archive/dumb/include/dumb.h:429:1: error: invalid use of 'restrict'
+ DUH *DUMBEXPORT dumb_load_mod_quick(const char *filename, int restrict);
+ ^
+/tmp/nix-build-zandronum-2.1.2.drv-0/hg-archive/dumb/include/dumb.h:429:1: error: invalid use of 'restrict'
+/tmp/nix-build-zandronum-2.1.2.drv-0/hg-archive/dumb/include/dumb.h:442:1: error: invalid use of 'restrict'
+ DUH *DUMBEXPORT dumb_read_mod_quick(DUMBFILE *f, int restrict);
+ ^
+/tmp/nix-build-zandronum-2.1.2.drv-0/hg-archive/dumb/include/dumb.h:442:1: error: invalid use of 'restrict'
+dumb/CMakeFiles/dumb.dir/build.make:54: recipe for target 'dumb/CMakeFiles/dumb.dir/src/core/atexit.o' failed
+make[2]: *** [dumb/CMakeFiles/dumb.dir/src/core/atexit.o] Error 1
+CMakeFiles/Makefile2:499: recipe for target 'dumb/CMakeFiles/dumb.dir/all' failed
+make[1]: *** [dumb/CMakeFiles/dumb.dir/all] Error 2
+Makefile:72: recipe for target 'all' failed
+make: *** [all] Error 2
+builder for ‘/nix/store/885zf31v51qkxgdzgrsgpkxxlr4mh2ls-zandronum-2.1.2.drv’ failed with exit code 2
+error: build of ‘/nix/store/885zf31v51qkxgdzgrsgpkxxlr4mh2ls-zandronum-2.1.2.drv’ failed
+/run/current-system/sw/bin/nix-shell: failed to build all dependencies
 ```
 ## Technical details
-- System: NixPkgs on openSuse 13.2 (Harlequin) (x86_64)
-- Nix version: nix-env (Nix) 1.10
-- Nixpkgs version: "16.09pre83147.df89584"
-- Matplotlib Maintainer: @lovek323
+- System: 16.03.887.009fa8e (Emu)
+- Nix version: nix-env (Nix) 1.11.2
+- Nixpkgs version: 16.03.887.009fa8e
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/15993
+GitHub: https://github.com/NixOS/nixpkgs/issues/15994
