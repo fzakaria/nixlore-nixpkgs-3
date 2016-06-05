@@ -1,21 +1,19 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "dvc94ch" <dvc94ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Question: System configuration
-Date: Sun, 05 Jun 2016 23:06:09 +0000
-Message-ID: <16000.c223843457@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jun 2016 23:19:31 +0000
+Message-ID: <16000.c223844064@nixpkgs.nixlore.dev>
 In-Reply-To: <16000@nixpkgs.nixlore.dev>
 References: <16000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16000#issuecomment-223843457
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16000#issuecomment-223844064
+X-GitHub-Login: dvc94ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dvc94ch I don't mind writing shell scripts, but where can I put such homedir shell script management logic then?
+Maybe `nixos-option environment.shellInit` or `nixos-option programs.bash` suit your needs. To put it in an arbitrary location on the filesystem you'll have to add a mercurial client to the environment packages and a script. Why would you want it to be part of a nixos-rebuild switch?
 
-Fetchhg is also again in a build output; I just want to put it in an arbitrary location on the filesystem.
+Nixos is a complete system configuration management system. It isn't complete in the sense that you can configure user specific settings like desktop wallpapers.
 
-This is also exactly what I asked. I didn't specifically ask for the Nix language; I asked whether there was any way to express this. Otherwise one still needs to resort to Puppet/Chef/<insert terrible tool> to do these kinds of things.
-
-I _think_ NixOS modules can do this, myself, because otherwise https://www.infoq.com/articles/configuration-management-with-nix would not make sense; it wouldn't be a complete configuration management system.
+Also if you want to put it in an arbitrary location on the filesystem, you are making imperative changes, which defeats the whole functional aspect, which is kind of the point.
