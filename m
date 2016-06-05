@@ -1,31 +1,31 @@
-From: "Nick Novitski" <nicknovitski@gmail.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unibilium: enable on darwin
-Date: Sun, 05 Jun 2016 18:42:28 +0000
-Message-ID: <16012.patch.51772231f946@nixpkgs.nixlore.dev>
-In-Reply-To: <16012@nixpkgs.nixlore.dev>
-References: <16012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typespeed: fix darwin compatibility
+Date: Sun, 05 Jun 2016 18:44:10 +0000
+Message-ID: <16013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16012/commits/51772231f9466ea6083cf523c7240321d7bd68fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16013
 X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/unibilium/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/unibilium/default.nix b/pkgs/development/libraries/unibilium/default.nix
-index 63bd86ca991a..cf34c96a2fef 100644
---- a/pkgs/development/libraries/unibilium/default.nix
-+++ b/pkgs/development/libraries/unibilium/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "A very basic terminfo library";
-     license = licenses.lgpl3Plus;
--    platforms = platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
-     maintainers = with maintainers; [ pSub ];
-   };
- }
+I use nix on OS X, and I like the game.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] ~~Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`~~
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16013
+base-commit: 37ab0f31231d6b4ad598b1a7cfa941f7f49b8c45
