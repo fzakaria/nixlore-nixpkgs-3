@@ -1,15 +1,16 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsnes: add desktop item
-Date: Sun, 05 Jun 2016 14:57:03 +0000
-Message-ID: <15983.closed.1465138623@nixpkgs.nixlore.dev>
-In-Reply-To: <15983@nixpkgs.nixlore.dev>
-References: <15983@nixpkgs.nixlore.dev>
+Subject: openvpn-<node>.service: Failed with result 'timeout'.
+Date: Sun, 05 Jun 2016 15:20:35 +0000
+Message-ID: <16002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15983
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16002
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+With latest stable NixOS, I rebuilt the system configuration which includes openvpn and it just timed out. Running it again did work without a timeout without it doing anything else. Can I override this value somewhere globally for all services?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16002
