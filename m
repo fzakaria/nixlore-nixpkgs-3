@@ -1,15 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firejail [Error: the sandbox is not setuid root]
-Date: Sun, 05 Jun 2016 20:50:25 +0000
-Message-ID: <15970.c223836796@nixpkgs.nixlore.dev>
-In-Reply-To: <15970@nixpkgs.nixlore.dev>
-References: <15970@nixpkgs.nixlore.dev>
+Subject: `nixos-install` doesn't work within a `nix-shell`
+Date: Sun, 05 Jun 2016 21:13:39 +0000
+Message-ID: <16015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15970#issuecomment-223836796
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16015
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would try `--no-sound` if its problem is about pulseaudio
+## Issue description
+
+running `nixos-install` while inside `nix-shell -p vim` eventually yields an error, as first observed here
+
+http://lists.science.uu.nl/pipermail/nix-dev/2016-April/020189.html
+### Steps to reproduce
+
+install nixos. In particular, I reproduced this by following these instructions for setting up a Vultr vps https://www.vultr.com/docs/install-nixos-on-vultr
+
+it reproduced with 14.12, 15.09, 16.03
+## Technical details
+- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+- Nix version: (run `nix-env --version`)
+- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16015
