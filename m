@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs is increasing with each Haskell LTS release for 400+ Kb
-Date: Sun, 05 Jun 2016 17:52:25 +0000
-Message-ID: <14897.c223827009@nixpkgs.nixlore.dev>
-In-Reply-To: <14897@nixpkgs.nixlore.dev>
-References: <14897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Python: autogenerate PyPI source data (2)
+Date: Mon, 06 Jun 2016 10:25:39 +0000
+Message-ID: <15007.c223921898@nixpkgs.nixlore.dev>
+In-Reply-To: <15007@nixpkgs.nixlore.dev>
+References: <15007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14897#issuecomment-223827009
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15007#issuecomment-223921898
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll remove almost all Stackage-related package sets from Nixpkgs soon. Give me a few more days, then I'll have a posting for ready `nix-dev` that explains my plans.
+Alternative in #16005 where an external repositorty with metadata is used.
