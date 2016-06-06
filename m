@@ -1,15 +1,15 @@
-From: "henrytill" <henrytill@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SML/NJ does not compile on Mac
-Date: Mon, 06 Jun 2016 17:26:23 +0000
-Message-ID: <16018.c224027757@nixpkgs.nixlore.dev>
-In-Reply-To: <16018@nixpkgs.nixlore.dev>
-References: <16018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: v1.0.3 -> v1.2.4
+Date: Mon, 06 Jun 2016 17:42:20 +0000
+Message-ID: <16024.c224032393@nixpkgs.nixlore.dev>
+In-Reply-To: <16024@nixpkgs.nixlore.dev>
+References: <16024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16018#issuecomment-224027757
-X-GitHub-Login: henrytill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16024#issuecomment-224032393
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @acowley
+Travis check failed due to lack of disk space otherwise this builds fine locally in a chroot.
