@@ -1,193 +1,122 @@
 From: "Kamil Chmielewski" <kamil.chm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/78] confd: extracted from goPackages
-Date: Mon, 06 Jun 2016 01:50:40 +0000
-Message-ID: <16017.patch.abcec97b1ec8@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/78] consul: extracted from goPackages
+Date: Mon, 06 Jun 2016 01:50:41 +0000
+Message-ID: <16017.patch.5db153b7a15a@nixpkgs.nixlore.dev>
 In-Reply-To: <16017@nixpkgs.nixlore.dev>
 References: <16017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017/commits/abcec97b1ec898ce336bc333da4efce97c5c4a16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017/commits/5db153b7a15a528c5c8269c78bafac1b2c8094f1
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/go-modules/libs.json | 45 +++++++++++++++++++++------
- pkgs/tools/system/confd/default.nix   | 21 +++++++++++++
- pkgs/tools/system/confd/deps.json     | 15 +++++++++
- pkgs/top-level/all-packages.nix       |  2 +-
- pkgs/top-level/go-packages.nix        | 14 ---------
- 5 files changed, 73 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/tools/system/confd/default.nix
- create mode 100644 pkgs/tools/system/confd/deps.json
+ pkgs/servers/consul/default.nix | 21 +++++++++++++++++++++
+ pkgs/servers/consul/ui.nix      |  8 +++++---
+ pkgs/top-level/all-packages.nix |  2 +-
+ pkgs/top-level/go-packages.nix  | 22 ----------------------
+ 4 files changed, 27 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/servers/consul/default.nix
 
-diff --git a/pkgs/development/go-modules/libs.json b/pkgs/development/go-modules/libs.json
-index c8d09952d238..ca1a5e495c7f 100644
---- a/pkgs/development/go-modules/libs.json
-+++ b/pkgs/development/go-modules/libs.json
-@@ -49,8 +49,8 @@
-     "fetch": {
-       "type": "git",
-       "url": "https://github.com/Sirupsen/logrus",
--      "rev": "a26f43589d737684363ff856c5a0f9f24b946510",
--      "sha256": "13vprfbrsrqky145k26vayl9209gldh2v79614m0qxpx0ln1w2bs"
-+      "rev": "be52937128b38f1d99787bb476c789e2af1147f1",
-+      "sha256": "1m6vvd4pg4lwglhk54lv5mf6cc8h7bi0d9zb3gar4crz531r66y4"
-     }
-   },
-   {
-@@ -409,8 +409,8 @@
-     "fetch": {
-       "type": "git",
-       "url": "https://github.com/coreos/go-etcd",
--      "rev": "003851be7bb0694fe3cc457a49529a19388ee7cf",
--      "sha256": "0n78m4lwsjiaqhjizcsp25paj2l2d4fdr7c4i671ldvpggq76lrl"
-+      "rev": "9847b93751a5fbaf227b893d172cee0104ac6427",
-+      "sha256": "1ihq01ayqzxvn6hca5j00vl189vi5lm78f0fy2wpk5mrm3xi01l4"
-     }
-   },
-   {
-@@ -445,8 +445,8 @@
-     "fetch": {
-       "type": "git",
-       "url": "https://github.com/ugorji/go",
--      "rev": "c062049c1793b01a3cc3fe786108edabbaf7756b",
--      "sha256": "00cy7flxlm52ahxmqsznv87im5hx6xa9qg09i7cvrm70r74zh58q"
-+      "rev": "03e33114d4d60a1f37150325e15f51b0fa6fc4f6",
-+      "sha256": "01kdzgx23cgb4k867m1pvsw14hhdr9jf2frqy6i4j4221055m57v"
-     }
-   },
-   {
-@@ -867,9 +867,9 @@
-     "goPackagePath": "github.com/hashicorp/go-msgpack",
-     "fetch": {
-       "type": "git",
--      "url": "https://github.com/hashicorp/go-msgpack",
--      "rev": "fa3f63826f7c23912c15263591e65d54d080b458",
--      "sha256": "1f6rd6bm2dm2rk46x8cqrxh5nks1gpk6dvvsag7s5pdjgdxy951k"
-+      "url": "https://github.com/ugorji/go",
-+      "rev": "03e33114d4d60a1f37150325e15f51b0fa6fc4f6",
-+      "sha256": "01kdzgx23cgb4k867m1pvsw14hhdr9jf2frqy6i4j4221055m57v"
-     }
-   },
-   {
-@@ -979,5 +979,32 @@
-       "rev": "83e65426fd1c06626e88aa8a085e5bfed0208e29",
-       "sha256": "179lwaf0hvczl8g4xzkpcpzq25p1b23f7399bx5zl55iin62d8yz"
-     }
-+  },
-+  {
-+    "goPackagePath": "github.com/kelseyhightower/memkv",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/kelseyhightower/memkv",
-+      "rev": "7f9c7f36f45ba80c62fe22779ee78d9b4ca36580",
-+      "sha256": "090x65kr3gqh8fc8z4rm9hc2r0v0k7rfm5vsbmhdh21f48ixw540"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/armon/consul-api",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/armon/consul-api",
-+      "rev": "f79efe463cdbb62f6d5a55f879a63ec554eb13e5",
-+      "sha256": "1rkmzfhsazj9p2b6ywvs8yramzvxfxyvplzxi0ldvhcv04887gcp"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/garyburd/redigo",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/garyburd/redigo",
-+      "rev": "535138d7bcd717d6531c701ef5933d98b1866257",
-+      "sha256": "1m7nc1gvv5yqnq8ii75f33485il6y6prf8gxl97dimsw94qccc5v"
-+    }
-   }
- ]
-diff --git a/pkgs/tools/system/confd/default.nix b/pkgs/tools/system/confd/default.nix
+diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
 new file mode 100644
-index 000000000000..416c856a5ae4
+index 000000000000..d5b4e12697e1
 --- /dev/null
-+++ b/pkgs/tools/system/confd/default.nix
++++ b/pkgs/servers/consul/default.nix
 @@ -0,0 +1,21 @@
 +# This file was generated by go2nix.
-+{ stdenv, lib, goPackages, fetchgit, fetchhg, fetchbzr, fetchsvn }:
++{ stdenv, lib, go16Packages, fetchgit, fetchhg, fetchbzr, fetchsvn }:
 +
-+with goPackages;
++with go16Packages;
 +
 +buildGoPackage rec {
-+  name = "confd-${version}";
-+  version = "0.9.0";
++  name = "consul-${version}";
++  version = "0.6.4";
 +  rev = "v${version}";
 +
-+  goPackagePath = "github.com/kelseyhightower/confd";
-+  subPackages = [ "./" ];
++  goPackagePath = "github.com/hashicorp/consul";
 +
 +  src = fetchgit {
 +    inherit rev;
-+    url = "https://github.com/kelseyhightower/confd";
-+    sha256 = "0rz533575hdcln8ciqaz79wbnga3czj243g7fz8869db6sa7jwlr";
++    url = "https://github.com/hashicorp/consul";
++    sha256 = "0p6m2rl0d30w418n4fzc4vymqs3vzfa468czmy4znkjmxdl5vp5a";
 +  };
 +
-+  goDeps = ./deps.json;
++  # Keep consul.ui for backward compatability
++  passthru.ui = pkgs.consul-ui;
 +}
-diff --git a/pkgs/tools/system/confd/deps.json b/pkgs/tools/system/confd/deps.json
-new file mode 100644
-index 000000000000..a3d9753927f1
---- /dev/null
-+++ b/pkgs/tools/system/confd/deps.json
-@@ -0,0 +1,15 @@
-+[
-+  {
-+    "include": "../../libs.json",
-+    "packages": [
-+      "github.com/kelseyhightower/memkv",
-+      "github.com/armon/consul-api",
-+      "github.com/garyburd/redigo",
-+      "github.com/samuel/go-zookeeper",
-+      "github.com/BurntSushi/toml",
-+      "github.com/Sirupsen/logrus",
-+      "github.com/coreos/go-etcd",
-+      "github.com/ugorji/go"
-+    ]
-+  }
-+]
+diff --git a/pkgs/servers/consul/ui.nix b/pkgs/servers/consul/ui.nix
+index 684412846f01..a61b8baac867 100644
+--- a/pkgs/servers/consul/ui.nix
++++ b/pkgs/servers/consul/ui.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, goPackages, ruby, bundlerEnv, zip }:
++{ stdenv, consul, ruby, bundlerEnv, zip }:
+ 
+ let
+   # `sass` et al
+@@ -11,12 +11,14 @@ let
+ in
+ 
+ stdenv.mkDerivation {
+-  name = "consul-ui-${goPackages.consul.rev}";
++  name = "consul-ui-${consul.version}";
+ 
+-  src = goPackages.consul.src;
++  src = consul.src;
+ 
+   buildInputs = [ ruby gems zip ];
+ 
++  patchPhase = "patchShebangs ./ui/scripts/dist.sh";
++
+   buildPhase = ''
+     # Build ui static files
+     cd ui
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 05937021cf4f..71f6efc57fbb 100644
+index 71f6efc57fbb..d71d6d73ccab 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15059,7 +15059,7 @@ in
+@@ -702,7 +702,7 @@ in
  
-   cockatrice = qt5.callPackage ../games/cockatrice {  };
+   clib = callPackage ../tools/package-management/clib { };
  
--  confd = goPackages.confd.bin // { outputs = [ "bin" ]; };
-+  confd = callPackage ../tools/system/confd { };
+-  consul = goPackages.consul.bin // { outputs = [ "bin" ]; };
++  consul = callPackage ../servers/consul { };
  
-   construoBase = lowPrio (callPackage ../games/construo {
-     mesa = null;
+   consul-ui = callPackage ../servers/consul/ui.nix { };
+ 
 diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
-index 686520621752..c1fb026ce8bf 100644
+index c1fb026ce8bf..9cd4f7639742 100644
 --- a/pkgs/top-level/go-packages.nix
 +++ b/pkgs/top-level/go-packages.nix
-@@ -506,20 +506,6 @@ let
-     buildInputs = [ reflectwalk ];
+@@ -513,28 +513,6 @@ let
+     sha256 = "0xmxy8ay0wzd307x7xba3rmigvr6rjlpfk9fmn6ir2nc97ifv3i0";
    };
  
--  confd = buildGoPackage rec {
--    rev = "v0.9.0";
--    name = "confd-${rev}";
--    goPackagePath = "github.com/kelseyhightower/confd";
--    preBuild = "export GOPATH=$GOPATH:$NIX_BUILD_TOP/go/src/${goPackagePath}/Godeps/_workspace";
--    src = fetchFromGitHub {
--      inherit rev;
--      owner = "kelseyhightower";
--      repo = "confd";
--      sha256 = "0rz533575hdcln8ciqaz79wbnga3czj243g7fz8869db6sa7jwlr";
--    };
--    subPackages = [ "./" ];
+-  consul = buildFromGitHub {
+-    rev = "v0.6.4";
+-    owner = "hashicorp";
+-    repo = "consul";
+-    sha256 = "0p6m2rl0d30w418n4fzc4vymqs3vzfa468czmy4znkjmxdl5vp5a";
+-
+-    buildInputs = [
+-      circbuf armon.go-metrics go-radix gomdb bolt consul-migrate go-checkpoint
+-      ugorji.go go-multierror go-syslog golang-lru hcl logutils memberlist
+-      net-rpc-msgpackrpc raft raft-boltdb raft-mdb scada-client serf yamux
+-      muxado dns cli mapstructure columnize crypto
+-    ];
+-
+-    # Keep consul.ui for backward compatability
+-    passthru.ui = pkgs.consul-ui;
 -  };
 -
-   config = buildFromGitHub {
-     rev    = "0f78529c8c7e3e9a25f15876532ecbc07c7d99e6";
-     owner  = "robfig";
+-  consul-api = buildFromGitHub {
+-    inherit (consul) rev owner repo sha256;
+-    subPackages = [ "api" ];
+-  };
+-
+   consul-alerts = buildFromGitHub {
+     rev = "v0.3.3";
+     owner = "AcalephStorage";
