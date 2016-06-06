@@ -1,15 +1,16 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patoline: remove (source is unavailable)
-Date: Mon, 06 Jun 2016 08:49:00 +0000
-Message-ID: <15918.merged.1465202940@nixpkgs.nixlore.dev>
-In-Reply-To: <15918@nixpkgs.nixlore.dev>
-References: <15918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] accountsservice: refactor package and service
+Date: Mon, 06 Jun 2016 09:47:51 +0000
+Message-ID: <15893.c223914281@nixpkgs.nixlore.dev>
+In-Reply-To: <15893@nixpkgs.nixlore.dev>
+References: <15893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15918
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15893#issuecomment-223914281
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7de8bc6e9fce3c332050eb37c2be24da40d25a5.
+@joachifm would replacing with `${util-linux}/bin/nologin` be an option? I guess not since util-linux itself seems nixos-only :-/
+@lethalman can you elaborate how that would work?
