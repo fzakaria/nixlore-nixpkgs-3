@@ -1,134 +1,32 @@
 From: "Kamil Chmielewski" <kamil.chm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/78] skydns: extracted from goPackages
-Date: Mon, 06 Jun 2016 01:50:20 +0000
-Message-ID: <16017.patch.d010d39e15cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/78] wego: extracted from goPackages
+Date: Mon, 06 Jun 2016 01:50:21 +0000
+Message-ID: <16017.patch.17770101b51f@nixpkgs.nixlore.dev>
 In-Reply-To: <16017@nixpkgs.nixlore.dev>
 References: <16017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017/commits/d010d39e15cda42f76105baf5fcf69363d4d4fe4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017/commits/17770101b51ffcceacd9588f4543a681a179ef7c
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/go-modules/libs.json | 92 ++++++++++++++++++++++++++-
- pkgs/servers/skydns/default.nix       | 20 ++++++
- pkgs/servers/skydns/deps.json         | 20 ++++++
- pkgs/top-level/all-packages.nix       |  2 +-
- pkgs/top-level/go-packages.nix        | 11 ----
- 5 files changed, 132 insertions(+), 13 deletions(-)
- create mode 100644 pkgs/servers/skydns/default.nix
- create mode 100644 pkgs/servers/skydns/deps.json
+ pkgs/applications/misc/wego/default.nix | 20 ++++++++++++++++++++
+ pkgs/applications/misc/wego/deps.json   | 10 ++++++++++
+ pkgs/development/go-modules/libs.json   |  9 +++++++++
+ pkgs/top-level/all-packages.nix         |  2 +-
+ pkgs/top-level/go-packages.nix          |  9 ---------
+ 5 files changed, 40 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/applications/misc/wego/default.nix
+ create mode 100644 pkgs/applications/misc/wego/deps.json
 
-diff --git a/pkgs/development/go-modules/libs.json b/pkgs/development/go-modules/libs.json
-index c8bcc99194a5..03107ea8e498 100644
---- a/pkgs/development/go-modules/libs.json
-+++ b/pkgs/development/go-modules/libs.json
-@@ -376,5 +376,95 @@
-       "rev": "1b89bf73cd2c3a911d7b2a279ab085c4a18cf539",
-       "sha256": "027nglc5xx1cm03z9sisg0iqrhwcj6gh5z254rrpl8p4fwrxx680"
-     }
-+  },
-+  {
-+    "goPackagePath": "github.com/prometheus/client_model",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/prometheus/client_model",
-+      "rev": "fa8ad6fec33561be4280a8f0514318c79d7f6cb6",
-+      "sha256": "11a7v1fjzhhwsl128znjcf5v7v6129xjgkdpym2lial4lac1dhm9"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/prometheus/common",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/prometheus/common",
-+      "rev": "40456948a47496dc22168e6af39297a2f8fbf38c",
-+      "sha256": "15700w18pifng0l2isa6v25y91r5rb7yfgljqw2g2gqrvac6sr5l"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/beorn7/perks",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/beorn7/perks",
-+      "rev": "3ac7bf7a47d159a033b107610db8a1b6575507a4",
-+      "sha256": "1qc3l4r818xpvrhshh1sisc5lvl9479qspcfcdbivdyh0apah83r"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/coreos/go-etcd",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/coreos/go-etcd",
-+      "rev": "003851be7bb0694fe3cc457a49529a19388ee7cf",
-+      "sha256": "0n78m4lwsjiaqhjizcsp25paj2l2d4fdr7c4i671ldvpggq76lrl"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/matttproud/golang_protobuf_extensions",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/matttproud/golang_protobuf_extensions",
-+      "rev": "d0c3fe89de86839aecf2e0579c40ba3bb336a453",
-+      "sha256": "0jkjgpi1s8l9bdbf14fh8050757jqy36kn1l1hxxlb2fjn1pcg0r"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/prometheus/client_golang",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/prometheus/client_golang",
-+      "rev": "90c15b5efa0dc32a7d259234e02ac9a99e6d3b82",
-+      "sha256": "11hbll3x7hm69a7b0pwnhz5diligjy5yykdkqz2rsvs8s1k796zm"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/stathat/go",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/stathat/go",
-+      "rev": "91dfa3a59c5b233fef9a346a1460f6e2bc889d93",
-+      "sha256": "105ql5v8r4hqcsq0ag7asdxqg9n7rvf83y1q1dj2nfjyn4manv6r"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/ugorji/go",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/ugorji/go",
-+      "rev": "c062049c1793b01a3cc3fe786108edabbaf7756b",
-+      "sha256": "00cy7flxlm52ahxmqsznv87im5hx6xa9qg09i7cvrm70r74zh58q"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/miekg/dns",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/miekg/dns",
-+      "rev": "b9171237b0642de1d8e8004f16869970e065f46b",
-+      "sha256": "1biz7j8mdyil2vks1hyvwkjh5na5fy45rn5fnxl68b9iw6r0xsc3"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/prometheus/procfs",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/prometheus/procfs",
-+      "rev": "406e5b7bfd8201a36e2bb5f7bdae0b03380c2ce8",
-+      "sha256": "0yla9hz15pg63394ygs9iiwzsqyv29labl8p424hijwsc9z9nka8"
-+    }
-   }
--]
-\ No newline at end of file
-+]
-diff --git a/pkgs/servers/skydns/default.nix b/pkgs/servers/skydns/default.nix
+diff --git a/pkgs/applications/misc/wego/default.nix b/pkgs/applications/misc/wego/default.nix
 new file mode 100644
-index 000000000000..fc4c82f50429
+index 000000000000..2ce62783100a
 --- /dev/null
-+++ b/pkgs/servers/skydns/default.nix
++++ b/pkgs/applications/misc/wego/default.nix
 @@ -0,0 +1,20 @@
 +# This file was generated by go2nix.
 +{ stdenv, lib, goPackages, fetchgit, fetchhg, fetchbzr, fetchsvn }:
@@ -136,78 +34,85 @@ index 000000000000..fc4c82f50429
 +with goPackages;
 +
 +buildGoPackage rec {
-+  name = "skydns-${version}";
-+  version = "2.5.3a";
-+  rev = "${version}";
++  name = "wego-${version}";
++  version = "20160407-${stdenv.lib.strings.substring 0 7 rev}";
++  rev = "81d72ffd761f032fbd73dba4f94bd94c8c2d53d5";
 +  
-+  goPackagePath = "github.com/skynetservices/skydns";
++  goPackagePath = "github.com/schachmat/wego";
 +
 +  src = fetchgit {
 +    inherit rev;
-+    url = "https://github.com/skynetservices/skydns";
-+    sha256 = "0i1iaif79cwnwm7pc8nxfa261cgl4zhm3p2a5a3smhy1ibgccpq7";
++    url = "https://github.com/schachmat/wego";
++    sha256 = "14p3hvv82bsxqnbnzz8hjv75i39kzg154a132n6cdxx3vgw76gck";
 +  };
 +
 +  goDeps = ./deps.json;
 +}
-diff --git a/pkgs/servers/skydns/deps.json b/pkgs/servers/skydns/deps.json
+diff --git a/pkgs/applications/misc/wego/deps.json b/pkgs/applications/misc/wego/deps.json
 new file mode 100644
-index 000000000000..9ddbfa3c4347
+index 000000000000..2255fdeb69e3
 --- /dev/null
-+++ b/pkgs/servers/skydns/deps.json
-@@ -0,0 +1,20 @@
++++ b/pkgs/applications/misc/wego/deps.json
+@@ -0,0 +1,10 @@
 +[
 +  {
 +    "include": "../../libs.json",
 +    "packages": [
-+      "github.com/miekg/dns",
-+      "github.com/prometheus/client_golang",
-+      "github.com/prometheus/client_model",
-+      "github.com/prometheus/common",
-+      "github.com/prometheus/procfs",
-+      "github.com/coreos/go-systemd",
-+      "github.com/matttproud/golang_protobuf_extensions",
-+      "github.com/ugorji/go",
-+      "github.com/golang/protobuf",
-+      "github.com/stathat/go",
-+      "github.com/beorn7/perks",
-+      "github.com/coreos/go-etcd",
-+      "github.com/rcrowley/go-metrics"
++      "github.com/mattn/go-colorable",
++      "github.com/mattn/go-runewidth",
++      "github.com/schachmat/ingo"
 +    ]
 +  }
 +]
+diff --git a/pkgs/development/go-modules/libs.json b/pkgs/development/go-modules/libs.json
+index 03107ea8e498..2ee01f42ea22 100644
+--- a/pkgs/development/go-modules/libs.json
++++ b/pkgs/development/go-modules/libs.json
+@@ -466,5 +466,14 @@
+       "rev": "406e5b7bfd8201a36e2bb5f7bdae0b03380c2ce8",
+       "sha256": "0yla9hz15pg63394ygs9iiwzsqyv29labl8p424hijwsc9z9nka8"
+     }
++  },
++  {
++    "goPackagePath": "github.com/schachmat/ingo",
++    "fetch": {
++      "type": "git",
++      "url": "https://github.com/schachmat/ingo",
++      "rev": "fab41e4e62cbef5d92998746ec25f7e195100f38",
++      "sha256": "04yfnch7pdabjjqfl2qxjmsaknvp4m1rbjlv8qrpmnqwjkxzx0hb"
++    }
+   }
+ ]
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 909a33d4e8a8..b7b3a0527b2e 100644
+index b7b3a0527b2e..e993fc9b1a44 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3329,7 +3329,7 @@ in
+@@ -3714,7 +3714,7 @@ in
  
-   skippy-xd = callPackage ../tools/X11/skippy-xd {};
+   weather = callPackage ../applications/misc/weather { };
  
--  skydns = goPackages.skydns.bin // { outputs = [ "bin" ]; };
-+  skydns = (callPackage ../servers/skydns { }).bin;
+-  wego = goPackages.wego.bin // { outputs = [ "bin" ]; };
++  wego = (callPackage ../applications/misc/wego { }).bin;
  
-   sipcalc = callPackage ../tools/networking/sipcalc { };
+   wal_e = callPackage ../tools/backup/wal-e { };
  
 diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
-index 52fd41d79eea..6b51ccacd473 100644
+index 6b51ccacd473..dd171b484d62 100644
 --- a/pkgs/top-level/go-packages.nix
 +++ b/pkgs/top-level/go-packages.nix
-@@ -3483,17 +3483,6 @@ let
-     sha256 = "0ybz1w3hndma8myq3pxan36533hy9f4w598hsv4hnj21l4br8jpx";
+@@ -4008,15 +4008,6 @@ let
+     propagatedBuildInputs = [ ];
    };
  
--  skydns = buildFromGitHub {
--    rev = "2.5.3a";
--    owner = "skynetservices";
--    repo = "skydns";
--    sha256 = "0i1iaif79cwnwm7pc8nxfa261cgl4zhm3p2a5a3smhy1ibgccpq7";
--
--    buildInputs = [
--      go-etcd rcrowley.go-metrics dns go-systemd prometheus.client_golang
--    ];
+-  wego = buildFromGitHub rec {
+-    rev     = "81d72ffd761f032fbd73dba4f94bd94c8c2d53d5";
+-    version = "2016-04-07";
+-    owner   = "schachmat";
+-    repo    = "wego";
+-    sha256  = "14p3hvv82bsxqnbnzz8hjv75i39kzg154a132n6cdxx3vgw76gck";
+-    propagatedBuildInputs = [ go-colorable mattn.go-runewidth ingo ];
 -  };
 -
-   slices = buildGoPackage rec {
-     rev = "bb44bb2e4817fe71ba7082d351fd582e7d40e3ea";
-     name = "slices-${stdenv.lib.strings.substring 0 7 rev}";
+   textql = buildFromGitHub rec {
+     rev     = "1785cd353c68aa34f97627143b9c2908dfd4ea04";
+     version = "2.0.3";
