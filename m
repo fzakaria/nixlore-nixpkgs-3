@@ -1,15 +1,60 @@
-From: "rushmorem" <rushmorem@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: v1.0.3 -> v1.2.4
-Date: Mon, 06 Jun 2016 17:42:34 +0000
-Message-ID: <16024.merged.1465234954@nixpkgs.nixlore.dev>
-In-Reply-To: <16024@nixpkgs.nixlore.dev>
-References: <16024@nixpkgs.nixlore.dev>
+Subject: Default fonts configuration not working
+Date: Mon, 06 Jun 2016 19:08:55 +0000
+Message-ID: <16026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16024
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16026
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97c64f560c81e53fa4b7b87cc2072f092372bf2d.
+## Issue description
+
+In my unstable NixOS configuration I have
+``` nix
+  fonts = {
+    fonts = with pkgs; [
+      dejavu_fonts
+      source-code-pro
+      source-sans-pro
+      source-serif-pro
+    ];
+    fontconfig = {
+      defaultFonts = {
+        monospace = [ "Source Code Pro" ];
+        sansSerif = [ "Source Sans Pro" ];
+        serif     = [ "Source Serif Pro" ];
+      };
+      ultimate = {
+        enable = false;
+      };
+    };
+  };
+```
+And it seems that the `fonts.fontconfig.defaultFonts` options are not being taken into account:
+``` shell
+$ fc-match monospace
+DejaVuSansMono.ttf: "DejaVu Sans Mono" "Book"
+
+$ fc-match sans-serif
+DejaVuSans.ttf: "DejaVu Sans" "Book"
+
+$ fc-match serif
+DejaVuSerif.ttf: "DejaVu Serif" "Book"
+```
+Is there anything missing on the configuration or is it a bug?
+## Technical details
+- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+
+  16.09pre84674.fbde3a7 (Flounder)
+- Nix version: (run `nix-env --version`)
+
+  nix-env (Nix) 1.11.2
+- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+
+  "16.09pre84674.fbde3a7"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16026
