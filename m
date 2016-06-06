@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] travis-ci: attempt to fix linux builds
-Date: Mon, 06 Jun 2016 12:51:52 +0000
-Message-ID: <16022.c223949551@nixpkgs.nixlore.dev>
-In-Reply-To: <16022@nixpkgs.nixlore.dev>
-References: <16022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/78] Rework goPackages
+Date: Mon, 06 Jun 2016 12:54:46 +0000
+Message-ID: <16017.closed.1465217686@nixpkgs.nixlore.dev>
+In-Reply-To: <16017@nixpkgs.nixlore.dev>
+References: <16017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16022#issuecomment-223949551
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Closed without merging.
