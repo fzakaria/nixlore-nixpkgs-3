@@ -1,78 +1,44 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 77/78] packer: fix compilation
-Date: Mon, 06 Jun 2016 01:51:20 +0000
-Message-ID: <16017.patch.943d59268a38@nixpkgs.nixlore.dev>
+Subject: [PATCH 78/78] git-lfs: 1.2.0 -> 2016-06-07
+Date: Mon, 06 Jun 2016 01:51:21 +0000
+Message-ID: <16017.patch.a5a1d45636e8@nixpkgs.nixlore.dev>
 In-Reply-To: <16017@nixpkgs.nixlore.dev>
 References: <16017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017/commits/943d59268a384f7bec2ac4ecbd837932a109c65a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017/commits/a5a1d45636e87e8872d94d6e86e43af44eb8c3ba
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Remove duplicate "packer" source
-* Use the same version of go everywhere
+Fixes import issues after go1.5+
 ---
- pkgs/development/tools/packer/default.nix |  6 +++---
- pkgs/development/tools/packer/deps.nix    | 13 ++-----------
- 2 files changed, 5 insertions(+), 14 deletions(-)
+ pkgs/applications/version-management/git-lfs/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
-index 7d566254633b..5b8c13e3baf9 100644
---- a/pkgs/development/tools/packer/default.nix
-+++ b/pkgs/development/tools/packer/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, go, gox, gotools, buildGoPackage, fetchFromGitHub
-+{ stdenv, lib, gox, gotools, buildGoPackage, fetchFromGitHub
- , fetchgit, fetchhg, fetchbzr, fetchsvn }:
- 
- stdenv.mkDerivation rec {
-@@ -6,10 +6,10 @@ stdenv.mkDerivation rec {
-   version = "0.10.1";
- 
-   src = import ./deps.nix {
--    inherit stdenv lib go gox gotools buildGoPackage fetchgit fetchhg fetchbzr fetchsvn;
-+    inherit stdenv lib gox gotools buildGoPackage fetchgit fetchhg fetchbzr fetchsvn;
-   };
- 
--  buildInputs = [ go gox gotools ];
-+  buildInputs = [ src.go gox gotools ];
- 
-   configurePhase = ''
-     export GOPATH=$PWD/share/go
-diff --git a/pkgs/development/tools/packer/deps.nix b/pkgs/development/tools/packer/deps.nix
-index 5ed606ad6c6b..25098219ea28 100644
---- a/pkgs/development/tools/packer/deps.nix
-+++ b/pkgs/development/tools/packer/deps.nix
-@@ -1,11 +1,11 @@
--{ stdenv, lib, go, gox, gotools, buildGoPackage, fetchgit, fetchhg, fetchbzr, fetchsvn }:
-+{ stdenv, lib, gox, gotools, buildGoPackage, fetchgit, fetchhg, fetchbzr, fetchsvn }:
+diff --git a/pkgs/applications/version-management/git-lfs/default.nix b/pkgs/applications/version-management/git-lfs/default.nix
+index e5fc8173919d..52075be8484f 100644
+--- a/pkgs/applications/version-management/git-lfs/default.nix
++++ b/pkgs/applications/version-management/git-lfs/default.nix
+@@ -2,8 +2,9 @@
  
  buildGoPackage rec {
-   name = "packer-${version}";
-   version = "20160507-${stdenv.lib.strings.substring 0 7 rev}";
-   rev = "4e5f65131b5491ab44ff8aa0626abe4a85597ac0";
- 
--  buildInputs = [ go gox gotools ];
-+  buildInputs = [ gox gotools ];
+   name = "git-lfs-${version}";
+-  version = "1.2.0";
+-  rev = "v${version}";
++  # NOTE: use versions after 1.2.1
++  version = "2016-06-07";
++  rev = "12fe249f2eebb56608a825fdb4a68c00f090bc91";
    
-   goPackagePath = "github.com/mitchellh/packer";
+   goPackagePath = "github.com/github/git-lfs";
  
-@@ -376,15 +376,6 @@ buildGoPackage rec {
-         sha256 = "0ydhbxziy9204qr43pjdh88y2jg34g2mhzdapjyfpf8a1rin6dn3";
-       };
-     }
--    {
--      goPackagePath = "github.com/mitchellh/packer";
--
--      src = fetchgit {
--        url = "https://github.com/mitchellh/packer";
--        rev = "4e5f65131b5491ab44ff8aa0626abe4a85597ac0";
--        sha256 = "1a61f022h4ygnkp1lyr7vhq5w32a3f061dymgkqmz4c3b8fzcc10";
--      };
--    }
-     {
-       goPackagePath = "github.com/mitchellh/panicwrap";
+@@ -11,7 +12,7 @@ buildGoPackage rec {
+     inherit rev;
+     owner = "github";
+     repo = "git-lfs";
+-    sha256 = "0z8giavcvfpzmhnxxsqvsgabjfq5gpka8jy4qvadf60yibxds9fp";
++    sha256 = "0cj7xbgvj706r1cyxqlcwfvy5zg2d19al04d441sxa6spr6xa4v6";
+   };
  
+   # Tests fail with 'lfstest-gitserver.go:46: main redeclared in this block'
