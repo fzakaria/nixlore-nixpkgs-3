@@ -1,69 +1,134 @@
 From: "Kamil Chmielewski" <kamil.chm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/78] s3gof3r: extracted from goPackages
-Date: Mon, 06 Jun 2016 01:50:19 +0000
-Message-ID: <16017.patch.e44d38125ce2@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/78] skydns: extracted from goPackages
+Date: Mon, 06 Jun 2016 01:50:20 +0000
+Message-ID: <16017.patch.d010d39e15cd@nixpkgs.nixlore.dev>
 In-Reply-To: <16017@nixpkgs.nixlore.dev>
 References: <16017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017/commits/e44d38125ce2bf1ec6ba2f72f04c4bf105cc859d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017/commits/d010d39e15cda42f76105baf5fcf69363d4d4fe4
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/go-modules/libs.json     | 20 ++++++++++----------
- pkgs/tools/networking/s3gof3r/default.nix | 20 ++++++++++++++++++++
- pkgs/tools/networking/s3gof3r/deps.json   |  8 ++++++++
- pkgs/top-level/all-packages.nix           |  2 +-
- pkgs/top-level/go-packages.nix            | 10 ----------
- 5 files changed, 39 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/tools/networking/s3gof3r/default.nix
- create mode 100644 pkgs/tools/networking/s3gof3r/deps.json
+ pkgs/development/go-modules/libs.json | 92 ++++++++++++++++++++++++++-
+ pkgs/servers/skydns/default.nix       | 20 ++++++
+ pkgs/servers/skydns/deps.json         | 20 ++++++
+ pkgs/top-level/all-packages.nix       |  2 +-
+ pkgs/top-level/go-packages.nix        | 11 ----
+ 5 files changed, 132 insertions(+), 13 deletions(-)
+ create mode 100644 pkgs/servers/skydns/default.nix
+ create mode 100644 pkgs/servers/skydns/deps.json
 
 diff --git a/pkgs/development/go-modules/libs.json b/pkgs/development/go-modules/libs.json
-index f478b92eec8d..c8bcc99194a5 100644
+index c8bcc99194a5..03107ea8e498 100644
 --- a/pkgs/development/go-modules/libs.json
 +++ b/pkgs/development/go-modules/libs.json
-@@ -98,15 +98,6 @@
-       "sha256": "152lrkfxk205rlxiign0w5wb0fmfh910yz4jhlv4f4l1qr1h2lx8"
-     }
-   },
--  {
--    "goPackagePath": "github.com/jessevdk/go-flags",
--    "fetch": {
--      "type": "git",
--      "url": "https://github.com/jessevdk/go-flags",
--      "rev": "97448c91aac742cbca3d020b3e769013a420a06f",
--      "sha256": "0fv3yxvq8m3639a279hq4pf0c52ngqfl5n1vklcfympndrb7zjzj"
--    }
--  },
-   {
-     "goPackagePath": "gopkg.in/mgo.v2",
-     "fetch": {
-@@ -376,5 +367,14 @@
-       "rev": "9955b0ab8708602d411341e55fffd7e0700f86bd",
-       "sha256": "11wncbbbrdcxl5ff3h6w8vqfg4bxsf8709mh6vda0cv236flkyn3"
+@@ -376,5 +376,95 @@
+       "rev": "1b89bf73cd2c3a911d7b2a279ab085c4a18cf539",
+       "sha256": "027nglc5xx1cm03z9sisg0iqrhwcj6gh5z254rrpl8p4fwrxx680"
      }
 +  },
 +  {
-+    "goPackagePath": "github.com/jessevdk/go-flags",
++    "goPackagePath": "github.com/prometheus/client_model",
 +    "fetch": {
 +      "type": "git",
-+      "url": "https://github.com/jessevdk/go-flags",
-+      "rev": "1b89bf73cd2c3a911d7b2a279ab085c4a18cf539",
-+      "sha256": "027nglc5xx1cm03z9sisg0iqrhwcj6gh5z254rrpl8p4fwrxx680"
++      "url": "https://github.com/prometheus/client_model",
++      "rev": "fa8ad6fec33561be4280a8f0514318c79d7f6cb6",
++      "sha256": "11a7v1fjzhhwsl128znjcf5v7v6129xjgkdpym2lial4lac1dhm9"
++    }
++  },
++  {
++    "goPackagePath": "github.com/prometheus/common",
++    "fetch": {
++      "type": "git",
++      "url": "https://github.com/prometheus/common",
++      "rev": "40456948a47496dc22168e6af39297a2f8fbf38c",
++      "sha256": "15700w18pifng0l2isa6v25y91r5rb7yfgljqw2g2gqrvac6sr5l"
++    }
++  },
++  {
++    "goPackagePath": "github.com/beorn7/perks",
++    "fetch": {
++      "type": "git",
++      "url": "https://github.com/beorn7/perks",
++      "rev": "3ac7bf7a47d159a033b107610db8a1b6575507a4",
++      "sha256": "1qc3l4r818xpvrhshh1sisc5lvl9479qspcfcdbivdyh0apah83r"
++    }
++  },
++  {
++    "goPackagePath": "github.com/coreos/go-etcd",
++    "fetch": {
++      "type": "git",
++      "url": "https://github.com/coreos/go-etcd",
++      "rev": "003851be7bb0694fe3cc457a49529a19388ee7cf",
++      "sha256": "0n78m4lwsjiaqhjizcsp25paj2l2d4fdr7c4i671ldvpggq76lrl"
++    }
++  },
++  {
++    "goPackagePath": "github.com/matttproud/golang_protobuf_extensions",
++    "fetch": {
++      "type": "git",
++      "url": "https://github.com/matttproud/golang_protobuf_extensions",
++      "rev": "d0c3fe89de86839aecf2e0579c40ba3bb336a453",
++      "sha256": "0jkjgpi1s8l9bdbf14fh8050757jqy36kn1l1hxxlb2fjn1pcg0r"
++    }
++  },
++  {
++    "goPackagePath": "github.com/prometheus/client_golang",
++    "fetch": {
++      "type": "git",
++      "url": "https://github.com/prometheus/client_golang",
++      "rev": "90c15b5efa0dc32a7d259234e02ac9a99e6d3b82",
++      "sha256": "11hbll3x7hm69a7b0pwnhz5diligjy5yykdkqz2rsvs8s1k796zm"
++    }
++  },
++  {
++    "goPackagePath": "github.com/stathat/go",
++    "fetch": {
++      "type": "git",
++      "url": "https://github.com/stathat/go",
++      "rev": "91dfa3a59c5b233fef9a346a1460f6e2bc889d93",
++      "sha256": "105ql5v8r4hqcsq0ag7asdxqg9n7rvf83y1q1dj2nfjyn4manv6r"
++    }
++  },
++  {
++    "goPackagePath": "github.com/ugorji/go",
++    "fetch": {
++      "type": "git",
++      "url": "https://github.com/ugorji/go",
++      "rev": "c062049c1793b01a3cc3fe786108edabbaf7756b",
++      "sha256": "00cy7flxlm52ahxmqsznv87im5hx6xa9qg09i7cvrm70r74zh58q"
++    }
++  },
++  {
++    "goPackagePath": "github.com/miekg/dns",
++    "fetch": {
++      "type": "git",
++      "url": "https://github.com/miekg/dns",
++      "rev": "b9171237b0642de1d8e8004f16869970e065f46b",
++      "sha256": "1biz7j8mdyil2vks1hyvwkjh5na5fy45rn5fnxl68b9iw6r0xsc3"
++    }
++  },
++  {
++    "goPackagePath": "github.com/prometheus/procfs",
++    "fetch": {
++      "type": "git",
++      "url": "https://github.com/prometheus/procfs",
++      "rev": "406e5b7bfd8201a36e2bb5f7bdae0b03380c2ce8",
++      "sha256": "0yla9hz15pg63394ygs9iiwzsqyv29labl8p424hijwsc9z9nka8"
 +    }
    }
 -]
-+]
 \ No newline at end of file
-diff --git a/pkgs/tools/networking/s3gof3r/default.nix b/pkgs/tools/networking/s3gof3r/default.nix
++]
+diff --git a/pkgs/servers/skydns/default.nix b/pkgs/servers/skydns/default.nix
 new file mode 100644
-index 000000000000..e751d991542d
+index 000000000000..fc4c82f50429
 --- /dev/null
-+++ b/pkgs/tools/networking/s3gof3r/default.nix
++++ b/pkgs/servers/skydns/default.nix
 @@ -0,0 +1,20 @@
 +# This file was generated by go2nix.
 +{ stdenv, lib, goPackages, fetchgit, fetchhg, fetchbzr, fetchsvn }:
@@ -71,65 +136,78 @@ index 000000000000..e751d991542d
 +with goPackages;
 +
 +buildGoPackage rec {
-+  name = "s3gof3r-${version}";
-+  version = "20151109-${stdenv.lib.strings.substring 0 7 rev}";
-+  rev = "31603a0dc94aefb822bfe2ceea75a6be6013b445";
++  name = "skydns-${version}";
++  version = "2.5.3a";
++  rev = "${version}";
 +  
-+  goPackagePath = "github.com/rlmcpherson/s3gof3r";
++  goPackagePath = "github.com/skynetservices/skydns";
 +
 +  src = fetchgit {
 +    inherit rev;
-+    url = "https://github.com/rlmcpherson/s3gof3r";
-+    sha256 = "10banc8hnhxpsdmlkf9nc5fjkh1349bgpd9k7lggw3yih1rvmh7k";
++    url = "https://github.com/skynetservices/skydns";
++    sha256 = "0i1iaif79cwnwm7pc8nxfa261cgl4zhm3p2a5a3smhy1ibgccpq7";
 +  };
 +
 +  goDeps = ./deps.json;
 +}
-diff --git a/pkgs/tools/networking/s3gof3r/deps.json b/pkgs/tools/networking/s3gof3r/deps.json
+diff --git a/pkgs/servers/skydns/deps.json b/pkgs/servers/skydns/deps.json
 new file mode 100644
-index 000000000000..d4a41d349b28
+index 000000000000..9ddbfa3c4347
 --- /dev/null
-+++ b/pkgs/tools/networking/s3gof3r/deps.json
-@@ -0,0 +1,8 @@
++++ b/pkgs/servers/skydns/deps.json
+@@ -0,0 +1,20 @@
 +[
 +  {
-+    "include": "../../../go-modules/libs.json",
++    "include": "../../libs.json",
 +    "packages": [
-+      "github.com/jessevdk/go-flags"
++      "github.com/miekg/dns",
++      "github.com/prometheus/client_golang",
++      "github.com/prometheus/client_model",
++      "github.com/prometheus/common",
++      "github.com/prometheus/procfs",
++      "github.com/coreos/go-systemd",
++      "github.com/matttproud/golang_protobuf_extensions",
++      "github.com/ugorji/go",
++      "github.com/golang/protobuf",
++      "github.com/stathat/go",
++      "github.com/beorn7/perks",
++      "github.com/coreos/go-etcd",
++      "github.com/rcrowley/go-metrics"
 +    ]
 +  }
 +]
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3d5b68057d03..909a33d4e8a8 100644
+index 909a33d4e8a8..b7b3a0527b2e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3237,7 +3237,7 @@ in
+@@ -3329,7 +3329,7 @@ in
  
-   s3cmd = callPackage ../tools/networking/s3cmd { };
+   skippy-xd = callPackage ../tools/X11/skippy-xd {};
  
--  s3gof3r = goPackages.s3gof3r.bin // { outputs = [ "bin" ]; };
-+  s3gof3r = (callPackage ../tools/networking/s3gof3r { }).bin;
+-  skydns = goPackages.skydns.bin // { outputs = [ "bin" ]; };
++  skydns = (callPackage ../servers/skydns { }).bin;
  
-   s6Dns = callPackage ../tools/networking/s6-dns { };
+   sipcalc = callPackage ../tools/networking/sipcalc { };
  
 diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
-index 75b7d25fd79b..52fd41d79eea 100644
+index 52fd41d79eea..6b51ccacd473 100644
 --- a/pkgs/top-level/go-packages.nix
 +++ b/pkgs/top-level/go-packages.nix
-@@ -3387,16 +3387,6 @@ let
-     sha256 = "0g9fj10xnxcv034c8hpcgbhswv6as0d8l176c5nfgh1lh6klmmzc";
+@@ -3483,17 +3483,6 @@ let
+     sha256 = "0ybz1w3hndma8myq3pxan36533hy9f4w598hsv4hnj21l4br8jpx";
    };
  
--  s3gof3r = buildFromGitHub rec {
--    owner    = "rlmcpherson";
--    repo     = "s3gof3r";
--    rev      = "v${version}";
--    version  = "0.5.0";
--    sha256   = "10banc8hnhxpsdmlkf9nc5fjkh1349bgpd9k7lggw3yih1rvmh7k";
--    disabled = isGo14;
--    propagatedBuildInputs = [ go-flags ];
+-  skydns = buildFromGitHub {
+-    rev = "2.5.3a";
+-    owner = "skynetservices";
+-    repo = "skydns";
+-    sha256 = "0i1iaif79cwnwm7pc8nxfa261cgl4zhm3p2a5a3smhy1ibgccpq7";
+-
+-    buildInputs = [
+-      go-etcd rcrowley.go-metrics dns go-systemd prometheus.client_golang
+-    ];
 -  };
 -
-   sandblast = buildGoPackage rec {
-     rev = "694d24817b9b7b8bacb6d458b7989b30d7fe3555";
-     name = "sandblast-${stdenv.lib.strings.substring 0 7 rev}";
+   slices = buildGoPackage rec {
+     rev = "bb44bb2e4817fe71ba7082d351fd582e7d40e3ea";
+     name = "slices-${stdenv.lib.strings.substring 0 7 rev}";
