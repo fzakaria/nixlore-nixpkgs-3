@@ -1,23 +1,15 @@
-From: "kapralVV" <kapralVV@users.noreply.github.com>
+From: "ixmatus" <ixmatus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Difficulties installing kdeApps_latest or kdeApps_stable
-Date: Sat, 21 May 2016 20:43:49 +0000
-Message-ID: <6899.c220799327@nixpkgs.nixlore.dev>
-In-Reply-To: <6899@nixpkgs.nixlore.dev>
-References: <6899@nixpkgs.nixlore.dev>
+Subject: Re: nixos: linux file capabilities
+Date: Mon, 06 Jun 2016 15:04:10 +0000
+Message-ID: <6768.c223986665@nixpkgs.nixlore.dev>
+In-Reply-To: <6768@nixpkgs.nixlore.dev>
+References: <6768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6899#issuecomment-220799327
-X-GitHub-Login: kapralVV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6768#issuecomment-223986665
+X-GitHub-Login: ixmatus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, 
-I cannot install all kde5 applications. Seem the instruction does not work again 
-I configured :
- environment.systemPackages = [ some packages ] ++ builtins.filter stdenv.lib.isDerivation (builtins.attrValues kdeApps_stable);
-
-got an error: 
-error: undefined variable ‘stdenv’
-
-Could you please help me.
+A `setcap` wrapper is something we need, has there been any movement by anyone on this? How can I help or get started if someone else hasn't already?
