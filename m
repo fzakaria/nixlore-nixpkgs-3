@@ -1,8 +1,8 @@
 From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/78] Rework goPackages
-Date: Mon, 06 Jun 2016 12:54:46 +0000
-Message-ID: <16017.closed.1465217686@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jun 2016 12:54:48 +0000
+Message-ID: <16017.reopened.1465217688@nixpkgs.nixlore.dev>
 In-Reply-To: <16017@nixpkgs.nixlore.dev>
 References: <16017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
