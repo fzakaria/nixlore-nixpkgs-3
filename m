@@ -1,75 +1,33 @@
-From: "rushmorem" <rushmore@webenchanter.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes: v1.0.3 -> v1.2.4
-Date: Mon, 06 Jun 2016 17:10:15 +0000
-Message-ID: <16024.patch.21c83f294d13@nixpkgs.nixlore.dev>
-In-Reply-To: <16024@nixpkgs.nixlore.dev>
-References: <16024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] utop: 1.17 -> 1.19.2
+Date: Mon, 06 Jun 2016 17:15:16 +0000
+Message-ID: <16025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16024/commits/21c83f294d13493690f565d86e4097192c9621bc
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16025
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/kubernetes/default.nix      | 14 +++++++-------
- pkgs/top-level/all-packages.nix                    |  2 +-
- 2 files changed, 8 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
-index 56d4cc7e769b..bc3247c4b3db 100644
---- a/pkgs/applications/networking/cluster/kubernetes/default.nix
-+++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
-@@ -2,21 +2,21 @@
- 
- stdenv.mkDerivation rec {
-   name = "kubernetes-${version}";
--  version = "1.0.3";
-+  version = "1.2.4";
- 
-   src = fetchFromGitHub {
--    owner = "GoogleCloudPlatform";
-+    owner = "kubernetes";
-     repo = "kubernetes";
-     rev = "v${version}";
--    sha256 = "12wqw9agiz07wlw1sd0n41fn6xf74zn5sv37hslfa77w2d4ri5yb";
-+    sha256 = "1a3y0f1l008ywkwwygg9vn2rb722c54i3pbgqks38gw1yyvgbiih";
-   };
- 
-   buildInputs = [ makeWrapper which go iptables rsync ];
- 
-   buildPhase = ''
-     GOPATH=$(pwd):$(pwd)/Godeps/_workspace
--    mkdir -p $(pwd)/Godeps/_workspace/src/github.com/GoogleCloudPlatform
--    ln -s $(pwd) $(pwd)/Godeps/_workspace/src/github.com/GoogleCloudPlatform/kubernetes
-+    mkdir -p $(pwd)/Godeps/_workspace/src/k8s.io
-+    ln -s $(pwd) $(pwd)/Godeps/_workspace/src/k8s.io/kubernetes
- 
-     substituteInPlace "hack/lib/golang.sh" --replace "_cgo" ""
-     patchShebangs ./hack
-@@ -46,9 +46,9 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    description = "Open source implementation of container cluster management";
-+    description = "Production-Grade Container Scheduling and Management";
-     license = licenses.asl20;
--    homepage = https://github.com/GoogleCloudPlatform;
-+    homepage = http://kubernetes.io;
-     maintainers = with maintainers; [offline];
-     platforms = [ "x86_64-linux" ];
-   };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 46f6a9138e1a..c05e16ace56d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13178,7 +13178,7 @@ in
-   ksuperkey = callPackage ../tools/X11/ksuperkey { };
- 
-   kubernetes = callPackage ../applications/networking/cluster/kubernetes {
--    go = go_1_4;
-+    go = go_1_6;
-   };
- 
-   lame = callPackage ../development/libraries/lame { };
+Updates utop and a dependency (lambda-term).
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [x] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16025
+base-commit: 628cd6f83a2130d133bd153c149a7bb2fc90beaa
