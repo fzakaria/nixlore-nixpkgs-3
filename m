@@ -1,31 +1,19 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/78] Rework goPackages
-Date: Mon, 06 Jun 2016 12:07:21 +0000
-Message-ID: <16017.c223940543@nixpkgs.nixlore.dev>
-In-Reply-To: <16017@nixpkgs.nixlore.dev>
-References: <16017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] travis-ci: attempt to fix linux builds
+Date: Mon, 06 Jun 2016 12:07:52 +0000
+Message-ID: <16022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017#issuecomment-223940543
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16022
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-strange thing happens on travis:
+From https://github.com/NixOS/nixpkgs/pull/16013#issuecomment-223920896:
 
-```
-unpacking source archive /nix/store/mjyfcvkr9dw9in717ya5r4va30nyz9h4-consul-v0.6.4-src
-source root is consul-v0.6.4-src
-patching sources
-patching script interpreter paths in ./ui/scripts/dist.sh
-./ui/scripts/dist.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/p7cn4rd7rkc4x0g3354aj5ynh90pfcv2-bash-4.3-p42/bin/bash "
-configuring
-no configure script, doing nothing
-building
-/run/user/1001/nix-build-consul-ui-0.6.4.drv-0/consul-v0.6.4-src/ui /run/user/1001/nix-build-consul-ui-0.6.4.drv-0/consul-v0.6.4-src
-sh: /run/user/1001/nix-build-consul-ui-0.6.4.drv-0/consul-v0.6.4-src/ui/scripts/dist.sh: Permission denied
-```
+Travis on Linux is still broken from around the time it was last touched by adding the Darwin support. (Looks like /tmp is now noexec or something). Please investigate.
 
-I can't reproduce it on my machine :/
-What could be wrong?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16022
+base-commit: 28ddc8c043762cf75855c00e55d70822d1912bdb
