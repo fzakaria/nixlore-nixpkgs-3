@@ -1,57 +1,41 @@
 From: "Kamil Chmielewski" <kamil.chm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/78] FIX: deis and gawp shas
-Date: Mon, 06 Jun 2016 01:51:11 +0000
-Message-ID: <16017.patch.9683f5751f56@nixpkgs.nixlore.dev>
+Subject: [PATCH 69/78] prometheus-alertmanager: fetchgit -> fetchFromGitHub
+Date: Mon, 06 Jun 2016 01:51:12 +0000
+Message-ID: <16017.patch.8dc356c731a8@nixpkgs.nixlore.dev>
 In-Reply-To: <16017@nixpkgs.nixlore.dev>
 References: <16017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017/commits/9683f5751f5699ca3a03a677f87647e534fe1c56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017/commits/8dc356c731a8478af4b6509f18d7c79489121433
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/deis/default.nix | 9 +++++----
- pkgs/tools/misc/gawp/default.nix        | 2 +-
- 2 files changed, 6 insertions(+), 5 deletions(-)
+ pkgs/servers/monitoring/prometheus/alertmanager.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/deis/default.nix b/pkgs/development/tools/deis/default.nix
-index 449af618cb18..471cc80663da 100644
---- a/pkgs/development/tools/deis/default.nix
-+++ b/pkgs/development/tools/deis/default.nix
+diff --git a/pkgs/servers/monitoring/prometheus/alertmanager.nix b/pkgs/servers/monitoring/prometheus/alertmanager.nix
+index 846d1d57277d..fc204fc3f152 100644
+--- a/pkgs/servers/monitoring/prometheus/alertmanager.nix
++++ b/pkgs/servers/monitoring/prometheus/alertmanager.nix
 @@ -1,4 +1,4 @@
--{ stdenv, lib, buildGoPackage, fetchgit }:
-+{ stdenv, lib, buildGoPackage, fetchFromGitHub }:
+-{ stdenv, lib, go, buildGoPackage, fetchgit, fetchhg, fetchbzr, fetchsvn }:
++{ stdenv, lib, go, buildGoPackage, fetchFromGitHub }:
  
  buildGoPackage rec {
-   name = "deis-${version}";
-@@ -14,10 +14,11 @@ buildGoPackage rec {
-     fi
-   '';
+   name = "alertmanager-${version}";
+@@ -7,9 +7,10 @@ buildGoPackage rec {
+ 
+   goPackagePath = "github.com/prometheus/alertmanager";
  
 -  src = fetchgit {
 +  src = fetchFromGitHub {
      inherit rev;
--    url = "https://github.com/deis/deis";
--    sha256 = "1fblg3gf7dh5hhm4ajq7yl7iy6gw8p5xlh4z8kvfy542m1fzr0dc";
-+    owner = "deis";
-+    repo = "deis";
-+    sha256 = "1qv9lxqx7m18029lj8cw3k7jngvxs4iciwrypdy0gd2nnghc68sw";
+-    url = "https://github.com/prometheus/alertmanager";
++    owner = "prometheus";
++    repo = "alertmanager";
+     sha256 = "1ya465bns6cj2lqbipmfm13wz8kxii5h9mm7lc0ba1xv26xx5zs7";
    };
  
-   goDeps = ./deps.json;
-diff --git a/pkgs/tools/misc/gawp/default.nix b/pkgs/tools/misc/gawp/default.nix
-index 618d6c752e6e..6e3fe1223fc4 100644
---- a/pkgs/tools/misc/gawp/default.nix
-+++ b/pkgs/tools/misc/gawp/default.nix
-@@ -12,7 +12,7 @@ buildGoPackage rec {
-   src = fetchgit {
-     inherit rev;
-     url = "https://github.com/martingallagher/gawp";
--    sha256 = "0r4bp4w3s9rkmg3cz9jb7d6ngh7vfj31p9kbim6mhilxvmgjk4ly";
-+    sha256 = "0bbmbb1xxdgvqvg1ssn9d4j213li7bbbx3y42iz4fs10xv7x4r0c";
-   };
- 
-   goDeps = ./deps.json;
