@@ -1,207 +1,77 @@
 From: "Kamil Chmielewski" <kamil.chm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/78] caddy: extracted from goPackages
-Date: Mon, 06 Jun 2016 01:50:48 +0000
-Message-ID: <16017.patch.4ce39be8ea25@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/78] glide: extracted from goPackages
+Date: Mon, 06 Jun 2016 01:50:49 +0000
+Message-ID: <16017.patch.826ff3efc2dc@nixpkgs.nixlore.dev>
 In-Reply-To: <16017@nixpkgs.nixlore.dev>
 References: <16017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017/commits/4ce39be8ea25941df935322b514a8c67e7777f9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017/commits/826ff3efc2dc78da1d8be355b354ef2a0e59d183
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/go-modules/libs.json | 81 +++++++++++++++++++++++++++
- pkgs/servers/caddy/default.nix        | 20 +++++++
- pkgs/servers/caddy/deps.json          | 23 ++++++++
- pkgs/top-level/all-packages.nix       |  2 +-
- pkgs/top-level/go-packages.nix        | 13 -----
- 5 files changed, 125 insertions(+), 14 deletions(-)
- create mode 100644 pkgs/servers/caddy/default.nix
- create mode 100644 pkgs/servers/caddy/deps.json
+ pkgs/development/tools/glide/default.nix | 18 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +-
+ pkgs/top-level/go-packages.nix           |  8 --------
+ 3 files changed, 19 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/development/tools/glide/default.nix
 
-diff --git a/pkgs/development/go-modules/libs.json b/pkgs/development/go-modules/libs.json
-index b0686f3205a3..eed4c0e7121c 100644
---- a/pkgs/development/go-modules/libs.json
-+++ b/pkgs/development/go-modules/libs.json
-@@ -1096,5 +1096,86 @@
-       "rev": "1a9d62f03ea92815b46fcaab357cfd4df264b1a0",
-       "sha256": "04ywbif36fiah4fw0x2abr5q3p4fdhi6q57d5icc2mz03q889vhb"
-     }
-+  },
-+  {
-+    "goPackagePath": "github.com/flynn/go-shlex",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/flynn/go-shlex",
-+      "rev": "3f9db97f856818214da2e1057f8ad84803971cff",
-+      "sha256": "1j743lysygkpa2s2gii2xr32j7bxgc15zv4113b0q9jhn676ysia"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/xenolf/lego",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/xenolf/lego",
-+      "rev": "ca19a90028e242e878585941c2a27c8f3b3efc25",
-+      "sha256": "1zkcsbdzbmfzk3kqmcj9l13li8sz228xhrw2wj3ab4a0w6drbw3x"
-+    }
-+  },
-+  {
-+    "goPackagePath": "gopkg.in/natefinch/lumberjack.v2",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://gopkg.in/natefinch/lumberjack.v2",
-+      "rev": "514cbda263a734ae8caac038dadf05f8f3f9f738",
-+      "sha256": "1v92v8vkip36l2fs6l5dpp655151hrijjc781cif658r8nf7xr82"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/shurcooL/sanitized_anchor_name",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/shurcooL/sanitized_anchor_name",
-+      "rev": "10ef21a441db47d8b13ebcc5fd2310f636973c77",
-+      "sha256": "1cnbzcf47cn796rcjpph1s64qrabhkv5dn9sbynsy7m9zdwr5f01"
-+    }
-+  },
-+  {
-+    "goPackagePath": "gopkg.in/square/go-jose.v1",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://gopkg.in/square/go-jose.v1",
-+      "rev": "40d457b439244b546f023d056628e5184136899b",
-+      "sha256": "0asa1kl1qbx0cyayk44jhxxff0awpkwiw6va7yzrzjzhfc5kvg7p"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/mholt/archiver",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/mholt/archiver",
-+      "rev": "85f054813ed511646b0ce5e047697e0651b8e1a4",
-+      "sha256": "0b38mrfm3rwgdi7hrp4gjhf0y0f6bw73qjkfrkafxjrdpdg7nyly"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/dustin/go-humanize",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/dustin/go-humanize",
-+      "rev": "8929fe90cee4b2cb9deb468b51fb34eba64d1bf0",
-+      "sha256": "1g155kxjh6hd3ibx41nbpj6f7h5bh54zgl9dr53xzg2xlxljgjy0"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/jimstudt/http-authentication",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/jimstudt/http-authentication",
-+      "rev": "3eca13d6893afd7ecabe15f4445f5d2872a1b012",
-+      "sha256": "1drw3bhrxpjzwryqz9nq5s0yyjqyd42iym3bh1zjs5qsh401cq08"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/russross/blackfriday",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/russross/blackfriday",
-+      "rev": "d18b67ae0afd61dae240896eae1785f00709aa31",
-+      "sha256": "1l78hz8k1ixry5fjw29834jz1q5ysjcpf6kx2ggjj1s6xh0bfzvf"
-+    }
-   }
- ]
-diff --git a/pkgs/servers/caddy/default.nix b/pkgs/servers/caddy/default.nix
+diff --git a/pkgs/development/tools/glide/default.nix b/pkgs/development/tools/glide/default.nix
 new file mode 100644
-index 000000000000..8ae26640f289
+index 000000000000..cc63921976f5
 --- /dev/null
-+++ b/pkgs/servers/caddy/default.nix
-@@ -0,0 +1,20 @@
++++ b/pkgs/development/tools/glide/default.nix
+@@ -0,0 +1,18 @@
 +# This file was generated by go2nix.
 +{ stdenv, lib, go16Packages, fetchgit, fetchhg, fetchbzr, fetchsvn }:
 +
 +with go16Packages;
 +
 +buildGoPackage rec {
-+  name = "caddy-${version}";
-+  version = "0.8.3";
-+  rev = "e2234497b79603388b58ba226abb157aa4aaf065";
-+
-+  goPackagePath = "github.com/mholt/caddy";
++  name = "glide-${version}";
++  version = "0.10.2";
++  rev = "${version}";
++  
++  goPackagePath = "github.com/Masterminds/glide";
 +
 +  src = fetchgit {
 +    inherit rev;
-+    url = "https://github.com/mholt/caddy";
-+    sha256 = "1snijkbz02yr7wij7bcmrj4257709sbklb3nhb5qmy95b9ssffm6";
++    url = "https://github.com/Masterminds/glide";
++    sha256 = "1qb2n5i04gabb2snnwfr8wv4ypcp1pdzvgga62m9xkhk4p2w6pwl";
 +  };
-+
-+  goDeps = ./deps.json;
 +}
-diff --git a/pkgs/servers/caddy/deps.json b/pkgs/servers/caddy/deps.json
-new file mode 100644
-index 000000000000..dfe81f20ba8d
---- /dev/null
-+++ b/pkgs/servers/caddy/deps.json
-@@ -0,0 +1,23 @@
-+[
-+  {
-+    "include": "../../libs.json",
-+    "packages": [
-+      "github.com/BurntSushi/toml",
-+      "github.com/flynn/go-shlex",
-+      "github.com/hashicorp/go-syslog",
-+      "gopkg.in/yaml.v2",
-+      "github.com/xenolf/lego",
-+      "golang.org/x/crypto",
-+      "gopkg.in/natefinch/lumberjack.v2",
-+      "github.com/shurcooL/sanitized_anchor_name",
-+      "gopkg.in/square/go-jose.v1",
-+      "github.com/mholt/archiver",
-+      "github.com/dustin/go-humanize",
-+      "github.com/gorilla/websocket",
-+      "github.com/jimstudt/http-authentication",
-+      "github.com/miekg/dns",
-+      "golang.org/x/net",
-+      "github.com/russross/blackfriday"
-+    ]
-+  }
-+]
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d4d89470092c..b281ac10a2de 100644
+index b281ac10a2de..23af18ea0760 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -666,7 +666,7 @@ in
+@@ -811,7 +811,7 @@ in
  
-   cabal2nix = self.haskellPackages.cabal2nix;
+   gist = callPackage ../tools/text/gist { };
  
--  caddy = goPackages.caddy.bin // { outputs = [ "bin" ]; };
-+  caddy = callPackage ../servers/caddy { };
+-  glide = goPackages.glide.bin // { outputs = [ "bin" ]; };
++  glide = callPackage ../development/tools/glide { };
  
-   capstone = callPackage ../development/libraries/capstone { };
+   gmic = callPackage ../tools/graphics/gmic { };
  
 diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
-index 9f7bc30f688e..a2d3dc38ce37 100644
+index a2d3dc38ce37..0bd9f10f9dd6 100644
 --- a/pkgs/top-level/go-packages.nix
 +++ b/pkgs/top-level/go-packages.nix
-@@ -397,19 +397,6 @@ let
-     propagatedBuildInputs = [ panicwrap revel ];
+@@ -866,14 +866,6 @@ let
+     sha256 = "124hci9whsvlcywsfz5y20kkj3nhy176a1d5s1lkvsga09yxq6wm";
    };
  
--  caddy = buildFromGitHub {
--    rev     = "e2234497b79603388b58ba226abb157aa4aaf065";
--    version = "v0.8.3";
--    owner   = "mholt";
--    repo    = "caddy";
--    sha256  = "1snijkbz02yr7wij7bcmrj4257709sbklb3nhb5qmy95b9ssffm6";
--    buildInputs = [
--      acme archiver blackfriday crypto go-humanize go-shlex go-syslog
--      http-authentication lumberjack-v2 toml websocket yaml-v2
--    ];
--    disabled = isGo14 || isGo15;
+-  glide = buildFromGitHub {
+-    rev    = "0.10.2";
+-    owner  = "Masterminds";
+-    repo   = "glide";
+-    sha256 = "1qb2n5i04gabb2snnwfr8wv4ypcp1pdzvgga62m9xkhk4p2w6pwl";
+-    buildInputs = [ cookoo cli-go go-gypsy vcs ];
 -  };
 -
-   cascadia = buildGoPackage rec {
-     rev = "54abbbf07a45a3ef346ebe903e0715d9a3c19352"; #master
-     name = "cascadia-${stdenv.lib.strings.substring 0 7 rev}";
+   gls = buildFromGitHub {
+     rev    = "9a4a02dbe491bef4bab3c24fd9f3087d6c4c6690";
+     owner  = "jtolds";
