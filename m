@@ -1,203 +1,135 @@
 From: "Kamil Chmielewski" <kamil.chm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/78] ngrok: extracted from goPackages
-Date: Mon, 06 Jun 2016 01:50:18 +0000
-Message-ID: <16017.patch.93b9ebfde8fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/78] s3gof3r: extracted from goPackages
+Date: Mon, 06 Jun 2016 01:50:19 +0000
+Message-ID: <16017.patch.e44d38125ce2@nixpkgs.nixlore.dev>
 In-Reply-To: <16017@nixpkgs.nixlore.dev>
 References: <16017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017/commits/93b9ebfde8fdc33ea6d202cba4091ba16a277a48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017/commits/e44d38125ce2bf1ec6ba2f72f04c4bf105cc859d
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/go-modules/libs.json   | 92 ++++++++++++++++++++++++-
- pkgs/tools/networking/ngrok/default.nix | 34 +++++++++
- pkgs/tools/networking/ngrok/deps.json   | 19 +++++
- pkgs/top-level/all-packages.nix         |  2 +-
- 4 files changed, 145 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/tools/networking/ngrok/default.nix
- create mode 100644 pkgs/tools/networking/ngrok/deps.json
+ pkgs/development/go-modules/libs.json     | 20 ++++++++++----------
+ pkgs/tools/networking/s3gof3r/default.nix | 20 ++++++++++++++++++++
+ pkgs/tools/networking/s3gof3r/deps.json   |  8 ++++++++
+ pkgs/top-level/all-packages.nix           |  2 +-
+ pkgs/top-level/go-packages.nix            | 10 ----------
+ 5 files changed, 39 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/tools/networking/s3gof3r/default.nix
+ create mode 100644 pkgs/tools/networking/s3gof3r/deps.json
 
 diff --git a/pkgs/development/go-modules/libs.json b/pkgs/development/go-modules/libs.json
-index 4ad8eb0dc219..f478b92eec8d 100644
+index f478b92eec8d..c8bcc99194a5 100644
 --- a/pkgs/development/go-modules/libs.json
 +++ b/pkgs/development/go-modules/libs.json
-@@ -286,5 +286,95 @@
-       "rev": "305f360aee30243660f32600b87c3c1eaa947187",
-       "sha256": "0sm7ziv56ms0lrk30ipbl6i17azar3a44dd2xvr011442zs5ym09"
+@@ -98,15 +98,6 @@
+       "sha256": "152lrkfxk205rlxiign0w5wb0fmfh910yz4jhlv4f4l1qr1h2lx8"
+     }
+   },
+-  {
+-    "goPackagePath": "github.com/jessevdk/go-flags",
+-    "fetch": {
+-      "type": "git",
+-      "url": "https://github.com/jessevdk/go-flags",
+-      "rev": "97448c91aac742cbca3d020b3e769013a420a06f",
+-      "sha256": "0fv3yxvq8m3639a279hq4pf0c52ngqfl5n1vklcfympndrb7zjzj"
+-    }
+-  },
+   {
+     "goPackagePath": "gopkg.in/mgo.v2",
+     "fetch": {
+@@ -376,5 +367,14 @@
+       "rev": "9955b0ab8708602d411341e55fffd7e0700f86bd",
+       "sha256": "11wncbbbrdcxl5ff3h6w8vqfg4bxsf8709mh6vda0cv236flkyn3"
      }
 +  },
 +  {
-+    "goPackagePath": "github.com/rcrowley/go-metrics",
++    "goPackagePath": "github.com/jessevdk/go-flags",
 +    "fetch": {
 +      "type": "git",
-+      "url": "https://github.com/rcrowley/go-metrics",
-+      "rev": "1ce93efbc8f9c568886b2ef85ce305b2217b3de3",
-+      "sha256": "06gg72krlmd0z3zdq6s716blrga95pyj8dc2f2psfbknbkyrkfqa"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/inconshreveable/go-vhost",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/inconshreveable/go-vhost",
-+      "rev": "c4c28117502e4bf00960c8282b2d1c51c865fe2c",
-+      "sha256": "1rway6sls6fl2s2jk20ajj36rrlzh9944ncc9pdd19kifix54z32"
-+    }
-+  },
-+  {
-+    "goPackagePath": "code.google.com/p/log4go",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/ccpaging/log4go",
-+      "rev": "cb4cc51cd03958183d3b637d0750497d88c2f7a8",
-+      "sha256": "0l9f86zzhla9hq35q4xhgs837283qrm4gxbp5lrwwls54ifiq7k2"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/daviddengcn/go-colortext",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/daviddengcn/go-colortext",
-+      "rev": "13eaeb896f5985a1ab74ddea58707a73d875ba57",
-+      "sha256": "0618xs9lc5xfp5zkkb5j47dr7i30ps3zj5fj0zpv8afqh2cc689x"
-+    }
-+  },
-+  {
-+    "goPackagePath": "gopkg.in/yaml.v1",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/go-yaml/yaml",
-+      "rev": "b0c168ac0cf9493da1f9bb76c34b26ffef940b4a",
-+      "sha256": "0jbdy41pplf2d1j24qwr8gc5qsig6ai5ch8rwgvg72kq9q0901cy"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/inconshreveable/mousetrap",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/inconshreveable/mousetrap",
-+      "rev": "9dbb96d2c3a964935b0870b5abaea13c98b483aa",
-+      "sha256": "1f9g8vm18qv1rcb745a4iahql9vfrz0jni9mnzriab2wy1pfdl5b"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/nsf/termbox-go",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/nsf/termbox-go",
-+      "rev": "9aecf65084a5754f12d27508fa2e6ed56851953b",
-+      "sha256": "16sak07bgvmax4zxfrd4jia1dgygk733xa8vk8cdx28z98awbfsh"
-+    }
-+  },
-+  {
-+    "goPackagePath": "gopkg.in/inconshreveable/go-update.v0",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/inconshreveable/go-update",
-+      "rev": "d8b0b1d421aa1cbf392c05869f8abbc669bb7066",
-+      "sha256": "0cvkik2w368fzimx3y29ncfgw7004qkbdf2n3jy5czvzn35q7dpa"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/kardianos/osext",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/kardianos/osext",
-+      "rev": "29ae4ffbc9a6fe9fb2bc5029050ce6996ea1d3bc",
-+      "sha256": "1mawalaz84i16njkz6f9fd5jxhcbxkbsjnav3cmqq2dncv2hyv8a"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/kr/binarydist",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/kr/binarydist",
-+      "rev": "9955b0ab8708602d411341e55fffd7e0700f86bd",
-+      "sha256": "11wncbbbrdcxl5ff3h6w8vqfg4bxsf8709mh6vda0cv236flkyn3"
++      "url": "https://github.com/jessevdk/go-flags",
++      "rev": "1b89bf73cd2c3a911d7b2a279ab085c4a18cf539",
++      "sha256": "027nglc5xx1cm03z9sisg0iqrhwcj6gh5z254rrpl8p4fwrxx680"
 +    }
    }
 -]
-\ No newline at end of file
 +]
-diff --git a/pkgs/tools/networking/ngrok/default.nix b/pkgs/tools/networking/ngrok/default.nix
+\ No newline at end of file
+diff --git a/pkgs/tools/networking/s3gof3r/default.nix b/pkgs/tools/networking/s3gof3r/default.nix
 new file mode 100644
-index 000000000000..5344a4ec46bc
+index 000000000000..e751d991542d
 --- /dev/null
-+++ b/pkgs/tools/networking/ngrok/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/tools/networking/s3gof3r/default.nix
+@@ -0,0 +1,20 @@
 +# This file was generated by go2nix.
-+{ stdenv, lib, pkgconfig, goPackages, fetchFromGitHub }:
++{ stdenv, lib, goPackages, fetchgit, fetchhg, fetchbzr, fetchsvn }:
 +
 +with goPackages;
 +
 +buildGoPackage rec {
-+  name = "ngrok-${version}";
-+  version = "1.7.1";
-+  rev = "${version}";
++  name = "s3gof3r-${version}";
++  version = "20151109-${stdenv.lib.strings.substring 0 7 rev}";
++  rev = "31603a0dc94aefb822bfe2ceea75a6be6013b445";
++  
++  goPackagePath = "github.com/rlmcpherson/s3gof3r";
 +
-+  goPackagePath = "ngrok";
-+
-+  src = fetchFromGitHub {
++  src = fetchgit {
 +    inherit rev;
-+    owner = "inconshreveable";
-+    repo = "ngrok";
-+    sha256 = "1r4nc9knp0nxg4vglg7v7jbyd1nh1j2590l720ahll8a4fbsx5a4";
++    url = "https://github.com/rlmcpherson/s3gof3r";
++    sha256 = "10banc8hnhxpsdmlkf9nc5fjkh1349bgpd9k7lggw3yih1rvmh7k";
 +  };
 +
 +  goDeps = ./deps.json;
-+
-+  buildInputs = [ go-bindata ];
-+
-+  preConfigure = ''
-+    sed -e '/jteeuwen\/go-bindata/d' \
-+        -e '/export GOPATH/d' \
-+        -e 's/go get/#go get/' \
-+        -e 's|bin/go-bindata|go-bindata|' -i Makefile
-+    make assets BUILDTAGS=release
-+    export sourceRoot=$sourceRoot/src/ngrok
-+  '';
-+
-+  buildFlags = [ "-tags release" ];
 +}
-diff --git a/pkgs/tools/networking/ngrok/deps.json b/pkgs/tools/networking/ngrok/deps.json
+diff --git a/pkgs/tools/networking/s3gof3r/deps.json b/pkgs/tools/networking/s3gof3r/deps.json
 new file mode 100644
-index 000000000000..61dfbf337266
+index 000000000000..d4a41d349b28
 --- /dev/null
-+++ b/pkgs/tools/networking/ngrok/deps.json
-@@ -0,0 +1,19 @@
++++ b/pkgs/tools/networking/s3gof3r/deps.json
+@@ -0,0 +1,8 @@
 +[
 +  {
 +    "include": "../../../go-modules/libs.json",
 +    "packages": [
-+      "gopkg.in/yaml.v1",
-+      "github.com/gorilla/websocket",
-+      "github.com/rcrowley/go-metrics",
-+      "github.com/inconshreveable/go-vhost",
-+      "code.google.com/p/log4go",
-+      "github.com/daviddengcn/go-colortext",
-+      "gopkg.in/yaml.v1",
-+      "github.com/inconshreveable/mousetrap",
-+      "github.com/nsf/termbox-go",
-+      "gopkg.in/inconshreveable/go-update.v0",
-+      "github.com/kardianos/osext",
-+      "github.com/kr/binarydist"
++      "github.com/jessevdk/go-flags"
 +    ]
 +  }
 +]
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4482e11e3de4..3d5b68057d03 100644
+index 3d5b68057d03..909a33d4e8a8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2607,7 +2607,7 @@ in
+@@ -3237,7 +3237,7 @@ in
  
-   ngrep = callPackage ../tools/networking/ngrep { };
+   s3cmd = callPackage ../tools/networking/s3cmd { };
  
--  ngrok = goPackages.ngrok.bin // { outputs = [ "bin" ]; };
-+  ngrok = (callPackage ../tools/networking/ngrok { }).bin;
+-  s3gof3r = goPackages.s3gof3r.bin // { outputs = [ "bin" ]; };
++  s3gof3r = (callPackage ../tools/networking/s3gof3r { }).bin;
  
-   noip = callPackage ../tools/networking/noip { };
+   s6Dns = callPackage ../tools/networking/s6-dns { };
  
+diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
+index 75b7d25fd79b..52fd41d79eea 100644
+--- a/pkgs/top-level/go-packages.nix
++++ b/pkgs/top-level/go-packages.nix
+@@ -3387,16 +3387,6 @@ let
+     sha256 = "0g9fj10xnxcv034c8hpcgbhswv6as0d8l176c5nfgh1lh6klmmzc";
+   };
+ 
+-  s3gof3r = buildFromGitHub rec {
+-    owner    = "rlmcpherson";
+-    repo     = "s3gof3r";
+-    rev      = "v${version}";
+-    version  = "0.5.0";
+-    sha256   = "10banc8hnhxpsdmlkf9nc5fjkh1349bgpd9k7lggw3yih1rvmh7k";
+-    disabled = isGo14;
+-    propagatedBuildInputs = [ go-flags ];
+-  };
+-
+   sandblast = buildGoPackage rec {
+     rev = "694d24817b9b7b8bacb6d458b7989b30d7fe3555";
+     name = "sandblast-${stdenv.lib.strings.substring 0 7 rev}";
