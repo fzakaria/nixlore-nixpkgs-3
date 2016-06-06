@@ -1,194 +1,179 @@
 From: "Kamil Chmielewski" <kamil.chm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/78] interlock: extracted from goPackages
-Date: Mon, 06 Jun 2016 01:50:09 +0000
-Message-ID: <16017.patch.89a256e46340@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/78] mongodb-tools: extracted from goPackages
+Date: Mon, 06 Jun 2016 01:50:10 +0000
+Message-ID: <16017.patch.387246080b2c@nixpkgs.nixlore.dev>
 In-Reply-To: <16017@nixpkgs.nixlore.dev>
 References: <16017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017/commits/89a256e463403dab84d89b1bc4563c6b95951383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017/commits/387246080b2cd9675d7fcdab3ad528a4048842b5
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/go-modules/libs.json | 47 ++++++++++++++++++++++++++-
- pkgs/servers/interlock/default.nix    | 38 ++++++++++++++++++++++
- pkgs/servers/interlock/deps.json      | 14 ++++++++
- pkgs/top-level/all-packages.nix       |  2 +-
- pkgs/top-level/go-packages.nix        | 25 --------------
- 5 files changed, 99 insertions(+), 27 deletions(-)
- create mode 100644 pkgs/servers/interlock/default.nix
- create mode 100644 pkgs/servers/interlock/deps.json
+ pkgs/development/go-modules/libs.json     | 36 +++++++++++++++++++++
+ pkgs/tools/misc/mongodb-tools/default.nix | 39 +++++++++++++++++++++++
+ pkgs/tools/misc/mongodb-tools/deps.json   | 12 +++++++
+ pkgs/top-level/all-packages.nix           |  2 +-
+ pkgs/top-level/go-packages.nix            | 21 ------------
+ 5 files changed, 88 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/tools/misc/mongodb-tools/default.nix
+ create mode 100644 pkgs/tools/misc/mongodb-tools/deps.json
 
 diff --git a/pkgs/development/go-modules/libs.json b/pkgs/development/go-modules/libs.json
-index 4336fcc44bc9..88d6f547fca6 100644
+index 88d6f547fca6..964875cc3f79 100644
 --- a/pkgs/development/go-modules/libs.json
 +++ b/pkgs/development/go-modules/libs.json
-@@ -43,5 +43,50 @@
-       "rev": "1f22c0103821b9390939b6776727195525381532",
-       "sha256": "05ahvn9g9cj7797n8ryfxv2g26v3lx1pza9d9pg97iw0rvar9i1h"
+@@ -88,5 +88,41 @@
+       "rev": "ef00b378c73f107bf44d5c9b69875255ce89b79a",
+       "sha256": "168dhvl0wqiac8xmy8mqkvspd7cq6vfjpj80zdnriwy169nykcyz"
      }
 +  },
 +  {
-+    "goPackagePath": "github.com/Sirupsen/logrus",
++    "goPackagePath": "github.com/howeyc/gopass",
 +    "fetch": {
 +      "type": "git",
-+      "url": "https://github.com/Sirupsen/logrus",
-+      "rev": "a26f43589d737684363ff856c5a0f9f24b946510",
-+      "sha256": "13vprfbrsrqky145k26vayl9209gldh2v79614m0qxpx0ln1w2bs"
++      "url": "https://github.com/howeyc/gopass",
++      "rev": "2c70fa70727c953c51695f800f25d6b44abb368e",
++      "sha256": "152lrkfxk205rlxiign0w5wb0fmfh910yz4jhlv4f4l1qr1h2lx8"
 +    }
 +  },
 +  {
-+    "goPackagePath": "github.com/agl/ed25519",
++    "goPackagePath": "github.com/jessevdk/go-flags",
 +    "fetch": {
 +      "type": "git",
-+      "url": "https://github.com/agl/ed25519",
-+      "rev": "278e1ec8e8a6e017cd07577924d6766039146ced",
-+      "sha256": "165d89cc6dl28j4hkn86pny0jz3sa6hamzdvpvwdj4iha3x6lzc9"
++      "url": "https://github.com/jessevdk/go-flags",
++      "rev": "97448c91aac742cbca3d020b3e769013a420a06f",
++      "sha256": "0fv3yxvq8m3639a279hq4pf0c52ngqfl5n1vklcfympndrb7zjzj"
 +    }
 +  },
 +  {
-+    "goPackagePath": "github.com/golang/protobuf",
++    "goPackagePath": "gopkg.in/mgo.v2",
 +    "fetch": {
 +      "type": "git",
-+      "url": "https://github.com/golang/protobuf",
-+      "rev": "dda510ac0fd43b39770f22ac6260eb91d377bce3",
-+      "sha256": "0bmz87is9zvxvzycp3135l61ippjw6vmpjz0b9pq8gpxx6sj2vj4"
++      "url": "https://gopkg.in/mgo.v2",
++      "rev": "c6a7dce14133ccac2dcac3793f1d6e2ef048503a",
++      "sha256": "0rg232q1bkq3y3kd5816hgk1jpf7i38aha5q5ia7j6p9xashz7vj"
 +    }
 +  },
 +  {
-+    "goPackagePath": "github.com/janimo/textsecure",
++    "goPackagePath": "gopkg.in/tomb.v2",
 +    "fetch": {
 +      "type": "git",
-+      "url": "https://github.com/janimo/textsecure",
-+      "rev": "c38f429e48d6b2776d17b4171f216f132185b0f6",
-+      "sha256": "191pwgfgphr0x04dwpvniax4wilpv52l25bw7d3igvnw302y7i94"
-+    }
-+  },
-+  {
-+    "goPackagePath": "golang.org/x/net",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://go.googlesource.com/net",
-+      "rev": "ef00b378c73f107bf44d5c9b69875255ce89b79a",
-+      "sha256": "168dhvl0wqiac8xmy8mqkvspd7cq6vfjpj80zdnriwy169nykcyz"
++      "url": "https://gopkg.in/tomb.v2",
++      "rev": "14b3d72120e8d10ea6e6b7f87f7175734b1faab8",
++      "sha256": "1nza31jvkpka5431c4bdbirvjdy36b1b55sbzljqhqih25jrcjx5"
 +    }
    }
--]
-+]
+ ]
 \ No newline at end of file
-diff --git a/pkgs/servers/interlock/default.nix b/pkgs/servers/interlock/default.nix
+diff --git a/pkgs/tools/misc/mongodb-tools/default.nix b/pkgs/tools/misc/mongodb-tools/default.nix
 new file mode 100644
-index 000000000000..9b49f051ac21
+index 000000000000..74240a859c89
 --- /dev/null
-+++ b/pkgs/servers/interlock/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/tools/misc/mongodb-tools/default.nix
+@@ -0,0 +1,39 @@
 +# This file was generated by go2nix.
-+{ stdenv, lib, sudo, utillinux, coreutils, systemd, cryptsetup,
-+  goPackages, fetchgit, fetchhg, fetchbzr, fetchsvn }:
++{ stdenv, lib, goPackages, fetchgit, fetchhg, fetchbzr, fetchsvn }:
 +
 +with goPackages;
 +
++let
++  tools = [
++    "bsondump" "mongodump" "mongoexport" "mongofiles" "mongoimport"
++    "mongooplog" "mongorestore" "mongostat" "mongotop"
++  ];
++in
 +buildGoPackage rec {
-+  name = "interlock-${version}";
-+  version = "2016.04.13";
-+  rev = "v${version}";
++  name = "mongo-tools-${version}";
++  version = "3.0.12";
++  rev = "r${version}";
 +
-+  goPackagePath = "github.com/inversepath/interlock";
-+
-+  subPackages = [ "./cmd/interlock" ];
++  goPackagePath = "github.com/mongodb/mongo-tools";
++  subPackages = map (t: t + "/main") tools;
 +
 +  src = fetchgit {
 +    inherit rev;
-+    url = "https://github.com/inversepath/interlock";
-+    sha256 = "1lnaz0vdg0k21wipc6w8h580cbpymiyasah98yzyzrmwraclb2bb";
++    url = "https://github.com/mongodb/mongo-tools";
++    sha256 = "142vxgniri1mfy2xmfgxhbdp6k6h8c5milv454krv1b51v43hsbm";
 +  };
 +
 +  goDeps = ./deps.json;
 +
-+  nativeBuildInputs = [ sudo ];
-+  buildFlags = [ "-tags textsecure" ];
-+  postPatch = ''
-+    grep -lr '/s\?bin/' | xargs sed -i \
-+      -e 's|/bin/mount|${utillinux}/bin/mount|' \
-+      -e 's|/bin/umount|${utillinux}/bin/umount|' \
-+      -e 's|/bin/cp|${coreutils}/bin/cp|' \
-+      -e 's|/bin/mv|${coreutils}/bin/mv|' \
-+      -e 's|/bin/chown|${coreutils}/bin/chown|' \
-+      -e 's|/bin/date|${coreutils}/bin/date|' \
-+      -e 's|/sbin/poweroff|${systemd}/sbin/poweroff|' \
-+      -e 's|/usr/bin/sudo|/var/setuid-wrappers/sudo|' \
-+      -e 's|/sbin/cryptsetup|${cryptsetup}/bin/cryptsetup|'
++  # Mongodb incorrectly names all of their binaries main
++  # Let's work around this with our own installer
++  preInstall = ''
++    mkdir -p $bin/bin
++  '' + toString (map (t: ''
++      go install $goPackagePath/${t}/main
++      mv go/bin/main $bin/bin/${t}
++  ''
++  ) tools) + ''  
++    rm -r go/bin
 +  '';
 +}
-diff --git a/pkgs/servers/interlock/deps.json b/pkgs/servers/interlock/deps.json
+diff --git a/pkgs/tools/misc/mongodb-tools/deps.json b/pkgs/tools/misc/mongodb-tools/deps.json
 new file mode 100644
-index 000000000000..a501a3087d7b
+index 000000000000..1489b9e57adb
 --- /dev/null
-+++ b/pkgs/servers/interlock/deps.json
-@@ -0,0 +1,14 @@
++++ b/pkgs/tools/misc/mongodb-tools/deps.json
+@@ -0,0 +1,12 @@
 +[
 +  {
 +    "include": "../../../go-modules/libs.json",
 +    "packages": [
-+      "github.com/Sirupsen/logrus",
-+      "github.com/agl/ed25519",
-+      "github.com/golang/protobuf",
-+      "github.com/janimo/textsecure",
++      "github.com/howeyc/gopass",
++      "github.com/jessevdk/go-flags",
 +      "golang.org/x/crypto",
-+      "golang.org/x/net",
-+      "gopkg.in/yaml.v2"
++      "gopkg.in/mgo.v2",
++      "gopkg.in/tomb.v2"
 +    ]
 +  }
 +]
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 73a52f005250..06a27fb52065 100644
+index 06a27fb52065..bbb0b59e3e07 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -819,7 +819,7 @@ in
+@@ -881,7 +881,7 @@ in
  
-   heatseeker = callPackage ../tools/misc/heatseeker { };
+   mcrypt = callPackage ../tools/misc/mcrypt { };
  
--  interlock = goPackages.interlock.bin // { outputs = [ "bin" ]; };
-+  interlock = (callPackage ../servers/interlock {}).bin;
+-  mongodb-tools = goPackages.mongo-tools.bin // { outputs = [ "bin" ]; };
++  mongodb-tools = (callPackage ../tools/misc/mongodb-tools { }).bin;
  
-   mathics = pythonPackages.mathics;
+   mstflint = callPackage ../tools/misc/mstflint { };
  
 diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
-index b8cde1700cb6..3907f8339f3b 100644
+index 3907f8339f3b..81db5296e9fa 100644
 --- a/pkgs/top-level/go-packages.nix
 +++ b/pkgs/top-level/go-packages.nix
-@@ -4080,31 +4080,6 @@ let
-     disabled = isGo14;
+@@ -2536,27 +2536,6 @@ let
+     buildInputs = [ toml ];
    };
  
--  interlock = buildFromGitHub rec {
--    version = "2016.01.14";
--    rev = "v${version}";
--    owner = "inversepath";
--    repo = "interlock";
--    sha256 = "0wabx6vqdxh2aprsm2rd9mh71q7c2xm6xk9a6r1bn53r9dh5wrsb";
--    buildInputs = [ crypto textsecure ];
--    nativeBuildInputs = [ pkgs.sudo ];
--    buildFlags = [ "-tags textsecure" ];
--    subPackages = [ "./cmd/interlock" ];
--    postPatch = ''
--      grep -lr '/s\?bin/' | xargs sed -i \
--        -e 's|/bin/mount|${pkgs.utillinux}/bin/mount|' \
--        -e 's|/bin/umount|${pkgs.utillinux}/bin/umount|' \
--        -e 's|/bin/cp|${pkgs.coreutils}/bin/cp|' \
--        -e 's|/bin/mv|${pkgs.coreutils}/bin/mv|' \
--        -e 's|/bin/chown|${pkgs.coreutils}/bin/chown|' \
--        -e 's|/bin/date|${pkgs.coreutils}/bin/date|' \
--        -e 's|/sbin/poweroff|${pkgs.systemd}/sbin/poweroff|' \
--        -e 's|/usr/bin/sudo|/var/setuid-wrappers/sudo|' \
--        -e 's|/sbin/cryptsetup|${pkgs.cryptsetup}/bin/cryptsetup|'
+-  mongo-tools = buildFromGitHub {
+-    rev    = "4fcfd3e57415de95c0c016def07b95bca63cccb4";
+-    owner  = "mongodb";
+-    repo   = "mongo-tools";
+-    sha256 = "0rm7bnb81hr0byxhvagwv8an1bky882nz68cmm2kbznzyprvhyaa";
+-    buildInputs = [ gopass go-flags mgo openssl tomb ];
+-    excludedPackages = "vendor";
+-
+-    # Mongodb incorrectly names all of their binaries main
+-    # Let's work around this with our own installer
+-    preInstall = ''
+-      mkdir -p $bin/bin
+-      while read b; do
+-        rm -f go/bin/main
+-        go install $goPackagePath/$b/main
+-        cp go/bin/main $bin/bin/$b
+-      done < <(find go/src/$goPackagePath -name main | xargs dirname | xargs basename -a)
+-      rm -r go/bin
 -    '';
--    disabled = isGo14;
 -  };
 -
-   template = buildFromGitHub {
-     rev = "14fd436dd20c3cc65242a9f396b61bfc8a3926fc";
-     owner = "alecthomas";
+   motion = buildFromGitHub {
+     rev = "e09baac69ad86bff1de868e8d6c4327eb0a918d7";
+     owner = "fatih";
