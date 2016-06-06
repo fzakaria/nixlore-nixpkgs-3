@@ -1,8 +1,8 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] typespeed: fix darwin compatibility
-Date: Mon, 06 Jun 2016 13:23:38 +0000
-Message-ID: <16013.closed.1465219418@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jun 2016 13:23:40 +0000
+Message-ID: <16013.reopened.1465219420@nixpkgs.nixlore.dev>
 In-Reply-To: <16013@nixpkgs.nixlore.dev>
 References: <16013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
