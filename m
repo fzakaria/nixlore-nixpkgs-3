@@ -1,123 +1,100 @@
 From: "Kamil Chmielewski" <kamil.chm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/78] nsq: extracted from goPackages
-Date: Mon, 06 Jun 2016 01:50:30 +0000
-Message-ID: <16017.patch.2bee32508cb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/78] oauth2_proxy: extracted from goPackages
+Date: Mon, 06 Jun 2016 01:50:31 +0000
+Message-ID: <16017.patch.6b41b6b90842@nixpkgs.nixlore.dev>
 In-Reply-To: <16017@nixpkgs.nixlore.dev>
 References: <16017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017/commits/2bee32508cb660db6f46513b20589a51e65d2f05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017/commits/6b41b6b908429b5d6eca05e45eb13a2d6954cfec
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/go-modules/libs.json | 81 +++++++++++++++++++++++++++
- pkgs/servers/nsq/default.nix          | 20 +++++++
- pkgs/servers/nsq/deps.json            | 16 ++++++
+ pkgs/development/go-modules/libs.json | 44 ++++++++++++++++++++++++---
+ pkgs/servers/oauth2_proxy/default.nix | 20 ++++++++++++
+ pkgs/servers/oauth2_proxy/deps.json   | 16 ++++++++++
  pkgs/top-level/all-packages.nix       |  2 +-
- pkgs/top-level/go-packages.nix        | 11 ----
- 5 files changed, 118 insertions(+), 12 deletions(-)
- create mode 100644 pkgs/servers/nsq/default.nix
- create mode 100644 pkgs/servers/nsq/deps.json
+ pkgs/top-level/go-packages.nix        | 15 ---------
+ 5 files changed, 77 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/servers/oauth2_proxy/default.nix
+ create mode 100644 pkgs/servers/oauth2_proxy/deps.json
 
 diff --git a/pkgs/development/go-modules/libs.json b/pkgs/development/go-modules/libs.json
-index 8fe25540bc51..8e6d3d51e7a0 100644
+index 8e6d3d51e7a0..32044808f867 100644
 --- a/pkgs/development/go-modules/libs.json
 +++ b/pkgs/development/go-modules/libs.json
-@@ -646,5 +646,86 @@
-       "rev": "56912fb08d85084aa318edcf2bba735b97cf35c5",
-       "sha256": "0s01cqdab2f7fxkkjjk2wqx05a1shnwlvfn45h2pi3i4gapvcn0r"
+@@ -13,8 +13,8 @@
+     "fetch": {
+       "type": "git",
+       "url": "https://gopkg.in/fsnotify.v1",
+-      "rev": "30411dbcefb7a1da7e84f75530ad3abe4011b4f8",
+-      "sha256": "1ljkdzbj9ll3jx1dggslzpm475prvsg22hdpxnb6kxqyk3z8dqdj"
++      "rev": "96c060f6a6b7e0d6f75fddd10efeaca3e5d1bcb0",
++      "sha256": "1308z1by82fbymcra26wjzw7lpjy91kbpp2skmwqcq4q1iwwzvk2"
+     }
+   },
+   {
+@@ -670,8 +670,8 @@
+     "fetch": {
+       "type": "git",
+       "url": "https://github.com/bitly/go-simplejson",
+-      "rev": "fc395a5db941cf38922b1ccbc083640cd76fe4bc",
+-      "sha256": "14lhdmzlc1pza10q8g957zqnc4kfqvamw90mj1ndj6s285h80m54"
++      "rev": "18db6e68d8fd9cbf2e8ebe4c81a78b96fd9bf05a",
++      "sha256": "0lj9cxyncchlw6p35j0yym5q5waiz0giw6ri41qdwm8y3dghwwiy"
+     }
+   },
+   {
+@@ -727,5 +727,41 @@
+       "rev": "7c174072188d0cfbe6f01bb457626abb22bdff52",
+       "sha256": "0ksyi2cb4k6r2fxamljg42qbz5hdcb9kv5i7y6cx4ajjy0xznwgm"
      }
 +  },
 +  {
-+    "goPackagePath": "github.com/mreiferson/go-snappystream",
++    "goPackagePath": "google.golang.org/api",
 +    "fetch": {
 +      "type": "git",
-+      "url": "https://github.com/mreiferson/go-snappystream",
-+      "rev": "028eae7ab5c4c9e2d1cb4c4ca1e53259bbe7e504",
-+      "sha256": "0jdd5whp74nvg35d9hzydsi3shnb1vrnd7shi9qz4wxap7gcrid6"
++      "url": "https://code.googlesource.com/google-api-go-client",
++      "rev": "a5c3e2a4792aff40e59840d9ecdff0542a202a80",
++      "sha256": "1kigddnbyrl9ddpj5rs8njvf1ck54ipi4q1282k0d6b3am5qfbj8"
 +    }
 +  },
 +  {
-+    "goPackagePath": "github.com/bitly/go-nsq",
++    "goPackagePath": "google.golang.org/cloud",
 +    "fetch": {
 +      "type": "git",
-+      "url": "https://github.com/bitly/go-nsq",
-+      "rev": "22a8bd48c443ec23bb559675b6df8284bbbdab29",
-+      "sha256": "06hrkwk84w8rshkanvfgmgbiml7n06ybv192dvibhwgk2wz2dl46"
++      "url": "https://code.googlesource.com/gocloud",
++      "rev": "6335269abf9002cf5a84613c13cda6010842b834",
++      "sha256": "15xrqxna5ms0r634k3bfzyymn431dvqcjwbsap8ay60x371kzbwf"
 +    }
 +  },
 +  {
-+    "goPackagePath": "github.com/bitly/go-simplejson",
++    "goPackagePath": "golang.org/x/oauth2",
 +    "fetch": {
 +      "type": "git",
-+      "url": "https://github.com/bitly/go-simplejson",
-+      "rev": "fc395a5db941cf38922b1ccbc083640cd76fe4bc",
-+      "sha256": "14lhdmzlc1pza10q8g957zqnc4kfqvamw90mj1ndj6s285h80m54"
++      "url": "https://go.googlesource.com/oauth2",
++      "rev": "397fe7649477ff2e8ced8fc0b2696f781e53745a",
++      "sha256": "0fza0l7iwh6llkq2yzqn7dxi138vab0da64lnghfj1p71fprjzn8"
 +    }
 +  },
 +  {
-+    "goPackagePath": "github.com/blang/semver",
++    "goPackagePath": "github.com/18F/hmacauth",
 +    "fetch": {
 +      "type": "git",
-+      "url": "https://github.com/blang/semver",
-+      "rev": "9bf7bff48b0388cb75991e58c6df7d13e982f1f2",
-+      "sha256": "11sinbf942dpyc9wdpidkhmqn438cfp5n8x3xqnmq9aszkld9hy7"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/bmizerany/perks",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/bmizerany/perks",
-+      "rev": "6cb9d9d729303ee2628580d9aec5db968da3a607",
-+      "sha256": "0cdh84hmn21is6hvv6dy9qjdcg9w3l2k8avlk0881a8cqm09s90j"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/BurntSushi/toml",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/BurntSushi/toml",
-+      "rev": "056c9bc7be7190eaa7715723883caffa5f8fa3e4",
-+      "sha256": "0gkgkw04ndr5y7hrdy0r4v2drs5srwfcw2bs1gyas066hwl84xyw"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/bitly/go-hostpool",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/bitly/go-hostpool",
-+      "rev": "d0e59c22a56e8dadfed24f74f452cea5a52722d2",
-+      "sha256": "14ph12krn5zlg00vh9g6g08lkfjxnpw46nzadrfb718yl1hgyk3g"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/bitly/timer_metrics",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/bitly/timer_metrics",
-+      "rev": "afad1794bb13e2a094720aeb27c088aa64564895",
-+      "sha256": "1b717vkwj63qb5kan4b92kx4rg6253l5mdb3lxpxrspy56a6rl0c"
-+    }
-+  },
-+  {
-+    "goPackagePath": "github.com/mreiferson/go-options",
-+    "fetch": {
-+      "type": "git",
-+      "url": "https://github.com/mreiferson/go-options",
-+      "rev": "7c174072188d0cfbe6f01bb457626abb22bdff52",
-+      "sha256": "0ksyi2cb4k6r2fxamljg42qbz5hdcb9kv5i7y6cx4ajjy0xznwgm"
++      "url": "https://github.com/18F/hmacauth",
++      "rev": "9232a6386b737d7d1e5c1c6e817aa48d5d8ee7cd",
++      "sha256": "056mcqrf2bv0g9gn2ixv19srk613h4sasl99w9375mpvmadb3pz1"
 +    }
    }
  ]
-diff --git a/pkgs/servers/nsq/default.nix b/pkgs/servers/nsq/default.nix
+diff --git a/pkgs/servers/oauth2_proxy/default.nix b/pkgs/servers/oauth2_proxy/default.nix
 new file mode 100644
-index 000000000000..5831340eccd9
+index 000000000000..9381db95d77d
 --- /dev/null
-+++ b/pkgs/servers/nsq/default.nix
++++ b/pkgs/servers/oauth2_proxy/default.nix
 @@ -0,0 +1,20 @@
 +# This file was generated by go2nix.
 +{ stdenv, lib, goPackages, fetchgit, fetchhg, fetchbzr, fetchsvn }:
@@ -125,74 +102,78 @@ index 000000000000..5831340eccd9
 +with goPackages;
 +
 +buildGoPackage rec {
-+  name = "nsq-${version}";
-+  version = "0.3.5";
-+  rev = "v${version}";
-+
-+  goPackagePath = "github.com/bitly/nsq";
++  name = "oauth2_proxy-${version}";
++  version = "20160120-${stdenv.lib.strings.substring 0 7 rev}";
++  rev = "10f47e325b782a60b8689653fa45360dee7fbf34";
++  
++  goPackagePath = "github.com/bitly/oauth2_proxy";
 +
 +  src = fetchgit {
 +    inherit rev;
-+    url = "https://github.com/nsqio/nsq";
-+    sha256 = "1r7jgplzn6bgwhd4vn8045n6cmm4iqbzssbjgj7j1c28zbficy2f";
++    url = "https://github.com/bitly/oauth2_proxy";
++    sha256 = "13f6kaq15f6ial9gqzrsx7i94jhd5j70js2k93qwxcw1vkh1b6si";
 +  };
 +
 +  goDeps = ./deps.json;
 +}
-diff --git a/pkgs/servers/nsq/deps.json b/pkgs/servers/nsq/deps.json
+diff --git a/pkgs/servers/oauth2_proxy/deps.json b/pkgs/servers/oauth2_proxy/deps.json
 new file mode 100644
-index 000000000000..e23d3e15f669
+index 000000000000..ac8ac3d8ca21
 --- /dev/null
-+++ b/pkgs/servers/nsq/deps.json
++++ b/pkgs/servers/oauth2_proxy/deps.json
 @@ -0,0 +1,16 @@
 +[
 +  {
 +    "include": "../../libs.json",
 +    "packages": [
-+      "github.com/mreiferson/go-snappystream",
-+      "github.com/bitly/go-nsq",
-+      "github.com/bitly/go-simplejson",
-+      "github.com/blang/semver",
-+      "github.com/bmizerany/perks",
++      "google.golang.org/api",
++      "google.golang.org/cloud",
++      "golang.org/x/oauth2",
++      "github.com/18F/hmacauth",
++      "github.com/mreiferson/go-options",
 +      "github.com/BurntSushi/toml",
-+      "github.com/bitly/go-hostpool",
-+      "github.com/bitly/timer_metrics",
-+      "github.com/mreiferson/go-options"
++      "github.com/bitly/go-simplejson",
++      "golang.org/x/net",
++      "gopkg.in/fsnotify.v1"
 +    ]
 +  }
 +]
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6082f524c7d4..5464e581794f 100644
+index 5464e581794f..ea012bbc9338 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10031,7 +10031,7 @@ in
+@@ -10033,7 +10033,7 @@ in
  
-   nsd = callPackage ../servers/dns/nsd (config.nsd or {});
+   nsq = callPackage ../servers/nsq { };
  
--  nsq = goPackages.nsq.bin // { outputs = [ "bin" ]; };
-+  nsq = callPackage ../servers/nsq { };
+-  oauth2_proxy = goPackages.oauth2_proxy.bin // { outputs = [ "bin" ]; };
++  oauth2_proxy = callPackage ../servers/oauth2_proxy { };
  
-   oauth2_proxy = goPackages.oauth2_proxy.bin // { outputs = [ "bin" ]; };
+   openpts = callPackage ../servers/openpts { };
  
 diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
-index df2d9db67962..63e67a9c9727 100644
+index 63e67a9c9727..fe3cc14926bb 100644
 --- a/pkgs/top-level/go-packages.nix
 +++ b/pkgs/top-level/go-packages.nix
-@@ -2489,17 +2489,6 @@ let
-     subPackages = [ "." ];
+@@ -2496,21 +2496,6 @@ let
+     sha256 = "03fvgbjf2aprjj1s6wdc35wwa7k1w5phkixzvp5n1j21sf6w4h24";
    };
  
--  nsq = buildFromGitHub {
--    rev = "v0.3.5";
--    owner = "bitly";
--    repo = "nsq";
--    sha256 = "1r7jgplzn6bgwhd4vn8045n6cmm4iqbzssbjgj7j1c28zbficy2f";
--
--    excludedPackages = "bench";
--
--    buildInputs = [ go-nsq go-options semver perks toml go-hostpool timer_metrics ];
+-  oauth2_proxy = buildGoPackage {
+-    name = "oauth2_proxy";
+-    goPackagePath = "github.com/bitly/oauth2_proxy";
+-    src = fetchFromGitHub {
+-      rev = "10f47e325b782a60b8689653fa45360dee7fbf34";
+-      owner = "bitly";
+-      repo = "oauth2_proxy";
+-      sha256 = "13f6kaq15f6ial9gqzrsx7i94jhd5j70js2k93qwxcw1vkh1b6si";
+-    };
+-    buildInputs = [
+-      go-assert go-options go-simplejson toml fsnotify.v1 oauth2
+-      google-api-go-client hmacauth
+-    ];
 -  };
 -
-   ntp = buildFromGitHub {
-     rev    = "0a5264e2563429030eb922f258229ae3fee5b5dc";
-     owner  = "beevik";
+   objx = buildFromGitHub {
+     rev    = "cbeaeb16a013161a98496fad62933b1d21786672";
+     owner  = "stretchr";
