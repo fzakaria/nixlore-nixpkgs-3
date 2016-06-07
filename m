@@ -1,15 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "laMudri" <laMudri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 16.03: virtualbox: 5.0.12 -> 5.0.20, fixes #15877
-Date: Tue, 07 Jun 2016 08:30:03 +0000
-Message-ID: <15896.c224214205@nixpkgs.nixlore.dev>
-In-Reply-To: <15896@nixpkgs.nixlore.dev>
-References: <15896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Agda 2.4 -> 2.5.1
+Date: Tue, 07 Jun 2016 10:56:09 +0000
+Message-ID: <15696.c224246881@nixpkgs.nixlore.dev>
+In-Reply-To: <15696@nixpkgs.nixlore.dev>
+References: <15696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15896#issuecomment-224214205
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15696#issuecomment-224246881
+X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @svanderburg
+Closed in favour of #16038.
