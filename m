@@ -1,41 +1,35 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "ljli" <ljli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victorialogs: 1.55.0 -> 1.56.0
-Date: Mon, 14 Dec 2026 17:59:16 +0000
-Message-ID: <602413.patch.e2e06e56ccbf@nixpkgs.nixlore.dev>
-In-Reply-To: <602413@nixpkgs.nixlore.dev>
-References: <602413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atom: patchelf ctags binary
+Date: Tue, 07 Jun 2016 23:15:44 +0000
+Message-ID: <16056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602413/commits/e2e06e56ccbf49b85fda920e9db558b78e2caed0
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16056
+X-GitHub-Login: ljli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/VictoriaMetrics/VictoriaLogs/compare/v1.55.0...v1.56.0
+###### Motivation for this change
 
-Changelog: https://github.com/VictoriaMetrics/VictoriaLogs/releases/tag/v1.56.0
+Included ctags support is broken
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/vi/victorialogs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vi/victorialogs/package.nix b/pkgs/by-name/vi/victorialogs/package.nix
-index 9149d96357fe..f01c2fa9f010 100644
---- a/pkgs/by-name/vi/victorialogs/package.nix
-+++ b/pkgs/by-name/vi/victorialogs/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "VictoriaLogs";
--  version = "1.55.0";
-+  version = "1.56.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaLogs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+QqlOkAa9/IXzISK3iYj37FgWZgqZu7hH7CD+qYqmS8=";
-+    hash = "sha256-4yBhcs7WHhTcRWJwmtVpTdCLAEnoaXpdFKNal783xxo=";
-   };
- 
-   vendorHash = null;
+Should fix #15528
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16056
+base-commit: 55ac62c660af9f1e042385ac9d6205e8b6f0e2ca
