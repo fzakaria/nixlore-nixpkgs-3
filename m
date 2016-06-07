@@ -1,15 +1,32 @@
-From: "freuk" <freuk@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ncurses, Opam: linking issues
-Date: Tue, 07 Jun 2016 19:24:02 +0000
-Message-ID: <16035.closed.1465327442@nixpkgs.nixlore.dev>
-In-Reply-To: <16035@nixpkgs.nixlore.dev>
-References: <16035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.ghc-mod: add support for GHC8
+Date: Tue, 07 Jun 2016 19:37:43 +0000
+Message-ID: <16053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16035
-X-GitHub-Login: freuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16053
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+cc @peti @bennofs
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16053
+base-commit: 99717f7a569de6f9c36938114a274945de2ad080
