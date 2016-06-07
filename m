@@ -1,34 +1,29 @@
-From: "dredozubov" <dredozubov@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildEnv.pl problems
-Date: Tue, 07 Jun 2016 16:13:32 +0000
-Message-ID: <16048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/geoip-updater: new service
+Date: Tue, 07 Jun 2016 16:16:43 +0000
+Message-ID: <16027.c224332782@nixpkgs.nixlore.dev>
+In-Reply-To: <16027@nixpkgs.nixlore.dev>
+References: <16027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16048
-X-GitHub-Login: dredozubov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16027#issuecomment-224332782
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+My suggestions:
+1. make it possible `geoip = pkgs.geoip.override { geoipDatabase = config.services.geoip-databases.databaseDir; }`
+2. fetch&unpack geoip2 dbs too, GeoLite2-Country.mmdb.gz and GeoLite2-City.mmdb.gz. I am using the v2 now in my own update script.
+3. maybe package some geoip2 tooling? libmaxminddb, mmdblookup. The former is a better library when you want to create new applications using geoip API. I have a working expression for it:
 
-When i try to install binutils, this happens:
 ```
-% nix-env -f "<nixpkgs>" -iA binutils --show-trace
-installing ‘cctools-binutils-darwin’
-building path(s) ‘/nix/store/r6dq1hy9a9kzmrz36cscyjy05frm36nw-user-environment’
-Wide character in die at /nix/store/64jc9gd2rkbgdb4yjx3nrgc91bpjj5ky-buildenv.pl line 87.
-error creating link ‘/nix/store/r6dq1hy9a9kzmrz36cscyjy05frm36nw-user-environment/share’: File exists at /nix/store/64jc9gd2rkbgdb4yjx3nrgc91bpjj5ky-buildenv.pl line 87.
-builder for ‘/nix/store/hbwm86gy1911viszpab0d03n6zdpsy2m-user-environment.drv’ failed with exit code 17
-error: build of ‘/nix/store/hbwm86gy1911viszpab0d03n6zdpsy2m-user-environment.drv’ failed
+  libmaxminddb = stdenv.mkDerivation rec {
+    name = "libmaxminddb-${version}";
+    version = "1.2.0";
+    src = fetchurl {
+      url = "https://github.com/maxmind/libmaxminddb/releases/download/${version}/libmaxminddb-${version}.tar.gz";
+      sha256 = "0dxdyw6sxxmpzk2a96qp323r5kdmw7vm6m0l5a8gr52gf7nmks0z";
+    };
+  };
 ```
-### Steps to reproduce
-
-`nix-env -f "<nixpkgs>" -iA binutils`
-## Technical details
-- System: OS X 10.10.5
-- Nix version: 1.11.2
-- Nixpkgs version: 16.09pre83147.df89584
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16048
