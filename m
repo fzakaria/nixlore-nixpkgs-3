@@ -1,45 +1,17 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Question: System configuration
-Date: Tue, 07 Jun 2016 14:22:55 +0000
-Message-ID: <16000.c224296150@nixpkgs.nixlore.dev>
-In-Reply-To: <16000@nixpkgs.nixlore.dev>
-References: <16000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir: 1.2.5 -> 1.2.6
+Date: Tue, 07 Jun 2016 15:18:32 +0000
+Message-ID: <16037.c224314233@nixpkgs.nixlore.dev>
+In-Reply-To: <16037@nixpkgs.nixlore.dev>
+References: <16037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16000#issuecomment-224296150
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16037#issuecomment-224314233
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@0xABAB 
-
->  I don't subscribe to the theory that one should draw an arbitrary line somewhere and say that managing "desktop wallpapers" is not part of configuration management; it is.
-
-I think, Nixos is incomplete in this sense. There is an authority, that defines what parts of a system should be available to all NixOS users.
-
-Their is bunch of override mechanisms in Nixos to overcome this issue, but often you have to copypaste some solution (I'm talking about nixos modules now) and heavily patch code.
-
-> It appears the language simply isn't there to express these things
-
-Hardly true. You _can_ build your own nixos by patching nixpkgs sources when overrides are too limited. 
-
-> I wanted to do a checkout of some Mercurial repository as part of a nix-rebuild switch
-
 ```
-  system.activationScripts.fetch-some-hg-on-nixos-rebuild = {
-    text = ''
-          mkdir -p "$hgfolder"
-          if [ ! -d "$hgfolder/.hg" ]; then
-            echo "Creating repository $hgfolder for $hgurl..."
-            cd $hgfolder && ${pkgs.mercurial}/bin/hg init ${exts}
-            echo -e "[paths]\ndefault = $hgurl" > $hgfolder/.hg/hgrc
-            echo "Finished creating repository!"
-          fi        
-          ${pkgs.mercurial}/bin/hg pull -u ${exts} -R $hgfolder
-    '';
-    deps = [];
-  };
+output path ‘/nix/store/5hyiq0gm437day6dfb8dbdknbwd7ysg3-ejabberd-deps-16.04’ has r:sha256 hash ‘1p6qx15asmgixsdysaidcc5vyw73qp6pd5g9pl66dkkzgvgq9nxa’ when ‘0jrxd3v6p35wjrpw0jbb6m8nrm2lffhfgdcqmzcvsvjzji7nlkzx’ was expected
 ```
-
-(no timeout, but easy to add)
