@@ -1,67 +1,17 @@
-From: "laMudri" <lamudri@gmail.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Agda: marked some old packages as broken
-Date: Tue, 07 Jun 2016 10:55:15 +0000
-Message-ID: <16038.patch.28f4f157770b@nixpkgs.nixlore.dev>
-In-Reply-To: <16038@nixpkgs.nixlore.dev>
-References: <16038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Improvements for FHS user chrootenv
+Date: Tue, 07 Jun 2016 11:13:11 +0000
+Message-ID: <16030.c224250191@nixpkgs.nixlore.dev>
+In-Reply-To: <16030@nixpkgs.nixlore.dev>
+References: <16030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16038/commits/28f4f157770bae0256ecf29c1058ac5336d54541
-X-GitHub-Login: laMudri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16030#issuecomment-224250191
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/agda/Agda-Sheaves/default.nix       | 3 ++-
- .../libraries/agda/TotalParserCombinators/default.nix          | 1 +
- pkgs/development/libraries/agda/agda-base/default.nix          | 1 +
- pkgs/development/libraries/agda/bitvector/default.nix          | 1 +
- 4 files changed, 5 insertions(+), 1 deletion(-)
+@bjornfor Yes, GCC-the-compiler is removed to save disk space, likewise absence of `dev` outputs. I expect that there is non-negligible amount of those who use `buildFHSUserEnv` just to run software, and while you can add `gcc` or `dev` outputs trivially in your expression, it's impossible to _not_ install them if they are listed by default.
 
-diff --git a/pkgs/development/libraries/agda/Agda-Sheaves/default.nix b/pkgs/development/libraries/agda/Agda-Sheaves/default.nix
-index 24d547ccd8bc..a9c037edba76 100644
---- a/pkgs/development/libraries/agda/Agda-Sheaves/default.nix
-+++ b/pkgs/development/libraries/agda/Agda-Sheaves/default.nix
-@@ -19,5 +19,6 @@ agda.mkDerivation (self: rec {
-     license = stdenv.lib.licenses.cc-by-40;
-     platforms = stdenv.lib.platforms.unix;
-     maintainers = with stdenv.lib.maintainers; [ fuuzetsu ];
-+    broken = true;  # replaced by constructive-sheaf-semantics
-   };
--})
-\ No newline at end of file
-+})
-diff --git a/pkgs/development/libraries/agda/TotalParserCombinators/default.nix b/pkgs/development/libraries/agda/TotalParserCombinators/default.nix
-index 8c2990000659..226a39890c2d 100644
---- a/pkgs/development/libraries/agda/TotalParserCombinators/default.nix
-+++ b/pkgs/development/libraries/agda/TotalParserCombinators/default.nix
-@@ -21,5 +21,6 @@ agda.mkDerivation (self: rec {
-     license = stdenv.lib.licenses.mit;
-     platforms = stdenv.lib.platforms.unix;
-     maintainers = with maintainers; [ fuuzetsu ];
-+    broken = true;
-   };
- })
-diff --git a/pkgs/development/libraries/agda/agda-base/default.nix b/pkgs/development/libraries/agda/agda-base/default.nix
-index cf73d7dea060..40eef9328224 100644
---- a/pkgs/development/libraries/agda/agda-base/default.nix
-+++ b/pkgs/development/libraries/agda/agda-base/default.nix
-@@ -18,5 +18,6 @@ agda.mkDerivation (self: rec {
-     license = stdenv.lib.licenses.bsd3;
-     platforms = stdenv.lib.platforms.unix;
-     maintainers = with stdenv.lib.maintainers; [ fuuzetsu ];
-+    broken = true;  # largely replaced by HoTT-Agda
-   };
- })
-diff --git a/pkgs/development/libraries/agda/bitvector/default.nix b/pkgs/development/libraries/agda/bitvector/default.nix
-index 3f2c92e80ad4..b3b3cb5bbfeb 100644
---- a/pkgs/development/libraries/agda/bitvector/default.nix
-+++ b/pkgs/development/libraries/agda/bitvector/default.nix
-@@ -19,5 +19,6 @@ agda.mkDerivation (self: rec {
-     license = stdenv.lib.licenses.bsd3;
-     platforms = stdenv.lib.platforms.unix;
-     maintainers = with stdenv.lib.maintainers; [ fuuzetsu ];
-+    broken = true;
-   };
- })
+Concerning `CHROOTENV_EXTRA_BINDS` -- I'll make it so some message like "discussed for deprecation; if you use it, drop a note in this issue" is printed for now.
