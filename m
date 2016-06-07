@@ -1,33 +1,36 @@
 From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: postgresql cannot find plugins
-Date: Tue, 07 Jun 2016 03:11:26 +0000
-Message-ID: <16032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] structured-haskell-mode: fix emacs package
+Date: Tue, 07 Jun 2016 03:28:28 +0000
+Message-ID: <16033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16033
 X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On latest unstable as of this posting (nixos-16.09pre84674.fbde3a7) postgresql seems to have $libdir set incorrectly, making it impossible to load plugins such as PostGIS.
+###### Motivation for this change
 
-``` sql
-root=# CREATE EXTENSION postgis;
-ERROR:  could not access file "$libdir/postgis-2.2": No such file or directory
-```
-
-``` sh
-> pg_config --libdir
-/nix/store/w619ay8m1h84ym3kpqhl7mwfar6py2vc-postgresql-9.4.6-lib/lib
-```
-
-Compare 16.03:
-
-``` sh
-> pg_config --libdir
-/run/current-system/sw/lib
-```
+This makes structured-haskell-mode function correctly when used with emacsWithPackages.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16032
+
+This emacs package requires the binary from the external package to be
+in exec-path.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16033
+base-commit: bd1b236f7c72260b3b74244c9998ecd6b204ae8b
