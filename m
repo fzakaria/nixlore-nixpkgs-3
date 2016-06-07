@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell/Stack: terminfo library cannot be built because of missing ncurses
-Date: Tue, 07 Jun 2016 20:59:19 +0000
-Message-ID: <15995.c224412476@nixpkgs.nixlore.dev>
-In-Reply-To: <15995@nixpkgs.nixlore.dev>
-References: <15995@nixpkgs.nixlore.dev>
+Subject: Re: Both gccCrossStageStatic and gccCrossStageFinal don't build
+Date: Tue, 07 Jun 2016 21:17:47 +0000
+Message-ID: <16014.c224417406@nixpkgs.nixlore.dev>
+In-Reply-To: <16014@nixpkgs.nixlore.dev>
+References: <16014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15995#issuecomment-224412476
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16014#issuecomment-224417406
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @peti
+I can build U-Boot (for Wandboard) with #15867 successfully, never tried kernel builds but I think someone successfully used them ~6 months ago or so.
