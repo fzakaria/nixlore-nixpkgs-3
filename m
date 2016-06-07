@@ -1,15 +1,15 @@
-From: "freuk" <freuk@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ncurses, Opam: linking issues
-Date: Tue, 07 Jun 2016 16:30:40 +0000
-Message-ID: <16035.c224336972@nixpkgs.nixlore.dev>
-In-Reply-To: <16035@nixpkgs.nixlore.dev>
-References: <16035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icon: Init at 9.5.1
+Date: Tue, 07 Jun 2016 16:51:14 +0000
+Message-ID: <16036.c224343023@nixpkgs.nixlore.dev>
+In-Reply-To: <16036@nixpkgs.nixlore.dev>
+References: <16036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16035#issuecomment-224336972
-X-GitHub-Login: freuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16036#issuecomment-224343023
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your fast work -- ocamlfind compiles fine using opam with this nix environment so far. Cheers!
+@hrdinka I have updated the attribute to `icon-lang` is this what you meant?
