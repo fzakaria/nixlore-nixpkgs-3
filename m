@@ -1,25 +1,66 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: php 5.5 and 7.0 have no binary substitutes
-Date: Wed, 08 Jun 2016 11:05:50 +0000
-Message-ID: <16068@nixpkgs.nixlore.dev>
+Subject: Re: Can't start gdm with gnome 3.20
+Date: Wed, 08 Jun 2016 11:23:36 +0000
+Message-ID: <16063.c224561235@nixpkgs.nixlore.dev>
+In-Reply-To: <16063@nixpkgs.nixlore.dev>
+References: <16063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16068
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16063#issuecomment-224561235
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+My configuration is now limited to the following, and it still doesn't work (if I replace `gnome3_20` by `gnome3_18`, I can see GDM without problem). The only difference I see with `gnome3_20-gdm.nix` is the autologin.
+``` nix
+{ config, pkgs, ... }:
 
-php [5.5](http://hydra.nixos.org/search?query=php55) and [7.0](http://hydra.nixos.org/search?query=php70) are not built on Hydra and thus have no binary substitutes.
-### Steps to reproduce
+{
 
-`nix-shell -p php70` or `nix-shell -p php56` will trigger a source build.
-## Technical details
-- System: NixOS 16.09pre84171.6d16979 (Flounder)
-- Nix version: 1.11.2
-- Nixpkgs version: 16.09pre84171.6d16979
+  imports =
+    [ # Include the results of the hardware scan.
+      ./hardware-configuration.nix
+    ];
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16068
+  boot = {
+    loader = {
+      systemd-boot.enable = true;
+      efi.canTouchEfiVariables = true;
+      grub.device = "/dev/sda";
+    };
+  };
+
+  fileSystems."/home" =
+    { device = "/dev/disk/by-label/HOME";
+      fsType = "ext4";
+    };
+
+  environment.gnome3.packageSet = pkgs.gnome3_20;
+
+  nixpkgs.config.allowUnfree = true;
+
+  services = {
+    journald.rateLimitBurst = 0;
+    journald.rateLimitInterval = "0";
+
+    xserver.enable = true;
+
+    xserver.displayManager.gdm.enable = true;
+    xserver.desktopManager.gnome3.enable = true;
+  };
+
+  # Make sure the only way to add users/groups is to change this file
+  users.mutableUsers = false;
+
+  # Add myself as a super user
+  users.extraUsers.cassou = {
+    isNormalUser = true;
+    uid = 1000;
+    home = "/home/cassou";
+    description = "Damien Cassou";
+    extraGroups = [ "wheel" "networkmanager" "vboxusers" "docker" "audio" ];
+    hashedPassword = "<something here>";
+  };
+}
+```
