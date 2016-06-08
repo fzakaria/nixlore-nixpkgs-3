@@ -1,15 +1,31 @@
-From: "rushmorem" <rushmorem@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atom: patchelf ctags binary
-Date: Wed, 08 Jun 2016 16:57:50 +0000
-Message-ID: <16056.merged.1465405070@nixpkgs.nixlore.dev>
-In-Reply-To: <16056@nixpkgs.nixlore.dev>
-References: <16056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gephi: init at 0.9.1
+Date: Wed, 08 Jun 2016 18:01:58 +0000
+Message-ID: <16071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16056
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16071
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c8a8808ba196bfbd44d4e2c9606f93a57fff29c.
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16071
+base-commit: 1201cc569cfbce66d39b748af40e94498f97b899
