@@ -1,15 +1,16 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "mstarzyk" <mstarzyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The hydra module in Nixpkgs doesn't honor the "port" option
-Date: Wed, 08 Jun 2016 22:00:36 +0000
-Message-ID: <16074.c224743063@nixpkgs.nixlore.dev>
-In-Reply-To: <16074@nixpkgs.nixlore.dev>
-References: <16074@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_haskellPackages.timezone-series:_Add_support_fo?= =?utf-8?q?r_time-1.6_-_applied_p=E2=80=A6?=
+Date: Wed, 08 Jun 2016 22:05:48 +0000
+Message-ID: <16080.c224744263@nixpkgs.nixlore.dev>
+In-Reply-To: <16080@nixpkgs.nixlore.dev>
+References: <16080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16074#issuecomment-224743063
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16080#issuecomment-224744263
+X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unknown option should result in the system exiting with exit status 1, IMHO.
+Yes Sir :) 
+Fixed.
