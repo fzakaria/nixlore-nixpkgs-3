@@ -1,39 +1,19 @@
-From: "uwap" <me@uwap.name>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Change default to postfix default.
-Date: Wed, 08 Jun 2016 22:30:53 +0000
-Message-ID: <16082.patch.1e72706d667f@nixpkgs.nixlore.dev>
-In-Reply-To: <16082@nixpkgs.nixlore.dev>
-References: <16082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factor-lang: Init at 0.97
+Date: Wed, 08 Jun 2016 23:07:40 +0000
+Message-ID: <16059.c224758004@nixpkgs.nixlore.dev>
+In-Reply-To: <16059@nixpkgs.nixlore.dev>
+References: <16059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16082/commits/1e72706d667f33d5282d4a8f519d32837b3aa8bd
-X-GitHub-Login: uwap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16059#issuecomment-224758004
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/mail/postfix.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+This failed to build for me locally. I'm getting the following error:-
 
-diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-index c97aad774196..cdde41446224 100644
---- a/nixos/modules/services/mail/postfix.nix
-+++ b/nixos/modules/services/mail/postfix.nix
-@@ -210,10 +210,15 @@ in
- 
-       submissionOptions = mkOption {
-         type = types.attrs;
--        default = {};
-+        default = { "smtpd_tls_security_level" = "encrypt";
-+                    "smtpd_sasl_auth_enable" = "yes";
-+                    "smtpd_client_restrictions" = "permit_sasl_authenticated,reject";
-+                    "milter_macro_daemon_name" = "ORIGINATING";
-+                  };
-         description = "Options for the submission config in master.cf";
-         example = { "smtpd_tls_security_level" = "encrypt";
-                     "smtpd_sasl_auth_enable" = "yes";
-+                    "smtpd_sasl_type" = "dovecot";
-                     "smtpd_client_restrictions" = "permit_sasl_authenticated,reject";
-                     "milter_macro_daemon_name" = "ORIGINATING";
-                   };
+```
+error: Package ‘factor-lang-0.97’ in ‘/tmp/nixpkgs/pkgs/development/compilers/factor-lang/default.nix:98’ is not supported on ‘x86_64-linux’, refusing to evaluate.
+```
