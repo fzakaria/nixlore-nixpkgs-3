@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "flosse" <flosse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pasystray doesn't seem to start in KDE5 in 15.09
-Date: Tue, 31 May 2016 16:22:35 +0000
-Message-ID: <13609.closed.1464711755@nixpkgs.nixlore.dev>
-In-Reply-To: <13609@nixpkgs.nixlore.dev>
-References: <13609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arduino: 1.6.0 -> 1.6.7
+Date: Wed, 08 Jun 2016 11:44:59 +0000
+Message-ID: <13690.c224565437@nixpkgs.nixlore.dev>
+In-Reply-To: <13690@nixpkgs.nixlore.dev>
+References: <13690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13609
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13690#issuecomment-224565437
+X-GitHub-Login: flosse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@joachifm I had not time to fix it.... using VirtualBox + Ubuntu just works ;-)
