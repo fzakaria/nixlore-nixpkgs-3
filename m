@@ -1,20 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ffmpeg 3 is available
-Date: Wed, 08 Jun 2016 11:57:46 +0000
-Message-ID: <16069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdm: 3.14.2 -> 3.20.1
+Date: Wed, 08 Jun 2016 12:16:08 +0000
+Message-ID: <16070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16069
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16070
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ffmpeg 3.0 has been available since Feb 15, and we should package it.
-
-e.g. mpv has some problems loading subtitles (https://github.com/mpv-player/mpv/issues/3222) with the old version.
-
-Also, we should clean up the ffmpeg packaging (https://github.com/NixOS/nixpkgs/issues/15930) in the process.
+This is an attempt to fix issue #16063. According to someone on #gnome, gdm and gnome are developed together and should be updated together. Non-matching versions of gdm and gnome may work, but it's untested.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16069
+GitHub: https://github.com/NixOS/nixpkgs/pull/16070
+base-commit: 964665eb1c75e0bb596e08a92a6c872b5ae06a31
