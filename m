@@ -1,42 +1,29 @@
-From: "Azulinho" <Azulinho@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: packer 0.10.1 build not cooperating
-Date: Wed, 08 Jun 2016 21:16:58 +0000
-Message-ID: <16079@nixpkgs.nixlore.dev>
+Subject: Re: The hydra module in Nixpkgs doesn't honor the "port" option
+Date: Wed, 08 Jun 2016 21:24:00 +0000
+Message-ID: <16074.c224732925@nixpkgs.nixlore.dev>
+In-Reply-To: <16074@nixpkgs.nixlore.dev>
+References: <16074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16079
-X-GitHub-Login: Azulinho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16074#issuecomment-224732925
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+It seems none of the arguments passed are taken in account:
 
-latest master build of packer fails with:
 ```
-builder for ‘/nix/store/r6b32gawq8hlkv0kw79srxagvjwhqmci-go1.6-packer-20160507-4e5f651.drv’ failed with exit code 23
-cannot build derivation ‘/nix/store/ihvwd296r5z27k98b2ikhxn7wfcdjf7m-packer-0.10.1.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/srdn87lbjyf1g9ry1lghqcd15yv10jw1-all.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/srdn87lbjyf1g9ry1lghqcd15yv10jw1-all.drv’ failed
+$ /nix/store/al5xxcdp7750k01wb6zddvckdgc20vjw-hydra-2016-04-15/bin/hydra-server -f -p 8080 --max_spare_servers 5 --max_servers 25 --max_requests 100 --background
+Unknown option: f
+[warn] Unicode::Encoding plugin is auto-applied, please remove this from your appclass and make sure to define "encoding" config
+DEPRECATION WARNING: The Regex dispatch type is deprecated.
+  It is recommended that you convert Regex and LocalRegex 
+  methods to Chained methods. at /nix/store/naxjf7f9370hajz4z0la62fkmrkkrg1i-hydra-perl-deps/lib/perl5/site_perl/5.22.2/Catalyst/DispatchType/Regex.pm line 210.
+2016/06/08-22:23:20 Starman::Server (type Net::Server::PreFork) starting! pid(14866)
+Resolved [*]:3000 to [0.0.0.0]:3000, IPv4
+Binding to TCP port 3000 on host 0.0.0.0 with IPv4
+Setting gid to "498 498 1 57 67 72 498"
+Starman: Accepting connections at http://*:3000/
 ```
-reverting it back to the previous version 0.8.6, works fine
-https://github.com/NixOS/nixpkgs/commit/3aa2992bc10d80ad9a3b3090f6b8ea5a5206f60b
-### Steps to reproduce
-```
-git clone https://github.com/NixOS/nixpkgs.git the_thing
-cd the_thing
-nix-env --show-trace -f $PWD -i packer
-```
-## Technical details
-- System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-  nixos-version
-  16.03.902.a24903b (Emu)
-- Nix version: (run `nix-env --version`)
-  nix-env --version
-  nix-env (Nix) 1.11.2
-- Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-  nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
-  "16.03.902.a24903b"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16079
