@@ -1,46 +1,54 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS build-vm does not know virtualisation.diskSize
-Date: Wed, 08 Jun 2016 20:39:42 +0000
-Message-ID: <16076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kde5: fix plasma build
+Date: Wed, 08 Jun 2016 20:43:39 +0000
+Message-ID: <16077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16076
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16077
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Issue description & Steps to reproduce
-
-On current master (bdb8baf) and at least since 0b3e1f8:
-```
-$ nixos-rebuild build-vm -I nixpkgs=$HOME/projects/nixpkgs
-building Nix...
-error: The option `virtualisation.diskSize' defined in `/home/layus/projects/nix_config/inginious-server.nix' does not exist.
-(use ‘--show-trace’ to show detailed location information)
-error: The option `virtualisation.diskSize' defined in `/home/layus/projects/nix_config/inginious-server.nix' does not exist.
-(use ‘--show-trace’ to show detailed location information)
-building the system configuration...
-# the build proceeds normally from here.
-```
-Importing `<nixos/modules/virtualisation/qemu-vm.nix>` fixes the first part, but breaks the vm build :disappointed:
-```
-building Nix...
-building the system configuration...
-error: The option `virtualisation.writableStore' in `/home/layus/projects/nixpkgs/nixos/modules/virtualisation/qemu-vm.nix' is already declared in `/nix/store/8vs3b5l91pklnczz9rqmmdr5bw32bmnh-nixos-16.09pre82105.7465bcd/nixos/nixos/modules/virtualisation/qemu-vm.nix'.
-(use ‘--show-trace’ to show detailed location information)
-```
-... which is kind of expected.
-
-Importing `<nixpkgs/nixos/modules/virtualisation/qemu-vm.nix>` fixes all the warnings.
-
-Is this the expected behavior? What has changed from one month ago where everything went fine without imports?
-## Technical details
-- nixos-version: 16.09.git.aa8bc97M (Flounder)
-- nix-env --version: nix-env (Nix) 1.11.2
-- nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion: "16.09pre82105.7465bcd"
-
-/cc @nbp as you master the module import system :-).
+###### Motivation for this change
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16076
+
+http://hydra.nixos.org/build/36743787/log/raw
+
+CMake Error at /nix/store/0l3swqskvpqndhcz22qp45x61d34fsxr-cmake-3.4.3/share/cmake-3.4/Modules/CMakeFindDependencyMacro.cmake:65 (find_package):
+  By not providing "FindKF5SysGuard.cmake" in CMAKE_MODULE_PATH this project
+  has asked CMake to find a package configuration file provided by
+  "KF5SysGuard", but CMake did not find one.
+
+  Could not find a package configuration file provided by "KF5SysGuard" with
+  any of the following names:
+
+```
+KF5SysGuardConfig.cmake
+kf5sysguard-config.cmake
+```
+
+  Add the installation prefix of "KF5SysGuard" to CMAKE_PREFIX_PATH or set
+  "KF5SysGuard_DIR" to a directory containing one of the above files.  If
+  "KF5SysGuard" provides a separate development package or SDK, be sure it
+  has been installed.
+Call Stack (most recent call first):
+  /nix/store/ciiwri0pz99kph3qmpsiwhxpxrhxkb1b-plasma-workspace-5.6.4-dev/lib/cmake/LibTaskManager/LibTaskManagerConfig.cmake:71 (find_dependency)
+  CMakeLists.txt:54 (find_package)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16077
+base-commit: bdb8bafd1fb44b5d07fca8f4f2269ffbdf6df711
