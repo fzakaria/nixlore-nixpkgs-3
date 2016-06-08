@@ -1,136 +1,47 @@
-From: "Rahul Gopinath" <gopinath@eecs.oregonstate.edu>
+From: "aflatter" <aflatter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] factor-lang: Init at 0.98
-Date: Wed, 08 Jun 2016 05:53:09 +0000
-Message-ID: <16059.patch.51a7260fba63@nixpkgs.nixlore.dev>
-In-Reply-To: <16059@nixpkgs.nixlore.dev>
-References: <16059@nixpkgs.nixlore.dev>
+Subject: flow crashes on OS X
+Date: Wed, 08 Jun 2016 07:51:15 +0000
+Message-ID: <16060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16059/commits/51a7260fba63167bd17d58631fa0991029521841
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16060
+X-GitHub-Login: aflatter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Factor is a concatenative, stack-based programming language.
----
- .../compilers/factor-lang/default.nix         | 94 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +
- 2 files changed, 98 insertions(+)
- create mode 100644 pkgs/development/compilers/factor-lang/default.nix
+## Issue description
 
-diff --git a/pkgs/development/compilers/factor-lang/default.nix b/pkgs/development/compilers/factor-lang/default.nix
-new file mode 100644
-index 000000000000..6b7096dad723
---- /dev/null
-+++ b/pkgs/development/compilers/factor-lang/default.nix
-@@ -0,0 +1,94 @@
-+{ stdenv, fetchurl, fetchFromGitHub, glib, glibc, git,
-+  rlwrap, curl, pkgconfig, perl, makeWrapper, tzdata, ncurses,
-+  libX11, pango, cairo, gtk2, gdk_pixbuf, gtkglext,
-+  mesa, libXmu, libXt, libICE, libSM }:
-+
-+stdenv.mkDerivation rec {
-+  name = "factor-lang-${version}";
-+  version = "0.97";
-+  rev = "eb3ca179740e6cfba696b55a999caa13369e6182";
-+
-+  src = fetchFromGitHub {
-+    owner = "factor";
-+    repo = "factor";
-+    rev = rev;
-+    sha256 = "16zlbxbad3d19jq01nk824i19bypqzn8l3yfxys40z06vjjncapd";
-+  };
-+
-+  factorimage = fetchurl {
-+    url = http://downloads.factorcode.org/releases/0.97/factor-linux-x86-64-0.97.tar.gz;
-+    sha256 = "06y125c8vbng54my5fxdr3crpxkvhhcng2n35cxddd3wcg6vhxhp";
-+    name = "factorimage";
-+  };
-+
-+  buildInputs = [ git rlwrap curl pkgconfig perl makeWrapper
-+    libX11 pango cairo gtk2 gdk_pixbuf gtkglext
-+    mesa libXmu libXt libICE libSM ];
-+
-+  buildPhase = ''
-+    make $(bash ./build-support/factor.sh make-target) GIT_LABEL=heads/master-${rev}
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin $out/lib/factor
-+    # First, get a workable image. Unfortunately, no boot-image
-+    # is available with release info. So fetch a released image.
-+    # The released image has library path info embedded, so we
-+    # have to first recreate the boot image with Nix paths, and
-+    # then use it to build the Nix release image.
-+    zcat ${factorimage} | (cd $out/lib && tar -xvpf - factor/factor.image )
-+
-+    cp -r basis core extra unmaintained $out/lib/factor
-+
-+    # Factor uses the home directory for cache during compilation.
-+    # We cant have that. So set it to $TMPDIR/.home
-+    export HOME=$TMPDIR/.home && mkdir -p $HOME
-+
-+    # there is no ld.so.cache in NixOS so we construct one
-+    # out of known libraries. The side effect is that find-lib
-+    # will work only on the known libraries. There does not seem
-+    # to be a generic solution here.
-+    find $(echo ${stdenv.lib.makeLibraryPath [
-+        glib libX11 pango cairo gtk2 gdk_pixbuf gtkglext
-+        mesa libXmu libXt libICE libSM ]} | sed -e 's#:# #g') -name \*.so.\* > $TMPDIR/so.lst
-+
-+    (echo $(cat $TMPDIR/so.lst | wc -l) "libs found in cache \`/etc/ld.so.cache'";
-+    for l in $(<$TMPDIR/so.lst);
-+    do
-+      echo "	$(basename $l) (libc6,x86-64) => $l";
-+    done)> $out/lib/factor/ld.so.cache
-+
-+    sed -ie "s#/sbin/ldconfig -p#cat $out/lib/factor/ld.so.cache#g" \
-+      $out/lib/factor/basis/alien/libraries/finder/linux/linux.factor
-+
-+    sed -ie 's#/usr/share/zoneinfo/#${tzdata}/share/zoneinfo/#g' \
-+      $out/lib/factor/extra/tzinfo/tzinfo.factor
-+
-+    sed -ie 's#/usr/share/terminfo#${ncurses}/share/terminfo#g' \
-+      $out/lib/factor/extra/terminfo/terminfo.factor
-+
-+    cp ./factor $out/bin
-+    wrapProgram $out/bin/factor --prefix LD_LIBRARY_PATH : \
-+      "${stdenv.lib.makeLibraryPath [ glib
-+        libX11 pango cairo gtk2 gdk_pixbuf gtkglext
-+        mesa libXmu libXt libICE libSM ]}"
-+
-+    sed -ie 's#/bin/.factor-wrapped#/lib/factor/factor#g' $out/bin/factor
-+    mv $out/bin/.factor-wrapped $out/lib/factor/factor
-+
-+    # make a new bootstrap image
-+    (cd $out/bin && ./factor  -script -e='"unix-x86.64" USING: system bootstrap.image memory ; make-image save 0 exit' )
-+    mv $out/lib/factor/boot.unix-x86.64.image $out/lib/factor/factor.image
-+    # now make the full system image, it overwrites $out/lib/factor/factor.image
-+    $out/bin/factor -i=$out/lib/factor/factor.image
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://factorcode.org;
-+    license = licenses.bsd2;
-+    description = "A concatenative, stack-based programming language";
-+
-+    maintainers = [ maintainers.vrthra ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9cead489cf25..be992fdc7373 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6921,6 +6921,10 @@ in
- 
-   faad2 = callPackage ../development/libraries/faad2 { };
- 
-+  factor-lang = callPackage ../development/compilers/factor-lang {
-+    inherit (pkgs.gnome) gtkglext;
-+  };
-+
-   farbfeld = callPackage ../development/libraries/farbfeld { };
- 
-   farsight2 = callPackage ../development/libraries/farsight2 { };
+The flow type checker does not run on OS X.
+
+```
+$ flow server
+[2016-06-08 09:49:02] Initializing Server (This might take some time)
+[2016-06-08 09:49:02] executable=/nix/store/vc9wczr2pvaj27420mj8snpigka3hr6j-flow-0.22.1/bin/flow
+[2016-06-08 09:49:02] version=0.22.1
+[2016-06-08 09:49:02] Parsing
+[2016-06-08 09:49:02] Building package heap
+[2016-06-08 09:49:02] Running local inference
+[2016-06-08 09:49:02] Re-resolving directly dependent files
+[2016-06-08 09:49:02] Calculating dependencies
+[2016-06-08 09:49:02] Merging
+[2016-06-08 09:49:02] Done
+[2016-06-08 09:49:02] Server is READY
+[2016-06-08 09:49:02] Took 0.631879 seconds to initialize.
+Fatal error: exception End_of_file
+```
+
+I tried upgrading to a newer version. `0.24.2` successfully built, but showed the same behaviour. More recent versions would not build at all.
+### Steps to reproduce
+1. `nix-env -i flow`
+2. `mkdir tmp && cd tmp`
+3. `flow init`
+4. `touch foo.js`
+5. `flow server`
+## Technical details
+- System: OS X 10.11.5
+- Nix version: 1.11.2
+- Nixpkgs version: 16.09pre83147.df89584
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16060
