@@ -1,15 +1,15 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gephi: init at 0.9.1
-Date: Wed, 08 Jun 2016 18:13:41 +0000
-Message-ID: <16071.c224680037@nixpkgs.nixlore.dev>
-In-Reply-To: <16071@nixpkgs.nixlore.dev>
-References: <16071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdm: 3.14.2 -> 3.20.1
+Date: Wed, 08 Jun 2016 18:36:32 +0000
+Message-ID: <16070.c224686846@nixpkgs.nixlore.dev>
+In-Reply-To: <16070@nixpkgs.nixlore.dev>
+References: <16070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16071#issuecomment-224680037
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16070#issuecomment-224686846
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a small issue, which is that ideally the license would be (gpl v3 OR cddl 1.0), since that's what gephi is licensed under ([license](https://github.com/gephi/gephi/blob/master/COPYING.txt)). But I'm not sure what the right way to do that is.
+This looks good to me. I had a branch enabling Wayland support with the old GDM but I can rebase that onto this.
