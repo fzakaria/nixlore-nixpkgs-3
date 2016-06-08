@@ -1,66 +1,17 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "maurer" <maurer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't start gdm with gnome 3.20
-Date: Wed, 08 Jun 2016 11:23:36 +0000
-Message-ID: <16063.c224561235@nixpkgs.nixlore.dev>
-In-Reply-To: <16063@nixpkgs.nixlore.dev>
-References: <16063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] piqi-ocaml: 0.7.4 -> 0.7.5
+Date: Wed, 08 Jun 2016 11:34:57 +0000
+Message-ID: <16062.c224563404@nixpkgs.nixlore.dev>
+In-Reply-To: <16062@nixpkgs.nixlore.dev>
+References: <16062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16063#issuecomment-224561235
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16062#issuecomment-224563404
+X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My configuration is now limited to the following, and it still doesn't work (if I replace `gnome3_20` by `gnome3_18`, I can see GDM without problem). The only difference I see with `gnome3_20-gdm.nix` is the autologin.
-``` nix
-{ config, pkgs, ... }:
+@vbgl Thanks! I actually have these in a local tree, but since I did the bump trying to see if it would fix another issue with the package, and it didn't, I hadn't gotten around to sending a PR. Specifically, in botht the previous version of the package and this one, `piqilib.cma` is missing, causing issues with bytecode linking.
 
-{
-
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
-
-  boot = {
-    loader = {
-      systemd-boot.enable = true;
-      efi.canTouchEfiVariables = true;
-      grub.device = "/dev/sda";
-    };
-  };
-
-  fileSystems."/home" =
-    { device = "/dev/disk/by-label/HOME";
-      fsType = "ext4";
-    };
-
-  environment.gnome3.packageSet = pkgs.gnome3_20;
-
-  nixpkgs.config.allowUnfree = true;
-
-  services = {
-    journald.rateLimitBurst = 0;
-    journald.rateLimitInterval = "0";
-
-    xserver.enable = true;
-
-    xserver.displayManager.gdm.enable = true;
-    xserver.desktopManager.gnome3.enable = true;
-  };
-
-  # Make sure the only way to add users/groups is to change this file
-  users.mutableUsers = false;
-
-  # Add myself as a super user
-  users.extraUsers.cassou = {
-    isNormalUser = true;
-    uid = 1000;
-    home = "/home/cassou";
-    description = "Damien Cassou";
-    extraGroups = [ "wheel" "networkmanager" "vboxusers" "docker" "audio" ];
-    hashedPassword = "<something here>";
-  };
-}
-```
+P.S. github doesn't seem to have PMs, but are you working on anything related to bumping the Jane Street libraries to 113.33.03? This is a bigger change than usual for them b/c it swaps build rules and switches to extension points. I've got some hacky stuff working at https://github.com/maurer/nixlocal/tree/master/pkgs/ocaml if you're interested in trying to test it for nixpkgs breakage and similar, otherwise it might be a couple weeks before I find the time to get it cleaned up and PR'd to nixpkgs.
