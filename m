@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "christianlask" <christianlask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ktikz: init at 0.10
-Date: Wed, 08 Jun 2016 16:18:29 +0000
-Message-ID: <15647.c224644344@nixpkgs.nixlore.dev>
-In-Reply-To: <15647@nixpkgs.nixlore.dev>
-References: <15647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabar: init at 0.4.0
+Date: Wed, 08 Jun 2016 16:36:23 +0000
+Message-ID: <15945.c224649502@nixpkgs.nixlore.dev>
+In-Reply-To: <15945@nixpkgs.nixlore.dev>
+References: <15945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15647#issuecomment-224644344
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15945#issuecomment-224649502
+X-GitHub-Login: christianlask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @layus
+@obadz Done well, thank you for fixing up & merging.
