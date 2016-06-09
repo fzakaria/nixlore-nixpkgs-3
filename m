@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildEnv.pl problems
-Date: Thu, 09 Jun 2016 12:30:42 +0000
-Message-ID: <16048.c224880333@nixpkgs.nixlore.dev>
-In-Reply-To: <16048@nixpkgs.nixlore.dev>
-References: <16048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/78] Rework goPackages
+Date: Thu, 09 Jun 2016 12:38:35 +0000
+Message-ID: <16017.c224882020@nixpkgs.nixlore.dev>
+In-Reply-To: <16017@nixpkgs.nixlore.dev>
+References: <16017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16048#issuecomment-224880333
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017#issuecomment-224882020
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error is _not_ during building binutils. It's during `buildEnv`: probably some bug in it triggered by the combination you've installed by `nix-env`. The bug is probably "portable". IIRC there were problems if there's a symlink-directory collision. Note that `buildEnv` is about to [get rewritten](https://github.com/NixOS/nix/issues/341) soonish and you're affected by the copy living in a different repository.
+@zimbatm `git-lfs` fails on master too. I think its related to https://github.com/NixOS/nixpkgs/pull/16042. I reverted it to Go 1.5 for a quick fix.
+It also strange that travis built it on my fork without errors :/ Overall I'm not very pleased how nixpkgs CI builds works on travis. This could be my next target in nixpkgs ;)
