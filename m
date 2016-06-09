@@ -1,41 +1,59 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] kernel: unconditionally disable /dev/kmem
-Date: Thu, 09 Jun 2016 23:36:23 +0000
-Message-ID: <16107.patch.d8e4432fe26c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] kernel: set virtualization options regardless of grsec
+Date: Thu, 09 Jun 2016 23:36:24 +0000
+Message-ID: <16107.patch.4ae5eb97f122@nixpkgs.nixlore.dev>
 In-Reply-To: <16107@nixpkgs.nixlore.dev>
 References: <16107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16107/commits/d8e4432fe26c2b9aaa4eedfb17d77d0cbd9492cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16107/commits/4ae5eb97f12218525ebb3657b311ac52e21c8418
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was presumably set for grsecurity compatibility, but now appears
-redundant.  Grsecurity does not expect nor require /dev/kmem to be
-present and so it makes little sense to continue making its inclusion in
-the standard kernel dependent on grsecurity.
+Per my own testing, the NixOS grsecurity kernel works both as a
+KVM-based virtualisation host and guest; there appears to be no good
+reason to making these conditional on `features.grsecurity`.
 
-More generally, given the large number of possible grsecurity
-configurations, it is unclear what `features.grsecurity` even
-*means* and its use should be discouraged.
+More generally, it's unclear what `features.grsecurity` *means*. If
+someone configures a grsecurity kernel in such a fashion that it breaks
+KVM support, they should know to disable KVM themselves.
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/common-config.nix | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 3ce65a3f6e18..bd0bd1424865 100644
+index bd0bd1424865..624d380fe568 100644
 --- a/pkgs/os-specific/linux/kernel/common-config.nix
 +++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -261,9 +261,7 @@ with stdenv.lib;
-   # Security related features.
-   STRICT_DEVMEM y # Filter access to /dev/mem
-   SECURITY_SELINUX_BOOTPARAM_VALUE 0 # Disable SELinux by default
--  ${optionalString (!(features.grsecurity or false)) ''
--    DEVKMEM n # Disable /dev/kmem
+@@ -420,13 +420,11 @@ with stdenv.lib;
+ 
+   # Virtualisation.
+   PARAVIRT? y
+-  ${optionalString (!(features.grsecurity or false))
+-    (if versionAtLeast version "3.10" then ''
+-      HYPERVISOR_GUEST y
+-    '' else ''
+-      PARAVIRT_GUEST? y
+-    '')
+-  }
++  ${if versionAtLeast version "3.10" then ''
++    HYPERVISOR_GUEST y
++  '' else ''
++    PARAVIRT_GUEST? y
++  ''}
+   KVM_APIC_ARCHITECTURE y
+   KVM_ASYNC_PF y
+   ${optionalString (versionOlder version "3.7") ''
+@@ -441,9 +439,7 @@ with stdenv.lib;
+   ${optionalString (versionAtLeast version "4.0") ''
+     KVM_GENERIC_DIRTYLOG_READ_PROTECT y
+   ''}
+-  ${optionalString (!features.grsecurity or true) ''
+-    KVM_GUEST y
 -  ''}
-+  DEVKMEM n # Disable /dev/kmem
-   ${if versionOlder version "3.14" then ''
-     CC_STACKPROTECTOR? y # Detect buffer overflows on the stack
-   '' else ''
++  KVM_GUEST y
+   KVM_MMIO y
+   ${optionalString (versionAtLeast version "3.13") ''
+     KVM_VFIO y
