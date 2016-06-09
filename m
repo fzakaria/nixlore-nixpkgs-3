@@ -1,31 +1,31 @@
 From: "rushmorem" <rushmore@webenchanter.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] go: make 1.6 default
-Date: Thu, 09 Jun 2016 16:27:53 +0000
-Message-ID: <16093.patch.2a258d13ade7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] storebrowse: mark broken
+Date: Thu, 09 Jun 2016 16:27:54 +0000
+Message-ID: <16093.patch.6e709b180e83@nixpkgs.nixlore.dev>
 In-Reply-To: <16093@nixpkgs.nixlore.dev>
 References: <16093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16093/commits/2a258d13ade7533aa37bffcdd2ce0cea67309483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16093/commits/6e709b180e83c275f49ba0520e598509c2827abe
 X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+`storebrowse` depends on https://code.google.com/archive/p/gosqlite/
+which leads to gosqlite.googlecode.com/hg/sqlite which now 404s.
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/system/storebrowse/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f0f815c893ac..e63123688967 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4549,7 +4549,7 @@ in
-     inherit (darwin.apple_sdk.frameworks) Security Foundation;
+diff --git a/pkgs/tools/system/storebrowse/default.nix b/pkgs/tools/system/storebrowse/default.nix
+index aa510a28c231..40332f7b0d44 100644
+--- a/pkgs/tools/system/storebrowse/default.nix
++++ b/pkgs/tools/system/storebrowse/default.nix
+@@ -41,5 +41,6 @@ stdenv.mkDerivation rec {
+   meta = {
+     homepage = http://viric.name/cgi-bin/storebrowse;
+     license = stdenv.lib.licenses.agpl3Plus;
++    broken = true;
    };
- 
--  go = self.go_1_5;
-+  go = self.go_1_6;
- 
-   go-repo-root = (callPackage ../development/tools/go-repo-root { }).bin;
- 
+ }
