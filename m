@@ -1,29 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bug report instructions are flawed
-Date: Thu, 09 Jun 2016 08:30:44 +0000
-Message-ID: <16081.c224831998@nixpkgs.nixlore.dev>
-In-Reply-To: <16081@nixpkgs.nixlore.dev>
-References: <16081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factor-lang: Init at 0.97
+Date: Thu, 09 Jun 2016 08:32:03 +0000
+Message-ID: <16059.c224832261@nixpkgs.nixlore.dev>
+In-Reply-To: <16059@nixpkgs.nixlore.dev>
+References: <16059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16081#issuecomment-224831998
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16059#issuecomment-224832261
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After you installed Nix, there was a message to source `~/.nix-profile/etc/profile.d/nix.sh`. Did you do it?
-
-Nix installer adds this to ~/.bash_profile
-```
-if [ -e /home/ec2-user/.nix-profile/etc/profile.d/nix.sh ]; then . /home/ec2-user/.nix-profile/etc/profile.d/nix.sh; fi # added by Nix installer
-```
-which in result sets $NIX_PATH
-```
-if [ -n "$HOME" ]; then
-    # Append ~/.nix-defexpr/channels/nixpkgs to $NIX_PATH so that
-    # <nixpkgs> paths work when the user has fetched the Nixpkgs
-    # channel.
-    export NIX_PATH=${NIX_PATH:+$NIX_PATH:}nixpkgs=$HOME/.nix-defexpr/channels/nixpkgs
-```
-This is at least for me.
+Thank you. It's building now. I will merge it if it finishes successfully.
