@@ -1,40 +1,37 @@
-From: "Stefan Junker" <mail@stefanjunker.de>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rkt: 1.7.0 -> 1.8.0
-Date: Thu, 09 Jun 2016 23:29:36 +0000
-Message-ID: <16106.patch.42b3156b4e00@nixpkgs.nixlore.dev>
-In-Reply-To: <16106@nixpkgs.nixlore.dev>
-References: <16106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] Rework grsecurity support
+Date: Thu, 09 Jun 2016 23:36:22 +0000
+Message-ID: <16107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16106/commits/42b3156b4e005aae743caee3547f700d8b77188e
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16107
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/rkt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/virtualization/rkt/default.nix b/pkgs/applications/virtualization/rkt/default.nix
-index 2440d54f6920..e602688b8cef 100644
---- a/pkgs/applications/virtualization/rkt/default.nix
-+++ b/pkgs/applications/virtualization/rkt/default.nix
-@@ -11,7 +11,7 @@ let
-   stage1Flavours = [ "coreos" "fly" "host" ];
- 
- in stdenv.mkDerivation rec {
--  version = "1.7.0";
-+  version = "1.8.0";
-   name = "rkt-${version}";
-   BUILDDIR="build-${name}";
- 
-@@ -19,7 +19,7 @@ in stdenv.mkDerivation rec {
-       rev = "v${version}";
-       owner = "coreos";
-       repo = "rkt";
--      sha256 = "1ds063q205p5fbahl2qqawhav1fkcvs9ynh80j8g0h9ls0bbv8j7";
-+      sha256 = "0n4xjvvvkqk83npiqz13cv82lmnsqpzzyjc03lyz6svw2pdszmhd";
-   };
- 
-   stage1BaseImage = fetchurl {
+Make grsecurity easier to use on NixOS: reduce the number of options and tune for desktop use, with minimal configuration.
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] OS X
+  - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I'm at a point where I spend more time fixing merge conflicts than adding features, so probably a good time to propose it. See commits for details. I've tested this quite extensively, but it's a bit "opinionated", I guess, so may not be to everyone's tastes.
+
+I've drafted a chapter on configuration & some release notes, but will tinker some more with them before integration.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16107
+base-commit: 3123c7df37ac2fa69bc3fa4c561ac94d529d2fc5
