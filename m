@@ -1,49 +1,29 @@
-From: "angrygoats" <angrygoats@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OCaml findlib doesn't install topfind
-Date: Thu, 09 Jun 2016 08:20:48 +0000
-Message-ID: <16085@nixpkgs.nixlore.dev>
+Subject: Re: Bug report instructions are flawed
+Date: Thu, 09 Jun 2016 08:30:44 +0000
+Message-ID: <16081.c224831998@nixpkgs.nixlore.dev>
+In-Reply-To: <16081@nixpkgs.nixlore.dev>
+References: <16081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16085
-X-GitHub-Login: angrygoats
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16081#issuecomment-224831998
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+After you installed Nix, there was a message to source `~/.nix-profile/etc/profile.d/nix.sh`. Did you do it?
 
-It seems that findlib doesn't install topfind even though the package implies it should [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/ocaml/findlib/install_topfind.patch) in this patch. This is a problem, utop with `Core.Std` requires it.
-### Steps to reproduce
-
-My nix config is available [here](https://github.com/angrygoats/essentials/blob/master/nix/development/default.nix) for my development software. 
-
-The relevant packages are installed as follows:
-
+Nix installer adds this to ~/.bash_profile
 ```
- ocaml                                        
- ocamlPackages.findlib              
- ocamlPackages.ocaml_lwt       
- ocamlPackages.ocaml_oasis     
- ocamlPackages.utop                 
+if [ -e /home/ec2-user/.nix-profile/etc/profile.d/nix.sh ]; then . /home/ec2-user/.nix-profile/etc/profile.d/nix.sh; fi # added by Nix installer
 ```
-
-Now create a `.ocamlinit` in your root directory (`~`) and place the following in it:
-
+which in result sets $NIX_PATH
 ```
-#use "topfind";;
-#thread;;
-#camlp4o;;
-#require "core.top";;
-#require "core.syntax";;
+if [ -n "$HOME" ]; then
+    # Append ~/.nix-defexpr/channels/nixpkgs to $NIX_PATH so that
+    # <nixpkgs> paths work when the user has fetched the Nixpkgs
+    # channel.
+    export NIX_PATH=${NIX_PATH:+$NIX_PATH:}nixpkgs=$HOME/.nix-defexpr/channels/nixpkgs
 ```
-
-Now, type `ocaml`. You will be greeted by:
-
-`Cannot find file topfind.`
-## Technical details
-- System: 16.03.898.3111985 (Emu)
-- Nix version:  nix-env (Nix) 1.11.2
-- Nixpkgs version: "16.03.898.3111985"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16085
+This is at least for me.
