@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] INGInious: provide a NixOS module
-Date: Thu, 09 Jun 2016 08:58:02 +0000
-Message-ID: <16086.c224838020@nixpkgs.nixlore.dev>
-In-Reply-To: <16086@nixpkgs.nixlore.dev>
-References: <16086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factor-lang: Init at 0.97
+Date: Thu, 09 Jun 2016 09:24:53 +0000
+Message-ID: <16059.merged.1465464293@nixpkgs.nixlore.dev>
+In-Reply-To: <16059@nixpkgs.nixlore.dev>
+References: <16059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16086#issuecomment-224838020
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16059
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @edolstra, @bjornfor and @offlinehacker to be potential reviewers
+Merged into master as 3871831b37ec94cbbae89863de7da0b21090f4b6.
