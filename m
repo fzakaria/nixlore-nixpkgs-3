@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Default fonts configuration not working
-Date: Thu, 09 Jun 2016 16:39:54 +0000
-Message-ID: <16026.c224953566@nixpkgs.nixlore.dev>
-In-Reply-To: <16026@nixpkgs.nixlore.dev>
-References: <16026@nixpkgs.nixlore.dev>
+Subject: Re: Question: System configuration
+Date: Thu, 09 Jun 2016 17:56:13 +0000
+Message-ID: <16000.c224975538@nixpkgs.nixlore.dev>
+In-Reply-To: <16000@nixpkgs.nixlore.dev>
+References: <16000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16026#issuecomment-224953566
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16000#issuecomment-224975538
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ericsagnes With `<alias binding="strong">` it works.
+@danbst Interesting example. 
+
+I have no idea what you meant by "There is an authority, that defines what parts of a system should be available to all NixOS users.". Can you explain what you meant?
