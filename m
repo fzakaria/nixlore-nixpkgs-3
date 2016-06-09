@@ -1,16 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad: add package
-Date: Thu, 09 Jun 2016 10:09:56 +0000
-Message-ID: <16073.c224853595@nixpkgs.nixlore.dev>
-In-Reply-To: <16073@nixpkgs.nixlore.dev>
-References: <16073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] io: 2013.12.04 -> 2015.11.11
+Date: Thu, 09 Jun 2016 10:13:00 +0000
+Message-ID: <16061.c224854235@nixpkgs.nixlore.dev>
+In-Reply-To: <16061@nixpkgs.nixlore.dev>
+References: <16061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16073#issuecomment-224853595
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16061#issuecomment-224854235
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's funny that I've started to work on it after I tried to create nomad package for Nix many months ago. It was a nightmare back then.
-This PR also show that `GOVENDORINGEXPERIMENT` changed a lot on how easy new go packages can be introduced now.
+If you're on NixOS, I think you must configure the Nix daemon to use sandboxing, passing it via command line won't suffice.
