@@ -1,25 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Grey screen SDDM at fcb0023
-Date: Thu, 09 Jun 2016 16:59:07 +0000
-Message-ID: <16094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] INGInious: provide a NixOS module
+Date: Thu, 09 Jun 2016 17:02:59 +0000
+Message-ID: <16086.c224960238@nixpkgs.nixlore.dev>
+In-Reply-To: <16086@nixpkgs.nixlore.dev>
+References: <16086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16094
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16086#issuecomment-224960238
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+The build will fail as PyLTI is not working with pytest_29, but it is "not my fault" :wink: Is there some way to fix it ? Anway, I made all the requested changes.
 
-Instead of seeing SDDM I get a light grey screen.
-### Steps to reproduce
-
-Enable `kde5` and `sddm`.
-## Technical details
-- NixOS at fcb0023
-
-cc @ttuegel @abbradar
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16094
+@groxxda Would you mind looking at 6440241 again ?
