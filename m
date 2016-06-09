@@ -1,15 +1,33 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] klavaro: 3.01 -> 3.02
-Date: Thu, 09 Jun 2016 21:46:04 +0000
-Message-ID: <16097.c225036552@nixpkgs.nixlore.dev>
-In-Reply-To: <16097@nixpkgs.nixlore.dev>
-References: <16097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rebol: init at 3-alpha
+Date: Thu, 09 Jun 2016 21:52:05 +0000
+Message-ID: <16102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16097#issuecomment-225036552
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16102
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of course @joachifm.
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Rebol is an ultra high-level homoiconic language.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16102
+base-commit: 96066935f27330fef376202482d495f55e57f0f6
