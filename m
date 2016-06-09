@@ -1,15 +1,16 @@
-From: "TikhonJelvis" <TikhonJelvis@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linker errors in haskell.packages.ghc7103.generic-deriving
-Date: Thu, 09 Jun 2016 04:00:54 +0000
-Message-ID: <15916.c224794789@nixpkgs.nixlore.dev>
-In-Reply-To: <15916@nixpkgs.nixlore.dev>
-References: <15916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita: init at 3.0
+Date: Thu, 09 Jun 2016 08:12:46 +0000
+Message-ID: <15891.c224828240@nixpkgs.nixlore.dev>
+In-Reply-To: <15891@nixpkgs.nixlore.dev>
+References: <15891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15916#issuecomment-224794789
-X-GitHub-Login: TikhonJelvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15891#issuecomment-224828240
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any workaround for this? I just ran into this problem, and the issue linked in the previous comment leads to a 404 page.
+5.6.1 is there
+http://blog.qt.io/blog/2016/06/08/qt-5-6-1-released/
