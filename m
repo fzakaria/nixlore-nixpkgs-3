@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "uwap" <uwap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft: use icon in jar
-Date: Thu, 09 Jun 2016 14:06:55 +0000
-Message-ID: <16091.c224905276@nixpkgs.nixlore.dev>
-In-Reply-To: <16091@nixpkgs.nixlore.dev>
-References: <16091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Postfix: Add an option to enable Submission
+Date: Thu, 09 Jun 2016 14:25:06 +0000
+Message-ID: <16082.c224910744@nixpkgs.nixlore.dev>
+In-Reply-To: <16082@nixpkgs.nixlore.dev>
+References: <16082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16091#issuecomment-224905276
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16082#issuecomment-224910744
+X-GitHub-Login: uwap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @shlevy, @cpages and @nathan7 to be potential reviewers
+Yes, I guess you are right. I think a nice solution would be a setting submissionOptions that is a list of strings rather than hardcoded defaults and an extraOptions setting. I will look into this tomorrow :)
