@@ -1,116 +1,35 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hostapd service, degrated systemd dependencies
-Date: Thu, 09 Jun 2016 13:41:55 +0000
-Message-ID: <16090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minecraft: use icon in jar
+Date: Thu, 09 Jun 2016 14:06:53 +0000
+Message-ID: <16091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16090
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16091
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-nixos-version: 16.03.714.69420c5 (Emu)
-
-in `nixos/modules/services/networking/hostapd.nix` we have this code:
-
-```
-  systemd.services.hostapd =
-      { description = "hostapd wireless AP";
-
-        path = [ pkgs.hostapd ];
-        wantedBy = [ "network.target" ];
-
-        after = [ "${cfg.interface}-cfg.service" "nat.service" "bind.service" "dhcpd.service"];
-
-        serviceConfig =
-          { ExecStart = "${pkgs.hostapd}/bin/hostapd ${configFile}";
-            Restart = "always";
-          };
-      };
-```
-
-when using this with the configuration below:
-
-```
-
-  services.hostapd = {
-    enable = true;
-    wpaPassphrase = pw.wpaPassphrase;
-    interface = "wlp4s0";
-    ssid="flux";
-  };
-
-```
-
-we will see this in the boot log:
-# boot log
-
-```
-[  OK  ] Started NTP Daemon.
-[  OK  ] Started CPU Frequency Governor Setup.
-[  OK  ] Started Kernel Auditing.
-[  OK  ] Found device I210 Gigabit Network Connection.
-[  OK  ] Started Name Service Cache Daemon.
-[  OK  ] Started SSH Daemon.
-[  OK  ] Reached target User and Group Name Lookups.
-         Starting Permit User Sessions...
-         Starting Login Service...
-[  OK  ] Reached target Host and Network Name Lookups.
-[  OK  ] Reached target Local File Systems.
-         Starting Create Volatile Files and Directories...
-[  OK  ] Started Permit User Sessions.
-[  OK  ] Started Create Volatile Files and Directories.
-[  OK  ] Stopped hostapd wireless AP.
-[  OK  ] Started hostapd wireless AP.
-[  OK  ] Started D-Bus System Message Bus.
-[  OK  ] Started Serial Getty on ttyS0.
-[  OK  ] Started Getty on tty1.
-[  OK  ] Reached target Login Prompts.
-[  OK  ] Started Login Service.
-[  OK  ] Started Firewall.
-[  OK  ] Stopped hostapd wireless AP.
-[  OK  ] Started hostapd wireless AP.
-[  OK  ] Reached target Network (Pre).
-[  OK  ] Stopped hostapd wireless AP.
-[  OK  ] Started hostapd wireless AP.
-[  OK  ] Found device QCA986x/988x 802.11ac Wireless Network Adapter.
-         Starting Bridge Interface br0...
-[  OK  ] Stopped hostapd wireless AP.
-[  OK  ] Started hostapd wireless AP.
-[FAILED] Failed to start Bridge Interface br0.
-See 'systemctl status br0-netdev.service' for details.
-[  OK  ] Stopped hostapd wireless AP.
-[FAILED] Failed to start hostapd wireless AP.
-See 'systemctl status hostapd.service' for details.
-[  OK  ] Reached target All Network Interfaces.
-         Starting Networking Setup...
-         Starting DHCP Client...
-[  OK  ] Started Networking Setup.
-         Starting Extra networking commands....
-[  OK  ] Started Extra networking commands..
-[  OK  ] Started DHCP Client.
-[  OK  ] Reached target Network.
-[  OK  ] Reached target Multi-User System.
-
-```
-# fix
-
-@clever suggested to use:
-`systemd.services.hostapd.after = [ "sys-subsystem-net-devices-wlp4s0.device" "nat.service" "bind.service" "dhcpd.service" ];` in the configuration.nix
-
-this makes it work! we have to replace:
-`"${cfg.interface}-cfg.service"`
-by
-`sys-subsystem-net-devices-${cfg.interface}.device`
-
-**note:** there is no `${cfg.interface}-cfg.service` on my system by looking at `systemctl`'s output. instead i see `sys-subsystem-net-devices-${cfg.interface}.device` which should be the dependency we want instead. guess: this was probably renamed at some point or something.
-
-shall i crate a PR for this fix?
-
-@edolstra
+This removes the dependency on a wiki image download, which seemed bad
+when I first introduced it. Unfortunately, they do not provide a 48x48
+icon so we are not satisfying the minimal XDG standard. It introduces the openjdk argument to the derivation to make use of the jar extraction binary.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16090
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16091
+base-commit: 4fbafb23957c04dded895a17f052428fa21e51e9
