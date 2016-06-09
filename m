@@ -1,15 +1,15 @@
-From: "vrthra" <vrthra@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] io: 2013.12.04 -> 2015.11.11
-Date: Thu, 09 Jun 2016 10:47:24 +0000
-Message-ID: <16061.c224860891@nixpkgs.nixlore.dev>
-In-Reply-To: <16061@nixpkgs.nixlore.dev>
-References: <16061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad: add package
+Date: Thu, 09 Jun 2016 10:49:18 +0000
+Message-ID: <16073.c224861254@nixpkgs.nixlore.dev>
+In-Reply-To: <16073@nixpkgs.nixlore.dev>
+References: <16073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16061#issuecomment-224860891
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16073#issuecomment-224861254
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On further investigation, it seems that there is something specific to a VM happening here. Checked the build in a NixOS installation on a Macbook Pro, and the build completed just fine, with IoAsyncRequestInit.c generation compiling really fast.
+I just wanted to evaluate `nomad` and `otto` but I use `mesos` for all my production workloads. I thought that making packaging `go` in nixos would bring more goods than `nomad` in nixpkgs. But I can come back to it later.
