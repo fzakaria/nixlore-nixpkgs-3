@@ -1,15 +1,15 @@
-From: "benmont" <benmont@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin: mosh: v1.2.5 fails to build
-Date: Mon, 06 Jun 2016 17:23:43 +0000
-Message-ID: <10611.closed.1465233823@nixpkgs.nixlore.dev>
-In-Reply-To: <10611@nixpkgs.nixlore.dev>
-References: <10611@nixpkgs.nixlore.dev>
+Subject: Re: [Found workaround] Steam broken with radeon foss drivers on unstable (16.03pre71289.7ae05ed)
+Date: Thu, 09 Jun 2016 09:41:50 +0000
+Message-ID: <10950.c224847611@nixpkgs.nixlore.dev>
+In-Reply-To: <10950@nixpkgs.nixlore.dev>
+References: <10950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10611
-X-GitHub-Login: benmont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10950#issuecomment-224847611
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Then maybe the first comment could be edited to be more informative...
