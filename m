@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Qt: 5.6.0 -> 5.6.1
-Date: Thu, 09 Jun 2016 17:41:34 +0000
-Message-ID: <16092.c224971134@nixpkgs.nixlore.dev>
-In-Reply-To: <16092@nixpkgs.nixlore.dev>
-References: <16092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: Now builds on darwin
+Date: Thu, 09 Jun 2016 18:04:56 +0000
+Message-ID: <16078.c224978108@nixpkgs.nixlore.dev>
+In-Reply-To: <16078@nixpkgs.nixlore.dev>
+References: <16078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16092#issuecomment-224971134
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16078#issuecomment-224978108
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you investigate that Travis failure? There is a missing attribute in some package that depends on Qt.
+But if it's not related, then let's get this merged :)
