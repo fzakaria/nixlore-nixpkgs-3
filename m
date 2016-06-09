@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: Update to latest stable, beta, and dev channels
-Date: Thu, 09 Jun 2016 20:01:29 +0000
-Message-ID: <16099.c225009225@nixpkgs.nixlore.dev>
-In-Reply-To: <16099@nixpkgs.nixlore.dev>
-References: <16099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] go: v1.5.3 -> v1.5.4
+Date: Thu, 09 Jun 2016 20:20:59 +0000
+Message-ID: <16093.c225014320@nixpkgs.nixlore.dev>
+In-Reply-To: <16093@nixpkgs.nixlore.dev>
+References: <16093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16099#issuecomment-225009225
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16093#issuecomment-225014320
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By analyzing the blame information on this pull request, we identified @aszlig, @domenkozar and @wizeman to be potential reviewers
+@viric do you still want to keep `storebrowse` around?
