@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: 4.6.0 -> 4.6.1
-Date: Thu, 09 Jun 2016 13:02:48 +0000
-Message-ID: <16045.merged.1465477368@nixpkgs.nixlore.dev>
-In-Reply-To: <16045@nixpkgs.nixlore.dev>
-References: <16045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/78] Rework goPackages
+Date: Thu, 09 Jun 2016 13:15:55 +0000
+Message-ID: <16017.c224890831@nixpkgs.nixlore.dev>
+In-Reply-To: <16017@nixpkgs.nixlore.dev>
+References: <16017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16045
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017#issuecomment-224890831
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 269b7d30a7ab049bd6dd0bb575f6cd9e4a601425.
+@zimbatm could try `git-lfs` and `packer` now?
+@rushmorem is there a way to reproduce same `git-lfs` error on local machine or run hydra builds from my own fork?
