@@ -1,15 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/78] Rework goPackages
-Date: Thu, 09 Jun 2016 13:58:00 +0000
-Message-ID: <16017.c224902622@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jun 2016 14:01:21 +0000
+Message-ID: <16017.c224903585@nixpkgs.nixlore.dev>
 In-Reply-To: <16017@nixpkgs.nixlore.dev>
 References: <16017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017#issuecomment-224902622
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017#issuecomment-224903585
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rushmorem I know `nix-build` and done it for all packages inluded here when I was extracting them. I was curious is there another easy to use tools than can save me from _works for me_ syndrome :)
+@kamilchm yeah cherry-pick my changes. Just pushed a fix for git-lfs too.
