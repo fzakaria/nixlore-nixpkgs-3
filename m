@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsnes: add desktop item
-Date: Thu, 09 Jun 2016 13:34:09 +0000
-Message-ID: <15983.merged.1465479249@nixpkgs.nixlore.dev>
-In-Reply-To: <15983@nixpkgs.nixlore.dev>
-References: <15983@nixpkgs.nixlore.dev>
+Subject: Re: Default fonts configuration not working
+Date: Thu, 09 Jun 2016 13:34:43 +0000
+Message-ID: <16026.c224895933@nixpkgs.nixlore.dev>
+In-Reply-To: <16026@nixpkgs.nixlore.dev>
+References: <16026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15983
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16026#issuecomment-224895933
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f1b3557477874c277f5dd99f128807f13393ea3.
+I have also tried disabling fontconfig-ultimate settings (by means of `fonts.fontconfig.ultimate.enable`), but the issue persists.
