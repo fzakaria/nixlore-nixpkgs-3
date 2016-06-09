@@ -1,18 +1,15 @@
-From: "thufschmitt" <thufschmitt@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OCaml findlib doesn't install topfind
-Date: Thu, 09 Jun 2016 09:36:15 +0000
-Message-ID: <16085.c224846362@nixpkgs.nixlore.dev>
-In-Reply-To: <16085@nixpkgs.nixlore.dev>
-References: <16085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad: add package
+Date: Thu, 09 Jun 2016 09:59:14 +0000
+Message-ID: <16073.c224851408@nixpkgs.nixlore.dev>
+In-Reply-To: <16073@nixpkgs.nixlore.dev>
+References: <16073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16085#issuecomment-224846362
-X-GitHub-Login: thufschmitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16073#issuecomment-224851408
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you use utop, it shouldn't be a problem since it does its own initialization of findlib, so you don't need the `#use "topfind";;` line.
-
-For the stock toplevel, this error seems normal to me according to the package description -- topfind is installed by default in the same directory as ocaml, but as it isn't possible with nix, the patch makes it installed aside findlib, and the toplevel can't find it.
-I think the simplest workaround would be to create a wrapper for ocaml which searches for a topfind file in the correct directory.
+@kamilchm it's much better, thanks! Actually I've been watching your work on https://github.com/NixOS/nixpkgs/pull/16017 quite closely. I'm dying to see it merged :)
