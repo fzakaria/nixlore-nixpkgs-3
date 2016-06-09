@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arduino: 1.6.0 -> 1.6.7
-Date: Wed, 08 Jun 2016 13:59:46 +0000
-Message-ID: <13690.c224597747@nixpkgs.nixlore.dev>
-In-Reply-To: <13690@nixpkgs.nixlore.dev>
-References: <13690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: 2.8.5 -> 3.0
+Date: Thu, 09 Jun 2016 12:00:58 +0000
+Message-ID: <13977.c224874613@nixpkgs.nixlore.dev>
+In-Reply-To: <13977@nixpkgs.nixlore.dev>
+References: <13977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13690#issuecomment-224597747
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13977#issuecomment-224874613
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flosse fair enough. Can this be closed?
+I'll test a little and merge to master _without_ changing the default version for now.
