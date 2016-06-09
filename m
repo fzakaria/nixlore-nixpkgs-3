@@ -1,36 +1,84 @@
 From: "Maciek Starzyk" <mstarzyk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nim: 0.13.0 -> 0.14.2
-Date: Thu, 09 Jun 2016 20:45:23 +0000
-Message-ID: <16101.patch.be0c9a2864a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nimble: 0.7.2 -> 0.7.4
+Date: Thu, 09 Jun 2016 20:45:24 +0000
+Message-ID: <16101.patch.16eb4f00a508@nixpkgs.nixlore.dev>
 In-Reply-To: <16101@nixpkgs.nixlore.dev>
 References: <16101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16101/commits/be0c9a2864a0f032bf350aed892d26dc17dc1fbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16101/commits/16eb4f00a508c2dfcb8c67a943ea6382d9e93d20
 X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/nim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/nimble/default.nix | 49 +++++++++++------------
+ 1 file changed, 24 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/development/compilers/nim/default.nix b/pkgs/development/compilers/nim/default.nix
-index f81370992a65..eef60bcd9675 100644
---- a/pkgs/development/compilers/nim/default.nix
-+++ b/pkgs/development/compilers/nim/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, unzip }:
- 
+diff --git a/pkgs/development/tools/nimble/default.nix b/pkgs/development/tools/nimble/default.nix
+index 10a19d9e0963..51fa9cad0d5b 100644
+--- a/pkgs/development/tools/nimble/default.nix
++++ b/pkgs/development/tools/nimble/default.nix
+@@ -1,37 +1,36 @@
+-{ stdenv, fetchFromGitHub, nim }:
+-
+-let
+-  srcs = {
+-    nimble = fetchFromGitHub {
+-      owner = "nim-lang";
+-      repo = "nimble";
+-      rev = "v0.7.2";
+-      sha256 = "0j9b519cv91xwn6k0alynakh7grbq4m6yy5bdwdrqmc7lag35r0i";
+-    };
+-    nim = fetchFromGitHub {
+-      owner = "nim-lang";
+-      repo = "nim";
+-      rev = "v0.13.0";
+-      sha256 = "14grhkwdva4wmvihm1413ly86sf0qk96bd473pvsbgkp46cg8rii";
+-    };
+-  };
+-in
++{ stdenv, fetchFromGitHub, nim, openssl }:
++
  stdenv.mkDerivation rec {
--  name = "nim-0.13.0";
-+  name = "nim-0.14.2";
+   name = "nimble-${version}";
+-  version = "0.7.2";
  
-   src = fetchurl {
-     url = "http://nim-lang.org/download/${name}.tar.xz";
--    sha256 = "1adiij20n1cigsc44dbp60jdbydmkfp7ixbddmcn6h4dfvjzaqfd";
-+    sha256 = "14jy7wza54jawja21r6v676qyj0i9kg1jpn5bxwn8wfm1vbki3cg";
-   };
+-  src = srcs.nimble;
++  version = "0.7.4";
++
++  src = fetchFromGitHub {
++    owner = "nim-lang";
++    repo = "nimble";
++    rev = "v${version}";
++    sha256 = "1l477f1zlqpc738jg47pz599cwjasgy9jqdsplj3ywd12xfqpc96";
++  };
  
-   buildPhase   = "sh build.sh";
+   buildInputs = [ nim ];
+ 
+-  postUnpack = ''
+-    mkdir -p $sourceRoot/vendor
+-    ln -s ${srcs.nim} $sourceRoot/vendor/nim
++  patchPhase = ''
++    substituteInPlace src/nimble.nim.cfg --replace "./vendor/nim" "${nim}/share"
+   '';
+-  buildPhase   = ''
++
++  buildPhase = ''
+     nim c src/nimble
+   '';
+-  installPhase = "installBin src/nimble";
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp src/nimble $out/bin
++    patchelf --set-rpath "${stdenv.lib.makeLibraryPath [stdenv.cc.libc openssl]}" \
++        --add-needed libcrypto.so \
++        "$out/bin/nimble"
++  '';
++
++  dontStrip = true;
+ 
+   meta = with stdenv.lib; {
+     description = "Package manager for the Nim programming language";
