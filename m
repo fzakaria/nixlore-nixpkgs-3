@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Default fonts configuration not working
-Date: Thu, 09 Jun 2016 13:36:35 +0000
-Message-ID: <16026.c224896484@nixpkgs.nixlore.dev>
-In-Reply-To: <16026@nixpkgs.nixlore.dev>
-References: <16026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/78] Rework goPackages
+Date: Thu, 09 Jun 2016 13:42:33 +0000
+Message-ID: <16017.c224898192@nixpkgs.nixlore.dev>
+In-Reply-To: <16017@nixpkgs.nixlore.dev>
+References: <16017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16026#issuecomment-224896484
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017#issuecomment-224898192
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, maybe we have the configuration wrong? Try making it work with `$XDG_CONFIG_HOME/fontconfig/fonts.conf` (it's a user-wise configuration file which should have higher priority than system ones).
+Nice thing about `nix-build` is that you can add `--keep-failed` or `-K` to keep the failed build directory in `/tmp` so you can look around to see what might have caused the failure.
