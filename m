@@ -1,15 +1,15 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Grey screen SDDM at fcb0023
-Date: Thu, 09 Jun 2016 17:40:44 +0000
-Message-ID: <16094.closed.1465494044@nixpkgs.nixlore.dev>
-In-Reply-To: <16094@nixpkgs.nixlore.dev>
-References: <16094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Qt: 5.6.0 -> 5.6.1
+Date: Thu, 09 Jun 2016 17:41:34 +0000
+Message-ID: <16092.c224971134@nixpkgs.nixlore.dev>
+In-Reply-To: <16092@nixpkgs.nixlore.dev>
+References: <16092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16092#issuecomment-224971134
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Could you investigate that Travis failure? There is a missing attribute in some package that depends on Qt.
