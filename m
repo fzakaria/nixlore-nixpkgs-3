@@ -1,15 +1,15 @@
-From: "rushmorem" <rushmorem@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/78] Rework goPackages
-Date: Thu, 09 Jun 2016 20:38:31 +0000
-Message-ID: <16017.c225018977@nixpkgs.nixlore.dev>
-In-Reply-To: <16017@nixpkgs.nixlore.dev>
-References: <16017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weka: 3.6.12 -> 3.8.0
+Date: Thu, 09 Jun 2016 22:05:31 +0000
+Message-ID: <16055.c225041093@nixpkgs.nixlore.dev>
+In-Reply-To: <16055@nixpkgs.nixlore.dev>
+References: <16055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017#issuecomment-225018977
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16055#issuecomment-225041093
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kamilchm I just want to point out that the reason why Travis may pass on your branch but fail on your pull request is because it does further checks for pull requests. At first Travis will only build packages that your changes touch on but if it's a pull request then it goes on to build all the packages that depend on the packages you changed (using `nox-review`).
+@joachifm, I've noticed that this package hasn't a maintainer. Could be I one? I'm very new to NixOS but I think one newbie is better than no one.
