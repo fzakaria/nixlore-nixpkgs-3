@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bug report instructions are flawed
-Date: Thu, 09 Jun 2016 12:50:00 +0000
-Message-ID: <16081.closed.1465476600@nixpkgs.nixlore.dev>
-In-Reply-To: <16081@nixpkgs.nixlore.dev>
-References: <16081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: Now builds on darwin
+Date: Thu, 09 Jun 2016 12:51:00 +0000
+Message-ID: <16078.c224884785@nixpkgs.nixlore.dev>
+In-Reply-To: <16078@nixpkgs.nixlore.dev>
+References: <16078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16081
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16078#issuecomment-224884785
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Done 👍
