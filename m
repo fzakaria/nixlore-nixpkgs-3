@@ -1,15 +1,15 @@
-From: "rushmorem" <rushmorem@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factor-lang: Init at 0.97
-Date: Thu, 09 Jun 2016 11:29:19 +0000
-Message-ID: <16059.c224868599@nixpkgs.nixlore.dev>
-In-Reply-To: <16059@nixpkgs.nixlore.dev>
-References: <16059@nixpkgs.nixlore.dev>
+Subject: Re: texlive: mktexpk: Cannot find mktex.opt; check your installation
+Date: Thu, 09 Jun 2016 11:37:43 +0000
+Message-ID: <16088.c224870167@nixpkgs.nixlore.dev>
+In-Reply-To: <16088@nixpkgs.nixlore.dev>
+References: <16088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16059#issuecomment-224868599
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16088#issuecomment-224870167
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, thanks. I will take a look at it.
+For the future: It was the dollar sign `$` in the source which broke the build for me.
