@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmsh: init at 2.12.0
-Date: Thu, 09 Jun 2016 20:57:02 +0000
-Message-ID: <16095.c225024062@nixpkgs.nixlore.dev>
-In-Reply-To: <16095@nixpkgs.nixlore.dev>
-References: <16095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] klavaro: 3.01 -> 3.02
+Date: Thu, 09 Jun 2016 20:58:40 +0000
+Message-ID: <16097.c225024522@nixpkgs.nixlore.dev>
+In-Reply-To: <16097@nixpkgs.nixlore.dev>
+References: <16097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16095#issuecomment-225024062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16097#issuecomment-225024522
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@christopher-l are you able to build this in a sandbox?
+@mimadrid would you be interested in assuming maintainership of this package?
