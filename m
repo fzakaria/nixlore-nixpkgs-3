@@ -1,15 +1,15 @@
-From: "rushmorem" <rushmorem@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/78] Rework goPackages
-Date: Thu, 09 Jun 2016 12:27:01 +0000
-Message-ID: <16017.c224879526@nixpkgs.nixlore.dev>
-In-Reply-To: <16017@nixpkgs.nixlore.dev>
-References: <16017@nixpkgs.nixlore.dev>
+Subject: Re: buildEnv.pl problems
+Date: Thu, 09 Jun 2016 12:30:42 +0000
+Message-ID: <16048.c224880333@nixpkgs.nixlore.dev>
+In-Reply-To: <16048@nixpkgs.nixlore.dev>
+References: <16048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16017#issuecomment-224879526
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16048#issuecomment-224880333
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kamilchm that permission error sounds to me like the bug that was in `nox-0.0.2` (https://github.com/madjar/nox/issues/30). It's suppossed to be fixed in `nox-0.0.3`. I'm not sure which version of `nox` the Travis scripts are pulling. If you can build fine locally with `nox-review` then you can safely ignore it.
+The error is _not_ during building binutils. It's during `buildEnv`: probably some bug in it triggered by the combination you've installed by `nix-env`. The bug is probably "portable". IIRC there were problems if there's a symlink-directory collision. Note that `buildEnv` is about to [get rewritten](https://github.com/NixOS/nix/issues/341) soonish and you're affected by the copy living in a different repository.
