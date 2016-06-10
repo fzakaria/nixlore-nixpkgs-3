@@ -1,35 +1,43 @@
-From: "thufschmitt" <thufschmitt@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9ophane_Hufschmitt?= <theophane.hufschmitt@polytechnique.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.bugwarrior : 1.0.2 -> 1.4.0
-Date: Fri, 10 Jun 2016 16:56:57 +0000
-Message-ID: <16127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.bugwarrior : 1.0.2 -> 1.4.0
+Date: Fri, 10 Jun 2016 16:56:58 +0000
+Message-ID: <16127.patch.c6168827573d@nixpkgs.nixlore.dev>
+In-Reply-To: <16127@nixpkgs.nixlore.dev>
+References: <16127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16127/commits/c6168827573dce16a72a8c206cf814a1341ceef6
 X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-The checks are kept disabled, as bugwarrior has many optional dependencies (for varioust supported services) which are needed for the testsuite to success, but which -- I think -- we don't want in to have by default.
-
-If someone with more knowledge of the python build system can point me to a way of disabling the tests failing due to missing dependencies, I'd be happy to update the PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16127
-base-commit: da021cdda1f019f9a75982f44bd8c9b748ae947d
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d52e2ddeec0e..a9fc6cad2ffc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2764,17 +2764,17 @@ in modules // {
+ 
+   bugwarrior = buildPythonPackage rec {
+     name = "bugwarrior-${version}";
+-    version = "1.0.2";
++    version = "1.4.0";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/b/bugwarrior/${name}.tar.gz";
+-      sha256 = "efe41756c152789f39006f157add9bedfa2b85d2cac15c067e635e37c70cb8f8";
++      sha256 = "1jkz5vzbwspi1jcb3qsgcl619yip77khb696pc3ryk0pdhjhgs5w";
+     };
+ 
+     buildInputs = with self; [ mock unittest2 nose /* jira megaplan */ ];
+     propagatedBuildInputs = with self; [
+       twiggy requests2 offtrac bugzilla taskw dateutil pytz keyring six
+-      jinja2 pycurl dogpile_cache lockfile click
++      jinja2 pycurl dogpile_cache lockfile click pyxdg
+     ];
+ 
+     # for the moment jira>=0.22 and megaplan>=1.4 are missing for running the test suite.
