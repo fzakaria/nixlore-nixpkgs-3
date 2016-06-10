@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go2nix: 20160307 -> 0.1.0
-Date: Fri, 10 Jun 2016 14:49:56 +0000
-Message-ID: <16103.c225203394@nixpkgs.nixlore.dev>
-In-Reply-To: <16103@nixpkgs.nixlore.dev>
-References: <16103@nixpkgs.nixlore.dev>
+Subject: Re: hostapd service, degrated systemd dependencies
+Date: Fri, 10 Jun 2016 14:52:29 +0000
+Message-ID: <16090.c225204133@nixpkgs.nixlore.dev>
+In-Reply-To: <16090@nixpkgs.nixlore.dev>
+References: <16090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16103#issuecomment-225203394
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16090#issuecomment-225204133
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright. In any case I don't want to be holding this PR with my ranting :) Avoiding the combinatoric issues we where having before is the real win for me.
+My guess is that the problem is not directly related to `hostapd` but rather by the bridge `br0`.
+Would you mind posting how you setup br0 and the output of `systemctl status br0-netdev.service` after the failure?
+I'm not sure why `hostapd` has to be started before `br0` and more importantly why the ordering with `sys-subsystem-net-devices-wlp4s0.device` works. This looks random to me :confused:
