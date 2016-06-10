@@ -1,33 +1,65 @@
-From: "pwetzel" <pwetzel@users.noreply.github.com>
+From: "Phil Wetzel" <phil@audido.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Squeezelite package and service init
-Date: Fri, 10 Jun 2016 00:57:13 +0000
-Message-ID: <16108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] squeezelite: init at git 2016-05-27
+Date: Fri, 10 Jun 2016 00:57:14 +0000
+Message-ID: <16108.patch.7e9fbf4a1d72@nixpkgs.nixlore.dev>
+In-Reply-To: <16108@nixpkgs.nixlore.dev>
+References: <16108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16108/commits/7e9fbf4a1d72e694d47ac1462edac1dab1be36e3
 X-GitHub-Login: pwetzel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR adds a package and service definition for Squeezelite, a headless Squeezebox emulator. This software works with Logitech Media Server for synchronized multi-device playing of local and "cloud" music sources.
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../audio/squeezelite/default.nix             | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/applications/audio/squeezelite/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16108
-base-commit: c3d5a0a7df17a0f9735d7c7196fbb2f029fbd81e
+diff --git a/pkgs/applications/audio/squeezelite/default.nix b/pkgs/applications/audio/squeezelite/default.nix
+new file mode 100644
+index 000000000000..20f6271c7adf
+--- /dev/null
++++ b/pkgs/applications/audio/squeezelite/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchFromGitHub, alsaLib, faad2, flac, libmad, libvorbis, mpg123 }:
++
++stdenv.mkDerivation {
++  name = "squeezelite-git-2016-05-27";
++
++  src = fetchFromGitHub {
++    owner = "ralph-irving";
++    repo = "squeezelite";
++    rev = "e37ed17fed9e11a7346cbe9f1e1deeccc051f42e";
++    sha256 = "15ihx2dbp4kr6k6r50g9q5npqad5zyv8nqf5cr37bhg964syvbdm";
++  };
++
++  buildInputs = [ alsaLib faad2 flac libmad libvorbis mpg123 ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp squeezelite $out/bin
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Lightweight headless squeezebox client emulator";
++    homepage = https://github.com/ralph-irving/squeezelite;
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 75fdb3c2ea35..e603edb27bb8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14229,6 +14229,8 @@ in
+     apiKey = config.libspotify.apiKey or null;
+   };
+ 
++  squeezelite = callPackage ../applications/audio/squeezelite { };
++
+   ltunify = callPackage ../tools/misc/ltunify { };
+ 
+   src = callPackage ../applications/version-management/src/default.nix {
