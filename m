@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SML/NJ does not compile on Mac
-Date: Fri, 10 Jun 2016 15:38:27 +0000
-Message-ID: <16018.c225217322@nixpkgs.nixlore.dev>
-In-Reply-To: <16018@nixpkgs.nixlore.dev>
-References: <16018@nixpkgs.nixlore.dev>
+Subject: Re: Default fonts configuration not working
+Date: Fri, 10 Jun 2016 17:16:03 +0000
+Message-ID: <16026.c225241844@nixpkgs.nixlore.dev>
+In-Reply-To: <16026@nixpkgs.nixlore.dev>
+References: <16026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16018#issuecomment-225217322
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16026#issuecomment-225241844
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@acowley I think that will probably the path of least resistance here. I think the "pure" way to handle this would be to have a Darwin equivalent for "pkgsi686Linux" but we've never had a working i686 Darwin stdenv and it's not really very useful.
-
-Is there a good reason for smlnj being built as a 32-bit executable?
+_I have edited some of my prior comments to use a more simple font configuration, in the hope it would make it easier to fix this issue. Basically I have disabled fontconfig ultimate and reduced the list of installed fonts_
