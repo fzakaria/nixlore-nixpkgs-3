@@ -1,15 +1,17 @@
-From: "christianlask" <christianlask@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mononoki: init at 1.2
-Date: Fri, 10 Jun 2016 10:43:35 +0000
-Message-ID: <16117.c225151199@nixpkgs.nixlore.dev>
-In-Reply-To: <16117@nixpkgs.nixlore.dev>
-References: <16117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Rework grsecurity support
+Date: Fri, 10 Jun 2016 11:28:59 +0000
+Message-ID: <16107.c225158738@nixpkgs.nixlore.dev>
+In-Reply-To: <16107@nixpkgs.nixlore.dev>
+References: <16107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16117#issuecomment-225151199
-X-GitHub-Login: christianlask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16107#issuecomment-225158738
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I think so, too. That's why I tried to package it.
+I like the simplification in principle, so 👍, but I haven't looked carefully so can't say yet. What do you mean by "tune for desktop use" though? All my NixOS boxes are server (headless) boxes and that's a pretty common use case. Are you factoring in that use case?
+
+Also cc @thoughtpolice who's given this some thought (police) in the past.
