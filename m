@@ -1,29 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP zathura: Enable synctex support
-Date: Fri, 10 Jun 2016 14:36:38 +0000
-Message-ID: <15984.c225199505@nixpkgs.nixlore.dev>
-In-Reply-To: <15984@nixpkgs.nixlore.dev>
-References: <15984@nixpkgs.nixlore.dev>
+Subject: Re: SML/NJ does not compile on Mac
+Date: Fri, 10 Jun 2016 15:38:27 +0000
+Message-ID: <16018.c225217322@nixpkgs.nixlore.dev>
+In-Reply-To: <16018@nixpkgs.nixlore.dev>
+References: <16018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15984#issuecomment-225199505
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16018#issuecomment-225217322
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged, thanks! One thing that I've changed is pass `texlive.bin.core` by itself, not in list, to `lib.optional`. `optional` is defined like this (in Haskell-like language):
+@acowley I think that will probably the path of least resistance here. I think the "pure" way to handle this would be to have a Darwin equivalent for "pkgsi686Linux" but we've never had a working i686 Darwin stdenv and it's not really very useful.
 
-```
-optional :: Bool -> a -> [a]
-optional False _ = []
-optional True a = [a]
-```
-
-So additional list encasing is not needed. When you need to make several items optional, use `optionals`:
-
-```
-optionals :: Bool -> [a] -> [a]
-optionals False _ = []
-optionals True as = as
-```
+Is there a good reason for smlnj being built as a 32-bit executable?
