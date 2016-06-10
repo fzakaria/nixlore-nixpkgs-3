@@ -1,40 +1,25 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Generate Hackage/LTS nix expressions on the fly rather than have them in the repo
-Date: Fri, 10 Jun 2016 19:46:34 +0000
-Message-ID: <16130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Rework grsecurity support
+Date: Fri, 10 Jun 2016 20:34:01 +0000
+Message-ID: <16107.c225288514@nixpkgs.nixlore.dev>
+In-Reply-To: <16107@nixpkgs.nixlore.dev>
+References: <16107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16130
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16107#issuecomment-225288514
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti brought up an idea earlier on the IRC channel: if `hackage-packages.nix` is automatically generated, why does it need to be in the nix repo? Could we instead generate it as a nix derivation which would contain all versions of packages on hackage.
+I think this is fine in principle, looking over the changes. Also, I agree that the proliferation of kernels really gives an illusion of choice, so minimizing the common cases is fine - the secure desktop variant is perfectly OK for 'normal' or 'production' usage. Personally I still think this needs more work[1] to make it more usable but this is all a step in the right direction, vs my shitty old version.
 
-I hacked something together that's very crude, incomplete, and that needs a lot of work before it becomes even remotely serviceable but it illustrates the concept: https://gist.github.com/obadz/347fcf3ef0a86a9dbccbb7b04a80793b
+Making sure we can handle Xen, etc is all a separate task IMO, so I'd suggest just moving forward with this and discuss what we need as the next step.
 
-You can inspect the generated nix expressions with:
+As for server kernels, I'd suggest punting on them for now, but include them if you want. Server mode does enable some more important features but some of them really don't work for us yet (such as TPE, but things like the IO protections for `hwclock` etc are nice). So I wouldn't worry about that either, just yet.
 
-``` bash
-$ nix-build ./autoHackage.nix -A autoHackageSrc
-```
+However, the real benefit of a server kernel is that you build it yourself in a restricted environment, so you can enable features like RANDSTRUCT and HIDESYM to offer enhanced protections (self-built kernels are also important as you get features like Intel memory protection keys, because execute-only pages are worthless against code-reuse attacks if you can just download a copy of the kernel from your distribution and look at it. Luckily grsecurity already has RAP to mitigate code reuse ;)
 
-and you can see that at least one package builds by trying:
+Basically: go for it.
 
-``` bash
-$ nix-build ./autoHackage.nix -A test-abstract-deque
-```
-
-Maybe we can move `hackage-package.nix` out of `nixpkgs`. We can probably do something similar for LTS releases (also @peti's idea).
-
-Notes:
-1. There's a guard in there so that only packages with names starting in `ab` are generated. That's just to get rapid feedback while iterating.
-2. If you generate the full hackage package set, it's about 60MB of nix expressions uncompressed
-3. I used `cabal2nix` but I suspect there are more appropriate tools that I'm just not familiar with to do this
-4. If something like this became `haskellPackages`, we'd probably need to have enough packages in "static nix expressions" to build `cabal2nix` or any required tooling written in haskell
-
-cc // @acowley @ttuegel @ocharles
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16130
+[1] Obviously, my NixOS-related time these days is minimal since I have a million other open source commitments, but I'd be willing to find my notes on this and write them down somewhere fully, sometime.
