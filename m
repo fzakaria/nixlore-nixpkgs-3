@@ -1,15 +1,15 @@
-From: "thufschmitt" <thufschmitt@users.noreply.github.com>
+From: "fmthoma" <fmthoma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ppx_tools : discriminate on compiler version
-Date: Fri, 10 Jun 2016 16:07:32 +0000
-Message-ID: <15904.c225225092@nixpkgs.nixlore.dev>
-In-Reply-To: <15904@nixpkgs.nixlore.dev>
-References: <15904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] i3-gaps: init at 4.12
+Date: Fri, 10 Jun 2016 16:28:29 +0000
+Message-ID: <15917.c225230440@nixpkgs.nixlore.dev>
+In-Reply-To: <15917@nixpkgs.nixlore.dev>
+References: <15917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15904#issuecomment-225225092
-X-GitHub-Login: thufschmitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15917#issuecomment-225230440
+X-GitHub-Login: fmthoma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has been partially superseeded by #15833, renaming and updating accordingly
+@garbas No problem :-) I just pushed the changed PR.
