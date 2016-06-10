@@ -1,18 +1,31 @@
-From: "thufschmitt" <thufschmitt@users.noreply.github.com>
+From: "christianlask" <christianlask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OCaml findlib doesn't install topfind
-Date: Fri, 10 Jun 2016 07:35:02 +0000
-Message-ID: <16085.c225113375@nixpkgs.nixlore.dev>
-In-Reply-To: <16085@nixpkgs.nixlore.dev>
-References: <16085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qutebrowser: 0.6.1 -> 0.6.2
+Date: Fri, 10 Jun 2016 08:13:00 +0000
+Message-ID: <16114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16085#issuecomment-225113375
-X-GitHub-Login: thufschmitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16114
+X-GitHub-Login: christianlask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I meant creating a derivation (a "package" in nix terminology) containing a script to launch ocaml with the correct include path. [this](https://gist.github.com/regnat/a15702d80667391f95aaa265ac812466) should do it -- the `makeWrapper` function is described [here](https://nixos.org/wiki/Nix_Runtime_Environment_Wrapper) if you want some more infos about it.
-To add it to your packages, you can use http://nixos.org/nixpkgs/manual/#sec-modify-via-packageOverrides.
+###### Motivation for this change
+###### Things done
+- [ x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Tell me if anything is unclear
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16114
+base-commit: 70338f49815f197cd2fc00fe2b8d18ccfbca91ae
