@@ -1,15 +1,15 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] modules.resolved: Enhance by upstream options
-Date: Fri, 10 Jun 2016 14:57:35 +0000
-Message-ID: <15897.c225205646@nixpkgs.nixlore.dev>
-In-Reply-To: <15897@nixpkgs.nixlore.dev>
-References: <15897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ppx_tools : discriminate on compiler version
+Date: Fri, 10 Jun 2016 16:07:32 +0000
+Message-ID: <15904.c225225092@nixpkgs.nixlore.dev>
+In-Reply-To: <15904@nixpkgs.nixlore.dev>
+References: <15904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15897#issuecomment-225205646
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15904#issuecomment-225225092
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything I can do to get this merged? I'm pretty sure this is non-breaking and backwards compatible.
+This has been partially superseeded by #15833, renaming and updating accordingly
