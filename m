@@ -1,41 +1,41 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] arc-icon-theme: init at 2016-06-06
-Date: Fri, 10 Jun 2016 01:03:31 +0000
-Message-ID: <16109.patch.e9993680fb14@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] faba-mono-icons: init at 2016-04-30
+Date: Fri, 10 Jun 2016 01:03:32 +0000
+Message-ID: <16109.patch.3e780df635ca@nixpkgs.nixlore.dev>
 In-Reply-To: <16109@nixpkgs.nixlore.dev>
 References: <16109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16109/commits/e9993680fb147a93d84f63f2b4a3c52a0e23f8b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16109/commits/3e780df635caa15013d432dfcd6f07e15e9ee915
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/icons/arc-icon-theme/default.nix | 26 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
+ pkgs/data/icons/faba-mono-icons/default.nix | 26 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
  2 files changed, 28 insertions(+)
- create mode 100644 pkgs/data/icons/arc-icon-theme/default.nix
+ create mode 100644 pkgs/data/icons/faba-mono-icons/default.nix
 
-diff --git a/pkgs/data/icons/arc-icon-theme/default.nix b/pkgs/data/icons/arc-icon-theme/default.nix
+diff --git a/pkgs/data/icons/faba-mono-icons/default.nix b/pkgs/data/icons/faba-mono-icons/default.nix
 new file mode 100644
-index 000000000000..07900eebeefa
+index 000000000000..16fa63c5424c
 --- /dev/null
-+++ b/pkgs/data/icons/arc-icon-theme/default.nix
++++ b/pkgs/data/icons/faba-mono-icons/default.nix
 @@ -0,0 +1,26 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, moka-icon-theme }:
++{ stdenv, fetchFromGitHub, autoreconfHook, moka-icon-theme  }:
 +
 +stdenv.mkDerivation rec {
 +  name = "${package-name}-${version}";
-+  package-name = "arc-icon-theme";
-+  version = "2016-06-06";
++  package-name = "faba-mono-icons";
++  version = "2016-04-30";
 +
 +  src = fetchFromGitHub {
-+    owner = "horst3180";
++    owner = "moka-project";
 +    repo = package-name;
-+    rev = "69da5eed0761237fd287ea2fc95c708353ccc332";
-+    sha256 = "04ym3ix2cpjh1q7lwvhl578pv41mn9zsadlsygl0nck8yd22widq";
++    rev = "2006c5281eb988c799068734f289a85443800cda";
++    sha256 = "0nisfl92y6hrbakp9qxi0ygayl6avkzrhwirg6854bwqjy2dvjv9";
 +  };
 +
 +  nativeBuildInputs = [ autoreconfHook ];
@@ -43,23 +43,23 @@ index 000000000000..07900eebeefa
 +  buildInputs = [ moka-icon-theme ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Arc icon theme";
-+    homepage = https://github.com/horst3180/arc-icon-theme;
++    description = "The full set of Faba monochrome panel icons";
++    homepage = https://snwh.org/moka;
 +    license = with licenses; [ gpl3 ];
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ romildo ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3849b0d11ffc..1571d670cd65 100644
+index 1571d670cd65..c8a2a15c46b9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11492,6 +11492,8 @@ in
+@@ -11570,6 +11570,8 @@ in
  
-   anonymousPro = callPackage ../data/fonts/anonymous-pro { };
+   faba-icon-theme = callPackage ../data/icons/faba-icon-theme { };
  
-+  arc-icon-theme = callPackage ../data/icons/arc-icon-theme { };
++  faba-mono-icons = callPackage ../data/icons/faba-mono-icons { };
 +
-   arkpandora_ttf = callPackage ../data/fonts/arkpandora { };
+   fantasque-sans-mono = callPackage ../data/fonts/fantasque-sans-mono {};
  
-   aurulent-sans = callPackage ../data/fonts/aurulent-sans { };
+   fira = callPackage ../data/fonts/fira { };
