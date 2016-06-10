@@ -1,24 +1,18 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Default fonts configuration not working
-Date: Fri, 10 Jun 2016 12:22:54 +0000
-Message-ID: <16026.c225167888@nixpkgs.nixlore.dev>
-In-Reply-To: <16026@nixpkgs.nixlore.dev>
-References: <16026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP zathura: Enable synctex support
+Date: Fri, 10 Jun 2016 13:27:05 +0000
+Message-ID: <15984.c225181435@nixpkgs.nixlore.dev>
+In-Reply-To: <15984@nixpkgs.nixlore.dev>
+References: <15984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16026#issuecomment-225167888
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15984#issuecomment-225181435
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> With <alias binding="strong"> it works.
+Try to use `texlive.bin.core` as a build input, it contains this header.
 
-So this should be a priority issue.
-This might be due to the setting files not being interleaved, so default and font-ultimate settings over 60 take precedence on `60-nixos-generic-alias.conf`.
-
-My guess is that the `<prefer>` declaration in `65-wqy-zenhei.conf` is setting deja vu fonts as the most preferred font and the configuration.nix settings get a lower priority.
-
-You can try to use `-s` flag to `fc-match` to see where the fonts set in `configuration.nix` appears in  the sorted list of matched fonts.
-
-Maybe we should use `lndir` or `buildEnv` as suggested in #9110 to have interleaved font settings directory.
+EDIT: fixed derivation path
+EDIT2: for the record: a very useful technique for solving "where does this header/library/whatever reside" is to do `find /nix/store -name X`. From store directory name you can then try to infer the actual derivation path (usually with some `grep`ping through nixpkgs). In my experience very often you would find what you need, even though there's of course chance that you don't have it installed.
