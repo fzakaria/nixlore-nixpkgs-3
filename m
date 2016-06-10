@@ -1,10 +1,10 @@
 From: "abuibrahim" <abuibrahim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] odp-dpdk: init at 1.8.0.0
-Date: Fri, 10 Jun 2016 03:05:39 +0000
-Message-ID: <16111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] odp-dpdk: init at 1.8.0.0
+Date: Fri, 10 Jun 2016 03:21:34 +0000
+Message-ID: <16112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16112
 X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,5 +31,5 @@ The OpenDataPlane (ODP) project is an open-source, cross-platform set of applica
 Signed-off-by: Ruslan Babayev ruslan@babayev.com
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/16111
-base-commit: d5c61f3e15a943babb083214bb34304834f721aa
+GitHub: https://github.com/NixOS/nixpkgs/pull/16112
+base-commit: 7b21572b90fac73e0ed4950d3a894e2d00b42d19
