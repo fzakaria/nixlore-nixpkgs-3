@@ -1,45 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "christopher-l" <christopher-l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: urxvtc sometimes stops working
-Date: Fri, 10 Jun 2016 09:27:24 +0000
-Message-ID: <16115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmsh: init at 2.12.0
+Date: Fri, 10 Jun 2016 09:37:50 +0000
+Message-ID: <16095.c225138876@nixpkgs.nixlore.dev>
+In-Reply-To: <16095@nixpkgs.nixlore.dev>
+References: <16095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16115
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16095#issuecomment-225138876
+X-GitHub-Login: christopher-l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+@joachifm ok, thank you.
 
-I call `urxvtd` like [this](https://github.com/magnetophon/nixosConfig/blob/947b425761e78651d3b35c7cbc1188b4dd0df853/common.nix#L90).
-
-After a reboot, it always works for a while, but then sometimes, when I try to run `urxvtc`, I get:
-
-```
-urxvt: can't fork, aborting.
-```
-
-Other times, I get:
-
-```
-unable to connect to the rxvt-unicode daemon: Connection refused
-```
-
-`urxvtd -q -o -f` is still running, taking up about 2G of RAM.
-
-When I start another instance of `urxvtd`, `urxvtc` starts working again.
-
-When I kill the original instance, all clients die, and a new (working) daemon starts. 
-
-Idk how to troubleshoot further.
-### Steps to reproduce
-
-idk, sorry.
-## Technical details
-- System: 16.03.git.becde1fM (Emu)
-- Nix version: nix-env (Nix) 1.11.2
-- Nixpkgs version: 16.03.659.011ea84
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/16115
+Then I think it builds successfully in a sandbox. Checking the box at the top.
