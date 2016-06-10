@@ -1,17 +1,31 @@
-From: "christopher-l" <christopher-l@users.noreply.github.com>
+From: "christianlask" <christianlask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmsh: init at 2.12.0
-Date: Fri, 10 Jun 2016 09:37:50 +0000
-Message-ID: <16095.c225138876@nixpkgs.nixlore.dev>
-In-Reply-To: <16095@nixpkgs.nixlore.dev>
-References: <16095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Init mononoki
+Date: Fri, 10 Jun 2016 09:44:02 +0000
+Message-ID: <16116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16095#issuecomment-225138876
-X-GitHub-Login: christopher-l
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16116
+X-GitHub-Login: christianlask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm ok, thank you.
+###### Motivation for this change
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Then I think it builds successfully in a sandbox. Checking the box at the top.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16116
+base-commit: 548a136345db627ca52cc3f12b222002ac0655b4
