@@ -1,19 +1,22 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go2nix: 20160307 -> 0.1.0
-Date: Fri, 10 Jun 2016 13:44:11 +0000
-Message-ID: <16103.c225185491@nixpkgs.nixlore.dev>
-In-Reply-To: <16103@nixpkgs.nixlore.dev>
-References: <16103@nixpkgs.nixlore.dev>
+Subject: NixOS desktop tests
+Date: Fri, 10 Jun 2016 13:47:01 +0000
+Message-ID: <16124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16103#issuecomment-225185491
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16124
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another though I have is to create 2 separate forms:
-1. `buildGoApp`/`buildGoPackage`/`buildGoProgram`/..... that will be used to build apps exposed in `all-packages` and those will expose only binaries
-2. `buildGoEnv` (or sth) than we can use for Go development enviroments used as `nix-shell` where we can specify `goPackages`/`goDeps` to be available in `GOPATH` or can be used as part of `buildGoApp`
+I updated the kde5 test some time ago and since then it's always failing: http://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.sddm-kde5.x86_64-linux
 
-What do you think about moving this discussion to the mailing list?
+I believe the test machine needs more power to make the test pass the 900s limit. Here I need VM acceleration and the test passes in 1m50.398s.
+
+What can be done about this? Should the time limit be increased or is it possible to make hydra run the test on a more powerful machine?
+
+Another option is to simplify or remove the test but I think the test is good to have if we want to move from kde4 to kde5 in the LiveCD.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/16124
