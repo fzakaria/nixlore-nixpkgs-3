@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.klaus: 0.6.0 -> 0.9.1
-Date: Fri, 10 Jun 2016 17:57:29 +0000
-Message-ID: <16123.c225251800@nixpkgs.nixlore.dev>
-In-Reply-To: <16123@nixpkgs.nixlore.dev>
-References: <16123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exif: use libintl on darwin
+Date: Fri, 10 Jun 2016 18:13:45 +0000
+Message-ID: <16083.merged.1465582425@nixpkgs.nixlore.dev>
+In-Reply-To: <16083@nixpkgs.nixlore.dev>
+References: <16083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16123#issuecomment-225251800
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16083
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging.
+Merged into master as bf71761b693032e3f700777060f0378ff97187b4.
