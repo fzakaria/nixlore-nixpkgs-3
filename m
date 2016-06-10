@@ -1,33 +1,30 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "erikryb" <erikryb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Magic Python regexp breaks a script
-Date: Fri, 10 Jun 2016 22:24:52 +0000
-Message-ID: <16133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: add localvimrc
+Date: Fri, 10 Jun 2016 22:58:10 +0000
+Message-ID: <16134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16133
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16134
+X-GitHub-Login: erikryb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-For [this script](https://github.com/eosrei/scfbuild/blob/master/bin/scfbuild) our magic regexp fails, resulting in this:
-
-```
-#!/nix/store/ng7iajdrlpa2v0wic6qdaknkrmqn9gli-python-2.7.11/bin/python2
-# -*- coding: utf-8 -*-
-
-from __future__ import (absolute_import, division, print_function,
-import sys; sys.argv[0] = 'scfbuild'
-                        unicode_literals)
-
-import os
-import sys
-```
-### Steps to reproduce
-1. Build `pythonPackages.scfbuild` at revision 11b1291eb64500f13171b7b561e073b58246e413
-2. Try to run the result.
+###### Things done
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/16133
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16134
+base-commit: 72d589080f4387eea433e5b87309c9e5a2ee4a03
