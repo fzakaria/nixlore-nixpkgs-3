@@ -1,31 +1,15 @@
-From: "christianlask" <christianlask@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vivaldi: 1.1 -> 1.2
-Date: Sat, 11 Jun 2016 08:01:21 +0000
-Message-ID: <16140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 1.1 -> 1.2
+Date: Sat, 11 Jun 2016 08:01:22 +0000
+Message-ID: <16140.c225343396@nixpkgs.nixlore.dev>
+In-Reply-To: <16140@nixpkgs.nixlore.dev>
+References: <16140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16140
-X-GitHub-Login: christianlask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16140#issuecomment-225343396
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16140
-base-commit: b195bf1ed2dccec652912d23af2ef6a0043821ce
+By analyzing the blame information on this pull request, we identified @NeQuissimus, @otwieracz and @abbradar to be potential reviewers
