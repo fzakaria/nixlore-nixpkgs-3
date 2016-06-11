@@ -1,35 +1,25 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Update node packages
-Date: Sat, 11 Jun 2016 00:08:59 +0000
-Message-ID: <16137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nodePackages: regenerate, add svgo, pin parsoid
+Date: Sat, 11 Jun 2016 00:09:00 +0000
+Message-ID: <16137.patch.3b24a4b09add@nixpkgs.nixlore.dev>
+In-Reply-To: <16137@nixpkgs.nixlore.dev>
+References: <16137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16137/commits/3b24a4b09adda5f73a954071f309ec414eb609a5
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I needed `svgo`, but as a nice bonus after regeneration `parsoid` could be used with default node, too. To be honest I was very surprised that npm2nix works properly because I considered it broken for some time (I remember I tried to regenerate packages already and got a flurry of errors). We haven't regenerated packages for a very long time and instead manually fixed `node-packages-generated.nix`; this is very good news, I think!
-###### Things done
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] OS X
-  - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/node-packages-generated.nix | 9337 ++++++++++++--------
+ pkgs/top-level/node-packages.json          |    3 +-
+ 2 files changed, 5706 insertions(+), 3634 deletions(-)
 
-npm2nix with https://github.com/NixOS/npm2nix/pull/42 applied is needed to generate this.
+[nixlore: this patch is 653990 bytes, so its hunks are left out. The file headers below are complete.]
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/16137
-base-commit: 862c160e29afbdc0a989e77b40aee0f7b815ecfe
+diff --git a/pkgs/top-level/node-packages-generated.nix b/pkgs/top-level/node-packages-generated.nix
+diff --git a/pkgs/top-level/node-packages.json b/pkgs/top-level/node-packages.json
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/3b24a4b09adda5f73a954071f309ec414eb609a5.patch
