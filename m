@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Found workaround] Steam broken with radeon foss drivers on unstable (16.03pre71289.7ae05ed)
-Date: Thu, 09 Jun 2016 11:05:41 +0000
-Message-ID: <10950.closed.1465470341@nixpkgs.nixlore.dev>
-In-Reply-To: <10950@nixpkgs.nixlore.dev>
-References: <10950@nixpkgs.nixlore.dev>
+Subject: Re: Rename virtualisation.* namespace into virtualization.*
+Date: Sat, 11 Jun 2016 22:02:07 +0000
+Message-ID: <10723.c225396902@nixpkgs.nixlore.dev>
+In-Reply-To: <10723@nixpkgs.nixlore.dev>
+References: <10723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10950
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10723#issuecomment-225396902
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@edolstra, @domenkozar, but not here? :smiley_cat: https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/virtualization
