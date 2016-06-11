@@ -1,21 +1,35 @@
 From: "epipping" <epipping@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Hdf5
-Date: Sat, 11 Jun 2016 21:31:31 +0000
-Message-ID: <14622.c225395616@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jun 2016 21:37:37 +0000
+Message-ID: <14622.c225395899@nixpkgs.nixlore.dev>
 In-Reply-To: <14622@nixpkgs.nixlore.dev>
 References: <14622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14622#issuecomment-225395616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14622#issuecomment-225395899
 X-GitHub-Login: epipping
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the missing header issue is fixed in hdf5 1.10.0-patch1.
+@dguibert This slightly cryptic matter is down to the use of `NAMES`. The [README](ftp://www.hdfgroup.org/HDF5/current/src/unpacked/release_docs/USING_HDF5_CMake.txt) on how to use HDF5 with cmake says that you should use the cmake check
 
-While upstream appears to allow you to choose between the autotools and cmake, I would highly recommend against using cmake here. The cmake option is first and foremost there to add support for the windows platform and on quite a few occasions I've walked away with the impression linux was far more thoroughly tested with the autotools-based system. Executables or headers would be missing from the installation with cmake on linux. I've reported the issues I noticed and they were addressed but I'm not sure there I didn't miss anything.
+```
+find_package(HDF5 NAMES hdf5 COMPONENTS C static)
+```
 
-Why do I even care? Isn't the outcome all the same? That's how it is for LLVM e.g., right? Well, in this case, no, not at all. If you use cmake to build, your shared library will end up with such a name that you cannot link to it via -lhdf. You would instead have to use -lhdf5-static or -lhdf5-shared (which I think is highly non-standard). The list of headers that are installed is very different, the defines that make it into H5pubconf.h are very different (I can provide more details on this if you're interested). The list goes on.
+The keyword `NAMES` in conjunction with `hdf5` here means that `FindHDF5.cmake` (installed by cmake) is ignored and `hdf5-config.cmake` is used instead. The latter is installed by hdf5 if you use the cmake build system.
 
-LLVM was or still is providing both build systems with the eventual goal of switching entirely to cmake. This is not the case here.
+So you have the choice between using
+
+```
+find_package(HDF5 NAMES hdf5)
+```
+
+and
+
+```
+find_package(HDF5)
+```
+
+The former will always work and just use the cmake-provided configuration. The latter will only work if hdf5 was built via cmake. Does the latter provide any advantage over the former? Not that I'm aware of. So why does `hdf5-config.cmake` even exist? I don't know.
