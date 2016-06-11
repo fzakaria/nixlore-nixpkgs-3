@@ -1,36 +1,39 @@
-From: "Kranium Gikos Mendoza" <kranium@gikos.net>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluejeans: 2.155.17.5 -> 2.160.49-8
-Date: Sat, 11 Jun 2016 17:20:23 +0000
-Message-ID: <16147.patch.1497998a4034@nixpkgs.nixlore.dev>
-In-Reply-To: <16147@nixpkgs.nixlore.dev>
-References: <16147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openldap: add -h urlList in service so LDAP TLS could be enabled
+Date: Sat, 11 Jun 2016 17:20:33 +0000
+Message-ID: <16148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16147/commits/1497998a403429e27c6a8d84fd928136b24babbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16148
 X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/mozilla-plugins/bluejeans/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+snip from the slapd manpage:
 
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/bluejeans/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/bluejeans/default.nix
-index 6abc2bc7fc46..147540ed158d 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/bluejeans/default.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/bluejeans/default.nix
-@@ -17,11 +17,11 @@ in
- stdenv.mkDerivation rec {
-   name = "bluejeans-${version}";
- 
--  version = "2.155.17.5";
-+  version = "2.160.49.8";
- 
-   src = fetchurl {
-     url = "https://swdl.bluejeans.com/skinny/bjnplugin_${version}-1_amd64.deb";
--    sha256 = "1vszk0nrnpji4lm2pndq11kfcrcq1xccjbif9nkm15s3hcb1b66m";
-+    sha256 = "1hf4jx0d1wiv622rwck0mm8cckm121yszviw47jsw0mjnp91hqch";
-   };
- 
-   phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
+```
+-h URLlist
+       slapd will by default serve ldap:/// (LDAP over TCP on all interfaces on default LDAP port).  That is, it will bind using INADDR_ANY and port 389.  The -h option may be used to specify LDAP (and other  scheme)  URLs  to
+       serve.   For  example,  if slapd is given -h "ldap://127.0.0.1:9009/ ldaps:/// ldapi:///", it will listen on 127.0.0.1:9009 for LDAP, 0.0.0.0:636 for LDAP over TLS, and LDAP over IPC (Unix domain sockets).  Host 0.0.0.0
+       represents INADDR_ANY (any interface).  A space separated list of URLs is expected.  The URLs should be of the LDAP, LDAPS, or LDAPI schemes, and generally without a DN or other optional parameters  (excepting  as  dis‐
+       cussed below).  Support for the latter two schemes depends on selected configuration options.  Hosts may be specified by name or IPv4 and IPv6 address formats.  Ports, if specified, must be numeric.  The default ldap://
+       port is 389 and the default ldaps:// port is 636.
+```
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I'd also like to backport this to 16.03 if no one objects.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16148
+base-commit: 186a6a207d4a34180569162f3bdf4ec309c9d00c
