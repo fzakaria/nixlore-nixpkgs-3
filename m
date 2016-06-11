@@ -1,17 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.bugwarrior : 1.0.2 -> 1.4.0
-Date: Sat, 11 Jun 2016 16:57:54 +0000
-Message-ID: <16127.c225374659@nixpkgs.nixlore.dev>
-In-Reply-To: <16127@nixpkgs.nixlore.dev>
-References: <16127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] all-packages references to Go packages includes all outputs
+Date: Sat, 11 Jun 2016 16:58:07 +0000
+Message-ID: <16146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16127#issuecomment-225374659
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16146
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default tests are invoked with `${python.interpreter} -m unittest discover`. `unittest` isn't really flexible with partially disabling tests so in that case the easiest method would be to use `sed` or `substituteInPlace` to patch the names of the tests.
+###### Motivation for this change
 
-I would prefer you (or someone) would add the dependencies instead of disabling the tests, because now we won't know whether it builds or not. Luckily no other packages depend on this package so it won't affect others at least.
+https://github.com/NixOS/nixpkgs/pull/16129#discussion_r66707626
+###### Things done
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] OS X
+  - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+CC: @rushmorem
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/16146
+base-commit: 9fbd5cf1bd7613bbf2332e0fd43ae11fc47e0d76
