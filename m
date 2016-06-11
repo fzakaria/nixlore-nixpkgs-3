@@ -1,76 +1,24 @@
-From: "Rahul Gopinath" <rahul@gopinath.org>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg-sixel: init at nightly-2.3.x
-Date: Sat, 11 Jun 2016 22:17:53 +0000
-Message-ID: <16157.patch.4227aa2c4fec@nixpkgs.nixlore.dev>
-In-Reply-To: <16157@nixpkgs.nixlore.dev>
-References: <16157@nixpkgs.nixlore.dev>
+Subject: Re: Can't start gdm with gnome 3.20
+Date: Sat, 11 Jun 2016 22:23:48 +0000
+Message-ID: <16063.c225397812@nixpkgs.nixlore.dev>
+In-Reply-To: <16063@nixpkgs.nixlore.dev>
+References: <16063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16157/commits/4227aa2c4feccbdb79058836c82c409af292c07f
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16063#issuecomment-225397812
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/ffmpeg-sixel/default.nix        | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/libraries/ffmpeg-sixel/default.nix
-
-diff --git a/pkgs/development/libraries/ffmpeg-sixel/default.nix b/pkgs/development/libraries/ffmpeg-sixel/default.nix
-new file mode 100644
-index 000000000000..dced5582cf63
---- /dev/null
-+++ b/pkgs/development/libraries/ffmpeg-sixel/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, fetchFromGitHub, pkgconfig, perl, libsixel, yasm
-+}:
-+
-+stdenv.mkDerivation rec {
-+
-+  name = "ffmpeg-sixel-${version}";
-+  version = "nightly-2.3.x";
-+
-+  src = fetchFromGitHub {
-+    owner = "saitoha";
-+    repo = "FFmpeg-SIXEL";
-+    rev = "8566fdb8b7516b54aed58f329dc216e06fc10052";
-+    sha256 = "00s2lggfdj2ibpngpyqqg7360p7yb69ys1ppg59yvv0m0mxk5x3k";
-+  };
-+
-+  buildInputs = [
-+    pkgconfig
-+    libsixel
-+    yasm
-+  ];
-+
-+  configurePhase = ''
-+    ./configure --enable-libsixel --prefix=$out
-+  '';
-+
-+  postInstall = ''
-+    mv $out/bin/ffmpeg $out/bin/ffmpeg-sixel
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A complete, cross-platform solution to record, convert and stream audio and video, extended to support console graphics";
-+    homepage = http://www.ffmpeg.org/;
-+    license = licenses.lgpl3;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ vrthra ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 94f1ac9d3c29..530ccb5d1598 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6961,6 +6961,8 @@ in
- 
-   ffmpegthumbnailer = callPackage ../development/libraries/ffmpegthumbnailer { };
- 
-+  ffmpeg-sixel = callPackage ../development/libraries/ffmpeg-sixel { };
-+
-   ffms = callPackage ../development/libraries/ffms { };
- 
-   fftw = callPackage ../development/libraries/fftw { };
+@DamienCassou sure. First of all I'm using the nixos tests because it's easier. Your problem is that gdm was black.
+1. Modify slightly the nixos test by not autologging in, sleep 60 seconds after X is started and make a screenshot.
+2. Realize the screenshot is indeed black.
+3. gnome-session said it couldn't launch org.gnome.Shell app
+4. Enable gdm debug
+5. Realize gdm calls gnome-session by specifying a list of autostarting apps, including gnome shell (in particular org.gnome.Shell but didn't pay much attention to the name)
+6. Put gnome-shell into XDG_DATA_DIRS of gdm, so it could find org.gnome.Shell.desktop
+7. New screenshot has gnome shell, but it's the nomal desktop and not the login interface
+8. Reading more through the debug I realized gdm has also its own applications for the autostart under share/gdm/greeter, including gnome-shell.desktop which calls gnome-shell --mode=gdm.
+9. Rename gnome-shell.desktop to org.gnome.Shell.desktop, remove the XDG_DATA_DIRS hack added to gdm. Screenshot is fine. Commit.
